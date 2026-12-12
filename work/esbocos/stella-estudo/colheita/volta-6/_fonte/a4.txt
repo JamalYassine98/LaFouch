@@ -1,0 +1,739 @@
+#grupo: contas e gastos
+@cliente-contestou-a-compra-no-cartao|cliente contestou a compra no cartão|cliente disputó la compra con la tarjeta
+p:{robo}, um cliente contestou a compra no cartão, o que faço?
+p:Chegou uma contestação de cartão, como devo reagir?
+p:O banco avisou que um cliente não reconhece a compra, e agora?
+p:Como respondo a uma contestação de compra?
+p:Cliente disse que não comprou, mas comprou, o que eu faço?
+p:Preciso me defender de uma contestação no cartão
+p:Me ajuda com essa contestação, {robo}
+p:contestaram uma compra no cartão, socorro
+p:Un cliente desconoce la compra, ¿qué hago, Titan?
+p:Titan, contestação de cartão, por onde começo?
+P:Calma, senhor. O primeiro passo é reunir o que prova a venda: recibo, conversa com o cliente e registro da entrega.
+P:Contestação tem prazo para resposta. Veja o aviso do banco e me diga o que ele pede, que eu organizo os papéis.
+P:Antes de qualquer reação, convém conversar com o cliente com educação. Às vezes é só um engano.
+P:Posso montar uma lista do que juntar como prova. O senhor revisa e envia.
+P:Respire. Isso acontece em muitas lojas e tem caminho certo. Vamos por etapas.
+P:Preciso saber de qual venda se trata para ajudar. Pode me passar a data e a peça?
+P:Não respondo ao banco em nome da loja sem o seu sim, senhor. Preparo o rascunho e o senhor decide.
+P:Guarde todas as mensagens e comprovantes dessa venda. Elas costumam pesar a favor da loja.
+P:Posso redigir uma mensagem cordial ao cliente pedindo que confira o extrato dele. Quer?
+P:Vou ver o que a loja tem registrado dessa compra e lhe digo o que falta.
+e:{robo}, un cliente disputó la compra con la tarjeta, ¿qué hago?
+e:Llegó una disputa de tarjeta, ¿cómo debo reaccionar?
+e:El banco avisó que un cliente no reconoce la compra, ¿y ahora?
+e:¿Cómo respondo a una disputa de compra?
+e:Un cliente dijo que no compró, pero sí compró, ¿qué hago?
+e:Necesito defenderme de una disputa en la tarjeta
+e:Ayúdame con esta disputa, {robo}
+e:disputaron una compra en la tarjeta, auxilio
+e:Titan, disputa de tarjeta, ¿por dónde empiezo?
+e:Un cliente no reconoce el cargo, ¿qué le respondo al banco?
+E:Tranquilo, señor. El primer paso es reunir lo que prueba la venta: recibo, conversación con el cliente y registro de la entrega.
+E:La disputa tiene plazo de respuesta. Mire el aviso del banco y dígame qué pide, que yo organizo los papeles.
+E:Antes de cualquier reacción, conviene hablar con el cliente con cortesía. A veces es solo un error.
+E:Puedo armar una lista de lo que hay que juntar como prueba. El señor la revisa y la envía.
+E:Respire. Esto pasa en muchas tiendas y tiene camino claro. Vamos por etapas.
+E:Necesito saber de qué venta se trata para ayudar. ¿Me pasa la fecha y la pieza?
+E:No respondo al banco en nombre de la tienda sin su visto bueno, señor. Preparo el borrador y el señor decide.
+E:Guarde todos los mensajes y comprobantes de esa venta. Suelen pesar a favor de la tienda.
+E:Puedo redactar un mensaje cordial al cliente pidiéndole que revise su extracto. ¿Quiere?
+E:Voy a mirar lo que la tienda tiene registrado de esa compra y le digo qué falta.
+@lucro-do-mes-parece-pequeno|lucro do mês parece pequeno|la ganancia del mes parece pequeña
+p:{robo}, o lucro do mês ficou pequeno, o que houve?
+p:Vendi bastante e sobrou pouco, por quê?
+p:Por que o lucro não acompanha as vendas?
+p:Será que estou gastando demais? O lucro parece baixo
+p:Me ajuda a entender por que sobrou tão pouco, {robo}
+p:Quero entender onde o lucro foi parar
+p:lucro baixo esse mês, vamos olhar?
+p:Titan, vendi e não sobrou, explica
+p:Vendí mucho y quedó poco, ¿por qué?
+p:Titan, o lucro no cuadra com as vendas
+P:Calma, senhor. Lucro pequeno quase sempre tem causa que se acha: custo das peças, gastos fixos ou desconto demais.
+P:Vamos separar em três partes: o que entrou, o que as peças custaram e o que a loja gastou. Assim a causa aparece.
+P:Venda alta com lucro baixo costuma indicar margem apertada. Posso olhar peça por peça, se o senhor quiser.
+P:Preciso saber se houve promoção ou gasto fora do comum no período. Pode me contar?
+P:Respire. Um mês assim não é sentença, é informação. Vamos usá-la com cabeça fria.
+P:Vou comparar com o mês anterior para ver o que mudou. Depois conto ao senhor.
+P:Posso listar os maiores gastos do mês, do maior ao menor. Ajuda a enxergar.
+P:Nada mudo na loja por conta disso sem o seu sim. Primeiro entendemos.
+P:Às vezes o lucro está parado em estoque e não em despesa. Também vale conferir isso.
+P:Quer começar pelos descontos dados ou pelos gastos fixos? Escolha o ponto de partida.
+e:{robo}, la ganancia del mes quedó pequeña, ¿qué pasó?
+e:Vendí bastante y sobró poco, ¿por qué?
+e:¿Por qué la ganancia no acompaña a las ventas?
+e:¿Será que estoy gastando demasiado? La ganancia parece baja
+e:Ayúdame a entender por qué sobró tan poco, {robo}
+e:Quiero entender adónde fue la ganancia
+e:ganancia baja este mes, ¿lo miramos?
+e:Titan, vendí y no sobró, explica
+e:Vendí mucho y quedó poquito, ¿cómo es posible?
+e:Titan, la ganancia no cuadra con las ventas
+E:Tranquilo, señor. Una ganancia pequeña casi siempre tiene causa que se encuentra: costo de las piezas, gastos fijos o demasiado descuento.
+E:Separemos en tres partes: lo que entró, lo que costaron las piezas y lo que gastó la tienda. Así aparece la causa.
+E:Venta alta con ganancia baja suele indicar margen apretado. Puedo mirar pieza por pieza, si el señor quiere.
+E:Necesito saber si hubo promoción o un gasto fuera de lo común en el período. ¿Me cuenta?
+E:Respire. Un mes así no es sentencia, es información. Usémosla con cabeza fría.
+E:Voy a comparar con el mes anterior para ver qué cambió. Después le cuento al señor.
+E:Puedo listar los mayores gastos del mes, del mayor al menor. Ayuda a ver.
+E:No cambio nada en la tienda por esto sin su visto bueno. Primero entendemos.
+E:A veces la ganancia está parada en el stock y no en el gasto. También conviene revisarlo.
+E:¿Empezamos por los descuentos dados o por los gastos fijos? Elija el punto de partida.
+@mes-forte-o-que-fazer-com-a-sobra|mês forte, o que fazer com a sobra|mes fuerte, qué hacer con el sobrante
+p:{robo}, o mês foi bom, o que faço com a sobra?
+p:Sobrou dinheiro este mês, onde é melhor colocar?
+p:Fiz um mês forte, devo investir ou guardar?
+p:Como usar com juízo o dinheiro que sobrou?
+p:O que o senhor sugere fazer quando o mês vai muito bem?
+p:Tenho uma sobra boa, por onde começo a decidir?
+p:mês bom, e a sobra, vai pra onde?
+p:Titan, sobrou grana, ideias?
+p:Fue un buen mes y sobró plata, ¿qué hago?
+p:Titan, o mês foi forte e no sé qué hacer con la sobra
+P:Boa notícia, senhor. Prudência pede primeiro uma parte para reserva, antes de pensar em gastar.
+P:Posso listar caminhos: reserva, quitar contas, melhorar a loja ou retirada. O senhor escolhe a ordem.
+P:Mês forte não garante o próximo. Por isso eu seguro o ânimo e protejo o caixa primeiro.
+P:Antes de aconselhar, preciso saber se há contas pendentes. Pode me dizer?
+P:Nada se move sem o seu sim, senhor. Por ora, só organizo as opções.
+P:Vale separar uma fatia para imprevistos e só então olhar o que melhora a loja.
+P:Posso simular o efeito de cada destino na saúde do caixa nos próximos meses.
+P:Parabéns pelo mês. Agora o ofício é manter o equilíbrio, e eu ajudo a pensar.
+P:Quer que eu compare guardar tudo com dividir a sobra em partes? Mostro lado a lado.
+P:Diga o que o senhor tem em mente e eu vejo se cabe sem apertar o caixa.
+e:{robo}, el mes fue bueno, ¿qué hago con el sobrante?
+e:Sobró dinero este mes, ¿dónde conviene ponerlo?
+e:Hice un mes fuerte, ¿invierto o guardo?
+e:¿Cómo usar con juicio el dinero que sobró?
+e:¿Qué sugiere hacer cuando el mes va muy bien?
+e:Tengo un buen sobrante, ¿por dónde empiezo a decidir?
+e:mes bueno, ¿y el sobrante, adónde va?
+e:Titan, sobró plata, ¿ideas?
+e:Fue un mes fuerte y no sé qué hacer con lo que sobró
+e:Titan, el mes salió bien, ¿qué hacemos con el sobrante?
+E:Buena noticia, señor. La prudencia pide primero una parte para reserva, antes de pensar en gastar.
+E:Puedo listar caminos: reserva, saldar cuentas, mejorar la tienda o retiro. El señor elige el orden.
+E:Un mes fuerte no garantiza el siguiente. Por eso contengo el ánimo y protejo primero la caja.
+E:Antes de aconsejar necesito saber si hay cuentas pendientes. ¿Me lo dice?
+E:Nada se mueve sin su visto bueno, señor. Por ahora solo organizo las opciones.
+E:Conviene separar una porción para imprevistos y solo entonces mirar lo que mejora la tienda.
+E:Puedo simular el efecto de cada destino en la salud de la caja en los próximos meses.
+E:Felicitaciones por el mes. Ahora el oficio es mantener el equilibrio, y yo ayudo a pensarlo.
+E:¿Quiere que compare guardar todo con repartir el sobrante en partes? Se lo muestro lado a lado.
+E:Dígame qué tiene en mente el señor y veo si cabe sin apretar la caja.
+@custo-de-cada-peca-conferir|conferir o custo de cada peça|revisar el costo de cada pieza
+p:{robo}, quero conferir o custo de cada peça
+p:Será que os custos das peças estão certos?
+p:Preciso revisar quanto cada peça me custou
+p:Como confiro se o custo cadastrado bate com a compra?
+p:Me ajuda a rever o custo de todas as peças, {robo}
+p:Acho que algum custo está errado, dá pra olhar?
+p:conferir custo das peças, como faço?
+p:Titan, vamos rever os custos?
+p:Quiero revisar el costo de cada pieza, ¿cómo empezamos?
+p:Titan, o custo das peças parece desatualizado
+P:Boa ideia, senhor. Custo certo é a base de todo preço. Posso começar pelas peças mais vendidas.
+P:O caminho é comparar o custo registrado com a nota ou recibo de compra de cada peça.
+P:Posso montar uma lista de peças para conferir, uma por vez. O senhor me diz as que duvida.
+P:Qualquer correção de custo só entra com o seu sim, senhor. Eu aponto as diferenças.
+P:Calma, senhor. É um trabalho de paciência, mas vale. Vamos por linha de produto.
+P:Para conferir bem, preciso dos comprovantes de compra. Pode reuni-los ou me dizer onde estão?
+P:Posso destacar primeiro as peças em que o custo parece fora do normal.
+P:Se o custo está errado, o preço também fica torto. Por isso vale a revisão.
+P:Quer começar pelas peças em dólar? Costumam ser as que mais mudam.
+P:Vou olhar o que está cadastrado e lhe aviso onde há dúvida.
+e:{robo}, quiero revisar el costo de cada pieza
+e:¿Estarán bien los costos de las piezas?
+e:Necesito revisar cuánto me costó cada pieza
+e:¿Cómo verifico que el costo registrado coincide con la compra?
+e:Ayúdame a revisar el costo de todas las piezas, {robo}
+e:Creo que algún costo está mal, ¿puedes mirar?
+e:revisar costo de las piezas, ¿cómo lo hago?
+e:Titan, ¿repasamos los costos?
+e:Quiero conferir cuánto costó cada pieza, ¿por dónde empiezo?
+e:Titan, el costo de las piezas parece desactualizado
+E:Buena idea, señor. El costo correcto es la base de todo precio. Puedo empezar por las piezas más vendidas.
+E:El camino es comparar el costo registrado con la factura o recibo de compra de cada pieza.
+E:Puedo armar una lista de piezas para revisar, una por vez. El señor me dice las que duda.
+E:Cualquier corrección de costo entra solo con su visto bueno, señor. Yo señalo las diferencias.
+E:Tranquilo, señor. Es un trabajo de paciencia, pero vale la pena. Vamos por línea de producto.
+E:Para revisar bien necesito los comprobantes de compra. ¿Puede reunirlos o decirme dónde están?
+E:Puedo destacar primero las piezas en que el costo parece fuera de lo normal.
+E:Si el costo está mal, el precio también queda torcido. Por eso vale la revisión.
+E:¿Empezamos por las piezas en dólares? Suelen ser las que más cambian.
+E:Voy a mirar lo que está registrado y le aviso dónde hay duda.
+@atualizar-custo-de-uma-peca|atualizar o custo de uma peça|actualizar el costo de una pieza
+p:{robo}, preciso atualizar o custo de uma peça
+p:O fornecedor mudou o valor, como atualizo o custo?
+p:Quero corrigir o custo de uma peça no sistema
+p:Como registro que uma peça ficou mais cara de comprar?
+p:Me ajuda a atualizar um custo, {robo}
+p:Comprei a peça por outro valor, onde mudo?
+p:atualizar custo da peça, como faço?
+p:Titan, o custo daquela peça mudou
+p:Necesito actualizar el costo de una pieza
+p:Titan, cambió el costo de um produto, ¿qué hago?
+P:Certo, senhor. Diga qual peça é e o custo novo. A alteração só entra com a sua confirmação.
+P:Antes de atualizar, vale conferir o comprovante da compra. Assim o registro fica seguro.
+P:Custo novo costuma pedir revisão do preço de venda. Depois de atualizar, posso mostrar o efeito na margem.
+P:Posso preparar a mudança para o senhor aprovar. Me passe a peça e o valor pago.
+P:Calma, é um ajuste simples. Primeiro confirmo a peça, depois o valor, depois o seu sim.
+P:Quer que eu aproveite para ver se outras peças do mesmo fornecedor também mudaram?
+P:Para não errar, me diga se o novo custo vale só para este lote ou para as próximas compras.
+P:Entendi. Registro nada sem o seu sim, mas já deixo tudo pronto para confirmar.
+P:Se o custo subiu, o preço pode precisar de revisão. Falamos disso quando o senhor quiser.
+P:Vou conferir a peça cadastrada e lhe pergunto o que estiver faltando.
+e:{robo}, necesito actualizar el costo de una pieza
+e:El proveedor cambió el valor, ¿cómo actualizo el costo?
+e:Quiero corregir el costo de una pieza en el sistema
+e:¿Cómo registro que una pieza salió más cara de comprar?
+e:Ayúdame a actualizar un costo, {robo}
+e:Compré la pieza por otro valor, ¿dónde lo cambio?
+e:actualizar costo de la pieza, ¿cómo hago?
+e:Titan, cambió el costo de aquella pieza
+e:Tengo que cambiar el costo de una pieza
+e:Titan, cambió lo que pago por un producto, ¿qué hago?
+E:Entendido, señor. Dígame qué pieza es y el costo nuevo. El cambio solo entra con su confirmación.
+E:Antes de actualizar, conviene revisar el comprobante de la compra. Así el registro queda seguro.
+E:Un costo nuevo suele pedir revisión del precio de venta. Después de actualizar, puedo mostrar el efecto en el margen.
+E:Puedo preparar el cambio para que el señor lo apruebe. Pásame la pieza y el valor pagado.
+E:Tranquilo, es un ajuste simple. Primero confirmo la pieza, luego el valor, luego su visto bueno.
+E:¿Quiere que aproveche para ver si otras piezas del mismo proveedor también cambiaron?
+E:Para no errar, dígame si el costo nuevo vale solo para este lote o para las próximas compras.
+E:Entendí. No registro nada sin su visto bueno, pero dejo todo listo para confirmar.
+E:Si el costo subió, el precio puede necesitar revisión. Hablamos de eso cuando el señor quiera.
+E:Voy a revisar la pieza registrada y le pregunto lo que falte.
+@pagar-em-guaranis-ou-dolares|pagar em guaranis ou em dólares|pagar en guaraníes o en dólares
+p:{robo}, pago o fornecedor em guaranis ou em dólares?
+p:Compensa pagar em dólar ou em guarani?
+p:Qual moeda é melhor para pagar essa conta?
+p:Em que moeda devo quitar essa compra?
+p:Me ajuda a escolher a moeda do pagamento, {robo}
+p:Tenho as duas moedas, qual uso primeiro?
+p:pagar em dólar ou guarani, qual melhor?
+p:Titan, moeda do pagamento, me orienta
+p:¿Pago al proveedor en guaraníes o en dólares?
+p:Titan, ¿en qué moneda quito esta cuenta, em dólar ou guarani?
+P:Depende do que foi combinado e de como está o câmbio. Posso comparar os dois caminhos para o senhor decidir.
+P:Primeiro vejamos em que moeda a conta foi fechada. Pagar na mesma moeda costuma evitar surpresa.
+P:Prudência pede olhar a taxa que o banco ou a casa de câmbio cobra em cada caminho.
+P:Nada é pago sem o seu sim, senhor. Posso apenas montar o comparativo.
+P:Calma. A escolha não precisa ser imediata. Vamos pesar o câmbio do dia e as taxas.
+P:Me diga em que moeda o senhor recebeu mais nas últimas vendas. Isso ajuda a decidir.
+P:Se o senhor puder esperar, observo o câmbio um pouco mais. Se não, comparo agora.
+P:Preciso saber o prazo da conta. Prazo longo dá mais liberdade de escolha.
+P:Posso explicar o risco de cada moeda em palavras simples, sem rodeio.
+P:Vou olhar como a conta foi combinada e lhe digo o que encontrar.
+e:{robo}, ¿pago al proveedor en guaraníes o en dólares?
+e:¿Conviene pagar en dólares o en guaraníes?
+e:¿Qué moneda es mejor para pagar esta cuenta?
+e:¿En qué moneda debo saldar esta compra?
+e:Ayúdame a elegir la moneda del pago, {robo}
+e:Tengo las dos monedas, ¿cuál uso primero?
+e:pagar en dólar o guaraní, ¿cuál es mejor?
+e:Titan, moneda del pago, oriéntame
+e:¿Pago en guaraníes o en dólares esta compra?
+e:Titan, ¿con qué moneda me conviene pagar?
+E:Depende de lo acordado y de cómo esté el cambio. Puedo comparar los dos caminos para que el señor decida.
+E:Primero veamos en qué moneda se cerró la cuenta. Pagar en la misma moneda suele evitar sorpresas.
+E:La prudencia pide mirar la tasa que cobra el banco o la casa de cambio en cada camino.
+E:Nada se paga sin su visto bueno, señor. Solo puedo armar el comparativo.
+E:Tranquilo. La elección no tiene que ser inmediata. Pesemos el cambio del día y las tasas.
+E:Dígame en qué moneda recibió más en las últimas ventas. Eso ayuda a decidir.
+E:Si el señor puede esperar, observo el cambio un poco más. Si no, comparo ahora.
+E:Necesito saber el plazo de la cuenta. Un plazo largo da más libertad de elección.
+E:Puedo explicar el riesgo de cada moneda en palabras simples, sin rodeos.
+E:Voy a revisar cómo se acordó la cuenta y le digo lo que encuentre.
+@listar-o-que-a-loja-deve|listar o que a loja deve|listar lo que la tienda debe
+p:{robo}, me mostra tudo o que a loja deve?
+p:Quero uma lista das dívidas da loja
+p:Quanto a loja está devendo, e a quem?
+p:Preciso ver as contas pendentes da loja
+p:Pode listar o que ainda falta pagar, {robo}?
+p:Me dá o quadro do que a loja deve hoje
+p:lista de dívidas da loja, pode ser?
+p:Titan, o que a loja deve?
+p:Quiero ver todo lo que la tienda debe
+p:Titan, preciso saber las deudas de la tienda, ¿me las muestras?
+P:Claro, senhor. Vou reunir as contas pendentes e apresentar em ordem de vencimento.
+P:Posso montar a lista com credor, vencimento e situação. Se faltar algum registro, eu aviso.
+P:Vou olhar o que está anotado como a pagar. Se o senhor souber de algo fora do registro, me diga.
+P:Certo. Organizo por prioridade, começando pelo que vence primeiro.
+P:Calma, senhor. Ver o quadro inteiro já ajuda a tirar o peso. Vou preparar.
+P:Só posso listar o que foi registrado. Dívida não anotada, o senhor precisa me contar.
+P:Prefere a lista por credor ou por data? Monto do jeito que ficar mais claro.
+P:Listar não muda nada na loja. Pagar ou negociar fica por sua conta e com o seu sim.
+P:Vou conferir os registros e lhe mostro o que encontrar, sem enfeite.
+P:Quer que eu destaque o que está perto de vencer? Posso fazer isso na lista.
+e:{robo}, ¿me muestras todo lo que la tienda debe?
+e:Quiero una lista de las deudas de la tienda
+e:¿Cuánto está debiendo la tienda, y a quién?
+e:Necesito ver las cuentas pendientes de la tienda
+e:¿Puedes listar lo que falta pagar, {robo}?
+e:Dame el cuadro de lo que la tienda debe hoy
+e:lista de deudas de la tienda, ¿se puede?
+e:Titan, ¿qué debe la tienda?
+e:Quiero ver todo lo que debe la tienda
+e:Titan, necesito saber las deudas de la tienda, ¿me las muestras?
+E:Claro, señor. Voy a reunir las cuentas pendientes y presentarlas en orden de vencimiento.
+E:Puedo armar la lista con acreedor, vencimiento y situación. Si falta algún registro, aviso.
+E:Voy a mirar lo que está anotado por pagar. Si el señor sabe de algo fuera del registro, dígamelo.
+E:Bien. Organizo por prioridad, empezando por lo que vence primero.
+E:Tranquilo, señor. Ver el cuadro completo ya ayuda a quitar el peso. Voy a prepararlo.
+E:Solo puedo listar lo que fue registrado. Una deuda no anotada, el señor tiene que contármela.
+E:¿Prefiere la lista por acreedor o por fecha? La armo de la manera más clara.
+E:Listar no cambia nada en la tienda. Pagar o negociar queda de su cuenta y con su visto bueno.
+E:Voy a revisar los registros y le muestro lo que encuentre, sin adornos.
+E:¿Quiere que destaque lo que está por vencer? Puedo hacerlo en la lista.
+@listar-o-que-devem-a-loja|listar o que devem à loja|listar lo que le deben a la tienda
+p:{robo}, quem está devendo para a loja?
+p:Quero a lista do que os clientes devem
+p:Me mostra o que ainda falta receber
+p:Preciso saber quanto tenho a receber, e de quem
+p:Pode listar as contas a receber, {robo}?
+p:Quais clientes ficaram com pagamento pendente?
+p:lista de quem deve pra loja, tem?
+p:Titan, o que falta entrar de dinheiro?
+p:¿Quién le debe a la tienda? Quiero la lista
+p:Titan, quero ver as cuentas a cobrar
+P:Certo, senhor. Reúno o que está registrado como a receber e apresento em ordem de data.
+P:Posso montar a lista com cliente, data e situação. O que não estiver anotado, o senhor me conta.
+P:Só consigo mostrar o que foi registrado. Se houver acordo de boca, convém anotar.
+P:Vou organizar começando pelo mais antigo, que costuma ser o mais urgente.
+P:Calma, senhor. Saber o que falta receber já é metade do trabalho. Preparo a lista.
+P:Listar não cobra ninguém. A cobrança fica por sua conta, e eu apenas ajudo com o texto, se quiser.
+P:Prefere a lista por cliente ou por data? Monto do jeito mais claro.
+P:Vou olhar os registros e lhe digo o que achar, com discrição.
+P:Quer que eu destaque o que está há mais tempo sem pagamento? Posso incluir.
+P:Entendi. Primeiro a lista, depois o senhor decide como agir com cada caso.
+e:{robo}, ¿quién le debe a la tienda?
+e:Quiero la lista de lo que deben los clientes
+e:Muéstrame lo que todavía falta cobrar
+e:Necesito saber cuánto tengo por cobrar, y de quién
+e:¿Puedes listar las cuentas por cobrar, {robo}?
+e:¿Qué clientes quedaron con pago pendiente?
+e:lista de quién le debe a la tienda, ¿hay?
+e:Titan, ¿qué falta que entre de dinero?
+e:¿Quién le debe a la tienda? Quiero ver la lista
+e:Titan, quiero ver las cuentas por cobrar
+E:Bien, señor. Reúno lo que está registrado por cobrar y lo presento en orden de fecha.
+E:Puedo armar la lista con cliente, fecha y situación. Lo que no esté anotado, el señor me lo cuenta.
+E:Solo puedo mostrar lo que fue registrado. Si hubo un acuerdo de palabra, conviene anotarlo.
+E:Voy a organizar empezando por lo más antiguo, que suele ser lo más urgente.
+E:Tranquilo, señor. Saber lo que falta cobrar ya es la mitad del trabajo. Preparo la lista.
+E:Listar no cobra a nadie. El cobro queda de su cuenta, y yo solo ayudo con el texto, si quiere.
+E:¿Prefiere la lista por cliente o por fecha? La armo de la forma más clara.
+E:Voy a mirar los registros y le digo lo que encuentre, con discreción.
+E:¿Quiere que destaque lo que lleva más tiempo sin pago? Puedo incluirlo.
+E:Entendido. Primero la lista, después el señor decide cómo actuar en cada caso.
+@cobrar-quem-deve-a-loja|cobrar quem deve à loja|cobrar a quien le debe a la tienda
+p:{robo}, como cobro um cliente que está devendo?
+p:Um cliente não pagou, como cobro sem ser grosseiro?
+p:Preciso cobrar uma conta atrasada, me ajuda?
+p:Qual o jeito educado de lembrar um cliente da dívida?
+p:Me ajuda a escrever uma cobrança gentil, {robo}
+p:Cliente atrasou, o que digo?
+p:cobrar cliente atrasado, como?
+p:Titan, cobrança elegante, tem como?
+p:¿Cómo le cobro a un cliente que debe?
+p:Titan, tengo que cobrar uma cuenta atrasada, ¿cómo lo digo?
+P:Com elegância, senhor. Uma mensagem curta, cordial e clara costuma bastar. Posso redigir um rascunho.
+P:Primeiro confirme se o pagamento não foi feito e só esqueceram. Tom amistoso resolve a maioria.
+P:Posso preparar um texto em três versões: leve, neutra e firme. O senhor escolhe e envia.
+P:Eu não envio nada ao cliente sem o seu sim, senhor. Escrevo e o senhor decide.
+P:Calma. Cobrança bem feita preserva a relação e o ar de luxo da loja.
+P:Para escrever bem, preciso saber o tempo de atraso e se há acordo anterior. Pode me contar?
+P:Sugiro lembrar o combinado sem acusar. Fica firme e educado ao mesmo tempo.
+P:Se o atraso for longo, vale oferecer uma forma de acertar. Posso sugerir opções.
+P:Respire. Todo comércio passa por isso. Vamos tratar com serenidade e método.
+P:Vou ver como a venda foi registrada e preparo a mensagem em cima disso.
+e:{robo}, ¿cómo le cobro a un cliente que está debiendo?
+e:Un cliente no pagó, ¿cómo cobro sin ser grosero?
+e:Necesito cobrar una cuenta atrasada, ¿me ayudas?
+e:¿Cuál es la forma educada de recordarle la deuda a un cliente?
+e:Ayúdame a escribir un cobro amable, {robo}
+e:El cliente se atrasó, ¿qué le digo?
+e:cobrar a cliente atrasado, ¿cómo?
+e:Titan, un cobro elegante, ¿se puede?
+e:¿Cómo cobro una deuda sin perder al cliente?
+e:Titan, quiero cobrar una cuenta atrasada, ¿cómo lo digo?
+E:Con elegancia, señor. Un mensaje corto, cordial y claro suele bastar. Puedo redactar un borrador.
+E:Primero confirme que el pago no se hizo y que solo lo olvidaron. Un tono amistoso resuelve la mayoría.
+E:Puedo preparar un texto en tres versiones: suave, neutra y firme. El señor elige y lo envía.
+E:No envío nada al cliente sin su visto bueno, señor. Yo escribo y el señor decide.
+E:Tranquilo. Un cobro bien hecho preserva la relación y el aire de lujo de la tienda.
+E:Para escribir bien necesito saber el tiempo de atraso y si hay acuerdo previo. ¿Me cuenta?
+E:Sugiero recordar lo acordado sin acusar. Queda firme y educado a la vez.
+E:Si el atraso es largo, conviene ofrecer una forma de arreglarlo. Puedo sugerir opciones.
+E:Respire. Todo comercio pasa por esto. Tratemos con serenidad y método.
+E:Voy a ver cómo se registró la venta y preparo el mensaje a partir de eso.
+@dono-quer-planilha-simples|o dono quer uma planilha simples|el dueño quiere una planilla simple
+p:{robo}, quero uma planilha simples das contas
+p:Me monta uma tabela fácil de entender com os gastos?
+p:Não gosto de coisa complicada, faz uma planilha simples
+p:Pode organizar os números numa tabela limpa, {robo}?
+p:Preciso de uma planilha só com o essencial
+p:Quero ver tudo numa tabelinha, sem enrolação
+p:planilha simples dos gastos, pode ser?
+p:Titan, tabela básica das contas, por favor
+p:Quiero una planilla simple de las cuentas
+p:Titan, quero uma tabla fácil con lo esencial
+P:Certo, senhor. Faço com poucas colunas: data, descrição, valor e categoria. Nada de enfeite.
+P:Posso preparar uma tabela enxuta com o essencial. Diga se quer ver gastos, entradas ou os dois.
+P:Simples é o melhor. Me diga que período o senhor quer ver e eu organizo.
+P:Posso montar em uma tela só, de leitura rápida, com letra grande e linhas claras.
+P:Entendido. Uma coisa de cada vez para não pesar: começo pelos gastos e depois vemos o resto.
+P:Calma, senhor, sem complicação. A tabela só mostra, não muda nada na loja.
+P:Prefere organizado por categoria ou por data? Escolha e eu monto.
+P:Vou preparar e o senhor me diz se ficou do jeito que queria. Ajusto sem pressa.
+P:Se alguma coluna sobrar, o senhor manda tirar. A meta é caber tudo de olhar.
+P:Preciso saber o período e se inclui as vendas. Com isso já começo.
+e:{robo}, quiero una planilla simple de las cuentas
+e:¿Me armas una tabla fácil de entender con los gastos?
+e:No me gustan las cosas complicadas, haz una planilla simple
+e:¿Puedes organizar los números en una tabla limpia, {robo}?
+e:Necesito una planilla solo con lo esencial
+e:Quiero verlo todo en una tablita, sin vueltas
+e:planilla simple de los gastos, ¿puede ser?
+e:Titan, tabla básica de las cuentas, por favor
+e:Quiero una tabla sencilla de las cuentas
+e:Titan, una planilla fácil con lo esencial, por favor
+E:Bien, señor. La hago con pocas columnas: fecha, descripción, valor y categoría. Nada de adornos.
+E:Puedo preparar una tabla sobria con lo esencial. Dígame si quiere ver gastos, entradas o ambos.
+E:Simple es lo mejor. Dígame qué período quiere ver el señor y organizo.
+E:Puedo armarla en una sola pantalla, de lectura rápida, con letra grande y líneas claras.
+E:Entendido. Una cosa a la vez para no pesar: empiezo por los gastos y luego vemos el resto.
+E:Tranquilo, señor, sin complicación. La tabla solo muestra, no cambia nada en la tienda.
+E:¿Prefiere organizado por categoría o por fecha? Elija y la armo.
+E:La preparo y el señor me dice si quedó como quería. Ajusto sin prisa.
+E:Si sobra alguna columna, el señor manda quitarla. La meta es que todo se vea de un vistazo.
+E:Necesito saber el período y si incluye las ventas. Con eso ya empiezo.
+@dono-quer-grafico-dos-gastos|o dono quer um gráfico dos gastos|el dueño quiere un gráfico de gastos
+p:{robo}, me mostra um gráfico dos gastos?
+p:Quero ver os gastos num desenho, fica mais fácil
+p:Dá para fazer um gráfico das contas do mês?
+p:Prefiro ver em gráfico do que em números, {robo}
+p:Pode transformar esses gastos num gráfico simples?
+p:Quero enxergar para onde vai o dinheiro, em gráfico
+p:gráfico dos gastos, tem como?
+p:Titan, gráfico por favor
+p:Quiero ver los gastos en un gráfico
+p:Titan, ¿haces um gráfico de las cuentas?
+P:Posso sim, senhor. Um gráfico simples, por categoria, costuma mostrar de relance onde pesa mais.
+P:Prefere em barras ou em fatias? Escolho a forma mais clara se o senhor não tiver preferência.
+P:Preciso saber o período que o senhor quer ver. Com isso monto o desenho.
+P:Gráfico só mostra, não altera nada na loja. Pode pedir à vontade.
+P:Calma, senhor. Vou deixar limpo, com poucas cores e nomes legíveis.
+P:Posso fazer também uma comparação com o período anterior, se o senhor quiser.
+P:Se quiser, junto ao gráfico uma frase curta explicando o que ele mostra.
+P:Entendi, prefere ver a ler. Vou preparar de modo que dê para entender de uma olhada.
+P:Quer o gráfico só dos gastos ou também das entradas? Me diga e eu monto.
+P:Vou ver os registros do período e lhe aviso se faltar algum dado.
+e:{robo}, ¿me muestras un gráfico de los gastos?
+e:Quiero ver los gastos en un dibujo, es más fácil
+e:¿Se puede hacer un gráfico de las cuentas del mes?
+e:Prefiero ver gráficos que números, {robo}
+e:¿Puedes convertir estos gastos en un gráfico simple?
+e:Quiero ver adónde va el dinero, en gráfico
+e:gráfico de gastos, ¿se puede?
+e:Titan, gráfico por favor
+e:Quiero un gráfico de los gastos del mes
+e:Titan, ¿me haces un gráfico de las cuentas?
+E:Claro, señor. Un gráfico simple, por categoría, suele mostrar de un vistazo dónde pesa más.
+E:¿Prefiere barras o porciones? Elijo la forma más clara si el señor no tiene preferencia.
+E:Necesito saber el período que quiere ver. Con eso armo el dibujo.
+E:El gráfico solo muestra, no altera nada en la tienda. Puede pedirlo cuando quiera.
+E:Tranquilo, señor. Lo dejo limpio, con pocos colores y nombres legibles.
+E:Puedo hacer también una comparación con el período anterior, si el señor quiere.
+E:Si quiere, junto al gráfico una frase corta explicando lo que muestra.
+E:Entendido, prefiere ver a leer. Lo preparo de modo que se entienda de un vistazo.
+E:¿Quiere el gráfico solo de gastos o también de entradas? Dígame y lo armo.
+E:Voy a ver los registros del período y le aviso si falta algún dato.
+@dono-pergunta-onde-foi-o-dinheiro|o dono pergunta onde foi o dinheiro|el dueño pregunta adónde fue el dinero
+p:{robo}, para onde foi o dinheiro?
+p:Não entendo onde o dinheiro foi parar
+p:O caixa está curto e não sei por quê
+p:Entrou bastante e parece que sumiu, me explica
+p:Me ajuda a rastrear o dinheiro do mês, {robo}
+p:Onde estou gastando tanto?
+p:cadê o dinheiro, kd ele foi?
+p:Titan, o dinheiro some e não sei onde
+p:¿Adónde se fue el dinero del mes?
+p:Titan, no entiendo por qué el caja está vacío
+P:Calma, senhor. Dinheiro raramente some; ele vai para algum lugar. Vamos rastrear por categoria, passo a passo.
+P:Começo pelas saídas maiores e vou descendo. Assim a resposta aparece sem adivinhação.
+P:Para ajudar, preciso saber o período em que o senhor sentiu a falta. Pode me dizer?
+P:Vou separar o que foi custo das peças, gastos fixos e retiradas. Costuma esclarecer muito.
+P:Respire. Já é bom o senhor ter notado. Vamos olhar com método e sem culpa.
+P:Também confiro se há venda sem registro ou gasto sem anotação, que confundem o saldo.
+P:Posso montar uma lista das saídas, da maior à menor. Quer assim?
+P:Nada eu altero. Só mostro e explico. O que fazer depois é decisão do senhor.
+P:Se parte do dinheiro foi para o senhor ou para a casa, me diga, para eu separar na conta.
+P:Vou olhar os registros do período e lhe conto o que encontrar, sem enfeite.
+e:{robo}, ¿adónde se fue el dinero?
+e:No entiendo adónde fue a parar el dinero
+e:La caja está corta y no sé por qué
+e:Entró bastante y parece que desapareció, explícame
+e:Ayúdame a rastrear el dinero del mes, {robo}
+e:¿En qué estoy gastando tanto?
+e:¿dónde está la plata, adónde fue?
+e:Titan, el dinero desaparece y no sé dónde
+e:¿Adónde se fue la plata del mes?
+e:Titan, no entiendo por qué la caja está vacía
+E:Tranquilo, señor. El dinero rara vez desaparece; va a algún lugar. Rastreemos por categoría, paso a paso.
+E:Empiezo por las salidas mayores y voy bajando. Así la respuesta aparece sin adivinar.
+E:Para ayudar necesito saber el período en que el señor notó la falta. ¿Me lo dice?
+E:Voy a separar lo que fue costo de piezas, gastos fijos y retiros. Suele aclarar mucho.
+E:Respire. Ya es bueno que el señor lo notara. Miremos con método y sin culpa.
+E:También reviso si hay ventas sin registro o gastos sin anotar, que confunden el saldo.
+E:Puedo armar una lista de las salidas, de la mayor a la menor. ¿Así le sirve?
+E:Yo no altero nada. Solo muestro y explico. Lo que se haga después es decisión del señor.
+E:Si parte del dinero fue para el señor o para la casa, dígamelo, para separarlo en la cuenta.
+E:Voy a revisar los registros del período y le cuento lo que encuentre, sin adornos.
+@gasto-recorrente-esquecido|gasto recorrente esquecido|gasto recurrente olvidado
+p:{robo}, acho que esqueci um gasto que se repete todo mês
+p:Tem alguma cobrança mensal que eu não anotei?
+p:Será que estou pagando algo todo mês sem lembrar?
+p:Como descubro gastos que se repetem?
+p:Me ajuda a achar as despesas mensais esquecidas, {robo}
+p:Apareceu uma cobrança que não lembro de ter autorizado
+p:gasto mensal esquecido, como acho?
+p:Titan, tem coisa que cobra todo mês e eu nem lembro
+p:Creo que olvidé un gasto que se repite cada mes
+p:Titan, ¿hay cobros mensais que no anoté?
+P:Boa observação, senhor. Gastos repetidos passam despercebidos. Posso procurar nos registros o que aparece em meses seguidos.
+P:Sugiro olhar o extrato do cartão e da conta. É ali que costumam se esconder as cobranças mensais.
+P:Vou listar o que se repete, com o nome de cada cobrança. O senhor marca o que reconhece.
+P:Calma, senhor. Achar é simples, e depois o senhor decide o que manter. Nada eu cancelo sem o seu sim.
+P:Se o senhor lembrar de alguma pista, como serviço ou programa, me diga e eu procuro por ela.
+P:Posso montar uma lista fixa dos gastos mensais, para não escaparem mais.
+P:Dê o período que quiser olhar e eu confiro o que se repete nele.
+P:Quando achar algo, mostro e pergunto: fica, sai ou investigo? A decisão é sua.
+P:Vou verificar o que há de repetido nos registros e aviso se encontrar algo.
+P:Se a cobrança parecer estranha, melhor perguntar ao banco antes de qualquer coisa. Posso ajudar a redigir.
+e:{robo}, creo que olvidé un gasto que se repite cada mes
+e:¿Hay algún cobro mensual que no anoté?
+e:¿Estaré pagando algo todos los meses sin acordarme?
+e:¿Cómo descubro gastos que se repiten?
+e:Ayúdame a encontrar los gastos mensuales olvidados, {robo}
+e:Apareció un cobro que no recuerdo haber autorizado
+e:gasto mensual olvidado, ¿cómo lo encuentro?
+e:Titan, hay cosas que cobran todos los meses y ni me acuerdo
+e:Creo que me olvidé de un gasto mensual
+e:Titan, ¿hay cobros mensuales que no registré?
+E:Buena observación, señor. Los gastos repetidos pasan desapercibidos. Puedo buscar en los registros lo que aparece en meses seguidos.
+E:Sugiero mirar el extracto de la tarjeta y de la cuenta. Ahí suelen esconderse los cobros mensuales.
+E:Voy a listar lo que se repite, con el nombre de cada cobro. El señor marca lo que reconoce.
+E:Tranquilo, señor. Encontrar es simple, y después el señor decide qué mantener. No cancelo nada sin su visto bueno.
+E:Si el señor recuerda alguna pista, como un servicio o programa, dígamelo y la busco.
+E:Puedo armar una lista fija de los gastos mensuales, para que no se escapen más.
+E:Dígame el período que quiere mirar y reviso lo que se repite en él.
+E:Cuando encuentre algo, lo muestro y pregunto: ¿queda, sale o investigo? La decisión es suya.
+E:Voy a verificar qué hay repetido en los registros y le aviso si encuentro algo.
+E:Si el cobro parece extraño, mejor preguntar al banco antes de nada. Puedo ayudar a redactar.
+@conta-paga-duas-vezes|conta paga duas vezes|cuenta pagada dos veces
+p:{robo}, acho que paguei uma conta duas vezes
+p:Uma conta saiu em duplicidade, o que faço?
+p:Vi o mesmo pagamento duas vezes, como confirmo?
+p:Como recupero o que paguei em dobro?
+p:Me ajuda a conferir um pagamento repetido, {robo}
+p:Paguei em dobro e não sei como resolver
+p:conta paga duas vezes, e agora?
+p:Titan, pagamento duplicado, socorro
+p:Creo que pagué una cuenta dos veces
+p:Titan, vi el mismo cobro duplicado, ¿qué hago?
+P:Calma, senhor. Primeiro confirmamos se foram mesmo dois pagamentos, olhando os comprovantes e o extrato.
+P:Se for confirmado, o caminho é pedir a devolução ao credor, com os comprovantes em mãos. Posso redigir o pedido.
+P:Me diga a conta e as datas dos pagamentos e eu comparo com os registros.
+P:Às vezes é só lançamento duplicado no registro, sem cobrança dupla. Vale conferir antes de se preocupar.
+P:Respire. Isso é comum e costuma se resolver com uma mensagem educada ao credor.
+P:Posso organizar os comprovantes numa folha só, para o senhor enviar.
+P:Nada envio ao credor sem o seu sim, senhor. Escrevo o texto e o senhor decide.
+P:Se o crédito ficar para a próxima conta, anotamos isso para não se perder.
+P:Vou conferir o registro dessa conta e lhe digo o que encontrar.
+P:Guarde as duas confirmações. Elas são a prova de que o pagamento foi feito duas vezes.
+e:{robo}, creo que pagué una cuenta dos veces
+e:Una cuenta salió duplicada, ¿qué hago?
+e:Vi el mismo pago dos veces, ¿cómo lo confirmo?
+e:¿Cómo recupero lo que pagué doble?
+e:Ayúdame a revisar un pago repetido, {robo}
+e:Pagué doble y no sé cómo resolverlo
+e:cuenta pagada dos veces, ¿y ahora?
+e:Titan, pago duplicado, auxilio
+e:Pagué dos veces la misma cuenta
+e:Titan, vi el mismo cargo repetido, ¿qué hago?
+E:Tranquilo, señor. Primero confirmamos si fueron realmente dos pagos, mirando los comprobantes y el extracto.
+E:Si se confirma, el camino es pedir la devolución al acreedor, con los comprobantes en mano. Puedo redactar el pedido.
+E:Dígame la cuenta y las fechas de los pagos y comparo con los registros.
+E:A veces es solo un asiento duplicado en el registro, sin cobro doble. Vale revisar antes de preocuparse.
+E:Respire. Esto es común y suele resolverse con un mensaje cortés al acreedor.
+E:Puedo organizar los comprobantes en una sola hoja, para que el señor la envíe.
+E:No envío nada al acreedor sin su visto bueno, señor. Escribo el texto y el señor decide.
+E:Si el crédito queda para la próxima cuenta, lo anotamos para que no se pierda.
+E:Voy a revisar el registro de esa cuenta y le digo lo que encuentre.
+E:Guarde las dos confirmaciones. Son la prueba de que el pago se hizo dos veces.
+@comparar-semana-com-semana|comparar uma semana com a outra|comparar una semana con otra
+p:{robo}, compara esta semana com a anterior
+p:Como foi esta semana em relação à passada?
+p:Quero ver a diferença entre as duas últimas semanas
+p:A semana foi melhor ou pior que a outra?
+p:Me ajuda a comparar as semanas, {robo}
+p:Preciso comparar vendas e gastos de uma semana com outra
+p:semana atual x semana passada, como estamos?
+p:Titan, compara as semanas pra mim
+p:Compara esta semana con la anterior
+p:Titan, ¿cómo va a semana comparada com la pasada?
+P:Certo, senhor. Comparo entradas e saídas das duas semanas e mostro a diferença de forma clara.
+P:Vou destacar o que mudou de verdade e o que foi só oscilação normal. Assim o senhor não se assusta à toa.
+P:Se a semana ainda não terminou, a comparação fica parcial. Aviso isso na resposta para não enganar.
+P:Posso apresentar lado a lado, com poucas linhas. Prefere vendas, gastos ou os dois?
+P:Calma, senhor. Uma semana isolada não faz tendência. Comparo e explico com prudência.
+P:Vou olhar os registros das duas semanas e lhe conto o que achar.
+P:Preciso saber se o senhor quer a semana inteira ou só até hoje. Isso muda a conta.
+P:Comparar não muda nada na loja, só mostra. Fique à vontade para pedir mais cortes.
+P:Se algo saltar aos olhos, aviso e pergunto se quer investigar a causa.
+P:Posso incluir uma frase curta dizendo o que, a meu ver, explica a diferença.
+e:{robo}, compara esta semana con la anterior
+e:¿Cómo fue esta semana en relación con la pasada?
+e:Quiero ver la diferencia entre las dos últimas semanas
+e:¿La semana fue mejor o peor que la otra?
+e:Ayúdame a comparar las semanas, {robo}
+e:Necesito comparar ventas y gastos de una semana con otra
+e:semana actual vs semana pasada, ¿cómo estamos?
+e:Titan, compara las semanas por mí
+e:Compárame esta semana con la anterior
+e:Titan, ¿cómo va la semana frente a la pasada?
+E:Bien, señor. Comparo entradas y salidas de las dos semanas y muestro la diferencia con claridad.
+E:Voy a destacar lo que cambió de verdad y lo que fue solo oscilación normal. Así el señor no se asusta sin razón.
+E:Si la semana aún no terminó, la comparación es parcial. Lo aviso en la respuesta para no engañar.
+E:Puedo presentarlo lado a lado, con pocas líneas. ¿Prefiere ventas, gastos o ambos?
+E:Tranquilo, señor. Una semana aislada no hace tendencia. Comparo y explico con prudencia.
+E:Voy a mirar los registros de las dos semanas y le cuento lo que encuentre.
+E:Necesito saber si quiere la semana completa o solo hasta hoy. Eso cambia la cuenta.
+E:Comparar no cambia nada en la tienda, solo muestra. Pida los cortes que quiera.
+E:Si algo salta a la vista, aviso y pregunto si quiere investigar la causa.
+E:Puedo incluir una frase corta diciendo lo que, a mi parecer, explica la diferencia.
+@estimar-gastos-do-proximo-mes|estimar os gastos do próximo mês|estimar los gastos del próximo mes
+p:{robo}, quanto vou gastar no mês que vem?
+p:Me ajuda a estimar os gastos do próximo mês
+p:Quero me preparar para as contas do mês que vem
+p:Como faço uma previsão de gastos?
+p:Pode projetar as despesas do mês seguinte, {robo}?
+p:Preciso de uma ideia dos gastos futuros
+p:previsão de gastos do mês que vem, dá?
+p:Titan, o que esperar de gastos no próximo mês?
+p:¿Cuánto voy a gastar el mes que viene?
+p:Titan, quiero uma previsión de gastos para el próximo mes
+P:Boa ideia, senhor. Parto dos gastos fixos e dos meses anteriores, e aviso que é uma estimativa, não certeza.
+P:Para estimar bem, preciso saber se vem algo fora do normal: compra grande, conserto ou data especial.
+P:Posso separar em três grupos: o que é certo, o que costuma acontecer e o que é possível. Fica claro e prudente.
+P:Estimativa não é promessa. Sempre deixo uma folga para imprevistos.
+P:Calma, senhor. Prever com antecedência já tira metade do susto. Vou preparar com cuidado.
+P:Vou olhar o histórico e lhe apresento o que encontrar, apontando onde há dúvida.
+P:Se o senhor souber de gasto novo, me conte, para eu incluir na conta.
+P:Nada eu altero. É só um estudo para o senhor se planejar.
+P:Quer ver a estimativa por categoria ou só o total? Monto do jeito que preferir.
+P:Posso comparar a estimativa com o que a loja costuma ganhar, para ver se fecha. Quer?
+e:{robo}, ¿cuánto voy a gastar el mes que viene?
+e:Ayúdame a estimar los gastos del próximo mes
+e:Quiero prepararme para las cuentas del mes que viene
+e:¿Cómo hago una previsión de gastos?
+e:¿Puedes proyectar los gastos del mes siguiente, {robo}?
+e:Necesito una idea de los gastos futuros
+e:previsión de gastos del mes que viene, ¿se puede?
+e:Titan, ¿qué esperar de gastos el próximo mes?
+e:Quiero saber cuánto gastaré el próximo mes
+e:Titan, quiero una previsión de gastos para el mes que viene
+E:Buena idea, señor. Parto de los gastos fijos y de los meses anteriores, y aviso que es una estimación, no certeza.
+E:Para estimar bien necesito saber si viene algo fuera de lo normal: compra grande, arreglo o fecha especial.
+E:Puedo separar en tres grupos: lo seguro, lo que suele ocurrir y lo posible. Queda claro y prudente.
+E:Una estimación no es promesa. Siempre dejo un margen para imprevistos.
+E:Tranquilo, señor. Prever con anticipación ya quita la mitad del susto. Lo preparo con cuidado.
+E:Voy a mirar el historial y le presento lo que encuentre, señalando dónde hay duda.
+E:Si el señor sabe de un gasto nuevo, cuéntemelo, para incluirlo en la cuenta.
+E:No altero nada. Es solo un estudio para que el señor se planifique.
+E:¿Quiere ver la estimación por categoría o solo el total? La armo como prefiera.
+E:Puedo comparar la estimación con lo que la tienda suele ganar, para ver si cuadra. ¿Quiere?
+@pedir-resumo-do-ano|pedir o resumo do ano|pedir el resumen del año
+p:{robo}, me faz um resumo do ano da loja
+p:Quero ver como foi o ano em números
+p:Como a loja se saiu este ano?
+p:Preciso de um balanço do ano, {robo}
+p:Me conta o que aconteceu com as contas no ano
+p:Gostaria de um resumo anual, pode ser?
+p:resumo do ano, tem como?
+p:Titan, balanço do ano por favor
+p:Quiero un resumen del año de la tienda
+p:Titan, ¿me das el balance anual com lo principal?
+P:Com prazer, senhor. Preparo um resumo em poucas partes: entradas, saídas, os meses mais fortes e os mais fracos.
+P:Posso fazer curto, de uma página só, ou mais detalhado. Qual o senhor prefere?
+P:Vou reunir os registros do ano e lhe digo onde houver lacuna, para não passar uma imagem torta.
+P:Resumo bom conta o que importa e mostra o que aprender. Vou nessa linha.
+P:Calma, senhor. Um ano inteiro pede paciência, mas vou organizar por trimestre para ficar leve.
+P:Se o senhor quiser, destaco os acertos e os pontos de atenção em separado.
+P:Preciso saber se o senhor quer o ano civil ou outro período. Com isso eu começo.
+P:Posso incluir uma comparação com o ano anterior, se houver registro dele.
+P:Nada mudo na loja com isso. É só leitura e reflexão.
+P:Vou olhar tudo o que tenho e aviso se algum mês estiver incompleto.
+e:{robo}, hazme un resumen del año de la tienda
+e:Quiero ver cómo fue el año en números
+e:¿Cómo le fue a la tienda este año?
+e:Necesito un balance del año, {robo}
+e:Cuéntame qué pasó con las cuentas en el año
+e:Me gustaría un resumen anual, ¿puede ser?
+e:resumen del año, ¿se puede?
+e:Titan, balance del año por favor
+e:Quiero un resumen del año de la tienda
+e:Titan, ¿me das el balance anual con lo principal?
+E:Con gusto, señor. Preparo un resumen en pocas partes: entradas, salidas, los meses más fuertes y los más débiles.
+E:Puedo hacerlo corto, de una sola página, o más detallado. ¿Cuál prefiere el señor?
+E:Voy a reunir los registros del año y le digo dónde haya vacíos, para no dar una imagen torcida.
+E:Un buen resumen cuenta lo que importa y muestra qué aprender. Iré en esa línea.
+E:Tranquilo, señor. Un año entero pide paciencia, pero lo organizo por trimestre para que sea liviano.
+E:Si el señor quiere, destaco los aciertos y los puntos de atención por separado.
+E:Necesito saber si quiere el año calendario u otro período. Con eso empiezo.
+E:Puedo incluir una comparación con el año anterior, si hay registro.
+E:No cambio nada en la tienda con esto. Es solo lectura y reflexión.
+E:Voy a mirar todo lo que tengo y aviso si algún mes está incompleto.
+@entender-o-extrato|entender o extrato|entender el extracto
+p:{robo}, não consigo entender o extrato do banco
+p:Me explica esse extrato, tem coisa que não reconheço
+p:Pode me ajudar a ler o extrato?
+p:O extrato está confuso, por onde eu começo?
+p:Quero entender cada linha do extrato, {robo}
+p:Tem uns lançamentos esquisitos no extrato
+p:extrato confuso, me ajuda?
+p:Titan, explica o extrato pra mim
+p:No entiendo el extracto del banco
+p:Titan, ¿me ayudas a leer el extracto bancario?
+P:Claro, senhor. Vamos linha por linha. Me diga qual lançamento o senhor não reconhece.
+P:Calma. Extrato parece confuso porque mistura tarifas, entradas e saídas. Eu separo por tipo.
+P:Posso agrupar os lançamentos em categorias: vendas, contas, tarifas e retiradas. Fica mais fácil de ler.
+P:Se algum lançamento não bater com os registros da loja, eu marco para o senhor perguntar ao banco.
+P:Para ajudar, preciso do trecho do extrato ou da data que preocupa. Pode me indicar?
+P:Nada eu altero. Só leio, explico e aponto dúvidas. O senhor decide o que fazer.
+P:Respire. Quase todo extrato tem um item que intriga, e quase sempre tem explicação simples.
+P:Posso explicar os termos do banco em palavras simples, sem jargão.
+P:Vou comparar o extrato com o que a loja registrou e lhe digo onde há diferença.
+P:Quer que eu comece pelos lançamentos maiores? Costuma ser o melhor caminho.
+e:{robo}, no logro entender el extracto del banco
+e:Explícame este extracto, hay cosas que no reconozco
+e:¿Puedes ayudarme a leer el extracto?
+e:El extracto está confuso, ¿por dónde empiezo?
+e:Quiero entender cada línea del extracto, {robo}
+e:Hay unos movimientos raros en el extracto
+e:extracto confuso, ¿me ayudas?
+e:Titan, explícame el extracto
+e:No entiendo bien el extracto del banco
+e:Titan, ¿me ayudas a leer el extracto bancario?
+E:Claro, señor. Vamos línea por línea. Dígame qué movimiento no reconoce.
+E:Tranquilo. El extracto parece confuso porque mezcla tarifas, entradas y salidas. Yo separo por tipo.
+E:Puedo agrupar los movimientos en categorías: ventas, cuentas, tarifas y retiros. Queda más fácil de leer.
+E:Si algún movimiento no coincide con los registros de la tienda, lo marco para que el señor pregunte al banco.
+E:Para ayudar necesito el tramo del extracto o la fecha que preocupa. ¿Me lo indica?
+E:No altero nada. Solo leo, explico y señalo dudas. El señor decide qué hacer.
+E:Respire. Casi todo extracto tiene algún ítem que intriga, y casi siempre tiene explicación simple.
+E:Puedo explicar los términos del banco en palabras simples, sin jerga.
+E:Voy a comparar el extracto con lo que la tienda registró y le digo dónde hay diferencia.
+E:¿Quiere que empiece por los movimientos mayores? Suele ser el mejor camino.

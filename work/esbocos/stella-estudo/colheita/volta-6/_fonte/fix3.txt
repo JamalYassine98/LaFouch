@@ -1,0 +1,1 @@
+@trocar-de-contador| => @mudar-de-contador-da-loja|

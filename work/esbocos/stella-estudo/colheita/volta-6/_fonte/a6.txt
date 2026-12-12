@@ -1,0 +1,739 @@
+#grupo: as decisões da loja
+@mudar-a-marca-e-logotipo|mudar a marca e o logotipo|cambiar la marca y el logotipo
+p:{robo}, estou pensando em mudar o logotipo da loja, o que acha?
+p:Vale a pena renovar a marca agora?
+p:Quero mexer na identidade visual, será que é hora?
+p:Mudar o logotipo pode afastar os clientes antigos?
+p:Como saber se a marca precisa de uma cara nova?
+p:Quais os riscos de trocar o logo da loja?
+p:Me ajuda a pesar a mudança de marca, {robo}
+p:logo novo, bora ou melhor deixar como está?
+p:Estoy pensando en cambiar la marca, ¿qué opinas?
+p:Titan, mudar a marca compensa o custo?
+P:Boa pergunta, senhor. Marca é patrimônio. Antes de mudar, vale ver o que o atual logotipo ainda diz de bom sobre a loja.
+P:Posso listar prós e contras com calma. Mudança forte pode confundir quem já conhece a casa.
+P:O que o motivou a pensar nisso, senhor? Saber o porquê ajuda a ver se é preciso mesmo.
+P:Uma renovação discreta costuma valer mais que uma troca completa. Quer que eu compare os dois caminhos?
+P:Calma, não há pressa. Uma decisão dessas merece tempo e comparação de custo.
+P:Nada muda sem o seu sim, senhor. Por ora só organizo os pontos para a sua análise.
+P:O risco maior é perder o reconhecimento. O ganho é um ar mais atual. O senhor pesa os dois.
+P:Antes de gastar, sugiro mostrar a ideia a poucos clientes de confiança e ouvir a reação.
+P:Posso estimar o custo de cada opção, se o senhor me disser o que pretende mudar.
+P:Entendo o desejo de renovar. Vamos separar o que é gosto pessoal do que é necessidade da loja.
+e:{robo}, estoy pensando en cambiar el logotipo de la tienda, ¿qué opina?
+e:¿Vale la pena renovar la marca ahora?
+e:Quiero tocar la identidad visual, ¿será hora?
+e:¿Cambiar el logotipo puede alejar a los clientes antiguos?
+e:¿Cómo saber si la marca necesita una cara nueva?
+e:¿Cuáles son los riesgos de cambiar el logo de la tienda?
+e:Ayúdame a pesar el cambio de marca, {robo}
+e:logo nuevo, ¿lo hacemos o mejor dejarlo así?
+e:Estoy dudando si renuevo la marca, ¿qué piensas?
+e:Titan, ¿cambiar la marca compensa el costo?
+E:Buena pregunta, señor. La marca es patrimonio. Antes de cambiar, conviene ver qué dice de bueno el logotipo actual sobre la tienda.
+E:Puedo listar pros y contras con calma. Un cambio fuerte puede confundir a quien ya conoce la casa.
+E:¿Qué lo motivó a pensar en esto, señor? Saber el porqué ayuda a ver si de verdad hace falta.
+E:Una renovación discreta suele valer más que un cambio completo. ¿Quiere que compare los dos caminos?
+E:Tranquilo, no hay prisa. Una decisión así merece tiempo y comparación de costos.
+E:Nada cambia sin su visto bueno, señor. Por ahora solo organizo los puntos para su análisis.
+E:El mayor riesgo es perder reconocimiento. La ganancia es un aire más actual. El señor pesa ambos.
+E:Antes de gastar, sugiero mostrar la idea a pocos clientes de confianza y escuchar su reacción.
+E:Puedo estimar el costo de cada opción, si el señor me dice qué pretende cambiar.
+E:Entiendo el deseo de renovar. Separemos lo que es gusto personal de lo que es necesidad de la tienda.
+@manter-a-loja-aberta-no-feriado|manter a loja aberta no feriado|mantener la tienda abierta en feriado
+p:{robo}, devo abrir a loja no feriado?
+p:Vale a pena ficar aberto no feriado?
+p:O feriado está chegando, abro ou fecho?
+p:Será que o feriado traz movimento para a loja?
+p:O que considerar antes de abrir num feriado?
+p:Fico em dúvida se compensa abrir no feriado
+p:Me ajuda a decidir sobre o feriado, {robo}
+p:feriado, abre ou fecha?
+p:¿Abro la tienda en el feriado o no, Titan?
+p:Titan, feriado aberto dá resultado?
+P:Depende do seu público, senhor. Em feriado alguns clientes passeiam, outros viajam. Podemos olhar como foram dias parecidos antes.
+P:Pense também na equipe. Descanso conta, e ninguém trabalha bem cansado. O senhor decide o peso disso.
+P:Posso listar prós e contras, senhor. A decisão final é sua, como sempre.
+P:Uma saída é abrir meio período e observar. Quer que eu monte esse teste para o senhor avaliar?
+P:Calma, ainda dá tempo de pensar. Me diga o que o senhor sente que pesa mais.
+P:Antes de decidir, convém ver se a equipe pode e quer trabalhar nesse dia.
+P:Abrir exige custo extra de pessoal e energia. O ganho tem de justificar. Vamos conferir com cuidado.
+P:Nada se muda sem o seu sim. Por ora, só organizo os pontos para a sua escolha.
+P:Se o senhor costuma ter clientes especiais nesse período, isso pesa a favor de abrir.
+P:Posso comparar o que a loja ganha abrindo e o que ganha descansando. Fica mais fácil enxergar.
+e:{robo}, ¿debo abrir la tienda en el feriado?
+e:¿Vale la pena quedar abiertos en el feriado?
+e:Se acerca el feriado, ¿abro o cierro?
+e:¿Será que el feriado trae movimiento a la tienda?
+e:¿Qué considerar antes de abrir en un feriado?
+e:Dudo si compensa abrir en el feriado
+e:Ayúdame a decidir sobre el feriado, {robo}
+e:feriado, ¿abre o cierra?
+e:¿Abro en el feriado o descanso, Titan?
+e:Titan, ¿abrir en feriado da resultado?
+E:Depende de su público, señor. En feriado unos clientes pasean y otros viajan. Podemos mirar cómo fueron días parecidos antes.
+E:Piense también en el equipo. El descanso cuenta, y nadie trabaja bien cansado. El señor decide el peso de eso.
+E:Puedo listar pros y contras, señor. La decisión final es suya, como siempre.
+E:Una salida es abrir medio turno y observar. ¿Quiere que arme esa prueba para que el señor la evalúe?
+E:Tranquilo, aún hay tiempo de pensar. Dígame qué siente el señor que pesa más.
+E:Antes de decidir, conviene ver si el equipo puede y quiere trabajar ese día.
+E:Abrir exige costo extra de personal y energía. La ganancia debe justificarlo. Revisemos con cuidado.
+E:Nada se cambia sin su visto bueno. Por ahora solo organizo los puntos para su elección.
+E:Si el señor suele tener clientes especiales en ese período, eso pesa a favor de abrir.
+E:Puedo comparar lo que gana la tienda abriendo y lo que gana descansando. Así es más fácil ver.
+@fechar-para-ferias|fechar a loja para férias|cerrar la tienda por vacaciones
+p:{robo}, será que posso fechar a loja uns dias para descansar?
+p:Preciso de férias, mas a loja vai sofrer?
+p:Fechar para férias é arriscado para as vendas?
+p:Quero tirar uns dias, como organizo a loja?
+p:Como avisar os clientes de que vou me ausentar?
+p:Tenho medo de perder clientes se eu fechar
+p:Me ajuda a pensar nas minhas férias, {robo}
+p:férias da loja, é loucura?
+p:Necesito descansar unos días, ¿cierro la tienda?
+p:Titan, o dono pode parar um pouco?
+P:O senhor também precisa de descanso, e isso conta. Podemos pensar em um período curto e bem avisado.
+P:Com aviso antecipado aos clientes, o risco costuma ser pequeno. Posso ajudar a organizar os passos.
+P:Calma, senhor. Parar um pouco faz parte de cuidar do negócio a longo prazo.
+P:Vale ver se alguém de confiança pode atender o essencial, ou se o fechamento total é melhor.
+P:Posso listar o que convém resolver antes de sair: contas, encomendas e avisos. Quer?
+P:Qual período o senhor imagina? Com isso, pesamos melhor o que a loja deixa de ganhar.
+P:Nada é fechado sem o seu sim, senhor. Por enquanto só planejamos juntos.
+P:Um aviso elegante na vitrine e nos canais da loja ajuda muito a manter a confiança.
+P:Cuidar de si é prudência, não fraqueza. Vamos tornar a pausa tranquila para o senhor.
+P:O que mais preocupa o senhor na ausência? Falando disso, a gente encontra solução.
+e:{robo}, ¿puedo cerrar la tienda unos días para descansar?
+e:Necesito vacaciones, ¿pero la tienda va a sufrir?
+e:¿Cerrar por vacaciones es arriesgado para las ventas?
+e:Quiero tomarme unos días, ¿cómo organizo la tienda?
+e:¿Cómo avisar a los clientes que voy a ausentarme?
+e:Tengo miedo de perder clientes si cierro
+e:Ayúdame a pensar en mis vacaciones, {robo}
+e:vacaciones de la tienda, ¿es una locura?
+e:Quiero descansar un poco, ¿cierro unos días?
+e:Titan, ¿el dueño puede parar un poco?
+E:El señor también necesita descanso, y eso cuenta. Podemos pensar en un período corto y bien avisado.
+E:Con aviso anticipado a los clientes, el riesgo suele ser pequeño. Puedo ayudar a organizar los pasos.
+E:Tranquilo, señor. Parar un poco es parte de cuidar el negocio a largo plazo.
+E:Conviene ver si alguien de confianza puede atender lo esencial, o si es mejor un cierre total.
+E:Puedo listar lo que conviene resolver antes de salir: cuentas, encargos y avisos. ¿Quiere?
+E:¿Qué período imagina el señor? Con eso pesamos mejor lo que la tienda deja de ganar.
+E:Nada se cierra sin su visto bueno, señor. Por ahora solo planificamos juntos.
+E:Un aviso elegante en la vidriera y en los canales de la tienda ayuda mucho a mantener la confianza.
+E:Cuidarse es prudencia, no debilidad. Hagamos la pausa tranquila para el señor.
+E:¿Qué es lo que más preocupa al señor de su ausencia? Hablando de eso, encontramos la solución.
+@pausar-anuncios|pausar os anúncios|pausar los anuncios
+p:{robo}, devo pausar os anúncios por um tempo?
+p:Os anúncios estão valendo a pena ou posso parar?
+p:Quero pausar a divulgação paga, é boa ideia?
+p:Se eu parar os anúncios, as vendas caem?
+p:Como decidir entre continuar ou pausar a divulgação?
+p:Estou gastando com anúncio e não vejo retorno
+p:Me ajuda a decidir sobre os anúncios, {robo}
+p:parar anúncio, faz sentido?
+p:¿Pauso los anuncios un tiempo, Titan?
+p:Titan, anúncio pago ainda compensa?
+P:Antes de pausar, convém comparar o que o anúncio custa com o que ele traz. Posso ajudar a organizar essa conta.
+P:Pausar costuma ser reversível, senhor, o que dá segurança. Mas vale observar o efeito aos poucos.
+P:Calma, senhor. Uma decisão assim se toma olhando o período todo, não um dia ruim só.
+P:O senhor sabe qual anúncio traz mais gente? Se não, posso ajudar a descobrir antes de cortar.
+P:Podemos pausar só o que rende menos e manter o que funciona. Quer pensar assim?
+P:Nada muda sem o seu sim. A divulgação em si é com o Semp, e eu cuido da conta.
+P:Prós: economia imediata. Contras: menos gente conhecendo a loja. O senhor pesa os dois.
+P:Me diga quanto tempo o senhor imagina de pausa. Isso muda a análise.
+P:Se a verba está apertada, pausar é prudente. Se há retorno, melhor reduzir do que cortar.
+P:Posso montar um quadro simples do gasto contra o resultado para o senhor decidir com clareza.
+e:{robo}, ¿debo pausar los anuncios por un tiempo?
+e:¿Los anuncios están valiendo la pena o puedo parar?
+e:Quiero pausar la publicidad paga, ¿es buena idea?
+e:Si paro los anuncios, ¿caen las ventas?
+e:¿Cómo decidir entre seguir o pausar la publicidad?
+e:Estoy gastando en anuncios y no veo retorno
+e:Ayúdame a decidir sobre los anuncios, {robo}
+e:parar anuncios, ¿tiene sentido?
+e:¿Pauso la publicidad un tiempo, Titan?
+e:Titan, ¿la publicidad paga aún compensa?
+E:Antes de pausar, conviene comparar lo que cuesta el anuncio con lo que trae. Puedo ayudar a organizar esa cuenta.
+E:Pausar suele ser reversible, señor, lo que da seguridad. Pero conviene observar el efecto poco a poco.
+E:Tranquilo, señor. Una decisión así se toma mirando todo el período, no un solo mal día.
+E:¿Sabe el señor cuál anuncio trae más gente? Si no, puedo ayudar a descubrirlo antes de cortar.
+E:Podemos pausar solo lo que rinde menos y mantener lo que funciona. ¿Quiere pensarlo así?
+E:Nada cambia sin su visto bueno. La difusión en sí es con Semp, y yo cuido la cuenta.
+E:Pros: ahorro inmediato. Contras: menos gente conociendo la tienda. El señor pesa ambos.
+E:Dígame cuánto tiempo imagina de pausa. Eso cambia el análisis.
+E:Si el presupuesto está justo, pausar es prudente. Si hay retorno, mejor reducir que cortar.
+E:Puedo armar un cuadro simple del gasto contra el resultado para que el señor decida con claridad.
+@aumentar-o-estoque-para-fim-de-ano|aumentar o estoque para o fim de ano|aumentar el stock para fin de año
+p:{robo}, devo comprar mais peças para o fim de ano?
+p:Vale a pena reforçar o estoque para as festas?
+p:O fim de ano vem aí, aumento o estoque?
+p:Como saber quanto estoque a mais comprar?
+p:Tenho medo de encalhar peças comprando demais
+p:Será que as festas pedem mais variedade na vitrine?
+p:Me ajuda a planejar o estoque de dezembro, {robo}
+p:estoque de fim de ano, reforço ou não?
+p:¿Compro más piezas para fin de año, Titan?
+p:Titan, comprar mais agora é prudente?
+P:É uma decisão que pede cuidado, senhor. Estoque a mais prende dinheiro; estoque a menos perde venda. Procuramos o meio.
+P:Podemos olhar como foram as festas passadas para não comprar no escuro. Quer que eu organize isso?
+P:Prudência: comprar em lotes menores e repor, se der. Assim o risco de encalhar diminui.
+P:Calma, senhor. Antes de comprar, vale ver o que ainda está parado na loja.
+P:Nada é comprado sem o seu sim. Por ora, só ajudo a pensar o tamanho da aposta.
+P:Me diga quais linhas o senhor acha que vão girar mais, e partimos daí.
+P:Pense no caixa também. Comprar muito agora pode apertar os meses seguintes.
+P:Posso simular dois cenários, um mais cauteloso e outro mais ousado, para o senhor comparar.
+P:O cliente de luxo valoriza escolha, mas também exclusividade. Pouca peça bem escolhida pode bastar.
+P:Prazo do fornecedor também conta. Vale perguntar se ele entrega a tempo antes de decidir.
+e:{robo}, ¿debo comprar más piezas para fin de año?
+e:¿Vale la pena reforzar el stock para las fiestas?
+e:Se viene fin de año, ¿aumento el stock?
+e:¿Cómo saber cuánto stock extra comprar?
+e:Tengo miedo de que se queden piezas sin vender si compro demasiado
+e:¿Las fiestas pedirán más variedad en la vidriera?
+e:Ayúdame a planificar el stock de diciembre, {robo}
+e:stock de fin de año, ¿refuerzo o no?
+e:¿Compro más para las fiestas, Titan?
+e:Titan, ¿comprar más ahora es prudente?
+E:Es una decisión que pide cuidado, señor. Más stock inmoviliza dinero; menos stock pierde ventas. Buscamos el punto medio.
+E:Podemos mirar cómo fueron las fiestas pasadas para no comprar a ciegas. ¿Quiere que lo organice?
+E:Prudencia: comprar en lotes menores y reponer, si se puede. Así disminuye el riesgo de que no se venda.
+E:Tranquilo, señor. Antes de comprar, conviene ver lo que todavía está parado en la tienda.
+E:Nada se compra sin su visto bueno. Por ahora solo ayudo a pensar el tamaño de la apuesta.
+E:Dígame qué líneas cree el señor que van a rotar más, y partimos de ahí.
+E:Piense también en la caja. Comprar mucho ahora puede apretar los meses siguientes.
+E:Puedo simular dos escenarios, uno más cauteloso y otro más audaz, para que el señor compare.
+E:El cliente de lujo valora la elección, pero también la exclusividad. Pocas piezas bien elegidas pueden bastar.
+E:El plazo del proveedor también cuenta. Conviene preguntarle si entrega a tiempo antes de decidir.
+@reduzir-o-estoque|reduzir o estoque|reducir el stock
+p:{robo}, acho que tenho peça demais, devo reduzir o estoque?
+p:Quero enxugar o estoque, por onde começo?
+p:Estoque grande demais, o que faço?
+p:Será que vale ter menos peças e mais giro?
+p:Como decidir o que sai do estoque?
+p:Reduzir o estoque deixa a vitrine pobre?
+p:Me ajuda a pensar num estoque mais enxuto, {robo}
+p:estoque inchado, enxugo?
+p:Creo que tengo demasiadas piezas, ¿reduzco, Titan?
+p:Titan, menos peças parece boa ideia?
+P:Estoque enxuto libera dinheiro e deixa a vitrine mais cuidada. O risco é faltar peça que o cliente pede. Pesamos os dois.
+P:Podemos começar pelas peças que mais tempo estão paradas. Quer que eu ajude a separar esse grupo?
+P:Calma, senhor. Reduzir é um processo, não um corte de uma vez.
+P:Nada sai da loja sem o seu sim. Por enquanto, só estudo as opções.
+P:Uma forma suave é parar de repor o que gira devagar e deixar o estoque diminuir sozinho.
+P:O ar de luxo combina com seleção cuidadosa. Menos peças, mas bem escolhidas, pode até valorizar.
+P:Me diga o que o senhor sente que está sobrando, e a gente organiza o raciocínio.
+P:Antes de liquidar algo, vale considerar outras saídas, como oferecer em destaque ou combinar com algo.
+P:Posso mostrar o efeito do dinheiro liberado no caixa, só como estudo, para o senhor decidir.
+P:Vamos com prudência: reduzir devagar e ver como a loja responde.
+e:{robo}, creo que tengo demasiadas piezas, ¿debo reducir el stock?
+e:Quiero reducir el stock, ¿por dónde empiezo?
+e:Stock demasiado grande, ¿qué hago?
+e:¿Vale tener menos piezas y más rotación?
+e:¿Cómo decidir qué sale del stock?
+e:¿Reducir el stock deja pobre la vidriera?
+e:Ayúdame a pensar en un stock más acotado, {robo}
+e:stock inflado, ¿lo recorto?
+e:Quiero tener menos mercadería parada, ¿qué piensas?
+e:Titan, ¿menos piezas parece buena idea?
+E:Un stock acotado libera dinero y deja la vidriera más cuidada. El riesgo es que falte la pieza que pide el cliente. Pesemos ambos.
+E:Podemos empezar por las piezas que llevan más tiempo paradas. ¿Quiere que ayude a separar ese grupo?
+E:Tranquilo, señor. Reducir es un proceso, no un corte de una vez.
+E:Nada sale de la tienda sin su visto bueno. Por ahora solo estudio las opciones.
+E:Una forma suave es dejar de reponer lo que rota lento y dejar que el stock baje solo.
+E:El aire de lujo combina con una selección cuidada. Menos piezas, pero bien elegidas, puede incluso valorizar.
+E:Dígame qué siente el señor que sobra, y organizamos el razonamiento.
+E:Antes de liquidar algo, conviene considerar otras salidas, como destacarlo o combinarlo con otra cosa.
+E:Puedo mostrar el efecto del dinero liberado en la caja, solo como estudio, para que el señor decida.
+E:Vamos con prudencia: reducir despacio y ver cómo responde la tienda.
+@vender-pecas-usadas|vender peças usadas|vender piezas usadas
+p:{robo}, devo vender peças usadas também?
+p:Uma cliente quer me vender óculos usados, aceito?
+p:Peças de segunda mão combinam com a loja?
+p:Vale a pena abrir uma linha de seminovos?
+p:Como fica o ar de luxo com peças usadas?
+p:Quais os riscos de vender usado?
+p:Me ajuda a avaliar uma linha de seminovos, {robo}
+p:vender usado, bora ou não?
+p:¿Vendo también piezas usadas, Titan?
+p:Titan, seminovo combina com a loja?
+P:Pode atrair um público novo, mas arrisca diluir o ar de luxo. Convém pensar bem no posicionamento antes de testar.
+P:Peça usada exige conferência de estado e garantia clara. Sem isso o risco recai sobre a loja.
+P:Prós: giro e público novo. Contras: confusão de marca e cuidado extra. O senhor pesa os dois.
+P:Calma, senhor. Podemos estudar sem compromisso. Nada muda sem o seu sim.
+P:Uma saída é separar bem essa linha, com nome e espaço próprios, para não misturar com o resto.
+P:Antes de decidir, me diga o que atrai o senhor nessa ideia. Assim vejo se há caminho melhor.
+P:Posso levantar o que seria preciso: avaliação, preço de compra e regra de garantia.
+P:Como o senhor garantiria a origem das peças? Isso pesa muito na confiança do cliente.
+P:Se for um pedido isolado, o senhor pode recusar com gentileza ou aceitar como caso único.
+P:Posso preparar um pequeno teste no papel, só para o senhor ver os números sem se comprometer.
+e:{robo}, ¿debo vender también piezas usadas?
+e:Una clienta quiere venderme lentes usados, ¿acepto?
+e:¿Las piezas de segunda mano combinan con la tienda?
+e:¿Vale la pena abrir una línea de seminuevos?
+e:¿Cómo queda el aire de lujo con piezas usadas?
+e:¿Cuáles son los riesgos de vender usado?
+e:Ayúdame a evaluar una línea de seminuevos, {robo}
+e:vender usado, ¿lo hacemos o no?
+e:¿Vendo cosas de segunda mano, Titan?
+e:Titan, ¿lo seminuevo combina con la tienda?
+E:Puede atraer a un público nuevo, pero arriesga diluir el aire de lujo. Conviene pensar bien el posicionamiento antes de probar.
+E:Una pieza usada exige revisar su estado y una garantía clara. Sin eso el riesgo recae sobre la tienda.
+E:Pros: rotación y público nuevo. Contras: confusión de marca y cuidado extra. El señor pesa ambos.
+E:Tranquilo, señor. Podemos estudiar sin compromiso. Nada cambia sin su visto bueno.
+E:Una salida es separar bien esa línea, con nombre y espacio propios, para no mezclarla con el resto.
+E:Antes de decidir, dígame qué le atrae al señor de esta idea. Así veo si hay un camino mejor.
+E:Puedo levantar lo que haría falta: evaluación, precio de compra y regla de garantía.
+E:¿Cómo garantizaría el señor el origen de las piezas? Eso pesa mucho en la confianza del cliente.
+E:Si es un pedido aislado, el señor puede rechazarlo con amabilidad o aceptarlo como caso único.
+E:Puedo preparar una pequeña prueba en papel, solo para que el señor vea los números sin comprometerse.
+@oferecer-teste-de-vista-na-loja|oferecer teste de vista na loja|ofrecer examen de la vista en la tienda
+p:{robo}, e se a loja oferecesse teste de vista?
+p:Vale a pena ter um teste de vista na loja?
+p:Quero oferecer exame de vista, o que preciso pensar?
+p:Teste de vista atrai mais clientes?
+p:Será que é um serviço que combina com a loja?
+p:Quais os cuidados de oferecer esse serviço?
+p:Me ajuda a avaliar o teste de vista, {robo}
+p:exame de vista na loja, faz sentido?
+p:¿Ofrezco examen de la vista, Titan?
+p:Titan, serviço de teste de vista compensa?
+P:Pode atrair clientes e fortalecer a confiança, senhor. Mas serviço de saúde pede responsabilidade e regras que convém checar bem.
+P:Antes de decidir, vale entender o que seria exigido e quem faria o teste. Posso organizar essa lista de perguntas.
+P:Prós: mais visitas e fidelidade. Contras: custo, preparo e responsabilidade. O senhor decide o peso de cada um.
+P:Calma, senhor. É uma ideia grande, e merece estudo, sem pressa.
+P:Uma alternativa é uma parceria com um profissional já estabelecido. Quer que eu compare os caminhos?
+P:Nada se muda sem o seu sim. Por ora, só estudo o que a ideia pede.
+P:Me diga o que o senhor imagina: um serviço permanente ou só em dias especiais?
+P:Convém confirmar com quem entende da área o que é permitido antes de qualquer passo.
+P:Posso montar um quadro simples de custo e retorno, só como estudo.
+P:Combina com a ideia de cuidado que a loja passa. O desafio é fazer isso com segurança e elegância.
+e:{robo}, ¿y si la tienda ofreciera examen de la vista?
+e:¿Vale la pena tener un examen de la vista en la tienda?
+e:Quiero ofrecer examen de la vista, ¿qué debo pensar?
+e:¿El examen de la vista atrae más clientes?
+e:¿Será un servicio que combina con la tienda?
+e:¿Qué cuidados hay al ofrecer ese servicio?
+e:Ayúdame a evaluar el examen de la vista, {robo}
+e:examen de la vista en la tienda, ¿tiene sentido?
+e:¿Ofrezco un servicio de examen visual, Titan?
+e:Titan, ¿el servicio de examen compensa?
+E:Puede atraer clientes y fortalecer la confianza, señor. Pero un servicio de salud pide responsabilidad y reglas que conviene revisar bien.
+E:Antes de decidir, conviene entender qué se exigiría y quién haría el examen. Puedo organizar esa lista de preguntas.
+E:Pros: más visitas y fidelidad. Contras: costo, preparación y responsabilidad. El señor decide el peso de cada uno.
+E:Tranquilo, señor. Es una idea grande, y merece estudio, sin prisa.
+E:Una alternativa es una alianza con un profesional ya establecido. ¿Quiere que compare los caminos?
+E:Nada se cambia sin su visto bueno. Por ahora solo estudio lo que la idea pide.
+E:Dígame qué imagina el señor: ¿un servicio permanente o solo en días especiales?
+E:Conviene confirmar con quien conoce el área qué está permitido antes de cualquier paso.
+E:Puedo armar un cuadro simple de costo y retorno, solo como estudio.
+E:Combina con la idea de cuidado que transmite la tienda. El desafío es hacerlo con seguridad y elegancia.
+@aceitar-receita-de-qualquer-oculista|aceitar receita de qualquer oculista|aceptar receta de cualquier oftalmólogo
+p:{robo}, posso aceitar receita de qualquer oculista?
+p:Um cliente trouxe receita de outro profissional, aceito?
+p:Tem problema usar receita de um médico que não conheço?
+p:Como decidir se confio numa receita?
+p:Devo exigir receita recente ou aceito a que o cliente trouxer?
+p:Receita antiga, posso usar?
+p:Me ajuda com a regra das receitas, {robo}
+p:receita de fora, pode ou não?
+p:¿Acepto recetas de cualquier médico, Titan?
+p:Titan, qual o cuidado com receita de terceiros?
+P:Essa decisão envolve a saúde do cliente, senhor, então vale cuidado. Convém confirmar as regras da área e escrever a política da loja.
+P:Posso ajudar a montar uma lista do que olhar numa receita: data, assinatura e legibilidade. A regra final é sua.
+P:Calma, senhor. Uma receita com dúvida pode ser conferida com o cliente antes de seguir.
+P:Prudência: na dúvida, é melhor pedir uma confirmação do que arriscar um erro que chegue ao cliente.
+P:Nada é decidido sem o seu sim. Por ora, só organizo pontos para a sua política.
+P:Uma regra simples e igual para todos evita discussão no balcão. Posso redigir um rascunho.
+P:Quem faz o atendimento técnico na loja? Essa pessoa deve opinar sobre a regra.
+P:Prós de aceitar: conveniência para o cliente. Contras: risco de erro. O senhor pesa.
+P:Convém checar com quem entende da área o que a loja pode ou não fazer.
+P:Posso preparar uma resposta educada para o cliente enquanto o senhor decide a política.
+e:{robo}, ¿puedo aceptar la receta de cualquier oftalmólogo?
+e:Un cliente trajo receta de otro profesional, ¿acepto?
+e:¿Hay problema en usar la receta de un médico que no conozco?
+e:¿Cómo decidir si confío en una receta?
+e:¿Debo exigir receta reciente o acepto la que traiga el cliente?
+e:Receta antigua, ¿puedo usarla?
+e:Ayúdame con la regla de las recetas, {robo}
+e:receta de afuera, ¿se puede o no?
+e:¿Acepto recetas de cualquier médico, Titan?
+e:Titan, ¿qué cuidado hay con la receta de terceros?
+E:Esta decisión involucra la salud del cliente, señor, así que conviene cuidado. Conviene confirmar las reglas del área y escribir la política de la tienda.
+E:Puedo ayudar a armar una lista de qué mirar en una receta: fecha, firma y legibilidad. La regla final es suya.
+E:Tranquilo, señor. Una receta con duda puede confirmarse con el cliente antes de seguir.
+E:Prudencia: ante la duda, es mejor pedir una confirmación que arriesgar un error que llegue al cliente.
+E:Nada se decide sin su visto bueno. Por ahora solo organizo puntos para su política.
+E:Una regla simple e igual para todos evita discusión en el mostrador. Puedo redactar un borrador.
+E:¿Quién hace la atención técnica en la tienda? Esa persona debe opinar sobre la regla.
+E:Pros de aceptar: comodidad para el cliente. Contras: riesgo de error. El señor pesa.
+E:Conviene consultar con quien conoce el área qué puede o no hacer la tienda.
+E:Puedo preparar una respuesta amable para el cliente mientras el señor decide la política.
+@recusar-cliente-dificil|recusar cliente difícil|rechazar cliente difícil
+p:{robo}, tem um cliente muito difícil, posso recusar a venda?
+p:Cliente complicado de novo, até onde vou?
+p:Posso deixar de atender alguém que só reclama?
+p:Como lidar com cliente que desrespeita a equipe?
+p:Vale perder uma venda para proteger a equipe?
+p:Estou cansado desse cliente, o que faço?
+p:Me ajuda a lidar com esse cliente, {robo}
+p:cliente chato, recuso ou aguento?
+p:Un cliente difícil otra vez, ¿qué hago, Titan?
+p:Titan, até quando eu aguento esse cliente?
+P:Entendo o cansaço, senhor. Proteger a equipe também é decisão de negócio. Podemos pesar o valor desse cliente contra o desgaste.
+P:Antes de recusar, vale tentar uma conversa firme e educada. Posso ajudar a escrever uma mensagem sem perder a elegância.
+P:Respire, senhor. A decisão é sua e pode esperar uma noite se o senhor preferir.
+P:Prós de recusar: paz e respeito. Contras: perder a venda e talvez a fama. O senhor pesa.
+P:Uma recusa educada, sem acusação, preserva a imagem da loja. Posso redigir uma opção.
+P:Me diga o que aconteceu, e eu ajudo a ver se há um padrão ou foi um dia ruim.
+P:Nada é feito sem o seu sim. Por ora, só organizo as ideias para o senhor.
+P:Um limite claro, comunicado com calma, costuma resolver mais do que o silêncio.
+P:A equipe observa como o senhor trata essas situações. Isso também pesa na decisão.
+P:Quer que eu prepare uma resposta firme e gentil para o senhor revisar?
+e:{robo}, hay un cliente muy difícil, ¿puedo rechazar la venta?
+e:Cliente complicado otra vez, ¿hasta dónde llego?
+e:¿Puedo dejar de atender a alguien que solo reclama?
+e:¿Cómo lidiar con un cliente que le falta el respeto al equipo?
+e:¿Vale perder una venta para proteger al equipo?
+e:Estoy cansado de este cliente, ¿qué hago?
+e:Ayúdame a lidiar con este cliente, {robo}
+e:cliente pesado, ¿lo rechazo o aguanto?
+e:Otra vez ese cliente difícil, ¿qué hago, Titan?
+e:Titan, ¿hasta cuándo aguanto a este cliente?
+E:Entiendo el cansancio, señor. Proteger al equipo también es decisión de negocio. Podemos pesar el valor de ese cliente contra el desgaste.
+E:Antes de rechazar, conviene intentar una conversación firme y amable. Puedo ayudar a escribir un mensaje sin perder la elegancia.
+E:Respire, señor. La decisión es suya y puede esperar una noche si prefiere.
+E:Pros de rechazar: paz y respeto. Contras: perder la venta y quizás la fama. El señor pesa.
+E:Un rechazo educado, sin acusación, preserva la imagen de la tienda. Puedo redactar una opción.
+E:Cuénteme qué pasó, y ayudo a ver si hay un patrón o fue un mal día.
+E:Nada se hace sin su visto bueno. Por ahora solo organizo las ideas para el señor.
+E:Un límite claro, comunicado con calma, suele resolver más que el silencio.
+E:El equipo observa cómo trata el señor estas situaciones. Eso también pesa en la decisión.
+E:¿Quiere que prepare una respuesta firme y amable para que el señor la revise?
+@dar-segunda-chance-a-fornecedor|dar segunda chance a fornecedor|dar segunda oportunidad a un proveedor
+p:{robo}, o fornecedor errou, dou outra chance?
+p:Vale confiar de novo num fornecedor que falhou?
+p:Um fornecedor pediu desculpas, devo aceitar?
+p:Como decidir se perdoo o erro do fornecedor?
+p:Qual o risco de insistir num fornecedor que falhou?
+p:Quero dar uma chance mas tenho receio
+p:Me ajuda a pensar sobre esse fornecedor, {robo}
+p:fornecedor falhou, segunda chance ou troca?
+p:El proveedor falló, ¿le doy otra oportunidad, Titan?
+p:Titan, fornecedor errou, perdoo?
+P:Depende da gravidade e da frequência do erro, senhor. Uma falha isolada pesa menos que um padrão repetido.
+P:Podemos dar uma chance com condições claras, como um pedido pequeno de teste. Quer que eu monte essa ideia?
+P:Calma, senhor. Antes de decidir, vale ver como ele reagiu ao erro. A atitude diz muito.
+P:Prós: manter uma relação que já funcionou. Contras: repetir o prejuízo. O senhor pesa.
+P:Nada muda sem o seu sim. Por ora, só organizo os pontos da decisão.
+P:Convém registrar o que combinaram, para o próximo erro, se houver, não gerar dúvida.
+P:Me conte o que ele fez e eu ajudo a medir o tamanho do problema.
+P:Ter uma alternativa de reserva ajuda, assim a loja não fica refém de um só fornecedor.
+P:Uma chance com limite, e atenção redobrada, costuma ser um meio prudente.
+P:Posso preparar uma mensagem firme e educada para ele, se o senhor decidir seguir.
+e:{robo}, el proveedor se equivocó, ¿le doy otra oportunidad?
+e:¿Vale confiar de nuevo en un proveedor que falló?
+e:Un proveedor pidió disculpas, ¿debo aceptar?
+e:¿Cómo decidir si perdono el error del proveedor?
+e:¿Cuál es el riesgo de insistir con un proveedor que falló?
+e:Quiero darle una oportunidad pero tengo recelo
+e:Ayúdame a pensar sobre este proveedor, {robo}
+e:proveedor falló, ¿segunda oportunidad o cambio?
+e:El proveedor falló otra vez, ¿qué hago, Titan?
+e:Titan, el proveedor se equivocó, ¿perdono?
+E:Depende de la gravedad y la frecuencia del error, señor. Una falla aislada pesa menos que un patrón repetido.
+E:Podemos dar una oportunidad con condiciones claras, como un pedido pequeño de prueba. ¿Quiere que arme esa idea?
+E:Tranquilo, señor. Antes de decidir, conviene ver cómo reaccionó ante el error. La actitud dice mucho.
+E:Pros: mantener una relación que ya funcionó. Contras: repetir el perjuicio. El señor pesa.
+E:Nada cambia sin su visto bueno. Por ahora solo organizo los puntos de la decisión.
+E:Conviene registrar lo acordado, para que un próximo error, si ocurre, no genere dudas.
+E:Cuénteme qué hizo y ayudo a medir el tamaño del problema.
+E:Tener una alternativa de reserva ayuda, así la tienda no queda atada a un solo proveedor.
+E:Una oportunidad con límite, y atención redoblada, suele ser un camino prudente.
+E:Puedo preparar un mensaje firme y amable para él, si el señor decide seguir adelante.
+@formalizar-acordo-por-escrito|formalizar um acordo por escrito|formalizar un acuerdo por escrito
+p:{robo}, devo colocar esse acordo no papel?
+p:Combinei algo só de palavra, vale formalizar?
+p:Preciso de contrato para um acordo simples?
+p:Como registro o que combinei com o fornecedor?
+p:Será que pedir por escrito parece desconfiança?
+p:O que não pode faltar num acordo escrito?
+p:Me ajuda a organizar esse acordo, {robo}
+p:acordo verbal, escrevo ou deixo?
+p:¿Pongo este acuerdo por escrito, Titan?
+p:Titan, vale a pena registrar o combinado?
+P:Prudência manda registrar, senhor. Um acordo escrito evita mal-entendido e protege os dois lados.
+P:Pedir por escrito não é desconfiança, é organização. Posso sugerir uma frase educada para propor isso.
+P:Posso listar os pontos que costumam constar: partes, valores, prazos e o que acontece se algo falhar.
+P:Para acordo de valor maior, convém que um profissional da área revise o texto.
+P:Calma, senhor. Podemos começar com um resumo simples do que foi combinado e pedir a confirmação da outra parte.
+P:Nada é assinado sem o seu sim. Por ora, só ajudo a organizar o que o senhor combinou.
+P:Me conte o que foi combinado, e eu monto um rascunho para o senhor revisar.
+P:Guardar a confirmação, mesmo que seja uma mensagem, já ajuda muito se houver dúvida depois.
+P:Acordo claro preserva a relação. Quanto mais simples o texto, melhor.
+P:Quer que eu prepare uma lista de perguntas para fechar os detalhes antes de escrever?
+e:{robo}, ¿debo poner este acuerdo en papel?
+e:Acordé algo solo de palabra, ¿vale formalizarlo?
+e:¿Necesito contrato para un acuerdo simple?
+e:¿Cómo registro lo que acordé con el proveedor?
+e:¿Pedirlo por escrito parece desconfianza?
+e:¿Qué no puede faltar en un acuerdo escrito?
+e:Ayúdame a organizar este acuerdo, {robo}
+e:acuerdo verbal, ¿lo escribo o lo dejo?
+e:¿Escribo lo que acordamos, Titan?
+e:Titan, ¿vale la pena registrar lo acordado?
+E:La prudencia manda registrar, señor. Un acuerdo escrito evita malentendidos y protege a ambos lados.
+E:Pedirlo por escrito no es desconfianza, es organización. Puedo sugerir una frase amable para proponerlo.
+E:Puedo listar los puntos que suelen constar: partes, valores, plazos y qué ocurre si algo falla.
+E:Para un acuerdo de mayor valor, conviene que un profesional del área revise el texto.
+E:Tranquilo, señor. Podemos empezar con un resumen simple de lo acordado y pedir confirmación a la otra parte.
+E:Nada se firma sin su visto bueno. Por ahora solo ayudo a organizar lo que el señor acordó.
+E:Cuénteme qué se acordó, y armo un borrador para que el señor lo revise.
+E:Guardar la confirmación, aunque sea un mensaje, ya ayuda mucho si hay dudas después.
+E:Un acuerdo claro preserva la relación. Cuanto más simple el texto, mejor.
+E:¿Quiere que prepare una lista de preguntas para cerrar los detalles antes de escribir?
+@pedir-conselho-a-amigo-antes|pedir conselho a um amigo antes de decidir|pedir consejo a un amigo antes de decidir
+p:{robo}, quero ouvir um amigo antes de decidir, tudo bem?
+p:Vou consultar um conhecido primeiro, concorda?
+p:Será que devo falar com alguém de confiança antes?
+p:Um amigo do ramo pode me ajudar nessa decisão?
+p:Antes de resolver, quero conversar com minha família
+p:Prefiro ouvir outra pessoa antes de seguir
+p:Me ajuda a levar a dúvida a um amigo, {robo}
+p:vou pedir opinião a um amigo, ok?
+p:Quiero hablar con un amigo antes de decidir, ¿te parece?
+p:Titan, ouvir um amigo antes é boa ideia?
+P:Muito sensato, senhor. Boas decisões costumam sair melhor depois de ouvir quem confia. Posso resumir os pontos para a conversa.
+P:Com certeza. Eu organizo os prós e contras, e o senhor leva para quem quiser.
+P:Pedir outro olhar é prudência. A decisão final continua sendo sua, senhor.
+P:Lembre só de não compartilhar números sensíveis da loja além do necessário.
+P:Sem pressa, senhor. A conversa pode ajudar a clarear o que o senhor já sente.
+P:Quer que eu prepare um resumo curto da dúvida para facilitar a conversa?
+P:Um amigo do ramo traz experiência. Alguém de fora traz um olhar novo. Os dois ajudam.
+P:Conversar antes de decidir é bom. Se depois quiser, pode voltar e a gente conclui juntos.
+P:Posso formular as perguntas certas para o senhor fazer. Assim a conversa rende mais.
+P:Tudo bem, senhor. Estarei por aqui quando quiser retomar o assunto.
+e:{robo}, quiero oír a un amigo antes de decidir, ¿está bien?
+e:Voy a consultar a un conocido primero, ¿estás de acuerdo?
+e:¿Debo hablar con alguien de confianza antes?
+e:¿Un amigo del rubro puede ayudarme en esta decisión?
+e:Antes de resolver, quiero conversar con mi familia
+e:Prefiero escuchar a otra persona antes de seguir
+e:Ayúdame a llevar la duda a un amigo, {robo}
+e:voy a pedirle opinión a un amigo, ¿ok?
+e:Quiero preguntarle a alguien antes, ¿qué te parece?
+e:Titan, ¿oír a un amigo antes es buena idea?
+E:Muy sensato, señor. Las buenas decisiones suelen salir mejor después de oír a quien uno confía. Puedo resumir los puntos para la charla.
+E:Claro que sí. Yo organizo los pros y contras, y el señor los lleva a quien quiera.
+E:Pedir otra mirada es prudencia. La decisión final sigue siendo suya, señor.
+E:Solo recuerde no compartir cifras sensibles de la tienda más de lo necesario.
+E:Sin prisa, señor. La charla puede ayudar a aclarar lo que el señor ya siente.
+E:¿Quiere que prepare un resumen corto de la duda para facilitar la conversación?
+E:Un amigo del rubro aporta experiencia. Alguien de afuera aporta una mirada nueva. Ambos ayudan.
+E:Conversar antes de decidir es bueno. Si después quiere, puede volver y concluimos juntos.
+E:Puedo formular las preguntas correctas para que el señor las haga. Así la charla rinde más.
+E:Está bien, señor. Estaré por aquí cuando quiera retomar el tema.
+@decisao-grande-pedir-uma-noite|decisão grande, esperar uma noite|decisión grande, esperar una noche
+p:{robo}, é uma decisão grande, preciso dormir sobre ela
+p:Vou pensar essa noite antes de responder
+p:Quero esperar até amanhã para decidir
+p:Não quero decidir no calor do momento
+p:Deixa para amanhã, preciso pensar com calma
+p:É muito importante, prefiro não correr
+p:Me guarda esse assunto até amanhã, {robo}
+p:vou dormir nisso, ok?
+p:Es una decisión grande, necesito dormirlo, Titan
+p:Titan, sem pressa, amanhã a gente fecha
+P:Muito prudente, senhor. Decisão grande pede noite de sono. Fica anotado que o assunto espera pelo seu sim.
+P:Perfeito. Nada será mexido enquanto o senhor pensa. Amanhã retomamos de onde parou.
+P:Boa escolha. Se quiser, deixo um resumo dos pontos principais para o senhor reler com calma.
+P:Sem pressa, senhor. A pressa raramente ajuda quando o assunto é importante.
+P:Descanse, senhor. Quando voltar, estarei pronto para ouvir a sua decisão.
+P:Entendido. Posso preparar, até lá, um quadro simples de prós e contras para ajudar.
+P:Pensar a sós também faz parte. Se surgir uma dúvida durante a noite, é só me trazer.
+P:Combinado, senhor. O assunto fica em espera, sem pressão nenhuma.
+P:Faz sentido. Decidir descansado costuma sair melhor do que decidir cansado.
+P:Tudo bem. Se preferir, anoto as perguntas que o senhor quer responder amanhã.
+e:{robo}, es una decisión grande, necesito dormirlo
+e:Voy a pensarlo esta noche antes de responder
+e:Quiero esperar hasta mañana para decidir
+e:No quiero decidir en el calor del momento
+e:Déjalo para mañana, necesito pensar con calma
+e:Es muy importante, prefiero no apurarme
+e:Guárdame este tema hasta mañana, {robo}
+e:lo voy a consultar con la almohada, ¿ok?
+e:Necesito una noche para decidir, Titan
+e:Titan, sin prisa, mañana lo cerramos
+E:Muy prudente, señor. Una decisión grande pide una noche de sueño. Queda anotado que el tema espera su visto bueno.
+E:Perfecto. Nada se tocará mientras el señor piensa. Mañana retomamos desde donde quedó.
+E:Buena elección. Si quiere, dejo un resumen de los puntos principales para que el señor lo relea con calma.
+E:Sin prisa, señor. La prisa rara vez ayuda cuando el asunto es importante.
+E:Descanse, señor. Cuando vuelva, estaré listo para escuchar su decisión.
+E:Entendido. Hasta entonces puedo preparar un cuadro simple de pros y contras para ayudar.
+E:Pensar a solas también es parte. Si surge una duda durante la noche, solo tráigamela.
+E:De acuerdo, señor. El tema queda en espera, sin ninguna presión.
+E:Tiene sentido. Decidir descansado suele salir mejor que decidir cansado.
+E:Está bien. Si prefiere, anoto las preguntas que el señor quiere responder mañana.
+@dono-discorda-do-robo|o dono discorda da sugestão do robô|el dueño no está de acuerdo con la sugerencia
+p:{robo}, não concordo com a sua sugestão
+p:Acho que você errou nessa recomendação
+p:Discordo do que você sugeriu, vamos rever?
+p:Não é assim que eu faria, {robo}
+p:Sua ideia não me convenceu
+p:Prefiro seguir outro caminho
+p:Acho essa sugestão arriscada demais, {robo}
+p:nao concordo, vamos de outro jeito
+p:No estoy de acuerdo con tu sugerencia, Titan
+p:Titan, pensei diferente, vamos conversar?
+P:Tudo bem, senhor. A decisão é sua. Me conte o que o senhor pensa e ajusto a análise.
+P:Obrigado por dizer. Uma discordância ajuda a enxergar o que eu deixei passar. O que o senhor faria?
+P:Sem problema, senhor. Posso rever os pontos e apresentar outra opção.
+P:Respeito sua visão. Se quiser, comparo o seu caminho com o meu lado a lado.
+P:O senhor conhece a loja melhor do que ninguém. Diga qual parte não o convenceu.
+P:Entendido. Prefere que eu refaça o raciocínio ou que trabalhemos a partir da sua ideia?
+P:Faz parte de decidir bem. Vamos ajustar até ficar do jeito que o senhor aprova.
+P:Posso mostrar os números de novo, se o senhor achar que algo foi mal avaliado.
+P:Fico atento ao que o senhor decidir. A última palavra é sempre sua.
+P:Se eu errei no raciocínio, vale corrigir. Me aponte o ponto que o incomodou.
+e:{robo}, no estoy de acuerdo con tu sugerencia
+e:Creo que te equivocaste en esa recomendación
+e:Discrepo de lo que sugeriste, ¿lo revisamos?
+e:No es así como lo haría yo, {robo}
+e:Tu idea no me convenció
+e:Prefiero seguir otro camino
+e:Esa sugerencia me parece demasiado arriesgada, {robo}
+e:no estoy de acuerdo, vayamos de otro modo
+e:Yo pensé distinto, Titan
+e:Titan, pensé diferente, ¿conversamos?
+E:Está bien, señor. La decisión es suya. Cuénteme qué piensa y ajusto el análisis.
+E:Gracias por decirlo. Una discrepancia ayuda a ver lo que dejé pasar. ¿Qué haría el señor?
+E:Sin problema, señor. Puedo revisar los puntos y presentar otra opción.
+E:Respeto su visión. Si quiere, comparo su camino con el mío lado a lado.
+E:El señor conoce la tienda mejor que nadie. Dígame qué parte no lo convenció.
+E:Entendido. ¿Prefiere que rehaga el razonamiento o que trabajemos a partir de su idea?
+E:Es parte de decidir bien. Ajustemos hasta que quede como el señor aprueba.
+E:Puedo mostrar los números de nuevo, si el señor cree que algo se evaluó mal.
+E:Quedo atento a lo que el señor decida. La última palabra es siempre suya.
+E:Si me equivoqué en el razonamiento, conviene corregir. Señáleme el punto que le molestó.
+@pedir-que-decidam-por-ele|pedir que decidam por ele|pedir que decidan por él
+p:{robo}, decide você por mim
+p:Não consigo escolher, escolhe por mim, {robo}
+p:Faz você a escolha, estou cansado
+p:Resolve isso por mim, por favor
+p:Qual você escolheria no meu lugar?
+p:Me diz o que fazer e eu faço
+p:Estou sem cabeça, decide aí, {robo}
+p:decide pra mim, n aguento mais pensar
+p:Decide tú por mí, Titan
+p:Titan, escolhe você, confio em ti
+P:Agradeço a confiança, senhor, mas a decisão é sua. Posso deixar tudo mastigado e dizer o que eu escolheria, para o senhor só confirmar.
+P:Entendo o cansaço. Posso resumir em duas opções claras e indicar a que me parece mais prudente.
+P:Eu aconselho, senhor, e o senhor decide. Qual é o ponto que mais o trava?
+P:Respire, senhor. Vamos simplificar: eu organizo, recomendo, e o senhor dá o sim ou o não.
+P:Se estiver muito cansado, pode deixar para amanhã. O assunto espera pelo seu sim.
+P:No seu lugar, eu pesaria a margem primeiro. Mas quem sabe do resto da loja é o senhor.
+P:Posso preparar uma recomendação curta para o senhor ler e aprovar ou ajustar.
+P:Posso tirar o peso dos números das suas costas, mas a palavra final continua sendo sua.
+P:Me diga qual a dúvida e eu monto uma indicação clara. Nada é feito sem o seu aval.
+P:Vamos por partes, senhor. Primeiro o que é urgente, depois o que pode esperar.
+e:{robo}, decide tú por mí
+e:No puedo elegir, elige por mí, {robo}
+e:Haz tú la elección, estoy cansado
+e:Resuelve esto por mí, por favor
+e:¿Cuál elegirías tú en mi lugar?
+e:Dime qué hacer y lo hago
+e:No tengo cabeza, decide tú, {robo}
+e:decide por mí, no aguanto más pensar
+e:Titan, elige tú, confío en ti
+e:No sé qué hacer, decídelo tú, Titan
+E:Agradezco la confianza, señor, pero la decisión es suya. Puedo dejar todo masticado y decir qué elegiría yo, para que el señor solo confirme.
+E:Entiendo el cansancio. Puedo resumir en dos opciones claras e indicar la que me parece más prudente.
+E:Yo aconsejo, señor, y el señor decide. ¿Cuál es el punto que más lo traba?
+E:Respire, señor. Simplifiquemos: yo organizo, recomiendo, y el señor da el sí o el no.
+E:Si está muy cansado, puede dejarlo para mañana. El tema espera su visto bueno.
+E:En su lugar, yo pesaría primero el margen. Pero quien conoce el resto de la tienda es el señor.
+E:Puedo preparar una recomendación corta para que el señor la lea y apruebe o ajuste.
+E:Puedo quitarle el peso de los números de encima, pero la palabra final sigue siendo suya.
+E:Dígame cuál es la duda y armo una indicación clara. Nada se hace sin su aval.
+E:Vamos por partes, señor. Primero lo urgente, después lo que puede esperar.
+@testar-horario-novo-de-atendimento|testar um horário novo de atendimento|probar un nuevo horario de atención
+p:{robo}, quero testar um horário novo na loja
+p:E se eu mudasse o horário por um tempo, só para ver?
+p:Posso experimentar abrir mais tarde?
+p:Vale testar um horário diferente por algumas semanas?
+p:Como testar um horário novo sem perder clientes?
+p:Quero ver se abrir mais cedo rende
+p:Me ajuda a planejar esse teste de horário, {robo}
+p:testar horário novo, bora?
+p:Quiero probar un horario nuevo, Titan
+p:Titan, tem como experimentar sem se comprometer?
+P:Teste é uma boa forma de decidir sem risco grande, senhor. Convém marcar um período definido e avisar os clientes.
+P:Posso ajudar a montar o plano: duração, o que observar e como comparar com o horário atual.
+P:Calma, senhor. Um teste curto, bem anotado, vale mais que um palpite.
+P:Antes de começar, vale conversar com a equipe, pois o horário mexe na rotina de todos.
+P:Nada muda sem o seu sim. Por ora, só desenho o teste.
+P:Me diga qual horário o senhor quer experimentar, e pensamos juntos o que medir.
+P:Um aviso claro na vitrine e nos canais da loja evita surpresa para o cliente.
+P:Prós: aprender com a prática. Contras: confusão passageira. Mas dá para reduzir com bom aviso.
+P:Ao fim do teste, comparamos os resultados e o senhor decide se mantém ou volta atrás.
+P:Posso preparar um quadro simples para anotar o movimento de cada dia do teste.
+e:{robo}, quiero probar un horario nuevo en la tienda
+e:¿Y si cambiara el horario por un tiempo, solo para ver?
+e:¿Puedo experimentar abriendo más tarde?
+e:¿Vale probar un horario diferente por algunas semanas?
+e:¿Cómo probar un horario nuevo sin perder clientes?
+e:Quiero ver si abrir más temprano rinde
+e:Ayúdame a planificar esta prueba de horario, {robo}
+e:probar horario nuevo, ¿lo hacemos?
+e:Voy a cambiar el horario un tiempo, Titan
+e:Titan, ¿se puede experimentar sin comprometerse?
+E:Probar es una buena forma de decidir sin gran riesgo, señor. Conviene marcar un período definido y avisar a los clientes.
+E:Puedo ayudar a armar el plan: duración, qué observar y cómo comparar con el horario actual.
+E:Tranquilo, señor. Una prueba corta, bien anotada, vale más que una corazonada.
+E:Antes de empezar, conviene hablar con el equipo, pues el horario mueve la rutina de todos.
+E:Nada cambia sin su visto bueno. Por ahora solo diseño la prueba.
+E:Dígame qué horario quiere experimentar el señor, y pensamos juntos qué medir.
+E:Un aviso claro en la vidriera y en los canales de la tienda evita sorpresas al cliente.
+E:Pros: aprender con la práctica. Contras: confusión pasajera. Pero se reduce con un buen aviso.
+E:Al final de la prueba, comparamos los resultados y el señor decide si mantiene o vuelve atrás.
+E:Puedo preparar un cuadro simple para anotar el movimiento de cada día de la prueba.
+@aceitar-encomendas-de-fora-do-pais|aceitar encomendas de fora do país|aceptar encargos del exterior
+p:{robo}, devo aceitar encomendas de clientes de outro país?
+p:Um cliente de fora quer comprar, vale arriscar?
+p:Vender para o exterior compensa?
+p:Como lidar com pedido de outro país?
+p:Quais os riscos de enviar para fora?
+p:Será que vale abrir a loja para clientes estrangeiros?
+p:Me ajuda a pensar em vender para fora, {robo}
+p:cliente estrangeiro, aceito ou não?
+p:¿Acepto pedidos de otro país, Titan?
+p:Titan, vender pro exterior é boa?
+P:Pode ampliar o público, senhor, mas traz custos e cuidados extras: envio, pagamento e regras de cada país. Convém estudar antes.
+P:Prós: mercado maior. Contras: complicação de envio e risco em pagamentos. O senhor pesa.
+P:Calma, senhor. Um pedido isolado pode ser tratado caso a caso, sem virar política.
+P:Posso listar o que precisaria ser resolvido antes: envio, pagamento, prazos e garantia.
+P:Nada muda sem o seu sim. Por ora, só organizo as perguntas importantes.
+P:Uma forma prudente é aceitar um primeiro pedido como teste, com todos os cuidados combinados antes.
+P:Me diga de onde vem o pedido e eu ajudo a pensar nos pontos que mais pesam.
+P:Vale conferir com quem entende de envio internacional o que a loja precisa fazer.
+P:O ar de luxo pede entrega segura e bem embalada. Isso pesa nos custos e na decisão.
+P:Posso preparar uma resposta educada ao cliente enquanto o senhor decide como proceder.
+e:{robo}, ¿debo aceptar encargos de clientes de otro país?
+e:Un cliente del exterior quiere comprar, ¿vale arriesgar?
+e:¿Vender al exterior compensa?
+e:¿Cómo lidiar con un pedido de otro país?
+e:¿Cuáles son los riesgos de enviar afuera?
+e:¿Vale abrir la tienda a clientes extranjeros?
+e:Ayúdame a pensar en vender al exterior, {robo}
+e:cliente extranjero, ¿acepto o no?
+e:¿Acepto un pedido del extranjero, Titan?
+e:Titan, ¿vender afuera es buena idea?
+E:Puede ampliar el público, señor, pero trae costos y cuidados extra: envío, pago y reglas de cada país. Conviene estudiar antes.
+E:Pros: mercado mayor. Contras: complicación de envío y riesgo en los pagos. El señor pesa.
+E:Tranquilo, señor. Un pedido aislado puede tratarse caso a caso, sin volverse política.
+E:Puedo listar lo que habría que resolver antes: envío, pago, plazos y garantía.
+E:Nada cambia sin su visto bueno. Por ahora solo organizo las preguntas importantes.
+E:Una forma prudente es aceptar un primer pedido como prueba, con todos los cuidados acordados antes.
+E:Dígame de dónde viene el pedido y ayudo a pensar en los puntos que más pesan.
+E:Conviene consultar con quien conoce el envío internacional qué debe hacer la tienda.
+E:El aire de lujo pide una entrega segura y bien embalada. Eso pesa en los costos y en la decisión.
+E:Puedo preparar una respuesta amable al cliente mientras el señor decide cómo proceder.

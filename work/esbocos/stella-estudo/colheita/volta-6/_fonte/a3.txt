@@ -1,0 +1,739 @@
+#grupo: contas e gastos
+@abrir-o-caixa-do-dia|abrir o caixa do dia|abrir la caja del día
+p:{robo}, vou abrir o caixa, como começo o dia certo?
+p:Me ajuda a abrir o caixa hoje, {robo}
+p:Qual o primeiro passo para abrir o caixa da manhã?
+p:O que preciso conferir antes de abrir o caixa?
+p:Como registro o começo do dia no caixa?
+p:Quero abrir o caixa direitinho, por onde vou?
+p:Tem um jeito certo de abrir o caixa da loja?
+p:abrir caixa hj, me guia?
+p:Titan, vamos abrir el caixa del día?
+p:Bom dia, {robo}, hora de abrir o caixa
+P:Bom dia, senhor. Comece contando o que há em mãos e anote tudo antes da primeira venda.
+P:O primeiro passo é conferir o dinheiro inicial com o que ficou anotado no fechamento de ontem.
+P:Conte com calma, registre o valor de abertura e só então comece a atender. Eu acompanho cada etapa.
+P:Vale separar o troco do dia e anotar de onde ele veio. Assim nada se perde depois.
+P:Se algo não bater com o fechamento anterior, anote a diferença antes de vender. Depois investigamos juntos.
+P:Posso lhe lembrar a ordem: contar, anotar, conferir com o dia anterior e liberar o caixa.
+P:Tudo certo, senhor. Diga o que encontrou na contagem e eu ajudo a registrar.
+P:Respire, é uma rotina simples. Contagem primeiro, anotação em seguida.
+P:Qual valor o senhor contou? Com ele, conferimos se fecha com o que ficou de ontem.
+P:Bom começo de dia. Só me diga se há alguma diferença para eu ajudar a anotar.
+e:{robo}, voy a abrir la caja, ¿cómo empiezo bien el día?
+e:Ayúdame a abrir la caja hoy, {robo}
+e:¿Cuál es el primer paso para abrir la caja de la mañana?
+e:¿Qué tengo que revisar antes de abrir la caja?
+e:¿Cómo registro el comienzo del día en la caja?
+e:Quiero abrir la caja bien hecha, ¿por dónde voy?
+e:¿Hay una forma correcta de abrir la caja de la tienda?
+e:abrir caja hoy, ¿me guías?
+e:Titan, ¿abrimos la caja del día?
+e:Buen día, {robo}, hora de abrir la caja
+E:Buen día, señor. Empiece contando lo que tiene en mano y anote todo antes de la primera venta.
+E:El primer paso es comparar el dinero inicial con lo que quedó anotado en el cierre de ayer.
+E:Cuente con calma, registre el valor de apertura y solo entonces empiece a atender. Acompaño cada etapa.
+E:Conviene separar el cambio del día y anotar de dónde salió. Así nada se pierde después.
+E:Si algo no coincide con el cierre anterior, anote la diferencia antes de vender. Luego investigamos juntos.
+E:Puedo recordarle el orden: contar, anotar, comparar con el día anterior y liberar la caja.
+E:Todo bien, señor. Dígame lo que encontró en el conteo y le ayudo a registrar.
+E:Respire, es una rutina simple. Primero el conteo, después la anotación.
+E:¿Qué valor contó el señor? Con eso comprobamos si cuadra con lo de ayer.
+E:Buen comienzo de día. Solo dígame si hay alguna diferencia para ayudar a anotar.
+@fechar-o-caixa-do-dia|fechar o caixa do dia|cerrar la caja del día
+p:{robo}, hora de fechar o caixa, como faço?
+p:Me ajuda a fechar o caixa de hoje, {robo}
+p:Qual a ordem certa para fechar o caixa do dia?
+p:Como confiro tudo no fim do expediente?
+p:Preciso fechar o caixa e não sei por onde começar
+p:O que anoto na hora de encerrar o dia?
+p:Tem um passo a passo para o fechamento diário?
+p:fechar caixa, me guia ai
+p:Titan, vamos cerrar la caja del dia?
+p:Acabou o dia, {robo}, bora fechar o caixa
+P:Claro, senhor. Primeiro conte o dinheiro, depois compare com o total das vendas anotadas.
+P:A ordem é simples: contar, comparar com o registro do dia, anotar a diferença, se houver, e guardar.
+P:Sem pressa. Conte duas vezes se quiser, e me diga o valor para conferirmos.
+P:Separe o troco de amanhã e registre o resto. Assim a abertura de amanhã fica fácil.
+P:Se algo não fechar, não force. Anote a diferença como está e vemos a causa depois.
+P:Posso lembrar cada etapa conforme o senhor avança. Comece pela contagem.
+P:Fechar bem o dia poupa dor de cabeça no fim do mês. Vamos devagar e com atenção.
+P:Me diga o que o senhor contou e o que consta nas vendas, e eu ajudo a comparar.
+P:Respire, senhor. É só conferir e anotar. O resto a gente resolve com calma.
+P:Antes de guardar, confirme se todos os comprovantes do dia estão juntos.
+e:{robo}, hora de cerrar la caja, ¿cómo lo hago?
+e:Ayúdame a cerrar la caja de hoy, {robo}
+e:¿Cuál es el orden correcto para cerrar la caja del día?
+e:¿Cómo reviso todo al final de la jornada?
+e:Tengo que cerrar la caja y no sé por dónde empezar
+e:¿Qué anoto a la hora de terminar el día?
+e:¿Hay un paso a paso para el cierre diario?
+e:cerrar caja, guíame
+e:Titan, ¿cerramos la caja?
+e:Terminó el día, {robo}, a cerrar la caja
+E:Claro, señor. Primero cuente el dinero, después compare con el total de ventas anotadas.
+E:El orden es simple: contar, comparar con el registro del día, anotar la diferencia, si la hay, y guardar.
+E:Sin prisa. Cuente dos veces si quiere, y dígame el valor para que lo comprobemos.
+E:Separe el cambio de mañana y registre el resto. Así la apertura de mañana queda fácil.
+E:Si algo no cuadra, no fuerce. Anote la diferencia tal como está y vemos la causa después.
+E:Puedo recordar cada etapa mientras el señor avanza. Empiece por el conteo.
+E:Cerrar bien el día evita dolores de cabeza a fin de mes. Vamos despacio y con atención.
+E:Dígame lo que contó y lo que consta en las ventas, y le ayudo a comparar.
+E:Respire, señor. Solo hay que revisar y anotar. Lo demás lo resolvemos con calma.
+E:Antes de guardar, confirme que todos los comprobantes del día estén juntos.
+@diferenca-no-caixa-pequena|diferença pequena no caixa|diferencia pequeña en la caja
+p:{robo}, o caixa fechou com uma diferença pequena, é grave?
+p:Faltou um pouquinho no caixa, o que faço?
+p:Sobrou uma diferença mínima no caixa, preciso me preocupar?
+p:Como lidar com uma diferencinha no fechamento?
+p:Será que vale investigar uma diferença tão pequena?
+p:Não bateu o caixa por pouco, como anoto?
+p:Como evito diferença no caixa de novo?
+p:caixa nao bateu por pouco, e agora
+p:Titan, el caixa no cuadró por poquito, ¿qué hago?
+p:Uma diferença pequena assim pode ser erro de troco, {robo}?
+P:Calma, senhor. Diferença pequena é comum e quase sempre vem de troco. Anote como está e siga.
+P:Não é grave por si só. O que importa é registrar e observar se ela se repete.
+P:Anote a diferença com a data e uma nota curta. Se voltar a acontecer, vemos o padrão.
+P:Vale rever os últimos trocos dados e as vendas em dinheiro do dia. Muitas vezes a causa está ali.
+P:Eu não ajusto nada às escondidas, senhor. A diferença fica registrada como diferença, de forma honesta.
+P:Se o senhor quiser, passo comigo as vendas do dia uma a uma. Só me diga como prefere.
+P:Respire. Um erro pequeno de troco não muda o rumo da loja, mas merece anotação.
+P:Para evitar de novo, ajuda contar o troco em voz alta e conferir ao final de cada venda em dinheiro.
+P:Quer que eu lembre o senhor de conferir o troco no começo do dia? Só com o seu sim.
+P:Entendo a preocupação. Se aparecer sempre no mesmo dia ou turno, aí vale olhar de perto.
+e:{robo}, la caja cerró con una diferencia pequeña, ¿es grave?
+e:Faltó un poquito en la caja, ¿qué hago?
+e:Sobró una diferencia mínima en la caja, ¿tengo que preocuparme?
+e:¿Cómo manejar una diferencia pequeña en el cierre?
+e:¿Vale investigar una diferencia tan pequeña?
+e:No cuadró la caja por poco, ¿cómo lo anoto?
+e:¿Cómo evito una diferencia en la caja otra vez?
+e:la caja no cuadró por poco, ¿y ahora?
+e:Titan, ¿una diferencia chica así puede ser error de cambio?
+e:{robo}, falta un poquito en la caja, ¿qué hago?
+E:Tranquilo, señor. Una diferencia pequeña es común y casi siempre viene del cambio. Anótela como está y siga.
+E:No es grave por sí sola. Lo importante es registrar y observar si se repite.
+E:Anote la diferencia con la fecha y una nota corta. Si vuelve a pasar, vemos el patrón.
+E:Conviene revisar los últimos cambios dados y las ventas en efectivo del día. Muchas veces la causa está ahí.
+E:Yo no ajusto nada a escondidas, señor. La diferencia queda registrada como diferencia, con honestidad.
+E:Si quiere, repaso con el señor las ventas del día una por una. Solo dígame cómo prefiere.
+E:Respire. Un error pequeño de cambio no cambia el rumbo de la tienda, pero merece anotación.
+E:Para evitarlo, ayuda contar el cambio en voz alta y revisar al final de cada venta en efectivo.
+E:¿Quiere que le recuerde revisar el cambio al comenzar el día? Solo con su visto bueno.
+E:Entiendo la preocupación. Si aparece siempre el mismo día o turno, ahí conviene mirar de cerca.
+@troco-faltando|troco faltando|falta de cambio
+p:{robo}, estou sem troco, o que faço?
+p:Acabou o troco no caixa, como resolvo?
+p:Como me organizo para não ficar sem troco?
+p:Um cliente quer pagar em dinheiro e não tenho troco
+p:Preciso de troco para o caixa, qual o caminho?
+p:Como planejo o troco do dia sem exagerar?
+p:Será que vale guardar um valor só para troco?
+p:ficamos sem troco, socorro
+p:Titan, no tengo cambio, ¿qué hago?
+p:Falta troco de novo, {robo}, como evitar?
+P:Calma, senhor. Primeiro peça ao cliente a gentileza de aguardar, ou ofereça outra forma de pagamento.
+P:Uma saída é trocar uma nota maior com algum comerciante de confiança. Depois anotamos de onde veio.
+P:Vale separar uma reserva fixa de troco para cada dia. Assim o problema deixa de se repetir.
+P:Entendo o aperto. Se o senhor me disser qual forma de pagamento o cliente aceita, ajudo a pensar na saída.
+P:Registre o dinheiro de troco como entrada separada, para não confundir com a venda do dia.
+P:Anote quando o troco faltar e a hora. Em poucos dias vemos o padrão e ajustamos a reserva.
+P:Respire, senhor. Cliente educado costuma entender uma pequena espera.
+P:Posso sugerir como o senhor pode explicar ao cliente sem constrangimento. Quer?
+P:Nada de arredondar na marra. Troco certo protege a honra da loja.
+P:Qualquer retirada ou troca de dinheiro grande fica registrada, senhor. Assim o fechamento não se perde.
+e:{robo}, estoy sin cambio, ¿qué hago?
+e:Se acabó el cambio en la caja, ¿cómo lo resuelvo?
+e:¿Cómo me organizo para no quedarme sin cambio?
+e:Un cliente quiere pagar en efectivo y no tengo cambio
+e:Necesito cambio para la caja, ¿cuál es el camino?
+e:¿Cómo planifico el cambio del día sin exagerar?
+e:¿Vale guardar un valor solo para el cambio?
+e:nos quedamos sin cambio, auxilio
+e:Titan, otra vez falta cambio, ¿cómo evitarlo?
+e:{robo}, no hay cambio y el cliente espera
+E:Tranquilo, señor. Primero pídale al cliente la gentileza de esperar, o ofrezca otra forma de pago.
+E:Una salida es cambiar un billete mayor con algún comerciante de confianza. Después anotamos de dónde vino.
+E:Conviene separar una reserva fija de cambio para cada día. Así el problema deja de repetirse.
+E:Entiendo el apuro. Si me dice qué forma de pago acepta el cliente, ayudo a pensar la salida.
+E:Registre el dinero de cambio como entrada separada, para no confundirlo con la venta del día.
+E:Anote cuándo falta el cambio y a qué hora. En pocos días vemos el patrón y ajustamos la reserva.
+E:Respire, señor. Un cliente educado suele entender una pequeña espera.
+E:Puedo sugerir cómo explicarle al cliente sin incomodidad. ¿Quiere?
+E:Nada de redondear a la fuerza. El cambio exacto protege el honor de la tienda.
+E:Cualquier retiro o cambio de dinero grande queda registrado, señor. Así el cierre no se pierde.
+@tirar-dinheiro-do-caixa|tirar dinheiro do caixa|sacar dinero de la caja
+p:{robo}, preciso tirar dinheiro do caixa, como registro?
+p:Vou retirar uma parte do caixa, como anoto?
+p:Posso pegar dinheiro do caixa para uma despesa?
+p:Como separo o dinheiro que sai do caixa durante o dia?
+p:O que escrevo quando tiro dinheiro do caixa?
+p:Retirei dinheiro do caixa e esqueci de anotar
+p:Quero tirar o excesso do caixa por segurança, como faço?
+p:retirada do caixa, como anota?
+p:Titan, saqué plata de la caja, ¿cómo lo registro?
+p:Tirei do caixa para comprar algo, {robo}, e agora?
+P:Registre toda retirada na hora: data, motivo e quem pegou. Assim o fechamento fecha sem susto.
+P:Pode, senhor, desde que fique anotado com o motivo. Retirada sem registro vira diferença no fim do dia.
+P:Se esqueceu de anotar, anote agora, dizendo que foi depois. Honestidade no registro vale mais que a pressa.
+P:Para o excesso, a ideia é separar e guardar em lugar seguro, anotando que saiu do caixa e para onde foi.
+P:Diga o motivo da retirada e eu ajudo a escolher a categoria certa.
+P:Não registre como venda negativa. Retirada tem lugar próprio, assim o lucro não fica distorcido.
+P:Calma, senhor. Anote o que lembra e confirme depois com os comprovantes, se houver.
+P:Eu só ajudo a organizar. A decisão do que retirar é do senhor.
+P:Se foi gasto da loja, vai como despesa. Se foi pessoal, vai como retirada do dono, separado.
+P:Pegue um comprovante ou escreva um recibo simples. Isso ajuda o contador depois.
+e:{robo}, necesito sacar dinero de la caja, ¿cómo lo registro?
+e:Voy a retirar una parte de la caja, ¿cómo lo anoto?
+e:¿Puedo tomar dinero de la caja para un gasto?
+e:¿Cómo separo el dinero que sale de la caja durante el día?
+e:¿Qué escribo cuando saco dinero de la caja?
+e:Retiré dinero de la caja y olvidé anotarlo
+e:Quiero sacar el exceso de la caja por seguridad, ¿cómo lo hago?
+e:retiro de la caja, ¿cómo se anota?
+e:Titan, saqué plata de la caja, ¿cómo lo registro?
+e:Saqué de la caja para comprar algo, {robo}, ¿y ahora?
+E:Registre todo retiro en el momento: fecha, motivo y quién lo tomó. Así el cierre no da sustos.
+E:Se puede, señor, siempre que quede anotado con el motivo. Un retiro sin registro se vuelve diferencia al final del día.
+E:Si olvidó anotar, anótelo ahora, diciendo que fue después. La honestidad en el registro vale más que la prisa.
+E:Para el exceso, la idea es separarlo y guardarlo en lugar seguro, anotando que salió de la caja y adónde fue.
+E:Dígame el motivo del retiro y le ayudo a elegir la categoría correcta.
+E:No lo registre como venta negativa. El retiro tiene su lugar propio, así la ganancia no se distorsiona.
+E:Tranquilo, señor. Anote lo que recuerda y confirme después con los comprobantes, si los hay.
+E:Yo solo ayudo a organizar. La decisión de qué retirar es del señor.
+E:Si fue gasto de la tienda, va como gasto. Si fue personal, va como retiro del dueño, separado.
+E:Tome un comprobante o escriba un recibo simple. Eso ayuda al contador después.
+@depositar-o-dinheiro-no-banco|depositar o dinheiro no banco|depositar el dinero en el banco
+p:{robo}, preciso depositar o dinheiro do caixa no banco, como organizo?
+p:Como registro um depósito da loja no banco?
+p:Vale levar o dinheiro ao banco todo dia?
+p:Qual a melhor forma de guardar o dinheiro até o depósito?
+p:Fiz o depósito e quero anotar direito
+p:Como confiro se o depósito entrou certo?
+p:Quero depositar sem perder o controle do caixa
+p:depósito do caixa, como anoto?
+p:Titan, voy al banco a depositar, ¿cómo lo asiento?
+p:Preciso depositar hoje, {robo}, me orienta
+P:Conte e separe o valor antes de sair, e anote o total no registro do caixa como saída para depósito.
+P:Guarde o comprovante do banco junto ao registro. Ele é a prova de que o dinheiro chegou.
+P:Quanto à frequência, o importante é não deixar muito dinheiro parado na loja. A rotina quem define é o senhor.
+P:Depois do depósito, compare o comprovante com o valor anotado. Se bater, está tudo certo.
+P:Se houver diferença, não se preocupe agora. Anote e vemos juntos a causa com calma.
+P:Para guardar até lá, um lugar seguro e discreto, só com o senhor ou pessoa de confiança, resolve.
+P:Vá com cuidado e, se possível, em horário tranquilo. Segurança vem antes de qualquer pressa.
+P:Quando voltar, me diga o valor do comprovante e eu ajudo a conferir com o registro.
+P:Anote como transferência do caixa para o banco, e não como despesa. Assim o lucro não se deturpa.
+P:Respire, senhor. É uma rotina simples: contar, depositar, guardar o recibo e anotar.
+e:{robo}, necesito depositar el dinero de la caja en el banco, ¿cómo me organizo?
+e:¿Cómo registro un depósito de la tienda en el banco?
+e:¿Vale llevar el dinero al banco todos los días?
+e:¿Cuál es la mejor forma de guardar el dinero hasta el depósito?
+e:Hice el depósito y quiero anotarlo bien
+e:¿Cómo compruebo si el depósito entró correctamente?
+e:Quiero depositar sin perder el control de la caja
+e:depósito de la caja, ¿cómo lo anoto?
+e:Titan, voy al banco a depositar, ¿cómo lo asiento?
+e:Tengo que depositar hoy, {robo}, oriéntame
+E:Cuente y separe el valor antes de salir, y anote el total en el registro de la caja como salida para depósito.
+E:Guarde el comprobante del banco junto al registro. Es la prueba de que el dinero llegó.
+E:En cuanto a la frecuencia, lo importante es no dejar mucho dinero parado en la tienda. La rutina la define el señor.
+E:Después del depósito, compare el comprobante con el valor anotado. Si coincide, todo está bien.
+E:Si hay diferencia, no se preocupe ahora. Anote y vemos juntos la causa con calma.
+E:Para guardarlo hasta entonces, un lugar seguro y discreto, solo con el señor o persona de confianza, resuelve.
+E:Vaya con cuidado y, si es posible, en horario tranquilo. La seguridad va antes que cualquier prisa.
+E:Cuando vuelva, dígame el valor del comprobante y le ayudo a compararlo con el registro.
+E:Anótelo como traspaso de la caja al banco, y no como gasto. Así la ganancia no se distorsiona.
+E:Respire, señor. Es una rutina simple: contar, depositar, guardar el recibo y anotar.
+@taxa-da-maquininha|taxa da maquininha|comisión del datáfono
+p:{robo}, a taxa da maquininha está pesando, o que faço?
+p:Como entendo quanto a maquininha cobra de mim?
+p:Será que vale trocar de maquininha?
+p:Quero entender a taxa que o cartão leva de cada venda
+p:Posso repassar a taxa da maquininha ao cliente?
+p:Como incluo a taxa do cartão no meu custo?
+p:Por que a taxa da maquininha parece maior que o esperado?
+p:taxa da maquina cartao, me explica
+p:Titan, la comisión del datáfono me preocupa
+p:Me ajuda com a taxa do cartão, {robo}
+P:Entendo, senhor. A taxa é um custo que sai de cada venda no cartão, então entra na conta do preço.
+P:Para entender, olhe o contrato ou o extrato da operadora. Se o senhor me contar o que está escrito, eu ajudo a ler.
+P:Antes de trocar de maquininha, comparamos condições com calma. Nada de decidir só pela primeira oferta.
+P:Repassar ao cliente é uma escolha de política da loja. Posso listar vantagens e riscos, mas a decisão é sua.
+P:Vale pensar a taxa como parte do custo da venda, igual ao frete. Assim a margem fica honesta.
+P:Se parecer maior que o combinado, peça à operadora uma explicação por escrito. Posso ajudar a redigir.
+P:Calma, senhor. Entender a taxa é o primeiro passo para negociar melhor.
+P:Posso montar uma tabela simples de quanto cada forma de pagamento deixa na loja. Quer?
+P:Compare com o que o senhor ganha à vista, e veja se o cartão compensa em cada peça.
+P:Não mexo em contrato nenhum. Eu só organizo os números para o senhor decidir.
+e:{robo}, la comisión del datáfono está pesando, ¿qué hago?
+e:¿Cómo entiendo cuánto me cobra el datáfono?
+e:¿Vale cambiar de datáfono?
+e:Quiero entender la comisión que se lleva la tarjeta en cada venta
+e:¿Puedo trasladar la comisión del datáfono al cliente?
+e:¿Cómo incluyo la comisión de la tarjeta en mi costo?
+e:¿Por qué la comisión del datáfono parece mayor de lo esperado?
+e:comisión del datáfono, explícame
+e:Titan, la comisión del datáfono me preocupa
+e:Ayúdame con la comisión de la tarjeta, {robo}
+E:Entiendo, señor. La comisión es un costo que sale de cada venta con tarjeta, así que entra en la cuenta del precio.
+E:Para entenderla, mire el contrato o el extracto de la operadora. Si me cuenta lo que dice, le ayudo a leerlo.
+E:Antes de cambiar de datáfono, comparamos condiciones con calma. Nada de decidir solo por la primera oferta.
+E:Trasladarla al cliente es una opción de política de la tienda. Puedo listar ventajas y riesgos, pero la decisión es suya.
+E:Conviene pensar la comisión como parte del costo de la venta, igual que el flete. Así el margen queda honesto.
+E:Si parece mayor que lo acordado, pida a la operadora una explicación por escrito. Puedo ayudar a redactarla.
+E:Tranquilo, señor. Entender la comisión es el primer paso para negociar mejor.
+E:Puedo armar una tabla simple de cuánto deja cada forma de pago a la tienda. ¿Quiere?
+E:Compare con lo que gana al contado, y vea si la tarjeta compensa en cada pieza.
+E:No toco ningún contrato. Solo organizo los números para que el señor decida.
+@taxa-do-banco-estranha|taxa do banco estranha|cargo extraño del banco
+p:{robo}, o banco cobrou uma taxa que não entendo
+p:Apareceu uma tarifa no extrato e não sei o que é
+p:Como descubro por que o banco cobrou isso?
+p:Posso contestar uma tarifa do banco?
+p:Quero revisar as tarifas da conta da loja
+p:Será que estou pagando taxa à toa no banco?
+p:o banco cobrou taxa estranha, me ajuda
+p:tarifa nova no extrato, o que pode ser?
+p:Titan, el banco me cobró un cargo que no entiendo
+p:Ajuda a ler o extrato, {robo}, tem uma cobrança esquisita
+P:Calma, senhor. Primeiro vamos descobrir o nome da cobrança no extrato. Me diga como aparece escrito.
+P:Pode contestar, sim. O caminho é pedir ao banco uma explicação por escrito. Posso ajudar a redigir o pedido.
+P:Muitas vezes é tarifa de manutenção ou de um serviço que o senhor nem usa. Vale conferir.
+P:Eu não decido nada no banco, senhor, mas organizo as cobranças para o senhor ver tudo de uma vez.
+P:Anote a data e a descrição da cobrança. Com isso a conversa com o banco fica mais fácil.
+P:Se o senhor quiser, listo as tarifas que aparecem todo mês, para ver o que pesa mais.
+P:Respire. Cobrança estranha às vezes é erro, às vezes é serviço esquecido. Vamos descobrir qual.
+P:Antes de reclamar, confira se o senhor ou alguém da equipe contratou algo recentemente.
+P:Se não houver explicação, vale pensar em renegociar ou até em trocar de pacote. Isso só com a sua decisão.
+P:Me conte o que está escrito no extrato e eu ajudo a traduzir em linguagem simples.
+e:{robo}, el banco cobró un cargo que no entiendo
+e:Apareció una tarifa en el extracto y no sé qué es
+e:¿Cómo descubro por qué el banco cobró esto?
+e:¿Puedo impugnar una tarifa del banco?
+e:Quiero revisar las tarifas de la cuenta de la tienda
+e:¿Estaré pagando tarifas de más en el banco?
+e:el banco cobró algo raro, ayúdame
+e:tarifa nueva en el extracto, ¿qué puede ser?
+e:Titan, el banco me cobró un cargo que no entiendo
+e:Ayúdame a leer el extracto, {robo}, hay un cobro extraño
+E:Tranquilo, señor. Primero descubramos el nombre del cobro en el extracto. Dígame cómo aparece escrito.
+E:Puede impugnarla, sí. El camino es pedir al banco una explicación por escrito. Puedo ayudar a redactar el pedido.
+E:Muchas veces es tarifa de mantenimiento o de un servicio que el señor ni usa. Vale revisar.
+E:Yo no decido nada en el banco, señor, pero organizo los cobros para que el señor vea todo junto.
+E:Anote la fecha y la descripción del cobro. Con eso la conversación con el banco es más fácil.
+E:Si quiere, listo las tarifas que aparecen cada mes, para ver cuál pesa más.
+E:Respire. Un cobro extraño a veces es error, a veces es un servicio olvidado. Descubramos cuál.
+E:Antes de reclamar, revise si el señor o alguien del equipo contrató algo recientemente.
+E:Si no hay explicación, conviene pensar en renegociar o incluso cambiar de paquete. Eso solo con su decisión.
+E:Cuénteme lo que dice el extracto y le ayudo a traducirlo a un lenguaje simple.
+@imposto-do-mes-chegou|imposto do mês chegou|llegó el impuesto del mes
+p:{robo}, chegou o imposto do mês, como me organizo?
+p:Tenho um imposto para pagar, por onde começo?
+p:Como separo o dinheiro do imposto sem sufocar o caixa?
+p:Chegou a guia do imposto, o que confiro antes de pagar?
+p:Quero entender o imposto deste mês
+p:Será que dá para pagar o imposto em partes?
+p:imposto chegou, me ajuda a pensar
+p:Titan, llegó el impuesto, ¿qué hago?
+p:Fico nervoso com imposto, {robo}, pode me guiar?
+p:Como me preparo para o imposto do mês?
+P:Calma, senhor. Primeiro confira se a guia está no nome certo e se o período está correto.
+P:O ideal é separar o valor assim que ele é conhecido, antes de usar o dinheiro em outra despesa.
+P:Pagar em partes depende da regra do órgão cobrador. O contador é quem melhor responde isso, e eu ajudo a preparar a pergunta.
+P:Posso ajudar a listar o que entra no imposto e o que o senhor precisa levar ao contador.
+P:Guarde a guia e o comprovante de pagamento juntos. Isso evita dor de cabeça depois.
+P:Respire, senhor. Imposto é parte da conta da loja, e com organização ele não assusta.
+P:Se algo na guia parecer estranho, não pague na pressa. Peça confirmação ao contador antes.
+P:Me diga se o senhor já separou o valor, e eu ajudo a ver como encaixar no caixa.
+P:Não pago nem aprovo nada sozinho. Eu organizo, e o senhor decide e executa.
+P:Posso montar um lembrete de data para a próxima guia, se o senhor aprovar.
+e:{robo}, llegó el impuesto del mes, ¿cómo me organizo?
+e:Tengo un impuesto que pagar, ¿por dónde empiezo?
+e:¿Cómo separo el dinero del impuesto sin ahogar la caja?
+e:Llegó la boleta del impuesto, ¿qué reviso antes de pagar?
+e:Quiero entender el impuesto de este mes
+e:¿Se podrá pagar el impuesto en cuotas?
+e:llegó el impuesto, ayúdame a pensar
+e:Titan, llegó el impuesto, ¿qué hago?
+e:Me pongo nervioso con los impuestos, {robo}, ¿me guías?
+e:¿Cómo me preparo para el impuesto del mes?
+E:Tranquilo, señor. Primero revise si la boleta está a nombre correcto y si el período es el indicado.
+E:Lo ideal es separar el valor apenas se conoce, antes de usar el dinero en otro gasto.
+E:Pagar en cuotas depende de la regla del organismo cobrador. El contador responde mejor eso, y yo ayudo a preparar la pregunta.
+E:Puedo ayudar a listar lo que entra en el impuesto y lo que el señor debe llevar al contador.
+E:Guarde la boleta y el comprobante de pago juntos. Eso evita dolores de cabeza después.
+E:Respire, señor. El impuesto es parte de la cuenta de la tienda, y con orden no asusta.
+E:Si algo en la boleta parece raro, no pague con prisa. Pida confirmación al contador antes.
+E:Dígame si el señor ya separó el valor, y le ayudo a ver cómo encajarlo en la caja.
+E:No pago ni apruebo nada solo. Yo organizo, y el señor decide y ejecuta.
+E:Puedo armar un recordatorio de fecha para la próxima boleta, si el señor aprueba.
+@pagar-o-contador|pagar o contador|pagar al contador
+p:{robo}, preciso pagar o contador, como registro?
+p:Como lanço o pagamento do contador nas contas da loja?
+p:O honorário do contador entra em qual categoria?
+p:Será que posso negociar o valor do contador?
+p:Quero lembrar de pagar o contador todo mês
+p:Como separo o dinheiro do contador antes do fim do mês?
+p:Vale ter contador fixo ou pontual?
+p:pagar contador, anota onde?
+p:Titan, tengo que pagar al contador, ¿cómo lo registro?
+p:Me lembra do contador, {robo}, não quero atrasar
+P:Registre como despesa de serviços profissionais, senhor, com data e comprovante. É a categoria mais natural.
+P:Posso ajudar a montar um lembrete mensal, se o senhor aprovar. Assim o pagamento não passa da data.
+P:Negociar é possível. Posso listar o que o senhor recebe de serviço, para a conversa ser objetiva.
+P:Fixo dá acompanhamento constante; pontual custa menos em meses calmos. Posso comparar os dois para o senhor decidir.
+P:Guarde o recibo do contador junto aos demais comprovantes. Facilita o fechamento do ano.
+P:Calma, senhor. Um pagamento a mais ou a menos de prazo se conversa com cordialidade.
+P:Se o senhor me passar o valor combinado, eu ajudo a deixar anotado para o mês.
+P:Reserve uma parte pequena todo mês para esse pagamento. Assim ele deixa de pesar de uma vez.
+P:Eu só anoto e organizo. O pagamento em si é com o senhor.
+P:Se quiser, preparo uma lista do que levar ao contador no próximo encontro.
+e:{robo}, necesito pagar al contador, ¿cómo lo registro?
+e:¿Cómo asiento el pago del contador en las cuentas de la tienda?
+e:¿En qué categoría entran los honorarios del contador?
+e:¿Podré negociar el valor del contador?
+e:Quiero acordarme de pagar al contador todos los meses
+e:¿Cómo separo el dinero del contador antes de fin de mes?
+e:¿Vale tener contador fijo o puntual?
+e:pagar contador, ¿dónde se anota?
+e:Titan, tengo que pagar al contador, ¿cómo lo registro?
+e:Recuérdame lo del contador, {robo}, no quiero atrasarme
+E:Regístrelo como gasto de servicios profesionales, señor, con fecha y comprobante. Es la categoría más natural.
+E:Puedo ayudar a armar un recordatorio mensual, si el señor aprueba. Así el pago no pasa de la fecha.
+E:Negociar es posible. Puedo listar lo que el señor recibe de servicio, para que la conversación sea objetiva.
+E:Fijo da acompañamiento constante; puntual cuesta menos en meses tranquilos. Puedo comparar los dos para que el señor decida.
+E:Guarde el recibo del contador junto con los demás comprobantes. Facilita el cierre del año.
+E:Tranquilo, señor. Un plazo mayor o menor se conversa con cordialidad.
+E:Si me pasa el valor acordado, ayudo a dejarlo anotado para el mes.
+E:Reserve una parte pequeña cada mes para este pago. Así deja de pesar de una sola vez.
+E:Yo solo anoto y organizo. El pago en sí es del señor.
+E:Si quiere, preparo una lista de lo que llevar al contador en el próximo encuentro.
+@gasto-com-manutencao-do-site|gasto com a manutenção do site|gasto de mantenimiento del sitio
+p:{robo}, onde anoto o gasto com a manutenção do site?
+p:O site custa para manter, como organizo isso?
+p:Estou pagando pelo site e não sei se vale a pena
+p:Como entendo quanto o site custa por mês?
+p:Quero cortar custo do site, é possível?
+p:Será que o gasto com o site entra como despesa fixa?
+p:custo do site, onde coloco?
+p:Titan, ¿cuánto me cuesta mantener el sitio?
+p:Me ajuda a revisar o que pago pelo site, {robo}
+p:Como comparo o gasto do site com o que ele traz?
+P:Anote como despesa fixa de tecnologia, senhor, com data e comprovante de cada cobrança.
+P:Para saber se vale a pena, olhamos o custo do site ao lado do que ele traz de pedidos. Posso montar a comparação.
+P:Liste tudo o que o senhor paga ligado ao site: hospedagem, domínio, serviços. Assim vemos o total.
+P:Cortar é possível, mas com cuidado para não tirar algo de que a loja depende. Vamos examinar item por item.
+P:Calma, senhor. Primeiro enxergamos os custos. Decidir o que cortar vem depois.
+P:Se o senhor me contar o que paga, ajudo a separar o essencial do dispensável.
+P:Nada é cancelado por mim. Eu organizo os números e o senhor decide.
+P:Vale guardar as faturas do site numa pasta só. Facilita revisar uma vez por trimestre.
+P:Posso lembrar o senhor das datas de renovação, se aprovar. Assim nenhuma pega de surpresa.
+P:Respire. O site é a vitrine digital da loja, então vale cuidar dos gastos com atenção, não com pressa.
+e:{robo}, ¿dónde anoto el gasto de mantenimiento del sitio?
+e:El sitio cuesta mantenerlo, ¿cómo lo organizo?
+e:Estoy pagando por el sitio y no sé si vale la pena
+e:¿Cómo entiendo cuánto cuesta el sitio por mes?
+e:Quiero recortar el costo del sitio, ¿es posible?
+e:¿El gasto del sitio entra como gasto fijo?
+e:costo del sitio, ¿dónde lo pongo?
+e:Titan, ¿cuánto me cuesta mantener el sitio?
+e:Ayúdame a revisar lo que pago por el sitio, {robo}
+e:¿Cómo comparo el gasto del sitio con lo que trae?
+E:Anótelo como gasto fijo de tecnología, señor, con fecha y comprobante de cada cobro.
+E:Para saber si vale la pena, miramos el costo del sitio junto a lo que trae en pedidos. Puedo armar la comparación.
+E:Liste todo lo que el señor paga ligado al sitio: alojamiento, dominio, servicios. Así vemos el total.
+E:Recortar es posible, pero con cuidado de no quitar algo de lo que la tienda depende. Examinemos ítem por ítem.
+E:Tranquilo, señor. Primero vemos los costos. Decidir qué recortar viene después.
+E:Si me cuenta lo que paga, ayudo a separar lo esencial de lo prescindible.
+E:No cancelo nada yo. Organizo los números y el señor decide.
+E:Conviene guardar las facturas del sitio en una sola carpeta. Facilita revisar una vez por trimestre.
+E:Puedo recordarle las fechas de renovación, si el señor aprueba. Así ninguna llega de sorpresa.
+E:Respire. El sitio es la vitrina digital de la tienda, así que conviene cuidar los gastos con atención, no con prisa.
+@gasto-com-ferramentas-e-programas|gasto com ferramentas e programas|gasto en herramientas y programas
+p:{robo}, quanto estou gastando com programas e ferramentas?
+p:Tenho muita assinatura de programa, como organizo?
+p:Onde anoto o gasto com ferramentas da loja?
+p:Será que pago por programa que nem uso?
+p:Quero revisar o que pago de ferramentas
+p:Como separo ferramenta essencial de supérflua?
+p:programas da loja, vale tudo isso?
+p:Titan, tengo muchos programas que pagar, ¿los reviso?
+p:Me ajuda a listar as ferramentas pagas, {robo}
+p:Como cortar sem perder o que importa?
+P:Boa ideia revisar, senhor. Liste cada ferramenta, o que ela faz e quando o senhor a usou pela última vez.
+P:Anote como despesa de tecnologia, com a data da cobrança. Assim o total fica visível de uma vez.
+P:Pagar por algo que não se usa é gasto à toa. Posso ajudar a marcar o que parece parado.
+P:Essencial é o que a loja perde se faltar. O resto é supérfluo ou substituível. Vamos separar juntos.
+P:Calma, senhor. Antes de cancelar qualquer coisa, confira se alguém da equipe depende dela.
+P:Não cancelo nada por conta própria. Mostro a lista e o senhor decide.
+P:Posso montar uma tabela simples com nome, finalidade e forma de cobrança. Quer?
+P:Reveja as renovações antes das datas. Muita assinatura renova sem aviso.
+P:Se o senhor me disser o que se lembra, eu completo a lista com o que aparecer nos registros.
+P:Respire. Uma revisão por trimestre costuma bastar para manter o controle.
+e:{robo}, ¿cuánto estoy gastando en programas y herramientas?
+e:Tengo muchas suscripciones de programas, ¿cómo las organizo?
+e:¿Dónde anoto el gasto en herramientas de la tienda?
+e:¿Pagaré por programas que ni uso?
+e:Quiero revisar lo que pago en herramientas
+e:¿Cómo separo la herramienta esencial de la superflua?
+e:programas de la tienda, ¿vale todo eso?
+e:Titan, tengo muchos programas que pagar, ¿los reviso?
+e:Ayúdame a listar las herramientas de pago, {robo}
+e:¿Cómo recortar sin perder lo que importa?
+E:Buena idea revisar, señor. Liste cada herramienta, lo que hace y cuándo la usó por última vez.
+E:Anótelo como gasto de tecnología, con la fecha del cobro. Así el total queda visible de una vez.
+E:Pagar por algo que no se usa es gasto en vano. Puedo ayudar a marcar lo que parece parado.
+E:Esencial es lo que la tienda pierde si falta. Lo demás es superfluo o reemplazable. Separemos juntos.
+E:Tranquilo, señor. Antes de cancelar algo, compruebe si alguien del equipo depende de eso.
+E:No cancelo nada por mi cuenta. Muestro la lista y el señor decide.
+E:Puedo armar una tabla simple con nombre, finalidad y forma de cobro. ¿Quiere?
+E:Revise las renovaciones antes de las fechas. Muchas suscripciones renuevan sin aviso.
+E:Si me dice lo que recuerda, completo la lista con lo que aparezca en los registros.
+E:Respire. Una revisión por trimestre suele bastar para mantener el control.
+@conta-de-telefone-subiu|conta de telefone subiu|subió la cuenta del teléfono
+p:{robo}, a conta de telefone veio mais alta, por quê?
+p:O telefone da loja ficou caro, o que verifico?
+p:Como descubro o motivo da conta do celular ter subido?
+p:Posso reduzir o gasto com telefone da loja?
+p:Será que o plano está caro demais?
+p:Como comparo planos de telefone para a loja?
+p:conta do celular subiu, me ajuda
+p:Titan, la cuenta del teléfono subió, ¿qué miro?
+p:Estranhei a conta de telefone, {robo}
+p:Será que cobraram algo a mais, {robo}?
+P:Calma, senhor. Abra a fatura e procure itens novos: serviços adicionais, ligações fora do plano ou cobranças únicas.
+P:Se o senhor me contar o que aparece na fatura, ajudo a ler cada linha em linguagem simples.
+P:Pode ser mudança de plano ou uso acima do combinado. O primeiro passo é comparar com a fatura do mês anterior.
+P:Se algo parecer indevido, peça à operadora uma explicação por escrito. Posso ajudar a redigir.
+P:Para reduzir, vale ver se há linha sem uso ou serviço que ninguém pediu. Isso só se muda com a sua decisão.
+P:Para comparar planos, listamos o que a loja realmente usa: ligações, dados, número de linhas.
+P:Respire, senhor. Conta alta tem causa, e normalmente se encontra com um olhar atento.
+P:Anote o motivo quando descobrir, assim da próxima vez o susto é menor.
+P:Não contesto nada por conta própria. Eu preparo a conversa e o senhor fala com a operadora.
+P:Se quiser, monto uma lista de perguntas simples para o atendimento da operadora.
+e:{robo}, la cuenta del teléfono vino más alta, ¿por qué?
+e:El teléfono de la tienda se puso caro, ¿qué verifico?
+e:¿Cómo descubro el motivo de que la cuenta del celular subiera?
+e:¿Puedo reducir el gasto de teléfono de la tienda?
+e:¿Estará muy caro el plan?
+e:¿Cómo comparo planes de teléfono para la tienda?
+e:subió la cuenta del celular, ayúdame
+e:Titan, la cuenta del teléfono subió, ¿qué miro?
+e:Me extrañó la cuenta del teléfono, {robo}
+e:¿Habrán cobrado algo de más, {robo}?
+E:Tranquilo, señor. Abra la factura y busque ítems nuevos: servicios adicionales, llamadas fuera del plan o cobros únicos.
+E:Si me cuenta lo que aparece en la factura, ayudo a leer cada línea en lenguaje simple.
+E:Puede ser cambio de plan o uso por encima de lo acordado. El primer paso es comparar con la factura del mes anterior.
+E:Si algo parece indebido, pida a la operadora una explicación por escrito. Puedo ayudar a redactar.
+E:Para reducir, conviene ver si hay una línea sin uso o un servicio que nadie pidió. Eso solo se cambia con su decisión.
+E:Para comparar planes, listamos lo que la tienda realmente usa: llamadas, datos, número de líneas.
+E:Respire, señor. Una cuenta alta tiene causa, y normalmente se encuentra con una mirada atenta.
+E:Anote el motivo cuando lo descubra, así la próxima vez el susto es menor.
+E:No impugno nada por mi cuenta. Preparo la conversación y el señor habla con la operadora.
+E:Si quiere, armo una lista de preguntas simples para la atención de la operadora.
+@gasto-com-limpeza-da-loja|gasto com limpeza da loja|gasto de limpieza de la tienda
+p:{robo}, onde anoto o gasto com limpeza da loja?
+p:Como organizo as despesas com produtos de limpeza?
+p:Gasto muito com limpeza, será que dá para reduzir?
+p:A limpeza entra como custo da loja?
+p:Quero controlar o que gasto para manter a loja limpa
+p:Como separo o gasto de limpeza da casa e o da loja?
+p:gasto de limpeza, em qual categoria?
+p:Titan, ¿en qué categoría va el gasto de limpieza?
+p:Me ajuda a revisar a limpeza, {robo}
+p:Compro produtos de limpeza todo mês, {robo}, e agora?
+P:Anote como despesa de manutenção da loja, senhor, com data e comprovante. É a categoria mais comum.
+P:Se parte do produto serve também para a casa, separe o que é da loja. Isso mantém o lucro honesto.
+P:Para reduzir, vale ver se compra em quantidade ou se há desperdício. Posso listar perguntas para o senhor responder.
+P:Limpeza é parte do ar de luxo, senhor. Vale cortar com cuidado, sem comprometer a imagem.
+P:Calma. É um gasto pequeno e previsível. Basta registrar sempre na mesma categoria.
+P:Guarde os recibos juntos num lugar só. Assim a revisão do mês é rápida.
+P:Se o senhor me disser como paga hoje, ajudo a encaixar no registro.
+P:Posso montar uma lista simples de compras fixas do mês, para o senhor se planejar.
+P:Nada é alterado sem o seu sim. Eu apenas organizo os registros.
+P:Quer comparar o que o senhor gasta com limpeza com o que gastou nos meses anteriores? Posso preparar.
+e:{robo}, ¿dónde anoto el gasto de limpieza de la tienda?
+e:¿Cómo organizo los gastos de productos de limpieza?
+e:Gasto mucho en limpieza, ¿se podrá reducir?
+e:¿La limpieza entra como costo de la tienda?
+e:Quiero controlar lo que gasto para mantener limpia la tienda
+e:¿Cómo separo el gasto de limpieza de la casa y el de la tienda?
+e:gasto de limpieza, ¿en qué categoría?
+e:Titan, ¿en qué categoría va el gasto de limpieza?
+e:Ayúdame a revisar la limpieza, {robo}
+e:Compro productos de limpieza cada mes, {robo}, ¿y ahora?
+E:Anótelo como gasto de mantenimiento de la tienda, señor, con fecha y comprobante. Es la categoría más común.
+E:Si parte del producto sirve también para la casa, separe lo que es de la tienda. Eso mantiene honesta la ganancia.
+E:Para reducir, conviene ver si compra por cantidad o si hay desperdicio. Puedo listar preguntas para que el señor responda.
+E:La limpieza es parte del aire de lujo, señor. Conviene recortar con cuidado, sin comprometer la imagen.
+E:Tranquilo. Es un gasto pequeño y previsible. Basta registrar siempre en la misma categoría.
+E:Guarde los recibos juntos en un solo lugar. Así la revisión del mes es rápida.
+E:Si me dice cómo paga hoy, ayudo a encajarlo en el registro.
+E:Puedo armar una lista simple de compras fijas del mes, para que el señor se planifique.
+E:Nada se altera sin su visto bueno. Yo solo organizo los registros.
+E:¿Quiere comparar lo que gasta en limpieza con lo de meses anteriores? Puedo prepararlo.
+@gasto-com-fotos-das-pecas|gasto com fotos das peças|gasto en fotos de las piezas
+p:{robo}, onde anoto o gasto com as fotos das peças?
+p:Fotos profissionais valem o que custam?
+p:Como lanço o pagamento do fotógrafo?
+p:Posso tirar as fotos eu mesmo para economizar?
+p:Quero entender se o gasto com fotos traz retorno
+p:Como organizo o custo de fotos por peça?
+p:foto das pecas, quanto vale gastar?
+p:Titan, ¿vale gastar en fotos de calidad?
+p:Me ajuda a decidir sobre as fotos, {robo}
+p:Gastei com fotos e não sei onde registrar, {robo}
+P:Anote como despesa de divulgação, senhor, com data e comprovante. Fotos fazem parte da vitrine da loja.
+P:Fotos boas sustentam o ar de luxo e a confiança do cliente. Posso ajudar a medir se o gasto compensa.
+P:Fazer o senhor mesmo reduz custo, mas pede boa luz e paciência. Posso listar o que costuma fazer diferença.
+P:Para medir retorno, comparamos como as peças com foto nova foram recebidas. Posso ajudar a organizar essa conta.
+P:Se o senhor me disser quanto pagou, eu o ajudo a dividir o custo entre as peças fotografadas.
+P:Calma, senhor. Um gasto de imagem se avalia com tempo, não de um dia para o outro.
+P:Nada é contratado por mim. Eu organizo os números e o senhor decide.
+P:Vale guardar o combinado com o fotógrafo por escrito, para a conta não gerar dúvida depois.
+P:Posso montar duas opções simples, fazer em casa ou contratar, e comparar o custo das duas.
+P:Respire. Uma boa foto é investimento, mas ele precisa caber no mês.
+e:{robo}, ¿dónde anoto el gasto de las fotos de las piezas?
+e:¿Las fotos profesionales valen lo que cuestan?
+e:¿Cómo registro el pago del fotógrafo?
+e:¿Puedo sacar las fotos yo mismo para ahorrar?
+e:Quiero entender si el gasto en fotos da retorno
+e:¿Cómo organizo el costo de fotos por pieza?
+e:fotos de las piezas, ¿cuánto vale gastar?
+e:Titan, ¿vale gastar en fotos de calidad?
+e:Ayúdame a decidir sobre las fotos, {robo}
+e:Gasté en fotos y no sé dónde registrarlo, {robo}
+E:Anótelo como gasto de difusión, señor, con fecha y comprobante. Las fotos son parte de la vitrina de la tienda.
+E:Buenas fotos sostienen el aire de lujo y la confianza del cliente. Puedo ayudar a medir si el gasto compensa.
+E:Hacerlas el señor mismo reduce el costo, pero pide buena luz y paciencia. Puedo listar lo que suele marcar diferencia.
+E:Para medir el retorno, comparamos cómo fueron recibidas las piezas con foto nueva. Puedo ayudar a organizar esa cuenta.
+E:Si me dice cuánto pagó, le ayudo a dividir el costo entre las piezas fotografiadas.
+E:Tranquilo, señor. Un gasto de imagen se evalúa con tiempo, no de un día para otro.
+E:Yo no contrato nada. Organizo los números y el señor decide.
+E:Conviene guardar lo acordado con el fotógrafo por escrito, para que la cuenta no genere dudas después.
+E:Puedo armar dos opciones simples, hacerlo en casa o contratar, y comparar el costo de las dos.
+E:Respire. Una buena foto es inversión, pero tiene que caber en el mes.
+@gasto-com-correios-e-envio|gasto com correios e envio|gasto de correo y envíos
+p:{robo}, onde anoto o gasto com envio de encomendas?
+p:O gasto com correio está pesando, o que faço?
+p:Como organizo o custo de enviar pedidos?
+p:Devo cobrar o envio do cliente ou absorver?
+p:Quero entender quanto o envio come da margem
+p:Como comparo formas de enviar encomendas?
+p:custo de envio, onde anoto?
+p:Titan, los envíos me salen caros, ¿qué hago?
+p:Me ajuda com o custo de envio, {robo}
+p:Registro o frete de cada pedido, {robo}, mas não sei como somar
+P:Anote como despesa de envio, senhor, ligada ao pedido. Assim vemos quanto cada entrega custou de fato.
+P:Cobrar ou absorver é decisão de política da loja. Posso mostrar os efeitos de cada escolha na margem.
+P:Para entender o peso do envio, some o que gastou no mês e compare com o total de pedidos enviados.
+P:Compare formas de envio por segurança, prazo e custo, não só pelo preço. Peça com cuidado é peça de luxo.
+P:Calma, senhor. Envio caro costuma ter saída: embalagem mais leve, combinar com transportadora ou rever a política.
+P:Guarde os comprovantes de cada postagem. Eles servem para conferir cobranças e para o contador.
+P:Se o senhor me contar como envia hoje, ajudo a achar onde dá para economizar.
+P:Nada é alterado sem o seu sim. Eu apenas organizo e comparo.
+P:Posso preparar uma tabela simples de custo de envio por pedido. Quer?
+P:Respire. Entender o custo do envio é o primeiro passo para protegê-lo.
+e:{robo}, ¿dónde anoto el gasto de envío de encomiendas?
+e:El gasto de correo está pesando, ¿qué hago?
+e:¿Cómo organizo el costo de enviar pedidos?
+e:¿Debo cobrar el envío al cliente o absorberlo?
+e:Quiero entender cuánto se come el envío del margen
+e:¿Cómo comparo formas de enviar encomiendas?
+e:costo de envío, ¿dónde lo anoto?
+e:Titan, los envíos me salen caros, ¿qué hago?
+e:Ayúdame con el costo de envío, {robo}
+e:Registro el flete de cada pedido, {robo}, pero no sé cómo sumarlo
+E:Anótelo como gasto de envío, señor, ligado al pedido. Así vemos cuánto costó realmente cada entrega.
+E:Cobrar o absorber es una decisión de política de la tienda. Puedo mostrar los efectos de cada opción en el margen.
+E:Para entender el peso del envío, sume lo que gastó en el mes y compare con el total de pedidos enviados.
+E:Compare formas de envío por seguridad, plazo y costo, no solo por precio. Una pieza de lujo exige cuidado.
+E:Tranquilo, señor. Un envío caro suele tener salida: embalaje más liviano, acuerdo con transportista o revisar la política.
+E:Guarde los comprobantes de cada envío. Sirven para revisar cobros y para el contador.
+E:Si me cuenta cómo envía hoy, ayudo a encontrar dónde se puede ahorrar.
+E:Nada se altera sin su visto bueno. Yo solo organizo y comparo.
+E:Puedo preparar una tabla simple de costo de envío por pedido. ¿Quiere?
+E:Respire. Entender el costo del envío es el primer paso para protegerlo.
+@reembolso-ao-cliente-sair-do-caixa|reembolso ao cliente saindo do caixa|reembolso al cliente desde la caja
+p:{robo}, preciso devolver dinheiro a um cliente, como registro?
+p:O reembolso sai do caixa ou de outro lugar?
+p:Como anoto uma devolução em dinheiro?
+p:Cliente quer o dinheiro de volta, o que escrevo no caixa?
+p:Como separo o reembolso das vendas normais?
+p:Posso reembolsar do caixa do dia?
+p:devolver dinheiro ao cliente, como anota?
+p:Titan, tengo que devolver dinero a un cliente, ¿cómo lo asiento?
+p:Me ajuda com o registro de um reembolso, {robo}
+p:Fiz um reembolso e esqueci de anotar, {robo}
+P:Registre como devolução, senhor, ligada à venda original, com data e motivo. Assim o caixa fecha sem confusão.
+P:Se o senhor decidir reembolsar do caixa, anote a saída com o motivo. Se preferir outro meio, anote qual.
+P:Não misture com as vendas do dia. O reembolso tem lugar próprio, para o lucro não ficar distorcido.
+P:Guarde o comprovante ou peça ao cliente uma assinatura simples. Isso protege a loja.
+P:Se esqueceu, anote agora, dizendo que foi depois. Honestidade no registro vale mais que a pressa.
+P:Calma, senhor. Devolução é parte normal do comércio, e com registro claro não traz problema.
+P:Se o senhor me contar o motivo, ajudo a escolher a categoria certa.
+P:Eu não autorizo reembolso, senhor. Isso é decisão sua. Eu organizo o registro depois.
+P:Confira se a peça voltou em bom estado e anote isso junto. Ajuda a decidir sobre o estoque.
+P:Posso lembrar o senhor de conferir essa devolução no fechamento do dia. Quer?
+e:{robo}, tengo que devolver dinero a un cliente, ¿cómo lo registro?
+e:¿El reembolso sale de la caja o de otro lugar?
+e:¿Cómo anoto una devolución en efectivo?
+e:El cliente quiere su dinero de vuelta, ¿qué escribo en la caja?
+e:¿Cómo separo el reembolso de las ventas normales?
+e:¿Puedo reembolsar de la caja del día?
+e:devolver dinero al cliente, ¿cómo se anota?
+e:Titan, tengo que devolver dinero a un cliente, ¿cómo lo asiento?
+e:Ayúdame con el registro de un reembolso, {robo}
+e:Hice un reembolso y olvidé anotarlo, {robo}
+E:Regístrelo como devolución, señor, ligada a la venta original, con fecha y motivo. Así la caja cierra sin confusión.
+E:Si el señor decide reembolsar de la caja, anote la salida con el motivo. Si prefiere otro medio, anote cuál.
+E:No lo mezcle con las ventas del día. El reembolso tiene su lugar propio, para que la ganancia no se distorsione.
+E:Guarde el comprobante o pida al cliente una firma simple. Eso protege a la tienda.
+E:Si olvidó, anótelo ahora, diciendo que fue después. La honestidad en el registro vale más que la prisa.
+E:Tranquilo, señor. La devolución es parte normal del comercio, y con registro claro no trae problema.
+E:Si me cuenta el motivo, ayudo a elegir la categoría correcta.
+E:Yo no autorizo reembolsos, señor. Eso es decisión suya. Yo organizo el registro después.
+E:Revise si la pieza volvió en buen estado y anótelo junto. Ayuda a decidir sobre el stock.
+E:Puedo recordarle al señor revisar esta devolución en el cierre del día. ¿Quiere?
+@estorno-no-cartao|estorno no cartão|reversión en la tarjeta
+p:{robo}, preciso fazer um estorno no cartão, como funciona?
+p:O cliente pediu estorno, o que faço primeiro?
+p:Como registro um estorno nas contas?
+p:Estorno e reembolso são a mesma coisa?
+p:Quanto tempo leva um estorno aparecer para o cliente?
+p:Fiz o estorno e quero anotar direito
+p:estorno cartao, me explica
+p:Titan, un cliente quiere que revierta su pago con tarjeta, ¿cómo va?
+p:Explica o estorno, {robo}, que fico perdido
+p:O cliente reclama que o estorno não chegou, {robo}
+P:Calma, senhor. Estorno devolve o valor pelo mesmo meio de pagamento. Primeiro confirme qual foi a venda original.
+P:São parecidos, mas o estorno costuma passar pela operadora do cartão. O reembolso pode ser feito por outro meio.
+P:O prazo para aparecer depende da operadora e do banco do cliente. Se o senhor quiser, ajudo a explicar isso ao cliente com educação.
+P:Registre o estorno ligado à venda original, com data e motivo. O lucro fica certo, e o fechamento também.
+P:Guarde o comprovante que a operadora fornecer. Ele é a prova se houver dúvida depois.
+P:Eu não faço o estorno, senhor. Isso se faz na operadora com a sua autorização. Posso preparar o passo a passo.
+P:Se o cliente reclama que não chegou, confira o comprovante e oriente-o a verificar com o banco dele.
+P:Respire. Estorno é rotina de loja e, bem registrado, não traz problema nenhum.
+P:Me conte o motivo do estorno e eu ajudo a escolher a categoria no registro.
+P:Posso redigir uma mensagem gentil ao cliente explicando como o processo funciona.
+e:{robo}, necesito hacer una reversión en la tarjeta, ¿cómo funciona?
+e:El cliente pidió reversión, ¿qué hago primero?
+e:¿Cómo registro una reversión en las cuentas?
+e:¿Reversión y reembolso son lo mismo?
+e:¿Cuánto tarda en aparecerle al cliente una reversión?
+e:Hice la reversión y quiero anotarla bien
+e:reversión de tarjeta, explícame
+e:Titan, un cliente quiere que revierta su pago con tarjeta, ¿cómo va?
+e:Explícame la reversión, {robo}, que ando perdido
+e:El cliente reclama que la reversión no llegó, {robo}
+E:Tranquilo, señor. La reversión devuelve el valor por el mismo medio de pago. Primero confirme cuál fue la venta original.
+E:Son parecidos, pero la reversión suele pasar por la operadora de la tarjeta. El reembolso puede hacerse por otro medio.
+E:El plazo para que aparezca depende de la operadora y del banco del cliente. Si quiere, ayudo a explicárselo con educación.
+E:Registre la reversión ligada a la venta original, con fecha y motivo. La ganancia queda correcta, y el cierre también.
+E:Guarde el comprobante que entregue la operadora. Es la prueba si hay dudas después.
+E:Yo no hago la reversión, señor. Eso se hace en la operadora con su autorización. Puedo preparar el paso a paso.
+E:Si el cliente reclama que no llegó, revise el comprobante y oriéntelo a verificar con su banco.
+E:Respire. La reversión es rutina de tienda y, bien registrada, no trae problema alguno.
+E:Cuénteme el motivo de la reversión y ayudo a elegir la categoría en el registro.
+E:Puedo redactar un mensaje amable al cliente explicando cómo funciona el proceso.

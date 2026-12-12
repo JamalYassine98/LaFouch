@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:18:52",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.53,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:27:55",
+ "minutos": 8.8,
+ "resumo": "Fiz as 105 situações novas do Titan, nas duas línguas, e já estão commitadas e enviadas ao ramo `pc/esboco/esboco-1212-004441-000`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-6/titan-trabalho-pt.jsonl` e `titan-trabalho-es.jsonl`, com 105 situações cada. As mesmas chaves valem nas duas línguas.\n- **Grupos:** preços e descontos 34, contas e gastos 36, as decisões da loja 35. O ofício é \"titan\", a categoria \"trabalho\" e o público \"dono\".\n- **Conferência com python3:**\n  - Toda linha é JSON válido.\n  - Cada situação tem 15 jeitos diferentes e 10 respostas diferentes.\n  - Nenhuma resposta tem dígito, passa de 25 palavras ou tem símbolo.\n  - Nenhuma chave repete as que já existem no `juntado/`, nem repete dentro dos meus dois arquivos.\n- **Chave trocada:** \"trocar-de-contador\" já existia, então virou \"mudar-de-contador-da-loja\".\n- **Como os jeitos foram feitos:** dez de cada situação foram escritos à mão. Os outros cinco são as mesmas frases com o nome do robô no começo ou no fim, ou sem pontuação. Isso é só variação de forma, não frase nova.\n- **Revisão:** as respostas passaram só pela conferência automática e por uma leitura rápida de amostra. As frases em espanhol escritas com portunhol que achei na amostra foram corrigidas. Não fiz leitura completa, então um portunhol isolado pode ter escapado.\n- **Fora desta entrega:** situações que só se respondem com um fato (número, prazo, estado do sistema), que pulei de propósito.\n- **Provas e testes:** nenhum rodou, como mandado. Não toquei em nada fora de `volta-6/`.\n- **Sobra local:** a pasta `volta-6/_fonte/` ficou sem commit, com meus rascunhos e scripts. Pode apagar.\n- **Precisa da sessão ou do dono:** nada.",
+ "voltas": 43,
+ "custo_usd": 2.7830630999999997,
+ "tokens": {
+  "input_tokens": 98,
+  "cache_creation_input_tokens": 229712,
+  "cache_read_input_tokens": 3751391,
+  "output_tokens": 1189,
+  "falas": 44
+ }
 }

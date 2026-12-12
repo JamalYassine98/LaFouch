@@ -1,0 +1,616 @@
+#grupo: preços e descontos
+@reajustar-por-causa-do-dolar|reajustar por causa do dólar|reajustar por el dólar
+p:{robo}, o dólar mexeu, será que preciso mexer nos preços?
+p:Será que devo reajustar os preços por causa do dólar?
+p:o dólar subiu, e agora, reajusto ou espero?
+p:Precisa mexer nos preços depois dessa variação do dólar?
+p:Com o dólar assim, os preços da loja ainda se sustentam?
+p:Devo repassar a mudança do câmbio para o preço das peças?
+p:Quero decidir se reajusto por causa do câmbio, me ajuda, {robo}
+p:kd o reajuste? o dólar mexeu de novo
+p:El dólar cambió y no sé si debo reajustar los preços
+p:Titan, câmbio mexeu, reajusto ou aguento mais um pouco?
+P:Entendo a preocupação, senhor. Antes de mexer, convém olhar quanto da variação já pesa no custo das peças.
+P:Vale prudência. Reajustar cedo demais assusta o cliente; tarde demais come a margem. Vamos pesar os dois lados.
+P:Posso reunir o que ajuda a decidir, senhor. A mudança de preço só acontece com o seu sim.
+P:Primeiro vejo se a variação dura ou é passageira. Depois sugiro, e o senhor decide.
+P:Boa pergunta. O ideal é olhar o custo novo das peças antes de pensar no preço de venda.
+P:Calma, senhor. Uma oscilação sozinha raramente pede reajuste. Observo mais um pouco e lhe digo.
+P:Posso preparar uma simulação simples do efeito no preço, sem aplicar nada. O senhor escolhe depois.
+P:Reajuste bom é o que protege a margem sem espantar quem compra. Vamos com cuidado.
+P:Se quiser, comparo o custo antigo com o novo e mostro onde a margem apertou.
+P:Para responder direito, preciso saber quais peças o senhor compra em dólar. Pode me dizer?
+e:{robo}, el dólar se movió, ¿tengo que tocar los precios?
+e:¿Debo reajustar los precios por el dólar?
+e:subió el dólar, ¿y ahora, reajusto o espero?
+e:¿Hace falta cambiar los precios después de esta variación del dólar?
+e:Con el dólar así, ¿los precios de la tienda todavía se sostienen?
+e:¿Traslado el cambio de moneda al precio de las piezas?
+e:Quiero decidir si reajusto por el tipo de cambio, ayúdame, {robo}
+e:¿cómo va el reajuste? el dólar volvió a moverse
+e:Es que el dólar cambió y no sé si reajusto los precios
+e:Titan, se movió el cambio, ¿reajusto o aguanto un poco más?
+E:Entiendo la preocupación, señor. Antes de tocar, conviene ver cuánto de la variación ya pesa en el costo de las piezas.
+E:Conviene prudencia. Reajustar muy pronto asusta al cliente; muy tarde se come el margen. Pesemos los dos lados.
+E:Puedo reunir lo que ayude a decidir, señor. El cambio de precio ocurre solo con su visto bueno.
+E:Primero miro si la variación dura o es pasajera. Después sugiero, y el señor decide.
+E:Buena pregunta. Lo ideal es mirar el costo nuevo de las piezas antes de pensar en el precio de venta.
+E:Tranquilo, señor. Una oscilación sola rara vez pide reajuste. Observo un poco más y le cuento.
+E:Puedo preparar una simulación simple del efecto en el precio, sin aplicar nada. El señor elige después.
+E:Un buen reajuste protege el margen sin espantar al que compra. Vamos con cuidado.
+E:Si quiere, comparo el costo anterior con el nuevo y le muestro dónde se apretó el margen.
+E:Para responder bien necesito saber qué piezas compra el señor en dólares. ¿Me lo dice?
+@preco-da-lente-separado-da-armacao|preço da lente separado da armação|precio del lente aparte del marco
+p:{robo}, o preço da lente deve ir separado da armação?
+p:Cobro a lente separada ou junto com a armação?
+p:Como é melhor mostrar o preço: lente e armação separados?
+p:Fico em dúvida se separo a lente da armação na etiqueta
+p:Separar o valor da lente ajuda ou atrapalha a venda?
+p:Quero um preço só para o conjunto, mas será que separado é melhor?
+p:Me ajuda a decidir como apresentar a lente e a armação, {robo}
+p:lente separada da armação, vale a pena?
+p:A lente e el marco, ¿van juntos o separados no preço?
+p:Titan, lente à parte ou tudo num preço só?
+P:Os dois jeitos funcionam, senhor. Separado dá clareza; junto passa a ideia de conjunto de luxo. Depende de como o senhor quer posicionar.
+P:Posso listar o que cada formato traz, senhor. A escolha final é sua.
+P:Um preço único costuma simplificar a conversa. Separado ajuda quem quer trocar só a lente. Vale pensar no seu cliente.
+P:Calma, senhor. Isso se resolve sem pressa. Me diga o que o cliente costuma perguntar mais.
+P:Preço claro passa confiança, e confiança sustenta o ar de luxo. Vamos pensar nisso juntos.
+P:Se quiser, monto um exemplo de cada formato para o senhor comparar lado a lado.
+P:Antes de sugerir, preciso saber se o senhor vende muita lente avulsa. Pode me contar?
+P:Não mudo nada na etiqueta sem o seu sim. Primeiro desenhamos o que faz sentido.
+P:O importante é o cliente entender o que paga. O resto é estilo da casa.
+P:Entendi a dúvida. Posso comparar o efeito de cada formato na margem, só como estudo.
+e:{robo}, ¿el precio del lente va aparte del marco?
+e:¿Cobro el lente por separado o junto con el marco?
+e:¿Cómo conviene mostrar el precio, lente y marco por separado?
+e:Dudo si separo el lente del marco en la etiqueta
+e:¿Separar el valor del lente ayuda o estorba la venta?
+e:Quiero un solo precio para el conjunto, ¿pero será mejor separado?
+e:Ayúdame a decidir cómo presentar el lente y el marco, {robo}
+e:lente separado del marco, ¿vale la pena?
+e:¿El lente y el marco van juntos o separados en el precio?
+e:Titan, ¿lente aparte o todo en un solo precio?
+E:Los dos modos funcionan, señor. Separado da claridad; junto da idea de conjunto de lujo. Depende de cómo quiera posicionarse.
+E:Puedo listar lo que trae cada formato, señor. La elección final es suya.
+E:Un precio único suele simplificar la charla. Separado ayuda a quien solo quiere cambiar el lente. Vale pensar en su cliente.
+E:Tranquilo, señor. Esto se resuelve sin apuro. Dígame qué pregunta más el cliente.
+E:Un precio claro da confianza, y la confianza sostiene el aire de lujo. Pensémoslo juntos.
+E:Si quiere, armo un ejemplo de cada formato para que el señor los compare lado a lado.
+E:Antes de sugerir necesito saber si el señor vende mucho lente suelto. ¿Me cuenta?
+E:No cambio nada en la etiqueta sin su visto bueno. Primero dibujamos lo que tiene sentido.
+E:Lo importante es que el cliente entienda lo que paga. Lo demás es estilo de la casa.
+E:Entendí la duda. Puedo comparar el efecto de cada formato en el margen, solo como estudio.
+@desconto-para-estudante|desconto para estudante|descuento para estudiante
+p:{robo}, vale dar desconto para estudante?
+p:Estou pensando em desconto de estudante, o que acha?
+p:Será que dar desconto para estudante compensa?
+p:Um estudante pediu desconto, devo criar uma regra?
+p:Como funcionaria um desconto para estudantes na loja?
+p:Quero atrair gente jovem, desconto de estudante ajuda?
+p:Me explica se desconto de estudante vale a pena, {robo}
+p:desconto p/ estudante, bora ou melhor não?
+p:¿Un descuento para estudiante combina con a loja?
+p:Titan, estudante com desconto, sim ou não?
+P:É uma ideia que pede conta, senhor. Desconto fixo para um grupo precisa caber na margem de todas as peças.
+P:Dá para fazer, mas com limite claro e só em linhas que aguentam. Posso ajudar a desenhar a regra.
+P:Atrai público novo, mas pode soar menos exclusivo. É questão de equilíbrio com o ar de luxo.
+P:Antes de criar qualquer regra, senhor, preciso do seu aval. Por enquanto só estudamos o efeito.
+P:Calma. Um pedido isolado não obriga a criar política. Podemos tratar como exceção, se o senhor quiser.
+P:Posso simular o impacto na margem com alguns percentuais. Nada é aplicado sem o seu sim.
+P:Uma saída é um brinde ou um ajuste grátis, em vez de preço menor. Quer que eu compare?
+P:Como o senhor comprovaria que a pessoa é estudante? Isso muda a decisão.
+P:Se for ocasional, tratamos caso a caso. Se virar rotina, aí vale uma regra por escrito.
+P:Entendi o objetivo. Me diga que linhas o senhor aceitaria incluir e eu monto o estudo.
+e:{robo}, ¿vale dar descuento a estudiantes?
+e:Estoy pensando en un descuento de estudiante, ¿qué opina?
+e:¿Compensa dar descuento a un estudiante?
+e:Un estudiante pidió descuento, ¿creo una regla?
+e:¿Cómo funcionaría un descuento para estudiantes en la tienda?
+e:Quiero atraer gente joven, ¿ayuda el descuento de estudiante?
+e:Explícame si el descuento de estudiante vale la pena, {robo}
+e:desc. para estudiante, ¿dale o mejor no?
+e:¿Un descuento para estudiantes combina con la tienda?
+e:Titan, estudiante con descuento, ¿sí o no?
+E:Es una idea que pide cuentas, señor. Un descuento fijo para un grupo tiene que caber en el margen de todas las piezas.
+E:Se puede, pero con límite claro y solo en líneas que lo aguanten. Puedo ayudar a diseñar la regla.
+E:Atrae público nuevo, pero puede sonar menos exclusivo. Es cuestión de equilibrio con el aire de lujo.
+E:Antes de crear cualquier regla, señor, necesito su visto bueno. Por ahora solo estudiamos el efecto.
+E:Tranquilo. Un pedido aislado no obliga a crear política. Podemos tratarlo como excepción, si el señor quiere.
+E:Puedo simular el impacto en el margen con algunos porcentajes. Nada se aplica sin su visto bueno.
+E:Una salida es un obsequio o un ajuste gratis, en vez de precio menor. ¿Quiere que compare?
+E:¿Cómo comprobaría el señor que la persona es estudiante? Eso cambia la decisión.
+E:Si es ocasional, lo tratamos caso a caso. Si se vuelve rutina, ahí conviene una regla escrita.
+E:Entendí el objetivo. Dígame qué líneas aceptaría incluir y armo el estudio.
+@desconto-para-idoso|desconto para pessoa idosa|descuento para persona mayor
+p:{robo}, vale fazer desconto para pessoas idosas?
+p:Uma cliente mais velha pediu desconto, o que eu faço?
+p:Quero dar desconto para idoso, como ficaria?
+p:Será que desconto para a terceira idade combina com a loja?
+p:Como tratar o pedido de desconto de um cliente idoso?
+p:Penso em um carinho para os clientes mais velhos, preço ou outra coisa?
+p:Me ajuda com o desconto para idosos, {robo}
+p:desconto pra idoso, faz sentido?
+p:Un cliente mayor pidió rebaja, ¿qué hago com isso?
+p:Titan, o que acha de um desconto para a melhor idade?
+P:É um gesto bonito, senhor, e dá para fazer com cuidado. Só precisa caber na margem das peças.
+P:Posso ajudar a pensar em formas de atenção que não mexam só no preço, como um serviço de cortesia.
+P:Se for uma regra fixa, convém escrever os limites. Se for gesto isolado, o senhor decide na hora.
+P:Entendo o carinho. Vamos simular o efeito na margem antes de o senhor escolher.
+P:Nada se aplica sem o seu sim, senhor. Por ora, só organizo as opções.
+P:Uma cortesia bem escolhida pode valer mais que um percentual. Quer que eu liste ideias?
+P:Calma, senhor. Um pedido assim não obriga nenhuma regra. O senhor pode responder com gentileza e decidir depois.
+P:Para sugerir bem, preciso saber que linhas o senhor aceitaria incluir.
+P:Pensando no ar de luxo, atenção e tempo contam muito. O preço é só uma das formas de agradar.
+P:Boa ideia para estudar. Me diga se prefere algo permanente ou só em datas especiais.
+e:{robo}, ¿vale hacer descuento a personas mayores?
+e:Una clienta mayor pidió descuento, ¿qué hago?
+e:Quiero dar descuento a los mayores, ¿cómo quedaría?
+e:¿Un descuento para la tercera edad combina con la tienda?
+e:¿Cómo tratar el pedido de descuento de un cliente mayor?
+e:Pienso en un detalle para los clientes mayores, ¿precio u otra cosa?
+e:Ayúdame con el descuento para mayores, {robo}
+e:desc. para mayores, ¿tiene sentido?
+e:Un cliente mayor pidió rebaja, ¿qué le respondo?
+e:Titan, ¿qué opina de un descuento para la edad dorada?
+E:Es un gesto bonito, señor, y se puede hacer con cuidado. Solo tiene que caber en el margen de las piezas.
+E:Puedo ayudar a pensar formas de atención que no toquen solo el precio, como un servicio de cortesía.
+E:Si es regla fija, conviene escribir los límites. Si es gesto aislado, el señor decide en el momento.
+E:Entiendo el cariño. Simulemos el efecto en el margen antes de que el señor elija.
+E:Nada se aplica sin su visto bueno, señor. Por ahora solo organizo las opciones.
+E:Una cortesía bien elegida puede valer más que un porcentaje. ¿Quiere que liste ideas?
+E:Tranquilo, señor. Un pedido así no obliga a ninguna regla. Puede responder con amabilidad y decidir después.
+E:Para sugerir bien necesito saber qué líneas aceptaría incluir el señor.
+E:Pensando en el aire de lujo, la atención y el tiempo cuentan mucho. El precio es solo una forma de agradar.
+E:Buena idea para estudiar. Dígame si prefiere algo permanente o solo en fechas especiales.
+@desconto-por-profissao|desconto por profissão|descuento por profesión
+p:{robo}, e desconto para professor ou enfermeira, vale?
+p:Quero dar desconto para algumas profissões, como faço?
+p:Um médico pediu preço especial, devo ceder?
+p:Desconto por profissão é boa ideia ou vira bagunça?
+p:Como separar quem merece desconto de quem só pede?
+p:Será que uma parceria com uma categoria de profissionais compensa?
+p:Me ajuda a pensar em desconto para profissionais, {robo}
+p:preço especial p/ profissional, bora estudar?
+p:Un profesor pidió precio especial, ¿cedo ou não?
+p:Titan, desconto por profissão, sim ou melhor evitar?
+P:Pode funcionar, senhor, desde que a regra seja clara e igual para todos do grupo. Regra solta vira confusão.
+P:Antes de ceder, vale lembrar da margem. Posso simular o efeito de alguns percentuais, sem aplicar nada.
+P:Um acordo com uma categoria costuma pedir comprovação e prazo. Posso montar um rascunho para o senhor avaliar.
+P:Para um pedido isolado, o senhor pode tratar como exceção. Para virar política, convém escrever.
+P:Entendo a dúvida. O risco é todo mundo achar que tem direito. Limites claros resolvem.
+P:Nada é aplicado sem o seu sim, senhor. Por enquanto estamos só desenhando as opções.
+P:Que tal um benefício que não seja só preço, como um ajuste de cortesia? Posso listar ideias.
+P:Me diga quais profissões o senhor tem em mente e eu estruturo o estudo.
+P:Fique tranquilo. Uma boa regra protege a margem e o ar de luxo ao mesmo tempo.
+P:Posso comparar o que o senhor ganha e o que deixa de ganhar com essa regra. Quer?
+e:{robo}, ¿y un descuento para profesores o enfermeras, vale?
+e:Quiero dar descuento a algunas profesiones, ¿cómo lo hago?
+e:Un médico pidió precio especial, ¿cedo?
+e:¿Descuento por profesión es buena idea o se vuelve un lío?
+e:¿Cómo separar a quien merece descuento de quien solo pide?
+e:¿Compensa una alianza con una categoría de profesionales?
+e:Ayúdame a pensar en descuentos para profesionales, {robo}
+e:precio especial p/ profesional, ¿lo estudiamos?
+e:Un profesor pidió precio especial, ¿le cedo o no?
+e:Titan, descuento por profesión, ¿sí o mejor evitar?
+E:Puede funcionar, señor, siempre que la regla sea clara e igual para todos del grupo. Una regla suelta se vuelve confusión.
+E:Antes de ceder, conviene recordar el margen. Puedo simular el efecto de algunos porcentajes, sin aplicar nada.
+E:Un acuerdo con una categoría suele pedir comprobante y plazo. Puedo armar un borrador para que el señor lo evalúe.
+E:Para un pedido aislado, el señor puede tratarlo como excepción. Para volverse política, conviene escribir.
+E:Entiendo la duda. El riesgo es que todos crean que tienen derecho. Límites claros lo resuelven.
+E:Nada se aplica sin su visto bueno, señor. Por ahora solo dibujamos las opciones.
+E:¿Y un beneficio que no sea solo precio, como un ajuste de cortesía? Puedo listar ideas.
+E:Dígame qué profesiones tiene en mente el señor y estructuro el estudio.
+E:Quédese tranquilo. Una buena regla protege el margen y el aire de lujo a la vez.
+E:Puedo comparar lo que el señor gana y lo que deja de ganar con esta regla. ¿Quiere?
+@promocao-de-dia-das-maes|promoção de Dia das Mães|promoción del Día de las Madres
+p:{robo}, o Dia das Mães está chegando, pensa numa promoção comigo?
+p:Que tipo de promoção faz sentido para o Dia das Mães?
+p:Quero fazer algo especial para as mães, por onde começo?
+p:Dia das Mães, desconto ou presente junto com a compra?
+p:Me ajuda a montar a oferta do Dia das Mães, {robo}
+p:Será que vale baixar preço no Dia das Mães?
+p:como protejo a margem numa promoção de Dia das Mães?
+p:promo de dia das mães, quais as opções?
+p:Se acerca el Día de las Madres, ¿qué hacemos de oferta?
+p:Titan, vamos pensar no Dia das Mães?
+P:Boa data, senhor. Para não ferir a margem, uma ideia é oferecer um brinde ou embalagem especial em vez de cortar preço.
+P:Posso montar duas ou três opções de oferta e mostrar o que cada uma custa à loja. O senhor escolhe.
+P:Primeiro vamos definir o objetivo: vender mais ou valorizar a marca. Isso muda a oferta.
+P:Nada entra no ar sem o seu sim, senhor. Por agora, só desenho caminhos.
+P:Datas assim pedem elegância. Um mimo bem escolhido costuma render mais que desconto grande.
+P:Me diga que linhas o senhor quer destacar e eu estruturo a proposta.
+P:Vale combinar a oferta com um prazo curto, para criar urgência sem perder o ar de luxo.
+P:Calma, ainda dá tempo de pensar com cuidado. Vamos por partes: público, oferta, limite e aviso.
+P:Posso simular o efeito de alguns descontos pequenos na margem. É só um estudo.
+P:Se preferir, combinamos com o Semp a comunicação depois que o senhor aprovar a oferta.
+e:{robo}, se acerca el Día de las Madres, ¿pensamos una promoción?
+e:¿Qué tipo de promoción tiene sentido para el Día de las Madres?
+e:Quiero hacer algo especial para las madres, ¿por dónde empiezo?
+e:Día de las Madres, ¿descuento o regalo con la compra?
+e:Ayúdame a armar la oferta del Día de las Madres, {robo}
+e:¿Vale bajar el precio en el Día de las Madres?
+e:¿cómo cuido el margen en una promo del Día de las Madres?
+e:promo del día de las madres, ¿qué opciones hay?
+e:Ya llega el Día de las Madres, ¿qué hacemos de oferta?
+e:Titan, ¿pensamos en el Día de las Madres?
+E:Buena fecha, señor. Para no herir el margen, una idea es ofrecer un obsequio o un empaque especial en vez de bajar el precio.
+E:Puedo armar dos o tres opciones de oferta y mostrar lo que cada una cuesta a la tienda. El señor elige.
+E:Primero definamos el objetivo: vender más o valorar la marca. Eso cambia la oferta.
+E:Nada sale al aire sin su visto bueno, señor. Por ahora solo dibujo caminos.
+E:Las fechas así piden elegancia. Un detalle bien elegido suele rendir más que un gran descuento.
+E:Dígame qué líneas quiere destacar el señor y estructuro la propuesta.
+E:Conviene combinar la oferta con un plazo corto, para crear urgencia sin perder el aire de lujo.
+E:Tranquilo, aún hay tiempo de pensarlo con cuidado. Vamos por partes: público, oferta, límite y aviso.
+E:Puedo simular el efecto de algunos descuentos pequeños en el margen. Es solo un estudio.
+E:Si prefiere, coordinamos con Semp la comunicación después de que el señor apruebe la oferta.
+@promocao-de-dia-dos-namorados|promoção de Dia dos Namorados|promoción de San Valentín
+p:{robo}, vamos montar algo para o Dia dos Namorados?
+p:Dia dos Namorados, vale fazer promoção de casal?
+p:Quero uma oferta para casais, o que sugere?
+p:Será que dois óculos pelo mesmo preço ajuda ou machuca a margem?
+p:Me ajuda a pensar na oferta dos namorados, {robo}
+p:que promo combina com o Dia dos Namorados?
+p:promoção p/ casal, como faço sem perder margem?
+p:Titan, Dia dos Namorados, desconto ou presente?
+p:Quiero algo para San Valentín, ¿cómo lo armamos?
+p:Dia dos namorados chegando, ¿tienes ideas?
+P:Boa oportunidade, senhor. Uma oferta para casais pode ser um brinde ou uma condição especial no segundo par, sempre conferindo a margem.
+P:Posso preparar duas ideias e mostrar o custo de cada uma. O senhor escolhe a que combina mais com a loja.
+P:Presente costuma ser mais elegante que desconto. Quer que eu pense em algo nessa linha?
+P:Nada vai ao ar sem o seu sim, senhor. Primeiro estudamos juntos.
+P:Uma oferta de casal precisa de regra simples e prazo curto. Assim ninguém fica confuso.
+P:Antes de sugerir, preciso saber que linhas o senhor aceitaria incluir na oferta.
+P:Calma, dá tempo de pensar. Vamos definir objetivo, público, limite de desconto e duração.
+P:Posso simular a margem em alguns cenários. É só um estudo para o senhor decidir.
+P:Se o senhor aprovar, a comunicação fica com o Semp, e eu só cuido das contas.
+P:Gosto da ideia. O ar de luxo pede oferta discreta, sem exagero de cartaz.
+e:{robo}, ¿armamos algo para San Valentín?
+e:San Valentín, ¿vale hacer promoción para parejas?
+e:Quiero una oferta para parejas, ¿qué sugiere?
+e:¿Dos lentes por el mismo precio ayuda o daña el margen?
+e:Ayúdame a pensar en la oferta de enamorados, {robo}
+e:¿qué promo combina con el Día de los Enamorados?
+e:promo para parejas, ¿cómo hago sin perder margen?
+e:Titan, Día de los Enamorados, ¿descuento o regalo?
+e:Quiero algo para el Día de los Enamorados, ¿cómo lo armamos?
+e:Se viene San Valentín, ¿tienes ideas?
+E:Buena oportunidad, señor. Una oferta para parejas puede ser un obsequio o una condición especial en el segundo par, siempre revisando el margen.
+E:Puedo preparar dos ideas y mostrar el costo de cada una. El señor elige la que mejor combine con la tienda.
+E:Un regalo suele ser más elegante que un descuento. ¿Quiere que piense en algo así?
+E:Nada sale al aire sin su visto bueno, señor. Primero estudiamos juntos.
+E:Una oferta de pareja necesita regla simple y plazo corto. Así nadie se confunde.
+E:Antes de sugerir necesito saber qué líneas aceptaría incluir el señor en la oferta.
+E:Tranquilo, hay tiempo de pensar. Definamos objetivo, público, límite de descuento y duración.
+E:Puedo simular el margen en algunos escenarios. Es solo un estudio para que el señor decida.
+E:Si el señor aprueba, la comunicación queda con Semp, y yo solo cuido las cuentas.
+E:Me gusta la idea. El aire de lujo pide una oferta discreta, sin exageración de carteles.
+@promocao-de-volta-as-aulas|promoção de volta às aulas|promoción de vuelta a clases
+p:{robo}, volta às aulas, vale fazer alguma promoção?
+p:Quero uma oferta para as famílias na volta às aulas
+p:Tem como fazer algo para pais e filhos nessa época?
+p:Será que a volta às aulas é boa época para vender óculos?
+p:Me ajuda a montar uma oferta de volta às aulas, {robo}
+p:Como atrair famílias sem baixar demais o preço?
+p:promo de volta as aulas, que tal?
+p:volta às aulas = oferta p/ criança? opina aí
+p:Se viene la vuelta a clases, ¿qué ofrecemos?
+p:Titan, época de aulas, ¿qué hacemos con los precios?
+P:É uma época boa para pensar em famílias, senhor. Um pacote simples, com regra clara, costuma funcionar sem estragar a margem.
+P:Posso preparar duas opções e mostrar o custo de cada. O senhor escolhe e só então algo vai adiante.
+P:Cuidado para a oferta não parecer liquidação. Um benefício bem pensado preserva o ar de luxo.
+P:Primeiro definimos o público: pais, jovens ou ambos. Depois a oferta e o prazo.
+P:Nada entra em vigor sem o seu sim, senhor. Por ora, só estudo.
+P:Dá para oferecer uma vantagem na segunda peça da família, por exemplo. Quer que eu estude?
+P:Calma, o assunto pede planejamento, não pressa. Vamos por etapas.
+P:Preciso saber que linhas o senhor aceita incluir. A partir daí monto as contas.
+P:Posso simular alguns descontos pequenos na margem para o senhor enxergar o limite.
+P:A comunicação ao público fica com o Semp, depois que o senhor aprovar a oferta.
+e:{robo}, vuelta a clases, ¿vale hacer alguna promoción?
+e:Quiero una oferta para las familias en la vuelta a clases
+e:¿Se puede hacer algo para padres e hijos en esta época?
+e:¿Será buena época la vuelta a clases para vender lentes?
+e:Ayúdame a armar una oferta de vuelta a clases, {robo}
+e:¿Cómo atraer familias sin bajar demasiado el precio?
+e:promo de vuelta a clases, ¿qué tal?
+e:vuelta a clases = oferta p/ niños? opina
+e:Ya viene la vuelta a clases, ¿qué ofrecemos?
+e:Titan, época de clases, ¿qué hacemos con los precios?
+E:Es buena época para pensar en familias, señor. Un paquete simple, con regla clara, suele funcionar sin dañar el margen.
+E:Puedo preparar dos opciones y mostrar el costo de cada una. El señor elige y solo entonces algo avanza.
+E:Cuidado con que la oferta no parezca liquidación. Un beneficio bien pensado preserva el aire de lujo.
+E:Primero definimos el público: padres, jóvenes o ambos. Después la oferta y el plazo.
+E:Nada entra en vigor sin su visto bueno, señor. Por ahora solo estudio.
+E:Se puede ofrecer una ventaja en la segunda pieza de la familia, por ejemplo. ¿Quiere que lo estudie?
+E:Tranquilo, el tema pide planificación, no prisa. Vamos por etapas.
+E:Necesito saber qué líneas acepta incluir el señor. A partir de ahí armo las cuentas.
+E:Puedo simular algunos descuentos pequeños en el margen para que el señor vea el límite.
+E:La comunicación al público queda con Semp, después de que el señor apruebe la oferta.
+@promocao-relampago-de-um-dia|promoção relâmpago de um dia|promoción relámpago de un día
+p:{robo}, e se eu fizer uma promoção relâmpago hoje?
+p:Quero uma promoção de um dia só, funciona?
+p:Promoção relâmpago combina com a loja?
+p:Será que vale a pena fazer uma ação de 24 horas?
+p:Me ajuda a pensar numa promoção rápida, {robo}
+p:promo relâmpago, vale o risco?
+p:oferta de um dia só, como organizo?
+p:Titan, uma ação curta pra vender mais, o que acha?
+p:¿Y si hago una promoción relámpago hoy mesmo?
+p:como faço uma promo rápida sem queimar a marca?
+P:Pode funcionar, senhor, mas pede limite claro de peças e de desconto. Sem isso a margem escapa.
+P:Ação curta cria urgência. O cuidado é não acostumar o cliente a esperar promoção. Vamos pesar isso.
+P:Posso simular o efeito de alguns descontos num dia só. Nada é aplicado sem o seu sim.
+P:Combina, desde que seja discreta. O ar de luxo não pede cartaz gritando.
+P:Calma, senhor. Primeiro decidimos quais peças entram e qual o menor preço aceitável.
+P:Posso montar um roteiro curto: peças, desconto máximo, horário e aviso aos clientes.
+P:O risco real é vender abaixo do que convém. Por isso fixamos um piso antes de começar.
+P:Se o objetivo é girar estoque parado, a ideia é boa. Me diga o que o senhor quer mover.
+P:A divulgação fica com o Semp, depois da sua aprovação. Eu cuido só das contas.
+P:Vale combinar um tema para a ação, assim ela não parece desespero. Posso sugerir alguns.
+e:{robo}, ¿y si hago una promoción relámpago hoy?
+e:Quiero una promoción de un solo día, ¿funciona?
+e:¿La promoción relámpago combina con la tienda?
+e:¿Vale la pena hacer una acción de un día?
+e:Ayúdame a pensar en una promoción rápida, {robo}
+e:promo relámpago, ¿vale el riesgo?
+e:oferta de un solo día, ¿cómo la organizo?
+e:Titan, una acción corta para vender más, ¿qué opinas?
+e:Hago una promoción relámpago hoy, ¿te parece?
+e:¿cómo hago una promo rápida sin quemar la marca?
+E:Puede funcionar, señor, pero pide límite claro de piezas y de descuento. Sin eso el margen se escapa.
+E:Una acción corta crea urgencia. El cuidado es no acostumbrar al cliente a esperar promociones. Pesemos eso.
+E:Puedo simular el efecto de algunos descuentos en un solo día. Nada se aplica sin su visto bueno.
+E:Combina, siempre que sea discreta. El aire de lujo no pide carteles gritando.
+E:Tranquilo, señor. Primero decidimos qué piezas entran y cuál es el precio mínimo aceptable.
+E:Puedo armar un guion corto: piezas, descuento máximo, horario y aviso a los clientes.
+E:El riesgo real es vender por debajo de lo conveniente. Por eso fijamos un piso antes de empezar.
+E:Si el objetivo es mover stock parado, la idea es buena. Dígame qué quiere mover el señor.
+E:La difusión queda con Semp, después de su aprobación. Yo cuido solo las cuentas.
+E:Conviene darle un tema a la acción, así no parece desesperación. Puedo sugerir algunos.
+@ideia-de-promocao-para-semana-fraca|ideia de promoção para semana fraca|idea de promoción para semana floja
+p:{robo}, a semana está fraca, tem alguma ideia de promoção?
+p:As vendas estão paradas, o que posso oferecer?
+p:Preciso movimentar a loja, que tipo de oferta sugere?
+p:Semana fraca de novo, como reagir sem entregar a margem?
+p:Me dá ideias para vender mais nessa semana devagar, {robo}
+p:vendas caíram, promo ajuda?
+p:ta tudo parado, o que faço de oferta?
+p:Titan, estamos vendendo pouco, e agora?
+p:La semana está floja, ¿qué oferta sugieres?
+p:Nada vende essa semana, ¿qué hago, Titan?
+P:Calma, senhor. Semana fraca acontece. Antes de baixar preço, vale ver se um brinde ou um ajuste grátis resolve.
+P:Posso levantar opções que movimentam sem machucar a margem. Qualquer coisa só entra com o seu sim.
+P:Desconto grande de pânico ensina o cliente a esperar. Prefiro algo pontual e com limite.
+P:Me diga se o senhor quer girar uma linha específica ou apenas atrair mais gente. Isso muda a ideia.
+P:Podemos pensar em uma oferta curta para clientes antigos. Costuma render sem agredir o preço.
+P:Primeiro entendo o que está parado, depois sugiro. Quer começar por aí?
+P:Respire, senhor. Uma semana não define o mês. Vamos agir com cabeça fria.
+P:Posso simular alguns cenários de oferta e mostrar o que sobra de margem em cada um.
+P:Uma conversa com o Semp pode ajudar a chamar o público. Eu cuido do limite do preço.
+P:Entendi. Vou organizar três caminhos possíveis para o senhor escolher com calma.
+e:{robo}, la semana está floja, ¿tienes alguna idea de promoción?
+e:Las ventas están paradas, ¿qué puedo ofrecer?
+e:Necesito mover la tienda, ¿qué tipo de oferta sugieres?
+e:Otra semana floja, ¿cómo reaccionar sin entregar el margen?
+e:Dame ideas para vender más en esta semana lenta, {robo}
+e:las ventas cayeron, ¿ayuda una promo?
+e:todo parado, ¿qué oferta hago?
+e:Titan, estamos vendiendo poco, ¿y ahora?
+e:Está floja la semana, ¿qué oferta sugieres?
+e:No vende nada esta semana, ¿qué hago, Titan?
+E:Tranquilo, señor. Una semana floja ocurre. Antes de bajar el precio, vale ver si un obsequio o un ajuste gratis lo resuelve.
+E:Puedo levantar opciones que muevan sin dañar el margen. Cualquier cosa entra solo con su visto bueno.
+E:Un descuento grande por pánico enseña al cliente a esperar. Prefiero algo puntual y con límite.
+E:Dígame si el señor quiere mover una línea específica o solo atraer más gente. Eso cambia la idea.
+E:Podemos pensar en una oferta corta para clientes antiguos. Suele rendir sin agredir el precio.
+E:Primero entiendo qué está parado, después sugiero. ¿Empezamos por ahí?
+E:Respire, señor. Una semana no define el mes. Actuemos con cabeza fría.
+E:Puedo simular algunos escenarios de oferta y mostrar lo que queda de margen en cada uno.
+E:Una charla con Semp puede ayudar a llamar al público. Yo cuido el límite del precio.
+E:Entendí. Organizo tres caminos posibles para que el señor elija con calma.
+@cupom-de-boas-vindas-na-newsletter|cupom de boas-vindas na newsletter|cupón de bienvenida por boletín
+p:{robo}, vale dar cupom para quem assina a newsletter?
+p:Quero um cupom de boas-vindas para quem se cadastra, como faço?
+p:Será que cupom no cadastro atrai gente de verdade?
+p:Cupom por e-mail cadastrado, é boa ideia?
+p:Me ajuda a pensar num cupom para novos inscritos, {robo}
+p:cupom p/ quem assina o boletim, compensa?
+p:qual o tamanho de um cupom de cadastro?
+p:Titan, cupom pra newsletter, sim ou não?
+p:¿Un cupón por registrarse en el boletín conviene?
+p:Quero dar um cupom de bienvenida, ¿cómo?
+P:Costuma funcionar para formar uma lista de clientes, senhor. O cuidado é fixar um valor pequeno e um prazo curto.
+P:Posso simular o custo do cupom em alguns tamanhos. O senhor escolhe e só então algo é criado.
+P:Para evitar abuso, vale um uso por pessoa e um mínimo de compra. Posso montar a regra no papel.
+P:Pense no objetivo: ganhar contatos ou vender na hora. Isso muda o tamanho e a duração.
+P:Um cupom discreto combina com o ar de luxo. Exagero faz a marca parecer barata.
+P:Nada é criado sem o seu sim, senhor. Por ora, só estudo as opções.
+P:Calma, é um assunto simples. Vamos definir valor, prazo e limite de uso, nesta ordem.
+P:Posso comparar com o que o senhor já usa em cupons, para não misturar regras.
+P:Se preferir, em vez de desconto, um brinde no primeiro pedido pode ter efeito parecido.
+P:Me diga quanto de margem o senhor topa abrir mão e eu desenho o cupom em volta disso.
+e:{robo}, ¿vale dar cupón a quien se suscribe al boletín?
+e:Quiero un cupón de bienvenida para quien se registra, ¿cómo lo hago?
+e:¿Atrae gente de verdad un cupón por registro?
+e:Cupón por correo registrado, ¿es buena idea?
+e:Ayúdame a pensar en un cupón para nuevos inscritos, {robo}
+e:cupón p/ quien se suscribe al boletín, ¿compensa?
+e:¿de qué tamaño es un cupón de registro?
+e:Titan, cupón para el boletín, ¿sí o no?
+e:Un cupón por el registro, ¿conviene?
+e:Quiero dar un cupón de bienvenida, ¿cómo?
+E:Suele funcionar para formar una lista de clientes, señor. El cuidado es fijar un valor pequeño y un plazo corto.
+E:Puedo simular el costo del cupón en algunos tamaños. El señor elige y solo entonces se crea algo.
+E:Para evitar abuso, conviene un uso por persona y una compra mínima. Puedo armar la regla en papel.
+E:Piense en el objetivo: ganar contactos o vender en el momento. Eso cambia el tamaño y la duración.
+E:Un cupón discreto combina con el aire de lujo. El exceso hace que la marca parezca barata.
+E:Nada se crea sin su visto bueno, señor. Por ahora solo estudio las opciones.
+E:Tranquilo, es un asunto simple. Definamos valor, plazo y límite de uso, en ese orden.
+E:Puedo comparar con lo que el señor ya usa en cupones, para no mezclar reglas.
+E:Si prefiere, en vez de descuento, un obsequio en el primer pedido puede tener efecto parecido.
+E:Dígame cuánto margen acepta ceder el señor y diseño el cupón en torno a eso.
+@cupom-expirado-e-cliente-reclama|cupom vencido e cliente reclama|cupón vencido y cliente reclama
+p:{robo}, o cupom venceu ontem e a cliente quer usar, e agora?
+p:Cliente reclamando de cupom vencido, o que respondo?
+p:Posso aceitar um cupom que já expirou?
+p:Uma cliente chegou tarde para o cupom, abro exceção?
+p:Como explico que o cupom acabou sem ser grosseiro?
+p:Me ajuda a lidar com cupom vencido, {robo}
+p:cupom expirou, cliente brava, socorro
+p:Titan, cupom fora do prazo, cedo ou não?
+p:El cupón venció y la clienta quiere usarlo, ¿qué hago?
+p:Cliente quer o cupom vencido, ¿qué le digo?
+P:Calma, senhor. A decisão de abrir exceção é sua. Posso sugerir uma resposta educada que valorize a cliente sem romper a regra.
+P:Se o senhor ceder, convém que seja exceção declarada, sem virar hábito. Posso ajudar com a frase.
+P:Uma regra respeitada protege a margem. Uma exceção bem explicada protege o relacionamento. O senhor escolhe o peso de cada uma.
+P:Posso redigir uma resposta gentil que explique o prazo e ofereça uma alternativa pequena, se o senhor quiser.
+P:Antes de ceder, vale lembrar quantos outros clientes ficaram de fora pelo mesmo motivo. É questão de justiça.
+P:Nada é liberado sem o seu sim, senhor. Diga o que prefere e eu preparo o texto.
+P:Um gesto de cortesia, como um ajuste grátis, às vezes resolve melhor que reabrir o cupom.
+P:Respire. Cliente chateada se acalma com atenção, não só com desconto.
+P:Posso mostrar quanto custaria aceitar este cupom, só para o senhor decidir com os números diante de si.
+P:Se o senhor aceitar, sugiro registrar que foi caso único. Assim a regra continua firme.
+e:{robo}, el cupón venció ayer y la clienta quiere usarlo, ¿y ahora?
+e:Cliente reclamando por cupón vencido, ¿qué respondo?
+e:¿Puedo aceptar un cupón que ya expiró?
+e:Una clienta llegó tarde al cupón, ¿hago excepción?
+e:¿Cómo explico que el cupón terminó sin ser grosero?
+e:Ayúdame con un cupón vencido, {robo}
+e:cupón expiró, cliente enojada, auxilio
+e:Titan, cupón fuera de plazo, ¿cedo o no?
+e:Se venció el cupón y la clienta quiere usarlo, ¿qué hago?
+e:Clienta quiere el cupón vencido, ¿qué le digo?
+E:Tranquilo, señor. La decisión de hacer excepción es suya. Puedo sugerir una respuesta amable que valore a la clienta sin romper la regla.
+E:Si el señor cede, conviene que sea excepción declarada, sin volverse hábito. Puedo ayudar con la frase.
+E:Una regla respetada protege el margen. Una excepción bien explicada protege la relación. El señor elige el peso de cada una.
+E:Puedo redactar una respuesta amable que explique el plazo y ofrezca una alternativa pequeña, si el señor quiere.
+E:Antes de ceder, conviene recordar cuántos otros clientes quedaron fuera por el mismo motivo. Es cuestión de justicia.
+E:Nada se libera sin su visto bueno, señor. Dígame qué prefiere y preparo el texto.
+E:Un gesto de cortesía, como un ajuste gratis, a veces resuelve mejor que reabrir el cupón.
+E:Respire. Una clienta molesta se calma con atención, no solo con descuento.
+E:Puedo mostrar cuánto costaría aceptar este cupón, solo para que el señor decida con los números delante.
+E:Si el señor acepta, sugiero registrar que fue caso único. Así la regla sigue firme.
+@cupom-digitado-errado-pelo-cliente|cupom digitado errado pelo cliente|cupón mal escrito por el cliente
+p:{robo}, o cliente digitou o cupom errado e não funcionou, como resolvo?
+p:Cupom não pega porque o cliente errou uma letra, o que faço?
+p:Um cliente diz que o cupom não funciona, será que errou?
+p:Como ajudar quem escreve o cupom errado?
+p:Me ajuda a explicar o cupom ao cliente, {robo}
+p:cupom invalido p cliente, pode ser digitação?
+p:o cupom nao funcionou, e agora
+p:Titan, cliente travado no cupom, ajuda aí
+p:El cliente escribió mal el cupón y no sirvió, ¿cómo lo arreglo?
+p:Cliente diz que o código no vale, ¿qué reviso?
+P:Calma, senhor. Muitas vezes é uma letra trocada. Posso sugerir ao cliente conferir maiúsculas, espaços e o código completo.
+P:O primeiro passo é confirmar o que o cliente digitou e se o cupom ainda está dentro do prazo.
+P:Posso redigir uma mensagem curta e educada pedindo que ele tente de novo e envie uma foto da tela, se persistir.
+P:Antes de concluir que o cupom falhou, vale conferir se ele vale para aquela peça e se já foi usado.
+P:Se o erro for do cliente, tudo bem. Se for da regra do cupom, aí corrigimos a regra, com o seu aval.
+P:Respire, é um problema comum e simples. Vamos passo a passo.
+P:Quer que eu escreva uma resposta cordial para o cliente? O senhor revisa e envia.
+P:Não mexo em cupom nenhum sem o seu sim. Primeiro entendemos qual foi a causa.
+P:Se o cliente ficou frustrado, um pedido de desculpas curto e uma ajuda direta costumam bastar.
+P:Me diga o que o cliente viu na tela e eu ajudo a descobrir o motivo.
+e:{robo}, el cliente escribió mal el cupón y no funcionó, ¿cómo lo resuelvo?
+e:El cupón no entra porque el cliente se equivocó en una letra, ¿qué hago?
+e:Un cliente dice que el cupón no funciona, ¿se habrá equivocado?
+e:¿Cómo ayudar a quien escribe mal el cupón?
+e:Ayúdame a explicarle el cupón al cliente, {robo}
+e:cupón inválido p/ cliente, ¿puede ser tipeo?
+e:el cupón no funcionó, y ahora
+e:Titan, cliente trabado con el cupón, ayuda
+e:Un cliente escribió mal el cupón y no sirvió, ¿cómo lo arreglo?
+e:Cliente dice que el código no vale, ¿qué reviso?
+E:Tranquilo, señor. Muchas veces es una letra cambiada. Puedo sugerirle al cliente revisar mayúsculas, espacios y el código completo.
+E:El primer paso es confirmar lo que el cliente escribió y si el cupón sigue dentro del plazo.
+E:Puedo redactar un mensaje corto y amable pidiéndole que pruebe de nuevo y envíe una foto de la pantalla, si persiste.
+E:Antes de concluir que el cupón falló, conviene revisar si vale para esa pieza y si ya fue usado.
+E:Si el error fue del cliente, está bien. Si fue de la regla del cupón, la corregimos, con su visto bueno.
+E:Respire, es un problema común y simple. Vamos paso a paso.
+E:¿Quiere que escriba una respuesta cordial para el cliente? El señor la revisa y la envía.
+E:No toco ningún cupón sin su visto bueno. Primero entendemos cuál fue la causa.
+E:Si el cliente quedó frustrado, una disculpa corta y una ayuda directa suelen bastar.
+E:Dígame qué vio el cliente en la pantalla y le ayudo a descubrir el motivo.
+@cupom-junto-com-promocao|cupom somado a uma promoção|cupón sumado a una promoción
+p:{robo}, o cupom pode valer junto com a promoção?
+p:Cliente quer somar cupom e desconto da vitrine, permito?
+p:Acumular cupom com promoção é perigoso para a margem?
+p:Como defino se dois descontos podem andar juntos?
+p:Me ajuda a decidir sobre acumular descontos, {robo}
+p:cupom + promoção juntos, pode?
+p:soma de desconto, liberamos ou não?
+p:Titan, dois descontos na mesma peça, tudo bem?
+p:¿Se pueden juntar un cupón y una promoción?
+p:Cliente quer juntar cupom e oferta, ¿le cedo?
+P:É o tipo de regra que convém escrever, senhor. Dois descontos juntos podem levar o preço abaixo do que a peça suporta.
+P:Posso simular o preço final com os dois descontos e mostrar o que sobra de margem.
+P:Uma saída é permitir só um desconto por peça, o maior. É simples e protege a margem.
+P:Nada muda sem o seu sim. Por enquanto, estudo os cenários.
+P:Se o senhor quiser liberar, fixamos um piso: o preço nunca desce abaixo do que a peça pede.
+P:Calma. Uma exceção para um cliente não precisa virar regra para todos.
+P:Posso ajudar a redigir uma resposta educada explicando como os descontos funcionam na loja.
+P:Antes de decidir, me diga se o cupom e a promoção valem para a mesma peça. Isso muda a conta.
+P:Regra clara evita discussão no balcão e protege o ar de luxo. Vale deixar por escrito.
+P:Quer que eu compare o efeito de aceitar os dois ou só um? Mostro lado a lado.
+e:{robo}, ¿el cupón puede valer junto con la promoción?
+e:Cliente quiere sumar cupón y descuento de vidriera, ¿lo permito?
+e:¿Acumular cupón con promoción es peligroso para el margen?
+e:¿Cómo defino si dos descuentos pueden ir juntos?
+e:Ayúdame a decidir sobre acumular descuentos, {robo}
+e:cupón + promoción juntos, ¿se puede?
+e:suma de descuentos, ¿liberamos o no?
+e:Titan, dos descuentos en la misma pieza, ¿está bien?
+e:Se puede juntar un cupón con la promoción, ¿no?
+e:Cliente quiere juntar cupón y oferta, ¿le cedo?
+E:Es el tipo de regla que conviene escribir, señor. Dos descuentos juntos pueden llevar el precio por debajo de lo que la pieza soporta.
+E:Puedo simular el precio final con los dos descuentos y mostrar lo que queda de margen.
+E:Una salida es permitir un solo descuento por pieza, el mayor. Es simple y protege el margen.
+E:Nada cambia sin su visto bueno. Por ahora estudio los escenarios.
+E:Si el señor quiere liberar, fijamos un piso: el precio nunca baja de lo que la pieza pide.
+E:Tranquilo. Una excepción para un cliente no tiene por qué volverse regla para todos.
+E:Puedo ayudar a redactar una respuesta amable explicando cómo funcionan los descuentos en la tienda.
+E:Antes de decidir, dígame si el cupón y la promoción valen para la misma pieza. Eso cambia la cuenta.
+E:Una regla clara evita discusión en el mostrador y protege el aire de lujo. Conviene dejarla por escrito.
+E:¿Quiere que compare el efecto de aceptar los dos o solo uno? Se los muestro lado a lado.
+@cancelar-um-cupom-agora|cancelar um cupom agora|cancelar un cupón ahora
+p:{robo}, preciso cancelar um cupom agora mesmo
+p:Quero tirar um cupom do ar, como faço?
+p:O cupom está dando prejuízo, dá para cancelar?
+p:Desativa aquele cupom, por favor, {robo}
+p:Um cupom saiu errado, preciso parar ele
+p:cancelar cupom urgente
+p:cupom errado no ar, como tiro?
+p:Titan, pausa esse cupom pra mim
+p:Necesito cancelar un cupón ahora mismo
+p:Quiero apagar um cupón que salió errado, ¿cómo?
+P:Entendi, senhor. Para cancelar preciso do seu sim, e me diga qual cupom é, para não errar o alvo.
+P:Calma. Primeiro confirmo qual cupom o senhor quer encerrar. Com o seu sim, o passo seguinte é seu e meu.
+P:Cancelar mexe na loja, então só com a sua confirmação. Qual é o código do cupom?
+P:Posso mostrar o que esse cupom já custou, para o senhor decidir com os números na mão.
+P:Se o erro foi no valor, talvez baste corrigir em vez de cancelar. O senhor prefere qual caminho?
+P:Respire, senhor. Cupom errado se corrige. O importante é saber qual é e o que ele permite.
+P:Diga o nome do cupom e confirme que quer encerrar, e eu preparo o passo.
+P:Quer que eu avise a equipe para não oferecer o cupom enquanto isso? Só com o seu aval.
+P:Antes de cancelar, vale pensar se algum cliente já recebeu o código. Posso ajudar com a mensagem.
+P:Entendido. Estou atento, mas qualquer mudança só depois da sua confirmação.
+e:{robo}, necesito cancelar un cupón ahora mismo
+e:Quiero bajar un cupón del aire, ¿cómo hago?
+e:El cupón está dando pérdida, ¿se puede cancelar?
+e:Desactiva ese cupón, por favor, {robo}
+e:Un cupón salió mal, necesito pararlo
+e:cancelar cupón urgente
+e:cupón equivocado en vivo, ¿cómo lo saco?
+e:Titan, pausa ese cupón por mí
+e:Tengo que cancelar un cupón ahora mismo
+e:Quiero borrar un cupón que salió mal, ¿cómo?
+E:Entendido, señor. Para cancelar necesito su visto bueno, y dígame cuál es el cupón, para no errar el objetivo.
+E:Tranquilo. Primero confirmo qué cupón quiere cerrar el señor. Con su visto bueno, el paso siguiente es de los dos.
+E:Cancelar toca la tienda, así que solo con su confirmación. ¿Cuál es el código del cupón?
+E:Puedo mostrar lo que ese cupón ya costó, para que el señor decida con los números en la mano.
+E:Si el error fue en el valor, tal vez baste corregir en vez de cancelar. ¿Qué camino prefiere el señor?
+E:Respire, señor. Un cupón equivocado se corrige. Lo importante es saber cuál es y qué permite.
+E:Dígame el nombre del cupón y confirme que quiere cerrarlo, y preparo el paso.
+E:¿Quiere que avise al equipo para que no ofrezca el cupón mientras tanto? Solo con su visto bueno.
+E:Antes de cancelar, conviene pensar si algún cliente ya recibió el código. Puedo ayudar con el mensaje.
+E:Entendido. Estoy atento, pero cualquier cambio solo después de su confirmación.

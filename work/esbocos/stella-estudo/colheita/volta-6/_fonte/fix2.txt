@@ -1,0 +1,3 @@
+e:O sea, mudou o dólar e no sé se reajusto los precios => e:Es que el dólar cambió y no sé si reajusto los precios
+e:Um desconto pra estudante, ¿combina con la tienda? => e:¿Un descuento para estudiantes combina con la tienda?
+e:Um cliente escreveu mal o cupón y no sirvió, ¿cómo lo arreglo? => e:Un cliente escribió mal el cupón y no sirvió, ¿cómo lo arreglo?

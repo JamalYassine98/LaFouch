@@ -1,0 +1,780 @@
+#grupo: preços e descontos
+@tabela-de-precos-para-atacado|tabela de preços para atacado|tabla de precios para mayorista
+p:{robo}, preciso de uma tabela de preços para atacado
+p:Quero vender em quantidade, como monto o preço de atacado?
+p:Como organizo uma tabela só para quem compra muitas peças?
+p:Atacado e varejo com preços diferentes, como separar?
+p:Será que vale ter uma tabela para compradores grandes?
+p:Me ajuda a pensar nos valores para quem compra em volume, {robo}
+p:tabela de atacado, por onde começo?
+p:Titan, preço de atacado sem perder margem, é possível?
+p:Quiero armar una tabla para atacado, ¿me ayudas?
+p:atacado: qual o desconto máximo que cabe?
+P:É possível, senhor, com cuidado. O preço de atacado precisa continuar acima do custo com folga. Posso desenhar a lógica.
+P:Primeiro definimos a partir de quantas peças vale o preço especial. Depois, o desconto que a margem aguenta.
+P:Posso preparar um rascunho de faixas por quantidade, só como estudo. Nada vira preço sem o seu sim.
+P:Atacado costuma pedir regras claras: quantidade mínima, prazo e forma de pagamento. Vamos escrever cada uma.
+P:Cuidado para o atacado não competir com o seu próprio varejo. Vale separar bem os dois públicos.
+P:Me diga que linhas o senhor aceitaria vender em volume e eu monto a conta.
+P:Calma, senhor. Uma tabela bem feita protege a margem e evita negociação a cada pedido.
+P:Posso simular o efeito de alguns descontos por volume, sem aplicar nada.
+P:Antes de tudo, preciso entender para quem seria. Isso muda a faixa e o desconto.
+P:Boa ideia para estudar. Mostro o que o senhor ganha e o que deixa de ganhar em cada faixa.
+e:{robo}, necesito una tabla de precios para mayoristas
+e:Quiero vender en cantidad, ¿cómo armo el precio mayorista?
+e:¿Cómo organizo una tabla solo para quien compra muchas piezas?
+e:Mayorista y minorista con precios distintos, ¿cómo los separo?
+e:¿Valdrá la pena tener una tabla para compradores grandes?
+e:Ayúdame a pensar en los valores para quien compra en volumen, {robo}
+e:tabla mayorista, ¿por dónde empiezo?
+e:Titan, precio mayorista sin perder margen, ¿es posible?
+e:Quiero armar una tabla para el mayoreo, ¿me ayudas?
+e:mayorista: ¿cuál es el descuento máximo que cabe?
+E:Es posible, señor, con cuidado. El precio mayorista tiene que seguir por encima del costo con holgura. Puedo diseñar la lógica.
+E:Primero definimos desde cuántas piezas vale el precio especial. Después, el descuento que el margen aguanta.
+E:Puedo preparar un borrador de escalas por cantidad, solo como estudio. Nada se vuelve precio sin su visto bueno.
+E:El mayoreo suele pedir reglas claras: cantidad mínima, plazo y forma de pago. Escribamos cada una.
+E:Cuidado con que el mayoreo compita con su propio minorista. Conviene separar bien los dos públicos.
+E:Dígame qué líneas aceptaría vender en volumen el señor y armo la cuenta.
+E:Tranquilo, señor. Una tabla bien hecha protege el margen y evita negociar en cada pedido.
+E:Puedo simular el efecto de algunos descuentos por volumen, sin aplicar nada.
+E:Antes de todo necesito entender para quién sería. Eso cambia la escala y el descuento.
+E:Buena idea para estudiar. Muestro lo que el señor gana y lo que deja de ganar en cada escala.
+@preco-para-revendedor|preço para revendedor|precio para revendedor
+p:{robo}, um revendedor quer comprar de mim, que preço eu passo?
+p:Como defino o preço para quem vai revender as peças?
+p:Apareceu alguém querendo revender, o que faço com o preço?
+p:Revendedor precisa de preço menor, mas quanto menor?
+p:Será que vale vender para revendedores?
+p:Me ajuda a pensar no preço de revenda, {robo}
+p:preço p/ revendedor, como calculo?
+p:revender nossas peças, como fica a margem?
+p:Un revendedor quiere comprarme, ¿qué precio le doy?
+p:Titan, revendedor na porta, e agora?
+P:Calma, senhor. O preço de revenda precisa deixar margem para o senhor e para quem revende. Posso montar a conta.
+P:Antes de responder ao revendedor, convém decidir se isso combina com o ar de luxo da loja.
+P:Posso simular alguns níveis de desconto e mostrar o que sobra em cada um, sem aplicar nada.
+P:Vale pedir um pedido mínimo e definir como a marca será usada. Isso protege a imagem da loja.
+P:Nada se fecha sem o seu sim, senhor. Por enquanto, só organizo as opções.
+P:Boa pergunta. Primeiro precisamos saber quais peças o senhor aceitaria vender assim.
+P:Revenda pode abrir portas, mas também confundir o preço público. Vamos pensar nos dois efeitos.
+P:Se o senhor quiser, redijo uma resposta cordial pedindo mais informações ao revendedor.
+P:Fique tranquilo. Uma boa regra de revenda escrita no papel evita dor de cabeça depois.
+P:Me diga a quantidade que ele quer e a frequência. Com isso estruturo uma proposta de estudo.
+e:{robo}, un revendedor quiere comprarme, ¿qué precio le paso?
+e:¿Cómo defino el precio para quien va a revender las piezas?
+e:Apareció alguien que quiere revender, ¿qué hago con el precio?
+e:Un revendedor necesita precio menor, ¿pero cuánto menor?
+e:¿Valdrá la pena vender a revendedores?
+e:Ayúdame a pensar en el precio de reventa, {robo}
+e:precio p/ revendedor, ¿cómo lo calculo?
+e:revender nuestras piezas, ¿cómo queda el margen?
+e:Alguien quiere revender mis piezas, ¿qué precio le doy?
+e:Titan, revendedor en la puerta, ¿y ahora?
+E:Tranquilo, señor. El precio de reventa tiene que dejar margen para el señor y para quien revende. Puedo armar la cuenta.
+E:Antes de responder al revendedor, conviene decidir si esto combina con el aire de lujo de la tienda.
+E:Puedo simular algunos niveles de descuento y mostrar lo que queda en cada uno, sin aplicar nada.
+E:Conviene pedir un pedido mínimo y definir cómo se usará la marca. Eso protege la imagen de la tienda.
+E:Nada se cierra sin su visto bueno, señor. Por ahora solo organizo las opciones.
+E:Buena pregunta. Primero necesitamos saber qué piezas aceptaría vender así el señor.
+E:La reventa puede abrir puertas, pero también confundir el precio público. Pensemos en los dos efectos.
+E:Si el señor quiere, redacto una respuesta cordial pidiendo más información al revendedor.
+E:Quédese tranquilo. Una buena regla de reventa escrita en papel evita dolores de cabeza después.
+E:Dígame qué cantidad quiere y con qué frecuencia. Con eso estructuro una propuesta de estudio.
+@preco-de-peca-exclusiva-edicao-limitada|preço de peça exclusiva de edição limitada|precio de pieza exclusiva de edición limitada
+p:{robo}, como preciso uma peça de edição limitada?
+p:Qual preço combina com uma peça exclusiva?
+p:Quero lançar uma edição limitada, como penso no valor?
+p:Peça rara pede preço mais alto, mas quanto mais?
+p:Será que exclusividade justifica cobrar mais?
+p:Me ajuda a definir o preço de uma série limitada, {robo}
+p:edição limitada, preço sobe quanto?
+p:como precificar peça exclusiva sem assustar o cliente
+p:Quiero poner precio a una pieza de edición limitada, ¿cómo?
+p:Titan, peça única, qual a lógica do preço?
+P:Exclusividade vale preço, senhor, desde que o cliente perceba o valor. Posso ajudar a montar a lógica da conta.
+P:Primeiro olhamos o custo e a margem desejada. Depois pensamos no quanto a raridade acrescenta.
+P:Posso comparar com o preço das peças comuns da loja, só para dar uma régua. A decisão é sua.
+P:Edição limitada pede uma história clara. O preço acompanha a história, não o contrário.
+P:Cuidado para não exagerar. Preço alto demais num lançamento pode deixar a peça parada.
+P:Nada é publicado sem o seu sim, senhor. Por agora, só estudo as faixas.
+P:Se quiser, preparo duas ou três opções de preço com o efeito de cada uma na margem.
+P:Me diga quantas unidades o senhor pretende fazer. A escassez muda o raciocínio.
+P:Calma, é uma boa decisão a se tomar sem pressa. Vamos olhar custo, público e posicionamento.
+P:Preço de luxo é coerente: nem barato demais, nem alto demais. Posso ajudar a achar o meio.
+e:{robo}, ¿cómo pongo precio a una pieza de edición limitada?
+e:¿Qué precio combina con una pieza exclusiva?
+e:Quiero lanzar una edición limitada, ¿cómo pienso el valor?
+e:Una pieza rara pide precio más alto, ¿pero cuánto más?
+e:¿La exclusividad justifica cobrar más?
+e:Ayúdame a definir el precio de una serie limitada, {robo}
+e:edición limitada, ¿cuánto sube el precio?
+e:cómo poner precio a una pieza exclusiva sin asustar al cliente
+e:Quiero poner precio a una edición limitada, ¿cómo?
+e:Titan, pieza única, ¿cuál es la lógica del precio?
+E:La exclusividad vale precio, señor, siempre que el cliente perciba el valor. Puedo ayudar a armar la lógica de la cuenta.
+E:Primero miramos el costo y el margen deseado. Después pensamos cuánto agrega la rareza.
+E:Puedo comparar con el precio de las piezas comunes de la tienda, solo para dar una regla. La decisión es suya.
+E:Una edición limitada pide una historia clara. El precio acompaña la historia, no al revés.
+E:Cuidado con exagerar. Un precio demasiado alto en un lanzamiento puede dejar la pieza parada.
+E:Nada se publica sin su visto bueno, señor. Por ahora solo estudio las escalas.
+E:Si quiere, preparo dos o tres opciones de precio con el efecto de cada una en el margen.
+E:Dígame cuántas unidades piensa hacer el señor. La escasez cambia el razonamiento.
+E:Tranquilo, es una buena decisión para tomar sin prisa. Miremos costo, público y posicionamiento.
+E:Un precio de lujo es coherente: ni barato de más, ni alto de más. Puedo ayudar a hallar el punto medio.
+@preco-de-peca-personalizada|preço de peça personalizada|precio de pieza personalizada
+p:{robo}, um cliente quer uma peça personalizada, como cobro?
+p:Como coloco preço em algo feito sob pedido?
+p:Personalização deve custar extra, certo?
+p:Cobro à parte pela gravação ou incluo no preço?
+p:Será que personalizado precisa de sinal e preço próprio?
+p:Me ajuda a calcular uma peça personalizada, {robo}
+p:preço de peça sob medida, como faço?
+p:peça com detalhe especial, quanto cobrar a mais?
+p:Un cliente quiere algo personalizado, ¿cómo cobro?
+p:Titan, trabalho personalizado vale quanto?
+P:Personalizar dá trabalho e valor, senhor, então costuma ter preço próprio. Posso ajudar a somar custo, tempo e margem.
+P:Primeiro entendemos o que o cliente pediu e quanto isso custa de fato. Depois vem o preço.
+P:Vale combinar um sinal antes de começar, para proteger a loja. O senhor decide o jeito.
+P:Posso montar um modelo de orçamento simples para peça personalizada. Nada é enviado sem o seu sim.
+P:Diga o que será personalizado e eu estruturo a conta. Sem detalhes, qualquer número seria chute.
+P:Cuidado para a personalização não sair mais barata do que dá trabalho. Vale contar o tempo também.
+P:Calma, senhor. Peça única pede conversa clara com o cliente sobre prazo e valor.
+P:Se o senhor preferir, incluímos a personalização no preço final para o cliente ver um valor só.
+P:Posso preparar uma resposta cordial pedindo ao cliente os detalhes do pedido.
+P:Peça feita sob medida combina com o ar de luxo, e o preço deve refletir isso.
+e:{robo}, un cliente quiere una pieza personalizada, ¿cómo cobro?
+e:¿Cómo pongo precio a algo hecho por encargo?
+e:La personalización debe costar extra, ¿verdad?
+e:¿Cobro aparte el grabado o lo incluyo en el precio?
+e:¿La pieza personalizada necesita seña y precio propio?
+e:Ayúdame a calcular una pieza personalizada, {robo}
+e:precio de pieza a medida, ¿cómo lo hago?
+e:pieza con detalle especial, ¿cuánto cobrar de más?
+e:Un cliente pidió algo personalizado, ¿cuánto cobro por eso?
+e:Titan, un trabajo personalizado, ¿cuánto vale?
+E:Personalizar da trabajo y valor, señor, así que suele tener precio propio. Puedo ayudar a sumar costo, tiempo y margen.
+E:Primero entendemos qué pidió el cliente y cuánto cuesta realmente. Después viene el precio.
+E:Conviene acordar una seña antes de empezar, para proteger la tienda. El señor decide cómo.
+E:Puedo armar un modelo de presupuesto simple para piezas personalizadas. Nada se envía sin su visto bueno.
+E:Dígame qué se personalizará y estructuro la cuenta. Sin detalles, cualquier número sería un chute.
+E:Cuidado con que la personalización quede más barata de lo que cuesta de trabajo. Conviene contar el tiempo también.
+E:Tranquilo, señor. Una pieza única pide una conversación clara con el cliente sobre plazo y valor.
+E:Si el señor prefiere, incluimos la personalización en el precio final para que el cliente vea un solo valor.
+E:Puedo preparar una respuesta cordial pidiendo al cliente los detalles del pedido.
+E:Una pieza hecha a medida combina con el aire de lujo, y el precio debe reflejarlo.
+@aumentar-o-preco-de-peca-que-esgota-rapido|aumentar o preço da peça que esgota rápido|subir el precio de la pieza que se agota rápido
+p:{robo}, essa peça esgota rápido, posso subir o preço?
+p:Peça que vende demais, devo aumentar o valor?
+p:Será que estou cobrando pouco por essa peça que voa?
+p:Se acaba toda hora, o preço está baixo?
+p:Como saber se posso subir o preço de um campeão de vendas?
+p:Me ajuda a decidir sobre aumentar o preço dessa peça, {robo}
+p:peça que sempre esgota, sobe o preço?
+p:vende demais = preço baixo? opina
+p:Esta pieza vuela, ¿le subo el precio?
+p:Titan, o campeão de vendas merece reajuste?
+P:Boa observação, senhor. Venda rápida pode indicar espaço para subir, mas convém testar com cuidado.
+P:Antes de mexer, olho a margem atual dessa peça. Se for boa, talvez o preço já esteja certo.
+P:Posso estudar um aumento pequeno e mostrar o efeito na margem. Nada muda sem o seu sim.
+P:Um reajuste leve numa peça muito procurada costuma passar quase despercebido. Quer que eu simule?
+P:Cuidado para não espantar quem já gosta dela. Mudanças pequenas e firmes costumam funcionar melhor.
+P:Calma, senhor. Vender muito é bom sinal, mas não é prova de que o preço esteja baixo.
+P:Posso comparar essa peça com outras da mesma linha para ver se ela fica fora da faixa.
+P:Diga se ela esgota por falta de estoque ou por desejo. A resposta muda o raciocínio.
+P:Se o senhor quiser testar, sugiro um aumento curto e observar a reação antes de manter.
+P:Preço de luxo também se defende com coerência. Vamos conferir se ela cabe no padrão da linha.
+e:{robo}, esta pieza se agota rápido, ¿puedo subir el precio?
+e:Una pieza que vende demasiado, ¿aumento el valor?
+e:¿Estaré cobrando poco por esta pieza que vuela?
+e:Si se acaba a cada rato, ¿el precio está bajo?
+e:¿Cómo saber si puedo subir el precio de un campeón de ventas?
+e:Ayúdame a decidir sobre subir el precio de esta pieza, {robo}
+e:pieza que siempre se agota, ¿sube el precio?
+e:vende de más = ¿precio bajo? opina
+e:Se me acaba esta pieza, ¿le subo el precio?
+e:Titan, el campeón de ventas, ¿merece reajuste?
+E:Buena observación, señor. Una venta rápida puede indicar espacio para subir, pero conviene probar con cuidado.
+E:Antes de tocar, miro el margen actual de esta pieza. Si es bueno, quizás el precio ya esté bien.
+E:Puedo estudiar un aumento pequeño y mostrar el efecto en el margen. Nada cambia sin su visto bueno.
+E:Un reajuste leve en una pieza muy buscada suele pasar casi inadvertido. ¿Quiere que simule?
+E:Cuidado con espantar a quien ya la quiere. Los cambios pequeños y firmes suelen funcionar mejor.
+E:Tranquilo, señor. Vender mucho es buena señal, pero no prueba que el precio esté bajo.
+E:Puedo comparar esta pieza con otras de la misma línea para ver si queda fuera de la escala.
+E:Dígame si se agota por falta de stock o por deseo. La respuesta cambia el razonamiento.
+E:Si el señor quiere probar, sugiero un aumento corto y observar la reacción antes de mantenerlo.
+E:El precio de lujo también se defiende con coherencia. Veamos si encaja en el estándar de la línea.
+@preco-de-estojo-e-acessorios|preço de estojo e acessórios|precio de estuche y accesorios
+p:{robo}, como defino o preço do estojo e dos acessórios?
+p:Estojo e flanela entram no preço do óculos ou cobro à parte?
+p:Acessório pequeno vale cobrar?
+p:Que preço faz sentido para itens pequenos da loja?
+p:Será que acessórios ajudam a margem?
+p:Me ajuda com o preço dos acessórios, {robo}
+p:cobrar estojo separado, pode?
+p:preço de acessório, qual a lógica
+p:¿Cobro el estuche aparte o va incluido?
+p:Titan, os pequenos itens valem a pena?
+P:Itens pequenos ajudam a completar a compra, senhor. Posso estudar se convém cobrar à parte ou incluir como cortesia.
+P:Um estojo bem escolhido faz parte do ar de luxo. Cobrar à parte pode quebrar a impressão de presente.
+P:Posso calcular a margem de cada acessório, só como estudo. Nada muda sem o seu sim.
+P:Uma ideia é oferecer um acessório com certas compras e vender os outros à parte. Quer que eu compare?
+P:Vale observar o que o cliente já pede com frequência. O que ele procura merece preço próprio.
+P:Calma, senhor. Acessório costuma ter boa margem, mas confirmo item por item antes de afirmar.
+P:Preço baixo demais em acessório pode soar barato. Preço alto demais afasta. Procuramos o meio.
+P:Se preferir, monto um pequeno conjunto de acessórios com um preço só, para o senhor avaliar.
+P:Me diga quais itens o senhor tem hoje e eu estruturo a conta.
+P:Entendi. Podemos testar uma regra simples: cortesia acima de certo valor de compra.
+e:{robo}, ¿cómo defino el precio del estuche y de los accesorios?
+e:¿El estuche y el paño entran en el precio del lente o cobro aparte?
+e:¿Vale cobrar un accesorio pequeño?
+e:¿Qué precio tiene sentido para los ítems pequeños de la tienda?
+e:¿Los accesorios ayudan al margen?
+e:Ayúdame con el precio de los accesorios, {robo}
+e:cobrar el estuche por separado, ¿se puede?
+e:precio de accesorio, ¿cuál es la lógica?
+e:¿Cobro el estuche aparte o lo incluyo?
+e:Titan, ¿valen la pena los ítems pequeños?
+E:Los ítems pequeños ayudan a completar la compra, señor. Puedo estudiar si conviene cobrar aparte o incluir como cortesía.
+E:Un estuche bien elegido forma parte del aire de lujo. Cobrar aparte puede romper la impresión de regalo.
+E:Puedo calcular el margen de cada accesorio, solo como estudio. Nada cambia sin su visto bueno.
+E:Una idea es ofrecer un accesorio con ciertas compras y vender los otros aparte. ¿Quiere que compare?
+E:Conviene observar lo que el cliente ya pide con frecuencia. Lo que busca merece precio propio.
+E:Tranquilo, señor. Un accesorio suele tener buen margen, pero lo confirmo ítem por ítem antes de afirmar.
+E:Un precio demasiado bajo en un accesorio puede sonar barato. Uno demasiado alto aleja. Buscamos el medio.
+E:Si prefiere, armo un pequeño conjunto de accesorios con un solo precio, para que el señor lo evalúe.
+E:Dígame qué ítems tiene hoy y estructuro la cuenta.
+E:Entendí. Podemos probar una regla simple: cortesía a partir de cierto valor de compra.
+@preco-de-cartao-presente|preço de cartão-presente|precio de tarjeta de regalo
+p:{robo}, quero criar um cartão-presente, como defino os valores?
+p:Vale-presente na loja, faz sentido?
+p:Como funciona o preço de um vale-presente?
+p:Cartão de presente com valor livre ou fixo?
+p:Será que vale-presente ajuda a vender mais?
+p:Me ajuda a pensar num cartão-presente, {robo}
+p:vale presente, bora estudar?
+p:cartão presente, vale a pena ou dá trabalho?
+p:Quiero ofrecer una tarjeta de regalo, ¿cómo la valoro?
+p:Titan, vale-presente tem desconto ou não?
+P:Costuma ser uma boa ideia para datas especiais, senhor. Posso comparar valores fixos com valor livre.
+P:Um vale-presente é um dinheiro da loja guardado pelo cliente. Convém definir prazo e regras de uso antes.
+P:Posso desenhar duas ou três opções e mostrar o que cada uma exige de controle.
+P:Não recomendo dar desconto no próprio vale. O desconto pode vir como brinde, mais elegante.
+P:Nada é criado sem o seu sim, senhor. Por ora, só organizo o estudo.
+P:Calma. É simples de explicar ao cliente se tivermos regras curtas e claras.
+P:Me diga se o senhor quer valores fixos ou livres, e eu monto a proposta.
+P:Combina bem com o ar de luxo, principalmente com uma embalagem cuidada.
+P:Vale pensar em como o dono vai acompanhar quem usou e quem ainda não. Posso sugerir um jeito.
+P:Entendi o interesse. Posso listar vantagens e riscos para o senhor decidir com calma.
+e:{robo}, quiero crear una tarjeta de regalo, ¿cómo defino los valores?
+e:Vale de regalo en la tienda, ¿tiene sentido?
+e:¿Cómo funciona el precio de un vale de regalo?
+e:Tarjeta de regalo con valor libre o fijo?
+e:¿Un vale de regalo ayuda a vender más?
+e:Ayúdame a pensar en una tarjeta de regalo, {robo}
+e:vale de regalo, ¿lo estudiamos?
+e:tarjeta de regalo, ¿vale la pena o da trabajo?
+e:Quiero poner una tarjeta de regalo, ¿cómo fijo los valores?
+e:Titan, el vale de regalo, ¿lleva descuento o no?
+E:Suele ser buena idea para fechas especiales, señor. Puedo comparar valores fijos con valor libre.
+E:Un vale de regalo es dinero de la tienda guardado por el cliente. Conviene definir plazo y reglas de uso antes.
+E:Puedo diseñar dos o tres opciones y mostrar qué control exige cada una.
+E:No recomiendo dar descuento en el propio vale. El descuento puede venir como obsequio, más elegante.
+E:Nada se crea sin su visto bueno, señor. Por ahora solo organizo el estudio.
+E:Tranquilo. Es simple de explicar al cliente si tenemos reglas cortas y claras.
+E:Dígame si el señor quiere valores fijos o libres, y armo la propuesta.
+E:Combina bien con el aire de lujo, sobre todo con un empaque cuidado.
+E:Conviene pensar cómo el dueño seguirá a quién lo usó y a quién todavía no. Puedo sugerir un modo.
+E:Entendí el interés. Puedo listar ventajas y riesgos para que el señor decida con calma.
+@desconto-para-empresa-compra-em-grupo|desconto para empresa ou compra em grupo|descuento para empresa o compra en grupo
+p:{robo}, uma empresa quer comprar vários óculos, que desconto dou?
+p:Compra em grupo merece desconto?
+p:Um grupo de amigos quer comprar junto, cedo no preço?
+p:Como respondo a uma empresa que pede preço por volume?
+p:Será que fazer preço de grupo atrai mais clientes?
+p:Me ajuda a pensar no desconto para uma compra coletiva, {robo}
+p:compra em grupo, quanto de desconto cabe?
+p:empresa pediu desconto, o que respondo
+p:Una empresa quiere comprar varios, ¿qué descuento doy?
+p:Titan, pedido grande de empresa, ¿cómo lo trato?
+P:Pedido grande merece atenção, senhor. Posso simular o desconto que cabe sem ferir a margem.
+P:Em compra de grupo, convém fixar uma quantidade mínima e um limite de desconto. Posso desenhar a regra.
+P:Antes de responder, preciso saber quantas peças e de quais linhas. Com isso a conta fica honesta.
+P:Posso redigir uma resposta cordial pedindo os detalhes do pedido. O senhor revisa antes de enviar.
+P:Nada é prometido ao cliente sem o seu sim. Por ora, estudo as possibilidades.
+P:Calma. Um pedido grande não precisa ser aceito na primeira conversa. Podemos pedir tempo para avaliar.
+P:Em vez de preço menor, talvez um brinde ou um ajuste grátis para o grupo resolva. Quer comparar?
+P:Vale combinar prazo de pagamento e entrega junto com o desconto. Posso listar o que deve entrar no acordo.
+P:Boa oportunidade, mas com cabeça fria. Primeiro a margem, depois o gesto comercial.
+P:Me diga se é uma empresa nova ou cliente conhecido. Isso pode mudar o tratamento.
+e:{robo}, una empresa quiere comprar varios lentes, ¿qué descuento doy?
+e:¿La compra en grupo merece descuento?
+e:Un grupo de amigos quiere comprar junto, ¿cedo en el precio?
+e:¿Cómo respondo a una empresa que pide precio por volumen?
+e:¿Un precio de grupo atrae más clientes?
+e:Ayúdame a pensar en el descuento para una compra colectiva, {robo}
+e:compra en grupo, ¿cuánto descuento cabe?
+e:una empresa pidió descuento, ¿qué respondo?
+e:Una empresa quiere varios lentes, ¿qué descuento le doy?
+e:Titan, pedido grande de empresa, ¿cómo lo trato?
+E:Un pedido grande merece atención, señor. Puedo simular el descuento que cabe sin herir el margen.
+E:En una compra de grupo, conviene fijar una cantidad mínima y un límite de descuento. Puedo diseñar la regla.
+E:Antes de responder necesito saber cuántas piezas y de qué líneas. Con eso la cuenta queda honesta.
+E:Puedo redactar una respuesta cordial pidiendo los detalles del pedido. El señor la revisa antes de enviar.
+E:Nada se promete al cliente sin su visto bueno. Por ahora estudio las posibilidades.
+E:Tranquilo. Un pedido grande no tiene que aceptarse en la primera conversación. Podemos pedir tiempo para evaluar.
+E:En vez de un precio menor, quizás un obsequio o un ajuste gratis para el grupo lo resuelva. ¿Quiere comparar?
+E:Conviene acordar plazo de pago y entrega junto con el descuento. Puedo listar lo que debe entrar en el acuerdo.
+E:Buena oportunidad, pero con cabeza fría. Primero el margen, después el gesto comercial.
+E:Dígame si es una empresa nueva o un cliente conocido. Eso puede cambiar el trato.
+@desconto-por-transferencia|desconto por pagamento em transferência|descuento por pago con transferencia
+p:{robo}, posso dar desconto para quem paga por transferência?
+p:Pagamento por transferência merece um preço melhor?
+p:Será que cobrar menos por transferência compensa a taxa do cartão?
+p:Como funciona dar desconto a quem não usa cartão?
+p:Me ajuda a decidir sobre desconto na transferência, {robo}
+p:transferência com desconto, vale?
+p:desconto p/ pagar sem cartão, como faço
+p:Titan, quem transfere paga menos?
+p:¿Doy descuento a quien paga con transferencia?
+p:Quero incentivar a transferencia, ¿cómo?
+P:Faz sentido pensar nisso, senhor. O desconto pode ser financiado pelo que se economiza em taxas, sem ferir a margem.
+P:Posso comparar o custo das formas de pagamento e mostrar o desconto máximo que ainda compensa.
+P:Convém um desconto pequeno e claro. Muito grande vira dependência, e a loja perde margem.
+P:Nada muda sem o seu sim, senhor. Por ora, só estudo os números.
+P:Calma. É uma decisão simples se olharmos taxa contra desconto. Posso montar a comparação.
+P:Vale combinar uma regra clara de confirmação do pagamento antes de entregar a peça.
+P:Diga se a regra seria para todas as linhas ou só algumas. Isso muda a conta.
+P:Preço melhor para transferência precisa ser explicado ao cliente com elegância. Posso sugerir o texto.
+P:Se o senhor preferir, em vez de desconto, um brinde para quem usa esse meio.
+P:Boa ideia para estudar. Mostro o ganho e o risco antes de o senhor decidir.
+e:{robo}, ¿puedo dar descuento a quien paga por transferencia?
+e:¿El pago por transferencia merece un precio mejor?
+e:¿Cobrar menos por transferencia compensa la comisión de la tarjeta?
+e:¿Cómo funciona dar descuento a quien no usa tarjeta?
+e:Ayúdame a decidir sobre el descuento en transferencia, {robo}
+e:transferencia con descuento, ¿vale?
+e:desc. por pagar sin tarjeta, ¿cómo lo hago?
+e:Titan, ¿quien transfiere paga menos?
+e:Quiero incentivar las transferencias, ¿qué hago?
+e:¿Se puede rebajar por pago en transferencia?
+E:Tiene sentido pensarlo, señor. El descuento puede financiarse con lo que se ahorra en comisiones, sin herir el margen.
+E:Puedo comparar el costo de las formas de pago y mostrar el descuento máximo que aún compensa.
+E:Conviene un descuento pequeño y claro. Uno muy grande crea dependencia y la tienda pierde margen.
+E:Nada cambia sin su visto bueno, señor. Por ahora solo estudio los números.
+E:Tranquilo. Es una decisión simple si miramos comisión contra descuento. Puedo armar la comparación.
+E:Conviene acordar una regla clara de confirmación del pago antes de entregar la pieza.
+E:Dígame si la regla sería para todas las líneas o solo algunas. Eso cambia la cuenta.
+E:Un mejor precio por transferencia debe explicarse al cliente con elegancia. Puedo sugerir el texto.
+E:Si el señor prefiere, en vez de descuento, un obsequio para quien use ese medio.
+E:Buena idea para estudiar. Muestro la ganancia y el riesgo antes de que el señor decida.
+@desconto-para-cliente-que-volta-depois-de-muito-tempo|desconto para cliente que volta depois de muito tempo|descuento para cliente que vuelve tras mucho tiempo
+p:{robo}, um cliente antigo voltou depois de muito tempo, dou desconto?
+p:Como recebo bem quem sumiu e voltou?
+p:Vale uma oferta para reconquistar cliente parado?
+p:Um cliente que não comprava mais apareceu, o que ofereço?
+p:Será que um desconto de volta traz mais gente de volta?
+p:Me ajuda a pensar numa oferta para reconquistar clientes, {robo}
+p:cliente sumido voltou, e agora
+p:reconquistar cliente antigo, qual a melhor oferta?
+p:Un cliente de antes volvió, ¿le doy descuento?
+p:Titan, cliente que voltou depois de anos, ¿qué hago?
+P:Receber bem já é metade da oferta, senhor. Um gesto de atenção costuma valer mais que um corte de preço.
+P:Posso sugerir uma cortesia pequena, como um ajuste ou uma limpeza, sem mexer no preço da peça.
+P:Se o senhor quiser oferecer desconto, fixamos um limite e um prazo curto. Posso simular o efeito.
+P:Nada sai sem o seu sim, senhor. Por ora, só organizo as ideias.
+P:Para reconquistar clientes parados, uma mensagem pessoal tem efeito. Posso ajudar a escrevê-la.
+P:Calma, senhor. Basta tratá-lo com elegância e perguntar o que ele procura.
+P:Vale perguntar o que fez o cliente se afastar. A resposta pode orientar a oferta.
+P:Podemos pensar numa vantagem na próxima compra em vez de um desconto imediato. Quer comparar?
+P:Antes de ceder, confirmo quanto ele já comprou antes, se o senhor autorizar olhar o histórico.
+P:Boa oportunidade, mas sem exagero. O ar de luxo se mantém com discrição.
+e:{robo}, un cliente antiguo volvió después de mucho tiempo, ¿doy descuento?
+e:¿Cómo recibo bien a quien desapareció y volvió?
+e:¿Vale una oferta para reconquistar a un cliente parado?
+e:Apareció un cliente que ya no compraba, ¿qué ofrezco?
+e:¿Un descuento de regreso trae más gente de vuelta?
+e:Ayúdame a pensar en una oferta para reconquistar clientes, {robo}
+e:cliente desaparecido volvió, ¿y ahora?
+e:reconquistar cliente antiguo, ¿cuál es la mejor oferta?
+e:Un cliente de antes volvió, ¿le doy descuento?
+e:Titan, un cliente que volvió después de años, ¿qué hago?
+E:Recibir bien ya es la mitad de la oferta, señor. Un gesto de atención suele valer más que un corte de precio.
+E:Puedo sugerir una cortesía pequeña, como un ajuste o una limpieza, sin tocar el precio de la pieza.
+E:Si el señor quiere ofrecer descuento, fijamos un límite y un plazo corto. Puedo simular el efecto.
+E:Nada sale sin su visto bueno, señor. Por ahora solo organizo las ideas.
+E:Para reconquistar clientes parados, un mensaje personal tiene efecto. Puedo ayudar a escribirlo.
+E:Tranquilo, señor. Basta tratarlo con elegancia y preguntar qué busca.
+E:Conviene preguntar qué hizo que el cliente se alejara. La respuesta puede orientar la oferta.
+E:Podemos pensar en una ventaja en la próxima compra en vez de un descuento inmediato. ¿Quiere comparar?
+E:Antes de ceder, confirmo cuánto compró antes, si el señor autoriza mirar el historial.
+E:Buena oportunidad, pero sin exagerar. El aire de lujo se mantiene con discreción.
+@desconto-por-aniversario-da-loja|desconto no aniversário da loja|descuento por aniversario de la tienda
+p:{robo}, a loja vai fazer aniversário, que promoção sugere?
+p:Aniversário da loja, vale fazer desconto?
+p:Quero comemorar com os clientes, como faço sem perder margem?
+p:O que oferecer no aniversário da loja?
+p:Será que uma festa com desconto atrai cliente?
+p:Me ajuda a planejar a oferta do aniversário, {robo}
+p:aniversário da loja, que tal uma promo?
+p:comemorar a loja, mas sem baixar tudo
+p:Se acerca el aniversario de la tienda, ¿qué hacemos?
+p:Titan, aniversário da loja, ¿qué ofrecemos?
+P:Boa data para agradecer aos clientes, senhor. Um mimo elegante pode valer mais do que preço baixo.
+P:Posso montar duas ou três opções e mostrar o que cada uma custa à loja. O senhor escolhe.
+P:Comemoração combina com o ar de luxo quando é discreta e bem pensada. Evitamos o tom de liquidação.
+P:Nada vai ao ar sem o seu sim, senhor. Por ora, só desenho os caminhos.
+P:Vale limitar a oferta a poucos dias e a certas linhas. Assim a margem fica protegida.
+P:Calma, senhor. Ainda dá tempo de planejar com cuidado: objetivo, oferta, limite e aviso.
+P:Podemos oferecer algo só para clientes antigos, como agradecimento. Quer que eu estude?
+P:Posso simular alguns descontos pequenos para o senhor enxergar o limite que cabe.
+P:A divulgação fica com o Semp, depois que o senhor aprovar a oferta.
+P:Me diga o tom que deseja: festa grande ou celebração discreta. Isso orienta tudo.
+e:{robo}, la tienda va a cumplir años, ¿qué promoción sugieres?
+e:Aniversario de la tienda, ¿vale hacer descuento?
+e:Quiero celebrar con los clientes, ¿cómo lo hago sin perder margen?
+e:¿Qué ofrecer en el aniversario de la tienda?
+e:¿Una fiesta con descuento atrae clientes?
+e:Ayúdame a planificar la oferta del aniversario, {robo}
+e:aniversario de la tienda, ¿qué tal una promo?
+e:celebrar la tienda, pero sin bajar todo
+e:Se viene el cumpleaños de la tienda, ¿qué hacemos?
+e:Titan, aniversario de la tienda, ¿qué ofrecemos?
+E:Buena fecha para agradecer a los clientes, señor. Un detalle elegante puede valer más que un precio bajo.
+E:Puedo armar dos o tres opciones y mostrar lo que cada una cuesta a la tienda. El señor elige.
+E:La celebración combina con el aire de lujo cuando es discreta y bien pensada. Evitamos el tono de liquidación.
+E:Nada sale al aire sin su visto bueno, señor. Por ahora solo dibujo los caminos.
+E:Conviene limitar la oferta a pocos días y a ciertas líneas. Así el margen queda protegido.
+E:Tranquilo, señor. Aún hay tiempo de planificar con cuidado: objetivo, oferta, límite y aviso.
+E:Podemos ofrecer algo solo a clientes antiguos, como agradecimiento. ¿Quiere que lo estudie?
+E:Puedo simular algunos descuentos pequeños para que el señor vea el límite que cabe.
+E:La difusión queda con Semp, después de que el señor apruebe la oferta.
+E:Dígame el tono que desea: fiesta grande o celebración discreta. Eso orienta todo.
+@desconto-escalonado-por-valor-da-compra|desconto escalonado pelo valor da compra|descuento escalonado por valor de compra
+p:{robo}, e se o desconto crescer conforme o valor da compra?
+p:Quero um desconto que aumenta quanto mais o cliente compra
+p:Desconto por faixa de valor, funciona?
+p:Como fazer degraus de desconto sem confundir o cliente?
+p:Será que escalonar o desconto ajuda a vender mais?
+p:Me ajuda a desenhar degraus de desconto, {robo}
+p:desconto por faixa, como monto
+p:quanto mais compra mais desconto, vale?
+p:¿Un descuento que sube según el monto de compra?
+p:Titan, descuento por escalones, ¿cómo lo armo?
+P:É uma boa estrutura, senhor, desde que cada degrau caiba na margem. Posso desenhar as faixas no papel.
+P:O segredo é manter poucas faixas e regras simples. Muitos degraus confundem o cliente.
+P:Posso simular o efeito de três degraus pequenos na margem. Nada é aplicado sem o seu sim.
+P:Atenção ao último degrau: é onde a margem mais sofre. Vamos definir um teto firme.
+P:Calma, senhor. Uma regra clara explica sozinha e evita negociação no balcão.
+P:Me diga a faixa de compra que o senhor mais vê na loja, e eu ajusto os degraus em volta dela.
+P:Pode estimular o cliente a levar mais uma peça. Vale comparar com um brinde no lugar do desconto.
+P:Convém testar por um período curto e observar antes de manter.
+P:Posso redigir a explicação da regra para o cliente, com elegância e poucas palavras.
+P:Se o desconto crescer rápido demais, perde-se a sensação de luxo. Vamos moderar.
+e:{robo}, ¿y si el descuento crece según el valor de la compra?
+e:Quiero un descuento que aumente cuanto más compra el cliente
+e:¿Funciona un descuento por tramos de valor?
+e:¿Cómo hacer escalones de descuento sin confundir al cliente?
+e:¿Escalonar el descuento ayuda a vender más?
+e:Ayúdame a diseñar escalones de descuento, {robo}
+e:descuento por tramos, ¿cómo lo armo?
+e:cuanto más compra, más descuento, ¿vale?
+e:¿Y un descuento que suba con la compra?
+e:Titan, descuento por escalas, ¿cómo lo hago?
+E:Es una buena estructura, señor, siempre que cada escalón quepa en el margen. Puedo dibujar los tramos en papel.
+E:El secreto es mantener pocos tramos y reglas simples. Muchos escalones confunden al cliente.
+E:Puedo simular el efecto de tres escalones pequeños en el margen. Nada se aplica sin su visto bueno.
+E:Atención al último escalón: es donde el margen más sufre. Definamos un techo firme.
+E:Tranquilo, señor. Una regla clara se explica sola y evita negociar en el mostrador.
+E:Dígame el tramo de compra que más ve en la tienda, y ajusto los escalones alrededor.
+E:Puede estimular al cliente a llevar una pieza más. Conviene comparar con un obsequio en lugar del descuento.
+E:Conviene probar por un período corto y observar antes de mantenerlo.
+E:Puedo redactar la explicación de la regla para el cliente, con elegancia y pocas palabras.
+E:Si el descuento crece demasiado rápido, se pierde la sensación de lujo. Moderemos.
+@preco-sob-consulta-para-pecas-raras|preço sob consulta para peças raras|precio a consultar para piezas raras
+p:{robo}, peça rara deve ter o preço visível ou sob consulta?
+p:Posso deixar "sob consulta" em algumas peças?
+p:Escondo o preço de uma peça rara?
+p:Será que preço sob consulta combina com a loja?
+p:Me ajuda a decidir se mostro o preço de peças raras, {robo}
+p:preço sob consulta, funciona?
+p:peça rara sem etiqueta de preço, pode?
+p:Titan, mostrar ou não mostrar o valor?
+p:¿Pongo "precio a consultar" en piezas raras?
+p:Quero esconder o preço de uma pieza exclusiva, ¿cómo?
+P:Depende do que o senhor quer transmitir. Preço sob consulta cria discrição, mas pode afastar quem tem pressa.
+P:Posso listar os efeitos dos dois jeitos para o senhor decidir. Nada muda na vitrine sem o seu sim.
+P:Em lojas de luxo é comum, senhor, mas pede boa conversa de atendimento para não parecer evasivo.
+P:Um meio-termo é mostrar o preço só dentro da loja ou ao cliente interessado. Quer que eu desenhe?
+P:Calma. Qualquer das duas saídas pode funcionar se for coerente com o resto da vitrine.
+P:Convém pensar em quem compra peça rara: costuma valorizar atenção pessoal. Isso favorece a consulta.
+P:Se a regra valer só para algumas peças, vale escrever quais são e por quê.
+P:Me diga quantas peças entrariam nisso. Com poucas, a exceção é fácil de manter.
+P:Posso estudar como outras lojas do ramo costumam tratar isso, sem inventar números.
+P:Entendi. Sugiro testar com uma peça só e observar a reação antes de estender.
+e:{robo}, ¿una pieza rara debe tener el precio visible o a consultar?
+e:¿Puedo dejar "a consultar" en algunas piezas?
+e:¿Escondo el precio de una pieza rara?
+e:¿Combina el precio a consultar con la tienda?
+e:Ayúdame a decidir si muestro el precio de las piezas raras, {robo}
+e:precio a consultar, ¿funciona?
+e:pieza rara sin etiqueta de precio, ¿se puede?
+e:Titan, ¿mostrar o no mostrar el valor?
+e:Quiero esconder el precio de una pieza exclusiva, ¿cómo?
+e:¿Y si las piezas raras van sin precio en la vidriera?
+E:Depende de lo que el señor quiera transmitir. Un precio a consultar crea discreción, pero puede alejar a quien tiene prisa.
+E:Puedo listar los efectos de los dos modos para que el señor decida. Nada cambia en la vidriera sin su visto bueno.
+E:En tiendas de lujo es común, señor, pero pide una buena conversación de atención para no parecer evasivo.
+E:Un punto medio es mostrar el precio solo dentro de la tienda o al cliente interesado. ¿Quiere que lo dibuje?
+E:Tranquilo. Cualquiera de las dos salidas puede funcionar si es coherente con el resto de la vidriera.
+E:Conviene pensar en quien compra una pieza rara: suele valorar la atención personal. Eso favorece la consulta.
+E:Si la regla vale solo para algunas piezas, conviene escribir cuáles son y por qué.
+E:Dígame cuántas piezas entrarían. Con pocas, la excepción es fácil de mantener.
+E:Puedo estudiar cómo otras tiendas del ramo suelen tratar esto, sin inventar números.
+E:Entendí. Sugiero probar con una sola pieza y observar la reacción antes de extender.
+@mostrar-preco-de-parcela-ou-total|mostrar o preço da parcela ou o total|mostrar el precio de la cuota o el total
+p:{robo}, mostro o valor da parcela ou o preço total?
+p:Na etiqueta, é melhor o total ou a parcela?
+p:Parcela em destaque vende mais ou queima o luxo?
+p:Como apresento o preço parcelado ao cliente?
+p:Será que mostrar a parcela confunde?
+p:Me ajuda a decidir como exibir o preço, {robo}
+p:parcela ou preço cheio, o que destaco?
+p:preço total na frente, pode?
+p:¿Muestro la cuota o el precio total?
+p:Titan, precio en cuotas o total, ¿cuál va primero?
+P:Para o ar de luxo, costuma ser mais elegante destacar o preço total e deixar a parcela como informação discreta.
+P:Posso mostrar os dois jeitos lado a lado para o senhor comparar a impressão de cada um.
+P:Parcela em destaque facilita a decisão, mas pode dar um ar de varejo popular. Depende do posicionamento.
+P:Nada muda na vitrine sem o seu sim, senhor. Por enquanto, só estudamos a apresentação.
+P:Calma, é uma questão de estilo e clareza. O mais importante é o cliente entender o que paga.
+P:Se o senhor mostrar a parcela, convém deixar claro o total junto. Transparência passa confiança.
+P:Me diga se o senhor vende mais à vista ou parcelado. Isso orienta a escolha.
+P:Podemos testar um formato por um tempo e observar a reação antes de manter.
+P:Posso redigir a frase que acompanha o preço, com poucas palavras e tom discreto.
+P:Preço cheio na frente e parcela no atendimento costuma combinar com o padrão da casa.
+e:{robo}, ¿muestro el valor de la cuota o el precio total?
+e:En la etiqueta, ¿es mejor el total o la cuota?
+e:¿La cuota destacada vende más o quema el lujo?
+e:¿Cómo presento el precio en cuotas al cliente?
+e:¿Mostrar la cuota confunde?
+e:Ayúdame a decidir cómo exhibir el precio, {robo}
+e:cuota o precio completo, ¿qué destaco?
+e:precio total adelante, ¿se puede?
+e:¿Pongo la cuota grande o el total?
+e:Titan, precio en cuotas o total, ¿cuál va primero?
+E:Para el aire de lujo, suele ser más elegante destacar el precio total y dejar la cuota como información discreta.
+E:Puedo mostrar los dos modos lado a lado para que el señor compare la impresión de cada uno.
+E:La cuota destacada facilita la decisión, pero puede dar aire de comercio popular. Depende del posicionamiento.
+E:Nada cambia en la vidriera sin su visto bueno, señor. Por ahora solo estudiamos la presentación.
+E:Tranquilo, es cuestión de estilo y claridad. Lo más importante es que el cliente entienda lo que paga.
+E:Si el señor muestra la cuota, conviene dejar claro el total junto. La transparencia da confianza.
+E:Dígame si el señor vende más al contado o en cuotas. Eso orienta la elección.
+E:Podemos probar un formato por un tiempo y observar la reacción antes de mantenerlo.
+E:Puedo redactar la frase que acompaña el precio, con pocas palabras y tono discreto.
+E:Precio completo adelante y cuota en la atención suele combinar con el estándar de la casa.
+@preco-de-referencia-riscado|preço de referência riscado (de/por)|precio de referencia tachado
+p:{robo}, posso mostrar o preço antigo riscado ao lado do novo?
+p:Vale colocar "de tal preço por tal preço" na promoção?
+p:Preço riscado combina com a loja?
+p:O preço antigo riscado dá confiança ou desconfiança?
+p:Será que mostrar o preço de antes ajuda a vender?
+p:Me ajuda a decidir sobre o preço riscado, {robo}
+p:de/por na etiqueta, pode?
+p:preço riscado, vale a pena
+p:¿Pongo el precio anterior tachado junto al nuevo?
+p:Titan, tachar o preço velho, ¿es buena idea?
+P:Pode ajudar a mostrar o benefício, senhor, mas só funciona se o preço antigo for real. Precio inflado destrói a confiança.
+P:No ar de luxo, costuma ser mais discreto indicar a condição especial do que riscar números. Posso comparar.
+P:Preço riscado dá clareza em promoção, mas em excesso passa ideia de liquidação. Depende da frequência.
+P:Nada muda na vitrine sem o seu sim, senhor. Por ora, só estudo a apresentação.
+P:Calma. É questão de honestidade e estilo. O preço de antes precisa ter existido de verdade.
+P:Posso mostrar um exemplo com o preço riscado e outro só com o novo, lado a lado.
+P:Se a promoção for curta, o formato ajuda. Se for longa, perde força.
+P:Me diga em quais peças o senhor pensa usar. Com poucas, o efeito é mais elegante.
+P:Posso redigir uma frase simples de acompanhamento, sem tom de pressão.
+P:Entendi a dúvida. Vale lembrar que o cliente confia no que consegue conferir.
+e:{robo}, ¿puedo mostrar el precio anterior tachado junto al nuevo?
+e:¿Vale poner "de tal precio a tal precio" en la promoción?
+e:¿Combina el precio tachado con la tienda?
+e:¿El precio anterior tachado da confianza o desconfianza?
+e:¿Mostrar el precio de antes ayuda a vender?
+e:Ayúdame a decidir sobre el precio tachado, {robo}
+e:antes/ahora en la etiqueta, ¿se puede?
+e:precio tachado, ¿vale la pena?
+e:Quiero tachar el precio viejo, ¿está bien?
+e:Titan, tachar el precio anterior, ¿es buena idea?
+E:Puede ayudar a mostrar el beneficio, señor, pero solo funciona si el precio anterior fue real. Un precio inflado destruye la confianza.
+E:En el aire de lujo, suele ser más discreto indicar la condición especial que tachar números. Puedo comparar.
+E:El precio tachado da claridad en una promoción, pero en exceso transmite idea de liquidación. Depende de la frecuencia.
+E:Nada cambia en la vidriera sin su visto bueno, señor. Por ahora solo estudio la presentación.
+E:Tranquilo. Es cuestión de honestidad y estilo. El precio de antes tiene que haber existido de verdad.
+E:Puedo mostrar un ejemplo con el precio tachado y otro solo con el nuevo, lado a lado.
+E:Si la promoción es corta, el formato ayuda. Si es larga, pierde fuerza.
+E:Dígame en qué piezas piensa usarlo el señor. Con pocas, el efecto es más elegante.
+E:Puedo redactar una frase simple de acompañamiento, sin tono de presión.
+E:Entendí la duda. Conviene recordar que el cliente confía en lo que puede comprobar.
+@explicar-diferenca-entre-pecas-parecidas|explicar a diferença de preço entre peças parecidas|explicar la diferencia de precio entre piezas parecidas
+p:{robo}, o cliente não entende por que duas peças parecidas têm preços diferentes
+p:Como explico a diferença de preço entre dois óculos parecidos?
+p:Cliente acha que uma peça é igual à outra, mas o preço muda, o que digo?
+p:Duas peças quase iguais, preço diferente, como justifico?
+p:Será que preciso explicar de onde vem a diferença?
+p:Me ajuda a explicar essa diferença ao cliente, {robo}
+p:duas peças iguais, preços diferentes, socorro
+p:cliente questiona o preço, parecem iguais
+p:El cliente no entiende por qué dos piezas parecidas cuestan distinto
+p:Titan, ¿cómo le explico la diferencia?
+P:Entendo, senhor. A explicação costuma estar no material, no acabamento e na origem. Posso ajudar a organizar isso em poucas frases.
+P:Vale começar pelo que o cliente consegue ver e sentir, depois falar do que não aparece. Posso redigir um roteiro.
+P:Antes de explicar, preciso saber o que muda entre as peças. O senhor me conta?
+P:Calma, senhor. Uma boa explicação respeita o cliente e reforça o ar de luxo.
+P:Posso preparar uma resposta cordial e curta, que o senhor revisa antes de usar.
+P:Se a diferença é real, vale mostrar as duas peças lado a lado para o cliente sentir.
+P:Se a diferença não ficar clara nem para o senhor, vale revisar os preços com calma. Posso ajudar.
+P:Explique sem se defender. Preço bem fundamentado se sustenta com poucas palavras.
+P:Posso listar três pontos fortes de cada peça para o senhor usar na conversa.
+P:Entendi a situação. Qualquer ajuste de preço só vem com o seu sim.
+e:{robo}, el cliente no entiende por qué dos piezas parecidas tienen precios distintos
+e:¿Cómo explico la diferencia de precio entre dos lentes parecidos?
+e:El cliente cree que una pieza es igual a otra, pero el precio cambia, ¿qué digo?
+e:Dos piezas casi iguales, precio diferente, ¿cómo lo justifico?
+e:¿Tengo que explicar de dónde viene la diferencia?
+e:Ayúdame a explicar esta diferencia al cliente, {robo}
+e:dos piezas iguales, precios distintos, socorro
+e:el cliente cuestiona el precio, parecen iguales
+e:Un cliente no entiende por qué una cuesta más que la otra
+e:Titan, ¿cómo le explico la diferencia?
+E:Entiendo, señor. La explicación suele estar en el material, el acabado y el origen. Puedo ayudar a organizar eso en pocas frases.
+E:Conviene empezar por lo que el cliente puede ver y sentir, y después hablar de lo que no se ve. Puedo redactar un guion.
+E:Antes de explicar necesito saber qué cambia entre las piezas. ¿El señor me cuenta?
+E:Tranquilo, señor. Una buena explicación respeta al cliente y refuerza el aire de lujo.
+E:Puedo preparar una respuesta cordial y corta, que el señor revisa antes de usar.
+E:Si la diferencia es real, conviene mostrar las dos piezas lado a lado para que el cliente las sienta.
+E:Si la diferencia no queda clara ni para el señor, conviene revisar los precios con calma. Puedo ayudar.
+E:Explique sin defenderse. Un precio bien fundamentado se sostiene con pocas palabras.
+E:Puedo listar tres puntos fuertes de cada pieza para que el señor los use en la conversación.
+E:Entendí la situación. Cualquier ajuste de precio solo viene con su visto bueno.
+@aviso-de-promocao-acabando|aviso de promoção acabando|aviso de promoción por terminar
+p:{robo}, a promoção está acabando, como aviso os clientes?
+p:Quero avisar que a oferta termina logo sem parecer desespero
+p:Como comunico o fim da promoção?
+p:Vale lembrar o cliente de que o desconto vai acabar?
+p:Será que avisar o fim cria urgência demais?
+p:Me ajuda a avisar sobre o fim da promoção, {robo}
+p:promo acabando, o que falo
+p:aviso de última chamada, pode?
+p:Se termina la promoción, ¿cómo aviso?
+p:Titan, última chamada de oferta, ¿cómo lo digo?
+P:Um aviso elegante e honesto funciona bem, senhor. Basta informar a data de fim sem tom de pressão.
+P:Posso redigir uma frase curta e discreta. A divulgação em si fica com o Semp, depois da sua aprovação.
+P:Urgência demais cansa. Uma lembrança gentil costuma bastar para quem já estava decidindo.
+P:Nada é enviado sem o seu sim, senhor. Primeiro preparo o texto para o senhor ler.
+P:Calma. Anunciar o fim com antecedência é uma cortesia e também uma boa prática.
+P:Vale garantir que a data do aviso seja a mesma do sistema, para não haver confusão com o cliente.
+P:Posso sugerir duas versões, uma mais sóbria e outra mais calorosa. O senhor escolhe.
+P:Se a promoção for prorrogada, comunicar com clareza evita reclamação. Posso ajudar com isso também.
+P:Me diga se o aviso vai para todos os clientes ou só para os interessados.
+P:Entendi. Mantemos o tom de luxo: discreto, claro e sem gritar.
+e:{robo}, la promoción está terminando, ¿cómo aviso a los clientes?
+e:Quiero avisar que la oferta termina pronto sin parecer desesperado
+e:¿Cómo comunico el fin de la promoción?
+e:¿Vale recordar al cliente que el descuento se acaba?
+e:¿Avisar el fin crea demasiada urgencia?
+e:Ayúdame a avisar sobre el fin de la promoción, {robo}
+e:promo terminando, ¿qué digo?
+e:aviso de última llamada, ¿se puede?
+e:Se acaba la promo, ¿cómo lo comunico?
+e:Titan, última llamada de oferta, ¿cómo lo digo?
+E:Un aviso elegante y honesto funciona bien, señor. Basta informar la fecha de fin sin tono de presión.
+E:Puedo redactar una frase corta y discreta. La difusión en sí queda con Semp, después de su aprobación.
+E:Demasiada urgencia cansa. Un recordatorio amable suele bastar para quien ya estaba decidiendo.
+E:Nada se envía sin su visto bueno, señor. Primero preparo el texto para que el señor lo lea.
+E:Tranquilo. Anunciar el fin con anticipación es una cortesía y también una buena práctica.
+E:Conviene garantizar que la fecha del aviso sea la misma del sistema, para no confundir al cliente.
+E:Puedo sugerir dos versiones, una más sobria y otra más cálida. El señor elige.
+E:Si la promoción se prorroga, comunicarlo con claridad evita reclamos. Puedo ayudar con eso también.
+E:Dígame si el aviso va a todos los clientes o solo a los interesados.
+E:Entendí. Mantenemos el tono de lujo: discreto, claro y sin gritar.
+@margem-minima-por-categoria|margem mínima por categoria|margen mínimo por categoría
+p:{robo}, qual deve ser a margem mínima por categoria?
+p:Quero definir uma margem mínima para cada linha, como faço?
+p:Como estabeleço um piso de lucro por tipo de peça?
+p:Cada categoria precisa de uma margem diferente?
+p:Será que vale ter uma regra de margem mínima para todos?
+p:Me ajuda a fixar a margem de cada categoria, {robo}
+p:margem mínima, como defino
+p:piso de margem por linha, pode ser?
+p:Quiero fijar un margen mínimo por categoría, ¿cómo?
+p:Titan, ¿qué margen mínima pongo en cada línea?
+P:Uma margem mínima por linha protege a loja, senhor. Posso ajudar a definir o critério, mas o número final é decisão sua.
+P:Cada categoria tem custos e giro próprios. Faz sentido uma margem diferente para cada uma, com um piso comum.
+P:Posso levantar o que cada linha deixa hoje e mostrar onde há folga e onde está apertado.
+P:Nada é gravado como regra sem o seu sim. Por ora, só organizo o estudo.
+P:Calma, senhor. Um piso claro facilita decidir descontos sem hesitar na hora.
+P:Posso montar um quadro simples com cada categoria e a margem que o senhor deseja. Depois ajustamos juntos.
+P:Peças de giro lento pedem margem maior para compensar o tempo parado. Vale pensar nisso.
+P:Me diga se o senhor prefere uma margem única mais simples ou varias, mais precisas.
+P:Com o piso definido, o desconto deixa de ser palpite e vira conta.
+P:Entendi. Primeiro olhamos os custos reais, depois o senhor escolhe os números.
+e:{robo}, ¿cuál debe ser el margen mínimo por categoría?
+e:Quiero definir un margen mínimo para cada línea, ¿cómo lo hago?
+e:¿Cómo establezco un piso de ganancia por tipo de pieza?
+e:¿Cada categoría necesita un margen distinto?
+e:¿Vale tener una regla de margen mínimo para todos?
+e:Ayúdame a fijar el margen de cada categoría, {robo}
+e:margen mínimo, ¿cómo lo defino?
+e:piso de margen por línea, ¿puede ser?
+e:Tengo que poner un margen mínimo por línea, ¿por dónde empiezo?
+e:Titan, ¿qué margen mínimo pongo en cada línea?
+E:Un margen mínimo por línea protege la tienda, señor. Puedo ayudar a definir el criterio, pero el número final es decisión suya.
+E:Cada categoría tiene costos y rotación propios. Tiene sentido un margen distinto para cada una, con un piso común.
+E:Puedo levantar lo que cada línea deja hoy y mostrar dónde hay holgura y dónde está apretado.
+E:Nada se graba como regla sin su visto bueno. Por ahora solo organizo el estudio.
+E:Tranquilo, señor. Un piso claro facilita decidir descuentos sin dudar en el momento.
+E:Puedo armar un cuadro simple con cada categoría y el margen que desea el señor. Después ajustamos juntos.
+E:Las piezas de rotación lenta piden más margen para compensar el tiempo parado. Conviene pensarlo.
+E:Dígame si el señor prefiere un margen único más simple o varios, más precisos.
+E:Con el piso definido, el descuento deja de ser una corazonada y pasa a ser una cuenta.
+E:Entendí. Primero miramos los costos reales, después el señor elige los números.
+@preco-de-oculos-de-grau-completo|preço de óculos de grau completo|precio de lentes graduados completos
+p:{robo}, como preciso um óculos de grau completo, com armação e lentes?
+p:Qual a lógica do preço de um óculos de grau pronto?
+p:Preço de armação mais lente, como somo?
+p:Como formo o preço do conjunto completo para o cliente?
+p:Será que cobro o conjunto ou cada parte?
+p:Me ajuda a montar o preço do óculos de grau, {robo}
+p:óculos de grau completo, como calculo
+p:preço do conjunto, qual o jeito
+p:¿Cómo pongo precio a unos lentes graduados completos?
+p:Titan, armação e lente juntas, ¿cómo cobro?
+P:A lógica é somar o custo da armação, o das lentes e o do serviço, e então aplicar a margem desejada, senhor.
+P:Posso montar uma conta simples com cada parte. O preço final só muda com o seu sim.
+P:Convém decidir se o cliente verá um valor só ou cada item. Posso comparar os dois jeitos.
+P:Lentes de graus diferentes têm custos diferentes. Vale conferir esse custo antes de fechar o valor do conjunto.
+P:Calma, senhor. Basta organizar os custos em ordem e o preço aparece com clareza.
+P:Se o senhor me passar os custos de cada parte, calculo a margem em poucos passos.
+P:Um preço de conjunto bem explicado passa confiança e combina com o ar de luxo.
+P:Cuidado para não esquecer o tempo de montagem e ajuste. Também é custo.
+P:Posso preparar um modelo de orçamento para o senhor reutilizar em cada venda.
+P:Entendi. Diga se há combinações fixas ou se cada cliente monta a sua. Isso muda o método.
+e:{robo}, ¿cómo pongo precio a unos lentes graduados completos, con marco y cristales?
+e:¿Cuál es la lógica del precio de unos lentes graduados listos?
+e:Precio de marco más lente, ¿cómo sumo?
+e:¿Cómo armo el precio del conjunto completo para el cliente?
+e:¿Cobro el conjunto o cada parte?
+e:Ayúdame a armar el precio de los lentes graduados, {robo}
+e:lentes graduados completos, ¿cómo calculo?
+e:precio del conjunto, ¿cuál es el modo?
+e:Quiero fijar el precio de unos lentes con receta, ¿cómo?
+e:Titan, marco y lente juntos, ¿cómo cobro?
+E:La lógica es sumar el costo del marco, el de los cristales y el del servicio, y luego aplicar el margen deseado, señor.
+E:Puedo armar una cuenta simple con cada parte. El precio final solo cambia con su visto bueno.
+E:Conviene decidir si el cliente verá un solo valor o cada ítem. Puedo comparar los dos modos.
+E:Los cristales de distintas graduaciones tienen costos distintos. Conviene revisar ese costo antes de cerrar el valor del conjunto.
+E:Tranquilo, señor. Basta ordenar los costos y el precio aparece con claridad.
+E:Si el señor me pasa los costos de cada parte, calculo el margen en pocos pasos.
+E:Un precio de conjunto bien explicado da confianza y combina con el aire de lujo.
+E:Cuidado con olvidar el tiempo de montaje y ajuste. También es costo.
+E:Puedo preparar un modelo de presupuesto para que el señor lo reutilice en cada venta.
+E:Entendí. Dígame si hay combinaciones fijas o si cada cliente arma la suya. Eso cambia el método.
