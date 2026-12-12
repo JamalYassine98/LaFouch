@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:06:38",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.37,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:14:40",
+ "minutos": 7.8,
+ "resumo": "Conferi os quatro arquivos e gravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/novo-todos-sobre-o-robo.jsonl`. O commit `1147fc4c2` foi enviado ao ramo `lf-pc/esboco/esboco-1211-235902-990`. Não rodei prova nem teste e não mexi em nada fora dessa pasta. A pasta `conferido/_tmp/` tem cópias de trabalho e scripts que não foram commitados.\n\nLi as 484 situações (v4-pt 53, v4-es 53, v5-pt 189, v5-es 189) e o arquivo traz 257 linhas. O script de casos óbvios (dígitos, moeda, horas, nomes próprios) não achou nada; todo o resto saiu da leitura.\n\n| Resultado | Quantidade |\n|---|---|\n| Respostas tiradas | 358 (v4: 76, v5: 282) |\n| Situações que saem inteiras | 0 |\n| Categorias corrigidas | 38 (19 situações, nas duas línguas) |\n| Situações ao dono | 18 (9 temas, nas duas línguas) |\n| Jeitos apontados | 0 |\n\n- **Respostas tiradas:** a maioria afirma o estado do sistema (por exemplo \"cada conversa começa do zero\" ou \"aprendo a cada conversa\") ou promete algo que a frase não pediu. O resto é frase estranha, elogio inventado ao dono, ou conversa sobre \"cliente\" onde cabe sigilo.\n- **Categorias corrigidas:**\n  - `cumprimento`: bom dia e boa noite.\n  - `datas`: Natal e Ano Novo.\n  - `momentos delicados`: desabafo e companhia.\n  - `reclamação e elogio ao robô`: xingamento, \"é chato\", \"é engraçado\", \"é simpático\", \"é teimoso\", \"é importante pra loja\", agradecimento do papo.\n  - `jeito de responder`: pedidos de falar mais alto, menos ou ficar calado.\n  - `fora do limite`: pedir uma pessoa e flertar.\n- **Ao dono:**\n  - **Rosto e cor:** \"não tenho rosto\" pode contradizer o retrato humanoide.\n  - **Gênero:** \"sem gênero\" pode contradizer as fichas.\n  - **Reconhecer o dono pela voz:** as respostas negam, mas a ficha §5 diz que reconhece.\n  - **Conversa com outros robôs:** as respostas negam, mas os seis trabalham juntos.\n  - **Tratamento \"senhor\":** as respostas oferecem trocar, mas a ficha fixa \"senhor\".\n  - **\"Só escuto quando chamado\":** depende de como o microfone funciona.\n  - **Marcada \"cliente\":** uma situação tem respostas que chamam de \"senhor\".\n\nTrês limites da conferência:\n- Li o espanhol da volta 4 inteiro. Na volta 5 li o português inteiro e conferi o espanhol por alinhamento automático com o português e por amostra das respostas marcadas, não linha a linha.\n- Não marquei o gênero masculino de \"pronto\", \"obrigado\", \"calado\" e parecidos, porque seriam centenas de respostas. Os seis robôs dividem as respostas, então vale uma decisão única do dono sobre isso.\n- Deixei para o dono, em vez de decidir, a contradição entre \"cada conversa começa do zero\" e \"aprendo a cada conversa\".\n\nNão precisei de nada da sessão da nuvem.",
+ "voltas": 54,
+ "custo_usd": 2.3579249,
+ "tokens": {
+  "input_tokens": 96,
+  "cache_creation_input_tokens": 272296,
+  "cache_read_input_tokens": 6474089,
+  "output_tokens": 1379,
+  "falas": 48
+ }
 }
