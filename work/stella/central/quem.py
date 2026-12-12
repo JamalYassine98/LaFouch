@@ -1,23 +1,25 @@
 # PARA QUEM É A MENSAGEM DO DONO NA MESA — a regra ÚNICA da conversa de grupo (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo):
 # usada pelas sessões (tools/mesa.py) e pela Stella/Argus (central/vigia.py) — mora na casa da Stella porque ela roda no PC e na nuvem
 # (onde tools/ não existe: 07/12 04:59 o Argus calou no PC ao buscar a regra em tools/). Prova: work/stella/provas/prova_conversa_grupo.py
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
-NOMES = {'APP': ('app',), 'NUVEM': ('nuvem',), 'SITE': ('site',), 'PC': ('pc',), 'ESBOCO': ('esboco', 'esboço', 'ideias')}   # "Ideias" chama a ESBOCO (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
-OUTROS = {'ARGUS': ('argus',), 'STELLA': ('stella',), 'CLAUDE': ('claude',), 'SEMP': ('semp',), 'TITAN': ('titan',), 'ELIA': ('elia',),
-          'LULINET': ('lulinet', 'luna'), 'LAULINET': ('laulinet', 'lana'), 'RETRATOS': ('retratos',)}   # os robôs da mesa e "Claude" (= a sessão que estava falando)
+# AS LISTAS VÊM DA CASA (12/12, dono: "juntar tudo"): as sessões são casa.OLHOS com o apelido (casa.APELIDOS: "Ideias" = a ESBOCO) e os
+# robôs são casa.ROBOS — aqui só os nomes de chamar que a casa não tem (Luna, Lana, "Stella" e "Claude" = a sessão que estava falando).
+NOMES = {o: (o.lower(),) + tuple(a.lower() for a, v in casa.APELIDOS.items() if v == o) for o in casa.OLHOS}
+OUTROS = dict({r.upper(): (r,) for r in casa.ROBOS}, STELLA=('stella',), CLAUDE=('claude',))
+OUTROS['LULINET'] += ('luna',); OUTROS['LAULINET'] += ('lana',)
 PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma',
         'el', 'la', 'los', 'las', 'del', 'al', 'con', 'sin', 'en', 'y', 'un', 'una'}   # o espanhol (11/12: os robôs ouvem as duas línguas desde a 1ª frase)
-SAUDA = ('oi', 'ola', 'olá', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde', 'hola', 'ey', 'buen', 'buenos', 'buenas', 'día', 'días', 'dias', 'tardes', 'noches')
+SAUDA = ('oi', 'ola', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde', 'hola', 'ey', 'buen', 'buenos', 'buenas', 'dias', 'tardes', 'noches')   # sem acento: o texto é comparado sem acento (casa.sem_acento)
 def chamados(texto):
     """quem o dono CHAMOU pelo nome (UM lugar só para as sessões e para o Argus — o vigia usa esta mesma regra):
     (1) os nomes que ABREM a frase ("App, …", "Nuvem e site: …", "Oi esboço …"); "todos"/"todo mundo" = todas as sessões;
     (2) sem nome no começo, o nome que FECHA a frase como vocativo ("Abre Ajustes, Argus", "…minhas mensagens claude?") — nunca uma
     menção ("o escritório do Argus", "e sim o Argus": depois de do/o/a/para… é falar DELE, não com ele)."""
-    import re, unicodedata
-    t = unicodedata.normalize('NFC', (texto or '').lower())
+    t = casa.sem_acento(texto).lower()
     dono = {x: k for k, v in list(NOMES.items()) + list(OUTROS.items()) for x in v}
     # o começo da frase = o 1º pedaço que não é só cumprimento ("Oi, Luna e Titan: …" abre com os nomes — 11/12)
-    P = [re.findall(r'[a-zçñáéíóúüâêôãõ]+', x) for x in re.split(r'[,:;\-–—!?.]', t)]
+    P = [re.findall(r'[a-z]+', x) for x in re.split(r'[,:;\-–—!?.]', t)]
     pal = next((x for x in P if any(w not in SAUDA for w in x)), P[0] if P else [])
     if {'todos', 'todas'} & set(pal) or ('todo' in pal and 'mundo' in pal): return set(NOMES)
     while pal and pal[0] in SAUDA: pal = pal[1:]
@@ -26,7 +28,7 @@ def chamados(texto):
         if w in dono: quem.add(dono[w])
         elif w != 'e' or not quem: break
     if quem: return quem
-    tudo = re.findall(r'[a-zçñáéíóúüâêôãõ]+', t)
+    tudo = re.findall(r'[a-z]+', t)
     if len(tudo) >= 2 and tudo[-1] in dono and tudo[-2] not in PREP: return {dono[tudo[-1]]}   # o vocativo do fim
     return set()
 
@@ -34,9 +36,8 @@ def chamados(texto):
 def so_chamou(texto):
     """a frase é SÓ o chamado — só os nomes ("Argus", "Luna e Titan")? É o "acordar" (dono 11/12: "chamar o
     robô para ele começar a me escutar"): quem ouve acorda o robô e NÃO manda a frase como pergunta a um motor."""
-    import unicodedata
     dono = {x for v in list(NOMES.values()) + list(OUTROS.values()) for x in v}
-    pal = re.findall(r'[a-zçñáéíóúüâêôãõ]+', unicodedata.normalize('NFC', (texto or '').lower()))
+    pal = re.findall(r'[a-z]+', casa.sem_acento(texto).lower())
     return bool(pal) and any(w in dono for w in pal) and all(w in dono or w in ('e', 'y') for w in pal)   # "Bom dia, Argus" é um cumprimento: merece resposta
 
 

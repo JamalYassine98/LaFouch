@@ -23,7 +23,7 @@ Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
 import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
 import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
-SESSOES = ('APP', 'ESBOCO', 'NUVEM', 'SITE', 'PC')
+SESSOES = casa.OLHOS   # as sessões da mesa são os olhos do Argus — a lista da casa, uma só (12/12)
 
 
 def digital(chave):

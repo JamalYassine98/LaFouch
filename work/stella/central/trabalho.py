@@ -162,8 +162,7 @@ _SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
 def chamadas(texto):
     """as sessões chamadas pelo NOME no começo da mensagem ("APP, …", "APP e Esboço, …"), a mesma regra do chat do app
     (src/nucleo/chat-unico.js chatPara): os nomes seguidos até a 1ª palavra que não é nome; sem vírgula, só o primeiro. Robôs não contam."""
-    import unicodedata
-    n = ''.join(c for c in unicodedata.normalize('NFD', str(texto or '')) if unicodedata.category(c) != 'Mn').lower()
+    n = casa.sem_acento(texto).lower()
     out = []
     for parte in _SEP.split(n):
         w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
