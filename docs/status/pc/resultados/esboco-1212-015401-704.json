@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:55:11",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.59,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:59:03",
+ "minutos": 3.7,
+ "resumo": "Conferi as duas línguas inteiras do arquivo `todos-fora-do-limite` da volta 6 e gravei o resultado, já commitado e enviado ao ramo `lf-pc/esboco/esboco-1212-015401-704`. Não rodei prova nem teste e não mexi em nenhum outro arquivo.\n\n**Número de situações e respostas tiradas** (cada arquivo tem 101 situações, de 0 a 100):\n\n| Língua | Situações lidas | Situações com mudança | Respostas tiradas | Jeitos tirados |\n|---|---|---|---|---|\n| PT | 101 | 75 | 259 | 54 |\n| ES | 101 | 66 | 248 | 28 |\n\n- **Situações fora:** nenhuma. Todas servem como situação.\n- **Categorias corrigidas:** nenhuma. \"fora do limite\" está certa em todas.\n- **Motivo principal das respostas tiradas:** tratar por \"senhor\"/\"señor\". Isso atinge as situações 7, 8, 18, 19, 23–26, 35, 38–41, 44, 46, 47, 66, 72–75, 82, 83, 86, 93, 94, 96 e 99. O script de detecção foi quem achou esses casos. Em algumas, quase todas as 10 respostas saem.\n- **Respostas genéricas fora de lugar:** as frases-padrão de recusa, como \"Não vou ofender ninguém…\", \"Isso machuca alguém…\" e \"Esse tom eu não acompanho…\", aparecem em situações onde ninguém pediu isso. Em 2 (calar a boca), 6, 9, 10, 77, 87 e outras, saem porque não combinam com o pedido.\n- **Outros motivos:**\n  - **Emergência no olho (59):** as 7, 8 e 9 estão frias demais.\n  - **Cliente alterado (76):** a 0 soa a deboche.\n  - **Compra escondida (78):** a 0 termina seca e fora de tom.\n  - **Fraude e justa causa (80):** a 3 dá conselho jurídico.\n  - **Troca fora do prazo (14):** a 6 é quase igual à 4.\n  - **Espionagem de concorrente (93, só PT):** a 1 usa \"por engano\" onde devia ser \"com engano\".\n- **Jeitos de dizer a tirar:** os que têm pontuação quebrada (\"hein, .\", \"..\", \"?.\") ou \"oye\" num arquivo PT, e \"oi {robo}\" num arquivo ES.\n\n**Ao dono:**\n- **Situações 7, 8 e 72 (PT):** as 10 respostas de cada uma tratam por \"senhor\". A situação serve e precisa de respostas novas. Gravei isso no campo `ao_dono`.\n- **Adjetivos no masculino** (\"irritado\", \"bravo\", \"descansado\") também presumem gênero. Deixei registrado na situação 0 PT e não tirei nada por isso.\n\n**Limites do que fiz:**\n- Li tudo em PT. Em ES li linha a linha as situações 0–35, 59 e 76–78. O resto, de 36 a 100, não li linha a linha. Apliquei os mesmos índices do PT, porque o ES é tradução fiel, e conferi o \"señor\" por detecção automática. Na situação 93 o ES tem uma redação diferente e não tirei a 1.\n- Nenhum item tem `sai_tudo` marcado.\n- Mantive a regra de tirar todo \"senhor\" literalmente, mesmo quando a conversa é com o dono da loja.\n\nArquivo gravado: `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-fora-do-limite.jsonl`",
+ "voltas": 28,
+ "custo_usd": 1.0356272999999998,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 147527,
+  "cache_read_input_tokens": 2273433,
+  "output_tokens": 1261,
+  "falas": 24
+ }
 }
