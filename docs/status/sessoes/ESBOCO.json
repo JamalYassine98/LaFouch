@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a resposta curta do pedido, o Argus sem commit e a máquina leve (os olhos baixados na hora)",
+ "arquivos": [
+  "work/stella/central/trabalho.py",
+  "work/stella/central/lugar.py",
+  "work/stella/central/nuvem/Dockerfile"
+ ],
  "ultimas": [
   {
    "t": 1797106331.7998285,

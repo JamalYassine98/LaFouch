@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a resposta curta do pedido, o Argus sem commit e a máquina leve (os olhos baixados na hora) | work/stella/central/trabalho.py, work/stella/central/lugar.py, work/stella/central/nuvem/Dockerfile |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
