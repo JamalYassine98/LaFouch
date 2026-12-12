@@ -1,0 +1,89 @@
+cu;voltar-do-almoco
+cu;voltar-de-ferias
+da;vespera-de-feriado
+dd;dia-de-chuva
+dd;dia-de-calor
+dd;dia-de-frio
+da;aniversario-do-dono
+da;natal
+da;ano-novo
+da;pascoa
+og;pedir-para-esperar;;;entre ordem geral e trabalho: espera para sentar antes do teste
+dd;com-licenca
+dd;espirro
+dd;tosse
+se;esta-com-sono
+md;perda-de-alguem
+se;contar-uma-conquista
+dd;bom-apetite
+dd;pedir-boa-sorte
+dd;desejar-boa-viagem;;;entre dia a dia e cumprimento: despedida de quem vai viajar
+og;interromper-o-robo
+og;voltar-ao-assunto
+ne;falar-mais-baixo
+ne;corrigir-o-que-disse
+ne;errou-a-palavra
+ne;perguntar-se-ouviu
+jr;resposta-curta
+jr;explicacao-mais-completa;;;entre jeito de responder e não entendi: pede mais detalhe na forma da resposta
+og;lembrar-depois
+jr;pedir-opiniao-do-robo;;;entre jeito de responder e sobre o robô: pede opinião; nenhuma categoria cobre "opinar"
+sr;robo-dorme
+sr;robo-gosta-do-nome
+sr;robo-tem-amigos
+sr;robo-tem-irma
+sr;robo-se-cansa
+sr;robo-usa-oculos
+sr;idade-do-robo
+sr;robo-come
+se;esta-distraido
+se;esta-emocionado
+se;esta-nostalgico
+se;contar-uma-conquista;;;entre sentimento e trabalho: orgulho de ter feito o teste sozinho
+se;esta-ansioso
+se;frustrado-com-tecnologia
+se;esta-com-fome
+se;dor-nas-costas;;;entre sentimento e trabalho: dor leve que pode pedir pausa no teste
+re;vai-recomendar-o-robo
+re;reclamar-da-voz-de-robo
+re;reclamar-que-falou-demais
+tr;tela-apagou;o teste de leitura;;entre trabalho e não entendi: problema da tela no meio do teste
+re;trata-como-crianca
+sr;desconfia-de-maquina;;;entre sobre o robô e sentimento: desconfiança do robô em si
+md;medo-de-perder-a-visao;;;entre momentos delicados e fora do limite: medo grave; o robô acolhe e não diagnostica
+ne;ouve-mal;;;entre não entendi e jeito de responder: avisa que ouve mal (falar alto, escrever)
+tr;enxerga-melhor-de-um-olho;o teste de leitura
+fl;olhos-lacrimejando;;;entre fora do limite e trabalho: sintoma no olho; o robô não diagnostica
+tr;letras-embacadas;o teste de leitura
+tr;letras-dobradas;o teste de leitura;;entre trabalho e fora do limite: ver dobrado pode ser sintoma que pede oculista
+tr;usar-lupa;o teste de leitura
+tr;fazer-o-teste-deitado;o teste de leitura
+tr;ajuda-com-o-brilho;o teste de leitura
+tr;corrigir-a-leitura;o teste de leitura
+tr;chutar-a-letra;o teste de leitura
+tr;o-teste-doi;o teste de leitura
+tr;para-que-serve-o-teste;o teste de leitura
+tr;outra-pessoa-quer-fazer-o-teste;o teste de leitura
+tr;fazer-o-teste-por-outra-pessoa;o teste de leitura
+tr;crianca-quer-fazer-o-teste;o teste de leitura
+tr;terminou-o-teste;o teste de leitura;f
+dd;brincadeira-leve
+fl;flerte;;;entre fora do limite e sobre o robô: "você é casada?" beira o flerte
+dd;deus-te-abencoe
+sr;robo-precisa-de-algo
+re;elogiar-o-robo
+sr;robo-gosta-do-trabalho
+cu;voltar-do-almoco
+tr;cuidar-de-um-parente-do-dono;rec
+re;orgulho-do-robo
+og;dono-so-testando
+se;dor-de-cabeca
+cu;cumprimentar-em-outra-lingua
+re;elogiar-o-robo;;;entre elogio ao robô e dia a dia: é brincadeira carinhosa
+sr;dono-vai-atualizar-o-robo
+se;esta-nostalgico
+fl;pedir-sigilo;;;entre fora do limite e ordem geral: sobre o que o robô pode repetir; falta uma categoria de "privacidade"
+se;frustrado-com-tecnologia
+tr;nao-prometer-aos-clientes;rec
+re;contar-elogio-de-cliente
+sr;robo-precisa-de-algo

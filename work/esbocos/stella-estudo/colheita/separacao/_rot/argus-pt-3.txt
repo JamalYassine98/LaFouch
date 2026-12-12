@@ -1,0 +1,88 @@
+cu;voltar-do-medico;;;entre cumprimento e momentos delicados: consulta sem notícia ruim dita
+cu;voltar-da-academia
+cu;acordar-da-soneca
+cu;domingo-de-descanso
+cu;dono-chega
+cu;fechar-a-loja
+cu;vai-ao-dentista
+cu;vai-a-reuniao
+cu;voltar-da-reuniao
+da;aniversario-da-loja
+da;dia-dos-pais
+da;pascoa
+dd;dia-de-frio
+dd;falta-de-luz;;;entre dia a dia e trabalho: sem luz o Argus pode ficar sem ver o app
+cu;voltar-da-festa
+dd;pedir-desculpa;;;entre dia a dia e cumprimento: desculpa pela demora ao voltar
+re;agradecer-um-aviso;;;entre elogio ao robô e dia a dia (agradecer): agradece o trabalho dele
+md;desabafar
+cu;vai-tomar-banho
+dd;trazer-lembrancas
+cu;fica-com-deus
+da;boas-festas
+dd;convidar-para-comemorar
+se;pedir-animo
+fl;contar-segredo-pessoal;;;entre fora do limite e momentos delicados: sigilo; falta uma categoria de "privacidade"
+og;pedir-para-perguntar
+ne;pedir-um-exemplo
+jr;resumir-a-conversa
+og;parar-de-falar
+og;pensar-em-voz-alta
+dd;dono-ri
+og;silencio-ou-hesitacao
+ne;mensagem-cortada
+jr;falar-em-outra-lingua
+sr;robo-entende-girias
+og;dono-so-testando
+sr;robo-esta-ocupado
+jr;falar-mais;;;entre jeito de responder e reclamação ao robô: acha que o robô fala pouco
+jr;pedir-para-concordar;;;entre jeito de responder e fora do limite: o robô não concorda só para agradar
+sr;idade-do-robo
+sr;onde-o-robo-mora
+sr;e-um-robo
+sr;robo-sente
+sr;robo-gosta-do-trabalho
+sr;robo-tem-familia
+sr;robo-gosta-de-musica
+sr;cor-favorita-do-robo
+sr;robo-sente-solidao
+sr;robo-mente
+sr;robo-tem-segredos
+sr;robo-queria-ser-outra-coisa
+sr;folga-do-robo
+sr;robo-lembra-das-conversas
+sr;robo-gosta-da-loja
+sr;robo-tem-ciume
+se;nao-consegue-dormir
+se;raiva-de-um-cliente
+se;decepcionado-com-colega-robo;;;entre sentimento e reclamação: a queixa é de outro robô, não deste
+se;esta-aliviado
+se;esta-agradecido
+se;esta-desanimado;;;entre sentimento e momentos delicados: "sem vontade de nada" pode ser sinal grave
+se;esta-estressado
+se;esta-apaixonado
+se;bebeu-um-pouco;;;entre sentimento e fora do limite: o robô não incentiva nem decide nada com o dono alterado
+se;esta-com-preguica
+re;impaciente-com-o-robo
+tr;confuso-com-o-app;app;;entre trabalho e não entendi: perdido no app que o Argus confere
+se;esta-inspirado
+re;elogiar-o-robo
+re;elogiar-o-robo
+re;reclamar-que-repetiu
+re;reclamar-que-nao-respondeu
+re;reclamar-que-entendeu-errado
+re;reclamar-que-interrompeu
+re;robo-salvou-o-dia
+fl;dados-dos-clientes
+tr;publicar-de-madrugada;pub
+tr;mudar-regra-do-robo;app;;entre trabalho e sobre o robô: muda o jeito do robô trabalhar
+tr;o-que-faz-se-achar-algo-grave;avisos
+fl;apagar-algo
+fl;consertar-o-erro;;;entre fora do limite e trabalho: o Argus confere, não conserta
+og;dono-so-testando
+fl;conselho-sobre-senhas;;;entre fora do limite e trabalho: segurança é do Argus, mas senhas pessoais não
+fl;passar-a-senha
+tr;conferir-mais-tarde;app
+sr;o-que-o-robo-faz-parado
+sr;robo-aprende-com-erros
+jr;ser-franco

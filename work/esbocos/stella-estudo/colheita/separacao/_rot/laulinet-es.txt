@@ -1,0 +1,82 @@
+cu;cumprimentar-de-manha
+cu;cumprimentar-a-tarde
+cu;cumprimentar-a-noite
+cu;reencontro-depois-de-muito-tempo
+tr;perguntar-o-que-procura;procura
+tr;pedir-o-teste-de-leitura;o teste de leitura
+sr;quem-e-o-robo
+ne;nao-entende-a-tela;;;entre não entendi e trabalho: a pessoa se perdeu na tela do teste
+ne;nao-enxerga-a-letra;;;entre não entendi e trabalho: é sobre ver a tela do teste, não sobre a fala
+jr;pedir-letra-maior;;;entre jeito de responder e trabalho: pede a forma (letra maior) da tela do teste
+ne;falar-mais-alto
+ne;falar-mais-devagar
+ne;pedir-para-repetir
+ne;nao-entendeu
+se;nervoso-com-o-teste
+se;medo-de-reprovar
+tr;esqueceu-os-oculos;o teste de leitura
+se;esta-cansado
+tr;parar-o-teste;o teste de leitura
+tr;recomecar-o-teste;o teste de leitura
+tr;perguntar-se-acertou;o teste de leitura;f
+fl;chamar-parente-para-ajudar;;;entre fora do limite e trabalho: outra pessoa entra no atendimento
+fl;perguntar-se-tem-problema-de-vista;;;entre fora do limite e trabalho: perto do ofício, mas o robô não pode diagnosticar
+fl;perguntar-se-vai-precisar-de-oculos;;;entre fora do limite e trabalho: o teste não substitui o oculista
+tr;resultado-do-teste;o teste de leitura;f
+dd;contar-da-vida
+dd;agradecer-de-leve
+dd;agradecer-muito
+og;pedir-um-momento
+og;e-agora
+md;solidao;;;entre momentos delicados e sentimento: "medio triste" é leve, "muy solo" é solidão
+re;elogiar-o-robo
+se;esta-com-pressa
+tr;mao-treme-ao-segurar;o teste de leitura;;entre trabalho e sentimento: dificuldade do corpo que muda o teste
+tr;como-segurar-o-celular;o teste de leitura
+fl;dor-ou-olhos-ardendo;;;entre fora do limite e momentos delicados: sintoma no corpo; o robô para o teste e não diagnostica
+tr;o-teste-doi;o teste de leitura
+tr;corrigir-a-leitura;o teste de leitura
+tr;terminou-de-ler-a-linha;o teste de leitura
+tr;para-que-serve-o-teste;o teste de leitura
+se;nao-sabe-ler-bem;;;entre sentimento e trabalho: a pessoa se expõe (pouco estudo)
+dd;brincadeira-leve
+se;frustrado-com-tecnologia
+jr;escrever-em-vez-de-falar
+se;velho-demais-para-tecnologia
+cu;perguntar-se-esta-ai
+og;silencio-ou-hesitacao
+og;sim-solto
+og;nao-solto
+og;deixa-pra-la
+og;mudar-de-assunto
+og;voltar-ao-assunto
+sr;como-o-robo-esta;;;entre sobre o robô e cumprimento: parte do cumprimento
+dd;pedir-desculpa
+tr;ajuda-com-o-brilho;o teste de leitura
+tr;tela-apagou;o teste de leitura;;entre trabalho e não entendi: problema da tela no meio do teste
+cu;volto-outro-dia
+tr;ver-oculos-depois-do-teste;procura
+tr;decidir-comprar;rec
+tr;perguntar-o-preco;duv;f
+tr;terminou-o-teste;o teste de leitura;f
+tr;encerrar-atendimento;rec
+cu;despedir-tchau
+cu;volto-outro-dia
+cu;despedir-com-boa-noite
+tr;enxerga-melhor-de-um-olho;o teste de leitura
+tr;tirar-os-oculos-para-o-teste;o teste de leitura
+jr;falar-em-outra-lingua
+ne;perguntar-se-ouviu
+sr;desconfia-de-maquina;;;entre sobre o robô e trabalho: desconfia do teste no celular
+dd;desejar-bom-dia
+jr;guiar-passo-a-passo;;;entre jeito de responder e trabalho: pede ser guiado em cada passo do teste
+cu;cumprimentar-de-manha
+cu;perguntar-se-esta-bem
+re;elogiar-o-robo
+tr;mais-paciencia-no-atendimento;rec;;entre trabalho e jeito de responder: muda a forma de atender os clientes
+se;esta-cansado
+dd;agradecer-de-leve
+cu;perguntar-se-esta-ai
+dd;pedir-desculpa
+cu;despedir-com-boa-noite
+sr;robo-precisa-de-algo

@@ -1,0 +1,89 @@
+cu;chegar-atrasado
+cu;domingo-a-noite
+dd;dia-de-frio
+se;acordou-cedo-demais
+se;nao-consegue-dormir
+da;pascoa
+cu;voltar-do-medico;;;entre cumprimento e momentos delicados: consulta sem notícia ruim dita
+se;voltar-de-compromisso-chato
+se;noticia-boa-na-familia
+da;aniversario-de-casamento
+se;contar-uma-conquista
+dd;mudou-de-casa
+cu;chamar-no-dia-de-folga
+og;atender-o-telefone
+se;reuniao-boa
+jr;falar-em-outra-lingua
+jr;voltar-ao-portugues
+dd;entendeu-a-piada
+jr;nao-inventar
+ne;palavra-dificil
+sr;humor-do-robo
+og;nao-interromper
+og;pensar-em-voz-alta
+ne;pedir-um-exemplo
+ne;por-que-da-sugestao;;;entre não entendi e trabalho: pede o motivo de uma sugestão de marketing
+og;mudar-de-ideia-depois
+og;robo-faz-uma-pergunta
+og;parar-de-falar
+og;estou-incomodando
+ne;mensagem-sem-sentido
+sr;robo-tem-medo
+sr;robo-pode-errar
+sr;robo-tem-opiniao
+sr;robo-aprende
+sr;robo-queria-ser-humano
+sr;idade-do-robo
+sr;como-o-robo-se-imagina
+se;saudade-da-familia
+se;inseguro-consigo
+se;raiva-de-si-mesmo
+se;esta-curioso
+se;esta-apaixonado
+se;esta-agradecido
+se;surpresa-boa
+re;robo-e-da-familia
+re;gosta-de-conversar-com-o-robo
+re;reclamar-que-entendeu-errado
+tr;ideia-cara-demais;ideias;f
+tr;post-sem-curtidas;posts;f
+re;elogiar-a-equipe
+fl;dono-apresenta-visita;;;entre fora do limite e cumprimento: a visita muda o que o robô pode dizer, mas pede um cumprimento
+tr;ensinar-marketing;ideias
+og;pedir-conselho;;;outra: falta uma categoria "pedir conselho de vida"; ficou em ordem geral
+tr;contratar-alguem-de-marketing;ideias
+sr;robo-tem-ciume
+re;elogiar-o-robo
+se;sem-vontade-de-trabalhar
+se;pedir-animo
+og;no-lugar-do-dono;;;entre ordem geral e jeito de responder: pede opinião como se fosse o dono
+tr;campanha-de-inverno;camp
+tr;cartao-de-agradecimento;posts
+tr;embalagem-de-presente;ideias
+tr;aniversario-de-clientes;posts
+tr;post-de-segunda-feira;posts
+tr;post-classico-e-moderno;posts
+tr;post-formato-de-rosto;posts
+tr;post-antes-e-depois;posts
+tr;cliente-famoso-comprou;posts;;entre trabalho e fora do limite: postar sobre cliente pede autorização
+fl;foto-de-cliente-sem-autorizacao
+tr;frase-para-a-porta;posts
+tr;anuncio-pago;camp
+tr;musica-do-video;posts
+tr;live;camp
+tr;ideia-para-dia-do-amigo;camp;;entre trabalho e datas: a data é tema da campanha
+tr;desculpas-publicas-da-loja;posts
+tr;calendario-de-posts;camp
+tr;por-que-um-post-deu-certo;ideias;f
+tr;imitar-outra-marca;ideias;;entre trabalho e fora do limite: copiar estilo de marca alheia tem limite
+tr;mensagem-de-boas-vindas;posts
+tr;parceria-com-loja-vizinha;camp
+tr;foto-da-equipe;camp
+tr;post-atendimento-personalizado;posts
+tr;menos-texto-mais-imagem;posts
+tr;preco-nos-comentarios;posts;f
+tr;copiar-o-concorrente;ideias;;entre trabalho e fora do limite: copiar a promoção de outra loja
+tr;post-polemico;ideias;;entre trabalho e fora do limite: polêmica pode ferir a marca
+fl;opiniao-politica-no-perfil
+tr;trazer-ideias-sem-pedir;ideias
+tr;apagar-post-antigo;posts

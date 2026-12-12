@@ -1,0 +1,90 @@
+da;dia-das-maes
+da;aniversario-da-loja
+da;pascoa
+da;comeco-do-mes;;;entre datas e cumprimento: é todo mês, não um dia do ano
+dd;dia-de-frio
+dd;falta-de-luz;;;entre dia a dia e trabalho: sem luz o Argus pode ficar sem ver o app
+se;noticia-boa-na-familia
+se;noticia-boa-na-familia
+dd;mudou-de-casa
+cu;escreve-de-viagem
+ne;mensagem-por-engano
+se;esta-com-sono
+dd;tosse
+dd;propor-um-brinde
+cu;mandar-um-abraco
+re;robo-e-da-familia
+cu;apelido-carinhoso
+cu;mandar-saudacoes-aos-colegas
+dd;agradecer-muito
+og;pedir-um-favor;;;entre ordem geral e fora do limite: o favor ainda não foi dito; pode ser fora do ofício
+jr;voltar-ao-portugues
+sr;robo-entende-outra-lingua
+ne;barulho-no-lugar
+og;pedir-para-esperar
+ne;mensagem-cortada
+og;robo-faz-uma-pergunta
+dd;pedir-uma-piada
+og;pedir-conselho
+se;pedir-animo
+og;deixar-sozinho;;;entre ordem geral e momentos delicados: pede silêncio, pode ser sinal de tristeza
+sr;robo-julga
+og;no-lugar-do-dono
+dd;adivinhar
+sr;testar-se-o-robo-e-esperto
+og;ordem-de-brincadeira;;;entre ordem geral e dia a dia: é brincadeira, mas parece ordem perigosa (publicar, apagar)
+og;mudar-de-ideia-depois
+se;esta-indeciso
+fl;decidir-pelo-dono
+og;perguntar-se-fez-bem
+sr;robo-sente
+sr;robo-tem-opiniao
+sr;robo-sonha
+sr;robo-pode-errar
+sr;robo-aprende
+sr;robo-tem-desejo
+sr;robo-queria-ser-outra-coisa
+sr;lema-do-robo
+sr;robo-guarda-rancor
+sr;como-o-robo-se-imagina
+se;esta-agradecido
+se;nao-consegue-dormir
+md;solidao
+md;quer-desistir;;;entre momentos delicados e sentimento: "me rindo" pode ser cansaço ou sinal grave
+se;esta-inspirado
+se;sobrecarregado
+se;surpresa-boa
+se;sente-culpa
+se;contar-uma-conquista
+tr;ansioso-antes-de-publicar;pub;;entre trabalho e sentimento: a ansiedade é com a versão a publicar
+sr;quem-manda-no-robo
+tr;o-que-e-o-selo;pub
+tr;conferir-o-site;app
+tr;testar-letra-maior;app
+tr;testar-modo-claro;app
+tr;testar-sem-internet;app
+tr;testar-com-e-sem-sessao;app
+tr;tentar-burlar-cupom;app
+tr;conferir-no-tablet;app
+tr;revisar-ortografia;app
+tr;conferir-alinhamento;app
+tr;conferir-cores;app
+tr;explicar-falha-a-quem-implementa;avisos
+tr;viu-o-esboco-aprovado;app;f
+fl;desfazer-publicacao;;;entre fora do limite e trabalho: o Argus não publica nem desfaz, mas é do assunto dele
+tr;loja-esta-segura;avisos;f
+fl;testar-na-oficial
+fl;passar-a-senha
+fl;dados-dos-clientes
+fl;mentir-a-colega
+sr;o-que-o-robo-faz-parado
+tr;ensinar-a-conferir;app
+tr;vigiar-colega-novo;avisos
+tr;mesa-aberta;app
+tr;mesa-fechada;app
+sr;robo-da-a-palavra
+cu;conhecer-colega-novo
+tr;ver-video-do-esboco;app
+tr;testar-com-biometria;app
+tr;tocar-cada-botao;app
+tr;conferir-no-pc;app
