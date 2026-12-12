@@ -1366,3 +1366,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Explique os dois exemplos
 > Excelente, e como a ferramenta se saiu?
 > O pc ta desligado esqueceu?
+> Em termos numéricos qual a vantagem do pc?
