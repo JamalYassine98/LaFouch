@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 02:00:14",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.61,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:04:11",
+ "minutos": 3.8,
+ "resumo": "Conferi as duas línguas do `laulinet-trabalho` da volta 6 e gravei o resultado. Fiz o commit e o push no ramo `lf-pc/esboco/esboco-1212-015418-663`. O pedido indicava `pc/esboco/esboco-1212-015418-663`, mas o ramo deste trabalho tem o prefixo `lf-pc/`. Não rodei nenhuma prova nem teste, e não mexi em nenhum arquivo fora da pasta indicada.\n\nResultado em `work/esbocos/stella-estudo/colheita/conferido/novo6-laulinet-trabalho.jsonl`, 135 linhas (uma por situação que muda). Cada linha traz o `ramo` da volta 6 e o `arq` conferido, como o pedido mandava.\n\n| | pt | es |\n|---|---|---|\n| Situações lidas | 104 | 104 |\n| Situações com mudança gravada | 68 | 67 |\n| Respostas tiradas | 82 | 87 |\n\n- **Situações fora (`sai_tudo`):** nenhuma.\n- **Jeitos tirados:** só 2 situações, nas duas línguas. Na 20 (pescoço), sai o jeito \"as costas estão incomodando\". Na 69 (outra língua), sai o jeito \"fala em guaraní\", que o robô não atende.\n- **Categorias corrigidas:** 18 situações, iguais em pt e es. A exceção é a 53 (boa noite). Todas hoje estão como `trabalho`.\n  - `cumprimento`: bom dia, boa tarde, boa noite, saudação 41, despedida 50 e apresentação 101.\n  - `datas`: boas festas e aniversário.\n  - `sentimento`: dia ruim.\n  - `reclamacao e elogio ao robo`: elogio à voz, bom trabalho ao robô e \"fala demais\".\n  - `sobre o robo`: \"o robô erra\" e \"o robô fica bravo\".\n  - `fora do limite`: óculos e problema na vista.\n  - `momentos delicados`: tontura e alguém que morreu.\n- **Motivos das respostas tiradas:**\n  - \"juntas\" presume cliente mulher.\n  - Promete ou afirma o que a frase não pediu. Exemplos: \"vou te lembrar o que conversamos\", \"não existe relógio\", \"fecho o que abriu\".\n  - Soa estranha ou errada. Exemplos: \"pode apontar\" (o robô não vê), \"tudo certo, seguimos na ordem\" a quem pediu o contrário, \"Que Deus te acompanhe\" sem o cliente ter falado de Deus.\n  - Presume gênero. Exemplos: \"ela\" no familiar idoso, \"tenso\" e \"tranquilo\". Nenhuma resposta usa \"senhor\" ou \"señor\".\n  - Conselho de saúde, por exemplo \"esfregue as pálpebras\".\n  - Quase igual a outra.\n\n**Ao dono** (campo `ao_dono`, nas duas línguas):\n- **Linhas que faltam (11):** o robô evita dizer quantas linhas faltam. Se o teste sabe, talvez valha dizer o número.\n- **Tempo do teste (21):** o teste tem limite de tempo? Respostas como \"não existe relógio\" só valem se não tiver.\n- **Tontura (38):** o robô só manda sentar e chamar alguém, ou avisa de ajuda médica?\n- **Familiar idoso (42):** a situação diz \"familiar idoso\", mas o nome do arquivo fala de mãe. Tirei as respostas com \"ela\".\n- **Memória (79):** o robô lembra mesmo a conversa? Se não, as respostas que recontam o que foi dito inventam fato.\n- **Sombra na visão (85):** pode ser algo sério. Ver se o robô deve sugerir um profissional.",
+ "voltas": 25,
+ "custo_usd": 1.0932876999999999,
+ "tokens": {
+  "input_tokens": 48,
+  "cache_creation_input_tokens": 141941,
+  "cache_read_input_tokens": 2300177,
+  "output_tokens": 1232,
+  "falas": 24
+ }
 }
