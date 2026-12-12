@@ -129,7 +129,7 @@ silk(300, 372, 'OS OLHOS = AS FERRAMENTAS DO ARGUS')
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
-chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'A CAIXA ÚNICA de pedidos', '(PC e nuvem atendem · a fazer)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
+chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'A CAIXA ÚNICA de pedidos', '(onde mora: a analisar)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
 chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA memória · UM caderno', 'o ofício é ETIQUETA, não casa', 'Sabe · Estuda · Conversas ·', 'Ofícios = os nomes das partes', 'cada robô lê o dele + "todos"', 'PLANOS: todos anotam na hora', 'UMA porta (a busca)'), 15, fundo='#0c0814')
 chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a ESCADA ÚNICA: memória →', 'Groq → Haiku → Sonnet → Opus', 'o teto do lugar · quem paga', 'o estudo não usa o Groq', 'a ESCOLA ÚNICA (as matérias)', 'o leitor da frase: a fazer'), 15, fundo='#0c0814')
 
@@ -152,7 +152,7 @@ a('<rect x="300" y="1120" width="800" height="120" rx="10" fill="#0a1016" stroke
 silk(316, 1140, 'UM ARGUS SÓ · A NUVEM É A CASA (dono 12/12 08:59) · A RÉGUA DA ARRUMAÇÃO')
 for i, l in enumerate(('tudo o que o Argus, os robôs e os olhos fazem, fazem na NUVEM: as mesmas ferramentas, caixa e memória',
                        'o PC ligado (a batida) faz o MESMO, mais rápido — nunca um caminho só dele; desligou, nada fica inútil',
-                       'só no PC = ponta solta a consertar (hoje: chamar/avisar uma sessão · a voz nova · os estudos de som)',
+                       'só no PC = ponta solta (hoje: chamar/avisar uma sessão) · a voz nova e o estudo de som são da placa',
                        'mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o "sim" do dono pela DIGITAL')):
     a(f'<text x="316" y="{1162 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
 
@@ -170,7 +170,7 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz nova de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'a escola: as matérias de SOM', 'na nuvem: as falas já gravadas tocam', 'voz nova na nuvem: só com custo e o sim'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz nova de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'a escola: as matérias de SOM', 'a voz nova: SÓ aqui (dono 12/12 09:11)', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS (Claude Code)', ('na NUVEM (GitHub) e no PC: o mesmo olho', 'pega da caixa · paga: plano → créditos', 'uma pasta e um ramo de cada pedido'), 14, fundo='url(#argus)')
 
 # ---------- O CAMINHO DE UMA FRASE · as cinco ferramentas e os fios (dono 11/12, falas 205–217) ----------
