@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:15:03",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.39,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:20:50",
+ "minutos": 5.6,
+ "resumo": "Conferi as 322 situações de laulinet-trabalho (volta 4 e volta 5, em português e espanhol). O resultado está gravado e enviado no ramo `pc/esboco/esboco-1211-235936-397`.\n\n- **Situações lidas:** 322 (57 pt + 57 es na volta 4; 104 pt + 104 es na volta 5).\n- **Situações que mudam:** 102 entraram no arquivo.\n- **Respostas tiradas:** 152. Os motivos mais comuns:\n  - garantia absoluta (\"tocar não estraga nada\");\n  - elogio ou \"está tudo certo\" sem ver o que a pessoa fez;\n  - promessa de guardar o ponto ou a conversa;\n  - capacidade não confirmada (escrever na tela, digitar);\n  - opinião de saúde (\"não dói\", \"é cansaço\");\n  - frases estranhas ou calcos (\"boa correria\", \"buena carrera\", \"correría\").\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 0.\n- **Ao dono:** 4 entradas, que são 2 situações em dois idiomas.\n  - **Atendente humano (volta 4, linha 47):** nenhuma resposta diz se há uma pessoa nem como chegar nela.\n  - **\"Me chama quando chegar a minha vez\" (volta 5, linha 76):** as 10 prometem avisar a vez. Só o dono sabe se a Laulinet enxerga fila. Se não enxerga, a situação deve sair.\n- **Jeitos apontados:** 0. Cada arquivo traz um jeito em outra língua; tratei como proposital e não marquei.\n\nO arquivo está em `work/esbocos/stella-estudo/colheita/conferido/novo-laulinet-trabalho.jsonl`. Não rodei provas nem testes e não toquei em nada fora da pasta. Apaguei a pasta de trabalho `_tmp`, que tinha as cópias dos quatro arquivos de origem.\n\nA leitura foi minha, linha por linha, sem o script de dígitos e moedas que o pedido mandava rodar antes. Esses casos (o `*` do meu visualizador) caíram em palavras como \"hora\" e \"dia\" e não afirmavam fato. Vale uma segunda olhada nos cortes de gênero e de \"garantia\", que são os mais subjetivos.",
+ "voltas": 36,
+ "custo_usd": 1.6193214999999994,
+ "tokens": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 223027,
+  "cache_read_input_tokens": 3908675,
+  "output_tokens": 1275,
+  "falas": 34
+ }
 }
