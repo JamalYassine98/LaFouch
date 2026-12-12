@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisão do dono: o robô anota sozinho",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797073250.2795324,
+   "r": "decisão guardada: o robô anota sozinho (fala 333)"
+  },
   {
    "t": 1797073161.5202258,
    "r": "esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797068192.4896998,
    "r": "a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)"
-  },
-  {
-   "t": 1797067557.6801612,
-   "r": "esboço da parte 2 da colheita valendo — esperando o dono"
   }
  ],
  "leu": 1797073247.0529394,
@@ -77,6 +75,6 @@
    2,
    0
   ],
-  "em": 1797073247.6183558
+  "em": 1797073250.3290207
  }
 }
