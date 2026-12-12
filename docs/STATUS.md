@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | juntar a casa nuvem, parte 1: uma máquina (o Argus chama o olho na stella-mesa) | work/stella/central/nuvem/Dockerfile, work/stella/central/nuvem/sobe.sh, work/stella/central/vigia.py, work/stella/central/trabalho.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

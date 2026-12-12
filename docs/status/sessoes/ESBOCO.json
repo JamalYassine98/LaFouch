@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar a casa nuvem, parte 1: uma máquina (o Argus chama o olho na stella-mesa)",
+ "arquivos": [
+  "work/stella/central/nuvem/Dockerfile",
+  "work/stella/central/nuvem/sobe.sh",
+  "work/stella/central/vigia.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797099610.7865212,
