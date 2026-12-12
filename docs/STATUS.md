@@ -345,6 +345,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 20:15 — ESBOCO: a mesa dentro do Argus publicada no Teste (v691), esperando o teste do dono
 - 12/12 20:01 — ESBOCO: o Argus atende sem a reunião: marca viva + saída limpa + um corpo até o fim (função e regras no TESTE); falta o 4 (quem pegou)
 - 12/12 19:53 — ESBOCO: esboços nas Pendências (esperando o dono)
 - 12/12 19:48 — ESBOCO: esboço visual da mesa dentro do Argus (esperando o dono)
@@ -355,7 +356,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 18:23 — ESBOCO: juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono
 - 12/12 17:59 — ESBOCO: matéria 2 (expressões) feita e medida: perfil 29,8→30,2%, ganho pequeno; esperando o dono
 - 12/12 17:47 — ESBOCO: medir.py: a prova justa (só frases nunca vistas). Perfil 28,3→29,8%, memória 17,3→17,6%. Próximo: matéria 2
-- 12/12 17:12 — ESBOCO: um Argus para mesa e chat (funções no teste) + a fala do olho no chat + B14 no app v688 (Teste)
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
