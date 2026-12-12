@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do chat: fora da Stella",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797119222.804467,
+   "r": "esboço do chat fora da Stella"
+  },
   {
    "t": 1797119124.7336118,
    "r": "esboço do chat: o cartão da conversa (esperando o dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1797115295.3263693,
    "r": "esboço 13 escrito (esperando o dono)"
-  },
-  {
-   "t": 1797113483.8413913,
-   "r": "guardada a decisão: os 6 robôs no Google"
   }
  ],
  "leu": 1797100947.3037195,
