@@ -238,6 +238,16 @@ Lido por inteiro até agora: casa.py · CADERNO.md · robos/argus/LEIA.md · cer
 - P7 · motor/perigo.py barra "salvar, enviar, confirmar, vender…" para TODA mão do Argus (maos.py usa): quando o Argus/Semp tiverem de trabalhar como as sessões (cadastrar um produto), a trava é a mesma da conferência.
 - P2 · O ARGUS QUE CONVERSA NÃO É UMA SESSÃO: uma pergunta solta à escada por mensagem (6 falas cortadas em 200 letras, 3 frases, 2 consultas só de leitura); a sessão de verdade (trabalho.py, claude -p) ele só chama para buscar FATO ("NÃO mude nada") e ela nasce a cada pedido.
 
+**11 · O RETRATO DE HOJE NA MESA, ANTES DE MEXER (dono 11/12 21:48: "você vai testar tudo, e quando você mexer para limpar algo, você vai testar o que acabou de mexer na mesa"; mesa 227672, app 686, a ESBOCO na tela do dono com a vez)**
+- B1 · As 5 abas no cômodo e na tela do dono: abrem (Início, Vender, Peças e Dinheiro → "grp", Ajustes). A ordem `foto` volta "tela mesa", não a tela fotografada (a foto vai à câmera, não à sessão — já anotado no item 7).
+- B2 · Ajustes › "Você está na versão mais nova": o toque busca de novo (Última busca 21:55 → 21:56); o dono: este botão atualiza o app e gera o APK novo.
+- B3 · "Argus, onde você está?" (chat do Início): "Estou na nuvem, senhor: versão 5b6653c81, de pé desde 20:48" — com o PC do dono ligado, quem atendeu o escritório foi a nuvem.
+- B4 · "Argus, bom dia": primeiro o app diz "O Argus está fora agora (o PC pode estar desligado). A mensagem fica com ele", depois chega "Bom dia, senhor." (~49 s). A voz: "preparando a voz" e, no recado, "sem voz agora".
+- B5 · "Argus, quantas telas aprovadas tem o mapa?" → "59 telas aprovadas, senhor." (22 s, a pré-consulta da memória) ✓.
+- B6 · "Argus, o que mudou hoje?" → fala do 07/12 (cartilhas, 22:53 e 20:11) e de "16:20–16:26" — ERRADO: hoje houve dezenas de commits. Causa provável (a conferir): o `ferramentas._mudou_hoje` lê `git log --since=midnight` da cópia onde o corpo roda; o plantão do PC só faz `git checkout origin/main -- <peças>` (a HEAD nunca anda), e o corpo da nuvem nasce raso (depth 1) — nos dois, o histórico de "hoje" não é o do projeto.
+- B7 · "Argus, abre o Câmbio" (escritório) → "Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião)" — como foi feito; é o que o ramo esboco-1211-202713 (ver e tocar sem mesa) muda.
+- B8 · "Argus, avisa a Esboço que o teste da mesa começou" → "Avisei a Esboço, senhor." — mas em 3 min NENHUM olho do PC nasceu (nenhum ramo pc/esboco novo depois das 20:44). Com o corpo da NUVEM atendendo (B3), o recado vira trabalho.pede_local NA MÁQUINA DA NUVEM (a pasta ~/.stella/sessoes/pedidos dela), que nenhum plantão olha: o recado se perde calado.
+
 **10 · O DESENHO DA CASA ARRUMADA (dono 11/12 21:44: "proponho você organizar TUDO" — "por que não estruturam dessa forma para as coisas de cada robô?") · esperando o "sim" do dono · nada movido**
 O método é o da casa da Stella (05/12, CADERNO §4): o desenho primeiro · PARTE 1 só caminhos (git mv + a linha no casa.py + os imports; o que o código faz não muda) · prova antes e depois · histórico só cresce · backup. PARTE 2 (depois de terminar a leitura do item 9): juntar os duplicados família por família, cada saída com o "sai" do dono.
 ```
