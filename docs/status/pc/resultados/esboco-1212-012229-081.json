@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:34:11",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.57,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:37:17",
+ "minutos": 2.9,
+ "resumo": "Conferi as duas línguas inteiras, 200 situações lidas (100 em português, 100 em espanhol). O resultado está commitado e enviado no ramo `lf-pc/esboco/esboco-1212-012229-081`, commit `233480452`. As provas não se aplicam a este trabalho, e eu não rodei nenhuma.\n\nO resultado ficou em `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-sobre-o-robo.jsonl`, com 82 linhas: 40 em português e 42 em espanhol. As 82 linhas foram lidas de volta como JSON válido. Mexi só nesse arquivo.\n\n- **Respostas a tirar:** 134 (63 em português, 71 em espanhol). A maioria é \"senhor/señor\" ou outro tratamento que presume o gênero de um cliente (\"tranquilo\", \"bem-vindo\", \"chateado\"). Também há:\n  - frases sem sentido;\n  - promessas que a frase não pediu (\"vai dar certo\", \"prometo escutar melhor\");\n  - afirmações sobre privacidade ou o sistema;\n  - respostas que mandam \"respirar\" ou \"ter calma\" a quem está com raiva;\n  - um conselho de saúde.\n  Nas falas do dono o \"senhor\" ficou, porque a regra é só para o cliente.\n- **Jeitos a tirar:** na situação 84, os jeitos 10 e 11 (\"vai me proteger?\" e \"conselhos de saúde\") não são tratados pelas respostas. No espanhol, o jeito 4 da 82 (\"¿vas a estar con nosotros?\") não combina.\n- **Situações fora:** nenhuma. Nenhuma situação inteira precisou sair.\n- **Categorias corrigidas:** nenhuma.\n- **Ao dono:**\n  1. Na situação 25 (falar como pirata), as 10 respostas, nas duas línguas, recusam a brincadeira. O robô pode entrar em brincadeiras leves? Se pode, a situação precisa de respostas novas.\n  2. Várias respostas dizem \"não tenho corpo, rosto ou mãos\" (as situações 42, 61, 62, 63, 68 e 97). Se o robô tem uma figura (mascote), isso fica falso. Só o dono pode confirmar.\n\nNão rodei `tools/status.py`, como pedido. A sessão da nuvem pode registrar o andamento.",
+ "voltas": 34,
+ "custo_usd": 1.2590332000000002,
+ "tokens": {
+  "input_tokens": 64,
+  "cache_creation_input_tokens": 177127,
+  "cache_read_input_tokens": 3217772,
+  "output_tokens": 320,
+  "falas": 32
+ }
 }
