@@ -1145,3 +1145,10 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > ferramentas que ele pode utilizar, olhos que permitem ver, ouvidos, memória, motor mais eficiente, sistema de eficiencia de uso do claude (a escada inteligente).
 >
 >  O que eu QUERO saber, é como posso ter os beneficios de uma SESSÃO do claude, sem ter que lidar com O PROBLEMA de "peso" quando a conversa fica longa demais? Por isso sugeri o sistema fenix mas eu sinto que esse sistema é lixo
+
+308 · 21:24 · Contexto: a sessão respondeu que o peso vem de a conversa ser a memória; que cada benefício da sessão pode morar fora da conversa (planos, como fazer, mapa, olhos); e deu dois limites: "o que não foi escrito se perde" e "elaborar junto ainda pesa".
+> vamos lá, sobre o que não foi escrito se perde: Por que? E a memória só vai estar errada se o propio claude errar (ai não tem o que fazer).
+>
+> elaborar junto: concordo, mas deve haver uma solução para o problema.
+>
+> quero propostas para de melhorias pro Argus, o motivo: eu quero já poder utilizar ele do mesmo jeito que uso as sessões para me ajudarem no projeto
