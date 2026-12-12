@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a mudança de lugar: a memória numa pasta só",
- "arquivos": [
-  "work/stella/cerebro",
-  "work/stella/memoria",
-  "work/stella/conhecimentos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797087549.764693,
+   "r": "a memória e a escola numa pasta só (provadas no app); o fuso do dono: o celular manda o fuso (app v687 no Teste, regra no Teste) e o Argus fala na hora dele — provado no celular 11:56; B14 estudado (o app desiste por relógio de 60 s)"
+  },
   {
    "t": 1797076086.0186124,
    "r": "o método do dono guardado (fala 341)"
@@ -42,13 +42,9 @@
   {
    "t": 1797073161.5202258,
    "r": "esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono"
-  },
-  {
-   "t": 1797072928.4101443,
-   "r": "esboço da bateria no Argus novo — esperando o dono"
   }
  ],
- "leu": 1797076343.1523626,
+ "leu": 1797080312.7501435,
  "bateria": {
   "C": 465911,
   "B": 100475,
