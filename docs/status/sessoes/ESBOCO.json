@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisão 2 do dono (a resposta dele entra no sorteio)",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797071641.3059328,
+   "r": "decisão 2 guardada: a resposta do dono entra no sorteio"
+  },
   {
    "t": 1797071565.8582592,
    "r": "decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente"
@@ -42,10 +42,6 @@
   {
    "t": 1797064820.7673397,
    "r": "O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM"
-  },
-  {
-   "t": 1797052883.273593,
-   "r": "A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono"
   }
  ],
  "leu": 1797071638.244729,
@@ -59,6 +55,6 @@
   "passos": 132,
   "renascer": true,
   "motivo": "já gastou relendo o que cresceu o mesmo que custa nascer",
-  "em": 1797071638.7040021
+  "em": 1797071641.3288105
  }
 }
