@@ -1158,3 +1158,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 310 · 21:32 · Contexto: a sessão terminou o estudo do Argus e da Stella e disse o que entendeu (o Argus que conversa não é uma sessão; o olho com motor é a sessão, mas só busca fato e nasce a cada pedido) e o que viu fora do lugar (a lista dos olhos em quatro lugares, PLANTAS e IDEIAS nos papéis).
 > se você pegou toda a informação necessaria, vai saber que a idéia é juntar todo o codigo e limpar toda a sujeira - exemplo PLANTAS não existe mais, Idéias também não, É RETRATOS E ESBOÇO
+
+311 · 21:32 · (logo depois da 310, enquanto a sessão procurava onde PLANTAS e IDEIAS ainda aparecem)
+> também deixar a estrutura em um só lugar
