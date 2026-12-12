@@ -1,0 +1,13 @@
+{"arq": "semp-es.jsonl", "linha": 11, "situacao": "despedir-ate-amanha", "tira": [6], "porque": ["promete trabalho para amanhã que a frase não pediu"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 14, "situacao": "vai-viajar", "tira": [3], "porque": ["afirma regra do sistema (nada se publica sem o sim) que a frase não pediu"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 20, "situacao": "pedir-desculpa", "tira": [5], "porque": ["o robô fala como gente ('todos temos dias assim')"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 27, "situacao": "confirmar-ordem", "tira": [3], "porque": ["promete avisar quando ficar pronto, coisa que o sistema pode não fazer"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 28, "situacao": "cancelar-ordem", "tira": [1], "porque": ["afirma estado ('fica em pausa') — cancelar não é pausar"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 38, "situacao": "esta-triste", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "semp-es.jsonl", "linha": 44, "situacao": "como-o-robo-esta", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "semp-es.jsonl", "linha": 49, "situacao": "deixa-pra-la", "tira": [4], "porque": ["afirma estado do sistema ('fica guardado')"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 53, "situacao": "algo-para-data-especial", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es.jsonl", "linha": 58, "situacao": "mais-curto-o-texto", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es.jsonl", "linha": 65, "situacao": "sem-inspiracao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "semp-es.jsonl", "linha": 73, "situacao": "consultar-um-colega", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es.jsonl", "linha": 84, "situacao": "guardar-ideia-para-depois", "tira": [0, 2], "porque": ["afirma estado do sistema ('fica pendente')", "afirma estado do sistema ('não se perde' = está guardado)"], "sai_tudo": false}
