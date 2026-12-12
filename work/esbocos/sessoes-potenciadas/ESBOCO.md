@@ -583,8 +583,8 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
 1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?
 
 ## ESTUDO — A CONFERÊNCIA DO ARGUS POR DENTRO (dono 12/12 14:59: "analisar a ferramenta de conferência… depois melhorar para ele ter certas lógicas") — EM ANDAMENTO
-Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · rodada.py · escolha.py · fila.py · conhecidos.py · anota.py · compara.py · retrato.py · toques.py · familia.py · mapa_telas.py · autoprova.py · pede_stella.py.
-Falta ler: motor/limpeza, explorador, relatorio, abrir, dedo, esboco, mundo, aovivo, tempo, origem, migracao, montagem, loja, github, plantao, aparelhos · setor_site/etapas · setor_nuvem/seguranca.
+Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · rodada.py · escolha.py · fila.py · conhecidos.py · anota.py · compara.py · retrato.py · toques.py · familia.py · mapa_telas.py · autoprova.py · pede_stella.py · limpeza.py · explorador.py · tempo.py · aparelhos.py.
+Falta ler: motor/relatorio, abrir, dedo, esboco, mundo, aovivo, origem, migracao, montagem, loja, github, plantao, js · setor_site/etapas · setor_nuvem/seguranca (a mecânica de abrir, tocar e fotografar).
 Achados (só o que foi lido; nada mudado):
 - A. DUAS conferências que não se falam: a das TELAS (as portas: rodada, fila, comparador, toques, medidor, selo — pesada, navegador, minutos) e a do TEXTO (confere.py: tem_fonte, números, parte — leve). A parte só chama a porta rápida quando o olho mexeu em src/www/catalogo.
 - B. Os NÚMEROS da parte comparam TEXTO, nunca MEDEM: o número da resposta é procurado em qualquer lugar da fonte. Furo duplo: (1) passa errado — "26 telas" passaria se houvesse um 26 qualquer no APP-MAPA; (2) sobe à toa — a contagem certa ("11") não está escrita, então sobe ao degrau de cima (teste 6).
@@ -600,4 +600,6 @@ Achados (só o que foi lido; nada mudado):
 - L. A lista das telas JÁ EXISTE em código: cerebro/caminhos.telas() (usada pelo pede_stella, pelas mãos do Argus e pelos conhecimentos) e os retratos (ferramentas "tela"). Contar telas é uma linha de código sobre o que já existe.
 - M. Palavra com dois sentidos: "olho" na fila.py = um processo de navegador (até 8, ARGUS_OLHOS); no resto da casa = uma sessão (ESBOCO, APP…). A mesma palavra para duas coisas.
 - N. Retrato: grava() e refotografa() repetem o mesmo bloco da foto (screenshot → PIL → _foto).
+- O. A LIMPEZA já é o modelo do que o dono pediu: lógica pura de código, de graça, com CATRACA (mede hoje × a foto guardada; piorou = trava; melhorou = a foto desce sozinha). A conferência do texto não tem nada parecido.
+- P. Duplicados na limpeza e vizinhos: a expressão que acha "função definida" está escrita 2× (em mede() e em DEF); o caminho da lista viva (LISTA) está em limpeza.py e em retrato.py; a cobertura do código é colhida por DOIS coletores (explorador por função, mapa_telas por linha), e o explorador casa a tela pelo "titulo" enquanto o resto casa pela "tela".
 
