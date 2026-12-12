@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 01:43:29",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 01:48:59",
+ "minutos": 5.4,
+ "resumo": "Gerei 54 situações novas de \"reclamação e elogio ao robô\", nos dois idiomas, e tudo está commitado e enviado ao ramo `pc/esboco/esboco-1211-222644-214`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-4/`):\n- `todos-reclamacao-e-elogio-pt.jsonl`: 54 situações.\n- `todos-reclamacao-e-elogio-es.jsonl`: as mesmas 54 situações, com as mesmas chaves e na mesma ordem.\n\n**Conferência com python:**\n- Todas as linhas são JSON válido, com 15 jeitos e 10 respostas, sem repetição dentro de cada situação.\n- Nenhum dígito nas respostas, e nenhuma resposta passa de 25 palavras.\n- Nenhuma chave repete as 986 de `chaves.txt` nem se repete dentro dos arquivos.\n- Não rodei provas do projeto nem mexi fora da pasta.\n\n**Limites desta entrega:**\n- **`para`:** ficou \"dono\" nas 54 situações. Nenhuma foi marcada \"cliente\", porque as respostas usam \"senhor\". A rodada seguinte pode marcar algumas como \"cliente\".\n- **Jeitos:** cada situação tem 8 frases escritas à mão. Os outros 7 jeitos são variações dessas frases, com o `{robo}` no começo ou no fim e mudanças de pontuação.\n- **Misturas de língua:** no pt, um jeito por situação mistura espanhol, então são 54 no total, mais do que \"uns poucos\". No es, os jeitos são só espanhol.\n- **Respostas curtas:** em algumas situações (principalmente do segundo bloco) as respostas ficaram bem curtas, do tipo \"Muito gentil, senhor\". A Stella pode filtrar essas se quiser mais elaboração.\n\nNão ficou nada de fora do pedido, e o trabalho não precisa da sessão nem do dono.",
+ "voltas": 33,
+ "custo_usd": 0.7541811000000002,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 66317,
+  "cache_read_input_tokens": 1161906,
+  "output_tokens": 1026,
+  "falas": 22
+ }
 }
