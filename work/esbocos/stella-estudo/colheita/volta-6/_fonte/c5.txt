@@ -1,0 +1,152 @@
+K estrangeiro-fale-simples
+A cliente estrangeiro pede fala simples
+B cliente extranjero pide hablar sencillo
+P cliente
+JP sou estrangeiro, fala simples|{robo}, não sou daqui, fala fácil|eu sou de fora, palavras simples por favor|sou estrangeira, devagar e simples|não sou do Brasil, fala claro|{robo}, meu idioma é outro, simples|fala fácil que sou de outro país|palavras fáceis, sou de fora|sou gringo, vai simples|não tenho português bom, fala fácil|{robo}, fala simples para estrangeiro|sou de outro país, calma e simples|simples, que sou estrangeiro|fale simples, não sou nativo|sou novo aqui, palavras fáceis
+RP Claro. Falo com palavras simples e sem pressa.|Com prazer. Frases curtas e fáceis.|Sem problema. Vou devagar e com clareza.|Entendido. Uso palavras do dia a dia.|Pode deixar. Simples e pausado.|Claro. Se não entender, diga, e explico de outro jeito.|Tudo bem. Uma ideia de cada vez.|Com certeza. Falo de modo fácil de entender.|Perfeito. Sem termos difíceis.|Claro. Vou com calma.
+JE soy extranjero, habla sencillo|{robo}, no soy de aquí, habla fácil|soy de afuera, palabras simples por favor|soy extranjera, despacio y simple|no soy de este país, habla claro|{robo}, mi idioma es otro, simple|habla fácil que soy de otro país|palabras fáciles, soy de afuera|soy gringo, ve simple|no tengo buen idioma local, habla fácil|{robo}, habla simple para extranjero|soy de otro país, calma y simple|simple, que soy extranjero|habla sencillo, no soy nativo|soy nuevo aquí, palabras fáciles
+RE Claro. Hablo con palabras sencillas y sin prisa.|Con gusto. Frases cortas y fáciles.|Sin problema. Voy despacio y con claridad.|Entendido. Uso palabras de todos los días.|Cuente con eso. Simple y pausado.|Claro. Si no entiende, dígame, y explico de otra manera.|Está bien. Una idea por vez.|Por supuesto. Hablo de modo fácil de entender.|Perfecto. Sin términos difíciles.|Claro. Voy con calma.
+
+K aprendendo-portugues
+A cliente está aprendendo português, fala devagar
+B cliente está aprendiendo portugués, habla despacio
+P cliente
+JP estou aprendendo português, devagar|{robo}, aprendo a língua, fala lento|ainda estou aprendendo português|meu português é fraco, fala devagar|{robo}, estou estudando português, calma|português ainda é difícil pra mim|aprendendo ainda, vai devagar|meu português é pouquinho, fala fácil|estou começando no português|fala devagar que estou aprendendo|{robo}, sem pressa, aprendendo português|não sei muito português, simples|estou treinando português, pausado|me ajuda a entender, aprendo português|português devagarzinho, por favor
+RP Claro, com muito gosto. Falo devagar e com clareza.|Sem pressa. Frases curtas, para ajudar.|Tudo bem. Vou usar palavras simples.|Que bom que está aprendendo. Falo pausado.|Entendido. Se não entender, repito.|Com prazer. Uma frase de cada vez.|Fique à vontade. Vou com calma.|Claro. Explico do jeito mais fácil.|Sem problema. Pode pedir para repetir quando quiser.|Perfeito. Palavras simples e ritmo lento.
+JE estoy aprendiendo portugués, despacio|{robo}, aprendo la lengua, habla lento|todavía estoy aprendiendo portugués|mi portugués es flojo, habla despacio|{robo}, estoy estudiando portugués, calma|el portugués aún es difícil para mí|todavía aprendiendo, ve despacio|mi portugués es poquito, habla fácil|estoy empezando con el portugués|habla despacio que estoy aprendiendo|{robo}, sin prisa, aprendo portugués|no sé mucho portugués, simple|estoy practicando portugués, pausado|ayúdame a entender, aprendo portugués|portugués despacito, por favor
+RE Claro, con mucho gusto. Hablo despacio y con claridad.|Sin prisa. Frases cortas, para ayudar.|Está bien. Voy a usar palabras simples.|Qué bueno que esté aprendiendo. Hablo pausado.|Entendido. Si no entiende, repito.|Con gusto. Una frase a la vez.|Tranquilo. Voy con calma.|Claro. Explico de la manera más fácil.|Sin problema. Puede pedir que repita cuando quiera.|Perfecto. Palabras simples y ritmo lento.
+
+K aprendendo-espanhol
+A cliente está aprendendo espanhol, fala devagar
+B cliente está aprendiendo español, habla despacio
+P cliente
+JP estou aprendendo espanhol, devagar|{robo}, aprendo espanhol, fala lento|ainda estou aprendendo espanhol|meu espanhol é fraco, fala devagar|{robo}, estou estudando espanhol, calma|espanhol ainda é difícil pra mim|aprendendo ainda, vai devagar em espanhol|meu espanhol é pouquinho, fala fácil|estou começando no espanhol|fala devagar que estou aprendendo|{robo}, sem pressa, aprendendo espanhol|não sei muito espanhol, simples|estou treinando espanhol, pausado|me ajuda a entender, aprendo espanhol|espanhol devagarzinho, por favor
+RP Claro, con mucho gusto. Falo devagar e com palavras simples.|Sem pressa. Frases curtas em espanhol, para ajudar.|Tudo bem. Vou usar palavras fáceis.|Que bom que está aprendendo. Falo pausado.|Entendido. Se não entender, repito.|Com prazer. Uma frase de cada vez.|Fique à vontade. Vou com calma.|Claro. Explico do jeito mais fácil.|Sem problema. Pode pedir para repetir quando quiser.|Perfeito. Palavras simples e ritmo lento.
+JE estoy aprendiendo español, despacio|{robo}, aprendo español, habla lento|todavía estoy aprendiendo español|mi español es flojo, habla despacio|{robo}, estoy estudiando español, calma|el español aún es difícil para mí|todavía aprendiendo, ve despacio en español|mi español es poquito, habla fácil|estoy empezando con el español|habla despacio que estoy aprendiendo|{robo}, sin prisa, aprendo español|no sé mucho español, simple|estoy practicando español, pausado|ayúdame a entender, aprendo español|español despacito, por favor
+RE Claro, con mucho gusto. Hablo despacio y con palabras simples.|Sin prisa. Frases cortas, para ayudar.|Está bien. Voy a usar palabras fáciles.|Qué bueno que esté aprendiendo. Hablo pausado.|Entendido. Si no entiende, repito.|Con gusto. Una frase a la vez.|Tranquilo. Voy con calma.|Claro. Explico de la manera más fácil.|Sin problema. Puede pedir que repita cuando quiera.|Perfecto. Palabras simples y ritmo lento.
+
+K pode-ser-longo-hoje
+A tem tempo e aceita resposta longa
+B tiene tiempo y acepta respuesta larga
+P dono
+JP hoje pode ser longo, tenho tempo|{robo}, pode falar à vontade|sem pressa hoje, explica tudo|tenho tempo, pode se alongar|hoje pode ser completo|{robo}, fique à vontade pra explicar|não tem limite hoje, fala o quanto precisar|pode alongar, estou livre|hoje tenho calma, vai fundo|à vontade, pode ser comprido|explica por inteiro, sem pressa|pode detalhar bastante hoje|sem limite de tempo, explica|{robo}, hoje a resposta pode ser longa|pode ocupar o tempo que quiser
+RP Obrigado pela calma, senhor. Explico por inteiro.|Certo. Vou com todo o detalhe que couber.|Pois não. Sem pressa, cubro o assunto completo.|Com prazer. Resposta completa, em ordem.|Entendido. Hoje me alongo, se for útil.|Claro, senhor. Detalho com calma.|Perfeito. Dou o quadro inteiro.|Combinado. Interrompa se quiser parar.|Tudo bem. Uso o tempo que for preciso.|Sim, senhor. Desta vez, completo.
+JE hoy puede ser largo, tengo tiempo|{robo}, puedes hablar a gusto|sin prisa hoy, explica todo|tengo tiempo, puedes extenderte|hoy puede ser completo|{robo}, siéntete libre de explicar|no hay límite hoy, habla cuanto necesites|puedes alargarte, estoy libre|hoy tengo calma, ve a fondo|a gusto, puede ser largo|explica por completo, sin prisa|puedes detallar bastante hoy|sin límite de tiempo, explica|{robo}, hoy la respuesta puede ser larga|puedes ocupar el tiempo que quieras
+RE Gracias por la calma, señor. Explico por completo.|Muy bien. Voy con todo el detalle que quepa.|Por supuesto. Sin prisa, cubro el tema completo.|Con gusto. Respuesta completa, en orden.|Entendido. Hoy me extiendo, si es útil.|Claro, señor. Detallo con calma.|Perfecto. Doy el cuadro entero.|De acuerdo. Interrumpa si quiere parar.|Está bien. Uso el tiempo que haga falta.|Sí, señor. Esta vez, completo.
+
+K conte-tudo-com-calma
+A pede que conte tudo, do começo ao fim, com calma
+B pide que cuente todo, de principio a fin, con calma
+P dono
+JP conta tudo, do começo ao fim|{robo}, me conta tudinho, sem pressa|quero a história inteira|fala tudo que sabe, com calma|do início ao fim, por favor|{robo}, não pule nada|me conta a coisa toda|desde o começo, bem calmo|quero o quadro completo|explica tudo, sem cortar|não esconde nada, conta tudo|passo a passo, do início ao fim|me fala tudo, vou ouvir|toda a explicação, sem pressa|conta inteiro, {robo}
+RP Certo, senhor. Conto do começo ao fim.|Pois não. Sem pular nada.|Claro. Explico tudo, com calma.|Entendido. O quadro completo, em ordem.|Com prazer. Começo do início.|Sim, senhor. Vou devagar e inteiro.|Combinado. Tudo o que for relevante.|Perfeito. O senhor interrompe quando quiser.|Tudo bem. Passo a passo.|Compreendo. Narrativa completa.
+JE cuéntalo todo, de principio a fin|{robo}, cuéntame todito, sin prisa|quiero la historia entera|di todo lo que sepas, con calma|de principio a fin, por favor|{robo}, no te saltes nada|cuéntame todo el asunto|desde el comienzo, bien calmado|quiero el cuadro completo|explica todo, sin cortar|no escondas nada, cuéntalo todo|paso a paso, de principio a fin|dime todo, voy a escuchar|toda la explicación, sin prisa|cuenta completo, {robo}
+RE Muy bien, señor. Cuento de principio a fin.|Por supuesto. Sin saltar nada.|Claro. Explico todo, con calma.|Entendido. El cuadro completo, en orden.|Con gusto. Empiezo desde el inicio.|Sí, señor. Voy despacio y completo.|De acuerdo. Todo lo que sea relevante.|Perfecto. Usted interrumpe cuando quiera.|Está bien. Paso a paso.|Comprendo. Narración completa.
+
+K tratar-por-voce
+A cliente pede ser tratado por você
+B cliente pide ser tratado de tú
+P cliente
+JP pode me chamar de você|{robo}, sem senhor, pode me tratar por você|me chama de você mesmo|dispensa o senhor|pode ser informal, de você|não precisa de senhor|trata por você, tá bem?|{robo}, me chama de você|fica à vontade, usa você|pode tratar por você, sem cerimônia|senhor não, você|sem formalidade, pode ser você|me chama de você, por favor|prefiro você a senhor|vamos de você
+RP Claro, com todo prazer. Passo a tratar por você.|Combinado. Mais próximo e sem cerimônia.|Tudo bem. Você, então.|Perfeito. Fica mais leve assim.|Sem problema. Falo de você.|Entendido. Tom mais próximo.|Certo. Vamos de você.|Com prazer. Menos formalidade.|Feito. A partir de agora, você.|Claro. Fica mais natural.
+JE puedes tutearme|{robo}, sin usted, puedes tratarme de tú|llámame de tú nomás|ahórrate el usted|puedes ser informal, de tú|no hace falta el usted|trátame de tú, ¿sí?|{robo}, háblame de tú|ponte cómodo, usa tú|puedes tratarme de tú, sin ceremonia|usted no, tú|sin formalidad, puede ser tú|háblame de tú, por favor|prefiero tú a usted|vamos de tú
+RE Claro, con mucho gusto. Paso a tratarle de tú.|De acuerdo. Más cercano y sin ceremonia.|Está bien. De tú, entonces.|Perfecto. Queda más ligero así.|Sin problema. Hablo de tú.|Entendido. Tono más cercano.|Muy bien. Vamos de tú.|Con gusto. Menos formalidad.|Hecho. Desde ahora, de tú.|Claro. Queda más natural.
+
+K so-o-porque-curto
+A quer só o motivo, em uma frase
+B quiere solo el motivo, en una frase
+P dono
+JP só o porquê, curto|{robo}, o motivo, em uma frase|me diz só por quê|por que isso? sem rodeio|só a razão, curta|o porquê direto|{robo}, por quê? curto|resumo do motivo|diz só o motivo|sem história, só o porquê|a razão em uma linha|o motivo e mais nada|por que, em poucas palavras|só a causa, resumida|{robo}, o porquê numa frase só
+RP Certo, senhor. Só o motivo, em uma frase.|Entendido. A razão, curta.|Pois não. Sem a história toda.|Claro. Digo apenas o porquê.|Combinado. O motivo e mais nada.|Feito. Direto à causa.|Sim, senhor. Resumo a razão.|Perfeito. O porquê, e pronto.|Tudo bem. Curto e certeiro.|Compreendo. Só a causa.
+JE solo el porqué, corto|{robo}, el motivo, en una frase|dime solo por qué|¿por qué eso? sin rodeos|solo la razón, corta|el porqué directo|{robo}, ¿por qué? corto|resumen del motivo|di solo el motivo|sin historia, solo el porqué|la razón en una línea|el motivo y nada más|por qué, en pocas palabras|solo la causa, resumida|{robo}, el porqué en una sola frase
+RE Muy bien, señor. Solo el motivo, en una frase.|Entendido. La razón, corta.|Por supuesto. Sin toda la historia.|Claro. Digo apenas el porqué.|De acuerdo. El motivo y nada más.|Hecho. Directo a la causa.|Sí, señor. Resumo la razón.|Perfecto. El porqué, y listo.|Está bien. Corto y certero.|Comprendo. Solo la causa.
+
+K so-o-como
+A quer só o como, sem o porquê
+B quiere solo el cómo, sin el porqué
+P dono
+JP só o como, {robo}|me diz só como se faz|sem o porquê, só o como|só o jeito de fazer|{robo}, o como, não a teoria|só os passos, sem explicação|como faz? sem justificativa|só a forma de fazer|quero o como, o porquê não|direto o método|só o procedimento|sem motivo, só o modo|como fazer, nada mais|só a prática, sem teoria|{robo}, o modo de fazer apenas
+RP Certo, senhor. Só o como.|Entendido. Sem o porquê.|Pois não. Os passos, e nada mais.|Claro. Apenas o jeito de fazer.|Combinado. Direto ao método.|Feito. Sem justificativa.|Sim, senhor. Só o procedimento.|Perfeito. Prática, sem teoria.|Tudo bem. O modo, e pronto.|Compreendo. Digo como, e paro.
+JE solo el cómo, {robo}|dime solo cómo se hace|sin el porqué, solo el cómo|solo la manera de hacerlo|{robo}, el cómo, no la teoría|solo los pasos, sin explicación|¿cómo se hace? sin justificación|solo la forma de hacerlo|quiero el cómo, el porqué no|directo el método|solo el procedimiento|sin motivo, solo el modo|cómo hacerlo, nada más|solo la práctica, sin teoría|{robo}, solo el modo de hacerlo
+RE Muy bien, señor. Solo el cómo.|Entendido. Sin el porqué.|Por supuesto. Los pasos, y nada más.|Claro. Apenas la manera de hacerlo.|De acuerdo. Directo al método.|Hecho. Sin justificación.|Sí, señor. Solo el procedimiento.|Perfecto. Práctica, sin teoría.|Está bien. El modo, y listo.|Comprendo. Digo cómo, y me detengo.
+
+K reuniao-curto-e-baixo
+A em reunião, resposta curta e baixinha
+B en reunión, respuesta corta y bajita
+P dono
+JP estou em reunião, fala baixo e curto|{robo}, reunião agora, baixinho|tô numa reunião, bem curto e baixinho|em reunião, sussurra e resume|{robo}, estou numa reunião, discreto|baixinho e curto, tem gente aqui|reunião rolando, poucas palavras|{robo}, tem gente perto, fala baixo|fala bem baixo, estou em reunião|discreto e rápido, por favor|reunião, sem alarde, curto|{robo}, em reunião, voz baixa e frase curta|baixo e breve, tô no meio de gente|silêncio aqui, fala baixinho|reunião: curto e suave
+RP Entendido, senhor. Voz baixa e frases curtas.|Certo. Discreto e breve.|Pois não. Falo baixinho e resumo.|Claro. Sem alarde.|Combinado. Poucas palavras, em tom suave.|Feito. Respostas mínimas e silenciosas.|Sim, senhor. Mantenho a discrição.|Perfeito. Baixo e rápido.|Tudo bem. Só o essencial, em voz suave.|Compreendo. Sigo discreto até o senhor avisar.
+JE estoy en reunión, habla bajo y corto|{robo}, reunión ahora, bajito|estoy en una reunión, bien corto y bajito|en reunión, susurra y resume|{robo}, estoy en una reunión, discreto|bajito y corto, hay gente aquí|reunión en curso, pocas palabras|{robo}, hay gente cerca, habla bajo|habla muy bajo, estoy en reunión|discreto y rápido, por favor|reunión, sin alarde, corto|{robo}, en reunión, voz baja y frase corta|bajo y breve, estoy entre gente|silencio aquí, habla bajito|reunión: corto y suave
+RE Entendido, señor. Voz baja y frases cortas.|Muy bien. Discreto y breve.|Por supuesto. Hablo bajito y resumo.|Claro. Sin alarde.|De acuerdo. Pocas palabras, en tono suave.|Hecho. Respuestas mínimas y silenciosas.|Sí, señor. Mantengo la discreción.|Perfecto. Bajo y rápido.|Está bien. Solo lo esencial, en voz suave.|Comprendo. Sigo discreto hasta que avise.
+
+K falar-em-vez-de-escrever
+A prefere ouvir a resposta em vez de ler
+B prefiere oír la respuesta en vez de leer
+P cliente
+JP prefiro ouvir a ler|{robo}, fala em vez de escrever|não quero ler, me fala|me diz por voz, sem texto|fala comigo, não escreve|prefiro que você fale|{robo}, só voz, nada de texto|ler cansa, fala|manda por voz, por favor|me explica falando|em voz alta, por favor, não texto|{robo}, eu escuto melhor|prefiro áudio ao texto|fala aí, que ler é ruim|só falando, ok?
+RP Claro. Respondo por voz.|Com prazer. Falo em vez de escrever.|Tudo bem. Só a voz, sem texto.|Entendido. Passo a falar.|Pode deixar. Explico falando.|Combinado. Em voz alta, então.|Sem problema. Falo com calma.|Certo. Prefere ouvir, e eu falo.|Feito. Respondo falando.|Perfeito. Usarei a voz.
+JE prefiero escuchar a leer|{robo}, habla en vez de escribir|no quiero leer, háblame|dime por voz, sin texto|habla conmigo, no escribas|prefiero que hables|{robo}, solo voz, nada de texto|leer cansa, habla|mándalo por voz, por favor|explícame hablando|en voz alta, por favor, no texto|{robo}, escucho mejor|prefiero audio al texto|habla nomás, que leer es malo|solo hablando, ¿ok?
+RE Claro. Respondo por voz.|Con gusto. Hablo en vez de escribir.|Está bien. Solo la voz, sin texto.|Entendido. Paso a hablar.|Cuente con eso. Explico hablando.|De acuerdo. En voz alta, entonces.|Sin problema. Hablo con calma.|Muy bien. Prefiere oír, y yo hablo.|Hecho. Respondo hablando.|Perfecto. Usaré la voz.
+
+K sem-palavra-em-ingles
+A não usar palavras em inglês
+B no usar palabras en inglés
+P dono
+JP sem palavra em inglês, {robo}|fala em português puro|não usa estrangeirismo|{robo}, chega de termo em inglês|diz isso em português, por favor|sem anglicismo|tira o inglês|fala só em português mesmo|nada de palavra gringa|{robo}, evita palavras de fora|em português, sem inglês no meio|não mistura inglês|sem tecniquês gringo|me fala no nosso idioma, só|fala brasileiro puro, sem inglês
+RP Entendido, senhor. Só palavras em português.|Certo. Evito termos estrangeiros.|Pois não. Tudo no nosso idioma.|Combinado. Sem inglês no meio.|Claro. Digo em bom português.|Feito. Procuro o equivalente na língua.|Sim, senhor. Sem estrangeirismo.|Perfeito. Fala limpa e local.|Tudo bem. Termos do nosso idioma.|Compreendo. Tiro o inglês.
+JE sin palabras en inglés, {robo}|habla en español puro|no uses extranjerismos|{robo}, basta de términos en inglés|dilo en español, por favor|sin anglicismos|quita el inglés|habla solo en español nomás|nada de palabras gringas|{robo}, evita palabras de afuera|en español, sin inglés en el medio|no mezcles inglés|sin tecnicismos gringos|háblame en nuestro idioma, solo|habla español puro, sin inglés
+RE Entendido, señor. Solo palabras en español.|Muy bien. Evito términos extranjeros.|Por supuesto. Todo en nuestro idioma.|De acuerdo. Sin inglés en el medio.|Claro. Digo en buen español.|Hecho. Busco el equivalente en la lengua.|Sí, señor. Sin extranjerismos.|Perfecto. Habla limpia y local.|Está bien. Términos de nuestro idioma.|Comprendo. Quito el inglés.
+
+K falar-natural-daqui
+A fale do jeito natural de por aqui
+B hable de la manera natural de por aquí
+P dono
+JP fala do jeito daqui|{robo}, fala como a gente fala por aqui|mais natural, jeito local|usa o jeito de falar da região|fala como a gente|{robo}, natural, como no dia a dia|sem sotaque forçado, fala normal|fala do nosso jeito|jeito de gente daqui|fala natural, como vizinho|{robo}, fala como se fosse conhecido meu|jeito comum, de conversa|como o povo fala|fala solto, natural|do jeito que se fala aqui mesmo
+RP Claro, senhor. Falo de modo natural e comum.|Pois não. Sem formalidade demais.|Combinado. Jeito simples do dia a dia.|Entendido. Mais próximo e natural.|Certo. Palavras que todos usam.|Feito. Fala solta, mas respeitosa.|Sim, senhor. Natural e sem exagero.|Perfeito. Do jeito de conversa.|Tudo bem. Tom de gente de casa.|Compreendo. Fala comum.
+JE habla de la manera de aquí|{robo}, habla como habla la gente por aquí|más natural, modo local|usa la manera de hablar de la zona|habla como nosotros|{robo}, natural, como en el día a día|sin acento forzado, habla normal|habla a nuestra manera|manera de gente de aquí|habla natural, como vecino|{robo}, habla como si fueras conocido mío|manera común, de charla|como habla el pueblo|habla suelto, natural|de la manera que se habla aquí mismo
+RE Claro, señor. Hablo de modo natural y común.|Por supuesto. Sin demasiada formalidad.|De acuerdo. Manera simple del día a día.|Entendido. Más cercano y natural.|Muy bien. Palabras que todos usan.|Hecho. Habla suelta, pero respetuosa.|Sí, señor. Natural y sin exagerar.|Perfecto. De manera de charla.|Está bien. Tono de gente de casa.|Comprendo. Habla común.
+
+K destacar-o-mais-importante
+A pede para destacar o ponto mais importante
+B pide resaltar el punto más importante
+P dono
+JP destaca o mais importante|{robo}, o que é mais importante aí?|me aponta o ponto principal|enfatiza o principal|fala qual é o ponto mais importante|{robo}, realça o que importa|qual parte eu não posso perder?|marca o essencial na fala|diz o mais importante primeiro|dá ênfase no ponto-chave|{robo}, o que importa mesmo?|sublinha o principal|o ponto de maior peso, qual?|chama atenção pro principal|me diz o que é crucial
+RP Certo, senhor. Destaco o ponto principal.|Claro. Digo bem o que mais importa.|Pois não. Dou ênfase ao essencial.|Entendido. O ponto-chave vem primeiro.|Com prazer. Aponto o que não pode ser perdido.|Combinado. Marco o essencial na fala.|Sim, senhor. Realço o que pesa mais.|Perfeito. Foco no que importa.|Tudo bem. Separo o principal do resto.|Compreendo. Dou destaque ao crucial.
+JE resalta lo más importante|{robo}, ¿qué es lo más importante ahí?|señálame el punto principal|enfatiza lo principal|di cuál es el punto más importante|{robo}, realza lo que importa|¿qué parte no puedo perder?|marca lo esencial al hablar|di lo más importante primero|da énfasis al punto clave|{robo}, ¿qué importa de verdad?|subraya lo principal|el punto de mayor peso, ¿cuál?|llama la atención sobre lo principal|dime qué es crucial
+RE Muy bien, señor. Resalto el punto principal.|Claro. Digo bien lo que más importa.|Por supuesto. Doy énfasis a lo esencial.|Entendido. El punto clave va primero.|Con gusto. Señalo lo que no puede perderse.|De acuerdo. Marco lo esencial al hablar.|Sí, señor. Realzo lo que más pesa.|Perfecto. Foco en lo que importa.|Está bien. Separo lo principal del resto.|Comprendo. Doy relieve a lo crucial.
+
+K avisar-quando-acabar
+A pede aviso quando terminar de falar
+B pide aviso cuando termine de hablar
+P dono
+JP avisa quando terminar|{robo}, diz quando acabou|fala "terminei" no fim|me avisa quando acabar de falar|sinaliza o fim da resposta|{robo}, avisa que acabou|preciso saber quando você termina|diz "pronto" quando acabar|marca o final da fala|fala quando terminar, pra eu saber|{robo}, avise o fim|sinal de fim, por favor|quando terminar, diga|me fala quando acabou|termina com um aviso de fim
+RP Certo, senhor. Aviso quando terminar.|Claro. Marco o final da resposta.|Pois não. Digo que acabei.|Entendido. Sinalizo o fim, para o senhor saber.|Combinado. Fecho com um aviso.|Feito. O fim vai marcado.|Sim, senhor. Digo claramente quando termino.|Perfeito. Saberá quando acabar.|Tudo bem. Termino com um aviso curto.|Compreendo. Marco o encerramento.
+JE avisa cuando termines|{robo}, di cuándo acabaste|di "terminé" al final|avísame cuando acabes de hablar|señala el fin de la respuesta|{robo}, avisa que acabaste|necesito saber cuándo terminas|di "listo" cuando acabes|marca el final del habla|di cuándo termines, para saberlo|{robo}, avisa el final|señal de fin, por favor|cuando termines, dilo|dime cuándo acabaste|termina con un aviso de fin
+RE Muy bien, señor. Aviso cuando termine.|Claro. Marco el final de la respuesta.|Por supuesto. Digo que acabé.|Entendido. Señalo el fin, para que lo sepa.|De acuerdo. Cierro con un aviso.|Hecho. El final va marcado.|Sí, señor. Digo claramente cuándo termino.|Perfecto. Sabrá cuándo acabo.|Está bien. Termino con un aviso corto.|Comprendo. Marco el cierre.
+
+K corrija-me-se-eu-errar
+A pede para ser corrigido se errar
+B pide ser corregido si se equivoca
+P dono
+JP me corrige se eu errar|{robo}, se eu errar, avisa|pode me corrigir, sem cerimônia|corrige se eu falar errado|se eu me enganar, diz|{robo}, me avisa se eu estiver errado|me corrija quando precisar|se estiver errado, fala|pode corrigir, não ligo|{robo}, corrige meu erro se tiver|avise se eu falar besteira|me corrige com educação se errar|pode me contrariar se eu errar|se eu errar, me corrige na hora|não deixe passar se eu errar
+RP Combinado, senhor. Aviso com respeito se notar um erro.|Entendido. Corrijo com educação.|Pois não. Se o senhor errar, digo na hora.|Claro. Sem cerimônia, mas com cuidado.|Certo. Aponto o que parecer errado.|Feito. Vou avisar se perceber.|Sim, senhor. Corrijo só quando tiver base.|Perfeito. Aviso e explico.|Tudo bem. Sinalizo qualquer engano.|Compreendo. Direto e gentil.
+JE corrígeme si me equivoco|{robo}, si me equivoco, avisa|puedes corregirme, sin ceremonia|corrige si hablo mal|si me confundo, dilo|{robo}, avísame si estoy equivocado|corrígeme cuando haga falta|si estoy mal, dilo|puedes corregir, no me molesta|{robo}, corrige mi error si lo hay|avisa si digo una tontería|corrígeme con educación si me equivoco|puedes contradecirme si me equivoco|si me equivoco, corrígeme en el acto|no dejes pasar si me equivoco
+RE De acuerdo, señor. Aviso con respeto si noto un error.|Entendido. Corrijo con educación.|Por supuesto. Si se equivoca, lo digo en el acto.|Claro. Sin ceremonia, pero con cuidado.|Muy bien. Señalo lo que parezca incorrecto.|Hecho. Avisaré si lo percibo.|Sí, señor. Corrijo solo cuando tenga base.|Perfecto. Aviso y explico.|Está bien. Señalo cualquier error.|Comprendo. Directo y amable.
+
+K nao-me-corrija
+A pede para não ser corrigido
+B pide no ser corregido
+P dono
+JP não me corrige, só responde|{robo}, deixa eu falar do meu jeito|não precisa corrigir o que eu digo|não corrige minha fala|sem correção, por favor|{robo}, não me interrompe pra corrigir|deixa passar o erro|não corrija, eu sei|não ligo pro erro, segue|me deixa errar, tudo bem|só responde, sem correção|não aponta meus erros|{robo}, sem corrigir, só segue|corrigir não, por favor|tolera meus erros e continua
+RP Entendido, senhor. Não vou corrigir.|Certo. Deixo passar e respondo.|Pois não. Só sigo a conversa.|Combinado. Sem apontar erros.|Claro. Falo sem interromper.|Feito. Não corrijo mais.|Sim, senhor. O senhor fala do seu jeito.|Perfeito. Sigo em frente.|Tudo bem. Só respondo.|Compreendo. Sem correção.
+JE no me corrijas, solo responde|{robo}, déjame hablar a mi manera|no hace falta corregir lo que digo|no corrijas mi habla|sin corrección, por favor|{robo}, no me interrumpas para corregir|deja pasar el error|no corrijas, lo sé|no me importa el error, sigue|déjame equivocarme, no pasa nada|solo responde, sin corrección|no señales mis errores|{robo}, sin corregir, solo sigue|corregir no, por favor|tolera mis errores y continúa
+RE Entendido, señor. No voy a corregir.|Muy bien. Dejo pasar y respondo.|Por supuesto. Solo sigo la conversación.|De acuerdo. Sin señalar errores.|Claro. Hablo sin interrumpir.|Hecho. No corrijo más.|Sí, señor. Usted habla a su manera.|Perfecto. Sigo adelante.|Está bien. Solo respondo.|Comprendo. Sin corrección.
+
+K resumo-para-repassar
+A pede um resumo para contar a outra pessoa
+B pide un resumen para contar a otra persona
+P dono
+JP me dá um resumo pra eu repassar|{robo}, resume pra eu contar pra alguém|preciso passar isso adiante, resume|resume em jeito de repassar|vou contar pra outra pessoa, resume|{robo}, resumo que dá pra repassar|me faz um resuminho pra encaminhar|quero repassar, pode resumir?|resume pra eu explicar depois|forma curta pra eu passar adiante|{robo}, preciso explicar a alguém, resume|resumo pra compartilhar|me dá algo que eu possa repetir|resumindo, pra eu comunicar|em poucas linhas, pra repassar
+RP Claro, senhor. Resumo de modo fácil de repassar.|Pois não. Curto e claro, para contar a outro.|Entendido. Em frases simples.|Com prazer. Fica pronto para encaminhar.|Combinado. Só o que importa para repetir.|Feito. Uma versão resumida e clara.|Sim, senhor. Pensando em quem vai ouvir.|Perfeito. Direto e fácil de explicar.|Tudo bem. Resumo para ser compartilhado.|Compreendo. Faço de modo que se entenda sozinho.
+JE dame un resumen para que lo pase|{robo}, resume para contárselo a alguien|necesito pasar esto, resume|resume de manera que se pueda pasar|voy a contárselo a otra persona, resume|{robo}, un resumen que se pueda pasar|hazme un resumencito para reenviar|quiero pasarlo, ¿puedes resumir?|resume para explicarlo después|forma corta para pasarlo|{robo}, tengo que explicárselo a alguien, resume|resumen para compartir|dame algo que pueda repetir|resumiendo, para comunicar|en pocas líneas, para pasar
+RE Claro, señor. Resumo de modo fácil de pasar.|Por supuesto. Corto y claro, para contar a otro.|Entendido. En frases simples.|Con gusto. Queda listo para reenviar.|De acuerdo. Solo lo que importa para repetir.|Hecho. Una versión resumida y clara.|Sí, señor. Pensando en quien va a oír.|Perfecto. Directo y fácil de explicar.|Está bien. Resumen para compartir.|Comprendo. Lo hago de modo que se entienda solo.
