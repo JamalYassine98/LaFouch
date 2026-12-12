@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "corrigir a anotação: a memória é uma só, o ofício é etiqueta; a comunicação entre robôs pelo sistema único",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/elia.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797075520.361837,
+   "r": "corrigida a anotação: memória una com etiquetas; comunicação entre robôs pelo caminho de uma frase"
+  },
   {
    "t": 1797075128.860241,
    "r": "decisão guardada: a Elia com o ofício dela (fala 336)"
@@ -43,10 +42,6 @@
   {
    "t": 1797071641.3059328,
    "r": "decisão 2 guardada: a resposta do dono entra no sorteio"
-  },
-  {
-   "t": 1797071565.8582592,
-   "r": "decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente"
   }
  ],
  "leu": 1797075467.0332193,
@@ -85,6 +80,6 @@
    0,
    0
   ],
-  "em": 1797075517.0141354
+  "em": 1797075520.407329
  }
 }
