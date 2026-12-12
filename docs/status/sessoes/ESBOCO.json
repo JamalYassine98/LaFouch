@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o esboço 'a memória junta' esquecido (dono)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md"
+ ],
  "ultimas": [
   {
    "t": 1797075520.361837,
@@ -44,17 +47,17 @@
    "r": "decisão 2 guardada: a resposta do dono entra no sorteio"
   }
  ],
- "leu": 1797075467.0332193,
+ "leu": 1797075586.2206113,
  "bateria": {
-  "C": 449178,
+  "C": 459047,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 2175538,
-  "E": 13952,
-  "N": 32.5,
-  "F": 4,
-  "passos": 294,
+  "G": 2289750,
+  "E": 14446,
+  "N": 31.3,
+  "F": 3,
+  "passos": 302,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +81,9 @@
    7,
    4,
    0,
+   0,
    0
   ],
-  "em": 1797075520.407329
+  "em": 1797075605.00711
  }
 }
