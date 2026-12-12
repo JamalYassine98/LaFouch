@@ -17,8 +17,28 @@
   "ajudante-1212-173318-001": "haiku",
   "esboco-1212-173318-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 8.4
+ "gasto_hoje_usd": 8.4,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.07,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:36:11",
+ "minutos": 0.9,
+ "resumo": "há 7 fichas em .claude/agents/ (ajudante.md, nuvem.md, esboco.md, pc.md, app.md, site.md, retratos.md). Primeira conferência pediu subir de motor; o olho foi refeito no sonnet e o haiku confirmou o 7. Nada foi alterado no projeto.",
+ "voltas": 18,
+ "custo_usd": 0.05997917500000001,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 97062,
+  "cache_read_input_tokens": 704897,
+  "output_tokens": 204,
+  "falas": 22
+ },
+ "conferencia": "o haiku confirmou os números (7)"
 }

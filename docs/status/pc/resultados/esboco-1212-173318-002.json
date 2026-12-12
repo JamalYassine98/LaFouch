@@ -17,8 +17,28 @@
   "ajudante-1212-173318-001": "haiku",
   "esboco-1212-173318-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 8.4
+ "gasto_hoje_usd": 8.4,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.07,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:36:11",
+ "minutos": 0.9,
+ "resumo": "a seção 2 de docs/APP-MAPA.md lista 59 linhas de tela, em 8 tabelas. Conferido por contagem; nada foi alterado.",
+ "voltas": 18,
+ "custo_usd": 0.05997917500000001,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 97062,
+  "cache_read_input_tokens": 704897,
+  "output_tokens": 204,
+  "falas": 22
+ },
+ "conferencia": "nada a conferir além da fonte"
 }
