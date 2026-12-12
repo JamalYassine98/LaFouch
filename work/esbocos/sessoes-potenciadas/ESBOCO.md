@@ -349,6 +349,7 @@ quantos arquivos apontam para ele. 540 sem ninguém apontando (nem pelo nome nem
 provado: a conta é grosseira (ex.: 34 retratos do app aparecem sem ninguém, mas o código os lê pela pasta) — cada um se confere por dentro na
 família dele, e só sai com o dono. Os maiores grupos: docs/status 190 (o andamento antigo das sessões) · esbocos/argus-aro-banco 85 ·
 argus-sala 45 · voz-fonemas 40 · voz-fala 24 · central-pc 22 · robos/argus 54 · work/stella/casa_antes.json (o mapa de antes da casa, 05/12).
+O DONO (12/12 09:25): o que parece lixo FICA GUARDADO e vai sendo organizado aos poucos, família por família — é assim que se descobre o que é lixo de verdade.
 Ainda SEM caixa decidida (a ler por dentro na família): tools/ (41), functions/ (72), os robôs do GitHub (25) e docs/ (58).
 
 **C · O QUE AINDA NÃO LI POR DENTRO** (leio a família inteira antes de mexer nela): setor_app, setor_site e setor_nuvem por dentro · maos
