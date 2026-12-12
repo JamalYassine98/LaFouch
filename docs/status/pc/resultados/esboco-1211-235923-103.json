@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:10:59",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.37,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:14:43",
+ "minutos": 3.5,
+ "resumo": "Conferi as quatro fontes e gravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/novo-titan-trabalho.jsonl`. Os commits (um por arquivo de fonte) foram para o ramo `pc/esboco/esboco-1211-235923-103`. O primeiro push saiu sem erro. Não conferi o push final dos três últimos commits, porque o comando não mostrou resposta.\n\n- **Lido:** 338 situações no total: volta-4 pt e es com 50 cada, volta-5 pt e es com 119 cada. Cada uma tem 10 respostas. Li as respostas em português por inteiro, uma a uma. O espanhol conferi só por script, e a leitura direta ficou nas amostras abaixo.\n- **Espanhol:** as situações e as respostas estão alinhadas com o português. Apliquei o mesmo índice, mas tirei do espanhol 5 casos em que o defeito só existe em português. Um exemplo: \"giram\" no lugar de \"gira\", que não ocorre no espanhol. Li esses 5 casos e mais 5 amostras de espanhol (como 20[3], 57[0] e 38[2]), e o defeito se repete nelas.\n- **Respostas tiradas:** 79, em 63 linhas do arquivo. Nenhum índice de jeito foi marcado. Os motivos:\n  - fato inventado, como \"papel térmico\" ou \"o fim de ano traz movimento\";\n  - promessa que a frase não pediu, como lembrete na segunda, monitoramento, guardar cópia ou criar conta de reserva;\n  - conselho financeiro firme;\n  - suposição sobre o dono;\n  - frase confusa ou fria.\n- **Não encontrei:** repetição entre respostas (o script dá zero) nem número, preço ou horário nas respostas. Os dígitos que o script achou eram só \"segunda peça\", \"segunda via\" e \"segunda-feira\".\n- **Situações que saem:** 0. **Categorias corrigidas:** 0. **Ao dono:** 0.\n- **Jeitos em outra língua:** quase toda situação tem um jeito em espanhol dentro do português, e o inverso. O COMO-SAO-OS-ROBOS diz que os robôs entendem o dono misturando as duas línguas. Tratei como proposital e não marquei nada. Se a mistura não era intencional, o índice está em cada linha.\n- **Critério:** a conferência foi rigorosa só no que é claramente fato, promessa ou erro de fala. A maioria das respostas é conselho prudente sem fato, e deixei como está.\n\nNão rodei provas nem testes, e não toquei em nenhum arquivo fora da pasta indicada.",
+ "voltas": 40,
+ "custo_usd": 1.1553272000000006,
+ "tokens": {
+  "input_tokens": 64,
+  "cache_creation_input_tokens": 152854,
+  "cache_read_input_tokens": 3204432,
+  "output_tokens": 1165,
+  "falas": 32
+ }
 }
