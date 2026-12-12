@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:56:36",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.13,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:00:37",
+ "minutos": 3.8,
+ "resumo": "Conferi as 268 situações de `argus-es`, `argus-es-2` e `argus-es-3`, e o resultado está em `work/esbocos/stella-estudo/colheita/conferido/argus-es.jsonl`. Foi um único commit e um único push, no fim. O push foi para o ramo `lf-pc/esboco/esboco-1211-222727-498` (o ramo atual), não para `pc/esboco/...`. Só mexi na pasta `colheita/`.\n\n- **Lidas:** as 268 situações, 10 respostas cada, tudo lido por mim. O script achou poucos casos óbvios, porque quase não há dígito, moeda ou hora nas respostas.\n- **Respostas tiradas:** 49, em 30 situações. Os motivos mais comuns:\n  - presumir uma desculpa, um brinde ou um remédio que o dono não disse;\n  - presumir que a mãe está viva (Dia das Mães, 5 respostas);\n  - prometer o que a frase não pediu;\n  - afirmar estado do sistema (\"tudo em ordem\", \"a loja fica segura\", \"o app é só escuro\");\n  - inventar fato sobre colegas, como o Semp \"tem graça\" ou o Titan \"compartilha prudência\";\n  - listar colegas incluindo a Elia;\n  - revelar a uma visita que a autorização é por digital;\n  - frases sem sentido.\n- **Situações que saem inteiras:** 0. As 5 marcadas com `fato=true` (`argus-es` linhas 55 e 60, `argus-es-2` linhas 52, 66 e 78, `argus-es-3` linhas 72 e 74) já respondem só com \"só falo depois de conferir\", então ficam.\n- **Dúvidas resolvidas:** todas as 26 que a etiqueta marcava, com a categoria decidida. A decisão mais discutível é \"pedir opinião ao Argus\" (`argus-es` linha 53), que pus em jeito de responder.\n- **Ao dono:** nenhuma.\n- **Arquivo:** 58 linhas, uma por situação que muda. As 26 dúvidas entram mesmo quando a categoria não muda, e 8 delas também têm respostas tiradas.\n\nNão rodei provas nem testes, não mexi em `src/`, `www/`, `functions/`, catálogo nem `work/stella/`, e a Elia ficou de fora. Os arquivos de trabalho (cópias da fonte e dos rótulos, e os scripts) ficaram em `colheita/_trab/`, e a sessão pode apagar essa pasta. Não preciso de nada da sessão ou do dono.",
+ "voltas": 43,
+ "custo_usd": 1.1443181999999998,
+ "tokens": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 146815,
+  "cache_read_input_tokens": 3098142,
+  "output_tokens": 549,
+  "falas": 36
+ }
 }
