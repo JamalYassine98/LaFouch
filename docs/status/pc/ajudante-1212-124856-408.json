@@ -1,0 +1,9 @@
+{
+ "id": "ajudante-1212-124856-408",
+ "papel": "AJUDANTE",
+ "tarefa": "TESTE DA HIERARQUIA (dono 12/12 12:48: 'Sim'): não leia nada, não mexa em nada, não rode comando nenhum. Responda só: ok.",
+ "commit": "d26cb690aa96eeb686e949f1cf5b83524e7f8f03",
+ "quem": "AJUDANTE",
+ "em": "2026-12-12 12:48:56",
+ "modelo": "haiku"
+}
