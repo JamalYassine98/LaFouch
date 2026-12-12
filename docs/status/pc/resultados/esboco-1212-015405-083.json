@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:55:26",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.59,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:59:06",
+ "minutos": 3.5,
+ "resumo": "Li as duas línguas inteiras do Argus-trabalho da volta 6: 104 situações em pt e 104 em es, ou 208 situações (2.080 respostas). O resultado está em `work/esbocos/stella-estudo/colheita/conferido/novo6-argus-trabalho.jsonl`, commitado e enviado ao ramo `lf-pc/esboco/esboco-1212-015405-083`. Não rodei nenhuma prova nem teste.\n\n- **Situações marcadas:** 192 linhas, 96 em pt e 96 em es.\n- **Respostas a tirar:** 416, sobretudo repetições de outra quase igual.\n- **Situações inteiras fora:** nenhuma.\n- **Categorias corrigidas:** 34 linhas (17 por língua), por exemplo:\n  - bom dia e boa noite → `cumprimento`\n  - não ouvi, repete → `nao entendi`\n  - aviso muito comprido, \"seja direto\", \"não me assusta\" → `jeito de responder`\n  - \"o que você faz\", \"você descansa\" → `sobre o robo`\n  - elogio e agradecimento → `reclamacao e elogio ao robo`\n- **Jeitos apontados:** nenhum. Em quase todas as situações do pt há jeitos em espanhol misturado, como \"mira la tela…\" e \"checa el cupón…\". Pareceu proposital e não marquei.\n- **Tratamento por \"senhor\":** todas as falas são do Argus para o dono, então mantive o \"senhor\"/\"señor\". Nenhuma resposta trata o cliente assim.\n\nO que tirei, em ordem de peso:\n- **Respostas 4 e 6 das situações 0–42:** repetem a 2, só muda a moldura.\n- **Promessas de bloquear ou segurar a subida (situações 48, 49, 60 e 93):** o Argus diz na situação 44 que não publica, só confere. Tirei as mais fortes.\n- **Afirmações sobre o estado do sistema sem ver:** \"o Teste é só uma cópia\", \"quem tiver o endereço abre\", como o app atualiza.\n- **Outras:** promessas de vigiar a noite toda ou de alcançar o dono, a resposta que diz \"pode ignorar\" o aviso, frases vazias ou sem sentido, e espanhol torto na situação 97.\n\nPrecisa do dono, em 5 linhas marcadas com `ao_dono`:\n- **Papel do Argus nas subidas:** ele segura ou bloqueia a subida, ou só confere? Vale para as situações 48, 49, 60 e 93.\n- **Teste aberto pelo endereço (situação 53):** só o dono sabe, e as respostas 3 e 8 saíram por afirmarem sem ver.",
+ "voltas": 22,
+ "custo_usd": 0.8887929000000001,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 124288,
+  "cache_read_input_tokens": 1629069,
+  "output_tokens": 1247,
+  "falas": 21
+ }
 }
