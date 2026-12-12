@@ -7,6 +7,9 @@
 # UMA FRASE (as cinco ferramentas e os fios — work/esbocos/PROPOSTAS-DO-DONO-11-12.md, falas 205–217; stella-estudo/ESBOCO.md e
 # escada-inteligente/ESBOCO.md) e o que mudou desde 08/12: o modelo do PC fora do pensamento (escada.py, 11/12), a porta única dos
 # motores (escada.USO), a memória dos planos (memoria/planos.py), o olho RETRATOS no lugar de PLANTAS (docs/status/sessoes).
+# 12/12/2026 09:08 (dono "Atualiza de novo por que eu estava elaborando uma nova versão do Argus"): o Argus novo (planos "um Argus só, olhos
+# como ferramentas…" e "o Argus lê uma vez e reparte…"; falas 332–335) — as sessões com a mesma memória, os olhos = ferramentas que não
+# renascem, repartir em partes, a bateria só entre as partes; os robôs anotam na hora nos planos e falam pelo caminho de uma frase (339).
 # 12/12/2026 09:04 (dono "ATUALIZE O FLUXOGRAMA com detalhes… com ele vai ser o seu mapa de organização"): o conteúdo com as decisões
 # do dono — UM ARGUS SÓ, a nuvem é a casa e o PC faz o mesmo mais rápido (08:59); a escada única com o teto do lugar e quem paga (06:04,
 # 06:41); a escola única (06:45); a memória única, o ofício é etiqueta (falas 336–340); a caixa única de pedidos (a fazer).
@@ -116,21 +119,21 @@ chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia
 chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
 
-chip(470, 152, 440, 90, CIANO, 'ARGUS', ('o segurança e o gerente dos olhos · o 6º robô', 'vê tudo e só informa · as regras dele, ninguém muda'), 22, fundo='url(#argus)')
+chip(470, 152, 440, 90, CIANO, 'ARGUS', ('um Argus só: as sessões do Claude, uma memória · planeja com o dono', 'lê uma vez e reparte em partes, cada uma ao olho da função · vê tudo', 'a bateria: renasce só entre as partes · os olhos não renascem'), 22, fundo='url(#argus)')
 for i, n in enumerate(OLHOS):
     x = 300 + i * PASSO
     a(f'<rect x="{x}" y="290" width="{LARG}" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"/>')
     a(f'<text x="{x + LARG / 2}" y="316" class="h" font-size="12.5" text-anchor="middle">{n}</text><text x="{x + LARG / 2}" y="338" class="s" font-size="10.5" text-anchor="middle">nuvem · PC</text>')
-silk(300, 372, 'OS %d OLHOS DO ARGUS' % len(OLHOS))
+silk(300, 372, 'OS OLHOS = AS FERRAMENTAS DO ARGUS')
 
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
 chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'A CAIXA ÚNICA de pedidos', '(PC e nuvem atendem · a fazer)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
-chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA memória · UM caderno', 'o ofício é ETIQUETA, não casa', 'Sabe · Estuda · Conversas ·', 'Ofícios = os nomes das partes', 'cada robô lê o dele + "todos"', 'os PLANOS do dono', 'UMA porta (a busca)'), 15, fundo='#0c0814')
+chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA memória · UM caderno', 'o ofício é ETIQUETA, não casa', 'Sabe · Estuda · Conversas ·', 'Ofícios = os nomes das partes', 'cada robô lê o dele + "todos"', 'PLANOS: todos anotam na hora', 'UMA porta (a busca)'), 15, fundo='#0c0814')
 chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('um só para os seis', 'a ESCADA ÚNICA: memória →', 'Groq → Haiku → Sonnet → Opus', 'o teto do lugar · quem paga', 'o estudo não usa o Groq', 'a ESCOLA ÚNICA (as matérias)', 'o leitor da frase: a fazer'), 15, fundo='#0c0814')
 
-silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · CONVERSAM PELA CENTRAL')
+silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · FALAM PELO CAMINHO DE UMA FRASE · ANOTAM NA HORA')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
@@ -143,7 +146,7 @@ for i, l in enumerate(('Semp ↔ Titan: as campanhas × a margem, o estoque e o 
                        'Titan → Lulinet: preços, cupons e regras (fora da regra: o Titan e o dono decidem)',
                        'Lulinet → Semp: o que as clientes procuram · Laulinet → Lulinet: o grau e o formato na compra',
                        'Laulinet ↔ Titan: os graus mais comuns × os graus em estoque · Laulinet → Semp: só totais, sem nomes',
-                       'nunca dado de saúde por nome · o Argus não aprende as lições dos outros · a Elia é só do dono')):
+                       'nunca dado de saúde por nome · cada um anota na hora, nos planos, as ideias do dono · a Elia é só do dono')):
     a(f'<text x="316" y="{1010 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
 a('<rect x="300" y="1120" width="800" height="120" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(316, 1140, 'UM ARGUS SÓ · A NUVEM É A CASA (dono 12/12 08:59) · A RÉGUA DA ARRUMAÇÃO')
