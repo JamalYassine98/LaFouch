@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:01:26",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.48,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:18:45",
+ "minutos": 17.1,
+ "resumo": "Entreguei as 100 situações novas em cada língua, com as mesmas chaves em pt e es. Está tudo commitado e enviado no ramo `pc/esboco/esboco-1212-004421-350`.\n\n**Arquivos novos** (só nesta pasta, `work/esbocos/stella-estudo/colheita/volta-6/`):\n- `todos-sobre-o-robo-pt.jsonl`: 100 situações.\n- `todos-sobre-o-robo-es.jsonl`: 100 situações.\n\n**O que cobre**\n- Frases combinadas: quem é e o que faz, nome e se é gente, desculpa e pergunta quem é, e outras.\n- Quem fala com pressa (7).\n- Quem fala com raiva (7).\n- Quem fala brincando (9).\n- Quem fala por áudio (11): fala cortada, eco, barulho ao fundo, sussurro, tosse, risada, criança chamando, volta depois de silêncio.\n- Perguntas raras: amor, morte, dominar o mundo, espionagem, direitos, roupa, mãos, dinheiro, Natal, praia e dança.\n\n**Conferência** (script em Python, com a lista de situações do arquivo `sobre-o-robo.jsonl` do main como base de comparação):\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos e 10 respostas.\n- Nenhuma resposta tem dígito, `{robo}` ou mais de 25 palavras.\n- Nenhuma chave repete as 300 que já existiam nem repete dentro dos arquivos.\n- As chaves de pt e es são idênticas e na mesma ordem.\n- Não achei nenhum `chaves.txt` no repositório; usei só a lista do `sobre-o-robo.jsonl`.\n- Não rodei provas nem testes, como o pedido mandava.\n- Ao digitar, tomei cuidado para não afirmar fato (preço, prazo, nome, estado do sistema, promessa). A conferência mecânica só pega dígitos e tamanho, então a leitura das respostas é por minha conta.\n\n**O que fica para a sessão ou o dono**\n- Eu escrevi o pt e o es lado a lado, sem revisão de outra pessoa; vale uma olhada de um falante nativo no es.\n- A situação \"áudio com o nome do robô transcrito errado\" tem jeitos curtos, quase só o nome; confira se serve.\n- As respostas às situações \"dono\" usam \"senhor\" / \"señor\"; as de \"cliente\" usam \"você\" / \"usted\".\n- Fora da área do pedido: situações de pergunta técnica (qual modelo, onde roda, o que grava) ficaram de fora de propósito, porque só se respondem com fato.",
+ "voltas": 31,
+ "custo_usd": 2.4494935000000004,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 182988,
+  "cache_read_input_tokens": 2290335,
+  "output_tokens": 1039,
+  "falas": 22
+ }
 }
