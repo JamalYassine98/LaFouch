@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o leitor da frase, parte 1: a leitura das palavras num lugar só (cerebro/leitor), sem cortar o que muda o sentido; a medida no gabarito da colheita",
- "arquivos": [
-  "work/stella/cerebro/leitor",
-  "work/stella/memoria/aprende.py",
-  "work/stella/escola/estudo.py",
-  "work/stella/memoria/caderno.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797096940.8290653,
+   "r": "o leitor da frase parte 1 feito (cerebro/leitor); a medida no gabarito: certo 22,6%, errado 9,8%, não respondeu 67,6% — a colheita não entrou na nuvem"
+  },
   {
    "t": 1797095407.6602173,
    "r": "a colheita na memória: estrutura feita e provada; a entrada na nuvem espera (PC desligado + o achado dos jeitos comuns)"
@@ -44,23 +42,19 @@
   {
    "t": 1797073371.4748027,
    "r": "decisão guardada: a regra dos planos na nuvem liberada (fala 334)"
-  },
-  {
-   "t": 1797073250.2795324,
-   "r": "decisão guardada: o robô anota sozinho (fala 333)"
   }
  ],
  "leu": 1797096172.119318,
  "bateria": {
-  "C": 609184,
+  "C": 625800,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 5342232,
-  "E": 21953,
-  "N": 20.6,
+  "G": 5702598,
+  "E": 22783,
+  "N": 19.9,
   "F": 5,
-  "passos": 473,
+  "passos": 489,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -87,8 +81,9 @@
    0,
    0,
    0,
-   38
+   38,
+   16
   ],
-  "em": 1797096231.4867148
+  "em": 1797096940.9062932
  }
 }
