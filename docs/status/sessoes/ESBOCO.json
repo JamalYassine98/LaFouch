@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do chat: fechado = a linha da conversa",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797119050.4009662,
+   "r": "esboço do chat: a linha da conversa (esperando o dono)"
+  },
   {
    "t": 1797118813.1765184,
    "r": "esboço do chat WhatsApp (esperando o dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1797113335.3786538,
    "r": "gabarito das gavetas certas completo em português (3.493). Leitor: uma certa 36,6% → qualquer certa 40,9%. Falta espanhol e o medir.py usar"
-  },
-  {
-   "t": 1797110633.3460233,
-   "r": "juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono"
   }
  ],
  "leu": 1797100947.3037195,
