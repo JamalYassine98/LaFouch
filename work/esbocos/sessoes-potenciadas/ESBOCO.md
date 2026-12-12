@@ -343,6 +343,23 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
 8. O leitor da frase (absorve D4) — com a outra ESBOCO.
 9. Quem paga — por último (dono 06:53).
 
+**B2 · MUDAR DE LUGAR, DE UMA VEZ (dono 12/12 09:26: "Concordo, pode começar") — o andamento**
+- FEITO (3a7377872, backup-2026-12-12-antes-pc-espelha-o-main): O PC ESPELHA O MAIN TAMBÉM NO QUE SAIU — antes de mudar qualquer arquivo de
+  lugar: o plantão só trazia e trocava; o arquivo que saía do main ficava no PC e podia ser importado no lugar do novo (duas versões
+  rodando). Agora sai do PC o que o git conhece e não existe mais no main; o que o PC gerou fica. Conferido num repositório de mentira
+  (sai b.py, entra c.py, o gerado fica). FALTA ver no PC de verdade (está sem internet).
+- O MAPA DA MUDANÇA (só caminhos; o que o código faz não muda; um nome muda só onde colide):
+  memória: cerebro/aprende.py, guarda.py, caderno.py + caderno/, ata.py → memoria/ · cerebro/memoria.py → memoria/conversa.py (o nome
+  colide com a pasta) · conhecimentos/ → memoria/conhecimentos/ (casa.stella('conhecimentos') em aprende e ciclo) ·
+  escola: cerebro/estudo.py → escola/estudo.py · olhos: central/trabalho.py → central/olho.py · sentidos: ferramentas/ (voz, gesto),
+  robos/argus/maos, motor/dedo.py → sentidos/ (ao_vivo.py fica onde está: o caminho dele está na regra 1c e em todas as sessões) ·
+  robos/semp/*.py (os 21 roteiros de tela) → work/esbocos/semp/.
+- COMO, SEM QUEBRAR: ~40 arquivos importam as peças da memória contando com a pasta do cérebro no caminho (escada, placar, estudo, ata,
+  caderno, ciclo, ferramentas, vigia, pede_stella, camadas, indice, tira_licao e 15 provas). Cada um ganha o caminho da memória
+  (casa.memoria()) — nunca um caminho global: há nomes iguais na voz (aprende, estudo, confere, ferramentas) e um caminho global faria a
+  voz importar a peça errada. Ordem: a memória (com a outra ESBOCO avisada) → a escola → os olhos → os sentidos (com o PC ligado) → o Semp.
+  Cada um num commit com backup, a conferência rápida (importar tudo) e o teste no app (a nuvem nasce do main).
+
 **C · O INVENTÁRIO DE TODOS OS ARQUIVOS (12/12 09:2x, por programa; nada mexido)** — sessoes-potenciadas/inventario.tsv: os 3.508
 arquivos de work/stella, tools, .github/workflows, functions, .claude/agents, docs e work/esbocos, cada um com a CAIXA do fluxograma e
 quantos arquivos apontam para ele. 540 sem ninguém apontando (nem pelo nome nem por uma pasta que o código lê) = CANDIDATOS, não lixo
