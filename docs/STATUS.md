@@ -236,6 +236,7 @@
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colheita-valendo-1-peso** — feito por dentro (só simulação) — falta ver na nuvem de verdade e na mesa
 - **colheita-valendo-2-memoria** — SUPERADO EM PARTE (fala 328) — refazer pela ficha do leitor depois da junção
+- **colheita-valendo-juncao** — esboço pronto — esperando o dono (ESBOCO.md da stella-estudo, 'A JUNÇÃO')
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
 - **conversa-grupo** — IMPLEMENTAR — aprovado pelo dono 07/12 04:16 (APP + ESBOCO)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
