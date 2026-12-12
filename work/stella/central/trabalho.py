@@ -21,7 +21,8 @@ OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20,
 # todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o
 # da nuvem (publicar-nuvem.yml, que publica também a loja real), o APK, o firebase/gcloud direto (o login do dono) e o push forçado ou
 # de apagar ficam em NUNCA — que vale mais que PODE.
-PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
+PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task = os OLHOS como ferramentas do Argus (dono 11/12; o nome muda conforme a versão do Claude Code)
+        'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
         'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)',
         'Bash(git fetch:*)', 'Bash(git pull:*)', 'Bash(git merge:*)', 'Bash(git rebase:*)', 'Bash(git switch:*)', 'Bash(git checkout:*)',
         'Bash(git branch:*)', 'Bash(git push:*)',
@@ -212,62 +213,80 @@ def resultado(raiz, p):
     except ValueError: return None
 
 
-def modelo(p):
-    if p.get('modelo'): return p['modelo']
-    sys.path.insert(0, casa.cerebro()); import escada
-    return escada.modelo_sessao(p['tarefa'])[0]
+def modelo(P):
+    """o modelo do ARGUS que acorda com o grupo P: o mais forte que um dos pedidos pede (o dito no pedido, ou o da escada pelo peso) —
+    cada OLHO roda no modelo da ficha dele (.claude/agents/<olho>.md: o AJUDANTE no Haiku)."""
+    P = P if isinstance(P, list) else [P]; ordem = ('haiku', 'sonnet', 'opus')
+    def um(p):
+        if p.get('modelo'): return p['modelo']
+        sys.path.insert(0, casa.cerebro()); import escada
+        return escada.modelo_sessao(p['tarefa'])[0]
+    return max((um(p) for p in P), key=lambda m: ordem.index(m) if m in ordem else len(ordem))
 
 
-def instrucao(p):
-    return ('Você é o olho %s–PC do Argus (parte da Stella): o músculo da sessão %s, que mora na nuvem e conversa com o dono. Ela te '
-            'mandou um trabalho. Antes de tudo, leia o CLAUDE.md e .claude/agents/%s.md e siga as regras do projeto; e, se existir, '
-            'work/esbocos/FENIX-%s.md — a memória viva da SUA sessão (quem você é, o cargo que o dono deu, o feito e o aberto): você e ela '
-            'são a MESMA sessão (dono 08/12), só o lugar muda. O que o dono decidiu, assunto por assunto (a interpretação curta e o endereço do '
-            'como fazer; "A CONFIRMAR" não é decisão): python3 work/stella/memoria/planos.py cartao — leia o assunto do seu trabalho; as '
-            'palavras exatas dele: planos.py falas "<assunto>". As ferramentas do Argus (ver, tocar, conferir, a memória — os olhos dele, num '
-            'lugar só): python3 work/stella/cerebro/ferramentas.py.\n\nO TRABALHO:\n%s\n\n'
-            'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você É a '
-            'sessão: faça o trabalho inteiro do papel, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
+def instrucao(P):
+    """O ARGUS COM OS OLHOS COMO FERRAMENTAS (dono 11/12 20:11–20:16: "os olhos são parte do Argus e apenas ferramentas — por que precisariam
+    nascer?"; 12/12 13:06: "atualiza o olho da nuvem para o modelo novo"): UMA sessão é o Argus, com TODOS os pedidos da vez; lê a memória
+    UMA vez, reparte e dá cada parte ao olho da função pela ficha dele (.claude/agents/<olho>.md, a ferramenta Agent/Task) — o olho trabalha
+    DENTRO desta sessão, no modelo da ficha; nenhuma máquina nem sessão nova nasce por olho. Antes (08/12): uma sessão nascia por pedido."""
+    P = P if isinstance(P, list) else [P]
+    pedidos = '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
+                            % (p['id'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa']) for p in P)
+    return ('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
+            'pela ferramenta de agentes (Agent/Task), com o nome da ficha. LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
+            'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
+            'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
+            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. Depois REPARTA: dê a cada olho só a parte dele, já com o que você '
+            'leu (ele não relê tudo); o que não depende um do outro pode ir junto; o que mexe nos mesmos arquivos, um depois do outro. Confira o '
+            'que cada olho devolveu antes de dar por feito.\n\nOS PEDIDOS DESTA VEZ:\n%s\n\n'
+            'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você e os '
+            'seus olhos fazem o trabalho inteiro de cada pedido, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
             'dispatches -f ref=<ramo>). NUNCA o OFICIAL (promover-app, publicar-nuvem, Hosting oficial, APK), push forçado, chaves, firebase '
             'nem gcloud direto — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
             'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
-            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). Faça commits no caminho. No fim, escreva SÓ um resumo curto em português: o que fez, o que mudou '
-            '(arquivos), as provas que rodou e o resultado de cada uma, e o que precisa da sessão ou do dono.'
-            % (p['papel'], p['papel'], p['papel'].lower(), p['papel'], p['tarefa'], ramo(p)))
+            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). Faça commits no caminho. No fim, escreva UMA linha por pedido, assim: "PEDIDO <id>: <resumo curto em português: o que fez, o que mudou (arquivos), as '
+            'provas e o resultado, o que precisa da sessão ou do dono>" — é ela que volta a quem pediu.'
+            % (pedidos, ramo(P[0])))
 
 
-def _conta(pasta, p, info, log=''):
-    """o andamento no ramo do pedido (a sessão lê pelo git): grava, commita e empurra SÓ o ramo pc/… (nunca o main)."""
+def _conta(pasta, P, info, log='', por=None):
+    """o andamento no ramo de CADA pedido do grupo (a sessão lê pelo git): o mesmo commit, o resultado de cada um (por[id] = o que é só
+    dele: o resumo) e empurra SÓ os ramos pc/… (nunca o main)."""
+    P = P if isinstance(P, list) else [P]
     d = os.path.join(pasta, PASTA, 'resultados'); os.makedirs(d, exist_ok=True)
-    json.dump(info, open(os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    if log: open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])
+    for p in P:
+        json.dump(dict(info, id=p['id'], papel=p['papel'], quem=p.get('quem'), ramo=ramo(p), pedido_em=p.get('em'), **((por or {}).get(p['id']) or {})),
+                  open(os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        if log: open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])
     _g(pasta, 'add', '-A'); _g(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm',
-                               'olho %s–%s · %s · %s' % (p['papel'], 'NUVEM' if info.get('onde') == 'nuvem' else 'PC', p['id'], info['estado']))
-    return _g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p)).returncode == 0
+                               'Argus %s · %s · %s' % ('NUVEM' if info.get('onde') == 'nuvem' else 'PC', ' '.join(p['id'] for p in P), info['estado']))
+    return all(_g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p)).returncode == 0 for p in P)
 
 
-def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
-    """o olho–PC começa o pedido: a pasta do papel no commit pedido, o ramo novo e o `claude -p` sem as chaves. Volta o estado."""
+def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
+    """o ARGUS acorda com o grupo P (ou um pedido): a pasta no commit do 1º, o ramo e o `claude -p` sem as chaves. Volta o estado."""
+    P = P if isinstance(P, list) else [P]; p = P[0]
     claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(   # o instalador põe em ~/.local/bin, que o
         (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)   # plantão (aberto pela Stella) pode não ter no caminho
     pasta = _pasta(p, pasta_sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
-            'onde': os.environ.get('STELLA_ONDE') or 'pc'}
+            'onde': os.environ.get('STELLA_ONDE') or 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos que acordaram juntos
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
     _g(raiz, 'worktree', 'prune')
     r = _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, p['commit'])
     if r.returncode: raise ValueError('não montei o commit %s: %s' % (p['commit'][:12], r.stderr[-200:]))
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
-        _conta(pasta, p, info); return 'erro'
-    info.update(modelo=modelo(p)); _lanca(pasta, p, info, conta(), claude, pasta_sessoes)
-    _conta(pasta, p, info); return 'rodando'
+        _conta(pasta, P, info); return 'erro'
+    info.update(modelo=modelo(P)); _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
+    _conta(pasta, P, info); return 'rodando'
 
 
-def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
-    """roda o `claude -p` do pedido na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
+def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
+    """roda o `claude -p` do ARGUS (o grupo P) na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
+    P = P if isinstance(P, list) else [P]; p = P[0]
     info.update(estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
     # CLAUDE_CODE_OAUTH_TOKEN do cofre, o `claude setup-token` do dono — UMA hierarquia só, dono 12/12 12:13: "precisa ser uma única hierarquia")
@@ -276,12 +295,12 @@ def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
-    tarefa = instrucao(p) if not info.get('do_plano') else (instrucao(p) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
+    tarefa = instrucao(P) if not info.get('do_plano') else (instrucao(P) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
              'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
     pr = subprocess.Popen([claude, '-p', tarefa, '--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
-    _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'claude': claude, 'sessoes': pasta_sessoes}
+    _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'P': P, 'claude': claude, 'sessoes': pasta_sessoes}
 
 
 def _tokens(saida):
@@ -327,8 +346,8 @@ def _fecha(pid, estado=None, motivo=None):
             os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump({'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}, open(PLANO_CHEIO, 'w'))
         if creditos():
             info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'limite': cheio, 'resumo': str(j.get('result') or saida[-300:])[:300]})
-            _lanca(e['pasta'], e['p'], info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)
-            _conta(e['pasta'], e['p'], info, saida); return 'rodando'
+            _lanca(e['pasta'], e.get('P') or [e['p']], info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)
+            _conta(e['pasta'], e.get('P') or [e['p']], info, saida); return 'rodando'
         if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos de hoje acabaram (ou passou a data) — continua quando o plano voltar'
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
@@ -343,8 +362,14 @@ def _fecha(pid, estado=None, motivo=None):
         with open(GASTOS, 'a', encoding='utf-8') as f: f.write(json.dumps({'dia': time.strftime('%Y-%m-%d'), 'usd': custo, 'id': pid}) + '\n')
         info['gasto_hoje_usd'] = round(gasto_hoje(), 2)
     if motivo: info['motivo'] = motivo
-    _conta(e['pasta'], e['p'], info, saida)
+    _conta(e['pasta'], e.get('P') or [e['p']], info, saida, resumos(info['resumo']))
     return info['estado']
+
+
+def resumos(texto):
+    """o resumo de CADA pedido, das linhas "PEDIDO <id>: …" que o Argus escreve no fim (instrucao) → {id: {'resumo': …}}; o pedido
+    sem a linha dele fica com o resumo inteiro do Argus."""
+    return {m.group(1): {'resumo': m.group(2).strip()[:4000]} for m in re.finditer(r'(?m)^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]\s*(.+)$', texto or '')}
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):

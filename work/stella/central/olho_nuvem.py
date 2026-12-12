@@ -65,11 +65,13 @@ def pendentes(raiz, agora=None, ligado=None):
     return sorted(out, key=_em)
 
 
-def roda(raiz, p, pasta):
-    """um pedido inteiro aqui (em primeiro plano): começa, espera, fecha — pelos créditos."""
+def roda(raiz, P, pasta):
+    """O ARGUS acorda UMA vez com o grupo P (os pedidos que esperam; dono 12/12 13:06 — os olhos são as ferramentas dele, dentro da
+    mesma sessão): começa, espera, fecha — pela hierarquia única (o plano primeiro)."""
+    P = P if isinstance(P, list) else [P]; p = P[0]
     os.environ['STELLA_ONDE'] = 'nuvem'   # (a conta é a do PC: trabalho.conta — o plano primeiro; o teto dos créditos é o da nuvem)
     T.teto_hoje = lambda *a, **k: TETO_USD; T.gasto_hoje = lambda *a, **k: gasto_hoje(raiz)
-    est = T.comeca(raiz, p, claude=os.environ.get('STELLA_CLAUDE') or 'claude', pasta_sessoes=pasta)
+    est = T.comeca(raiz, P, claude=os.environ.get('STELLA_CLAUDE') or 'claude', pasta_sessoes=pasta)
     if est != 'rodando': return est
     t0 = time.time()
     while T._RODANDO[p['id']]['proc'].poll() is None:
@@ -82,18 +84,19 @@ def roda(raiz, p, pasta):
     return est
 
 
-def main(raiz=None, pasta=None, maximo=3):
+def main(raiz=None, pasta=None, maximo=8):   # até 8 pedidos numa acordada (os 8 olhos)
     raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/olho-nuvem'
     if not (T._plano_aqui() or T._chave()): print('olho na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
     feitos = []; ligado = pc_ligado()
     print('olho na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
-    for p in pendentes(raiz, ligado=ligado)[:maximo]:
-        if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje (US$ %.2f) foi atingido — o resto espera' % TETO_USD); break
-        if T.resultado(raiz, p): continue   # alguém pegou enquanto o anterior rodava
-        print('olho na nuvem: %s (%s)' % (p['id'], p['papel']), flush=True)
-        try: feitos.append((p['id'], roda(raiz, p, pasta)))
-        except Exception as e: feitos.append((p['id'], 'erro: %s' % str(e)[:200]))
-        print('olho na nuvem: %s → %s' % feitos[-1], flush=True)
+    P = [p for p in pendentes(raiz, ligado=ligado)[:maximo] if not T.resultado(raiz, p)]
+    if not P: return feitos
+    if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje dos créditos (US$ %.2f) foi atingido — a vez espera' % TETO_USD); return feitos
+    print('olho na nuvem: o Argus acorda com %d pedido(s): %s' % (len(P), ', '.join('%s (%s)' % (p['id'], p['papel']) for p in P)), flush=True)
+    try: est = roda(raiz, P, pasta)
+    except Exception as e: est = 'erro: %s' % str(e)[:200]
+    feitos = [(p['id'], est) for p in P]
+    print('olho na nuvem: o Argus → %s' % est, flush=True)
     return feitos
 
 
