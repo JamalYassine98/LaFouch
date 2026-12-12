@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
 
@@ -345,6 +344,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 12/12 18:23 — ESBOCO: juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono
 - 12/12 17:59 — ESBOCO: matéria 2 (expressões) feita e medida: perfil 29,8→30,2%, ganho pequeno; esperando o dono
 - 12/12 17:47 — ESBOCO: medir.py: a prova justa (só frases nunca vistas). Perfil 28,3→29,8%, memória 17,3→17,6%. Próximo: matéria 2
@@ -369,4 +369,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 03:33 — NUVEM: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
 - 08/12 02:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
 - 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
-- 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
