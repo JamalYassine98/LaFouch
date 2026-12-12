@@ -24,7 +24,11 @@ def assinatura(r):
     return hashlib.sha1(('%s|%s' % (msg, _ponto(r.get('pilha')))).encode()).hexdigest()[:12]
 
 
-def _hora(ts): return (ts or '')[11:16]
+def _hora(ts):
+    """a hora do registro (gravado em UTC) na HORA DO DONO — o fuso do celular dele (casa.fuso, 12/12), como tudo o que o Argus mostra."""
+    import time, calendar
+    try: return time.strftime('%H:%M', time.localtime(calendar.timegm(time.strptime((ts or '')[:19], '%Y-%m-%dT%H:%M:%S'))))
+    except ValueError: return (ts or '')[11:16]
 
 
 def agrupa(relatorios):
@@ -95,3 +99,47 @@ def cuida(relatorios, caderno, pensa=None, ja=None):
         caderno.poe_pendencia(c['id'], pendencia(c, le(c, pensa)))
         ja[c['id']] = c['vezes']; feitos.append(c['id'])
     return feitos
+
+
+def _valor(v):   # um campo do Firestore → o valor
+    for k in ('stringValue', 'booleanValue'):
+        if k in v: return v[k]
+    if 'integerValue' in v: return int(v['integerValue'])
+    if 'doubleValue' in v: return v['doubleValue']
+    if 'timestampValue' in v: return v['timestampValue']
+    return None
+
+
+def traz(cad):
+    """os relatórios crus que o app mandou (relatorios/ da nuvem do escritório), lidos com o crachá do Argus pelo caderno da nuvem
+    (cerebro/cotas.py CadernoNuvem — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
+    out, tok = [], ''
+    while True:
+        j = cad._http('GET', cad.FS_PEND + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))
+        for d in j.get('documents', []):
+            r = {k: _valor(v) for k, v in d.get('fields', {}).items()}
+            out += [r] * max(1, int(r.get('vezes') or 1))   # o caso repetido na hora: cada vez conta (agrupa soma as vezes)
+        tok = j.get('nextPageToken')
+        if not tok: return out
+
+
+def ja(cad):
+    """{id do caso: vezes} das pendências que o Argus já entregou (a regra deixa o robô ler só as SUAS: a consulta pede robo == argus)."""
+    base = cad.FS_PEND.rsplit('/documents', 1)[0] + '/documents:runQuery'
+    q = {'structuredQuery': {'from': [{'collectionId': 'stellaPendencias'}], 'where': {'fieldFilter': {'field': {'fieldPath': 'robo'}, 'op': 'EQUAL', 'value': {'stringValue': 'argus'}}}}}
+    out = {}
+    for x in cad._http('POST', base, q) or []:
+        d = x.get('document') if isinstance(x, dict) else None
+        if d and d['name'].split('/')[-1].startswith('caso-'):
+            try: out[d['name'].split('/')[-1]] = int(_valor(d.get('fields', {}).get('vezes', {})) or 0)
+            except (TypeError, ValueError): pass
+    return out
+
+
+def ronda(cad, pensa=None, log=print):
+    """O ARGUS CUIDA DOS ERROS (o gravador, parte 3 — ligada 12/12): traz os relatórios, junta em casos e entrega só o que é novo ou mudou
+    de contagem. Quem chama: o escritório da nuvem ao acordar e antes de dormir (um relatório novo o acorda: functions, stellaRelatorio)."""
+    feitos = cuida(traz(cad), cad, pensa=pensa, ja=ja(cad))
+    if feitos: log('o Argus entregou %d caso(s) do gravador: %s' % (len(feitos), ', '.join(feitos)))
+    return feitos
+

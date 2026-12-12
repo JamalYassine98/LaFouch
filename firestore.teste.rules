@@ -472,10 +472,12 @@ service cloud.firestore {
     function doCerebro(id) { return id.matches('^(cota|titan-(confere|sobra|diferenca))-.*'); }
     match /stellaPendencias/{id} {
       allow read, delete: if dono();
+      // o robô lê as SUAS pendências (o gravador de bordo, 12/12: o Argus sabe quais casos já entregou e com que contagem — só relê o que mudou)
+      allow get, list: if cracha() && resource.data.robo == request.auth.token.robo;
       allow create, update: if cracha() && id.matches('^[A-Za-z0-9_.:-]{1,80}$')
         && (doCerebro(id) ? (request.resource.data.robo in robos() && (resource == null || resource.data.robo == request.resource.data.robo))
                           : ((resource == null || resource.data.robo == request.auth.token.robo) && request.resource.data.robo == request.auth.token.robo))
-        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem'])
+        && request.resource.data.keys().hasOnly(['robo', 'titulo', 'sub', 'grave', 'em', 'vezes', 'desde', 'ultimo', 'onde', 'causa', 'quem', 'caminho', 'porque', 'aparelhos'])
         && request.resource.data.keys().hasAll(['robo', 'titulo', 'grave', 'em'])
         && texto(request.resource.data.titulo, 80)
         && request.resource.data.grave is bool && request.resource.data.em == request.time
@@ -485,6 +487,10 @@ service cloud.firestore {
         && request.resource.data.get('ultimo', '') is string && request.resource.data.get('ultimo', '').size() <= 40
         && request.resource.data.get('onde', '') is string && request.resource.data.get('onde', '').size() <= 120
         && request.resource.data.get('causa', '') is string && request.resource.data.get('causa', '').size() <= 500
+        // o caso do gravador (12/12): o que o Argus leu do registro e o app mostra na tela do caso (motor/casos.py pendencia)
+        && request.resource.data.get('caminho', '') is string && request.resource.data.get('caminho', '').size() <= 200
+        && request.resource.data.get('porque', '') is string && request.resource.data.get('porque', '').size() <= 400
+        && request.resource.data.get('aparelhos', '') is string && request.resource.data.get('aparelhos', '').size() <= 200
         && request.resource.data.get('quem', '') in ['', 'ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET'];
     }
   }

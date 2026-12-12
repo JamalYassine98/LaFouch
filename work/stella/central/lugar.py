@@ -107,6 +107,11 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
     try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
     except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)
+    def erros():   # O GRAVADOR (parte 3, ligada 12/12): o Argus lê os erros que o app mandou e entrega os casos na Central (motor/casos.py)
+        if robo != 'argus' or cotas._CADERNO[0] is None: return
+        try: sys.path.insert(0, casa.robo('argus', 'motor')); import casos; casos.ronda(cotas._CADERNO[0], log=log)
+        except Exception as e: log('gravador (os casos, segue): %s' % str(e)[:200])
+    erros()   # ao acordar (um relatório novo acorda o escritório: functions/index.js stellaRelatorio)
     try:
         while time.time() - ultimo < ESPERA_ESCRITORIO:
             if (rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'): log('o PC voltou: a ponte dele atende o escritório'); break
@@ -118,6 +123,7 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
                 except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
             dorme(cada)
     finally:
+        erros()   # e antes de dormir: o relatório que chegou enquanto ele estava acordado (a nuvem não acorda quem já está de pé)
         seg = time.time() - t0   # o que o escritório gastou da cota do mês
         cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
     return 0

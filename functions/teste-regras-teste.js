@@ -64,6 +64,8 @@ ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cr
   'livro das cotas: só os crachás da Stella escrevem (cada cota só cresce, menos o estado), o plano do mês: o dono e o Argus do PC só com fonte pagina + lido_em (regra A), o dono e os robôs leem, ninguém apaga; os nomes = a TABELA do cotas.py; o campo da B8 é um deles');
 ok(/allow read, delete: if dono\(\);/.test(pend) && /allow create, update: if cracha\(\)/.test(pend) && /resource\.data\.robo == request\.auth\.token\.robo/.test(pend)
   && /request\.resource\.data\.em == request\.time/.test(pend), 'pendências: o robô do crachá cria e substitui as suas (em = hora do servidor); o dono lê e apaga');
+ok(/allow get, list: if cracha\(\) && resource\.data\.robo == request\.auth\.token\.robo;/.test(pend) && ['caminho', 'porque', 'aparelhos'].every((k) => pend.includes("'" + k + "'")),
+  'pendências (o gravador de bordo, 12/12): o robô lê só as SUAS; o caso leva caminho, porque e aparelhos (o que o app mostra na tela do caso)');
 const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.teste.json'), 'utf8')), cfgReal = JSON.parse(fs.readFileSync(path.join(RAIZ, 'firebase.json'), 'utf8'));
 ok(cfg.firestore.rules === 'firestore.teste.rules' && cfg.storage.rules === 'storage.teste.rules' && cfg.database.rules === 'database.teste.rules.json' && !cfg.hosting && cfgReal.firestore.rules === 'firestore.rules' && !cfgReal.storage && !cfgReal.database, 'publicar no teste usa firebase.teste.json (com a presença); a loja real continua com firebase.json, sem Realtime Database');
 console.log(falhas ? falhas + ' FALHA(S)' : 'regras-teste: tudo ok');

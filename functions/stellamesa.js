@@ -36,8 +36,8 @@ function decide(p, pcOn, usado, agora) {
     if (pcOn === true) return { faz: 'pc', robo, codigo };
     if (venceMs <= agora) return { faz: 'vencida', robo, codigo };   // pedido velho (o app manda um novo a cada mesa)
     custo = HORA * VCPU;
-  } else if (p.acao === 'conversa') {
-    if (!['sala', 'mesa'].includes(p.dados.lugar)) return { faz: 'nada' };
+  } else if (p.acao === 'conversa' || p.acao === 'relatorio') {   // o relatório do gravador de bordo (12/12) acorda o escritório como a conversa
+    if (p.acao === 'conversa' && !['sala', 'mesa'].includes(p.dados.lugar)) return { faz: 'nada' };
     codigo = ESCR;
     if (pcOn === true) return { faz: 'pc', robo, codigo };
     custo = ESCRITORIO * VCPU;
@@ -50,7 +50,7 @@ function decide(p, pcOn, usado, agora) {
 // liga(robo, codigo) · escritorio(robo, ate) → true se não havia trabalho de escritório valendo (e renova a marca até 'ate') ·
 // recusa(texto) → responde o pedido de conversa como 'falhou' (a cota acabou)
 async function atende(io, p, agora) {
-  const quem = p && ['sala_entra', 'conversa'].includes(p.acao) && ROBOS.includes(p.para) ? p.para : null;
+  const quem = p && ['sala_entra', 'conversa', 'relatorio'].includes(p.acao) && ROBOS.includes(p.para) ? p.para : null;
   const d = decide(p, quem ? await io.pcOn(quem) : null, await io.usado(mes(agora)), agora);
   if (d.faz === 'nada' || d.faz === 'pc' || d.faz === 'vencida') return d;
   if (d.codigo === ESCR) {   // o escritório: renova a marca a cada conversa; liga só se não há trabalho valendo

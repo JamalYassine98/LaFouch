@@ -1046,9 +1046,9 @@ if (Ambiente.TESTE) {
   const { getFirestore } = require('firebase-admin/firestore');
   const casa = () => getFirestore(admin.apps.find((a) => a && a.name === 'casa') || admin.initializeApp({ projectId: Ambiente.CASA }, 'casa'));
   const presenca = () => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com');
-  exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
-    const p = ev.data && ev.data.data();
-    const r = await StellaMesa.atende({
+  // as peças da nuvem que acordam o trabalho (o escritório e a sala) — UM lugar só: a conversa (stellaMesa) e o relatório do gravador
+  // de bordo (stellaRelatorio, 12/12) usam as mesmas
+  const ioMesa = (ev) => ({
       pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
       // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
       usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
@@ -1069,8 +1069,18 @@ if (Ambiente.TESTE) {
       // [robô, código | 'escritorio']: o trabalho sai quando a SALA acaba, não por hora (mesa sem prazo, dono 06/12 23:40)
       liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
         data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
-    }, p, Date.now());
+  });
+  exports.stellaMesa = onDocumentCreated({ document: 'stellaPedidos/{id}', region: REGIAO }, async (ev) => {
+    const p = ev.data && ev.data.data();
+    const r = await StellaMesa.atende(ioMesa(ev), p, Date.now());
     if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
+  });
+  // O GRAVADOR DE BORDO (parte 3, ligada 12/12): um relatório novo do app acorda o escritório do Argus (POR MOTIVO, não por relógio) —
+  // a mesma decisão da conversa (PC ligado = a ponte dele; desligado = o escritório da nuvem, se a cota deixa); lá o Argus lê os casos
+  // (work/stella/robos/argus/motor/casos.py ronda). Cota acabada: nada a responder (o relatório não é um pedido).
+  exports.stellaRelatorio = onDocumentCreated({ document: 'relatorios/{id}', region: REGIAO }, async (ev) => {
+    const r = await StellaMesa.atende(Object.assign(ioMesa(ev), { recusa: async () => {} }), { para: 'argus', acao: 'relatorio', dados: {} }, Date.now());
+    if (r.faz !== 'nada') console.log('stellaRelatorio', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });
 }
 

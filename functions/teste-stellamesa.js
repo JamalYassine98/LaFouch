@@ -50,6 +50,13 @@ function nuvem({ pc = false, usado = 0 } = {}) {
   db = nuvem({ usado: M.COTA.limite - 10 }); r = await M.atende(db.io, conv(), T);
   ok(r.faz === 'cota' && db.ligou.length === 0 && db.recusas[0] === M.textoFora('argus'), 'cota cheia: não liga e responde a conversa com "Argus fora…"');
   db = nuvem(); ok((await M.atende(db.io, conv({ dados: { texto: 'x', lugar: 'cozinha' } }), T)).faz === 'nada', 'conversa de lugar inventado: nada');
+  // O GRAVADOR DE BORDO (12/12): o relatório novo do app acorda o escritório do Argus pela MESMA decisão da conversa
+  const rel = { para: 'argus', acao: 'relatorio', dados: {} };
+  db = nuvem(); r = await M.atende(db.io, rel, T);
+  ok(r.faz === 'liga' && db.ligou.length === 1 && db.ligou[0][0] === M.ESCR && db.ligou[0][2] === 'argus', 'relatório do gravador com o PC desligado: acorda o escritório do Argus');
+  db = nuvem({ pc: true }); r = await M.atende(db.io, rel, T);
+  ok(r.faz === 'pc' && db.ligou.length === 0, 'relatório com o PC presente: é da ponte do PC, a nuvem não liga');
+  db = nuvem();   // as provas seguintes contam com o PC desligado
   ok(M.JANELA / 1000 < 180, 'a janela da marca é menor que a espera do trabalho (lugar.ESPERA_ESCRITORIO = 180 s): nenhuma conversa fica órfã');
   ok((await M.atende(db.io, ped({ dados: { codigo: '12ab', vence: T + H } }), T)).faz === 'nada' && db.ligou.length === 0, 'código fora do formato: nada');
   ok((await M.atende(db.io, ped({ dados: { codigo: '111111', vence: { toMillis: () => T + H } } }), T)).faz === 'liga', 'vence como Timestamp do Firestore também serve');
