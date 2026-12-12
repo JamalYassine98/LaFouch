@@ -1129,3 +1129,8 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 >
 >
 > eu sinto que não estamos vendo tudo que precisa, aqui vai minha proposta, você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes.
+
+## Parte 18 · a sessão nova continua a elaboração (11/12, 21:11 em diante)
+
+306 · 21:13 · Contexto: a sessão nova (renascida às 21:11) leu o cartão, os dois assuntos do Argus, as falas 233–305, o fim do esboço e a lista dos olhos, e disse em cinco pontos o que entendeu da proposta "o Argus lê uma vez e reparte" (a base · a proposta · os benefícios das 8 sessões · as respostas aos malefícios · onde parou), perguntando "Entendi certo?".
+> quase, leia todo contexto, por favor
