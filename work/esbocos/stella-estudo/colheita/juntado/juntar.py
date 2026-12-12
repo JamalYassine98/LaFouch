@@ -1,7 +1,97 @@
 # A COLHEITA → um lugar só (passo 4, preparação): todo o colhido, com a conferência aplicada, por ofício e categoria. Colhido, NÃO julgado.
 # Uso: python3 work/esbocos/stella-estudo/colheita/juntado/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
+# O último passo (dono 12/12, a ordem da escola do leitor): AS REPETIDAS VIRAM UMA — `juntar.py repetidas` refaz só ele, no que já está aqui.
 import subprocess, json, os, re, collections, sys
 R = next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file()); SAI = os.path.join(R, 'work/esbocos/stella-estudo/colheita/juntado')
+PARECIDAS = 0.8   # a mesma situação com nomes diferentes: os jeitos dizem o mesmo (as formas e os sentidos do leitor, nesta medida ou mais)
+
+
+def junta_repetidas(log=print):
+    """A MESMA SITUAÇÃO em vários ofícios, línguas e para quem, com nomes diferentes, vira UMA (dono 12/12): limpa o material, não o leitor.
+    Junta (1) o mesmo nome de situação (a chave da separação, igual entre robôs e línguas) e (2) nomes diferentes cujos jeitos dizem o mesmo
+    na mesma língua — medido pelo que o leitor entende (formas e sentidos), grupo contra grupo, nunca em corrente. Fica um registro por
+    língua, com o nome mais usado; o que era de cada um vira ETIQUETA (ofícios, para quem, nomes, categorias, de onde), e cada resposta
+    guarda de quem era (respostas_de: "ofício · para quem") para a junção escolher depois. O que espera o dono (ao_dono) não se mexe."""
+    import glob, math
+    sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); from leitor import unidades, chave
+    X, fica = [], []
+    for p in sorted(glob.glob(os.path.join(SAI, '*', '*.jsonl'))):
+        if os.path.basename(os.path.dirname(p)) == 'estudo': continue
+        for l in open(p, encoding='utf-8'):
+            x = json.loads(l); (fica if x.get('ao_dono') else X).append(x)
+    antes = len(X)
+    V = [collections.Counter(u for j in x['jeitos'] for u in set(unidades(j.replace('{robo}', ''), x.get('lingua')))) for x in X]
+    df = collections.Counter(u for c in V for u in c); N = len(X) or 1
+    for i, c in enumerate(V):   # o peso: o típico da situação e raro nas outras; o que está em quase todas não separa nada
+        w = {u: (1 + math.log(t)) * math.log(N / df[u]) for u, t in c.items() if df[u] < 1500}; n = math.sqrt(sum(v * v for v in w.values())) or 1
+        V[i] = {u: v / n for u, v in w.items()}
+    pai = list(range(N)); cen = [{X[i]['lingua']: dict(V[i])} for i in range(N)]
+    def raiz(i):
+        while pai[i] != i: pai[i] = pai[pai[i]]; i = pai[i]
+        return i
+    def une(a, b):
+        a, b = raiz(a), raiz(b)
+        if a == b: return
+        pai[b] = a
+        for lg, c in cen[b].items():
+            d = cen[a].setdefault(lg, {})
+            for u, v in c.items(): d[u] = d.get(u, 0) + v
+    def cos(a, b):
+        s = sum(v * b.get(u, 0) for u, v in a.items()); na = math.sqrt(sum(v * v for v in a.values())); nb = math.sqrt(sum(v * v for v in b.values()))
+        return s / (na * nb) if na and nb else 0
+    pornome = {}
+    for i, x in enumerate(X): une(pornome.setdefault(x['situacao'], i), i)
+    idx = collections.defaultdict(list)
+    for i, w in enumerate(V):
+        for u in w: idx[(X[i]['lingua'], u)].append(i)
+    pares = []
+    for i, w in enumerate(V):
+        acc = collections.Counter()
+        for u, v in w.items():
+            for k in idx[(X[i]['lingua'], u)]:
+                if k > i: acc[k] += v * V[k][u]
+        pares += [(s, i, k) for k, s in acc.items() if s >= PARECIDAS]
+    for s, i, k in sorted(pares, reverse=True):
+        a, b = raiz(i), raiz(k); lg = X[i]['lingua']
+        if a != b and cos(cen[a][lg], cen[b][lg]) >= PARECIDAS: une(a, b)
+    G = collections.defaultdict(list)
+    for i in range(N): G[raiz(i)].append(X[i])
+    mais = lambda L, vazio=None: (collections.Counter(v for v in L if v not in (None, '', vazio)).most_common(1) or [(vazio, 0)])[0][0]
+    OUT = collections.defaultdict(list)
+    for L in G.values():
+        nomes = collections.Counter(x['situacao'] for x in L); nome = min(nomes, key=lambda n: (-nomes[n], len(n), n))
+        of = sorted({x['oficio'] for x in L}); pa = sorted({x.get('para') or 'todos' for x in L})
+        cat = mais([x['categoria'] for x in L], 'sem-etiqueta')
+        for lg in sorted({x['lingua'] for x in L}):
+            M = [x for x in L if x['lingua'] == lg]; J, vj, RS, RD, vr = [], set(), [], [], set()
+            for x in M:
+                for j in x['jeitos']:
+                    if chave(j) and chave(j) not in vj: vj.add(chave(j)); J.append(j)
+                for r in x['respostas']:
+                    k = ' '.join(re.findall(r'\w+', r.lower()))
+                    if k and k not in vr: vr.add(k); RS.append(r); RD.append('%s · %s' % (x['oficio'], x.get('para') or 'todos'))
+            base = next((x for x in M if x['situacao'] == nome), M[0])
+            o = {'oficio': of[0] if len(of) == 1 else 'todos', 'categoria': cat, 'grupo': mais([x.get('grupo') for x in L]), 'lingua': lg,
+                 'para': pa[0] if len(pa) == 1 else 'todos', 'situacao': nome, 'assunto': base.get('assunto'), 'jeitos': J, 'respostas': RS,
+                 'respostas_de': RD, 'estado': 'colhido', 'julgado': False, 'conferido': True,
+                 'etiquetas': {'oficios': of, 'para': pa, 'nomes': sorted(nomes), 'categorias': sorted({x['categoria'] for x in L})},
+                 'juntou': len(M), 'de_onde': [x['de_onde'] for x in M], 'robo_que_falou': sorted({x.get('robo_que_falou') or '' for x in M} - {''})}
+            OUT[(o['oficio'], cat)].append(o)
+    for x in fica: OUT[(x['oficio'], x['categoria'])].append(x)
+    for p in glob.glob(os.path.join(SAI, '*', '*.jsonl')):
+        if os.path.basename(os.path.dirname(p)) != 'estudo': os.remove(p)
+    for (de, cat), L in OUT.items():
+        d = os.path.join(SAI, de or 'sem-oficio'); os.makedirs(d, exist_ok=True)
+        L.sort(key=lambda o: (o['lingua'] or '', o['para'] or '', o['situacao'] or ''))
+        with open(os.path.join(d, re.sub(r'\W+', '-', cat).strip('-') + '.jsonl'), 'w', encoding='utf-8') as f:
+            for o in L: f.write(json.dumps(o, ensure_ascii=False) + '\n')
+    depois = sum(len(L) for L in OUT.values()) - len(fica)
+    tam = collections.Counter(min(len(L), 10) for L in G.values())
+    log('as repetidas: %d situações → %d (%d grupos; %d esperam o dono, sem mexer) · tamanho dos grupos %s' % (antes, depois, len(G), len(fica), sorted(tam.items())))
+    return G
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['repetidas']: junta_repetidas(); sys.exit()
 def g(*a): return subprocess.run(['git', '-C', R] + list(a), capture_output=True, text=True).stdout
 def jl(ramo, arq):
     out = []
@@ -104,3 +194,6 @@ os.makedirs(os.path.join(SAI, 'estudo'), exist_ok=True)
 with open(os.path.join(SAI, 'estudo', 'argus.jsonl'), 'w', encoding='utf-8') as f:
     for x in E: f.write(json.dumps(x, ensure_ascii=False) + '\n')
 print('estudo:', len(E), collections.Counter(x.get('veredito') for x in E))
+
+# o último passo: as repetidas viram uma (o mesmo de `juntar.py repetidas`)
+junta_repetidas()

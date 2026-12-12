@@ -385,3 +385,11 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   31,8% (antes 22,6%), a CATEGORIA certa 59,9%, a certa entre as 5 primeiras 48,2%. Com a régua da dúvida para errar ≤ 5%, só 8,6% de certo.
 - O que isso diz: ele já acha a ÁREA certa na maioria; o que o segura é (1) o gabarito repetido — a mesma situação em vários ofícios, línguas e
   para quem, com nomes diferentes — e (2) só formas e sentidos soltos, sem as palavras juntas (a expressão). Nada entrou na memória da nuvem.
+- AS REPETIDAS VIRARAM UMA (12/12 noite, a fênix; backup `backup-2026-12-12-antes-juntar-repetidas`): `colheita/juntado/juntar.py repetidas`
+  (o último passo do mesmo juntar.py). Junta o mesmo nome de situação e os nomes diferentes cujos jeitos dizem o mesmo (≥ 0,8 nas formas e
+  sentidos do leitor, grupo contra grupo). 10.739 → 9.476 situações (as 170 que esperam o dono, sem mexer); o que era de cada uma vira
+  etiqueta (ofícios, para quem, nomes, categorias, de onde) e cada resposta guarda de quem era (respostas_de). O leitor não foi mexido.
+- A MEDIDA DE NOVO (medir.py, os mesmos 20%): o número BAIXOU — perfil 30,3% → 29,0%, memória 22,6% → 16,8%. A causa, medida: o gabarito
+  velho tinha 19,7% das frases guardadas já vistas no treino (a mesma frase em outra cópia da situação) = acerto de graça; depois de juntar,
+  4,7%. Só nas frases NUNCA vistas (amostra 3.000): a situação exata 33,3% → 36,4%, a categoria 57,3% → 59,6%. Proposta ao dono: o medir.py
+  contar só as frases nunca vistas (é mexer na medida: espera o sim).

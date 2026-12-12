@@ -35,3 +35,6 @@ segunda). Os dicionários ficam fora do projeto: `pip install simplemma wn` e o 
 O perfil, sempre respondendo a melhor: certo 30,3% · errado 68,8%; com a régua da dúvida (errar ≤ 5%): certo 8,6% · errado 3,4% · dúvida 88%.
 Numa amostra de 3.000: a situação exata 31,8% · a CATEGORIA certa 59,9% · a certa entre as 5 primeiras 48,2% — o gabarito tem a mesma
 situação repetida por ofício, língua e para quem (ex.: "cumprimentar de manhã" de todos para o dono e para o cliente, e "dono diz bom dia" do Argus).
+**Depois de juntar as repetidas (12/12 noite, colheita/juntado/juntar.py repetidas):** medir.py — perfil 29,0% · memória 16,8% (baixou: o
+gabarito velho tinha 19,7% das frases guardadas já vistas no treino, acerto de graça; agora 4,7%). Só nas frases nunca vistas (amostra 3.000):
+a situação exata 33,3% → 36,4% · a categoria 57,3% → 59,6%.
