@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço da colheita na memória pela ficha (refeito) | work/esbocos/stella-estudo/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 10:25 — ESBOCO: esboço da colheita na memória refeito pela ficha — esperando o dono
 - 12/12 09:56 — ESBOCO: a junção feita: aprende.junta (um senhor, um cumprimento, a mesma língua, frases inteiras), a fala do motor passa por ela; provas 131/131 e 25/25; não visto na mesa
 - 12/12 09:38 — ESBOCO: esboço da junção — esperando o dono
 - 12/12 09:36 — ESBOCO: a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)
@@ -352,7 +352,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 08:40 — ESBOCO: O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM
 - 12/12 05:21 — ESBOCO: A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono
 - 12/12 01:41 — ESBOCO: mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app
-- 12/12 00:31 — ESBOCO: estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
