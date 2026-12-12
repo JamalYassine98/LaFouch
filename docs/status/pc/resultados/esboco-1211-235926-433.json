@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 03:11:34",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 03:14:43",
+ "minutos": 3.0,
+ "resumo": "Conferi as quatro fontes e gravei o resultado, commitado e enviado no ramo `lf-pc/esboco/esboco-1211-235926-433`.\n\nLi as 344 situações com as 10 respostas cada. Só li a fundo as respostas e os jeitos em português. As 172 situações em espanhol conferi por tradução e por script, não uma a uma.\n\n- **Situações lidas:** 344 (v4: 54 pt + 54 es; v5: 118 pt + 118 es).\n- **Linhas gravadas:** 54 em `work/esbocos/stella-estudo/colheita/conferido/novo-semp-trabalho.jsonl`.\n- **Respostas tiradas:** 69 no total, nas duas línguas. As causas mais comuns são:\n  - promessa de verificar ou garantir algo que o robô não consegue;\n  - estereótipo de público dado como fato;\n  - \"isto funciona melhor\" dito como fato;\n  - conselho de negócio ou jurídico;\n  - promessa de prazo, ou de que nada se perde, sobre o estado do sistema;\n  - estranheza em português, como \"Já mesmo\" e \"valora\".\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 0.\n- **Ao dono:** 2 linhas, a v5 `publico-exigente` em pt e es. A frase \"como lidar com cliente muito exigente?\" é sobre atendimento, mas as respostas tratam como conteúdo. Marquei os jeitos 0, 11 e 12 para sair; o dono decide se vão para uma situação de atendimento.\n\nO script não achou número, moeda ou nome próprio inventado. Os falsos alarmes eram frases como \"não prometo nada\".\n\nCada situação em português e a mesma em espanhol têm linhas separadas. Em três casos o defeito era só do português e o espanhol ficou fora: `legenda-curta-para-story`, `post-de-dia-chuvoso` e a correção \"valora\".\n\nOs jeitos escritos inteiros na outra língua aparecem em quase toda situação. Tratei como a mistura de línguas que o dono faz e não marquei.\n\nNão rodei provas nem testes e não toquei em nada fora da pasta indicada. A pasta temporária `conferido/_tmp` ficou no disco sem ser commitada; o `rm -rf` foi negado.",
+ "voltas": 48,
+ "custo_usd": 0.9801224000000002,
+ "tokens": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 153742,
+  "cache_read_input_tokens": 3515894,
+  "output_tokens": 1267,
+  "falas": 37
+ }
 }
