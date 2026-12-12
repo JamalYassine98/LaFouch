@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a colheita na memória: o filtro de quem é e para quem, a entrada única (estudo.junta_colhido → aprende)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/escola/estudo.py",
-  "work/stella/provas/prova_aprende.py",
-  "work/stella/provas/prova_estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797095407.6602173,
+   "r": "a colheita na memória: estrutura feita e provada; a entrada na nuvem espera (PC desligado + o achado dos jeitos comuns)"
+  },
   {
    "t": 1797087549.764693,
    "r": "a memória e a escola numa pasta só (provadas no app); o fuso do dono: o celular manda o fuso (app v687 no Teste, regra no Teste) e o Argus fala na hora dele — provado no celular 11:56; B14 estudado (o app desiste por relógio de 60 s)"
@@ -43,23 +42,19 @@
   {
    "t": 1797073250.2795324,
    "r": "decisão guardada: o robô anota sozinho (fala 333)"
-  },
-  {
-   "t": 1797073161.5202258,
-   "r": "esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono"
   }
  ],
  "leu": 1797094938.2719667,
  "bateria": {
-  "C": 524581,
+  "C": 587100,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 3989444,
-  "E": 17722,
-  "N": 25.5,
-  "F": 3,
-  "passos": 407,
+  "G": 4744458,
+  "E": 20848,
+  "N": 21.7,
+  "F": 5,
+  "passos": 445,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -85,8 +80,9 @@
    0,
    0,
    0,
-   0
+   0,
+   38
   ],
-  "em": 1797095000.5535388
+  "em": 1797095407.7389927
  }
 }

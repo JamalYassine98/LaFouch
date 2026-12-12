@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a colheita na memória: o filtro de quem é e para quem, a entrada única (estudo.junta_colhido → aprende) | work/stella/memoria/aprende.py, work/stella/escola/estudo.py, work/stella/provas/prova_aprende.py, work/stella/provas/prova_estudo.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -346,6 +345,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 17:10 — ESBOCO: a colheita na memória: estrutura feita e provada; a entrada na nuvem espera (PC desligado + o achado dos jeitos comuns)
 - 12/12 14:59 — ESBOCO: a memória e a escola numa pasta só (provadas no app); o fuso do dono: o celular manda o fuso (app v687 no Teste, regra no Teste) e o Argus fala na hora dele — provado no celular 11:56; B14 estudado (o app desiste por relógio de 60 s)
 - 12/12 11:48 — ESBOCO: o método do dono guardado (fala 341)
 - 12/12 11:40 — ESBOCO: o esboço 'a memória junta' marcado como esquecido (fala 340)
@@ -355,7 +355,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 11:18 — ESBOCO: análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)
 - 12/12 11:02 — ESBOCO: decisão guardada: a regra dos planos na nuvem liberada (fala 334)
 - 12/12 11:00 — ESBOCO: decisão guardada: o robô anota sozinho (fala 333)
-- 12/12 10:59 — ESBOCO: esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
