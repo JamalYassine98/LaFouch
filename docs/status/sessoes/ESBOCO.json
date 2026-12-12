@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "o leitor na escola, matéria 1: as formas e os sentidos, aprendidos com a colheita, medidos nos 20% guardados",
+ "agora": "conferência do Argus com lógica própria, parte 1: medir os números",
  "arquivos": [
-  "work/stella/cerebro/leitor"
+  "work/stella/cerebro/confere.py"
  ],
  "ultimas": [
   {
@@ -46,7 +46,7 @@
    "r": "esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono"
   }
  ],
- "leu": 1797098474.9215572,
+ "leu": 1797099203.71517,
  "bateria": {
   "C": 668515,
   "B": 100475,
