@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | decisão: todos os robôs no Google | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
@@ -345,6 +344,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 19:11 — ESBOCO: guardada a decisão: os 6 robôs no Google
 - 12/12 19:08 — ESBOCO: gabarito das gavetas certas completo em português (3.493). Leitor: uma certa 36,6% → qualquer certa 40,9%. Falta espanhol e o medir.py usar
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 12/12 18:23 — ESBOCO: juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono
@@ -355,7 +355,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 15:20 — ESBOCO: conferência do Argus parte 1: mede os números pelo código (teste 8 na nuvem: 11 e 59 contados, sem subir, US$ 0,01); o chama do Argus na nuvem não chega ao olho (pede_local sem caixa na nuvem)
 - 12/12 15:17 — ESBOCO: matéria 1 do leitor: formas e sentidos; a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%; o que segura: o gabarito repetido e as palavras soltas
 - 12/12 14:54 — ESBOCO: a junção e a língua da frase moram no leitor (o sistema de comunicação num lugar só); os materiais conferidos: o dicionário de formas (simplemma, MIT) e o de sentidos (Wordnet aberto pt 54 mil palavras CC BY-SA, es 37 mil CC BY)
-- 12/12 14:46 — ESBOCO: guardada a proposta do dono (fala 343)
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
