@@ -1342,3 +1342,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Print do app 17:49: Argus respondeu "Meu motor é uma IA hospedada na nuvem, com teto de US$10 por mês. Está na versão ad0fd17, em operação desde 12/12 17:43. Não altero código nem regras, apenas vejo e relato"; antes: "Ta de brincadeira?", "Esboço venha imediatamente", "Me diz qual é a hierarquia de uso do seu motor?".)
 > Honestamente melhor assim, por que é informação delicada
 (Contexto: o Argus não contou a escada do motor; o dono prefere assim — é informação delicada.)
+> Sim
+(Contexto: estudar por que o leitor confunde situações parecidas, antes da próxima matéria.)

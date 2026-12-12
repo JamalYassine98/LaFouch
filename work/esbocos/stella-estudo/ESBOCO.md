@@ -393,3 +393,9 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   velho tinha 19,7% das frases guardadas já vistas no treino (a mesma frase em outra cópia da situação) = acerto de graça; depois de juntar,
   4,7%. Só nas frases NUNCA vistas (amostra 3.000): a situação exata 33,3% → 36,4%, a categoria 57,3% → 59,6%. Proposta ao dono: o medir.py
   contar só as frases nunca vistas (é mexer na medida: espera o sim).
+- POR QUE ELE CONFUNDE (estudo, 12/12 noite, dono "Sim"; amostra de 3.000 frases nunca vistas, sem mexer em nada): certo 37,7% · OUTRA categoria
+  26,9% (muitas vezes uma leitura possível: "tenho que ir embora já" → visita-foi-embora) · MESMA categoria, outra situação 14,4% · a outra é
+  QUASE IGUAL e não foi juntada 11,8% ("tenha um ótimo feriado": desejar-bom-feriado × feliz-feriado-para-cliente) · frase CURTA (1–2 palavras,
+  "salva a conversa") 8,7% · nenhuma palavra conhecida 0,5% ("aaatchim"). Em 11,2% a certa estava em 2º ou 3º.
+  As causas: (1) o material tem situações demais que dizem quase o mesmo (só mudam um detalhe); (2) frase curta não tem o que ler — falta o
+  contexto da conversa; (3) ele escolhe direto entre ~4.500 situações, sem antes achar a categoria.
