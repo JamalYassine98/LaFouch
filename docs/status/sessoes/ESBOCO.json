@@ -1,11 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "juntar a casa nuvem, parte 1: uma máquina (o Argus chama o olho na stella-mesa)",
+ "agora": "leitor na escola: juntar as situações repetidas da colheita (limpar o material, backup antes) e medir de novo",
  "arquivos": [
-  "work/stella/central/nuvem/Dockerfile",
-  "work/stella/central/nuvem/sobe.sh",
-  "work/stella/central/vigia.py",
-  "work/stella/central/trabalho.py"
+  "work/esbocos/stella-estudo/colheita/juntado"
  ],
  "ultimas": [
   {
@@ -49,49 +46,20 @@
    "r": "corrigida a anotação: memória una com etiquetas; comunicação entre robôs pelo caminho de uma frase"
   }
  ],
- "leu": 1797099203.71517,
+ "leu": 1797100947.3037195,
  "bateria": {
-  "C": 682042,
-  "B": 100475,
-  "P": 170133,
-  "R": 452806,
-  "G": 7601848,
-  "E": 25595,
-  "N": 17.7,
-  "F": 5,
-  "passos": 568,
+  "C": 134481,
+  "B": 100728,
+  "P": 134481,
+  "R": 383620,
+  "G": 0,
+  "E": 0,
+  "N": null,
+  "F": null,
+  "passos": 20,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   9,
-   29,
-   4,
-   0,
-   6,
-   11,
-   2,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   2,
-   0,
-   0,
-   7,
-   4,
-   0,
-   0,
-   0,
-   0,
-   38,
-   16,
-   0,
-   13,
-   12
-  ],
-  "em": 1797099431.2166023
+  "tarefas": [],
+  "em": 1797100997.6564894
  }
 }
