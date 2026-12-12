@@ -250,3 +250,32 @@ b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nome
   depois de cada gravação das lições (a cada ~20 usos) a 1ª mensagem refaz o mapa das lições (1,4 s) — fica anotado para depois.
 - Provas: prova_cerebro_nuvem 30/30 (7 casos novos do carimbo), prova_aprende 121/121 (7 novos da variação e do mapa).
 - NÃO visto: a pergunta das horas (batchGet) na nuvem de verdade, com o crachá; o Argus respondendo na mesa.
+
+# A COLHEITA VALENDO · PARTE 2: A COLHEITA NA MEMÓRIA, SEM MISTURA (ESBOCO 12/12, depois do "Sim" do dono — esboço, ESPERANDO O DONO)
+# O que o dono aprovou (fala 322): situação = FICHA, jeitos = NOMES da ficha, respostas = LIÇÕES COM RESPOSTA — "cuidando da mistura".
+## A mistura, medida (a colheita juntada: 10.909 situações, 162.847 jeitos)
+1. OFÍCIO: "Hola Argus" casou fichas do Argus E da Lulinet — a memória não olha de quem é a ficha; e, como a Lulinet não tem resposta
+   para o Argus, a memória desiste da frase inteira (vai ao motor).
+2. LÍNGUA: casou fichas em pt e es ao mesmo tempo (hoje o nome da ficha "lulinet pt …" e "lulinet es …" vira a MESMA ficha: a memória
+   joga fora palavras de 2 letras).
+3. PARA QUEM: 2.744 situações são do robô com CLIENTE (Luna e Lana) e 5.883 com o DONO; hoje nada separa.
+4. JEITO EM DUAS SITUAÇÕES: 2.412 jeitos (1,6%) estão em mais de uma situação do mesmo ofício, língua e para quem — muitos são só o
+   nome do robô ("titan", "luna": isso é o "só chamou", que já acorda o robô e não vai à memória).
+## A proposta (tudo em cima do que existe)
+a) A ficha da situação diz de quem é, a língua e para quem (`oficio`, `lingua`, `para`); o nome dela leva os três por extenso
+   ("lulinet espanhol cliente chamar-sem-pedido"), para pt e es não virarem uma só.
+b) A memória (`_achados`/`pronta`) só olha as fichas do robô que responde e de "todos", na LÍNGUA da frase (a conta que já existe:
+   ponte_stella.lingua_da; empate = português) e de quem está falando (o vigia diz: hoje, na mesa e no chat, é sempre o DONO).
+c) Jeito em duas situações NÃO vira nome de nenhuma: fica guardado como "dúvida" — é exatamente o que a régua (parte 3) aprende a separar.
+d) As respostas entram como lições de='colheita', estado 'colhida': valem SÓ para a resposta pronta (a `pronta`). Não vão para o texto
+   que o motor lê (`para_o_cerebro`), nem para a busca da memória (`indice`), nem para a fila do estudo — 100 mil respostas não pesam lá.
+e) A reclamação do dono logo depois de uma resposta colhida aposenta ESSA resposta (como já faz com a aprendida sozinha).
+f) O que o DONO ensinou manda: se a situação tem resposta dele, a memória responde com a dele (o sorteio fica entre as dele).
+g) Entram só as situações com etiqueta e sem "ao_dono" (as 189 marcadas e as 181 sem etiqueta ficam de fora, esperando). A Elia fora.
+h) UM caminho só para entrar: a colheita (`junta_colheita`) e o estudo de frases (`faz_frase`) passam a pôr na memória pela mesma
+   função; o caderno "colhido" à parte deixa de existir (com backup antes, regra 8) — e o recado à NUVEM para pôr 'colhido' no
+   firestore.rules não é mais preciso (fichas e lições já moram em coleções que a nuvem aceita).
+i) Quem roda a entrada: o PC (tem o crachá), num pedido só; daqui só o código e as provas.
+## O que o dono decide
+1. Luna e Lana na MESA: o senhor fala com elas como DONO (respondem só as situações "para o dono" e as de todos) ou como CLIENTE
+   (para testar o atendimento)? 2. O que o senhor ensinou manda sobre a colheita (f)? 3. O caderno "colhido" sai (h)?
