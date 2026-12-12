@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:03:29",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.48,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:18:48",
+ "minutos": 15.1,
+ "resumo": "Entreguei as 102 situações novas em cada língua, e as duas já estão commitadas e enviadas ao ramo.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`):\n- `todos-reclamacao-e-elogio-pt.jsonl` tem 102 situações.\n- `todos-reclamacao-e-elogio-es.jsonl` tem as mesmas 102, com as mesmas chaves.\n\n**Conferências feitas com python3:**\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos e 10 respostas.\n- Nenhuma resposta tem dígito nem passa de 25 palavras.\n- Não há chave repetida nos meus arquivos nem em relação às 444 linhas já juntadas no main.\n- Não achei nenhum `chaves.txt`, então a comparação foi contra o `reclamacao-e-elogio-ao-robo.jsonl` do juntado.\n\n**O que cobri:**\n- Cerca de 60 reclamações: nome errado, resposta que mudou, tom de professor, ironia não percebida, mensagem duplicada, não parar quando mandam, voz baixa ou picada, pronúncia, tratamento errado, urgência demais, iniciativa de mais ou de menos, ameaça de trocar ou desligar, e erro que custou uma venda.\n- Cerca de 40 elogios ou agradecimentos: percebeu o cansaço ou a pressa, aguentou o mau humor, adivinhou o que o dono queria, voz, pronúncia, cumpriu o prometido, ficou até o fim, foi melhor que um humano.\n- Algumas situações combinadas e de cliente: a brincadeira, o áudio com pressa, o xingamento sem querer ofender, o cliente com raiva, o cliente que elogia a voz, a rapidez ou a educação, e o que pede dados demais.\n\n**Pontos para a sessão saber:**\n- O texto de `{robo}` ficou em aberto, como pedido, e algumas linhas misturam pt e es de propósito.\n- Só 5 situações são `para: cliente`. O resto é `dono`, com \"senhor\" ou \"señor\" nas respostas.\n- Evitei fatos nas respostas. Tirei das situações de lentidão frases como \"hoje estou mais lento\", que afirmavam estado do sistema.\n- Não rodei provas nem testes e não mexi em nada fora da pasta `volta-6`.\n- Não li os três documentos de desenho (`ESBOCO.md`, `PROPOSTAS-DO-DONO-11-12.md` e `COMO-SAO-OS-ROBOS.md`) nem consultei `planos.py`. Me guiei só pelo formato do enunciado e pelas linhas já juntadas.\n- As respostas de elogio repetem algumas fórmulas (\"Obrigado, senhor. Fico feliz…\"). Vale uma revisão de variedade se a sessão quiser.\n\nNada precisa do dono.",
+ "voltas": 32,
+ "custo_usd": 2.1291707,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 162460,
+  "cache_read_input_tokens": 2205667,
+  "output_tokens": 1089,
+  "falas": 21
+ }
 }
