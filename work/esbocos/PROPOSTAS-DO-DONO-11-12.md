@@ -1233,3 +1233,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Tem um circuito com o fluxograma completo
 (Contexto: a antiga reconheceu: o circuito da Stella — sessoes-potenciadas/circuito.png, a faixa O CAMINHO DE UMA FRASE de 11/12 — já tem tudo: o "entendimento só" é o LEITOR DA FRASE, a régua é a ESCOLA, o ouvido já dá texto e sentimento; o que falta nele é A JUNÇÃO e a colheita de 10.909; perguntou se atualizava o circuito em vez dos desenhos separados.)
 > Sim
+
+328 · 12/12 (a fênix da ESBOCO) · Contexto: o recado da conversa antiga (falas 324–327: a comunicação é uma só; o leitor da frase é o entendimento; a escola é a régua; a JUNÇÃO é peça nova) chegou; a sessão confirmou o que entendeu, disse que o esboço da parte 2 tem de ser refeito para a memória usar a ficha do leitor (e não separar língua e para quem por conta própria) e perguntou se a junção vem antes da colheita na memória.
+> Recomendo atualizar, antes da colheita

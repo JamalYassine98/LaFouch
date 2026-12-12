@@ -251,7 +251,7 @@ b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nome
 - Provas: prova_cerebro_nuvem 30/30 (7 casos novos do carimbo), prova_aprende 121/121 (7 novos da variação e do mapa).
 - NÃO visto: a pergunta das horas (batchGet) na nuvem de verdade, com o crachá; o Argus respondendo na mesa.
 
-# A COLHEITA VALENDO · PARTE 2: A COLHEITA NA MEMÓRIA, SEM MISTURA (ESBOCO 12/12, depois do "Sim" do dono — esboço, ESPERANDO O DONO)
+# A COLHEITA VALENDO · PARTE 2: A COLHEITA NA MEMÓRIA, SEM MISTURA (ESBOCO 12/12 — SUPERADO EM PARTE, a refazer: ver 'A ORDEM NOVA' logo abaixo)
 # O que o dono aprovou (fala 322): situação = FICHA, jeitos = NOMES da ficha, respostas = LIÇÕES COM RESPOSTA — "cuidando da mistura".
 ## A mistura, medida (a colheita juntada: 10.909 situações, 162.847 jeitos)
 1. OFÍCIO: "Hola Argus" casou fichas do Argus E da Lulinet — a memória não olha de quem é a ficha; e, como a Lulinet não tem resposta
@@ -279,3 +279,10 @@ i) Quem roda a entrada: o PC (tem o crachá), num pedido só; daqui só o códig
 ## O que o dono decide
 1. Luna e Lana na MESA: o senhor fala com elas como DONO (respondem só as situações "para o dono" e as de todos) ou como CLIENTE
    (para testar o atendimento)? 2. O que o senhor ensinou manda sobre a colheita (f)? 3. O caderno "colhido" sai (h)?
+
+# A ORDEM NOVA (dono 12/12, fala 328: "Recomendo atualizar, antes da colheita"; o recado das falas 324–327 e "A JUNÇÃO" em stella-ferramentas/ESBOCO.md)
+(1) o peso e a variação — FEITO · (2) A JUNÇÃO (a peça nova entre a memória/os motores e a resposta; cresce da `pronta()`, que já junta os
+pedaços) — o próximo esboço · (3) a colheita na memória · (4) a régua = a ESCOLA.
+O que muda na parte 2 acima (a refazer quando chegar a vez): separar a língua e o "para quem" e guardar o jeito ambíguo como "dúvida" são
+trabalho do LEITOR DA FRASE (a ficha) e da ESCOLA — a memória não faz isso por conta própria; ela usa a ficha do leitor. Os números medidos
+(ofício, língua, para quem, 2.412 jeitos ambíguos) e os pontos d–i continuam valendo como estudo. As 3 perguntas ao dono ficam para lá.
