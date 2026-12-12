@@ -407,3 +407,5 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   a colheita e o gabarito como as aulas, COM o contexto (descrição, categoria, quem fala, respostas, o porquê do gabarito).
   1º teste em rascunho (paraphrase-multilingual-MiniLM-L12-v2, Apache 2.0, pequena, sem treino nosso; a mesma prova): a frase já vista mais
   parecida 48,9% (hoje 41,5%) · somando a descrição e as respostas sem treino, 47%. O contexto só ajuda quando a base é TREINADA com ele.
+  2º teste (dono "Sim"; intfloat/multilingual-e5-base, MIT, maior, sem treino nosso; a mesma prova): a média das frases de cada gaveta 52,5% ·
+  a frase mais parecida 49,6% · frases + descrição + respostas (o contexto) 54,6%. Com a base maior, o contexto já ajuda. ~17 min aqui (2 CPUs).
