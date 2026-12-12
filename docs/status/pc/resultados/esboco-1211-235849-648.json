@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:02:29",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.33,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:06:34",
+ "minutos": 3.9,
+ "resumo": "Conferi os dois arquivos da volta-4, `todos-nao-entendi-pt` e `-es`, e gravei o resultado. Os commits estão no ramo `pc/esboco/esboco-1211-235849-648`. Não rodei provas nem testes e não mexi em nada fora da pasta indicada. Apaguei os arquivos temporários que criei.\n\n**Onde está o resultado:** `work/esbocos/stella-estudo/colheita/conferido/novo-todos-nao-entendi.jsonl` (159 linhas).\n\n| | PT | ES |\n|---|---|---|\n| Situações lidas | 101 | 101 |\n| Situações com mudança | 82 | 77 |\n| Respostas tiradas | 252 | 253 |\n\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 4 (linhas 91 a 94 do PT e do ES). Nelas o dono diz que entendeu (\"Agora entendi\", \"Ah, entendi\", \"Tinha entendido errado\", \"Achei que era outra coisa\"), então não são \"não entendi\". Não consegui consultar a lista de categorias válidas, por isso escrevi só o tipo (\"agradecimento/entendi\", \"entendi/ajuste\") e não o nome exato.\n- **Ao dono:** 0.\n- **Jeitos de dizer:** não marquei nenhum. Os jeitos em espanhol dentro do arquivo PT (e em português no ES) parecem mistura proposital de idiomas.\n\n**Por que as respostas saíram:**\n- **Fora do assunto:** a resposta fala de outro problema ou não atende o pedido. Exemplo: \"volta um passo\" respondido com \"resumo curto\", ou \"falei engolindo as palavras\" respondido com \"tem ruído, não separei sua voz\". Foi o motivo da maioria.\n- **Elogio ou alívio fora de lugar:** \"Maravilha\", \"Que alívio\" e \"Fico contente que ficou claro\" em resposta a um microfone apertado sem querer ou a um pedido de desculpas.\n- **Culpa ou causa que ninguém apontou:** \"falei rápido\", \"compliquei\".\n- **Estado inventado:** \"cortou do meu lado também\".\n- **Promessa não pedida:** \"eu acerto desta vez\", \"eu busco\".\n- **\"Boa observação\":** soa estranho como resposta a uma queixa.\n- **Só no PT:** uma vírgula errada (\"A que exatamente, senhor se refere?\").\n- **Só no ES:** calcos do português que soam errado (\"Pasa\", \"Entendí torcido\") e \"¿Repite…?\" sem \"puede\".\n\n**Como conferi:** o ES é tradução fiel do PT, com as mesmas respostas na mesma ordem (conferido por amostra e por contagem). Li o PT inteiro. No ES li as situações 2 a 44 e algumas das seguintes. Para o resto, usei as marcações do PT e uma busca por palavras do português e formas de \"tú\". Não achei dígito, preço, horário nem nome próprio em nenhuma resposta. Todas as ordens de tirar são por julgamento de leitura, não pelo script.\n\n**Pendente:** com o ES, só li por inteiro as situações até a 44. Se a sessão quiser uma leitura palavra a palavra do restante do ES, é um passo à parte.",
+ "voltas": 28,
+ "custo_usd": 0.9413324000000002,
+ "tokens": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 117523,
+  "cache_read_input_tokens": 2120624,
+  "output_tokens": 1195,
+  "falas": 27
+ }
 }
