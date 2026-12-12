@@ -85,8 +85,16 @@ def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
         olhado[0] = time.time(); return bool((rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'))
     marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}})   # o robô está trabalhando na nuvem
     os.makedirs(TRAB, exist_ok=True)
+    fim = []
+    def chat():   # UM ARGUS PARA A MESA E O CHAT (dono 12/12 17:00): com a mesa aberta, o mesmo corpo atende o chat (a função não liga o escritório)
+        while not fim:
+            try: escritorio_volta(robo, log)
+            except Exception as e: log('chat pela mesa (segue): %s' % str(e)[:200])
+            time.sleep(3)   # o relógio do CHAT é o dele (o `dorme` é o da sala — o vigia — e as provas o usam como roteiro)
+    import threading; threading.Thread(target=chat, daemon=True).start()
     try: corpo.vigia(S, TRAB, log, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
     finally:
+        fim.append(1)
         marca(False)   # caiu no meio: a nuvem apaga mesmo assim
         seg = time.time() - t0   # o que esta mesa gastou da cota do mês
         cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
@@ -126,13 +134,31 @@ def trabalhando(CX):
     return bool(T._RODANDO) or pend
 
 
+def escritorio_volta(robo, log=print):
+    """UMA volta do escritório na nuvem: os olhos chamados (começar, fechar, entregar) e as conversas novas do chat. Devolve True se
+    atendeu alguma conversa. A MESMA volta serve ao escritório sozinho (no_escritorio) e à mesa aberta (na_nuvem): um Argus para a mesa e
+    o chat (dono 12/12 17:00 — antes o chat acordava OUTRA máquina com a mesa aberta, e o app desistia esperando)."""
+    import ponte_stella as P, trabalho as T
+    tok = passe(robo); veio = False
+    if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
+        volta(log); P.fecha_pendentes(TRAB, tok, log)
+    for doc in P.novos(robo, tok):
+        if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
+        veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])
+        try:
+            res = P.conversa(TRAB, doc, robo, log=log)
+            if res is not None: P.responde(doc, 'feito', res, passe(robo))   # None = virou pedido ao olho: a resposta vai pelas pendentes
+        except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
+    return veio
+
+
 def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     """UM ARGUS SÓ (dono 07/12 05:04–05:07): com o PC desligado, a conversa do escritório (pedido 'conversa', lugar sala|mesa) é
     atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → vigia.atende: as lições, os casos, a memória única).
     O PC voltou → sai (a ponte dele atende). Quem PEGA o pedido primeiro (ponte_stella.pega, de uma vez) responde: nunca os dois."""
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
-    import cotas, ponte_stella as P, trabalho as T
+    import cotas
     if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único das cotas
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
     try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
@@ -145,16 +171,7 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     try:
         while time.time() - ultimo < ESPERA_ESCRITORIO or trabalhando(TRAB):
             if (rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on') and not trabalhando(TRAB): log('o PC voltou: a ponte dele atende o escritório'); break
-            tok = passe(robo)
-            if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
-                volta(log); P.fecha_pendentes(TRAB, tok, log)
-            for doc in P.novos(robo, tok):
-                if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
-                ultimo = time.time(); log('escritório (nuvem): conversa %s' % doc['_id'])
-                try:
-                    res = P.conversa(TRAB, doc, robo, log=log)
-                    if res is not None: P.responde(doc, 'feito', res, passe(robo))   # None = virou pedido ao olho: a resposta vai pelas pendentes
-                except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
+            if escritorio_volta(robo, log): ultimo = time.time()
             dorme(cada)
     finally:
         erros()   # e antes de dormir: o relatório que chegou enquanto ele estava acordado (a nuvem não acorda quem já está de pé)

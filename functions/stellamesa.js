@@ -23,9 +23,10 @@ const chegando = (robo) => robo.toUpperCase() + '-chegando';
 
 const mes = (ms) => new Date(ms).toISOString().slice(0, 7);   // AAAA-MM (UTC, o mesmo do livro)
 
-// p = o pedido; pcOn = presenca/<robô>/pc.on; usado = o que o livro já somou no mês; agora em ms
-// devolve: { faz: 'nada' | 'pc' | 'vencida' | 'cota' | 'liga', robo, codigo (o código da sala ou 'escritorio'), custo (vCPU-s) }
-function decide(p, pcOn, usado, agora) {
+// p = o pedido; pcOn = presenca/<robô>/pc.on; usado = o que o livro já somou no mês; agora em ms; nuvemOn = presenca/<robô>/nuvem.on
+// (o robô JÁ trabalha na nuvem: a mesa aberta — UM Argus para a mesa e o chat, dono 12/12 17:00: ele atende a conversa, nada se liga)
+// devolve: { faz: 'nada' | 'pc' | 'nuvem' | 'vencida' | 'cota' | 'liga', robo, codigo (o código da sala ou 'escritorio'), custo (vCPU-s) }
+function decide(p, pcOn, usado, agora, nuvemOn) {
   if (!p || !ROBOS.includes(p.para) || !p.dados) return { faz: 'nada' };
   const robo = p.para;
   let codigo, custo;
@@ -40,6 +41,7 @@ function decide(p, pcOn, usado, agora) {
     if (p.acao === 'conversa' && !['sala', 'mesa'].includes(p.dados.lugar)) return { faz: 'nada' };
     codigo = ESCR;
     if (pcOn === true) return { faz: 'pc', robo, codigo };
+    if (p.acao === 'conversa' && nuvemOn === true) return { faz: 'nuvem', robo, codigo };   // o Argus da mesa atende (lugar.na_nuvem)
     custo = ESCRITORIO * VCPU;
   } else return { faz: 'nada' };
   if ((+usado || 0) + custo > COTA.limite) return { faz: 'cota', robo, codigo, custo };
@@ -51,8 +53,9 @@ function decide(p, pcOn, usado, agora) {
 // recusa(texto) → responde o pedido de conversa como 'falhou' (a cota acabou)
 async function atende(io, p, agora) {
   const quem = p && ['sala_entra', 'conversa', 'relatorio'].includes(p.acao) && ROBOS.includes(p.para) ? p.para : null;
-  const d = decide(p, quem ? await io.pcOn(quem) : null, await io.usado(mes(agora)), agora);
-  if (d.faz === 'nada' || d.faz === 'pc' || d.faz === 'vencida') return d;
+  const d = decide(p, quem ? await io.pcOn(quem) : null, await io.usado(mes(agora)), agora,
+    quem && p.acao === 'conversa' && io.nuvemOn ? await io.nuvemOn(quem) : null);
+  if (d.faz === 'nada' || d.faz === 'pc' || d.faz === 'nuvem' || d.faz === 'vencida') return d;
   if (d.codigo === ESCR) {   // o escritório: renova a marca a cada conversa; liga só se não há trabalho valendo
     if (d.faz === 'cota') { await io.recusa(textoFora(d.robo)); return d; }
     if (!(await io.escritorio(d.robo, agora + JANELA))) return Object.assign(d, { faz: 'ja' });

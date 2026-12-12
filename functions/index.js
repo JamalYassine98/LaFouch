@@ -1050,6 +1050,8 @@ if (Ambiente.TESTE) {
   // de bordo (stellaRelatorio, 12/12) usam as mesmas
   const ioMesa = (ev) => ({
       pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
+      // o robô já está na nuvem (a mesa aberta marca presenca/<robô>/nuvem): ele mesmo atende a conversa (12/12, um Argus para mesa e chat)
+      nuvemOn: async (robo) => (await presenca().ref('presenca/' + robo + '/nuvem/on').get()).val() === true,
       // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
       usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
         return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },

@@ -5,10 +5,10 @@ let falhas = 0, n = 0; const ok = (c, t) => { n++; console.log((c ? '  ok  ' : '
 
 const T = Date.UTC(2026, 11, 6, 3, 0, 0), H = 3600e3;
 const ped = (o) => Object.assign({ para: 'argus', acao: 'sala_entra', dados: { codigo: '398614', vence: T + H } }, o);
-function nuvem({ pc = false, usado = 0 } = {}) {
+function nuvem({ pc = false, usado = 0, naNuvem = false } = {}) {
   const db = { marcas: new Set(), falas: [], ligou: [] };
   db.io = {
-    pcOn: async (r) => { db.pcPerguntado = r; return pc; }, usado: async (m) => { db.mes = m; return usado; },
+    pcOn: async (r) => { db.pcPerguntado = r; return pc; }, nuvemOn: async () => naNuvem, usado: async (m) => { db.mes = m; return usado; },
     marca: async (c, r) => { const k = c + '-' + r; if (db.marcas.has(k)) return false; db.marcas.add(k); return true; },
     fala: async (c, id, m) => db.falas.push([c, m, id]), liga: async (r, c, ...mais) => db.ligou.push([c, mais.length, r]),
     escritorio: async (r, ate) => { const v = db.esc[r] || 0; db.esc[r] = ate; return !(v > db.agora); },
@@ -50,6 +50,10 @@ function nuvem({ pc = false, usado = 0 } = {}) {
   db = nuvem({ usado: M.COTA.limite - 10 }); r = await M.atende(db.io, conv(), T);
   ok(r.faz === 'cota' && db.ligou.length === 0 && db.recusas[0] === M.textoFora('argus'), 'cota cheia: não liga e responde a conversa com "Argus fora…"');
   db = nuvem(); ok((await M.atende(db.io, conv({ dados: { texto: 'x', lugar: 'cozinha' } }), T)).faz === 'nada', 'conversa de lugar inventado: nada');
+  // UM ARGUS PARA A MESA E O CHAT (dono 12/12 17:00): com a mesa aberta na nuvem (presenca/argus/nuvem), a conversa é dele — nada se liga
+  db = nuvem({ naNuvem: true }); r = await M.atende(db.io, conv(), T);
+  ok(r.faz === 'nuvem' && db.ligou.length === 0 && db.recusas.length === 0, 'conversa com o Argus já na nuvem (a mesa): ele atende, o escritório não é ligado');
+  db = nuvem({ naNuvem: true, pc: true }); ok((await M.atende(db.io, conv(), T)).faz === 'pc', 'o PC presente continua na frente da nuvem');
   // O GRAVADOR DE BORDO (12/12): o relatório novo do app acorda o escritório do Argus pela MESMA decisão da conversa
   const rel = { para: 'argus', acao: 'relatorio', dados: {} };
   db = nuvem(); r = await M.atende(db.io, rel, T);
