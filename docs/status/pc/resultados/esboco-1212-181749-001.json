@@ -1,0 +1,22 @@
+{
+ "id": "esboco-1212-181749-001",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "4d407e8cf2125f9a391f5927c00997392236d1f8",
+ "ramo": "pc/esboco/esboco-1212-181749-001",
+ "pedido_em": "2026-12-12 15:17:49",
+ "comeco": "2026-12-12 18:19:27",
+ "onde": "nuvem",
+ "argus": [
+  "esboco-1212-181749-001"
+ ],
+ "modelo": "haiku",
+ "peso": "simples",
+ "motores": {
+  "esboco-1212-181749-001": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 8.52
+}
