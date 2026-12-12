@@ -1,5 +1,5 @@
 # OS DEFEITOS CONHECIDOS (aviso, não trava; consertar nas fases — dono 28/11)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
 
 - Ajustes: 1 nos toques e 9 no medidor (gravados 28/11/2026 18:02) — ex.: botão "Notificações" | o voltar (voltar do aparelho) foi para " [inicio]", não para "Ajustes [ajustes]"; L# espaço fora de #/#/#/#/# | DIV | # px  _(fonte: retrato app-ajustes, conhecidos)_
 - Sala do Argus: 2 nos toques e 1 no medidor (gravados 06/12/2026 17:00) — ex.: botão "Pendências # coisa" | depois de toques rápidos o botão para de responder; botão "Voltar para Stella" | faz "sai para:  [mesa]"; o retrato diz "sai para: Stella [mesa]"  _(fonte: retrato app-argus-sala, conhecidos)_

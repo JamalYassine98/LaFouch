@@ -1,5 +1,5 @@
 # O JEITO DE PENSAR (de todos os robôs da Stella)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
 _Ofício: todos — livro: cada linha vira lição desse ofício na Memória da Stella._
 
 - Os FATOS (causa, número, botão, o que há na tela) só com fonte: a tela, a conversa, a ficha, a conta da mensagem ou o que a consulta achou. Sem fonte, diz o que falta para saber.  _(fonte: robos/argus/motor/pede_stella.py (conversa))_

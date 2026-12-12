@@ -1,5 +1,6 @@
 # PROVA · O CICLO DO CÉREBRO (08/12): a lista nasce dos casos, o Titan confere e pergunta a sobra, o estudo só com a sobra liberada e nunca com o
 # dono ou a placa ocupados; o período não deixa repetir. Sem rede: tudo de mentira.
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda, aprende, ciclo

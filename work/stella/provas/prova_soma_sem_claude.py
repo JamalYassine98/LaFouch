@@ -3,6 +3,7 @@
 # prova conferia o par Groq+PC e a regra "caiu um dos dois → o que sobrou + o Claude". Agora: o Groq responde sozinho; com certeza = vale
 # (o dono confirmou em 10/12 21:18 e em 11/12); sem certeza ou fora = o Claude; sem o Claude, fala a resposta do Groq; o PC NUNCA é
 # chamado — nem como voto, nem como reserva. O PC de mentira responde com certeza 0,95 de propósito. Tudo de mentira.
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, escada, guarda

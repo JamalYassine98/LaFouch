@@ -1,7 +1,7 @@
 # OS CASOS RESOLVIDOS (o que já deu errado e como ficou)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
 
-- Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.  _(fonte: cerebro/aprende.py)_
+- Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.  _(fonte: memoria/aprende.py)_
 - A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 — a trava só troca a resposta quando ela anuncia um gesto que não aconteceu.  _(fonte: central/vigia.fala_final; c81bd6fed)_
 - O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"): agora só entra quando a pergunta é de andamento.  _(fonte: pede_stella._andamento (08/12))_
 - Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.  _(fonte: cerebro/escada.soma (08/12))_

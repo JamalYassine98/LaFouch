@@ -1,6 +1,7 @@
 # PROVA · O ESTUDO DA STELLA, AS SESSÕES DE ESTUDO (dono 11/12: quem escolhe o motor é a ESCADA; a sessão de estudo nunca usa o Groq): o
 # estudo só diz o USO, um item por vez, o Claude repartido pelos dias, o rodízio das áreas, o dono chamou = para.
 # Sem rede: o caderno das cotas em memória, a fila numa pasta de mentira, quem estuda é de mentira.
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, estudo, guarda, escada

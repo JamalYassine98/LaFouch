@@ -1,5 +1,5 @@
 # O QUE CADA BOTÃO FAZ
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
 _Ofício: argus — livro: cada linha vira lição desse ofício na Memória da Stella._
 
 - O que cada botão do app faz mora em docs/APP-BOTOES.md (e o código em docs/APP-COMO-FUNCIONA.md): consulte "botao" com o nome do botão.  _(fonte: docs/APP-BOTOES.md)_

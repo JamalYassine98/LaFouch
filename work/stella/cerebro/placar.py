@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # B6 · O PLACAR POR HABILIDADE (aprovado 06/12, PLANO B6): cada caso da prova de raciocínio é de uma HABILIDADE (o 'erro' que ele vigia);
 # a cada prova com o cérebro de verdade (prova_raciocinio.py --grava) o resultado de cada caso fica no cérebro (stellaAprendizado/placar).
 # O placar diz, por robô e por habilidade, quanto ela acerta; a habilidade MAIS FRACA vira EXERCÍCIO no estudo (o caso que falhou, para

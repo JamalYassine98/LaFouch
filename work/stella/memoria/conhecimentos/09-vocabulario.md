@@ -1,5 +1,5 @@
 # O VOCABULÁRIO DO DONO (português e espanhol)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
 _Ofício: todos — livro: cada linha vira lição desse ofício na Memória da Stella._
 
 - As palavras que mandam: ESBOÇO, APROVADO, IMPLEMENTAR, PUBLICAR, PARAR — "aprovado" guarda e entra na Fila; "implementar" faz exatamente o esboço.  _(fonte: CLAUDE.md regra 6)_
