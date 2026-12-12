@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | guardar as falas do dono (sessão nova de 11/12 21:1x) e ler todo o contexto | work/esbocos/PROPOSTAS-DO-DONO-11-12.md, work/stella/memoria/planos/argus.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -337,6 +336,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 11/12 21:15 — ESBOCO: sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento
 - 11/12 21:09 — ESBOCO: Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado
 - 11/12 20:21 — ESBOCO: o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)
 - 11/12 19:57 — ESBOCO: o novo Argus parte 2: IDEIAS fora das listas (casa.OLHOS, pede_stella), olhos-ferramenta num lugar (ferramentas.py), nota-pc/notas, tokens do olho parado, interpretações dos 18 assuntos (todas a confirmar), mapa sem a linha velha; só compilado, nenhuma prova rodada; falta juntar a 1b (pede o PC e o teste do dono)
@@ -346,7 +346,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 19:16 — ESBOCO: guardei as falas 233–272 (Parte 15: olhos do Argus, Fênix, contas), os planos do Argus e as contas medidas no esboço sessoes-potenciadas; nada implementado
 - 11/12 17:45 — ESBOCO: proposta dos 8 olhos ligados ao Argus escrita (sessoes-potenciadas/ESBOCO.md), esperando o dono; a reestruturação 1b/1c rodando no olho–PC (esboco-1211-173801); nada implementado
 - 11/12 17:34 — ESBOCO: reestruturação 1a feita: a divisão (ofícios, olhos, 'todos') escrita uma vez em casa.py, com a autorização do dono sobre a marcação da NUVEM; provas rápidas ok; não visto no PC nem na mesa
-- 11/12 17:27 — ESBOCO: esboço da reestruturação das ferramentas escrito (stella-ferramentas/ESBOCO.md), esperando o dono; a separação da colheita terminou no PC (30 arquivos, ramo pc/esboco/esboco-1211-170617); nada implementado
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

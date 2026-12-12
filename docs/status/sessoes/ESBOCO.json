@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar as falas do dono (sessão nova de 11/12 21:1x) e ler todo o contexto",
- "arquivos": [
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797034546.6374831,
+   "r": "sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento"
+  },
   {
    "t": 1797034187.997226,
    "r": "Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado"
@@ -41,10 +42,6 @@
   {
    "t": 1797021293.2189763,
    "r": "reestruturação 1a feita: a divisão (ofícios, olhos, 'todos') escrita uma vez em casa.py, com a autorização do dono sobre a marcação da NUVEM; provas rápidas ok; não visto no PC nem na mesa"
-  },
-  {
-   "t": 1797020833.6856353,
-   "r": "esboço da reestruturação das ferramentas escrito (stella-ferramentas/ESBOCO.md), esperando o dono; a separação da colheita terminou no PC (30 arquivos, ramo pc/esboco/esboco-1211-170617); nada implementado"
   }
  ],
  "leu": 1797034481.3124676,
