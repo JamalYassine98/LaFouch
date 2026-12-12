@@ -2,7 +2,7 @@
 
 Base: o app REAL (Teste v692, src/nucleo/conversa.js + chat-unico.js) com os aprovados (chat único 08/12; a resposta sai de onde
 quem fala está, 08/12; a sua fala acima da caixa até responderem, 05/12; a Stella trabalhando v689; a mesa dentro do Argus 12/12).
-Pranchas: 1-fechado.jpg · 2-aberto.jpg (versão WhatsApp, 20:40; a da faixa fina foi recusada) (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
+Pranchas: 1-fechado.jpg · 2-aberto.jpg (versão WhatsApp, 20:40; fechado = a linha da conversa, 20:45; a faixa fina e o campo vazio recusados) (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
 
 O QUE O DONO VIU (celular, 12/12 20:24–20:33):
 1. a fala do robô VOLTA a cada redesenho — no balão do robô (Stella), no ponteiro e na câmera ("ele spama essa mensagem");
@@ -21,11 +21,11 @@ PROPOSTA (e o fundamento de cada escolha):
 - NO JEITO DO WHATSAPP, COM O TEMA LAFOUCH (dono 12/12 20:38: "Não gostei da faixa fina, por que não fazemos o chat baseado no
   whatsapp? Com nossa temática?" — a faixa fina saiu). Fundamento: o app de conversa que o dono e os clientes já usam todo dia (o
   costume dele = zero aprendizado); só o desenho do WhatsApp, com as nossas cores, letras e o globo da Stella (nunca a marca dele).
-  · A BARRA: o campo redondo (o ícone das Conversas · "Chame pelo nome…") + o BOTÃO REDONDO ao lado = o microfone com o campo vazio e
-    o Enviar quando há texto (o mesmo lugar, um botão por vez — como no WhatsApp; sai o microfone de dentro do campo).
-  · ESPERANDO: nada solto na tela; o próprio campo diz "Argus está digitando…" (o "digitando…" do WhatsApp) até a resposta chegar.
-  · CHEGOU (fora da tela de quem fala): a notificação do WhatsApp — o rosto, o nome colorido, uma linha do texto, "agora" — acima do
-    título, some sozinha; tocar abre as Conversas.
+  · FECHADO = A LINHA DA CONVERSA (dono 12/12 20:42: "parece um campo vazio, não faz sentido"): a barra presa embaixo vira a linha
+    da lista de conversas do WhatsApp — o rosto de quem falou por último, o nome, a última fala (cortada com "…"), a hora e o número
+    de não lidas; trabalhando = "digitando… <o passo>" na cor de destaque. Tocar na linha = abre as Conversas já com o teclado para
+    escrever. O botão redondo ao lado = o microfone (falar direto, sem abrir), e com as Conversas abertas e texto escrito, o Enviar.
+    A linha substitui o aviso do topo (ela já mostra a fala nova e o não lido); com o app no fundo, a notificação do celular.
   · ABERTAS: quase a tela inteira; o cabeçalho com o globo da Stella, "Conversas" e quem está digitando; a data numa pílula no meio
     ("HOJE"); os balões com a hora e o ✓✓ DENTRO (o seu, azul à direita; o do robô, escuro à esquerda, com o nome colorido em cima);
     o pedido de tela é a linha do sistema numa pílula ("Você chamou a Esboço à sua tela · Pode › · ela entrou às 20:19");
