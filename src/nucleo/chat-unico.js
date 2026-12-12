@@ -102,9 +102,21 @@
       var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
       tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
-    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    } else if (d.sessoes.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = chatPedeTela(d.sessoes, t);   // "Esboço, vem na minha tela"
+    else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
     d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
     chatDesenha();
+  }
+  // A MESA PELO PEDIDO (aprovado 12/12 19:55): o dono chama uma sessão À TELA dele ("Esboço, vem na minha tela", "APP, entra na mesa") →
+  // o aviso do topo, o mesmo do 'puxa': "<quem> · Posso ir até a sua tela? · Pode ›"; o Pode dele abre a mesa com ela (reuChamaNaTela).
+  function chatQuerTela(t) { return /\b(vem|venha|vir|entra|entre|tela|mesa)\b/.test(chatSemAcento(t)); }
+  function chatPedeTela(ses, t) {
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString() }, quem = ses.filter(Boolean);
+    L.push(eu);
+    if (!quem.length) { L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
+    saveSoon();
+    lfAvisoTopo(quem.map(tvOlhoNome).join(' e '), 'Posso ir até a sua tela?', function () { reuChamaNaTela(quem); }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });
+    return eu;
   }
   // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
   // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou

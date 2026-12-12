@@ -3341,20 +3341,10 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .cvMic.on{color:var(--bad)}
 .cvz[hidden]{display:none}
 .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
-/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
-.reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
-/* A SALA DE REUNIÃO da Stella (uma reunião só, 08/12): a mesa do laboratório embaixo da mesa redonda — rola por cima da cena, num cartão */
-#v-mesa .reuSala{margin-top:calc(100dvh - 232px);padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
-.reuCabSala{display:flex;align-items:center;justify-content:space-between;min-height:44px}.reuCabSala>b{font:400 24px/1.2 var(--serif,Georgia,serif)}
-.saMon.grade{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}   /* o cartão do olho na mesa da sala de reunião */
 .saMon.olho-mesa .saEt i{background:var(--ok)}.saMon.olho-pc .saEt i{background:var(--accent-fg)}
 .saMon.olho-chamado{border-color:var(--line)}.saMon.olho-chamado .saLivre,.saMon.olho-chamado .saEt{opacity:.55}.saMon.olho-chamado .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
 .saMon.olho-chamado .saTela,.saMon.olho-pc .saTela{display:grid;place-items:center;align-content:center;gap:16px}.reuChama{min-height:44px}
 .saMon .saLivre small{display:block;max-width:100%;padding:0 8px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
-.reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
-.reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
-.reuJn .ljCorpo{align-items:stretch;text-align:left}
 /* a resposta de cada um em BALÃO em cima da câmera dele (o mesmo balão dos robôs na Mesa da Stella, 03/12 08:55) */
 .reuBal{position:absolute;left:8px;right:8px;top:8px;z-index:6;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:13px;line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;animation:reuBal .4s var(--lux-in) both}
@@ -3435,7 +3425,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .obEt .obLinha{left:16px;right:16px;bottom:-1px}
 .obEt ~ .vsBal{bottom:calc(var(--cxAlt) + var(--chao,0px) + 60px)}   /* a fala de quem constrói fica em cima da etiqueta */
 .saMon .saEt{z-index:6}   /* a etiqueta ("Esboço · em Ajustes") por cima do cômodo */
-.reuGrade[data-cabe='1'] .saEt,.saFila[data-cabe='1'] .saEt{font-size:11px}.reuGrade[data-cabe='2'] .saEt,.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
+.saFila[data-cabe='1'] .saEt{font-size:11px}.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
 /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
 .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}

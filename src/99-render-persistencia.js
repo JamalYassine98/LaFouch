@@ -427,8 +427,7 @@
       'vistas',
       'vistasTs',
       'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
-      'reuChama',
-      'reuQuem'
+      'reuChama'
     ];
   // Carrega o estado salvo.
   function loadSaved() {

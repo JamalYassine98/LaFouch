@@ -240,8 +240,7 @@
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
-      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
     el.innerHTML = h;
     mesaLab(por);
   }

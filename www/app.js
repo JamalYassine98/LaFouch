@@ -147,9 +147,21 @@
       var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
       tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
-    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    } else if (d.sessoes.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = chatPedeTela(d.sessoes, t);   // "Esboço, vem na minha tela"
+    else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
     d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
     chatDesenha();
+  }
+  // A MESA PELO PEDIDO (aprovado 12/12 19:55): o dono chama uma sessão À TELA dele ("Esboço, vem na minha tela", "APP, entra na mesa") →
+  // o aviso do topo, o mesmo do 'puxa': "<quem> · Posso ir até a sua tela? · Pode ›"; o Pode dele abre a mesa com ela (reuChamaNaTela).
+  function chatQuerTela(t) { return /\b(vem|venha|vir|entra|entre|tela|mesa)\b/.test(chatSemAcento(t)); }
+  function chatPedeTela(ses, t) {
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString() }, quem = ses.filter(Boolean);
+    L.push(eu);
+    if (!quem.length) { L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
+    saveSoon();
+    lfAvisoTopo(quem.map(tvOlhoNome).join(' e '), 'Posso ir até a sua tela?', function () { reuChamaNaTela(quem); }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });
+    return eu;
   }
   // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
   // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
@@ -2725,9 +2737,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 690;
+  var APP_BUILD = 691;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.82.7'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.82.8'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -23633,8 +23645,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
-      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
     el.innerHTML = h;
     mesaLab(por);
   }
@@ -42715,8 +42726,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ===== A MESA DO LABORATÓRIO (só no LaFouch Teste) — UMA REUNIÃO SÓ (dono 08/12: "vocês sessões ficarão como parte do Argus, serão
   // os olhos dele, então vocês irão ficar no escritório dele" · "eu posso falar com vocês no escritório particular e também na sala de
   // reunião da Stella"). A tela "Reunião" saiu; as partes dela foram reaproveitadas:
-  //   · a SALA DE REUNIÃO da Stella (89-notificacoes renderMesa, embaixo da mesa redonda): abrir/fechar a mesa (Quem vem), chamar mais,
-  //     as câmeras de quem está na mesa (o Argus e os olhos dele) e os esboços para aprovar — reuPainelHtml;
+  //   · (12/12 19:55, A MESA DENTRO DO ARGUS: a sala de reunião saiu da Stella — a mesa abre pelo pedido no chat, reuChamaNaTela; os
+  //     esboços para aprovar estão nas Pendências do Argus, reuEsbocos);
   //   · o ESCRITÓRIO do Argus (89a): cada um dos 8 olhos é uma sessão; na mesa, o olho mostra a tela DELA ao vivo (reuOlho).
   // Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira;
   // a câmera é o CÔMODO dela ao vivo (src/nucleo/comodos.js — a reunião nova, Fila 144). O Argus tem cadeira fixa. Tocar numa câmera =
@@ -42725,7 +42736,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
   var REU_CADEIRAS = [['ARGUS', 'Argus'], ['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias']];
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.
@@ -42770,18 +42781,6 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     f.classList.add('esb');
     f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
   }
-  // A MESA NA SALA DE REUNIÃO DA STELLA (embaixo da mesa redonda): fechada = "Abrir mesa" (Quem vem); aberta = quantos na mesa, o "+"
-  // (chamar mais), as câmeras (o Argus e os olhos dele) e "Fechar mesa". (Os esboços foram para as Pendências do Argus, 12/12.)
-  function reuPainelHtml() {
-    if (!reuTeste()) return '';
-    var M = reuNaMesa(), nA = M.filter(function (p) { return !p.vem; }).length;
-    var h = '<section class="reuSala"><div class="saCab reuCabSala"><b>Mesa</b><div class="saDir"><span class="saNums">' +
-      (REU.sala ? '<b>' + nA + '</b> na mesa' : 'mesa fechada') + '</span>' +
-      (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
-    h += REU.sala ? '<div class="reuGrade">' + M.map(function (p) { return olhoCartao(p.id, 'grade'); }).join('') + '</div><button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>'
-      : '<p class="hint">Abra a mesa e escolha quem vem: o Argus e os olhos dele (as sessões) sentam aqui com a tela de cada um.</p><div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
-    return h + '</section>';
-  }
   // OS ESBOÇOS PARA APROVAR moram nas PENDÊNCIAS do Argus (aprovado 12/12 19:55; dono 19:52: "tecnicamente é uma pendência a ser
   // feita") — a lista e a linha de cada um num lugar só; a mesa não os mostra mais
   function reuEsbocos() { return reuTeste() ? (REU.lista || []) : []; }
@@ -42803,42 +42802,18 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
   }
   AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
-  // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
-  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
-  // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
-  ACT.reuAbre = function () {
-    reuQuemVem({ titulo: 'Abrir mesa', cadeiras: REU_CADEIRAS, marca: (S.reuQuem || REU_CHAMAVEIS).slice(), verbo: 'Abrir',
-      faz: function (marca) { S.reuQuem = marca.slice(); saveSoon(); reuAbre(marca); } });
-  };
-  // CHAMAR MAIS (dono 06/12 21:53: "adicionar as sessões depois que a mesa já foi criada"): o "+" redondo ao lado do título, com a
-  // mesa aberta — a MESMA janela "Quem vem", só com quem ainda não está nem foi chamado; Chamar = a lista da sala cresce (o mesmo
-  // pedido da porta, com todos os chamados) e cada novo aparece na grade com "chamando…" e o "Chamar ›" de sempre.
-  function reuFaltam() {
-    var q = (REU.sala && REU.sala.quem) || {}, ch = S.reuChama || [];
-    return REU_CADEIRAS.filter(function (c) { return !q[c[0]] && ch.indexOf(c[0]) < 0 && c[0] !== 'ARGUS'; });
-  }
-  ACT.reuMais = function () {
-    var L = reuFaltam(); if (!L.length || !TV.codigo) return;
-    reuQuemVem({ titulo: 'Chamar mais', cadeiras: L, marca: L.map(function (c) { return c[0]; }), verbo: 'Chamar',
-      faz: function (marca) {
-        S.reuChama = (S.reuChama || []).concat(marca.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
-        tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render();
-      } });
-  };
-  // QUEM VEM (uma janela só, para abrir a mesa e para chamar mais): cada linha liga/desliga; o botão diz quantos
-  function reuQuemVem(o) {
-    var marca = o.marca;
-    lfJanela({ titulo: o.titulo, cls: 'tvJn reuJn', monta: function (c, api) {
-      var desenha = function () {
-        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + o.cadeiras.map(function (x) {
-          var on = marca.indexOf(x[0]) >= 0;
-          return '<button type="button" class="nvL" role="checkbox" aria-checked="' + on + '" data-q="' + x[0] + '"><span class="nvTx"><b>' + esc(x[1]) + '</b></span><i class="reuCk' + (on ? ' on' : '') + '" aria-hidden="true"></i></button>';
-        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>' + o.verbo + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
-        [].forEach.call(c.querySelectorAll('[data-q]'), function (b) { b.onclick = function () { var q = b.dataset.q, i = marca.indexOf(q); if (i >= 0) marca.splice(i, 1); else marca.push(q); desenha(); }; });
-        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; api.fecha(); o.faz(marca.slice()); };
-      };
-      desenha();
-    } });
+  // A MESA DENTRO DO ARGUS (aprovado 12/12 19:55; work/esbocos/mesa-no-argus): sem cartão "Mesa" e sem "Abrir mesa" — a mesa abre por
+  // PEDIDO. O dono pede no chat ("Esboço, vem na minha tela") → o aviso do topo "<quem> · Posso ir até a sua tela? · Pode ›" (o mesmo do
+  // 'puxa') → o toque dele abre a sala só com quem foi chamado (o mesmo código e a mesma porta de sempre; a NUVEM só deixa entrar quem
+  // está no 'chama') — ou, com a sala já aberta, a lista cresce (o mesmo pedido da porta). As câmeras moram no escritório do Argus.
+  function reuChamaNaTela(ses) {
+    var nova = ses.filter(function (x) { return REU_CHAMAVEIS.indexOf(x) >= 0; });
+    if (!nova.length) return;
+    if (TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando')) {   // a mesa já está aberta: chama mais
+      S.reuChama = (S.reuChama || []).concat(nova.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
+      tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render(); return;
+    }
+    reuAbre(nova);
   }
   function reuAbre(marca) {
     S.reuChama = marca.slice(); saveSoon();
@@ -54303,7 +54278,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // as linhas "lugar" (.nvLista: índice do grupo, Dashboard, fim do Inventário) e as vagas de Compras (.cpLs)
   // 46 e 89b: as linhas de interruptor das janelas de liga e desliga (.lgJn) e a linha "Investido em <mês>" (.lt89)
-  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b'], ['.reuGrade', '.saEt'], ['.saFila', '.saEt'], ['.obEt', '.obEt b']]; // listas de linhas: a lista inteira é um grupo (a grade das câmeras: as etiquetas "Argus · em Catálogo"; a etiqueta da obra)
+  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b'], ['.saFila', '.saEt'], ['.obEt', '.obEt b']]; // listas de linhas: a lista inteira é um grupo (a grade das câmeras: as etiquetas "Argus · em Catálogo"; a etiqueta da obra)
   function nvListaCabe(v) {
     LISTAS_CABE.forEach(function (lc) { [].forEach.call(v.querySelectorAll(lc[0]), function (l) {
       var tx = l.querySelectorAll(lc[1]);
@@ -55006,8 +54981,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       'vistas',
       'vistasTs',
       'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
-      'reuChama',
-      'reuQuem'
+      'reuChama'
     ];
   // Carrega o estado salvo.
   function loadSaved() {
