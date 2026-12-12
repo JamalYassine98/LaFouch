@@ -1,0 +1,29 @@
+{"arq": "laulinet-es.jsonl", "linha": 4, "situacao": "perguntar-o-que-procura", "tira": [1, 7], "porque": ["supõe que se vende algo/ 'mirar' foge do teste", "pergunta fora do assunto (momento do dia)"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 7, "situacao": "nao-entende-a-tela", "tira": [8], "porque": ["promete que sempre se pode voltar (estado do sistema)"], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-es.jsonl", "linha": 8, "situacao": "nao-enxerga-a-letra", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 9, "situacao": "pedir-letra-maior", "tira": [7], "porque": ["fala de custo ('costarle'), fora do assunto"], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-es.jsonl", "linha": 16, "situacao": "esqueceu-os-oculos", "tira": [7], "porque": ["promete 'buscamos la forma' sem saber o que fazer"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 20, "situacao": "perguntar-se-acertou", "tira": [8], "porque": ["afirma resultado ('muy bien hecho') quando a pergunta era se acertou"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 21, "situacao": "chamar-parente-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 22, "situacao": "perguntar-se-tem-problema-de-vista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 23, "situacao": "perguntar-se-vai-precisar-de-oculos", "tira": [4], "porque": ["afirma como o teste funciona (estimativa)"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 27, "situacao": "agradecer-muito", "tira": [2, 4], "porque": ["elogia o desempenho como fato", "bênção religiosa que a frase não pediu"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 30, "situacao": "solidao", "tira": [2, 9], "porque": ["supõe que a pessoa se sente estorvo", "promessa de estar sempre disponível"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-es.jsonl", "linha": 31, "situacao": "elogiar-o-robo", "tira": [5], "porque": ["promessa ('siempre')"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 33, "situacao": "mao-treme-ao-segurar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 34, "situacao": "como-segurar-o-celular", "tira": [4], "porque": ["o robô não vê como a pessoa segura"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 35, "situacao": "dor-ou-olhos-ardendo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 39, "situacao": "para-que-serve-o-teste", "tira": [1], "porque": ["'miro con usted': o robô não vê"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 40, "situacao": "nao-sabe-ler-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-es.jsonl", "linha": 52, "situacao": "como-o-robo-esta", "tira": [8], "porque": ["supõe que é de manhã ('amaneció')"], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es.jsonl", "linha": 55, "situacao": "tela-apagou", "tira": [3, 8], "porque": ["promete que sempre se pode voltar", "afirma estado do sistema ('nada se perdió')"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 57, "situacao": "ver-oculos-depois-do-teste", "tira": [3], "porque": ["promete função do app ('le llevo a ver')"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 60, "situacao": "terminou-o-teste", "tira": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], "porque": ["afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema", "afirma que o teste terminou: estado do sistema"], "sai_tudo": true}
+{"arq": "laulinet-es.jsonl", "linha": 64, "situacao": "despedir-com-boa-noite", "tira": [7, 9], "porque": ["supõe 'hasta mañana'", "bênção religiosa não pedida"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 67, "situacao": "falar-em-outra-lingua", "tira": [2], "porque": ["cita o guarani que a frase não pediu"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 68, "situacao": "perguntar-se-ouviu", "tira": [6], "porque": ["supõe sotaque"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 69, "situacao": "desconfia-de-maquina", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es.jsonl", "linha": 70, "situacao": "desejar-bom-dia", "tira": [2, 8], "porque": ["bênção religiosa não pedida", "promete avisar a irmã"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 71, "situacao": "guiar-passo-a-passo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es.jsonl", "linha": 75, "situacao": "mais-paciencia-no-atendimento", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-es.jsonl", "linha": 80, "situacao": "despedir-com-boa-noite", "tira": [1, 5, 9], "porque": ["supõe 'hasta mañana'", "supõe 'hasta mañana'", "supõe 'hasta mañana'"], "sai_tudo": false}
