@@ -583,8 +583,8 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
 1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?
 
 ## ESTUDO — A CONFERÊNCIA DO ARGUS POR DENTRO (dono 12/12 14:59: "analisar a ferramenta de conferência… depois melhorar para ele ter certas lógicas") — EM ANDAMENTO
-Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · rodada.py · escolha.py · fila.py · conhecidos.py · anota.py · compara.py · retrato.py · toques.py · familia.py · mapa_telas.py · autoprova.py · pede_stella.py · limpeza.py · explorador.py · tempo.py · aparelhos.py.
-Falta ler: motor/relatorio, abrir, dedo, esboco, mundo, aovivo, origem, migracao, montagem, loja, github, plantao, js · setor_site/etapas · setor_nuvem/seguranca (a mecânica de abrir, tocar e fotografar).
+Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · rodada.py · escolha.py · fila.py · conhecidos.py · anota.py · compara.py · retrato.py · toques.py · familia.py · mapa_telas.py · autoprova.py · pede_stella.py · limpeza.py · explorador.py · tempo.py · aparelhos.py · relatorio · abrir · dedo · js · origem · migracao · esboco · mundo · montagem · loja · github · plantao · setor_app/itens · versao · modos · emulador · defeitos_conhecidos · setor_nuvem/seguranca.
+Falta ler: setor_site/etapas, lfsite, consertos, ponte, nuvem, estragos, servidor · setor_nuvem/login_anonimo · motor/aovivo e setor_app/ao_vivo (a Sala ao vivo).
 Achados (só o que foi lido; nada mudado):
 - A. DUAS conferências que não se falam: a das TELAS (as portas: rodada, fila, comparador, toques, medidor, selo — pesada, navegador, minutos) e a do TEXTO (confere.py: tem_fonte, números, parte — leve). A parte só chama a porta rápida quando o olho mexeu em src/www/catalogo.
 - B. Os NÚMEROS da parte comparam TEXTO, nunca MEDEM: o número da resposta é procurado em qualquer lugar da fonte. Furo duplo: (1) passa errado — "26 telas" passaria se houvesse um 26 qualquer no APP-MAPA; (2) sobe à toa — a contagem certa ("11") não está escrita, então sobe ao degrau de cima (teste 6).
@@ -602,4 +602,8 @@ Achados (só o que foi lido; nada mudado):
 - N. Retrato: grava() e refotografa() repetem o mesmo bloco da foto (screenshot → PIL → _foto).
 - O. A LIMPEZA já é o modelo do que o dono pediu: lógica pura de código, de graça, com CATRACA (mede hoje × a foto guardada; piorou = trava; melhorou = a foto desce sozinha). A conferência do texto não tem nada parecido.
 - P. Duplicados na limpeza e vizinhos: a expressão que acha "função definida" está escrita 2× (em mede() e em DEF); o caminho da lista viva (LISTA) está em limpeza.py e em retrato.py; a cobertura do código é colhida por DOIS coletores (explorador por função, mapa_telas por linha), e o explorador casa a tela pelo "titulo" enquanto o resto casa pela "tela".
+- Q. A regra "o achado numa tela IGUAL ao retrato é do APROVADO (aviso); fora dela, FALHA" está escrita 3× (porta do app, porta do site, emulador.compara_tudo); a lista APARELHOS está 3× (as duas portas e defeitos_conhecidos); o jeito de achar um botão pelo nome e pela ordem ("Nome (2ª)") está 2× (toques.chaves e relatorio.botao).
+- R. Trabalho feito duas vezes: o relatório reabre a tela e roda o comparador de novo para fazer a foto (relatorio.tela), depois de a porta já ter comparado a mesma tela.
+- S. Furo para o GitHub privado: o emulador Android (argus-android.yml) e a nuvem do Argus (argus-nuvem.yml) rodam no GitHub — o cabeçalho do emulador diz "de graça: o repositório é público". Com o repositório privado, a completa passa a gastar os 2.000 minutos.
+- T. A mecânica de abrir/tocar/fotografar está bem organizada em lugar único (abrir, dedo, mundo, js, loja, esboco, montagem, github): é a parte mais limpa do Argus.
 
