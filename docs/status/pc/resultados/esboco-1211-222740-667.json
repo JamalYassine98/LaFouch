@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:59:56",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.15,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:04:45",
+ "minutos": 4.6,
+ "resumo": "Conferi as 264 situações de \"semp\" em \"es\" (85 + 89 + 90) e li as 10 respostas de cada uma. O resultado está em `work/esbocos/stella-estudo/colheita/conferido/semp-es.jsonl`, com commit e push feitos no ramo `lf-pc/esboco/esboco-1211-222740-667`. Esse ramo é o que o git indicou aqui; o pedido falava em `pc/esboco/…`.\n\n- **Resultado:** o arquivo tem 70 linhas, uma por situação que muda. Há 80 respostas marcadas para sair.\n- **Dúvidas:** as 19 situações com dúvida na etiqueta ganharam categoria decidida. Nenhuma ficou \"ao dono\".\n- **Situações que saem inteiras:** nenhuma. As poucas com `fato=true` (`balanco-do-ano`, `loja-parada`, `post-sem-curtidas` e outras) têm respostas só de conselho geral e nenhuma afirma número.\n- **Tipos de resposta tiradas:**\n  - fato inventado sobre o dono ou sobre alguém;\n  - estado do sistema afirmado sem saber: \"queda guardado\", \"no se pierde\", \"se puede quitar antes\";\n  - promessa que a frase não pediu;\n  - o robô falando como gente: \"a todos nos pasa\";\n  - Elia citada, que fica de fora;\n  - descrição do conteúdo de uma foto que o robô não viu;\n  - conselho médico.\n- **Script:** o filtro de dígitos, moeda e horas só achou casos inofensivos, como \"hora\" e \"precioso\". O resto saiu da leitura.\n\nNão rodei provas nem testes, e não toquei em nada fora da pasta indicada. Uma pasta temporária `_tmp/` (cópias de leitura e scripts) ficou em `conferido/`, sem commit. Apaguei o arquivo de saída e o gerei de novo uma vez, porque ajustei um critério no meio da leitura. Por isso há um commit só, e não um por arquivo de fonte.\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 52,
+ "custo_usd": 1.150419,
+ "tokens": {
+  "input_tokens": 84,
+  "cache_creation_input_tokens": 143233,
+  "cache_read_input_tokens": 3143790,
+  "output_tokens": 1340,
+  "falas": 42
+ }
 }
