@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "leitor na escola, matéria 2: as expressões (dono: sim)",
+ "arquivos": [
+  "work/stella/cerebro/leitor/entende.py"
+ ],
  "ultimas": [
   {
    "t": 1797108467.368682,
@@ -46,21 +48,21 @@
  ],
  "leu": 1797100947.3037195,
  "bateria": {
-  "C": 186961,
+  "C": 188336,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 111143,
-  "E": 2624,
-  "N": 146.2,
+  "G": 119206,
+  "E": 2693,
+  "N": 142.5,
   "F": 30,
-  "passos": 92,
+  "passos": 95,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    54,
    7
   ],
-  "em": 1797108467.384066
+  "em": 1797108524.4943619
  }
 }
