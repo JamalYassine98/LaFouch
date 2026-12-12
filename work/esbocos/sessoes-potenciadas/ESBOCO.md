@@ -382,7 +382,7 @@ conversa do Argus pesar, o dono vê o aviso e a nova chegando.
    banco de falas; para esta, o dono libera ou a NUVEM faz.
 5. Vale para os cinco robôs que conversam (Titan, Semp, Lulinet, Laulinet, Elia) e para o Argus robô.
 ### O que o dono decide
-1. O robô anota sozinho (e o senhor confere os planos depois) ou pergunta "anoto isso?" antes?  2. O senhor libera a regra nova na nuvem (4)?
+1. DECIDIDO (12/12, "Sim" à recomendação): o robô ANOTA SOZINHO, sem perguntar — as palavras exatas do dono, como "ideia"; só vira "decisão" quando o dono disser com todas as letras; "<robô>, esquece isso" tira a linha (como o "esquece" das lições); o dono confere pelo mapa dos planos de cada robô.  2. O senhor libera a regra nova na nuvem (4)?
 ### Como se confere
 Aqui: a prova do vigia com uma conversa de 20 falas com o Semp (a ideia da fala 1 aparece na resposta da fala 20). O que vale: o senhor
 elaborando uma campanha com o Semp no app.

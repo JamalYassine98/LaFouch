@@ -1260,3 +1260,7 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Mesmo? E o semp que eu elaborar idéias de marketing com ele?
 (Contexto: a sessão: o Semp não pesa, mas ESQUECE o começo depois de 12 falas e nenhum robô anota nos planos; propôs os robôs guardarem na hora nos planos e lerem o cartão do assunto antes de responder.)
 > Sim, é uma boa idéia
+
+333 · 12/12 (a fênix da ESBOCO) · Contexto: a 1ª pergunta do esboço "os robôs guardam na hora": o robô anota sozinho ou pergunta "anoto isso?". A sessão recomendou anotar sozinho (não corta o raciocínio; são as palavras exatas; entra como "ideia", decisão só quando o dono disser; "esquece isso" tira; o dono confere no mapa).
+> Boa pergunta, qual recomenda?
+> Sim
