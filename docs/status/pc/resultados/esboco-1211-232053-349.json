@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:38:50",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.62,
+  "cinco_horas": 0.25,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:49:05",
+ "minutos": 10.1,
+ "resumo": "A volta 5 do Argus está pronta e enviada ao ramo: **108 situações novas em cada arquivo**, nas duas línguas.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-5/argus-trabalho-pt.jsonl` e `argus-trabalho-es.jsonl`. Foram só esses dois; não mexi em mais nada.\n- **Por grupo:** 41 em \"o app e as conferências\", 32 em \"publicar no Teste\" e 35 em \"os avisos ao dono\".\n- **Provas rodadas:** só a conferência pedida, em Python, e ela passou nos dois arquivos.\n  - Todas as linhas são JSON válido.\n  - Cada situação tem 15 jeitos e 10 respostas, sem repetição dentro da situação.\n  - Nenhum dígito nas respostas e nenhuma resposta passa de 25 palavras.\n  - As chaves são as mesmas em pt e es e não se repetem entre si. Também não repetem as 986 do `chaves.txt` nem as da volta 4.\n- **O que ficou de fora:**\n  - Qualquer situação que só se responde com um fato (número, estado do sistema, nome de peça). Não rodei nenhuma prova de app, teste ou Argus real.\n  - Não passei pela Elia nem pelo Groq.\n  - Os jeitos nascem de 5 frases-base por situação, escritas à mão, mais variações de forma: nome no começo ou no fim, sem pontuação, \"por favor\". Por isso alguns jeitos de uma mesma situação ficam parecidos. O espanhol misturado no pt aparece em poucas situações.\n- **Para a sessão ou o dono:** nada. Dois commits no ramo `lf-pc/esboco/esboco-1211-232053-349`, que é o que o `git push` do ambiente aceitou. O pedido citava `pc/esboco/...`; o plantão precisa enviar o ramo certo.",
+ "voltas": 36,
+ "custo_usd": 1.6492397000000005,
+ "tokens": {
+  "input_tokens": 50,
+  "cache_creation_input_tokens": 129603,
+  "cache_read_input_tokens": 2266277,
+  "output_tokens": 846,
+  "falas": 25
+ }
 }
