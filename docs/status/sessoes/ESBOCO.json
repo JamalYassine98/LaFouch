@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o método do dono: estudar as funções e depois juntar",
+ "arquivos": [
+  "work/esbocos/FENIX-ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797075609.6537445,
@@ -44,17 +48,17 @@
    "r": "a bateria olha para frente (os passos que faltam × o a mais por passo vs o custo de nascer); prova_bateria 15/15"
   }
  ],
- "leu": 1797075586.2206113,
+ "leu": 1797076082.4895773,
  "bateria": {
-  "C": 459047,
+  "C": 465911,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 2289750,
-  "E": 14446,
-  "N": 31.3,
+  "G": 2436479,
+  "E": 14789,
+  "N": 30.6,
   "F": 3,
-  "passos": 302,
+  "passos": 312,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +83,9 @@
    4,
    0,
    0,
+   0,
    0
   ],
-  "em": 1797075609.695938
+  "em": 1797076083.2345617
  }
 }
