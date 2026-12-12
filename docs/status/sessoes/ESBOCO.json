@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do chat: as animações",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797119512.606982,
+   "r": "esboço do chat: as animações (esperando o dono)"
+  },
   {
    "t": 1797119222.804467,
    "r": "esboço do chat fora da Stella"
@@ -40,10 +42,6 @@
   {
    "t": 1797115707.0667021,
    "r": "esboço visual da mesa dentro do Argus (esperando o dono)"
-  },
-  {
-   "t": 1797115295.3263693,
-   "r": "esboço 13 escrito (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
