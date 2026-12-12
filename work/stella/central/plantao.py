@@ -124,6 +124,12 @@ def atualiza_argus():
         # o que o Argus LÊ do projeto também chega fresco (mesa 08/12 20:13: ele respondeu com o andamento e a bateria de dias atrás,
         # porque o docs/ do PC nunca era atualizado): o andamento das sessões, o mapa e a memória — só leitura, ninguém escreve aqui
         git('checkout', '-q', 'origin/main', '--', *LEITURA)
+        # O PC ESPELHA O MAIN TAMBÉM NO QUE SAIU (12/12, a casa arrumada muda arquivos de lugar): o checkout só traz e troca — o arquivo que
+        # saiu do main ficava no PC e podia ser importado no lugar do novo (duas versões rodando). Sai do PC só o que o git conhece (o que
+        # está no índice e não existe no main); o que o PC gerou e o git não conhece (dados, saídas) nunca é tocado.
+        pecas = [p for p, _ in M.PECAS] + list(LEITURA)
+        for f in git('diff', '--cached', '--name-only', '--diff-filter=A', 'origin/main', '--', *pecas).stdout.split():
+            git('rm', '-q', '-f', '--', f)
     ferramentas()
     # NUNCA no meio de um trabalho do olho–PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
     # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
