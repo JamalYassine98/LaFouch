@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "chat novo: só a alça, sai a seta",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797119597.7368116,

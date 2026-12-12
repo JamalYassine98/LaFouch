@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | chat novo: só a alça, sai a seta | docs/APP-MAPA.md, work/esbocos/chat-novo |
 
 ## Fila
 
