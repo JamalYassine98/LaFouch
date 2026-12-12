@@ -259,3 +259,6 @@
 
 ## a conferência do Argus com lógica própria
 - [ideia] proposta (12/12 14:57-14:59 · chat ESBOCO) “Conferência: melhorar para nem precisar chamar sessão para algo tão simples. Por mais que agora ele usa haiku, sinto que é fácil demais e nem do haiku precisava para determinar que no menu de início são 11 telas. Minha proposta é analisarmos as melhorias da própria ferramenta de conferência do Argus, que provavelmente tá toda solta e desorganizada, e depois melhorarmos para ele ter certas lógicas, onde coisas simples demais se tornam melhorias da própria ferramenta.”
+
+## a conferência do Argus: nuvem e PC
+- [decidida] proposta (12/12 15:05-15:06 · chat ESBOCO) “Como você sabe tem coisas que gastam horas do github, mas que no PC é melhor, mais rápido, grátis e ilimitado. A idéia é sempre a mesma: Argus nuvem e pc, no pc ele fica MAIS forte. [Confirmado: a completa roda inteira no PC quando ele está ligado (Android emulado e emulador do Firebase no PC, sem GitHub); com o PC desligado, a nuvem faz a parte dela e o pesado espera a presença do PC, por motivo.] "Isso!"”
