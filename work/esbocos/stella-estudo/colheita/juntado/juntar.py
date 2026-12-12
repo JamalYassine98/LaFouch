@@ -1,4 +1,5 @@
 # A COLHEITA → um lugar só (passo 4, preparação): todo o colhido, com a conferência aplicada, por ofício e categoria. Colhido, NÃO julgado.
+# O GABARITO DAS GAVETAS CERTAS (dono 12/12 noite: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta"): _gabarito-N.jsonl = cada situação com as gavetas certas e as erradas lidas uma a uma (parte 1: 100 situações em português, conferir com o dono antes do resto)
 # Uso: python3 work/esbocos/stella-estudo/colheita/juntado/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
 # O último passo (dono 12/12, a ordem da escola do leitor): AS REPETIDAS VIRAM UMA — `juntar.py repetidas` refaz só ele, no que já está aqui.
 import subprocess, json, os, re, collections, sys

@@ -1361,3 +1361,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Contexto: preparar o gabarito com TODAS as gavetas certas de cada situação e mostrar um exemplo antes de mexer na prova.)
 > Sim
 (Contexto: o jeito de marcar o gabarito — a gaveta é certa quando as respostas dela servem para aquelas frases — aprovado.)
+> Sim
+(Contexto: a 1ª parte do gabarito — 100 situações marcadas aqui para o dono conferir; o resto depois, em lotes no PC.)
