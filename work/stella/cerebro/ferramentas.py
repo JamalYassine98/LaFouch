@@ -132,6 +132,8 @@ OLHOS_FERRAMENTA = (
     ('status', 'quem faz o quê, a Fila, os recados; marcar antes de mexer', 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
     ('ver e tocar', 'o LaFouch Teste com a mesa aberta: o cômodo da sessão e, com a vez dada pelo dono (puxa/solta), a tela dele. Ordens: view, aba, toca, rola, digita, coleta, foto, espera, puxa, solta, diagnostico',
      'python3 tools/mesa.py entra <SESSÃO> -   (a chave vem do Cofre; falar: mesa.py diz · o fio: mesa.py ultimas)  ·  laboratório por código: python3 work/stella/robos/argus/setor_app/ao_vivo.py <código> --sessao <SESSÃO>'),
+    ('conferir a parte de um olho', 'OBRIGATÓRIO para cada parte que um olho devolve: o app/site pela porta, a resposta pela fonte e os NÚMEROS (o contado só vale confirmado no degrau de cima) — e a escada aprende com o resultado',
+     'python3 work/stella/cerebro/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',
      'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
     ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),

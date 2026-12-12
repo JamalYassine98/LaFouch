@@ -213,6 +213,12 @@ def resultado(raiz, p):
     except ValueError: return None
 
 
+def peso(p):
+    """o peso do trabalho de uma parte, pela escada (o mesmo que escolheu o motor): é com ele que a conferência anota na escada."""
+    sys.path.insert(0, casa.cerebro()); import escada
+    return escada.modelo_sessao(p['tarefa'], p.get('papel'))[1]
+
+
 def modelo(p):
     """O MOTOR de uma parte, pela ESCADA (dono 12/12 13:40: "a escada existe para isso"): o que o pedido diz só quando quem pediu mandou
     (o dono, ou a mesa, que já escolhe pela escada); senão a escada pelo peso do trabalho (escada.modelo_sessao). Vale para cada OLHO (a
@@ -234,9 +240,9 @@ def instrucao(P):
     UMA vez, reparte e dá cada parte ao olho da função pela ficha dele (.claude/agents/<olho>.md, a ferramenta Agent/Task) — o olho trabalha
     DENTRO desta sessão, no modelo da ficha; nenhuma máquina nem sessão nova nasce por olho. Antes (08/12): uma sessão nascia por pedido."""
     P = P if isinstance(P, list) else [P]
-    pedidos = '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s; '
+    pedidos = '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                             'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
-                            % (p['id'], p['papel'], p['papel'].lower(), modelo(p), p['papel'], p['tarefa']) for p in P)
+                            % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa']) for p in P)
     return ('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
             'pela ferramenta de agentes (Agent/Task), com o nome da ficha. LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
@@ -245,6 +251,10 @@ def instrucao(P):
             'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o '
             'parâmetro model da chamada) — quem decide o motor é a escada, nunca você nem a ficha. Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
             'dele ali mesmo — nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). '
+            'CONFIRA CADA PARTE POR CÓDIGO, nunca de cabeça (é OBRIGATÓRIO: sem a conferência gravada o pedido volta como erro): '
+            'python3 work/stella/cerebro/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
+            'que ele leu>. Se ela disser "subir", chame o MESMO olho de novo no motor de cima (haiku → sonnet → opus) e rode de novo com '
+            '--compara "<a resposta de cima>" --modelo-cima <motor>; se disser "usar a resposta do degrau de cima", é essa que vale. '
             'Dê a cada olho só a parte dele, já com o que você '
             'leu (ele não relê tudo); o que não depende um do outro pode ir junto; o que mexe nos mesmos arquivos, um depois do outro. Confira o '
             'que cada olho devolveu antes de dar por feito.\n\nOS PEDIDOS DESTA VEZ:\n%s\n\n'
@@ -371,7 +381,16 @@ def _fecha(pid, estado=None, motivo=None):
         with open(GASTOS, 'a', encoding='utf-8') as f: f.write(json.dumps({'dia': time.strftime('%Y-%m-%d'), 'usd': custo, 'id': pid}) + '\n')
         info['gasto_hoje_usd'] = round(gasto_hoje(), 2)
     if motivo: info['motivo'] = motivo
-    _conta(e['pasta'], e.get('P') or [e['p']], info, saida, resumos(info['resumo']))
+    por = resumos(info['resumo'])
+    if info['estado'] == 'pronto':   # A CONFERÊNCIA DO ARGUS É OBRIGATÓRIA (dono 12/12): sem ela gravada — ou sem passar — o pedido não está pronto
+        for x in e.get('P') or [e['p']]:
+            try: c = json.load(open(os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.conferencia.json'), encoding='utf-8'))
+            except (OSError, ValueError): c = None
+            if c is None: por.setdefault(x['id'], {}).update(estado='erro', motivo='o Argus não conferiu esta parte (confere.py parte)')
+            elif not c.get('passou') and c.get('fazer') != 'usar a resposta do degrau de cima':
+                por.setdefault(x['id'], {}).update(estado='erro', motivo='a conferência não passou: ' + str(c.get('motivo'))[:300])
+            else: por.setdefault(x['id'], {})['conferencia'] = c.get('motivo')
+    _conta(e['pasta'], e.get('P') or [e['p']], info, saida, por)
     return info['estado']
 
 
