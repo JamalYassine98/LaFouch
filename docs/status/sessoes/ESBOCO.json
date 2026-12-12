@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o método do dono: estudar as funções e depois juntar",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797076086.0186124,
+   "r": "o método do dono guardado (fala 341)"
+  },
   {
    "t": 1797075609.6537445,
    "r": "o esboço 'a memória junta' marcado como esquecido (fala 340)"
@@ -42,10 +42,6 @@
   {
    "t": 1797072928.4101443,
    "r": "esboço da bateria no Argus novo — esperando o dono"
-  },
-  {
-   "t": 1797072500.1475348,
-   "r": "a bateria olha para frente (os passos que faltam × o a mais por passo vs o custo de nascer); prova_bateria 15/15"
   }
  ],
  "leu": 1797076082.4895773,
@@ -86,6 +82,6 @@
    0,
    0
   ],
-  "em": 1797076083.2345617
+  "em": 1797076086.061317
  }
 }
