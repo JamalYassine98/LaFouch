@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:21:24",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.61,
+  "cinco_horas": 0.19,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:32:41",
+ "minutos": 11.1,
+ "resumo": "Escrevi os dois arquivos, cada um com 101 situações novas, e fiz o push no ramo `lf-pc/esboco/esboco-1211-232019-799`. As duas línguas têm as mesmas chaves, na mesma ordem.\n\n**Arquivos**\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-nao-entendi-pt.jsonl`\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-nao-entendi-es.jsonl`\n\n**Conferência com python3** (nos dois arquivos, sem nenhum erro):\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, todos distintos.\n- Nenhum dígito nas respostas, e nenhuma delas passa de 25 palavras.\n- Nenhuma chave se repete, nem dentro dos arquivos nem contra as 986 do `chaves.txt`.\n- Nas situações marcadas \"cliente\" não aparece \"senhor\" nem \"señor\".\n\n**Cobertura:** problemas de áudio, repetir só uma parte, frases soltas ou vagas (\"isso\", \"quanto?\", \"o outro\"), duas ou três coisas de uma vez, gíria, sigla e inglês, ruído e outras vozes, erro de digitação, resposta técnica ou longa demais, estar perdido, entender ou entender errado, e como falar com o robô. 25 situações são \"cliente\" e as outras \"dono\".\n\n**Limites que vale saber**\n- Os jeitos nascem de 6 frases escritas à mão por situação, mais variações de formato (nome do robô no começo ou no fim, sem pontuação, abreviado, \"oi\", \"olha\"). Por isso parte dos 15 jeitos é parecida entre si. Em pt, um jeito por situação mistura espanhol.\n- As respostas vêm de reservas por família de situação (8 de 16 por situação) mais 2 escritas à mão. Por isso o mesmo texto pode se repetir entre situações da mesma família.\n- Frases que só se respondem com um fato (preço, prazo, horário) foram puladas. Pulei também o pedido de falar em outro idioma como situação à parte, que ficou só como \"robô falou em outra língua\".\n\n**Provas e testes:** nenhum rodado, como mandado. Não mexi em nada fora da pasta `volta-4`. Não precisa de nada do dono nem da sessão além de ler o material.",
+ "voltas": 29,
+ "custo_usd": 1.7334709000000006,
+ "tokens": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 130208,
+  "cache_read_input_tokens": 2447169,
+  "output_tokens": 1065,
+  "falas": 23
+ }
 }
