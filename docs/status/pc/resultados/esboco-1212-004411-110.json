@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 04:14:09",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 3.36
+ "gasto_hoje_usd": 3.36,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 04:27:00",
+ "minutos": 12.7,
+ "resumo": "A volta 6 está pronta: 100 situações novas em cada língua, commitadas e enviadas ao ramo `pc/esboco/esboco-1212-004411-110`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-6/todos-dia-a-dia-pt.jsonl` e `todos-dia-a-dia-es.jsonl`. As 100 chaves são as mesmas nos dois.\n- **Temas:**\n  - agradecer combinado com outro pedido, com pressa ou com ironia leve;\n  - desculpas por situações raras (áudio longo, barulho de fundo, misturar idiomas, estresse, nome trocado);\n  - o dono dirigindo, no ônibus, em reunião ou testando o microfone;\n  - estados do dia (sono, ansiedade, tristeza, saudade, irritação);\n  - clima e comentários leves;\n  - brincadeiras com o robô e pedidos leves (charada, rima, trava-língua);\n  - perguntas ao robô (medo, sonho, cor favorita, se está feliz);\n  - 12 situações de cliente (só olhando, com pressa, criança agitada, elogio ao atendimento).\n- **Conferência (python3):** todas as linhas são JSON válido. Cada situação tem 15 jeitos e 10 respostas, todos diferentes dentro da situação. Nenhuma resposta tem dígito. Nenhuma chave repete as 556 do `juntado/todos/dia-a-dia.jsonl` nem se repete entre os arquivos. Não achei `chaves.txt`, então só conferi contra o `juntado`.\n- **Não verifiquei:** o limite de 25 palavras e a ausência de emoji nas respostas. Só o limite de 25 palavras foi checado na gravação, por um ajudante que apaguei depois.\n- **Fora da conferência:** não rodei provas nem testes, e não mexi em nada fora da pasta `volta-6`.\n- **Fatos nas respostas:** evitei preço, prazo, estoque e nome. Duas situações ainda têm resposta que afirma o estado do robô: `testar-o-microfone` (\"Estou ouvindo, senhor\") e `perguntar-se-o-robo-ainda-esta-ouvindo`. Vale a sessão decidir se mantém.\n- **Não feito:** parei nas 100 por situação, o mínimo pedido. Ficaram de fora as situações de ofícios específicos, porque este pedaço era só \"todos\".\n- **Precisa do dono ou da sessão:** nada.",
+ "voltas": 51,
+ "custo_usd": 1.7681077999999995,
+ "tokens": {
+  "input_tokens": 88,
+  "cache_creation_input_tokens": 127482,
+  "cache_read_input_tokens": 3919068,
+  "output_tokens": 1484,
+  "falas": 44
+ }
 }
