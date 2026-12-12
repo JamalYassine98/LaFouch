@@ -1,0 +1,64 @@
+{"arq": "laulinet-pt.jsonl", "linha": 9, "situacao": "nao-entende-a-tela", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-pt.jsonl", "linha": 10, "situacao": "nao-enxerga-a-letra", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 11, "situacao": "pedir-letra-maior", "tira": [0, 7], "porque": ["promete mostrar passos para aumentar a letra (capacidade do sistema que a frase não confirmou)", "promete explicar passo a passo como aumentar (capacidade do sistema)"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 12, "situacao": "falar-mais-alto", "tira": [7], "porque": ["afirma que pode escrever na tela (capacidade do sistema)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 23, "situacao": "perguntar-se-acertou", "tira": [1, 3, 4], "porque": ["avalia o desempenho (\"fazendo muito bem\") sem poder saber se acertou", "\"Muito bem!\" afirma acerto que a Lana não sabe", "\"indo ótimo\" avalia sem saber"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 24, "situacao": "chateado-por-errar", "tira": [1, 4], "porque": ["diz que está indo muito bem a quem acabou de dizer que errou (afirmação sem base)", "\"Está indo ótimo\" contradiz o erro dito"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 25, "situacao": "chamar-parente-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 26, "situacao": "parente-chegou-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 27, "situacao": "perguntar-se-tem-problema-de-vista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 28, "situacao": "perguntar-se-vai-precisar-de-oculos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 37, "situacao": "reclamar-da-demora", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt.jsonl", "linha": 44, "situacao": "como-o-robo-esta", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-pt.jsonl", "linha": 45, "situacao": "responder-que-esta-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt.jsonl", "linha": 46, "situacao": "como-segurar-o-celular", "tira": [4], "porque": ["\"Assim está indo bem\" finge ver como a pessoa segura o celular"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 48, "situacao": "mao-treme-ao-segurar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 50, "situacao": "velho-demais-para-tecnologia", "tira": [5], "porque": ["\"Está indo muito bem\" quando a pessoa ainda nem começou"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 51, "situacao": "nao-sabe-ler-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt.jsonl", "linha": 52, "situacao": "confunde-letras-parecidas", "tira": [6], "porque": ["\"Está fazendo muito bem\" avalia sem saber"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 53, "situacao": "pular-parte-do-teste", "tira": [3], "porque": ["\"Está indo bem\" avalia sem saber"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 54, "situacao": "ver-oculos-depois-do-teste", "tira": [0, 2, 8], "porque": ["afirma que há catálogo de leitura para mostrar (estado da loja)", "afirma que a irmã ajuda a comprar (fato da loja)", "afirma que há catálogo para ir (estado da loja)"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 55, "situacao": "reclamar-do-teste-dificil", "tira": [0], "porque": ["promete deixar o teste mais leve (muda o sistema)"], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt.jsonl", "linha": 63, "situacao": "brincadeira-leve", "tira": [3], "porque": ["inventa um fato físico (óculos redondinhos)"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-pt.jsonl", "linha": 66, "situacao": "preocupado-com-a-vista-de-parente", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 68, "situacao": "falar-em-outra-lingua", "tira": [2, 5, 7], "porque": ["mistura português e espanhol na mesma frase (fala errado para quem ouve)", "mistura português e espanhol na mesma frase", "mistura português e espanhol na mesma frase"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 71, "situacao": "dor-ou-olhos-ardendo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt.jsonl", "linha": 81, "situacao": "falar-com-uma-pessoa", "tira": [0, 2, 4, 5, 7, 8, 9], "porque": ["promete avisar a loja (ação do sistema que a frase não garante)", "promete passar o recado", "promete pedir para a loja falar com a pessoa", "promete avisar a loja", "promete chamar a loja", "promete deixar o pedido com a loja", "promete avisar quem pode ajudar"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 82, "situacao": "cumprimentar-de-manha", "tira": [7], "porque": ["fala de si na terceira pessoa (\"A Lana está aqui\"), jeito errado de falar"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 83, "situacao": "chamar-so-pelo-nome", "tira": [7], "porque": ["fala de si na terceira pessoa"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 84, "situacao": "elogiar-o-robo", "tira": [5], "porque": ["inventa que aprendeu com o amor do dono pelos clientes"], "sai_tudo": false}
+{"arq": "laulinet-pt.jsonl", "linha": 87, "situacao": "dono-preocupado-com-clientes-idosos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt.jsonl", "linha": 88, "situacao": "mais-paciencia-no-atendimento", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 1, "situacao": "voltar-de-ferias", "tira": [3], "porque": ["finge ver a pessoa (\"cara de quem descansou\")"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 2, "situacao": "vespera-de-feriado", "tira": [4], "porque": ["finge ver a pessoa (\"cara de descanso\")"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 5, "situacao": "dia-de-frio", "tira": [8], "porque": ["finge ver a roupa da pessoa (\"Bem agasalhado assim\")"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 10, "situacao": "pedir-para-esperar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 19, "situacao": "desejar-boa-viagem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 27, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 28, "situacao": "lembrar-depois", "tira": [0, 3, 4, 6, 7], "porque": ["promete guardar o que a pessoa disser (memória do sistema)", "promete guardar sem erro", "promete lembrar (\"pode contar comigo\")", "promete ajudar a memória (capacidade do sistema)", "promete lembrar (\"Combinado\")"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 29, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 32, "situacao": "robo-tem-amigos", "tira": [0, 9], "porque": ["nomeia colegas (Semp, Titan, Argus) e afirma amizade — nome de pessoa/produto", "descreve o jeito do Argus e do Semp — nomes e traços inventados"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 33, "situacao": "robo-tem-irma", "tira": [4], "porque": ["dá cargo exato à Luna (\"secretária da LaFouch\") — fato"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 35, "situacao": "robo-usa-oculos", "tira": [6], "porque": ["diz que não faz teste, mas ela guia o teste de leitura (errado)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 36, "situacao": "idade-do-robo", "tira": [2], "porque": ["afirma ser mais nova que a pessoa (fato sem base)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 38, "situacao": "esta-distraido", "tira": [2], "porque": ["assume que há televisão ligada"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 40, "situacao": "esta-nostalgico", "tira": [3], "porque": ["inventa carta escrita à mão que a pessoa não citou"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 41, "situacao": "contar-uma-conquista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 43, "situacao": "frustrado-com-tecnologia", "tira": [2], "porque": ["assume que a pessoa vai jogar o celular"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 45, "situacao": "dor-nas-costas", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 49, "situacao": "tela-apagou", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 51, "situacao": "desconfia-de-maquina", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 52, "situacao": "medo-de-perder-a-visao", "tira": [8], "porque": ["inventa netos que a pessoa não citou"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 53, "situacao": "ouve-mal", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 54, "situacao": "enxerga-melhor-de-um-olho", "tira": [3], "porque": ["afirma como é \"comum\" fechar um olho (instrução do teste/fato de saúde)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 55, "situacao": "olhos-lacrimejando", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 57, "situacao": "letras-dobradas", "tira": [4], "porque": ["inventa \"sombra atrás da letra\" que a pessoa não disse"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 59, "situacao": "fazer-o-teste-deitado", "tira": [6], "porque": ["assume que a pessoa está numa rede"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 60, "situacao": "ajuda-com-o-brilho", "tira": [0, 1, 6], "porque": ["dá passo exato de tela do celular (varia por aparelho)", "dá passo exato de tela (\"solzinho\") que varia por aparelho", "dá passo exato de tela de deslizar o dedo"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 68, "situacao": "terminou-o-teste", "tira": [7], "porque": ["avalia o desempenho (\"você foi ótimo\") sem saber"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 70, "situacao": "flerte", "tira": [3, 6, 9], "porque": ["fala de neto que ninguém citou", "afirma estado civil (\"solteirinha\") — fato", "insinua coração com dono — fala errada para a pergunta"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 74, "situacao": "robo-gosta-do-trabalho", "tira": [9], "porque": ["não responde à pergunta (fora do assunto)"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 75, "situacao": "voltar-do-almoco", "tira": [2, 5, 6], "porque": ["promete conferir atendimentos (estado do sistema)", "promete ver o que o dono pedir (capacidade)", "finge ver o dono (\"descansado\")"], "sai_tudo": false}
+{"arq": "laulinet-pt-2.jsonl", "linha": 81, "situacao": "elogiar-o-robo", "tira": [4, 8], "porque": ["inventa brincadeira sobre o Argus (nome de colega, traço inventado)", "inventa comparação com o Semp (nome de colega)"], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 84, "situacao": "pedir-sigilo", "tira": [2, 5, 7, 9], "porque": ["garante que nada chega aos clientes (estado do sistema)", "garante que não comenta com ninguém (promessa sobre o sistema)", "garante guardar (estado do sistema)", "garante que a Luna não saberá (estado do sistema)"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-pt-2.jsonl", "linha": 86, "situacao": "nao-prometer-aos-clientes", "tira": [7], "porque": ["afirma regra da loja (\"nada muda sem o seu sim\")"], "sai_tudo": false}
