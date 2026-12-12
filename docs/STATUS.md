@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço visual: a mesa dentro do Argus | work/esbocos/mesa-no-argus |
 
 ## Fila
 
