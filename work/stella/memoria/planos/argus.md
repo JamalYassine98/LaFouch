@@ -252,3 +252,6 @@
 
 ## os olhos na nuvem
 - [implementada] decisão (12/12/2026 12:13 · sessão ESBOCO) “1. Exatamente precisa ser uma única hierarquia. Concordo com suas propostas” · fonte: dono
+- [implementada] decisão (12/12/2026 13:06 · sessão ESBOCO) “Então atualiza o olho da nuvem por favor para o modelo novo - o que muda?” · fonte: dono
+- [decidida] decisão (12/12/2026 13:11 · sessão ESBOCO) “O lado do pc podemos deixar como peça solta? (Pq enquanto eu não voltar ao computador ele ta desligado)” · fonte: dono
+- [decidida] decisão (12/12/2026 13:12 · sessão ESBOCO) “Então se funcionar perfeitamente na nuvem, dali só precisariamos trabalhar a versão pc depois? Não é mais fácil?” · fonte: dono

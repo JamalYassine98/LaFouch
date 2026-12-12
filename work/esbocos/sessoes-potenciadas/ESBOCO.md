@@ -366,6 +366,14 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
   voz importar a peça errada. Ordem: a memória (com a outra ESBOCO avisada) → a escola → os olhos → os sentidos (com o PC ligado) → o Semp.
   Cada um num commit com backup, a conferência rápida (importar tudo) e o teste no app (a nuvem nasce do main).
 
+**O ARGUS COM OS OLHOS COMO FERRAMENTAS — FEITO NA NUVEM (12/12 13:06–13:35; dono: "atualiza o olho da nuvem para o modelo novo")**
+- trabalho.py: uma acordada = UM Argus com todos os pedidos da vez (comeca/instrucao/_conta/_fecha com o grupo); lê a memória uma vez,
+  reparte e chama cada olho pela ficha (.claude/agents, ferramenta Agent/Task) EM PRIMEIRO PLANO; cada pedido volta com o seu resumo
+  ("PEDIDO <id>: …") no ramo de sempre. Fichas: plantas → retratos; ideias entrou no esboco.
+- Provado na nuvem (pelo plano): teste 1 = o Argus fez tudo sozinho (12 s, no Sonnet — contra o combinado); teste 2 = o olho em segundo
+  plano e o Argus esperando num laço (12 min); teste 3 = os dois olhos chamados e respondidos ali (24 s, certo).
+- PEÇA SOLTA (dono 12/12 13:11): o PC usa o mesmo código (um pedido por vez = um Argus com um olho) e é provado quando ele voltar.
+
 **B14 · A RAIZ DO "FORA AGORA" (estudo 12/12 10:06–10:20, dono: "Concordo, continue") — esboço, esperando o dono**
 - O QUE ACONTECE (medido 12/12 no celular do dono + o diagnóstico da mesa, que agora lê as conversas): o escritório da nuvem acorda em
   ~80 s (pedido 12:36:48 → de pé 12:38 · 12:50:58 → 12:52 · 13:00:42 → 13:02); acordado, responde em segundos. As três respostas
