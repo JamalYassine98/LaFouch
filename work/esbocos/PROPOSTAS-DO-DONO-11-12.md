@@ -1155,3 +1155,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 309 · 21:29 · Contexto: a sessão respondeu às duas perguntas (o que não foi escrito se perde · elaborar junto sem pesar) e trouxe cinco propostas de melhoria para o Argus (A trabalhar pelo olho com motor · B memória por assunto · C ver e tocar a tela sem mesa · D confirmar a interpretação no chat · E resposta do tamanho certo), perguntando se detalhava a A.
 > ta primeiro eu preciso que você estudo o Argus e a Stella inteiro, as ferramentas da Stella (que o Argus pode usar) e as ferramentas do Argus, uma vez que você entenda tudo que o Argus é e o que Stella é, você vai ter todo o contexto que precisa, e também deve ler todos os arquivos do Argus e da Stella
+
+310 · 21:32 · Contexto: a sessão terminou o estudo do Argus e da Stella e disse o que entendeu (o Argus que conversa não é uma sessão; o olho com motor é a sessão, mas só busca fato e nasce a cada pedido) e o que viu fora do lugar (a lista dos olhos em quatro lugares, PLANTAS e IDEIAS nos papéis).
+> se você pegou toda a informação necessaria, vai saber que a idéia é juntar todo o codigo e limpar toda a sujeira - exemplo PLANTAS não existe mais, Idéias também não, É RETRATOS E ESBOÇO
