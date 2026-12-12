@@ -5,11 +5,25 @@
  "commit": "79a1c3963b1921f82b0cc8394df85bd474eda22d",
  "ramo": "pc/esboco/esboco-1211-232040-066",
  "pedido_em": "2026-12-11 23:20:40",
- "comeco": "2026-12-11 23:30:05",
- "onde": "pc",
+ "comeco": "2026-12-12 02:42:48",
+ "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
- "conta": "plano",
- "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "estado": "pronto",
+ "conta": "api",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 02:46:57",
+ "minutos": 4.0,
+ "resumo": "Os dois arquivos da volta 5 estão prontos e foram enviados ao ramo, com 101 situações novas em cada língua.\n\n- **O que aconteceu:** quando fui enviar o meu primeiro lote, o ramo remoto já tinha esses mesmos arquivos com 101 situações (pt e es), de outra execução. Fiz o merge com `-X theirs`, então os arquivos finais são os do remoto. O meu lote de 25 situações ficou de fora e só existe no meu commit local `207007c1f`; os outros quatro lotes que eu planejava não foram escritos.\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-5/todos-reclamacao-e-elogio-pt.jsonl` e `…-es.jsonl`. Também ficaram na pasta o meu gerador, o validador (`valida.py`) e `dados-1.txt` do lote descartado. Os arquivos `.k1.txt` e `.v4.jsonl` (cópias das chaves já colhidas e da volta 4) não foram commitados.\n- **Prova rodada:** `valida.py` nos arquivos finais, em pt e em es.\n  - Todas as linhas são JSON válido.\n  - Cada situação tem 15 jeitos e 10 respostas, todos diferentes.\n  - Nenhum dígito nas respostas e nenhuma resposta com mais de 25 palavras.\n  - Nenhuma chave repetida, nem entre as 986 do `chaves.txt` e as da volta 4, nem dentro dos arquivos.\n  - As chaves de pt e es são as mesmas e estão na mesma ordem.\n- **O que não conferi:** a qualidade das respostas do remoto. Li só uma amostra, e ela parece boa.\n- **Não rodei** testes nem provas do app, e não toquei em nada fora da pasta indicada.\n\nNão precisa de nada do dono.",
+ "voltas": 23,
+ "custo_usd": 0.5746192999999998,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 54249,
+  "cache_read_input_tokens": 1171988,
+  "output_tokens": 862,
+  "falas": 22
+ }
 }
