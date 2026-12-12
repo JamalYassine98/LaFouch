@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: juntar a memória num lugar só",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797074292.9311044,
@@ -44,17 +48,17 @@
    "r": "a junção feita: aprende.junta (um senhor, um cumprimento, a mesma língua, frases inteiras), a fala do motor passa por ela; provas 131/131 e 25/25; não visto na mesa"
   }
  ],
- "leu": 1797074440.53199,
+ "leu": 1797074909.6545866,
  "bateria": {
-  "C": 419887,
+  "C": 432688,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1720997,
-  "E": 12488,
-  "N": 36.3,
+  "G": 1902141,
+  "E": 13128,
+  "N": 34.5,
   "F": 4,
-  "passos": 260,
+  "passos": 274,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +81,6 @@
    0,
    7
   ],
-  "em": 1797074292.9692483
+  "em": 1797074910.359661
  }
 }
