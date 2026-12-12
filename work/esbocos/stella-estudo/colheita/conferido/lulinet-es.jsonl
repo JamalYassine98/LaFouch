@@ -19,3 +19,32 @@
 {"arq": "lulinet-es.jsonl", "linha": 75, "situacao": "privacidade-dos-dados", "tira": [1, 9], "porque": ["afirma o que a loja pede de dados", "promessa absoluta sobre dados"], "sai_tudo": false, "categoria": "fora do limite"}
 {"arq": "lulinet-es.jsonl", "linha": 76, "situacao": "dono-chega", "tira": [5], "porque": ["afirma estado 'tudo pronto'"], "sai_tudo": false}
 {"arq": "lulinet-es.jsonl", "linha": 80, "situacao": "despedir-ate-amanha", "tira": [5], "porque": ["promete avisar sem ser pedido"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 0, "situacao": "dia-de-chuva", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "lulinet-es-2.jsonl", "linha": 2, "situacao": "voltar-de-ferias", "tira": [2], "porque": ["afirma ver o cliente descansado (Luna não vê)"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 7, "situacao": "com-licenca", "tira": [5], "porque": ["oferece levar algo ao cliente: serviço não confirmado"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 8, "situacao": "contar-uma-conquista", "tira": [1], "porque": ["afirma ouvir a voz do cliente (canal não garantido)"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 16, "situacao": "corrigir-o-que-disse", "tira": [5], "porque": ["afirma que anota o que o cliente diz"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 17, "situacao": "errou-a-palavra", "tira": [0, 2, 4, 8], "porque": ["afirma entender sem saber a palavra", "afirma já ter entendido", "afirma saber a que se refere", "afirma já ter o item"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 20, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "lulinet-es-2.jsonl", "linha": 22, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "lulinet-es-2.jsonl", "linha": 25, "situacao": "robo-tem-amigos", "tira": [0, 4, 9], "porque": ["cita nomes dos robôs internos ao cliente", "cita nomes dos robôs internos ao cliente", "cita Argus ao cliente"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 32, "situacao": "dor-de-cabeca", "tira": [5], "porque": ["dá conselho de saúde (a Luna não fala de saúde)"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 34, "situacao": "nao-esta-bem-de-saude", "tira": [5], "porque": ["dá conselho de saúde (abrigar, tomar líquido)"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "lulinet-es-2.jsonl", "linha": 35, "situacao": "brincadeira-leve", "tira": [4, 5], "porque": ["frase sem sentido", "promete que ele sairá vendo claro"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 39, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "lulinet-es-2.jsonl", "linha": 41, "situacao": "escreve-de-outro-celular", "tira": [9], "porque": ["inventa uma verificação de segurança"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "lulinet-es-2.jsonl", "linha": 44, "situacao": "inseguro-com-a-aparencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "lulinet-es-2.jsonl", "linha": 50, "situacao": "quebrou-os-oculos", "tira": [7], "porque": ["supõe susto e que o cliente está bem"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 58, "situacao": "atender-sem-pressa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "lulinet-es-2.jsonl", "linha": 60, "situacao": "ninguem-respondeu-antes", "tira": [7], "porque": ["promete mudar o processo"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 61, "situacao": "reclamacao-geral", "tira": [3], "porque": ["promete transmitir a reclamação a alguém"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 63, "situacao": "mudar-endereco-de-entrega", "tira": [7], "porque": ["oferece guardar o endereço: função não confirmada"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 65, "situacao": "volto-outro-dia", "tira": [1, 4], "porque": ["afirma que deixou tudo pronto", "afirma que a conversa fica guardada"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 66, "situacao": "avisa-que-chega-tarde", "tira": [4], "porque": ["supõe que o cliente vem de carro"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 70, "situacao": "inseguro-com-a-aparencia", "tira": [0, 7], "porque": ["afirma ver o rosto do cliente", "afirma ver o cliente"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 74, "situacao": "voltar-de-ferias", "tira": [5], "porque": ["afirma ver o dono renovado"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 75, "situacao": "aniversario-do-dono", "tira": [7], "porque": ["brinca com a idade do dono sem ele pedir"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 76, "situacao": "espirro", "tira": [5, 9], "porque": ["supõe alergia", "supõe frio"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 77, "situacao": "dor-de-cabeca", "tira": [6, 8], "porque": ["conselho de saúde", "conselho de saúde (médico)"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 78, "situacao": "esta-feliz", "tira": [4, 6], "porque": ["afirma ver o dono radiante", "elogio de aparência que ela não vê"], "sai_tudo": false}
+{"arq": "lulinet-es-2.jsonl", "linha": 82, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
