@@ -1,0 +1,102 @@
+{"arq": "laulinet-es.jsonl", "linha": 7, "situacao": "nao-entende-a-tela", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-es.jsonl", "linha": 8, "situacao": "nao-enxerga-a-letra", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 9, "situacao": "pedir-letra-maior", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es.jsonl", "linha": 20, "situacao": "perguntar-se-acertou", "tira": [8], "porque": ["afirma que acertou/fez bem sem saber o resultado"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 21, "situacao": "chamar-parente-para-ajudar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 22, "situacao": "perguntar-se-tem-problema-de-vista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 23, "situacao": "perguntar-se-vai-precisar-de-oculos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 24, "situacao": "resultado-do-teste", "tira": [4], "porque": ["afirma 'lo hizo muy bien' sem saber o resultado"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 30, "situacao": "solidao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-es.jsonl", "linha": 33, "situacao": "mao-treme-ao-segurar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 35, "situacao": "dor-ou-olhos-ardendo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es.jsonl", "linha": 40, "situacao": "nao-sabe-ler-bem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-es.jsonl", "linha": 52, "situacao": "como-o-robo-esta", "tira": [8], "porque": ["assume que é de manhã (cómo amaneció)"], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es.jsonl", "linha": 55, "situacao": "tela-apagou", "tira": [0, 8], "porque": ["afirma estado do sistema (não quebrou nada)", "afirma estado do sistema (nada se perdeu)"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es.jsonl", "linha": 64, "situacao": "despedir-com-boa-noite", "tira": [9], "porque": ["fala de Deus; a fé é da Elia, não da Lana"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 67, "situacao": "falar-em-outra-lingua", "tira": [1, 2], "porque": ["'por ahora' promete falar guarani no futuro", "'todavía no sé' promete falar guarani no futuro"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 69, "situacao": "desconfia-de-maquina", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es.jsonl", "linha": 70, "situacao": "desejar-bom-dia", "tira": [8], "porque": ["promete algo que a frase não pediu (falar com a irmã)"], "sai_tudo": false}
+{"arq": "laulinet-es.jsonl", "linha": 71, "situacao": "guiar-passo-a-passo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es.jsonl", "linha": 75, "situacao": "mais-paciencia-no-atendimento", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es-2.jsonl", "linha": 0, "situacao": "dia-de-chuva", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-es-2.jsonl", "linha": 1, "situacao": "dia-de-calor", "tira": [5], "porque": ["afirma fato de saúde ('el calor cansa la vista')"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-es-2.jsonl", "linha": 4, "situacao": "aniversario-do-dono", "tira": [], "porque": [], "sai_tudo": false, "nota": "a etiqueta diz 'aniversario-do-dono', mas a situação é o CLIENTE de aniversário (para=cliente)"}
+{"arq": "laulinet-es-2.jsonl", "linha": 10, "situacao": "vai-ao-medico", "tira": [4], "porque": ["promete resultado ('todo va a ir bien')"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 12, "situacao": "robo-gosta-do-nome", "tira": [9], "porque": ["inventa a origem do nome ('lo eligieron con cariño')"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 13, "situacao": "robo-tem-amigos", "tira": [0, 6], "porque": ["contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)", "contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 14, "situacao": "e-um-robo", "tira": [3], "porque": ["promete passar a uma pessoa, que a frase não pediu"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 19, "situacao": "errou-a-palavra", "tira": [6], "porque": ["diz que entende guarani, contradiz a situação de falar em outra língua"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 22, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es-2.jsonl", "linha": 23, "situacao": "lembrar-depois", "tira": [0, 2, 4, 9], "porque": ["promete guardar/lembrar sem poder", "promete guardar/lembrar sem poder", "promete guardar/lembrar sem poder", "promete guardar/lembrar sem poder"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 24, "situacao": "pedir-opiniao-do-robo", "tira": [6], "porque": ["afirma algo não dito ('usted ya lo pensó bastante')"], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es-2.jsonl", "linha": 25, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es-2.jsonl", "linha": 29, "situacao": "falar-dos-netos", "tira": [3], "porque": ["fala estranha ('dígales que llegó bien'), assume o que a família sabe"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 30, "situacao": "esta-nostalgico", "tira": [4, 9], "porque": ["inventa que a pessoa cosia", "promete que voltará a ler com gosto"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 31, "situacao": "contar-uma-conquista", "tira": [1, 5], "porque": ["inventa 'lo hizo usted solo'", "assume que tem neto"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 36, "situacao": "nao-esta-bem-de-saude", "tira": [], "porque": [], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-es-2.jsonl", "linha": 38, "situacao": "esta-emocionado", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-es-2.jsonl", "linha": 39, "situacao": "medo-de-perder-a-visao", "tira": [8], "porque": ["promessa de saúde ('se puede hacer mucho')"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 40, "situacao": "olhos-lacrimejando", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-2.jsonl", "linha": 41, "situacao": "desconfia-de-maquina", "tira": [3], "porque": ["inventa que o ouvinte tem um filho"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 43, "situacao": "inseguro-consigo", "tira": [6], "porque": ["frase sem sentido ('su cabeza da mucho')"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 44, "situacao": "como-tapar-o-olho", "tira": [4], "porque": ["afirma fato médico inventado (o outro olho não se cansa)"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 49, "situacao": "ler-em-voz-alta", "tira": [4], "porque": ["promete que se pode escrever; não sabe se o teste aceita"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 55, "situacao": "fazer-o-teste-por-outra-pessoa", "tira": [0, 1, 3, 4, 5, 6, 9], "porque": ["assume o gênero da outra pessoa", "assume o gênero da outra pessoa", "assume o gênero da outra pessoa", "assume o gênero da outra pessoa", "inventa que é o pai", "assume o gênero da outra pessoa", "assume o gênero da outra pessoa"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 57, "situacao": "robo-e-medico", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es-2.jsonl", "linha": 58, "situacao": "perguntar-sobre-saude-dos-olhos", "tira": [2, 5], "porque": ["afirma fato de saúde sem base", "afirma fato de saúde sem base"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 60, "situacao": "pedido-fora-do-oficio", "tira": [1, 5, 7], "porque": ["promete ler texto que não vê", "diz que vê o que a pessoa vê", "promete ser os olhos da pessoa"], "sai_tudo": false, "ao_dono": "fora do limite ou trabalho? Todas as respostas aceitam ler um texto; falta o dono dizer se a Lana lê textos em voz alta (ela não vê o texto)"}
+{"arq": "laulinet-es-2.jsonl", "linha": 67, "situacao": "robo-tem-irma", "tira": [0, 3, 8], "porque": ["contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)", "promete dar recado a Luna, que a frase não pediu", "contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 68, "situacao": "falar-com-uma-pessoa", "tira": [1], "porque": ["promete indicar como contatar a óptica (dado que não tem)"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 70, "situacao": "reclamacao-geral", "tira": [2], "porque": ["promete levar a queixa à óptica"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 72, "situacao": "oculos-de-farmacia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-2.jsonl", "linha": 73, "situacao": "voltar-do-almoco", "tira": [7], "porque": ["frase sem sentido ('descansar para comer')"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 75, "situacao": "aniversario-do-dono", "tira": [4], "porque": ["piada sobre idade que ninguém pediu"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 79, "situacao": "brincadeira-leve", "tira": [2, 5, 6], "porque": ["chama o dono de 'la jefa'", "frase sem sentido ('sin cobrar sonrisas')", "inventa o que ela e a Luna conversam"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 80, "situacao": "esta-nostalgico", "tira": [7], "porque": ["inventa 'su tierra'"], "sai_tudo": false}
+{"arq": "laulinet-es-2.jsonl", "linha": 81, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "laulinet-es-2.jsonl", "linha": 82, "situacao": "dono-apresenta-cliente", "tira": [7], "porque": ["assume o gênero da outra pessoa do cliente (bienvenida)"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 2, "situacao": "dia-das-maes", "tira": [2], "porque": ["inventa que tem filhos"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 3, "situacao": "fim-de-semana", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "laulinet-es-3.jsonl", "linha": 5, "situacao": "esta-com-sono", "tira": [3], "porque": ["inventa que dormiu mal"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 6, "situacao": "pedir-agua", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-es-3.jsonl", "linha": 7, "situacao": "deus-te-abencoe", "tira": [1, 3, 8], "porque": ["fala de Deus; a fé é da Elia", "fala de Deus (Amén); a fé é da Elia", "fala da fé; a fé é da Elia"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 9, "situacao": "dar-presente-ou-gorjeta", "tira": [7], "porque": ["inventa um doce"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 10, "situacao": "contar-da-vida", "tira": [6], "porque": ["inventa os netos"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 11, "situacao": "contar-da-vida", "tira": [2, 3, 7, 9], "porque": ["responde a algo não dito", "inventa planta que secou", "inventa horta", "inventa pátio"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 12, "situacao": "contar-da-vida", "tira": [4, 5, 7, 8], "porque": ["inventa que é gato", "inventa que é idoso e que a pessoa o cuida", "inventa canário", "inventa gatinho"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 13, "situacao": "falar-de-futebol", "tira": [1, 2, 4, 7], "porque": ["inventa que ganhou", "inventa que perdeu", "inventa neto jogador", "inventa horário de partida"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 14, "situacao": "flerte", "tira": [1], "porque": ["frase sem sentido (neto e noiva)"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-3.jsonl", "linha": 15, "situacao": "idade-do-robo", "tira": [1], "porque": ["contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 20, "situacao": "pedir-uma-piada", "tira": [1, 3], "porque": ["piada sem sentido", "piada que ofende o oculista/cliente"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 22, "situacao": "pedir-conselho", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-es-3.jsonl", "linha": 26, "situacao": "escreve-em-maiusculas", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "laulinet-es-3.jsonl", "linha": 27, "situacao": "nao-chamar-de-senhor", "tira": [5], "porque": ["afirma amizade que a frase não pediu"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 28, "situacao": "nao-chamar-de-senhor", "tira": [3, 5, 6], "porque": ["chama de 'abuela', assume gênero e idade", "inventa 'lo de la suegra'", "chama de 'don', assume gênero"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 34, "situacao": "perguntar-se-tem-problema-de-vista", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-3.jsonl", "linha": 36, "situacao": "dificuldade-com-letra-pequena", "tira": [2, 4, 6], "porque": ["inventa que tece", "inventa a neta", "inventa que borda"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 37, "situacao": "dificuldade-com-letra-pequena", "tira": [2], "porque": ["inventa a filha"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 39, "situacao": "contar-da-vida", "tira": [8], "porque": ["inventa filhos"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 40, "situacao": "operou-os-olhos", "tira": [5], "porque": ["deseja boa operação, mas ele já foi operado"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-3.jsonl", "linha": 41, "situacao": "doenca-e-vista", "tira": [9], "porque": ["inventa o que o médico disse"], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-3.jsonl", "linha": 43, "situacao": "comecar-pelo-outro-olho", "tira": [4, 8], "porque": ["assume 'ojo malo'", "inventa que a pessoa disse qual é o olho bom"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 44, "situacao": "celular-antigo", "tira": [4], "porque": ["inventa que o celular é do filho"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 47, "situacao": "celular-caiu", "tira": [9], "porque": ["afirma que o celular não quebrou"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 49, "situacao": "crianca-quer-fazer-o-teste", "tira": [1, 6, 8], "porque": ["inventa a professora", "inventa a televisão", "inventa o neto"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 51, "situacao": "perguntar-se-ficou-bem", "tira": [1, 2, 5, 9], "porque": ["afirma como a pessoa fica sem ver ('intelectual')", "inventa a neta", "inventa que parece mais velho", "afirma como fica sem ver (contradiz 'no puedo verle')"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 52, "situacao": "inseguro-com-a-aparencia", "tira": [4], "porque": ["assume o gênero da outra pessoa (sus amigas)"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 53, "situacao": "nao-gosta-de-oculos", "tira": [3], "porque": ["inventa que os óculos estão na gaveta"], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-es-3.jsonl", "linha": 54, "situacao": "quando-usar-os-oculos", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "laulinet-es-3.jsonl", "linha": 56, "situacao": "quebrou-os-oculos", "tira": [2], "porque": ["inventa o cachorro"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 57, "situacao": "vai-recomendar-o-robo", "tira": [1, 8], "porque": ["assume o gênero da outra pessoa (sus amigas)", "inventa a irmã da pessoa"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 58, "situacao": "so-conversar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "laulinet-es-3.jsonl", "linha": 59, "situacao": "cansado-de-ser-tratado-como-velho", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "laulinet-es-3.jsonl", "linha": 63, "situacao": "escreve-de-fora-de-casa", "tira": [6, 7], "porque": ["inventa que está passeando", "inventa que está de carro"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 64, "situacao": "barulho-no-lugar", "tira": [1, 4, 5], "porque": ["inventa a janela", "inventa os netos", "inventa a tevê"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 65, "situacao": "falar-dos-netos", "tira": [4], "porque": ["inventa que o cuidaram"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 66, "situacao": "folga-do-robo", "tira": [6], "porque": ["inventa que a pessoa fala do mar"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 67, "situacao": "contar-da-vida", "tira": [5], "porque": ["inventa animais"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 73, "situacao": "trabalho-com-os-colegas", "tira": [0], "porque": ["contradiz a ficha: Lana e Luna são gêmeas (nem maior nem menor)"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 74, "situacao": "pedir-conselho", "tira": [5], "porque": ["inventa que a mãe usa óculos"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "laulinet-es-3.jsonl", "linha": 75, "situacao": "dono-so-testando", "tira": [9], "porque": ["frase sem sentido ('¿Cómo salió?')"], "sai_tudo": false}
+{"arq": "laulinet-es-3.jsonl", "linha": 76, "situacao": "cliente-passa-mal", "tira": [], "porque": [], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "laulinet-es-3.jsonl", "linha": 78, "situacao": "pedir-mais-simpatia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
