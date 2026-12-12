@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão 2 do dono (a resposta dele entra no sorteio)",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797071565.8582592,
@@ -44,17 +48,17 @@
    "r": "A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono"
   }
  ],
- "leu": 1797071562.643816,
+ "leu": 1797071638.244729,
  "bateria": {
-  "C": 310046,
+  "C": 312431,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 432611,
-  "N": 64.7,
-  "passos": 128,
-  "renascer": false,
-  "motivo": null,
-  "em": 1797071565.8804653
+  "G": 461021,
+  "N": 63.6,
+  "passos": 132,
+  "renascer": true,
+  "motivo": "já gastou relendo o que cresceu o mesmo que custa nascer",
+  "em": 1797071638.7040021
  }
 }
