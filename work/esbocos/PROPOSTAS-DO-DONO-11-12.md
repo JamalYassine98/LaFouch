@@ -1161,3 +1161,9 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 311 · 21:32 · (logo depois da 310, enquanto a sessão procurava onde PLANTAS e IDEIAS ainda aparecem)
 > também deixar a estrutura em um só lugar
+
+312 · 22:05 · Contexto: na sessão anterior, sobre A COLHEITA; o dono mostrou o plano da semana em 58% (sobram 42%) e os créditos da organização em US$ 76,95.
+> A COLHEITA, isso mesmo, como você sabe temos exatamente 6 horas para gastar todo o credito de uso da semana, e os creditos restantes, tem como você criar MUITAS sessões, alimentar MUITO o maximo que puder a memória da Stella? Estudos que normalmente ela faria?
+
+313 · 22:07 · (logo depois da 312)
+> tem como você me dar uma sessão nova para eu continuar exatamente isto? a colheita
