@@ -18,7 +18,9 @@ RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https
 # quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (cerebro/guarda.py, ata.py) reconhece o trabalho de
 # verdade e o crachá da máquina por STELLA_TRABALHO — o trabalho da nuvem só recebia STELLA_RTDB, e sem ela a memória ficava só na
 # cópia da máquina (não ia à nuvem) (lido 09/12)
-TRAB = os.environ.setdefault('STELLA_TRABALHO', '/tmp/stella-mesa')
+# A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: o vigia do PC importa lugar para o
+# respondido_ate e, com o setdefault aqui, o PC passava a se achar a nuvem (mesa 11/12 22:29: "Estou na nuvem", com o PC ligado)
+TRAB = os.environ.get('STELLA_TRABALHO') or '/tmp/stella-mesa'
 _PASSE = {}
 METADATA_ID = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=%s&format=full'
 

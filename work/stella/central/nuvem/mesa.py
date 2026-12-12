@@ -36,5 +36,6 @@ if __name__ == '__main__':
         os.environ['STELLA_NASCIDO'] = '1'
         novo = nasce('/tmp/stella-main', log)
         if novo: os.execv(sys.executable, [sys.executable, novo] + sys.argv[1:])
+    os.environ.setdefault('STELLA_TRABALHO', '/tmp/stella-mesa')   # este é o corpo da NUVEM: a marca nasce aqui (o cérebro a lê: guarda, ata, vigia)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import lugar
     sys.exit(lugar.no_escritorio(sys.argv[1], log=log) if sys.argv[2] == 'escritorio' else lugar.na_nuvem(sys.argv[1], sys.argv[2], log=log))
