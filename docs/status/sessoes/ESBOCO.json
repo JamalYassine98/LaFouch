@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "chat novo: só a alça, sai a seta",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797119624.2982297,
+   "r": "chat novo: sai a seta, fica a alça"
+  },
   {
    "t": 1797119597.7368116,
    "r": "chat novo aprovado e guardado"
@@ -41,10 +42,6 @@
   {
    "t": 1797116495.9878464,
    "r": "o Argus atende sem a reunião: marca viva + saída limpa + um corpo até o fim (função e regras no TESTE); falta o 4 (quem pegou)"
-  },
-  {
-   "t": 1797115989.9601934,
-   "r": "esboços nas Pendências (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
