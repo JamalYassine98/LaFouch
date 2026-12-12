@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "APROVADO 12/12 20:52: o chat novo",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797119597.7368116,
+   "r": "chat novo aprovado e guardado"
+  },
   {
    "t": 1797119512.606982,
    "r": "esboço do chat: as animações (esperando o dono)"
@@ -41,10 +42,6 @@
   {
    "t": 1797115989.9601934,
    "r": "esboços nas Pendências (esperando o dono)"
-  },
-  {
-   "t": 1797115707.0667021,
-   "r": "esboço visual da mesa dentro do Argus (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
