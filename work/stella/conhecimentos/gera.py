@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # dos fatos e a das habilidades), que os robôs e os olhos CONSULTAM (cerebro/ferramentas.py, "memoria") — nunca um texto enfiado na
 # pergunta. Cada linha diz a FONTE (de onde veio: nada inventado). As páginas 02 (caminhos) e 08 (defeitos) saem do CÓDIGO e dos
 # retratos — mudou o app, rode isto de novo (o Argus roda na completa). As outras resumem o que o dono aprovou, com a fonte.
-#   python3 work/stella/memoria/conhecimentos/gera.py
+#   python3 work/stella/conhecimentos/gera.py
 import os, json, glob
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RET = casa.robo('argus', 'retratos', 'app')
@@ -57,7 +57,7 @@ FIXAS = {
   ('O dono mistura português e espanhol na mesma frase ("pantalla", "señor", "acá"): entender os dois.', 'robos/COMO-SAO-OS-ROBOS.md §4'),
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [
-  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'memoria/aprende.py'),
+  ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'cerebro/aprende.py'),
   ('A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 — a trava só troca a resposta quando ela anuncia um gesto que não aconteceu.', 'central/vigia.fala_final; c81bd6fed'),
   ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"): agora só entra quando a pergunta é de andamento.', 'pede_stella._andamento (08/12)'),
   ('Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.', 'cerebro/escada.soma (08/12)'),
@@ -110,7 +110,7 @@ OFICIO = {'01-jeito-de-pensar': 'todos', '03-botoes': 'argus', '04-telas': 'argu
 
 
 def escreve(nome, titulo, linhas):
-    t = '# %s\n_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._\n' % titulo
+    t = '# %s\n_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._\n' % titulo
     t += ('_Ofício: %s — livro: cada linha vira lição desse ofício na Memória da Stella._\n\n' % OFICIO[nome]) if nome in OFICIO else '\n'
     t += '\n'.join('- %s  _(fonte: %s)_' % (l, f) for l, f in linhas) + '\n'
     open(os.path.join(AQUI, nome + '.md'), 'w', encoding='utf-8').write(t)

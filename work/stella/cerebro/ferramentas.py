@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # B3 · AS FERRAMENTAS NA CONVERSA — CONSULTAR, NÃO DECORAR (work/esbocos/cerebro-final/ESBOCO.md, dono 08/12: "vamos começar").
 # O robô pensa; se precisa de um FATO que não está na pergunta, ele pede {"consulta": {"onde": "<ferramenta>", "busca": "<o quê>"}};
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
@@ -42,7 +41,7 @@ def _tela(busca, robo):
 # Onde mora o que um botão faz, na ordem: a REGRA da família (o conhecimento B4 "os botões", gerado das regras do dono) → o estudo dos
 # botões por tela → como o código funciona. (PC 08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
 # frase INTEIRA dentro de uma linha e não olhava a regra da família; agora conta as PALAVRAS, e a regra vem primeiro.)
-BOTAO_DOCS = (('work/stella/memoria/conhecimentos/03-botoes.md', 3), ('docs/APP-BOTOES.md', 2), ('docs/APP-COMO-FUNCIONA.md', 2))
+BOTAO_DOCS = (('work/stella/conhecimentos/03-botoes.md', 3), ('docs/APP-BOTOES.md', 2), ('docs/APP-COMO-FUNCIONA.md', 2))
 _VAZIAS = {'que', 'serve', 'para', 'botao', 'botão', 'faz', 'esse', 'este', 'esta', 'essa', 'tela', 'argus', 'senhor', 'qual', 'como', 'uma', 'com'}
 
 

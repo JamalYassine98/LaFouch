@@ -1,5 +1,4 @@
 # PROVA · B6 O PLACAR POR HABILIDADE (08/12): a prova grava cada caso; o placar soma por habilidade; a fraca vira exercício (uma vez só).
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import guarda, placar, estudo

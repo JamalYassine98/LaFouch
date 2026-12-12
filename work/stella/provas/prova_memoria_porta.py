@@ -1,6 +1,5 @@
 # PROVA · A MEMÓRIA COM UMA PORTA SÓ (dono 08/12, cerebro-final parte 4): uma lição que vale, gravada na casa da Stella (a nuvem — aqui
 # uma de mentira), aparece na MESMA busca que os olhos usam (indice.busca) e que a ferramenta "memoria" dos robôs usa; a pendente não.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile, json
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'memoria'), os.path.join(R, 'cerebro')]

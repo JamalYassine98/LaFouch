@@ -75,7 +75,7 @@ if __name__ == '__main__':
         print('a memória guarda todos os fatos da prova' if not falta else 'FALTAM: ' + ', '.join(falta)); sys.exit(1 if falta else 0)
     if a[:1] == ['licao'] and len(a) >= 4:
         import time
-        sys.path.insert(0, casa.memoria()); import aprende
+        sys.path.insert(0, casa.cerebro()); import aprende
         aprende._grava('licoes.jsonl', aprende._le('licoes.jsonl') + [{'robo': a[1], 'texto': a[2][:300], 'fonte': a[3][:300], 'de': 'sessão',
                        'estado': 'pendente', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}])
         print('lição guardada (pendente até a prova da área ou o dono): %s' % a[2][:120]); sys.exit(0)

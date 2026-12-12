@@ -15,7 +15,7 @@ CORPOS = casa.CORPOS   # quem tem corpo: a lista da casa, uma só
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
-# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (memoria/guarda.py, ata.py) reconhece o trabalho de
+# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (cerebro/guarda.py, ata.py) reconhece o trabalho de
 # verdade e o crachá da máquina por STELLA_TRABALHO — o trabalho da nuvem só recebia STELLA_RTDB, e sem ela a memória ficava só na
 # cópia da máquina (não ia à nuvem) (lido 09/12)
 # A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: o vigia do PC importa lugar para o

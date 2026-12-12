@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
 import os, json, re
-sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
+sys.path.insert(0, casa.cerebro()); import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
             'diferença: "%s". Responda SÓ com JSON: {"veredito": "defeito" | "igual" | "nao_sei", "certeza": 0 a 1, "motivo": '
@@ -81,7 +81,7 @@ def _ficha(pergunta=''):
     t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t)
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
-        sys.path.insert(0, casa.memoria()); import caderno
+        sys.path.insert(0, casa.cerebro()); import caderno
         b = caderno.base('argus', pergunta, teto=1500)
         # B3 (dono 08/12, work/esbocos/cerebro-final): CONSULTAR, NÃO DECORAR — o caderno vem curto (o mais perto da pergunta) e o time
         # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)

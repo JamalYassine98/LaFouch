@@ -130,7 +130,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                 M = {pl['id']: dict(_r(r, ['mapa', pl['id']], {}), tela=pl['tela']) for pl in apr if isinstance(_r(r, ['mapa', pl['id']], None), dict)}
                 arq = mapa_telas.grava(selo.commit(), M)
                 # B4 (dono 08/12): os conhecimentos que saem do app (os caminhos e os defeitos conhecidos) se refazem junto com o mapa
-                subprocess.run([sys.executable, casa.raiz() + '/work/stella/memoria/conhecimentos/gera.py'], capture_output=True, timeout=120)
+                subprocess.run([sys.executable, casa.raiz() + '/work/stella/conhecimentos/gera.py'], capture_output=True, timeout=120)
                 RD.etapa('mapa das telas (conferência inteligente, parte 1)', 'ok' if len(M) == len(apr) else 'aviso',
                          ['%d de %d telas no mapa → %s' % (len(M), len(apr), os.path.relpath(arq, R))] + ['sem mapa: %s' % pl['tela'] for pl in apr if pl['id'] not in M])
             # 3b o MAPA dos aprovados (docs/APP-MAPA.md §6): retrato com desvio D aberto guardou o erro de 26/11 — só AVISO aqui;

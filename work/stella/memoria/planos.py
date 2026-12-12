@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A MEMÓRIA DOS PLANOS — a 3ª parte da memória da Stella (dono 11/12 12:53: "Falta então uma terceira parte: a memória dos PLANOS: e a que
 # vocês podem usar"; 13:05: "Proponho primeiro fazer a 3ª parte de planos, assim você já pode guardar lá"). As outras duas: o que ela
-# APRENDE (memoria/aprende.py) e o que ela LEMBRA (memoria/conversa.py). Aqui fica o que o dono PLANEJOU, PROPÔS, CORRIGIU e DECIDIU, com
+# APRENDE (cerebro/aprende.py) e o que ela LEMBRA (cerebro/memoria.py). Aqui fica o que o dono PLANEJOU, PROPÔS, CORRIGIU e DECIDIU, com
 # AS PALAVRAS DELE — nunca o resumo de quem ouviu (11/12 11:41: "perdemos todas as informações que passei, e agora tenho que explicar de
 # novo, e além disso vocês estão interpretando completamente errado").
 # A DIVISÃO (dono 11/12 13:02, "Excelente isso resolve tudo") é a mesma dos três andares das lições, mais o estado:

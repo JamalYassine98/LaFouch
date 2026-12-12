@@ -1,7 +1,6 @@
 # PROVA · A ATA DA REUNIÃO (ponto 3 da Stella, aprovado 07/12; cerebro/ata.py): a Stella escreve o decidido, o pendente e o feito só com o
 # que está na conversa (item inventado sai), guarda no cérebro dela (stellaMemoria/atas — aqui numa nuvem de mentira) com a mais nova
 # primeiro, e o vigia escreve a ata quando a mesa FECHA.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']

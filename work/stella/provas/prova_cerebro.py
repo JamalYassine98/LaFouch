@@ -1,4 +1,3 @@
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # PROVA DO CÉREBRO DA STELLA (a escada, Fase A6; na casa dela desde 05/12 14:33 — um cérebro só) e do Argus pedindo a ela. A escada sobe só quando precisa, pula degrau sem chave ou sem crédito,
 # soma o gasto do Claude, avisa chave vencendo e crédito acabando — e nunca mexe no selo. Tudo com servidores DE MENTIRA aqui

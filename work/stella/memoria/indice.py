@@ -17,7 +17,7 @@ ARQ = os.path.join(ONDE, 'indice.json')
 FONTES = ['CLAUDE.md', 'docs/*.md', 'work/stella/robos/argus/*/provas/**/*.json', 'work/stella/robos/argus/*/provas/**/*.md', 'work/stella/ferramentas/*/provas/**/*.json', 'work/stella/ferramentas/*/provas/**/*.md', 'work/esbocos/*/ESBOCO.md',
           'work/esbocos/*/COMO-FAZER*.md',
           # B4 (08/12): os 10 conhecimentos, o caderno, a ficha comum dos robôs e as personalidades — a mesma porta para robôs e olhos
-          'work/stella/memoria/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md',
+          'work/stella/conhecimentos/*.md', 'work/stella/CADERNO.md', 'work/stella/robos/COMO-SAO-OS-ROBOS.md', 'work/stella/robos/*/identidade/PERSONALIDADE-*.md',
           'work/stella/memoria/camadas/*.md',   # os resumos do dia (a memória em camadas)
           'work/stella/memoria/planos/*.md']    # a memória dos PLANOS (planos.py): o que o dono planejou e decidiu, com as palavras dele
 TAM = 1500             # tamanho do trecho em letras (as linhas da memória são longas: um trecho = uma ideia, não uma página)
@@ -39,7 +39,7 @@ def da_casa():
     if time.time() - _CASA[0] > CASA_SEG:
         _CASA[0] = time.time()
         try:
-            sys.path.insert(0, casa.memoria()); import aprende
+            sys.path.insert(0, casa.cerebro()); import aprende
             L = [l for l in aprende._le('licoes.jsonl') if isinstance(l, dict) and l.get('estado') in ('aprovada', 'provada') and l.get('texto')]
             t = '# AS LIÇÕES QUE VALEM (a casa da Stella, stellaAprendizado/licoes)\n' + ''.join(
                 '- [%s%s] %s (%s; fonte: %s)\n' % (l.get('robo'), (' · toca ' + ', '.join(l['toca'])) if l.get('toca') else '', re.sub(r'\s+', ' ', l['texto'])[:400],
@@ -65,7 +65,7 @@ def assinatura(lista):
 # DISCUSSÃO do caso). As páginas de SABER — os conhecimentos e as lições que valem — dizem O QUE FAZER, uma ideia por linha; o resto é
 # a HISTÓRIA do projeto (o que foi dito, decidido, feito). No saber, cada linha é um trecho (com o título da página na frente), para a
 # linha certa não se diluir entre as vizinhas; e quem busca pode pedir só um dos dois (busca(..., onde='saber' | 'historia')).
-SABER = ('work/stella/memoria/conhecimentos/',)
+SABER = ('work/stella/conhecimentos/',)
 def e_saber(arq): return arq.startswith(SABER) or arq.startswith('casa da Stella: ')
 # OS PLANOS (dono 11/12: a 3ª parte da memória — memoria/planos.py): o que o dono quer construir e decidiu, um plano por linha debaixo do
 # título do assunto. Nem saber (o que fazer ao responder) nem história (o que foi dito e feito): quem busca pede onde='planos'.

@@ -2,7 +2,6 @@
 # níveis anteriores como suporte"; "rotas de maior eficiência — o menor gasto para os mesmos resultados"). Tudo de mentira, sem gastar.
 # 11/12 (dono: "não compensa manter, pode remover"): o modelo de pensar do PC saiu da conversa. O PC de mentira continua respondendo
 # aqui de propósito: os casos conferem que ele NUNCA é chamado. A rota, o peso e o que se aprende por tipo não mudaram.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, escada, guarda

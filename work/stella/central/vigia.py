@@ -110,9 +110,9 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
-def _aprende(CX=None):   # o aprendizado da Stella (memoria/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
+def _aprende(CX=None):   # o aprendizado da Stella (cerebro/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
     try:
-        sys.path.insert(0, casa.memoria()); import aprende
+        sys.path.insert(0, casa.cerebro()); import aprende
         if CX: aprende.PASTA = os.path.join(CX, 'aprendizado')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
         return aprende
     except Exception: return None
@@ -211,12 +211,12 @@ def maos_na_mesa(S, log, para, teste=None, pedidos=None):
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
 # lugar onde ele está — a Reunião (o vigia, com a sala) e o escritório dele (a ponte, pelo pedido de conversa): os comandos de aprender
 # ("Argus, aprende/esquece/aprova…"), o veredito do caso anterior, a lição que ele mesmo rascunha quando errou, o exercício, o cérebro,
-# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (memoria/conversa.py): o que se falou num lugar ele sabe no outro.
+# as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (cerebro/memoria.py): o que se falou num lugar ele sabe no outro.
 # fala(texto) = como ele responde ali (S.fala na sala; a resposta do pedido no escritório). Volta a resposta do cérebro (rp).
-def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
-    sys.path.insert(0, casa.memoria()); import conversa
-    if CX: conversa.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
-    return conversa
+def _memoria(CX=None):   # a MEMÓRIA DA STELLA (cerebro/memoria.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
+    sys.path.insert(0, casa.cerebro()); import memoria
+    if CX: memoria.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
+    return memoria
 
 
 # O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
@@ -438,7 +438,7 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     para.set(); log('vigia: saiu da sala')
     if fechou:   # A ATA (ponto 3, aprovado pelo dono 07/12): a mesa fechou → a Stella escreve o que foi decidido, o que ficou e quem fez
         try:
-            sys.path.insert(0, casa.memoria()); import ata
+            sys.path.insert(0, casa.cerebro()); import ata
             a = ata.escreve(getattr(S, 'codigo', ''), ultimas); ata.guarda_ata(a, CX)
             log('ata: %s — %d decididos, %d pendentes' % ((a or {}).get('titulo'), len((a or {}).get('decidido') or []), len((a or {}).get('pendente') or [])))
         except Exception as e: log('ata: %s: %s' % (type(e).__name__, str(e)[:160]))

@@ -1,5 +1,5 @@
 # AS REGRAS DE DESIGN (luxo; o app só escuro)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
 _Ofício: argus — livro: cada linha vira lição desse ofício na Memória da Stella._
 
 - Alinhamento: duas margens e um eixo por bloco; texto pela linha de base, texto × ícone pelo centro; espaços só 8/16/24/32/48; texto nunca quebra nem sai (a letra do grupo diminui).  _(fonte: CLAUDE.md regra 14)_

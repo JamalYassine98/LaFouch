@@ -1,5 +1,5 @@
 # OS CAMINHOS (como chegar a cada tela, a partir da barra de baixo)
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
 
 - Ajustes: a aba Ajustes  _(fonte: retratos aprovados (cerebro/caminhos.py))_
 - Ajustes do catálogo: a aba Vender → tocar "Ajustes do catálogo"  _(fonte: retratos aprovados (cerebro/caminhos.py))_

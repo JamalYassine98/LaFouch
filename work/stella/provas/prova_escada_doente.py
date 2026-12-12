@@ -1,4 +1,3 @@
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 """PROVA (teste da v655, 06/12 18:41 — a mesa lenta): o degrau que falha 3× seguidas fica pulado 10 min e volta sozinho; um acerto
 zera a conta. E o conhecimento do mapa aprovado chega ao Argus pela pergunta (caderno.base)."""
 import os, sys, time, json

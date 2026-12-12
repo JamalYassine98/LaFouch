@@ -1,6 +1,5 @@
 # PROVA · A TRAVA DAS COTAS (aprovada 06/12 00:12): um caderno só, uma tabela só; 80% avisa uma vez, 100% fecha; sem caderno, o que
 # se paga fecha. Sem rede: o caderno é de memória e o da nuvem é conferido pelo que ELE mandaria ao Firestore.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, time, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas

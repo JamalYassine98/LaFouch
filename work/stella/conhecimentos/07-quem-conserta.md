@@ -1,5 +1,5 @@
 # QUEM CONSERTA O QUÊ
-_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/memoria/conhecimentos/gera.py — não editar à mão._
+_Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/conhecimentos/gera.py — não editar à mão._
 _Ofício: argus — livro: cada linha vira lição desse ofício na Memória da Stella._
 
 - APP: o app (src/, www/) — implementa o esboço aprovado, um item da Fila por vez.  _(fonte: CLAUDE.md regra 1b)_

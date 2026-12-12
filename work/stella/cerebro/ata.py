@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # A ATA DA REUNIÃO (ponto 3 da Stella, aprovado pelo dono 07/12; desenho work/esbocos/reuniao-atas): quando a mesa fecha, a Stella escreve
 # o que foi DECIDIDO (com a hora), o que ficou PENDENTE (de quem) e o que cada um FEZ — e guarda no cérebro dela, na nuvem
 # (stellaMemoria/atas, pela guarda), onde o app lê "Reuniões anteriores". Ela pensa a ata (trabalho de dentro: a escada diz o motor) e a conferência é a mesma do
@@ -60,6 +59,6 @@ def _arq(CX=None):
 def guarda_ata(ata, CX=None):
     """a ata vai para o cérebro da Stella (a nuvem; a cópia na máquina): a mais nova primeiro; a mesma mesa substitui a anterior"""
     if not ata: return
-    sys.path.insert(0, casa.memoria()); import guarda
+    sys.path.insert(0, casa.cerebro()); import guarda
     L = [a for a in guarda.le('stellaMemoria', 'atas', _arq(CX)) if a.get('cod') != ata['cod']]
     guarda.grava('stellaMemoria', 'atas', _arq(CX), ([ata] + L)[:MAX_ATAS])

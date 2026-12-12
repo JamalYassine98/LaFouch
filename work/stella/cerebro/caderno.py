@@ -1,5 +1,4 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # O CADERNO DA STELLA · o livro dos vereditos (C2 do cérebro, aprovado pelo dono 05/12 14:59). Um cérebro só, uma página por robô.
 # Cada lição: o que o robô achou (a linha), o que a Stella disse e o que o DONO disse — verdadeira (é defeito de verdade), falsa (não
 # é defeito: ninguém nota ou foi aprovado assim) ou não sei — com a frase dele. Antes de olhar de novo, a Stella recebe as lições
@@ -13,7 +12,7 @@ DONO = ('verdadeira', 'falsa', 'nao_sei')
 CASA_DA_STELLA = {'defeito': 'verdadeira', 'igual': 'falsa'}   # o que a Stella disse ↔ o veredito do dono que concorda
 
 
-RAIZ = casa.memoria('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
+RAIZ = casa.cerebro('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
 def pasta(*m): return os.path.join(RAIZ, *m)
 def pagina(robo): return pasta('%s.jsonl' % robo)
 

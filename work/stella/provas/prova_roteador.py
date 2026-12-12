@@ -1,7 +1,6 @@
 # PROVA · (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (08/12; reescrita em 11/12, quando o modelo de pensar do PC saiu da
 # conversa — antes era o par Groq+PC): o Groq resolveu → vale; a amostra vai ao Claude e anota o placar; o tipo em que o Groq erra com
 # certeza passa a subir sempre (com créditos); sem créditos, vale o Groq. O PC nunca é chamado. Tudo de mentira.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, time, tempfile, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas, escada, guarda

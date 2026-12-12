@@ -1,7 +1,6 @@
 # PROVA · PENSAR E CONFERIR = EXERCÍCIO, NÃO CENSURA (proposta do dono 07/12, pela PC; a 1ª versão que trocava por "Não sei" deu 7/12 na
 # prova de raciocínio e não entrou). A resposta do cérebro chega INTEIRA; o que não tem a fonte que ela disse volta em 'estranhos' e vira
 # caso PARA ESTUDO no aprendizado. Sem rede: a escada é de mentira.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central', L + '/work/stella/robos/argus/motor']
