@@ -583,8 +583,8 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
 1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?
 
 ## ESTUDO — A CONFERÊNCIA DO ARGUS POR DENTRO (dono 12/12 14:59: "analisar a ferramenta de conferência… depois melhorar para ele ter certas lógicas") — EM ANDAMENTO
-Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · motor/rodada.py · motor/escolha.py.
-Falta ler: motor/fila.py, compara, toques, familia, autoprova, mapa_telas, limpeza, retrato, pede_stella, relatorio, conhecidos, explorador, setor_nuvem/seguranca, setor_site/etapas.
+Lido inteiro até aqui: cerebro/confere.py · cerebro/ferramentas.py · argus/setor_app/porta.py · argus/setor_site/porta.py · motor/selo.py · rodada.py · escolha.py · fila.py · conhecidos.py · anota.py · compara.py · retrato.py · toques.py · familia.py · mapa_telas.py · autoprova.py · pede_stella.py.
+Falta ler: motor/limpeza, explorador, relatorio, abrir, dedo, esboco, mundo, aovivo, tempo, origem, migracao, montagem, loja, github, plantao, aparelhos · setor_site/etapas · setor_nuvem/seguranca.
 Achados (só o que foi lido; nada mudado):
 - A. DUAS conferências que não se falam: a das TELAS (as portas: rodada, fila, comparador, toques, medidor, selo — pesada, navegador, minutos) e a do TEXTO (confere.py: tem_fonte, números, parte — leve). A parte só chama a porta rápida quando o olho mexeu em src/www/catalogo.
 - B. Os NÚMEROS da parte comparam TEXTO, nunca MEDEM: o número da resposta é procurado em qualquer lugar da fonte. Furo duplo: (1) passa errado — "26 telas" passaria se houvesse um 26 qualquer no APP-MAPA; (2) sobe à toa — a contagem certa ("11") não está escrita, então sobe ao degrau de cima (teste 6).
@@ -594,3 +594,10 @@ Achados (só o que foi lido; nada mudado):
 - F. Duplicados entre as duas portas (app × site): retratos_validos (a mesma função, só muda a pasta), e os blocos fotos → a Stella olha → vídeos → limpeza → segurança → selo copiados quase iguais. A rodada.py unificou só o _etapa.
 - G. Ponta solta: o cabeçalho da escolha.py diz "falta: as telas cujo código o commit mexeu", mas isso já existe (escolha.mexidas, parte 2) — só não é usado pela rápida sem --pedido.
 - H. Duas listas no ferramentas.py com papéis diferentes (FERRAMENTAS = consultas dos robôs; OLHOS_FERRAMENTA = comandos das sessões) — não é duplicado, mas a conferência do texto não tem nenhuma consulta própria.
+- I. A conferência das TELAS se prova sozinha (autoprova: põe defeitos de propósito e exige que cada um seja visto, senão a rodada não vale). A conferência do TEXTO (confere.parte) não tem autoprova nenhuma — por isso o furo "um 26 qualquer passa" nunca foi pego.
+- J. A regra "o que afirma tem de estar na fonte" está em DOIS lugares: confere.tem_fonte e pede_stella.sem_fonte, que refaz a mesma conta dos 60% em vez de chamar a de lá (o cabeçalho diz "um lugar só").
+- K. "Número" está escrito QUATRO vezes, cada um do seu jeito: confere.NUM, conhecidos.chave, toques.NOME e pede_stella._mesma_resposta.
+- L. A lista das telas JÁ EXISTE em código: cerebro/caminhos.telas() (usada pelo pede_stella, pelas mãos do Argus e pelos conhecimentos) e os retratos (ferramentas "tela"). Contar telas é uma linha de código sobre o que já existe.
+- M. Palavra com dois sentidos: "olho" na fila.py = um processo de navegador (até 8, ARGUS_OLHOS); no resto da casa = uma sessão (ESBOCO, APP…). A mesma palavra para duas coisas.
+- N. Retrato: grava() e refotografa() repetem o mesmo bloco da foto (screenshot → PIL → _foto).
+
