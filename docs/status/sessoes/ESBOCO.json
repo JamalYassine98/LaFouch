@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "A COLHEITA: olhos do PC 2→5 (estudo junto), teto da nuvem 70, a fila longa",
- "arquivos": [
-  "work/stella/central/trabalho.py",
-  "work/stella/central/olho_nuvem.py",
-  "tools/status.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797039695.0009584,
+   "r": "mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app"
+  },
   {
    "t": 1797035470.063874,
    "r": "estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido"
@@ -42,10 +42,6 @@
   {
    "t": 1797027405.4780583,
    "r": "guardei as falas 233–272 (Parte 15: olhos do Argus, Fênix, contas), os planos do Argus e as contas medidas no esboço sessoes-potenciadas; nada implementado"
-  },
-  {
-   "t": 1797021921.1533344,
-   "r": "proposta dos 8 olhos ligados ao Argus escrita (sessoes-potenciadas/ESBOCO.md), esperando o dono; a reestruturação 1b/1c rodando no olho–PC (esboco-1211-173801); nada implementado"
   }
  ],
  "leu": 1797038070.854811,
