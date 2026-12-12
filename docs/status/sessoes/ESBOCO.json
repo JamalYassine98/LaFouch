@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo inteiro do Argus e da Stella, por dentro (achados no ESBOCO.md das sessões potenciadas)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797035470.063874,
