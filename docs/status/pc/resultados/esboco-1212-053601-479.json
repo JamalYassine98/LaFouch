@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 05:37:03",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0,
+  "cinco_horas": 0,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 05:39:04",
+ "minutos": 1.8,
+ "resumo": "Resumo ESBOCO–PC: a colheita entrou na cópia local da memória, mas não chegou à nuvem. Parei aqui, como o briefing pede.\n\n- **1. Juntar:** novos 9.832, no caderno 9.832.\n- **2. Nuvem:** `colhido.jsonl` tem 17.518.822 bytes e o `.por-mandar` existe (**sim**). O envio falhou com HTTP 403 (\"Missing or insufficient permissions\") às 05:37–05:38 de 12/12, e o vigia.log registra \"fica por mandar\". Isso é permissão de crachá na nuvem, não algo que eu corrija daqui. Precisa do dono ou da sessão da nuvem: ver as permissões do crachá para `stellaAprendizado/colhido`.\n- **3. Lições:** 54 no total, 0 de origem \"colheita\". Nada da colheita entrou nas lições.\n\nNão mexi em código nem em nenhum arquivo do projeto. Não rodei provas. O ramo pc/esboco/esboco-1212-053601-479 não recebeu commit.",
+ "voltas": 9,
+ "custo_usd": 0.01088859,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 38262,
+  "cache_read_input_tokens": 199519,
+  "output_tokens": 33,
+  "falas": 5
+ }
 }
