@@ -1152,3 +1152,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > elaborar junto: concordo, mas deve haver uma solução para o problema.
 >
 > quero propostas para de melhorias pro Argus, o motivo: eu quero já poder utilizar ele do mesmo jeito que uso as sessões para me ajudarem no projeto
+
+309 · 21:29 · Contexto: a sessão respondeu às duas perguntas (o que não foi escrito se perde · elaborar junto sem pesar) e trouxe cinco propostas de melhoria para o Argus (A trabalhar pelo olho com motor · B memória por assunto · C ver e tocar a tela sem mesa · D confirmar a interpretação no chat · E resposta do tamanho certo), perguntando se detalhava a A.
+> ta primeiro eu preciso que você estudo o Argus e a Stella inteiro, as ferramentas da Stella (que o Argus pode usar) e as ferramentas do Argus, uma vez que você entenda tudo que o Argus é e o que Stella é, você vai ter todo o contexto que precisa, e também deve ler todos os arquivos do Argus e da Stella
