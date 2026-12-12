@@ -12,6 +12,7 @@ def jl(ramo, arq):
 I1 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-1.txt')).read().split('\n') if l]
 I2 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-2.txt')).read().split('\n') if l]
 I3 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-3.txt')).read().split('\n') if l]
+I4, I5 = ([l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-%d.txt' % k)).read().split('\n') if l.strip()] for k in (4, 5))   # a volta 6 e a conferência dela
 C = 'work/esbocos/stella-estudo/colheita/'
 SEP = 'pc/esboco/esboco-1211-170617'
 ROB = ['argus', 'titan', 'semp', 'lulinet', 'laulinet']
@@ -29,10 +30,10 @@ for robo in ROB:
         for x in jl('pc/esboco/' + I1[k], C + 'conferido/%s-%s.jsonl' % (robo, lg)):
             if x: CONF[('velho', x['arq'], x['linha'])] = x
         k += 1
-for i in I3:
+for i in I3 + I5:
     B = 'pc/esboco/' + i
     for f in g('diff', '--name-only', 'origin/main...origin/' + B).split():
-        if '/conferido/novo-' in f and f.endswith('.jsonl') and 'segunda' not in f:
+        if re.search(r'/conferido/novo6?-', f) and f.endswith('.jsonl') and 'segunda' not in f:
             for x in jl(B, f):
                 if x and x.get('ramo') and x.get('arq'):
                     CONF[('novo', x['ramo'].replace('lf-', ''), os.path.basename(x['arq']), x['linha'])] = x
@@ -44,10 +45,10 @@ for robo in ROB:
         for v in ('2', '3'):
             if g('cat-file', '-t', 'origin/pc/esboco/esboco-1211-142016:%s%s-%s-%s.jsonl' % (C, robo, lg, v)).strip(): FON.append(('velho', 'pc/esboco/esboco-1211-142016', C + '%s-%s-%s.jsonl' % (robo, lg, v)))
 FON += [('novo', 'pc/esboco/' + I1[16], C + 'lulinet-pt-3.jsonl'), ('novo', 'pc/esboco/' + I1[17], C + 'laulinet-pt-3.jsonl')]
-for i in I1[:16] + I2[:16]:
+for i in I1[:16] + I2[:16] + I4:
     B = 'pc/esboco/' + i
     for f in g('diff', '--name-only', 'origin/main...origin/' + B).split():
-        if re.search(r'/volta-[45]/(todos|argus|titan|semp|lulinet|laulinet)-[\w-]+-(pt|es)\.jsonl$', f): FON.append(('novo', B, f))
+        if re.search(r'/volta-[456]/(todos|argus|titan|semp|lulinet|laulinet)-[\w-]+-(pt|es)\.jsonl$', f): FON.append(('novo', B, f))
 import unicodedata
 def _cat(c):
     c = ''.join(ch for ch in unicodedata.normalize('NFD', c) if unicodedata.category(ch) != 'Mn').lower().strip(' |')

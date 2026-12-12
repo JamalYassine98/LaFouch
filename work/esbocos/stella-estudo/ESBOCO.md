@@ -197,12 +197,13 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
   (a Elia: 174 situações, guardadas à parte). A 2ª sessão parou aos 60 min (teto): faltou a 3ª volta de lulinet-pt e laulinet-pt.
 - Passo 1 pedido ao olho–PC (ver docs/STATUS). Passos 2–4: por fazer. Achado a conferir: situações de `fato` com resposta pronta.
 ## A COLHEITA ANTES DE SÁBADO (dono 11/12 22:05–22:20, falas 312–314: "Sim" — 5 olhos juntos, nuvem até US$ 70, a fila longa)
-- 67 pedidos ao olho–PC e à nuvem (11/12 22:26 → 12/12 00:00): as voltas que faltavam, a volta 4 e a 5 (as 11 categorias de todos + o trabalho
+- 99 pedidos ao olho–PC e à nuvem (11/12 22:26 → 12/12 02:00): as voltas que faltavam, as voltas 4, 5 e 6 (as 11 categorias de todos + o trabalho
   de cada robô, pt e es), o passo 2 (os 150 itens da lista do estudo: 70 fonte · 52 conversa · 18 invenção · 10 não sei) e o passo 3 (a conferência
   de TUDO, o velho e o novo). Cada olho conferido pela ESBOCO e com nota.
 - JUNTADO num lugar só: `colheita/juntado/` (`juntar.py` refaz a partir dos ramos): <ofício>/<categoria>.jsonl, cada situação com língua,
-  para quem, jeitos e respostas, a conferência aplicada (5.783 respostas tiradas, 12 situações fora), estado "colhido", julgado false.
-  7.562 situações · 113.364 jeitos · 69.837 respostas; 114 marcadas "ao_dono". O estudo: `juntado/estudo/argus.jsonl`.
+  para quem, jeitos e respostas, a conferência aplicada (9.622 respostas tiradas, 31 situações fora), estado "colhido", julgado false.
+  10.909 situações · 163.172 jeitos · 99.658 respostas; 189 marcadas "ao_dono" (8 apontamentos da conferência de "não entendi" da volta 6
+  não acharam a linha e ficaram de fora). O estudo: `juntado/estudo/argus.jsonl`.
 - AINDA NÃO ENTROU NA MEMÓRIA DA STELLA: a lição com `resposta` já responde em uso (aprende.pronta) — entrar como "colhido, não julgado"
   pede o molde (1b–1d acima: o estado 'colhido' que a pronta() ignora), que espera o dono. As 181 situações das 3ªs voltas de lulinet-pt e
   laulinet-pt ficaram "sem-etiqueta" (não passaram pela separação).
