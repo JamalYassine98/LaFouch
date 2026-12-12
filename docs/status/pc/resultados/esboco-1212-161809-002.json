@@ -1,0 +1,19 @@
+{
+ "id": "esboco-1212-161809-002",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "c7038965ada4f827fff9474fce7b5d32fe1582c6",
+ "ramo": "pc/esboco/esboco-1212-161809-002",
+ "pedido_em": "2026-12-12 13:18:09",
+ "comeco": "2026-12-12 16:20:01",
+ "onde": "nuvem",
+ "argus": [
+  "ajudante-1212-161809-001",
+  "esboco-1212-161809-002"
+ ],
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 6.12
+}
