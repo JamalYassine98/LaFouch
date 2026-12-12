@@ -1,0 +1,10 @@
+{
+ "pedido": "ajudante-1212-171534-001",
+ "olho": "AJUDANTE",
+ "modelo": "haiku",
+ "peso": "simples",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (.claude/agents/ajudante.md, .claude/agents/pc.md); o sonnet confirmou os números (7)",
+ "fazer": "",
+ "modelo_cima": "sonnet"
+}

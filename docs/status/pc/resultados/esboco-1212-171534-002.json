@@ -16,8 +16,28 @@
   "ajudante-1212-171534-001": "haiku",
   "esboco-1212-171534-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.24
+ "gasto_hoje_usd": 7.24,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:18:06",
+ "minutos": 0.9,
+ "resumo": "A seção 2 do docs/APP-MAPA.md lista 59 linhas de tela, somando 11+10+7+9+6+4+8+4 nas 8 subseções. Algumas linhas juntam mais de uma tela, então o número de telas distintas pode ser menor. Não mexi em nada. O Haiku subiu para o Sonnet, que confirmou, e o `confere.py` passou. Na primeira resposta o Sonnet escreveu 56 e depois se corrigiu para 59.",
+ "voltas": 8,
+ "custo_usd": 0.280493575,
+ "tokens": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 93404,
+  "cache_read_input_tokens": 224904,
+  "output_tokens": 466,
+  "falas": 12
+ },
+ "conferencia": "o sonnet confirmou os números (11)"
 }

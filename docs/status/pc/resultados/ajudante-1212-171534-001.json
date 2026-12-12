@@ -16,8 +16,28 @@
   "ajudante-1212-171534-001": "haiku",
   "esboco-1212-171534-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.24
+ "gasto_hoje_usd": 7.24,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:18:06",
+ "minutos": 0.9,
+ "resumo": "Há 7 fichas em .claude/agents/: ajudante, site, nuvem, retratos, app, esboco e pc. Não mexi em nada. Conferi com `ls | wc -l`, que deu 7, e o olho no Sonnet confirmou. O `confere.py` marcou \"passou: false\" só porque a fonte é uma pasta e ele não a lê como fonte. Os números batem nas duas rodadas.",
+ "voltas": 8,
+ "custo_usd": 0.280493575,
+ "tokens": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 93404,
+  "cache_read_input_tokens": 224904,
+  "output_tokens": 466,
+  "falas": 12
+ },
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (.claude/agents/ajudante.md, .claude/agents/pc.md); o sonnet confirmou os números (7)"
 }
