@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço do chat no jeito do WhatsApp",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797118813.1765184,
+   "r": "esboço do chat WhatsApp (esperando o dono)"
+  },
   {
    "t": 1797118626.1448016,
    "r": "esboço do chat novo pronto (esperando o dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1797110633.3460233,
    "r": "juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono"
-  },
-  {
-   "t": 1797109164.5346742,
-   "r": "matéria 2 (expressões) feita e medida: perfil 29,8→30,2%, ganho pequeno; esperando o dono"
   }
  ],
  "leu": 1797100947.3037195,
