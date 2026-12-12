@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a bateria para as sessões + os planos na hora para os robôs",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797072928.4101443,
@@ -44,17 +46,17 @@
    "r": "parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa"
   }
  ],
- "leu": 1797072900.851881,
+ "leu": 1797073124.8331604,
  "bateria": {
-  "C": 373889,
+  "C": 379520,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1081960,
-  "E": 10188,
-  "N": 44.4,
+  "G": 1185891,
+  "E": 10469,
+  "N": 43.3,
   "F": 4,
-  "passos": 203,
+  "passos": 213,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    0,
    0
   ],
-  "em": 1797072928.4471583
+  "em": 1797073125.3889065
  }
 }
