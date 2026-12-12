@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "APROVADO 12/12 19:55: a mesa dentro do Argus + o Argus sem a reunião",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1797115989.9601934,

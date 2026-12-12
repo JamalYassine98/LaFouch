@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | APROVADO 12/12 19:55: a mesa dentro do Argus + o Argus sem a reunião | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
