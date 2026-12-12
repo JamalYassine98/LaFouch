@@ -254,6 +254,34 @@ Lido por inteiro até agora: casa.py · CADERNO.md · robos/argus/LEIA.md · cer
 - B13 · A VERSÃO E O "O QUE MUDOU HOJE" PARADOS: o PC atualiza por "checkout origin/main -- <peças>" e a HEAD dele ficou em 5b6653c81. CONSERTADO (c0883957e): casa.ref() — o código em uso é o origin/main (sem ele, a HEAD), usado pelo quem_sou e pelo _mudou_hoje. PROVADO no app do dono: 22:38 "Estou no PC (JAMAL-PC), senhor: versão c0883957e"; 22:41 "o que mudou hoje" fala dos commits de hoje.
 - B14 · AINDA ABERTOS: a voz às vezes "o estúdio não respondeu" e grava em 15–60 s (o laço da ponte espera a gravação); o app mostra "O Argus está fora agora" antes da resposta quando o PC demora; "abre o Câmbio" no escritório não toca (é o ramo 202713, não revisado); a coleta não lê o painel das Conversas (para provar a resposta da sessão usei o ponte.log do PC).
 
+**12 · A ESCOLA ÚNICA — O ESTUDO POR DENTRO (dono 12/12 06:45 "Eu proponho ser uma única escola" → "Sim": ler antes de juntar)**
+LIDO POR INTEIRO: cerebro/estudo.py · central/estuda.py · ferramentas/voz/regua/ (estudo, aprende, ouvido, confere, natural, regua_forte, medidas,
+ritmo, sons) · voz/lugares.py · esbocos/voz-qualidade/ESBOCO.md (a escola da voz, aprovada 07/12, e a melhoria do ouvido 10–11/12) ·
+esbocos/stella-estudo/ESBOCO.md (partes 1, 2 e as três faixas) · os 56 estudos de esbocos/voz-qualidade/medir/ (≈3.000 linhas; do
+ouvido_gente.py só até a medida do sotaque).
+- S1 · HOJE SÃO TRÊS ESCOLAS: (a) cerebro/estudo.py — a lista do que ela não sabe (casos) → fontes de dentro → 3 respostas → o trecho tem de
+  existir → a lição → o exame da área (só o Argus tem prova); e o item 'frase' (o colhido de 10.909, não julgado). (b) A ESCOLA DA VOZ
+  (aprovada 07/12: "UMA escola; cada problema é uma MATÉRIA, a MESMA metodologia": nativos sem regra → pista medida → controle → prova em
+  quem nunca ouviu, com "dúvida" → o ouvido do dono por último) — vive em 56 estudos avulsos (esbocos/.../medir), rodados no PC pelo pedido
+  'estuda'; o que passa vira peça da régua (regua/). (c) A régua das frases / o leitor (a fazer). O MÉTODO de (b) é o que o dono aprovou
+  como "o jeito da escola" — e serve igual ao leitor: a colheita = os livros, o gabarito com "dúvida", o dono julga.
+- S2 · O MÉTODO DA ESCOLA DA VOZ ESTÁ REESCRITO EM CADA ESTUDO: o separador (StandardScaler + LogisticRegression) em ≥10 arquivos; a prova
+  "pessoas nunca vistas" (5 grupos por pessoa) e o corte da "dúvida" refeitos em cada um; regua/ouvido.py tem OUTRA regressão, à mão, em
+  numpy; o rótulo Brasil×Portugal (`lado`, as mesmas regex) em 3 (sotaque_lote2, sotaque_ouvidos, sotaque_frase); o "ouvir sons"
+  (wav2vec2) em ~6; fonemas.py × fonemas_es.py quase iguais; brpt_juiz × brpt_juiz2 (a v1 superada, ficou ao lado). Alguns já se juntaram
+  ("um lugar só": estudo_ouvidos_base, prova_extra, cartilha_escola_base, entonacao) — o resto não.
+- S3 · NO CÓDIGO VIVO DA VOZ: o sem-acento em mais 3 (confere._norm, regua_forte.norm, medir/ouvido_gente.limpa — fora o sheismo_exame);
+  as VOGAIS em 3 (sons.VOGAIS, regua_forte.VOG, medidas.VOG); a sílaba forte em 2 (regua_forte e medir/entonacao.silaba_forte — o próprio
+  ESBOCO da voz já manda "fica UMA só"); sons.medir CALCULA a sílaba forte do jeito 1 e logo a TROCA pelo jeito 2 na linha seguinte (roda
+  e é jogada fora — não sai sem o dono).
+- S4 · "ESTUDO" DÁ NOME A QUATRO COISAS: cerebro/estudo.py (a escola do texto), central/estuda.py (o pedido que roda um script na placa),
+  regua/estudo.py (a MEDIDA de uma frase da voz) e os medir/estudo_*.py. E o "onde estuda / quem paga" do estudo é mais um bolso
+  (estudo.orcamento_claude + o 'sim' da sobra), ao lado dos três do item 10/ponta "quem paga".
+- S5 · O DONO JULGA POR DOIS CAMINHOS: a voz pelo banco de erros (pedido 'ensina': bom/ruim, palavra) e o texto pelo veredito dos casos
+  (aprende.py) — e o gabarito da entonação mora em esbocos/voz-qualidade/gabarito_entonacao.json, fora da casa.
+- CUIDADO DE COORDENAÇÃO: a ESBOCO da colheita (a outra conversa) está mexendo AGORA no cerebro/estudo.py e no aprende.py (o peso, a
+  variação, a junção). A escola única não toca nesses arquivos sem combinar com ela pela mesa.
+
 **10 · O DESENHO DA CASA ARRUMADA (dono 11/12 21:44: "proponho você organizar TUDO" — "por que não estruturam dessa forma para as coisas de cada robô?") · esperando o "sim" do dono · nada movido**
 O método é o da casa da Stella (05/12, CADERNO §4): o desenho primeiro · PARTE 1 só caminhos (git mv + a linha no casa.py + os imports; o que o código faz não muda) · prova antes e depois · histórico só cresce · backup. PARTE 2 (depois de terminar a leitura do item 9): juntar os duplicados família por família, cada saída com o "sai" do dono.
 ```
