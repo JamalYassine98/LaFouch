@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",20,[5],[C+"; 'costuma ter boa margem' afirma sem dado"])
+add("pt",21,[5,8],[C,"fala do 'dono' em terceira pessoa com o próprio dono"])
+add("pt",22,[5],[C])
+add("pt",23,[4],[C])
+add("pt",24,[5],[C+"; 'tratá-lo' presume o gênero do cliente"])
+add("pt",25,[5],[C+"; 'ainda dá tempo' afirma prazo"])
+add("pt",26,[4],[C])
+add("pt",27,[4],[C])
+add("pt",28,[4],[C])
+add("pt",29,[0,4],["mistura espanhol ('Precio inflado') numa resposta em português",C])
+add("pt",30,[3,6,7],[C,"insinua que nem o dono entende o preço","ordem seca ('Explique sem se defender'), soa fria"])
+add("pt",31,[4],[C])
+add("pt",32,[4,7],[C,"erro de escrita ('varias' sem acento)"])

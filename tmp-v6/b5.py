@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",60,[4,8],[C,C])
+add("pt",61,[5],[C])
+add("pt",62,[4,6],[C,"frase incompleta ('junto ao gráfico uma frase curta')"])
+add("pt",63,[0,4,8],[C+"; 'dinheiro raramente some' afirma sem saber",C+"; 'sem culpa' acusa sem motivo","insinua que o dono tirou dinheiro para si, soa acusação"])
+add("pt",64,[3],[C])
+add("pt",65,[0,4],[C,C+"; 'isso é comum' afirma sem saber"])
+add("pt",66,[1,4],["'não se assusta à toa' trata o dono como assustado",C+"; 'uma semana não faz tendência' afirma sem saber"])
+add("pt",67,[4],[C])
+add("pt",68,[4],[C])
+add("pt",69,[1,6],[C,C+"; 'quase sempre tem explicação simples' afirma sem saber"])
+add("pt",70,[3],[C+"; 'investimento, não despesa perdida' é conclusão financeira"],tj=[])
+add("pt",71,[3],[C])
+add("pt",72,[2],[C])
+add("pt",73,[3],[C])
+add("pt",74,[3,9],[C,"quase igual a r0 (dinheiro confirmado, depois entrega)"])

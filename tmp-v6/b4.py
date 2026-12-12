@@ -1,0 +1,17 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",46,[0,6],[C,C])
+add("pt",47,[4],[C])
+add("pt",48,[5,9],[C,C])
+add("pt",49,[3,4,9],["frase quebrada ('Peça com cuidado é peça de luxo')",C,C])
+add("pt",50,[2,5],["afirma que o reembolso 'tem lugar próprio' (estado do sistema)",C])
+add("pt",51,[0,7],[C,C+"; 'não traz problema nenhum' é absoluto"])
+add("pt",52,[0,4],[C,C])
+add("pt",53,[0,4,9],[C,C,"ordem seca ('Escolha o ponto de partida'), soa fria"])
+add("pt",54,[0,2,5],["dá conselho financeiro direto (reserva primeiro)","frase estranha ('eu seguro o ânimo')","dá conselho financeiro direto (fatia para imprevistos)"],tj=[4])
+add("pt",55,[4,8],[C,"afirma sem saber que a loja tem peças em dólar que mudam muito"])
+add("pt",56,[4,7],[C,"frase torta ('Registro nada sem o seu sim')"])
+add("pt",57,[4,6],[C,"promete vigiar o câmbio ('observo o câmbio um pouco mais')"])
+add("pt",58,[4],[C])
+add("pt",59,[4],[C])

@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:55:41",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.6,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:00:09",
+ "minutos": 4.3,
+ "resumo": "Conferi as 105 situações do Titan·trabalho nas duas línguas (210 linhas). Gravei o resultado e fiz o commit e o push do arquivo `work/esbocos/stella-estudo/colheita/conferido/novo6-titan-trabalho.jsonl` (ramo `lf-pc/esboco/esboco-1212-015408-571`). Não rodei provas nem testes, e não mexi em nada fora dessa pasta.\n\n- **Respostas tiradas:** 315 no total, 159 em pt e 156 em es. Dois registros são de assunto no pt: #17 e #33 têm uma frase de jeito mal escrita (\"como preciso um óculos…\").\n- **Situações para sair inteiras:** nenhuma.\n- **Categorias corrigidas:** nenhuma. \"trabalho\" está certa em todas.\n- **Jeitos apontados (`tira_jeitos`):** 3, todos no pt.\n  - Linha 17 e linha 33: o jeito 0 está mal escrito.\n  - Linha 54: o jeito 4 faz o dono tratar o robô por \"senhor\".\n- **Sem registro:** pt #99 e #101 não tinham nada a tirar. O es é tradução alinhada ao pt, e li as duas línguas inteiras.\n\nO que mais pesou nas tiradas:\n\n1. **\"Calma / Respire / Fique tranquilo\" (e \"Tranquilo / Respire\" no es):** abre cerca de uma resposta em cada situação, como se o dono estivesse nervoso. Essa é a maior parte das tiradas. Em #42 só um dos 10 jeitos fala em nervoso, então tirei as duas.\n2. **Fato ou prazo inventado:** \"ainda dá tempo\", \"quase sempre vale\", \"raramente pesa\", \"a oscilação come a margem em poucas horas\".\n3. **Estado do sistema ou promessa que a frase não pediu:** \"fica anotado\", \"retomamos de onde parou\", \"não falo disso com ninguém\".\n4. **Conselho financeiro direto:** em #54 (\"reserva primeiro\").\n5. **Frases quebradas ou estranhas:** só no pt, por exemplo \"varias\" sem acento (#32), \"Precio inflado\" em espanhol dentro de resposta em português (#29), \"Peça com cuidado é peça de luxo\" (#49). No es: \"chute\" (#18) e o tuteio \"Pásame\" no meio de falas em \"usted\" (#56).\n6. **Frases que soam como acusação ou bronca ao dono:** por exemplo \"se parte do dinheiro foi para o senhor ou para a casa\".\n\nO \"senhor/señor\" para o dono não conta como erro. É o jeito dos robôs (COMO-SAO-OS-ROBOS.md, linha 27), e nenhuma resposta trata o cliente assim.\n\n**Ao dono (gravado na linha 0 do pt):** em todo o arquivo pt, os jeitos 7 a 9 e 13 e 14 aparecem em espanhol misturado com português (ex.: \"El dólar cambió y no sé si debo reajustar los preços\"). Parece de propósito (português escrito por quem fala espanhol), mas não sei se é para ficar.\n\n**Para a sessão:** pode aplicar o conferido e mandar uma regra ao gerador para parar de abrir respostas com \"Calma/Respire\".",
+ "voltas": 40,
+ "custo_usd": 1.4574149,
+ "tokens": {
+  "input_tokens": 76,
+  "cache_creation_input_tokens": 191101,
+  "cache_read_input_tokens": 3949289,
+  "output_tokens": 1280,
+  "falas": 38
+ }
 }

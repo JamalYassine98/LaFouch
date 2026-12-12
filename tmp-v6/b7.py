@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",90,[1,2],["afirma sem saber que pausar 'costuma ser reversível'",C])
+add("pt",91,[3],[C])
+add("pt",92,[2],[C])
+add("pt",93,[3],[C])
+add("pt",94,[3],[C])
+add("pt",95,[2],[C])
+add("pt",96,[2,8],[C,"julga o dono ('a equipe observa como o senhor trata'), soa cobrança"])
+add("pt",97,[2],[C])
+add("pt",98,[4],[C])
+add("pt",100,[0,1,7],["diz que 'fica anotado' (estado do sistema)","promete 'nada será mexido' e 'retomamos de onde parou' (memória do sistema)","diz que o assunto 'fica em espera' (estado do sistema), quase igual a r0"])
+add("pt",102,[3],[C])
+add("pt",103,[2],[C])
+add("pt",104,[2],[C])

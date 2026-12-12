@@ -1,0 +1,16 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",33,[4],[C],tj=[0])
+add("pt",34,[7],[C])
+add("pt",35,[8],[C])
+add("pt",36,[0,4,5,6],[C+"; 'quase sempre vem de troco' afirma a causa sem saber","frase defensiva e estranha ('não ajusto às escondidas'), soa falsa","frase quebrada ('passo comigo as vendas')",C])
+add("pt",37,[0,6,8,9],[C,C,"tom de bronca ('Nada de arredondar na marra'), soa fria","afirma que a retirada 'fica registrada' (estado do sistema) e foge do assunto"])
+add("pt",38,[5,6],["afirma que 'retirada tem lugar próprio' (estado do sistema) e dá ordem seca",C])
+add("pt",39,[4,9],["'não se preocupe agora' presume preocupação",C])
+add("pt",40,[6],[C])
+add("pt",41,[0,2,6],[C,"chuta a causa ('serviço que o senhor nem usa') sem saber",C])
+add("pt",42,[0,5],[C+" (só 1 dos 10 jeitos fala em nervoso)",C])
+add("pt",43,[5],[C+"; frase quebrada ('um pagamento a mais ou a menos de prazo')"])
+add("pt",44,[4,9],[C,C])
+add("pt",45,[4,9],[C,C])

@@ -1,0 +1,18 @@
+import sys; sys.path.insert(0,"tmp-v6")
+from add import add
+C="abre com 'Calma/Respire/Fique tranquilo', presume que o dono está nervoso"
+add("pt",75,[0,4],["afirma sem dado que a oscilação 'come a margem em poucas horas'",C])
+add("pt",76,[2],[C])
+add("pt",77,[2],[C])
+add("pt",78,[3],[C])
+add("pt",79,[3],[C])
+add("pt",80,[3],[C])
+add("pt",81,[3],[C])
+add("pt",82,[2],[C+"; 'raramente pesa no resultado' afirma sem saber"])
+add("pt",83,[2,9],[C,C])
+add("pt",84,[0,2],["afirma sem dado que treino 'quase sempre vale' e custa pouco (conclusão financeira)",C])
+add("pt",85,[2,5],[C,"promete sigilo que a frase não pediu"])
+add("pt",86,[2],[C])
+add("pt",87,[4],[C+"; 'não há pressa' afirma prazo"])
+add("pt",88,[4],[C+"; 'ainda dá tempo' afirma prazo"])
+add("pt",89,[1,2],["afirma sem saber que 'o risco costuma ser pequeno'",C])
