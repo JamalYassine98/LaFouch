@@ -253,7 +253,7 @@
 - **inicio-peca-no-modelo-folha** — aprovado 27/11 08:34 — conceito do redesenho do Início; implementar quando o redesenho entrar (depois do Semp)
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **lista-viva-ultimo-aprovado** — APROVADO 28/11 22:10 — fazer depois do app de testes (Fase 3): regra 8 nova + setor lista viva no Argus + limpeza por assunto (só a ESBOCO)
-- **memoria-junta** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A MEMÓRIA JUNTA')
+- **memoria-junta** — ESQUECIDO pelo dono (fala 340) — não vale; atualizar o que existe (stella-conhecimento-organizado, stella-limpeza-conhecimento, a reestruturação)
 - **mesa-comando** — IMPLEMENTAR (APP) — dono 03/12 10:31 'podemos partir para a implementação' — montável PRONTO (work/esbocos/mesa-lab/mudanca.patch + arquivos/, base no base.txt): v15 + 112a + FATIA 1 de 03/12 (sem topo e sem barra na Stella, globo abre a Central Stella Pendências|Máquinas, globo mais alto); na ordem da APP: depois do app-so-escuro; publica primeiro no LaFouch Teste; OK ESBOCO antes de publicar
 - **mesa-compartilhada** — implementado junto com a Mesa (dono 05/12 19:11: crachá = código da sala; porta interna __lfMesa) — as 2 perguntas respondidas
 - **mesa-encaminhar-lugar** — SUBSTITUÍDO 06/12 20:33 por mesa-sessao-ve-celular (regra 7)
