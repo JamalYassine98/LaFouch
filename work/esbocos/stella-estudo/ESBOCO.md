@@ -315,3 +315,11 @@ trabalho do LEITOR DA FRASE (a ficha) e da ESCOLA — a memória não faz isso p
 ## Como se confere
 Aqui: compilar e a prova do aprende (uma vez), com casos de dois e três pedaços (pt e es). O teste que vale: o senhor na mesa, depois da
 colheita na memória (sem ela, só há 8 fichas e quase nada para juntar).
+## A JUNÇÃO — FEITA (12/12, dono "Sim") — só simulação; nada visto na mesa
+- `aprende.junta(pedaços, ficha)` no lugar do `' '.join` da `pronta()`: um "senhor" que chama (só no 1º pedaço), um cumprimento,
+  a mesma língua (pedaço com marca de outra = a memória não responde), cada pedaço uma frase inteira. A conta da língua é a da ponte
+  (`ponte_stella.lingua_marcas`, que `lingua_da` agora usa — uma conta só).
+- A fala do motor passa pela mesma `junta` no vigia; o `sem_conferencia` do vigia saiu (foi para dentro dela).
+- O caso guarda `juntou` (os pedaços) — o veredito do dono logo depois é o gabarito da junção (a escola).
+- Provas: prova_aprende 131/131 (10 novas; as 3 que esperavam "Tudo bem, senhor." depois de "Bom dia, senhor." foram atualizadas),
+  prova_banco_falas 25/25. Não visto: o Argus na mesa.

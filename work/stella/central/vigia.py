@@ -148,20 +148,6 @@ ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|cl
                      r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando)\b', re.I)
 
 
-# A FICHA DIZ, O CÓDIGO CUMPRE (PERSONALIDADE-ARGUS, aprovada 02/12: "Nunca diz 'Conferi' sem uma conferência que rodou agora"): as
-# expressões de conferência dele — "Conferido.", "Selo dado.", "Sem selo.", "Confiro de novo.", "Encontrei isto:" — só cabem no fim de uma
-# conferência. Na CONVERSA nenhuma conferência roda, e o cérebro pequeno as colava em tudo (10/12: "Bom dia, senhor. Presente, senhor.
-# Conferido." · "Encontrei isto: mensagem recebida."): saem da fala, o resto fica.
-_DE_CONFERENCIA = ('conferido', 'selo dado', 'sem selo', 'confiro de novo')
-
-
-def sem_conferencia(texto):
-    """tira da fala as FRASES que são só uma expressão de conferência (e o "Encontrei isto: …"); a palavra no meio de outra frase fica."""
-    F = [f for f in re.split(r'(?<=[.!?])\s+', (texto or '').strip()) if f]
-    fica = [f for f in F if f.strip(' .!').lower() not in _DE_CONFERENCIA and not f.lower().startswith('encontrei isto')]
-    return ' '.join(fica) if fica else texto   # se a fala era SÓ a expressão, fica como veio (melhor que mudo)
-
-
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da NUVEM na prova de raciocínio 10/12): a trava das mãos só
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
@@ -308,7 +294,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap:   # antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto)
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
-            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'caminho': ['a memória respondeu (resposta pronta), sem pensar']}
+            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar']}
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         dito = ap.por_extenso(texto) if ap else texto   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
@@ -322,7 +308,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
         quis = rp.get('acao') or (acoes[0] if acoes else None); rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
-        rp['texto'] = sem_conferencia(fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None))   # nunca dizer que fez o que não fez
+        rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None and S is None)   # nunca dizer que fez o que não fez
+        if ap and rp['texto'] and rp.get('degrau') != 'Memória': rp['texto'] = ap.junta(rp['texto'])   # A JUNÇÃO (12/12): a fala do motor também passa por ela (a da memória já veio juntada)
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
@@ -347,7 +334,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau'))
+                ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau'), juntou=rp.get('juntou'))
                 nova = ap.aprende_do_uso(QUEM.lower(), texto)   # respondi igual em 3 ocasiões e o dono não reclamou: da próxima vez sai da memória
                 if nova and nova.get('estado') == 'pendente':   # um fato que repeti: não guardo sozinho, pergunto (o silêncio não é aprovação)
                     diz('Senhor, a "%s" já respondi %d vezes "%s". Guardo essa resposta na memória? (sim ou não)' % (nova['pergunta'][:80], ap.APRENDE_EM, nova['resposta'][:200]))

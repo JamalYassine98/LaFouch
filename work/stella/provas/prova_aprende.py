@@ -155,8 +155,9 @@ for e in ('bom dia = Bom dia, senhor.', 'oi = Olá, senhor.', 'hola = Olá, senh
 v(len(A2.fichas()) == 4 and sum(1 for l in A2._le('licoes.jsonl') if l.get('resposta')) == 4, 'oito jeitos de dizer ensinados = QUATRO assuntos e quatro lições (a mesma resposta = o mesmo assunto, dito de outro jeito)')
 def fala(t):
     F = []; R = vigia.atende(t, '2026-12-10T13:10:00Z', [], F.append, CXm, lambda x: None, pensa=lambda *a: {'texto': '(pensou)', 'degrau': 'Groq'}); return ' '.join(F), R.get('degrau')
-ONZE = {'Bom dia': ['Bom dia, senhor.'], 'Bom dia, tudo bem?': ['Bom dia, senhor.', 'Tudo bem, senhor.'], 'Bom dia, onde você ta?': ['Bom dia, senhor.', 'Estou no PC'],
-        'Hola, que tal?': ['Olá, senhor.', 'Tudo bem, senhor.'], 'Oi, tudo bem?': ['Olá, senhor.', 'Tudo bem, senhor.'], 'Oi, cade você?': ['Olá, senhor.', 'Estou no PC'],
+# (12/12, A JUNÇÃO: o 2º pedaço perde o "senhor" que chama — antes saía "Bom dia, senhor. Tudo bem, senhor.")
+ONZE = {'Bom dia': ['Bom dia, senhor.'], 'Bom dia, tudo bem?': ['Bom dia, senhor.', 'Tudo bem. E o senhor?'], 'Bom dia, onde você ta?': ['Bom dia, senhor.', 'Estou no PC'],
+        'Hola, que tal?': ['Olá, senhor.', 'Tudo bem. E o senhor?'], 'Oi, tudo bem?': ['Olá, senhor.', 'Tudo bem. E o senhor?'], 'Oi, cade você?': ['Olá, senhor.', 'Estou no PC'],
         'Salve, kd vc?': ['Olá, senhor.', 'Estou no PC'], 'Salve, cade tu?': ['Olá, senhor.', 'Estou no PC'], 'Cade tu?': ['Estou no PC'], 'Kd tu?': ['Estou no PC'], 'Onde tu ta?': ['Estou no PC']}
 for t, quer in ONZE.items():
     r, d = fala(t); v(d == 'Memória' and all(x in r for x in quer) and (len(quer) < 2 or r.index(quer[0]) < r.index(quer[1])), '"%s" → da memória, sem pensar: %s' % (t, r[:70]))
@@ -164,8 +165,8 @@ v(fala('Boa tarde, kd vc?')[1] == 'Groq' and fala('Bom dia, quanto vendi ontem?'
 A2.comando('argus', 'resposta: boa tarde = Boa tarde, senhor.')
 v(fala('Boa tarde, kd vc?')[1] == 'Memória' and fala('boa tarde argus onde vc ta agora')[0].startswith('Boa tarde, senhor. Estou no PC'), 'ensinou o pedaço que faltava: as combinações novas já saem da memória (sem ensinar frase por frase)')
 # A FICHA DIZ, O CÓDIGO CUMPRE (10/12 11:08: "Bom dia, senhor. Presente, senhor. Conferido."): na conversa não há conferência
-sc = vigia.sem_conferencia
-v(sc('Bom dia, senhor. Presente, senhor. Conferido.') == 'Bom dia, senhor. Presente, senhor.' and sc('Estou na nuvem, senhor. Conferido.') == 'Estou na nuvem, senhor.', '"Conferido." colado no fim de uma conversa sai; o resto fica')
+sc = A2.junta   # (12/12: a limpeza da fala final mora na JUNÇÃO — antes vigia.sem_conferencia)
+v(sc('Bom dia, senhor. Presente, senhor. Conferido.') == 'Bom dia, senhor. Presente.' and sc('Estou na nuvem, senhor. Conferido.') == 'Estou na nuvem, senhor.', '"Conferido." colado no fim de uma conversa sai; o resto fica (e o "senhor" uma vez só)')
 v(sc('Bom dia, senhor. Encontrei isto: mensagem recebida.') == 'Bom dia, senhor.' and sc('Conferido.') == 'Conferido.' and sc('O preço foi conferido ontem, senhor.') == 'O preço foi conferido ontem, senhor.', '"Encontrei isto: …" sai; a fala que era SÓ a expressão fica; a palavra no meio de uma frase não é tocada')
 F = []; vigia.atende('Argus, tudo certo por aí?', '2026-12-10T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Conferido.', 'degrau': 'Groq'})
 v(F == ['Tudo certo, senhor.'], 'na conversa de verdade a fala do cérebro chega sem o "Conferido."')
@@ -259,4 +260,20 @@ fora = [l['resposta'] for l in A._le('licoes.jsonl') if l.get('estado') == 'apos
 v(fora == [r], 'a reclamação aposenta a resposta que SAIU, não outra (%s / %s)' % (fora, r))
 m1 = A._mapa_fichas(); A.pronta('argus', 'Boa tarde Argus'); v(A._mapa_fichas() is m1, 'o mapa da memória não se refaz enquanto o caderno não muda')
 A.ficha('frete', nomes=['entrega']); v(A._mapa_fichas() is not m1 and A.do_assunto('qual o frete') == ['frete'], 'e se refaz quando muda (a ficha nova já é achada)')
+# A JUNÇÃO (dono 12/12 "Sim", falas 324–328): os pedaços viram uma fala só — um tratamento, um cumprimento, a mesma língua, frases inteiras
+J = A.junta
+v(J(['Bom dia, senhor.', 'Estou no PC, senhor.'], {'lingua': 'pt'}) == 'Bom dia, senhor. Estou no PC.', 'o "senhor" fica só no 1º pedaço')
+v(J(['Boa tarde, senhor.', 'Boa tarde! Às ordens.'], {}) == 'Boa tarde, senhor. Às ordens.', 'o cumprimento não se repete')
+v(J(['Olá, senhor.', 'Bom dia, senhor.'], {}) == 'Olá, senhor.', 'pedaço que era só cumprimento repetido sai inteiro')
+v(J(['Hola, señor.', 'Estou no PC, senhor.'], {}) is None and J(['Bom dia, senhor.'], {'lingua': 'es'}) is None, 'línguas misturadas: a memória não responde (vai pensar)')
+v(J(['¡Hola, señor!', 'aquí estoy, señor'], {'lingua': 'es'}) == '¡Hola, señor! Aquí estoy.', 'em espanhol também; cada pedaço uma frase inteira')
+v(J(['Pois não, senhor, estou aqui.', 'Senhor, o pedido saiu.'], {}) == 'Pois não, senhor, estou aqui. O pedido saiu.' and J('O senhor quer o relatório?') == 'O senhor quer o relatório?', 'só o "senhor" que CHAMA sai; o "o senhor" da frase fica')
+A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear(); A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.'); A.ensina_pronta('argus', 'tudo bem', 'Tudo bem, senhor. E o senhor?')
+r = A.pronta('argus', 'Bom dia, tudo bem?')
+v(r and r['resposta'] == 'Bom dia, senhor. Tudo bem. E o senhor?' and r['juntou'] == ['Bom dia, senhor.', 'Tudo bem, senhor. E o senhor?'], 'a memória responde juntando (%s)' % (r or {}).get('resposta'))
+v(A.pronta('argus', 'Hola, tudo bem?') is None, 'pergunta em espanhol não leva resposta pronta em português')
+A.caso('argus', 'Bom dia, tudo bem?', 'inicio', r['resposta'], degrau='Memória', juntou=r['juntou'])
+v(A._le('casos.jsonl')[-1].get('juntou') == r['juntou'], 'o caso guarda os pedaços juntados (o veredito do dono vira o gabarito da junção)')
+F = []; vigia.atende('Argus, tudo certo?', '2026-12-12T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Pode contar comigo, senhor.', 'degrau': 'Groq'})
+v(F == ['Tudo certo, senhor. Pode contar comigo.'], 'a fala do MOTOR também passa pela junção (%s)' % F)
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
