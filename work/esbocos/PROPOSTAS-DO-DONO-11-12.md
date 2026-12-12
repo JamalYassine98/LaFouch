@@ -1352,3 +1352,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > As 3 primeiras, como a frase ficaria então?
 > Ta, espera um segundinho
 > Ele fala "feliz feriado para cliente" OU UMA frase elaborada como a colheita mostra?
+> Ta então, o trabalho não é que ele "errou" neste caso, e sim que ele escolheu uma certa de um monte de certas, é isso?
