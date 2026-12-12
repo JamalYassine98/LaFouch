@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "ver os olhos trabalhando, passo 1: o andamento do pedido (a Stella trabalhando no lugar do pensando…)",
- "arquivos": [
-  "firestore.rules",
-  "firestore.teste.rules",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "work/stella/central/lugar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797113335.3786538,
+   "r": "gabarito das gavetas certas completo em português (3.493). Leitor: uma certa 36,6% → qualquer certa 40,9%. Falta espanhol e o medir.py usar"
+  },
   {
    "t": 1797110633.3460233,
    "r": "juntar a casa nuvem: parte 1 provada no celular (o Argus chama o olho na nuvem); máquina leve; partes 2 e 3 esperam o dono"
@@ -44,23 +42,19 @@
   {
    "t": 1797097605.0107992,
    "r": "guardada a proposta do dono (fala 343)"
-  },
-  {
-   "t": 1797096940.8290653,
-   "r": "o leitor da frase parte 1 feito (cerebro/leitor); a medida no gabarito: certo 22,6%, errado 9,8%, não respondeu 67,6% — a colheita não entrou na nuvem"
   }
  ],
  "leu": 1797100947.3037195,
  "bateria": {
-  "C": 208398,
+  "C": 310608,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 198002,
-  "E": 3696,
-  "N": 103.8,
+  "G": 972996,
+  "E": 8806,
+  "N": 43.6,
   "F": 28,
-  "passos": 119,
+  "passos": 254,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +62,6 @@
    7,
    24
   ],
-  "em": 1797109164.5535495
+  "em": 1797113335.416013
  }
 }
