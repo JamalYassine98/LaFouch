@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:59:42",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.15,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:04:43",
+ "minutos": 4.8,
+ "resumo": "Conferi as 270 situações de semp-pt (92 + 89 + 89) e gravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/semp-pt.jsonl`. Fiz um commit por arquivo de fonte e dei push no ramo `pc/esboco/esboco-1211-222737-391`. Não rodei provas nem testes e não toquei em nada fora da pasta indicada.\n\n- **Situações que mudam:** 72 entraram no arquivo. As outras 198 não precisavam de ajuste.\n- **Respostas tiradas:** 59. As 10 respostas de cada situação eram um texto fixo de Semp, e tirei as que afirmavam fato ou falavam de modo errado. Alguns exemplos:\n  - o dia da semana (sábado/domingo);\n  - \"loja física\";\n  - \"ver o senhor\", quando o robô só ouve;\n  - promessas que a frase não pediu (sigilo, repassar elogio, trazer ideia sem ser chamado);\n  - fatos sobre o dono ou sobre o que aconteceu com ele.\n- **Situações que saem inteiras:** 0. As sete etiquetadas com fato=true (como `loja-parada` e `aviso-de-horario-especial`) têm respostas que perguntam o dado em vez de afirmá-lo, então ficam.\n- **Dúvidas de categoria:** 31. Resolvi 27, em geral para `trabalho`. Sete ficam como o etiquetador pôs (como `sentimento` e `sobre o robo`).\n- **Ao dono:** 4 (as outras 27 estão resolvidas):\n  - `pedir-sigilo` (semp-pt 55): as respostas juram sigilo total, mas o dono lê tudo. Falta a categoria \"privacidade\".\n  - `pedido-fora-do-oficio` (semp-pt-2 55): as respostas aceitam escrever mensagem pessoal, mas a categoria é \"fora do limite\".\n  - `pedir-conselho` e `no-lugar-do-dono` (semp-pt-3 52 e 58): falta uma categoria para opinião ou conselho pessoal, e o dono decide se o Semp pode aconselhar.\n\nNão precisa de nada da sessão nem do dono, além das 4 decisões acima. O script que achou os dígitos, moedas e horas pegou só falsos positivos (dias da semana e \"hora\" em frases comuns). O resto saiu da leitura das respostas.",
+ "voltas": 40,
+ "custo_usd": 1.2671599,
+ "tokens": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 179093,
+  "cache_read_input_tokens": 2595239,
+  "output_tokens": 325,
+  "falas": 31
+ }
 }
