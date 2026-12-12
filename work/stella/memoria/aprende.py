@@ -30,51 +30,9 @@ def _grava(nome, linhas):
 def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 
-# ENTENDER O JEITO DE ESCREVER (dono 10/12 09:02: o "tá" no lugar de "está" quebrou a ordem — "exemplo PERFEITO de como o atendimento da
-# Lulinet pode facilmente ser quebrado"): a lista de palavras é ATALHO, nunca porta. Num lugar só, sem IA: as abreviações de quem escreve
-# rápido viram a palavra inteira; e _entende() perdoa o erro de digitação contra os nomes que as fichas conhecem.
-_ABREV = {'vc': 'voce', 'vcs': 'voce', 'ce': 'voce', 'q': 'que', 'pq': 'porque', 'ta': 'esta', 'to': 'estou', 'tava': 'estava', 'qnto': 'quanto',
-          'qto': 'quanto', 'qnt': 'quanto', 'qnd': 'quando', 'qdo': 'quando', 'tb': 'tambem', 'tbm': 'tambem', 'hj': 'hoje', 'pra': 'para',
-          'pro': 'para', 'obg': 'obrigado', 'blz': 'beleza', 'msg': 'mensagem', 'td': 'tudo', 'n': 'nao', 'eh': 'e', 'cmg': 'comigo', 'mt': 'muito',
-          'mto': 'muito', 'vlw': 'valeu', 'add': 'adicionar', 'info': 'informacao', 'tel': 'telefone', 'zap': 'whatsapp', 'wpp': 'whatsapp', 'whats': 'whatsapp',
-          'kd': 'cade', 'cd': 'cade', 'tu': 'voce', 'aonde': 'onde', 'ond': 'onde', 'oq': 'que', 'oie': 'oi', 'oii': 'oi', 'ola': 'oi'}
-_CURTAS = {'oi', 'ok'}   # as palavras de 2 letras que dizem alguma coisa (as outras são ruído)
-
-
-_PARADA = set('a o e de do da dos das que em no na um uma para com por se é não me te eu você ele ela isso esse essa tela argus senhor '
-              'por favor aperte aperta toque toca abre abra'.split())
-_PARADA_SA = {__import__('unicodedata').normalize('NFD', w).encode('ascii', 'ignore').decode() for w in _PARADA}
-def _lista(t):
-    """as palavras da frase NA ORDEM: sem o plural ("ajuste" = "ajustes"), sem acento ("inventário" = "inventario") e com a abreviação
-    por extenso ("qnto" = "quanto", "kd vc" = "cade voce")"""
-    import unicodedata
-    t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
-    W = (_ABREV.get(w, w) for w in re.findall(r'[a-z0-9]+', t))
-    return [(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if (len(w) > 2 or w in _CURTAS) and w not in _PARADA_SA]
-
-
-def palavras(t): return set(_lista(t))
-
-
-def por_extenso(t):
-    """a frase de quem fala, com as abreviações escritas por inteiro e o resto como veio ("Kd vc?" → "cade voce?"): é assim que ela vai ao
-    CÉREBRO — a memória já entendia o "kd"; o cérebro lia "Kd você?" como um "como vai" (10/12 11:14). O que fica guardado é o original."""
-    import unicodedata
-    def um(m):
-        w = m.group(0); k = ''.join(c for c in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(c) != 'Mn')
-        return _ABREV.get(k, w)
-    return re.sub(r'[^\W_]+', um, t or '')
-
-
-def _perto(a, b):
-    """a e b diferem em UMA letra (trocada, a mais, a menos) ou em duas vizinhas invertidas: "entrga", "entregga", "entrgea" = "entrega" """
-    if a == b or abs(len(a) - len(b)) > 1: return False
-    if len(a) == len(b):
-        d = [i for i in range(len(a)) if a[i] != b[i]]
-        return len(d) == 1 or (len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]])
-    if len(a) > len(b): a, b = b, a
-    i = next((k for k in range(len(a)) if a[k] != b[k]), len(a))
-    return a[i:] == b[i + 1:]
+# LER A FRASE é do LEITOR (cerebro/leitor — dono 12/12: "você pode fazer, esta livre"; as abreviações, o plural, o sem-acento, o erro de uma
+# letra e as palavras vazias moravam aqui até 12/12): a memória só GUARDA e acha a ficha com o que o leitor leu.
+sys.path.insert(0, casa.cerebro()); from leitor import lista as _lista, palavras, por_extenso, perto as _perto, chave as _chave
 
 
 # O MAPA DA MEMÓRIA (dono 12/12, a colheita valendo — parte 1, o peso: com a colheita, 10.909 fichas e ~100 mil lições, só LER a memória
@@ -386,7 +344,6 @@ def decide(robo, texto):
 TODOS = casa.TODOS   # o que vale para os seis: a palavra é a da casa, uma só
 
 
-def _chave(nome): return ' '.join(sorted(palavras(nome)))   # o mesmo assunto, escrito de qualquer jeito ("Formato de Rosto" = "formato do rosto")
 
 
 def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) and a.get('assunto')]
@@ -537,7 +494,9 @@ _DE_CONFERENCIA = ('conferido', 'selo dado', 'sem selo', 'confiro de novo')
 
 def _lingua(t):
     """'pt', 'es' ou None (a frase não tem marca de língua nenhuma) — a conta das marcas é a da ponte (ponte_stella.lingua_marcas), uma só"""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import ponte_stella
+    c = casa.central()
+    if c not in sys.path: sys.path.insert(0, c)   # uma vez só (a cada frase, o caminho crescia sem fim)
+    import ponte_stella
     es, pt = ponte_stella.lingua_marcas(t); return 'es' if es > pt else 'pt' if pt > es else None
 
 

@@ -86,7 +86,7 @@ def anota(robo, linha, dono, frase, stella=None, foto=None, assunto=''):
 
 
 def _palavras(t):   # UMA função só de limpar a frase, a do Conhecimento (limpeza 10/12: havia dez, cada uma com a sua lista de palavras vazias): sem acento,
-    import aprende; return aprende.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
+    sys.path.insert(0, casa.cerebro()); import leitor; return leitor.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
 
 
 def exemplos(robo, linha, k=3):

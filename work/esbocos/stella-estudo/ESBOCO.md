@@ -367,3 +367,14 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   O ACHADO: os jeitos comuns ("bom dia", "obrigado", "tudo bem") estão em várias situações → viram dúvida → a memória não responde a eles;
   sem tirá-los, respondia a situação errada ("Argus, tudo bem?" → "parar a conferência"). E 430 respostas de "todos" estão no feminino
   (a voz da Luna/Lana na colheita), e há jeitos em português dentro de fichas em espanhol. Separar isso é o trabalho do leitor e da escola.
+
+## O LEITOR DA FRASE · PARTE 1 (12/12, dono: "você pode fazer, esta livre") — cerebro/leitor/ (porta.py, LEIA.md, medir.py)
+- A leitura das palavras num lugar só (saiu do aprende.py; "dizem a mesma coisa" saiu do estudo.py); o caderno, a escola, a memória e o
+  vigia leem por ele. Não corta mais o que muda o sentido (não/nunca/nem, "para", "você", o "no" do espanhol); os nomes de chamar os robôs
+  (central/quem.py) não contam. As outras cópias (confere, indice, ferramentas, vigia, pede_stella, caminhos) ficam para as próximas partes,
+  cada uma estudada antes (usos diferentes). Provas: aprende 137/137 · estudo 65/65 · ciclo 23/23 · memoria_porta 5/5 · cerebro 41/41;
+  argus_obedece 27/28 e conhecimentos 13/14 = iguais ao backup (já falhavam).
+- A MEDIDA (medir.py, 20% dos jeitos guardados, memória de mentira): 31.298 jeitos · CERTO 22,6% · ERRADO 9,8% · NÃO RESPONDEU 67,6%.
+  Parte dos "errados" é o gabarito: jeito em espanhol dentro da situação em português; a MESMA situação com nomes diferentes no ofício e em
+  todos ("ser-mais-direto" × "dono-pede-para-ser-direto"). O "não respondeu" é a leitura por palavras iguais: sem significado (sinônimo,
+  outra forma de dizer) ela não acha. A colheita NÃO entrou na nuvem.

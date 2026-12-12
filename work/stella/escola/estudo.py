@@ -393,17 +393,7 @@ JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TU
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 
 
-MESMA = 0.5   # a parte das palavras em comum para duas frases dizerem a mesma coisa
-
-
-def semelhanca(a, b):
-    """quanto de a está em b (palavras em comum ÷ palavras de a) — a medida única de "diz a mesma coisa" do estudo"""
-    import aprende
-    q = aprende.palavras(a)
-    return len(q & aprende.palavras(b)) / len(q) if q else 0.0
-
-
-def mesma_coisa(a, b, minimo=MESMA): return min(semelhanca(a, b), semelhanca(b, a)) >= minimo   # nos dois sentidos: uma não cabe só por ser maior
+sys.path.insert(0, casa.cerebro()); from leitor import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do LEITOR (12/12; antes aqui)
 
 
 def parecida(L, area, texto, minimo=MESMA):
