@@ -386,3 +386,37 @@ conversa do Argus pesar, o dono vê o aviso e a nova chegando.
 ### Como se confere
 Aqui: a prova do vigia com uma conversa de 20 falas com o Semp (a ideia da fala 1 aparece na resposta da fala 20). O que vale: o senhor
 elaborando uma campanha com o Semp no app.
+
+## ANÁLISE DO ARGUS — o que falta para ele ser usado como uma sessão (ESBOCO 12/12; só estudo, nada mexido)
+O objetivo do dono (falas 307–308): "como posso ter os benefícios de uma SESSÃO do claude, sem ter que lidar com O PROBLEMA de peso" ·
+"eu quero já poder utilizar ele do mesmo jeito que uso as sessões para me ajudarem no projeto"; e (310–311) juntar o código, limpar a
+sujeira, a estrutura num lugar só. Lido: ponte_stella (conversa, ouvido da mesa), trabalho (instrucao, PAPEIS), vigia (atende, chama_olho),
+escada (modelo_sessao), ferramentas.py, casa.py, o estudo "O ARGUS DE HOJE" acima, falas 293–311. NÃO lido por dentro: cada função dos ~8 mil
+linhas do conferidor; os .claude/agents/*.md.
+### O Argus hoje (três caminhos)
+1. Chat do app → o ARGUS ROBÔ (vigia): a memória pronta → a escada (Groq/Haiku/Claude pela API), com as últimas 12 falas e as lições. Não lê
+   código nem mexe: só consultas (ferramentas.py). Pode chamar um olho para um fato curto (`chama_olho`) ou passar um recado.
+2. "APP, …" / recado → um OLHO–PC (`claude -p`) nasce para aquele pedido: lê CLAUDE.md, .claude/agents/<papel>.md, FENIX-<S>.md e o cartão dos
+   planos; trabalha e publica no Teste; devolve um resumo.
+3. Mesa → o OUVIDO: cada mensagem do dono acorda um olho NOVO (o mesmo de 2) com as últimas 12 falas; o modelo vem de `escada.modelo_sessao`
+   (pelas palavras da mensagem: conversa = Haiku, normal = Sonnet, mexer em código = Opus). É a "opção 3" já funcionando.
+### O que uma SESSÃO dá ao dono × o que o Argus tem
+| O que a sessão faz | O Argus hoje | O que falta |
+|---|---|---|
+| elabora junto e LEMBRA o começo | 12 falas (robô e olho); ninguém escreve as falas do dono nos planos na hora (o olho nem o robô) | GUARDAR NA HORA — a mesma peça de "OS ROBÔS GUARDAM NA HORA" (vale para o Argus robô e para o olho da mesa) |
+| estuda o código uma vez e usa o que estudou | o olho estuda, mas nasce de novo a cada mensagem e o estudo se perde | o ESTUDO TAMBÉM VIRA MEMÓRIA: o que o olho leu e entendeu fica por assunto ("ler uma vez", falas 298–299) |
+| diz o que entendeu e espera o "sim" | as interpretações ficam [espera] nos planos; não há o passo no chat | o Argus diz o que entendeu no chat → o dono confirma → [vale] (proposta D, fala 309) |
+| faz o trabalho inteiro | o olho faz; mas quem chama é o dono, pelo nome da sessão | o Argus REPARTE o pedido em partes e dá cada uma ao olho certo, com o como-fazer do plano (falas 298–299, 303) |
+| confere antes de entregar | rápida/inteligente/completa existem; a inteligente nunca rodou de ponta a ponta; regra 20b desligada | a prova da inteligente no PC; a NOTA certo/corrigido (0 de 14 resultados têm nota: o acerto não tem número) |
+### A sujeira e o que está fora do lugar (falas 310–311)
+- `.claude/agents/` ainda tem `ideias.md` e `plantas.md` e NÃO tem `retratos.md` — mas casa.OLHOS tem RETRATOS e a instrução do olho manda
+  ler `.claude/agents/retratos.md` (um arquivo que não existe).
+- PLANTAS/IDEIAS ainda aparecem em 8 arquivos (casa, quem, trabalho, regras-teste, limpeza, conhecimentos/gera, retratos/lotes/regrava, prova_chat_pc)
+  — a conferir um por um (alguns são o apelido "Ideias → ESBOCO", que fica).
+- O ramo `pc/esboco/esboco-1211-202713` (o Argus vê e toca a tela do dono sem mesa: 13 arquivos, +445) está pronto e NÃO foi juntado nem conferido.
+- A escolha do modelo é por palavras soltas (`_MEXE`, `_LEVE`): é o que o LEITOR DA FRASE vai fazer direito.
+### O peso, de novo (corrigido)
+O olho do PC nasce com ~20 mil e cresce ~1.750 por volta (medido 11/12); o peso grande desta conversa (170 mil ao se ligar) é do app do
+Claude. Então a "opção 3" do Argus NÃO é 30× mais cara (a conta de antes estava errada). O que pesa no Argus: (a) cada olho paga o "se ligar"
+de novo (CLAUDE.md inteiro + papel + cartão) — o "ler uma vez" ataca isso; (b) um olho que trabalha muito numa tarefa grande (até 60 min,
+a releitura cresce com o quadrado) — repartir em partes ataca isso.
