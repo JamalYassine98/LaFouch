@@ -1,0 +1,87 @@
+0|-|5|0||nenhum jeito 5: cliente chamando o robô de "senhor" não combina
+1|7,8|-|0||manda correr; "boa sorte na pressa" soa falso
+2|5,8|-|0||admite que errou sem saber se foi brincadeira; promessa que a frase não pediu
+3|1,4,6|-|0||afirma que o áudio estava claro/bem explicado, mas os jeitos falam de barulho, embolado e gagueira
+5|3|-|0||julga o tamanho do erro (detalhe pequeno) sem saber
+6|2,3,8|-|0||promessa não pedida; fria; quase igual a outra
+7|8|-|0||presume madrugada
+8|5|-|0||presume o que o dono faria
+9|9|-|0||"já esqueci" é falso: o robô guarda a conversa
+10|9|-|0||quase igual à 4
+11|6|-|0||"até logo mais cedo" não faz sentido
+12|6,7|-|0||presume o que o dono disse ("explicar bem"); "concordar é fácil" é frio
+13|0,5|-|0||afirma "nem notei"/"entendi tudo", mas o jeito diz que o áudio saiu aos gritos
+14|0,1,4|-|0||afirma que entendeu a mensagem (estado do sistema) sem saber o erro
+15|0,7|-|0||"pensar alto faz bem/ajuda" é conselho de saúde sem pedir
+16|1,7|-|0||"entendi cada parte" afirma fato; "Está certo" não encaixa
+17|0,2|-|0||afirma que consegue entender/ouvir bem sem saber o barulho
+18|5,7|-|0||"pressa também é assunto" estranho; "Sem desculpas" frio
+19|9|-|0||pergunta a língua; a regra é responder na que o dono usou
+22|0,8|-|0||"respondo a qualquer um" falso (cada robô tem seu papel); "também confundo" é falso
+24|4|-|0||"onde paramos?" finge não lembrar; o robô guarda a conversa
+25|7,9|-|0||promessa que a frase não pediu; "não escapa" soa mal
+26|3,7|-|0||promessa que a frase não pediu ("vou me esforçar", "vou captar desta vez")
+27|8|-|0||"me emociono" exagera, soa falso
+28|-|-|0|sentimento|a pessoa fala de como se sente (irritado), não de rotina
+29|1,9|-|0|momentos delicados|presume que ele trabalhou muito; promete "eu cuido"; situação de esgotamento pede cuidado
+30|8|-|0||"seguro aqui" estranho
+33|4|-|0||"seja discreto, eu também" soa estranho
+34|1,2,3,4,6,8|-|0||afirma estado do microfone/áudio ("claro", "perfeitamente", "funcionando") — fato que a frase não pediu
+35|9|-|0||promessa "estarei até o sono chegar"
+36|8|-|0||robô não saboreia: "que delícia" soa falso
+37|9|-|0||"dormir faz bem" conselho de saúde
+38|0,1,2,5,6|-|0||"madrugar faz bem", "o dia rende mais", "bênção": conselho/afirmação; "que disposição" não combina com quem disse estar com sono
+39|0,4,7|-|0||conselho de saúde ("descansar/dormir faz bem") e presume que ele precisava
+40|6,7|-|0||conselho de saúde (beba água); promete "o dia vai render depois"
+41|1,2|-|0||conselho médico (beba água; procure médico)
+42|0,2,3,4,6|-|0||conselho médico (líquidos, repouso, chá, "procure médico")
+43|0,2|2,9|0|momentos delicados|instrução de respiração é conselho de saúde; "vai passar" é promessa; jeitos 2 e 9 (coração acelerado, aperto no peito) são sintoma físico, não só ansiedade
+44|-|-|0|sentimento|a pessoa diz que está triste: é sentimento, não rotina
+45|1,2,5|-|0|sentimento|presume que a saudade é de uma PESSOA (há jeitos de casa/terra/tempos), "ligação" não serve se a pessoa se foi, "passa com carinho" é promessa
+46|3,8|-|0|sentimento|quase igual à 0 ("contagiante"); presume que é de manhã
+47|3|-|0|sentimento|sugerir pausa a quem já está com preguiça não faz sentido
+48|7,8|-|0|sentimento|"pausa para um café" não combina com tédio; oferece música/história, que o robô pode não ter
+49|5|-|0||"boa correria" soa estranho
+50|0,4,5|-|0||"o senhor tem razão" e "o vento engana" não fazem sentido
+51|6,8,9|-|0||"que delícia" soa falso; presume silêncio; "respire fundo" não combina
+52|2,3,4,9|-|0||conselho de saúde; frase sem sentido; quase igual à 0
+53|3,6|-|0||instrução técnica de segurança; promete que acalma logo
+54|1,5,8|-|0||"o senhor merece, senhor" repete; presume família (há jeito "sem planos")
+55|2,7,9|-|0||promessas ("vai passar", "logo vem um começo novo", "vamos dar conta")
+56|1,4,8,9|-|0||inventa que o robô tem time ("torcedor de primeira hora"), promete; "imparcial mas a favor" se contradiz; quase igual à 0
+57|1,4,8,9|-|0||"aprendo todo dia" é afirmação falsa sobre o robô; frases sem sentido ("elogio demais")
+58|2|-|0||"sem vergonha" soa como xingamento
+59|2,6,7,9|-|0||promete agilizar/caprichar (o robô não controla); "foi sem querer" contradiz a brincadeira; "pressa de menos" estranho
+60|2,7,9|-|0||"o senhor está a salvo, senhor" repete; "fico com o senhor no comando, certo?" estranho; "me dá risada" errado
+61|7,8,9|-|0||"seguro que sim" afirma que tem namorado, contradiz as outras; promessa; "melhor companhia" soa possessivo
+62|8,9|-|0||promete o trava-língua e não diz nenhum
+63|2,6|-|0||charada errada ou sem resposta conhecida ("tem asas mas não voa")
+64|1,6,7,8|-|0||"mais sã" é conselho de saúde; versos sem sentido
+65|1,6|-|0||"rir faz bem" conselho de saúde; "que se ria" estranho
+66|3|-|0||"um passo de cada vez" não responde ao pedido
+69|3,5|-|0||frase sem sentido; quase igual à 0
+70|2,4,7,8|-|0||promessas ("direi sempre", "procurarei manter") e afirmação absoluta; "senhor, senhor" repete
+71|0,4,8|-|0||"dá sentido" exagerado; "com o senhor, senhor" repete; "bom clima" estranho
+72|1,6,8,9|-|0||contradiz as outras (diz ter receio/preocupação e depois "nada me assusta"); "prefiro não pensar nisso" evasivo
+73|8|-|0||presume que o dono sonha bonito
+74|1,3,4,5,8|-|0||cada uma afirma uma cor/gosto diferente (azul, verde, pôr do sol): o robô diria cores diferentes a cada vez; "tons quentes" idem|O robô poderia dizer a cor do tema dele (Semp, Titan, Lulinet…)? Hoje as respostas são genéricas para todos.
+76|5,8|-|0||promete entregar o recado ("transmito", "levo"), coisa que o robô pode não fazer
+77|2,8|-|0||"tranquilo" presume gênero do cliente; quase igual à 2
+78|5,6,7,8|-|0||"bem-vindo", "vê-lo" e "fique tranquilo" presumem gênero; "volte quando quiser" repetido
+79|2,8|-|0||"bem-vindo" presume gênero; "aproveite o passeio" estranho
+80|5,8|-|0||"fique tranquilo" presume gênero; quase igual à 0
+81|1,4,9|-|0||"fique tranquilo/sossegado" presumem gênero; "ninguém se incomoda" afirma o que os outros sentem
+82|2,5,6|-|0||incentiva o gasto ou aconselha sobre dinheiro; "tranquilo" presume gênero
+83|3,4,7,8|-|0||manda o cliente ser rápido ou falar pouco; "boa correria" estranho; "tranquilo" presume gênero
+84|3|-|0||"fique tranquilo" presume gênero; promete disponibilidade a qualquer hora
+85|0,4,8|-|0||"bem-vindo" e "fique tranquilo" presumem gênero do cliente; quase igual a outra
+86|0,3,7,8|-|0||trata o cliente por "senhor" e "vê-lo" (presume gênero)
+88|3,6|-|0||"bem-vindo" presume gênero; quase igual à 4
+90|3,8|-|0||"quando lembrar" não combina com "já resolvi"; "boa sorte com isso" estranho
+91|4,5,7,9|-|0||promessas de melhorar ("aprenderei", "farei melhor", "prometo"); quase igual à 1
+92|8|-|0||quase igual à 0
+93|7,8|-|0||"imagino que sim" estranho; "aprendi mais uma" afirma algo que talvez não aconteça
+96|7,9|-|0||"notícia boa é remédio/faz bem": afirmação de saúde
+97|-|-|0|momentos delicados|notícia triste/choque pede o cuidado de momento delicado
+98|3|-|0||presume que o gol foi do time dele (o jeito diz só "gol")
+99|0,1,4,6|-|0||"estude" não serve a quem já vai fazer a prova; "vai dar tudo certo" promete; "está preparado" afirma o que não sabe

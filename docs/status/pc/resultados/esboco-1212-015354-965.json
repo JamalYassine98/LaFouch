@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:54:40",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.6,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:00:04",
+ "minutos": 5.2,
+ "resumo": "Conferi as 200 situações da volta 6 (100 em PT, 100 em ES), li as 10 respostas de cada uma e gravei tudo no ramo `pc/esboco/esboco-1212-015354-965`. Não rodei prova nem teste, e não mexi em nada fora de `work/esbocos/stella-estudo/colheita/conferido/`.\n\n**Arquivo:** `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-dia-a-dia.jsonl`, com 174 linhas, uma para cada situação que muda. São 87 do PT e 87 do ES, e o campo `arq` diz de qual arquivo é cada uma. A pasta `_tmp/` com meus rascunhos ficou sem commit.\n\n**Números:**\n- **Lidas:** 200 situações, 2.000 respostas.\n- **Respostas tiradas:** 196 no PT e 191 no ES, 387 no total.\n- **Situações que saem inteiras:** nenhuma.\n- **Categorias corrigidas:** 18 linhas, 9 por língua, as mesmas nas duas. Há 7 que devem ir para `sentimento`: linhas 28 (irritado), 44 (triste), 45 (saudade), 46 (animado), 47 (preguiça) e 48 (tédio). As linhas 29 (não aguenta mais), 43 (ansioso) e 97 (notícia triste) devem ir para `momentos delicados`.\n- **Jeitos apontados:** o jeito 5 da linha 0 (o cliente chama o robô de \"senhor\") e os jeitos 2 e 9 da linha 43 (coração acelerado, aperto no peito: são sintoma físico, não só ansiedade).\n\n**Por que tirei respostas:**\n- **Promessas:** \"vou me esforçar\", \"prometo\", \"vai passar\".\n- **Afirmações de fato:** \"o áudio estava claro\", \"som claro\", \"entendi tudo\".\n- **Conselho de saúde:** \"beba água\", \"descansar faz bem\", \"procure um médico\".\n- **Cliente:** \"bem-vindo\", \"fique tranquilo\", \"vê-lo\" e \"atenderlo\" presumem o gênero. Nas linhas de cliente do PT e do ES usei esse critério mais rígido do que a regra literal do \"senhor\"; se não quiser, é só desfazer.\n- **Frases sem sentido ou duplicadas:** frases que não fazem sentido e as que repetem outra quase igual.\n- **Tradução errada no ES:** \"conversas\", \"sinvergüenza\".\n- **\"Senhor\" para o dono:** não tirei. O `COMO-SAO-OS-ROBOS.md` manda chamar o dono de \"senhor\"; só o cliente não pode ser tratado assim.\n\n**Ao dono:**\n1. Linha 74, a cor favorita do robô: as respostas citam cores diferentes (azul, verde, pôr do sol), então o robô diria uma cor diferente a cada vez. Tirei essas respostas. Elas poderiam dizer a cor do tema de cada robô (Semp, Titan, Lulinet…)?\n2. As categorias que mudei são decisão minha. Se o dono quiser manter \"dia a dia\" para triste, saudade e ansioso, é só ignorar o campo `categoria`.\n\n**Não precisa da sessão:** é só conferir o arquivo de saída.",
+ "voltas": 37,
+ "custo_usd": 1.4151742000000005,
+ "tokens": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 175552,
+  "cache_read_input_tokens": 3185322,
+  "output_tokens": 1284,
+  "falas": 31
+ }
 }
