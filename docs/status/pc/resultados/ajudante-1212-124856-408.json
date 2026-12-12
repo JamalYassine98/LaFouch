@@ -1,0 +1,15 @@
+{
+ "id": "ajudante-1212-124856-408",
+ "papel": "AJUDANTE",
+ "quem": "AJUDANTE",
+ "commit": "d26cb690aa96eeb686e949f1cf5b83524e7f8f03",
+ "ramo": "pc/ajudante/ajudante-1212-124856-408",
+ "pedido_em": "2026-12-12 12:48:56",
+ "comeco": "2026-12-12 15:50:48",
+ "onde": "nuvem",
+ "modelo": "haiku",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 5.83
+}
