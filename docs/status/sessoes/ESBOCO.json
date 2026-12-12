@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o Argus atende sem a reunião + a mesa dentro do Argus",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797115295.3263693,
+   "r": "esboço 13 escrito (esperando o dono)"
+  },
   {
    "t": 1797113483.8413913,
    "r": "guardada a decisão: os 6 robôs no Google"
@@ -40,10 +42,6 @@
   {
    "t": 1797099431.0831833,
    "r": "matéria 1 do leitor: formas e sentidos; a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%; o que segura: o gabarito repetido e as palavras soltas"
-  },
-  {
-   "t": 1797098042.1540282,
-   "r": "a junção e a língua da frase moram no leitor (o sistema de comunicação num lugar só); os materiais conferidos: o dicionário de formas (simplemma, MIT) e o de sentidos (Wordnet aberto pt 54 mil palavras CC BY-SA, es 37 mil CC BY)"
   }
  ],
  "leu": 1797100947.3037195,
