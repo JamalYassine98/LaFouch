@@ -72,3 +72,22 @@ def semelhanca(a, b):
 
 
 def mesma_coisa(a, b, minimo=MESMA): return min(semelhanca(a, b), semelhanca(b, a)) >= minimo   # nos dois sentidos: uma não cabe só por ser maior
+
+
+# A LÍNGUA DA FRASE (a fazer no plano do leitor; a conta das marcas morava em central/ponte_stella.py até 12/12): as palavras que só o espanhol
+# tem contra as que só o português tem, e a escrita própria de cada um (¿ ¡ ñ · ã õ ç). Frase sem marca nenhuma ("Pronto.") = None.
+_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí quedo atento necesita necesite algo usted saludo respeto nombre conocer amiga amigo'.split())
+_PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
+
+
+def lingua_marcas(frase):
+    """(as marcas do espanhol, as do português) na frase"""
+    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))
+    es = len(P & (_ES - _PT)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
+    pt = len(P & (_PT - _ES)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
+    return es, pt
+
+
+def lingua(frase):
+    """'pt', 'es' ou None (sem marca de língua nenhuma — quem usa decide o empate)"""
+    es, pt = lingua_marcas(frase); return 'es' if es > pt else 'pt' if pt > es else None

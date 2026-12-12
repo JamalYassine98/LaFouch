@@ -409,24 +409,12 @@ def etiqueta(robo, frase, lingua='pt'):
     return hashlib.sha1(('%s|%d|%s|%s' % (robo, v, lingua, f.lower())).encode('utf-8')).hexdigest()
 
 
-_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí quedo atento necesita necesite algo usted saludo respeto nombre conocer amiga amigo'.split())
-_PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
-
-
 def lingua_da(frase):
-    """em que língua o estúdio fala esta frase — pelas PALAVRAS dela (10/12 16:19: "Preséntemela cuando quiera." foi ao estúdio como
-    português, porque eu decidia só pela escrita ¿ ¡ ñ). Conta as palavras que só o espanhol tem contra as que só o português tem;
-    a escrita própria de cada um também conta. Empate = português (a língua em que o dono mais fala com os robôs)."""
-    es, pt = lingua_marcas(frase); return 'es' if es > pt else 'pt'
-
-
-def lingua_marcas(frase):
-    """(as marcas do espanhol, as do português) na frase — a conta de lingua_da, sem decidir o empate: a JUNÇÃO (aprende.junta, 12/12)
-    só chama de "outra língua" o pedaço que tem marca dela; frase sem marca nenhuma ("Pronto.") não é de língua nenhuma."""
-    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))
-    es = len(P & (_ES - _PT)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
-    pt = len(P & (_PT - _ES)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
-    return es, pt
+    """em que língua o estúdio fala esta frase — pelas PALAVRAS dela (10/12 16:19). A conta das marcas é do LEITOR (cerebro/leitor: lingua,
+    12/12); aqui só o empate: português (a língua em que o dono mais fala com os robôs)."""
+    if casa.cerebro() not in sys.path: sys.path.insert(0, casa.cerebro())
+    import leitor
+    return leitor.lingua(frase) or 'pt'
 
 
 def banco_le(CX):
