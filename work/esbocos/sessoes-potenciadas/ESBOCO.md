@@ -282,31 +282,69 @@ ouvido_gente.py só até a medida do sotaque).
 - CUIDADO DE COORDENAÇÃO: a ESBOCO da colheita (a outra conversa) está mexendo AGORA no cerebro/estudo.py e no aprende.py (o peso, a
   variação, a junção). A escola única não toca nesses arquivos sem combinar com ela pela mesa.
 
-**10 · O DESENHO DA CASA ARRUMADA (dono 11/12 21:44: "proponho você organizar TUDO" — "por que não estruturam dessa forma para as coisas de cada robô?") · esperando o "sim" do dono · nada movido**
-O método é o da casa da Stella (05/12, CADERNO §4): o desenho primeiro · PARTE 1 só caminhos (git mv + a linha no casa.py + os imports; o que o código faz não muda) · prova antes e depois · histórico só cresce · backup. PARTE 2 (depois de terminar a leitura do item 9): juntar os duplicados família por família, cada saída com o "sai" do dono.
-```
-work/stella/
-  casa.py            o endereço de tudo + AS listas únicas (ROBOS, OLHOS) — todo o resto lê daqui (as regras da nuvem e as funções: lista GERADA daqui)
-  CADERNO.md
-  central/           o corpo que roda no PC e na nuvem: plantão, ponte, lugar, saúde, presença, quem, dono, estuda, olho com motor (trabalho,
-                     olho_nuvem), vídeo, escudinho, nuvem/
-  cerebro/           o pensar: escada, cotas, ciclo, estudo, aprende, consultas (ferramentas), guarda, conversas (memoria), ata, caderno,
-                     caminhos, confere, placar
-  memoria/           o que se guarda e se busca: índice, camadas, planos/<ofício>.md, os livros (hoje work/stella/conhecimentos)
-  sentidos/          DA STELLA, para os seis (plano dos seis robôs, aprovado 10/12 11:05: "mãos e câmera da Stella"): as mãos, o aparelho,
-                     a câmera, o dedo, a sala ao vivo — hoje em robos/argus/maos, motor/dedo.py, setor_app/ao_vivo.py
-  ferramentas/       voz, gesto (como hoje)
-  provas/            as provas da Stella (as de cada robô vão para a pasta dele)
-  robos/<robô>/      O MOLDE, igual para os seis:
-     identidade/       a ficha, o rosto, os vídeos (como hoje)
-     voz/  gesto/      o timbre e os gestos DELE (como hoje)
-     corpo/            como ele atende: o jeito de pensar (pede_stella) e a conversa (o vigia, hoje em central/)
-     oficio/           as ferramentas do ofício DELE — Argus: a conferência (motor, setores app/site/nuvem, retratos, selos, dados, estudo);
-                       Semp: o estúdio e o marketing; Titan: os preços e o câmbio…
-     provas/           as provas dele (a de raciocínio, hoje em cerebro/prova/argus.json; as do ofício, hoje em robos/argus/provas)
-```
-O que NÃO sai do cérebro: as lições, os casos e as conversas de cada robô — a memória é da Stella, compartilhada pelos seis (dono 09/12 21:13); lá cada linha diz de qual robô é.
-Fora da casa: os esboços de tela do Semp (robos/semp/esboco_*.jpg, p1.py, hoje.py…) → work/esbocos/semp/ · .claude/agents = um arquivo por olho da casa.OLHOS (ESBOÇO, APP, SITE, NUVEM, PC, RETRATOS, AJUDANTE + o olho que fala com o dono, quando o dono der o nome); plantas.md e ideias.md saem (o que plantas.md diz vai para retratos.md).
+**10 · A ORGANIZAÇÃO DE TODAS AS FUNÇÕES, PELO FLUXOGRAMA (dono 12/12 09:14: "agora elabore a sua organização de todas as funções") · ESBOÇO, esperando o dono · nada movido**
+(substitui o desenho de 11/12 21:44, que separava a memória em casas — superado pelas falas 336–340 e pelo fluxograma de 12/12)
+O MAPA é o circuito (sessoes-potenciadas/circuito.png, 12/12): cada CAIXA do desenho = UM lugar no código; cada FIO = UM caminho. O que está no
+desenho e não existe = a fazer; o que existe e não está no desenho = lixo ou ponta solta; duas peças para uma caixa = o duplicado que se junta.
+AS REGRAS (do dono): um Argus só — a nuvem é a casa, o PC faz o mesmo mais rápido (08:59) · melhorar o que existe, novo só o que é novo (09:02)
+· estudar as funções e depois juntar, para não quebrar (fala 341) · a cada família: backup em ramo → ler as peças por dentro → fica a que
+funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → mostrar ao dono o que sai e por quê → só então sai.
+
+**A · CAIXA POR CAIXA** (hoje → como fica · os achados dos itens 9, 11 e 12)
+1. A CASA (casa.py) — o endereço e AS listas: ROBOS, OLHOS, APELIDOS, CORPOS, sem_acento, olho, ref (feito 11–12/12). FALTA (D1): as listas
+   da NUVEM (functions/sala.js, teste-sala.js, mesa.js, firestore*.rules, tools/regras-teste.py, setor_nuvem/regras.mjs — ~10 linhas com
+   IDEIAS) passarem a ser GERADAS da casa, nunca escritas à mão.
+2. A CENTRAL (central/) — tudo passa por ela. Hoje: ponte_stella (conversa, presença, crachá, recado), lugar (o corpo da nuvem), plantao (o
+   PC), saude, dono, quem, video, nuvem/mesa.py. Juntar: A CAIXA ÚNICA de pedidos (D6: 4 caixas → 1; onde mora: A ANALISAR) · O CRACHÁ (D14:
+   5 jeitos → 1 função) · O CÓDIGO NOVO CHEGA (D3/D9: 4 caminhos — atualiza_argus, ha_codigo_novo, ponte.recarrega, o reload do vigia → 1) ·
+   A PLACA OCUPADA (D8: 2 → 1). A régua do "um Argus só": tudo que hoje só o PC faz é listado e ganha o mesmo caminho na nuvem — hoje só
+   chamar/avisar uma sessão (pede_local); a voz nova e o estudo de som são da placa (dono 09:11).
+3. A MEMÓRIA (memoria/) — UMA memória, UM caderno, a porta da nuvem (guarda.py) e a busca (indice.py); o ofício é ETIQUETA; Sabe · Estuda ·
+   Conversas · Ofícios = os nomes das partes. Hoje espalhada: cerebro/aprende (lições, fichas, fatos, casos, prontas), cerebro/memoria
+   (conversas), cerebro/caderno (vereditos), cerebro/ata, memoria/camadas (o dia), memoria/planos (no git), conhecimentos/ (livros),
+   BASE.md "Onde fica" (D5, repete caminhos.py e o livro 02). Fica: tudo em memoria/, refazendo a 1b POR CIMA do main de hoje (o ramo
+   esboco-1211-173801 não junta mais); os planos pela porta da nuvem (regra liberada, fala 334). COM A OUTRA ESBOCO (ela mexe agora no
+   aprende.py e no estudo.py).
+4. O CÉREBRO (cerebro/) — escada (a ÚNICA: memória → Groq → Haiku → Sonnet → Opus, o teto do lugar, as regras do ofício antes), confere,
+   ferramentas (as consultas), caminhos, placar, ciclo, consulta. Juntar: QUEM PAGA (cotas.bolso + trabalho.conta/teto_hoje/CREDITO_ATE +
+   olho_nuvem.TETO_USD + estudo.orcamento_claude → um bolso; POR ÚLTIMO, dono 06:53) · o Groq sai do uso "dentro" · os comentários velhos
+   (P1/P8: "30 em 30 min", "conta da LOJA", "só os degraus grátis", "8 olhos do aro").
+5. O LEITOR DA FRASE (a fazer, no cérebro) — absorve as 7 cópias de "ler as palavras" (D4: aprende.palavras, confere.palavras,
+   indice.palavras, ferramentas._palavras, vigia._palavras, pede_stella._palavras, caminhos._n) e as palavras soltas da escada (_MEXE,
+   _LEVE, peso). Não se juntam antes dele: juntar e depois trocar = fazer duas vezes. COM A OUTRA ESBOCO.
+6. A ESCOLA ÚNICA — UM motor do método (livros → pista → controle → prova em quem nunca viu, com "dúvida" → o dono julga) e as matérias:
+   ouvido/voz (regua/aprende, ouvido), leitor, junção, escada. Hoje: cerebro/estudo.py (texto) + a régua da voz + 56 estudos avulsos em
+   esbocos/voz-qualidade/medir que reescrevem o separador, a prova e a dúvida em cada arquivo (S2). Fica: o motor num lugar só; os estudos
+   avulsos ficam como histórico. O "onde estuda" (central/estuda.py: o script na placa) fica na central. Os 4 "estudo" (S4) ganham nomes
+   que não se confundem. O dono julga por UM caminho (S5: hoje dois).
+7. OS SENTIDOS (da Stella, para os seis) — o ouvido e a voz (ferramentas/voz), o gesto, as mãos (robos/argus/maos, motor/dedo,
+   setor_app/ao_vivo — as três mãos NÃO são duplicado, item 2). Juntar na voz (S3): o sem-acento (confere._norm, regua_forte.norm →
+   casa) · as VOGAIS (3 → 1) · a sílaba forte (2 → 1) · a conta que roda e é jogada fora (sons.medir, jeito 1) só com o dono. Testar com o
+   PC ligado (a voz é da placa).
+8. O ARGUS (robos/argus) — o corpo (vigia + pede_stella) e o OFÍCIO = a conferência (motor/, setor_app, setor_site, setor_nuvem,
+   retratos, selo). Juntar: A GUARDA DA LIMPEZA ÚNICA (D13: deadcode.py, remendos.py, limpeza.py e a cobertura do explorador/mapa_telas →
+   UMA guarda, a motor/limpeza.py, que passa a olhar também work/stella e tools/ — é ela que impede o lixo de voltar) · AS CÓPIAS DE
+   TRABALHO (D7/D12: plantao.prepara, estuda.copia, trabalho.comeca, esboco._monta → 1) · P5 (aparelhos.MODOS ainda com o tema claro) ·
+   P6 (github.sobe_versao com push -f, contra o NUNCA do olho) · P7 (perigo.py barra salvar/enviar para toda mão).
+9. OS OLHOS (Claude Code) — central/trabalho.py vira olho.py (D10: "olho" quer dizer quatro coisas) e o olho_nuvem.py deixa de trocar peças
+   por cima (só diz o que muda na nuvem). Se o olho é uma sessão por pedido ou a ferramenta usada direto: A ANALISAR (dono 09:11).
+   .claude/agents: um por olho (sai plantas.md e ideias.md; entra retratos.md).
+10. OS OUTROS ROBÔS — robos/semp/*.py (21 roteiros de tela: p1, p1b, p1c, hoje, hoje2… são esboços) → work/esbocos/semp/ (fora da casa).
+11. AS PROVAS (provas/, ~110) — acompanham cada família (a prova da família mexida acertada no mesmo passo); a de cada robô vai para a pasta dele.
+
+**B · A ORDEM DAS FAMÍLIAS** (uma por vez, cada uma testada no app antes da próxima)
+1. Nomes e listas — feito em parte (nomes das sessões, quem tem corpo, sem-acento na conferência e nos caminhos); falta D1 (as da nuvem).
+2. A caixa única e o olho único — primeiro a ANÁLISE dos dois pontos (dono 09:11); é a ponta solta do Argus com o PC desligado.
+3. O código novo chega, o crachá e as cópias de trabalho (o corpo igual no PC e na nuvem).
+4. A guarda da limpeza única — depois dela, o lixo não volta sem ser visto.
+5. A memória: uma pasta, um caderno — com a outra ESBOCO.
+6. Os sentidos (a voz) — com o PC ligado.
+7. A escola única.
+8. O leitor da frase (absorve D4) — com a outra ESBOCO.
+9. Quem paga — por último (dono 06:53).
+
+**C · O QUE AINDA NÃO LI POR DENTRO** (leio a família inteira antes de mexer nela): setor_app, setor_site e setor_nuvem por dentro · maos
+por dentro · robos/semp · os 4 jeitos do crachá · as provas · functions/ e as regras · o corpo de tools/status.py e tools/bateria.py.
 
 ## FEITO 11/12 20:xx — O NOVO ARGUS, o que entrou (dono 19:41: "pode implementar tudo… NÃO faça conferências ou simulações") · backup: backup-2026-12-11-antes-novo-argus
 - **A bateria nova** (tools/bateria.py, a mesma função `mede`, sem cópia): renascer quando G ≥ R (o que já gastou relendo o que cresceu ≥ o custo de nascer) ou parada > 1 h com acordar mais caro que nascer; preços medidos (LER 0,05 · ESCREVER 2); diz o MOTIVO. Saiu o limite fixo N ≤ 20. Sem o registro da conversa (esta sessão da nuvem: "não achei a conversa", visto 19:45), só a pausa fala (`sem_medida`). O `status.py` mostra o conselho também no `comeco`; o Argus lê o motivo (pede_stella._andamento).
