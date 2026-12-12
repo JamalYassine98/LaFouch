@@ -665,7 +665,7 @@ que acorda em segundos para a CONVERSA dos 6 robôs (Memória → Groq → Claud
 Decidido 19:11: todos os robôs no Google. Falta medir o cold start e o grátis (as 3 travas: PC primeiro, livro das cotas → modo recado,
 máximo de máquinas).
 
-PARTE 3 — A MESA DENTRO DO ARGUS (muda tela: esboço montável com Retrato × Proposta, quando chegar a vez; a mesa NÃO sai antes de o
+PARTE 3 — A MESA DENTRO DO ARGUS (muda tela: Hoje × Proposta em work/esbocos/mesa-no-argus/ — 1-stella.jpg: o cartão Mesa sai da Stella; 2-argus.jpg: os "Esboços para aprovar" vão para o escritório do Argus, onde as câmeras já moram; o montável vem antes de implementar; a mesa NÃO sai antes de o
 Argus estar completo — dono 11/12 17:36): o senhor fala com o Argus; quando ele precisa da sua tela, ELE abre a sala (o mesmo
 sala_entra de hoje, pedido por ele) e pergunta "Posso ir até a sua tela? · Pode ›" (o 'puxa' que já existe); os 8 olhos trabalham
 nos cômodos deles (passo 2 do "ver os olhos trabalhando"); ao terminar ele devolve a tela e fecha a sala. O botão "Reunião" de hoje
