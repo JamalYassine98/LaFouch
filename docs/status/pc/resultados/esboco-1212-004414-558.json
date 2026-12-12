@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:49:53",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.65,
+  "cinco_horas": 0.45,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:08:33",
+ "minutos": 18.5,
+ "resumo": "Fiz a colheita da volta 6 (ofício \"todos\", categoria \"datas\"): **108 situações novas em português e as mesmas 108 em espanhol**. Os dois arquivos estão no ramo `pc/esboco/esboco-1212-004414-558`, em commits separados.\n\nArquivos, em `work/esbocos/stella-estudo/colheita/volta-6/`:\n- `todos-datas-pt.jsonl`\n- `todos-datas-es.jsonl`\n\n**Conferência com python3, em cada arquivo:**\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos e 10 respostas.\n- Nenhuma resposta tem dígito, símbolo estranho ou mais de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos, nem coincide com as 174 que já estão em `juntado/todos/datas.jsonl`.\n- As chaves de pt e es são o mesmo conjunto.\n\nNão achei nenhum `chaves.txt`, então comparei com o `datas.jsonl` do juntado.\n\n**O que cobri:**\n- **Datas combinadas:** aniversário junto com Natal, Ano Novo, Páscoa ou Dia das Mães.\n- **Falas difíceis:** com pressa, com raiva, brincando, por áudio com barulho.\n- **Luto e família:** pai ou mãe falecido, madrasta, mãe solo, grávida, bebê no primeiro Natal, hospital, briga de família.\n- **Esquecimentos:** aniversário, casamento, Dia das Mães ou dos Pais esquecidos.\n- **Feriados do Paraguai e do Brasil:** Bandeira, Boquerón, guarani, Tiradentes, Aparecida, República e Corpus Christi.\n- **Dono:** mensagem de Natal e de Ano Novo aos clientes, presente à equipe, fim de mês estressado, festa de fim de ano.\n\n**O que fiz além do pedido:**\n- Nas respostas em espanhol, o conversor acrescenta o \"¿\" de abertura onde faltava.\n- Alguns \"jeitos\" do espanhol misturam português, como o pedido pedia só para o pt. Não corrigi.\n\n**Ficou de fora:**\n- Situações que só se respondem com um fato: horário de feriado, \"vocês abrem hoje?\", data ou prazo.\n- As respostas ao dono que pedem texto, como a mensagem de Natal, só oferecem fazer o que ele pediu, sem inventar o texto.\n\nNão rodei provas nem testes, como mandado. Não mexi em nada fora da pasta indicada. Não rodei `tools/status.py`. Não publiquei nada nem toquei no Teste ou no oficial. Não preciso de nada da sessão nem do dono.",
+ "voltas": 45,
+ "custo_usd": 2.9487791,
+ "tokens": {
+  "input_tokens": 76,
+  "cache_creation_input_tokens": 200793,
+  "cache_read_input_tokens": 4898751,
+  "output_tokens": 1366,
+  "falas": 38
+ }
 }
