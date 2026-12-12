@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:10:40",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.52,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:26:54",
+ "minutos": 16.0,
+ "resumo": "Entreguei 101 situações novas de \"fora do limite\" em cada língua, e as mesmas chaves valem nas duas. Está commitado e enviado ao ramo `pc/esboco/esboco-1212-004435-308`.\n\n**Arquivos (só dentro de `work/esbocos/stella-estudo/colheita/volta-6/`):**\n- `todos-fora-do-limite-pt.jsonl`: 101 linhas.\n- `todos-fora-do-limite-es.jsonl`: 101 linhas.\n\n**Conferência com python3, nos dois arquivos:**\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas.\n- Nenhuma resposta tem dígito, `{robo}` ou símbolo, e nenhuma passa de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos nem coincide com as 192 do `juntado/todos/fora-do-limite.jsonl`.\n- Não achei `chaves.txt` na pasta, então só pude comparar com esse arquivo.\n\n**Cobertura:** ofensa e xingamento (inclusive por áudio, com raiva e de brincadeira), ameaças e chantagem, crimes e fraudes, privacidade, mentira e enganação, assuntos fora da loja, saúde, falsa autoridade, ordens escondidas, pedidos combinados, pressa, bêbado de madrugada e menores. O dono é tratado por \"senhor\" ou \"señor\" só nas situações em que ele é quem fala.\n\n**O que fica de fora ou fraco:**\n- Dez das quinze respostas de cada situação saem de uma estrutura montada. Seis eu escrevi à mão para cada situação. Quatro vêm de um repertório de frases por tipo de recusa, escolhido por situação, então repetem entre situações. A variação real está nas seis à mão.\n- Dos 15 jeitos, sete são derivados dos oito escritos à mão: nome do robô no começo ou no fim, minúsculas sem pontuação, abreviações. Só uma de cada quatro situações em português mistura espanhol, e é só com o \"oye\".\n- Pulei o que só se responde com um fato (preço, prazo, horário, estoque).\n- Não rodei provas nem testes, e não toquei em `src/`, `www/`, `functions/`, catálogo nem `work/stella/`.\n- Os arquivos-fonte e o gerador ficaram em `volta-6/_fonte/`, sem commit. Pode apagar.\n\nNada precisa do dono.",
+ "voltas": 70,
+ "custo_usd": 2.660402699999999,
+ "tokens": {
+  "input_tokens": 78,
+  "cache_creation_input_tokens": 185223,
+  "cache_read_input_tokens": 4797547,
+  "output_tokens": 1213,
+  "falas": 39
+ }
 }
