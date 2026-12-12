@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da colheita na memória pela ficha (refeito)",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797069363.0695274,
@@ -44,17 +46,17 @@
    "r": "estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido"
   }
  ],
- "leu": 1797069213.6463504,
+ "leu": 1797071129.6654522,
  "bateria": {
-  "C": 303388,
+  "C": 305473,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 364228,
-  "N": 68.0,
-  "passos": 118,
+  "G": 397955,
+  "N": 66.9,
+  "passos": 123,
   "renascer": false,
   "motivo": null,
-  "em": 1797069363.1017127
+  "em": 1797071130.429198
  }
 }
