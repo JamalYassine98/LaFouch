@@ -1,0 +1,10 @@
+{
+ "id": "esboco-1211-222720-922",
+ "papel": "ESBOCO",
+ "tarefa": "A COLHEITA (dono 11/12 22:05-22:20, falas 312-314 em work/esbocos/PROPOSTAS-DO-DONO-11-12.md; o desenho: as duas últimas partes de work/esbocos/stella-estudo/ESBOCO.md; o jeito e o ofício de cada robô: work/stella/robos/COMO-SAO-OS-ROBOS.md — leia os três antes). É material de ESTUDO para a memória da Stella: não entra em uso, nada é aplicado. NÃO mexa em nenhum arquivo fora da pasta indicada, NÃO rode provas nem testes, NÃO toque em src/, www/, functions/, catalogo nem work/stella/. A ELIA FICA DE FORA (dono 11/12 14:18). Sem Groq.\nO SEU PEDAÇO (só copiar, sem pensar nada): a LISTA DO ESTUDO da Stella mora na nuvem do cérebro (work/stella/cerebro/estudo.py, le()). Rode, nesta pasta:\npython3 -c \"import sys; sys.path.insert(0, 'work/stella/cerebro'); import estudo, json; L = estudo.le(); open('work/esbocos/stella-estudo/colheita/estudo-lista.jsonl', 'w', encoding='utf-8').write(''.join(json.dumps(x, ensure_ascii=False) + chr(10) for x in L)); print(len(L))\"\nSe der erro (sem crachá, sem internet), escreva o erro no resumo e pare — NÃO invente a lista. Deu certo: git add só esse arquivo, commit e push do ramo, e no resumo diga quantos itens e quantos por área.\n",
+ "commit": "f56e61bb9ef4e16330246a8981d1b4bed82c28b2",
+ "quem": "ESBOCO",
+ "em": "2026-12-11 22:27:20",
+ "modelo": "haiku",
+ "estudo": true
+}
