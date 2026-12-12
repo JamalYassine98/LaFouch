@@ -27,3 +27,11 @@ medido neles: certo · errado · não respondeu.
 erro de digitação; e então a ficha. Primeiro ENTENDER (medível já com a colheita); depois FORMULAR (a junção, com o vocabulário que ele
 aprendeu). Material: a colheita, as conversas reais, listas abertas (com a licença conferida) e, só com a autorização e o teto do dono,
 colher exemplos com o Claude.
+
+**A matéria 1 — as formas e os sentidos (entende.py, 12/12):** `unidades` (a forma base de cada palavra + os sentidos dela, os mesmos em pt
+e es) e `Perfis` (o perfil de cada situação aprendido dos jeitos dela; a nota de uma frase nova; "dúvida" quando a melhor não ganha da
+segunda). Os dicionários ficam fora do projeto: `pip install simplemma wn` e o Wordnet em ~/.stella/wn (ou STELLA_WN); sem eles, só as formas.
+**A medida de 12/12 (medir.py, os mesmos 20% guardados):** palavras iguais (a parte 1): certo 22,6% · errado 9,8% · não respondeu 67,6%.
+O perfil, sempre respondendo a melhor: certo 30,3% · errado 68,8%; com a régua da dúvida (errar ≤ 5%): certo 8,6% · errado 3,4% · dúvida 88%.
+Numa amostra de 3.000: a situação exata 31,8% · a CATEGORIA certa 59,9% · a certa entre as 5 primeiras 48,2% — o gabarito tem a mesma
+situação repetida por ofício, língua e para quem (ex.: "cumprimentar de manhã" de todos para o dono e para o cliente, e "dono diz bom dia" do Argus).

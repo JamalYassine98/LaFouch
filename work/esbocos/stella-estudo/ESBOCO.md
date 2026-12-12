@@ -378,3 +378,10 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   Parte dos "errados" é o gabarito: jeito em espanhol dentro da situação em português; a MESMA situação com nomes diferentes no ofício e em
   todos ("ser-mais-direto" × "dono-pede-para-ser-direto"). O "não respondeu" é a leitura por palavras iguais: sem significado (sinônimo,
   outra forma de dizer) ela não acha. A colheita NÃO entrou na nuvem.
+
+## O LEITOR NA ESCOLA · MATÉRIA 1, AS FORMAS E OS SENTIDOS (12/12, dono "pode continuar") — cerebro/leitor/entende.py · a medida no LEIA.md
+- Material: simplemma (as formas, MIT) e o Wordnet aberto (os sentidos: pt 54 mil palavras CC BY-SA, es 37 mil CC BY), fora do projeto.
+- O que ele aprende da colheita: o PERFIL de cada situação (as formas e os sentidos típicos dela). Medido nos mesmos 20%: a situação exata
+  31,8% (antes 22,6%), a CATEGORIA certa 59,9%, a certa entre as 5 primeiras 48,2%. Com a régua da dúvida para errar ≤ 5%, só 8,6% de certo.
+- O que isso diz: ele já acha a ÁREA certa na maioria; o que o segura é (1) o gabarito repetido — a mesma situação em vários ofícios, línguas e
+  para quem, com nomes diferentes — e (2) só formas e sentidos soltos, sem as palavras juntas (a expressão). Nada entrou na memória da nuvem.
