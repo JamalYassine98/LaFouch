@@ -634,3 +634,41 @@ Limite que não muda: o Android emulado precisa de KVM, que o Cloud Run não tem
 - PARTE 1 PROVADA NO CELULAR (12/12 17:26): com o PC desligado, o Argus da nuvem chamou a ESBOÇO na própria máquina, ela contou 11 telas, a conferência por código passou e a resposta chegou no chat. Feitos também: um Argus para a mesa e o chat (função no teste), o B14 (app v688), a fala do olho no chat (vigia.fala_do_olho), a resposta "PARA O DONO" curta, o Argus sem commit e a máquina leve (o programa dos olhos baixado no 1º olho — acordou rápido de novo às 17:43).
 - PARTES 2 e 3: ESPERAM (dono 12/12 18:23: "Recomendo esperar a parte 2 e 3, por que se quebrar eu não vou ter como chamar vocês, para consertar"). A parte 2 sem chave nova: o olho-nuvem fica só para os pedidos das sessões e sai o relógio de 15 min (com a chave de escrita no GitHub só quando o repositório ficar privado). A parte 3 (a conversa para o lafouch-stella) fica na gaveta até haver motivo de verdade.
 - PARA O LEITOR (a outra sessão): a escada escolhe o motor por listas de palavras — "NÃO mude nada no projeto" foi lido como "mudar" e o olho foi ao Opus (12/12 17:26); e "usou a memória?" depois de um bom dia é sobre a resposta anterior. Quando o leitor estiver pronto, a escada.peso pergunta a ele no lugar das listas (um lugar só).
+
+**13 · O ARGUS ATENDE SEM A REUNIÃO, E A MESA DENTRO DO ARGUS (dono 12/12 19:12–19:40: "se eu escrever ao Argus sem abrir a mesa de reunião ele fica pensando infinito" · "ela era para ser dentro do argus" · "Esboço disso por favor") · ESBOÇO, esperando o dono · nada mexido**
+
+O QUE FOI VISTO (diagnóstico da nuvem, 19:15): presenca/argus/nuvem = {on: true, desde 18:52} com a mesa já fechada; a função
+stellaMesa leu "on" → decide() = 'nuvem' → não liga o escritório → a conversa fica "novo" e o app espera até 75 min. E uma conversa
+presa em "recebido": a máquina da mesa a pegou, virou pedido ao olho (_pendente, guardado SÓ no disco da máquina) e a máquina saiu.
+
+AS RAÍZES (não o sintoma):
+- R1 · a marca "na nuvem" só se apaga quando a mesa termina direito (lugar.na_nuvem, finally). Máquina derrubada (SIGTERM do Cloud Run,
+  queda) = marca ligada para sempre. O PC não tem esse defeito porque grava pela conexão viva ("ao desconectar"); a nuvem grava por REST.
+- R2 · a mesa fecha → o corpo sai, mesmo com um olho trabalhando para o chat: o trabalho pendente morre com o disco da máquina.
+- R3 · nada no pedido diz QUAL corpo o pegou: uma conversa "recebido" de um corpo que morreu não tem quem a termine.
+
+PARTE 1 — o conserto por dentro (nenhuma tela muda; regra 6b):
+1. A MARCA VIVA, num lugar só (lugar.py): a mesma função que marca passa a gravar {on, desde, visto}; o laço do chat (que já roda a cada
+   3 s) renova o "visto" a cada 30 s. A função (stellamesa.js decide, via ioMesa.nuvemOn) só aceita "na nuvem" se visto < 90 s;
+   senão age como hoje sem a mesa: liga o escritório. Sai o "on" solto como prova de vida.
+2. A SAÍDA LIMPA: o corpo apaga a marca também no SIGTERM (o Cloud Run avisa antes de derrubar) — o finally passa a rodar sempre.
+3. UM CORPO SÓ ATÉ O FIM: a reunião fecha → se há olho trabalhando ou conversa pendente, o MESMO corpo continua como escritório
+   (o laço do no_escritorio que já existe: sai depois de 3 min parado e sem trabalho) — em vez de duas saídas diferentes.
+4. QUEM PEGOU: o pega() grava no pedido o corpo que o pegou (o id da execução). Ao nascer, o escritório devolve a "novo" as conversas
+   "recebido" do robô cujo corpo não existe mais (e o PC fora) — elas são atendidas de novo, nunca duas vezes (o pega é atômico).
+   A regra do stellaPedidos aceita esse campo e essa volta só do crachá do próprio robô (NUVEM: firestore.rules + regras-teste).
+5. A TRAVA (Argus): a prova de vida velha → a função liga o escritório; o corpo derrubado → marca apagada; a conversa órfã → atendida.
+O que muda para o senhor: escrever ao Argus sem abrir nada → a máquina acorda (~80 s a primeira, hoje) e ele responde.
+
+PARTE 2 — o BALCÃO (a conversa rápida; esboço próprio depois da parte 1): um serviço do Google na casa da Stella, sempre montado,
+que acorda em segundos para a CONVERSA dos 6 robôs (Memória → Groq → Claude); o trabalho pesado continua indo à oficina (o escritório).
+Decidido 19:11: todos os robôs no Google. Falta medir o cold start e o grátis (as 3 travas: PC primeiro, livro das cotas → modo recado,
+máximo de máquinas).
+
+PARTE 3 — A MESA DENTRO DO ARGUS (muda tela: esboço montável com Retrato × Proposta, quando chegar a vez; a mesa NÃO sai antes de o
+Argus estar completo — dono 11/12 17:36): o senhor fala com o Argus; quando ele precisa da sua tela, ELE abre a sala (o mesmo
+sala_entra de hoje, pedido por ele) e pergunta "Posso ir até a sua tela? · Pode ›" (o 'puxa' que já existe); os 8 olhos trabalham
+nos cômodos deles (passo 2 do "ver os olhos trabalhando"); ao terminar ele devolve a tela e fecha a sala. O botão "Reunião" de hoje
+vira só o lugar de ver as câmeras.
+
+ORDEM: parte 1 (agora, se o senhor disser) → parte 2 (esboço) → parte 3 (esboço montável). Cada parte testada na mesa.
