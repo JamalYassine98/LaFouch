@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "versão da nuvem: o recado/chamada pela caixa que o PC e a nuvem enxergam",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/central/olho_nuvem.py"
+ ],
  "ultimas": [
   {
    "t": 1797076086.0186124,
