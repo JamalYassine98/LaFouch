@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:33:08",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.55,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:35:11",
+ "minutos": 1.9,
+ "resumo": "Conferi a volta 6, \"todos / ordem geral\", nas duas línguas. Foram 101 situações em PT e 101 em ES, com 10 respostas cada, 2.020 no total. Não rodei nenhuma prova nem teste, e não mexi em nada fora da pasta indicada.\n\n- **Respostas tiradas:** 19, em 18 linhas. Os motivos foram:\n  - **Fala fria ou ríspida:** \"Resposta seca\" e \"Não digo mais nada\", entre outras.\n  - **Português ou espanhol errado:** \"Mando é com o senhor\", \"Pasa, señor\", uma resposta sem verbo.\n  - **Dono na terceira pessoa:** respostas que falam do senhor como se ele não estivesse ouvindo.\n  - **Despedida fora de lugar:** \"Até logo\" quando o dono vai dormir.\n- **Situações fora, categorias corrigidas, jeitos de dizer apontados:** nenhuma de cada. Todas estão na categoria \"ordem geral\" e servem como estão.\n- **Fatos inventados:** não achei nenhum.\n- **\"Senhor\":** todas as 202 situações são faladas ao dono, não ao cliente. Pelas regras dos robôs, \"senhor\" para o dono é o certo, então não marquei.\n- **Ao dono:** a situação \"pode fazer sem me perguntar\" (linha 24, PT e ES). As respostas prometem executar \"sem perguntar\" de forma absoluta. As regras exigem o \"sim\" do dono para mudar preço, cupom, publicar, dinheiro ou apagar. O dono decide se a frase deve trazer essa ressalva. Deixei a linha sem respostas marcadas.\n\nGravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-ordem-geral.jsonl`, com 19 linhas. Está commitado e enviado no ramo `lf-pc/esboco/esboco-1212-012225-866`.\n\nNão precisa de nada da sessão da nuvem além de aplicar essas marcações.",
+ "voltas": 25,
+ "custo_usd": 0.7822465,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 119752,
+  "cache_read_input_tokens": 1754305,
+  "output_tokens": 1102,
+  "falas": 22
+ }
 }
