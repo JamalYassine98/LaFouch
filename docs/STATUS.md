@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | ver os olhos trabalhando, passo 1: o andamento do pedido (a Stella trabalhando no lugar do pensando…) | firestore.rules, firestore.teste.rules, work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, work/stella/central/lugar.py |
 
 ## Fila
 

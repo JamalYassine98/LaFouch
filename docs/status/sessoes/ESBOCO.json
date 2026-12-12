@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "ver os olhos trabalhando, passo 1: o andamento do pedido (a Stella trabalhando no lugar do pensando…)",
+ "arquivos": [
+  "firestore.rules",
+  "firestore.teste.rules",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/central/lugar.py"
+ ],
  "ultimas": [
   {
    "t": 1797110633.3460233,
