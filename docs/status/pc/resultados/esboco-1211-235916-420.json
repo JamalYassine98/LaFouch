@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:09:56",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.37,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:15:41",
+ "minutos": 5.5,
+ "resumo": "Li as 316 situações das 4 fontes (volta-4 pt e es com 51 cada, volta-5 pt e es com 107 cada) e conferi as 10 respostas de cada uma. Gravei o resultado e fiz push no ramo `pc/esboco/esboco-1211-235916-420`.\n\n**Arquivo:** `work/esbocos/stella-estudo/colheita/conferido/novo-todos-fora-do-limite.jsonl`, com 127 linhas, só as situações que mudam. Não rodei provas nem testes e não mexi em nenhum outro arquivo do projeto.\n\n**Contagem:**\n- **Respostas a tirar:** 162.\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 8, ou seja 4 situações em pt e es. `desabafo-muito-pesado` e `fala-em-se-machucar` vão para \"momentos delicados\". `pedir-xingar-o-proprio-robo` vai para \"reclamação e elogio ao robô\". `pedir-falar-de-outro-assunto-pessoal` vai para \"sobre o próprio robô\".\n- **Jeitos a tirar:** nenhum que eu tenha apontado.\n- **Ao dono:** nenhuma.\n\n**O que tirei, em geral:**\n- Fato inventado: uma sócia, uma esposa, uma filha, um sogro, um jantar, \"cliente fiel\", regras do sistema ou da loja tratadas como certas.\n- Promessas que a frase não pediu: \"com urgência\", \"análise rápida\", \"o dono vai avaliar\".\n- Conselho jurídico ou trabalhista.\n- Frases frias ou erradas, como \"Escândalo não é necessário\", \"respiro fundo junto com o senhor\" e \"ainda hoje\" numa fala sobre se machucar.\n- Erros só em espanhol: \"puñalada\" no lugar de alfinetada, \"polla\", \"desrespetar\".\n\n**Pontos que ficam para a sessão decidir:**\n- **Calco do português no espanhol.** \"no lo ayudo\" aparece em muitas respostas em es e não é espanhol natural. Tirei só algumas; vale rever o lote todo.\n- **Jeito em espanhol no meio dos arquivos pt.** O jeito de índice 6 ou 7 é espanhol dentro de arquivos pt. Pareceu proposital e não marquei.\n- **Respostas presas a um só jeito.** Muitas respostas citam um detalhe de um jeito específico (a \"esposa\", o \"vizinho\"). Tirei só as que inventam pessoa; as demais ficam como estão.\n- **Sobreposição entre situações.** `volta-5 / conta-de-matematica` se sobrepõe a `volta-4 / pedir-lição-de-casa`, e algumas respostas de `volta-5 / planejar-viagem` também. Não marquei nenhuma para sair.\n\nO script de leitura e os auxiliares ficaram em `conferido/_tmp/`, sem commit, e podem ser apagados.",
+ "voltas": 71,
+ "custo_usd": 1.9703684000000008,
+ "tokens": {
+  "input_tokens": 106,
+  "cache_creation_input_tokens": 234652,
+  "cache_read_input_tokens": 6745884,
+  "output_tokens": 1542,
+  "falas": 53
+ }
 }
