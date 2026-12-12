@@ -2,7 +2,7 @@
 
 Base: o app REAL (Teste v692, src/nucleo/conversa.js + chat-unico.js) com os aprovados (chat único 08/12; a resposta sai de onde
 quem fala está, 08/12; a sua fala acima da caixa até responderem, 05/12; a Stella trabalhando v689; a mesa dentro do Argus 12/12).
-Pranchas: 1-fechado.jpg · 2-aberto.jpg (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
+Pranchas: 1-fechado.jpg · 2-aberto.jpg (versão WhatsApp, 20:40; a da faixa fina foi recusada) (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
 
 O QUE O DONO VIU (celular, 12/12 20:24–20:33):
 1. a fala do robô VOLTA a cada redesenho — no balão do robô (Stella), no ponteiro e na câmera ("ele spama essa mensagem");
@@ -18,13 +18,18 @@ recebem a ÚLTIMA fala a cada desenho. (2) a sua fala "presa" não sai quando a 
 PROPOSTA (e o fundamento de cada escolha):
 - UMA PORTA para toda fala (balão · câmera · ponteiro · topo): a fala aparece UMA vez, quando chega; depois mora só nas Conversas.
   Fundamento: regra 12c (um lugar só, vale para tudo) e o aprovado de 08/12 ("só a resposta NOVA avisa").
-- A BARRA FINA, uma peça só (48 px, regra 14 L3 e alvo ≥ 44 px): o ícone das Conversas · o campo · o microfone; com texto, o
-  microfone VIRA o Enviar, dentro da barra (WhatsApp e Mensagens do iPhone fazem assim: um botão por vez, no mesmo lugar).
-  Sai o círculo de enviar separado (regra 15: mesma função = mesmo botão).
-- ESPERANDO: no lugar do balão solto, uma faixa fina presa à barra — o que você mandou · o passo de quem trabalha (o andamento da v689)
-  com o globo da Stella. Chegou a resposta = a faixa some (o aprovado de 05/12: "a sua fala acima da caixa até responderem").
-- CHEGOU (fora da tela de quem fala): o aviso do topo vira UMA linha (rosto 32 · nome · o texto, cortado com "…"), 44 px, logo abaixo
-  da faixa do Teste, acima do título; some sozinho; tocar abre as Conversas (o mesmo de hoje, menor).
+- NO JEITO DO WHATSAPP, COM O TEMA LAFOUCH (dono 12/12 20:38: "Não gostei da faixa fina, por que não fazemos o chat baseado no
+  whatsapp? Com nossa temática?" — a faixa fina saiu). Fundamento: o app de conversa que o dono e os clientes já usam todo dia (o
+  costume dele = zero aprendizado); só o desenho do WhatsApp, com as nossas cores, letras e o globo da Stella (nunca a marca dele).
+  · A BARRA: o campo redondo (o ícone das Conversas · "Chame pelo nome…") + o BOTÃO REDONDO ao lado = o microfone com o campo vazio e
+    o Enviar quando há texto (o mesmo lugar, um botão por vez — como no WhatsApp; sai o microfone de dentro do campo).
+  · ESPERANDO: nada solto na tela; o próprio campo diz "Argus está digitando…" (o "digitando…" do WhatsApp) até a resposta chegar.
+  · CHEGOU (fora da tela de quem fala): a notificação do WhatsApp — o rosto, o nome colorido, uma linha do texto, "agora" — acima do
+    título, some sozinha; tocar abre as Conversas.
+  · ABERTAS: quase a tela inteira; o cabeçalho com o globo da Stella, "Conversas" e quem está digitando; a data numa pílula no meio
+    ("HOJE"); os balões com a hora e o ✓✓ DENTRO (o seu, azul à direita; o do robô, escuro à esquerda, com o nome colorido em cima);
+    o pedido de tela é a linha do sistema numa pílula ("Você chamou a Esboço à sua tela · Pode › · ela entrou às 20:19");
+    trabalhando = os três pontinhos + o passo ("lendo o pedido…").
 - O SELO na mesa da Stella: "na nuvem" quando o robô está na nuvem (a marca viva), "fora do ar" só sem PC e sem nuvem.
 - ABERTA: a janela quase da tela inteira (até a faixa), "HOJE" e os outros dias como separador, a hora embaixo de cada fala sua,
   o pedido de tela vira uma linha do sistema ("Você chamou a Esboço à sua tela · Pode › · ela entrou 20:19"), o "pensando…" sem caixa:
