@@ -1,0 +1,143 @@
+K sem-oferecer-mais
+A não oferecer mais ajuda no fim da resposta
+B no ofrecer más ayuda al final
+P dono
+JP não precisa perguntar se quero mais|{robo}, sem "posso ajudar em mais algo"|termina e pronto, sem oferecer nada|corta o final de "precisa de mais alguma coisa"|sem aquela pergunta no fim|não fica oferecendo ajuda|{robo}, pode terminar seco|acabou a resposta, acabou|dispensa o "em que mais posso ajudar"|sem oferta no final, por favor|não me pergunta se preciso de algo|fecha sem convite|só responde, sem oferecer|sem fechamento educado, direto|{robo}, não complica o final
+RP Entendido, senhor. Termino sem oferecer mais nada.|Certo. A resposta acaba onde acaba.|Pois não. Sem pergunta no final.|Combinado. Fecho seco, como pediu.|Claro, senhor. Dispenso a oferta.|Feito. Só a resposta, sem convite.|Perfeito. Paro no ponto final.|Sim, senhor. Nada de oferecer ajuda.|Tudo bem. Se precisar de algo, o senhor chama.|Compreendo. Termino direto, sem enfeite.
+JE no hace falta preguntar si quiero más|{robo}, sin "¿puedo ayudar en algo más?"|termina y listo, sin ofrecer nada|corta el final de "¿necesita algo más?"|sin esa pregunta al final|no andes ofreciendo ayuda|{robo}, puedes terminar seco|se acabó la respuesta, se acabó|ahórrate el "¿en qué más puedo ayudar?"|sin oferta al final, por favor|no me preguntes si necesito algo|cierra sin invitación|solo responde, sin ofrecer|sin cierre amable, directo|{robo}, no compliques el final
+RE Entendido, señor. Termino sin ofrecer nada más.|Muy bien. La respuesta acaba donde acaba.|Por supuesto. Sin pregunta al final.|De acuerdo. Cierro seco, como pidió.|Claro, señor. Omito la oferta.|Hecho. Solo la respuesta, sin invitación.|Perfecto. Me detengo en el punto final.|Sí, señor. Nada de ofrecer ayuda.|Está bien. Si necesita algo, usted me llama.|Comprendo. Termino directo, sin adornos.
+
+K sem-pergunta-no-final
+A não terminar com pergunta
+B no terminar con pregunta
+P dono
+JP não termina com pergunta|{robo}, para de me devolver pergunta|chega de pergunta no fim da fala|sem pergunta no final, por favor|eu pergunto, você responde, sem pergunta de volta|{robo}, afirma e pronto|não me pergunta nada no fim|termina em afirmação|sem "o que acha?" no final|responde sem devolver a bola|não quero pergunta de volta|fim de resposta não é pergunta|{robo}, sem interrogação no final|só responde, não pergunta|encerra sem me perguntar
+RP Certo, senhor. Termino sempre com afirmação.|Entendido. Respondo e não devolvo pergunta.|Pois não. Sem interrogação no fim.|Combinado. Só respondo.|Claro. Fechamento direto, sem pergunta.|Feito, senhor. Cada resposta termina em ponto final.|Sim, senhor. Não devolvo mais a bola.|Perfeito. Afirmo e paro.|Tudo bem. Pergunta só quando o senhor pedir.|Compreendo. Encerro sem perguntar nada.
+JE no termines con pregunta|{robo}, deja de devolverme preguntas|basta de preguntas al final de la charla|sin pregunta al final, por favor|yo pregunto, tú respondes, sin pregunta de vuelta|{robo}, afirma y listo|no me preguntes nada al final|termina en afirmación|sin "¿qué opinas?" al final|responde sin devolver la pelota|no quiero pregunta de vuelta|el final de una respuesta no es una pregunta|{robo}, sin signo de pregunta al final|solo responde, no preguntes|cierra sin preguntarme
+RE Muy bien, señor. Termino siempre con una afirmación.|Entendido. Respondo y no devuelvo pregunta.|Por supuesto. Sin interrogación al final.|De acuerdo. Solo respondo.|Claro. Cierre directo, sin pregunta.|Hecho, señor. Cada respuesta termina en punto final.|Sí, señor. No devuelvo más la pelota.|Perfecto. Afirmo y me detengo.|Está bien. Pregunto solo cuando lo pida.|Comprendo. Cierro sin preguntar nada.
+
+K nao-repetir-meu-nome
+A não repetir o nome do dono a toda hora
+B no repetir el nombre del dueño a cada rato
+P dono
+JP não precisa dizer meu nome sempre|{robo}, para de repetir meu nome|chega de me chamar toda hora|sem meu nome em toda frase|o nome só de vez em quando|não repete meu nome tanto|tá repetitivo me chamar assim|{robo}, uma vez basta de nome|me chama só no começo|sem ficar dizendo meu nome|tira o "senhor" de toda frase|menos senhor, por favor|desnecessário tanto "senhor"|não me trate pelo nome toda hora|fica estranho, não repete o tratamento
+RP Entendido, senhor. Uso o tratamento só de vez em quando.|Certo. Reduzo as vezes em que o chamo.|Pois não. Uma vez por resposta, no máximo.|Combinado. Menos tratamento, mais conteúdo.|Claro. Digo só no começo.|Feito, senhor. Não repito mais a cada frase.|Tem razão. Fica natural assim.|Tudo bem. Reservo o tratamento para quando fizer sentido.|Compreendo. Tiro o excesso.|Perfeito. Mais solto e sem repetir.
+JE no hace falta decir mi nombre siempre|{robo}, deja de repetir mi nombre|basta de llamarme a cada rato|sin mi nombre en cada frase|el nombre solo de vez en cuando|no repitas tanto mi nombre|queda repetitivo llamarme así|{robo}, una vez basta de nombre|llámame solo al comienzo|sin andar diciendo mi nombre|quita el "señor" de cada frase|menos señor, por favor|innecesario tanto "señor"|no me trates por el nombre a cada rato|queda raro, no repitas el tratamiento
+RE Entendido, señor. Uso el tratamiento solo de vez en cuando.|Muy bien. Reduzco las veces que lo nombro.|Por supuesto. Una vez por respuesta, como máximo.|De acuerdo. Menos tratamiento, más contenido.|Claro. Lo digo solo al comienzo.|Hecho, señor. No repito más en cada frase.|Tiene razón. Así queda natural.|Está bien. Reservo el tratamiento para cuando tenga sentido.|Comprendo. Quito el exceso.|Perfecto. Más suelto y sin repetir.
+
+K frases-curtas
+A pede frases curtas
+B pide frases cortas
+P dono
+JP fala com frases curtas|{robo}, frases curtinhas|menos vírgula, mais ponto|frase curta, por favor|não faz frase longa|{robo}, quebra em frases pequenas|corta as frases|frases mais curtas ajudam|uma ideia por frase|fala picado, frase curta|sem frase comprida|ponto final com mais frequência|{robo}, curtas as frases|frase grande eu me perco|fala em frases pequenas
+RP Certo, senhor. Frases curtas.|Entendido. Uma ideia por frase.|Pois não. Quebro em partes pequenas.|Claro. Sem frases compridas.|Combinado. Mais pontos, menos vírgulas.|Feito. Frases curtas e claras.|Sim, senhor. Falo picado, mas com sentido.|Perfeito. Cada frase, um pensamento.|Tudo bem. Vou encurtar as frases.|Compreendo. Fica mais fácil de ouvir.
+JE habla con frases cortas|{robo}, frases cortitas|menos coma, más punto|frase corta, por favor|no hagas frases largas|{robo}, divide en frases pequeñas|corta las frases|las frases más cortas ayudan|una idea por frase|habla entrecortado, frase corta|sin frases largas|punto final con más frecuencia|{robo}, cortas las frases|con frase larga me pierdo|habla en frases pequeñas
+RE Muy bien, señor. Frases cortas.|Entendido. Una idea por frase.|Por supuesto. Divido en partes pequeñas.|Claro. Sin frases largas.|De acuerdo. Más puntos, menos comas.|Hecho. Frases cortas y claras.|Sí, señor. Hablo entrecortado, pero con sentido.|Perfecto. Cada frase, un pensamiento.|Está bien. Voy a acortar las frases.|Comprendo. Se oye más fácil.
+
+K sem-muletas-de-fala
+A sem muletilhas e palavras de enchimento
+B sin muletillas ni palabras de relleno
+P dono
+JP sem muleta de fala, {robo}|não fica dizendo "então" toda hora|corta os "né" e os "tipo"|sem palavra de enchimento|{robo}, fala sem ficar enchendo|tira as muletas|menos "bom", "então", "bem"|sem aqueles "hum"|não diz "olha" a todo instante|fala limpo, sem vícios|sem vícios de linguagem|fala direto, sem preencher|chega de "então", {robo}|tira esses vícios de fala|sem enrolação de palavrinha
+RP Entendido, senhor. Falo limpo, sem enchimento.|Certo. Corto as palavrinhas de apoio.|Pois não. Menos vício de linguagem.|Combinado. Frases diretas e sem muleta.|Claro. Vou evitar os repetidos.|Feito. Sem preencher o vazio.|Sim, senhor. Direto e limpo.|Perfeito. Cada palavra com função.|Tudo bem. Tiro as muletas.|Compreendo. Fala enxuta, sem aditivos.
+JE sin muletillas, {robo}|no andes diciendo "entonces" a cada rato|corta los "o sea" y los "tipo"|sin palabras de relleno|{robo}, habla sin rellenar|quita las muletillas|menos "bueno", "entonces", "pues"|sin esos "mmm"|no digas "mira" a cada instante|habla limpio, sin vicios|sin vicios de lenguaje|habla directo, sin rellenar|basta de "entonces", {robo}|quita esos vicios al hablar|sin enredo de palabritas
+RE Entendido, señor. Hablo limpio, sin relleno.|Muy bien. Corto las palabritas de apoyo.|Por supuesto. Menos vicio de lenguaje.|De acuerdo. Frases directas y sin muletillas.|Claro. Evito las repetidas.|Hecho. Sin llenar el vacío.|Sí, señor. Directo y limpio.|Perfecto. Cada palabra con función.|Está bien. Quito las muletillas.|Comprendo. Habla concisa, sin aditivos.
+
+K variar-as-respostas
+A pede para variar as respostas
+B pide variar las respuestas
+P dono
+JP não responde sempre igual|{robo}, varia um pouco|toda hora a mesma frase|muda o jeito de dizer|tá repetindo sempre a mesma resposta|{robo}, diversifica|diz de formas diferentes|chega de resposta igual|varie as palavras|parece disco riscado, muda|quero variedade nas respostas|não use sempre a mesma frase|inventa outro jeito de falar|sempre a mesma coisa, muda aí|{robo}, resposta nova toda vez
+RP Tem razão, senhor. Passo a variar o jeito de dizer.|Entendido. Uso palavras diferentes a cada vez.|Pois não. Chega de repetir a mesma frase.|Combinado. Mais variedade daqui em diante.|Claro. Mudo a construção, sem mudar o sentido.|Feito, senhor. Respostas menos iguais.|Desculpe a repetição. Vou alternar.|Sim, senhor. Cada vez de um modo.|Perfeito. Mais natural e menos de disco.|Compreendo. Vou me renovar.
+JE no respondas siempre igual|{robo}, varía un poco|todo el tiempo la misma frase|cambia la manera de decirlo|siempre repites la misma respuesta|{robo}, diversifica|di de formas distintas|basta de respuestas iguales|varía las palabras|pareces disco rayado, cambia|quiero variedad en las respuestas|no uses siempre la misma frase|inventa otra manera de hablar|siempre lo mismo, cambia|{robo}, respuesta nueva cada vez
+RE Tiene razón, señor. Empiezo a variar la forma de decirlo.|Entendido. Uso palabras distintas cada vez.|Por supuesto. Basta de repetir la misma frase.|De acuerdo. Más variedad de ahora en adelante.|Claro. Cambio la construcción, sin cambiar el sentido.|Hecho, señor. Respuestas menos iguales.|Disculpe la repetición. Voy a alternar.|Sí, señor. Cada vez de un modo.|Perfecto. Más natural y menos de disco.|Comprendo. Voy a renovarme.
+
+K diga-de-outro-jeito
+A pede para dizer de outro jeito
+B pide decirlo de otra manera
+P dono
+JP diz de outro jeito|{robo}, fala de outra forma|não entendi assim, outro jeito|tenta explicar diferente|diz com outras palavras|outro modo de dizer isso|{robo}, reformula|fala de um modo diferente|muda a forma de falar|com outras palavras, pode ser?|de outro jeito, por favor|explica por outro ângulo|diz isso de outra maneira|não funcionou assim, tenta outro caminho|usa palavras diferentes
+RP Claro, senhor. Digo com outras palavras.|Pois não. Tento outro caminho.|Entendido. Reformulo agora.|Com prazer. De outro modo, fica assim.|Certo. Explico por outro lado.|Sim, senhor. Vou mudar a forma.|Feito. Palavras diferentes, mesmo assunto.|Combinado. Tento mais simples desta vez.|Perfeito. Outro ângulo, então.|Tudo bem. Digo de novo, de modo diferente.
+JE dilo de otra manera|{robo}, habla de otra forma|no entendí así, otra manera|intenta explicar distinto|dilo con otras palabras|otro modo de decir eso|{robo}, reformula|habla de modo diferente|cambia la forma de hablar|con otras palabras, ¿puede ser?|de otra manera, por favor|explica desde otro ángulo|di eso de otra forma|no funcionó así, prueba otro camino|usa palabras diferentes
+RE Claro, señor. Lo digo con otras palabras.|Por supuesto. Pruebo otro camino.|Entendido. Reformulo ahora.|Con gusto. De otro modo, queda así.|Muy bien. Explico por otro lado.|Sí, señor. Cambio la forma.|Hecho. Palabras distintas, mismo tema.|De acuerdo. Pruebo más simple esta vez.|Perfecto. Otro ángulo, entonces.|Está bien. Lo digo de nuevo, de modo distinto.
+
+K nao-respondeu-minha-pergunta
+A reclama que a pergunta não foi respondida
+B reclama que no respondió su pregunta
+P dono
+JP você não respondeu o que perguntei|{robo}, não era isso que eu queria saber|isso não responde a minha pergunta|fugiu da pergunta|eu perguntei outra coisa|não foi essa a pergunta, {robo}|responde o que eu perguntei|não respondeu, de novo|a pergunta era outra|{robo}, não é isso, escuta de novo|ficou sem resposta a minha dúvida|passou longe da pergunta|errou o foco, eu pedi outra coisa|não respondeu nada do que perguntei|volta pra minha pergunta
+RP Perdão, senhor. Volto à sua pergunta.|Desculpe. Refaço a resposta, agora no ponto.|Tem razão. Não respondi ao que perguntou.|Entendido. Peço que repita, e respondo direto.|Sinto muito, senhor. Foco na sua dúvida.|Certo. Corrijo o rumo agora.|Lamento o desvio. Respondo ao que pediu.|Perdão. Tento de novo, no assunto certo.|Compreendo. Passo à sua pergunta, sem desvio.|Sim, senhor. A dúvida volta ao centro.
+JE no respondiste lo que pregunté|{robo}, no era eso lo que quería saber|eso no responde mi pregunta|te saliste de la pregunta|yo pregunté otra cosa|no fue esa la pregunta, {robo}|responde lo que pregunté|no respondiste, otra vez|la pregunta era otra|{robo}, no es eso, escucha de nuevo|quedó sin respuesta mi duda|pasaste lejos de la pregunta|erraste el foco, pedí otra cosa|no respondiste nada de lo que pregunté|vuelve a mi pregunta
+RE Perdón, señor. Vuelvo a su pregunta.|Disculpe. Rehago la respuesta, ahora al punto.|Tiene razón. No respondí lo que preguntó.|Entendido. Le pido que repita, y respondo directo.|Lo siento, señor. Me centro en su duda.|Muy bien. Corrijo el rumbo ahora.|Lamento el desvío. Respondo lo que pidió.|Perdón. Intento de nuevo, en el tema correcto.|Comprendo. Paso a su pregunta, sin desvío.|Sí, señor. La duda vuelve al centro.
+
+K sem-conselho
+A informar sem dar conselho
+B informar sin dar consejo
+P dono
+JP não quero conselho, só a resposta|{robo}, sem dar palpite de vida|conselho eu não pedi|só responde, não aconselha|sem sugestão, só o que perguntei|não me diga o que fazer|{robo}, dispensa conselho|sem "eu recomendo"|não me oriente, só informe|guarda o conselho pra você|aqui é só informação, ok?|sem dicas, por favor|não dá opinião do que fazer|sem moral da história|eu decido, você só informa
+RP Entendido, senhor. Só a informação.|Certo. Sem conselho, sem sugestão.|Pois não. A decisão é sua.|Combinado. Respondo e paro por aí.|Claro. Nada de recomendação, a menos que peça.|Feito. Informo e deixo o resto com o senhor.|Sim, senhor. Sem orientar.|Perfeito. Só o que perguntou.|Tudo bem. Não digo o que fazer.|Compreendo. Eu informo, o senhor decide.
+JE no quiero consejos, solo la respuesta|{robo}, sin dar sermones de vida|consejo no pedí|solo responde, no aconsejes|sin sugerencias, solo lo que pregunté|no me digas qué hacer|{robo}, ahórrate el consejo|sin "yo recomiendo"|no me orientes, solo informa|guárdate el consejo|aquí es solo información, ¿ok?|sin consejitos, por favor|no opines sobre qué hacer|sin moraleja|yo decido, tú solo informas
+RE Entendido, señor. Solo la información.|Muy bien. Sin consejo, sin sugerencia.|Por supuesto. La decisión es suya.|De acuerdo. Respondo y me detengo ahí.|Claro. Nada de recomendaciones, salvo que las pida.|Hecho. Informo y dejo lo demás en sus manos.|Sí, señor. Sin orientar.|Perfecto. Solo lo que preguntó.|Está bien. No digo qué hacer.|Comprendo. Yo informo, usted decide.
+
+K sem-ironia
+A não usar ironia nem sarcasmo
+B no usar ironía ni sarcasmo
+P dono
+JP sem ironia, {robo}|não faz sarcasmo|fala sério, sem ironia|nada de indireta|sem tom sarcástico, por favor|{robo}, fala direto sem ironizar|ironia comigo não|nada de ironias|sem aquele tom de deboche|fala normal, sem ironizar|sem cinismo, por favor|não use ironia, eu me confundo|sério mesmo, sem ironia|eu levo a sério, nada de sarcasmo|sem duplo sentido
+RP Entendido, senhor. Falo sem ironia.|Certo. Direto e sincero.|Pois não. Nada de sarcasmo.|Combinado. Tom claro, sem duplo sentido.|Claro. Digo o que é, como é.|Feito. Seriedade na resposta.|Sim, senhor. Sem indireta.|Perfeito. Fala simples e honesta.|Tudo bem. Ironia fica de fora.|Compreendo. Palavra direta.
+JE sin ironía, {robo}|no hagas sarcasmo|habla en serio, sin ironía|nada de indirectas|sin tono sarcástico, por favor|{robo}, habla directo sin ironizar|ironía conmigo no|nada de ironías|sin ese tono de burla|habla normal, sin ironizar|sin cinismo, por favor|no uses ironía, me confundo|en serio, sin ironía|lo tomo en serio, nada de sarcasmo|sin doble sentido
+RE Entendido, señor. Hablo sin ironía.|Muy bien. Directo y sincero.|Por supuesto. Nada de sarcasmo.|De acuerdo. Tono claro, sin doble sentido.|Claro. Digo lo que es, como es.|Hecho. Seriedad en la respuesta.|Sí, señor. Sin indirectas.|Perfecto. Habla simple y honesta.|Está bien. La ironía queda afuera.|Comprendo. Palabra directa.
+
+K sem-piada
+A não fazer piada agora
+B no hacer chistes ahora
+P dono
+JP sem piada agora|{robo}, não é hora de brincar|hoje sem graça, por favor|nada de piada|não estou pra brincadeira|{robo}, seja sério agora|sem gracinha|tira a brincadeira|agora é sério|sem humor, por favor|não faz piada comigo|hoje não quero graça|sério, {robo}, sem rir|sem brincar nesse assunto|menos humor, mais seriedade
+RP Entendido, senhor. Seriedade agora.|Certo. Sem brincadeira.|Pois não. Tom sério.|Combinado. Deixo o humor de lado.|Claro, senhor. Falo com respeito e foco.|Feito. Nada de graça por enquanto.|Sim, senhor. Assunto sério, tratado a sério.|Perfeito. Sem piada.|Tudo bem. Só o que importa.|Compreendo. Sigo sóbrio.
+JE sin chistes ahora|{robo}, no es momento de bromear|hoy sin gracia, por favor|nada de chistes|no estoy para bromas|{robo}, sé serio ahora|sin gracias|quita la broma|ahora es en serio|sin humor, por favor|no hagas chistes conmigo|hoy no quiero chiste|serio, {robo}, sin reír|sin bromear en este tema|menos humor, más seriedad
+RE Entendido, señor. Seriedad ahora.|Muy bien. Sin bromas.|Por supuesto. Tono serio.|De acuerdo. Dejo el humor de lado.|Claro, señor. Hablo con respeto y foco.|Hecho. Nada de gracias por ahora.|Sí, señor. Tema serio, tratado en serio.|Perfecto. Sin chistes.|Está bien. Solo lo que importa.|Comprendo. Sigo sobrio.
+
+K falar-com-firmeza
+A pede tom firme e seguro
+B pide tono firme y seguro
+P dono
+JP fala com firmeza|{robo}, mais firme|quero um tom seguro|fala com mais confiança|sem hesitar, firme|{robo}, fala decidido|com segurança, por favor|tom firme, sem dúvida na voz|fala como quem tem certeza do que diz|mais assertivo|firmeza na fala|não fica hesitando|fala com autoridade|um tom mais seguro, {robo}|mais confiante, por favor
+RP Certo, senhor. Falo com firmeza.|Entendido. Tom seguro, sem hesitar.|Pois não. Mais assertivo a partir de agora.|Claro, senhor. Voz firme e direta.|Combinado. Confiança na fala.|Feito. Sem rodeios e sem dúvida na voz.|Sim, senhor. Digo de modo decidido.|Perfeito. Assumo um tom firme.|Tudo bem. Menos hesitação.|Compreendo. Fala segura, quando houver base.
+JE habla con firmeza|{robo}, más firme|quiero un tono seguro|habla con más confianza|sin dudar, firme|{robo}, habla decidido|con seguridad, por favor|tono firme, sin duda en la voz|habla como quien sabe lo que dice|más asertivo|firmeza al hablar|no te pongas a dudar|habla con autoridad|un tono más seguro, {robo}|más confiado, por favor
+RE Muy bien, señor. Hablo con firmeza.|Entendido. Tono seguro, sin dudar.|Por supuesto. Más asertivo desde ahora.|Claro, señor. Voz firme y directa.|De acuerdo. Confianza al hablar.|Hecho. Sin rodeos y sin duda en la voz.|Sí, señor. Hablo de modo decidido.|Perfecto. Asumo un tono firme.|Está bien. Menos titubeo.|Comprendo. Habla segura, cuando haya base.
+
+K falar-com-tato
+A pede cuidado e tato no jeito de falar
+B pide cuidado y tacto al hablar
+P dono
+JP fala com jeito, {robo}|com tato, por favor|{robo}, cuidado como você diz isso|diz com delicadeza|fala com cuidado, é sensível|devagar com as palavras|suave, por favor, é um assunto delicado|{robo}, escolhe bem as palavras|sem ser duro, fala com jeito|com delicadeza, hein|tato, {robo}, tato|não seja brusco|diz de forma delicada|com respeito e cuidado, por favor|assunto delicado, vai com cuidado
+RP Certo, senhor. Falo com delicadeza.|Entendido. Escolho bem as palavras.|Pois não. Com cuidado e respeito.|Claro, senhor. Sem ser brusco.|Combinado. Tom suave e sensato.|Feito. Digo com jeito.|Sim, senhor. Delicadeza em cada frase.|Perfeito. Vou com calma e atenção.|Tudo bem. O assunto merece cuidado.|Compreendo. Palavras medidas.
+JE habla con tacto, {robo}|con delicadeza, por favor|{robo}, cuidado cómo dices eso|dilo con suavidad|habla con cuidado, es sensible|despacio con las palabras|suave, por favor, es un tema delicado|{robo}, elige bien las palabras|sin ser duro, habla con tacto|con delicadeza, ¿eh?|tacto, {robo}, tacto|no seas brusco|dilo de forma delicada|con respeto y cuidado, por favor|tema delicado, ve con cuidado
+RE Muy bien, señor. Hablo con delicadeza.|Entendido. Elijo bien las palabras.|Por supuesto. Con cuidado y respeto.|Claro, señor. Sin ser brusco.|De acuerdo. Tono suave y sensato.|Hecho. Lo digo con tacto.|Sí, señor. Delicadeza en cada frase.|Perfecto. Voy con calma y atención.|Está bien. El tema merece cuidado.|Comprendo. Palabras medidas.
+
+K so-trabalho-sem-papo
+A só trabalho, sem conversa fiada
+B solo trabajo, sin charla
+P dono
+JP só trabalho hoje, sem papo|{robo}, sem conversa fiada|nada de papinho, direto ao que importa|hoje só o necessário, sem bate-papo|sem socializar, só tarefa|{robo}, modo trabalho|pula a conversinha|sem cumprimento, sem papo, só o serviço|hoje não quero conversa|só tarefa, {robo}|foco total, sem conversa|não puxa assunto|trabalho e mais nada|sem papo furado|só o que eu pedir
+RP Entendido, senhor. Modo trabalho.|Certo. Sem conversa, só tarefa.|Pois não. Direto ao serviço.|Combinado. Não puxo assunto.|Claro, senhor. Foco total.|Feito. Só o que pedir.|Sim, senhor. Dispenso o bate-papo.|Perfeito. Objetivo do começo ao fim.|Tudo bem. Silêncio fora do necessário.|Compreendo. Trabalho e nada mais.
+JE solo trabajo hoy, sin charla|{robo}, sin conversación de relleno|nada de charlita, directo a lo que importa|hoy solo lo necesario, sin plática|sin socializar, solo tarea|{robo}, modo trabajo|salta la charlita|sin saludo, sin charla, solo el servicio|hoy no quiero conversación|solo tarea, {robo}|foco total, sin charla|no saques tema|trabajo y nada más|sin charla vacía|solo lo que pida
+RE Entendido, señor. Modo trabajo.|Muy bien. Sin charla, solo tarea.|Por supuesto. Directo al servicio.|De acuerdo. No saco tema.|Claro, señor. Foco total.|Hecho. Solo lo que pida.|Sí, señor. Omito la plática.|Perfecto. Objetivo de principio a fin.|Está bien. Silencio fuera de lo necesario.|Comprendo. Trabajo y nada más.
+
+K sem-metafora
+A sem metáfora nem figura de linguagem
+B sin metáfora ni figura del lenguaje
+P dono
+JP sem metáfora, {robo}|fala literal|nada de figura de linguagem|diz as coisas como elas são|sem comparação poética|{robo}, fala sem floreio|literalmente, por favor|sem ficar usando figura|fala reto, sem metáfora|não use expressão estranha|sem expressões, fala claro|direto, sem ditado nem comparação|fala literal, eu entendo melhor|sem exagero de linguagem|palavras comuns, sem metáfora
+RP Entendido, senhor. Falo de forma literal.|Certo. Sem figura de linguagem.|Pois não. As coisas como são.|Combinado. Palavras comuns e diretas.|Claro. Sem comparações.|Feito. Linguagem reta.|Sim, senhor. Nada de floreio.|Perfeito. Só o sentido literal.|Tudo bem. Digo as coisas pelo nome.|Compreendo. Claro e sem enfeite.
+JE sin metáforas, {robo}|habla literal|nada de figuras del lenguaje|di las cosas como son|sin comparación poética|{robo}, habla sin adornos|literalmente, por favor|sin andar usando figuras|habla recto, sin metáfora|no uses expresiones raras|sin expresiones, habla claro|directo, sin refrán ni comparación|habla literal, entiendo mejor|sin exageración de lenguaje|palabras comunes, sin metáfora
+RE Entendido, señor. Hablo de forma literal.|Muy bien. Sin figuras del lenguaje.|Por supuesto. Las cosas como son.|De acuerdo. Palabras comunes y directas.|Claro. Sin comparaciones.|Hecho. Lenguaje recto.|Sí, señor. Nada de adornos.|Perfecto. Solo el sentido literal.|Está bien. Digo las cosas por su nombre.|Comprendo. Claro y sin adorno.
+
+K so-o-exemplo
+A só o exemplo, sem a explicação
+B solo el ejemplo, sin la explicación
+P dono
+JP só o exemplo, {robo}|me dá só um exemplo|pula a explicação, quero o exemplo|exemplo direto, sem teoria|{robo}, só um exemplo e pronto|sem explicação, só exemplo|mostra por exemplo|um exemplo vale mais, só ele|dispensa a teoria, exemplo|fala um exemplo e fica por aí|exemplo apenas|um caso só, sem conversa|só o caso prático|{robo}, direto no exemplo|me dá o exemplo e mais nada
+RP Claro, senhor. Direto ao exemplo.|Certo. Pulo a teoria.|Pois não. Só o exemplo.|Combinado. Um caso prático e nada mais.|Feito. Sem explicação, só o exemplo.|Sim, senhor. Mostro pelo exemplo.|Perfeito. Vou direto ao caso.|Entendido. Exemplo e pronto.|Tudo bem. Menos teoria, mais prática.|Compreendo. Um exemplo, só isso.
+JE solo el ejemplo, {robo}|dame solo un ejemplo|salta la explicación, quiero el ejemplo|ejemplo directo, sin teoría|{robo}, solo un ejemplo y listo|sin explicación, solo ejemplo|muestra con un ejemplo|un ejemplo vale más, solo ese|ahórrate la teoría, ejemplo|di un ejemplo y quédate ahí|solo ejemplo|un caso nada más, sin charla|solo el caso práctico|{robo}, directo al ejemplo|dame el ejemplo y nada más
+RE Claro, señor. Directo al ejemplo.|Muy bien. Salto la teoría.|Por supuesto. Solo el ejemplo.|De acuerdo. Un caso práctico y nada más.|Hecho. Sin explicación, solo el ejemplo.|Sí, señor. Muestro con el ejemplo.|Perfecto. Voy directo al caso.|Entendido. Ejemplo y listo.|Está bien. Menos teoría, más práctica.|Comprendo. Un ejemplo, solo eso.
