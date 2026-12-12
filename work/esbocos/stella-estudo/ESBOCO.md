@@ -286,3 +286,32 @@ pedaços) — o próximo esboço · (3) a colheita na memória · (4) a régua =
 O que muda na parte 2 acima (a refazer quando chegar a vez): separar a língua e o "para quem" e guardar o jeito ambíguo como "dúvida" são
 trabalho do LEITOR DA FRASE (a ficha) e da ESCOLA — a memória não faz isso por conta própria; ela usa a ficha do leitor. Os números medidos
 (ofício, língua, para quem, 2.412 jeitos ambíguos) e os pontos d–i continuam valendo como estudo. As 3 perguntas ao dono ficam para lá.
+
+# A JUNÇÃO (ordem nova, fala 328; a peça: falas 324–327 e "A JUNÇÃO" em stella-ferramentas/ESBOCO.md) — ESBOÇO, ESPERANDO O DONO; nada implementado
+## O que existe hoje (lido)
+- A memória JÁ junta: `aprende.pronta()` acha os pedaços da frase (`_achados`), pega uma resposta de cada um e cola com um espaço
+  (`' '.join(...)`), na ordem dita; se sobrar palavra que ela não entendeu, não responde (vai ao motor). É isso que cresce.
+- A resposta do MOTOR não passa por junção nenhuma: só `vigia.sem_conferencia` (tira as frases de conferência) e `fala_final` (a trava
+  das mãos — esta não é junção e fica onde está).
+- O leitor da frase (a ficha: categoria, situação, para quem, sentimento) ainda não existe; hoje se sabe o ROBÔ, a LÍNGUA da frase
+  (`ponte_stella.lingua_da`) e que quem fala é sempre o DONO.
+## Medido na colheita (99.658 respostas)
+- 76% das respostas ao dono têm "senhor" (52.099 de 68.167): colar dois pedaços dá "senhor" duas vezes quase sempre.
+- 934 respostas que NÃO são de cumprimento começam com cumprimento ("Bom dia, …"): colada atrás de um cumprimento, repete o bom-dia.
+## A proposta — uma função só, `junta(pedaços, ficha)`, no lugar do `' '.join` da `pronta()` (aprende.py), e a mesma chamada na resposta do motor
+1. UM TRATAMENTO: "senhor/señor" fica só no 1º pedaço que o tiver; nos outros sai junto com a vírgula dele.
+2. UM CUMPRIMENTO: o cumprimento que abre um pedaço sai se outro pedaço antes já cumprimentou.
+3. A MESMA LÍNGUA: todos os pedaços na língua da ficha; pedaço em outra língua = a memória não responde (vai ao motor) — nunca mistura.
+4. NA ORDEM, NADA SOBRANDO: o que a `pronta()` já faz (cada pedaço do pedido respondido, na ordem dita; sobrou = não responde).
+5. A LIGAÇÃO: cada pedaço vira uma frase inteira (ponto no fim, maiúscula no começo). Ligações mais naturais ("e", "ah,", juntar duas
+   frases numa) só quando a ESCOLA tiver aprendido quais servem — não invento regra de estilo.
+6. O TOM: quando o leitor der o sentimento, a junção escolhe, entre as respostas que servem (o sorteio da parte 1), as do tom certo.
+   Antes do leitor: neutro, como hoje.
+7. A RESPOSTA DO MOTOR passa pelos mesmos 1–3 (um pedaço só, ou vários se ele mesmo repetiu "senhor"); o `sem_conferencia` do vigia
+   entra na junção (a limpeza do texto final num lugar só).
+8. APRENDE (a escola): toda resposta juntada fica marcada no caso (`juntou`: os pedaços e o jeito); o veredito do dono logo depois
+   (bom/ruim, o que já existe em `veredito`) vira gabarito da junção. "Junções colhidas" ainda NÃO existem (a colheita tem uma resposta
+   por situação, não pedidos de dois pedaços) — se o senhor quiser, colhe-se depois, com o leitor.
+## Como se confere
+Aqui: compilar e a prova do aprende (uma vez), com casos de dois e três pedaços (pt e es). O teste que vale: o senhor na mesa, depois da
+colheita na memória (sem ela, só há 8 fichas e quase nada para juntar).
