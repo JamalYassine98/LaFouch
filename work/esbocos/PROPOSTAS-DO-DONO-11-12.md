@@ -1364,3 +1364,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Sim
 (Contexto: a 1ª parte do gabarito — 100 situações marcadas aqui para o dono conferir; o resto depois, em lotes no PC.)
 > Explique os dois exemplos
+> Excelente, e como a ferramenta se saiu?
