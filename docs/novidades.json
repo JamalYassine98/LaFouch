@@ -1,7 +1,7 @@
 {
- "nome": "5.82.3",
+ "nome": "5.82.4",
  "notas": [
-  "O microfone ouve na língua da conversa: se o Argus respondeu em espanhol, ele passa a ouvir em espanhol."
+  "O Argus fala na sua hora: o celular diz o fuso de onde você está e ele acompanha, inclusive quando você viaja."
  ],
- "build": 686
+ "build": 687
 }
