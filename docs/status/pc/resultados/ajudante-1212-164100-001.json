@@ -1,0 +1,23 @@
+{
+ "id": "ajudante-1212-164100-001",
+ "papel": "AJUDANTE",
+ "quem": "ESBOCO",
+ "commit": "95d4232060c30b2c725b7922a1b0c2b4dce6f217",
+ "ramo": "pc/ajudante/ajudante-1212-164100-001",
+ "pedido_em": "2026-12-12 13:41:00",
+ "comeco": "2026-12-12 16:43:00",
+ "onde": "nuvem",
+ "argus": [
+  "ajudante-1212-164100-001",
+  "esboco-1212-164100-002"
+ ],
+ "modelo": "sonnet",
+ "motores": {
+  "ajudante-1212-164100-001": "haiku",
+  "esboco-1212-164100-002": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 7.06
+}
