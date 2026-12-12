@@ -39,7 +39,7 @@ def placar(robo, rodadas=1):
 
 def exercicios(fila, robo):
     """as habilidades abaixo do mínimo viram EXERCÍCIO no estudo: os casos que falharam na última prova (o mesmo caso não entra duas vezes)."""
-    import guarda, estudo
+    sys.path.insert(0, casa.escola()); import guarda, estudo   # o estudo mora em escola/ (12/12)
     L = [x for x in guarda.le('stellaAprendizado', 'placar', _a()) if isinstance(x, dict) and x.get('robo') == robo]
     if not L: return 0
     ult = max(x['em'] for x in L); P = placar(robo); n = 0

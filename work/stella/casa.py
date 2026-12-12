@@ -23,6 +23,7 @@ LUGAR = {
     'stella':    ('work', 'stella'),
     'central':   ('work', 'stella', 'central'),
     'memoria':   ('work', 'stella', 'memoria'),
+    'escola':    ('work', 'stella', 'escola'),     # a escola da Stella: o estudo (12/12, a casa arrumada pelo fluxograma)
     'provas':    ('work', 'stella', 'provas'),
     'ferramentas': ('work', 'stella', 'ferramentas'),
     'robos':     ('work', 'stella', 'robos'),
@@ -68,6 +69,7 @@ def _l(nome, *mais): return os.path.join(raiz(), *LUGAR[nome], *mais)
 def stella(*m): return _l('stella', *m)
 def central(*m): return _l('central', *m)
 def memoria(*m): return _l('memoria', *m)
+def escola(*m): return _l('escola', *m)
 def provas(*m): return _l('provas', *m)
 def esbocos(*m): return _l('esbocos', *m)
 def kit(*m): return _l('kit', *m)

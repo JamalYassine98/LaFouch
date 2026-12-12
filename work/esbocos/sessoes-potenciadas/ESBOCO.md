@@ -348,6 +348,12 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
   lugar: o plantão só trazia e trocava; o arquivo que saía do main ficava no PC e podia ser importado no lugar do novo (duas versões
   rodando). Agora sai do PC o que o git conhece e não existe mais no main; o que o PC gerou fica. Conferido num repositório de mentira
   (sai b.py, entra c.py, o gerado fica). FALTA ver no PC de verdade (está sem internet).
+- FEITO (64729df5a, backup-2026-12-12-antes-memoria-numa-pasta): A MEMÓRIA NUMA PASTA SÓ — aprende, guarda, caderno (+ caderno/), ata,
+  conversa (era cerebro/memoria.py) e conhecimentos/ em memoria/. Provado no app (09:56: "versão a1262d6"); o teste de 09:37–09:51
+  mostrou o B14 (o app não mostra a resposta que chega depois do "fora agora"), não um defeito da mudança.
+- FEITO (backup-2026-12-12-antes-escola-numa-pasta): A ESCOLA — cerebro/estudo.py → escola/estudo.py (casa.escola()). Quem o usa
+  (ciclo, placar, aprende e 4 provas) ganhou o caminho da escola. Candidato da família da escola única (passo 7), NÃO mexido:
+  robos/argus/estudo/exercicio.py (o exercício do bug) e central/estuda.py (o pedido de estudo da voz).
 - O MAPA DA MUDANÇA (só caminhos; o que o código faz não muda; um nome muda só onde colide):
   memória: cerebro/aprende.py, guarda.py, caderno.py + caderno/, ata.py → memoria/ · cerebro/memoria.py → memoria/conversa.py (o nome
   colide com a pasta) · conhecimentos/ → memoria/conhecimentos/ (casa.stella('conhecimentos') em aprende e ciclo) ·

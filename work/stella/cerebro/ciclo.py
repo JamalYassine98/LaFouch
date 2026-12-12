@@ -6,7 +6,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 # pelas cotas.
 # Prova: work/stella/provas/prova_ciclo.py
 import os, time, datetime
-sys.path.insert(0, casa.cerebro()); import cotas, estudo
+sys.path[:0] = [casa.cerebro(), casa.escola()]; import cotas, estudo   # o estudo mora em escola/ (12/12)
 
 PERIODO = 30 * 60          # só a pergunta da SOBRA ao Titan é de 30 em 30 min (a regra dela conta horas); o resto roda por MOTIVO (abaixo)
 RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam

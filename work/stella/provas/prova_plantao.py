@@ -466,7 +466,7 @@ if S:   # 24 · O ESTUDO SOZINHO (cerebro-final §5, dono 08/12): o plantão de 
     roda24 = r'''
 import sys, os, json, time, tempfile, importlib.util as U
 s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
-import casa; sys.path.insert(0, casa.cerebro()); import cotas, estudo, guarda, aprende, ciclo, dono
+import casa; sys.path[:0] = [casa.cerebro(), casa.escola()]; import cotas, estudo, guarda, aprende, ciclo, dono
 class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
