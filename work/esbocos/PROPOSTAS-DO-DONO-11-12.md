@@ -1351,3 +1351,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Ta me da um exemplo da prova que ele fez
 > As 3 primeiras, como a frase ficaria então?
 > Ta, espera um segundinho
+> Ele fala "feliz feriado para cliente" OU UMA frase elaborada como a colheita mostra?
