@@ -4,7 +4,8 @@ name: Olho na nuvem (o PC desligado)
 # no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — o mesmo trabalho.py, o mesmo ramo pc/<papel>/<id>.
 # Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
 # do COFRE DA CASA (Secret Manager do lafouch-stella; dono 09/12: "eu criei uma chave versão nuvem") por uma ponte só deste robô
-# (tools/configura-olho-nuvem.sh, uma vez no Cloud Shell) — nunca copiada para o GitHub. Sem a ponte, não faz nada.
+# (tools/configura-olho-nuvem.sh, uma vez no Cloud Shell) — nunca copiada para o GitHub. Sem a ponte, não faz nada. UMA hierarquia só e
+# POR MOTIVO (dono 12/12 12:13): o PLANO primeiro (stella-claude-plano no cofre), os créditos depois; e a presença do PC decide quem faz.
 on:
   push:
     branches: [main]
@@ -31,9 +32,12 @@ jobs:
         with: { fetch-depth: 0, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Esperar o PC (se ele está ligado, pega em até 1 min)
-        if: github.event_name == 'push'
-        run: sleep 390
+      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (olho_nuvem.pc_ligado) — saiu o "dormir 6,5 min"
+      - name: A porta do crachá e a presença (os endereços da casa, um lugar só)
+        id: porta
+        run: |
+          echo "url=$(python3 -c "import sys; sys.path.insert(0,'work/stella'); import casa; print(casa.porta_passe(casa.ESCRITORIO))")" >> "$GITHUB_OUTPUT"
+          echo "STELLA_RTDB=$(python3 -c "import sys; sys.path.insert(0,'work/stella'); import casa; print('https://%s-default-rtdb.firebaseio.com' % casa.ESCRITORIO)")" >> "$GITHUB_ENV"
       - name: A chave, lida do cofre da casa
         id: chave
         uses: google-github-actions/auth@v2
@@ -41,6 +45,19 @@ jobs:
         with:
           workload_identity_provider: projects/${{ vars.CASA_NUMERO || '484074878739' }}/locations/global/workloadIdentityPools/github/providers/olho
           service_account: olho-nuvem@lafouch-stella.iam.gserviceaccount.com
+      - name: A prova de quem é (a conta olho-nuvem, para a porta do crachá — o Argus na nuvem lê a presença do PC)
+        id: prova
+        if: steps.chave.outcome == 'success'
+        uses: google-github-actions/auth@v2
+        continue-on-error: true
+        with:
+          workload_identity_provider: projects/${{ vars.CASA_NUMERO || '484074878739' }}/locations/global/workloadIdentityPools/github/providers/olho
+          service_account: olho-nuvem@lafouch-stella.iam.gserviceaccount.com
+          token_format: id_token
+          id_token_audience: ${{ steps.porta.outputs.url }}
+          id_token_include_email: true
+          create_credentials_file: false
+          export_environment_variables: false
       - name: O Claude Code
         if: steps.chave.outcome == 'success'
         run: |
@@ -63,4 +80,5 @@ jobs:
         env:
           GH_TOKEN: '${{ github.token }}'
           OLHO_NUVEM_TETO_USD: '${{ vars.OLHO_NUVEM_TETO_USD }}'
+          STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
         run: python3 work/stella/central/olho_nuvem.py

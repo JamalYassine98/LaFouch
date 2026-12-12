@@ -39,9 +39,21 @@ def _ultimo(raiz, p):
     except ValueError: return 0
 
 
-def pendentes(raiz, agora=None):
-    """os pedidos que o PC NÃO pegou: válidos, sem resultado, sem "para", nem da mesa (o olho na mesa precisa da chave do PC), e com ESPERA."""
+def pc_ligado():
+    """o PC está ligado? POR MOTIVO, não por relógio (dono 12/12 12:13): a presença ao vivo que o próprio PC marca (presenca/argus/pc,
+    apagada sozinha quando ele cai), lida com o crachá de nuvem do Argus — a mesma lugar.rtdb do escritório. None = não deu para ler
+    (sem a prova do Google para o crachá): aí, e só aí, vale a ESPERA de antes."""
+    if not os.environ.get('STELLA_PROVA'): return None   # a prova do Google da conta olho-nuvem, feita pelo robô para a porta do crachá
+    import lugar
+    r = lugar.rtdb('argus', 'presenca/argus/pc')
+    return None if r is None else bool((r or {}).get('on'))
+
+
+def pendentes(raiz, agora=None, ligado=None):
+    """os pedidos que o PC NÃO vai pegar: válidos, sem resultado, sem "para", nem da mesa (o olho na mesa precisa da chave do PC) — e o PC
+    desligado (pela presença; sem ela, a ESPERA de antes). PC ligado = é dele: nenhum."""
     agora = agora or time.time(); out = []
+    if ligado is True: return []
     for b in T.pedidos(raiz):
         try: p = T.valida(b)
         except ValueError: continue
@@ -49,7 +61,7 @@ def pendentes(raiz, agora=None):
         r = T.resultado(raiz, p)
         if r and not (r.get('estado') == 'rodando' and r.get('onde') != 'nuvem' and agora - _ultimo(raiz, p) >= ORFAO): continue
         # (o "rodando" do PC parado há mais de ORFAO = o PC caiu no meio — 09/12, a luz: a nuvem refaz o pedido do começo)
-        if agora - _em(p) >= ESPERA: out.append(p)
+        if ligado is False or agora - _em(p) >= ESPERA: out.append(p)
     return sorted(out, key=_em)
 
 
@@ -73,8 +85,9 @@ def roda(raiz, p, pasta):
 def main(raiz=None, pasta=None, maximo=3):
     raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/olho-nuvem'
     if not (T._plano_aqui() or T._chave()): print('olho na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
-    feitos = []
-    for p in pendentes(raiz)[:maximo]:
+    feitos = []; ligado = pc_ligado()
+    print('olho na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
+    for p in pendentes(raiz, ligado=ligado)[:maximo]:
         if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje (US$ %.2f) foi atingido — o resto espera' % TETO_USD); break
         if T.resultado(raiz, p): continue   # alguém pegou enquanto o anterior rodava
         print('olho na nuvem: %s (%s)' % (p['id'], p['papel']), flush=True)

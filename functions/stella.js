@@ -31,7 +31,9 @@ const uidRobo = (robo, onde) => 'robo-' + robo + '-' + onde; // um login por rob
 // As contas moram no projeto da porta OU na CASA DA STELLA (08/12): a casa é dela, e o crachá dela vale nas portas do teste também.
 // A conta diz a MÁQUINA (onde); o robô é o que o plantão pedir, da lista dos 6 (o PC é o "potenciador" de todos, dono 03/12).
 const { CASA } = require('./ambiente');
-const CONTAS = { 'stella-pc': 'pc', 'stella-nuvem': 'nuvem', 'stella-casa': 'nuvem' };
+// o OLHO NA NUVEM (olho-nuvem@ da casa: o robô do GitHub, só o main e só ele, pela ponte do cofre) é o Argus na nuvem — "um Argus só"
+// (dono 12/12): ele lê a presença do PC com o crachá de nuvem e decide POR MOTIVO (o PC ligado faz; desligado, ele faz), não por relógio
+const CONTAS = { 'stella-pc': 'pc', 'stella-nuvem': 'nuvem', 'stella-casa': 'nuvem', 'olho-nuvem': 'nuvem' };
 function ondeDaConta(email, projeto) {
   const m = /^([a-z0-9-]+)@([a-z0-9-]+)\.iam\.gserviceaccount\.com$/.exec(String(email || ''));
   if (!m || (m[2] !== projeto && m[2] !== CASA)) return '';

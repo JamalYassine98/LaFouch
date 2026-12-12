@@ -48,6 +48,8 @@ t('stellaDigital e stellaAvisos: nenhum aparelho grava', !/match \/stellaDigital
   const cp = await S.passe(io({ email: 'stella-pc@' + CASA + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, PROJ, AGORA);
   const cn = await S.passe(io({ email: 'stella-casa@' + CASA + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, CASA, AGORA);
   t('a conta do PC da casa vale no teste → onde pc; a stella-casa → onde nuvem', CASA === 'lafouch-stella' && cp.onde === 'pc' && cn.onde === 'nuvem');
+  const on = await S.passe(io({ email: 'olho-nuvem@' + CASA + '.iam.gserviceaccount.com', email_verified: true }), { robo: 'argus', token: 'x' }, PROJ, AGORA);
+  t('o olho na nuvem (olho-nuvem da casa) → onde nuvem (12/12: ele lê a presença do PC)', on.onde === 'nuvem');
   t('outra conta de serviço da casa → recusada', (await erro({ email: 'github-le@' + CASA + '.iam.gserviceaccount.com', email_verified: true }, { robo: 'semp', token: 'x' })) === 'sem-permissao');
   t('robô inventado → recusado', (await erro(pc, { robo: 'intruso', token: 'x' })) === 'robo');
   t('sem token → recusado', (await erro(pc, { robo: 'semp' })) === 'token');

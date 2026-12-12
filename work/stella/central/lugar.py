@@ -43,10 +43,10 @@ def passe(robo, projeto=None):
     projeto = projeto or casa.ESCRITORIO; k = (robo, projeto); PASSE = casa.porta_passe(projeto)
     t = _PASSE.get(k)
     if t and t['ate'] > time.time() + 120: return t['id']
-    # o endereço do Google é service-accounts/default/identity (08/12: era service-account/identity, que dá 404 — a nuvem nunca tinha crachá)
-    r = urllib.request.Request(METADATA_ID % PASSE,
-                               headers={'Metadata-Flavor': 'Google'})
-    prova = urllib.request.urlopen(r, timeout=10).read().decode()
+    # a prova de quem pede: a que já veio pronta (STELLA_PROVA: o olho na nuvem no GitHub, 12/12 — lá não há o metadata do Google) ou a
+    # do Google do corpo (o endereço é service-accounts/default/identity; 08/12: era service-account/identity, que dá 404)
+    prova = os.environ.get('STELLA_PROVA') or urllib.request.urlopen(urllib.request.Request(METADATA_ID % PASSE,
+                               headers={'Metadata-Flavor': 'Google'}), timeout=10).read().decode()
     pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))
     p = pede(PASSE, {'robo': robo, 'token': prova})
     s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + casa.CHAVE_PUBLICA[projeto], {'token': p['token'], 'returnSecureToken': True})
