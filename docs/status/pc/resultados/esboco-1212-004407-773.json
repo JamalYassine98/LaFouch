@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 04:06:16",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 2.3
+ "gasto_hoje_usd": 2.3,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 04:14:07",
+ "minutos": 7.7,
+ "resumo": "Fiz a volta 6 de \"todos / nao entendi\": 111 situações novas em cada língua, as mesmas chaves em pt e es. Os dois arquivos estão commitados e enviados ao ramo `pc/esboco/esboco-1212-004407-773`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`):\n- `todos-nao-entendi-pt.jsonl`\n- `todos-nao-entendi-es.jsonl`\n- `_fonte/` com os dados-fonte e o script `montar.py`, para regenerar os dois arquivos. Isso não estava pedido, vai junto no commit.\n\n**Conferência com python3**, nos dois arquivos:\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos distintos e 10 respostas distintas.\n- Nenhum dígito nas respostas, e todas têm até 25 palavras.\n- Nenhuma chave repetida dentro dos arquivos nem contra as 328 linhas do `juntado/todos/nao-entendi.jsonl`. Não achei `chaves.txt` no repositório, então usei só o juntado como lista de chaves existentes.\n- As chaves de pt e es são idênticas e na mesma ordem.\n\nNão rodei provas nem testes, e não mexi fora da pasta `volta-6`. Também não toquei em src, www, functions, catálogo, work/stella, Elia nem Groq.\n\n**Limites que você precisa saber:**\n- **Respostas por família:** as respostas vêm de 10 grupos de 16 frases por língua (áudio ruim, frase cortada, duas coisas juntas, palavra estranha, pergunta vaga, emoção, erro do robô, pedido de explicação, engano, idioma). Cada situação sorteia 10 delas, então a variedade de construção é real, mas as respostas se repetem entre situações do mesmo grupo.\n- **Jeitos:** cada situação tem 5 jeitos escritos à mão por língua. Os outros 10 são o mesmo núcleo com variações mecânicas: o nome do robô antes ou depois, sem pontuação, com \"oi\", \"olha\" e parecidos. Dez situações em pt têm um jeito misturando espanhol.\n- **Destinatário:** todas estão como `para: cliente`. Não escrevi a versão `dono` com \"senhor\", ficou de fora.\n- **Fora do tema:** quase não há situações sobre fato, preço ou prazo, como pedido. As que se pareciam com isso (\"tem novidade\", \"como ficou lá\") ficaram com resposta que só pergunta o assunto.\n\nAlgumas situações têm entrada pouco natural: letras repetidas, só números, só símbolos e a frase em inglês. Elas usam respostas gerais de \"não peguei, repita\". A sessão pode revisar esses casos antes de juntar.\n\nNão precisa de nada do dono.",
+ "voltas": 18,
+ "custo_usd": 1.0548128,
+ "tokens": {
+  "input_tokens": 32,
+  "cache_creation_input_tokens": 90345,
+  "cache_read_input_tokens": 1223763,
+  "output_tokens": 1072,
+  "falas": 16
+ }
 }
