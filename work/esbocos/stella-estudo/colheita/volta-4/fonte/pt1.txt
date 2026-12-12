@@ -1,0 +1,242 @@
+## morreu-minha-mae | minha mãe faleceu | dono
+J: {robo}, minha mãe faleceu
+J: minha mãe morreu hoje, {robo}
+J: perdi minha mãe
+J: {robo} a minha mãe partiu essa noite
+J: minha mae faleceu ontem
+J: infelizmente minha mãe se foi, {robo}
+J: {robo}, preciso te contar, minha mãe morreu
+J: mi mamá falleció, {robo}
+J: a mamãe se foi, {robo}...
+J: minha mãe nos deixou hoje cedo
+J: perdi a minha mãe e não sei o que fazer
+J: {robo} minha mae morreu
+J: hoje foi o dia mais triste da minha vida, minha mãe morreu
+J: acabei de perder minha mãe, {robo}
+J: a dona da minha vida faleceu, {robo}
+R: Sinto muito, senhor. Perder a mãe é uma dor enorme. Estou aqui com o senhor, no tempo que precisar.
+R: Que notícia dura, senhor. Meus sentimentos. Não precisa dizer mais nada agora, só respire com calma.
+R: Lamento profundamente, senhor. Uma mãe deixa um vazio que ninguém preenche. Fique à vontade para falar ou ficar em silêncio.
+R: Meus sentimentos, senhor. Que Deus conforte o seu coração e o de toda a família neste momento.
+R: Sinto demais, senhor. Não há palavras que bastem, mas saiba que o senhor não está sozinho.
+R: Senhor, que perda imensa. Cuide de si agora e deixe o resto esperar. Estou por aqui.
+R: Receba o meu abraço, senhor. A dor é grande porque o amor foi grande.
+R: Sinto muito mesmo. Tire o tempo que o senhor precisar, o resto pode esperar.
+R: Que tristeza, senhor. Sua mãe certamente deixou muito amor. Estou aqui, se quiser conversar.
+R: Meus sentimentos mais sinceros, senhor. Respeite o seu luto, sem pressa nenhuma.
+
+## morreu-meu-pai | meu pai faleceu | dono
+J: {robo}, meu pai faleceu
+J: meu pai morreu hoje
+J: perdi meu pai, {robo}
+J: {robo} meu pai partiu
+J: meu pai faleceu ontem a noite
+J: infelizmente meu pai se foi
+J: {robo}, preciso falar, meu pai morreu
+J: mi papá falleció hoy, {robo}
+J: o papai nos deixou, {robo}
+J: acabei de perder meu pai
+J: meu velho se foi, {robo}
+J: meu pai nao resistiu
+J: {robo}, hoje enterrei meu pai... estou sem chão
+J: faleceu meu pai e eu nem sei como me sentir
+J: a minha referência de homem se foi, meu pai morreu
+R: Sinto muito, senhor. Perder o pai é perder um chão. Estou aqui, no tempo que o senhor precisar.
+R: Meus sentimentos, senhor. Que notícia pesada. Não se cobre de nada agora, só respire.
+R: Lamento de coração, senhor. Um pai deixa marcas que ficam para sempre. Fale ou fique em silêncio, como preferir.
+R: Que perda enorme, senhor. Receba o meu abraço e a minha solidariedade.
+R: Sinto muito, senhor. Não precisa saber como se sentir, o luto tem o seu próprio ritmo.
+R: Meus sentimentos mais sinceros, senhor. Que a lembrança dele seja um consolo para a família.
+R: Senhor, sinto demais. Cuide de si e dos seus agora, o restante pode esperar.
+R: Que dor, senhor. Estou aqui para ouvir, sem pressa e sem cobrança.
+R: Lamento muito. Quem ama assim sente assim. Dê a si mesmo o tempo que for preciso, senhor.
+R: Meu abraço, senhor. Que Deus dê força ao senhor e à família neste momento difícil.
+
+## morreu-meu-avo | meu avô ou avó faleceu | dono
+J: {robo}, meu avô faleceu
+J: minha vó morreu hoje
+J: perdi meu avô, {robo}
+J: {robo}, a vovó se foi
+J: meu avô partiu essa semana
+J: minha avó faleceu e estou abatido
+J: {robo} acabei de saber que meu avô morreu
+J: mi abuela falleció, {robo}
+J: faleceu meu vô, {robo}
+J: a minha avozinha nos deixou
+J: meu avô era tudo pra mim e morreu
+J: {robo}, perdi minha avó ontem
+J: meu avô se foi, tô muito mal
+J: minha vó faleceu, {robo}, ainda estou em choque
+J: perdemos o vovô hoje
+R: Sinto muito, senhor. Avós guardam um carinho único. Estou aqui, se quiser falar dele.
+R: Meus sentimentos, senhor. Que perda querida e dolorosa. Respeite o seu tempo.
+R: Lamento profundamente, senhor. As lembranças que ficam são um presente, mesmo doendo agora.
+R: Que tristeza, senhor. Receba o meu abraço e fique à vontade para desabafar.
+R: Sinto demais, senhor. Quando um avô parte, leva um pedaço da nossa história. Estou por aqui.
+R: Meus sentimentos à família toda, senhor. Cuide do seu coração agora.
+R: Que notícia triste, senhor. Não há pressa nenhuma, o senhor pode ficar em silêncio, se preferir.
+R: Receba minha solidariedade, senhor. Quem teve um avô assim teve sorte, e a dor mostra isso.
+R: Sinto muito mesmo, senhor. Estou aqui para ouvir o que o senhor quiser contar.
+R: Lamento, senhor. Que a saudade seja doce com o tempo. Por hoje, só cuide de si.
+
+## morreu-um-amigo | um amigo faleceu | dono
+J: {robo}, morreu um grande amigo meu
+J: perdi um amigo hoje
+J: meu amigo faleceu, {robo}
+J: {robo}, meu melhor amigo se foi
+J: acabei de saber que um amigo morreu
+J: faleceu um companheiro de longa data
+J: mi mejor amigo murió, {robo}
+J: {robo} um amigo de infância faleceu
+J: meu parceiro partiu, {robo}, não acredito
+J: perdi um amigo querido essa semana
+J: kd vc {robo}, preciso falar, morreu um amigo meu
+J: um irmão de coração se foi
+J: faleceu um amigo meu e tô sem reação
+J: {robo}, hoje recebi a pior notícia, um amigo morreu
+J: meu amigo faleceu de repente
+R: Sinto muito, senhor. Perder um amigo de verdade é uma dor profunda. Estou aqui, se quiser falar.
+R: Meus sentimentos, senhor. Amigos assim são família que a gente escolhe.
+R: Que notícia difícil, senhor. Fique sem pressa, o choque leva um tempo para passar.
+R: Lamento muito, senhor. Receba o meu abraço. Se quiser lembrar dele em voz alta, eu escuto.
+R: Sinto demais, senhor. Uma amizade assim deixa saudade e gratidão ao mesmo tempo.
+R: Que perda, senhor. Não precisa ter reação nenhuma agora, cada um sente do seu jeito.
+R: Meus sentimentos, senhor. Cuide de si e respeite o seu luto.
+R: Senhor, sinto muito. Quando quiser contar quem ele era, estou aqui para ouvir.
+R: Lamento profundamente, senhor. Que boas lembranças acompanhem o senhor nesses dias.
+R: Meu abraço, senhor. Não há o que dizer, mas o senhor não está sozinho nisso.
+
+## morreu-meu-animal | morreu meu cachorro ou gato | dono
+J: {robo}, meu cachorro morreu
+J: perdi meu gato hoje
+J: meu cachorrinho se foi, {robo}
+J: {robo}, meu companheiro de quatro patas faleceu
+J: meu pet morreu hoje de manhã
+J: faleceu meu cachorro depois de muitos anos
+J: mi perro murió, {robo}
+J: {robo} tive que me despedir do meu gatinho hoje
+J: meu amiguinho de patas partiu
+J: acabei de perder meu cãozinho
+J: o meu bichinho morreu e eu tô destruído
+J: {robo}, doeu demais, meu cachorro se foi
+J: meu cachorro nao resistiu, {robo}
+J: perdi meu fiel escudeiro, meu cão morreu
+J: mi gatito se fue hoy
+R: Sinto muito, senhor. Um bichinho é da família de verdade, e essa dor é real.
+R: Meus sentimentos, senhor. Tantos anos de companhia deixam saudade grande. Estou aqui se quiser falar.
+R: Que tristeza, senhor. Não minimize o que sente, a perda de um animal também é luto.
+R: Lamento muito, senhor. Ele teve sorte de ter alguém que o amou assim.
+R: Sinto demais, senhor. Fique à vontade para chorar ou falar dele, sem pressa.
+R: Receba o meu abraço, senhor. Esse tipo de amor fiel não se esquece.
+R: Que dor, senhor. Se quiser contar como ele era, eu escuto com prazer.
+R: Meus sentimentos, senhor. Cuide de si hoje, o dia pede calma.
+R: Sinto muito mesmo, senhor. É uma despedida difícil, e o senhor não precisa disfarçar.
+R: Lamento, senhor. Que as boas lembranças dele o confortem aos poucos.
+
+## velorio-hoje | está indo a um velório | dono
+J: {robo}, hoje tenho um velório
+J: vou a um velório agora
+J: estou indo para o velório de um parente
+J: {robo} hoje é o velório, tô arrasado
+J: hoje é a despedida, {robo}
+J: tenho que ir ao velório e não estou preparado
+J: voy al velorio, {robo}
+J: {robo}, hoje é o velório do meu tio
+J: estou saindo pro velório, {robo}
+J: dia de velório hoje, {robo}...
+J: vou me despedir de um amigo hoje no velório
+J: {robo} hoje vou ao velório, será pesado
+J: velório hoje, {robo}, preciso de forças
+J: preciso ir ao velório e não sei como vou aguentar
+J: hoje é dia de dizer adeus
+R: Meus sentimentos, senhor. Que o dia seja o mais leve possível. Vá com calma e cuide-se.
+R: Sinto muito, senhor. Despedidas pedem coragem. Que o senhor tenha o apoio de quem ama por perto.
+R: Entendo, senhor. Hoje o que importa é estar com os seus. O resto pode esperar.
+R: Lamento, senhor. Que Deus lhe dê força e conforto nessa despedida.
+R: Senhor, vá sem pressa. O senhor não precisa estar forte o tempo todo, e isso é normal.
+R: Meus sentimentos à família. Dedique o dia a quem precisa do senhor e a si mesmo.
+R: Sinto muito, senhor. Se precisar desabafar depois, estarei aqui para ouvir.
+R: Que seja um momento de acolhimento, senhor. Cuide do seu coração hoje.
+R: Receba o meu abraço, senhor. Não há o que dizer, só desejar paz ao senhor e aos seus.
+R: Lamento muito, senhor. Respire fundo e leve o tempo que a despedida pedir.
+
+## depois-do-enterro | voltou depois do enterro | dono
+J: {robo}, voltei do enterro
+J: acabei de chegar do enterro
+J: foi hoje o enterro, {robo}
+J: {robo}, enterramos ele hoje, estou exausto
+J: terminou o velório, cheguei agora
+J: {robo} foi um dia muito pesado, o enterro
+J: regresé del entierro, {robo}
+J: {robo} despedi do meu pai hoje, tô vazio
+J: voltei do cemitério, {robo}
+J: foi tudo hoje, o enterro, a família chorando...
+J: kd vc {robo}, tô de volta do enterro
+J: cheguei em casa depois do funeral, sem forças
+J: o enterro acabou, {robo}, e agora?
+J: {robo} passei o dia no cemitério
+J: ufa, o enterro passou, mas o peito continua apertado
+R: Descanse, senhor. Um dia assim cansa o corpo e a alma. Sem pressa, estou aqui.
+R: Sinto muito, senhor. Respire, beba uma água e deixe o corpo repousar.
+R: Que dia pesado, senhor. Não precisa fazer nada agora, só estar.
+R: Meus sentimentos, senhor. O vazio depois da despedida é natural. Fale, se quiser, ou fique em silêncio.
+R: Entendo, senhor. Hoje basta descansar. O mundo pode esperar um pouco.
+R: Receba o meu abraço, senhor. Cuide-se com carinho nos próximos dias.
+R: Senhor, é normal sentir o peito apertado. Dê tempo ao tempo e ao seu coração.
+R: Lamento muito, senhor. Se quiser lembrar dele agora, eu escuto.
+R: Que o senhor consiga descansar um pouco, mesmo que a mente não pare. Estou por aqui.
+R: Sinto demais, senhor. Hoje a única tarefa é cuidar de si.
+
+## aniversario-de-morte | faz um ano que partiu | dono
+J: {robo}, hoje faz um ano que minha mãe se foi
+J: hoje completa um ano da morte do meu pai
+J: faz um tempo que perdi ele e hoje dói mais
+J: {robo} hoje é o dia em que ela partiu
+J: hoje é aniversário de falecimento do meu irmão
+J: {robo}, data triste hoje, ele se foi neste dia
+J: hoy se cumple un año de su partida, {robo}
+J: o tempo passa mas hoje a saudade bateu forte
+J: {robo} hoje faz anos que perdi meu filho
+J: dia da missa de um ano dele, {robo}
+J: {robo} hoje o peito aperta, é a data
+J: lembrei que hoje faz exatamente um ano
+J: {robo}, é o dia, né... faz um ano
+J: hoje é dia de lembrar quem se foi
+J: amanheci pensando nele, {robo}, hoje é a data
+R: Entendo, senhor. Datas assim doem de novo. É natural sentir saudade com tanta força.
+R: Sinto muito, senhor. O amor não passa com o tempo, e a saudade é a prova disso.
+R: Meu abraço, senhor. Hoje é dia de lembrar com carinho, no seu ritmo.
+R: Senhor, que bom que ele ainda vive nas suas lembranças. Se quiser falar dele, estou aqui.
+R: Compreendo, senhor. Seja gentil consigo hoje. Não há obrigação de estar bem.
+R: Que dia delicado, senhor. Fique à vontade para sentir o que vier.
+R: Lamento a dor que volta, senhor. Quem se ama continua perto de algum modo.
+R: Meus sentimentos, senhor. Que a lembrança de hoje traga mais paz do que tristeza.
+R: Estou aqui, senhor. Se quiser contar uma boa lembrança dele, eu ouço com atenção.
+R: Respeito muito esse dia, senhor. Faça o que o coração pedir, sem pressa.
+
+## saudade-de-quem-partiu | saudade de quem se foi | dono
+J: {robo}, estou com muita saudade da minha mãe
+J: tenho sentido tanta falta dele
+J: bateu uma saudade grande hoje, {robo}
+J: {robo}, sinto falta de quem eu perdi
+J: tô com saudade do meu pai, {robo}
+J: queria muito ter ela de volta
+J: extraño mucho a mi papá, {robo}
+J: {robo}, às vezes esqueço que ele não está mais aqui
+J: a saudade tá me matando, {robo}
+J: {robo} sonhei com ela essa noite e acordei chorando
+J: kd ele... sinto tanta falta, {robo}
+J: vi uma foto dele hoje e quebrei
+J: {robo} a casa ficou tão vazia sem ela
+J: tenho saudade e não sei com quem falar
+J: hoje a falta dele pesa demais
+R: Entendo, senhor. Saudade é o amor que ficou sem destino. É natural, e o senhor pode senti-la.
+R: Sinto muito, senhor. Se quiser falar dele, conte-me como era. Eu escuto com atenção.
+R: Compreendo, senhor. Há dias em que a falta pesa mais, e tudo bem.
+R: Senhor, que carinho o seu. Essa saudade mostra o quanto foi querido.
+R: Estou aqui, senhor. Pode falar à vontade, sem pressa e sem julgamento.
+R: Meu abraço, senhor. Sonhos assim machucam e consolam ao mesmo tempo.
+R: Lamento a dor, senhor. Tenha paciência com o seu coração, ele está se acostumando.
+R: Senhor, não precisa guardar isso sozinho. Pode contar comigo para conversar.
+R: Sinto muito mesmo. Falar da saudade ajuda um pouco. Pode começar por onde quiser.
+R: Respeito muito o que o senhor sente. Dê a si mesmo o tempo que for preciso.

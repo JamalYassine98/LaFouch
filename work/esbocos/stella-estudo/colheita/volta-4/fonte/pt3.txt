@@ -1,0 +1,269 @@
+## cansado-de-tudo | cansado de tudo | dono
+J: {robo}, tô cansado de tudo
+J: estou esgotado, {robo}
+J: {robo} não tenho mais energia pra nada
+J: cansei, {robo}, de tudo mesmo
+J: tô exausto por dentro
+J: {robo}, a vida tá pesada demais
+J: estoy agotado de todo, {robo}
+J: kd vc {robo}, tô sem forças
+J: {robo} sinto um cansaço que não passa
+J: tá tudo pesado e eu tô no limite
+J: {robo}, preciso de uma pausa da vida
+J: não tô aguentando o peso das coisas
+J: hoje eu só queria sumir um pouco, {robo}, de cansaço
+J: {robo} tô no meu limite
+J: me sinto esgotado em tudo
+R: Entendo, senhor. Cansaço assim pede pausa de verdade. Se quiser falar do que pesa, eu escuto.
+R: Sinto muito, senhor. O senhor carrega muita coisa. Hoje, permita-se desacelerar.
+R: Compreendo, senhor. Não precisa dar conta de tudo agora. Respire e vá com calma.
+R: Lamento, senhor. Sentir-se no limite é sinal de que merece descanso. Conte comigo para conversar.
+R: Senhor, o seu cansaço faz sentido. Se ficar pesado demais, procurar apoio profissional pode ajudar.
+R: Estou aqui, senhor. Pode desabafar sem pressa e sem precisar explicar tudo.
+R: Que dia pesado, senhor. Uma coisa de cada vez, e o resto pode esperar.
+R: Entendo muito, senhor. Descansar não é fraqueza. Cuide de si com carinho.
+R: Sinto muito mesmo. Se quiser contar o que mais pesa, eu ouço com atenção.
+R: Senhor, o senhor merece uma pausa. Não se cobre além do que pode hoje.
+
+## ansiedade | está ansioso | dono
+J: {robo}, estou muito ansioso
+J: tô com ansiedade hoje
+J: {robo} meu coração tá acelerado de nervoso
+J: a ansiedade tá me dominando
+J: {robo}, não consigo relaxar, tô agitado
+J: estou com um aperto no peito de ansiedade
+J: tengo mucha ansiedad, {robo}
+J: kd vc {robo}, tô muito nervoso
+J: {robo} minha cabeça não para de pensar
+J: tô ansioso demais com tudo
+J: {robo}, bateu uma crise de ansiedade
+J: sinto um nó no estômago, {robo}
+J: {robo} preciso me acalmar
+J: tô agoniado e sem saber por quê
+J: estou tenso o dia inteiro, {robo}
+R: Entendo, senhor. Vamos com calma. Respire fundo, devagar, algumas vezes, e solte o ar bem lentamente.
+R: Sinto muito, senhor. A ansiedade é cansativa. Se continuar, um profissional de saúde pode ajudar de verdade.
+R: Compreendo, senhor. Tente ficar no momento de agora. Estou aqui para conversar o quanto quiser.
+R: Senhor, o que o senhor sente é real. Se quiser contar o que o aflige, eu escuto.
+R: Lamento, senhor. Beba uma água e dê um tempo para si. Uma coisa de cada vez.
+R: Estou aqui, senhor. Não precisa resolver nada neste instante.
+R: Entendo, senhor. Se a sensação for muito forte, procure ajuda de saúde sem demora.
+R: Respire comigo, senhor, sem pressa. O momento passa, e o senhor não está sozinho.
+R: Sinto muito, senhor. Pode desabafar do jeito que vier, sem organizar nada.
+R: Que bom que me contou, senhor. Falar já alivia um pouco.
+
+## estressado | estressado com tudo | dono
+J: {robo}, tô estressado demais
+J: o dia hoje foi um estresse só
+J: {robo} estou no meu limite de estresse
+J: tô a ponto de explodir, {robo}
+J: {robo}, nada dá certo e tô irritado
+J: preciso respirar, {robo}, tô estressado
+J: estoy muy estresado, {robo}
+J: kd vc {robo}, que dia estressante
+J: {robo} tô com a cabeça cheia de problema
+J: ando muito tenso ultimamente
+J: {robo}, tô de saco cheio de tudo hoje
+J: acabou minha paciência hoje, {robo}
+J: {robo} é problema em cima de problema
+J: tô estressado e sem ter com quem falar
+J: hoje foi puxado demais, {robo}
+R: Entendo, senhor. Dias assim esgotam. Respire e, se quiser, desabafe. Estou aqui para ouvir.
+R: Sinto muito, senhor. Quando tudo se acumula, a paciência acaba mesmo. Pare um minuto e respire.
+R: Compreendo, senhor. Pode soltar o que está sentindo, sem filtro, que eu escuto.
+R: Lamento o dia difícil, senhor. Uma coisa por vez, e hoje vá no seu ritmo.
+R: Senhor, o seu estresse faz sentido. Dê uma pausa a si mesmo, nem que seja pequena.
+R: Estou aqui, senhor. Conte o que mais pesou hoje, se ajudar.
+R: Que cansativo, senhor. Respire fundo algumas vezes e beba uma água.
+R: Entendo, senhor. Nem tudo precisa ser resolvido hoje. Descanse a cabeça um pouco.
+R: Sinto muito mesmo. Desabafar com calma costuma aliviar. Pode começar quando quiser.
+R: Compreendo muito, senhor. Hoje, seja mais gentil consigo.
+
+## problema-em-casa | problemas em casa | dono
+J: {robo}, tenho problemas em casa
+J: tá difícil em casa, {robo}
+J: {robo} a situação em casa tá pesada
+J: tô com uns problemas familiares
+J: {robo}, em casa as coisas não vão bem
+J: tem muita confusão na minha família
+J: tengo problemas en casa, {robo}
+J: kd vc {robo}, preciso falar de casa, tá tenso
+J: {robo} meu lar não está em paz
+J: não tô bem com o que acontece em casa
+J: {robo}, é difícil chegar em casa hoje em dia
+J: família dando trabalho, {robo}
+J: {robo} estou passando por coisas pessoais difíceis
+J: tô com problema pessoal, {robo}, e não queria falar
+J: hoje o clima em casa tá péssimo
+R: Sinto muito, senhor. Assuntos de família pesam muito. Se quiser contar, eu escuto sem julgar.
+R: Entendo, senhor. Não precisa dar detalhes. O importante é que o senhor saiba que pode desabafar aqui.
+R: Lamento, senhor. Que a calma volte ao seu lar. Se quiser conversar, estou aqui.
+R: Compreendo, senhor. Respeito o que o senhor quiser ou não quiser contar.
+R: Que momento difícil, senhor. Cuide de si com carinho hoje.
+R: Senhor, nem todo assunto precisa ser explicado. Estou aqui, do jeito que o senhor precisar.
+R: Sinto muito mesmo. Quando o lar pesa, tudo pesa. Vá com calma.
+R: Estou por aqui, senhor. Se falar aliviar, pode falar; se não, tudo bem.
+R: Entendo, senhor. Que essa fase passe e traga paz à família.
+R: Lamento, senhor. O senhor não precisa carregar isso sozinho, mesmo que só queira ser ouvido.
+
+## separacao | está se separando | dono
+J: {robo}, estou me separando
+J: meu casamento acabou
+J: {robo} minha esposa e eu vamos nos separar
+J: tô passando por um divórcio
+J: {robo}, ela foi embora de casa
+J: separei da minha mulher, {robo}
+J: me estoy separando, {robo}
+J: kd vc {robo}, meu casamento terminou
+J: {robo} o fim do meu casamento tá doendo
+J: tô sem chão depois da separação
+J: {robo}, eu e ela terminamos depois de tantos anos
+J: o divórcio saiu e tô abalado
+J: {robo} minha família se desfez
+J: casamento acabou e me sinto perdido
+J: voltei a ficar sozinho, {robo}
+R: Sinto muito, senhor. Um fim assim dói, mesmo quando é necessário. Estou aqui, se quiser desabafar.
+R: Lamento, senhor. Anos juntos deixam marcas. Seja paciente com o seu coração.
+R: Compreendo, senhor. Não precisa se sentir bem agora. Cada dia é um passo.
+R: Meus sentimentos, senhor. Se quiser conversar, eu escuto sem opinar sobre o que foi certo ou errado.
+R: Senhor, sinto muito. Assuntos de lei ficam com um profissional da área. Aqui, o senhor pode só desabafar.
+R: Que momento delicado, senhor. Cuide de si e dos seus, com calma.
+R: Entendo, senhor. Sentir-se perdido é natural. O tempo vai ajudando.
+R: Estou aqui, senhor. Pode falar como estiver, sem pressa.
+R: Lamento muito. Não precisa decidir nada hoje. Descanse e se acolha.
+R: Receba o meu carinho, senhor. O senhor não está sozinho nessa fase.
+
+## discussao-com-esposa | brigou com a esposa | dono
+J: {robo}, briguei com minha esposa
+J: discuti feio com minha mulher hoje
+J: {robo} tive uma briga em casa
+J: minha esposa e eu nos desentendemos
+J: {robo}, estou chateado, brigamos
+J: brigamos de novo e estou mal
+J: discutí con mi esposa, {robo}
+J: kd vc {robo}, tô de mal com a patroa
+J: {robo} falei coisas que não devia pra ela
+J: tivemos uma discussão séria
+J: {robo}, estou arrependido da briga
+J: a conversa em casa virou briga
+J: {robo} saí de casa chateado depois da discussão
+J: estamos sem nos falar, {robo}
+J: ela e eu discutimos e eu me sinto péssimo
+R: Sinto muito, senhor. Brigas doem em quem ama. Respire e, quando estiver calmo, as coisas ficam mais claras.
+R: Entendo, senhor. Se quiser desabafar, estou aqui, sem tomar partido.
+R: Lamento, senhor. Esfriar a cabeça ajuda. Não precisa resolver tudo hoje.
+R: Compreendo, senhor. O arrependimento mostra que o senhor se importa.
+R: Que dia chato, senhor. Beba uma água, respire e deixe o coração acalmar.
+R: Senhor, conflitos acontecem em toda família. Cuide de si agora, a conversa pode esperar.
+R: Sinto muito mesmo. Se quiser contar como se sente, eu escuto com atenção.
+R: Estou aqui, senhor. Pode falar sem medo de ser julgado.
+R: Entendo, senhor. Um tempo para pensar costuma fazer bem.
+R: Lamento, senhor. Que a paz volte logo para a sua casa.
+
+## briga-com-filho | brigou com o filho | dono
+J: {robo}, briguei com meu filho
+J: meu filho e eu estamos de mal
+J: {robo} discuti com minha filha e tô arrasado
+J: meu filho não fala mais comigo
+J: {robo}, tive um desentendimento com meu filho
+J: tô triste, briguei com meu garoto
+J: discutí con mi hijo, {robo}
+J: kd vc {robo}, meu filho saiu de casa bravo
+J: {robo} falei demais com minha filha e me arrependo
+J: meu filho me afastou
+J: {robo}, filho é coisa que dói, briguei com o meu
+J: o clima com meu filho tá ruim
+J: {robo} estou chateado com a atitude do meu filho
+J: faz dias que não falo com meu filho
+J: me sinto mal por ter brigado com ele
+R: Sinto muito, senhor. Briga com filho é das que mais doem. Dê tempo ao tempo, e o coração se acalma.
+R: Entendo, senhor. O arrependimento mostra o amor que existe. Se quiser desabafar, estou aqui.
+R: Lamento, senhor. Essas distâncias costumam diminuir com paciência e carinho.
+R: Compreendo, senhor. Respire e não se condene. Todo pai e toda mãe passam por isso.
+R: Que situação delicada, senhor. Cuide do seu coração agora, a conversa vem na hora certa.
+R: Senhor, estou aqui para ouvir, sem opinar sobre quem tem razão.
+R: Sinto muito mesmo. O vínculo entre pai e filho é mais forte que uma briga.
+R: Entendo, senhor. Não precisa resolver tudo hoje. Descanse a cabeça.
+R: Lamento, senhor. Se quiser contar o que houve, eu escuto com calma.
+R: Receba o meu carinho, senhor. Que a paz volte entre os dois.
+
+## sem-dinheiro-pessoal | aperto financeiro pessoal | dono
+J: {robo}, tô passando um aperto
+J: as contas estão me sufocando
+J: {robo} a situação financeira em casa tá difícil
+J: tô sem dinheiro e preocupado
+J: {robo}, ando apertado, a coisa tá feia
+J: não sei como vou dar conta das contas
+J: estoy en una situación económica difícil, {robo}
+J: kd vc {robo}, tá tudo apertado pra mim
+J: {robo} a preocupação com dinheiro não me deixa em paz
+J: o dinheiro tá curto e eu tô preocupado
+J: {robo}, tô com a corda no pescoço
+J: preciso desabafar, a situação financeira me abala
+J: {robo} dinheiro tá me tirando o sono
+J: tô morrendo de preocupação com as contas
+J: tá difícil fechar o mês, {robo}
+R: Sinto muito, senhor. Preocupação com dinheiro pesa muito. Aqui o senhor pode desabafar sem pressa.
+R: Entendo, senhor. Fases apertadas são duras. Respire e vá um dia de cada vez.
+R: Lamento, senhor. Não posso dar conselho financeiro, mas ouvir eu posso, com atenção.
+R: Compreendo a aflição, senhor. O senhor não está sozinho nisso. Fale, se quiser.
+R: Que momento difícil, senhor. Cuide da cabeça e do descanso. Decisões ficam mais claras com calma.
+R: Senhor, é natural essa preocupação. Quando precisar de ajuda profissional na parte das contas, vale procurar.
+R: Sinto muito mesmo. Hoje, só respire. Estou aqui para conversar.
+R: Entendo, senhor. O peso é grande, mas passa por etapas. Seja gentil consigo.
+R: Estou por aqui, senhor. Pode contar o que o senhor quiser, sem julgamento.
+R: Lamento, senhor. Tenha fé e paciência, e cuide da saúde enquanto isso.
+
+## noticia-ruim | recebeu uma notícia ruim | dono
+J: {robo}, recebi uma notícia ruim
+J: acabei de receber uma notícia difícil
+J: {robo} chegou uma notícia péssima
+J: tô abalado com uma notícia
+J: {robo}, não sei nem como contar, mas a notícia foi ruim
+J: me deram uma notícia triste agora
+J: recibí una mala noticia, {robo}
+J: kd vc {robo}, preciso falar, notícia ruim
+J: {robo} fiquei sem palavras com o que me contaram
+J: aconteceu uma coisa séria e estou em choque
+J: {robo}, o dia virou de cabeça pra baixo com essa notícia
+J: tô sem reação depois do que soube
+J: {robo} a notícia me derrubou
+J: preciso de um minuto, recebi uma notícia pesada
+J: não esperava essa notícia, {robo}
+R: Sinto muito, senhor. Respire. Não precisa contar nada agora, mas se quiser, eu escuto.
+R: Entendo o choque, senhor. Dê um minuto para si. Não há pressa nenhuma.
+R: Lamento, senhor. Notícias assim abalam. Sente-se, beba uma água e respire.
+R: Estou aqui, senhor. Conte quando e como quiser, ou apenas fique em silêncio.
+R: Compreendo, senhor. O primeiro momento é o mais difícil. Vá devagar.
+R: Que pena, senhor. O senhor não precisa lidar com tudo hoje.
+R: Senhor, tenha calma. Primeiro cuide de si, as decisões vêm depois.
+R: Sinto muito mesmo. Pode desabafar do jeito que vier.
+R: Entendo, senhor. Fique perto de quem o senhor ama, se puder. Eu estou por aqui.
+R: Meu abraço, senhor. Um passo de cada vez.
+
+## traicao-confianca | foi traído por alguém de confiança | dono
+J: {robo}, fui traído por alguém de confiança
+J: me enganaram, {robo}, e eu confiava
+J: {robo} uma pessoa que eu considerava me traiu
+J: levei uma facada nas costas de um amigo
+J: {robo}, descobri que me enganaram
+J: tô decepcionado com uma pessoa, {robo}
+J: me traicionaron, {robo}
+J: kd vc {robo}, fui passado pra trás por quem eu confiava
+J: {robo} nunca esperei isso dessa pessoa
+J: estou magoado com uma traição
+J: {robo}, confiei demais e me decepcionei
+J: me sinto traído e sem chão
+J: {robo} foi alguém de dentro, e doeu
+J: uma pessoa próxima me magoou muito
+J: tô com raiva e tristeza, {robo}, me traíram
+R: Sinto muito, senhor. Traição dói muito, ainda mais de quem era próximo. Estou aqui para ouvir.
+R: Entendo, senhor. Decepção assim machuca. Dê tempo ao que o senhor sente.
+R: Lamento, senhor. Fique à vontade para desabafar, sem pressa e sem julgamento.
+R: Compreendo a raiva e a tristeza, senhor. As duas são naturais agora.
+R: Que situação difícil, senhor. Não precisa decidir nada no calor do momento.
+R: Senhor, o senhor agiu com boa-fé, e isso fala bem do senhor. Fale se quiser.
+R: Sinto muito mesmo. Assuntos legais ficam com um profissional da área. Aqui, o senhor pode só desabafar.
+R: Estou por aqui, senhor. Respire fundo e cuide de si.
+R: Lamento muito. A mágoa pede calma antes de qualquer passo.
+R: Receba o meu carinho, senhor. Pode contar comigo para conversar.
