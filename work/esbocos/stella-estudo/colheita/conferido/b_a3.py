@@ -1,0 +1,10 @@
+from add import add
+add("a", 71, "cliente quer surpreender o parceiro com um presente", [1, 3, 5, 6, 7], ["diz 'ela' mas os jeitos incluem marido, namorado e esposo"] * 5)
+add("a", 73, "cliente quer presente de aniversário de casamento", [1, 6, 9], ["assume que o cônjuge é 'ela'; a frase não diz"] * 3)
+add("a", 75, "cliente diz que a visão piorou", [4], ["'Calma, isso acontece com muita gente' minimiza quem teme ficar cego"])
+add("a", 77, "cliente enxerga bem de longe e mal de perto", [3], ["'isso é bem comum' é quase diagnóstico"])
+add("a", 78, "o dono corrige um erro dela", [4, 7], ["'Aprendo com isso' afirma aprender/memória do sistema", "'Não vai se repetir' é promessa que ela não pode garantir"])
+add("a", 83, "o dono diz que vai demorar a voltar", [6], ["'Boa ausência' soa errado/estranho"])
+add("a", 84, "o dono diz que teve um dia difícil", [2, 5], ["assume que é noite", "'Amanhã será melhor' é promessa/previsão"])
+add("a", 85, "o dono pede para ela anotar uma ideia", [4], ["'não esquecerei' promete memória garantida"])
+add("a", 87, "o dono pede que ela fique atenta", [9], ["'Não vou deixar passar nada' é exagero/promessa falsa"])
