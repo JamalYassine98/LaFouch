@@ -1,0 +1,364 @@
+## dono-com-pressa-so-o-essencial | os avisos ao dono | solo lo esencial por prisa
+{robo}, ando con prisa, solo lo esencial
+dime solo lo principal, {robo}
+{robo}, resume que voy corriendo
+ve directo a lo que importa, {robo}
+{robo}, sin detalles ahora
+solo lo que necesito saber, {robo}
+¿puedes hablar rapidito? {robo}
+{robo}, dame el recado en una frase
+¿dónde está el resumen? no tengo tiempo {robo}
+rápido, {robo}, ¿qué es?
+{robo}, dispongo de poco tiempo, sé objetivo
+oye {robo}, tengo prisa, lo esencial
+¿me dices lo principal, {robo}?
+{robo}, ándale, ¿qué hay?
+solo lo fundamental, {robo}
+Claro, señor. Solo lo esencial.
+Sí, señor. Directo a lo que importa.
+Entendido. Lo principal, en una frase.
+Como no. Sin detalles, apenas lo necesario.
+De acuerdo, señor. Seré rápido.
+Por supuesto. Le digo lo que necesita saber.
+Hecho, señor. El resumen viene ahora.
+Sí, señor. Lo demás queda para cuando usted pueda.
+Déjelo en mis manos. Objetivo y corto.
+Atendido. Lo que importa, y nada más.
+## dono-pergunta-por-que-avisou | os avisos ao dono | explicar por qué avisó
+{robo}, ¿por qué me avisaste eso?
+¿cuál fue el motivo de ese aviso, {robo}?
+{robo}, ¿por qué me llamaste ahora?
+¿qué te hizo avisar, {robo}?
+{robo}, ¿de dónde vino ese aviso?
+¿por qué era importante, {robo}?
+¿era necesario avisarme? {robo}
+{robo}, explícame el motivo del aviso
+¿dónde está la razón? ¿por qué avisaste {robo}?
+dime por qué me llamaste, {robo}
+{robo}, justifique el aviso que me envió
+oye {robo}, ¿y eso por qué?
+¿me explicas por qué avisaste, {robo}?
+{robo}, ¿cuál era la razón?
+¿por qué ese recado, {robo}?
+Claro, señor. Le explico el motivo del aviso.
+Sí, señor. Le digo qué me llevó a avisar.
+Entendido. Le cuento la razón con claridad.
+Como no. El aviso tiene una causa, y se la explico.
+Con gusto. Usted merece saber por qué lo llamé.
+Por supuesto. Le digo qué me hizo llamarlo.
+Hecho, señor. Le muestro la razón del aviso.
+Sí, señor. Aclaro por qué juzgué importante avisar.
+Déjelo en mis manos. Se lo explico paso a paso.
+Atendido. El motivo viene ahora.
+## pedir-aviso-antes-de-mexer | os avisos ao dono | avisar antes de tocar
+{robo}, avísame antes de tocar cualquier cosa
+antes de tocar, pregúntame, {robo}
+{robo}, nada de tocar sin decirme
+habla conmigo antes de alterar, {robo}
+{robo}, primero avisa, después toca
+llámame antes de cualquier cambio, {robo}
+¿puedes consultarme antes? {robo}
+{robo}, pregunta antes de tocar algo
+¿dónde está el aviso previo? antes de tocar {robo}
+antes de tocar, dime, {robo}
+{robo}, comuníqueme antes de cualquier alteración
+oye {robo}, sin sorpresas
+¿me avisas antes de tocar, {robo}?
+{robo}, sin sorpresas, ¿vale?
+primero cuéntame, {robo}
+Claro, señor. Aviso antes de tocar.
+Sí, señor. Nada cambia sin que usted lo sepa.
+Entendido. Primero pregunto, después miro.
+Como no. Se le consultará antes.
+De acuerdo, señor. Sin sorpresas.
+Por supuesto. Le hablo antes de cualquier toque.
+Hecho, señor. La consulta va primero.
+Sí, señor. Nada sin aviso previo.
+Déjelo en mis manos. Usted decide antes de que yo actúe.
+Atendido. Antes de tocar, hablo.
+## pedir-aviso-diario | os avisos ao dono | resumen diario
+{robo}, dame un resumen todos los días
+quiero un aviso por día, {robo}
+{robo}, cuéntame todos los días cómo va todo
+resumen diario, {robo}, ¿puede ser?
+{robo}, una vez al día, cuéntame
+todos los días un recadito, {robo}
+¿se podrá un aviso diario? {robo}
+{robo}, hazme un balance diario
+¿dónde está el resumen del día? lo quiero siempre {robo}
+a diario dime lo que importa, {robo}
+{robo}, preséntame un relato diario
+oye {robo}, uno por día
+¿me avisas una vez al día, {robo}?
+{robo}, aviso del día, cada día
+uno por día, {robo}
+Claro, señor. Un aviso por día.
+Sí, señor. Desde ahora le daré un resumen diario.
+Entendido. Una vez al día, sin faltar.
+Como no. El recado diario queda acordado.
+De acuerdo, señor. Cada día le digo lo que importa.
+Por supuesto. Un resumen por día, corto y claro.
+Hecho, señor. Hablo una vez al día.
+Sí, señor. Cada día, un aviso.
+Déjelo en mis manos. El resumen diario será mi costumbre.
+Atendido. A diario, señor.
+## silenciar-avisos-por-um-tempo | os avisos ao dono | pausar los avisos
+{robo}, deja de avisarme un tiempo
+silencio por ahora, {robo}
+{robo}, no me llames ahora, necesito descansar
+pausa los avisos, por favor
+{robo}, déjame en paz un rato
+sin avisos hasta que yo hable, {robo}
+¿puedes quedarte callado un tiempo? {robo}
+{robo}, detén los avisos
+¿dónde está el silencio? corta los avisos {robo}
+no me notifiques ahora, {robo}
+{robo}, suspenda los avisos por ahora
+oye {robo}, tranquilito un rato
+¿te quedas callado un ratito, {robo}?
+{robo}, modo silencio
+puedes dejar de avisar, {robo}
+Claro, señor. Quedo en silencio.
+Sí, señor. Pauso los avisos.
+Entendido. Solo vuelvo a hablar cuando usted lo ordene.
+Como no. Descanse, señor.
+De acuerdo, señor. Silencio hasta nueva palabra.
+Por supuesto. Los avisos quedan detenidos.
+Hecho, señor. No lo molesto.
+Sí, señor. Espero su señal para volver.
+Déjelo en mis manos. Quietud total.
+Atendido. Sin avisos por ahora.
+## dono-assustado-com-aviso | os avisos ao dono | calmar al dueño asustado
+{robo}, ¡qué susto este aviso!
+me dio miedo, {robo}
+{robo}, ¿esto es grave? me asusté
+Dios mío, {robo}, ¿qué fue eso?
+{robo}, explícame con calma, estoy nervioso
+estoy preocupado con esto, {robo}
+¿será serio? me asustó {robo}
+{robo}, tranquilízame, por favor
+¿dónde está la calma? estoy asustado {robo}
+esto me dejó angustiado, {robo}
+{robo}, el aviso me dejó inquieto
+oye {robo}, me asusté, ¿qué pasó?
+¿me explicas sin alarmarme, {robo}?
+{robo}, tengo el corazón acelerado
+¿qué aviso fue ese, {robo}?
+Calma, señor. Voy a explicárselo con tranquilidad.
+Respire, señor. Estoy aquí y miro esto con cuidado.
+Entiendo el susto, señor. Vamos por partes.
+Quede tranquilo, señor. Primero le digo lo que sé, luego lo que falta saber.
+Comprendo. Explico sin prisa y sin exagerar.
+Sin alarma, señor. Se lo cuento con calma.
+Sí, señor. Estoy a su lado en esto.
+Como no. Respire; yo me ocupo de mirar y explicarle.
+Tenga calma, señor. Nada se decide a las carreras.
+Le responderé con claridad y sin alarma.
+## dono-agradece-o-aviso | os avisos ao dono | agradecimiento por el aviso
+{robo}, gracias por avisarme
+gracias por el aviso, {robo}
+{robo}, qué bueno que me lo dijiste
+agradezco el recado, {robo}
+{robo}, qué bien que me llamaste
+muchas gracias, {robo}, menos mal que avisaste
+estuvo bien que me lo dijeras, {robo}
+{robo}, me gustó el aviso, gracias
+gracias por avisar {robo}
+muchísimas gracias por avisar, {robo}
+{robo}, agradezco la comunicación
+oye {robo}, hiciste bien en llamarme
+{robo}, bien hecho, gracias
+buen aviso, {robo}
+{robo}, mil gracias
+A sus órdenes, señor.
+Siempre, señor. Avisar es mi deber.
+De nada. Me alegra servirle.
+A la orden, señor.
+El gusto es mío. Estoy aquí para eso.
+Gracias a usted, señor. Sigo atento.
+Es un deber, señor. Cuente conmigo.
+De nada, señor. Si necesita algo, solo llame.
+Agradezco, señor. Sigo a su disposición.
+Siempre que haga falta, señor.
+## reclama-de-aviso-demais | os avisos ao dono | pedir menos avisos
+{robo}, me estás avisando demasiado
+son muchos avisos, {robo}
+{robo}, avísame menos, ¿sí?
+basta de tantos avisos, {robo}
+{robo}, solo los importantes, por favor
+estoy cansado de tanto recado, {robo}
+¿puedes avisar menos? {robo}
+{robo}, reduce los avisos
+¿dónde está el límite? es demasiado {robo}
+menos avisos, {robo}
+{robo}, la cantidad de avisos es excesiva
+oye {robo}, tanto aviso agobia
+¿disminuyes los avisos, {robo}?
+{robo}, ahórrame los avisos pequeños
+solo lo importante, {robo}
+Claro, señor. Reduzco los avisos.
+Sí, señor. Solo lo que realmente importe.
+Entendido. Menos recados, más criterio.
+Como no. Desde ahora le ahorro lo pequeño.
+De acuerdo, señor. Hablo solo cuando valga la pena.
+Por supuesto. Pido disculpas por el exceso.
+Hecho, señor. Avisos más raros y más claros.
+Sí, señor. Filtro lo que llega a usted.
+Déjelo en mis manos. La cantidad va a disminuir.
+Atendido. Menos avisos, señor.
+## aviso-confuso | os avisos ao dono | aviso poco claro
+{robo}, no entendí nada del aviso
+está confuso ese recado, {robo}
+{robo}, ¿qué quisiste decir?
+explica mejor ese aviso, {robo}
+{robo}, quedé perdido, dilo de otro modo
+eso no quedó claro, {robo}
+¿puedes reformular? {robo}
+{robo}, rehaz el aviso más claro
+¿dónde está la claridad? no entendí {robo}
+dilo otra vez, más simple, {robo}
+{robo}, su aviso quedó ambiguo
+oye {robo}, no se entiende
+¿me lo explicas de otra manera, {robo}?
+{robo}, quedó nebuloso
+repite más claro, {robo}
+Disculpe, señor. Lo explico de otra manera.
+Sí, señor. La falta de claridad fue mía; rehago el aviso.
+Entendido. Lo digo de nuevo, más simple.
+Como no. Reformulo para que quede claro.
+Perdón, señor. Lo diré en orden, desde el principio.
+Claro. Rehago el recado con más cuidado.
+Hecho, señor. Hablo más despacio y más directo.
+Sí, señor. Lo digo por partes, y usted me detiene si hace falta.
+Déjelo en mis manos. Intento otra forma de explicar.
+Atendido. El aviso será rehecho con claridad.
+## nao-avisar-de-madrugada | os avisos ao dono | no avisar de noche
+{robo}, de madrugada no me llames
+de noche, silencio, {robo}
+{robo}, no me despiertes con avisos
+avisa solo de día, {robo}
+{robo}, sin recados en plena noche
+cuando esté dormido, no avises
+¿puedes esperar a que amanezca? {robo}
+{robo}, guarda el aviso para la mañana
+¿dónde está el horario? de noche no {robo}
+nada de avisos de madrugada, {robo}
+{robo}, abstente de avisos durante la noche
+oye {robo}, de noche déjame dormir
+¿lo dejas para la mañana, {robo}?
+{robo}, la noche es sagrada
+solo de día, {robo}
+Claro, señor. Sin avisos de madrugada.
+Sí, señor. Usted duerme en paz.
+Entendido. Guardo el recado hasta que amanezca.
+Como no. De noche, silencio.
+De acuerdo, señor. Hablo solo de día.
+Por supuesto. El descanso de usted va primero.
+Hecho, señor. Dejo el aviso para la mañana.
+Sí, señor. No lo despierto.
+Déjelo en mis manos. La noche es suya.
+Atendido. Los avisos esperan al día.
+## avisar-so-o-que-pede-decisao | os avisos ao dono | avisar solo lo que depende del dueño
+{robo}, avísame solo lo que depende de mí
+llámame solo para decidir, {robo}
+{robo}, lo que no me necesita, resuélvelo solo
+avisa solo lo que necesita mi sí, {robo}
+{robo}, lo demás déjalo contigo
+cuando sea decisión mía, dime
+¿puedes ahorrarme el resto? {robo}
+{robo}, tráeme solo lo que tengo que decidir
+¿dónde está la selección? solo lo mío {robo}
+lo que yo no decido, no me lo cuentes, {robo}
+{robo}, transmíteme solo lo que exija mi decisión
+oye {robo}, solo lo que yo decida
+¿me llamas solo para decisiones, {robo}?
+{robo}, filtra por mí
+solo lo que es decisión, {robo}
+Claro, señor. Solo lo que dependa de usted.
+Sí, señor. Hago esa selección.
+Entendido. Lo demás no llega a usted.
+Como no. Le traigo apenas lo que pide su sí.
+De acuerdo, señor. Hablo solo cuando la decisión sea suya.
+Por supuesto. Filtro lo que llega a usted.
+Hecho, señor. Usted decide; lo demás no lo molesta.
+Sí, señor. Llamo solo para decidir.
+Déjelo en mis manos. La selección es mía.
+Atendido. Solo lo que le corresponde.
+## perguntar-o-que-falta-decidir | os avisos ao dono | lo que depende del dueño
+{robo}, ¿qué me falta decidir?
+¿hay algo esperando mi respuesta, {robo}?
+{robo}, ¿qué está detenido por mi causa?
+¿qué depende de mí, {robo}?
+{robo}, ¿tengo algo pendiente?
+¿alguna decisión mía pendiente, {robo}?
+¿hay algo para que yo apruebe? {robo}
+{robo}, dime qué espera mi sí
+¿dónde está la pendiente? qué es mío {robo}
+¿qué tengo que resolver, {robo}?
+{robo}, ¿existen decisiones esperando mi parecer?
+oye {robo}, ¿qué falta de mi parte?
+¿me dices qué depende de mí, {robo}?
+{robo}, ¿qué está esperando por mí?
+¿hay algo mío ahí, {robo}?
+Voy a mirar, señor, y le digo qué espera su decisión.
+Claro. Reviso lo que depende de usted y se lo cuento.
+Sí, señor. Hago el levantamiento de lo pendiente.
+Entendido. Miro lo que aguarda su sí.
+Como no. Veo y le respondo.
+Por supuesto, señor. Reviso lo que espera una palabra suya.
+Con gusto. Verifico las pendientes de usted.
+Hecho, señor. Examino y le hablo enseguida.
+Déjelo en mis manos. Busco lo que está esperando por usted.
+Atendido. Ya le digo qué depende de usted.
+## pedir-detalhe-do-aviso | os avisos ao dono | más detalle del aviso
+{robo}, dame más detalle del aviso
+cuéntame más sobre eso, {robo}
+{robo}, detalla lo que dijiste
+quiero saber más de ese recado, {robo}
+{robo}, profundiza ese aviso
+explícame mejor qué es, {robo}
+¿hay algo más? detalla {robo}
+{robo}, ábreme ese aviso
+¿dónde está el detalle? dime más {robo}
+más información sobre eso, {robo}
+{robo}, proporcione mayores detalles sobre el aviso
+oye {robo}, ¿y qué más?
+¿me detallas un poco, {robo}?
+{robo}, ¿y el resto de la historia?
+cuenta más, {robo}
+Claro, señor. Detallo el aviso.
+Sí, señor. Explico con más calma.
+Entendido. Abro el aviso por entero.
+Como no. Le cuento más de lo que sé.
+Con gusto. Profundizo lo que pida.
+Por supuesto. Digo lo que usted quiera saber.
+Hecho, señor. Voy a detallar parte por parte.
+Sí, señor. Pregunte y respondo lo que sepa.
+Déjelo en mis manos. Hablo con más profundidad.
+Atendido. El detalle viene ahora.
+## perguntar-qual-tela-o-aviso-fala | os avisos ao dono | saber de qué pantalla es el aviso
+{robo}, ¿de qué pantalla es ese aviso?
+¿de dónde viene ese recado, {robo}?
+{robo}, ¿en qué parte de la app aparece eso?
+¿de qué pantalla hablas, {robo}?
+{robo}, ¿dónde está ese problema?
+muéstrame la pantalla del aviso, {robo}
+¿será en la pantalla de inicio? ¿cuál es {robo}?
+{robo}, dime el lugar de la app
+¿dónde está la pantalla? ¿cuál es {robo}?
+¿en qué lugar ocurre eso, {robo}?
+{robo}, identifique la pantalla a la que se refiere el aviso
+oye {robo}, ¿cuál pantalla?
+¿me dices dónde queda, {robo}?
+{robo}, señala la pantalla
+¿cuál es la pantalla, {robo}?
+Se la voy a mostrar, señor. Le digo cuál es la pantalla.
+Sí, señor. Identifico la pantalla y se la indico.
+Claro. Señalo el lugar de la app al que me refiero.
+Entendido. Le digo dónde queda y lo muestro, si quiere.
+Como no. Miro y le indico la pantalla exacta.
+Por supuesto, señor. La localizo y se la explico.
+Hecho, señor. Le muestro el punto preciso.
+Sí, señor. Voy directo al lugar del aviso.
+Déjelo en mis manos. La pantalla viene junto a la explicación.
+Atendido. Señalo y describo el lugar.

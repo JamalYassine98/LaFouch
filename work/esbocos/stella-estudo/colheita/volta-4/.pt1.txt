@@ -1,0 +1,338 @@
+## abrir-o-app-no-celular | o app e as conferências | abrir o app
+{robo}, abre o app no celular
+abre o app aí, {robo}
+{robo} pode abrir o aplicativo?
+abra o app, por favor
+bora abrir o app, {robo}
+{robo}, entra no app pra mim
+abre o aplicativo no telefone
+kd o app aberto? abre aí {robo}
+preciso que você abra o app
+{robo} abre o app
+abre el app {robo}, por favor
+por gentileza, {robo}, abra o aplicativo
+abre o app aí
+{robo}, dá uma abertura no app do celular
+vc abre o app rapidinho, {robo}?
+Certo, senhor. Vou abrir o app.
+Sim, senhor. Abrindo o aplicativo agora.
+Entendido. Abro o app e já olho a tela inicial.
+Pois não, senhor. Vou entrar no app.
+Como o senhor mandar. Abrindo o aplicativo.
+Claro, senhor. Abro o app com calma.
+Combinado. Entro no app e olho com atenção.
+Sim, senhor. Abrir o app é comigo.
+Pode deixar. Vou abrir o aplicativo agora.
+Atendido, senhor. Já estou abrindo.
+## conferir-a-tela-de-inicio | o app e as conferências | conferir a tela inicial
+{robo}, confere a tela de início do app
+olha a tela inicial pra mim, {robo}
+{robo} dá uma olhada na home do app
+confere a primeira tela, por favor
+{robo}, a tela de início tá certa?
+vê se a tela inicial está em ordem, {robo}
+dá uma conferida na tela de começo
+{robo} olha a home aí
+será que a tela inicial tá boa? olha {robo}
+confere a tela de entrada do app, {robo}
+{robo}, revisa a tela inicial
+vc olha a home do app pra mim, {robo}?
+revisa la pantalla de inicio, {robo}
+por favor, {robo}, examine a tela inicial do aplicativo
+olha a tela de início, {robo}
+Sim, senhor. Vou olhar a tela inicial com cuidado.
+Certo. Confiro a tela de início agora.
+Entendido, senhor. Olho cada parte da tela inicial.
+Pois não. Examino a primeira tela com calma.
+Combinado, senhor. Vou rever a tela inicial com atenção.
+Claro. Passo os olhos pela tela inicial inteira.
+Feito, senhor. Vou conferir a tela de entrada.
+Sim, senhor. A tela inicial passa por mim agora.
+Pode deixar. Olho a home por inteiro.
+Atendido. Vou examinar a tela de início linha por linha.
+## conferir-o-menu-do-app | o app e as conferências | conferir o menu
+{robo}, confere o menu do app
+olha o menu pra mim, {robo}
+{robo} o menu tá funcionando?
+vê se todos os itens do menu abrem, {robo}
+dá uma olhada no menu do aplicativo
+{robo}, testa o menu de baixo
+confere o menu, por favor, {robo}
+kd o menu certo? confere {robo}
+{robo} abre cada opção do menu
+revisa o menu do app, {robo}
+{robo}, o menu tá no lugar?
+será que o menu tá certo? vê aí {robo}
+confere el menú del app, {robo}
+{robo}, percorra o menu inteiro, por gentileza
+vc olha o menu rapidinho, {robo}?
+Certo, senhor. Vou conferir o menu.
+Sim, senhor. Abro cada opção do menu.
+Entendido. Percorro o menu inteiro com calma.
+Pois não. Toco em cada item e observo o que acontece.
+Combinado, senhor. O menu passa pela minha conferência.
+Claro. Olho o menu do começo ao fim.
+Feito, senhor. Confiro item por item.
+Sim, senhor. Vou testar o menu com atenção.
+Pode deixar. Examino cada entrada do menu.
+Atendido. Vou tocar em todo o menu e olhar o resultado.
+## conferir-o-modo-escuro-do-app | o app e as conferências | conferir o visual escuro
+{robo}, confere se o app está no modo escuro
+olha as cores do app no escuro, {robo}
+{robo} o escuro tá bonito?
+vê se o app escuro está certo, {robo}
+confere o tema escuro por favor
+{robo}, dá uma olhada no visual escuro
+tem algo claro demais no app? olha {robo}
+{robo}, o fundo escuro tá bem em todas as telas?
+revisa as cores escuras do app, {robo}
+{robo} confere o dark do app
+será que o escuro ficou bom? vê {robo}
+mira el modo oscuro del app, {robo}
+{robo}, examine o aplicativo no tema escuro
+vc olha se o fundo tá escuro certinho, {robo}?
+confere o escuro, {robo}
+Certo, senhor. Vou olhar o app no escuro.
+Sim, senhor. Confiro as cores tela por tela.
+Entendido. Passo pelo app todo observando o fundo escuro.
+Pois não. Examino se algo destoa no visual escuro.
+Combinado, senhor. O tema escuro será visto com calma.
+Claro. Olho cada tela atrás de qualquer cor fora do lugar.
+Feito, senhor. Vou rever o visual escuro inteiro.
+Sim, senhor. Confiro o escuro com atenção.
+Pode deixar. Percorro as telas e observo as cores.
+Atendido. Vou ver se algum trecho foge do tema escuro.
+## conferir-o-tamanho-da-letra-do-app | o app e as conferências | conferir a letra do app
+{robo}, confere o tamanho da letra no app
+a letra do app tá legível? olha {robo}
+{robo} vê se tem texto pequeno demais
+olha se a letra cabe nos botões, {robo}
+confere as letras do aplicativo
+{robo}, o texto tá saindo da caixa?
+vê se alguma letra está cortada, {robo}
+{robo} dá uma olhada nos textos do app
+kd letra cortada? procura aí {robo}
+revisa o tamanho dos textos, {robo}
+será que a letra ficou grande demais? vê {robo}
+confere la letra del app, {robo}
+{robo}, verifique se nenhum texto sai do lugar
+vc procura texto cortado pra mim, {robo}?
+olha os textos do app, {robo}
+Certo, senhor. Vou olhar os textos um a um.
+Sim, senhor. Confiro se alguma letra está cortada.
+Entendido. Examino cada texto e cada botão.
+Pois não. Procuro letra pequena demais ou saindo do lugar.
+Combinado, senhor. Os textos passam por mim com atenção.
+Claro. Olho tela por tela atrás de texto cortado.
+Feito, senhor. Vou ver se tudo cabe no lugar.
+Sim, senhor. Confiro a leitura de cada trecho.
+Pode deixar. Percorro as telas lendo cada texto.
+Atendido. Vou conferir se as letras estão inteiras e legíveis.
+## conferir-o-botao-voltar | o app e as conferências | conferir o botão voltar
+{robo}, confere o botão de voltar do app
+o voltar tá funcionando? testa {robo}
+{robo} vê se o voltar leva pro lugar certo
+toca no voltar de cada tela, {robo}
+confere a setinha de voltar, por favor
+{robo}, o voltar de todas as telas funciona?
+testa o botão voltar, {robo}
+{robo} olha se voltar não trava em nenhuma tela
+kd o voltar? vê se tá certo {robo}
+revisa o voltar do app, {robo}
+será que voltar leva pra tela de antes? vê {robo}
+prueba el botón de volver, {robo}
+{robo}, verifique o retorno em cada tela do aplicativo
+vc testa o voltar rapidinho, {robo}?
+confere o voltar, {robo}
+Certo, senhor. Vou tocar no voltar em cada tela.
+Sim, senhor. Confiro se ele leva ao lugar de antes.
+Entendido. Entro em cada tela e volto, uma por uma.
+Pois não. Testo o voltar até ter certeza.
+Combinado, senhor. Vou ver se ele nunca prende a pessoa.
+Claro. Toco no voltar várias vezes em cada tela.
+Feito, senhor. Examino o caminho de ida e de volta.
+Sim, senhor. O botão voltar será testado com calma.
+Pode deixar. Entro e saio de cada tela observando.
+Atendido. Vou conferir se o retorno sempre acontece.
+## conferir-se-o-app-trava | o app e as conferências | ver se o app trava
+{robo}, vê se o app trava
+o app tá travando? olha {robo}
+{robo} usa o app e vê se congela
+testa se o aplicativo fecha sozinho, {robo}
+confere se tem alguma tela que trava
+{robo}, tenta travar o app pra ver
+será que o app trava? dá uma usada, {robo}
+{robo} mexe no app e me diz se engasga
+kd travamento? procura aí {robo}
+usa o app com calma e vê se para, {robo}
+{robo}, o aplicativo congela em alguma parte?
+prueba si el app se cuelga, {robo}
+{robo}, verifique se há travamentos no aplicativo
+vc usa o app um pouco e vê se trava, {robo}?
+procura travada no app, {robo}
+Certo, senhor. Vou usar o app procurando travamentos.
+Sim, senhor. Mexo em cada parte e observo se algo congela.
+Entendido. Uso o aplicativo com calma e atenção.
+Pois não. Tento levar o app ao limite, sem pressa.
+Combinado, senhor. Vou ver se alguma tela engasga.
+Claro. Percorro o app todo atrás de qualquer parada.
+Feito, senhor. Uso cada função e observo a resposta.
+Sim, senhor. A busca por travamentos começa agora.
+Pode deixar. Toco e rolo por todas as telas.
+Atendido. Vou testar o app até achar ou descartar travamento.
+## conferir-a-velocidade-do-app | o app e as conferências | ver se o app está rápido
+{robo}, vê se o app tá rápido
+o app tá lento? confere {robo}
+{robo} abre as telas e vê se demoram
+confere a velocidade do aplicativo
+{robo}, alguma tela demora pra abrir?
+testa se o app responde rápido, {robo}
+será que o app tá pesado? olha {robo}
+{robo} mede a demora das telas
+kd a lentidão? procura aí {robo}
+vê se o app não está devagar, {robo}
+{robo}, o aplicativo está ágil?
+mira si el app va lento, {robo}
+{robo}, verifique o tempo de resposta das telas
+vc abre o app e vê se tá ligeiro, {robo}?
+confere se tá lento, {robo}
+Certo, senhor. Vou ver se alguma tela demora.
+Sim, senhor. Abro cada tela e observo a resposta.
+Entendido. Percorro o app prestando atenção na demora.
+Pois não. Confiro se o app responde sem atraso.
+Combinado, senhor. Vou sentir o ritmo de cada tela.
+Claro. Olho se algo demora mais do que deveria.
+Feito, senhor. Examino a rapidez do app com calma.
+Sim, senhor. A velocidade passa pela minha conferência.
+Pode deixar. Abro uma tela atrás da outra e observo.
+Atendido. Vou ver onde o app responde devagar, se houver.
+## conferir-a-busca-do-app | o app e as conferências | conferir a busca
+{robo}, confere a busca do app
+a busca funciona? testa {robo}
+{robo} digita algo na busca e vê
+testa o campo de procurar, por favor
+{robo}, a pesquisa do app tá certa?
+vê se a busca acha as coisas, {robo}
+confere a lupa do aplicativo
+{robo} procura alguma coisa na busca
+kd a busca? vê se tá boa {robo}
+revisa a pesquisa do app, {robo}
+será que a busca erra? testa {robo}
+prueba la búsqueda del app, {robo}
+{robo}, verifique o funcionamento do campo de busca
+vc testa a busca rapidinho, {robo}?
+olha a busca, {robo}
+Certo, senhor. Vou testar a busca.
+Sim, senhor. Escrevo no campo e observo a resposta.
+Entendido. Procuro algumas coisas e vejo o que aparece.
+Pois não. Confiro se a busca encontra o que deve.
+Combinado, senhor. A pesquisa passa pela minha conferência.
+Claro. Digito palavras diferentes e olho o resultado.
+Feito, senhor. Examino a busca com calma.
+Sim, senhor. Testo até com palavras escritas errado.
+Pode deixar. Vou ver se a busca responde bem.
+Atendido. Confiro o campo de procura por inteiro.
+## conferir-as-fotos-do-app | o app e as conferências | conferir as fotos do app
+{robo}, confere as fotos do app
+as imagens estão carregando? olha {robo}
+{robo} vê se tem foto quebrada
+olha se alguma foto está cortada, {robo}
+confere as imagens do aplicativo
+{robo}, tem foto faltando em alguma tela?
+vê se as fotos aparecem direito, {robo}
+{robo} dá uma olhada nas imagens
+kd imagem quebrada? procura aí {robo}
+revisa as fotos do app, {robo}
+será que as fotos abrem? testa {robo}
+mira las fotos del app, {robo}
+{robo}, verifique se as imagens carregam e ficam inteiras
+vc olha as fotos de cada tela, {robo}?
+confere as fotos, {robo}
+Certo, senhor. Vou olhar as fotos tela por tela.
+Sim, senhor. Procuro imagem quebrada, cortada ou faltando.
+Entendido. Confiro se cada foto aparece inteira.
+Pois não. Percorro o app observando as imagens.
+Combinado, senhor. As fotos passam pela minha conferência.
+Claro. Olho se alguma imagem demora ou não abre.
+Feito, senhor. Examino cada foto com atenção.
+Sim, senhor. Vou ver se todas carregam direito.
+Pode deixar. Confiro o enquadramento de cada imagem.
+Atendido. Vou procurar qualquer foto fora do lugar.
+## conferir-a-janela-de-baixo | o app e as conferências | conferir a janela de baixo
+{robo}, confere as janelas que sobem de baixo
+a janela de baixo abre e fecha direito? vê {robo}
+{robo} testa o salvar da janela de baixo
+olha se a janela fecha arrastando, {robo}
+confere as janelinhas do app
+{robo}, a janela fecha ao tocar fora?
+vê se pergunta antes de sair sem salvar, {robo}
+{robo} abre e fecha as janelas de baixo
+kd a janela certa? testa {robo}
+revisa as janelas de baixo do aplicativo, {robo}
+será que a janela fecha com Esc? vê {robo}
+prueba la ventana de abajo, {robo}
+{robo}, verifique a abertura e o fechamento das janelas inferiores
+vc testa essas janelas, {robo}?
+olha a janela de baixo, {robo}
+Certo, senhor. Vou abrir e fechar cada janela de baixo.
+Sim, senhor. Testo arrastar, tocar fora e salvar.
+Entendido. Confiro se elas fecham do jeito combinado.
+Pois não. Examino cada janela com calma.
+Combinado, senhor. Vou ver se a pergunta de sair sem salvar aparece.
+Claro. Abro todas e toco no botão de salvar.
+Feito, senhor. As janelas passam pela minha conferência.
+Sim, senhor. Observo a abertura, o fechamento e o salvar.
+Pode deixar. Testo cada jeito de fechar.
+Atendido. Vou conferir uma janela depois da outra.
+## conferir-ao-girar-o-celular | o app e as conferências | girar a tela do celular
+{robo}, gira o celular e vê como fica o app
+o app fica bom deitado? olha {robo}
+{robo} testa a tela virada de lado
+vê se o app quebra ao girar, {robo}
+confere o app na horizontal
+{robo}, e se o celular girar? vê aí
+gira a tela e me diz se desmonta, {robo}
+{robo} olha o app em pé e deitado
+kd o app girado? confere {robo}
+revisa o giro da tela, {robo}
+será que o layout muda ao virar? vê {robo}
+gira la pantalla y mira, {robo}
+{robo}, verifique o comportamento do aplicativo ao girar
+vc vira a tela e olha, {robo}?
+testa o giro, {robo}
+Certo, senhor. Vou girar a tela e observar.
+Sim, senhor. Confiro o app em pé e deitado.
+Entendido. Giro algumas vezes e vejo se algo se desmonta.
+Pois não. Examino as telas na posição deitada.
+Combinado, senhor. Vou ver se tudo continua no lugar ao virar.
+Claro. Viro o aparelho e olho cada tela.
+Feito, senhor. O giro passa pela minha conferência.
+Sim, senhor. Observo se algo corta ou sobrepõe ao girar.
+Pode deixar. Testo as duas posições com calma.
+Atendido. Vou girar e rever tela por tela.
+## conferir-as-notificacoes-do-app | o app e as conferências | conferir as notificações
+{robo}, confere as notificações do app
+as notificações chegam? testa {robo}
+{robo} vê se o aviso aparece no celular
+olha se o app avisa direitinho, {robo}
+confere os avisos do aplicativo
+{robo}, o celular recebe as mensagens do app?
+testa uma notificação, {robo}
+{robo} dá uma olhada nos alertas do app
+kd a notificação? vê aí {robo}
+revisa os avisos que o app manda, {robo}
+será que o alerta chega? testa {robo}
+prueba las notificaciones, {robo}
+{robo}, verifique o recebimento das notificações
+vc confere se o app notifica, {robo}?
+olha as notificações, {robo}
+Certo, senhor. Vou conferir as notificações.
+Sim, senhor. Observo se o aviso chega ao aparelho.
+Entendido. Examino como cada aviso aparece.
+Pois não. Testo o recebimento com calma.
+Combinado, senhor. Os alertas passam pela minha conferência.
+Claro. Confiro o texto e o momento de cada aviso.
+Feito, senhor. Vou ver se o celular recebe o que deve.
+Sim, senhor. Olho a notificação do começo ao fim.
+Pode deixar. Vejo se o toque na notificação abre o lugar certo.
+Atendido. Vou observar cada alerta com atenção.

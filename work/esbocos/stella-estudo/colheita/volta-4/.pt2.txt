@@ -1,0 +1,338 @@
+## conferir-so-uma-tela | o app e as conferências | conferir só uma tela
+{robo}, confere só uma tela, a que eu vou falar
+olha só uma tela pra mim, {robo}
+{robo} não precisa ver o app todo, só essa tela
+dá uma conferida numa tela só, {robo}
+{robo}, foca numa tela e deixa o resto
+só uma tela, {robo}, tá?
+confere apenas essa tela, por favor
+{robo} olha só a tela que eu mexi
+kd o foco? só nessa tela {robo}
+vê só essa tela, {robo}
+{robo}, limite a conferência a uma única tela
+solo una pantalla, {robo}, mira esa
+vc confere só uma tela rapidinho, {robo}?
+{robo}, só essa aqui, o resto deixa
+a tela que eu falei, só ela, {robo}
+Certo, senhor. Só essa tela.
+Sim, senhor. Fico apenas nela.
+Entendido. O resto do app fica de fora.
+Pois não. Confiro somente a tela indicada.
+Combinado, senhor. Olho essa tela com toda a atenção.
+Claro. Uma tela só, bem olhada.
+Feito, senhor. Limito a conferência à tela que o senhor disser.
+Sim, senhor. Digo qual é a tela e eu a examino de perto.
+Pode deixar. Foco numa tela e a vejo por inteiro.
+Atendido. Só ela, do começo ao fim.
+## conferir-so-o-que-mudou | o app e as conferências | conferir só o que mudou
+{robo}, confere só o que mudou
+olha só as partes que mexemos, {robo}
+{robo} vê apenas o que foi alterado
+só o que mudou, {robo}, o resto já tá bom
+confere as mudanças e mais nada
+{robo}, foca no que foi mexido
+será que dá pra ver só o que mudou? {robo}
+{robo} compara e olha só a diferença
+kd a diferença? vê só ela {robo}
+revisa apenas o que foi alterado, {robo}
+{robo}, limite-se às alterações
+mira solo lo que cambió, {robo}
+vc olha só o que mexeram, {robo}?
+só as mudanças, {robo}
+confere o trecho novo, {robo}
+Certo, senhor. Olho só o que mudou.
+Sim, senhor. Fico nas alterações.
+Entendido. O que ficou igual não entra agora.
+Pois não. Examino as partes mexidas com cuidado.
+Combinado, senhor. Comparo e vejo apenas a diferença.
+Claro. Foco no que foi alterado.
+Feito, senhor. As mudanças passam pela minha conferência.
+Sim, senhor. O trecho novo será visto de perto.
+Pode deixar. Só o que mudou recebe a minha atenção.
+Atendido. Vou direto às diferenças.
+## refazer-a-foto-da-tela | o app e as conferências | tirar a foto da tela de novo
+{robo}, tira a foto da tela de novo
+refaz a foto dessa tela, {robo}
+{robo} a foto saiu ruim, tira outra
+tira outra foto, por favor
+{robo}, a imagem ficou cortada, refaz
+fotografa de novo essa tela, {robo}
+será que dá pra repetir a foto? {robo}
+{robo} bate outra foto da tela
+kd a foto boa? tira outra {robo}
+nova foto, {robo}, essa não serviu
+{robo}, repita a captura dessa tela
+saca otra foto de la pantalla, {robo}
+vc tira uma foto nova, {robo}?
+mais uma foto da tela, {robo}
+{robo}, a foto veio errada, de novo
+Certo, senhor. Tiro outra foto.
+Sim, senhor. Refaço a imagem dessa tela.
+Entendido. Fotografo de novo, com mais cuidado.
+Pois não. Repito a captura agora.
+Combinado, senhor. Outra foto vem a caminho.
+Claro. Faço uma nova imagem da tela.
+Feito, senhor. Tiro de novo até ficar boa.
+Sim, senhor. Vou bater outra foto.
+Pode deixar. A foto será refeita.
+Atendido. Nova captura, senhor.
+## conferir-o-idioma-do-app | o app e as conferências | conferir português e espanhol no app
+{robo}, confere o app em português e em espanhol
+o app tá certo nas duas línguas? olha {robo}
+{robo} troca o idioma e vê
+vê se tem texto sem tradução, {robo}
+confere se o espanhol aparece certo
+{robo}, tem frase em português no meio do espanhol?
+muda a língua e me diz se quebra, {robo}
+{robo} olha os dois idiomas do app
+kd a tradução? procura erro {robo}
+revisa os textos nas duas línguas, {robo}
+será que o espanhol cabe nos botões? vê {robo}
+mira el app en español y portugués, {robo}
+{robo}, verifique a coerência entre os dois idiomas
+vc troca a língua e olha, {robo}?
+confere o idioma, {robo}
+Certo, senhor. Vou trocar a língua e olhar tudo.
+Sim, senhor. Confiro o app nos dois idiomas.
+Entendido. Procuro texto sem tradução ou fora do lugar.
+Pois não. Examino se cada frase cabe nas duas línguas.
+Combinado, senhor. Passo pelas telas em português e em espanhol.
+Claro. Olho se algum texto ficou misturado.
+Feito, senhor. Os dois idiomas passam pela minha conferência.
+Sim, senhor. Vejo se a troca de língua funciona sem quebrar nada.
+Pode deixar. Percorro cada tela duas vezes, uma em cada língua.
+Atendido. Vou procurar qualquer frase na língua errada.
+## pedir-para-descrever-a-tela | o app e as conferências | descrever o que se vê na tela
+{robo}, o que você está vendo na tela?
+descreve a tela pra mim, {robo}
+{robo} me conta o que aparece aí
+fala o que tem na tela, {robo}
+{robo}, descreve o que você enxerga no app
+me diz o que aparece agora, {robo}
+o que tem na tela, {robo}?
+{robo} narra a tela pra mim
+kd o que aparece? conta {robo}
+me explica o que se vê aí, {robo}
+{robo}, relate o que a tela mostra
+cuéntame qué hay en la pantalla, {robo}
+vc me diz o que tá na tela, {robo}?
+{robo}, descreve o app agora
+fala o que está aberto, {robo}
+Sim, senhor. Vou olhar e descrever com clareza.
+Certo. Olho a tela e conto o que vejo, sem enfeite.
+Entendido, senhor. Descrevo parte por parte.
+Pois não. Dou uma olhada e já relato.
+Combinado, senhor. Conto só o que realmente aparece.
+Claro. Observo a tela e descrevo em ordem.
+Feito, senhor. Vou dizer o que está à vista, do alto para baixo.
+Sim, senhor. A descrição vem logo depois do olhar.
+Pode deixar. Falo apenas do que enxergo.
+Atendido. Olho com atenção e lhe explico.
+## publicar-no-teste | publicar no Teste | publicar no Teste
+{robo}, publica no Teste
+sobe isso pro Teste, {robo}
+{robo} pode publicar no Teste?
+manda pro Teste, por favor
+{robo}, coloca no app de Teste
+publica no Teste, {robo}
+bora subir pro Teste {robo}
+{robo} sobe a versão pro Teste
+kd o Teste? publica aí {robo}
+manda essa versão pro Teste, {robo}
+{robo}, solicito a publicação no ambiente de Teste
+publica en el Teste, {robo}
+vc publica no Teste pra mim, {robo}?
+{robo} joga no Teste
+pode subir no Teste, {robo}
+Certo, senhor. Publico no Teste.
+Sim, senhor. Mando a versão para o Teste.
+Entendido. A subida ao Teste começa agora.
+Pois não. Envio ao ambiente de Teste.
+Combinado, senhor. Publico só no Teste, como sempre.
+Claro. Vou subir para o Teste.
+Feito, senhor. A versão segue para o Teste.
+Sim, senhor. Teste, e só o Teste.
+Pode deixar. Faço a publicação no Teste.
+Atendido. Subo a versão para o Teste.
+## subir-ajuste-para-o-teste | publicar no Teste | levar um ajuste pequeno ao Teste
+{robo}, sobe esse ajuste pro Teste
+manda só esse ajustezinho pro Teste, {robo}
+{robo} leva essa correção pro Teste
+publica a correção no Teste, por favor
+{robo}, o conserto já pode ir pro Teste
+sobe o que consertei, {robo}
+será que o ajuste já vai pro Teste? {robo}
+{robo} manda o ajuste agora no Teste
+kd o ajuste no Teste? sobe {robo}
+envia a correção ao Teste, {robo}
+{robo}, encaminhe a correção ao ambiente de Teste
+sube el arreglo al Teste, {robo}
+vc leva o ajuste pro Teste, {robo}?
+coloca o ajuste no Teste, {robo}
+{robo}, o ajuste pode subir
+Certo, senhor. Levo o ajuste ao Teste.
+Sim, senhor. A correção segue para o Teste.
+Entendido. Subo só o ajuste feito.
+Pois não. Envio o conserto ao Teste.
+Combinado, senhor. O ajuste vai ao Teste agora.
+Claro. Publico a correção no Teste.
+Feito, senhor. Mando o ajuste para lá.
+Sim, senhor. O Teste recebe o que foi consertado.
+Pode deixar. Levo a correção ao Teste.
+Atendido. O ajuste sobe para o Teste.
+## publicar-no-teste-de-novo | publicar no Teste | publicar de novo no Teste
+{robo}, publica de novo no Teste
+sobe outra vez pro Teste, {robo}
+{robo} refaz a publicação no Teste
+manda mais uma vez pro Teste, por favor
+{robo}, repete a subida pro Teste
+publica de novo, {robo}
+será que dá pra subir novamente? {robo}
+{robo} sobe de novo essa versão
+kd a nova subida? faz {robo}
+outra vez no Teste, {robo}
+{robo}, repita a publicação no Teste
+publica otra vez en el Teste, {robo}
+vc sobe de novo no Teste, {robo}?
+mais uma publicação no Teste, {robo}
+{robo}, tenta publicar de novo
+Certo, senhor. Publico de novo no Teste.
+Sim, senhor. Repito a subida ao Teste.
+Entendido. Mando outra vez.
+Pois não. Faço a publicação mais uma vez.
+Combinado, senhor. Nova subida ao Teste agora.
+Claro. Refaço a publicação no Teste.
+Feito, senhor. Subo novamente.
+Sim, senhor. Mais uma vez no Teste.
+Pode deixar. A versão sobe outra vez.
+Atendido. Repito o envio ao Teste.
+## esperar-o-teste-subir | publicar no Teste | esperar a publicação terminar
+{robo}, espera subir tudo antes de falar
+aguarda a publicação terminar, {robo}
+{robo} só me avisa quando acabar de subir
+espera o Teste terminar, por favor
+{robo}, não me chama até acabar a subida
+fica esperando a publicação, {robo}
+será que dá pra esperar terminar? {robo}
+{robo} espera acabar e depois me diz
+kd a espera? segura aí {robo}
+aguarda o fim da publicação, {robo}
+{robo}, aguarde a conclusão da subida
+espera a que termine de subir, {robo}
+vc espera o Teste acabar, {robo}?
+só me fala quando terminar, {robo}
+aguenta até subir tudo, {robo}
+Certo, senhor. Espero a subida terminar.
+Sim, senhor. Aguardo até o fim da publicação.
+Entendido. Só falo quando acabar.
+Pois não. Fico aguardando com paciência.
+Combinado, senhor. Espero a conclusão e depois lhe digo.
+Claro. Aguardo o término sem pressa.
+Feito, senhor. Não o incomodo antes do fim.
+Sim, senhor. A espera é minha.
+Pode deixar. Quando terminar, eu lhe conto.
+Atendido. Aguardo o fim da subida.
+## nao-publicar-ainda | publicar no Teste | segurar a publicação
+{robo}, não publica ainda
+segura a publicação, {robo}
+{robo} espera, ainda não é hora de subir
+não sobe nada por enquanto, {robo}
+{robo}, deixa parado, eu ainda vou mexer
+calma, {robo}, não publica
+ainda não, {robo}
+{robo} guarda a publicação pra depois
+kd o freio? segura aí {robo}
+não manda pro Teste agora, {robo}
+{robo}, suspenda a publicação por ora
+no publiques todavía, {robo}
+vc segura a subida um pouco, {robo}?
+{robo}, espera eu mandar
+pausa a publicação, {robo}
+Certo, senhor. Não publico agora.
+Sim, senhor. Fico parado até o senhor mandar.
+Entendido. Nada sobe por enquanto.
+Pois não. Seguro a publicação.
+Combinado, senhor. Espero a sua palavra.
+Claro. Deixo tudo como está.
+Feito, senhor. A subida fica em espera.
+Sim, senhor. Sem publicar até nova ordem.
+Pode deixar. Aguardo o seu sinal.
+Atendido. Nada vai ao ar sem o senhor dizer.
+## cancelar-a-subida-para-o-teste | publicar no Teste | cancelar a publicação em andamento
+{robo}, cancela a publicação
+para a subida pro Teste, {robo}
+{robo} interrompe o que está subindo
+cancela isso, {robo}, mandei sem querer
+{robo}, para tudo, não era pra subir
+aborta a publicação, por favor
+será que dá pra cancelar a subida? {robo}
+{robo} corta a publicação agora
+kd o cancelar? para aí {robo}
+pare a subida, {robo}
+{robo}, interrompa imediatamente a publicação
+cancela la subida, {robo}
+vc para a publicação, {robo}?
+{robo}, desfaz o envio ao Teste
+freia isso, {robo}
+Certo, senhor. Cancelo a publicação.
+Sim, senhor. Paro a subida agora.
+Entendido. Interrompo o que estiver em andamento.
+Pois não. A publicação será cancelada.
+Combinado, senhor. Paro tudo neste instante.
+Claro. Abortar é comigo.
+Feito, senhor. Interrompo o envio.
+Sim, senhor. Vou tentar parar a subida agora.
+Pode deixar. Cancelo e aviso quando estiver parado.
+Atendido. A publicação será interrompida.
+## diferenca-entre-teste-e-oficial | publicar no Teste | explicar o Teste e o oficial
+{robo}, qual a diferença entre o Teste e o oficial?
+o que muda do Teste pro oficial, {robo}
+{robo} explica o que é o Teste
+o Teste é o app de verdade? me fala {robo}
+{robo}, o Teste e o oficial são a mesma coisa?
+por que existe o Teste, {robo}?
+será que o cliente vê o Teste? me explica {robo}
+{robo} me ajuda a entender o Teste
+kd a diferença? explica aí {robo}
+me explica o Teste e o oficial, {robo}
+{robo}, esclareça a distinção entre Teste e oficial
+cuál es la diferencia entre Teste y oficial, {robo}
+vc me explica o que é o Teste, {robo}?
+{robo}, pra que serve o Teste?
+oficial e Teste, qual é qual, {robo}?
+Claro, senhor. O Teste serve para experimentar antes de o público ver.
+Sim, senhor. O oficial é o que o público usa; o Teste é o ensaio.
+Entendido. No Teste se prova com calma, e o oficial fica protegido.
+Com prazer. O Teste é o lugar seguro para errar sem consequência.
+Explico, senhor. O Teste é o palco de ensaio, o oficial é a estreia.
+Certamente. O Teste existe para o senhor ver antes de decidir.
+Sim, senhor. São duas casas separadas, e uma protege a outra.
+Claro. Mexer no Teste não toca no que o público usa.
+Pois não. O Teste é para provar; o oficial só muda com a palavra do senhor.
+Com certeza. O Teste é a prévia, e o oficial é o definitivo.
+## so-o-teste-nunca-o-oficial | publicar no Teste | publicar só no Teste
+{robo}, só no Teste, hein, o oficial não toca
+não mexe no oficial, {robo}, só o Teste
+{robo} garante que vai só pro Teste
+cuidado pra não subir no oficial, {robo}
+{robo}, Teste apenas, nada de oficial
+não vai pro oficial de jeito nenhum, {robo}
+será que isso vai só pro Teste? confirma {robo}
+{robo} publica só no Teste e mais nada
+kd o cuidado? só Teste {robo}
+o oficial fica quieto, {robo}
+{robo}, restrinja a publicação ao ambiente de Teste
+solo el Teste, {robo}, el oficial no
+vc promete que é só o Teste, {robo}?
+{robo}, oficial nem pensar
+só Teste, {robo}, tá?
+Entendido, senhor. Só o Teste; o oficial não é tocado.
+Certo. O oficial fica fechado, e eu só publico no Teste.
+Sim, senhor. O oficial só mexe com a sua palavra.
+Pois não. Teste apenas, e mais nada.
+Combinado, senhor. O oficial permanece intocado.
+Claro. Esse limite não se quebra.
+Fique tranquilo, senhor. Publico somente no Teste.
+Sim, senhor. O oficial não é comigo sem a sua ordem.
+Pode deixar. A porta do oficial continua trancada.
+Atendido. Só o Teste, senhor.

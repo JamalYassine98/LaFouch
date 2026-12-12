@@ -1,0 +1,338 @@
+## abrir-o-app-de-teste | publicar no Teste | abrir o app de Teste
+{robo}, abre o app de Teste
+entra no app do Teste, {robo}
+{robo} pode abrir o Teste no celular?
+abre a versão de Teste, por favor
+{robo}, é o app de Teste que eu quero
+abre o Teste aí, {robo}
+bora ver o app de Teste {robo}
+{robo} abre o aplicativo de Teste
+kd o app do Teste? abre {robo}
+quero ver o Teste, {robo}
+{robo}, acesse o aplicativo de Teste
+abre el app de Teste, {robo}
+vc abre o Teste pra mim, {robo}?
+{robo}, o Teste, não o oficial
+mostra o app de Teste, {robo}
+Certo, senhor. Abro o app de Teste.
+Sim, senhor. Entro na versão de Teste.
+Entendido. O Teste, e não o oficial.
+Pois não. Abro o aplicativo de Teste agora.
+Combinado, senhor. Vou abrir o Teste.
+Claro. Acesso o app de Teste.
+Feito, senhor. A versão de Teste será aberta.
+Sim, senhor. Abro o Teste e olho a tela.
+Pode deixar. Entro no Teste.
+Atendido. Abrindo o app de Teste.
+## voltar-a-versao-anterior-no-teste | publicar no Teste | voltar para a versão de antes
+{robo}, volta pra versão anterior no Teste
+desfaz a última subida, {robo}
+{robo} traz de volta a versão de antes
+a nova ficou ruim, volta a antiga, {robo}
+{robo}, quero o Teste como estava
+volta atrás, por favor
+será que dá pra voltar a de antes? {robo}
+{robo} recoloca a versão passada
+kd a versão antiga? volta {robo}
+desfaz a publicação, {robo}
+{robo}, restaure a versão anterior no Teste
+vuelve a la versión anterior, {robo}
+vc volta pra de antes, {robo}?
+{robo}, retrocede o Teste
+devolve o Teste ao que era, {robo}
+Certo, senhor. Volto à versão anterior do Teste.
+Sim, senhor. Desfaço a última subida.
+Entendido. Recoloco a versão de antes.
+Pois não. O Teste volta ao que era.
+Combinado, senhor. Faço o caminho de volta.
+Claro. A versão passada retorna ao Teste.
+Feito, senhor. Vou desfazer o último envio.
+Sim, senhor. Voltar atrás no Teste é seguro.
+Pode deixar. Restauro a versão anterior.
+Atendido. Retorno o Teste ao ponto de antes.
+## publicar-depois-do-ok-do-esboco | publicar no Teste | esperar o aval do esboço
+{robo}, só publica depois do OK do esboço
+espera o esboço dar o aval, {robo}
+{robo} não sobe sem o OK do esboço
+aguarda a conferência do esboço antes, {robo}
+{robo}, primeiro o esboço aprova, depois você publica
+já veio o OK do esboço? espera {robo}
+será que o esboço já liberou? só então {robo}
+{robo} depende do esboço pra subir
+kd o aval? sem ele não sobe {robo}
+só com o OK do esboço, {robo}
+{robo}, condicione a publicação ao aval do esboço
+espera el visto bueno del esboço, {robo}
+vc espera o OK do esboço, {robo}?
+{robo}, antes do esboço aprovar, nada
+sem OK do esboço não publica, {robo}
+Certo, senhor. Só publico depois do aval do esboço.
+Sim, senhor. Espero o OK do esboço.
+Entendido. Sem a palavra do esboço, nada sobe.
+Pois não. A publicação aguarda a aprovação do esboço.
+Combinado, senhor. Primeiro o esboço, depois eu.
+Claro. Não subo nada sem esse aval.
+Feito, senhor. Fico aguardando o OK.
+Sim, senhor. O esboço decide quando posso subir.
+Pode deixar. Esperarei a liberação.
+Atendido. A ordem é essa: esboço primeiro.
+## erro-ao-subir-para-o-teste | publicar no Teste | acalmar quando a subida falha
+{robo}, a publicação deu erro!
+deu problema ao subir pro Teste, {robo}
+{robo} o Teste não subiu, e agora?
+a subida falhou, {robo}, o que faço?
+{robo}, travou na hora de publicar
+deu erro e eu fiquei nervoso, {robo}
+será que estragou algo? deu erro {robo}
+{robo} socorro, a publicação quebrou
+kd o Teste? deu erro aqui {robo}
+algo falhou na subida, {robo}
+{robo}, ocorreu uma falha na publicação
+dio error al subir, {robo}
+vc vê o erro da subida, {robo}?
+{robo}, a publicação parou no meio
+não subiu, {robo}!
+Calma, senhor. Vou olhar o que houve.
+Respire, senhor. Erro no Teste não atinge o público.
+Entendo, senhor. Vou ver a causa com tranquilidade.
+Sem pressa, senhor. Olho o erro e lhe explico.
+Fique tranquilo, senhor. O oficial continua protegido.
+Pois não. Vou examinar a falha com cuidado.
+Calma. Uma subida que falha se refaz.
+Sim, senhor. Procuro a raiz do problema.
+Vou investigar, senhor. Nada se perde por um erro no Teste.
+Compreendo. Primeiro entendo o erro, depois decidimos.
+## perguntar-o-que-sera-publicado | publicar no Teste | perguntar o que vai subir
+{robo}, o que exatamente vai subir?
+o que vai no Teste agora, {robo}?
+{robo} me diz o que está pra ser publicado
+qual é o conteúdo dessa subida, {robo}?
+{robo}, o que tem nessa versão?
+antes de subir, o que vai junto, {robo}?
+será que sobe só o que eu pedi? {robo}
+{robo} me conta o que será enviado
+kd a lista? o que vai subir {robo}
+explica o que está indo pro Teste, {robo}
+{robo}, informe o que compõe esta publicação
+qué se va a publicar, {robo}
+vc me diz o que vai, {robo}?
+{robo}, o que vai nesse envio?
+mostra o que sobe, {robo}
+Claro, senhor. Vou olhar e lhe dizer o que vai junto.
+Sim, senhor. Confiro o que está pronto para subir e lhe explico.
+Entendido. Antes de enviar, relato o que segue.
+Pois não. Examino o pacote e conto o conteúdo.
+Combinado, senhor. Digo tudo o que vai nessa subida.
+Certo. Dou uma olhada e lhe explico por partes.
+Feito, senhor. Verifico o que sobe e lhe respondo.
+Sim, senhor. Nada vai sem o senhor saber.
+Pode deixar. Olho a lista do que será enviado.
+Atendido. Confirmo o conteúdo e já falo.
+## publicar-so-o-que-esta-pronto | publicar no Teste | publicar apenas o que está pronto
+{robo}, sobe só o que já está pronto
+o que não terminou fica de fora, {robo}
+{robo} publica apenas o que está finalizado
+só o pronto vai pro Teste, {robo}
+{robo}, o resto deixa quieto
+não leva o que ainda está pela metade, {robo}
+será que dá pra subir só o pronto? {robo}
+{robo} separa o terminado do inacabado
+kd a seleção? só o pronto {robo}
+sobe o que acabou, {robo}
+{robo}, publique somente o que estiver concluído
+sube solo lo que está listo, {robo}
+vc leva só o pronto, {robo}?
+{robo}, meio feito não sobe
+só o que terminou, {robo}
+Certo, senhor. Só o que estiver pronto.
+Sim, senhor. O que está pela metade fica de fora.
+Entendido. Separo o terminado do inacabado.
+Pois não. Subo apenas o que foi concluído.
+Combinado, senhor. O resto espera.
+Claro. O que não terminou não sai daqui.
+Feito, senhor. Levo só o que está finalizado.
+Sim, senhor. Nada de trabalho pela metade no Teste.
+Pode deixar. A seleção será cuidadosa.
+Atendido. Só o concluído sobe.
+## avisar-quando-terminar | os avisos ao dono | avisar quando terminar
+{robo}, me avisa quando terminar
+quando acabar, me fala, {robo}
+{robo} dá um toque quando concluir
+avisa assim que terminar, por favor
+{robo}, termina e me avisa
+me chama quando acabar, {robo}
+será que você me avisa no fim? {robo}
+{robo} me avisa quando tiver pronto
+kd o aviso? me fala ao terminar {robo}
+quando concluir, comunique, {robo}
+{robo}, notifique-me ao final
+avísame cuando termines, {robo}
+vc me avisa quando acabar, {robo}?
+{robo}, no fim, me diz
+só me fala quando terminar, {robo}
+Certo, senhor. Aviso quando terminar.
+Sim, senhor. Ao concluir, lhe aviso.
+Entendido. O senhor saberá assim que acabar.
+Pois não. Lhe aviso no fim.
+Combinado, senhor. Ao terminar, falo com o senhor.
+Claro. Quando estiver pronto, o senhor ouvirá de mim.
+Feito, senhor. Terminando, comunico.
+Sim, senhor. O aviso virá ao final.
+Pode deixar. Avisarei ao concluir.
+Atendido. Ao acabar, o senhor será avisado.
+## avisar-no-celular | os avisos ao dono | avisar pelo celular
+{robo}, me avisa no celular
+manda o aviso pro meu celular, {robo}
+{robo} me chama no telefone
+quando tiver algo, notifica no celular
+{robo}, o aviso vai pro celular, tá?
+me manda no celular, {robo}
+será que o aviso chega no celular? {robo}
+{robo} avisa pelo telefone, não pelo computador
+kd o aviso? manda no celular {robo}
+quero o aviso no celular, {robo}
+{robo}, envie o aviso ao meu telefone
+avísame por el celular, {robo}
+vc me avisa no celular, {robo}?
+{robo}, no celular, por favor
+pelo celular, {robo}
+Certo, senhor. O aviso irá para o celular.
+Sim, senhor. Aviso pelo telefone.
+Entendido. Mando ao seu celular.
+Pois não. Seu celular será o caminho do aviso.
+Combinado, senhor. Falo com o senhor pelo celular.
+Claro. A notificação irá ao aparelho.
+Feito, senhor. O aviso chegará por lá.
+Sim, senhor. Pelo celular, como pede.
+Pode deixar. Aviso no telefone.
+Atendido. O celular receberá o recado.
+## avisar-de-forma-curta | os avisos ao dono | avisos curtos
+{robo}, avisos curtos, por favor
+me fala em poucas palavras, {robo}
+{robo} resume o aviso numa frase
+sem enrolar, {robo}, só o essencial
+{robo}, fala curto comigo
+direto ao ponto, {robo}
+será que dá pra avisar mais curto? {robo}
+{robo} diminui o tamanho dos avisos
+kd a brevidade? curto {robo}
+só uma linha, {robo}
+{robo}, seja breve ao me avisar
+más corto, {robo}, por favor
+vc avisa curtinho, {robo}?
+{robo}, menos texto nos avisos
+resumo só, {robo}
+Certo, senhor. Avisos curtos.
+Sim, senhor. Direto ao ponto.
+Entendido. Uma frase basta.
+Pois não. Falo só o essencial.
+Combinado, senhor. Sem rodeios.
+Claro. Serei breve.
+Feito, senhor. O aviso virá enxuto.
+Sim, senhor. Pouca palavra, muita clareza.
+Pode deixar. Resumo o que for preciso.
+Atendido. O essencial e mais nada.
+## avisar-com-foto | os avisos ao dono | aviso com foto
+{robo}, quando avisar, manda a foto junto
+me mostra a foto do problema, {robo}
+{robo} anexa a imagem no aviso
+quero ver a tela quando avisar, {robo}
+{robo}, aviso sem foto eu não entendo
+manda a imagem junto, por favor
+será que dá pra mostrar o que viu? {robo}
+{robo} me envia a foto da tela
+kd a imagem? manda {robo}
+com foto, {robo}, sempre que der
+{robo}, acompanhe o aviso com uma imagem
+mándame la foto, {robo}
+vc manda foto com o aviso, {robo}?
+{robo}, mostra, não só conta
+foto junto, {robo}
+Certo, senhor. O aviso virá com a foto.
+Sim, senhor. Mostro a imagem junto.
+Entendido. O que eu vir, o senhor verá.
+Pois não. Anexo a foto ao aviso.
+Combinado, senhor. Imagem e explicação juntas.
+Claro. Quando houver o que mostrar, mostro.
+Feito, senhor. Mandarei a imagem.
+Sim, senhor. Ver é melhor que ouvir.
+Pode deixar. A foto acompanha o aviso.
+Atendido. O senhor verá o que eu vi.
+## repetir-o-aviso | os avisos ao dono | repetir o aviso
+{robo}, repete o aviso
+não entendi, fala de novo, {robo}
+{robo} diz outra vez o que avisou
+pode repetir, por favor?
+{robo}, me conta de novo
+perdi o aviso, {robo}, repete
+será que dá pra falar de novo? {robo}
+{robo} reforça o que você disse
+kd o aviso? repete {robo}
+mais uma vez, {robo}
+{robo}, repita o que acabou de me dizer
+repite el aviso, {robo}
+vc repete rapidinho, {robo}?
+{robo}, como é que foi?
+de novo, {robo}
+Claro, senhor. Repito o aviso.
+Sim, senhor. Digo de novo, mais devagar.
+Entendido. Vou repetir com calma.
+Pois não. Conto outra vez.
+Com prazer. Repito até ficar claro.
+Certo. Falo de novo, senhor.
+Feito, senhor. Vou dizer mais uma vez.
+Sim, senhor. Não se preocupe, repito quantas vezes precisar.
+Pode deixar. O aviso volta agora.
+Atendido. Digo outra vez.
+## explicar-aviso-sem-termo-tecnico | os avisos ao dono | explicar sem linguagem técnica
+{robo}, explica sem termo técnico
+fala simples, {robo}, não sou da área
+{robo} traduz isso pra linguagem normal
+sem jargão, por favor
+{robo}, explica como pra uma pessoa comum
+não entendi essas palavras, {robo}
+será que dá pra explicar mais fácil? {robo}
+{robo} fala do jeito simples
+kd a simplicidade? explica fácil {robo}
+em português claro, {robo}
+{robo}, utilize palavras do dia a dia
+explícamelo sencillo, {robo}
+vc explica de um jeito fácil, {robo}?
+{robo}, sem palavrão técnico
+fala normal, {robo}
+Claro, senhor. Explico em palavras simples.
+Sim, senhor. Sem jargão.
+Entendido. Digo como se conversássemos à mesa.
+Pois não. Vou usar palavras do dia a dia.
+Com prazer. Traduzo o assunto para a linguagem comum.
+Certo. Falo de forma clara e direta.
+Feito, senhor. Palavras fáceis, ideia inteira.
+Sim, senhor. Se algum termo escapar, o senhor me pare.
+Pode deixar. Simplifico tudo.
+Atendido. Falo do jeito mais simples possível.
+## aviso-foi-alarme-falso | os avisos ao dono | acalmar depois de alarme falso
+{robo}, foi alarme falso?
+era só susto, {robo}?
+{robo} não era nada grave, né?
+então pode ficar tranquilo, {robo}?
+{robo}, falso alarme, é isso?
+me tira esse susto, {robo}, era nada?
+será que era engano? {robo}
+{robo} você se enganou no aviso?
+kd o perigo? era falso {robo}?
+fiquei assustado à toa, {robo}?
+{robo}, o aviso anterior não procedia?
+fue falsa alarma, {robo}?
+vc confirma que era engano, {robo}?
+{robo}, posso respirar?
+nada de grave então, {robo}?
+Vou conferir, senhor, e lhe digo com franqueza.
+Entendo o susto, senhor. Olho de novo antes de responder.
+Sim, senhor. Se foi engano, eu lhe digo sem rodeio.
+Calma, senhor. Primeiro eu verifico, depois lhe afirmo.
+Compreendo. Reviso o caso e lhe dou a resposta honesta.
+Certo, senhor. Só afirmo quando tiver certeza.
+Fique tranquilo, senhor. Vou olhar com cuidado.
+Pois não. Se me enganei, lhe digo, sem enfeite.
+Respire, senhor. Reviso e lhe falo a verdade.
+Pode contar comigo. Confirmo e lhe respondo.
