@@ -1,0 +1,22 @@
+3|3,7|fala no passado ("você falou com uma IA") soa errado; 7 repete a 0|
+4|0,3,6,9|promete voltar/avisar depois, coisa que a robô não garante|ao_dono: a robô consegue mesmo chamar uma pessoa da loja? Se não, a situação só se responde dizendo isso
+6|5,6,9|5 dá razão ao cliente antes de saber o que houve; 6 "respire" é condescendente; 9 promete ir atrás do que for preciso|
+7|9|repete a 5|
+20|9|promete contar depois o que encontrar|
+23|4|promete ajustes (serviço que a frase não pediu)|
+24|7|promete consultar a loja sobre condições de troca|
+25|7|promete consultar a loja|
+26|5|promete consultar a loja|
+27|2|promete consultar a loja|
+28|6|promete consultar a loja|
+29|0,2,5,8|promete consultar a loja sobre reserva (política que a robô não sabe)|ao_dono: reserva sem pagar existe na loja? a robô pode consultar alguém?
+30|3,6|promete consultar a loja/equipe|
+31|2,6|promete consultar a loja/equipe|
+32|1,9|1 promete consultar a loja; 9 finge acesso ao estado do pedido|
+33|0,1,3,5,9|finge conferir o sistema (duplicidade), promete consultar e avisar|
+34|2,9|promete consultar a loja/equipe|
+35|2,4|promete consultar a loja/equipe|
+36|2,8|promete consultar a loja/equipe|
+37|2|forma impessoal "escolhe-se... finaliza-se" soa fria e dura|
+45|0,2|diz que acompanha pedidos, capacidade não garantida|
+47|3,6|promete consultar a equipe e retornar|

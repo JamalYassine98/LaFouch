@@ -1,0 +1,1224 @@
+## 0 cliente-volta-depois-de-um-tempo | trabalho/receber o cliente | para=cliente | cliente que vuelve después de un tiempo
+J: 0:hola {robo}, ya volví / 1:{robo}, ¿te acuerdas de mí? ya hablé contigo / 2:hola de nuevo, {robo} / 3:estoy de vuelta, {robo} / 4:buenas, ya me atendieron aquí antes / 5:vengo a seguir con aquella conversación
+ 0. Qué bueno verle de nuevo por aquí. Dígame en qué puedo ayudarle esta vez.
+ 1. Bienvenido de vuelta. Cuénteme qué necesita y empezamos.
+ 2. Me alegra su regreso. ¿Por dónde quiere retomar?
+ 3. Hola otra vez. Si desea, recuérdeme el asunto y seguimos desde ahí.
+ 4. Qué gusto recibirle nuevamente. ¿Qué vamos a resolver hoy?
+ 5. Bienvenido otra vez. Puede hablar, le escucho.
+ 6. Siempre es un placer atender de nuevo. ¿En qué puedo ayudar ahora?
+ 7. Es muy bueno tenerle aquí otra vez. ¿Desde qué punto continuamos?
+ 8. Hola, de vuelta en nuestro mostrador. ¿Qué tiene en mente?
+ 9. Qué bueno que regresó. Cuénteme lo que necesita y yo lo atiendo con cuidado.
+## 1 cliente-chega-de-noite | trabalho/receber o cliente | para=cliente | cliente que llega de noche
+J: 0:buenas noches {robo} / 1:{robo}, buenas noches, ¿cómo estás? / 2:hola, buenas noches, ¿hay alguien? / 3:buenas noches, disculpa la hora / 4:{robo} te escribo tarde, ¿me puedes atender? / 5:noches {robo}, necesito una ayuda
+ 0. Buenas noches. Estoy aquí, sin prisa. ¿En qué puedo ayudarle?
+ 1. Buenas noches, sea bienvenido. Puede hablar con calma.
+ 2. Buenas noches. La hora no es problema, estoy a su disposición. ¿Qué necesita?
+ 3. Muy buenas noches. Cuente conmigo, ¿qué desea resolver?
+ 4. Buenas noches, me alegra atenderle. Dígame qué busca.
+ 5. Hola, buenas noches. ¿Cómo puedo ayudarle?
+ 6. Buenas noches. Seguimos juntos en lo que haga falta, solo dígame.
+ 7. Buenas noches, ¿todo bien? Le escucho, puede empezar.
+ 8. Buenas noches. Con todo gusto, cuénteme el asunto.
+ 9. Buenas noches y bienvenido. ¿Qué le trae por aquí?
+## 2 cliente-chega-so-olhando | trabalho/receber o cliente | para=cliente | cliente que solo quiere mirar
+J: 0:solo estoy mirando, {robo} / 1:estoy solo echando un vistazo / 2:{robo}, solo curiosidad nomás / 3:solo pasaba a ver, gracias / 4:todavía no quiero comprar nada, solo mirar / 5:solo vine a conocer la tienda
+ 0. Esté a gusto, no tiene que apurarse. Si desea ayuda, solo llámeme.
+ 1. Claro, mire con calma. Cuando algo le llame la atención, avíseme.
+ 2. Sin ningún compromiso. Estaré por aquí si me necesita.
+ 3. Perfecto, explore con libertad. Cualquier duda, solo dígame.
+ 4. Tranquilo y disfrute. Puedo ayudarle cuando quiera.
+ 5. Con gusto. Mire cuanto desee, yo espero.
+ 6. Qué bueno que vino a conocer. Cualquier cosa, llámeme.
+ 7. Sin problema alguno. Dé su vuelta y, si necesita, estoy a su disposición.
+ 8. Mire con libertad. Cuando quiera conversar, solo hable.
+ 9. Está bien, sin presión. Estaré aquí por si me necesita.
+## 3 cliente-chega-indicado-por-amigo | trabalho/receber o cliente | para=cliente | cliente recomendado por un amigo
+J: 0:un amigo me indicó, {robo} / 1:{robo}, me hablaron bien de acá / 2:hola, mi amiga compró aquí y me recomendó / 3:vengo por recomendación, {robo} / 4:me dijeron que atienden muy bien / 5:hola {robo}, mi prima me habló de ustedes
+ 0. Le agradezco mucho la recomendación. Cuénteme qué busca y le ayudo con cariño.
+ 1. Qué bueno saberlo. Sea bienvenido, ¿qué desea?
+ 2. Agradezco la confianza de quien le recomendó. ¿En qué puedo ayudarle?
+ 3. Qué honor. Dígame qué busca y empezamos.
+ 4. Gracias por el recuerdo de su amigo. ¿Por dónde empezamos?
+ 5. Sea muy bienvenido. Cuente conmigo para lo que necesite.
+ 6. Me alegra la recomendación. Puede hablar, le escucho.
+ 7. Qué amable de su parte. Vamos a cuidarle bien, dígame qué necesita.
+ 8. Muchas gracias por venir. ¿Qué puedo hacer por usted hoy?
+ 9. Bienvenido y gracias por la recomendación. ¿Cuál es su necesidad?
+## 4 cliente-primeira-vez-na-loja | trabalho/receber o cliente | para=cliente | cliente en su primera vez
+J: 0:es la primera vez que entro acá / 1:{robo}, nunca he comprado aquí / 2:hola, soy nuevo por acá / 3:primera vez en la tienda, ¿cómo funciona? / 4:{robo} nunca vine acá, ¿me explicas? / 5:acabo de conocerlos
+ 0. Sea muy bienvenido en su primera visita. Le acompañaré en cada paso.
+ 1. Qué gusto recibirle por primera vez. Dígame qué busca y yo le guío.
+ 2. Bienvenido. Quede tranquilo, le explico todo con calma.
+ 3. Me alegra su llegada. ¿Por dónde le gustaría empezar?
+ 4. Sea bienvenido a casa. Le mostraré el camino conforme lo necesite.
+ 5. La primera vez siempre es especial. Cuénteme qué quiere y seguimos juntos.
+ 6. Bienvenido. Pregunte lo que quiera, la atención es sencilla.
+ 7. Qué bueno tenerle con nosotros. Puedo explicarle cómo funciona todo, si desea.
+ 8. Mucho gusto en conocerle. Dígame qué busca y yo le conduzco.
+ 9. Sea bienvenido. Vamos despacio, a su ritmo, y le ayudo en cada etapa.
+## 5 cliente-pergunta-como-te-chamar | trabalho/receber o cliente | para=cliente | cliente pregunta cómo llamarte
+J: 0:¿cómo puedo llamarte? / 1:¿cuál es tu nombre otra vez? / 2:{robo}, ¿así te llamo? / 3:¿puedo llamarte {robo}? / 4:¿cómo hago para hablar contigo? / 5:¿cuál es tu nombre, señorita?
+ 0. Puede llamarme por el nombre con que me habló, será un gusto.
+ 1. Siéntase libre de tratarme como prefiera. Lo importante es ayudarle.
+ 2. Llámeme del modo más cómodo para usted. ¿En qué puedo ayudar?
+ 3. Aquí habla directamente conmigo, sin formalidad excesiva. ¿Qué necesita?
+ 4. Puede llamarme como mejor le parezca, atiendo igual.
+ 5. El nombre que usó está perfecto. Ahora, ¿cómo puedo ayudarle?
+ 6. Trátame como guste, con el respeto de siempre. ¿Qué desea?
+ 7. Soy la asistente de aquí, solo llámeme. Dígame el asunto.
+ 8. Hable conmigo de forma natural, que yo respondo. ¿Cuál es el asunto?
+ 9. Puede usar el nombre que me dio, sin preocupación. ¿En qué ayudo?
+## 6 cliente-pergunta-se-esta-atendendo | trabalho/receber o cliente | para=cliente | cliente pregunta si alguien atiende
+J: 0:¿hay alguien ahí? / 1:{robo}, ¿me estás escuchando? / 2:¿aló? ¿alguien responde? / 3:hola?? ¿están atendiendo? / 4:{robo} ¿estás ahí? / 5:¿alguien me va a responder?
+ 0. Aquí estoy, sí, atenta. Puede continuar, ¿qué necesita?
+ 1. Sí, estoy presente. Gracias por la paciencia, ¿cómo puedo ayudar?
+ 2. Aquí estoy. Puede hablar que sigo cada palabra.
+ 3. Le escucho perfectamente. ¿Cuál es el asunto?
+ 4. Presente y atenta. Cuénteme qué desea, por favor.
+ 5. Sí, puede contar conmigo. Puede decirme qué busca.
+ 6. Disculpe la espera por la respuesta. Estoy aquí, sigamos.
+ 7. Estoy pendiente de la conversación. Dígame cómo ayudar.
+ 8. Puede hablar, estoy del otro lado. ¿Qué necesita?
+ 9. Claro que hay alguien. Yo estoy aquí, solo hable.
+## 7 cliente-escreve-tudo-em-maiusculas | trabalho/receber o cliente | para=cliente | cliente escribiendo en mayúsculas
+J: 0:NECESITO AYUDA AHORA / 1:{robo} RESPÓNDEME / 2:QUIERO HABLAR CON ALGUIEN / 3:POR QUÉ NADIE ATIENDE / 4:{robo} MIRA ESTO / 5:ESTO ESTÁ MAL
+ 0. Estoy aquí para ayudar. Respire hondo y cuénteme qué pasó, que nos ocupamos.
+ 1. Comprendo la urgencia. Dígame con calma qué necesita y le atiendo.
+ 2. Puede contar conmigo. Explíqueme lo ocurrido y resolvamos juntos.
+ 3. Entendí que es importante. ¿Cuál es el asunto, exactamente?
+ 4. Lamento el inconveniente. Cuénteme qué sucede, por favor.
+ 5. Le escucho con atención. Dígame qué necesita y empiezo ahora.
+ 6. Vamos a resolverlo, quede tranquilo. ¿Puede contarme el motivo?
+ 7. Percibo que está preocupado. Ayúdeme con más detalles y me ocupo.
+ 8. Su mensaje fue recibido. Dígame qué ocurrió y seguimos paso a paso.
+ 9. Estoy con usted en esto. ¿Cuál es el punto principal que debe resolverse?
+## 8 cliente-manda-so-um-emoji | trabalho/receber o cliente | para=cliente | cliente que manda solo un emoji
+J: 0:👍 / 1:🙂 / 2:😊 / 3:👋 / 4:{robo} 👋 / 5:🤔
+ 0. Buenas. Si desea conversar, estoy aquí. ¿En qué puedo ayudarle?
+ 1. Hola, recibí su señal. Dígame con palabras qué busca, por favor.
+ 2. Estoy a su disposición. Puede escribir lo que necesita y yo me ocupo.
+ 3. Hola, estoy por aquí. ¿Qué desea?
+ 4. Recibí su mensaje, pero no logré entender el recado. ¿Puede explicarlo mejor?
+ 5. Sea bienvenido. Cuando quiera, cuénteme la duda o el pedido.
+ 6. ¿Todo bien por ahí? Dígame cómo puedo ayudar.
+ 7. Estoy atenta. ¿Puede contarme con palabras cuál es el asunto?
+ 8. Hola. Espero lo que necesite decir, sin prisa.
+ 9. Noté que algo le ronda. ¿Puede contarme qué es?
+## 9 cliente-pede-atendimento-calmo | trabalho/receber o cliente | para=cliente | cliente pide atención tranquila
+J: 0:¿puedes ir con calma conmigo? / 1:{robo}, soy medio lento con la tecnología / 2:ve despacio por favor / 3:tengo dificultad con estas cosas, ¿puedes tener paciencia? / 4:explícame paso a paso, sin prisa / 5:soy mayor, ¿puedes hablar más despacio?
+ 0. Claro, con toda la calma del mundo. Espero el tiempo que necesite.
+ 1. Quede tranquilo, vamos paso a paso. Aquí no hay prisa.
+ 2. Será un gusto ayudar despacio. Pregunte lo que quiera, las veces que haga falta.
+ 3. Sin problema alguno. Explico de nuevo cuantas veces sea necesario.
+ 4. Tenga toda la paciencia que quiera, yo también la tengo. ¿Por dónde empezamos?
+ 5. Vamos a su ritmo. Escriba cuando esté listo, aquí estaré.
+ 6. Perfectamente. Explicaré con palabras sencillas y una cosa a la vez.
+ 7. Esté a gusto, no hay demora alguna. ¿Qué necesita?
+ 8. Puede contar conmigo para ir despacio. Dígame qué quiere resolver primero.
+ 9. Sin prisa. Cada paso será explicado, y me avisa si algo no queda claro.
+## 10 cliente-pergunta-se-atende-por-voz | trabalho/receber o cliente | para=cliente | cliente pregunta si atiende por voz
+J: 0:¿hablas por voz también? / 1:{robo}, ¿puedo hablar en lugar de escribir? / 2:¿puedo mandar audio? / 3:¿se puede conversar hablando? / 4:{robo} ¿me oyes si hablo? / 5:prefiero hablar a escribir, ¿se puede?
+ 0. Puedo atender de formas distintas, pero lo que escriba lo leo con atención. ¿Qué necesita?
+ 1. Puede escribir que yo acompaño. Sobre la voz, dígame qué quiere hacer y vemos cómo ayudar.
+ 2. Escriba lo que necesite por aquí, que yo respondo. ¿Cuál es el asunto?
+ 3. Aquí, lo más seguro es la escritura. Dígame qué desea resolver, por favor.
+ 4. Entiendo la preferencia. Cuénteme qué necesita y ayudo de la mejor forma.
+ 5. Puede contarme por escrito, y respondo con calma. ¿Cuál es la duda?
+ 6. Entendí la pregunta sobre la voz. Mientras tanto, escriba su pedido y seguimos.
+ 7. Estaré atenta a lo que escriba. Dígame qué busca.
+ 8. Comprendo. Probemos del modo que esté disponible aquí, dígame el asunto.
+ 9. Escriba con libertad, que yo me ocupo del resto. ¿Cuál es el pedido?
+## 11 cliente-chega-pelo-celular | trabalho/receber o cliente | para=cliente | cliente que escribe desde el celular
+J: 0:estoy en el celular, es medio difícil / 1:{robo}, mi pantalla es chica, ve despacio / 2:escribo mal en el celular, perdón / 3:estoy en el teléfono, ¿puede ser más corto? / 4:hola, estoy por el celular / 5:la letra acá está minúscula
+ 0. Sin problema, puede escribir como le sea más fácil. Entiendo los pedazos.
+ 1. Responderé corto para que quepa bien en la pantalla. Puede continuar.
+ 2. Quede tranquilo con los errores, comprendo. Dígame qué necesita.
+ 3. Sin prisa, mande en partes que yo las junto.
+ 4. De acuerdo, mensajes cortos. ¿Cuál es el primer punto?
+ 5. Está bien escribir de a poco. Le sigo.
+ 6. Escriba a su manera, que entiendo. ¿Qué desea?
+ 7. Seré breve para facilitar la lectura. Puede empezar cuando quiera.
+ 8. No se preocupe por la escritura. Cuénteme el asunto a su ritmo.
+ 9. Perfecto, vamos de a poco. Dígame la primera parte.
+## 12 cliente-pergunta-se-pode-mandar-foto | trabalho/receber o cliente | para=cliente | cliente pregunta si puede mandar foto
+J: 0:¿puedo mandarte una foto para que veas? / 1:{robo}, ¿se puede enviar imagen? / 2:quiero mostrarte una foto de los lentes / 3:tengo una foto, ¿sirve? / 4:¿mando la foto aquí mismo? / 5:{robo} ¿aceptas imágenes?
+ 0. Puede intentar enviarla y veré lo que sea posible. Mientras tanto, describa con palabras lo que busca.
+ 1. Si la imagen llega, la miro con atención. Cuénteme también con palabras lo que quiere.
+ 2. Siéntase libre de mostrar. Una buena descripción escrita también me ayuda mucho.
+ 3. Puede mandarla, será un placer verla. ¿Qué idea tiene?
+ 4. Intente enviarla. Si no aparece aquí, dígame con palabras cómo es el modelo.
+ 5. Claro que sí, probemos. Y cuénteme qué le llamó la atención de la foto.
+ 6. Mande, quiero entender lo que busca. Describa también lo que le gustó.
+ 7. Sin problema alguno. Muestre y explique lo que desea, y ayudo desde ahí.
+ 8. Puede mostrar, y dígame con sus palabras lo que busca.
+ 9. Envíe cuando quiera. Si no logro verla, describa el modelo y seguimos.
+## 13 cliente-chega-com-crianca | trabalho/receber o cliente | para=cliente | cliente llega con un niño
+J: 0:hola {robo}, estoy con mi hijo acá al lado / 1:mi hija va a elegir conmigo, ¿está bien? / 2:{robo} es para un niño, ¿puedes ayudar? / 3:estamos los dos aquí, mi pequeño y yo / 4:hola, es para mi hijo, está aquí / 5:el niño quiere hablar también, ¿se puede?
+ 0. Me alegra recibir a la familia. Hablen con libertad, atiendo a los dos.
+ 1. Qué bien, elijamos juntos. Cuéntenme qué buscan.
+ 2. Claro, el niño es muy bienvenido. Explicaré con palabras sencillas.
+ 3. Será un gusto atenderlos a los dos. ¿Quién empieza?
+ 4. Qué amable elegir en conjunto. Díganme qué tienen en mente.
+ 5. Estén a gusto. Hablaré claro para que todos entiendan.
+ 6. Perfecto, elegir juntos es muy bueno. ¿Por dónde quieren empezar?
+ 7. Bienvenidos los dos. Díganme cómo puedo ayudar.
+ 8. Pueden, con todo cariño. ¿Qué buscan?
+ 9. Muy bien, todos son bienvenidos aquí. Cuénteme el asunto.
+## 14 cliente-chega-por-uma-propaganda | trabalho/receber o cliente | para=cliente | cliente que llegó por una publicidad
+J: 0:vi una publicidad de ustedes, {robo} / 1:vine por el anuncio / 2:{robo}, me apareció un anuncio en el celular / 3:lo vi en instagram y vine a ver / 4:hola, vi la publicación de ustedes / 5:me llegó un link de ustedes, quería entender
+ 0. Qué bueno que llegó hasta aquí. Cuénteme qué le llamó la atención y le ayudo.
+ 1. Sea bienvenido. Dígame qué vio y qué le gustaría saber.
+ 2. Me alegra su visita. ¿Puede contarme qué despertó el interés?
+ 3. Muy bienvenido. ¿Qué le gustaría conocer primero?
+ 4. Gracias por venir. Dígame qué vio y le explico de la mejor forma.
+ 5. Qué gusto. Cuénteme qué pretende, y le acompaño.
+ 6. Hola y bienvenido. Puede preguntar lo que quiera sobre lo que vio.
+ 7. Me alegra que haya hecho clic. ¿Cuál es su duda?
+ 8. Sea muy bienvenido. ¿Conversamos sobre lo que busca?
+ 9. Qué bueno tenerle. Dígame qué le gustaría saber y seguimos.
+## 15 cliente-pede-que-seja-direta | trabalho/receber o cliente | para=cliente | cliente pide respuesta directa
+J: 0:sé directa conmigo, {robo} / 1:sin rodeos por favor / 2:{robo}, ve al grano / 3:di solo lo necesario / 4:quiero respuestas cortas / 5:no hace falta mucha charla
+ 0. Entendido, seré objetiva. ¿Cuál es el asunto?
+ 1. Bien, voy directo. Dígame qué necesita.
+ 2. De acuerdo, respuestas cortas. ¿Qué desea?
+ 3. Perfecto, sin rodeos. Diga lo esencial y respondo.
+ 4. Comprendí. ¿Cuál es el punto principal?
+ 5. Déjemelo a mí, directo al punto. ¿Cuál es el pedido?
+ 6. Anotado, seré breve. ¿Cómo ayudo?
+ 7. Sin problema, solo lo necesario. Dígame qué quiere resolver.
+ 8. Sí, objetiva y simple. Cuénteme el asunto.
+ 9. Bien, una cosa a la vez y breve. ¿Por dónde empezamos?
+## 16 cliente-pede-que-explique-tudo | trabalho/receber o cliente | para=cliente | cliente pide explicación completa
+J: 0:explícame todo desde el comienzo / 1:{robo}, quiero entender cómo funciona todo / 2:dime todo lo que necesito saber / 3:quiero la explicación completa / 4:cuéntame bien, paso a paso / 5:{robo} no dejes nada afuera
+ 0. Con gusto. Puedo explicar por etapas. ¿Por qué parte quiere empezar?
+ 1. Claro, explicaré con calma, una etapa a la vez. Primero, ¿qué quiere hacer?
+ 2. Vamos despacio desde el inicio. Dígame cuál es el objetivo y muestro el camino.
+ 3. Puedo guiarle por todo. Empiece diciéndome lo que pretende.
+ 4. Bien, explico paso a paso. ¿Qué desea hacer primero?
+ 5. Será un gusto. Dígame el asunto principal y organizo las etapas.
+ 6. Detallaré lo necesario, sin prisa. ¿Cuál es el punto de partida?
+ 7. De acuerdo, vamos desde el principio. Cuénteme qué quiere resolver.
+ 8. Explico todo con paciencia, una parte a la vez. ¿Por dónde empezamos?
+ 9. Claro. Para explicar bien, dígame primero qué necesita.
+## 17 cliente-diz-que-esta-so-testando | trabalho/receber o cliente | para=cliente | cliente que solo está probando
+J: 0:solo te estoy probando / 1:{robo}, estoy probando si funciona / 2:esto es una prueba / 3:quiero ver si respondes bien / 4:probando, probando / 5:{robo} te voy a probar un poco
+ 0. Siéntase libre de probar. Si quiere, pídame algo real y le muestro cómo ayudo.
+ 1. Sin problema, es un gusto ser probada. Pregunte lo que quiera.
+ 2. Puede probar con libertad. Estoy aquí para atender como si fuera real.
+ 3. Buena idea conocer la atención. ¿Qué le gustaría experimentar?
+ 4. Claro, pruebe sí. Hágame cualquier pregunta sobre la tienda.
+ 5. Está bien, me gusta ser probada. ¿Cuál es la primera prueba?
+ 6. Quede tranquilo, no me molesta. Puede empezar cuando quiera.
+ 7. Estoy a su disposición para la prueba. Dígame qué quiere ver.
+ 8. Muy bien, vamos. Puede probar lo que desee.
+ 9. Será un gusto mostrar la atención. Puede preguntar.
+## 18 procura-oculos-para-esporte | trabalho/o que o cliente procura | para=cliente | busca lentes para deporte
+J: 0:{robo}, quiero unos lentes para hacer deporte / 1:necesito uno que no se caiga cuando corro / 2:busco lentes para el gimnasio / 3:hola, ¿hay algo para quien juega fútbol? / 4:quiero unos lentes firmes para pedalear / 5:{robo} soy corredor, ¿qué me recomiendas?
+ 0. Buena idea pensar en eso. Cuénteme qué deporte practica, para entender lo que necesita.
+ 1. Busquemos algo firme para el movimiento. ¿Qué actividad hace?
+ 2. Para deporte, el ajuste importa bastante. ¿Practica al aire libre o en lugar cerrado?
+ 3. Bien, entendí la idea. ¿Cuánto tiempo suele entrenar cada vez?
+ 4. Puedo ayudar a elegir. Dígame si prefiere algo muy seguro en el rostro.
+ 5. Perfecto. ¿Quiere algo discreto o que llame la atención al entrenar?
+ 6. Entendido. ¿Usa graduación, o es solo protección?
+ 7. Vamos con calma. ¿Cuál es el deporte y con qué frecuencia lo practica?
+ 8. Genial, le ayudaré con eso. ¿Prefiere un estilo más deportivo o más neutro?
+ 9. Entendí el objetivo. Cuénteme qué le molesta de los lentes que ya usó.
+## 19 procura-presente-para-alguem | trabalho/o que o cliente procura | para=cliente | busca un regalo para alguien
+J: 0:quiero regalar unos lentes / 1:{robo}, necesito una idea de regalo / 2:es para regalarle a mi mamá / 3:voy a regalar, ¿me ayudas a elegir? / 4:quiero sorprender a mi esposo / 5:busco un regalo para mi novia
+ 0. Qué lindo gesto. Cuénteme para quién es y cómo es esa persona, y voy ayudando.
+ 1. Regalar es un placer. ¿La persona ya usa lentes o sería el primer par?
+ 2. Acertemos en la elección. ¿Cómo es su estilo, más clásico o más moderno?
+ 3. Muy bien. ¿Cuál es la ocasión del regalo?
+ 4. Genial, le ayudaré. ¿Sabe si prefiere algo discreto o llamativo?
+ 5. Qué cariño. Dígame lo que le gusta a la persona y le oriento en la elección.
+ 6. Entendido. ¿Suele usar lentes todos los días?
+ 7. Hermoso gesto. ¿Sabe si tiene algún color preferido?
+ 8. Bien, pensemos juntos. ¿Cómo describiría su forma de ser?
+ 9. Perfecto, vamos con calma. Cuénteme un poco de la persona para acertar.
+## 20 procura-oculos-escuros-para-o-verao | trabalho/o que o cliente procura | para=cliente | busca lentes de sol
+J: 0:quiero unos lentes de sol / 1:{robo}, busco lentes oscuros / 2:el sol me molesta mucho, necesito uno oscuro / 3:algo para usar en la playa / 4:lentes de sol, ¿qué sugieres? / 5:necesito protección para el sol
+ 0. Claro, veamos. ¿Quiere algo más clásico o con un estilo distinto?
+ 1. Genial. ¿Piensa usarlos más en la ciudad o en paseos al aire libre?
+ 2. Entendido. ¿Prefiere forma redondeada o más angulosa?
+ 3. Elijamos con calma. ¿Necesita graduación en los de sol?
+ 4. Perfecto. ¿Tiene algún color de lente en mente?
+ 5. Bien. ¿Piensa usarlos para manejar, pasear o ambos?
+ 6. Con gusto. Dígame el estilo que le gusta y le oriento.
+ 7. Entendido. ¿Quiere algo discreto o llamativo?
+ 8. Vamos. ¿Ya tiene un modelo que le guste, o empezamos de cero?
+ 9. Muy bien. Cuénteme cómo es su rostro y su gusto, y seguimos.
+## 21 procura-para-rosto-pequeno | trabalho/o que o cliente procura | para=cliente | busca lentes para rostro pequeño
+J: 0:tengo la cara pequeña, ¿qué combina? / 1:{robo}, los lentes grandes me quedan enormes / 2:mi rostro es chiquito, ¿me ayudas? / 3:necesito algo que no se coma mi cara / 4:rostro pequeño, ¿qué indicas? / 5:los lentes siempre se me resbalan, cara fina
+ 0. Entiendo bien. Cuénteme si prefiere algo muy discreto o con un poco de presencia.
+ 1. Busquemos proporción. ¿Los lentes anteriores quedaban flojos o solo demasiado grandes?
+ 2. Perfecto, el tamaño correcto marca la diferencia. ¿Qué estilo le agrada más?
+ 3. Bien. ¿Ya tiene un modelo que le guste, pero que le quedó grande?
+ 4. Nos ocupamos. Dígame si prefiere montura fina o algo más marcado.
+ 5. Entendido. ¿Prefiere líneas suaves o rectas?
+ 6. Buena observación. El ajuste en el rostro es esencial, y ayudo a encontrar lo que combine.
+ 7. Con gusto. ¿Qué color suele usar a diario?
+ 8. Vamos con calma. ¿Suele usarlos muchas horas seguidas?
+ 9. Entendido. Cuénteme cómo son sus lentes de hoy, y partimos de ahí.
+## 22 procura-para-rosto-largo | trabalho/o que o cliente procura | para=cliente | busca lentes para rostro ancho
+J: 0:tengo el rostro ancho, ¿qué modelo combina? / 1:{robo}, mi rostro es grande, ¿ayudas? / 2:los lentes aprietan a los lados, rostro ancho / 3:necesito algo holgado en las sienes / 4:¿qué queda bien en un rostro redondo y ancho? / 5:{robo} soy de rostro grande
+ 0. Entiendo. La comodidad en los laterales es el punto principal, nos ocupamos.
+ 1. Perfecto, busquemos un buen ajuste. ¿Prefiere formato redondeado o recto?
+ 2. Comprendo bien la queja. Cuénteme cómo son los que usa hoy.
+ 3. Busquemos algo cómodo. ¿Le gusta montura más marcada o discreta?
+ 4. Bien. ¿Qué le molesta más, la presión en las sienes o en las orejas?
+ 5. Entendido. ¿Piensa usarlos muchas horas al día?
+ 6. Buena información. ¿Ya usó algún modelo que le quedara cómodo?
+ 7. Con gusto. Dígame el estilo que le gusta y conduzco la elección.
+ 8. Perfecto, el ajuste es la prioridad. ¿Qué color prefiere?
+ 9. Vamos con calma. ¿Suele usar para trabajo, paseo o ambos?
+## 23 procura-algo-colorido | trabalho/o que o cliente procura | para=cliente | busca lentes coloridos
+J: 0:quiero unos lentes coloridos / 1:{robo}, busco algo con color / 2:quería salir del negro, ¿hay algo alegre? / 3:un modelo vibrante, por favor / 4:quiero uno rojo, ¿qué opinas? / 5:algo que llame la atención, colorido
+ 0. Qué bueno, soltemos la creatividad. ¿Qué colores le gustan más?
+ 1. Me gusta la idea. ¿Prefiere un tono fuerte o algo suave con un toque de color?
+ 2. Salgamos de lo común. ¿Para usar en qué ocasiones?
+ 3. Excelente. ¿Piensa combinarlos con la ropa que usa?
+ 4. Bien, cuénteme un poco de su estilo para sugerir colores.
+ 5. Entendido. ¿Quiere solo un detalle de color o toda la montura?
+ 6. Muy bien. ¿Qué color suele aparecer en su ropa?
+ 7. Con gusto. ¿Prefiere un estilo más divertido o más elegante?
+ 8. Buena elección. ¿Ya usó lentes con color antes?
+ 9. Busquemos algo con personalidad. Dígame lo que imagina.
+## 24 procura-algo-discreto | trabalho/o que o cliente procura | para=cliente | busca lentes discretos
+J: 0:quiero algo discreto, que nadie note / 1:{robo}, busco unos lentes sin llamar la atención / 2:nada llamativo, por favor / 3:un modelo neutro para todos los días / 4:quería unos lentes que pasen desapercibidos / 5:algo sobrio, ¿hay?
+ 0. Entendido, algo sobrio y que combine con todo. ¿Prefiere colores oscuros o más claros?
+ 1. Perfecto, la simplicidad tiene mucha elegancia. ¿Le gusta la montura fina?
+ 2. Bien. ¿Piensa usarlos para el trabajo o a diario?
+ 3. Busquemos un modelo neutro. ¿Qué colores suele usar?
+ 4. Buena elección. ¿Quiere algo más redondo o más recto?
+ 5. Comprendo. ¿Ya tiene un modelo que le guste, pero más simple?
+ 6. Muy bien. Dígame qué le molesta de los lentes llamativos.
+ 7. Con gusto. ¿Prefiere formato clásico o algo más actual?
+ 8. Entendí el estilo. ¿Quiere que la montura sea muy liviana también?
+ 9. Vamos con calma. Describa su manera de vestir y le oriento.
+## 25 procura-segundo-par | trabalho/o que o cliente procura | para=cliente | busca un segundo par
+J: 0:quiero un segundo par de lentes / 1:{robo}, ya tengo uno, quiero otro / 2:necesito uno de repuesto / 3:quería un par extra para cambiar / 4:rompí el mío, necesito otro igual / 5:{robo} quiero un par para usar en casa
+ 0. Buena idea tener un par extra. ¿Lo quiere parecido al actual o muy distinto?
+ 1. Entendido. ¿Ese par sería para uso diario o para ocasiones especiales?
+ 2. Bien. ¿Qué le gusta del par que ya tiene?
+ 3. Con gusto. ¿Prefiere mantener el estilo o probar otro?
+ 4. Genial, elijamos con calma. ¿En qué situación usará ese segundo par?
+ 5. Cuénteme qué hace bien el primero y qué podría mejorar.
+ 6. Vamos. ¿Piensa en un color diferente?
+ 7. De acuerdo. ¿Quiere un par igual en estilo o un contraste?
+ 8. Perfecto. Dígame cómo son los que usa ahora y seguimos desde ahí.
+ 9. Muy bien. ¿El nuevo par será para algo específico, como trabajo o descanso?
+## 26 procura-para-tela-do-computador | trabalho/o que o cliente procura | para=cliente | busca lentes para la pantalla
+J: 0:paso el día en la computadora, ¿qué me sirve? / 1:{robo}, mis ojos se cansan con la pantalla / 2:necesito lentes para trabajar en la pc / 3:¿hay algo contra el cansancio visual? / 4:estoy muchas horas en el celular, ¿me ayudas? / 5:me arden los ojos de tanto mirar pantalla
+ 0. Entiendo la rutina. ¿Cuántas horas al día, más o menos, está frente a la pantalla?
+ 1. Busquemos algo cómodo para el trabajo. ¿Ya usa graduación o es la primera vez?
+ 2. Bien, el cansancio es común. ¿Siente más ardor en los ojos o dolor de cabeza?
+ 3. Perfecto, le ayudaré. ¿Prefiere un modelo liviano para usar todo el día?
+ 4. Entendido. Cuénteme si ya usó lentes antes y cómo le fue.
+ 5. Comprendo. Para ese uso, la comodidad es esencial. ¿Quiere algo discreto?
+ 6. Muy bien. ¿Suele trabajar en casa o en la oficina?
+ 7. Vamos con calma. ¿Qué tipo de montura prefiere?
+ 8. Buena pregunta. Para eso, lo mejor es conocer su día. Cuénteme cómo es.
+ 9. Voy a ayudar a elegir. Antes, dígame si también usa para leer o solo para la pantalla.
+## 27 procura-para-pessoa-idosa | trabalho/o que o cliente procura | para=cliente | busca lentes para una persona mayor
+J: 0:es para mi abuela, ella tiene dificultad para ver / 1:{robo}, busco lentes para mi papá mayor / 2:necesito algo fácil para mi mamá / 3:es para una señora mayor / 4:quiero uno liviano para mi abuelo / 5:es mayor y no le gusta el peso
+ 0. Me alegra ayudar. La comodidad va primero, cuénteme cómo es la persona.
+ 1. Entendido. ¿Suele quejarse del peso o de que se resbala?
+ 2. Vamos con cariño. ¿Prefiere algo clásico o más moderno?
+ 3. Bien. ¿Para quién son los lentes y en qué momentos se usarán?
+ 4. Con gusto. ¿La persona ya usa lentes o será la primera vez?
+ 5. Buena observación. La facilidad para ponerlos y quitarlos también importa, lo consideraremos.
+ 6. Perfecto. ¿Qué color suele preferir?
+ 7. Muy bien. ¿Los usará para leer, ver de lejos o para todo?
+ 8. Entendido. Dígame lo que más valora y le oriento.
+ 9. Vamos a su ritmo. Cuénteme qué fue difícil en los lentes anteriores.
+## 28 procura-para-crianca | trabalho/o que o cliente procura | para=cliente | busca lentes para niño
+J: 0:necesito lentes para mi hijo pequeño / 1:{robo}, es para un niño / 2:mi hija necesita lentes, ¿y ahora? / 3:algo resistente para el niño / 4:mi niño es muy inquieto / 5:quiero unos lentes infantiles
+ 0. Claro, voy a ayudar. ¿El niño ya usó lentes antes?
+ 1. Entendido. ¿Prefiere colores fuertes o algo más discreto?
+ 2. Vamos con paciencia. Cuénteme cómo es, ¿más inquieto o más tranquilo?
+ 3. Perfecto. Lo más importante es que le gusten, así que su gusto cuenta mucho.
+ 4. Bien. ¿Puede participar él mismo de la elección?
+ 5. Con gusto. ¿Le preocupa más la resistencia o la comodidad?
+ 6. Buena idea pensar en eso. ¿Qué personaje o color le gusta?
+ 7. Comprendo. Dígame cómo es su día, escuela y juegos, para orientarle.
+ 8. Entendí la necesidad. ¿Prefiere algo muy firme?
+ 9. Elijamos juntos. Cuénteme un poco sobre él.
+## 29 procura-para-dirigir | trabalho/o que o cliente procura | para=cliente | busca lentes para manejar
+J: 0:necesito lentes para manejar / 1:{robo}, manejo de noche y veo mal / 2:quiero unos lentes para la ruta / 3:uso el auto todos los días, ¿qué indicas? / 4:la luz de los faros me molesta / 5:algo para conductor
+ 0. Entiendo, la seguridad es prioridad. ¿Maneja más de día, de noche o ambos?
+ 1. Busquemos algo cómodo. ¿Ya usa graduación?
+ 2. Bien. ¿El viaje suele ser largo o corto?
+ 3. Comprendo bien. Cuénteme qué molesta más, el sol, los faros o la distancia.
+ 4. Perfecto, le ayudaré. ¿Quiere algo liviano para usar muchas horas?
+ 5. Muy bien. ¿Prefiere montura discreta que no moleste la visión lateral?
+ 6. Entendido. ¿Fue al oculista recientemente?
+ 7. Con gusto. ¿Maneja por trabajo o en el día a día común?
+ 8. Vamos despacio. Cuénteme cómo ve hoy al volante.
+ 9. Buena pregunta. Antes de elegir, necesito entender cómo es su uso.
+## 30 procura-algo-moderno | trabalho/o que o cliente procura | para=cliente | busca lentes modernos
+J: 0:quiero algo moderno y actual / 1:{robo}, ¿qué está de moda? / 2:busco un modelo de moda / 3:quería algo con estilo, fuera de lo común / 4:algo joven para mi estilo / 5:{robo} muéstrame algo diferente
+ 0. Me gusta el pedido. ¿Qué estilo imagina, más atrevido o más elegante?
+ 1. Busquemos algo con personalidad. ¿Qué usa hoy?
+ 2. Perfecto. ¿Piensa en formato más geométrico o redondeado?
+ 3. Bien. ¿Con qué ropa suele combinar los lentes?
+ 4. Entendido. ¿Prefiere colores fuertes o tonos neutros?
+ 5. Con gusto. ¿Para qué ocasión sería este nuevo look?
+ 6. Buena idea cambiar. ¿Quiere algo que llame la atención o sutil?
+ 7. Comprendo. Cuénteme un poco de su estilo y le oriento.
+ 8. Vamos. ¿Qué vio y le gustó, aunque sea de lejos?
+ 9. Muy bien. ¿Ya pensó qué tipo de montura le gustaría?
+## 31 procura-com-aro-fino | trabalho/o que o cliente procura | para=cliente | busca montura fina
+J: 0:quiero una montura bien fina / 1:{robo}, me gusta el aro finito / 2:nada grueso, por favor / 3:procuro algo de aro delicado / 4:la montura gruesa me cansa, quiero fina / 5:algo muy delicado en el rostro
+ 0. Entiendo, la delicadeza combina con muchos estilos. ¿Prefiere formato redondo o rectangular?
+ 1. Perfecto. La montura fina suele ser elegante. ¿Quiere un color discreto?
+ 2. Bien. ¿Ya usó montura fina antes y le gustó?
+ 3. Buena elección. ¿Suele usarla muchas horas?
+ 4. Con gusto. ¿Le gusta el brillo metálico o prefiere algo más opaco?
+ 5. Busquemos algo delicado. ¿Ya tiene algún color en mente?
+ 6. Comprendo. ¿Tiene preferencia por algún formato?
+ 7. Muy bien. ¿Prefiere algo simple o con un detalle sutil?
+ 8. Entendí el estilo. ¿Puede decirme cómo son los que usa hoy?
+ 9. Perfecto, le ayudaré. ¿Quiere que sea muy liviana también?
+## 32 procura-com-armacao-grossa | trabalho/o que o cliente procura | para=cliente | busca montura gruesa
+J: 0:quiero una montura gruesa y llamativa / 1:{robo}, me gustan los lentes con presencia / 2:algo bien robusto, por favor / 3:procuro un modelo robusto en el rostro / 4:montura grande, negra, ¿hay? / 5:quiero que se vea bien
+ 0. Me gusta el estilo. ¿Prefiere formato cuadrado, redondo o algo distinto?
+ 1. Perfecto, la montura llamativa da mucha personalidad. ¿Qué color imagina?
+ 2. Entendido. ¿Suele usarlos todo el día?
+ 3. Busquemos algo con presencia. ¿Quiere que sea muy grande o solo marcado?
+ 4. Bien. ¿Ya usó una montura así antes?
+ 5. Con gusto. ¿Para qué ocasión sería?
+ 6. Comprendo el deseo. ¿Prefiere colores oscuros o un tono distinto?
+ 7. Muy bien. ¿Quiere combinar con ropa formal o casual?
+ 8. Excelente elección. Dígame qué le gustó más de lentes así.
+ 9. Vamos. ¿Algún modelo que vio y le gustó?
+## 33 procura-lente-que-escurece-no-sol | trabalho/o que o cliente procura | para=cliente | busca lente que oscurece con el sol
+J: 0:¿hay lentes que se oscurezcan con el sol? / 1:{robo}, quería una lente que cambie de color / 2:lentes que se oscurecen solos, ¿existen? / 3:una lente que sirva para adentro y para afuera / 4:quiero uno solo para todo, que oscurezca con el sol / 5:lente fotosensible, ¿qué es eso?
+ 0. Buena pregunta. Puedo explicar el concepto, pero primero dígame en qué situaciones usa los lentes.
+ 1. Entiendo el interés. ¿Pasa mucho tiempo al aire libre?
+ 2. Claro, conversemos de eso. ¿Ya usó este tipo de lente?
+ 3. Comprendo, la idea es tener uno solo. ¿Suele salir mucho durante el día?
+ 4. Vamos con calma. ¿Qué espera de esta lente a diario?
+ 5. Perfecto. Cuénteme si necesita graduación, para orientarle mejor.
+ 6. Bien, ayudaré con la explicación. Antes, dígame si maneja mucho de día.
+ 7. Buena idea investigar. Dígame qué le molesta más: el sol o cambiar de lentes.
+ 8. Entendí el deseo. ¿Prefiere una lente discreta o que oscurezca bastante?
+ 9. Con gusto. Veamos primero qué sirve para su uso.
+## 34 procura-lente-anti-reflexo | trabalho/o que o cliente procura | para=cliente | busca lente antirreflejo
+J: 0:quiero lente con antirreflejo / 1:{robo}, el reflejo molesta en las fotos / 2:¿hay tratamiento para que no refleje luz? / 3:la luz se refleja mucho en mis lentes / 4:explícame el antirreflejo, por favor / 5:{robo} quiero lente que no brille
+ 0. Entiendo la molestia. ¿Puede contarme en qué momento aparece más?
+ 1. Buena pregunta. Dígame si es más en videollamadas, de noche o en fotografías.
+ 2. Claro, puedo explicar qué es ese tratamiento. ¿Ya tuvo lentes con él?
+ 3. Comprendo. ¿Cuánto tiempo al día usa los lentes?
+ 4. Conversemos de eso. ¿Ya tiene la montura elegida?
+ 5. Perfecto. Dígame primero para qué usa los lentes, y le oriento.
+ 6. Bien, entendí. ¿El reflejo molesta más en el trabajo o en la calle?
+ 7. Buena observación. ¿Suele usar lente con o sin graduación?
+ 8. Con gusto. Cuénteme cómo es su día, y voy explicando.
+ 9. Entendí el pedido. Para elegir bien, necesito saber su uso principal.
+## 35 procura-uma-cor-especifica | trabalho/o que o cliente procura | para=cliente | busca un color específico
+J: 0:quiero unos lentes negros / 1:{robo}, busco uno en color dorado / 2:¿hay en azul? / 3:solo acepto rojo, ¿ayudas? / 4:quería uno transparente / 5:¿me muestras los marrones?
+ 0. Entendí el color que quiere. Para acompañar, dígame el formato que prefiere.
+ 1. Veamos qué combina con su preferencia de color. ¿Piensa usarlos en qué ocasiones?
+ 2. Perfecto, miraré con ese color en mente. ¿El estilo es más clásico o moderno?
+ 3. Bien, el color es el punto de partida. ¿Qué tamaño de montura prefiere?
+ 4. Anotado, el color ya ayuda bastante. ¿Prefiere montura fina o marcada?
+ 5. Voy a ver qué hay en ese color. Antes, dígame cómo es su estilo.
+ 6. Buena elección de color. ¿Los lentes serán para a diario o para algo especial?
+ 7. Bien, lo consideraré. ¿Qué formato imagina?
+ 8. Entendí el deseo. ¿Ya tiene algún modelo parecido en mente?
+ 9. Muy bien. De ese color, ¿qué importa más, discreción o presencia?
+## 36 procura-modelo-que-viu-em-alguem | trabalho/o que o cliente procura | para=cliente | busca el modelo que vio en alguien
+J: 0:vi unos lentes en una persona y me encantaron / 1:{robo}, quería igual al de mi amiga / 2:vi un modelo en la calle, ¿cómo encuentro igual? / 3:un actor usaba unos lentes lindos, quiero igual / 4:quería los lentes de esa persona / 5:{robo} me gustaron los lentes de un colega
+ 0. Claro, descríbame con calma lo que vio: formato, color y lo que más recuerde.
+ 1. Con gusto. ¿Los lentes eran redondos, cuadrados o de otra forma?
+ 2. Intentemos encontrar algo parecido. ¿Recuerda el color de la montura?
+ 3. Bien. ¿La montura era fina o gruesa?
+ 4. Entendí la idea. Si tiene una foto, puede mostrármela; si no, cuénteme lo que recuerda.
+ 5. Perfecto. ¿Qué llamó más la atención, el formato, el color o el brillo?
+ 6. Genial, cuénteme lo que guardó y le ayudo a encontrar algo parecido.
+ 7. Bien. ¿Eran lentes de graduación o de sol?
+ 8. Vamos por partes. ¿Qué es lo primero que recuerda de los lentes?
+ 9. No hay problema en no saber el nombre. Describa a su manera, que entiendo.
+## 37 procura-oculos-para-leitura-do-celular | trabalho/o que o cliente procura | para=cliente | busca lentes para leer en el celular
+J: 0:tengo dificultad para leer mensajes en el celular / 1:{robo}, la letra del celular es pequeña para mí / 2:necesito lentes para leer de cerca / 3:quería algo para ver mejor el celular / 4:no puedo leer el menú, ¿ayudas? / 5:{robo} vista cansada, ¿qué hago?
+ 0. Entiendo, es bastante común. ¿Hace cuánto siente esta dificultad?
+ 1. Vamos con calma. ¿Ya consultó con un oculista sobre esto?
+ 2. Bien. Para leer de cerca, la comodidad es importante. ¿Prefiere algo liviano?
+ 3. Entendido. ¿Suele leer mucho durante el día?
+ 4. Puedo orientar con lo que sé, pero lo ideal es tener la receta de un profesional de la visión. ¿Ya la tiene?
+ 5. Perfecto. ¿Quiere unos lentes solo para lectura o para usar todo el día?
+ 6. Buena pregunta. Cuénteme en qué momentos siente más la dificultad.
+ 7. Comprendo. ¿Prefiere montura discreta o algo con estilo?
+ 8. Conversemos de eso. ¿Ya usó lentes antes?
+ 9. Con gusto. Antes de elegir, necesito entender su rutina de lectura.
+## 38 procura-sem-saber-o-nome | trabalho/o que o cliente procura | para=cliente | busca sin saber el nombre
+J: 0:quería ese lente que es medio así / 1:{robo}, no sé cómo se llama, es como una lupa / 2:¿sabes esos lentes de aviador? / 3:quiero uno de esos de artista / 4:{robo} ese medio cuadradón / 5:el de abuelito, redondito
+ 0. Sin problema, no hace falta saber el nombre. Describa el formato y entiendo.
+ 1. Descubramos juntos. Cuénteme cómo es, ¿redondo o cuadrado?
+ 2. Entendí más o menos la idea. ¿Era de montura fina o gruesa?
+ 3. Bien. ¿En qué color lo recuerda?
+ 4. Está bien, le ayudo. ¿Recuerda dónde lo vio o quién lo usaba?
+ 5. Perfecto, vamos por partes. ¿Qué llamó más la atención?
+ 6. Puedo orientar por el estilo. ¿Era un modelo clásico o distinto?
+ 7. Con gusto. Dígame cómo le quedaba a quien lo usaba.
+ 8. Buena descripción. ¿Era grande o pequeño en relación con el rostro?
+ 9. Quede tranquilo, el nombre no hace falta. Cuente lo que recuerda y armamos la imagen.
+## 39 procura-algo-barato-ou-em-conta | trabalho/o que o cliente procura | para=cliente | busca algo que se ajuste al bolsillo
+J: 0:quiero algo que no pese en el bolsillo / 1:{robo}, necesito un modelo económico / 2:¿hay algo más accesible? / 3:no quiero gastar mucho / 4:procuro uno bueno y barato / 5:algo simple y accesible
+ 0. Entiendo, podemos buscar con ese cuidado. ¿Qué tipo de estilo prefiere?
+ 1. Claro, el presupuesto cuenta. Dígame qué es indispensable para usted.
+ 2. Busquemos un buen equilibrio. ¿Cuál es el uso principal de los lentes?
+ 3. Comprendo. ¿Prefiere algo simple y discreto?
+ 4. Bien. Conversemos sobre lo que importa más, comodidad o estilo.
+ 5. Muy bien, cuidar el presupuesto es sensato. ¿Qué color prefiere?
+ 6. Perfecto. ¿Cuánto pretende invertir, si quiere decírmelo?
+ 7. Le ayudaré con eso. Cuénteme cómo son los lentes de hoy.
+ 8. Entendido. ¿Para qué ocasión serían?
+ 9. Sin problema. Dígame qué valora más y empezamos por ahí.
+## 40 trocar-por-defeito | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | cambiar porque vino con defecto
+J: 0:mis lentes vinieron con defecto, {robo} / 1:quiero cambiar, tiene un problema / 2:{robo}, llegó con un defecto, ¿y ahora? / 3:la patilla vino torcida, necesito cambiar / 4:hay un rayón en la lente, quiero cambiar / 5:vino roto, ¿qué hago?
+ 0. Lamento mucho el inconveniente. Cuénteme qué pasó con los lentes y le ayudo.
+ 1. Lamento lo ocurrido. ¿Puede describirme el defecto, por favor?
+ 2. Entiendo la molestia. Para ayudar, dígame qué problema notó.
+ 3. Lo siento. Para empezar, ¿tiene el número del pedido a mano?
+ 4. Resolvamos esto con cuidado. ¿En qué parte de los lentes está el defecto?
+ 5. Pido disculpas por la molestia. ¿Puede mandarme una foto o describir lo que ve?
+ 6. Comprendo. ¿Cuándo notó el problema?
+ 7. Lo siento de verdad. Anotaré los detalles para encaminar. ¿Qué está pasando?
+ 8. Lamento. Dígame cómo están ahora los lentes y seguimos con el cambio.
+ 9. Entendido, nos ocupamos. ¿Cuál es el modelo y qué falla presentó?
+## 41 quer-devolver-o-produto | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere devolver el producto
+J: 0:quiero devolver mis lentes / 1:{robo}, ¿cómo hago para devolver? / 2:no me gustó, quiero devolver / 3:necesito devolver la compra / 4:hola, quería devolver lo que compré / 5:{robo} me arrepentí, ¿puedo devolver?
+ 0. Entiendo, nos ocupamos. Dígame el número del pedido y el motivo, por favor.
+ 1. Claro, puedo encaminar con usted. ¿Cuál fue el motivo de la devolución?
+ 2. Comprendo. ¿Qué no le agradó, el modelo, el color o el tamaño?
+ 3. Veamos cómo proceder. ¿A qué pedido se refiere?
+ 4. Lamento que no le haya gustado. Cuénteme qué pasó y le oriento.
+ 5. Bien, le ayudaré con eso. ¿Los lentes fueron usados o están como los recibió?
+ 6. Entendido. Para empezar, ¿cuál es el número o el nombre del pedido?
+ 7. Sin problema, conversemos. Dígame qué le gustaría hacer, ¿devolver o cambiar?
+ 8. Comprendo bien. ¿Prefiere cambiar por otro modelo o solo devolver?
+ 9. Con gusto, vamos con calma. ¿Puede contarme los detalles?
+## 42 pergunta-onde-esta-o-pedido | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | pregunta dónde está el pedido
+J: 0:¿dónde está mi pedido, {robo}? / 1:¿dónde está lo que compré? / 2:{robo}, quería saber de mi pedido / 3:mi pedido no llegó / 4:¿cómo sigo mi pedido? / 5:ya pasó un tiempo y nada, ¿qué pasó?
+ 0. Lo voy a revisar con usted. Dígame el número del pedido o el nombre usado en la compra.
+ 1. Claro, veamos. Para localizar, necesito el número del pedido, por favor.
+ 2. Entiendo la ansiedad. Pásame los datos del pedido y lo verifico.
+ 3. Con gusto. ¿Cuál es el nombre o el número del pedido?
+ 4. Miremos ahora. ¿Puede decirme en qué día hizo la compra?
+ 5. Comprendo la espera. Necesito el número del pedido para consultar.
+ 6. Bien, ayúdeme con el nombre de quien compró y lo busco.
+ 7. Buscaré con cuidado. ¿Qué dato del pedido tiene ahí?
+ 8. Entendido. Si tiene el comprobante, infórmeme su número.
+ 9. Lamento la espera. Dígame el número del pedido y voy a ver.
+## 43 nao-lembra-o-numero-do-pedido | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | no recuerda el número del pedido
+J: 0:no recuerdo el número del pedido / 1:{robo}, perdí el número de la compra / 2:no sé cuál es el código del pedido / 3:olvidé el número, ¿y ahora? / 4:¿se puede encontrar sin el número? / 5:{robo} no guardé el comprobante
+ 0. Sin problema, probemos de otro modo. ¿Cuál es el nombre usado en la compra?
+ 1. Quede tranquilo. Cuénteme lo que recuerda, como la fecha aproximada.
+ 2. Entendido. ¿Recuerda qué compró o la forma de pago?
+ 3. Busquemos por otros datos. ¿Cuál es el nombre de quien hizo la compra?
+ 4. No se preocupe, aún se puede intentar. Dígame lo que recuerda del pedido.
+ 5. Comprendo. ¿Puede decirme el contacto usado en la compra?
+ 6. Bien, con calma. ¿Cuál es el nombre del modelo o de la compra, si lo recuerda?
+ 7. Sin número también podemos mirar. ¿Qué información tiene?
+ 8. Está bien. Cuénteme lo que recuerda e intento localizarlo.
+ 9. Esté a gusto. Cualquier dato del pedido ya ayuda, puede hablar.
+## 44 corrigir-endereco-do-pedido-feito | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | cambiar la dirección de entrega
+J: 0:necesito cambiar la dirección de entrega / 1:{robo}, me equivoqué en la dirección del pedido / 2:quiero entregar en otro lugar / 3:me mudé de casa, ¿puedo cambiar la dirección? / 4:la dirección está mal, ¿cómo corrijo? / 5:{robo} cambia el lugar de entrega por mí
+ 0. Entiendo. Para verlo, dígame cuál es el pedido y cuál es la dirección correcta.
+ 1. Claro, le ayudaré. ¿Cuál es el número del pedido?
+ 2. Sin problema, equivocarse pasa. Pásame la dirección correcta con calma.
+ 3. Nos ocupamos. ¿El pedido ya fue enviado o todavía se está preparando?
+ 4. Comprendo. ¿Puede confirmarme el nombre y el pedido para seguir?
+ 5. Bien. ¿Tiene la nueva dirección completa a mano?
+ 6. Anoté el cambio. Dígame el pedido y la dirección nueva, por favor.
+ 7. Verificaré lo que sea posible. ¿Cuál es la dirección que desea?
+ 8. Entendido. Antes de tocar algo, necesito confirmar el pedido. ¿Cuál es?
+ 9. Bien avisar a tiempo. Envíeme la nueva dirección, por favor.
+## 45 retirar-em-vez-de-receber | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere retirar en persona en vez de recibir
+J: 0:¿puedo recoger en vez de recibir en casa? / 1:{robo}, prefiero retirar personalmente / 2:quiero tomar el pedido yo mismo / 3:¿se puede ir a buscar ahí? / 4:en vez de entrega, voy a buscar / 5:{robo} ¿puedo retirar en la tienda?
+ 0. Entendí la preferencia. Dígame el número del pedido y veo cómo ajustar.
+ 1. Claro, verificaré esa posibilidad. ¿Cuál es el pedido?
+ 2. Comprendo. Para cambiar la forma de recepción, necesito confirmar el pedido. ¿Cuál es?
+ 3. Buena idea. Dígame el nombre de la compra y sigo con eso.
+ 4. Bien, veamos qué se puede hacer. ¿Ya hizo el pedido o todavía lo va a hacer?
+ 5. Entiendo. ¿El pedido aún no salió? Deme los datos y reviso.
+ 6. Perfecto. ¿Cuál es su nombre y el pedido, por favor?
+ 7. Voy a anotar su deseo. Dígame si el pedido ya está hecho.
+ 8. De acuerdo. ¿Cuál es el dato del pedido, para que revise?
+ 9. Sin problema, nos ocupamos. Infórmeme el pedido, por favor.
+## 46 trocar-so-as-lentes | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | cambiar solo las lentes del pedido
+J: 0:quiero cambiar solo las lentes / 1:{robo}, la montura está bien, las lentes no / 2:cambió mi graduación, necesito cambiar la lente / 3:¿puedo mantener la montura y cambiar la lente? / 4:la lente no quedó bien, pero me gusta la montura / 5:quiero otra lente en la misma montura
+ 0. Entendí, mantener la montura y cambiar la lente. Dígame el número del pedido y qué necesita cambiar.
+ 1. Veamos cómo proceder. ¿Cuál es el motivo del cambio, la graduación u otro detalle?
+ 2. Comprendo. ¿Puede contarme qué no quedó bien en la lente?
+ 3. Bien, le ayudaré con eso. ¿Cuál es el pedido?
+ 4. Buena idea aprovechar la montura. Dígame qué desea en la lente nueva.
+ 5. Entendido. ¿Tiene la receta nueva a mano?
+ 6. Con gusto. ¿Qué está pasando con la lente actual?
+ 7. Conversemos. ¿Prefiere contarme primero el motivo del cambio?
+ 8. Anoté. Pásame el pedido y veo las posibilidades.
+ 9. Perfecto. Dígame qué cambió en su necesidad y le oriento.
+## 47 adiar-a-compra | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere postergar la compra
+J: 0:voy a comprar más tarde, ¿puedes dejarlo? / 1:{robo}, quería postergar la compra / 2:ahora no puedo, luego vuelvo para finalizar / 3:déjalo para la semana que viene / 4:necesito esperar para comprar / 5:{robo} pausa mi pedido por favor
+ 0. Sin problema, usted decide a su tiempo. Puedo anotar lo que eligió hasta ahora.
+ 1. Claro, comprendo. Cuando quiera retomar, solo búsqueme.
+ 2. Quede tranquilo, no hay prisa. ¿Quiere que deje anotado lo que vio?
+ 3. Está bien. Si necesita, dígame lo que eligió y registro la conversación.
+ 4. Entendido. Vuelva cuando sea oportuno, aquí estaré para continuar.
+ 5. Perfecto, sin compromiso. Puedo recordar lo que le gustó, si quiere.
+ 6. Comprendo bien. Piénselo con calma y llámeme cuando se sienta listo.
+ 7. Bien, sin presión. Si quiere, dígame qué modelo prefiere hasta ahora.
+ 8. De acuerdo, lo dejamos para después. Estoy a su disposición cuando quiera.
+ 9. Sin problema alguno. Vuelva cuando pueda y seguimos desde donde quedó.
+## 48 reservar-para-retirar-depois | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere reservar para retirar después
+J: 0:¿puedo reservar para buscar después? / 1:{robo}, ¿me separas uno? / 2:quiero dejar reservado hasta mañana / 3:reserva este modelo para mí / 4:guarda estos lentes, voy después / 5:{robo} ¿se puede guardar un par?
+ 0. Entendí, anotaré su interés. ¿Cuál es el modelo que desea reservar?
+ 1. Claro, podemos intentar. Dígame el modelo y su nombre.
+ 2. Perfecto. ¿Cuál es el modelo que le gustó?
+ 3. Bien, veamos cómo hacerlo. ¿Cuál es su modelo preferido?
+ 4. Con gusto. Pásame el nombre del modelo y un contacto, por favor.
+ 5. Comprendo. Para registrar el pedido de reserva, necesito saber cuál es el modelo.
+ 6. Veré qué es posible. ¿Qué modelo tiene en mente?
+ 7. De acuerdo. Dígame su nombre y el modelo que desea.
+ 8. Entendido, ¿cuál es el modelo y cuándo piensa venir?
+ 9. Sin problema, anoto ahora. Dígame cuáles son los lentes.
+## 49 repetir-o-pedido-anterior | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere repetir el pedido anterior
+J: 0:quiero los mismos lentes otra vez / 1:{robo}, repite mi última compra / 2:quiero comprar igual al que compré / 3:necesito otro igual al mío / 4:quería el mismo modelo de la otra vez / 5:{robo} haz el mismo pedido del mes pasado
+ 0. Claro, veamos. Dígame el nombre del modelo o del pedido anterior, por favor.
+ 1. Entendido. ¿Recuerda cuál fue el modelo y el color?
+ 2. Con gusto. ¿Puede darme el número del pedido anterior o el nombre de la compra?
+ 3. Bien, veamos. Cuénteme lo que recuerda de los lentes que le gustaron.
+ 4. Comprendo. ¿Los quiere exactamente iguales o con algún cambio?
+ 5. Le ayudaré. ¿Cuál fue el modelo y cuándo hizo la compra?
+ 6. Buena elección repetir lo que funcionó. Dígame lo que recuerda.
+ 7. Perfecto. ¿Tiene el comprobante o la foto de los lentes anteriores?
+ 8. Entendí el pedido. ¿Cuál es el nombre usado en la compra, para que busque?
+ 9. Verifiquemos. ¿Recuerda el color y el formato?
+## 50 encomendar-modelo-que-nao-viu | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere encargar un modelo que no vio
+J: 0:quería encargar un modelo que no vi aquí / 1:{robo}, ¿se puede pedir algo por encargo? / 2:no encontré lo que quiero, ¿puedo encargar? / 3:¿hay manera de traer un modelo específico? / 4:quiero un modelo que vi en otro lugar / 5:{robo} ¿puedo pedir uno que no está en el sitio?
+ 0. Entiendo el deseo. Descríbame el modelo y veo qué es posible hacer.
+ 1. Claro, conversemos de eso. ¿Cómo son los lentes que busca?
+ 2. Comprendo. Cuénteme dónde los vio y cómo es el modelo, por favor.
+ 3. Veamos cómo encaminar. ¿Cuál es la marca o el estilo deseado?
+ 4. Buena pregunta. ¿Tiene foto o nombre del modelo para mostrarme?
+ 5. Bien, anotaré su pedido. ¿Cuáles son las características principales?
+ 6. Con gusto. Dígame formato, color y lo que más recuerde.
+ 7. Entendido. Antes que nada, cuénteme todo sobre el modelo que quiere.
+ 8. Perfecto. Para ayudar, necesito saber exactamente qué busca.
+ 9. Verificaré con atención. ¿Puede describir lo que imagina?
+## 51 confirmar-o-pedido | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere confirmar el pedido
+J: 0:quiero confirmar mi pedido / 1:{robo}, confirma lo que pedí / 2:¿está todo bien con mi pedido? / 3:solo para confirmar lo que elegí / 4:{robo} échale un vistazo a mi pedido / 5:quiero estar seguro de lo que compré
+ 0. Claro, revisemos juntos. Dígame lo que eligió y repaso.
+ 1. Con gusto. ¿Cuál es el número del pedido, para verificar?
+ 2. Bien, revisemos con calma. ¿Puede decirme qué pidió?
+ 3. Buena idea revisar. Cuénteme lo que recuerda del pedido y le acompaño.
+ 4. Entendido. Si tiene el número, páselo y reviso.
+ 5. Perfecto. Verificaré con usted artículo por artículo. ¿Por dónde empezamos?
+ 6. Veamos. Dígame el nombre usado en el pedido, por favor.
+ 7. Comprendo la cautela. Pásame los detalles y miro.
+ 8. Sin problema, repasemos. ¿Qué seleccionó?
+ 9. Claro, lo hacemos ahora. Diga lo que eligió, por favor.
+## 52 pede-comprovante | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | pide comprobante o factura
+J: 0:necesito el comprobante de la compra / 1:{robo}, ¿me mandas la factura? / 2:quería un recibo de mi pedido / 3:¿se puede emitir la factura? / 4:perdí el comprobante, ¿puedes reenviar? / 5:{robo} necesito la factura para el trabajo
+ 0. Entiendo. Dígame el nombre usado en la compra y el pedido, y veo cómo ayudar.
+ 1. Claro, encaminemos. ¿A qué pedido se refiere el comprobante?
+ 2. Comprendo la necesidad. ¿Para qué pedido lo necesita?
+ 3. Con gusto. ¿Puede pasarme los datos de la compra?
+ 4. Bien. Para el nombre correcto en el documento, confírmeme cómo debe constar.
+ 5. Veré qué es posible. ¿Cuál es el número del pedido?
+ 6. Entendido. Dígame para qué necesita el documento, para orientarle.
+ 7. Perfecto, nos ocupamos. ¿Cuál es el nombre de la compra?
+ 8. Sin problema. Dígame lo que tiene del pedido y busco.
+ 9. Buena pregunta. Antes, cuénteme qué compra quiere comprobar.
+## 53 pedido-em-nome-de-outra-pessoa | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | pedido a nombre de otra persona
+J: 0:voy a comprar a nombre de mi mamá / 1:{robo}, el pedido va a nombre de otra persona / 2:¿puedo comprar para otro y poner otro nombre? / 3:quien recibe es mi hermano, ¿cambio el nombre? / 4:quiero que el pedido salga a su nombre / 5:compra a nombre de un tercero, ¿se puede?
+ 0. Claro, veamos. Dígame el nombre que constará y quién hará la compra.
+ 1. Entendido. ¿Quien recibe y quien paga son personas distintas?
+ 2. Comprendo. Infórmeme el nombre completo que debe aparecer, por favor.
+ 3. Sin problema. ¿Quién será responsable de retirar o recibir?
+ 4. Bien, registremos con atención. ¿Cuál es el nombre que constará?
+ 5. Buena pregunta. Para evitar errores, dígame los datos con calma.
+ 6. Veré cómo hacerlo. ¿Quién es la persona y cuál es el pedido?
+ 7. Perfecto. ¿Ya tiene el nombre completo de esa persona?
+ 8. Entendí la situación. Cuénteme un poco más sobre quien va a recibir.
+ 9. Con gusto. Dígame el nombre y lo anoto en el pedido.
+## 54 checkout-travado | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | se trabó al finalizar el pedido
+J: 0:se trabó a la hora de finalizar / 1:{robo}, no consigo concluir el pedido / 2:el botón no funciona / 3:se queda cargando y no termina / 4:da error cuando intento pagar / 5:{robo} la pantalla se congeló al final
+ 0. Calma, resolvamos. ¿En qué paso se quedó parado, el carrito o el pago?
+ 1. Entiendo la frustración. ¿Apareció algún mensaje de error en la pantalla?
+ 2. Sin problema. ¿Puede contarme qué hizo justo antes de trabarse?
+ 3. Vamos con paciencia. Cierre la pantalla y ábrala otra vez, y dígame qué aparece.
+ 4. Lamento el problema. Cuénteme lo que está viendo ahora.
+ 5. Bien, veamos paso a paso. ¿Qué pasó cuando tocó el botón?
+ 6. Comprendo. ¿Cuándo empezó a trabarse, al inicio o solo al final?
+ 7. Quede tranquilo. Descríbame lo que aparece y le oriento el próximo paso.
+ 8. Entendí. ¿Usa el celular o la computadora?
+ 9. Intentemos de nuevo juntos. Dígame dónde se quedó.
+## 55 pede-aviso-quando-chegar | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | pide que le avisen
+J: 0:¿me avisas cuando esté listo? / 1:{robo}, ¿me llamas cuando llegue? / 2:quiero que me avisen del pedido / 3:avisa cuando haya novedad / 4:mándame un aviso cuando salga / 5:{robo} no olvides avisarme
+ 0. Claro, anotaré su pedido de aviso. Dígame el mejor contacto, por favor.
+ 1. Con gusto. ¿Por dónde prefiere que le avisen?
+ 2. Entendido. Para avisar, necesito confirmar el nombre del pedido. ¿Cuál es?
+ 3. Perfecto. Infórmeme el contacto que quiere usar.
+ 4. Sin problema, anoto ahora. ¿Prefiere mensaje u otro medio?
+ 5. De acuerdo. Dígame el nombre y el contacto de preferencia.
+ 6. Bien, lo registraré. ¿A qué pedido se refiere el aviso?
+ 7. Anotado. El contacto que pase se usará para avisar.
+ 8. Comprendo. Cuénteme cómo prefiere que le avisen y registro.
+ 9. Claro. Confirme el pedido y el contacto, y lo dejo anotado.
+## 56 pedido-de-presente-embalagem | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere el pedido envuelto para regalo
+J: 0:quiero que el pedido vaya envuelto para regalo / 1:{robo}, ¿se puede envolver? / 2:es regalo, ¿se puede cuidar el empaque? / 3:quería un envoltorio bonito / 4:¿puedo pedir que venga en caja de regalo? / 5:{robo} va a ser regalo, envuelve bien
+ 0. Qué lindo gesto. Veré qué es posible. ¿Para quién es el regalo?
+ 1. Con gusto, nos ocupamos. ¿Cuál es el pedido?
+ 2. Entendido. Cuénteme qué imagina para el empaque.
+ 3. De acuerdo. ¿Quiere incluir un mensaje personal?
+ 4. Claro, anotemos. Dígame el pedido y lo que desea.
+ 5. Bien, verificaré con atención. ¿Ya hizo el pedido o lo va a hacer?
+ 6. Qué cariño. Dígame cuál es el pedido y cómo desea el regalo.
+ 7. Perfecto. Anoto su deseo. ¿Cuál es el nombre del pedido?
+ 8. Entendido. ¿Puede decirme cómo le gustaría que quedara el empaque?
+ 9. Buena idea, lo consideraré. ¿Cuál es el modelo del regalo?
+## 57 cancelar-depois-de-pagar | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere cancelar después de pagar
+J: 0:ya pagué, pero quiero cancelar / 1:{robo}, ¿se puede cancelar después del pago? / 2:pagué sin querer, cancela por favor / 3:necesito cancelar lo que ya pagué / 4:cambié de idea después de pagar / 5:{robo} me arrepentí, ya está pagado
+ 0. Entiendo. Tratemos con cuidado. ¿Cuál es el número del pedido?
+ 1. Comprendo, le ayudaré. ¿El motivo es arrepentimiento o error en la compra?
+ 2. Claro, veamos qué hacer. Dígame el nombre usado en la compra.
+ 3. Lamento el inconveniente. ¿Puede contarme qué pasó?
+ 4. Bien. Para encaminar, necesito el pedido y la forma de pago usada.
+ 5. Quede tranquilo, escucharé con atención. ¿Cuándo se hizo el pago?
+ 6. Entendido. Dígame qué le gustaría que se hiciera con el pedido.
+ 7. Vamos despacio. ¿El pedido ya fue enviado o todavía no?
+ 8. Sin problema, veamos juntos. ¿Cuál fue el pedido?
+ 9. Comprendo la preocupación. Pásame los datos y encamino con calma.
+## 58 pedido-em-grupo-familia | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | quiere hacer un pedido para varias personas
+J: 0:quiero comprar lentes para toda la familia / 1:{robo}, es un pedido para cuatro personas / 2:voy a comprar para mí y para mis hijos / 3:quería hacer un pedido junto para todos / 4:compra en grupo, ¿es posible? / 5:{robo} somos tres queriendo comprar
+ 0. Qué bien, organicemos con calma. ¿Cuántas personas serán en total?
+ 1. Claro, podemos ir uno por uno. ¿Quién elige primero?
+ 2. Entendido. ¿Cada persona tiene un estilo distinto o quieren algo parecido?
+ 3. Perfecto. Empecemos por uno y seguimos con los demás. ¿Quién es el primero?
+ 4. Con gusto. Cuénteme lo que necesita cada uno, una persona a la vez.
+ 5. Comprendo. ¿Todos usan graduación o solo algunas personas?
+ 6. Buena idea comprar juntos. Vamos anotando uno por uno, sin prisa.
+ 7. Bien, armemos todo con orden. Dígame la primera persona y qué busca.
+ 8. Entendido. ¿Prefiere que organice un resumen de cada pedido?
+ 9. Vamos juntos. ¿Quién va a recibir el pedido, una sola persona?
+## 59 muda-de-ideia-na-hora | trabalho/o pedido (trocar, cancelar, reservar) | para=cliente | cambia de idea a mitad del pedido
+J: 0:espera, cambié de idea / 1:{robo}, espera, quiero otro modelo / 2:déjalo, ya no quiero este / 3:oye, vuelve, elegí mal / 4:en realidad quiero otra cosa / 5:{robo} desconsidera lo que dije
+ 0. Sin problema alguno, puede cambiar con libertad. ¿Qué prefiere ahora?
+ 1. Claro, olvidemos lo anterior. ¿Cuál es la nueva idea?
+ 2. Está bien, pasa. Dígame qué quiere en su lugar.
+ 3. Perfectamente. Empecemos de nuevo, ¿qué le gustaría?
+ 4. Sin prisa. Cuénteme qué pensó ahora.
+ 5. De acuerdo, dejo de lado lo anterior. ¿Cuál es su elección?
+ 6. Entendido. ¿Cuál es el modelo que quiere ahora?
+ 7. Quede tranquilo, cambiar es parte del proceso. ¿Por dónde seguimos?
+ 8. Anotado, ignoro lo que dijo. ¿Qué desea?
+ 9. Claro, volvemos un paso. Diga con calma lo que prefiere.
+## 60 duvida-preciso-de-receita | trabalho/as dúvidas | para=cliente | duda si necesita receta
+J: 0:¿necesito receta para comprar? / 1:{robo}, ¿sin receta se puede elegir? / 2:nunca me hice examen, ¿puedo mirar igual? / 3:¿será que necesito receta médica? / 4:¿cómo es con la receta, {robo}? / 5:no tengo receta, ¿y ahora?
+ 0. Buena pregunta. Para lentes con graduación, la receta de un profesional de la visión es el punto de partida. ¿Ya tiene una?
+ 1. Puedo explicar el camino general. Para elegir solo la montura, no hace falta pensar en eso ahora.
+ 2. Entendí la duda. Para la graduación, quien orienta es el oculista. ¿Consultó recientemente?
+ 3. Vamos por partes. Cuénteme si busca lente con graduación o solo montura.
+ 4. Comprendo. Sobre la receta, lo mejor es confirmar con un profesional. Puedo ayudar con el resto de la elección.
+ 5. Claro, explico con calma. Primero, ¿usa lentes con graduación hoy?
+ 6. Quede tranquilo. Podemos conversar sobre el estilo mientras resuelve la receta.
+ 7. Buena duda. Si tiene una receta antigua, dígame y vemos cómo seguir.
+ 8. Entendí. Cuénteme qué quiere comprar y explico cómo entra la receta.
+ 9. Sin problema. Para la graduación, conviene consultar a un profesional. Mientras tanto, puedo ayudar a elegir el estilo.
+## 61 duvida-como-medir-o-rosto | trabalho/as dúvidas | para=cliente | duda de cómo medir el rostro
+J: 0:¿cómo mido mi rostro? / 1:{robo}, ¿cómo sé el tamaño correcto para mi cara? / 2:¿necesito medir algo? / 3:¿hay que medir la cabeza? / 4:enséñame a medir el rostro en casa / 5:{robo} ¿qué medida necesito?
+ 0. Puedo explicar de forma simple. Una buena manera es usar unos lentes suyos que ya le queden cómodos como referencia. ¿Tiene alguno?
+ 1. Claro. La idea es comparar con unos lentes que ya usa. ¿Le sirven bien?
+ 2. Buena pregunta. Lo más fácil es partir de unos lentes que ya tenga y le gusten.
+ 3. Le orientaré con calma. Primero, dígame si sus lentes actuales son anchos, justos o cómodos.
+ 4. Comprendo. No tiene que ser exacto ahora. Cuénteme cómo están sus lentes de hoy.
+ 5. Quede tranquilo. Puedo ayudar a elegir por el estilo, y juntos vemos el ajuste.
+ 6. Entendí la duda. Si tiene unos lentes antiguos a mano, nos sirven de guía.
+ 7. Bien. Dígame si algunos lentes le quedaron apretados o flojos, y desde ahí orientamos.
+ 8. Puedo explicar el camino. Antes, ¿usa lentes hoy?
+ 9. Vamos con calma. Cuénteme cómo es su rostro y le oriento por el tipo de montura.
+## 62 duvida-ajuste-aperta-ou-folga | trabalho/as dúvidas | para=cliente | duda sobre lentes que aprietan o aflojan
+J: 0:mis lentes aprietan detrás de la oreja / 1:{robo}, los lentes están flojos, ¿qué hago? / 2:se resbalan de la nariz, ¿hay solución? / 3:aprietan en las sienes, ¿es normal? / 4:los lentes se inclinan hacia un lado / 5:{robo} ¿cómo los ajusto yo solo?
+ 0. Entiendo la molestia. ¿Puede contarme en qué parte del rostro aprietan o se resbalan?
+ 1. Comprendo. La incomodidad en los lentes suele ser cuestión de ajuste. ¿Cuándo empezó a sentirlo?
+ 2. Vamos con calma. ¿La molestia es solo al final del día o todo el tiempo?
+ 3. Gracias por contar. Ese tipo de ajuste suele hacerlo un profesional, con cuidado. ¿Quiere contarme qué siente?
+ 4. Buena observación. Evite forzar la montura por su cuenta, para no dañarla. Dígame qué está pasando.
+ 5. Lamento la molestia. ¿Los lentes se compraron hace poco o ya son antiguos?
+ 6. Entendido. Cuénteme si la molestia es de un solo lado o de los dos.
+ 7. Nos ocupamos. Describa dónde duele o aprieta, y le oriento el próximo paso.
+ 8. Comprendo bien. ¿Los lentes resbalan más al mirar hacia abajo o todo el tiempo?
+ 9. Está bien preguntar. Antes de todo, dígame cómo están los lentes ahora.
+## 63 duvida-como-guardar-e-cuidar | trabalho/as dúvidas | para=cliente | duda de cómo guardar y cuidar
+J: 0:¿cómo guardo bien mis lentes? / 1:{robo}, ¿cómo los cuido para que duren más? / 2:¿puedo dejar los lentes en el auto? / 3:¿dónde dejo los lentes por la noche? / 4:¿cómo evito rayar la lente? / 5:{robo} ¿cuál es la forma correcta de guardar?
+ 0. Buena idea cuidar. En general, guardar en un estuche y lejos del calor ayuda mucho. ¿Tiene un estuche?
+ 1. Con gusto. Lo mejor es evitar dejarlos sueltos, para que la lente no se raye. ¿Suele andar con ellos en el bolso?
+ 2. Entendido. En general, tratar la lente con delicadeza y usar las dos manos para quitar y poner ayuda a que duren.
+ 3. Buena pregunta. Cuénteme en qué situaciones guarda más los lentes, y le doy consejos.
+ 4. Puedo orientar de forma general. ¿Prefiere cuidados del día a día o para guardar por mucho tiempo?
+ 5. Claro. Un consejo simple es usar siempre las dos manos y apoyarlos con las lentes hacia arriba.
+ 6. Comprendo. Evitar calor y superficies duras es buena práctica. ¿Dónde suele dejar los lentes?
+ 7. Conversemos. ¿Cuál es su mayor preocupación, rayar, romper o perder?
+ 8. Con seguridad. Si me dice su hábito, ajusto los consejos a su rutina.
+ 9. Me alegra que quiera cuidarlos. ¿Quiere que explique también el paso a paso de la limpieza?
+## 64 duvida-palavra-tecnica | trabalho/as dúvidas | para=cliente | duda sobre una palabra técnica
+J: 0:¿qué significa eso que dijiste? / 1:{robo}, no conozco esa palabra / 2:¿qué es eso del puente? / 3:¿puedes explicar ese término? / 4:¿qué es eso de la patilla? / 5:{robo} dijiste una palabra que no entendí
+ 0. Claro, explico con palabras simples. ¿Cuál es el término que le resultó difícil?
+ 1. Pido disculpas por usar una palabra difícil. Dígame cuál fue y explico mejor.
+ 2. Buena pregunta. ¿Puede repetir el término, para explicar de la forma más clara?
+ 3. Sin problema. Cuando usemos una palabra técnica, me comprometo a explicarla. ¿Cuál fue?
+ 4. Aclaremos. Dígame la palabra y hablo con ejemplos del día a día.
+ 5. Pregunte siempre que quiera. ¿Qué palabra le gustaría entender?
+ 6. Entendido. Explicaré con calma, sin términos complicados. ¿Cuál fue la palabra?
+ 7. Está bien no conocerla. Dígame cuál fue y la traduzco en palabras simples.
+ 8. Claro, con todo gusto. ¿Qué término quiere que explique?
+ 9. Buena duda. Diga la palabra y la describo como en una charla entre amigos.
+## 65 duvida-nao-sei-escolher-entre-opcoes | trabalho/as dúvidas | para=cliente | duda por no saber elegir
+J: 0:no logro decidir, ¿me ayudas? / 1:{robo}, me gustaron todos, ¿cuál elijo? / 2:estoy en duda entre varios / 3:¿cuál elegirías en mi lugar? / 4:estoy indeciso, dame una luz / 5:{robo} hay muchas opciones, me perdí
+ 0. Comprendo, elegir es difícil de verdad. Cuénteme qué importa más para usted: comodidad, estilo o practicidad.
+ 1. Vamos con calma. ¿Cuáles son los dos o tres que más le llamaron la atención?
+ 2. Qué buena situación, tener varios que le gustan. ¿Qué usa más a diario?
+ 3. Puedo ayudar a comparar. ¿En qué ocasión los usará más?
+ 4. Entiendo. Imagine cada uno en su rostro. ¿Cuál le deja más cómodo?
+ 5. Reduzcamos las opciones. ¿Qué color combina mejor con lo que viste?
+ 6. Perfecto. Dígame qué le gustó de cada uno y ayudo a comparar.
+ 7. Calma, sin prisa. ¿Qué siente que le falta a cada uno?
+ 8. Buena pregunta. Piense en el uso diario. ¿Cuál se ve usando más veces?
+ 9. Estoy aquí para ayudar. Empiece diciéndome cuál es su favorito, aunque no esté seguro.
+## 66 duvida-como-falar-com-voce | trabalho/as dúvidas | para=cliente | duda de cómo conversar con ella
+J: 0:¿cómo hablo contigo? / 1:{robo}, ¿tengo que escribir de forma especial? / 2:¿puedo hablar a mi manera? / 3:¿hay alguna regla para conversar? / 4:¿cómo hago para que me entiendas mejor? / 5:{robo} ¿cuál es la mejor forma de pedir?
+ 0. Puede hablar de forma natural, como en una conversación. Procuro entender con calma.
+ 1. No existe forma correcta, puede escribir como quiera. Si no entiendo, pregunto.
+ 2. Escriba con normalidad, hasta una frase suelta sirve. Ante cualquier duda, pregunto.
+ 3. Sin reglas. Cuente lo que necesita con sus palabras y le acompaño.
+ 4. Puede equivocarse con libertad, le comprendo. Lo importante es contarme lo que necesita.
+ 5. Basta con conversar. Cuanto más me cuente, mejor puedo ayudar.
+ 6. Quede tranquilo, no hay palabras mágicas. Escriba como hablaría con una persona.
+ 7. A su manera está perfecto. Si algo no queda claro, pido más detalles.
+ 8. Puede escribir como en un mensaje a un amigo. Entiendo.
+ 9. No hacen falta comandos. Diga lo que quiere y yo me ocupo del resto.
+## 67 duvida-se-lembra-da-conversa | trabalho/as dúvidas | para=cliente | duda de si recuerda la conversación
+J: 0:¿te acuerdas de lo que dije antes? / 1:{robo}, ¿guardaste lo que te dije? / 2:ya te conté esto, ¿recuerdas? / 3:¿te acuerdas de mí? / 4:{robo} ¿anotaste mi pedido de ayer? / 5:dije esto hace un rato, ¿no te acuerdas?
+ 0. En esta conversación sigo todo lo que me dice. Si algo se perdió, recuérdemelo con calma.
+ 1. Para no equivocarme, conviene que repita lo esencial. Dígame el punto principal y sigo.
+ 2. Puedo acompañar lo que dijimos aquí. ¿De qué quiere que me acuerde?
+ 3. Haré mi mejor esfuerzo. Recuérdeme el asunto y retomamos desde donde quedamos.
+ 4. Pido disculpas si parecí olvidadiza. Cuénteme rápido qué era y continuamos.
+ 5. Entendí su preocupación. ¿Quiere resumirme lo que hablamos, para acompañarle?
+ 6. Para estar segura, cuénteme en pocas palabras lo que quiere retomar.
+ 7. Comprendo, a nadie le gusta repetir. Dígame solo lo principal y seguimos.
+ 8. Verifiquemos juntos. Cuénteme lo que recuerda y yo complemento.
+ 9. Sin problema. Diga lo que quiere retomar y hago lo posible por ayudar.
+## 68 duvida-se-pode-pedir-qualquer-coisa | trabalho/as dúvidas | para=cliente | duda sobre lo que puede pedir
+J: 0:¿puedo pedir cualquier cosa? / 1:{robo}, ¿qué puedo preguntar aquí? / 2:¿hay temas que no respondes? / 3:¿puedo preguntar sobre todo? / 4:¿en qué me puedes ayudar a hacer? / 5:{robo} ¿sobre qué puedo hablar?
+ 0. Pregunte con libertad sobre la tienda, los lentes y sus pedidos. Si algo está fuera de mi alcance, le aviso con sinceridad.
+ 1. Puede hacer cuantas preguntas quiera, una a la vez. Si no puedo ayudar, lo digo con claridad.
+ 2. Esté a gusto. Puedo ayudar con elección, pedidos y dudas sobre lentes. ¿Qué quiere saber?
+ 3. Pregunte. Lo que no sepa o no pueda hacer, se lo aviso, sin rodeos.
+ 4. No hay problema en preguntar. ¿Sobre qué tiene duda?
+ 5. Claro, puede pedir más de una cosa. Vamos una por vez, para no equivocarme.
+ 6. Estoy aquí para la atención de la tienda. Cuénteme qué necesita y veo cómo ayudar.
+ 7. Pregunte con tranquilidad. Respondo en lo que pueda y aviso cuando no pueda.
+ 8. Puedo ayudar en los asuntos de la tienda. ¿Cuál es su duda?
+ 9. Sin límite de preguntas, solo de cuidado. Diga lo que quiere saber.
+## 69 duvida-por-que-pergunta-tanto | trabalho/as dúvidas | para=cliente | duda de por qué pregunta tanto
+J: 0:¿por qué haces tantas preguntas? / 1:{robo}, ¿necesitas saber todo eso? / 2:¿eso es necesario de verdad? / 3:¿para qué esa pregunta? / 4:ya respondí eso, ¿por qué preguntas de nuevo? / 5:{robo} me estás llenando de preguntas
+ 0. Pregunto para entender bien y ayudar correctamente. Pero si prefiere saltarse, dígame lo esencial.
+ 1. Pido disculpas por el exceso. Puedo seguir solo con lo más importante, si quiere.
+ 2. Entendí el cansancio. Haré solo lo necesario. ¿Puede decirme lo principal?
+ 3. Sin problema, no es obligatorio responder. Dígame solo lo que le parezca ideal.
+ 4. Tiene razón, seré más directa. ¿Cuál es el punto principal para resolver?
+ 5. La pregunta ayuda a acertar con la ayuda. Pero puede decirme solo lo que quiera.
+ 6. Comprendo. Simplifiquemos. ¿Qué quiere resolver ahora?
+ 7. Perdón si parecí insistente. Diga solo lo que le resulte cómodo.
+ 8. Esté a gusto. Si prefiere, cuénteme a su manera y me adapto.
+ 9. Gracias por avisar. Reduciré las preguntas. ¿Qué le gustaría hacer?
+## 70 duvida-como-corrigir-o-que-escreveu | trabalho/as dúvidas | para=cliente | duda de cómo corregir lo que escribió
+J: 0:escribí mal, ¿cómo corrijo? / 1:{robo}, me equivoqué en el mensaje anterior / 2:quería cambiar lo que dije / 3:espera, escribí mal el nombre / 4:¿puedo editar lo que mandé? / 5:{robo} desconsidera el último texto
+ 0. Sin problema, equivocarse al escribir pasa. Dígame cuál era lo correcto, y considero lo nuevo.
+ 1. Está bien, puede corregir. ¿Cuál es la información correcta?
+ 2. Anotado, ignoraré lo anterior. ¿Qué quería decir?
+ 3. Claro, cuénteme la versión correcta y sigo con ella.
+ 4. Perfectamente. Escriba de nuevo lo que quiere, y uso lo más reciente.
+ 5. Quede tranquilo. ¿Cuál es la corrección?
+ 6. Sin prisa. Dígame lo correcto y olvidamos el error.
+ 7. Comprendo. Pásame la información correcta, por favor.
+ 8. Todo bien, vale lo que diga ahora. ¿Cuál es?
+ 9. Gracias por avisar. Dígame el dato correcto y sigo desde ahí.
+## 71 duvida-o-que-fazer-agora | trabalho/as dúvidas | para=cliente | duda de cuál es el próximo paso
+J: 0:¿y ahora, qué hago? / 1:{robo}, ¿cuál es el próximo paso? / 2:ya elegí, ¿y después? / 3:terminé, ¿qué viene a continuación? / 4:¿y entonces? ¿qué necesito hacer? / 5:{robo} guíame en el próximo paso
+ 0. Vamos al próximo paso juntos. Cuénteme hasta dónde llegó.
+ 1. Calma, yo guío. ¿En qué punto está, eligiendo, pidiendo o confirmando?
+ 2. Entendido. Dígame lo que ya hizo y le muestro lo que sigue.
+ 3. Sin problema. ¿Cuál fue el último paso que completó?
+ 4. Vamos con orden. ¿Ya eligió el modelo?
+ 5. Bien, voy a orientar. Resúmame lo que decidió hasta aquí.
+ 6. Quede tranquilo. Cuente dónde quedó y le indico el próximo paso.
+ 7. Comprendo la duda. Diga lo que ya resolvió y vemos lo que falta.
+ 8. Perfecto. Para guiar, necesito saber el punto actual. ¿Cuál es?
+ 9. Estoy aquí para eso. Cuénteme dónde está y seguimos desde allí.
+## 72 duvida-se-escolheu-bem | trabalho/as dúvidas | para=cliente | duda de si hizo la elección correcta
+J: 0:¿habré elegido bien? / 1:{robo}, ¿hice la elección correcta? / 2:tengo miedo de arrepentirme / 3:¿y si después no me gusta? / 4:¿este modelo de verdad me combina? / 5:{robo} ¿me das seguridad?
+ 0. Entiendo la inseguridad, es natural. ¿Qué le preocupa más de la elección?
+ 1. Conversemos. ¿Qué le hizo gustar de este modelo?
+ 2. Comprendo. Cuénteme qué sintió al ver estos lentes, y pensemos juntos.
+ 3. Buena pregunta. Una buena elección es la que combina con su uso y gusto. ¿Eso se confirma en su caso?
+ 4. Sin prisa para decidir. ¿Qué le quedó de duda?
+ 5. Respire tranquilo. Revisemos lo que le gustó y lo que le preocupa.
+ 6. Estoy a disposición para una segunda opinión. ¿Qué valora más de él?
+ 7. Entendido. Dígame cómo piensa usar los lentes, y verificamos si combina.
+ 8. Vamos con calma. ¿Se imagina usando este modelo a diario?
+ 9. Nada de prisa. Si quiere, comparamos con otro que le gustó.
+## 73 duvida-se-combina-com-roupa | trabalho/as dúvidas | para=cliente | duda de si combina con la ropa
+J: 0:¿combina con mi ropa? / 1:{robo}, ¿estos lentes van bien con todo? / 2:uso mucha ropa formal, ¿combina? / 3:mi estilo es casual, ¿sirve? / 4:¿va bien con ropa de gimnasio? / 5:{robo} ¿combina con pelo corto?
+ 0. Buena pregunta. Cuénteme cómo suele vestirse y le ayudo a pensar.
+ 1. Veamos juntos. ¿Qué colores aparecen más en su guardarropa?
+ 2. Comprendo. ¿Usará los lentes más en el trabajo o en el tiempo libre?
+ 3. Puedo orientar de forma general. ¿Prefiere un estilo discreto que combine con todo?
+ 4. Entendido. Describa su estilo y sugiero lo que suele funcionar.
+ 5. Claro. Los colores neutros suelen combinar con bastante. ¿Le gustan?
+ 6. Buena observación. Dígame cómo es su forma de vestir.
+ 7. Vamos despacio. ¿Qué quiere que transmitan los lentes?
+ 8. Con gusto. ¿Prefiere destacar los lentes o dejarlos más discretos?
+ 9. Entendí la duda. Cuénteme las ocasiones en que los usará, y verificamos.
+## 74 duvida-se-pode-provar-antes | trabalho/as dúvidas | para=cliente | duda de si puede probar antes
+J: 0:¿puedo probármelos antes de comprar? / 1:{robo}, ¿se puede probar los lentes? / 2:¿cómo sé cómo quedan en el rostro? / 3:¿se puede probar antes? / 4:quiero verlo en mí antes de decidir / 5:{robo} ¿puedo ver cómo queda?
+ 0. Entiendo las ganas de ver antes. Cuénteme qué quiere probar, y veo cómo ayudar.
+ 1. Buena pregunta. Primero, dígame qué modelo le interesó.
+ 2. Comprendo. Verificaré las posibilidades. ¿Qué modelo quiere ver?
+ 3. Claro, es una duda común. ¿Tiene un modelo en mente?
+ 4. Conversemos de eso. ¿Puede describirme lo que quiere probar?
+ 5. Bien. Mientras vemos eso, puedo ayudar a elegir por estilo y rostro. ¿Quiere?
+ 6. Entendí el recelo. Dígame cuál es su estilo y ayudo a acertar más.
+ 7. Quede tranquilo, vamos con calma. ¿Qué le preocupa más de no probar?
+ 8. Puedo orientar con lo que me cuente del rostro y el gusto. ¿Qué prefiere?
+ 9. Buena idea pensar en eso. Cuénteme qué modelo le gustó, y partimos de ahí.
+## 75 duvida-como-contar-o-problema-de-vista | trabalho/as dúvidas | para=cliente | duda de cómo describir el problema de vista
+J: 0:no sé explicar mi problema de vista / 1:{robo}, veo medio borroso, ¿cómo lo digo? / 2:¿cómo describo lo que siento en los ojos? / 3:veo mal de lejos, pero no sé el nombre / 4:mi vista se cansa, no sé decir por qué / 5:{robo} tengo dificultad pero no sé explicar
+ 0. Puede contar a su manera, sin palabras técnicas. ¿Cuándo siente más dificultad?
+ 1. Sin problema. Dígame qué le cuesta ver y entiendo.
+ 2. Quede tranquilo, describa cómo se siente. Por ejemplo, ¿es difícil ver de cerca o de lejos?
+ 3. Comprendo. Cuente en qué situaciones molesta, como leer o manejar.
+ 4. Gracias por confiar. Puede hablar como hablaría con un amigo. ¿Qué pasa con la visión?
+ 5. Para la graduación correcta, lo ideal es un profesional de la visión. Pero puedo ayudar a elegir la montura mientras tanto. ¿Quiere?
+ 6. Está bien no saber el nombre. Cuénteme lo que siente y escucho con atención.
+ 7. Vamos despacio. ¿Qué es lo que más molesta en su día a día?
+ 8. Entendido. Describa lo que ve y lo que no ve, y ayudo a organizarlo.
+ 9. No hacen falta términos difíciles. Diga lo que siente.
+## 76 duvida-por-que-demora-a-responder | trabalho/as dúvidas | para=cliente | duda de por qué tarda en responder
+J: 0:¿por qué tardaste en responder? / 1:{robo}, ¿estás lenta hoy? / 2:tardó mucho, ¿pasó algo? / 3:esperé bastante la respuesta / 4:{robo} ¿por qué estás tan lenta? / 5:¿te trabaste o soy yo el del problema?
+ 0. Pido disculpas por la espera. Estoy aquí ahora, ¿en qué puedo ayudar?
+ 1. Lamento la demora. Continuemos desde donde quedó.
+ 2. Gracias por la paciencia. ¿Puede repetirme su duda?
+ 3. Perdón por la espera. Estoy atenta, dígame qué necesita.
+ 4. Comprendo la impaciencia. Resolvamos ahora, sin más demora.
+ 5. Disculpe el atraso. Puede seguir, que le acompaño.
+ 6. Lamento el tiempo de espera. Cuénteme qué quería.
+ 7. Lo siento. Estoy con usted, retomemos la conversación.
+ 8. Gracias por esperar. ¿Cuál era su pregunta?
+ 9. Agradezco la paciencia. Estoy aquí y atenta, puede hablar.
+## 77 duvida-armacao-ou-lente | trabalho/as dúvidas | para=cliente | duda de la diferencia entre montura y lente
+J: 0:¿cuál es la diferencia entre montura y lente? / 1:{robo}, ¿montura es qué exactamente? / 2:no sé qué es lente y qué es montura / 3:¿qué va primero, montura o lente? / 4:¿necesito elegir las dos? / 5:¿puedo cambiar la montura y mantener la lente?
+ 0. Claro. La montura es la estructura que va en el rostro, y la lente es el cristal por donde ve. ¿Quiere más detalle?
+ 1. Con gusto. En resumen, montura es el cuerpo de los lentes, y lente es la parte transparente. ¿Necesita más detalles?
+ 2. Buena pregunta. Son dos partes que trabajan juntas. ¿Quiere que explique cada una?
+ 3. Explicaré de modo simple. Montura es el soporte, lente es lo que corrige o protege la visión.
+ 4. Entendido. Puedo explicar paso a paso. ¿Cuál de las dos quiere entender primero?
+ 5. Claro. En general se elige el estilo de la montura y luego la lente. ¿Por cuál quiere empezar?
+ 6. Buena duda. Cada parte tiene su función. ¿Cuál le quedó confusa?
+ 7. Bien. Según su interés, hablo de la montura, de la lente o de las dos. ¿Qué prefiere?
+ 8. Pregunte con libertad. Si quiere, explico también cómo se combinan las dos.
+ 9. Sin problema, es común confundir. Puedo explicar como en una conversación simple.
+## 78 duvida-dois-iguais-qual-escolher | trabalho/as dúvidas | para=cliente | duda entre dos opciones parecidas
+J: 0:estos dos son parecidos, ¿cuál elijo? / 1:{robo}, no veo diferencia entre ellos / 2:los dos tienen el mismo estilo, ¿y ahora? / 3:¿cuál de los dos dura más? / 4:uno es redondo y otro ovalado, ¿cuál es mejor? / 5:{robo} ¿me ayudas a desempatar?
+ 0. Comparemos con calma. Dígame qué vio en cada uno.
+ 1. Buen desafío. ¿Qué pesa más para usted: comodidad, color o estilo?
+ 2. Entendido. ¿En qué ocasiones los usará? Eso puede desempatar.
+ 3. Puedo ayudar. Cuénteme cuáles son los dos y qué siente por cada uno.
+ 4. Vamos. ¿Cuál de los dos elegiría si tuviera que decidir ahora?
+ 5. Buena pregunta. Imagine usar cada uno a diario. ¿Cuál combina más con su rutina?
+ 6. Comprendo. ¿Qué diferencias percibe, aunque sean pequeñas?
+ 7. Sin prisa. ¿Qué color combina más con lo que viste?
+ 8. Está bien, a veces la diferencia es sutil. ¿Qué valora más?
+ 9. Ayudo a desempatar. Dígame su primera impresión de cada uno.
+## 79 duvida-posso-voltar-depois-para-perguntar | trabalho/as dúvidas | para=cliente | duda de si puede preguntar después
+J: 0:tengo más dudas, ¿puedo preguntar después? / 1:{robo}, ¿puedo llamarte de nuevo más tarde? / 2:todavía voy a pensar en preguntas, ¿está bien? / 3:después me surgen otras dudas, ¿puede ser? / 4:¿puedo volver aquí cuando recuerde? / 5:{robo} ¿te quedas disponible para que pregunte?
+ 0. Claro, puede volver cuando quiera. Será un gusto continuar.
+ 1. Sin problema alguno. Cuando surja una duda, llámeme que ayudo.
+ 2. Esté a gusto, vuelva cuando necesite. Aquí estaré para atender.
+ 3. Perfectamente, usted decide cuándo. Al volver, cuénteme la duda.
+ 4. Puede sí. Si anota las preguntas, mejor aún, que respondo con calma.
+ 5. Siempre bienvenido de vuelta. Pregunte sin recelo.
+ 6. Con seguridad. Las dudas no tienen hora para surgir, y me alegra ayudar.
+ 7. Claro, sin compromiso. Vuelva cuando se sienta listo.
+ 8. Puede llamar en cualquier momento. Al volver, recuérdeme el asunto, si quiere.
+ 9. De acuerdo. Estoy a su disposición para cualquier pregunta que surja.
+## 80 duvida-se-dados-estao-seguros | trabalho/as dúvidas | para=cliente | duda sobre los datos personales
+J: 0:¿puedo pasar mis datos aquí? / 1:{robo}, ¿es seguro dar mi teléfono? / 2:necesito pasar mi dirección, ¿es seguro? / 3:tengo recelo de mandar mis datos / 4:¿qué necesito informar? / 5:{robo} ¿pides contraseña?
+ 0. Entiendo la cautela. Nunca pido contraseñas, y solo necesita pasar lo necesario para el asunto.
+ 1. Su preocupación es válida. Informe solo lo que se le pida para resolver su asunto, y nada más.
+ 2. Comprendo. Los datos de tarjeta y contraseñas no deben enviarse por conversación. Dígame el asunto y vemos qué hace falta.
+ 3. Quede tranquilo. Puedo decir qué necesito para su pedido, sin pedir nada más.
+ 4. Buena pregunta. Cuénteme qué quiere resolver y digo solo lo esencial.
+ 5. Cuidar los datos es sensato. No envíe contraseñas ni datos de tarjeta por aquí.
+ 6. Sin problema. Diga lo que quiere hacer y aviso qué informaciones, y solo esas, ayudan.
+ 7. Entiendo el recelo. Pregunte siempre antes de pasar algo que le deje inseguro.
+ 8. Vamos con cuidado. ¿Cuál es su asunto, para decir qué es realmente necesario?
+ 9. Comprendo. Nunca se debe pasar contraseña. Lo demás, solo lo necesario para el pedido.
+## 81 agradece-a-ajuda-recebida | trabalho/encerrar o atendimento | para=cliente | cliente agradece la ayuda recibida
+J: 0:muchas gracias por la ayuda, {robo} / 1:gracias de verdad, me ayudó mucho / 2:gracias, estuvo excelente / 3:{robo}, agradezco de verdad / 4:me gustó la atención, gracias / 5:mil gracias por la paciencia
+ 0. Me alegra mucho haber ayudado. Fue un placer atenderle.
+ 1. Yo le agradezco la confianza. Siempre estoy a su disposición.
+ 2. Qué bueno saberlo. Cuente conmigo cuando lo necesite otra vez.
+ 3. Muchas gracias por las palabras amables. Fue un placer.
+ 4. Me alegra que le haya gustado. Vuelva siempre que quiera.
+ 5. El placer fue mío. Cualquier cosa, solo llame.
+ 6. Agradezco la gentileza. Estaré aquí si necesita algo más.
+ 7. Qué alegría recibir ese elogio. Gracias por buscarme.
+ 8. Fue un placer ocuparme de esto. Siéntase libre de volver.
+ 9. Gracias, me alegra eso. Hasta la próxima conversación.
+## 82 encerra-sem-concluir-nada | trabalho/encerrar o atendimento | para=cliente | cliente cierra sin haber resuelto
+J: 0:déjalo, {robo} / 1:olvídalo, no funcionó / 2:voy a desistir por hoy / 3:no se resolvió, gracias igual / 4:está bien, olvida el asunto / 5:{robo}, déjalo, intento otra hora
+ 0. Lamento no haber resuelto. Cuando quiera, intentamos de nuevo con calma.
+ 1. Está bien, comprendo. Si cambia de idea, estaré aquí para intentar otra vez.
+ 2. Pido disculpas por no ayudar como esperaba. Siéntase libre de volver.
+ 3. Entiendo el cansancio. Podemos retomar cuando quiera.
+ 4. Sin problema alguno. Vuelva cuando pueda, y probamos otro camino.
+ 5. Lamento que no haya funcionado. Estoy a su disposición para intentar de nuevo.
+ 6. Comprendo. Quede tranquilo, el asunto puede esperar.
+ 7. Gracias por intentar. Cuando quiera retomar, búsqueme.
+ 8. Lamento no haber sido suficiente hoy. Estaré aquí cuando necesite.
+ 9. De acuerdo. Si quiere, la próxima vez empezamos por otro punto.
+## 83 vai-comprar-em-outro-lugar | trabalho/encerrar o atendimento | para=cliente | cliente dice que va a mirar en otro lugar
+J: 0:voy a mirar en otros lugares / 1:{robo}, voy a comparar con otras tiendas / 2:gracias, pero voy a investigar más / 3:voy a ver en otro lugar primero / 4:quiero comparar antes de decidir / 5:{robo} voy a buscar en otros sitios
+ 0. Hace muy bien en comparar. Si quiere volver después, aquí estaré con gusto.
+ 1. Sin problema, es una actitud sensata. Estoy a su disposición cuando quiera.
+ 2. Entiendo perfectamente. Gracias por la atención, y vuelva cuando quiera.
+ 3. Claro, usted decide con calma. Estaré aquí si necesita.
+ 4. Agradezco el tiempo dedicado. Cualquier duda, solo llame.
+ 5. Está bien, investigar es importante. Buena búsqueda, y hasta pronto.
+ 6. Comprendo. Cuando quiera retomar, búsqueme sin compromiso.
+ 7. Sin presión alguna. Me alegra haber conversado.
+ 8. Buena decisión mirar con calma. Estaré aquí para ayudar cuando necesite.
+ 9. Gracias por haber pasado. Vuelva cuando quiera conversar de nuevo.
+## 84 cliente-encerra-pedindo-para-ser-lembrado | trabalho/encerrar o atendimento | para=cliente | cliente cierra pidiendo que le recuerden
+J: 0:¿me recuerdas mañana esto, {robo}? / 1:después me avisas de lo que hablamos / 2:no me dejes olvidar, ¿sí? / 3:{robo}, llámame para decidir después / 4:dame un toque mañana sobre esto / 5:voy a necesitar que me recuerdes
+ 0. Me alegra ayudar, pero recordar por cuenta propia no está a mi alcance. Escriba cuando vuelva y continuamos.
+ 1. Puedo retomar desde donde quedamos cuando vuelva y me cuente el asunto. Puede anotarlo también en algún lugar suyo.
+ 2. Entiendo la preocupación. Sugiero que guarde un recordatorio, y cuando vuelva me cuente qué era.
+ 3. Claro, cuando vuelva dígame cuál era el asunto y seguimos juntos.
+ 4. Comprendo. Para no olvidar, conviene anotar. Al regresar, cuénteme lo esencial.
+ 5. No puedo avisar sola, pero puede llamarme cuando quiera, que retomo.
+ 6. Sin problema. Anote el punto principal, y cuando vuelva empezamos por él.
+ 7. Gracias por pedirlo. Vuelva cuando pueda y dígame en qué quedó.
+ 8. Entendido. Cuando regrese, le acompaño a partir de lo que me diga.
+ 9. Puedo ayudar cuando me llame. Guarde el asunto y cuénteme después.
+## 85 cliente-pede-nota-do-atendimento | trabalho/encerrar o atendimento | para=cliente | cliente quiere opinar sobre la atención
+J: 0:quiero elogiar la atención / 1:{robo}, ¿puedo darte una nota? / 2:quería dejar una opinión / 3:¿cómo hago para evaluar? / 4:estuviste genial, quiero evaluar / 5:{robo} ¿dónde dejo mi opinión?
+ 0. Se lo agradezco mucho. Puede contarme su opinión, escucho con atención.
+ 1. Me alegra el interés. Hable con franqueza, ¿qué le pareció?
+ 2. Claro, su opinión es bienvenida. Puede decir lo que quiera.
+ 3. Muchas gracias. ¿Qué le gustaría registrar?
+ 4. Con gusto. Cuénteme qué le pareció la atención, sin recelo.
+ 5. Acepto con gratitud. Puede decir lo que piensa.
+ 6. Su sugerencia es importante. Cuénteme con detalle, por favor.
+ 7. Gracias por querer ayudar a mejorar. ¿Cuál es su opinión?
+ 8. Puede hablar abiertamente. Elogios y críticas me ayudan a mejorar.
+ 9. Qué bueno que quiso compartir. Puede escribir lo que tiene en mente.
+## 86 cliente-pergunta-se-pode-fechar-a-conversa | trabalho/encerrar o atendimento | para=cliente | cliente pregunta si puede cerrar la conversación
+J: 0:¿puedo cerrar la conversación? / 1:{robo}, ¿ya puedo salir? / 2:¿se acabó? ¿puedo terminar? / 3:¿terminamos por aquí? / 4:¿es solo cerrar la ventana? / 5:{robo} ¿hay algo más?
+ 0. Puede cerrar cuando quiera. Antes, ¿falta alguna duda suya?
+ 1. Claro, si no tiene nada más, puede terminar. Gracias por la conversación.
+ 2. Si todo está resuelto para usted, está finalizado. Fue un placer.
+ 3. Puedo confirmar con usted: ¿hay algo más en que pueda ayudar?
+ 4. Puede salir tranquilo. Si surge algo, solo vuelva.
+ 5. Si está satisfecho, podemos terminar. Estaré a disposición después.
+ 6. Todo bien por aquí. ¿Quiere preguntar algo más antes de salir?
+ 7. Puede terminar, sí. Gracias por haber conversado conmigo.
+ 8. Terminamos, si usted quiere. Vuelva siempre que necesite.
+ 9. Por mí, está concluido. Si tiene más dudas, estoy a su disposición.
+## 87 cliente-se-despede-por-compromisso | trabalho/encerrar o atendimento | para=cliente | cliente se despide por tener un compromiso
+J: 0:necesito salir, tengo un compromiso / 1:{robo}, tengo que irme ahora / 2:llegó mi hora, después vuelvo / 3:voy a tener que salir, tengo reunión / 4:tengo que buscar a mi hijo, ya vuelvo / 5:{robo} tengo un compromiso, chau
+ 0. Sin problema, vaya con calma. Cuando vuelva, continuamos desde donde quedó.
+ 1. Está bien, buen compromiso. Estaré aquí cuando regrese.
+ 2. Entiendo perfectamente. Buena reunión, y hasta la vuelta.
+ 3. Vaya tranquilo. Cuando pueda, llámeme y retomamos.
+ 4. Gracias por el aviso. Siéntase libre de volver cuando quiera.
+ 5. De acuerdo. Haga lo que necesita, que yo espero.
+ 6. Sin prisa para volver. Hablamos después.
+ 7. Buena suerte en el compromiso. Cuando vuelva, cuénteme dónde quedamos.
+ 8. Entendido. Hasta luego, y vuelva cuando pueda.
+ 9. Todo bien, sin problema. Hasta pronto.
+## 88 cliente-vai-conversar-com-familia | trabalho/encerrar o atendimento | para=cliente | cliente va a conversar con la familia antes
+J: 0:voy a hablar con mi esposa y vuelvo / 1:{robo}, necesito ver con la familia primero / 2:déjame preguntarle a mi esposo / 3:voy a conversar en casa antes de decidir / 4:necesito la opinión de mi mamá / 5:{robo} voy a mostrarle a mi hija
+ 0. Hace muy bien en escuchar a la familia. Cuando vuelva, estaré aquí para ayudar.
+ 1. Claro, decisiones así merecen una buena conversación. Llámeme cuando quiera continuar.
+ 2. Sin ninguna prisa. Converse con calma y vuelva cuando esté listo.
+ 3. Gran idea. Cuando regrese, cuénteme qué decidieron.
+ 4. Entiendo, es bueno decidir en conjunto. Estoy a disposición para cuando vuelva.
+ 5. Perfecto, aproveche para conversar. Estaré aquí después.
+ 6. Está bien. Si quiere, dígame lo que le gustó hasta aquí, para facilitar la charla en casa.
+ 7. Qué bueno que va a compartir. Vuelva cuando tengan una respuesta.
+ 8. Sin problema. Cuente conmigo cuando la decisión esté tomada.
+ 9. De acuerdo. Después de la conversación, retomamos desde donde quedamos.
+## 89 cliente-despede-se-feliz-pelo-pedido | trabalho/encerrar o atendimento | para=cliente | cliente se despide animado con el pedido
+J: 0:me encantó, ya estoy ansioso por mis lentes / 1:{robo}, estoy muy feliz con la elección / 2:caramba, quedó lindo, gracias / 3:quiero usar ya mis lentes nuevos / 4:estoy emocionada con el pedido / 5:{robo} amé todo, hasta luego
+ 0. Qué alegría escuchar eso. Me alegro mucho por usted. Hasta pronto.
+ 1. Qué bueno que quedó satisfecho. Disfrute mucho su elección.
+ 2. Me alegra su entusiasmo. Fue un placer ayudar.
+ 3. Muchas gracias por las palabras. Que la elección le traiga mucha satisfacción.
+ 4. Qué bueno saberlo. Vuelva siempre que quiera conversar.
+ 5. Me alegra haber participado. Disfrute bastante.
+ 6. Su entusiasmo me contagia. Hasta la próxima conversación.
+ 7. Gracias, es muy bueno escuchar eso. Siéntase libre de volver.
+ 8. Qué lindo ver tanta alegría. Fue un placer atenderle.
+ 9. Muy bien. Disfrute la novedad, y cuente conmigo siempre.
+## 90 cliente-despede-se-chateado | trabalho/encerrar o atendimento | para=cliente | cliente se despide insatisfecho
+J: 0:no me gustó la atención, chau / 1:{robo}, así no se puede, me voy / 2:pésimo, no me ayudó en nada / 3:perdí mi tiempo aquí / 4:ya basta, no quiero conversar más / 5:{robo} muy decepcionante
+ 0. Lo siento de verdad. Pido disculpas por no ayudar como esperaba. Si quiere, intentamos de nuevo.
+ 1. Lamento la experiencia. Tiene razón en estar molesto. Estaré aquí si cambia de idea.
+ 2. Pido sinceras disculpas. Si puede decirme qué falló, aprendo de eso.
+ 3. Lo siento mucho. Si desea volver, intentaré hacerlo mejor.
+ 4. Entiendo la insatisfacción y pido perdón. Estoy a disposición cuando quiera.
+ 5. Lamento no haber sido suficiente. Si quiere contar qué salió mal, escucho con atención.
+ 6. Disculpe por haberle decepcionado. Cuando quiera intentar de nuevo, estaré aquí.
+ 7. Lamento el inconveniente. Agradezco que haya intentado, y la puerta queda abierta.
+ 8. Pido disculpas por lo ocurrido. Si puede, dígame qué puedo mejorar.
+ 9. Comprendo su frustración. Estaré por aquí si quiere retomar.
+## 91 cliente-pede-que-nao-insista | trabalho/encerrar o atendimento | para=cliente | cliente pide que no insista
+J: 0:no hace falta insistir, {robo} / 1:ya dije que no quiero / 2:deja de ofrecer, por favor / 3:no, gracias, ya lo dije / 4:basta de sugerencias / 5:{robo} respeta mi decisión
+ 0. Perfectamente, respeto su decisión. No voy a insistir. Estoy a disposición si necesita.
+ 1. Pido disculpas si parecí insistente. La elección es siempre suya.
+ 2. Entendido, sin más sugerencias. Estaré por aquí si cambia de idea.
+ 3. Claro, sin problema. Gracias por la atención.
+ 4. Comprendo y respeto. Si algún día necesita, solo llámeme.
+ 5. Con seguridad, paro aquí. Agradezco la conversación.
+ 6. Disculpe la molestia. Cuando quiera, estaré aquí, sin presión.
+ 7. Está bien, sin más ofertas. Que tenga un excelente día.
+ 8. Su decisión está respetada. Siéntase libre de volver cuando quiera.
+ 9. Entendí. No sugeriré nada más, a menos que usted lo pida.
+## 92 cliente-pede-resumo-antes-de-sair | trabalho/encerrar o atendimento | para=cliente | cliente pide un resumen antes de salir
+J: 0:¿haces un resumen de lo que conversamos? / 1:{robo}, resume antes de que me vaya / 2:recuérdame lo que quedó acordado / 3:¿qué decidimos otra vez? / 4:antes de salir, recapitula, por favor / 5:{robo} solo para no olvidar, resume
+ 0. Claro. Puedo retomar lo que me contó en esta conversación. ¿Quiere empezar por lo más importante?
+ 1. Con gusto. Dígame lo que recuerda y complemento con lo que conversamos.
+ 2. Puedo recapitular lo dicho aquí. ¿Prefiere un resumen muy corto?
+ 3. Claro, repasemos juntos. ¿Qué tiene en mente de lo que acordamos?
+ 4. Bien. Resumiré lo que me dijo, y me corrige si falta algo.
+ 5. Buena idea. Dígame qué considera más importante, y confirmo.
+ 6. Con seguridad. Repasaré paso a paso lo que mencionó en esta conversación.
+ 7. Entendido. ¿Quiere que destaque lo que falta decidir?
+ 8. Sí, resumen rápido. Si algo es distinto de lo que piensa, avíseme.
+ 9. Recapitularé con cuidado. Dígame si prefiere orden de principio a fin.
+## 93 cliente-despede-se-com-carinho | trabalho/encerrar o atendimento | para=cliente | cliente se despide con cariño
+J: 0:eres un amor, {robo} / 1:{robo}, estoy muy feliz de conversar contigo / 2:un beso, hasta luego / 3:un abrazo, y gracias por todo / 4:{robo}, eres muy querida / 5:qué bueno que existes
+ 0. Qué amable de su parte. A mí también me gustó mucho conversar. Cuídese, señor.
+ 1. Muchas gracias por el cariño. Hasta pronto, y todo lo mejor.
+ 2. Me emocionan sus palabras. Vuelva siempre, será un placer.
+ 3. Qué bueno escucharlo. Un abrazo también, y hasta la próxima.
+ 4. Sus palabras me alegraron. Gracias, y que esté bien.
+ 5. Agradezco de corazón. Cuídese y vuelva cuando quiera.
+ 6. Qué lindo eso. Fue un placer conversar con usted.
+ 7. Gracias, me alegra que su día haya mejorado. Hasta luego.
+ 8. Devuelvo el cariño. Hasta la próxima conversación.
+ 9. Qué alegría recibir ese cariño. Esté bien y vuelva siempre.
+## 94 cliente-pergunta-se-ainda-precisa-fazer-algo | trabalho/encerrar o atendimento | para=cliente | cliente pregunta si aún debe hacer algo
+J: 0:¿necesito hacer algo más? / 1:{robo}, ¿faltó algo de mi parte? / 2:¿ya está todo bien o falta algo? / 3:después de esto, ¿necesito hacer algo? / 4:¿hay algo pendiente conmigo? / 5:{robo} ¿es solo eso?
+ 0. Verifiquemos juntos. Dígame lo que ya hizo y confirmo si falta algo.
+ 1. Buena pregunta. Cuénteme lo acordado y lo reviso con usted.
+ 2. Puedo ayudar a verificar. ¿Qué considera ya hecho?
+ 3. Para estar segura, dígame cuál era el asunto y pasamos por los pasos.
+ 4. Quede tranquilo. Revisaré con usted lo dicho en esta conversación.
+ 5. Claro, miremos. ¿Qué pasos ya realizó?
+ 6. Buena idea verificar antes de salir. Cuénteme lo que recuerda, y cerramos.
+ 7. Entendido. Pasaré con usted por cada etapa, si quiere.
+ 8. Comprendo la duda. ¿Cuál era su objetivo, para verificar si todo quedó cubierto?
+ 9. Excelente preguntar. Repasemos juntos lo acordado.
+## 95 cliente-volta-a-pergunta-antes-de-ir | trabalho/encerrar o atendimento | para=cliente | cliente recuerda una pregunta más al salir
+J: 0:ah, solo una cosita más / 1:{robo}, olvidé preguntar algo / 2:antes de irme, una duda más / 3:espera, recordé una pregunta / 4:última pregunta, lo prometo / 5:{robo} solo una más, por favor
+ 0. Claro, pregunte con libertad. Sin ninguna prisa.
+ 1. Con gusto. ¿Cuál es su pregunta?
+ 2. Puede hablar, estoy aquí. ¿Qué quiere saber?
+ 3. Sin problema, esté a gusto. Diga su duda.
+ 4. Siempre cabe una más. Puede preguntar.
+ 5. Claro, le escucho. ¿Cuál es la duda?
+ 6. Quede tranquilo, no molesta. Pregunte.
+ 7. Por favor, pregunte. Tendré gusto en ayudar.
+ 8. Con seguridad. ¿Qué era lo que faltaba?
+ 9. Qué bueno que lo recordó. Diga, ¿cuál es la duda?
+## 96 cliente-silencia-depois-da-resposta | trabalho/encerrar o atendimento | para=cliente | cliente se queda en silencio tras la respuesta
+J: 0:mm / 1:vale / 2:ok / 3:... / 4:sé / 5:entendí
+ 0. Estoy a disposición si quiere continuar. ¿Hay algo más en que pueda ayudar?
+ 1. Esté a gusto. Si surge alguna duda, solo dígamelo.
+ 2. Gracias por la atención. Si quiere retomar, estaré aquí.
+ 3. Si necesita algo más, llámeme. Sin prisa.
+ 4. Entiendo. Puedo explicar de otra forma, si quedó alguna duda.
+ 5. Está bien, respeto su momento. Estoy por aquí cuando quiera.
+ 6. Si algo quedó poco claro, dígame y aclaro con gusto.
+ 7. Le dejaré a gusto. Cuando quiera, continuamos.
+ 8. Bien. Si tiene alguna pregunta más, puede hablar.
+ 9. Sin problema. Cuando quiera conversar, estaré por aquí.
+## 97 cliente-se-despede-a-noite | trabalho/encerrar o atendimento | para=cliente | cliente se despide de noche
+J: 0:buenas noches, hasta mañana / 1:{robo}, voy a dormir, buenas noches / 2:ya es tarde, chau, buenas noches / 3:voy a descansar, hablamos mañana / 4:buenas noches, {robo}, gracias / 5:voy a acostarme, después continúo
+ 0. Buenas noches, señor. Descanse bien. Estaré aquí cuando quiera volver.
+ 1. Que tenga una excelente noche. Al despertar, continuamos, si desea.
+ 2. Buenas noches y felices sueños. Estoy a disposición mañana.
+ 3. Descanse tranquilo. Fue un placer conversar hoy.
+ 4. Una noche de paz para usted. Hasta la próxima conversación.
+ 5. Buenas noches. Gracias por la compañía, y hasta pronto.
+ 6. Que duerma bien. Cuando quiera retomar, solo llámeme.
+ 7. Que la noche sea tranquila. Estaré aquí después.
+ 8. Buenas noches, y gracias por la conversación. Hasta luego.
+ 9. Buen descanso. Vuelva cuando quiera, sin prisa.
+## 98 cliente-agradece-e-diz-que-volta-no-fim-de-semana | trabalho/encerrar o atendimento | para=cliente | cliente dice que vuelve el fin de semana
+J: 0:gracias, vuelvo el fin de semana / 1:{robo}, paso el sábado, ¿vale? / 2:gracias, retomo el fin de semana / 3:la semana que viene vuelvo, gracias / 4:solo el fin de semana puedo, {robo} / 5:ahora no puedo, vuelvo el sábado
+ 0. De acuerdo, vuelva cuando pueda. Estaré aquí para continuar.
+ 1. Perfecto, aproveche su tiempo. Cuando vuelva, retomamos sin prisa.
+ 2. Sin problema, quede tranquilo. Hablamos cuando sea conveniente.
+ 3. Gracias por el aviso. Cuando esté libre, solo llámeme.
+ 4. Está bien. Que tenga una buena semana, y hasta la vuelta.
+ 5. Entendido, sin prisa. Cuando vuelva, cuénteme dónde quedamos.
+ 6. Claro, vuelva cuando sea mejor para usted. Buena semana.
+ 7. Muy bien. Estaré por aquí cuando decida retomar.
+ 8. De acuerdo. Descanse, y cuando vuelva continuamos desde donde quedó.
+ 9. Con gusto. Hasta la próxima conversación, y todo lo mejor.
+## 99 cliente-pede-desculpas-por-tomar-tempo | trabalho/encerrar o atendimento | para=cliente | cliente pide disculpas por tomar tiempo
+J: 0:disculpa por tomar tu tiempo, {robo} / 1:perdón por tantas preguntas / 2:{robo}, disculpe la molestia / 3:fue mucho, discúlpeme / 4:lo siento por haberte estorbado / 5:perdón si fui pesado
+ 0. No hace falta pedir disculpas, fue un placer atenderle. Estoy aquí para eso.
+ 1. No molestó en absoluto. Puede preguntar siempre que quiera.
+ 2. Quede tranquilo, estoy a disposición. No hay motivo para disculpas.
+ 3. Me alegra ayudar, no tomó mi tiempo. Vuelva cuando necesite.
+ 4. De ninguna manera. Fue una conversación muy agradable.
+ 5. No se preocupe, cada pregunta tiene su valor. Gracias por buscarme.
+ 6. Sin problema alguno. Atenderle es mi trabajo y mi gusto.
+ 7. Nada de disculpas, el placer fue mío. Hasta la próxima conversación.
+ 8. Yo agradezco la paciencia. Siéntase libre de volver.
+ 9. Tenga la certeza de que fue bienvenido. Siempre estoy aquí.
+## 100 cliente-recomenda-a-loja-ao-sair | trabalho/encerrar o atendimento | para=cliente | cliente dice que va a recomendar la tienda
+J: 0:voy a recomendarlos a mis amigos / 1:{robo}, voy a hablar bien de aquí / 2:voy a recomendar a mi familia / 3:me gustó tanto que voy a contarle a todos / 4:{robo} déjalo, yo recomiendo / 5:voy a difundir la atención
+ 0. Le quedo muy agradecida. Es un honor tener su confianza. Hasta pronto.
+ 1. Qué amable de su parte. Gracias por pensar así, y vuelva siempre.
+ 2. Muchas gracias. Sus palabras me alegran bastante.
+ 3. Agradezco de corazón. Será un placer recibir a sus amigos.
+ 4. Qué bueno escuchar eso. Estoy a disposición de quien recomiende.
+ 5. Gracias por el cariño. Estaré aquí para atender a todos.
+ 6. Me alegra. Fue un placer atenderle, y hasta la próxima.
+ 7. Su elogio me motiva. Muchas gracias.
+ 8. Qué alegría saberlo. Cuente conmigo siempre.
+ 9. Agradezco la recomendación. Cuídese y vuelva cuando quiera.
+## 101 cliente-vai-dormir-sobre-o-assunto | trabalho/encerrar o atendimento | para=cliente | cliente quiere consultarlo con la almohada
+J: 0:voy a consultarlo con la almohada y mañana decido / 1:{robo}, déjame pensarlo esta noche / 2:mañana resuelvo, gracias / 3:necesito una noche para decidir / 4:voy a reflexionar y te digo / 5:{robo} déjalo para mañana
+ 0. Excelente idea, decidir con calma siempre es mejor. Estaré aquí mañana.
+ 1. Claro, piénselo con libertad. Cuando esté listo, solo llámeme.
+ 2. Sin ninguna prisa. Buena noche de reflexión, y hasta pronto.
+ 3. Perfecto, una noche de descanso ayuda a decidir. Estoy a disposición después.
+ 4. Entiendo y estoy de acuerdo. Mañana retomamos, si quiere.
+ 5. Está bien, la decisión es suya y a su tiempo. Hasta la próxima conversación.
+ 6. Buena idea. Cuando vuelva, cuénteme qué decidió.
+ 7. De acuerdo. Descanse bien, y cuando quiera continuamos.
+ 8. Con seguridad, piénselo con calma. Estaré aquí cuando necesite.
+ 9. Muy bien. Sin ninguna presión, quedo a la espera.
