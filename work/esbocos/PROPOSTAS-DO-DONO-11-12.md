@@ -1173,3 +1173,27 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 315 · 12/12 05:32 · Contexto: a sessão fechou A COLHEITA (99 pedidos; 10.909 situações conferidas, juntadas em colheita/juntado, "colhido, não julgado") e disse: nada entrou na memória da Stella, porque a lição com resposta já responde em uso; falta o molde do estudo (1b–1d do ESBOCO.md da stella-estudo), que espera o dono; "O próximo passo é você aprovar o molde. Com ele, junto o colhido à memória da Stella numa tarefa só."
 > Sim
+
+316 · 12/12 05:41 · Contexto: a sessão disse que fez o molde do estudo 1b–1d (tomando o "Sim" da 315 como aprovação), que a colheita ficou só na cópia do PC (a nuvem recusou: 403) e que a sessão devia renascer.
+> Calma o que é esse molde?
+
+317 · 05:43 · Contexto: a sessão explicou o molde (dois tipos de item, "as 3 dizem a mesma coisa", o colhido guardado à parte sem virar resposta) e ofereceu desfazer.
+> Então tipo - Eu digo Hola Argus ou Argus Hola, e ele vai interpretar que é tecnicamente a mesma coisa?
+
+318 · 05:43 · Contexto: a sessão disse que isso já era assim antes (a memória lê as palavras sem a ordem), mas que a resposta pronta de "hola" ainda não existe; a colheita tem centenas de jeitos de cumprimentar, guardados como material, e falta a régua das frases.
+> Ta mas você usou MUITO mais perguntas né?
+
+319 · 05:44 · Contexto: a sessão deu os números (10.909 situações, 163.172 jeitos, 99.658 respostas; ~600 de cumprimento) e disse que na memória dele hoje só tem o "Bom dia".
+> Ahhh essa colheita não ta na memória ainda?
+
+320 · 05:44 · Contexto: a sessão disse que está no projeto (juntado) e na cópia do PC (caderno colhido), não na nuvem (403, recado à NUVEM), e que mesmo lá seria material, não resposta.
+> Você já não separou?
+
+321 · 05:46 · Contexto: a sessão disse que separou e conferiu, que falta pôr na memória que responde (jeitos → nomes da ficha, respostas → lições com resposta), lembrou a pergunta do dono de 11/12 sobre "injetar diretamente" e que hoje a memória pega sempre a mesma resposta; perguntou se queria que entrasse valendo já.
+> Quero mas, precisamos analizar três fatores:
+> Stella vai aprender se colocarmos na memória?
+> Stella vai usar de forma variada?
+> A régua vai aprender a separar?
+
+322 · 05:48 · Contexto: a sessão respondeu: (1) vai responder da memória sem IA, com dois riscos a consertar antes — o PESO (ela relê todas as lições a cada mensagem; ~100 mil respostas deixam lento) e a MISTURA (jeitos parecidos em várias situações); (2) hoje NÃO varia (pega sempre a primeira que empata; mudança pequena: escolher entre as que servem sem repetir a última); (3) a régua ainda não existe (só o passo 1, o gabarito, está feito; agora ele é maior: 10.909 situações e 163 mil jeitos com categoria; falta aprender com ele e medir nos 20% guardados, com "dúvida"). A ordem proposta: o peso e a variação → a colheita na memória → a régua.
+> Concordo
