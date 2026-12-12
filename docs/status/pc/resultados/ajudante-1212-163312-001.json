@@ -12,8 +12,27 @@
   "esboco-1212-163312-002"
  ],
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 6.57
+ "gasto_hoje_usd": 6.57,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.04,
+  "cinco_horas": 0.03,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 16:35:38",
+ "minutos": 0.4,
+ "resumo": "o AJUDANTE contou 7 fichas em .claude/agents/: ajudante, nuvem, esboco, pc, app, site e retratos. Não mexi em nada, não houve commit, e nada precisa da sessão ou do dono.",
+ "voltas": 3,
+ "custo_usd": 0.245539555,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 77220,
+  "cache_read_input_tokens": 67823,
+  "output_tokens": 339,
+  "falas": 5
+ }
 }
