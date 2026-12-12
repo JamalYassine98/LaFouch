@@ -40,3 +40,6 @@ gabarito velho tinha 19,7% das frases guardadas já vistas no treino, acerto de 
 a situação exata 33,3% → 36,4% · a categoria 57,3% → 59,6%.
 **A PROVA JUSTA (dono 12/12 "Sim"): o medir.py só conta as frases guardadas NUNCA vistas no treino.** Nela, o gabarito velho × o juntado:
 o perfil 28,3% → 29,8% · a memória 17,3% → 17,6%. Esta é a medida de referência daqui em diante.
+**A matéria 2 — as EXPRESSÕES (entende.py, Perfis.aprende_expressoes, 12/12 noite):** as duas formas vizinhas que andam juntas nos jeitos
+(5 vezes ou mais, ~7× mais que o acaso) viram uma unidade a mais ("direto ponto", "boa tarde", "abaixar voz"): 8.277 aprendidas da colheita.
+Na prova justa: o perfil 29,8% → 30,2% · com a régua da dúvida, certo 7,8% → 8,7% (errado 3,5% → 3,9%). Ganho pequeno.
