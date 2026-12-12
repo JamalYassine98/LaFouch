@@ -110,12 +110,24 @@ def _mapa_fichas():
     _MAPA['fichas'] = (v, M); return M
 
 
+def _de_quem(x, robo):
+    """A REGRA "DE QUEM É", num lugar só (dono 12/12: "você não vai criar função duplicada"; antes só dentro do mapa das lições): a lição
+    ou a ficha é deste robô se é do ofício dele, se o TOCA ou se é de todos. A lição diz o ofício em `robo`; a ficha, em `oficio`."""
+    return (x.get('robo') or x.get('oficio')) in (robo, TODOS) or robo in (x.get('toca') or [])
+
+
+def _para(x, quem):
+    """PARA QUEM (a colheita, dono 12/12 falas 329 e visita): o DONO (com a digital) vê tudo; o cliente — o site e o modo visita — só o que
+    é para o cliente ou para os dois. A ficha sem `para` é do dono (as que ele mesmo ensinou)."""
+    return quem == 'dono' or x.get('para') in ('cliente', 'todos')
+
+
 def _mapa_licoes(robo):
     """as lições valendo deste robô (a área dele, a que ele TOCA, o saber de todos), as palavras de cada uma, palavra → lições, assunto →
     lições e, das que têm resposta pronta, as palavras de cada pergunta"""
     L = _le('licoes.jsonl'); v = _versao('licoes.jsonl'); m = _MAPA.get(('licoes', robo))
     if m and m[0] == v and v[1] is not None: return m[1]
-    V = [l for l in L if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]
+    V = [l for l in L if _de_quem(l, robo) and l.get('estado') in ('aprovada', 'provada')]
     pal, por, assunto, resp = [], {}, {}, {}
     for i, l in enumerate(V):
         p = _pal(l.get('texto') or ''); pal.append(p)
@@ -123,6 +135,8 @@ def _mapa_licoes(robo):
         if l.get('assunto'):
             k = _chave(l['assunto']); assunto.setdefault(k, []).append(i)
             if l.get('resposta'): resp.setdefault(k, []).append((l, [w for w in (_pal(x) for x in l.get('perguntas') or []) if w]))
+    for l in L:   # A COLHIDA (a colheita, 12/12) vale SÓ como resposta pronta: fora do texto que o motor lê, da busca e das listas
+        if l.get('estado') == 'colhida' and l.get('resposta') and l.get('assunto') and _de_quem(l, robo): resp.setdefault(_chave(l['assunto']), []).append((l, []))
     M = {'V': V, 'pal': pal, 'por': por, 'assunto': assunto, 'resp': resp, 'dono': [i for i, l in enumerate(V) if l.get('de') == 'dono']}
     _MAPA[('licoes', robo)] = (v, M)
     if len(_PAL) > 4 * (sum(len(x[1].get('V', ())) + len(x[1].get('A', ())) for x in _MAPA.values()) + 1000): _PAL.clear()   # não cresce sem fim
@@ -394,20 +408,37 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
     _grava('assuntos.jsonl', A); return f
 
 
-def _achados(pergunta):
+def _achados(pergunta, robo=None, quem='dono'):
     """os PEDAÇOS da frase que a memória reconhece, na ordem em que foram ditos → [(posição, ficha, as palavras do nome que casou)].
-    Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase."""
-    L = _entende_lista(pergunta); q = set(L); out = []; M = _mapa_fichas()
+    Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase. robo = quem vai responder: só as fichas dele e de
+    todos (o filtro do ofício aprovado em 10/12, que só as lições tinham), na língua da frase; quem = quem fala (_para). robo None = todas
+    (o dono ensinando)."""
+    L = _entende_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
     for i in sorted({i for w in q for i in M['por'].get(w, ())}):   # só as fichas que têm alguma palavra dita (pelo mapa)
+        if robo and not (_de_quem(M['A'][i], robo) and _para(M['A'][i], quem)): continue
+        if lg and M['A'][i].get('lingua') not in (None, lg): continue   # a língua da frase (quando ela diz; a ficha do dono não tem língua)
         p = max((p for p in M['nomes'][i] if p <= q), key=len, default=None)
         if p: out.append((min(L.index(w) for w in p), M['A'][i], set(p)))
     return sorted(out, key=lambda x: x[0])
 
 
-def do_assunto(pergunta):
+def do_assunto(pergunta, robo=None):
     """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
-    vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação')."""
-    return [a['assunto'] for _, a, p in sorted(_achados(pergunta), key=lambda x: -len(x[2]))]
+    vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação'). robo: só os dele e de todos."""
+    return [a['assunto'] for _, a, p in sorted(_achados(pergunta, robo), key=lambda x: -len(x[2]))]
+
+
+def _pedacos(achados):
+    """as fichas achadas, juntas por PEDAÇO da frase: duas fichas que casaram as MESMAS palavras (a do dono "bom dia" e a da colheita
+    "dono-diz-bom-dia") são um pedaço só — respondem juntas, num sorteio (dono 12/12, fala 330: a resposta dele entra no sorteio com as
+    colhidas) — e não duas respostas coladas. → [(posição, [fichas], as palavras do pedaço, a chave do pedaço)], na ordem dita."""
+    P = []
+    for pos, f, p in sorted(achados, key=lambda x: -len(x[2])):
+        g = next((g for g in P if p <= g[2]), None)
+        if g and p == g[2]: g[1].append(f)          # as MESMAS palavras: o mesmo pedaço
+        elif not g: P.append([pos, [f], set(p)])   # um pedaço de palavras que nenhum maior cobre (o que casou MENOS palavras dentro de um maior sai:
+                                                   # "para tudo" não responde a "tudo bem" — o que casa mais palavras vale, como no do_assunto)
+    return [(pos, F, p, '|'.join(sorted(_chave(f['assunto']) for f in F))) for pos, F, p in sorted(P, key=lambda g: g[0])]
 
 
 def _valendo(robo):   # as lições em uso para este robô: a área dele, a que ele TOCA (08/12: as áreas não se misturam) ou o saber de todos
@@ -433,10 +464,10 @@ def fato(nome, valor=None, assunto=None):
     _grava('assuntos.jsonl', A); return f, k
 
 
-def fatos(pergunta):
-    """{nome do fato: valor ou None (ainda não sei)} dos assuntos de que a pergunta fala"""
+def fatos(pergunta, robo=None):
+    """{nome do fato: valor ou None (ainda não sei)} dos assuntos de que a pergunta fala (robo: os dele e de todos)"""
     C = _mapa_fichas()['chave']
-    return {n: v.get('valor') for a in do_assunto(pergunta) for f in [C.get(_chave(a))] if f for n, v in (f.get('fatos') or {}).items()}
+    return {n: v.get('valor') for a in do_assunto(pergunta, robo) for f in [C.get(_chave(a))] if f for n, v in (f.get('fatos') or {}).items()}
 
 
 # A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
@@ -448,32 +479,32 @@ _ENCHE = palavras('agora então entao hein mesmo viu favor pfv aqui cara mano am
 _ULTIMA = {}   # (robô, assunto) → a lição que respondeu da última vez (a VARIAÇÃO não a repete; quem reclama desfaz ESTA)
 
 
-def pronta(robo, pergunta, minimo=0.6, conta=True):
+def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
     solta = não é com a memória: vai pensar). {nome} na resposta = um fato da loja ou uma resposta viva.
-    A VARIAÇÃO (dono 12/12 05:48, a colheita valendo — parte 1): de cada assunto, TODAS as respostas que servem (a nota mais alta) e uma
-    sorteada, nunca a mesma da última vez (se só há uma, ela). conta=False: só conferir (aprender com o uso) — não conta uso nem a última.
+    A VARIAÇÃO (dono 12/12 05:48, a colheita valendo — parte 1): de cada pedaço, TODAS as respostas que servem — as das fichas daquele
+    pedaço, a do dono junto com as colhidas (fala 330) — e uma sorteada, nunca a mesma da última vez (se só há uma, ela). conta=False:
+    só conferir (aprender com o uso) — não conta uso nem a última. quem = quem fala ('dono' · 'cliente': o site e o modo visita).
     → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
-    achados = _achados(pergunta)
+    achados = _achados(pergunta, robo, quem)
     if not achados: return None
     q0 = _entende(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
     R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
-    for _, f, p in achados:
-        k = _chave(f['assunto']); boas = []
-        for l, P in R.get(k, ()):
+    for _, F, p, k in _pedacos(achados):
+        boas = []
+        for l, P in (x for f in F for x in R.get(_chave(f['assunto']), ())):
             nota, w = max(((len(q & w) / len(w), w) for w in P), key=lambda x: x[0]) if P else (minimo, frozenset())   # sem perguntas: a resposta geral do assunto
             if nota >= minimo: boas.append((nota, l, w))
         if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
-        top = max(b[0] for b in boas); boas = [b for b in boas if b[0] == top]
         ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
         l = random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])
         cobre |= p; cobre.update(*(b[2] for b in boas))
         if l not in usadas: usadas.append(l); de.append((k, l))
     resto = q0 - cobre - _ENCHE
     if len(resto) > 1 or len(resto) > 0.25 * len(q0): return None   # sobrou coisa que a memória não entendeu
-    F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
+    F = {_chave(n): v for n, v in fatos(pergunta, robo).items()}; falta = []
     def poe(m):
         k = _chave(m.group(1)); v = F.get(k)
         if v is None:   # não é fato da loja: é uma RESPOSTA VIVA? (as consultas do cérebro, ferramentas.py — um mecanismo só)
@@ -583,7 +614,7 @@ def _escolhe(robo, pergunta='', n=6):
     ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
     comum, as mais novas (uma lição do dono vale sempre um pouco). → (as n lições, quantas delas têm mesmo a ver com a pergunta)"""
     M = _mapa_licoes(robo); V = M['V']
-    q = palavras(pergunta); A = {_chave(a) for a in do_assunto(pergunta)}
+    q = palavras(pergunta); A = {_chave(a) for a in do_assunto(pergunta, robo)}
     dele = {i for a in A for i in M['assunto'].get(a, ())}
     comum = lambda i: len(q & M['pal'][i])
     I = dele | {i for w in q for i in M['por'].get(w, ())} | (set() if A else set(M['dono']))   # o que tem a ver; sem relação, só a lição do DONO (vale sempre um pouco) — a dos livros e do estudo não entra à toa
@@ -608,6 +639,61 @@ def ensina_pronta(robo, pergunta, resposta, oficio=None, de='dono', prova=None):
         if prova: l['prova'] = prova
     if not any(_chave(p) == _chave(pergunta) for p in l['perguntas']): l['perguntas'].append(pergunta)
     _grava('licoes.jsonl', L); return l
+
+
+# A COLHEITA NA MEMÓRIA (dono 12/12: "colocar a colheita na memória devidamente organizado"; "você não vai criar função duplicada"): a
+# entrada ÚNICA do material colhido — a colheita juntada e o estudo de frases (escola/estudo.junta_colhido chama esta) — no MESMO caderno
+# de sempre, sem caderno à parte: a SITUAÇÃO vira a FICHA (os jeitos de dizer = os nomes dela; as etiquetas ofício · língua · para quem ·
+# categoria · grupo) e cada RESPOSTA uma lição COLHIDA, que vale só como resposta pronta (_mapa_licoes). Em lote: lê e grava uma vez.
+# O jeito que está em DUAS situações que o mesmo robô vê (a dele e a de todos, na mesma língua — medido na entrada de 12/12: sem isso,
+# "Argus, tudo bem?" respondia com a situação "parar a conferência") NÃO vira nome de nenhuma: volta como DÚVIDA para o Estuda (a escola é
+# que aprende a separar). O "{robo}" dos jeitos (o nome do robô em aberto) sai do jeito.
+LINGUAS = {'pt': 'português', 'es': 'espanhol'}
+
+
+def _nome_colhido(x):   # o nome da ficha leva o ofício, a língua e o para quem por extenso: "pt"/"es" (2 letras) a memória não lê
+    return '%s (%s · %s · para %s)' % (x.get('situacao') or x.get('assunto'), x['area'], LINGUAS.get(x.get('lingua'), x.get('lingua') or '?'), x.get('para') or 'todos')
+
+
+def colhe(itens):
+    """itens = as situações colhidas {area, lingua, para, situacao, categoria, grupo, colhido: {jeitos, respostas}} →
+    {'fichas': novas, 'licoes': novas, 'duvidas': [{'jeito', 'lingua', 'area', 'fichas': [...]}]}. A mesma situação de novo soma o que é novo."""
+    agora = time.strftime('%Y-%m-%dT%H:%M:%S'); A = fichas(); L = _le('licoes.jsonl')
+    porchave = {_chave(a['assunto']): a for a in A}
+    norma = lambda t: ' '.join(re.findall(r'\w+', (t or '').lower()))
+    tem = {(l.get('robo'), _chave(l.get('assunto')), norma(l.get('resposta'))) for l in L if l.get('resposta')}
+    S = []
+    for x in itens:
+        J = [j for j in (re.sub(r'\s+', ' ', re.sub(r'\{robo\}', ' ', t or '')).strip(' ,.') for t in (x.get('colhido') or {}).get('jeitos') or []) if _chave(j)]
+        S.append((x, _nome_colhido(x), J))
+    onde = {}
+    for x, nome, J in S:
+        for j in J: onde.setdefault((x.get('lingua'), _chave(j)), {}).setdefault((x['area'], nome), j)
+    tira, duvidas = {}, []
+    for (lg, k), O in onde.items():
+        if len(O) < 2: continue
+        juntos = set()
+        for r in casa.ROBOS:   # o que um robô vê junto: as fichas dele e as de todos (o dono, com a digital, vê os dois "para quem")
+            ve = {n for (of, n) in O if of in (r, TODOS)}
+            if len(ve) > 1: juntos |= ve
+        for n in juntos: tira.setdefault(n, set()).add(k)
+        if juntos: duvidas.append({'jeito': next(iter(O.values())), 'lingua': lg, 'area': next((of for of, n in O if of != TODOS), TODOS), 'fichas': sorted(juntos)})
+    nf = nl = 0
+    for x, nome, J in S:
+        k = _chave(nome); f = porchave.get(k)
+        if not f:
+            f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
+            A.append(f); porchave[k] = f; nf += 1
+        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao') if x.get(c)}); f['de'] = 'colheita'
+        f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
+        for r in (x.get('colhido') or {}).get('respostas') or []:
+            t = (x['area'], k, norma(r))
+            if not r.strip() or t in tem: continue
+            tem.add(t); nl += 1
+            L.append({'robo': x['area'], 'texto': r.strip()[:400], 'de': 'colheita', 'estado': 'colhida', 'assunto': f['assunto'], 'perguntas': [], 'resposta': r.strip()[:400], 'em': agora})
+    if nf or S: _grava('assuntos.jsonl', A)
+    if nl: _grava('licoes.jsonl', L)
+    return {'fichas': nf, 'licoes': nl, 'duvidas': duvidas}
 
 
 # APRENDER COM O USO (dono 10/12 11:30: "verificar por que ele não está 'aprendendo' e usando a própria memória" — o "bom dia argus" foi
@@ -679,15 +765,15 @@ def aprende_do_uso(robo, pedido):
 
 
 def desaprende(robo, pedido):
-    """o dono reclamou de uma resposta que saiu da memória: a lição aprendida SOZINHA que respondeu sai de uso (fica guardada como aposentada).
-    A que respondeu = a que SAIU de verdade (_ULTIMA), não uma conferida de novo: com a variação, conferir de novo podia sortear outra."""
-    try: A = _achados(pedido)
-    except Exception: A = None
-    alvo = _ULTIMA.get((robo, _chave(A[0][1]['assunto']))) if A else None
-    if not alvo or alvo.get('de') != 'uso': return None
+    """o dono reclamou de uma resposta que saiu da memória: a lição aprendida SOZINHA ou COLHIDA que respondeu sai de uso (fica guardada como
+    aposentada). A que respondeu = a que SAIU de verdade (_ULTIMA), não uma conferida de novo: com a variação, conferir de novo podia sortear outra."""
+    try: P = _pedacos(_achados(pedido, robo))
+    except Exception: P = None
+    alvo = _ULTIMA.get((robo, P[0][3])) if P else None
+    if not alvo or alvo.get('de') not in ('uso', 'colheita'): return None
     L = _le('licoes.jsonl')
     for l in L:
-        if l.get('de') == 'uso' and l.get('resposta') == alvo.get('resposta') and l.get('assunto') == alvo.get('assunto') and l.get('estado') != 'aposentada':
+        if l.get('de') == alvo.get('de') and l.get('resposta') == alvo.get('resposta') and l.get('assunto') == alvo.get('assunto') and l.get('estado') != 'aposentada':
             l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'o dono reclamou da resposta'
             _grava('licoes.jsonl', L); return l
     return None
@@ -712,7 +798,7 @@ def para_o_cerebro(robo, pergunta, conta=True):
     partes = []
     l = licoes(robo, pergunta, conta=conta)
     if l: partes.append('O QUE O DONO TE ENSINOU (vale sempre):\n' + l)
-    F = fatos(pergunta)
+    F = fatos(pergunta, robo)
     if F: partes.append('OS FATOS DA LOJA (só estes valem; o que está "ainda não sei" você NÃO inventa: diga que vai confirmar e passe para o '
                         'WhatsApp do dono):\n' + '\n'.join('- %s: %s' % (n, v if v is not None else 'ainda não sei') for n, v in sorted(F.items())))
     e = exemplos(robo, pergunta)

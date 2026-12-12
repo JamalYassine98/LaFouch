@@ -277,4 +277,20 @@ A.caso('argus', 'Bom dia, tudo bem?', 'inicio', r['resposta'], degrau='Memória'
 v(A._le('casos.jsonl')[-1].get('juntou') == r['juntou'], 'o caso guarda os pedaços juntados (o veredito do dono vira o gabarito da junção)')
 F = []; vigia.atende('Argus, tudo certo?', '2026-12-12T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Pode contar comigo, senhor.', 'degrau': 'Groq'})
 v(F == ['Tudo certo, senhor. Pode contar comigo.'], 'a fala do MOTOR também passa pela junção (%s)' % F)
+# A COLHEITA NA MEMÓRIA (dono 12/12): o filtro "de quem é" (o ofício, aprovado 10/12) agora também nas FICHAS; o "para quem"; e duas fichas que
+# casam as MESMAS palavras são um pedaço só — a resposta do dono entra no sorteio com as colhidas (fala 330), nunca duas respostas coladas
+A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear()
+A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.')
+A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia', 'bom dia, {robo}'], 'respostas': ['Bom dia! Às ordens, senhor.']}},
+         {'area': 'lulinet', 'lingua': 'es', 'para': 'cliente', 'situacao': 'cliente-saluda', 'colhido': {'jeitos': ['hola'], 'respostas': ['¡Hola! ¿En qué le ayudo?']}}])
+saiu = {A.pronta('argus', 'Bom dia Argus')['resposta'] for _ in range(30)}
+v(saiu == {'Bom dia, senhor.', 'Bom dia! Às ordens, senhor.'}, 'a do dono e a colhida da mesma fala num sorteio só, uma resposta por vez (%s)' % saiu)
+v(A.pronta('argus', 'Hola Argus', conta=False) is None and A.do_assunto('hola', 'argus') == [], 'a ficha da Lulinet não é achada para o Argus (o filtro do ofício nas fichas)')
+v((A.pronta('lulinet', 'hola', conta=False, quem='cliente') or {}).get('resposta') == '¡Hola! ¿En qué le ayudo?', 'a Lulinet com o cliente acha a dela')
+v(A.pronta('lulinet', 'bom dia', conta=False, quem='cliente') is None, 'o cliente não recebe o que é só para o dono')
+A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
+v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
+r = A.pronta('argus', 'Bom dia Argus')['resposta']; A.desaprende('argus', 'Bom dia Argus')
+fora = [l for l in A._le('licoes.jsonl') if l.get('estado') == 'aposentada']
+v((r == 'Bom dia, senhor.' and not fora) or [l['resposta'] for l in fora] == [r], 'a reclamação aposenta a colhida que saiu; a do dono ninguém tira (%s · %s)' % (r, [l['resposta'] for l in fora]))
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

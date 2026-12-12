@@ -186,19 +186,31 @@ caso('a regra do SABER vem primeiro ("com pessoas: educado e caloroso")', bool(_
 caso('a história do projeto continua entre as fontes, sem trecho repetido', any('conhecimentos/' not in f.split(']')[0] for f in _F) and len({f.split('] ', 1)[-1] for f in _F}) == len(_F))
 _fila = []; estudo.lista(_fila, [{'id': 'c1', 'robo': 'argus', 'pedido': 'Argus, qual o prazo?', 'resposta': 'Não sei, senhor.'}])
 caso('o item novo já nasce com o que procurar (a frase do caso)', bool(_fila) and _fila[0].get('busca') == 'Argus, qual o prazo?')
-# O MOLDE 1c–1d (dono 12/12 05:32 "Sim"): o item 'frase' → jeitos e respostas COLHIDOS, a trava do fato tira o número e o que afirma; nada vira lição
+# O MOLDE 1c–1d (dono 12/12 05:32 "Sim") + A COLHEITA NA MEMÓRIA (12/12): o item 'frase' → a situação vira FICHA e as respostas lições COLHIDAS,
+# a trava do fato tira o número e o que afirma; a colhida só vale como resposta pronta; o que a memória não decide vai ao Estuda
 aprende.PASTA = tempfile.mkdtemp(prefix='aprende_frase_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_frase_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
-_fr = estudo.poe([], 'todos', 'cumprimentar de manhã', tipo='frase', assunto='bom dia'); _fr['lingua'] = 'es'
-_J = {'jeitos': ['buenos días', 'buen día argus'], 'respostas': ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.', 'Son las 8, señor.', 'El pedido ya salió, señor.']}
+_fr = estudo.poe([], 'todos', 'cumprimentar de manhã', tipo='frase', assunto='bom dia'); _fr['lingua'] = 'es'; _fr['para'] = 'dono'; _fr['situacao'] = 'bom-dia'
+_J = {'jeitos': ['buenos días', 'buen día {robo}'], 'respostas': ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.', 'Son las 8, señor.', 'El pedido ya salió, señor.']}
 r = estudo.faz(_fr, pensa=lambda t: {'resposta': _J})
-_C = estudo.colhidos()
-caso('o item frase vai para o COLHIDO, com os jeitos', r['estado'] == 'feito' and len(_C) == 1 and _C[0]['estado'] == 'colhido' and _C[0]['colhido']['jeitos'] == _J['jeitos'], r)
-caso('a trava do fato (em espanhol também) tira o número e o que afirma; fica a cortesia', _C and _C[0]['colhido']['respostas'] == ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.'], _C and _C[0]['colhido'])
-caso('o colhido NÃO vira lição', not aprende._le('licoes.jsonl'))
-estudo.junta_colhido([dict(_C[0], colhido={'jeitos': ['buen día argus', 'buenas'], 'respostas': ['Buenos días, señor.']})])
-caso('a mesma situação colhida de novo SOMA o que é novo, sem repetir', len(estudo.colhidos()) == 1 and estudo.colhidos()[0]['colhido']['jeitos'] == ['buenos días', 'buen día argus', 'buenas'] and len(estudo.colhidos()[0]['colhido']['respostas']) == 2)
-_P = tempfile.mkdtemp(prefix='juntado_'); os.makedirs(os.path.join(_P, 'todos')); os.makedirs(os.path.join(_P, 'estudo'))
-open(os.path.join(_P, 'todos', 'datas.jsonl'), 'w', encoding='utf-8').write(_j.dumps({'oficio': 'todos', 'categoria': 'datas', 'lingua': 'pt', 'para': 'dono', 'situacao': 'feliz-natal', 'assunto': 'feliz natal', 'jeitos': ['feliz natal'], 'respostas': ['Feliz Natal, senhor.']}, ensure_ascii=False) + '\n')
+_A = [a for a in aprende.fichas() if a.get('de') == 'colheita']; _L = [l for l in aprende._le('licoes.jsonl') if l.get('de') == 'colheita']
+caso('o item frase vira uma FICHA na memória, com os jeitos como nomes (sem o "{robo}") e as etiquetas', r['estado'] == 'feito' and len(_A) == 1 and set(_A[0]['nomes']) == {'buenos días', 'buen día'} and _A[0]['lingua'] == 'es' and _A[0]['para'] == 'dono', (r, _A))
+caso('a trava do fato (em espanhol também) tira o número e o que afirma; fica a cortesia, como lição COLHIDA', sorted(l['resposta'] for l in _L) == ['Buen día, señor, a sus órdenes.', 'Buenos días, señor.'] and all(l['estado'] == 'colhida' for l in _L), _L)
+caso('a colhida não vai ao texto do motor nem conta como lição valendo', 'Buenos' not in aprende.para_o_cerebro('argus', 'buenos días', conta=False) and not any(l.get('de') == 'colheita' for l in aprende._valendo('argus')))
+caso('mas responde como resposta pronta', (aprende.pronta('argus', 'buenos días', conta=False) or {}).get('resposta') in ('Buenos días, señor.', 'Buen día, señor, a sus órdenes.'))
+estudo.junta_colhido([dict(_fr, colhido={'jeitos': ['buen día', 'buenas'], 'respostas': ['Buenos días, señor.']})])
+_A = [a for a in aprende.fichas() if a.get('de') == 'colheita']
+caso('a mesma situação colhida de novo SOMA o que é novo, sem repetir', len(_A) == 1 and set(_A[0]['nomes']) == {'buenos días', 'buen día', 'buenas'} and len([l for l in aprende._le('licoes.jsonl') if l.get('de') == 'colheita']) == 2, _A)
+_P = tempfile.mkdtemp(prefix='juntado_'); os.makedirs(os.path.join(_P, 'todos')); os.makedirs(os.path.join(_P, 'estudo')); os.makedirs(os.path.join(_P, 'lulinet'))
+_lin = lambda **k: _j.dumps(dict({'categoria': 'datas', 'lingua': 'pt', 'para': 'dono', 'respostas': ['Feliz Natal, senhor.']}, **k), ensure_ascii=False) + '\n'
+open(os.path.join(_P, 'todos', 'datas.jsonl'), 'w', encoding='utf-8').write(_lin(oficio='todos', situacao='feliz-natal', jeitos=['feliz natal']) + _lin(oficio='todos', situacao='ano-novo', jeitos=['feliz ano novo', 'boas festas'], respostas=['Feliz ano novo, senhor.'])
+    + _lin(oficio='todos', situacao='feliz-festas', jeitos=['feliz natal e ano novo', 'boas festas'], respostas=['Boas festas, senhor.']) + _lin(oficio='todos', situacao='sem-nome', categoria='sem-etiqueta', jeitos=['xyz']) + _lin(oficio='todos', situacao='ver-isso', jeitos=['abc'], ao_dono=True))
+open(os.path.join(_P, 'lulinet', 'trabalho.jsonl'), 'w', encoding='utf-8').write(_lin(oficio='lulinet', situacao='cliente-feliz-natal', lingua='es', para='cliente', jeitos=['feliz navidad', 'feliz ano novo'], respostas=['¡Feliz Navidad! ¿En qué le ayudo?']))
 open(os.path.join(_P, 'estudo', 'argus.jsonl'), 'w', encoding='utf-8').write('{"id": "x", "veredito": "fonte"}\n')
-caso('a colheita juntada entra como itens frase COLHIDOS (os vereditos do estudo não)', estudo.junta_colheita(_P) == 1 and any(x.get('situacao') == 'feliz-natal' and x.get('julgado') is False for x in estudo.colhidos()))
+_r = estudo.junta_colheita(_P); _f = estudo.le()
+caso('a colheita juntada entra na memória (os vereditos do estudo não): 4 fichas, uma lição por resposta', _r['fichas'] == 4 and _r['licoes'] == 4, _r)
+caso('o jeito em duas situações do mesmo ofício, língua e para quem ("boas festas") não vira nome: vai ao Estuda como dúvida', not any('boas festas' in a['nomes'] for a in aprende.fichas()) and any(x.get('estado') == 'duvida' and x.get('jeito') == 'boas festas' for x in _f), [x.get('pergunta') for x in _f])
+caso('a situação sem etiqueta vai ao Estuda como dúvida; a marcada para o dono, como "dono" — nenhuma entra na memória', any(x.get('estado') == 'duvida' and 'sem-nome' in x['pergunta'] for x in _f) and any(x.get('estado') == 'dono' and 'ver-isso' in x['pergunta'] for x in _f) and not any('sem-nome' in a['assunto'] or 'ver-isso' in a['assunto'] for a in aprende.fichas()))
+caso('o Argus acha a de todos; o jeito em outra língua ("feliz ano novo" na ficha em espanhol da Luna) não é dúvida da portuguesa', (aprende.pronta('argus', 'feliz natal', conta=False) or {}).get('resposta') == 'Feliz Natal, senhor.' and 'feliz ano novo' in next(a for a in aprende.fichas() if a['assunto'].startswith('ano-novo'))['nomes'])
+caso('para o cliente (o site, a visita), só o que é para o cliente', (aprende.pronta('lulinet', '¡Feliz Navidad!', conta=False, quem='cliente') or {}).get('resposta') == '¡Feliz Navidad! ¿En qué le ayudo?' and aprende.pronta('lulinet', 'feliz natal', conta=False, quem='cliente') is None)
+caso('as dúvidas e as marcadas ficam fora da roda do estudo', estudo.escolhe(_f) is None or estudo.escolhe(_f).get('de') != 'colheita')
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

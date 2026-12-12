@@ -320,48 +320,41 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
 
 
-# ---- O MOLDE 1c–1d · a FRASE estudada e o COLHIDO (dono 12/12 05:32 "Sim") ---------------------------------------------------------------
-# O item 'frase' é uma situação de conversa: o motor devolve os JEITOS de dizer (amanhã, os `nomes` da ficha) e N RESPOSTAS diferentes; a
-# TRAVA DO FATO (aprende.cortesia — a mesma do aprender com o uso) tira a resposta com número ou que afirma o que não é cortesia nem
-# {resposta viva}. O resultado NÃO vira lição nem entra em uso (1d, dono 11/12 13:09: "ela vai aprender se vocês injetarem diretamente?"):
-# fica no CADERNO DO COLHIDO (stellaAprendizado/colhido — o mesmo item, estado 'colhido'), separado da fila para a fila continuar leve
-# (o colhido é grande: a colheita de 11/12 tem ~11 mil situações). Quem promove a lição é a régua das frases (as Aulas, a parte seguinte).
+# ---- O MOLDE 1c–1d · a FRASE estudada e a COLHEITA NA MEMÓRIA (dono 12/12 05:32 "Sim"; a memória: 12/12, "colocar a colheita na memória
+# devidamente organizado", "você não vai criar função duplicada") --------------------------------------------------------------------------
+# O item 'frase' é uma situação de conversa: o motor devolve os JEITOS de dizer e N RESPOSTAS diferentes; a TRAVA DO FATO (aprende.cortesia —
+# a mesma do aprender com o uso) tira a resposta com número ou que afirma o que não é cortesia nem {resposta viva}. O que sobra entra na
+# MEMÓRIA pela entrada única (aprende.colhe): a situação vira a ficha e as respostas lições COLHIDAS, que valem só como resposta pronta.
+# (Até 12/12 ficava num caderno à parte, stellaAprendizado/colhido — saiu: a memória é uma só.) O que a memória não decide sozinha vai ao
+# ESTUDA, fora da roda do estudo: o jeito que serve a duas situações e a situação sem etiqueta = 'duvida' (a escola aprende a separar); a
+# marcada para o dono = 'dono'.
 FRASE_N = 10
 PERGUNTA_FRASE = ('Você é a Stella, o cérebro de seis robôs, estudando uma situação de CONVERSA do ofício "%s", em %s: %s\n\nResponda SÓ com '
                   'JSON: {"jeitos": [até 15 jeitos DIFERENTES de a pessoa dizer isso, como gente fala e escreve], "respostas": [%d respostas '
                   'DIFERENTES do robô, curtas, naturais, sem número, sem afirmar nenhum fato da loja nem do sistema]}.')
 
 
-def _arq_colhido(): return os.path.join(os.path.dirname(_arq()), 'colhido.jsonl')
-
-
-def colhidos():
-    """o caderno do COLHIDO: os itens 'frase' com o material (jeitos e respostas), estado 'colhido' — não é lição, não responde a ninguém"""
-    import guarda; return [x for x in guarda.le('stellaAprendizado', 'colhido', _arq_colhido()) if isinstance(x, dict)]
-
-
-def _chave_colhido(x): return (x.get('area'), x.get('lingua'), x.get('situacao') or _normal(x.get('assunto')))
-
-
 def junta_colhido(novos):
-    """põe itens 'frase' colhidos no caderno: a MESMA situação (ofício, língua, situação) não entra duas vezes — os jeitos e as respostas
-    novos se somam aos que ela já tinha, sem repetir. → quantos itens novos"""
-    import guarda
-    with guarda._TRAVA:
-        C = colhidos(); ja = {_chave_colhido(x): x for x in C}; n = 0
-        for x in novos:
-            k = _chave_colhido(x); v = ja.get(k)
-            if v is None:
-                x = dict(x, tipo='frase', estado='colhido'); C.append(x); ja[k] = x; n += 1; continue
-            for campo in ('jeitos', 'respostas'):
-                tem = {_normal(t) for t in v['colhido'].get(campo, [])}
-                v['colhido'][campo] = v['colhido'].get(campo, []) + [t for t in x['colhido'].get(campo, []) if _normal(t) not in tem]
-        guarda.grava('stellaAprendizado', 'colhido', _arq_colhido(), C)
-    return n
+    """as situações colhidas → a memória (aprende.colhe) e o que ela não decide → o Estuda. → {'fichas', 'licoes', 'duvidas', 'estudo'}"""
+    import aprende
+    fica = [x for x in novos if not x.get('ao_dono') and x.get('categoria') != 'sem-etiqueta']
+    r = aprende.colhe(fica); fila = le(); n = 0
+    for d in r['duvidas']:
+        it = poe(fila, d['area'], 'O jeito "%s" serve a %d situações (%s): %s. Qual é a certa?' % (d['jeito'], len(d['fichas']), d['lingua'], ' · '.join(d['fichas'])[:400]),
+                 'medio', 3, 'colheita', tipo='frase')
+        if it: it.update(estado='duvida', jeito=d['jeito'], lingua=d['lingua'], fichas=d['fichas']); n += 1
+    for x in novos:
+        if x in fica: continue
+        it = poe(fila, x['area'], 'A situação colhida "%s" (%s, para %s) %s.' % (x.get('situacao') or x.get('assunto'), x.get('lingua'), x.get('para'),
+                 'foi marcada para o dono olhar' if x.get('ao_dono') else 'não tem etiqueta: a que categoria ela pertence?'), 'medio', 3, 'colheita',
+                 x.get('assunto') or '', tipo='frase')
+        if it: it.update(estado='dono' if x.get('ao_dono') else 'duvida', lingua=x.get('lingua'), para=x.get('para'), colhido=x.get('colhido')); n += 1
+    if n: grava(fila)
+    r['estudo'] = n; return r
 
 
 def faz_frase(item, pensa=None):
-    """estuda UM item 'frase': o motor devolve jeitos e respostas; a trava do fato filtra; o que sobra vai para o COLHIDO (não é lição)."""
+    """estuda UM item 'frase': o motor devolve jeitos e respostas; a trava do fato filtra; o que sobra entra na memória como COLHIDO."""
     import escada, aprende
     lingua = item.get('lingua') or 'pt'
     texto = PERGUNTA_FRASE % (item['area'], 'espanhol' if lingua == 'es' else 'português', item.get('assunto') or item['pergunta'], FRASE_N)
@@ -372,14 +365,14 @@ def faz_frase(item, pensa=None):
     pedido = item.get('assunto') or item['pergunta']
     respostas = [t.strip()[:300] for t in (j.get('respostas') or []) if isinstance(t, str) and aprende.cortesia(t, ' '.join([pedido] + jeitos))]
     if not respostas: return {'estado': 'caiu', 'onde_parou': 'nenhuma resposta passou na trava do fato'}
-    junta_colhido([dict(item, colhido={'jeitos': jeitos, 'respostas': respostas}, de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
-    return {'estado': 'feito', 'onde_parou': 'colhido: %d jeitos, %d respostas (não é lição)' % (len(jeitos), len(respostas))}
+    r = junta_colhido([dict(item, colhido={'jeitos': jeitos, 'respostas': respostas}, de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
+    return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(jeitos), r['licoes'])}
 
 
 def junta_colheita(pasta):
-    """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; o molde: 12/12 05:32 "Sim") entra no caderno do
-    colhido: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/esbocos/stella-estudo/colheita/juntado — já conferidos pelos olhos:
-    fato inventado tirado). Cada situação vira um item 'frase' COLHIDO, não julgado. Roda no PC (o crachá). → quantos itens novos"""
+    """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
+    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/esbocos/stella-estudo/colheita/juntado — já
+    conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
     import glob
     N = []
     for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
