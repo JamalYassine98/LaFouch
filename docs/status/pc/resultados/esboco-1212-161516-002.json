@@ -12,8 +12,27 @@
   "esboco-1212-161516-002"
  ],
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 5.83
+ "gasto_hoje_usd": 5.83,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.04,
+  "cinco_horas": 0.02,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 16:17:13",
+ "minutos": 0.2,
+ "resumo": "** o `docs/APP-MAPA.md` tem **59 linhas de telas** na §2 \"Tela por tela\", contadas à mão nas oito tabelas por grupo (11 + 10 + 7 + 9 + 6 + 4 + 8 + 4). Nem todas estão aprovadas e publicadas: algumas estão em pausa, em gaveta ou superadas. Por isso não é o número de telas aprovadas implementadas. Não mexi em nada.",
+ "voltas": 5,
+ "custo_usd": 0.14173960000000002,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 30432,
+  "cache_read_input_tokens": 104856,
+  "output_tokens": 32,
+  "falas": 4
+ }
 }
