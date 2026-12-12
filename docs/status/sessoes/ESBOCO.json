@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do chat: cartão da conversa acima da barra",
+ "arquivos": [
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797119050.4009662,

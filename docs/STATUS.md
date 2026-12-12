@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço do chat: cartão da conversa acima da barra | work/esbocos/chat-novo |
 
 ## Fila
 
