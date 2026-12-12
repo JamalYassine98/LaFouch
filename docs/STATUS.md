@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | APROVADO 12/12 20:52: o chat novo | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
