@@ -342,8 +342,9 @@ Fora da casa: os esboços de tela do Semp (robos/semp/esboco_*.jpg, p1.py, hoje.
 O que já está feito (12/12, fala 331): a bateria OLHA PARA FRENTE — renascer quando os passos que faltam × o a mais de cada passo passam do
 custo de nascer (`tools/bateria.py`, prova 15/15); o gráfico medido nesta conversa: `bateria-medida.png` (`bateria_gera.py`).
 ### O que o desenho novo muda (planos: "um Argus só, olhos como ferramentas…" e "o Argus lê uma vez e reparte…")
-- Os olhos são ferramentas, não carregam conversa e NÃO renascem. Quem cresce é a conversa do ARGUS com o dono (a que planeja — como esta).
-  Então a bateria mede a conversa do Argus; nos olhos ela não tem o que medir.
+- Os olhos são ferramentas, não carregam conversa e NÃO renascem. Quem cresce é toda SESSÃO DO CLAUDE que conversa com o dono (o Argus
+  quando for sessão, e a ESBOCO e as outras enquanto existirem): cada passo relê a conversa inteira. A bateria mede TODAS elas (corrigido
+  na conversa de 12/12: "E se eu elaborar idéias com os outros robôs? E vocês?"). Os robôs não: ver "OS ROBÔS GUARDAM NA HORA", abaixo.
 ### As três melhorias
 1. OS PASSOS QUE FALTAM VÊM DO PLANO: o Argus reparte o trabalho em partes (até 8); o que falta = as partes que faltam × o tamanho de uma
    parte, medido nas que ele já fez (cada parte começa num `status.py comeco` e acaba no `fim` — o que a bateria já conta). Some a média
@@ -357,7 +358,31 @@ custo de nascer (`tools/bateria.py`, prova 15/15); o gráfico medido nesta conve
    decisões, o plano e a parte em que está — FENIX.md passo 0–1), cria a tarefa "Fênix — ARGUS" e avisa o dono numa linha. Nunca no meio
    de uma parte. O dono pode dizer "não renasce agora" (a bateria anota e pergunta de novo só no próximo intervalo).
 ### O que o dono decide
-1. A bateria mede só a conversa do Argus (os olhos não renascem) — é isso?  2. O Argus renasce sozinho, avisando numa linha, ou pergunta antes?
+1. RESPONDIDA (12/12): a bateria mede toda sessão do Claude que conversa com o dono; os robôs ficam com os planos na hora.  2. O Argus renasce sozinho, avisando numa linha, ou pergunta antes?
 ### Como se confere
 A prova da bateria (as três: o plano, o preço refeito, o renascer só no intervalo) e o gráfico refeito. O que vale: a próxima vez que a
 conversa do Argus pesar, o dono vê o aviso e a nova chegando.
+
+## OS ROBÔS GUARDAM NA HORA (ESBOCO 12/12 — o dono: "E o semp que eu elaborar idéias de marketing com ele?" · "Sim, é uma boa idéia") — ESBOÇO, ESPERANDO O DONO
+### O que foi lido
+- O robô (vigia → o motor) lê a cada mensagem só as ÚLTIMAS 12 falas com o dono (`cerebro/memoria.py recente`, n=12) + as lições. Não pesa
+  (não precisa de bateria), mas numa elaboração longa a ideia da fala 1 sai da vista dele na fala 13 — fica no registro e ele não relê.
+- Nenhum robô escreve na memória dos planos: lá só há `argus.md` e `elia.md`, escritos pelas sessões.
+### A proposta — a memória dos planos (que já existe), usada pelos robôs; a mesma ideia da Fênix: guardar na hora
+1. GUARDAR: quando o dono diz uma ideia, uma decisão ou uma correção, o motor do robô devolve, junto da resposta, `{"anota": {"assunto":
+   "…", "tipo": "proposta|decisão|correção"}}` (o mesmo jeito do `recado` e do `chama` que já existem). O vigia guarda com
+   `planos.guarda(<ofício do robô>, assunto, <a fala EXATA do dono>, …)` — as palavras dele, não as do motor.
+2. LER: antes de responder, o robô recebe o cartão do assunto em que está (`planos.cartao(<ofício>, <assunto>)`) junto das 12 falas —
+   o começo da elaboração volta à vista, sem reler a conversa inteira.
+3. O ASSUNTO: hoje, o motor diz o assunto (a lista dos assuntos daquele ofício vai na ficha, para ele reusar o nome em vez de criar
+   outro). Quando o LEITOR DA FRASE existir, é ele quem diz — a mesma troca de uma linha da colheita na memória.
+4. ONDE MORA (o ponto técnico): os planos hoje são um arquivo do projeto (as sessões leem pelo git); o robô que roda na nuvem não escreve
+   no projeto. Proposta: os planos passam pela porta do cérebro (`guarda.py`, como as lições), e o arquivo do projeto vira a cópia que as
+   sessões leem. Isso pede uma regra nova no firestore.rules (como o "colhido") — a ESBOCO só tem a autorização para a regra de teste do
+   banco de falas; para esta, o dono libera ou a NUVEM faz.
+5. Vale para os cinco robôs que conversam (Titan, Semp, Lulinet, Laulinet, Elia) e para o Argus robô.
+### O que o dono decide
+1. O robô anota sozinho (e o senhor confere os planos depois) ou pergunta "anoto isso?" antes?  2. O senhor libera a regra nova na nuvem (4)?
+### Como se confere
+Aqui: a prova do vigia com uma conversa de 20 falas com o Semp (a ideia da fala 1 aparece na resposta da fala 20). O que vale: o senhor
+elaborando uma campanha com o Semp no app.

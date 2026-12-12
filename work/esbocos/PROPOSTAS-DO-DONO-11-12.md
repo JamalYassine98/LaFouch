@@ -1250,3 +1250,13 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Então falar com você gasta mais do que você renascer e falar com o novo fenix?
 (Contexto: a sessão disse que não exatamente — renascer só compensa se faltarem mais de ~58 passos — e achou o defeito: a regra olha o já gasto, que não volta; o certo é olhar os passos que faltam.)
 > Sim, de essa melhoria na bateria
+
+332 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão viu na última versão do Argus (olhos = ferramentas, não renascem) que a bateria mede a conversa do Argus e perguntou se a bateria mede só ela.
+> Antes de renascer quero ver duas coisas: / O Argus vai precisar dessa bateria? E como poder melhora-la?
+> So toma cuidado para analizar a última versão do Argus que estamos construindo
+> Sim
+> E se eu elaborar idéias com os outros robôs? E vocês?
+(Contexto: a sessão: os robôs leem só as últimas 12 falas — não pesam; as sessões do Claude pesam — a bateria vale para todas.)
+> Mesmo? E o semp que eu elaborar idéias de marketing com ele?
+(Contexto: a sessão: o Semp não pesa, mas ESQUECE o começo depois de 12 falas e nenhum robô anota nos planos; propôs os robôs guardarem na hora nos planos e lerem o cartão do assunto antes de responder.)
+> Sim, é uma boa idéia

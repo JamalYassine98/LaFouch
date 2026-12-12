@@ -230,3 +230,5 @@
 
 ## a bateria e a fênix
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — a bateria olha PARA FRENTE: renascer quando os passos que faltam × o a mais de cada passo passam do custo de nascer (antes: o já gasto ≥ nascer) · toca: todos) “Sim, de essa melhoria na bateria” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 331
+- [elaborada] correção (12/12/2026 · sessão ESBOCO (fênix) — a bateria mede toda sessão do Claude; os robôs não pesam mas esquecem depois de 12 falas · toca: todos) “E se eu elaborar idéias com os outros robôs? E vocês? / Mesmo? E o semp que eu elaborar idéias de marketing com ele?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 332
+- [elaborada] decisão (12/12/2026 · sessão ESBOCO (fênix) — os robôs guardam na hora nos planos e leem o cartão do assunto antes de responder (esboço em sessoes-potenciadas/ESBOCO.md, OS ROBÔS GUARDAM NA HORA) · toca: todos) “Sim, é uma boa idéia” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 332
