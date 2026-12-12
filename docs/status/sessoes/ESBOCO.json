@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "decisão 1 do dono (para quem) no esboço",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797071565.8582592,
+   "r": "decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente"
+  },
   {
    "t": 1797071155.6063025,
    "r": "esboço da colheita na memória refeito pela ficha — esperando o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1797052883.273593,
    "r": "A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono"
-  },
-  {
-   "t": 1797039695.0009584,
-   "r": "mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app"
   }
  ],
  "leu": 1797071562.643816,
@@ -59,6 +55,6 @@
   "passos": 128,
   "renascer": false,
   "motivo": null,
-  "em": 1797071563.380816
+  "em": 1797071565.8804653
  }
 }
