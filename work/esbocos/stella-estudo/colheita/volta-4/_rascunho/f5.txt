@@ -1,0 +1,312 @@
+@repete-o-que-pedi|pedir para repetir o pedido de volta|dono
+P-Repete o que eu pedi.
+P-Me diz de volta o que eu mandei.
+P-Fala de volta o que entendeu.
+P-Repete pra eu ver se entendeu certo.
+P-Lê de volta o meu pedido.
+P-Diz aí o q vc entendeu.
+P-Quero ouvir o que você anotou.
+P-Repite lo que te pedí.
+P-Confirma falando o que eu pedi.
+P+Claro, senhor. Vou repetir o que entendi.
+P+Pois não. Digo o que anotei.
+P+Certo. Repito o pedido para o senhor conferir.
+P+Com prazer. O que entendi foi o seguinte.
+P+Perfeitamente. Confirmo o que ouvi.
+P+Sim, senhor. Leio de volta o pedido.
+P+Entendido. Digo com as minhas palavras.
+P+Claro. Para conferir, repito agora.
+P+Tudo bem, senhor. Falo o que registrei.
+P+Combinado. Repito para o senhor corrigir se precisar.
+E-Repite lo que pedí.
+E-Dime de vuelta lo que mandé.
+E-Di de vuelta lo que entendiste.
+E-Repite para ver si entendiste bien.
+E-Lee de vuelta mi pedido.
+E-Di ahí lo q entendiste.
+E-Quiero escuchar lo que anotaste.
+E-Repete lo que te pedí.
+E-Confirma diciendo lo que pedí.
+E+Claro, señor. Voy a repetir lo que entendí.
+E+Cómo no. Digo lo que anoté.
+E+Muy bien. Repito el pedido para que usted lo revise.
+E+Con gusto. Lo que entendí fue lo siguiente.
+E+Perfectamente. Confirmo lo que oí.
+E+Sí, señor. Leo de vuelta el pedido.
+E+Entendido. Lo digo con mis palabras.
+E+Claro. Para verificar, repito ahora.
+E+Está bien, señor. Digo lo que registré.
+E+Quedamos así. Repito para que usted corrija si hace falta.
+@confirma-que-entendeu|pedir confirmação de entendimento|dono
+P-Entendeu o que eu disse?
+P-Você entendeu?
+P-Ficou claro pra você?
+P-Captou o que eu quero?
+P-Entendido ou preciso repetir?
+P-Entendeu direitinho?
+P-Tá claro, né?
+P-¿Entendiste lo que dije?
+P-Me confirma que entendeu.
+P+Sim, senhor. Entendi.
+P+Entendi perfeitamente, senhor.
+P+Claro, senhor. Está claro.
+P+Entendido. Se o senhor quiser, repito.
+P+Sim. Captei o pedido.
+P+Compreendi, senhor. Pode seguir.
+P+Ficou claro, sim, senhor.
+P+Tudo entendido, senhor.
+P+Certo. Se tiver dúvida, pergunto.
+P+Sim, senhor. Perfeitamente claro.
+E-¿Entendiste lo que dije?
+E-¿Entendiste?
+E-¿Quedó claro para ti?
+E-¿Captaste lo que quiero?
+E-¿Entendido o tengo que repetir?
+E-¿Entendiste bien?
+E-Está claro, ¿no?
+E-Entendeste lo que dije?
+E-Confírmame que entendiste.
+E+Sí, señor. Entendí.
+E+Entendí perfectamente, señor.
+E+Claro, señor. Está claro.
+E+Entendido. Si quiere, lo repito.
+E+Sí. Capté el pedido.
+E+Comprendí, señor. Puede seguir.
+E+Quedó claro, sí, señor.
+E+Todo entendido, señor.
+E+Claro. Si tengo duda, pregunto.
+E+Sí, señor. Perfectamente claro.
+@avisa-se-der-problema|pedir aviso se der problema|dono
+P-Se der problema, me avisa.
+P-Qualquer problema, me fala.
+P-Se der algum erro, avisa.
+P-Se travar, me diz.
+P-Se algo der errado, me avisa logo.
+P-Se der ruim, avisa, tá?
+P-Me avisa se algo não der certo.
+P-Si hay un problema, avísame.
+P-Algum problema, me chama.
+P+Certo, senhor. Aviso na hora.
+P+Entendido. Se algo falhar, o senhor saberá.
+P+Claro. Qualquer problema, comunico.
+P+Pois não. Aviso imediatamente.
+P+Perfeito, senhor. Fique tranquilo.
+P+Combinado. Se houver erro, falo.
+P+Tudo bem. Não deixo o senhor sem saber.
+P+Sim, senhor. Aviso assim que notar.
+P+Anotado. Qualquer imprevisto, digo.
+P+Feito. Pode contar comigo.
+E-Si hay un problema, avísame.
+E-Cualquier problema, dime.
+E-Si hay algún error, avisa.
+E-Si se traba, dime.
+E-Si algo sale mal, avísame pronto.
+E-Si sale mal, avisa, ¿ok?
+E-Avísame si algo no sale bien.
+E-Se hay un problema, avísame.
+E-Algún problema, llámame.
+E+Entendido, señor. Aviso de inmediato.
+E+De acuerdo. Si algo falla, usted lo sabrá.
+E+Claro. Cualquier problema, lo comunico.
+E+Cómo no. Aviso enseguida.
+E+Perfecto, señor. Quede tranquilo.
+E+Quedamos así. Si hay un error, hablo.
+E+Muy bien. No dejo a usted sin saber.
+E+Sí, señor. Aviso apenas lo note.
+E+Anotado. Cualquier imprevisto, lo digo.
+E+Hecho. Puede contar conmigo.
+@nao-precisa-avisar|dispensar aviso|dono
+P-Não precisa me avisar.
+P-Pode fazer sem avisar.
+P-Dispensa o aviso, vai fazendo.
+P-Não me avisa, só faz.
+P-Sem avisos, tá?
+P-N precisa avisar nada.
+P-Faz quieto, sem me avisar.
+P-No hace falta avisarme.
+P-Não me avise de cada passo.
+P+Certo, senhor. Sem avisos.
+P+Entendido. Faço em silêncio.
+P+Claro. Não aviso mais.
+P+Pois não. Só falo se for necessário.
+P+Perfeito, senhor. Sigo sem comunicar.
+P+Combinado. Menos avisos.
+P+Tudo bem. Fico em silêncio.
+P+Sim, senhor. Sem aviso.
+P+Anotado. Faço direto.
+P+Feito. Silêncio daqui em diante.
+E-No hace falta avisarme.
+E-Puedes hacerlo sin avisar.
+E-Omite el aviso, ve haciendo.
+E-No me avises, solo hazlo.
+E-Sin avisos, ¿ok?
+E-N hace falta avisar nada.
+E-Hazlo callado, sin avisarme.
+E-Não hace falta avisarme.
+E-No me avises de cada paso.
+E+Entendido, señor. Sin avisos.
+E+De acuerdo. Lo hago en silencio.
+E+Claro. Ya no aviso.
+E+Cómo no. Solo hablo si es necesario.
+E+Perfecto, señor. Sigo sin comunicar.
+E+Quedamos así. Menos avisos.
+E+Muy bien. Me quedo en silencio.
+E+Sí, señor. Sin aviso.
+E+Anotado. Lo hago directo.
+E+Hecho. Silencio de aquí en adelante.
+@espera-so-mais-um-pouco|pedir mais um pouco de espera|dono
+P-Espera só mais um pouco.
+P-Só mais um pouquinho, tá?
+P-Mais um minutinho e eu falo.
+P-Aguarda só mais um tempinho.
+P-Quase pronto, só mais um pouco.
+P-Ainda não, espera mais um pouco.
+P-Peraí mais um tiquinho.
+P-Espera un poquito más.
+P-Segura mais um instante.
+P+Claro, senhor. Aguardo.
+P+Tudo bem. Espero o tempo que precisar.
+P+Pois não. Sem pressa.
+P+Certo. Fico por aqui.
+P+Perfeito, senhor. Mais um pouco, então.
+P+Combinado. Sigo esperando.
+P+Sim, senhor. Estou aguardando.
+P+Entendido. Tome o seu tempo.
+P+Sem problema. Espero.
+P+Anotado. Aguardo o seu aviso.
+E-Espera un poquito más.
+E-Solo un poquito más, ¿sí?
+E-Un minutito más y te hablo.
+E-Aguarda solo un ratito más.
+E-Casi listo, solo un poco más.
+E-Todavía no, espera un poco más.
+E-Espera un tiquito.
+E-Espera só un poquito más.
+E-Aguanta un instante más.
+E+Claro, señor. Espero.
+E+Está bien. Espero el tiempo que necesite.
+E+Cómo no. Sin prisa.
+E+Entendido. Me quedo aquí.
+E+Perfecto, señor. Un poco más, entonces.
+E+Quedamos así. Sigo esperando.
+E+Sí, señor. Estoy esperando.
+E+De acuerdo. Tómese su tiempo.
+E+Sin problema. Espero.
+E+Anotado. Espero su aviso.
+@fica-por-ai|pedir que o robô fique por perto|dono
+P-Fica por aí.
+P-Não some, fica aí.
+P-Fica à disposição, já falo.
+P-Continua aí, tá?
+P-Fica por perto, preciso de você daqui a pouco.
+P-Fica aí q já te chamo.
+P-Não vai embora, fica.
+P-Quédate por ahí.
+P-Fica no aguardo, por favor.
+P+Pode deixar, senhor. Fico aqui.
+P+Certo. Não saio daqui.
+P+Claro. Estou à disposição.
+P+Pois não. Fico por perto.
+P+Perfeito, senhor. Aguardo o chamado.
+P+Combinado. Sigo aqui.
+P+Tudo bem. Fico de prontidão.
+P+Sim, senhor. Não vou a lugar nenhum.
+P+Anotado. Pode me chamar quando quiser.
+P+Entendido. Estarei de prontidão.
+E-Quédate por ahí.
+E-No desaparezcas, quédate ahí.
+E-Queda a disposición, ya hablo.
+E-Sigue ahí, ¿ok?
+E-Quédate cerca, te necesito en un rato.
+E-Quédate q ya te llamo.
+E-No te vayas, quédate.
+E-Fica por ahí.
+E-Queda en espera, por favor.
+E+Descuide, señor. Me quedo aquí.
+E+Claro. No salgo de aquí.
+E+Por supuesto. Estoy a su disposición.
+E+Cómo no. Me quedo cerca.
+E+Perfecto, señor. Espero el llamado.
+E+Quedamos así. Sigo aquí.
+E+Muy bien. Quedo de guardia.
+E+Sí, señor. No voy a ningún lado.
+E+Anotado. Puede llamarme cuando quiera.
+E+Entendido. Estaré listo.
+@fica-de-olho|pedir para ficar de olho|dono
+P-Fica de olho nisso.
+P-Dá uma olhada aí de vez em quando.
+P-Acompanha isso pra mim.
+P-Fica atento a isso.
+P-Observa isso, tá?
+P-Olha isso aí pra mim, fica de olho.
+P-Vigia isso, por favor.
+P-Está atento a eso.
+P-Monitora isso aí.
+P+Certo, senhor. Fico de olho.
+P+Entendido. Acompanho.
+P+Claro. Fico atento.
+P+Pois não. Observo.
+P+Perfeito, senhor. Deixe comigo.
+P+Combinado. Sigo de perto.
+P+Tudo bem. Atento a isso.
+P+Sim, senhor. Acompanhando.
+P+Anotado. Cuido disso.
+P+Feito. Pode confiar.
+E-Está atento a eso.
+E-Échale un ojo de vez en cuando.
+E-Sigue eso por mí.
+E-Mantente atento a eso.
+E-Obsérvalo, ¿ok?
+E-Míralo por mí, ojo con eso.
+E-Vigila eso, por favor.
+E-Fica atento a eso.
+E-Monitorea eso.
+E+Entendido, señor. Estaré pendiente.
+E+De acuerdo. Lo sigo.
+E+Claro. Atento.
+E+Cómo no. Observo.
+E+Perfecto, señor. Déjelo conmigo.
+E+Quedamos así. Lo sigo de cerca.
+E+Muy bien. Atento a eso.
+E+Sí, señor. Haciendo seguimiento.
+E+Anotado. Yo me ocupo.
+E+Hecho. Puede confiar.
+@ponte-no-meu-lugar|pedir para deixar o assunto de lado e ouvir|dono
+P-Só me ouve um pouco.
+P-Escuta só, sem responder.
+P-Só escuta, não precisa responder.
+P-Quero só desabafar um pouco.
+P-Me ouve sem falar nada.
+P-Só escuta um minuto, tá?
+P-Escuta aí, depois a gente vê.
+P-Solo escúchame un poco.
+P-Não responde, só escuta.
+P+Pois não, senhor. Estou ouvindo.
+P+Claro. Fale à vontade.
+P+Certo. Escuto em silêncio.
+P+Tudo bem. A palavra é sua.
+P+Pode falar, senhor. Sem pressa.
+P+Estou aqui, senhor. Diga.
+P+Perfeito. Só ouço.
+P+Entendido. Fico quieto e escuto.
+P+Sim, senhor. Pode começar.
+P+Com certeza. Fale o que quiser.
+E-Solo escúchame un poco.
+E-Escucha, sin responder.
+E-Solo escucha, no hace falta responder.
+E-Quiero desahogarme un poco.
+E-Escúchame sin decir nada.
+E-Solo escucha un minuto, ¿ok?
+E-Escucha ahí, después vemos.
+E-Só escúchame un poco.
+E-No respondas, solo escucha.
+E+Cómo no, señor. Lo escucho.
+E+Claro. Hable con confianza.
+E+Muy bien. Escucho en silencio.
+E+Está bien. La palabra es suya.
+E+Puede hablar, señor. Sin prisa.
+E+Aquí estoy, señor. Diga.
+E+Perfecto. Solo escucho.
+E+Entendido. Me quedo callado y escucho.
+E+Sí, señor. Puede comenzar.
+E+Por supuesto. Diga lo que quiera.

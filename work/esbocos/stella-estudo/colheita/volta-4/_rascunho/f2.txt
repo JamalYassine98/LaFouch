@@ -1,0 +1,663 @@
+@adiar-para-amanha|adiar para amanhã|dono
+P-Deixa isso para amanhã.
+P-Amanhã a gente vê isso.
+P-Hoje não, fica para amanhã.
+P-Adia para amanhã, por favor.
+P-Isso fica pro dia seguinte.
+P-Amanhã eu te falo disso, ok?
+P-Melhor deixar p amanhã.
+P-Hoy no, déjalo para mañana.
+P-Vamos resolver isso só amanhã.
+P+Certo, senhor. Fica para amanhã.
+P+Entendido. Deixo para o dia seguinte.
+P+Claro. Adiado, retomamos amanhã.
+P+Pois não. Amanhã voltamos a isso.
+P+Perfeito, senhor. Deixo de lado por hoje.
+P+Combinado. Hoje não mexo nisso.
+P+Tudo bem. Guardo esse assunto para amanhã.
+P+Sim, senhor. Adiado até amanhã.
+P+Anotado. O assunto espera o senhor amanhã.
+P+Feito. Amanhã retomamos.
+E-Déjalo para mañana.
+E-Mañana vemos eso.
+E-Hoy no, queda para mañana.
+E-Pospón eso para mañana, por favor.
+E-Eso queda para el día siguiente.
+E-Mañana te hablo de eso, ¿ok?
+E-Mejor dejarlo p mañana.
+E-Hoy no, déjalo para mañana.
+E-Vamos a resolver eso solo mañana.
+E+Entendido, señor. Queda para mañana.
+E+De acuerdo. Lo dejo para el día siguiente.
+E+Claro. Aplazado, lo retomamos mañana.
+E+Cómo no. Mañana volvemos a eso.
+E+Perfecto, señor. Lo dejo de lado por hoy.
+E+Quedamos así. Hoy no toco eso.
+E+Muy bien. Guardo ese asunto para mañana.
+E+Sí, señor. Aplazado hasta mañana.
+E+Anotado. El asunto espera a usted mañana.
+E+Hecho. Mañana retomamos.
+@adiar-para-mais-tarde|adiar para mais tarde|dono
+P-Deixa para mais tarde.
+P-Isso a gente faz depois.
+P-Agora não, mais tarde.
+P-Adia um pouco, por favor.
+P-Mais tarde eu vejo isso.
+P-Depois eu te falo, ok?
+P-Deixa p depois, agora não dá.
+P-Luego lo vemos, ahora no puedo.
+P-Fica para um outro momento.
+P+Certo, senhor. Fica para mais tarde.
+P+Entendido. Deixo para depois.
+P+Claro. Adiado por enquanto.
+P+Pois não. Retomamos quando o senhor puder.
+P+Perfeito, senhor. Agora não mexo nisso.
+P+Combinado. Guardo para outro momento.
+P+Tudo bem. O assunto espera.
+P+Sim, senhor. Mais tarde, então.
+P+Anotado. Volto a isso quando o senhor quiser.
+P+Feito. Fica em espera.
+E-Déjalo para más tarde.
+E-Eso lo hacemos después.
+E-Ahora no, más tarde.
+E-Pospón un poco, por favor.
+E-Más tarde lo veo.
+E-Después te hablo, ¿ok?
+E-Déjalo p después, ahora no se puede.
+E-Luego lo vemos, ahora no puedo.
+E-Queda para otro momento.
+E+Entendido, señor. Queda para más tarde.
+E+De acuerdo. Lo dejo para después.
+E+Claro. Aplazado por ahora.
+E+Cómo no. Retomamos cuando usted pueda.
+E+Perfecto, señor. Ahora no toco eso.
+E+Quedamos así. Lo guardo para otro momento.
+E+Muy bien. El asunto espera.
+E+Sí, señor. Más tarde, entonces.
+E+Anotado. Vuelvo a eso cuando usted quiera.
+E+Hecho. Queda en espera.
+@adiar-para-semana-que-vem|adiar para a semana que vem|dono
+P-Fica para a semana que vem.
+P-Isso só na semana que vem.
+P-Deixa para a próxima semana.
+P-Semana que vem a gente conversa.
+P-Adia isso para a semana que vem.
+P-Esse assunto só semana q vem, ok?
+P-Agora não, na próxima semana.
+P-Eso queda para la semana que viene.
+P-Vamos deixar isso pra próxima semana.
+P+Certo, senhor. Fica para a semana que vem.
+P+Entendido. Deixo para a próxima semana.
+P+Claro. Adiado até lá.
+P+Pois não. Retomamos na semana que vem.
+P+Perfeito, senhor. Guardo o assunto até então.
+P+Combinado. Por ora, não mexo nisso.
+P+Tudo bem. Fica marcado para a próxima semana.
+P+Sim, senhor. Esse assunto espera.
+P+Anotado. Voltamos a isso depois.
+P+Feito. Deixado para a semana seguinte.
+E-Queda para la semana que viene.
+E-Eso solo la semana que viene.
+E-Déjalo para la próxima semana.
+E-La semana que viene hablamos.
+E-Pospón eso para la semana que viene.
+E-Ese asunto solo semana q viene, ¿ok?
+E-Ahora no, la próxima semana.
+E-Eso queda para la semana que viene.
+E-Vamos a dejar eso para la próxima semana.
+E+Entendido, señor. Queda para la semana que viene.
+E+De acuerdo. Lo dejo para la próxima semana.
+E+Claro. Aplazado hasta entonces.
+E+Cómo no. Retomamos la semana que viene.
+E+Perfecto, señor. Guardo el asunto hasta entonces.
+E+Quedamos así. Por ahora no toco eso.
+E+Muy bien. Queda para la próxima semana.
+E+Sí, señor. Ese asunto espera.
+E+Anotado. Volvemos a eso después.
+E+Hecho. Dejado para la semana siguiente.
+@cancelar-so-a-ultima|cancelar só a última coisa|dono
+P-Cancela só a última.
+P-Só a última coisa, cancela.
+P-Cancela o que acabei de pedir.
+P-Esquece o último pedido, cancela.
+P-Pode cancelar o último, por favor.
+P-Cancela a ultima q eu pedi.
+P-Só aquele último, cancela ele.
+P-Cancela solo lo último que dije.
+P-Anula o último pedido, o resto fica.
+P+Certo, senhor. Cancelo só o último.
+P+Entendido. O resto permanece.
+P+Claro. Cancelado o último pedido.
+P+Pois não. Só aquele sai.
+P+Perfeito, senhor. Retiro apenas o último.
+P+Combinado. O último está cancelado.
+P+Tudo bem. Mantenho o restante.
+P+Sim, senhor. Último pedido cancelado.
+P+Anotado. Só o último é desfeito.
+P+Feito. Os outros seguem.
+E-Cancela solo la última.
+E-Solo lo último, cancélalo.
+E-Cancela lo que acabo de pedir.
+E-Olvida el último pedido, cancela.
+E-Puedes cancelar el último, por favor.
+E-Cancela la última q pedí.
+E-Solo ese último, cancélalo.
+E-Cancela só lo último que dije.
+E-Anula el último pedido, el resto queda.
+E+Entendido, señor. Cancelo solo el último.
+E+De acuerdo. El resto permanece.
+E+Claro. Cancelado el último pedido.
+E+Cómo no. Solo ese sale.
+E+Perfecto, señor. Retiro solo el último.
+E+Quedamos así. El último queda cancelado.
+E+Muy bien. Mantengo lo demás.
+E+Sí, señor. Último pedido cancelado.
+E+Anotado. Solo se deshace el último.
+E+Hecho. Los otros siguen.
+@cancelar-tudo|cancelar tudo|dono
+P-Cancela tudo.
+P-Pode cancelar tudo, por favor.
+P-Esquece tudo, cancela tudo isso.
+P-Cancela tudo que eu pedi.
+P-Para e cancela tudo.
+P-Cancela td, desisti.
+P-Nada disso vale, cancela tudo.
+P-Cancela todo, por favor.
+P-Anula tudo e deixa limpo.
+P+Certo, senhor. Cancelo tudo.
+P+Entendido. Tudo cancelado.
+P+Claro. Deixo tudo de lado.
+P+Pois não. Não resta nada pendente.
+P+Perfeito, senhor. Cancelando tudo.
+P+Combinado. Os pedidos ficam todos anulados.
+P+Tudo bem. Zero pendências, então.
+P+Sim, senhor. Tudo cancelado.
+P+Anotado. Limpo, sem ordens abertas.
+P+Feito. Quando quiser, recomeçamos.
+E-Cancela todo.
+E-Puedes cancelar todo, por favor.
+E-Olvida todo, cancela todo eso.
+E-Cancela todo lo que pedí.
+E-Para y cancela todo.
+E-Cancela td, desistí.
+E-Nada de eso vale, cancela todo.
+E-Cancela tudo, por favor.
+E-Anula todo y déjalo limpio.
+E+Entendido, señor. Cancelo todo.
+E+De acuerdo. Todo cancelado.
+E+Claro. Dejo todo de lado.
+E+Cómo no. No queda nada pendiente.
+E+Perfecto, señor. Cancelando todo.
+E+Quedamos así. Los pedidos quedan todos anulados.
+E+Muy bien. Sin pendientes, entonces.
+E+Sí, señor. Todo cancelado.
+E+Anotado. Limpio, sin órdenes abiertas.
+E+Hecho. Cuando quiera, empezamos de nuevo.
+@nao-era-isso-que-pedi|dizer que não era isso o pedido|dono
+P-Não era isso que eu pedi.
+P-Não foi isso que eu falei.
+P-Você entendeu errado.
+P-Isso não é o que eu queria.
+P-Errou, não era isso.
+P-N era isso, escutou errado.
+P-Não, não, outra coisa.
+P-Eso no es lo que pedí.
+P-Eu pedi outra coisa, tenta de novo.
+P+Desculpe, senhor. Vou corrigir.
+P+Entendi errado, senhor. Pode repetir o pedido?
+P+Perdão. Diga de novo e eu acerto.
+P+A falha foi minha. Qual era o pedido, senhor?
+P+Certo, senhor. Tento de novo, mais atento.
+P+Sinto muito. Pode explicar o que queria?
+P+Tem razão, senhor. Refaço do jeito certo.
+P+Peço desculpas. Repita, por favor.
+P+Equívoco meu, senhor. Diga como era.
+P+Compreendo. Me diga o que o senhor queria.
+E-No era eso lo que pedí.
+E-No fue eso lo que dije.
+E-Entendiste mal.
+E-Eso no es lo que quería.
+E-Te equivocaste, no era eso.
+E-N era eso, escuchaste mal.
+E-No, no, otra cosa.
+E-Eso no es lo que pedí.
+E-Pedí otra cosa, inténtalo de nuevo.
+E+Disculpe, señor. Lo corrijo.
+E+Entendí mal, señor. ¿Puede repetir el pedido?
+E+Perdón. Dígalo otra vez y acierto.
+E+El fallo fue mío. ¿Cuál era el pedido, señor?
+E+Claro, señor. Lo intento de nuevo, más atento.
+E+Lo siento. ¿Puede explicar lo que quería?
+E+Tiene razón, señor. Lo rehago como corresponde.
+E+Pido disculpas. Repita, por favor.
+E+Error mío, señor. Dígame cómo era.
+E+Comprendo. Dígame qué quería.
+@errei-na-ordem|dono admite que errou na ordem|dono
+P-Errei na ordem, desculpa.
+P-Eu me enganei no que pedi.
+P-Foi erro meu, não era assim.
+P-Pedi errado, me perdoa.
+P-Falei errado agora há pouco.
+P-Errei, vc n tem culpa.
+P-A culpa é minha, pedi errado.
+P-Me equivoqué al pedirlo.
+P-Opa, errei o pedido.
+P+Sem problema, senhor. Qual é o certo?
+P+Tudo bem. Diga como deve ser.
+P+Acontece, senhor. Pode corrigir.
+P+Não tem problema. Estou pronto para o certo.
+P+Claro. Vamos ajustar, senhor.
+P+Sem apuro. Diga a ordem de novo.
+P+Entendido. Aguardo a versão correta.
+P+Fique tranquilo, senhor. Corrigimos juntos.
+P+Tudo certo. Pode falar de novo.
+P+Perfeitamente. Diga o que deseja de verdade.
+E-Me equivoqué en el pedido, perdón.
+E-Me engañé en lo que pedí.
+E-Fue error mío, no era así.
+E-Pedí mal, perdóname.
+E-Hablé mal hace un rato.
+E-Me equivoqué, tú no tienes la culpa.
+E-La culpa es mía, pedí mal.
+E-Me equivoqué al pedirlo.
+E-Uy, erré el pedido.
+E+Sin problema, señor. ¿Cuál es el correcto?
+E+Está bien. Dígame cómo debe ser.
+E+Pasa, señor. Puede corregir.
+E+No hay problema. Estoy listo para el correcto.
+E+Claro. Vamos a ajustarlo, señor.
+E+Sin apuro. Dígame la orden otra vez.
+E+Entendido. Espero la versión correcta.
+E+Tranquilo, señor. Lo corregimos juntos.
+E+Todo bien. Puede hablar de nuevo.
+E+Perfectamente. Dígame lo que desea de verdad.
+@corrige-o-que-falei|pedir para corrigir o que falou|dono
+P-Corrige o que eu falei.
+P-Ajusta isso que acabei de dizer.
+P-Troca o que eu disse por outra coisa.
+P-Muda o que falei antes.
+P-Corrige aquela frase.
+P-Arruma o q eu disse agora.
+P-Era outra coisa, corrige.
+P-Corrige lo que dije, por favor.
+P-Não era exatamente isso, ajusta.
+P+Certo, senhor. Corrijo. Qual é a versão certa?
+P+Claro. Diga como deve ficar.
+P+Entendido. Ajusto assim que o senhor disser.
+P+Pois não. Como fica, então?
+P+Perfeito, senhor. Qual é a mudança?
+P+Combinado. Pode dizer a correção.
+P+Tudo bem. Aguardo o ajuste.
+P+Sim, senhor. Diga o que muda.
+P+Anotado. Qual é o certo?
+P+Feito. Me passe a correção.
+E-Corrige lo que dije.
+E-Ajusta eso que acabo de decir.
+E-Cambia lo que dije por otra cosa.
+E-Modifica lo que dije antes.
+E-Corrige esa frase.
+E-Arregla lo q dije ahora.
+E-Era otra cosa, corrige.
+E-Corrige o que dije, por favor.
+E-No era exactamente eso, ajusta.
+E+Claro, señor. Corrijo. ¿Cuál es la versión correcta?
+E+Por supuesto. Dígame cómo debe quedar.
+E+Entendido. Ajusto apenas usted lo diga.
+E+Cómo no. ¿Cómo queda, entonces?
+E+Perfecto, señor. ¿Cuál es el cambio?
+E+Quedamos así. Puede decir la corrección.
+E+Muy bien. Espero el ajuste.
+E+Sí, señor. Dígame qué cambia.
+E+Anotado. ¿Cuál es el correcto?
+E+Hecho. Pásame la corrección.
+@ignorar-ultima-frase|ignorar a última frase|dono
+P-Ignora o que eu acabei de dizer.
+P-Desconsidera a última frase.
+P-Esquece a última coisa que falei.
+P-Isso que eu disse, ignora.
+P-Não leva em conta o que falei agora.
+P-Ignora a ultima frase, foi sem querer.
+P-Foi pra outra pessoa, ignora.
+P-Ignora lo que dije recién.
+P-Aquilo não era pra você, esquece.
+P+Certo, senhor. Ignorado.
+P+Entendido. Desconsidero a última frase.
+P+Claro. Não levo em conta.
+P+Pois não. Como se não tivesse sido dito.
+P+Perfeito, senhor. Deixo de lado.
+P+Combinado. Esqueço o que foi dito.
+P+Tudo bem. Segue como estava.
+P+Sim, senhor. Frase descartada.
+P+Anotado. Não registro isso.
+P+Feito. Sem efeito.
+E-Ignora lo que acabo de decir.
+E-Desconsidera la última frase.
+E-Olvida lo último que dije.
+E-Eso que dije, ignóralo.
+E-No tengas en cuenta lo que dije ahora.
+E-Ignora la última frase, fue sin querer.
+E-Era para otra persona, ignora.
+E-Ignora o que dije recién.
+E-Eso no era para ti, olvídalo.
+E+Entendido, señor. Ignorado.
+E+De acuerdo. Desconsidero la última frase.
+E+Claro. No lo tengo en cuenta.
+E+Cómo no. Como si no se hubiera dicho.
+E+Perfecto, señor. Lo dejo de lado.
+E+Quedamos así. Olvido lo dicho.
+E+Muy bien. Sigue como estaba.
+E+Sí, señor. Frase descartada.
+E+Anotado. No registro eso.
+E+Hecho. Sin efecto.
+@parar-a-tarefa|parar a tarefa em andamento|dono
+P-Para o que está fazendo.
+P-Interrompe a tarefa.
+P-Pode parar isso agora.
+P-Para, não continua.
+P-Pare de fazer isso.
+P-Pára aí q n é pra continuar.
+P-Interrompe, por favor.
+P-Detén lo que estás haciendo.
+P-Chega, para a tarefa.
+P+Certo, senhor. Paro agora.
+P+Entendido. Interrompo a tarefa.
+P+Claro. Parado.
+P+Pois não. Não continuo.
+P+Perfeito, senhor. Parei.
+P+Combinado. Deixo de fazer isso.
+P+Tudo bem. Tarefa interrompida.
+P+Sim, senhor. Interrompido.
+P+Anotado. Fico parado.
+P+Feito. Aguardo a próxima ordem.
+E-Para lo que estás haciendo.
+E-Interrumpe la tarea.
+E-Puedes parar eso ahora.
+E-Para, no continúes.
+E-Deja de hacer eso.
+E-Para ahí q no es para seguir.
+E-Interrumpe, por favor.
+E-Detén o que estás haciendo.
+E-Basta, para la tarea.
+E+Entendido, señor. Paro ahora.
+E+De acuerdo. Interrumpo la tarea.
+E+Claro. Detenido.
+E+Cómo no. No continúo.
+E+Perfecto, señor. Paré.
+E+Quedamos así. Dejo de hacer eso.
+E+Muy bien. Tarea interrumpida.
+E+Sí, señor. Interrumpido.
+E+Anotado. Me quedo quieto.
+E+Hecho. Espero la próxima orden.
+@para-tudo|mandar parar tudo de uma vez|dono
+P-Para tudo!
+P-Pára tudo agora!
+P-Para tudo que eu mandei.
+P-Pare tudo imediatamente.
+P-Stop, para tudo.
+P-Para td agora!
+P-Tudo parado, já!
+P-¡Para todo ya!
+P-Interrompe tudo agora mesmo.
+P+Parado, senhor.
+P+Tudo parado agora.
+P+Certo, senhor. Parei tudo.
+P+Entendido. Interrompo tudo já.
+P+Imediatamente, senhor. Parando.
+P+Feito. Nada continua.
+P+Sim, senhor. Tudo interrompido.
+P+Pronto, parei tudo.
+P+Parei, senhor. Aguardo a próxima ordem.
+P+Já está tudo parado, senhor.
+E-¡Para todo!
+E-¡Para todo ahora!
+E-Para todo lo que mandé.
+E-Detén todo inmediatamente.
+E-Stop, para todo.
+E-¡Para td ahora!
+E-¡Todo parado, ya!
+E-Pára tudo já!
+E-Interrumpe todo ahora mismo.
+E+Detenido, señor.
+E+Todo detenido ahora.
+E+Claro, señor. Paré todo.
+E+Entendido. Interrumpo todo ya.
+E+Inmediatamente, señor. Deteniendo.
+E+Hecho. Nada continúa.
+E+Sí, señor. Todo interrumpido.
+E+Listo, paré todo.
+E+Paré, señor. Espero la próxima orden.
+E+Ya está todo detenido, señor.
+@pausar-a-tarefa|pausar a tarefa|dono
+P-Pausa isso um pouco.
+P-Dá uma pausa na tarefa.
+P-Pausa aí, já volto.
+P-Pode pausar?
+P-Segura essa tarefa um instante.
+P-Pausa q eu preciso ver uma coisa.
+P-Faz uma pausa, por favor.
+P-Pausa esto un momento.
+P-Pausa e depois continuamos.
+P+Certo, senhor. Pausado.
+P+Entendido. Faço uma pausa.
+P+Claro. A tarefa fica em pausa.
+P+Pois não. Seguro aqui.
+P+Perfeito, senhor. Pausando.
+P+Combinado. Quando quiser, retomamos.
+P+Tudo bem. Em pausa até o senhor mandar.
+P+Sim, senhor. Pausa feita.
+P+Anotado. Espero o senhor voltar.
+P+Feito. Fico em pausa.
+E-Pausa eso un poco.
+E-Haz una pausa en la tarea.
+E-Pausa ahí, ya vuelvo.
+E-¿Puedes pausar?
+E-Sostén esa tarea un instante.
+E-Pausa q necesito ver algo.
+E-Haz una pausa, por favor.
+E-Pausa isso un momento.
+E-Pausa y después continuamos.
+E+Entendido, señor. Pausado.
+E+De acuerdo. Hago una pausa.
+E+Claro. La tarea queda en pausa.
+E+Cómo no. Espero aquí.
+E+Perfecto, señor. Pausando.
+E+Quedamos así. Cuando quiera, retomamos.
+E+Muy bien. En pausa hasta que usted mande.
+E+Sí, señor. Pausa hecha.
+E+Anotado. Espero a que usted vuelva.
+E+Hecho. Quedo en pausa.
+@retomar-tarefa-pausada|retomar a tarefa pausada|dono
+P-Pode retomar.
+P-Volta a fazer o que estava em pausa.
+P-Já voltei, continua.
+P-Tira da pausa e segue.
+P-Retoma a tarefa de antes.
+P-Voltei, pode seguir.
+P-Despausa e continua.
+P-Ya volví, sigue con lo que hacías.
+P-Pode continuar de onde pausou.
+P+Certo, senhor. Retomando.
+P+Entendido. Saio da pausa.
+P+Claro. Continuo.
+P+Pois não. Voltando à tarefa.
+P+Perfeito, senhor. De volta ao trabalho.
+P+Bem-vindo de volta, senhor. Seguindo.
+P+Combinado. Retomo agora.
+P+Tudo bem. Tirei da pausa.
+P+Sim, senhor. Continuamos.
+P+Feito. Seguimos de onde parei.
+E-Puedes retomar.
+E-Vuelve a hacer lo que estaba en pausa.
+E-Ya volví, continúa.
+E-Quita la pausa y sigue.
+E-Retoma la tarea de antes.
+E-Volví, puedes seguir.
+E-Despausa y continúa.
+E-Ya volvi, sigue con lo que hacías.
+E-Puedes continuar desde donde pausaste.
+E+Entendido, señor. Retomando.
+E+De acuerdo. Salgo de la pausa.
+E+Claro. Continúo.
+E+Cómo no. Volviendo a la tarea.
+E+Perfecto, señor. De vuelta al trabajo.
+E+Bienvenido de vuelta, señor. Siguiendo.
+E+Quedamos así. Retomo ahora.
+E+Muy bien. Quité la pausa.
+E+Sí, señor. Continuamos.
+E+Hecho. Seguimos desde donde paré.
+@onde-paramos|perguntar onde pararam|dono
+P-Onde a gente parou?
+P-Em que ponto estávamos?
+P-Qual era o assunto mesmo?
+P-Me lembra onde paramos.
+P-Onde eu estava? Me situa.
+P-Onde paramos mesmo?
+P-Perdi o fio, onde estávamos?
+P-¿En qué estábamos?
+P-O que estávamos fazendo antes?
+P+Vou lembrar, senhor. Um instante.
+P+Claro. Retomo o que conversamos.
+P+Pois não, senhor. Vamos recapitular.
+P+Perfeitamente. Digo onde estávamos.
+P+Sem problema. Reconstituo o ponto para o senhor.
+P+Certo. Ajudo o senhor a retomar o fio.
+P+Com prazer, senhor. Recapitulo agora.
+P+Tudo bem. Recordo o que ficou pendente.
+P+Claro, senhor. Situo o senhor no assunto.
+P+Entendido. Vou resumir o ponto em que paramos.
+E-¿Dónde nos quedamos?
+E-¿En qué punto estábamos?
+E-¿Cuál era el tema?
+E-Recuérdame dónde paramos.
+E-¿Dónde estaba yo? Ubícame.
+E-¿Dónde paramos?
+E-Perdí el hilo, ¿dónde estábamos?
+E-¿Em qué estábamos?
+E-¿Qué estábamos haciendo antes?
+E+Voy a recordarlo, señor. Un instante.
+E+Claro. Retomo lo que conversamos.
+E+Cómo no, señor. Vamos a recapitular.
+E+Perfectamente. Le digo dónde estábamos.
+E+Sin problema. Reconstruyo el punto para usted.
+E+De acuerdo. Le ayudo a retomar el hilo.
+E+Con gusto, señor. Recapitulo ahora.
+E+Muy bien. Recuerdo lo que quedó pendiente.
+E+Claro, señor. Lo ubico en el asunto.
+E+Entendido. Voy a resumir el punto en que paramos.
+@outra-coisa-agora|passar a outra coisa|dono
+P-Agora outra coisa.
+P-Deixa isso, vamos a outro assunto.
+P-Mudando: preciso de outra coisa.
+P-Vamos pra outra coisa agora.
+P-Esse já deu, outra coisa.
+P-Olha, agora é outra coisa.
+P-Troca de assunto, por favor.
+P-Ahora otra cosa.
+P-Chega desse, vamos a outro.
+P+Certo, senhor. Outro assunto.
+P+Entendido. Deixo esse de lado.
+P+Claro. Pode dizer.
+P+Pois não. O que seria?
+P+Perfeito, senhor. Qual é o novo assunto?
+P+Combinado. Estou pronto para o próximo.
+P+Tudo bem. Diga, senhor.
+P+Sim, senhor. Mudamos de assunto.
+P+Anotado. Fechado esse, o que vem agora?
+P+Feito. Pode falar.
+E-Ahora otra cosa.
+E-Deja eso, pasemos a otro tema.
+E-Cambiando: necesito otra cosa.
+E-Vamos a otra cosa ahora.
+E-Ese ya fue, otra cosa.
+E-Mira, ahora es otra cosa.
+E-Cambia de tema, por favor.
+E-Agora otra cosa.
+E-Basta de ese, vamos a otro.
+E+Entendido, señor. Otro asunto.
+E+De acuerdo. Dejo ese de lado.
+E+Claro. Puede decir.
+E+Cómo no. ¿Qué sería?
+E+Perfecto, señor. ¿Cuál es el nuevo asunto?
+E+Quedamos así. Estoy listo para el próximo.
+E+Muy bien. Dígame, señor.
+E+Sí, señor. Cambiamos de tema.
+E+Anotado. Cerrado ese, ¿qué viene ahora?
+E+Hecho. Puede hablar.
+@antes-que-eu-esqueca|dono quer dizer algo antes de esquecer|dono
+P-Antes que eu esqueça.
+P-Deixa eu falar uma coisa antes de esquecer.
+P-Lembrei de uma coisa, anota.
+P-Antes que eu me esqueça, escuta.
+P-Ah, me lembrei, presta atenção.
+P-Antes q esqueça, anota aí.
+P-Rapidinho, antes de esquecer.
+P-Antes de que se me olvide, escucha.
+P-Preciso falar isso agora, senão esqueço.
+P+Pode falar, senhor. Estou ouvindo.
+P+Claro. Diga antes que escape.
+P+Pois não. Anoto o que o senhor disser.
+P+Diga, senhor. Escuto.
+P+Perfeito. O que seria?
+P+Vá em frente, senhor.
+P+Claro, senhor. Estou atento.
+P+Tudo bem. Fale agora.
+P+Sim, senhor. Pode dizer.
+P+Entendido. Guardo o que o senhor falar.
+E-Antes de que se me olvide.
+E-Déjame decir una cosa antes de olvidar.
+E-Me acordé de algo, anota.
+E-Antes de que olvide, escucha.
+E-Ah, me acordé, presta atención.
+E-Antes q olvide, anota ahí.
+E-Rapidito, antes de olvidar.
+E-Antes que eu esqueça, escucha.
+E-Necesito decir esto ahora, o se me olvida.
+E+Puede hablar, señor. Lo escucho.
+E+Claro. Dígalo antes de que se escape.
+E+Cómo no. Anoto lo que usted diga.
+E+Diga, señor. Escucho.
+E+Perfecto. ¿Qué sería?
+E+Adelante, señor.
+E+Claro, señor. Estoy atento.
+E+Muy bien. Hable ahora.
+E+Sí, señor. Puede decir.
+E+Entendido. Guardo lo que usted diga.
+@so-uma-pergunta-rapida|avisar de uma pergunta rápida|dono
+P-Só uma pergunta rápida.
+P-Posso fazer uma pergunta rapidinha?
+P-Uma perguntinha só.
+P-Tenho uma dúvida rápida.
+P-Rápido: posso te perguntar uma coisa?
+P-Pergunta rápida, pode?
+P-Só uma duvidinha, tá?
+P-Una pregunta rápida, ¿puedo?
+P-Quero perguntar só uma coisa.
+P+Claro, senhor. Pode perguntar.
+P+Pois não. Diga.
+P+Sim, senhor. Sou todo ouvidos.
+P+Pode perguntar, senhor.
+P+Perfeito. Qual é a pergunta?
+P+Com prazer. O que quer saber?
+P+Vá em frente, senhor.
+P+Claro. Estou atento.
+P+Diga, senhor. Respondo o que puder.
+P+Sim, pode fazer a pergunta.
+E-Solo una pregunta rápida.
+E-¿Puedo hacer una preguntita rápida?
+E-Una preguntita nada más.
+E-Tengo una duda rápida.
+E-Rápido: ¿puedo preguntarte algo?
+E-Pregunta rápida, ¿puedo?
+E-Solo una dudita, ¿ok?
+E-Uma pregunta rápida, ¿puedo?
+E-Quiero preguntar solo una cosa.
+E+Claro, señor. Puede preguntar.
+E+Cómo no. Dígame.
+E+Sí, señor. Soy todo oídos.
+E+Pregunte, señor.
+E+Perfecto. ¿Cuál es la pregunta?
+E+Con gusto. ¿Qué quiere saber?
+E+Adelante, señor.
+E+Claro. Estoy atento.
+E+Diga, señor. Respondo lo que pueda.
+E+Sí, puede hacer la pregunta.

@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:21:38",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.61,
+  "cinco_horas": 0.18,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:29:39",
+ "minutos": 7.8,
+ "resumo": "Fiz as duas listas e subi para o ramo `pc/esboco/esboco-1211-232023-435`, no commit `1933d09f5`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-4/todos-ordem-geral-pt.jsonl` e `todos-ordem-geral-es.jsonl`. Cada um tem 81 situações novas, e as chaves são as mesmas nos dois.\n- **Conferência com python3:**\n  - Toda linha é JSON válido.\n  - Cada situação tem 15 jeitos e 10 respostas, sem repetição dentro dela.\n  - Nenhuma resposta tem dígito nem passa de 25 palavras.\n  - Nenhuma chave repete dentro dos arquivos nem aparece nas 986 do `chaves.txt`.\n  - Uma situação (`so-sim-ou-nao`) já existia no `chaves.txt`, então a tirei.\n- **Provas e testes:** não rodei nenhum, como o pedido mandava. Também não mexi fora da pasta `volta-4`.\n- **Como escrevi os jeitos:**\n  - Em cada situação, escrevi 9 jeitos à mão. Os outros 6 saem deles por regra: `{robo}` no começo ou no fim, e versões sem pontuação em minúsculas.\n  - Os jeitos em pt trazem alguns trechos em espanhol. Alguns jeitos do es têm palavras em português.\n  - Alguns jeitos têm dígitos (\"2 pedidos\"), o que o pedido só proíbe nas respostas.\n- **Ficou de fora:** situações que só se respondem com um fato, como \"quanto falta\" e \"que horas voltam\". Também deixei de fora as que repetiam o sentido das 986 já colhidas.\n- **Pasta de rascunho:** a pasta `_rascunho` com os fontes e o conferidor continua no disco, mas não foi para o commit. O comando que a apagava foi negado.\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 25,
+ "custo_usd": 1.2190315999999999,
+ "tokens": {
+  "input_tokens": 38,
+  "cache_creation_input_tokens": 98323,
+  "cache_read_input_tokens": 1416536,
+  "output_tokens": 861,
+  "falas": 19
+ }
 }

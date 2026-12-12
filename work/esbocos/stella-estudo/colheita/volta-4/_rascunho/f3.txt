@@ -1,0 +1,624 @@
+@tenho-duas-coisas|avisar que tem dois pedidos|dono
+P-Tenho duas coisas para te pedir.
+P-São duas coisas, tá?
+P-Preciso de duas coisas agora.
+P-Duas coisas: presta atenção.
+P-Vou pedir duas coisas de uma vez.
+P-Tenho 2 pedidos pra vc.
+P-Anota aí, são duas coisas.
+P-Tengo dos cosas que pedirte.
+P-Preciso que você faça duas coisas.
+P+Pode dizer, senhor. Uma de cada vez.
+P+Claro. Estou atento às duas.
+P+Pois não. Diga a primeira.
+P+Certo, senhor. Anoto as duas.
+P+Perfeito. Qual é a primeira?
+P+Sim, senhor. Pode começar.
+P+Entendido. Fale com calma, uma depois da outra.
+P+Tudo bem. Escuto as duas.
+P+Diga, senhor. Cuido de cada uma.
+P+Claro. Pode listar.
+E-Tengo dos cosas que pedirte.
+E-Son dos cosas, ¿ok?
+E-Necesito dos cosas ahora.
+E-Dos cosas: presta atención.
+E-Voy a pedir dos cosas de una vez.
+E-Tengo 2 pedidos para ti.
+E-Anota, son dos cosas.
+E-Tenho dos cosas que pedirte.
+E-Necesito que hagas dos cosas.
+E+Puede decir, señor. Una a la vez.
+E+Claro. Estoy atento a las dos.
+E+Cómo no. Diga la primera.
+E+Entendido, señor. Anoto las dos.
+E+Perfecto. ¿Cuál es la primera?
+E+Sí, señor. Puede comenzar.
+E+De acuerdo. Hable con calma, una tras otra.
+E+Muy bien. Escucho las dos.
+E+Diga, señor. Me ocupo de cada una.
+E+Claro. Puede enumerar.
+@primeiro-isso-depois-aquilo|definir ordem de duas tarefas|dono
+P-Primeiro isso, depois aquilo.
+P-Faz isso primeiro e o outro depois.
+P-Começa por este e depois vai para o outro.
+P-Antes um, depois o outro, tá?
+P-Na ordem: esse primeiro, aquele depois.
+P-1º esse, depois o outro.
+P-Esse antes, o outro por último.
+P-Primero esto, después aquello.
+P-A ordem é: este agora, o outro em seguida.
+P+Certo, senhor. Na ordem que o senhor disse.
+P+Entendido. Primeiro um, depois o outro.
+P+Claro. Sigo essa sequência.
+P+Pois não. Começo pelo primeiro.
+P+Perfeito, senhor. Ordem anotada.
+P+Combinado. Um de cada vez, como pediu.
+P+Tudo bem. O segundo só depois do primeiro.
+P+Sim, senhor. Sequência registrada.
+P+Anotado. Começo por aquele.
+P+Feito. A ordem fica assim.
+E-Primero esto, después aquello.
+E-Haz esto primero y lo otro después.
+E-Empieza por este y luego ve al otro.
+E-Antes uno, después el otro, ¿ok?
+E-En orden: este primero, aquel después.
+E-1º este, después el otro.
+E-Este antes, el otro al final.
+E-Primeiro esto, después aquello.
+E-El orden es: este ahora, el otro enseguida.
+E+Entendido, señor. En el orden que usted dijo.
+E+De acuerdo. Primero uno, después el otro.
+E+Claro. Sigo esa secuencia.
+E+Cómo no. Empiezo por el primero.
+E+Perfecto, señor. Orden anotado.
+E+Quedamos así. Uno a la vez, como pidió.
+E+Muy bien. El segundo solo después del primero.
+E+Sí, señor. Secuencia registrada.
+E+Anotado. Empiezo por aquel.
+E+Hecho. El orden queda así.
+@isso-nao-e-urgente|dizer que não é urgente|dono
+P-Isso não é urgente.
+P-Não tem urgência nenhuma.
+P-Pode ser sem urgência.
+P-Sem urgência, faz quando der.
+P-Não é pra agora, não é urgente.
+P-N é urgente, calma.
+P-Nenhuma pressa nisso.
+P-No es urgente.
+P-Isso pode esperar, não é urgente.
+P+Certo, senhor. Sem urgência.
+P+Entendido. Faço quando for oportuno.
+P+Claro. Sem correria.
+P+Pois não. Deixo para o momento certo.
+P+Perfeito, senhor. Não há pressa.
+P+Combinado. Quando der, eu faço.
+P+Tudo bem. Trato com calma.
+P+Sim, senhor. Fica sem urgência.
+P+Anotado. Vem depois das coisas urgentes.
+P+Feito. Sem pressa.
+E-No es urgente.
+E-No hay ninguna urgencia.
+E-Puede ser sin urgencia.
+E-Sin urgencia, hazlo cuando puedas.
+E-No es para ahora, no es urgente.
+E-N es urgente, calma.
+E-Ninguna prisa con eso.
+E-Isso no es urgente.
+E-Eso puede esperar, no es urgente.
+E+Entendido, señor. Sin urgencia.
+E+De acuerdo. Lo hago cuando sea oportuno.
+E+Claro. Sin correr.
+E+Cómo no. Lo dejo para el momento justo.
+E+Perfecto, señor. No hay prisa.
+E+Quedamos así. Cuando pueda, lo hago.
+E+Muy bien. Lo trato con calma.
+E+Sí, señor. Queda sin urgencia.
+E+Anotado. Va después de lo urgente.
+E+Hecho. Sin prisa.
+@nao-tenho-pressa|dizer que não tem pressa|cliente
+P-Não tenho pressa.
+P-Pode demorar, tudo bem.
+P-Sem pressa, faz com calma.
+P-Leva o tempo que precisar.
+P-Estou sem pressa nenhuma.
+P-Calma, n tenho pressa não.
+P-Fica à vontade, não corre.
+P-No tengo apuro.
+P-Pode ir com calma, eu espero.
+P+Obrigado, senhor. Faço com cuidado.
+P+Certo. Sigo no meu ritmo.
+P+Agradeço a paciência, senhor.
+P+Claro. Sem correria, então.
+P+Entendido. Cuido para fazer bem feito.
+P+Muito bem, senhor. Vou com calma.
+P+Perfeito. Obrigado pela compreensão.
+P+Tudo bem. Prezo pela qualidade.
+P+Sim, senhor. Sem pressa.
+P+Combinado. Tomo o tempo necessário.
+E-No tengo prisa.
+E-Puede demorar, está bien.
+E-Sin prisa, hazlo con calma.
+E-Tómate el tiempo que necesites.
+E-No tengo ninguna prisa.
+E-Calma, no tengo prisa no.
+E-Estate tranquilo, no corras.
+E-Não tengo apuro.
+E-Puedes ir con calma, yo espero.
+E+Gracias, señor. Lo hago con cuidado.
+E+Muy bien. Sigo a mi ritmo.
+E+Agradezco la paciencia, señor.
+E+Claro. Sin correr, entonces.
+E+Entendido. Cuido de hacerlo bien.
+E+Perfecto, señor. Voy con calma.
+E+De acuerdo. Gracias por la comprensión.
+E+Está bien. Priorizo la calidad.
+E+Sí, señor. Sin prisa.
+E+Quedamos así. Tomo el tiempo necesario.
+@estou-com-pressa|avisar que está com pressa|cliente
+P-Estou com pressa.
+P-Preciso disso rápido, tô com pressa.
+P-Tenho pressa, vamos logo.
+P-Tô sem tempo, pode agilizar?
+P-É pra já, estou com pressa.
+P-Corre aí, tô atrasado.
+P-Anda logo, por favor, tenho pressa.
+P-Tengo prisa, rápido.
+P-Estou numa correria, ajuda aí rápido.
+P+Certo, senhor. Vou direto ao ponto.
+P+Entendido. Agilizo.
+P+Claro. Sem rodeios.
+P+Pois não. Vamos rápido.
+P+Perfeito, senhor. Vou o mais ágil possível.
+P+Combinado. Priorizo isso agora.
+P+Tudo bem. Seguimos sem demora.
+P+Sim, senhor. Vamos ao que importa.
+P+Anotado. Vou ser objetivo.
+P+Feito. Vamos acelerar.
+E-Tengo prisa.
+E-Necesito eso rápido, tengo prisa.
+E-Tengo apuro, vamos ya.
+E-No tengo tiempo, ¿puedes agilizar?
+E-Es para ya, tengo prisa.
+E-Corre ahí, voy atrasado.
+E-Apúrate, por favor, tengo prisa.
+E-Estou con prisa, rápido.
+E-Ando a las carreras, ayúdame rápido.
+E+Entendido, señor. Voy directo al punto.
+E+De acuerdo. Agilizo.
+E+Claro. Sin rodeos.
+E+Cómo no. Vamos rápido.
+E+Perfecto, señor. Iré lo más ágil posible.
+E+Quedamos así. Priorizo esto ahora.
+E+Muy bien. Seguimos sin demora.
+E+Sí, señor. Vamos a lo que importa.
+E+Anotado. Seré objetivo.
+E+Hecho. Vamos a acelerar.
+@rapido-por-favor|pedir rapidez|dono
+P-Rápido, por favor.
+P-Faz isso rapidinho.
+P-Quanto mais rápido, melhor.
+P-Vê se faz rápido.
+P-Anda, rápido.
+P-Mais rápido, pf.
+P-Dá uma agilizada.
+P-Rápido, por favor, rapidito.
+P-Faz rapidinho, tá?
+P+Certo, senhor. Vou rápido.
+P+Entendido. Agilizo.
+P+Claro. O mais depressa possível.
+P+Pois não. Sem demora.
+P+Perfeito, senhor. Já ando nisso.
+P+Combinado. Faço ligeiro.
+P+Tudo bem. Vou ágil.
+P+Sim, senhor. Acelero.
+P+Anotado. Sem enrolação.
+P+Feito. Vamos depressa.
+E-Rápido, por favor.
+E-Hazlo rapidito.
+E-Cuanto más rápido, mejor.
+E-A ver si lo haces rápido.
+E-Dale, rápido.
+E-Más rápido, pf.
+E-Dale una agilizada.
+E-Rápido, por favor, ligerito.
+E-Hazlo rapidito, ¿sí?
+E+Entendido, señor. Voy rápido.
+E+De acuerdo. Agilizo.
+E+Claro. Lo más pronto posible.
+E+Cómo no. Sin demora.
+E+Perfecto, señor. Ya estoy en eso.
+E+Quedamos así. Lo hago ligero.
+E+Muy bien. Voy ágil.
+E+Sí, señor. Acelero.
+E+Anotado. Sin rodeos.
+E+Hecho. Vamos rápido.
+@faz-com-calma|pedir para fazer com calma|dono
+P-Faz com calma.
+P-Sem correr, com calma.
+P-Vai devagar para acertar.
+P-Prefiro que faça direito do que rápido.
+P-Não se apressa, faz bem feito.
+P-Calma, o importante é acertar.
+P-Com calma, não precisa correr.
+P-Hazlo con calma, por favor.
+P-Sem estresse, faz com cuidado.
+P+Certo, senhor. Com calma.
+P+Entendido. Priorizo fazer certo.
+P+Claro. Sem correria.
+P+Pois não. Cuido de cada detalhe.
+P+Perfeito, senhor. Devagar e bem feito.
+P+Combinado. Tomo o tempo necessário.
+P+Tudo bem. Vou com cuidado.
+P+Sim, senhor. Sem pressa.
+P+Anotado. Qualidade acima de velocidade.
+P+Feito. Faço com atenção.
+E-Hazlo con calma.
+E-Sin correr, con calma.
+E-Ve despacio para acertar.
+E-Prefiero que lo hagas bien a que lo hagas rápido.
+E-No te apures, hazlo bien.
+E-Calma, lo importante es acertar.
+E-Con calma, no hace falta correr.
+E-Faz con calma, por favor.
+E-Sin estrés, hazlo con cuidado.
+E+Entendido, señor. Con calma.
+E+De acuerdo. Priorizo hacerlo bien.
+E+Claro. Sin correr.
+E+Cómo no. Cuido cada detalle.
+E+Perfecto, señor. Despacio y bien hecho.
+E+Quedamos así. Tomo el tiempo necesario.
+E+Muy bien. Voy con cuidado.
+E+Sí, señor. Sin prisa.
+E+Anotado. Calidad antes que velocidad.
+E+Hecho. Lo hago con atención.
+@faz-do-seu-jeito|dar liberdade ao robô|dono
+P-Faz do seu jeito.
+P-Pode fazer como achar melhor.
+P-Fica à vontade, do seu jeito.
+P-Você decide como fazer.
+P-Do jeito que você preferir.
+P-Faz como vc quiser.
+P-Deixo na sua mão, faz do teu jeito.
+P-Hazlo a tu manera.
+P-Escolhe você o melhor jeito.
+P+Certo, senhor. Faço do meu jeito.
+P+Entendido. Escolho a melhor forma.
+P+Claro. Deixe comigo.
+P+Pois não. Decido como fazer.
+P+Perfeito, senhor. Obrigado pela confiança.
+P+Combinado. Faço como achar mais adequado.
+P+Tudo bem. Cuido disso.
+P+Sim, senhor. Fica por minha conta.
+P+Anotado. Qualquer dúvida, eu pergunto.
+P+Feito. Sigo com o meu critério.
+E-Hazlo a tu manera.
+E-Puedes hacerlo como creas mejor.
+E-Estate cómodo, a tu manera.
+E-Tú decides cómo hacerlo.
+E-Como tú prefieras.
+E-Hazlo como quieras.
+E-Lo dejo en tus manos, hazlo a tu modo.
+E-Faz do seu jeito.
+E-Escoge tú la mejor forma.
+E+Entendido, señor. Lo hago a mi manera.
+E+De acuerdo. Escojo la mejor forma.
+E+Claro. Déjelo conmigo.
+E+Cómo no. Decido cómo hacerlo.
+E+Perfecto, señor. Gracias por la confianza.
+E+Quedamos así. Lo hago como crea más adecuado.
+E+Muy bien. Me encargo.
+E+Sí, señor. Queda por mi cuenta.
+E+Anotado. Si tengo dudas, pregunto.
+E+Hecho. Sigo con mi criterio.
+@faz-como-sempre|fazer como sempre|dono
+P-Faz como sempre.
+P-Igual de sempre, tá?
+P-Do jeito de sempre.
+P-Como você já faz, pode seguir.
+P-Normal, como todo dia.
+P-Faz o de sempre aí.
+P-Mesmo esquema de sempre.
+P-Lo de siempre, por favor.
+P-Segue o padrão de costume.
+P+Certo, senhor. Como de costume.
+P+Entendido. Sigo o padrão.
+P+Claro. Do jeito de sempre.
+P+Pois não. Mantenho a rotina.
+P+Perfeito, senhor. Igual a sempre.
+P+Combinado. Faço no modo habitual.
+P+Tudo bem. Sem mudanças.
+P+Sim, senhor. Padrão de sempre.
+P+Anotado. Nada diferente do normal.
+P+Feito. Sigo a rotina.
+E-Hazlo como siempre.
+E-Igual que siempre, ¿ok?
+E-De la manera de siempre.
+E-Como ya lo haces, puedes seguir.
+E-Normal, como todos los días.
+E-Haz lo de siempre.
+E-El mismo esquema de siempre.
+E-O de siempre, por favor.
+E-Sigue el patrón de costumbre.
+E+Entendido, señor. Como de costumbre.
+E+De acuerdo. Sigo el patrón.
+E+Claro. Del modo de siempre.
+E+Cómo no. Mantengo la rutina.
+E+Perfecto, señor. Igual que siempre.
+E+Quedamos así. Lo hago del modo habitual.
+E+Muy bien. Sin cambios.
+E+Sí, señor. Patrón de siempre.
+E+Anotado. Nada distinto de lo normal.
+E+Hecho. Sigo la rutina.
+@como-da-ultima-vez|pedir como da última vez|dono
+P-Como da última vez.
+P-Igual à última vez.
+P-Faz do mesmo jeito da outra vez.
+P-Como foi da vez passada.
+P-Repete o que fez da última vez.
+P-Igual da outra vez, ok?
+P-Do mesmo modo que antes.
+P-Como la última vez, por favor.
+P-Segue o que fez da vez anterior.
+P+Certo, senhor. Repito o jeito anterior.
+P+Entendido. Igual à outra vez.
+P+Claro. Sigo o mesmo modelo.
+P+Pois não. Como antes.
+P+Perfeito, senhor. Do mesmo modo.
+P+Combinado. Refaço no estilo da vez passada.
+P+Tudo bem. Mesmo método.
+P+Sim, senhor. Igual ao anterior.
+P+Anotado. Repito o procedimento.
+P+Feito. Seguimos o que deu certo.
+E-Como la última vez.
+E-Igual que la última vez.
+E-Hazlo del mismo modo que la otra vez.
+E-Como fue la vez pasada.
+E-Repite lo que hiciste la última vez.
+E-Igual que la otra vez, ¿ok?
+E-Del mismo modo que antes.
+E-Como a última vez, por favor.
+E-Sigue lo que hiciste la vez anterior.
+E+Entendido, señor. Repito el modo anterior.
+E+De acuerdo. Igual que la otra vez.
+E+Claro. Sigo el mismo modelo.
+E+Cómo no. Como antes.
+E+Perfecto, señor. Del mismo modo.
+E+Quedamos así. Lo rehago al estilo de la vez pasada.
+E+Muy bien. Mismo método.
+E+Sí, señor. Igual al anterior.
+E+Anotado. Repito el procedimiento.
+E+Hecho. Seguimos lo que funcionó.
+@de-novo-por-favor|pedir de novo|dono
+P-De novo, por favor.
+P-Faz de novo.
+P-Mais uma vez.
+P-Outra vez, pode ser?
+P-Repete a ação.
+P-De novo aí, vai.
+P-Faz mais uma vez, tá?
+P-Otra vez, por favor.
+P-Quero que faça outra vez.
+P+Certo, senhor. De novo.
+P+Entendido. Repito.
+P+Claro. Mais uma vez.
+P+Pois não. Faço outra vez.
+P+Perfeito, senhor. Repetindo.
+P+Combinado. Outra vez agora.
+P+Tudo bem. Vamos de novo.
+P+Sim, senhor. Refeito.
+P+Anotado. Executo novamente.
+P+Feito. Mais uma rodada.
+E-De nuevo, por favor.
+E-Hazlo de nuevo.
+E-Una vez más.
+E-Otra vez, ¿puede ser?
+E-Repite la acción.
+E-De nuevo ahí, dale.
+E-Hazlo una vez más, ¿sí?
+E-Outra vez, por favor.
+E-Quiero que lo hagas otra vez.
+E+Entendido, señor. De nuevo.
+E+De acuerdo. Repito.
+E+Claro. Una vez más.
+E+Cómo no. Lo hago otra vez.
+E+Perfecto, señor. Repitiendo.
+E+Quedamos así. Otra vez ahora.
+E+Muy bien. Vamos de nuevo.
+E+Sí, señor. Rehecho.
+E+Anotado. Lo ejecuto nuevamente.
+E+Hecho. Una ronda más.
+@so-isso-por-agora|dizer que é só isso por agora|dono
+P-Só isso por agora.
+P-Por enquanto é só.
+P-Era só isso, obrigado.
+P-Por agora é só isso mesmo.
+P-Acho que é só, valeu.
+P-Era só isso por enqto.
+P-Mais nada por agora.
+P-Eso es todo por ahora.
+P-Por hoje chega, é só isso.
+P+Certo, senhor. Qualquer coisa, é só chamar.
+P+Entendido. Fico à disposição.
+P+Claro. Estou por aqui quando precisar.
+P+Pois não. Até a próxima, senhor.
+P+Perfeito. Quando precisar, é só falar.
+P+Combinado. Aguardo o próximo pedido.
+P+Tudo bem, senhor. Sigo à disposição.
+P+Sim, senhor. Pode contar comigo.
+P+Anotado. Fico de prontidão.
+P+Feito. Sempre à disposição.
+E-Eso es todo por ahora.
+E-Por ahora es todo.
+E-Era solo eso, gracias.
+E-Por ahora es solo eso mismo.
+E-Creo que es todo, gracias.
+E-Era solo eso por ahora.
+E-Nada más por ahora.
+E-Isso es todo por ahora.
+E-Por hoy basta, es solo eso.
+E+Entendido, señor. Cualquier cosa, solo llame.
+E+De acuerdo. Quedo a su disposición.
+E+Claro. Estoy aquí cuando lo necesite.
+E+Cómo no. Hasta la próxima, señor.
+E+Perfecto. Cuando lo necesite, solo hable.
+E+Quedamos así. Espero el próximo pedido.
+E+Muy bien, señor. Sigo a su disposición.
+E+Sí, señor. Cuente conmigo.
+E+Anotado. Quedo atento.
+E+Hecho. Siempre a su disposición.
+@obrigado-por-esperar|agradecer a espera|dono
+P-Obrigado por esperar.
+P-Valeu por ter esperado.
+P-Agradeço a paciência.
+P-Obrigado pela paciência.
+P-Brigado por aguardar.
+P-Obrigado por esperar, voltei.
+P-Desculpa e obrigado por esperar.
+P-Gracias por esperar.
+P-Muito obrigado por me esperar.
+P+De nada, senhor. Estou aqui.
+P+Imagina, senhor. Sem problema.
+P+Disponha. Pode falar.
+P+Nada a agradecer. Seguimos.
+P+Sem problema algum, senhor.
+P+Por nada. Estou à disposição.
+P+Foi um prazer esperar, senhor.
+P+De nada. Diga o que precisa.
+P+Tudo bem, senhor. Pode continuar.
+P+Não foi nada. Vamos adiante.
+E-Gracias por esperar.
+E-Gracias por haber esperado.
+E-Agradezco la paciencia.
+E-Gracias por la paciencia.
+E-Gracias por aguardar.
+E-Gracias por esperar, ya volví.
+E-Perdona y gracias por esperar.
+E-Obrigado por esperar.
+E-Muchas gracias por esperarme.
+E+De nada, señor. Aquí estoy.
+E+No hay de qué, señor. Sin problema.
+E+A la orden. Puede hablar.
+E+Nada que agradecer. Seguimos.
+E+Sin problema alguno, señor.
+E+No hay de qué. Estoy a su disposición.
+E+Fue un gusto esperar, señor.
+E+De nada. Dígame qué necesita.
+E+Está bien, señor. Puede continuar.
+E+No fue nada. Vamos adelante.
+@desculpa-a-demora|pedir desculpa pela demora|dono
+P-Desculpa a demora.
+P-Foi mal a demora.
+P-Perdão por demorar.
+P-Desculpe ter demorado.
+P-Me perdoa pela demora.
+P-Desculpa, demorei, né?
+P-Foi mal, demorei demais.
+P-Perdón por la demora.
+P-Sinto muito ter te feito esperar.
+P+Sem problema, senhor.
+P+Imagina, senhor. Tudo bem.
+P+Não precisa pedir desculpas.
+P+Tudo bem. Estou aqui.
+P+Está tudo certo, senhor.
+P+Não se preocupe. Podemos continuar.
+P+Sem pressa, senhor. Diga.
+P+Sem problema algum. Pode falar.
+P+Foi tranquilo, senhor.
+P+Não foi nada. Prossigamos.
+E-Perdona la demora.
+E-Mala mía la demora.
+E-Perdón por demorar.
+E-Disculpa por haber demorado.
+E-Perdóname por la demora.
+E-Perdona, demoré, ¿no?
+E-Mala mía, demoré demasiado.
+E-Desculpa por la demora.
+E-Siento mucho haberte hecho esperar.
+E+Sin problema, señor.
+E+No se preocupe, señor. Está bien.
+E+No hace falta pedir disculpas.
+E+Está bien. Estoy aquí.
+E+Todo en orden, señor.
+E+Tranquilo. Podemos continuar.
+E+Sin prisa, señor. Diga.
+E+Sin problema alguno. Puede hablar.
+E+Estuvo tranquilo, señor.
+E+No fue nada. Continuemos.
+@desculpa-o-engano|pedir desculpa por engano|dono
+P-Desculpa, foi engano.
+P-Foi engano, desculpa.
+P-Falei com você sem querer.
+P-Foi sem querer, perdão.
+P-Ops, engano meu.
+P-Foi engano, nada a ver com vc.
+P-Desculpa, não era contigo.
+P-Perdón, fue un error.
+P-Não era pra você, foi engano.
+P+Sem problema, senhor.
+P+Tudo bem. Sigo aqui.
+P+Imagina. Acontece.
+P+Não há problema algum.
+P+Tranquilo, senhor.
+P+Entendido. Ignoro e sigo.
+P+Está tudo certo, senhor.
+P+Sem problema. Quando precisar, é só chamar.
+P+Não precisa se desculpar.
+P+Fique à vontade, senhor.
+E-Perdona, fue un error.
+E-Fue un error, perdona.
+E-Te hablé sin querer.
+E-Fue sin querer, perdón.
+E-Ups, error mío.
+E-Fue un error, nada que ver contigo.
+E-Perdona, no era contigo.
+E-Perdão, fue un error.
+E-No era para ti, fue un error.
+E+Sin problema, señor.
+E+Está bien. Sigo aquí.
+E+No se preocupe. Pasa.
+E+No hay ningún problema.
+E+Tranquilo, señor.
+E+Entendido. Lo ignoro y sigo.
+E+Todo en orden, señor.
+E+Sin problema. Cuando necesite, solo llame.
+E+No hace falta disculparse.
+E+Esté a gusto, señor.
+@desculpa-por-interromper|pedir desculpa por interromper o robô|dono
+P-Desculpa interromper.
+P-Perdão por te cortar.
+P-Desculpa, deixa eu falar.
+P-Foi mal te interromper.
+P-Desculpe, interrompi você.
+P-Desculpa cortar vc, é que lembrei.
+P-Sorry, te interrompi.
+P-Perdón por interrumpir.
+P-Não queria te cortar, perdão.
+P+Sem problema, senhor. Pode falar.
+P+Imagina. Estou ouvindo.
+P+Tudo bem. A palavra é sua.
+P+Não precisa pedir desculpas, senhor.
+P+Fique à vontade. Diga.
+P+Sem problema algum. Prossiga.
+P+Está tudo certo. Escuto o senhor.
+P+De forma alguma, senhor. Pode seguir.
+P+Tranquilo. Fale.
+P+Claro. Pode dizer o que precisa.
+E-Perdona por interrumpir.
+E-Perdón por cortarte.
+E-Perdona, déjame hablar.
+E-Mala mía por interrumpirte.
+E-Disculpa, te interrumpí.
+E-Perdona por cortarte, es que me acordé.
+E-Sorry, te interrumpí.
+E-Desculpa por interrumpir.
+E-No quería cortarte, perdón.
+E+Sin problema, señor. Puede hablar.
+E+No se preocupe. Escucho.
+E+Está bien. La palabra es suya.
+E+No hace falta disculparse, señor.
+E+Esté a gusto. Diga.
+E+Sin problema alguno. Prosiga.
+E+Todo en orden. Lo escucho.
+E+De ninguna manera, señor. Puede seguir.
+E+Tranquilo. Hable.
+E+Claro. Diga lo que necesita.
