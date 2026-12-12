@@ -206,3 +206,4 @@
 - [vale] decisão (11/12/2026 21:48 · sessão ESBOCO nova, no app do Claude) “eu vou abrir a mesa, você vai testar tudo, e quando você mexer para limpar algo, você vai testar o que acabou de mexer na mesa, para se certificar de que esta funcionando corretamente. (21:49: te dou permissão; na mesa 21:53: Você pode escrever e dar instruções ao Argus, te dou autorização)” · fonte: o chat da sessão ESBOCO, 21:48–21:53
 - [decidida] decisão (11/12 22:11 · chat ESBOCO) “te dei autorização para acessar a pasta stella, você também tem autorização total da nuvem, app implementa”
 - [vale] correção (11/12 22:16 · chat ESBOCO) “e lembre-se TESTE TUDO NO APP DE VERDADE, nada de simulações, a mesa vai ficar aberta até você terminar tudo, entendeu?”
+- [vale] decisão (11/12 22:20 · chat ESBOCO) “Sobre a sessão pc certifique-se de que ela te responde, eu não vou poder verificar. Preciso dormir”
