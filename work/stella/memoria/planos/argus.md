@@ -256,6 +256,7 @@
 - [implementada] decisão (12/12/2026 13:06 · sessão ESBOCO) “Então atualiza o olho da nuvem por favor para o modelo novo - o que muda?” · fonte: dono
 - [decidida] decisão (12/12/2026 13:11 · sessão ESBOCO) “O lado do pc podemos deixar como peça solta? (Pq enquanto eu não voltar ao computador ele ta desligado)” · fonte: dono
 - [decidida] decisão (12/12/2026 13:12 · sessão ESBOCO) “Então se funcionar perfeitamente na nuvem, dali só precisariamos trabalhar a versão pc depois? Não é mais fácil?” · fonte: dono
+- [decidida] decisão (12/12/2026 19:11 · chat ESBOCO — depois de comparar Google × Cloudflare: os 6 robôs e o balcão rápido na casa da Stella no Google; Cloudflare só o site e o domínio · toca: todos) “Quer saber? Fica todos os robôs no Google, mais facil” · fonte: dono
 
 ## a conferência do Argus com lógica própria
 - [ideia] proposta (12/12 14:57-14:59 · chat ESBOCO) “Conferência: melhorar para nem precisar chamar sessão para algo tão simples. Por mais que agora ele usa haiku, sinto que é fácil demais e nem do haiku precisava para determinar que no menu de início são 11 telas. Minha proposta é analisarmos as melhorias da própria ferramenta de conferência do Argus, que provavelmente tá toda solta e desorganizada, e depois melhorarmos para ele ter certas lógicas, onde coisas simples demais se tornam melhorias da própria ferramenta.”
