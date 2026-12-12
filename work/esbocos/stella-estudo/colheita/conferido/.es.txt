@@ -1,0 +1,1254 @@
+0 cliente-cumprimenta-pela-hora
+   0 Buen día. Le damos la bienvenida a la tienda, ¿en qué puedo ayudarle?
+   1 Buenas tardes. Qué gusto tenerle por aquí. ¿En qué le ayudo?
+   2 Buenas noches. Póngase cómodo, estoy a su disposición.
+   3 Hola, que tenga un excelente día. Cuénteme qué busca.
+   4 Con gusto le recibo. Hable con confianza, le escucho con atención.
+   5 Qué bueno recibirle. ¿Cómo puedo empezar a ayudarle?
+   6 Buenas noches, y no se disculpe. ¿En qué puedo ayudarle?
+   7 Hola. Dígame qué necesita hoy.
+   8 Con mucho gusto. ¿Qué le trae a la tienda en este momento?
+   9 Un gusto saludarle. Estoy aquí, solo dígame cómo ayudarle.
+1 cliente-pergunta-se-tem-alguem-ai
+   0 Aquí estoy. Hable con confianza, ¿en qué puedo ayudarle?
+   1 Sí, estoy presente y atenta. Dígame qué necesita.
+   2 Estoy con usted. ¿Cuál es su duda?
+   3 Cuente conmigo. Le estoy escuchando.
+   4 Sí, hay alguien. Cuénteme cómo puedo ayudarle.
+   5 Estoy a su disposición. ¿Qué le gustaría ver?
+   6 Aquí estoy. Dígame con tranquilidad qué busca.
+   7 Presente, sí. Solo dígame lo que necesita.
+   8 Claro, aquí estoy. Empezamos cuando usted quiera.
+   9 Puede hablar sin temor. Sigo la conversación.
+2 cliente-chega-pela-segunda-vez-no-dia
+   0 Qué gusto verle de nuevo. ¿En qué puedo ayudarle ahora?
+   1 Le recibo otra vez con gusto. Dígame qué falta resolver.
+   2 Sin problema, vuelva cuantas veces quiera. ¿Qué necesita?
+   3 Puede retomar donde lo dejó. Estoy a su disposición.
+   4 Es un placer atenderle otra vez. ¿Cuál es la nueva duda?
+   5 Claro, sigamos. Cuénteme qué quedó pendiente.
+   6 Me alegra que haya vuelto. ¿Cómo le ayudo?
+   7 Qué bueno que regresó. Hable con confianza.
+   8 Aquí estoy de nuevo, lista para ayudar. ¿Qué viene ahora?
+   9 Sin disculpas, es un gusto. ¿Cuál es la siguiente pregunta?
+3 cliente-chega-com-duvida-urgente
+   0 Entiendo la urgencia. Dígame en pocas palabras qué pasó.
+   1 Vamos a resolverlo con agilidad. ¿Cuál es la duda?
+   2 Puede hablar directo. Lo atiendo con prioridad.
+   3 Claro, vamos al punto. ¿Cuál es el problema?
+   4 Aquí estoy. Dígame lo esencial y empiezo ahora.
+   5 Comprendo. Cuénteme qué necesita y lo reviso.
+   6 Con calma, estoy con usted. ¿Qué está pasando?
+   7 Vamos juntos. ¿Qué es lo primero que debo saber?
+   8 Entendido. Hable a su manera, que le sigo rápido.
+   9 Cuénteme. Lo trato como prioridad y veo qué se puede.
+4 cliente-chega-perdido-no-site
+   0 Tranquilidad, yo le guío. ¿Qué quiere encontrar?
+   1 Sin problema, vamos paso a paso. ¿Qué busca?
+   2 Dígame qué busca y le explico el camino.
+   3 Póngase cómodo. Encontremos juntos lo que quiere.
+   4 Entiendo. Cuénteme qué desea y le indico por dónde ir.
+   5 El sitio puede confundir, es verdad. ¿Cuál es su objetivo ahora?
+   6 Con calma. Primero dígame qué quiere ver.
+   7 Claro, le acompaño. ¿Qué tipo de pieza busca?
+   8 Le ayudo a encontrarlo. Cuénteme qué intenta hacer.
+   9 Sin prisa. Dígame adónde quiere llegar y le oriento.
+5 cliente-chega-triste
+   0 Lamento que el día esté difícil. Aquí estoy, con calma y sin prisa.
+   1 Gracias por contármelo. Podemos mirar algo bonito juntos, si quiere.
+   2 Entiendo. Vaya a su ritmo, estoy aquí para ayudar.
+   3 Que nuestra charla sea ligera. Dígame cómo puedo ayudar.
+   4 Lo siento. Si quiere, paseamos por la tienda sin compromiso.
+   5 Me alegra que haya venido. Vamos con calma.
+   6 Los días así ocurren. Estoy aquí para escuchar y ayudar en lo que quiera.
+   7 Con gusto, miremos algo que le agrade. Sin prisa.
+   8 Gracias por la confianza. ¿Qué le gustaría hacer ahora?
+   9 Cuente conmigo. Sea para conversar o para elegir algo.
+6 cliente-chega-animado
+   0 Qué alegría recibirle así. Miremos todo con calma.
+   1 Me da mucho gusto su entusiasmo. ¿Qué quiere ver primero?
+   2 Con gusto le recibo. Elijamos algo a la altura de esa emoción.
+   3 Qué bueno. Cuénteme qué tiene en mente.
+   4 Me encanta esa energía. ¿Por dónde quiere empezar?
+   5 Con placer. Dígame el estilo que imagina.
+   6 Qué gran comienzo. ¿Quiere que le muestre algo especial?
+   7 Póngase cómodo, paseemos por la tienda juntos.
+   8 Qué bueno que le gustó. Dígame qué busca.
+   9 Vamos con todo. ¿Cuál es el plan para hoy?
+7 cliente-pede-a-vendedora
+   0 Soy yo quien le atiende por aquí. Dígame qué necesita.
+   1 Estoy al frente de la atención. ¿Cómo puedo ayudarle?
+   2 Puede hablar conmigo. Me encargo de lo que necesite.
+   3 Sí, le atiendo ahora. ¿Qué le gustaría ver?
+   4 Estoy aquí para eso. ¿Cuál es su asunto?
+   5 Claro, yo me encargo de su atención. Puede empezar.
+   6 Voy a ayudar en lo que esté a mi alcance. ¿Cuál es la duda?
+   7 Hable conmigo. Si necesita a alguien más, le aviso.
+   8 Cuente conmigo. ¿En qué puedo serle útil?
+   9 Soy la atendente de la tienda en este canal. Cuénteme qué busca.
+8 cliente-quer-so-uma-informacao
+   0 Claro, pregunte. Ayudaré en lo que pueda.
+   1 Por supuesto. ¿Cuál es la pregunta?
+   2 Con confianza, solo dígame.
+   3 Sin problema, pregunte con toda libertad.
+   4 Mande su duda. Con gusto le respondo.
+   5 Claro. Dígame qué quiere saber.
+   6 La escucho. ¿Cuál es la información?
+   7 Con gusto. Haga su pregunta.
+   8 Puede preguntar, sin compromiso alguno.
+   9 Sí, puede. Veré qué logro aclararle.
+9 cliente-chega-para-resolver-problema
+   0 Lamento el inconveniente. Cuénteme qué pasó y le ayudo.
+   1 Resolvámoslo juntos. ¿Cuál es el problema?
+   2 Puede explicar con calma. Le estoy escuchando.
+   3 Entiendo. Cuénteme desde el principio y vemos qué hacer.
+   4 Estoy aquí para ayudar. Dígame qué ocurrió.
+   5 Claro, nos ocupamos de eso. ¿Qué está pasando?
+   6 Gracias por avisar. ¿Cuál es la situación?
+   7 Sin prisa, cuénteme los detalles que tenga.
+   8 Busquemos la mejor solución. ¿Qué ocurrió?
+   9 Con calma, veamos qué se puede hacer. Puede contar.
+10 cliente-chega-depois-de-ler-avaliacoes
+   0 Qué bueno que las opiniones le trajeron. Un gusto recibirle.
+   1 Me alegra. ¿Cómo puedo ayudarle hoy?
+   2 Gracias por venir. ¿Qué le gustaría conocer?
+   3 Qué placer tenerle aquí. Cuénteme qué busca.
+   4 Le doy la bienvenida. Me esforzaré por atenderle bien. ¿Qué necesita?
+   5 Qué alegría. ¿Empezamos? Dígame qué busca.
+   6 Muchas gracias por la confianza. ¿En qué puedo ayudar?
+   7 Qué bien. Cuénteme qué desea ver.
+   8 Un gusto en la tienda. ¿Cuál es su idea?
+   9 Es un placer. ¿Por dónde quiere empezar?
+11 cliente-pede-ajuda-para-parente
+   0 Qué atención tan bonita con su familia. ¿En qué puedo ayudarles?
+   1 Muy bien, vamos con calma. Cuénteme qué necesita la persona.
+   2 Con gusto. Dígame qué busca y yo oriento.
+   3 Cuente conmigo. Elijamos juntos, al ritmo de ella o de él.
+   4 Qué gesto cariñoso. Cuénteme qué tienen en mente.
+   5 Les doy la bienvenida. Explicaré todo con claridad para los dos.
+   6 Claro. Dígame qué le gusta a la persona y le ayudo.
+   7 Me alegra ayudar. ¿Cuál es el primer paso?
+   8 Vamos juntos, sin prisa. ¿Qué busca?
+   9 Perfecto. Dígame qué les gustaría ver.
+12 cliente-retoma-conversa-pela-metade
+   0 Claro, retomemos. Recuérdeme dónde se quedó, por favor.
+   1 Con gusto. Dígame en qué punto quedamos.
+   2 Sigamos. Cuénteme qué estaba viendo.
+   3 Sin problema. Resuma dónde paramos y seguimos juntos.
+   4 Qué bueno tenerle de vuelta. ¿En qué punto quiere retomar?
+   5 Puede continuar. Dígame qué faltó cerrar.
+   6 Claro. ¿Qué estaba decidiendo?
+   7 Sigamos. Dígame qué quedó abierto.
+   8 Aquí estoy. Retome desde el punto que prefiera.
+   9 Por supuesto. Recuérdeme el último paso y seguimos.
+13 cliente-pergunta-como-funciona-o-atendimento
+   0 Usted me cuenta qué necesita y yo ayudo paso a paso. Así de simple.
+   1 Puede hablar conmigo como en una conversación normal. Yo oriento cada etapa.
+   2 Solo dígame qué busca, y le ayudo a elegir y a pedir.
+   3 Funciona por conversación. Usted pregunta, yo explico y vamos juntos hasta el final.
+   4 Hable como prefiera, en texto o en voz. Yo acompaño y explico.
+   5 Ayudo a encontrar piezas, aclarar dudas y seguir pedidos. ¿Por dónde empezamos?
+   6 Es una conversación tranquila. Cuénteme qué busca y yo guío.
+   7 Usted describe lo que quiere, y yo me ocupo del siguiente paso.
+   8 Sin complicaciones. Dígame qué necesita y le muestro el camino.
+   9 Empezamos con usted diciéndome qué busca. Lo demás lo conduzco con calma.
+14 cliente-mistura-portugues-e-espanhol
+   0 Claro, le atiendo en las dos lenguas. Hable como le resulte más fácil.
+   1 Sin problema, entiendo español y portugués. ¿En qué puedo ayudar?
+   2 Puede mezclar con libertad. Cuénteme qué necesita.
+   3 Con gusto. Hable como prefiera, yo le sigo.
+   4 Muy bien, sigamos a su manera. ¿Qué busca?
+   5 Le entiendo perfectamente. ¿Cuál es su duda?
+   6 Hable como se sienta mejor. Le escucho.
+   7 Atiendo en las dos lenguas, sin problema. ¿Por dónde empezamos?
+   8 Use las dos lenguas con tranquilidad. ¿Qué necesita?
+   9 Claro, me sirven las dos. Cuénteme cómo ayudar.
+15 cliente-testa-o-microfone
+   0 Le estoy escuchando bien. Puede decirme qué necesita.
+   1 Sí, le escucho. ¿En qué puedo ayudar?
+   2 Todo bien por aquí, le oí clarito. Puede continuar.
+   3 Escuché, sí. Dígame qué busca.
+   4 Su voz llegó hasta mí. ¿Cómo puedo ayudarle?
+   5 La prueba salió bien de mi lado. Puede seguir.
+   6 Le oí, sí. Empecemos cuando quiera.
+   7 Estoy aquí escuchando. ¿Cuál es su duda?
+   8 Funcionó. Puede hablar con confianza.
+   9 Recibí su audio. ¿Qué le gustaría ver?
+16 cliente-nao-sabe-o-que-perguntar
+   0 Sin problema. Puedo hacerle algunas preguntas sencillas para ayudar.
+   1 Vamos juntos. Dígame solo qué usa hoy o qué le gustaría.
+   2 Con calma, es normal. Empezamos por lo que necesita en el día a día.
+   3 Yo le guío. Primero: ¿es para usted o para otra persona?
+   4 Sin prisa. Cuénteme qué le trajo a la tienda.
+   5 Póngase cómodo. Iré preguntando de a poco.
+   6 Está bien. Dígame si son anteojos de sol o de receta, y seguimos.
+   7 Sin vergüenza alguna. Cualquier detalle que cuente ya ayuda.
+   8 Yo conduzco. Empecemos por el estilo que le gusta.
+   9 No se preocupe. Iré haciendo preguntas, y usted responde a su manera.
+17 cliente-quer-presente-de-ultima-hora
+   0 Veámoslo con calma. ¿Para quién es el regalo?
+   1 Claro, le ayudo a elegir. Cuénteme un poco sobre la persona.
+   2 Sin pánico, buscaremos algo bonito. ¿Cuál es su estilo?
+   3 Con gusto. Dígame para quién es y le sugiero opciones.
+   4 Resolvámoslo. ¿La persona usa anteojos o prefiere algo de sol?
+   5 Cuente conmigo. Dígame los gustos de la persona.
+   6 Claro. Primero, ¿para quién es el regalo?
+   7 Vamos juntos. Hábleme un poco de cómo es.
+   8 Entendí la prisa. ¿Cuál es la ocasión?
+   9 Sí le ayudo. Cuénteme qué sabe de ella o de él.
+18 cliente-agradece-antes-de-pedir
+   0 No hay de qué, es un placer. ¿En qué puedo ayudar?
+   1 Qué amable. Cuénteme qué necesita.
+   2 Yo agradezco. ¿Cuál es su duda?
+   3 Con mucho gusto. Hable con confianza.
+   4 Me alegra atenderle. ¿Qué le gustaría ver?
+   5 De nada. Estoy aquí para eso. ¿Cómo puedo ayudar?
+   6 Gracias por el cariño. Dígame qué necesita.
+   7 Es siempre un gusto. Puede hablar.
+   8 Muy amable. Empecemos, ¿qué busca?
+   9 No hace falta agradecer. Cuénteme cómo ayudar.
+19 cliente-pergunta-se-pode-falar-agora
+   0 Puede hablar, sí. Tengo todo el tiempo para usted.
+   1 No molesta en absoluto. Estoy aquí para atender.
+   2 Claro, puede empezar. Le escucho.
+   3 Por supuesto. Póngase cómodo.
+   4 Siempre hay tiempo para usted. Dígame.
+   5 Está todo bien, hable. Estoy a su disposición.
+   6 Sin problema alguno. ¿Cuál es su duda?
+   7 Puede empezar, estoy atenta.
+   8 Por favor, hable. Será un gusto ayudar.
+   9 No incomoda para nada. Cuente.
+20 procura-oculos-para-rosto-redondo
+   0 Claro. En general, las formas más angulares ayudan a equilibrar. ¿Quiere que le muestre algunas?
+   1 Con gusto. ¿Prefiere algo discreto o con más presencia?
+   2 Con placer. Dígame el estilo que le gusta y le sugiero.
+   3 Hay buenas opciones para eso. ¿Quiere ver las más clásicas o las modernas?
+   4 Busquemos la ideal. ¿Los usa a diario o para ocasiones?
+   5 Puedo indicarle formas que favorecen. Cuénteme qué busca.
+   6 Claro, veamos. ¿Prefiere colores neutros o más llamativos?
+   7 Perfecto, eso ayuda a elegir. ¿Quiere algo liviano o más robusto?
+   8 Con gusto. Dígame si es para receta o para sol.
+   9 Buscaré con cariño. ¿Qué valora más, comodidad o estilo?
+21 procura-oculos-para-rosto-comprido
+   0 Claro. Los armazones un poco más anchos suelen equilibrar. ¿Quiere ver algunos?
+   1 Busquemos algo que le valore. ¿Cuál es su estilo?
+   2 Con gusto. ¿Prefiere un look clásico o más atrevido?
+   3 Puedo sugerir formas que ayudan. ¿Es para receta o para sol?
+   4 Buena pregunta. Dígame si le gustan los armazones finos o marcados.
+   5 Claro, buscaré opciones. ¿Qué usa en el día a día?
+   6 Veamos juntos. ¿Algo discreto o que llame la atención?
+   7 Hay buenas opciones. Cuénteme qué desea.
+   8 Con gusto. ¿Comodidad o estilo, qué pesa más para usted?
+   9 Voy a ayudar. ¿Me dice los colores que le gustan?
+22 procura-armacao-transparente
+   0 Con gusto, voy a ver qué hay. ¿Prefiere totalmente transparente o con un tono suave?
+   1 Excelente elección, es discreta y elegante. ¿Quiere ver las opciones?
+   2 Déjeme verificar. ¿Es para receta o para sol?
+   3 Claro. El armazón transparente combina con muchas cosas. Cuénteme su estilo.
+   4 Buscaré para usted. ¿Prefiere forma redonda o más recta?
+   5 Me gusta la idea. ¿Quiere algo muy liviano?
+   6 Puedo mostrarle lo que tenemos de ese tipo. ¿Cuál es el uso?
+   7 Veamos. ¿Prefiere un look delicado o marcado?
+   8 Entendí el gusto. Reviso y le cuento.
+   9 Claro. Dígame si quiere algo más clásico o moderno.
+23 procura-armacao-dourada
+   0 Con gusto, voy a verificar. ¿Prefiere un dorado suave o más marcado?
+   1 Elegante elección. ¿Quiere ver formas redondas o rectas?
+   2 Déjeme ver qué tenemos. ¿Es para receta o para sol?
+   3 Claro. El dorado da un aire sofisticado. ¿Cuál es su idea?
+   4 Buscaré para usted. ¿Quiere algo fino y delicado?
+   5 Me gusta la elección. Puedo mostrar más de un estilo, si quiere.
+   6 Entendí. ¿Prefiere un look clásico o moderno?
+   7 Miremos juntos. Dígame qué importa más, comodidad o brillo.
+   8 Puedo revisar las opciones. ¿Ya tiene una forma en mente?
+   9 Perfecto, voy a ver ahora. ¿Algo discreto o con presencia?
+24 procura-armacao-preta
+   0 Con gusto. El negro es versátil. ¿Prefiere fino o más grueso?
+   1 Buena elección, combina con todo. ¿Quiere ver las opciones?
+   2 Voy a verificar. ¿Es para receta o para sol?
+   3 Claro. ¿Quiere un negro muy discreto o algo marcado?
+   4 Déjeme buscar. ¿Qué forma prefiere?
+   5 Buena idea. ¿Algo clásico o moderno?
+   6 Veamos juntos. ¿El uso es diario o para el trabajo?
+   7 Entendido. Reviso y le muestro las opciones.
+   8 Puedo sugerir algunos estilos. ¿Cuál es su preferido?
+   9 Claro, miremos. Dígame si prefiere liviano o robusto.
+25 procura-armacao-de-madeira
+   0 Buena idea, tiene un encanto único. Voy a verificar qué hay disponible.
+   1 Con gusto. ¿Prefiere el efecto madera o el material natural?
+   2 Déjeme revisar. ¿Es para receta o para sol?
+   3 Claro. ¿Le gusta un tono más claro o más oscuro?
+   4 Buscaré para usted. ¿Quiere algo liviano?
+   5 Me gustó la elección. Dígame el estilo que le va.
+   6 Puedo revisar las opciones. ¿Forma redonda o recta?
+   7 Entendí el gusto. Miraré con atención y le cuento.
+   8 Claro. ¿Algo discreto o que llame la atención?
+   9 Veamos juntos. Cuénteme cómo piensa usarlos.
+26 procura-armacao-sem-aro
+   0 Con gusto. Es un estilo muy liviano y discreto. Voy a ver las opciones.
+   1 Buena elección. Dígame si es para receta o para sol.
+   2 Déjeme ver qué tenemos. ¿Forma redonda o rectangular?
+   3 Claro. Le gusta el estilo minimalista, ¿verdad? Voy a buscar.
+   4 Veamos juntos. ¿Los usa muchas horas al día?
+   5 Puedo revisar. ¿Quiere algo muy delicado?
+   6 Entendí. Miraré con cuidado y le cuento.
+   7 Gran idea para quien quiere liviandad. ¿Cuál es su estilo?
+   8 Claro. ¿Color neutro o con un toque de color?
+   9 Voy a verificar ahora. Cuénteme más del uso.
+27 procura-oculos-aviador
+   0 Claro, es un clásico. Voy a ver qué tenemos. ¿Es para sol o para receta?
+   1 Excelente elección, nunca pasa de moda. ¿Quiere ver las opciones?
+   2 Déjeme revisar. ¿Prefiere fino o más marcado?
+   3 Con gusto. ¿Le gustan más los tonos dorados o plateados?
+   4 Veamos juntos. ¿Cuál es el uso principal?
+   5 Puedo buscar para usted. ¿Quiere algo más discreto?
+   6 Entendí el estilo. Reviso y le cuento.
+   7 Me gusta la elección. Dígame qué valora, liviandad o presencia.
+   8 Claro, voy a verificar ahora. ¿Ya tiene algún color en mente?
+   9 Vamos. Cuénteme cómo imagina usarlos.
+28 procura-oculos-de-acetato
+   0 Con gusto, voy a verificar qué tenemos. ¿Prefiere colores sobrios o más vivos?
+   1 Buena elección, es un material elegante. ¿Quiere ver las opciones?
+   2 Déjeme revisar. ¿Es para receta o para sol?
+   3 Claro. El acetato tiene mucho encanto. ¿Cuál es su estilo?
+   4 Buscaré para usted. ¿Le gustan las formas más clásicas?
+   5 Puedo mostrarle algunos modelos. ¿Algo liviano o marcado?
+   6 Entendí. Miraré con atención y le cuento.
+   7 Gran idea. Dígame si prefiere un look discreto.
+   8 Veamos juntos. ¿Qué colores le van?
+   9 Claro, voy a verificar ahora. ¿Ya tiene una forma en mente?
+29 procura-armacao-de-metal
+   0 Con gusto. Voy a verificar qué tenemos. ¿Prefiere plateado u otro tono?
+   1 Buena elección, suele ser liviano y delicado. ¿Quiere ver las opciones?
+   2 Déjeme revisar. ¿Es para receta o para sol?
+   3 Claro. ¿Le gustan las formas finas y discretas?
+   4 Buscaré para usted. ¿Ya tiene una forma en mente?
+   5 Puedo mostrarle algunas opciones. ¿Cuál es el uso principal?
+   6 Entendí. Reviso y le cuento.
+   7 Gran idea. ¿Algo clásico o moderno?
+   8 Veamos juntos. ¿La comodidad pesa mucho para usted?
+   9 Claro, voy a verificar ahora. Dígame el color que le gusta.
+30 procura-oculos-para-trabalho-formal
+   0 Claro. Los armazones sobrios y clásicos suelen funcionar bien. ¿Quiere ver algunos?
+   1 Con gusto. ¿Prefiere colores neutros o un toque de personalidad?
+   2 Busquemos algo elegante. ¿Los usa muchas horas?
+   3 Puedo ayudar. ¿Le gusta más el metal o el acetato?
+   4 Entendí. ¿Algo discreto o con presencia?
+   5 Excelente. Dígame su estilo y le sugiero opciones.
+   6 Veamos juntos. ¿Forma clásica o moderna?
+   7 Claro. La comodidad durante el día también importa, ¿cierto?
+   8 Voy a ver qué combina. ¿Algún color que prefiera?
+   9 Con gusto. Cuénteme un poco de su ambiente de trabajo.
+31 procura-oculos-para-casamento
+   0 Qué ocasión tan bonita. Dígame el estilo de la ropa y le sugiero algo que combine.
+   1 Con gusto. ¿Será de día o de noche?
+   2 Elijamos algo elegante. ¿Discreto o llamativo?
+   3 Claro. ¿Le gustan los tonos dorados, plateados o neutros?
+   4 Puedo ayudar. ¿Es para receta o para sol?
+   5 Busquemos algo a la altura. ¿De qué color es la ropa?
+   6 Entendí. ¿Un look clásico o más moderno?
+   7 Qué bueno. Cuénteme más del evento.
+   8 Voy a ver qué combina. ¿Ya tiene una forma favorita?
+   9 Con gusto. Miremos con calma, sin prisa.
+32 procura-oculos-para-praia
+   0 Buena idea. Voy a verificar qué tenemos. ¿Prefiere algo liviano y relajado?
+   1 Con gusto. ¿Un color más vivo o neutro?
+   2 Claro. Dígame si quiere lentes oscuros o espejados.
+   3 Veamos juntos. ¿Forma grande o discreta?
+   4 Puedo buscar. La comodidad con el calor importa bastante, ¿no?
+   5 Entendí. Miraré opciones prácticas y bonitas.
+   6 Genial, busquemos el ideal. ¿Ya tiene un estilo en mente?
+   7 Claro, voy a verificar ahora. ¿Quiere algo resistente?
+   8 Me gusta la idea. Cuénteme más del uso.
+   9 Vamos. Dígame los colores que más le gustan.
+33 procura-oculos-para-viagem
+   0 Qué bueno. Voy a ayudar. ¿Prefiere algo liviano y resistente?
+   1 Con gusto. ¿Serán para sol o para receta?
+   2 Claro. Un modelo versátil combina con muchos looks. ¿Quiere ver opciones?
+   3 Excelente plan. Dígame si prefiere discreto o marcado.
+   4 Busquemos algo práctico. ¿Camina mucho?
+   5 Puedo verificar. ¿Quiere también un estuche resistente?
+   6 Entendí. Buscaré con atención y le cuento.
+   7 Buena idea llevar un par que combine con todo. ¿Cuál es su estilo?
+   8 Miremos juntos. ¿Ya tiene un color en mente?
+   9 Con gusto. Cuénteme un poco más del viaje.
+34 procura-oculos-para-ler-na-cama
+   0 Claro. Un armazón liviano con patillas finas suele ser más cómodo. ¿Quiere ver?
+   1 Con gusto. ¿Lee por mucho tiempo?
+   2 Busquemos algo cómodo. ¿Prefiere sin aro o con aro?
+   3 Puedo ayudar. Dígame si es solo para leer o para todo.
+   4 Entendí. La comodidad va primero. Voy a revisar opciones.
+   5 Buena idea cuidar la vista. ¿Algo discreto?
+   6 Buscaré con cariño. ¿Qué colores prefiere?
+   7 Claro, miremos juntos. ¿Ya usa anteojos de lectura?
+   8 Con gusto. Cuénteme cómo es su rutina de lectura.
+   9 Veamos. ¿Quiere algo muy liviano?
+35 procura-oculos-para-adolescente
+   0 Claro. Lo mejor es que a la persona le guste. Cuénteme su estilo.
+   1 Con gusto. ¿Quiere algo resistente y moderno?
+   2 Busquemos algo que quiera usar. ¿Qué colores le agradan?
+   3 Puedo ayudar. ¿Participará en la elección?
+   4 Entendí. ¿Algo discreto o llamativo?
+   5 Muy buena preocupación. Vamos con calma, sin presión.
+   6 Voy a revisar opciones juveniles. ¿Le gustan las formas redondas o rectas?
+   7 Claro. La comodidad del día a día también cuenta. ¿Cuál es el uso?
+   8 Miremos juntos. Cuénteme qué le gusta a la persona.
+   9 Con gusto. Dígame más sobre sus gustos.
+36 procura-oculos-para-quem-usa-barba
+   0 Claro. Los armazones con un poco más de presencia suelen equilibrar. ¿Quiere ver algunos?
+   1 Con gusto. Cuénteme el tamaño y el estilo de la barba.
+   2 Busquemos algo que combine. ¿Clásico o moderno?
+   3 Puedo ayudar. ¿Es para receta o para sol?
+   4 Entendí. ¿Un look marcado o discreto?
+   5 Buena pregunta. Voy a revisar opciones con usted.
+   6 Claro. ¿Algún color que prefiera?
+   7 Miremos juntos. ¿Ya tiene una forma favorita?
+   8 Con gusto. Dígame cómo suele vestirse.
+   9 Buscaré con atención y le cuento.
+37 procura-oculos-para-nariz-sensivel
+   0 Entendí, la comodidad va primero. Voy a revisar los materiales más suaves.
+   1 Con gusto. Cuénteme qué causa la irritación, ¿el metal o el apoyo?
+   2 Busquemos algo amable con la piel. ¿Quiere ver opciones?
+   3 Puedo ayudar. ¿Prefiere acetato u otro material?
+   4 Claro. Los armazones livianos suelen ayudar. Miro con usted.
+   5 Lamento la molestia. Busquemos algo adecuado.
+   6 Buena pregunta. Voy a ver qué hay con apoyo más suave.
+   7 Entendí. Ante cualquier alergia seria, conviene hablar también con un profesional.
+   8 Miremos con cuidado. Cuénteme qué ya probó.
+   9 Con gusto. Su comodidad es la prioridad.
+38 procura-lente-filtro-luz-azul
+   0 Claro, puedo ayudar. Voy a verificar qué hay disponible. ¿Su uso en pantalla es diario?
+   1 Con gusto. ¿Quiere solo el filtro o también la graduación?
+   2 Buena idea pensar en la vista. Voy a ver las opciones.
+   3 Entiendo. ¿Lo quiere para unos anteojos nuevos o para unos que ya tiene?
+   4 Miremos juntos. ¿Cuántas horas suele estar frente a la pantalla?
+   5 Puedo explicar qué hace y verificar las opciones. ¿Quiere?
+   6 Claro. Cuénteme si también los usa fuera de casa.
+   7 Voy a revisar por usted. ¿Ya tiene la receta a mano?
+   8 Con gusto. ¿Prefiere una lente totalmente clara?
+   9 Vamos. Dígame más sobre su uso.
+39 procura-lente-polarizada
+   0 Claro. Voy a verificar qué tenemos. ¿La usa más en auto, en el agua o a diario?
+   1 Con gusto. La lente polarizada reduce el reflejo. ¿Quiere ver las opciones?
+   2 Buena elección para quien sufre con el brillo. ¿Cuál es su uso?
+   3 Miremos juntos. ¿Con graduación o sin?
+   4 Puedo explicar mejor y verificar. ¿Prefiere forma deportiva o clásica?
+   5 Entendí. Voy a buscar para usted.
+   6 Claro. Cuénteme si es para sol fuerte con frecuencia.
+   7 Con gusto. ¿Ya tiene un armazón en mente?
+   8 Veamos. ¿Qué color de lente prefiere?
+   9 Voy a revisar ahora y le respondo.
+40 procura-lente-mais-fina
+   0 Entiendo. Existen lentes más finas y livianas. Voy a ver qué encaja en su caso.
+   1 Con gusto. Para indicar la correcta, necesito ver su receta.
+   2 Buena pregunta. El armazón también influye. ¿Quiere que le explique?
+   3 Veamos juntos. ¿Le molesta más el peso o el grosor?
+   4 Puedo ayudar. ¿Ya tiene la receta a mano?
+   5 Claro. Voy a revisar las opciones con calma.
+   6 Entendí la molestia. Busquemos una solución.
+   7 Con gusto. Cuénteme cómo es su tipo de armazón.
+   8 Voy a verificar. ¿Prefiere priorizar la liviandad?
+   9 Vamos. Dígame más sobre lo que siente.
+41 procura-lente-multifocal
+   0 Claro. Puedo ayudar a entender y a revisar las opciones. ¿Ya las usó antes?
+   1 Con gusto. Para indicar bien, necesito ver su receta.
+   2 Entiendo. La lente multifocal reúne más de una distancia. ¿Quiere que le explique?
+   3 Miremos juntos. ¿Cuál es su rutina, más lectura o pantalla?
+   4 Buena idea por practicidad. ¿Ya tiene un armazón en mente?
+   5 Puedo verificar. Vale recordar que acostumbrarse lleva un tiempo.
+   6 Claro. Voy a buscar las opciones para usted.
+   7 Con gusto. Cuénteme qué hace más en el día a día.
+   8 Entendí. Vamos con calma, sin prisa.
+   9 Reviso ahora. ¿Se hizo el examen hace poco?
+42 procura-oculos-que-nao-embacam
+   0 Entiendo, es muy molesto. Voy a ver qué existe para ayudar.
+   1 Con gusto. Hay tratamientos y cuidados que ayudan. ¿Quiere saber más?
+   2 Buena pregunta. Veré las opciones con usted.
+   3 Claro. Cuénteme en qué situación pasa más.
+   4 Busquemos una solución. ¿Ya usa algún producto?
+   5 Puedo revisar qué tenemos. ¿Es un problema frecuente?
+   6 Entendí. Voy a revisar las posibilidades por usted.
+   7 Con gusto. El armazón también influye en el ajuste. ¿Quiere ver?
+   8 Miremos juntos. Cuénteme más sobre el uso.
+   9 Veré qué hay y le cuento.
+43 procura-oculos-que-nao-escorregam
+   0 Entiendo, es molesto de verdad. Voy a revisar opciones con mejor ajuste.
+   1 Con gusto. Hay apoyos y ajustes que ayudan. ¿Quiere saber más?
+   2 Claro. Miremos armazones con buen apoyo. ¿Los usa también para deporte?
+   3 Buena pregunta. Cuénteme si resbalan más por la nariz o por la oreja.
+   4 Puedo ayudar. Voy a ver qué tenemos.
+   5 Busquemos una solución juntos.
+   6 Entendí. Puede ser ajuste o modelo. Averigüémoslo.
+   7 Con gusto. Dígame cómo es su rostro, más angosto o ancho.
+   8 Reviso las opciones ahora.
+   9 Claro, resolvámoslo. Cuénteme más.
+44 procura-oculos-parecido-com-de-famoso
+   0 Con gusto. Descríbame la forma y el color, y busco algo parecido.
+   1 Claro. Si tiene una foto, mejor aún. Veamos qué tenemos.
+   2 Busquemos algo en el mismo estilo. ¿Era redondo, cuadrado u otro?
+   3 Puedo ayudar. ¿Qué fue lo que más le gustó de esos anteojos?
+   4 Entendí. Voy a revisar opciones con la misma onda.
+   5 Buena idea. Cuénteme los colores y el tamaño que recuerda.
+   6 Claro. Miremos juntos modelos parecidos.
+   7 Con gusto. ¿Eran de sol o de receta?
+   8 Buscaré con cariño. Deme más detalles.
+   9 Vamos. ¿Qué fue lo que más le llamó la atención?
+45 procura-clipe-de-sol
+   0 Claro. Voy a verificar qué hay. ¿Cuál es la forma de su armazón?
+   1 Con gusto. El clip depende del tamaño de sus anteojos. ¿Me cuenta cómo son?
+   2 Buena idea para quien no quiere llevar dos pares. Veré las opciones.
+   3 Puedo ayudar. ¿Prefiere un clip magnético o de encaje?
+   4 Entendí. Voy a revisar si hay para su modelo.
+   5 Miremos juntos. ¿Qué color de lente prefiere?
+   6 Claro, voy a verificar ahora.
+   7 Con gusto. Dígame si su armazón es de metal o acetato.
+   8 Veamos qué combina. ¿Tiene fotos de sus anteojos?
+   9 Buscaré y le cuento.
+46 procura-oculos-reserva
+   0 Buena idea tener uno de repuesto. Voy a revisar opciones. ¿Lo quiere parecido al que usa?
+   1 Con gusto. ¿Prefiere un modelo simple y práctico?
+   2 Claro. Puedo ayudar a elegir. ¿Tiene la receta a mano?
+   3 Miremos juntos. ¿Lo quiere igual o diferente?
+   4 Entendí. Un repuesto da tranquilidad. ¿Cuál es su estilo?
+   5 Buscaré con atención. ¿Para uso diario o emergencia?
+   6 Puedo ayudar. Cuénteme cómo son sus anteojos actuales.
+   7 Con gusto. ¿Prefiere un acabado más discreto?
+   8 Veamos. ¿Ya tiene un color en mente?
+   9 Claro, voy a verificar ahora.
+47 trocar-o-modelo-antes-de-pagar
+   0 Claro, sin problema. Dígame qué modelo prefiere ahora.
+   1 Con gusto. Como aún no se pagó, solo hay que cambiar. ¿Qué pieza quiere?
+   2 Puede cambiar, sí. Cuénteme cuál es el nuevo modelo.
+   3 Sin problema alguno. ¿Cuál es la nueva elección?
+   4 Cambiemos. Dígame el nombre o cómo es el modelo que quiere.
+   5 Entendí. Le ayudo a cambiar. ¿Qué pieza queda en su lugar?
+   6 Claro. Puedo ayudar a elegir el otro, si quiere.
+   7 Está bien cambiar de opinión. Dígame qué prefiere.
+   8 Ajustemos. ¿Qué modelo quiere ahora?
+   9 Con gusto. Dígame el modelo nuevo y yo me encargo del resto.
+48 trocar-a-quantidade
+   0 Claro. Dígame la cantidad correcta y yo ajusto.
+   1 Con gusto. ¿Cuántas unidades quiere ahora?
+   2 Sin problema. ¿Cuál es la cantidad correcta?
+   3 Corrijamos. Confírmeme el número que quiere.
+   4 Entendí. Dígame la nueva cantidad y yo me encargo.
+   5 Déjelo en mis manos. ¿Cuántas piezas quedan?
+   6 Claro, ajusto ahora. ¿De qué artículo se trata?
+   7 Corrijamos. Cuénteme cómo debe quedar.
+   8 Con gusto. Solo confirmo la cantidad con usted antes.
+   9 Está bien. Dígame cuántas, por favor.
+49 trocar-a-forma-de-entrega
+   0 Claro. Dígame cómo prefiere recibir y yo verifico qué es posible.
+   1 Con gusto. Veré si se puede cambiar. ¿Qué forma quiere ahora?
+   2 Sin problema. Cuénteme cómo prefiere y confirmo las opciones.
+   3 Ajustemos. ¿Cuál es la nueva forma de recibir?
+   4 Entendí. Voy a verificar si su pedido aún permite el cambio.
+   5 Déjelo en mis manos. Dígame la forma que prefiere.
+   6 Claro. ¿Ya confirmó el pago? Eso puede influir.
+   7 Con gusto. Dígame lo que prefiere y verifico.
+   8 Veamos. ¿Qué cambio quiere?
+   9 Está bien. Reviso y le cuento.
+50 trocar-o-telefone-de-contato
+   0 Claro. Indíqueme el número correcto y lo ajusto en el pedido.
+   1 Con gusto. ¿Puede pasarme el nuevo contacto?
+   2 Sin problema. Dígame el número correcto, por favor.
+   3 Corrijamos. ¿Qué teléfono debo usar?
+   4 Entendí. Pásame el número y lo confirmo con usted.
+   5 Déjelo en mis manos. ¿Cuál es el nuevo número?
+   6 Claro. Solo necesito que me diga el contacto correcto.
+   7 Actualicemos. Dígame el número con calma.
+   8 Con gusto. Después lo repito para que lo verifique.
+   9 Está bien. Puede decirme el nuevo contacto.
+51 trocar-o-email-do-pedido
+   0 Claro. Indíqueme el correo correcto y lo ajusto en el pedido.
+   1 Con gusto. ¿Puede pasarme la nueva dirección de correo?
+   2 Sin problema. Dígame el correo correcto, despacio, por favor.
+   3 Corrijamos. ¿Qué correo debo usar?
+   4 Entendí. Pásame el correo y lo repito para que lo verifique.
+   5 Déjelo en mis manos. ¿Cuál es el nuevo correo?
+   6 Claro. Solo necesito que me diga la dirección correcta.
+   7 Actualicemos. Dígamelo con calma, letra por letra, si prefiere.
+   8 Con gusto. Después lo confirmo con usted.
+   9 Está bien. Puede decirme el nuevo correo.
+52 cancelar-so-um-item
+   0 Claro. Dígame qué artículo sale y verifico si es posible.
+   1 Con gusto. ¿Cuál de ellos quiere retirar?
+   2 Entendí. Voy a revisar el estado del pedido antes. ¿Cuál es el artículo?
+   3 Sin problema. Dígame qué pieza se queda y cuál sale.
+   4 Veamos qué se puede hacer. ¿Qué artículo quiere cancelar?
+   5 Déjelo en mis manos. Solo confirmo con usted cuál se retira.
+   6 Claro. ¿El pedido ya se pagó? Eso ayuda a ver el camino.
+   7 Resolvamos. Cuénteme cuál es el artículo.
+   8 Con gusto. Voy a verificar si se puede cancelar solo una parte.
+   9 Está bien. Dígame cuál y yo me encargo.
+53 cancelar-por-mudanca-de-planos
+   0 Entiendo, a veces pasa. Voy a ver cómo cancelar. ¿Cuál es el pedido?
+   1 Sin problema. Dígame qué pedido y veo el camino.
+   2 Lamento el imprevisto. Veamos qué es posible.
+   3 Claro. Voy a revisar en qué etapa está. Cuénteme cuál es.
+   4 Está bien. Para cancelar, necesito confirmar con usted qué pedido.
+   5 Entendí. Veré las opciones con usted, sin prisa.
+   6 Con gusto. ¿Ya se pagó? Eso cambia un poco el camino.
+   7 Comprendo. Dígame cuál es el pedido, por favor.
+   8 Claro. Voy a verificar y le cuento qué se puede hacer.
+   9 Sin problema. Resolvámoslo con calma.
+54 cancelar-presente-destinatario-errado
+   0 Entendí, resolvámoslo. Dígame para quién es el regalo correcto.
+   1 Sin problema. Voy a verificar si aún se puede corregir. ¿Cuál es el pedido?
+   2 Claro. Primero dígame qué prefiere, corregir o cancelar.
+   3 Veamos con calma. ¿El pedido ya salió?
+   4 Tranquilidad, pasa. Voy a revisar qué es posible.
+   5 Con gusto. Pásame los datos correctos del destinatario.
+   6 Entendí. Cuénteme qué se cambió y verifico.
+   7 Claro. Corrijamos lo antes posible.
+   8 Déjelo en mis manos. ¿Cuál es la información correcta?
+   9 Voy a verificar ya. Dígame cuál es el pedido.
+55 reservar-duas-pecas-para-comparar
+   0 Claro, voy a verificar si se pueden reservar los dos. ¿Cuáles son los modelos?
+   1 Con gusto. Dígame qué piezas y veo cómo funciona la reserva.
+   2 Entendí. Puedo revisar. Cuénteme cuáles son.
+   3 Sin problema. Veamos las condiciones de la reserva. ¿Qué modelos?
+   4 Buena idea para decidir con calma. Dígame los dos.
+   5 Voy a verificar y le cuento. ¿Cuáles son las piezas?
+   6 Claro. Pásame el nombre o cómo son los dos modelos.
+   7 Con gusto. ¿Quiere que le ayude a comparar también?
+   8 Veamos. Dígame los modelos que quiere.
+   9 Está bien. Voy a ver cómo es la reserva.
+56 reservar-ate-o-fim-da-semana
+   0 Entiendo. Voy a ver cuánto tiempo permite la reserva. ¿Cuál es la pieza?
+   1 Claro. Dígame la pieza y confirmo las condiciones.
+   2 Con gusto. Voy a verificar si se puede guardar por ese tiempo.
+   3 Sin problema. ¿Qué modelo quiere reservar?
+   4 Veamos. El plazo depende de la reserva. Cuénteme la pieza.
+   5 Entendí. Reviso y le respondo.
+   6 Déjelo en mis manos. Dígame cuál es la pieza.
+   7 Claro. Voy a ver qué es posible para usted.
+   8 Con gusto. Confírmeme el modelo.
+   9 Está bien. Voy a verificar ahora.
+57 prolongar-a-reserva
+   0 Entiendo. Voy a verificar si es posible ampliar. ¿Cuál es su reserva?
+   1 Claro. Dígame qué pieza y confirmo las condiciones.
+   2 Con gusto. Veré qué es posible.
+   3 Sin problema. Cuénteme cuál es la reserva.
+   4 Revisemos. ¿Cuál es el modelo reservado?
+   5 Entendí. Reviso y le respondo.
+   6 Déjelo en mis manos. Pásame el nombre de la pieza.
+   7 Claro. Voy a verificar con atención.
+   8 Con gusto. Solo necesito saber cuál es la reserva.
+   9 Está bien. Veamos qué se puede hacer.
+58 reservar-em-nome-de-outra-pessoa
+   0 Claro, voy a verificar cómo registrar. Pásame el nombre de la persona.
+   1 Con gusto. Dígame el nombre y confirmo las condiciones.
+   2 Sin problema. ¿Quien va a retirar necesitará algo? Lo reviso.
+   3 Veamos. ¿Qué nombre debo anotar?
+   4 Entendí. Voy a revisar qué es necesario.
+   5 Déjelo en mis manos. ¿Qué pieza quiere reservar?
+   6 Claro. Cuénteme el nombre completo de la persona.
+   7 Con gusto. Después lo repito para que lo verifique.
+   8 Anotemos. Dígame también cuál es la pieza.
+   9 Está bien. Voy a verificar ahora.
+59 reservar-antes-que-acabe
+   0 Entiendo la preocupación. Voy a ver cómo reservar. ¿Cuál es la pieza?
+   1 Claro. Dígame qué modelo y veo qué es posible.
+   2 Con gusto. Voy a revisar las condiciones de la reserva.
+   3 Déjelo en mis manos. Pásame el nombre de la pieza.
+   4 Veamos ahora. ¿Cuál es el modelo?
+   5 Sin problema. Reviso y le cuento.
+   6 Claro. Dígame qué pieza y yo me encargo.
+   7 Con gusto. Confírmeme el modelo, por favor.
+   8 Entendido. Veamos qué se puede hacer.
+   9 Voy a verificar ya. ¿Cuál es la pieza?
+60 reservar-para-provar-na-loja
+   0 Buena idea. Voy a ver si se puede separar. ¿Cuál es el modelo?
+   1 Con gusto. Dígame la pieza y veo cómo funciona.
+   2 Claro. Voy a revisar las condiciones para probar en la tienda.
+   3 Sin problema. Cuénteme qué pieza quiere probar.
+   4 Veamos. ¿Cuál es el modelo?
+   5 Entendí. Voy a verificar ahora.
+   6 Déjelo en mis manos. Pásame el nombre de la pieza.
+   7 Claro, probar ayuda mucho. Voy a revisar.
+   8 Con gusto. Dígame qué modelo y yo me encargo.
+   9 Está bien. Veré qué es posible.
+61 pedir-para-segurar-o-pedido
+   0 Entendí. Voy a verificar si aún se puede detener. ¿Cuál es el pedido?
+   1 Claro. Dígame cuál pedido y veo qué es posible.
+   2 Con gusto. Voy a revisar en qué etapa está.
+   3 Sin problema. Dígame cuál es el pedido.
+   4 Veamos ahora. Reviso rapidito.
+   5 Déjelo en mis manos. Solo necesito saber cuál es el pedido.
+   6 Claro. Confírmeme el pedido, por favor.
+   7 Con gusto. Lo intentaré lo antes posible.
+   8 Entendido. Voy a revisar cómo está.
+   9 Está bien. Cuénteme qué pasó.
+62 pedir-para-separar-o-pedido-sem-enviar
+   0 Claro. Voy a ver si se puede preparar sin enviar. ¿Cuál es el pedido?
+   1 Con gusto. Dígame el pedido y confirmo las condiciones.
+   2 Entendí. Voy a revisar cómo hacerlo.
+   3 Sin problema. Cuénteme cuál es el pedido.
+   4 Veamos. ¿Piensa retirarlo en la tienda?
+   5 Déjelo en mis manos. Voy a verificar ahora.
+   6 Claro. Pásame los datos del pedido.
+   7 Con gusto. Reviso si es posible.
+   8 Está bien. Dígame lo que necesita.
+   9 Voy a ver ya. ¿Cuál es el pedido?
+63 refazer-o-pedido-do-zero
+   0 Claro. Recomencemos con calma. Cuénteme cómo quiere el pedido.
+   1 Con gusto. Primero voy a ver qué se puede hacer con el anterior.
+   2 Sin problema. ¿El primero ya se pagó?
+   3 Desde el inicio. ¿Cuál es la primera pieza?
+   4 Entendí. Le ayudo a rehacer. ¿Qué quiere ahora?
+   5 Déjelo en mis manos. Dígame qué quedará en el nuevo pedido.
+   6 Claro. ¿Prefiere mantener algo del anterior?
+   7 Con gusto. Armemos de nuevo, paso a paso.
+   8 Está bien. Cuénteme qué quiere.
+   9 Vamos. ¿Por dónde quiere empezar?
+64 juntar-dois-pedidos
+   0 Claro. Voy a ver si se pueden juntar. Dígame los dos pedidos.
+   1 Con gusto. Pásame cómo identificar cada uno.
+   2 Entendí. Voy a revisar el estado de los dos.
+   3 Sin problema. ¿Cuáles son los pedidos?
+   4 Veamos qué es posible. Cuénteme más.
+   5 Déjelo en mis manos. Voy a revisar cómo unir.
+   6 Claro. ¿Los dos siguen en curso?
+   7 Con gusto. Dígame qué hay en cada uno.
+   8 Está bien. Reviso y le respondo.
+   9 Vamos. Dígame el número o el nombre de cada pedido.
+65 dividir-o-pedido-em-dois
+   0 Claro. Voy a ver si se puede dividir. Cuénteme cómo lo quiere.
+   1 Con gusto. Dígame qué artículos van en cada parte.
+   2 Entendí. Voy a revisar qué es posible.
+   3 Sin problema. ¿Qué pieza va primero?
+   4 Veamos. ¿Cuál es el pedido?
+   5 Déjelo en mis manos. Voy a revisar las opciones.
+   6 Claro. ¿Los envíos tendrán destinos distintos?
+   7 Con gusto. Pásame los detalles.
+   8 Está bien. Reviso y le respondo.
+   9 Vamos. Dígame cómo imagina la división.
+66 conferir-os-dados-do-pedido
+   0 Claro. Lo reviso con usted, artículo por artículo. Dígame cuál es el pedido.
+   1 Con gusto. Revisemos con calma.
+   2 Sin problema. Voy a leer lo que esté registrado.
+   3 Entendí. Primero, ¿cuál es el pedido?
+   4 Déjelo en mis manos. Lo repito despacio.
+   5 Claro. Avíseme si algo está mal.
+   6 Con gusto. Vamos paso a paso.
+   7 Está bien. ¿Quiere revisar todo o una parte?
+   8 Veamos. ¿Cuál es el pedido?
+   9 Voy a verificar ya y se lo leo.
+67 confirmar-que-o-pedido-entrou
+   0 Voy a verificar ahora. Dígame su nombre o el número del pedido, por favor.
+   1 Claro. Revisemos. ¿Cuál es el pedido?
+   2 Con gusto. Voy a revisar el registro.
+   3 Entendí la duda. Pásame algún dato del pedido.
+   4 Sin problema. Busco y le cuento.
+   5 Déjelo en mis manos. Dígame cómo identificar el pedido.
+   6 Veamos. ¿Recuerda el día?
+   7 Claro. Solo necesito un dato para localizarlo.
+   8 Con gusto. Reviso ahora.
+   9 Está bien. Voy a verificar con atención.
+68 pedir-alteracao-urgente
+   0 Entendí la urgencia. Dígame qué quiere cambiar y verifico ahora.
+   1 Vamos rápido. ¿Cuál es el pedido y cuál es el cambio?
+   2 Claro. Voy a ver si aún hay tiempo.
+   3 Puede hablar. ¿Qué necesita cambiar?
+   4 Con prioridad. Dígame qué ajustar.
+   5 Sin problema. Voy a revisar en qué etapa está.
+   6 Entendido. ¿Cuál es el detalle?
+   7 Déjelo en mis manos. Cuénteme qué cambia.
+   8 Voy a ver ya. Pásame los datos.
+   9 Claro. Dígame lo esencial y empiezo.
+69 desfazer-o-cancelamento
+   0 Entendí. Voy a ver si aún se puede reactivar. ¿Cuál es el pedido?
+   1 Claro. Dígame el pedido y veo qué es posible.
+   2 Con gusto. Voy a revisar su estado.
+   3 Sin problema. Cuénteme cuándo se canceló.
+   4 Déjelo en mis manos. Voy a verificar.
+   5 Veamos. No puedo garantizarlo, pero voy a revisar.
+   6 Claro. Pásame los datos del pedido.
+   7 Con gusto. Voy a buscar ahora.
+   8 Está bien. Veré las opciones y le cuento.
+   9 Voy a verificar ya. ¿Cuál es el pedido?
+70 pedir-confirmacao-por-escrito
+   0 Claro. Voy a ver cómo enviar un registro. ¿Puede confirmarme su contacto?
+   1 Con gusto. Voy a anotar lo que acordamos.
+   2 Sin problema. Dígame qué debe constar.
+   3 Entendí. Veré la mejor forma de registrar.
+   4 Déjelo en mis manos. Revisemos lo que acordamos.
+   5 Claro. Primero repasemos juntos.
+   6 Con gusto. Dígame cuál es el asunto.
+   7 Está bien. Voy a preparar el resumen.
+   8 Veamos. ¿Qué detalles quiere en el registro?
+   9 Voy a verificar ya. ¿Cuál es su pedido?
+71 duvida-como-funciona-a-reserva
+   0 Claro. Reservar es separar la pieza por un tiempo, hasta que usted decida. ¿Quiere que le detalle los pasos?
+   1 Con gusto. Usted elige la pieza, yo confirmo las condiciones y anoto la reserva.
+   2 Le explico, sí. Dígame qué pieza le interesa y vemos juntos.
+   3 Buena pregunta. La reserva ayuda a quien quiere pensar con calma. Los detalles los confirmo por usted.
+   4 Vamos por partes. Primero la elección de la pieza, luego el registro de la reserva.
+   5 Claro. Las condiciones las confirmo caso por caso. ¿Cuál es la pieza?
+   6 Con gusto. ¿Quiere saber qué pasa después de reservar?
+   7 Puedo explicar, sí. ¿Qué le gustaría entender mejor?
+   8 Es simple. Cuénteme la pieza y yo le conduzco.
+   9 Puede preguntar con libertad. Explico cada paso con calma.
+72 duvida-como-funciona-a-troca
+   0 Claro. Le explico el paso a paso y verifico las condiciones para su caso.
+   1 Con gusto. Cuénteme qué le gustaría cambiar.
+   2 Buena pregunta. ¿Me dice cuál es la pieza?
+   3 Vamos por partes. Primero veo su pedido, luego revisamos las condiciones.
+   4 Sin complicaciones. Cuénteme el motivo del cambio y le oriento.
+   5 Le explico, sí. ¿Cuál es el pedido?
+   6 Claro. Las reglas las confirmo por usted. ¿Cuál es la situación?
+   7 Con gusto. El cambio depende del caso. Cuénteme más.
+   8 Puedo ayudar. Dígame qué pasó con la pieza.
+   9 Puede preguntar con libertad. Yo le conduzco.
+73 duvida-se-pode-mudar-depois
+   0 Buena pregunta. Depende de la etapa del pedido. Puedo revisar su caso, si quiere.
+   1 Entiendo la preocupación. Veamos las posibilidades juntos.
+   2 En general, cuanto antes avise, más fácil. Cuénteme qué tiene en mente.
+   3 Claro. Dígame cuál es el pedido y verifico qué es posible.
+   4 Puedo explicar cómo funciona. ¿Quiere que le detalle?
+   5 Comprendo. Veamos con calma qué puede cambiar.
+   6 Puedo revisarlo. ¿Cuál es la situación?
+   7 Pregunte con libertad. Explico qué es posible en cada etapa.
+   8 Voy a ayudar. Dígame qué podría querer cambiar.
+   9 Buena duda. Confirmo qué es posible en su pedido.
+74 duvida-como-pagar
+   0 Claro. Le explico el paso a paso. ¿Ya eligió la pieza?
+   1 Con gusto. El pago viene después de la elección y de la confirmación de los datos.
+   2 Vamos juntos. Primero dígame en qué etapa está.
+   3 Le explico con calma. ¿Ya tiene un pedido abierto?
+   4 Buena pregunta. Las formas disponibles las confirmo por usted.
+   5 Puedo guiarle. Cuénteme dónde se quedó.
+   6 Claro. ¿Quiere que le explique desde el principio?
+   7 Sin problema. Le oriento paso a paso.
+   8 Con gusto. ¿Ya revisó los datos del pedido?
+   9 Cuente conmigo. ¿En qué parte tuvo dudas?
+75 duvida-como-acompanhar-o-pedido
+   0 Claro. Puedo verificarlo por usted. Dígame su nombre o el pedido.
+   1 Con gusto. Puedo explicar dónde mirar y también revisar desde aquí.
+   2 Buena pregunta. Pásame un dato del pedido y consulto.
+   3 Veamos juntos. ¿Tiene algún dato del pedido?
+   4 Le explico, sí. ¿Quiere que lo revise ahora?
+   5 Sin problema. Cuénteme cómo hizo el pedido.
+   6 Puedo ayudar. ¿Cuál es el pedido?
+   7 Claro. Voy a revisar el avance con usted.
+   8 Con gusto. Dígame cómo identificar el pedido.
+   9 Puede preguntar. Yo hago el seguimiento y aviso lo que sepa.
+76 duvida-o-que-e-grau
+   0 Claro. La graduación es la medida que indica cuánto debe corregir la lente su visión.
+   1 Con gusto. Es la corrección que hace la lente para que usted vea bien.
+   2 Le explico simple. La graduación es el valor que el profesional indica en la receta.
+   3 Buena pregunta. La graduación muestra cuánta ayuda necesita cada ojo.
+   4 En pocas palabras, es la fuerza de la lente que corrige la visión.
+   5 Claro. Si quiere, cuénteme qué dice su receta y le explico.
+   6 Es la medida de la corrección. ¿Quiere que le detalle más?
+   7 Puedo explicar sin términos difíciles. Es la medida que indica el examen.
+   8 Con gusto. Pregúnteme lo que quiera sobre la receta.
+   9 Vamos despacio. La graduación es el valor de la corrección que sus ojos necesitan.
+77 duvida-o-que-e-lente-progressiva
+   0 Claro. Es una lente que corrige varias distancias en una sola, sin línea visible.
+   1 Con gusto. Ayuda a ver de cerca, de lejos y a media distancia, en la misma lente.
+   2 Le explico simple. Es una lente única que cambia gradualmente la corrección.
+   3 Buena pregunta. Para saber si le sirve, lo ideal es ver su receta.
+   4 Puedo explicar. ¿Siente dificultad de cerca, de lejos o de ambos?
+   5 En pocas palabras, son anteojos para varias distancias.
+   6 Claro. Suele requerir un tiempo de adaptación. ¿Quiere saber más?
+   7 Con gusto. ¿Quiere que le explique cómo es el uso?
+   8 Veamos. Para indicar lo correcto, conviene hablar con quien le examinó.
+   9 Puedo detallar. ¿Qué más le gustaría entender?
+78 duvida-o-que-significa-astigmatismo
+   0 Claro. Es cuando la imagen se ve algo distorsionada por la forma del ojo. La lente ayuda a corregir.
+   1 Con gusto. No se preocupe. Es algo muy común y corregible.
+   2 Le explico simple. La visión se ve menos nítida en algunas direcciones.
+   3 Buena pregunta. Quien le examinó puede detallar su caso.
+   4 En pocas palabras, es una diferencia en la curvatura del ojo.
+   5 Claro. La receta indica lo necesario y yo ayudo con la elección.
+   6 Con gusto. ¿Quiere que le explique cómo aparece en la receta?
+   7 Vamos despacio. ¿Qué nota al ver?
+   8 Puedo ayudar. ¿Tiene la receta a mano?
+   9 Pregunte con libertad. Explico sin términos difíciles.
+79 duvida-miopia-ou-hipermetropia
+   0 Claro. En general, la miopía es la dificultad para ver de lejos, y la hipermetropía, de cerca.
+   1 Con gusto. Le explico de forma simple. ¿Tiene la receta a mano?
+   2 Buena pregunta. Cada caso pide un tipo de corrección.
+   3 Le explico, sí. Su examen es quien dice cuál es su caso.
+   4 Vamos despacio. ¿Qué dificultad siente en el día a día?
+   5 En pocas palabras, es la diferencia de dónde se forma la imagen en el ojo.
+   6 Claro. Si quiere, dígame qué dice la receta y se la traduzco.
+   7 Con gusto. ¿Quiere que le explique uno por vez?
+   8 Puedo ayudar. La confirmación final es siempre de quien le examinó.
+   9 Pregunte lo que quiera. Explico con calma.
+80 duvida-exame-recente
+   0 Buena pregunta. Para lentes con graduación, lo ideal es una receta actual. Puedo revisar las condiciones de la tienda.
+   1 Claro. Voy a ver qué pide la tienda. ¿Tiene la receta?
+   2 Entiendo la duda. En general, la receta actualizada garantiza el mejor resultado.
+   3 Veamos. ¿Hace cuánto se hizo la suya?
+   4 Con gusto. Para su seguridad, es mejor confirmar con quien le examinó.
+   5 Puedo explicar lo que suele pedirse. ¿Quiere?
+   6 Buena duda. Voy a revisar las reglas de la tienda.
+   7 Claro. Cuénteme un poco sobre su examen.
+   8 Pregunte con libertad. Confirmo lo que sea necesario.
+   9 Revisemos juntos. ¿Tiene la receta ahí?
+81 duvida-receita-antiga
+   0 Entiendo. Para acertar la graduación, lo más seguro es una receta actual. Puedo revisar qué acepta la tienda.
+   1 Claro. Veamos. ¿Cuándo se hizo su examen?
+   2 Buena pregunta. Su graduación pudo haber cambiado, conviene confirmar con quien le examinó.
+   3 Puedo consultar las reglas de la tienda por usted.
+   4 Con gusto. Cuénteme si nota diferencia en la visión.
+   5 Vamos con calma. ¿Qué piensa comprar?
+   6 Entendí. Voy a revisar las condiciones. ¿Tiene la receta a mano?
+   7 Puede preguntar. Lo más importante es que usted vea bien.
+   8 Puedo ayudar a entender las opciones. Dígame más.
+   9 Buena duda. Reviso y le cuento.
+82 duvida-se-fazem-exame-de-vista
+   0 Buena pregunta. Voy a verificar qué ofrece la tienda en ese sentido. Un momento.
+   1 Claro. Voy a revisar si existe ese servicio. Luego se lo confirmo.
+   2 Con gusto. Puedo ayudar a entender lo que hace la tienda. ¿Ya tiene receta?
+   3 Voy a ver qué hay disponible. Mientras tanto, cuénteme qué busca.
+   4 Entendí. Para el examen, lo ideal es un profesional del área.
+   5 Claro. Voy a revisar con cuidado y le respondo.
+   6 Puedo verificar. ¿Quiere hacerse el examen o solo entender el proceso?
+   7 Con gusto. Voy a ver qué existe y le aviso.
+   8 Buena duda. Le confirmo las condiciones.
+   9 Veamos juntos. Primero dígame qué necesita.
+83 duvida-distancia-pupilar
+   0 Claro. Es la medida entre el centro de una pupila y el de la otra. Ayuda a centrar la lente.
+   1 Con gusto. Suele estar en la receta. ¿Quiere ver si la suya la tiene?
+   2 Le explico simple. Es la distancia entre los ojos, usada para posicionar la lente.
+   3 Buena pregunta. Puedo orientar cómo conseguir esa medida.
+   4 Veamos. ¿Tiene la receta a mano?
+   5 Claro. Si no la tiene, hay formas de medirla. Puedo explicar.
+   6 Con gusto. Da más comodidad al ver.
+   7 Puede preguntar. Explico paso a paso.
+   8 Entendí. Le ayudo a encontrar ese dato.
+   9 Buena duda. ¿Quiere que le muestre cómo se mide?
+84 duvida-garantia
+   0 Buena pregunta. Voy a verificar las condiciones por usted. ¿Cuál es la pieza?
+   1 Claro. Confirmo lo que está cubierto antes de hablar. Un momento.
+   2 Con gusto. Cuénteme cuál es el producto y consulto.
+   3 Entiendo la preocupación. Voy a revisar los detalles.
+   4 Déjelo en mis manos. Reviso lo que ofrece la tienda.
+   5 Veamos juntos. ¿Cuál es su pedido?
+   6 Claro. Prefiero confirmar con atención para no equivocarme.
+   7 Con gusto. Dígame la pieza y yo me encargo.
+   8 Buena duda. Voy a verificar ahora.
+   9 Pregunte con libertad. Explico lo que la tienda informe.
+85 duvida-cor-da-lente
+   0 Buena pregunta. Voy a verificar qué colores hay disponibles. ¿Sería para sol?
+   1 Claro. Cada color tiene un efecto distinto. ¿Quiere que le explique?
+   2 Con gusto. Dígame cuál es su uso y le ayudo a elegir.
+   3 Veamos juntos. ¿Qué tono prefiere?
+   4 Entiendo. Voy a revisar las opciones para el modelo que quiere.
+   5 Puedo ayudar. ¿Ya tiene un armazón en mente?
+   6 Claro. El color de la lente influye en la comodidad. Puedo detallar.
+   7 Con gusto. ¿Cuál es su estilo?
+   8 Voy a verificar ahora. ¿Cuál es el modelo?
+   9 Pregunte con libertad. Explico lo que sepa.
+86 duvida-como-ler-a-receita
+   0 Claro. Puedo explicar cada campo con calma. ¿Me dice qué aparece primero?
+   1 Con gusto. OD y OI suelen indicar el ojo derecho y el izquierdo.
+   2 Vamos despacio. Dígame qué está escrito y le explico.
+   3 Entiendo. Las recetas parecen complicadas, pero se pueden descifrar. ¿Vamos?
+   4 Buena pregunta. Puede dictarme los campos, uno a la vez.
+   5 Claro. Yo explico, y la confirmación final es con quien le examinó.
+   6 Con gusto. ¿Quiere que empiece por el ojo derecho?
+   7 Puedo ayudar. ¿Qué término quiere entender primero?
+   8 Sin prisa. Vamos línea por línea.
+   9 Cuente conmigo. Dígame qué ve ahí.
+87 duvida-por-que-nao-entra-na-conta
+   0 Lo siento. Veamos qué puede ser. ¿Aparece algún mensaje de error?
+   1 Entiendo. Primero, revise si el correo está bien escrito. ¿Probamos juntos?
+   2 Con calma, resolvamos. ¿Recuerda si cambió la contraseña?
+   3 Puedo ayudar a encontrar el camino. ¿Qué aparece en la pantalla?
+   4 Claro. Vamos paso a paso. ¿Qué correo usa?
+   5 Lamento el inconveniente. ¿Quiere intentar recuperar el acceso?
+   6 Veamos juntos. ¿Aparece algún aviso?
+   7 Cuente conmigo. Descríbame qué pasa cuando lo intenta.
+   8 Con gusto. Le oriento en la recuperación, si quiere.
+   9 Entiendo. Por seguridad, nunca me diga su contraseña. Cuénteme solo lo que ve.
+88 duvida-se-precisa-criar-conta
+   0 Buena pregunta. Voy a verificar qué pide el sitio en su caso. ¿Quiere comprar o reservar?
+   1 Claro. Puedo explicar cómo funciona el registro, si lo necesita.
+   2 Con gusto. Dígame qué piensa hacer y confirmo.
+   3 Veamos. El registro suele ayudar a seguir el pedido.
+   4 Entiendo. Voy a revisar qué es necesario.
+   5 Puedo orientar. ¿Ya tiene cuenta?
+   6 Con gusto. ¿Quiere que le explique los pasos?
+   7 Buena duda. Voy a verificar ahora.
+   8 Claro. Cuénteme qué quiere hacer primero.
+   9 Puede preguntar. Explico con calma.
+89 duvida-como-mudar-o-idioma
+   0 Claro. Puedo ayudar. En general, hay una opción de idioma en el sitio. ¿Quiere que le guíe?
+   1 Con gusto. Yo le hablo en las dos lenguas, solo dígame.
+   2 Veamos. ¿En qué lengua prefiere?
+   3 Puedo orientar. ¿Dónde está mirando ahora?
+   4 Entiendo. Dígame la lengua que prefiere y seguimos.
+   5 Claro. Mientras tanto, le atiendo en la que elija.
+   6 Buena pregunta. Voy a explicar paso a paso.
+   7 Con gusto. Hable con libertad en cualquiera de las dos.
+   8 Puedo ayudar. ¿Usa el celular o la computadora?
+   9 Cuente conmigo. ¿Qué lengua quiere?
+90 duvida-como-ver-o-carrinho
+   0 Claro. Normalmente está en la parte alta de la pantalla, en un ícono. ¿Quiere que le guíe?
+   1 Con gusto. Dígame si está en el celular o en la computadora.
+   2 Busquémoslo juntos. ¿Qué aparece en su pantalla?
+   3 Puedo orientar. ¿Llegó a agregar alguna pieza?
+   4 Con calma, sus elecciones suelen quedar guardadas. Revisemos.
+   5 Entendí. Busque un ícono en la esquina de la pantalla. Dígame qué ve.
+   6 Claro. Le explico el camino paso a paso.
+   7 Con gusto. ¿En qué pantalla está?
+   8 Buena duda. Veamos dónde se quedó.
+   9 Puedo ayudar. Cuénteme qué hizo antes.
+91 duvida-quanto-dura-a-conversa
+   0 Puede estar a gusto. No hay prisa alguna de mi parte.
+   1 Sin problema. Piense con calma y responda cuando quiera.
+   2 Con tranquilidad, aquí estoy. No hace falta apurarse.
+   3 Puede demorar el tiempo que necesite.
+   4 Con gusto. Cuando esté lista o listo, solo hable.
+   5 Claro. Respondo siempre que vuelva.
+   6 No se preocupe por el tiempo. Vamos a su ritmo.
+   7 Esté a gusto. Si necesita salir, también puede volver después.
+   8 Sin prisa. Estoy atenta hasta que termine.
+   9 Está bien. Usted decide el ritmo.
+92 duvida-se-entende-audio
+   0 Puedo, sí. Puede hablar o escribir, como prefiera.
+   1 Con gusto. Hable con libertad, yo le sigo.
+   2 Claro. En un ambiente muy ruidoso, a veces tengo que pedir que repita.
+   3 Entiendo voz y texto. Use lo que le resulte más fácil.
+   4 Puede hablar normalmente, a su ritmo.
+   5 Sí. Si no entiendo algo, le pido con amabilidad que repita.
+   6 Con gusto. Elija lo que le sea más cómodo.
+   7 Claro. Puede dictar con libertad.
+   8 Elija con confianza. Yo le sigo de cualquier modo.
+   9 Puede mandar. Ante cualquier duda, yo pregunto.
+93 duvida-se-pode-fazer-mais
+   0 Puedo ayudar con piezas, dudas, pedidos y reservas. Puede preguntar lo que quiera.
+   1 Con gusto. Aclaro dudas, oriento la elección y sigo pedidos.
+   2 Pruebe con libertad. Si no puedo, le aviso con franqueza.
+   3 Haré lo que esté a mi alcance. ¿Qué tiene en mente?
+   4 Le acompaño desde la elección hasta el pedido. ¿Quiere intentar algo?
+   5 Claro. Dígame qué necesita y vemos juntos.
+   6 Ayudo con la tienda y con su atención. ¿Cuál es su idea?
+   7 Puedo orientar, explicar y verificar. Pregunte con libertad.
+   8 Buena pregunta. Descubramos juntos qué necesita.
+   9 Con gusto. Dígame qué busca y veo cómo ayudar.
+94 cliente-diz-tchau-simples
+   0 Chao. Fue un gusto atenderle. Vuelva siempre.
+   1 Hasta luego. Estaré por aquí cuando necesite.
+   2 Chao. Que tenga un excelente día.
+   3 Hasta pronto. Fue agradable conversar con usted.
+   4 Cuídese. Vuelva cuando quiera.
+   5 Hasta la próxima. Quedo a su disposición.
+   6 Chao, y gracias por la visita.
+   7 Hasta luego. Cualquier cosa, solo llame.
+   8 Fue un placer. Hasta pronto.
+   9 Vaya con calma. Estaré aquí cuando regrese.
+95 cliente-diz-ate-logo-formal
+   0 Yo agradezco. Hasta pronto y que tenga un excelente día.
+   1 Fue un placer atenderle. Hasta la próxima.
+   2 Gracias por la amabilidad. Quedo a su disposición cuando necesite.
+   3 Hasta luego. Le deseo un día muy agradable.
+   4 Agradezco su visita. Vuelva cuando quiera.
+   5 Fue un honor ayudarle. Hasta pronto.
+   6 Con gusto. Cuídese y vuelva siempre.
+   7 Muchas gracias por la confianza. Hasta luego.
+   8 Hasta la próxima. Estaré aquí para lo que necesite.
+   9 Me alegra haber ayudado. Que tenga un excelente día.
+96 cliente-agradece-a-paciencia
+   0 No hay de qué, fue un placer. Puede volver cuando quiera.
+   1 No fue molestia alguna. Estoy aquí para eso.
+   2 Me alegra haber ayudado. Hasta la próxima.
+   3 De nada. Cada duda suya es bienvenida.
+   4 Yo agradezco la confianza. Vuelva cuando necesite.
+   5 Fue un placer, de verdad. Cuídese.
+   6 No hace falta agradecer. Estaré aquí siempre que necesite.
+   7 Con cariño. Hasta pronto.
+   8 Me alegra que la atención le haya gustado. Hasta luego.
+   9 Gracias a usted. Cualquier cosa, solo llame.
+97 cliente-resolveu-sozinho
+   0 Qué bueno. Me alegra que haya salido bien. Cualquier cosa, estoy aquí.
+   1 Felicitaciones por resolverlo. Vuelva cuando necesite.
+   2 Qué bien. Gracias por avisar.
+   3 Excelente. Si surge otra duda, solo llame.
+   4 Me alegra. Fue un gusto estar por aquí.
+   5 Perfecto. Hasta la próxima.
+   6 Qué bueno que funcionó. Cuídese.
+   7 Muy bien. Si necesita algo más, estoy a su disposición.
+   8 Gran noticia. Que tenga un buen día.
+   9 Qué alegría. Quedo a su disposición para lo que venga.
+98 cliente-vai-fechar-o-aplicativo
+   0 Está bien. Fue un placer. Cuando vuelva, retomamos donde quedó.
+   1 Sin problema. Hasta luego. Cuídese.
+   2 Claro. Vuelva cuando quiera.
+   3 Hasta la próxima. Estaré por aquí.
+   4 Todo bien. Si necesita algo, solo vuelva.
+   5 Que tenga un buen día. Quedo a su disposición.
+   6 Gracias por la visita. Hasta pronto.
+   7 Puede irse en paz. Estaré aquí cuando regrese.
+   8 Hasta luego. Fue bueno ayudar.
+   9 Está bien. Cualquier cosa, solo llame.
+99 cliente-pede-que-guarde-a-conversa
+   0 Claro. Haré lo posible por guardar lo que acordamos. Puede volver cuando quiera.
+   1 Con gusto. Voy a ver cómo registrarlo. Hasta la próxima.
+   2 Sin problema. Cuando vuelva, recuérdeme el punto y seguimos.
+   3 Entendí. Voy a anotar lo que se pueda.
+   4 Déjelo en mis manos. Fue un placer conversar.
+   5 Claro. Con confianza para retomar después.
+   6 Me encargo de eso. Hasta pronto.
+   7 Está bien. Cualquier cosa, solo llame.
+   8 Con gusto. Cuando vuelva, retomamos juntos.
+   9 Puede irse con calma. Estaré aquí.
+100 cliente-pede-para-ser-avisado-depois
+   0 Voy a anotar su pedido de aviso. Combinado, hasta pronto.
+   1 Claro. Veré cómo registrar su aviso.
+   2 Con gusto. Me encargo. Hasta luego.
+   3 Déjelo en mis manos. Apenas pueda, le aviso.
+   4 Entendí. Confírmeme la mejor forma de contacto, por favor.
+   5 Sin problema. Registro su pedido.
+   6 Todo listo. Combinado, entonces.
+   7 Con gusto. Dígame cómo prefiere que le avisen.
+   8 Queda anotado. Hasta la próxima.
+   9 Claro. Me encargo con atención.
+101 cliente-vai-ao-trabalho
+   0 Claro, adelante. Que tenga un buen día de trabajo.
+   1 Sin problema. Cuando vuelva, retomamos.
+   2 Buena jornada. Estaré aquí cuando necesite.
+   3 Puede ir. Hasta más tarde.
+   4 Está bien. Fue un placer. Buen trabajo.
+   5 Vaya con calma. Vuelva cuando pueda.
+   6 Hasta luego, y buen trabajo.
+   7 Sin prisa para volver. Estaré por aquí.
+   8 Todo bien. Cuídese.
+   9 Suerte en el trabajo. Hasta pronto.
+102 cliente-se-despede-de-madrugada
+   0 Descanse bien. Estaré aquí cuando despierte.
+   1 Buenas noches. Duerma bien y vuelva cuando quiera.
+   2 Vaya a descansar. Fue un placer conversar.
+   3 Que tenga un sueño tranquilo. Hasta luego.
+   4 Buenas noches. Cuando despierte, retomamos.
+   5 Cuídese y descanse. Hasta pronto.
+   6 No hay problema por la hora. Buen descanso.
+   7 Que tenga lindos sueños. Estaré por aquí.
+   8 Buenas noches. Vuelva cuando quiera.
+   9 Vaya en paz. Fue bueno ayudar.
+103 cliente-diz-boa-noite-e-sai
+   0 Buenas noches. Que tenga un excelente descanso.
+   1 Buenas noches. Hasta la próxima.
+   2 Gracias. Duerma bien y vuelva cuando quiera.
+   3 Buenas noches para usted también.
+   4 Descanse bien. Estaré por aquí.
+   5 Hasta pronto. Buenas noches.
+   6 Buenas noches. Fue un placer atenderle.
+   7 Que tenga una noche tranquila.
+   8 Buenas noches. Cuídese.
+   9 Buen descanso. Hasta luego.
+104 cliente-pergunta-se-pode-voltar-amanha
+   0 Claro, puede volver cuando quiera. Estaré por aquí para ayudar.
+   1 Con gusto. Búsqueme cuando pueda.
+   2 Sin problema. Cuando vuelva, retomamos donde quedó.
+   3 Puede volver, sí. Será un gusto atenderle de nuevo.
+   4 Está bien. Descanse y vuelva con calma.
+   5 Claro. Esperaré su regreso.
+   6 Esté a gusto. Hasta mañana, entonces.
+   7 Sin prisa. Quedo a su disposición.
+   8 Combinado. Cualquier duda, solo llame.
+   9 Todo listo. Hasta la próxima conversación.
+105 cliente-diz-que-foi-bom-conversar
+   0 Me alegra mucho. El placer fue mío.
+   1 Gracias por el cariño. Vuelva cuando quiera.
+   2 Qué alegría oír eso. Hasta la próxima.
+   3 Fue una conversación agradable también para mí.
+   4 Agradezco las palabras amables. Hasta pronto.
+   5 Muchas gracias. Quedo siempre a su disposición.
+   6 Qué bueno. Cuídese y vuelva cuando quiera.
+   7 El placer fue mío. Que tenga un excelente día.
+   8 Sus palabras me alegran. Hasta luego.
+   9 Gracias. Fue un gusto atenderle.
+106 cliente-diz-que-a-bateria-vai-acabar
+   0 Sin problema. Vaya a cargar y vuelva cuando pueda.
+   1 Está bien. Cuando vuelva, retomamos.
+   2 Claro. Hasta luego. Estaré por aquí.
+   3 Puede ir con calma. Fue un placer.
+   4 Sin prisa. Vuelva cuando el celular esté listo.
+   5 Todo bien. Cuídese y vuelva pronto.
+   6 Entiendo. Cuando vuelva, cuénteme dónde quedamos.
+   7 Buena recarga. Hasta ya.
+   8 Sin problema alguno. Estaré aquí.
+   9 Hasta luego. Cualquier cosa, solo llame.
+107 cliente-diz-que-a-internet-caiu
+   0 Qué bueno que volvió. ¿Dónde se había quedado?
+   1 Sin problema. Puede retomar donde lo dejó.
+   2 Entiendo, pasa. Cuénteme qué fue lo último que hizo.
+   3 Está bien. Sigamos.
+   4 Qué bueno tenerle de vuelta. Dígame en qué punto quedamos.
+   5 Sin preocuparse. Seguimos donde quedó.
+   6 Qué bueno verle otra vez. ¿Podemos continuar?
+   7 De nada, pasa. Retomemos con calma.
+   8 Todo bien. Dígame qué quedó pendiente.
+   9 Claro. Sigamos donde paramos.
+108 cliente-encerra-com-brincadeira
+   0 Qué gracia. Hace bien en controlarse. Vuelva cuando quiera.
+   1 Me alegra haber ayudado. Hasta la próxima.
+   2 Qué buen humor. Que tenga un excelente día.
+   3 Le entiendo bien. Cuando quiera volver, estaré aquí.
+   4 Nos reímos juntos. Hasta luego.
+   5 Muy bien. Cuide la billetera y vuelva siempre.
+   6 Fue divertido conversar. Hasta pronto.
+   7 Sin presión alguna. La tienda le espera.
+   8 Buena decisión, seguro. Hasta luego.
+   9 Gracias por el buen humor. Hasta la próxima.
+109 cliente-despede-se-sem-comprar-mas-grato
+   0 Sin problema alguno. Fue un placer. La tienda estará aquí cuando quiera.
+   1 Me alegra que le haya gustado. Vuelva siempre.
+   2 Está bien. No hay compromiso. Hasta la próxima.
+   3 Gracias por la visita. Cuando decida, estaré por aquí.
+   4 Sin presión. Cuídese y vuelva cuando quiera.
+   5 Fue bueno recibirle. Hasta pronto.
+   6 Entiendo. Puede volver con toda libertad.
+   7 Muchas gracias por pasar por aquí. Hasta luego.
+   8 Con calma, a su tiempo. Quedo a su disposición.
+   9 Agradezco la visita. Hasta la próxima.
+110 cliente-diz-que-ja-conseguiu-o-que-queria
+   0 Qué bien. Me alegra haber ayudado. Hasta la próxima.
+   1 Perfecto. Si necesita algo más, solo llame.
+   2 Qué bueno. Fue un placer atenderle.
+   3 Excelente. Que tenga un excelente día.
+   4 Muy bien. Vuelva siempre que quiera.
+   5 Qué alegría saberlo. Hasta luego.
+   6 Todo listo, entonces. Estoy a su disposición.
+   7 Me alegra. Cuídese.
+   8 Excelente. Hasta pronto.
+   9 Qué bueno oír eso. Fue un gusto ayudar.
+111 cliente-manda-beijo-ao-sair
+   0 Un abrazo para usted también. Hasta pronto.
+   1 Qué cariño. Gracias. Vuelva siempre.
+   2 Lo recibo con gusto. Cuídese.
+   3 Gracias por el cariño. Hasta la próxima.
+   4 Un abrazo de vuelta. Que tenga un excelente día.
+   5 Con cariño, hasta luego.
+   6 Qué amable. Hasta pronto.
+   7 Le devuelvo el abrazo. Vuelva cuando quiera.
+   8 Se lo agradezco. Cuídese mucho.
+   9 Un abrazo. Estoy aquí cuando necesite.
+112 cliente-diz-que-vai-passar-na-loja
+   0 Será un placer recibirle. Si necesita algo antes, estoy aquí.
+   1 Buena idea verlo en persona. Hasta luego.
+   2 Combinado. Dejaré la conversación anotada para cuando vuelva.
+   3 Qué bien. Que tenga una buena visita.
+   4 Con gusto. Cualquier duda antes de ir, solo llame.
+   5 Será una alegría verle por allá. Hasta pronto.
+   6 Perfecto. Cuídese en el camino.
+   7 Entendí. Si puedo preparar algo, dígame.
+   8 Buena visita. Hasta la próxima conversación.
+   9 Todo listo. Estaré por aquí cuando necesite.
+113 cliente-lembra-de-algo-antes-de-sair
+   0 Claro, puede hablar. Le escucho.
+   1 Sin problema. ¿Cuál es la última duda?
+   2 Con gusto. Puede preguntar.
+   3 Con libertad. ¿Qué recordó?
+   4 Claro. Diga, que le ayudo.
+   5 Puede decir. Todavía estoy por aquí.
+   6 Está bien. ¿Qué faltó?
+   7 Sin prisa. ¿Cuál es la pregunta?
+   8 Claro. Puede mandar.
+   9 Aquí estoy. Puede contar.

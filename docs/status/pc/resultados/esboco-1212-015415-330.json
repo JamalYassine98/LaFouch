@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:59:24",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.68,
+  "cinco_horas": 0.61,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 02:04:08",
+ "minutos": 4.5,
+ "resumo": "Conferi as duas línguas inteiras da volta 6 (`lulinet-trabalho` PT e ES) e gravei o resultado. Não apliquei nada nos arquivos originais, não rodei prova nem teste e não mexi fora da pasta indicada.\n\n- **Lidas:** 228 situações (114 em PT, 114 em ES), cada uma com as 10 respostas e os jeitos de dizer.\n- **Gravado:** 100 linhas em `work/esbocos/stella-estudo/colheita/conferido/novo6-lulinet-trabalho.jsonl` (PT 44, ES 56). Está commitado e enviado no ramo `lf-pc/esboco/esboco-1212-015415-330`.\n- **Respostas a tirar:** 141 (PT 64, ES 77). Os motivos:\n  - promessas ou fatos que a frase não pediu: registrar, avisar, guardar a conversa, ler foto, regra de troca ou de pagamento;\n  - conselho médico, financeiro ou de saúde;\n  - presunção de gênero: \"ela\", \"pronto\", \"Póngase cómodo\", \"Lo atiendo\", \"La escucho\";\n  - texto errado ou falso: \"Pásame\" no meio de \"usted\", \"atendente\" em espanhol, \"vá em paz\", \"Obrigada você\";\n  - respostas que contradizem as outras, como as de \"Bom dia/tarde/noite\" soltas.\n- **Situações fora (`sai_tudo`):** nenhuma.\n- **Categorias corrigidas:** 16 linhas.\n  - `sentimento`: \"chega triste\" e \"chega animado\".\n  - `sobre o robo`: pede a vendedora, como funciona o atendimento, entende áudio, pode fazer mais, quanto dura a conversa.\n  - `reclamacao e elogio ao robo`: diz que foi bom conversar.\n- **Jeitos a tirar:** 4 entradas.\n  - \"pagar é seguro?\" (situação 74, PT e ES), porque as respostas não tratam disso.\n  - \"tô cansado de tudo\" (situação 5, PT e ES), que soa mais grave que as respostas.\n- **Ao dono:** a situação 100 (\"pede para ser avisado depois\") ficou com só 3 respostas aproveitáveis. Falta saber se a Lulinet consegue avisar o cliente depois. Se não consegue, a situação inteira sai.\n\nDuas observações. Os jeitos em ES trazem uma frase em português por situação, e os de PT trazem uma em espanhol; entendi como mistura de propósito e não marquei. Os scripts auxiliares `.gera6.py`, `.pt.py`, `.es.py` e o texto `.es.txt` ficaram na pasta `conferido` sem commit.",
+ "voltas": 34,
+ "custo_usd": 1.2714399,
+ "tokens": {
+  "input_tokens": 62,
+  "cache_creation_input_tokens": 164988,
+  "cache_read_input_tokens": 3221939,
+  "output_tokens": 1453,
+  "falas": 31
+ }
 }
