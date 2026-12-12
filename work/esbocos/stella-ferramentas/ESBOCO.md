@@ -72,3 +72,9 @@ e o teste que vale: o dono fala com o Argus na mesa e vê se continua igual. Bac
   (1b e 1c), para mexer uma vez só em cada um.
 - Conferido: compila; prova_estudo 53/53, prova_ciclo 23/23 (uma vez). NÃO visto no PC nem na mesa. Backup: ramo
   `backup-2026-12-11-antes-nomes-num-lugar`.
+
+## A JUNÇÃO (dono 12/12 06:19–06:27, falas 324–327 — proposta, a fazer; já no circuito)
+Entre a memória (ou os motores) e a resposta: monta a resposta de vários pedaços PELA FICHA do leitor — um tratamento só ("senhor" uma vez), a
+mesma língua e o tom da ficha (o sentimento que o ouvido ou a escrita deram), cada pedaço do pedido respondido na ordem, nada sobrando, e a
+ligação natural entre as partes. Aprende com junções colhidas e com o veredito do dono (a escola). O sistema de comunicação é UM só: a escrita
+entra pelo leitor, o microfone pelo ouvido; dali o caminho é o mesmo (fala 326).

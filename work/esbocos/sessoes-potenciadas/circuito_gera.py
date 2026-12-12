@@ -7,6 +7,8 @@
 # UMA FRASE (as cinco ferramentas e os fios — work/esbocos/PROPOSTAS-DO-DONO-11-12.md, falas 205–217; stella-estudo/ESBOCO.md e
 # escada-inteligente/ESBOCO.md) e o que mudou desde 08/12: o modelo do PC fora do pensamento (escada.py, 11/12), a porta única dos
 # motores (escada.USO), a memória dos planos (memoria/planos.py), o olho RETRATOS no lugar de PLANTAS (docs/status/sessoes).
+# 12/12/2026 06:27 (dono "Sim", falas 324–327): A JUNÇÃO entre a memória/os motores e a resposta (um tratamento, o tom da ficha, a ordem
+# do que foi pedido) e a colheita de 11/12 (10.909 situações conferidas, várias respostas cada — stella-estudo/ESBOCO.md).
 #   python3 circuito_gera.py [--png]
 import os, sys, html
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -161,7 +163,7 @@ chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz de cad
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS – PC (Claude Code)', ('o plano do dono · sem janela, por pedido', 'uma pasta e um ramo só de cada olho', 'provas · Android · builds'), 14, fundo='url(#argus)', tracejado=True)
 
 # ---------- O CAMINHO DE UMA FRASE · as cinco ferramentas e os fios (dono 11/12, falas 205–217) ----------
-regiao(20, 1280, W - 40, 520, 'O CAMINHO DE UMA FRASE · AS CINCO FERRAMENTAS E OS FIOS (11/12)')
+regiao(20, 1280, W - 40, 520, 'O CAMINHO DE UMA FRASE · AS FERRAMENTAS E OS FIOS (11/12 · A JUNÇÃO 12/12)')
 FA, FB, FC, FD = 1336, 1446, 1556, 1666   # as quatro linhas da faixa; cada chip 190 × 64
 CW, CH = 190, 64
 def cx(c): return 300 + c * 240           # a coluna c (0–5)
@@ -172,9 +174,10 @@ trilha(f'M{cx(0) + CW} {FB + 32} H{cx(1)}', OURO, tracejado=True)               
 trilha(f'M{cx(1) + CW} {FB + 32} H{cx(2)}', OURO, tracejado=True)                    # o leitor → a memória
 trilha(f'M{cx(2) + CW} {FB + 32} H{cx(3)}', ROXO)                                    # a memória não sabe → a escada
 trilha(f'M{cx(3) + CW} {FB + 32} H{cx(4)}', OURO)                                    # a escada → o motor
-trilha(f'M{cx(4) + 95} {FB} V{FA + CH}', OURO)                                       # o motor → a resposta
-trilha(f'M{cx(2) + 95} {FB} V{FA + 32} H{cx(4)}', ROXO)                              # a memória sabe → a resposta (sem motor)
-rotulo(cx(3) + 95, FA + 24, 'sabe: responde sem motor', '#e2c3ff', 'middle', 11.5)
+trilha(f'M{cx(4) + 40} {FB} V{FB - 20} H{cx(3) + 95} V{FA + CH}', OURO)               # o motor → a junção
+trilha(f'M{cx(2) + 95} {FB} V{FA + 32} H{cx(3)}', ROXO)                              # a memória sabe → a junção (sem motor)
+rotulo(cx(2) + 170, FA + 24, 'sabe: sem motor', '#e2c3ff', 'middle', 11.5)
+trilha(f'M{cx(3) + CW} {FA + 32} H{cx(4)}', ROXO, tracejado=True)                    # a junção → a resposta
 trilha(f'M{cx(4) + CW} {FA + 32} H{cx(5)}', VERDE)                                   # a resposta → a voz
 trilha(f'M{cx(4) + CW} {FB + 32} H{cx(5)}', CIANO)                                   # a ordem → as mãos
 trilha(f'M{cx(1) + 60} {FB + CH} V{FC + 32} H{cx(0) + CW}', CINZA, tracejado=True)   # o leitor → para aqui (spam)
@@ -193,6 +196,7 @@ chip(cx(2), FB, CW, CH, ROXO, '3 · A MEMÓRIA', ('tem resposta pronta?',), 13)
 chip(cx(3), FB, CW, CH, OURO, '4 · A ESCADA', ('o motor está aberto?',), 13)
 chip(cx(4), FB, CW, CH, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=False)
 chip(cx(5), FB, CW, CH, CIANO, 'AS MÃOS DO ROBÔ', ('quando a ordem é FAZER',), 13)
+chip(cx(3), FA, CW, CH, ROXO, 'A JUNÇÃO', ('o tom da ficha · a ordem',), 13, tracejado=True)
 chip(cx(4), FA, CW, CH, CINZA, 'A RESPOSTA', ('com a ficha dela',), 13, glow=False)
 chip(cx(5), FA, CW, CH, VERDE, 'A VOZ', ('no tom da ficha · pausada',), 13)
 chip(cx(0), FC, CW, CH, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · pausa · a fazer',), 13, tracejado=True)
@@ -200,14 +204,15 @@ chip(cx(2), FC, CW, CH, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 1
 chip(cx(3), FC, CW, CH, CINZA, 'SEM MOTOR', ('volta à memória · a fazer',), 13, tracejado=True)
 chip(cx(0), FD, CW, CH, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
 chip(cx(1), FD, CW, CH, ROXO, '5 · A ESCOLA', ('gabarito · dúvida · o dono',), 13)
-chip(cx(2), FD, CW, CH, ROXO, 'CASOS E FRASES COLHIDAS', ('2.631 situações · não julgadas',), 12)
+chip(cx(2), FD, CW, CH, ROXO, 'CASOS E FRASES COLHIDAS', ('10.909 situações · conferidas',), 12)
 a('<rect x="40" y="1318" width="216" height="462" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1340, 'O FIO É A FICHA')
 for i, l in enumerate(('o leitor lê a frase UMA vez', 'e faz a ficha: a categoria,', 'a situação, para quem,', 'o sentimento, o motor que', 'serve e a certeza.', '', 'TRÊS REGRAS', 'só o leitor lê a frase', 'só a escada chama motor', 'só a memória guarda', '', 'TRÊS COISAS (o dono)', '1 estruturar, sem ponta solta', '2 testar o propósito', '3 a escola', '', 'HOJE: a frase vai direto à', 'memória; o leitor é a peça', 'que falta. A voz está pausada.')):
     a(f'<text x="54" y="{1364 + i * 21}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 silk(cx(4) + 126, FC + 14, 'POUCAS FERRAMENTAS, MUITO ÚTEIS')
 for i, l in enumerate(('o leitor serve à memória, à escada, à barreira de spam,', 'à voz e a separar plano, ordem e pergunta', 'a escola ensina o ouvido e o leitor e, pelo leitor,',
-                       'a escolha do motor', 'o que os motores respondem na conversa já é estudo')):
+                       'a escolha do motor', 'o que os motores respondem na conversa já é estudo',
+                       'a junção monta pela ficha: um tratamento, o tom, a ordem')):
     a(f'<text x="{cx(4) + 126}" y="{FC + 38 + i * 20}" class="t" font-size="12.5">{esc(l)}</text>')
 
 a(f'<rect x="20" y="1826" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
@@ -215,7 +220,7 @@ a('<text x="40" y="1850" class="t" font-size="13"><tspan fill="#d4a843" font-wei
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a('<text x="40" y="1870" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="1890" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas, PROPOSTAS-DO-DONO-11-12 (falas 205–217)</text>')
+a('<text x="40" y="1890" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, central/lugar.py, ponte_stella.py, cerebro/escada.py, casa-stella, sessoes-potenciadas, PROPOSTAS-DO-DONO-11-12 (falas 205–217 · 324–327)</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
