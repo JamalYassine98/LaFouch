@@ -52,7 +52,7 @@
   //                                     o pedido ao olho–PC dela (a ponte do PC; o resumo volta aqui — chatSessaoPC);
   //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
-  var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+  var CHAT = null, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
   var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
@@ -218,9 +218,11 @@
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
           if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas, r.lingua); }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
-          if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
-          setTimeout(olha, 3000);
-        }, function () { if (Date.now() - t0 > CHAT_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
+          // B14 (dono 12/12 17:00): a espera acaba pelo ESTADO do pedido (feito/falhou), não por 1 minuto — a máquina da nuvem leva mais que isso
+          // para acordar, e o olho que o Argus chama leva minutos (o pedido fica "recebido"). O teto é o mesmo das sessões (CHAT_PC_PRAZO).
+          if (Date.now() - t0 > CHAT_PC_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
+          setTimeout(olha, Date.now() - t0 < 60000 ? 3000 : 20000);
+        }, function () { if (Date.now() - t0 > CHAT_PC_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, Date.now() - t0 < 60000 ? 3000 : 20000); });
       })();
     });
   }
@@ -2719,9 +2721,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 687;
+  var APP_BUILD = 688;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.82.4'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.82.5'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
