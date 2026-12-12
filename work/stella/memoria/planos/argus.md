@@ -221,3 +221,4 @@
 - [vale] correção (11/12 22:16 · chat ESBOCO) “e lembre-se TESTE TUDO NO APP DE VERDADE, nada de simulações, a mesa vai ficar aberta até você terminar tudo, entendeu?”
 - [vale] decisão (11/12 22:20 · chat ESBOCO) “Sobre a sessão pc certifique-se de que ela te responde, eu não vou poder verificar. Preciso dormir”
 - [vale] decisão (12/12 05:39 · chat ESBOCO) “Esse é o objetivo, juntar tudo, deixar bem estruturado”
+- [elaborada] proposta (12/12 06:51 · chat ESBOCO — depois do estudo da escola (item 12) · toca: todos) “Assim como a escola, por que não juntamos tudo e fica tudo bem estruturado? Ao mesmo tempo vocês ja vêem as pontas soltas, funções duplicadas, e conflitos”
