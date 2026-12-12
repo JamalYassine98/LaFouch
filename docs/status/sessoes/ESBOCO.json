@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço da junção",
- "arquivos": [
-  "work/esbocos/stella-ferramentas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797068302.8964715,
+   "r": "esboço da junção — esperando o dono"
+  },
   {
    "t": 1797068192.4896998,
    "r": "a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)"
@@ -40,23 +42,19 @@
   {
    "t": 1797034546.6374831,
    "r": "sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento"
-  },
-  {
-   "t": 1797034187.997226,
-   "r": "Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado"
   }
  ],
  "leu": 1797068255.05531,
  "bateria": {
-  "C": 270086,
+  "C": 277198,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 205363,
-  "N": 90.6,
-  "passos": 91,
+  "G": 236956,
+  "N": 84.6,
+  "passos": 97,
   "renascer": false,
   "motivo": null,
-  "em": 1797068255.5645087
+  "em": 1797068302.9154646
  }
 }
