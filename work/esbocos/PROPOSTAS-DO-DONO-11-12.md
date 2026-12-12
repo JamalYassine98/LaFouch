@@ -1200,3 +1200,21 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 323 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão nova mandou o esboço da parte 1 (o peso: o carimbo no guarda.py + o mapa da memória no aprende.py; a variação: sortear entre as que servem, nunca a última) e perguntou "Posso implementar a parte 1?". O dono, antes, conferiu se ela tinha lido: "Antes de qualquer coisa, responda sem abrir arquivos novos… 1. O que é o molde do estudo… 2. Onde está a colheita hoje… 3. O que eu aprovei às 05:48…"; ela respondeu os três.
 > Excelente pode continuar
+
+324 · 12/12 06:08–06:19 · NA CONVERSA ANTIGA da ESBOCO (a que renasceu; o dono voltou a ela com dúvidas enquanto a nova trabalhava). Falas na ordem:
+> Espera por que fênix esboço
+> E como vou saber que esse novo esboço sabe tudo que precisa?
+> Me passa prompt
+> Como se chama a ferramenta que separa o que é cada assunto numa conversa?
+> E qual a diferença?
+(Contexto: a antiga explicou: a `_achados`/`do_assunto` do aprende.py acha os assuntos da frase AO VIVO; "a ferramenta que separa" de 11/12 põe as situações colhidas nas gavetas — categorias — nos bastidores.)
+> Ou seja uma separa em gaveras organizadas e o outro pega das gavetas da memória o que precisa?
+> E as duas estão treinadas?
+(Contexto: nenhuma: a `_achados` só compara palavras com os nomes das 8 fichas; a que separa ainda não existe, só o gabarito de 10.909 situações.)
+> E uma dúvida essas duas coisas não da para ser a mesma ferramenta? Ou isso é ruim?
+(Contexto: a antiga recomendou UM entendimento com dois usos — arrumar nos bastidores e achar ao vivo, com "dúvida" — como o esboço de 11/12 já dizia: a que separa melhora a medida que a memória usa, não uma segunda ao lado.)
+> Mais uma dúvida: e como ele montaria as frases?
+(Contexto: hoje junta as respostas prontas de cada pedaço na ordem dita; {nome} = fato ou resposta viva; com a colheita ~10 respostas por pedaço; limite: só junta frases inteiras — costuras como "senhor" duas vezes.)
+> Então com isso ele tem combinações gigantescas é isso?
+(Contexto: sim — 10 × 10 × 10…; o cuidado: combinação grande não é junção boa.)
+> Exatamente e é o ponto que quero chegar, a ferramenta pode ter uma melhoria na parte de juntar frases também, para que a junção faça sentido e seja condizente com o que foi pedido
