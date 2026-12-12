@@ -7,14 +7,15 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # enche uma página (PAGINA), continua na seguinte — <documento>, <documento>-p2, <documento>-p3… —, e só a página que mudou é mandada. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
-import json, os, time, threading, urllib.request, urllib.error
+import json, os, time, threading, itertools, zlib, urllib.request, urllib.error
 _TRAVA = threading.RLock()   # duas linhas ao mesmo tempo (a conversa e a conferência em segundo plano) não se atropelam
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
 PAGINA = 400000       # bytes: a página fecha quando chega aqui (um documento da nuvem aceita ~900 mil letras) e o caderno segue na próxima
 FS = casa.firestore(casa.CASA_NUVEM)
-_VISTO = {}           # (coleção, documento) → (hora, linhas): várias leituras na mesma resposta não vão à nuvem de novo
-_NA_NUVEM = {}        # (coleção, documento) → (hora, páginas): o que a nuvem tem, visto agora há pouco — para mandar só a página que mudou
+_VISTO = {}           # (coleção, documento, arquivo) → (hora, linhas, SINAL): o sinal só muda quando o caderno muda (versao())
+_NA_NUVEM = {}        # (coleção, documento) → (hora, páginas, as HORAS da nuvem de cada página): o que a nuvem tem — para baixar e mandar só a página que mudou
+_CONTA = itertools.count(1)
 FRESCO = 3            # segundos
 NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
 
@@ -39,7 +40,16 @@ class Firestore:
         corpo = {'fields': {'robo': {'stringValue': s.robo}, 'linhas': {'stringValue': '\n'.join(json.dumps(x, ensure_ascii=False) for x in linhas)}}}
         r = urllib.request.Request('%s/%s/%s?updateMask.fieldPaths=robo&updateMask.fieldPaths=linhas' % (FS, col, doc), data=json.dumps(corpo).encode(),
                                    headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'}, method='PATCH')
-        urllib.request.urlopen(r, timeout=15).read(); return True
+        d = json.loads(urllib.request.urlopen(r, timeout=15).read() or b'{}'); return d.get('updateTime') or True   # a hora da página na nuvem (o carimbo)
+    def horas(s, col, docs):
+        """O CARIMBO (dono 12/12, a colheita valendo — parte 1, o peso): a hora em que a nuvem mudou cada página, numa pergunta só e sem
+        o conteúdo (a máscara pede só o campo 'robo'). None = a página não existe."""
+        base = FS.split('/v1/', 1)[1]
+        corpo = {'documents': ['%s/%s/%s' % (base, col, d) for d in docs], 'mask': {'fieldPaths': ['robo']}}
+        r = urllib.request.Request(FS + ':batchGet', data=json.dumps(corpo).encode(), method='POST',
+                                   headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'})
+        H = {x['found']['name'].rsplit('/', 1)[1]: x['found'].get('updateTime') for x in json.loads(urllib.request.urlopen(r, timeout=15).read()) if 'found' in x}
+        return [H.get(d) for d in docs]
 
 
 class SoCopia:   # uma caixa de PROVA (fora do cérebro de verdade) nunca escreve na nuvem de verdade
@@ -66,7 +76,9 @@ def _copia(arq):
         return None
 
 
-def _guarda_copia(arq, linhas, por_mandar):
+def _guarda_copia(arq, linhas, por_mandar, nuvem=None):
+    """a cópia desta máquina. nuvem = o que a nuvem tem destas linhas (_NA_NUVEM): as horas de cada página vão junto (<arq>.horas), com a
+    conta de cada página — quem nasce depois (o vigia que religou) pergunta só as horas e não baixa o caderno inteiro de novo."""
     os.makedirs(os.path.dirname(arq), exist_ok=True); t = '%s.novo-%d-%d' % (arq, os.getpid(), threading.get_ident())   # cada um com o seu rascunho
     with open(t, 'w', encoding='utf-8') as o:
         for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
@@ -74,6 +86,20 @@ def _guarda_copia(arq, linhas, por_mandar):
     os.replace(t, arq)
     if por_mandar: open(arq + '.por-mandar', 'w').write(str(time.time()))
     elif os.path.exists(arq + '.por-mandar'): os.remove(arq + '.por-mandar')
+    if nuvem and nuvem[2] and not por_mandar:
+        try: json.dump({'horas': list(nuvem[2]), 'contas': _paginas_conta(linhas)[1]}, open(arq + '.horas', 'w'))
+        except OSError: pass
+
+
+def _da_copia(arq):
+    """o que esta máquina guardou da nuvem da última vez: (páginas, horas). A hora de uma página só vale se a página da cópia for a
+    mesma de quando a hora foi anotada (a conta confere); senão None — e a página é baixada."""
+    try: h = json.load(open(arq + '.horas'))
+    except (OSError, ValueError): return [], []
+    c = _copia(arq)
+    if c is None: return [], []
+    P, C = _paginas_conta(c); H, K = h.get('horas') or [], h.get('contas') or []
+    return P, [H[i] if i < len(H) and i < len(K) and K[i] == C[i] else None for i in range(len(P))]
 
 
 def _motivo(e):   # o porquê, sem o conteúdo nem o crachá: o código HTTP e a mensagem da nuvem, ou o erro da rede
@@ -105,14 +131,18 @@ def _nome(doc, n): return doc if n == 1 else '%s-p%d' % (doc, n)   # a página 1
 def _tam(pagina): return sum(len(json.dumps(x, ensure_ascii=False).encode()) + 1 for x in pagina)
 
 
-def _paginas(linhas):
+def _paginas_conta(linhas):
     """as linhas, na ordem, em páginas: cada página fecha quando chega a PAGINA — por isso só a ÚLTIMA pode estar abaixo de PAGINA
-    (é assim que quem lê sabe onde o caderno acaba) e uma linha nova só mexe na última página."""
-    P = [[]]
+    (é assim que quem lê sabe onde o caderno acaba) e uma linha nova só mexe na última página. → (páginas, a conta de cada página).
+    O tamanho vai SOMANDO linha a linha (12/12: media a página inteira de novo a cada linha — com 100 mil lições, milhões de contas)."""
+    P, C, t = [[]], [0], 0
     for x in linhas:
-        if _tam(P[-1]) >= PAGINA: P.append([])
-        P[-1].append(x)
-    return P
+        if t >= PAGINA: P.append([]); C.append(0); t = 0
+        b = json.dumps(x, ensure_ascii=False).encode(); P[-1].append(x); C[-1] = zlib.crc32(b + b'\n', C[-1]); t += len(b) + 1
+    return P, C
+
+
+def _paginas(linhas): return _paginas_conta(linhas)[0]
 
 
 def _le_paginas(nv, col, doc):
@@ -126,47 +156,115 @@ def _le_paginas(nv, col, doc):
         if p is NAO_EXISTE or _tam(p) < PAGINA: return P
 
 
-def _tem(nv, col, doc):   # as páginas da nuvem vistas agora há pouco (FRESCO); senão olha de novo — outro corpo pode ter escrito
-    v = _NA_NUVEM.get((col, doc))
+def _carimbos(nv, col, doc, de, ate):
+    """as horas das páginas de..ate-1 (0 = a 1ª) numa pergunta só; None = esta nuvem não sabe dizer (aí se lê do jeito antigo)"""
+    if not hasattr(nv, 'horas'): return None
+    try: return list(nv.horas(col, [_nome(doc, i + 1) for i in range(de, ate)]))
+    except Exception: return None   # se a nuvem caiu, a leitura inteira logo abaixo diz o motivo no registro
+
+
+def _inteiro(nv, col, doc):   # o caderno inteiro, página por página (o jeito de antes do carimbo)
+    L = _le_paginas(nv, col, doc)
+    if L is not None and L is not NAO_EXISTE: _NA_NUVEM[(col, doc)] = (time.time(), L, None)
+    return L
+
+
+def _olha(nv, col, doc, arq):
+    """O QUE A NUVEM TEM AGORA, em páginas (NAO_EXISTE = o caderno nunca foi criado; None = sem nuvem). O CARIMBO (dono 12/12, a
+    colheita valendo — parte 1, o peso: com a colheita o caderno tem ~85 páginas e era baixado INTEIRO a cada 3 s): pergunta só as horas
+    das páginas e baixa só a que mudou; a que não mudou vem do que esta máquina já tem."""
+    k = (col, doc); v = _NA_NUVEM.get(k)
     if v and time.time() - v[0] < FRESCO: return v[1]
-    P = _le_paginas(nv, col, doc); return [] if P is None or P is NAO_EXISTE else P
+    P, H = (v[1], v[2] or []) if v else _da_copia(arq)
+    N = _carimbos(nv, col, doc, 0, len(P) + 1)
+    if N is None: return _inteiro(nv, col, doc)   # a nuvem que não diz as horas: o caderno inteiro, como antes
+    if N[0] is None: return NAO_EXISTE
+    R, RH, i = [], [], 0
+    while True:
+        if i == len(N):
+            mais = _carimbos(nv, col, doc, i, i + 4)
+            if mais is None: return _inteiro(nv, col, doc)   # parou de dizer as horas no meio: o caderno inteiro
+            N += mais
+        h = N[i]
+        if h is None: break
+        igual = i < len(P) and i < len(H) and H[i] is not None and H[i] == h
+        p = P[i] if igual else nv.le(col, _nome(doc, i + 1))
+        if p is None: return None
+        if p is NAO_EXISTE: break
+        if p or not R: R.append(p if igual else list(p)); RH.append(h)
+        cheia = True if igual and i < len(P) - 1 else _tam(p) >= PAGINA   # a do meio que não mudou estava cheia (só a última fica abaixo de PAGINA)
+        if not cheia: break
+        i += 1
+    _NA_NUVEM[k] = (time.time(), R, RH); return R
+
+
+def _tem(nv, col, doc, arq=''):   # as páginas da nuvem vistas agora há pouco (FRESCO); senão olha de novo — outro corpo pode ter escrito
+    P = _olha(nv, col, doc, arq); return [] if P is None or P is NAO_EXISTE else P
 
 
 def _manda(col, doc, linhas, arq=''):
     """manda o caderno INTEIRO, página por página, só as que mudaram; a página que sobrou de um caderno que encolheu fica vazia"""
     try:
-        nv = _nuvem(arq); tem = _tem(nv, col, doc); novas = _paginas(linhas); _NA_NUVEM.pop((col, doc), None)
+        nv = _nuvem(arq); tem = _tem(nv, col, doc, arq); v = _NA_NUVEM.pop((col, doc), None); H = list((v[2] or []) if v and v[1] is tem else [])
+        novas = _paginas(linhas); H = (H + [None] * len(novas))[:len(novas)]
         for i in range(max(len(novas), len(tem))):
             p = novas[i] if i < len(novas) else []
-            if (i >= len(tem) or tem[i] != p) and not nv.grava(col, _nome(doc, i + 1), p): return False
-        _NA_NUVEM[(col, doc)] = (time.time(), novas); return True
+            if i >= len(tem) or tem[i] != p:
+                r = nv.grava(col, _nome(doc, i + 1), p)
+                if not r: return False
+                if i < len(novas): H[i] = r if isinstance(r, str) else None   # a hora nova da página (a nuvem de mentira não diz: None = baixa da próxima vez)
+        _NA_NUVEM[(col, doc)] = (time.time(), novas, H); return True
     except Exception as e: _avisa('mandou', col, doc, arq, e); return False   # fica "por mandar" na cópia (a Stella enfraquece, não perde)
 
 
+def _visto(k, L, sinal): _VISTO[k] = (time.time(), L, sinal); return list(L)
+
+
+def _sinal_nuvem(col, doc):   # o caderno é o mesmo enquanto as horas de todas as páginas forem as mesmas
+    v = _NA_NUVEM.get((col, doc))
+    return ('nuvem',) + tuple(v[2]) if v and v[2] and None not in v[2] else ('lido', next(_CONTA))
+
+
+def _marca(arq):
+    try: st = os.stat(arq); return ('copia', st.st_mtime_ns, st.st_size)
+    except OSError: return ('copia', None, next(_CONTA))
+
+
+def versao(col, doc, arq):
+    """O SINAL DO CADERNO (a colheita valendo — parte 1): muda só quando o que está escrito muda. Quem monta contas em cima das linhas
+    (o mapa da memória, aprende._mapa) refaz só quando ele muda. None = ainda não lido."""
+    v = _VISTO.get((col, doc, arq)); return v[2] if v else None
+
+
 def le(col, doc, arq):
-    """as linhas de <coleção>/<documento>. A nuvem manda; sem ela, a cópia desta máquina (arq)."""
+    """as linhas de <coleção>/<documento>. A nuvem manda; sem ela, a cópia desta máquina (arq). Caderno que não mudou não é baixado
+    nem relido (o carimbo: _olha; a cópia, pela marca do arquivo)."""
     k = (col, doc, arq); v = _VISTO.get(k)
     if v and time.time() - v[0] < FRESCO: return list(v[1])
-    copia = _copia(arq)
-    if copia is not None and os.path.exists(arq + '.por-mandar'):   # a cópia tem coisa nova que a nuvem ainda não tem: manda antes
-        if _manda(col, doc, copia, arq): _guarda_copia(arq, copia, False)
-        _VISTO[k] = (time.time(), copia); return list(copia)
-    try:
-        L = _le_paginas(_nuvem(arq), col, doc)
-        if L is not None and L is not NAO_EXISTE: _NA_NUVEM[(col, doc)] = (time.time(), L); L = [x for p in L for x in p]
-    except Exception as e: _avisa('leu', col, doc, arq, e); L = None
-    if L is None: _VISTO[k] = (time.time(), copia or []); return copia or []   # sem a nuvem: a cópia (e não insiste a cada leitura)
-    if L is NAO_EXISTE:                                                # a primeira vez: o que estava no arquivo sobe
-        L = copia or []
-        _guarda_copia(arq, L, not _manda(col, doc, L, arq))
-    else: L = list(L); _guarda_copia(arq, L, False)
-    _VISTO[k] = (time.time(), L); return list(L)
+    if os.path.exists(arq + '.por-mandar'):   # a cópia tem coisa nova que a nuvem ainda não tem: manda antes
+        copia = _copia(arq)
+        if copia is not None:
+            if _manda(col, doc, copia, arq): _guarda_copia(arq, copia, False, _NA_NUVEM.get((col, doc))); return _visto(k, copia, _sinal_nuvem(col, doc))
+            return _visto(k, copia, _marca(arq))
+    try: P = _olha(_nuvem(arq), col, doc, arq)
+    except Exception as e: _avisa('leu', col, doc, arq, e); P = None
+    if P is None:   # sem a nuvem: a cópia (e não insiste a cada leitura) — relida só se o arquivo mudou
+        m = _marca(arq)
+        return _visto(k, v[1], m) if v and v[2] == m else _visto(k, _copia(arq) or [], m)
+    if P is NAO_EXISTE:                                                # a primeira vez: o que estava no arquivo sobe
+        L = _copia(arq) or []; foi = _manda(col, doc, L, arq)
+        _guarda_copia(arq, L, not foi, _NA_NUVEM.get((col, doc)) if foi else None)
+        return _visto(k, L, _sinal_nuvem(col, doc) if foi else _marca(arq))
+    s_ = _sinal_nuvem(col, doc)
+    if v and v[2] == s_: return _visto(k, v[1], s_)                   # nada mudou na nuvem: nem junta as páginas, nem reescreve a cópia
+    L = [x for p in P for x in p]; _guarda_copia(arq, L, False, _NA_NUVEM.get((col, doc))); return _visto(k, L, s_)
 
 
 def grava(col, doc, arq, linhas):
     with _TRAVA:
-        linhas = list(linhas); _guarda_copia(arq, linhas, True); _VISTO[(col, doc, arq)] = (time.time(), linhas)
-        if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False)
+        linhas = list(linhas); _guarda_copia(arq, linhas, True)
+        if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False, _NA_NUVEM.get((col, doc))); _visto((col, doc, arq), linhas, _sinal_nuvem(col, doc))
+        else: _visto((col, doc, arq), linhas, _marca(arq))
 
 
 def acrescenta(col, doc, arq, linha):

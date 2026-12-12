@@ -1197,3 +1197,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 322 · 05:48 · Contexto: a sessão respondeu: (1) vai responder da memória sem IA, com dois riscos a consertar antes — o PESO (ela relê todas as lições a cada mensagem; ~100 mil respostas deixam lento) e a MISTURA (jeitos parecidos em várias situações); (2) hoje NÃO varia (pega sempre a primeira que empata; mudança pequena: escolher entre as que servem sem repetir a última); (3) a régua ainda não existe (só o passo 1, o gabarito, está feito; agora ele é maior: 10.909 situações e 163 mil jeitos com categoria; falta aprender com ele e medir nos 20% guardados, com "dúvida"). A ordem proposta: o peso e a variação → a colheita na memória → a régua.
 > Concordo
+
+323 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão nova mandou o esboço da parte 1 (o peso: o carimbo no guarda.py + o mapa da memória no aprende.py; a variação: sortear entre as que servem, nunca a última) e perguntou "Posso implementar a parte 1?". O dono, antes, conferiu se ela tinha lido: "Antes de qualquer coisa, responda sem abrir arquivos novos… 1. O que é o molde do estudo… 2. Onde está a colheita hoje… 3. O que eu aprovei às 05:48…"; ela respondeu os três.
+> Excelente pode continuar

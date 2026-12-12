@@ -243,4 +243,20 @@ v(A.le_livros(LV)['novas'] == 0 and len(A._le('licoes.jsonl')) == n0 and not any
 open(os.path.join(LV, '01-gente.md'), 'w', encoding='utf-8').write('# O JEITO COM GENTE (de todos)\n_Ofício: todos — livro._\n\n- Com PESSOAS: educado, caloroso e breve.  _(fonte: caso mae)_\n')
 r3 = A.le_livros(LV); Lv = A._le('licoes.jsonl')
 v(r3['novas'] == 1 and r3['sairam'] == 1 and any(l['texto'].endswith('caloroso e breve.') and l['estado'] == 'aprovada' for l in Lv) and any('sem pedir dados' in l['texto'] and l['estado'] == 'aposentada' for l in Lv), 'a linha MUDOU no livro: entra a nova e a velha sai de uso (guardada como aposentada)')
+# A VARIAÇÃO E O PESO (dono 12/12 05:48 "Concordo", a colheita valendo — parte 1): várias respostas que servem → sorteia, nunca a mesma da
+# última vez; conferir não conta uso; a reclamação desfaz a que SAIU de verdade; e o mapa da memória só se refaz quando o caderno muda
+A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear()
+for r in ('Boa tarde, senhor.', 'Boa tarde! Às ordens.', 'Boa tarde, senhor. Pode falar.'): A.ensina_pronta('argus', 'boa tarde', r, de='uso')
+saiu = [A.pronta('argus', 'Boa tarde Argus')['resposta'] for _ in range(40)]
+v(all(a != b for a, b in zip(saiu, saiu[1:])), 'a memória nunca repete a resposta da última vez')
+v(len(set(saiu)) == 3, 'e usa as três respostas que servem (%d)' % len(set(saiu)))
+A.ensina_pronta('argus', 'tudo certo', 'Tudo certo, senhor.')
+v([A.pronta('argus', 'tudo certo')['resposta'] for _ in range(3)] == ['Tudo certo, senhor.'] * 3, 'com uma resposta só, ela (sem sortear o que não existe)')
+A.guarda_usos(); u0 = sum(l.get('usos', 0) for l in A._le('licoes.jsonl')); A.pronta('argus', 'Boa tarde Argus', conta=False); A.guarda_usos()
+v(sum(l.get('usos', 0) for l in A._le('licoes.jsonl')) == u0, 'conferir (aprender com o uso) não conta um uso que não houve')
+r = A.pronta('argus', 'Boa tarde Argus')['resposta']; A.desaprende('argus', 'Boa tarde Argus'); A.guarda_usos()
+fora = [l['resposta'] for l in A._le('licoes.jsonl') if l.get('estado') == 'aposentada']
+v(fora == [r], 'a reclamação aposenta a resposta que SAIU, não outra (%s / %s)' % (fora, r))
+m1 = A._mapa_fichas(); A.pronta('argus', 'Boa tarde Argus'); v(A._mapa_fichas() is m1, 'o mapa da memória não se refaz enquanto o caderno não muda')
+A.ficha('frete', nomes=['entrega']); v(A._mapa_fichas() is not m1 and A.do_assunto('qual o frete') == ['frete'], 'e se refaz quando muda (a ficha nova já é achada)')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

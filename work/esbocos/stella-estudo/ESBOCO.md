@@ -210,7 +210,7 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
   laulinet-pt ficaram "sem-etiqueta" (não passaram pela separação).
 
 
-# A COLHEITA VALENDO · PARTE 1: O PESO E A VARIAÇÃO (ESBOCO 12/12, a fênix — esboço, ESPERANDO O DONO; nada implementado)
+# A COLHEITA VALENDO · PARTE 1: O PESO E A VARIAÇÃO (ESBOCO 12/12, a fênix — dono: "Excelente pode continuar" (fala 323) → FEITO, ver o fim desta parte)
 # A ordem do dono (fala 322 → "Concordo"): (1) o peso e a variação → (2) a colheita na memória, cuidando da mistura → (3) a régua.
 # Lido por inteiro: cerebro/aprende.py, estudo.py, guarda.py, e quem chama (central/vigia.py: pronta() antes de qualquer cérebro).
 ## O que foi MEDIDO (simulação, cópia local, sem a nuvem; a colheita juntada posta como fichas + lições: 10.909 fichas, 99.658 lições, 34 MB)
@@ -238,3 +238,15 @@ b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nome
 ## Como se confere (regra do dono: o teste vale no app de verdade)
 - Aqui só: compilar, prova_aprende.py e prova_cerebro_nuvem.py (uma vez cada) e a mesma medida acima — o alvo: ler a memória em
   menos de 0,1 s por mensagem com as 100 mil lições. O teste que vale: o dono na mesa, depois da parte 2.
+## FEITO (12/12, depois da fala 323) — só simulação; nada visto na nuvem de verdade nem na mesa
+- guarda.py: o carimbo = a HORA que a própria nuvem guarda de cada página (pedida de uma vez, sem o conteúdo — `Firestore.horas`, o
+  batchGet); não precisou gravar nada novo nem mudar o firestore.rules. Só desce a página que mudou; o corpo que religa usa a cópia
+  (`<arquivo>.horas`, com a conta de cada página). Se a nuvem não disser as horas, lê inteiro como antes (nunca pior que hoje).
+  `guarda.versao()` = o sinal do caderno. Achado e consertado na mesma raiz: `_paginas` media a página inteira de novo a cada linha.
+- aprende.py: o mapa (`_mapa_fichas`, `_mapa_licoes`), refeito só quando o sinal muda; `_entende_lista`, `_achados`, `fatos`, `pronta`,
+  `_escolhe` e `_valendo` perguntam a ele. A variação em `pronta()` (`_ULTIMA`); `conta=False` no aprender com o uso; `desaprende` usa a
+  que saiu de verdade.
+- Medido com a colheita (10.909 fichas, 99.658 lições): ler a memória ~10 s → 0,005–0,02 s por mensagem. A 1ª vez monta o mapa (3 s);
+  depois de cada gravação das lições (a cada ~20 usos) a 1ª mensagem refaz o mapa das lições (1,4 s) — fica anotado para depois.
+- Provas: prova_cerebro_nuvem 30/30 (7 casos novos do carimbo), prova_aprende 121/121 (7 novos da variação e do mapa).
+- NÃO visto: a pergunta das horas (batchGet) na nuvem de verdade, com o crachá; o Argus respondendo na mesa.

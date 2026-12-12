@@ -9,7 +9,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   PARTE 3 · a lição DELE: um caso que deu errado vira um rascunho de lição escrito pelo próprio Argus (a Stella pensa), que fica
 #             PENDENTE — não vale nada até o dono dizer "Argus, aprova" (ou "recusa"). O que o dono aprova passa a valer sempre.
 # Prova: work/stella/provas/prova_aprende.py
-import json, os, re, time
+import json, os, re, time, random
 
 PASTA = None   # a prova troca por uma pasta de mentira
 
@@ -76,11 +76,64 @@ def _perto(a, b):
     return a[i:] == b[i + 1:]
 
 
+# O MAPA DA MEMÓRIA (dono 12/12, a colheita valendo — parte 1, o peso: com a colheita, 10.909 fichas e ~100 mil lições, só LER a memória
+# levava ~10 s por mensagem — as palavras de todos os nomes e de todas as lições eram refeitas a cada "oi"). Num lugar só: o mapa é feito
+# UMA vez e refeito só quando o caderno muda (guarda.versao, o carimbo); quem busca pergunta ao mapa e olha só o que tem as palavras ditas.
+_MAPA = {}    # 'fichas' → (versão, mapa) · ('licoes', robo) → (versão, mapa)
+_PAL = {}     # frase → as palavras dela (as frases que não mudaram não são refeitas quando o mapa se refaz)
+
+
+def _pal(t):
+    p = _PAL.get(t)
+    if p is None: p = _PAL[t] = frozenset(palavras(t))
+    return p
+
+
+def _versao(nome): import guarda; return (pasta(nome), guarda.versao('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome)))
+
+
+def _mapa_fichas():
+    """as fichas, os nomes de cada uma (em palavras), palavra → fichas que a têm num nome, as palavras de 5+ letras por tamanho
+    (o erro de digitação) e a chave → ficha"""
+    A = fichas(); v = _versao('assuntos.jsonl'); m = _MAPA.get('fichas')
+    if m and m[0] == v and v[1] is not None: return m[1]
+    nomes, por, V5 = [], {}, set()
+    for i, a in enumerate(A):
+        N = [w for w in (_pal(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if w]; nomes.append(N)
+        for w in set().union(*N) if N else ():
+            por.setdefault(w, []).append(i)
+            if len(w) >= 5: V5.add(w)
+    T = {}
+    for w in sorted(V5): T.setdefault(len(w), []).append(w)
+    M = {'A': A, 'nomes': nomes, 'por': por, 'V5': V5, 'tam': T, 'chave': {_chave(a['assunto']): a for a in A}}
+    _MAPA['fichas'] = (v, M); return M
+
+
+def _mapa_licoes(robo):
+    """as lições valendo deste robô (a área dele, a que ele TOCA, o saber de todos), as palavras de cada uma, palavra → lições, assunto →
+    lições e, das que têm resposta pronta, as palavras de cada pergunta"""
+    L = _le('licoes.jsonl'); v = _versao('licoes.jsonl'); m = _MAPA.get(('licoes', robo))
+    if m and m[0] == v and v[1] is not None: return m[1]
+    V = [l for l in L if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]
+    pal, por, assunto, resp = [], {}, {}, {}
+    for i, l in enumerate(V):
+        p = _pal(l.get('texto') or ''); pal.append(p)
+        for w in p: por.setdefault(w, []).append(i)
+        if l.get('assunto'):
+            k = _chave(l['assunto']); assunto.setdefault(k, []).append(i)
+            if l.get('resposta'): resp.setdefault(k, []).append((l, [w for w in (_pal(x) for x in l.get('perguntas') or []) if w]))
+    M = {'V': V, 'pal': pal, 'por': por, 'assunto': assunto, 'resp': resp, 'dono': [i for i, l in enumerate(V) if l.get('de') == 'dono']}
+    _MAPA[('licoes', robo)] = (v, M)
+    if len(_PAL) > 4 * (sum(len(x[1].get('V', ())) + len(x[1].get('A', ())) for x in _MAPA.values()) + 1000): _PAL.clear()   # não cresce sem fim
+    return M
+
+
 def _entende_lista(pergunta):
     """as palavras da pergunta, na ordem, com o ERRO DE DIGITAÇÃO perdoado: a palavra de 5+ letras que não é de nenhuma ficha mas está a
-    uma letra de um nome das fichas vale como ele. Só contra os nomes das fichas (poucas palavras: barato) e nunca palavra curta."""
-    V = {w for a in fichas() for n in [a['assunto']] + list(a.get('nomes') or []) for w in palavras(n) if len(w) >= 5}
-    perto = lambda w: next((v for v in sorted(V) if _perto(w, v)), w) if len(w) >= 5 and w not in V else w
+    uma letra de um nome das fichas vale como ele. Só contra os nomes das fichas (do mapa, pelo tamanho: só as de uma letra a mais ou a
+    menos) e nunca palavra curta."""
+    M = _mapa_fichas(); V, T = M['V5'], M['tam']
+    perto = lambda w: min((v for n in (len(w) - 1, len(w), len(w) + 1) for v in T.get(n, ()) if _perto(w, v)), default=w) if len(w) >= 5 and w not in V else w
     return [perto(w) for w in _lista(pergunta)]
 
 
@@ -342,10 +395,10 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
 def _achados(pergunta):
     """os PEDAÇOS da frase que a memória reconhece, na ordem em que foram ditos → [(posição, ficha, as palavras do nome que casou)].
     Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase."""
-    L = _entende_lista(pergunta); q = set(L); out = []
-    for a in fichas():
-        p = max((p for p in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if p and p <= q), key=len, default=None)
-        if p: out.append((min(L.index(w) for w in p), a, p))
+    L = _entende_lista(pergunta); q = set(L); out = []; M = _mapa_fichas()
+    for i in sorted({i for w in q for i in M['por'].get(w, ())}):   # só as fichas que têm alguma palavra dita (pelo mapa)
+        p = max((p for p in M['nomes'][i] if p <= q), key=len, default=None)
+        if p: out.append((min(L.index(w) for w in p), M['A'][i], set(p)))
     return sorted(out, key=lambda x: x[0])
 
 
@@ -356,7 +409,7 @@ def do_assunto(pergunta):
 
 
 def _valendo(robo):   # as lições em uso para este robô: a área dele, a que ele TOCA (08/12: as áreas não se misturam) ou o saber de todos
-    return [l for l in _le('licoes.jsonl') if (l.get('robo') in (robo, TODOS) or robo in (l.get('toca') or [])) and l.get('estado') in ('aprovada', 'provada')]
+    return list(_mapa_licoes(robo)['V'])
 
 
 # OS FATOS DA LOJA NUM LUGAR SÓ (dono 10/12 08:10): o fato (prazo de entrega, troca, pagamento, garantia) mora na FICHA do assunto dele
@@ -380,8 +433,8 @@ def fato(nome, valor=None, assunto=None):
 
 def fatos(pergunta):
     """{nome do fato: valor ou None (ainda não sei)} dos assuntos de que a pergunta fala"""
-    A = [_chave(a) for a in do_assunto(pergunta)]
-    return {n: v.get('valor') for f in fichas() if _chave(f['assunto']) in A for n, v in (f.get('fatos') or {}).items()}
+    C = _mapa_fichas()['chave']
+    return {n: v.get('valor') for a in do_assunto(pergunta) for f in [C.get(_chave(a))] if f for n, v in (f.get('fatos') or {}).items()}
 
 
 # A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
@@ -390,26 +443,32 @@ def fatos(pergunta):
 _ENCHE = palavras('agora então entao hein mesmo viu favor pfv aqui cara mano amigo querido querida')   # o que não muda o pedido
 
 
-def pronta(robo, pergunta, minimo=0.6):
+_ULTIMA = {}   # (robô, assunto) → a lição que respondeu da última vez (a VARIAÇÃO não a repete; quem reclama desfaz ESTA)
+
+
+def pronta(robo, pergunta, minimo=0.6, conta=True):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
     solta = não é com a memória: vai pensar). {nome} na resposta = um fato da loja ou uma resposta viva.
+    A VARIAÇÃO (dono 12/12 05:48, a colheita valendo — parte 1): de cada assunto, TODAS as respostas que servem (a nota mais alta) e uma
+    sorteada, nunca a mesma da última vez (se só há uma, ela). conta=False: só conferir (aprender com o uso) — não conta uso nem a última.
     → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta)
     if not achados: return None
     q0 = _entende(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
-    V = _valendo(robo); usadas, cobre = [], set()
+    R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
     for _, f, p in achados:
-        k = _chave(f['assunto']); melhor = None
-        for l in V:
-            if not l.get('resposta') or _chave(l.get('assunto')) != k: continue
-            P = [w for w in (palavras(x) for x in l.get('perguntas') or []) if w]
-            nota, w = max(((len(q & w) / len(w), w) for w in P), key=lambda x: x[0]) if P else (minimo, set())   # sem perguntas: a resposta geral do assunto
-            if nota >= minimo and (not melhor or nota > melhor[0]): melhor = (nota, l, w)
-        if not melhor: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
-        cobre |= p | melhor[2]
-        if melhor[1] not in usadas: usadas.append(melhor[1])
+        k = _chave(f['assunto']); boas = []
+        for l, P in R.get(k, ()):
+            nota, w = max(((len(q & w) / len(w), w) for w in P), key=lambda x: x[0]) if P else (minimo, frozenset())   # sem perguntas: a resposta geral do assunto
+            if nota >= minimo: boas.append((nota, l, w))
+        if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
+        top = max(b[0] for b in boas); boas = [b for b in boas if b[0] == top]
+        ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
+        l = random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])
+        cobre |= p; cobre.update(*(b[2] for b in boas))
+        if l not in usadas: usadas.append(l); de.append((k, l))
     resto = q0 - cobre - _ENCHE
     if len(resto) > 1 or len(resto) > 0.25 * len(q0): return None   # sobrou coisa que a memória não entendeu
     F = {_chave(n): v for n, v in fatos(pergunta).items()}; falta = []
@@ -421,7 +480,10 @@ def pronta(robo, pergunta, minimo=0.6):
         return str(v or '')
     texto = ' '.join(re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas)
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
-    _usou(usadas); return {'resposta': texto, 'licao': usadas[0]}
+    if conta:
+        _usou(usadas)
+        for k, l in de: _ULTIMA[(robo, k)] = l
+    return {'resposta': texto, 'licao': usadas[0]}
 
 
 # O CONTADOR DE USO (dono 10/12 08:10, com os três cuidados): cada lição sabe quantas vezes foi para uma resposta (`usos`) e quando
@@ -468,13 +530,13 @@ def _escolhe(robo, pergunta='', n=6):
     """as lições valendo (aprovadas pelo dono ou provadas) do ofício do robô, das que o TOCAM e do saber de todos: primeiro as do
     ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
     comum, as mais novas (uma lição do dono vale sempre um pouco). → (as n lições, quantas delas têm mesmo a ver com a pergunta)"""
-    L = _valendo(robo)
-    q = palavras(pergunta); A = [_chave(a) for a in do_assunto(pergunta)]
-    dele = lambda l: bool(l.get('assunto')) and _chave(l['assunto']) in A
-    comum = lambda l: len(q & palavras(l.get('texto')))
-    L = [l for l in L if dele(l) or comum(l) or (l.get('de') == 'dono' and not A)]   # o que tem a ver; sem relação, só a lição do DONO (vale sempre um pouco) — a dos livros e do estudo não entra à toa
-    L.sort(key=lambda l: (dele(l), comum(l), l.get('em', '')), reverse=True)
-    return L[:n], sum(1 for l in L[:n] if dele(l) or comum(l))
+    M = _mapa_licoes(robo); V = M['V']
+    q = palavras(pergunta); A = {_chave(a) for a in do_assunto(pergunta)}
+    dele = {i for a in A for i in M['assunto'].get(a, ())}
+    comum = lambda i: len(q & M['pal'][i])
+    I = dele | {i for w in q for i in M['por'].get(w, ())} | (set() if A else set(M['dono']))   # o que tem a ver; sem relação, só a lição do DONO (vale sempre um pouco) — a dos livros e do estudo não entra à toa
+    I = sorted(sorted(I), key=lambda i: (i in dele, comum(i), V[i].get('em', '')), reverse=True)[:n]
+    return [V[i] for i in I], sum(1 for i in I if i in dele or comum(i))
 
 
 RESPOSTA = re.compile(r'^\s*(?:argus[\s,:]+)?resposta\s*[:\-–]\s*([^=]{2,120}?)\s*=\s*(.+)$', re.I | re.S)
@@ -552,24 +614,26 @@ def aprende_do_uso(robo, pedido):
     else:   # afirma alguma coisa: só se for o que uma consulta viva diz AGORA
         viva = next((n for n in VIVAS_SEM_BUSCA if confere.tem_fonte(_sem_numero(r), ferramentas.viva(n, robo) or '', 0.8)), None)
         if not viva:   # um FATO sem consulta: não guardo sozinha — PERGUNTO ao dono, uma vez só (número parado nem pergunto: envelhece)
-            if re.search(r'\d', r) or pronta(robo, pedido): return None
+            if re.search(r'\d', r) or pronta(robo, pedido, conta=False): return None
             L = _le('licoes.jsonl')
             if any(l.get('de') == 'uso' and l.get('chave') == k and l.get('robo') == robo for l in L): return None   # já perguntei (esperando, recusada)
             l = {'robo': robo, 'texto': 'Quando disserem "%s", responda: %s' % (limpo, r), 'de': 'uso', 'estado': 'pendente', 'chave': k, 'pergunta': limpo,
                  'resposta': r, 'caso': U[-1].get('id'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
             L.append(l); _grava('licoes.jsonl', L); return l
         resposta = '{%s}' % viva
-    ja = pronta(robo, pedido)
+    ja = pronta(robo, pedido, conta=False)
     if ja: return None   # a memória já responde (o dono ensinou, ou aprendi antes)
     return ensina_pronta(robo, limpo, resposta, de='uso', prova='respondi igual %d vezes (a última em %s) e o dono não reclamou' % (APRENDE_EM, U[-1].get('em', '')[:16]))
 
 
 def desaprende(robo, pedido):
-    """o dono reclamou de uma resposta que saiu da memória: a lição aprendida SOZINHA que respondeu sai de uso (fica guardada como aposentada)."""
-    try: pr = pronta(robo, pedido)
-    except Exception: pr = None
-    if not pr or (pr.get('licao') or {}).get('de') != 'uso': return None
-    L = _le('licoes.jsonl'); alvo = pr['licao']
+    """o dono reclamou de uma resposta que saiu da memória: a lição aprendida SOZINHA que respondeu sai de uso (fica guardada como aposentada).
+    A que respondeu = a que SAIU de verdade (_ULTIMA), não uma conferida de novo: com a variação, conferir de novo podia sortear outra."""
+    try: A = _achados(pedido)
+    except Exception: A = None
+    alvo = _ULTIMA.get((robo, _chave(A[0][1]['assunto']))) if A else None
+    if not alvo or alvo.get('de') != 'uso': return None
+    L = _le('licoes.jsonl')
     for l in L:
         if l.get('de') == 'uso' and l.get('resposta') == alvo.get('resposta') and l.get('assunto') == alvo.get('assunto') and l.get('estado') != 'aposentada':
             l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'o dono reclamou da resposta'

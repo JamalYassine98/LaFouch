@@ -2,7 +2,7 @@
 # nuvem, cada um com a sua cópia): o que um aprende e lembra o outro sabe; sem internet nada se perde; a primeira vez o arquivo antigo
 # sobe; o que o dono apagou não volta; a nuvem que recusa (403) fica escrita no registro e nada se perde; uma caixa de prova nunca
 # fala com a nuvem de verdade.
-import os, sys, tempfile, importlib
+import os, sys, tempfile, importlib, itertools
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']
 import guarda, aprende, memoria
@@ -13,14 +13,18 @@ def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' — ' + str(d) if d and not c else ''))
 
 
-class NuvemFalsa:
-    def __init__(s): s.docs = {}; s.fora = False; s.escritas = 0
+class NuvemFalsa:   # como a de verdade: cada página guarda a HORA em que mudou (o carimbo) e diz as horas sem o conteúdo
+    HORA = itertools.count(1)
+    def __init__(s): s.docs = {}; s.h = {}; s.fora = False; s.escritas = 0; s.lidas = 0
     def le(s, col, doc):
         if s.fora: raise OSError('sem internet')
-        return list(s.docs[(col, doc)]) if (col, doc) in s.docs else guarda.NAO_EXISTE
+        s.lidas += 1; return list(s.docs[(col, doc)]) if (col, doc) in s.docs else guarda.NAO_EXISTE
     def grava(s, col, doc, linhas):
         if s.fora: raise OSError('sem internet')
-        s.docs[(col, doc)] = list(linhas); s.escritas += 1; return True
+        s.docs[(col, doc)] = list(linhas); s.escritas += 1; s.h[(col, doc)] = 'hora-%d' % next(s.HORA); return s.h[(col, doc)]
+    def horas(s, col, docs):
+        if s.fora: raise OSError('sem internet')
+        return [s.h.get((col, d)) for d in docs]
 
 
 N = NuvemFalsa(); guarda.NUVEM = N
@@ -28,7 +32,7 @@ PC, NV = tempfile.mkdtemp(), tempfile.mkdtemp()
 
 
 def corpo(cx):   # o corpo que está trabalhando agora (cada um com a sua cópia, como o PC e a máquina da nuvem)
-    aprende.PASTA = os.path.join(cx, 'aprendizado'); memoria.PASTA = os.path.join(cx, 'memoria'); guarda._VISTO.clear()
+    aprende.PASTA = os.path.join(cx, 'aprendizado'); memoria.PASTA = os.path.join(cx, 'memoria'); guarda._VISTO.clear(); guarda._NA_NUVEM.clear()   # um corpo não vê a memória do outro
 
 
 # 1 · o que o PC aprende, a nuvem sabe
@@ -87,14 +91,33 @@ guarda.PAGINA = 400000
 # 8 · A CÓPIA ESTRAGADA (10/12: no PC, licoes.jsonl virou só zeros numa queda e o Argus do PC não pensava mais): não é cópia — a nuvem refaz
 N4 = NuvemFalsa(); guarda.NUVEM = N4; Z = tempfile.mkdtemp(); corpo(Z)
 aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'a lição boa'}]); arqz = os.path.join(Z, 'aprendizado', 'licoes.jsonl')
-open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear()
+open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear(); guarda._NA_NUVEM.clear()   # o corpo religou
 caso('a cópia de zeros não derruba a leitura: vale a nuvem', aprende._le('licoes.jsonl') == [{'robo': 'argus', 'licao': 'a lição boa'}])
 caso('e a cópia é refeita, inteira', 'a lição boa' in open(arqz, encoding='utf-8').read())
 regz = open(os.path.join(Z, 'sala', 'vigia.log'), encoding='utf-8').read()
 caso('fica escrito no registro que a cópia estava estragada', 'a cópia licoes.jsonl desta máquina estava estragada' in regz, regz)
-open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear(); N4.fora = True
+open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear(); guarda._NA_NUVEM.clear(); N4.fora = True
 caso('estragada E sem internet: segue sem as lições, sem estourar', aprende._le('licoes.jsonl') == [])
 N4.fora = False
+# 9 · O CARIMBO (dono 12/12, a colheita valendo — parte 1, o peso): caderno que não mudou não é baixado de novo; mudou uma página,
+# só ela desce; o corpo que religa pergunta só as horas; e o sinal do caderno (versao) só muda quando o caderno muda
+guarda.PAGINA = 2000; guarda.FRESCO = 0; N5 = NuvemFalsa(); guarda.NUVEM = N5; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
+corpo(A); aprende._grava('licoes.jsonl', MUITAS); corpo(B); aprende._le('licoes.jsonl'); arqb = aprende.pasta('licoes.jsonl')
+v1 = guarda.versao('stellaAprendizado', 'licoes', arqb); antes = N5.lidas
+caso('o outro corpo lê de novo sem baixar nenhuma página (só as horas)', aprende._le('licoes.jsonl') == MUITAS and N5.lidas == antes, N5.lidas - antes)
+caso('e o sinal do caderno não muda', guarda.versao('stellaAprendizado', 'licoes', arqb) == v1)
+corpo(A); aprende._soma('licoes.jsonl', {'robo': 'argus', 'licao': 'mais uma'}); corpo(B); antes = N5.lidas
+caso('mudou a última página: só ela desce', aprende._le('licoes.jsonl') == MUITAS + [{'robo': 'argus', 'licao': 'mais uma'}] and N5.lidas - antes == 1, N5.lidas - antes)
+caso('e o sinal do caderno muda', guarda.versao('stellaAprendizado', 'licoes', arqb) != v1)
+corpo(A); X = aprende._le('licoes.jsonl'); n = len(guarda._paginas(X)); i = 0
+while len(guarda._paginas(X)) == n: X = X + [{'robo': 'argus', 'licao': 'enchendo %d' % i}]; i += 1
+aprende._grava('licoes.jsonl', X); corpo(B)
+caso('a página nova no fim (a de antes, cheia, não mudou) também desce', aprende._le('licoes.jsonl') == X)
+guarda._NA_NUVEM.clear(); guarda._VISTO.clear(); antes = N5.lidas
+caso('o corpo que religa não baixa o caderno inteiro: pergunta as horas e usa a cópia', aprende._le('licoes.jsonl') == X and N5.lidas == antes, N5.lidas - antes)
+open(arqb, 'a', encoding='utf-8').write('{"robo": "argus", "licao": "mexida na cópia"}\n'); guarda._NA_NUVEM.clear(); guarda._VISTO.clear()
+caso('cópia mexida por fora: a hora da página não vale, a página desce da nuvem', aprende._le('licoes.jsonl') == X)
+guarda.PAGINA = 400000; guarda.FRESCO = 3
 # 5 · prova nunca escreve na nuvem de verdade
 guarda.NUVEM = None
 caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))
