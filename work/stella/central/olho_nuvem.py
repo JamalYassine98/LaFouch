@@ -8,7 +8,7 @@ import os, time, json, subprocess
 sys.path.insert(0, casa.central()); import trabalho as T
 
 ESPERA = 6 * 60                                          # s: o PC olha a cada minuto; sem resultado em 6 min = o PC não está
-TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 10)   # por dia, dos olhos na nuvem (o dono muda na variável do robô)
+TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 70)   # por dia, dos olhos na nuvem (o dono muda na variável do robô; 10 → 70: dono 11/12 22:20, A COLHEITA)
 
 
 def _em(p):

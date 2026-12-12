@@ -8,13 +8,14 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # OS CUIDADOS (esboço §Os cuidados): sem janela ninguém aprova um comando — o que ele pode fazer é uma lista (PODE); o resto (push, gh,
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
-# o olho–PC nunca escreve no main. Um pedido por papel; no máximo MAX_JUNTOS ao mesmo tempo; TEMPO_MAX por pedido.
+# o olho–PC nunca escreve no main. Um pedido por papel (o ESTUDO pode ter vários juntos: _pasta); no máximo MAX_JUNTOS ao mesmo tempo;
+# TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess
 
 PAPEIS = casa.OLHOS + ('AJUDANTE',)   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como olho–PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
-OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 2, 60 * 60
+OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
 # O OLHO–PC É A SESSÃO e PUBLICA NO TESTE (dono 08/12 noite, por escrito: "Autorizo mudar a lista do ajudante do PC: as sessões no PC
 # podem publicar no Teste (git push sem forçar e o robô publicar-app); o oficial continua fechado."). A lista antiga proibia todo push e
 # todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o
@@ -130,6 +131,15 @@ def _g(raiz, *a, **k): return subprocess.run(['git', '-C', raiz] + list(a), capt
 def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
 
 
+def _pasta(p, pasta_sessoes=SESSOES):
+    """a pasta do trabalho: a do papel (~/.stella/sessoes/<papel>). O ESTUDO (pedido com estudo=true: lê e escreve só no próprio ramo)
+    pode rodar junto com outro estudo do mesmo papel (dono 11/12 22:20, A COLHEITA) — cada um na primeira vaga livre (<papel>-2,
+    <papel>-3…); as vagas se reusam, não acumulam pastas."""
+    usadas = {e['pasta'] for q, e in _RODANDO.items() if q != p['id']}
+    base = os.path.join(pasta_sessoes, p['papel'].lower())
+    return next(c for c in [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)] if c not in usadas)
+
+
 def valida(p):
     """o pedido → ele mesmo, limpo; levanta ValueError com o motivo se pede algo fora do combinado."""
     if not isinstance(p, dict): raise ValueError('pedido que não é um objeto')
@@ -140,7 +150,7 @@ def valida(p):
     if not re.fullmatch(r'[0-9a-f]{7,40}', commit): raise ValueError('commit inválido (precisa do hash do main)')
     m = str(p.get('modelo') or '').lower()
     if m and m not in ('haiku', 'sonnet', 'opus'): raise ValueError('modelo desconhecido: %s' % m)
-    return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None)
+    return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None, estudo=bool(p.get('estudo')))
 
 
 # O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
@@ -242,7 +252,7 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
     """o olho–PC começa o pedido: a pasta do papel no commit pedido, o ramo novo e o `claude -p` sem as chaves. Volta o estado."""
     claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(   # o instalador põe em ~/.local/bin, que o
         (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)   # plantão (aberto pela Stella) pode não ter no caminho
-    pasta = os.path.join(pasta_sessoes, p['papel'].lower())
+    pasta = _pasta(p, pasta_sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
             'onde': os.environ.get('STELLA_ONDE') or 'pc'}
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
@@ -337,7 +347,7 @@ def _fecha(pid, estado=None, motivo=None):
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
-    pasta = os.path.join(pasta_sessoes, p['papel'].lower())
+    pasta = _pasta(p, pasta_sessoes)
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
     _g(raiz, 'worktree', 'prune'); _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, 'origin/' + ramo(p))
     _conta(pasta, p, dict(r, estado='erro', motivo='o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)', fim=_agora()))
@@ -382,7 +392,7 @@ def _olha(raiz, claude, pasta_sessoes, avisa):
             continue
         if r or bruto.get('para'): continue   # já começou (ou terminou) uma vez: nunca roda duas vezes o mesmo pedido
         mesa = str(p.get('quem') or '').startswith('mesa')   # o olho na mesa passa o tempo ESCUTANDO (quase nada de máquina): não espera a vez
-        if any(e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue   # um por papel
+        if any(e['p']['papel'] == p['papel'] and not (p.get('estudo') and e['p'].get('estudo')) for e in _RODANDO.values()): continue   # um por papel (estudo ao lado de estudo, sim)
         if not mesa and sum(1 for e in _RODANDO.values() if not str(e['p'].get('quem') or '').startswith('mesa')) >= MAX_JUNTOS: continue
         try: feitos.append((p['id'], comeca(raiz, p, claude, pasta_sessoes)))
         except Exception as x: avisa('trabalho %s não começou: %s' % (p['id'], x))
