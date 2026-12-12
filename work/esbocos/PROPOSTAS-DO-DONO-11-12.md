@@ -1357,3 +1357,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Algo melhor:
 > Supondo que dessas 4500 possibilidades, 1500 são frases corretas? Ele teria que pegar todas as 1500 frases corretas.
 > E o erro seria ele pegar uma frase incorreta
+> Sim
+(Contexto: preparar o gabarito com TODAS as gavetas certas de cada situação e mostrar um exemplo antes de mexer na prova.)
