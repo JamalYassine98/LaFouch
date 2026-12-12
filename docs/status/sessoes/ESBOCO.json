@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o sistema de comunicação, parte 1: a junção mora com o leitor (cerebro/leitor) e os materiais da escola do leitor",
- "arquivos": [
-  "work/stella/cerebro/leitor",
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797098042.1540282,
+   "r": "a junção e a língua da frase moram no leitor (o sistema de comunicação num lugar só); os materiais conferidos: o dicionário de formas (simplemma, MIT) e o de sentidos (Wordnet aberto pt 54 mil palavras CC BY-SA, es 37 mil CC BY)"
+  },
   {
    "t": 1797097605.0107992,
    "r": "guardada a proposta do dono (fala 343)"
@@ -43,23 +42,19 @@
   {
    "t": 1797074948.551803,
    "r": "esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono"
-  },
-  {
-   "t": 1797074292.9311044,
-   "r": "análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)"
   }
  ],
  "leu": 1797097928.9938908,
  "bateria": {
-  "C": 651355,
+  "C": 666047,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 6803172,
-  "E": 24061,
-  "N": 18.8,
+  "G": 7123158,
+  "E": 24796,
+  "N": 18.3,
   "F": 5,
-  "passos": 536,
+  "passos": 549,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -88,8 +83,9 @@
    0,
    38,
    16,
-   0
+   0,
+   13
   ],
-  "em": 1797097932.109272
+  "em": 1797098042.228687
  }
 }
