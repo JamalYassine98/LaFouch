@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: o Argus atende sem a reunião + a mesa dentro do Argus | work/esbocos/sessoes-potenciadas/ESBOCO.md |
 
 ## Fila
 
