@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:59:18",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.32,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:04:37",
+ "minutos": 5.0,
+ "resumo": "Li as 178 situações dos dois arquivos e gravei a conferência, com um commit e um push por arquivo. Fiz a leitura pelo conteúdo, só com um olhar rápido por script para os casos óbvios (número, preço, hora, nome). As respostas que tirei não eram fato inventado: eram repetição, frase torta e promessa, mais estas:\n\n- **Fé:** \"Vá com Deus\" e \"Que Deus o acompanhe\", que são da Elia.\n- **Pressuposição:** respostas que supõem fila, rua ou hora do dia.\n- **Gênero:** \"bienvenido\", \"ponte cómodo\" e \"vê-lo\", que supõem o gênero do cliente.\n\nNão rodei provas nem testes, e não mexi em nada fora da pasta indicada.\n\n- **Situações lidas:** 178, sendo 89 em português e 89 em espanhol.\n- **Linhas gravadas:** 176. Todas têm o mesmo número de respostas tiradas e de motivos.\n- **Respostas tiradas:** 470, sendo 230 em português e 240 em espanhol.\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 0.\n- **Jeitos apontados:** poucos, nas situações \"olá formal\" (jeitos 3 e 11, informais demais) e \"voltar do jogo\" (jeitos 1 e 8, que dizem \"já volto\").\n- **Situações ao dono:** 7 linhas com `ao_dono`, 3 no português e 4 no espanhol:\n  - Os robôs sem a fé da Elia podem dizer \"Vá com Deus\" e bênçãos? Tirei só as mais fortes.\n  - \"Dono conta como foi o dia\" (linha 71) mistura dia bom e dia corrido, e as respostas só servem a um lado. Sugestão: separar em duas situações.\n  - \"Lembra de mim\" (linha 87): as respostas afirmam \"reconheço o senhor\", mas a regra manda tratar como visita na dúvida.\n  - O português usa \"Obrigado\" e \"Bem-vindo\" no masculino, e a Lulinet e a Laulinet têm voz feminina. Só vale para o português: o espanhol usa \"Gracias\" (neutro).\n\nNo espanhol, copiei as decisões do português linha por linha (as duas versões seguem a mesma ordem). Reli o texto espanhol e corrigi o que é só dele: expressões calcadas do português (\"¿Cuál es la buena?\", \"liviano\") e o gênero nas respostas ao cliente.\n\nArquivo: `work/esbocos/stella-estudo/colheita/conferido/novo-todos-cumprimento.jsonl`, nos ramos `pc/esboco/esboco-1211-235842-566` e `lf-pc/esboco/esboco-1211-235842-566`. Deixei na pasta, sem commitar, seis arquivos de trabalho (`*.tmp` e `*.tmp.py`), que a sessão pode apagar.\n\nNada precisa do PC nem do TESTE; só a sessão leva ao dono as 7 perguntas acima.",
+ "voltas": 38,
+ "custo_usd": 1.1589527,
+ "tokens": {
+  "input_tokens": 54,
+  "cache_creation_input_tokens": 140458,
+  "cache_read_input_tokens": 2456427,
+  "output_tokens": 1315,
+  "falas": 27
+ }
 }
