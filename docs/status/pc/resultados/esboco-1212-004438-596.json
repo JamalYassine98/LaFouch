@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:17:49",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.53,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:28:57",
+ "minutos": 10.9,
+ "resumo": "A colheita da volta 6 está pronta: **104 situações novas do Argus em cada língua**, nos dois arquivos, commitados e enviados ao ramo `pc/esboco/esboco-1212-004438-596`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-6/argus-trabalho-pt.jsonl` e `argus-trabalho-es.jsonl`. As 104 situações são as mesmas nas duas línguas, com a mesma chave em pt e es.\n- **Grupos:** 43 em \"o app e as conferências\", 19 em \"publicar no Teste\", 42 em \"os avisos ao dono\".\n- **Conferido com python3:**\n  - Toda linha é JSON válido, com 15 jeitos diferentes e 10 respostas diferentes.\n  - Nenhum dígito nas respostas, e todas têm até 25 palavras.\n  - Nenhuma chave se repete dentro dos arquivos nem em relação às 234 já juntadas em `juntado/argus/trabalho.jsonl`.\n  - Os jeitos têm versões com e sem `{robo}`, com o nome no começo e no fim.\n- **Rascunhos:** a pasta `volta-6/.rascunho/` tem o gerador (`build.py`) e não foi commitada. Os dados de origem estão em `/tmp/v6/` (`lib.py`, `b1.py`, `argus_b2.py` a `argus_b5.py`).\n- **Não rodei provas nem testes.** Também não mexi em `src/`, `www/`, `functions/`, catálogo nem `work/stella/`.\n\nFicou de fora:\n- **Chaves:** não achei `chaves.txt` no repositório. Usei o `trabalho.jsonl` juntado como a lista das situações já existentes.\n- **Jeitos:** são 6 frases-base por situação, combinadas com o nome do robô no começo ou no fim. A variedade vem mais dessas combinações do que de 15 frases escritas à mão.\n- **Respostas:** nas situações de \"conferir\" (43), 7 das 10 respostas seguem 7 moldes comuns com o assunto trocado. As outras 3 são próprias de cada situação. Nas demais, as 10 são próprias.\n- **Fatos:** evitei fato nas respostas. Pode ser que o dono queira revisar as de explicação (versão, quem sobe o Teste), que afirmam como o fluxo funciona.\n- **Não entram:** as situações que só se respondem com um fato, por exemplo \"qual é a versão do app\".\n\nNão precisa de nada da sessão nem do dono.",
+ "voltas": 30,
+ "custo_usd": 1.7113566000000004,
+ "tokens": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 135083,
+  "cache_read_input_tokens": 2222126,
+  "output_tokens": 1180,
+  "falas": 23
+ }
 }
