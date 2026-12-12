@@ -1376,3 +1376,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Isso, por que palavra solta tem um significado, mas uma frase completa tem outro
 > Sim
 (Contexto: testar uma base maior e melhor, em rascunho.)
+> Sim, mas ainda não vou conferir, você ainda não precisa da minha ajuda
+(Contexto: treinar a base maior com as aulas — frases, contexto e gabarito — no PC quando ligar, com um piloto curto.)
