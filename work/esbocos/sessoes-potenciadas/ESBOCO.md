@@ -626,3 +626,8 @@ O PLANO (em partes, cada uma testada no app):
 2. Os pedidos das sessões (status.py pede-pc → docs/status/pc) acordam a MESMA máquina (o robô do GitHub só a acorda, segundos); saem o olho-nuvem.yml e o relógio de 15 min; a conferência (entrada.py) vira um papel da mesma máquina e sai o stella-argus separado.
 3. UMA casa no Google: a conversa (pedidos, salas, presença, funções) passa do lafouch-teste para o lafouch-stella (o passo 5) — mexe no app; vai por último.
 Limite que não muda: o Android emulado precisa de KVM, que o Cloud Run não tem — fica no PC (ou no GitHub quando o dono pedir a completa). O Firebase emulado cabe na máquina da nuvem.
+- PARTE 1 — o teste no celular (12/12 16:53, a print do dono): o Argus chegou na MESA (máquina nova); a pergunta foi pelo CHAT, que acorda OUTRA máquina (o escritório, ligado às 16:53:57) — o app desistiu em 60 s (B14) e mostrou "O Argus está fora agora". Ainda dois Argus na nuvem (mesa × escritório) e a máquina maior acorda mais devagar.
+  A FAZER (dono 17:00 "Concordo, e tem um extra: ver como fazer a máquina acordar antes"):
+  a) UM ARGUS PARA MESA E CHAT: com a mesa aberta, o Argus da mesa atende também o chat (a mesma volta do escritório dentro da na_nuvem) e a função não liga o escritório quando a presença da nuvem (presenca/<robô>/nuvem.on, que a mesa já marca) está ligada.
+  b) B14: o app espera pelo ESTADO do pedido (recebido → feito/falhou), não por 60 s (src/nucleo/chat-unico.js CHAT_PRAZO).
+  c) ACORDAR ANTES: a máquina volta a ser leve (o Claude Code instalado só quando o 1º olho é chamado) e acorda POR MOTIVO mais cedo: quando o dono abre a Stella/as Conversas no app, não quando a mensagem chega.
