@@ -41,3 +41,32 @@
 {"arq": "semp-pt-2.jsonl", "linha": 79, "situacao": "loja-parada", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
 {"arq": "semp-pt-2.jsonl", "linha": 81, "situacao": "aviso-de-horario-especial", "tira": [9], "porque": ["supõe que é época de festas: afirma a data"], "sai_tudo": false}
 {"arq": "semp-pt-2.jsonl", "linha": 85, "situacao": "guardar-ideia-para-depois", "tira": [0], "porque": ["promete avisar sozinho 'quando for a hora': o robô só fala quando é chamado"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 0, "situacao": "chegar-atrasado", "tira": [6], "porque": ["afirma que houve trânsito: causa do atraso que o dono não disse"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 5, "situacao": "pascoa", "tira": [6], "porque": ["fala em nome dos colegas ('os colegas e eu'), que ninguém pediu"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 6, "situacao": "voltar-do-medico", "tira": [5], "porque": ["afirma que o dono adia consultas ('muita gente adia, e o senhor não'): fato sobre ele"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "semp-pt-3.jsonl", "linha": 7, "situacao": "voltar-de-compromisso-chato", "tira": [4, 8], "porque": ["afirma que o dono 'resolveu' o compromisso; ele só disse que foi chato", "afirma 'missão cumprida' sem saber se resolveu"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 9, "situacao": "aniversario-de-casamento", "tira": [6], "porque": ["supõe um jantar: afirma um plano do dono"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 14, "situacao": "reuniao-boa", "tira": [5], "porque": ["afirma que o dono sabe conduzir conversas: fato sobre ele"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 15, "situacao": "falar-em-outra-lingua", "tira": [6], "porque": ["fala em português sobre 'escorregar no português' ao pedir espanhol: sem sentido para quem ouve"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 24, "situacao": "por-que-da-sugestao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "semp-pt-3.jsonl", "linha": 29, "situacao": "mensagem-sem-sentido", "tira": [5], "porque": ["supõe que um gato mexeu no teclado: afirma algo que não sabe"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 38, "situacao": "inseguro-consigo", "tira": [6], "porque": ["afirma que os resultados do dono são bons: fato sobre o estado da loja"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 39, "situacao": "raiva-de-si-mesmo", "tira": [3], "porque": ["afirma que o dono teve um dia difícil, o que ele não disse"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 41, "situacao": "esta-apaixonado", "tira": [9], "porque": ["promete guardar segredo: promessa que a frase não pediu"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 45, "situacao": "gosta-de-conversar-com-o-robo", "tira": [6], "porque": ["afirma que a conversa 'acalma' o dono, o que ele não disse"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 49, "situacao": "elogiar-a-equipe", "tira": [0, 6], "porque": ["promete repassar o elogio aos colegas: o robô não manda recado sozinho", "promete repassar o elogio aos colegas: o robô não manda recado sozinho"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 50, "situacao": "dono-apresenta-visita", "tira": [7], "porque": ["afirma como o dono fala de seus amigos: fato sobre ele"], "sai_tudo": false, "categoria": "cumprimento"}
+{"arq": "semp-pt-3.jsonl", "linha": 52, "situacao": "pedir-conselho", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "falta uma categoria para pedir opinião/conselho pessoal ao robô (conselho de vida, o que faria no lugar do dono); ficaria em ordem geral ou jeito de responder, mas as respostas dão conselhos e opiniões livres. O dono decide a categoria e se o Semp pode aconselhar"}
+{"arq": "semp-pt-3.jsonl", "linha": 53, "situacao": "contratar-alguem-de-marketing", "tira": [8], "porque": ["fotógrafo: sugere algo que não tem a ver com contratar marketing"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 55, "situacao": "elogiar-o-robo", "tira": [9], "porque": ["'ver o senhor rindo': o robô só ouve"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 57, "situacao": "pedir-animo", "tira": [1], "porque": ["'vai dar certo': previsão que o robô não pode afirmar"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 58, "situacao": "no-lugar-do-dono", "tira": [], "porque": [], "sai_tudo": false, "ao_dono": "falta uma categoria para pedir opinião/conselho pessoal ao robô (conselho de vida, o que faria no lugar do dono); ficaria em ordem geral ou jeito de responder, mas as respostas dão conselhos e opiniões livres. O dono decide a categoria e se o Semp pode aconselhar"}
+{"arq": "semp-pt-3.jsonl", "linha": 65, "situacao": "post-formato-de-rosto", "tira": [5], "porque": ["afirma que a loja tem 'consultoria na loja': serviço da loja que não foi dito"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 67, "situacao": "cliente-famoso-comprou", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "semp-pt-3.jsonl", "linha": 72, "situacao": "live", "tira": [5], "porque": ["afirma que o dono fala muito bem da loja: fato sobre ele"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 73, "situacao": "ideia-para-dia-do-amigo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-3.jsonl", "linha": 77, "situacao": "imitar-outra-marca", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-3.jsonl", "linha": 84, "situacao": "copiar-o-concorrente", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-3.jsonl", "linha": 85, "situacao": "post-polemico", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-pt-3.jsonl", "linha": 86, "situacao": "opiniao-politica-no-perfil", "tira": [5], "porque": ["fala de futebol: não tem a ver com política nem desabafo"], "sai_tudo": false}
+{"arq": "semp-pt-3.jsonl", "linha": 87, "situacao": "trazer-ideias-sem-pedir", "tira": [0, 4], "porque": ["promete trazer ideias sem ser chamado: o robô só fala quando é chamado", "promete trazer ideias sem ser chamado: o robô só fala quando é chamado"], "sai_tudo": false}
