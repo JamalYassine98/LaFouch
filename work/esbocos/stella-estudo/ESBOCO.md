@@ -251,7 +251,7 @@ b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nome
 - Provas: prova_cerebro_nuvem 30/30 (7 casos novos do carimbo), prova_aprende 121/121 (7 novos da variação e do mapa).
 - NÃO visto: a pergunta das horas (batchGet) na nuvem de verdade, com o crachá; o Argus respondendo na mesa.
 
-# A COLHEITA VALENDO · PARTE 2: A COLHEITA NA MEMÓRIA, SEM MISTURA (ESBOCO 12/12 — SUPERADO EM PARTE, a refazer: ver 'A ORDEM NOVA' logo abaixo)
+# A COLHEITA VALENDO · PARTE 2: A COLHEITA NA MEMÓRIA, SEM MISTURA (ESBOCO 12/12 — SUPERADO: refeita em 'A COLHEITA NA MEMÓRIA — REFEITA PELA FICHA', mais abaixo)
 # O que o dono aprovou (fala 322): situação = FICHA, jeitos = NOMES da ficha, respostas = LIÇÕES COM RESPOSTA — "cuidando da mistura".
 ## A mistura, medida (a colheita juntada: 10.909 situações, 162.847 jeitos)
 1. OFÍCIO: "Hola Argus" casou fichas do Argus E da Lulinet — a memória não olha de quem é a ficha; e, como a Lulinet não tem resposta
@@ -323,3 +323,33 @@ colheita na memória (sem ela, só há 8 fichas e quase nada para juntar).
 - O caso guarda `juntou` (os pedaços) — o veredito do dono logo depois é o gabarito da junção (a escola).
 - Provas: prova_aprende 131/131 (10 novas; as 3 que esperavam "Tudo bem, senhor." depois de "Bom dia, senhor." foram atualizadas),
   prova_banco_falas 25/25. Não visto: o Argus na mesa.
+
+# A COLHEITA NA MEMÓRIA — REFEITA PELA FICHA (ESBOCO 12/12, dono "Sim"; substitui a "PARTE 2" acima, regra 7) — ESBOÇO, ESPERANDO O DONO
+## A ideia (falas 324–328): quem separa é o LEITOR DA FRASE (a ficha); a memória só USA a ficha
+- A memória (`pronta`, `_achados`) passa a receber a FICHA da frase: `{robô, língua, para quem}` (amanhã o leitor soma a categoria, a
+  situação e o sentimento — os mesmos campos, nenhum a mais aqui).
+- HOJE, sem o leitor, a ficha nasce numa linha só, no vigia (quem chama a memória): o robô que responde · a língua pelas marcas
+  (`aprende._lingua`, a conta da ponte) · para quem = o DONO (na mesa e no chat é sempre ele). Quando o leitor existir, ESSA linha vira
+  a chamada a ele — nada mais muda. É o lugar pronto para o leitor.
+## Como a colheita entra (situação = ficha do assunto, jeitos = nomes, respostas = lições — aprovado na fala 322)
+a) Cada situação vira uma FICHA com `oficio`, `lingua`, `para`, `categoria` (o que a colheita já trouxe etiquetado). O nome dela leva
+   a língua e o para quem por extenso, senão pt e es viram a mesma ficha (a memória joga fora palavras de 2 letras).
+b) A memória só olha as fichas que batem com a ficha da frase: o ofício do robô ou "todos" · a língua da frase (sem marca de língua: as
+   duas) · o para quem. "Hola Argus" deixa de casar a Lulinet e o espanhol com o português.
+c) O "{robo}" dos jeitos (55.083 dos 163.172 jeitos têm): sai do jeito; e os nomes de chamar dos robôs (os de `central/quem.py`, uma
+   lista só) não contam como palavra que a memória precisa entender — como já acontece com "argus".
+d) Jeito que está em mais de uma situação do mesmo ofício, língua e para quem (2.412): NÃO vira nome. Fica no gabarito (o juntado)
+   para a ESCOLA separar (parte 3) — a memória não decide sozinha.
+e) As respostas entram como lições `de='colheita'`, estado 'colhida': valem só na resposta pronta (e passam pela junção). Não vão ao
+   texto que o motor lê, nem à busca da memória, nem à fila do estudo.
+f) A reclamação logo depois de uma resposta colhida aposenta ESSA resposta (como a aprendida sozinha).
+g) Entram as situações sem "ao_dono" (170 ficam de fora, esperando o senhor). A Elia fora.
+h) UM caminho de entrada: a colheita e o estudo de frases (`faz_frase`) põem na memória pela mesma função; o caderno "colhido" à parte
+   deixa de existir (com backup, regra 8) — e o recado à NUVEM sobre 'colhido' no firestore.rules não é mais preciso.
+i) Quem roda a entrada na nuvem: o PC (tem o crachá), num pedido só; daqui só o código e as provas. Antes, a cópia: ramo de backup.
+## O que o senhor decide
+1. Para quem: Luna e Lana falando com o SENHOR na mesa usam só as situações "para o dono" e as de todos (as de cliente ficam para o
+   atendimento de verdade)? 2. O que o senhor ensinou manda: se a situação tem resposta sua, só a sua? 3. O caderno "colhido" sai (h)?
+## Como se confere
+Aqui: a prova do aprende com uma amostra da colheita (pt, es, dono, cliente, {robo}, jeito ambíguo) e a medida do peso de novo (com a
+colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a primeira vez que a colheita responde de verdade.
