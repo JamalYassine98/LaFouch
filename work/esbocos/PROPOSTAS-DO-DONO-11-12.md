@@ -1289,3 +1289,8 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 340 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão corrigiu o esboço "a memória junta" para seis partes.
 > Esquece esse esboço, PARA de criar por enquanto, você não esta analizando o que existe para atualizar o que EXISTE
+
+341 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão viu que a reestruturação (1a feita; 1b num ramo, não juntada) era a base e que ela construiu hoje (carimbo, mapa, junção) em cima da casa desarrumada.
+> Não, VOCÊ não tava juntando certinho as estruturas e ferramentas??
+> Meu Deus por que você se perde? Vamos recapitular, o conceito é simples. Deixar a estrutura organizada, em um só lugar, remover funções duplicadas, conflitos de regra e lixo, Para isso precisamos juntar e resolver pontas soltas e dali o arquivo não fica espalhado. Entende?
+> Exato POR ISSO, você VAI SEMPRE fazer isto aqui: estuda as funções e depois junta, para garantir que não vai quebrar, consegui esclarecer?

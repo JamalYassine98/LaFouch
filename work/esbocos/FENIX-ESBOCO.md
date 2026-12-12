@@ -7,6 +7,12 @@ Ela trabalhou A PARTIR DO RESUMO e não das palavras do dono. Resultado: impleme
 que já existia (um "segundo ouvido" que foi excluído no mesmo dia) e afirmou coisas sem ler o código (disse que a entonação não estava na
 régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior INTEIRA"; "você está lento demais".
 
+## O MÉTODO DE SEMPRE (dono 12/12, fala 341 — vale ANTES de tudo abaixo)
+"Deixar a estrutura organizada, em um só lugar, remover funções duplicadas, conflitos de regra e lixo, Para isso precisamos juntar e
+resolver pontas soltas e dali o arquivo não fica espalhado" · "você VAI SEMPRE fazer isto aqui: estuda as funções e depois junta, para
+garantir que não vai quebrar". A base primeiro (a reestruturação, Fila "as ferramentas da Stella no padrão"); nada novo construído em
+cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no lugar velho com a 1b parada num ramo.
+
 ## COMO O DONO QUER QUE SE TRABALHE (palavras dele, 11/12)
 1. ESTUDAR PRIMEIRO, depois dizer o que entendeu com as próprias palavras citando as falas dele, e só mexer depois do "sim".
    "só estuda, ESTUDA TUDO, não deixa escapar nada" · "elabore suas correções primeiro, não faça nada".
