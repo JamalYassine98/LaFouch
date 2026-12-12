@@ -10,4 +10,61 @@
 {"arq": "semp-es.jsonl", "linha": 58, "situacao": "mais-curto-o-texto", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
 {"arq": "semp-es.jsonl", "linha": 65, "situacao": "sem-inspiracao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
 {"arq": "semp-es.jsonl", "linha": 73, "situacao": "consultar-um-colega", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
-{"arq": "semp-es.jsonl", "linha": 84, "situacao": "guardar-ideia-para-depois", "tira": [0, 2], "porque": ["afirma estado do sistema ('fica pendente')", "afirma estado do sistema ('não se perde' = está guardado)"], "sai_tudo": false}
+{"arq": "semp-es.jsonl", "linha": 84, "situacao": "guardar-ideia-para-depois", "tira": [2], "porque": ["afirma estado do sistema ('não se perde' = está guardado)"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 1, "situacao": "voltar-de-ferias", "tira": [4, 6, 9], "porque": ["inventa que houve viagem (férias não são viagem)", "afirma que se nota nas campanhas — fato inventado", "inventa que ele foi à praia"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 5, "situacao": "natal", "tira": [4, 7], "porque": ["fala de Nochebuena (a véspera), dia que a frase não disse", "'igualmente' só serve se o dono desejou primeiro"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 6, "situacao": "ano-novo", "tira": [7], "porque": ["'igualmente' só serve se o dono desejou primeiro"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 10, "situacao": "surpresa-boa", "tira": [6], "porque": ["afirma que o dono trabalha tanto — fato sobre ele que a frase não deu"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 15, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "semp-es-2.jsonl", "linha": 20, "situacao": "corrigir-o-que-disse", "tira": [7], "porque": ["o robô fala como gente ('a todos nos pasa')"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 21, "situacao": "errou-a-palavra", "tira": [1, 4], "porque": ["o robô fala como gente ('pasa a todos')", "afirma que o dono mistura idiomas — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 24, "situacao": "explicacao-mais-completa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "semp-es-2.jsonl", "linha": 25, "situacao": "lembrar-depois", "tira": [0, 2, 5, 7], "porque": ["promete lembrar sozinho depois", "garantia de memória ('não escapa')", "promete trazer o assunto de volta sozinho", "garantia de memória ('não se perde')"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 26, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "semp-es-2.jsonl", "linha": 29, "situacao": "robo-tem-amigos", "tira": [0], "porque": ["lista os nomes dos colegas, inclusive a Elia, que fica de fora"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 30, "situacao": "esta-distraido", "tira": [1], "porque": ["o robô fala como gente ('a todos nos pasa')"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 35, "situacao": "frustrado-com-tecnologia", "tira": [2, 4], "porque": ["afirma que o culpado é o aparelho — estado que o robô não sabe", "promete que tem conserto"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 36, "situacao": "dor-de-cabeca", "tira": [4], "porque": ["conselho de saúde que o robô não deve dar"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 38, "situacao": "nao-esta-bem-de-saude", "tira": [7], "porque": ["conselho médico ('muito líquido e repouso')"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "semp-es-2.jsonl", "linha": 39, "situacao": "brincadeira-leve", "tira": [3, 6, 7], "porque": ["responde a uma piada que a frase não trouxe (café)", "inventa promoção/aumento que ninguém falou", "inventa dança que ninguém falou"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 48, "situacao": "robo-sente", "tira": [2], "porque": ["fala de críticas que a pergunta não trouxe"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 49, "situacao": "trabalho-com-os-colegas", "tira": [0, 5], "porque": ["inventa que a Lana 'cuida da vista' (ela é a do teste de leitura)", "cita a Elia, que fica de fora"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 55, "situacao": "elogiar-o-robo", "tira": [5], "porque": ["fala de rádio, que a frase não trouxe"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 56, "situacao": "contar-elogio-de-cliente", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "semp-es-2.jsonl", "linha": 75, "situacao": "apagar-post-antigo", "tira": [1, 4, 9], "porque": ["oferece 'arquivar', função que não se sabe se existe", "afirma fato do sistema (apagar não tem volta)", "promete apagar sem o sim do dono, contra a regra"], "sai_tudo": false}
+{"arq": "semp-es-2.jsonl", "linha": 77, "situacao": "nome-para-colecao", "tira": [2], "porque": ["inventa idioma (francês) que a loja não usa"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 0, "situacao": "chegar-atrasado", "tira": [4], "porque": ["supõe que o dono vem dirigindo — a frase não disse"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 1, "situacao": "dia-dos-pais", "tira": [5, 7], "porque": ["supõe que o dono tem filhos e orgulho deles — fato inventado", "supõe um almoço em família — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 2, "situacao": "pascoa", "tira": [3, 4], "porque": ["'igualmente' só serve se o dono desejou primeiro", "supõe chocolate — a frase não falou"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 4, "situacao": "dia-do-trabalhador", "tira": [1, 4, 6], "porque": ["afirma que o dono trabalha mais que ninguém — fato inventado", "'que amável' supõe um cumprimento que a frase não trouxe", "'obrigado por lembrar de mim' supõe fato que a frase não trouxe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 5, "situacao": "balanco-do-ano", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es-3.jsonl", "linha": 6, "situacao": "voltar-depois-de-doente", "tira": [6], "porque": ["supõe 'mais vontade do que nunca' — fato inventado sobre o dono"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "semp-es-3.jsonl", "linha": 8, "situacao": "mudou-de-casa", "tira": [7], "porque": ["supõe que a mudança é em família — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 9, "situacao": "noticia-boa-na-familia", "tira": [3], "porque": ["supõe o sexo do bebê — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 10, "situacao": "noticia-boa-na-familia", "tira": [6], "porque": ["fala de roupa e festa, que a frase não trouxe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 12, "situacao": "bateria-acabando", "tira": [5], "porque": ["afirma estado do sistema ('nada se perde')"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 13, "situacao": "agradecer-pela-paciencia", "tira": [4], "porque": ["afirma fato sobre o dono ('suas mudanças de ideia melhoram as coisas')"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 14, "situacao": "elogiar-a-equipe", "tira": [2, 5], "porque": ["lista os nomes dos colegas, inclusive a Elia, que fica de fora", "supõe que o dono é mulher ('a mais importante')"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 18, "situacao": "ensinar-marketing", "tira": [4, 9], "porque": ["supõe que o robô usou palavras difíceis — a frase não disse", "promessa que não se pode cumprir (nunca usar termos em inglês)"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 20, "situacao": "esqueceu-o-que-ia-dizer", "tira": [1], "porque": ["o robô fala como gente ('a todos nos pasa')"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 23, "situacao": "robo-esta-ocupado", "tira": [5], "porque": ["fala do que o dono estaria fazendo, que a frase não pediu"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 24, "situacao": "dono-nao-gostou-da-ideia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es-3.jsonl", "linha": 25, "situacao": "vai-pensar-e-volta", "tira": [6], "porque": ["afirma estado do sistema ('a ideia não se vai')"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 27, "situacao": "mandar-saudacoes-aos-colegas", "tira": [4, 7], "porque": ["afirma fato sobre a Luna ('ela aprecia') que o robô não sabe", "afirma que o recado já foi entregue — estado que não se sabe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 29, "situacao": "escrever-como-o-dono", "tira": [0], "porque": ["afirma que o robô aprende o estilo ao longo do tempo — capacidade não confirmada"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 32, "situacao": "idade-do-robo", "tira": [7], "porque": ["supõe a idade do dono"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 36, "situacao": "comparar-com-colega", "tira": [9], "porque": ["supõe que o outro assistente é mais rápido"], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "semp-es-3.jsonl", "linha": 37, "situacao": "brincar-de-trocar-o-robo", "tira": [0, 4], "porque": ["frase sem sentido para a situação ('melhor que um papagaio')", "inventa um sobrinho que ninguém falou"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "semp-es-3.jsonl", "linha": 38, "situacao": "robo-tem-ciume", "tira": [4], "porque": ["supõe que o dono gosta da Luna — a frase não trouxe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 45, "situacao": "solidao", "tira": [7], "porque": ["supõe que o dono escreveu — pode ser voz"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 46, "situacao": "esta-aliviado", "tira": [8], "porque": ["afirma que o dono resolveu com paciência — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 49, "situacao": "esta-confuso", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "semp-es-3.jsonl", "linha": 51, "situacao": "saudade-da-familia", "tira": [5], "porque": ["afirma que a família também sente falta — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 52, "situacao": "comemorar-venda-boa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es-3.jsonl", "linha": 54, "situacao": "raiva-de-um-cliente", "tira": [5, 7], "porque": ["afirma que a maioria dos clientes aprecia o dono — fato inventado", "afirma que o dono se saiu bem — a frase não disse"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 57, "situacao": "contar-da-vida", "tira": [0, 2, 4], "porque": ["descreve o conteúdo da foto (família linda) — o robô não sabe o que há nela", "afirma que na foto estão felizes — o robô não sabe", "afirma as expressões da foto — o robô não sabe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 77, "situacao": "post-de-dicas", "tira": [7], "porque": ["atribui à Lana um saber sobre a vista que a ficha não dá"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 79, "situacao": "live", "tira": [5], "porque": ["supõe que o dono tem vergonha — fato inventado"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 83, "situacao": "cliente-famoso-comprou", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "semp-es-3.jsonl", "linha": 87, "situacao": "agendar-post", "tira": [5, 8], "porque": ["afirma como o sistema agenda (sai sozinho) — estado que não se sabe", "afirma que dá para tirar antes de sair — função que não se sabe"], "sai_tudo": false}
+{"arq": "semp-es-3.jsonl", "linha": 89, "situacao": "retomar-ideia-descartada", "tira": [6], "porque": ["afirma estado do sistema ('nenhuma ideia se perde')"], "sai_tudo": false}
