@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:28:00",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.55,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:33:03",
+ "minutos": 4.9,
+ "resumo": "Conferi os dois arquivos da volta 6, `todos-sentimento-pt.jsonl` e `todos-sentimento-es.jsonl`, e gravei o resultado. Li as 204 situações (102 por língua) uma a uma e não rodei prova nem teste.\n\nForam **160 situações com alguma mudança** (79 em português, 81 em espanhol) e **324 respostas para tirar**. Vai em `work/esbocos/stella-estudo/colheita/conferido/novo6-todos-sentimento.jsonl`, commitado e enviado (`a33607ceb`, ramo `lf-pc/esboco/esboco-1212-012215-823`).\n\n- **Situações fora, categorias corrigidas:** nenhuma situação sai inteira e nenhuma categoria muda.\n- **Jeitos de dizer:** apontei 7 que não combinam com a situação. Em PT e ES, \"Calma a quem foi humilhado\" (#32, jeito 9) acusa o robô de ter tratado mal. Em PT e ES, #83 tem dois jeitos (PT 0 e 10, ES 0 e 10) em que o cliente agradece ao robô, e as respostas falam de um terceiro. O jeito 9 de PT #28 (\"É pai e mãe…\") não faz sentido.\n- **Motivos mais comuns das respostas tiradas:**\n  - Presume o gênero do cliente (\"sozinho\", \"tranquilo\", \"consigo mesmo\", \"lo escucho\").\n  - Robô fala no masculino (\"Obrigado\", \"tocado\", \"pronto\"); pode ser voz feminina.\n  - \"Calma\" ou \"Respire comigo\" soam falsos ou mal para o robô.\n  - Promessa ou certeza sobre o futuro (\"vai passar\", \"tenho certeza\").\n  - Conselho de saúde, comida ou finanças.\n  - Presume o gênero de um terceiro (\"dele\", \"ele\").\n  - Repete outra resposta quase igual.\n  - Um tratamento \"tu\" no meio do \"você\" (\"Fico contigo\").\n  - Uma palavra portuguesa dentro do espanhol (\"conversa\").\n- **\"Senhor\" no cliente:** nenhuma resposta trata o cliente assim; ele só aparece nas situações do dono, onde é o certo.\n\n**Decisões para o dono:**\n1. Em PT e ES #88 (\"não vejo nenhuma saída\"), alguns jeitos podem ser sinal de crise. Nenhuma resposta pergunta com cuidado nem aponta apoio. Gravei isso como `ao_dono` nas duas línguas.\n2. Apliquei um critério rígido de gênero, tanto no cliente (ele mesmo e terceiros) quanto no robô. Isso tirou muita resposta boa só por causa de \"sozinho/tranquilo\", \"lo escucho\" e \"Obrigado/tocado\". Se o dono preferir aceitar o masculino genérico, dá para devolver boa parte. Falta a regra de gênero do robô; não achei isso nos documentos.\n\nRodei o trabalho todo em primeiro plano. Não mexi em nada fora da pasta indicada.",
+ "voltas": 42,
+ "custo_usd": 1.6283428999999996,
+ "tokens": {
+  "input_tokens": 74,
+  "cache_creation_input_tokens": 207479,
+  "cache_read_input_tokens": 4108189,
+  "output_tokens": 1315,
+  "falas": 37
+ }
 }
