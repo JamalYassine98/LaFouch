@@ -5,11 +5,25 @@
  "commit": "273f13a1b8e0727a423b66abc92dbf1afc8a088e",
  "ramo": "pc/esboco/esboco-1211-232036-790",
  "pedido_em": "2026-12-11 23:20:36",
- "comeco": "2026-12-11 23:29:44",
- "onde": "pc",
+ "comeco": "2026-12-12 02:35:47",
+ "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
- "conta": "plano",
- "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "estado": "pronto",
+ "conta": "api",
+ "teto_hoje_usd": 70.0,
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 02:42:47",
+ "minutos": 6.9,
+ "resumo": "A volta 5 está commitada e enviada com 110 situações novas em cada língua. A pasta temporária `_tmpA/` não pôde ser apagada, mas ela não entrou no commit.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-5/todos-sobre-o-robo-pt.jsonl` e `todos-sobre-o-robo-es.jsonl`. As 110 situações são as mesmas nas duas línguas.\n- **Branch:** o push saiu para o ramo `lf-pc/esboco/esboco-1211-232036-790`. O aviso do GitHub com o link de pull request é só informativo.\n- **Conferência feita em Python:**\n  - todas as linhas são JSON válido, com 15 jeitos e 10 respostas;\n  - nenhuma resposta tem dígito nem passa de 25 palavras;\n  - nenhuma chave repete dentro dos arquivos, nem entre as 986 do `chaves.txt` e as da volta 4;\n  - as chaves em pt e em es são as mesmas.\n- **Como foi feito:** cinco forks escreveram as partes (identidade, emoções, rotina e tempo, relações, cognição) e eu juntei. Só li as respostas por amostra; não revisei uma a uma.\n- **Fora do escopo:** não rodei provas nem testes, e não mexi em nada fora da pasta indicada. Ficaram de fora o Groq e a Elia, como mandado.\n- **Pendências:**\n  - Pastas locais `_tmpA/` (sem commit): o comando para apagar foi negado.\n  - Sem falta: não precisa do dono nem da sessão para nada.",
+ "voltas": 6,
+ "custo_usd": 3.2931311999999995,
+ "tokens": {
+  "input_tokens": 142,
+  "cache_creation_input_tokens": 266233,
+  "cache_read_input_tokens": 3433447,
+  "output_tokens": 3459,
+  "falas": 61
+ }
 }
