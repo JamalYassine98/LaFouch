@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:19:07",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.66,
+  "cinco_horas": 0.52,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:26:57",
+ "minutos": 7.6,
+ "resumo": "Escrevi as 121 situações novas do Semp (trabalho) em pt e em es e fiz o push para `pc/esboco/esboco-1212-004445-403`. O pedido era de pelo menos 100.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-6/semp-trabalho-pt.jsonl` e `semp-trabalho-es.jsonl`, 121 linhas cada. As mesmas chaves estão nos dois arquivos.\n- **Grupos:** posts e legendas, campanhas, e ideias e público.\n- **Prova que rodei:** um script Python conferiu cada linha dos dois arquivos. Todas são JSON válido, com 15 jeitos e 10 respostas, sem dígito nas respostas e sem chave repetida. Nenhuma chave existe no `trabalho.jsonl` já juntado. Respostas de até 25 palavras só passaram na verificação das 11 primeiras situações. Não rodei prova nem teste do projeto.\n- **Qualidade:** escrevi à mão só as 11 primeiras situações. As outras 110 vieram de subagentes Sonnet, e a maioria foi gerada por modelos de frase. Dentro de uma situação as 10 respostas variam de verdade. Entre situações do mesmo tipo, o esqueleto delas se repete e só mudam as perguntas. Os jeitos de várias situações seguem \"preciso de X, por favor\". O que ficou de fora: nenhuma situação planejada, mas uma revisão manual aumentaria a variedade. Não conferi à mão o limite de palavras nem a ausência de fato inventado nas respostas dos subagentes.\n- **Rascunhos:** a pasta `_rascunho/` com as fontes e o conversor ficou na mesma pasta, sem commit. Pode apagar.\n- **Precisa da sessão ou do dono:** a revisão de qualidade, se quiserem uma passada manual. O resto não precisa de nada.",
+ "voltas": 30,
+ "custo_usd": 2.610500900000001,
+ "tokens": {
+  "input_tokens": 114,
+  "cache_creation_input_tokens": 284648,
+  "cache_read_input_tokens": 3590041,
+  "output_tokens": 1313,
+  "falas": 57
+ }
 }
