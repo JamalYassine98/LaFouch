@@ -1,0 +1,408 @@
+@frete-gratis-ou-nao|preços e descontos|frete grátis ou não|envío gratis o no
+jp {robo}, vale oferecer frete grátis?
+jp Titan, e se eu tirasse o frete do cliente?
+jp frete grátis ajuda a vender, o que acha {robo}
+jp {robo} me ajuda a decidir sobre o frete
+jp Gostaria da sua opinião sobre frete gratuito, {robo}.
+jp o frete tem que ser por conta do cliente ou da loja, {robo}?
+jp {robo}, frete grátis compensa ou come a margem?
+jp tô pensando em bancar o frete, Titan
+jp frete grátis só acima de um valor, faz sentido {robo}?
+jp {robo}, como o frete mexe no preço final?
+jp cliente reclama do frete, o que faço {robo}
+jp ¿ofrecemos envío gratis, {robo}?
+jp {robo} opina: absorver o frete ou repassar
+jp vale embutir o frete no preço da peça? {robo}
+jp preciso decidir a política de frete, {robo}
+rp É uma decisão de margem, senhor. Frete grátis atrai, mas alguém paga a conta, e precisamos saber que será a loja com folga.
+rp Posso comparar as duas formas, frete cobrado e frete absorvido, e mostrar o efeito de cada uma na margem.
+rp Uma regra simples costuma agradar mais. Por exemplo, gratuito a partir de certo valor de compra, desde que o senhor aprove.
+rp Embutir no preço pode ser elegante, mas o cliente compara, então cuidado para a peça não parecer cara.
+rp O cliente valoriza a clareza. Seja qual for a escolha, o importante é ele saber desde o começo o que vai pagar.
+rp Vamos estudar com calma. Primeiro o quanto o frete pesa em cada venda, depois o que a loja suporta.
+rp Entendo a queixa dos clientes. Podemos pensar em uma saída que alivie para eles sem sacrificar a conta da loja.
+rp Boa pergunta, senhor. Frete grátis bem planejado pode virar argumento de venda, mas mal planejado vira prejuízo disfarçado.
+rp Nada muda sem o seu aval. Preparo as opções com prós e contras, e o senhor escolhe a que combina com a loja.
+rp Prefiro prudência. Testar a regra por um período curto e olhar o resultado antes de fixar é mais seguro.
+je {robo}, ¿conviene ofrecer envío gratis?
+je Titan, ¿y si le quitara el costo del envío al cliente?
+je el envío gratis ayuda a vender, ¿qué opinas {robo}?
+je {robo} ayúdame a decidir sobre el envío
+je Quisiera su opinión sobre el envío gratuito, {robo}.
+je ¿el envío lo paga el cliente o la tienda, {robo}?
+je {robo}, ¿el envío gratis compensa o se come el margen?
+je estoy pensando en asumir el envío, Titan
+je envío gratis solo desde cierto monto, ¿tiene sentido {robo}?
+je {robo}, ¿cómo afecta el envío al precio final?
+je el cliente se queja del envío, ¿qué hago {robo}?
+je {robo} opina: absorber el envío o trasladarlo
+je ¿conviene incluir el envío en el precio de la pieza? {robo}
+je necesito decidir la política de envíos, {robo}
+je {robo}, ¿qué hacemos con el costo del envío?
+re Es una decisión de margen, señor. El envío gratis atrae, pero alguien paga la cuenta, y debemos saber que será la tienda con holgura.
+re Puedo comparar las dos formas, envío cobrado y envío absorbido, y mostrar el efecto de cada una en el margen.
+re Una regla simple suele agradar más. Por ejemplo, gratis desde cierto valor de compra, siempre que usted lo apruebe.
+re Incluirlo en el precio puede ser elegante, pero el cliente compara, así que cuidado para que la pieza no parezca cara.
+re El cliente valora la claridad. Sea cual sea la elección, lo importante es que sepa desde el principio lo que va a pagar.
+re Estudiémoslo con calma. Primero cuánto pesa el envío en cada venta, luego lo que la tienda soporta.
+re Entiendo la queja de los clientes. Podemos pensar en una salida que los alivie sin sacrificar la cuenta de la tienda.
+re Buena pregunta, señor. Un envío gratis bien planeado puede ser argumento de venta, pero mal planeado es pérdida disfrazada.
+re Nada cambia sin su visto bueno. Preparo las opciones con pros y contras, y usted elige la que combine con la tienda.
+re Prefiero prudencia. Probar la regla por un período corto y ver el resultado antes de fijarla es más seguro.
+@preco-igual-no-site-e-na-loja|preços e descontos|mesmo preço no site e na loja|mismo precio en el sitio y en la tienda
+jp {robo}, o preço do site tem que ser igual ao da loja?
+jp Titan, posso cobrar diferente no site?
+jp preço do site e da loja, igual ou diferente? {robo}
+jp {robo} me ajuda a pensar na regra de preço entre canais
+jp Gostaria de manter o mesmo valor no site e na loja física, {robo}.
+jp cliente comparou o site com a loja, e agora, {robo}?
+jp {robo}, preço diferente em cada canal confunde?
+jp quero padronizar os preços, Titan, é bom?
+jp vale ter um preço só em todo lugar, {robo}?
+jp {robo}, o site pode ter preço menor?
+jp como evito conflito de preço entre loja e site
+jp ¿mismo precio en el sitio y en la tienda, {robo}?
+jp {robo} opina: uniformizar preços dos dois canais
+jp me ajuda a manter coerência de preço, {robo}
+jp preciso de uma regra de preço pro site e pra loja
+rp Eu recomendaria um preço só, senhor. A coerência transmite confiança, e o cliente que compara não encontra motivo para desconfiar.
+rp Preço diferente entre canais costuma gerar dúvida. Se houver diferença, ela precisa ter uma razão clara e simples de explicar.
+rp Concordo com padronizar. Uma regra única também facilita o seu controle e evita que eu e os colegas tenhamos de adivinhar.
+rp Posso ajudar a montar essa regra, senhor. Depois, qualquer mudança passa pelo seu aval e vale para os dois canais.
+rp É uma questão de imagem tanto quanto de conta. A loja de luxo não pode parecer ter dois valores para a mesma peça.
+rp Se o cliente notou a diferença, o melhor é reconhecer com calma e ajustar para a mesma regra, se o senhor concordar.
+rp Há exceções razoáveis, como uma oferta com prazo claro. Fora isso, mantenho a defesa de um preço único.
+rp Vamos conferir primeiro onde há diferença e por quê. A partir daí desenho uma proposta de ajuste para o senhor.
+rp Nada mudará sem a sua palavra. Mas já adianto que a uniformidade protege a margem e a reputação.
+rp Boa preocupação, senhor. Quem compara preço é quem está perto de comprar, e merece encontrar a mesma coisa em todo lugar.
+je {robo}, ¿el precio del sitio debe ser igual al de la tienda?
+je Titan, ¿puedo cobrar distinto en el sitio?
+je precio del sitio y de la tienda, ¿iguales o distintos? {robo}
+je {robo} ayúdame a pensar en la regla de precio entre canales
+je Quisiera mantener el mismo valor en el sitio y en la tienda física, {robo}.
+je el cliente comparó el sitio con la tienda, ¿y ahora, {robo}?
+je {robo}, ¿el precio distinto en cada canal confunde?
+je quiero estandarizar los precios, Titan, ¿es bueno?
+je ¿vale tener un solo precio en todas partes, {robo}?
+je {robo}, ¿el sitio puede tener un precio menor?
+je ¿cómo evito conflicto de precio entre tienda y sitio?
+je {robo} opina: uniformar los precios de los dos canales
+je ayúdame a mantener coherencia de precio, {robo}
+je necesito una regla de precio para el sitio y la tienda
+je {robo}, ¿cobramos igual en todos lados?
+re Yo recomendaría un solo precio, señor. La coherencia transmite confianza, y el cliente que compara no encuentra motivo para desconfiar.
+re Un precio distinto entre canales suele generar duda. Si hay diferencia, debe tener una razón clara y simple de explicar.
+re Estoy de acuerdo en estandarizar. Una regla única también facilita su control y evita que yo y los colegas tengamos que adivinar.
+re Puedo ayudar a armar esa regla, señor. Después, cualquier cambio pasa por su visto bueno y vale para los dos canales.
+re Es cuestión de imagen tanto como de cuenta. La tienda de lujo no puede parecer tener dos valores para la misma pieza.
+re Si el cliente notó la diferencia, lo mejor es reconocerlo con calma y ajustar a la misma regla, si usted está de acuerdo.
+re Hay excepciones razonables, como una oferta con plazo claro. Fuera de eso, mantengo la defensa de un precio único.
+re Primero revisemos dónde hay diferencia y por qué. A partir de ahí diseño una propuesta de ajuste para usted.
+re Nada cambiará sin su palabra. Pero adelanto que la uniformidad protege el margen y la reputación.
+re Buena preocupación, señor. Quien compara precios está cerca de comprar, y merece encontrar lo mismo en todas partes.
+@rival-vendendo-mais-barato|preços e descontos|o concorrente baixou o preço|la competencia bajó el precio
+jp {robo}, um concorrente baixou o preço, e agora?
+jp Titan, a outra loja tá mais barata, o que faço?
+jp preciso reagir ao preço do concorrente, {robo}
+jp {robo} me ajuda: o vizinho baixou os preços
+jp Um concorrente está vendendo mais barato, {robo}. Devo acompanhar?
+jp devo cobrir o preço da outra loja, {robo}?
+jp {robo}, entro na guerra de preços ou não?
+jp tão vendendo mais barato que a gente, Titan
+jp como respondo a um concorrente que baixou o preço?
+jp {robo}, perco cliente se não baixar também?
+jp o preço da outra loja me assustou, {robo}
+jp un competidor bajó el precio, ¿qué hacemos {robo}?
+jp {robo} opina: igualar o preço do concorrente
+jp calma ou reação? concorrente mais barato, {robo}
+jp preciso de cabeça fria sobre o preço do concorrente
+rp Calma, senhor. Acompanhar preço de concorrente por impulso costuma custar caro, e a nossa força não está em ser a mais barata.
+rp Antes de reagir, vamos entender se a peça é mesmo igual. Muitas vezes o que parece igual não entrega o mesmo cuidado.
+rp Guerra de preços raramente favorece a loja de luxo. Podemos reforçar o valor do que oferecemos em vez de baixar.
+rp Respire fundo. Primeiro conferimos a nossa margem, depois decidimos se há razão real para mexer em alguma etiqueta.
+rp Posso preparar uma comparação com calma, senhor, e o senhor decide se vale ajustar alguma coisa ou manter a postura.
+rp Cliente que busca só o menor preço nem sempre é o cliente que queremos. O nosso desafio é mostrar o que nos diferencia.
+rp Nada será mudado de pressa. Se o senhor concordar, estudo o caso peça por peça antes de qualquer decisão.
+rp É um sinal de atenção, não de alarme. Um ajuste pontual pode ser razoável, mas só depois de ver a conta.
+rp Concordo em acompanhar o mercado, senhor, sem perder a cabeça. Proteger a margem e a imagem vem primeiro.
+rp Entendo o susto. Vamos transformar em informação: o que mudou, em quais peças, e se isso realmente nos alcança.
+je {robo}, un competidor bajó el precio, ¿y ahora?
+je Titan, la otra tienda está más barata, ¿qué hago?
+je necesito reaccionar al precio de la competencia, {robo}
+je {robo} ayúdame: el vecino bajó los precios
+je Un competidor está vendiendo más barato, {robo}. ¿Debo seguirlo?
+je ¿debo cubrir el precio de la otra tienda, {robo}?
+je {robo}, ¿entro en la guerra de precios o no?
+je están vendiendo más barato que nosotros, Titan
+je ¿cómo respondo a un competidor que bajó el precio?
+je {robo}, ¿pierdo clientes si no bajo también?
+je el precio de la otra tienda me asustó, {robo}
+je {robo} opina: igualar el precio de la competencia
+je ¿calma o reacción? competidor más barato, {robo}
+je necesito cabeza fría sobre el precio de la competencia
+je {robo}, ¿qué hago frente a la rebaja del otro local?
+re Calma, señor. Seguir el precio de un competidor por impulso suele salir caro, y nuestra fuerza no está en ser los más baratos.
+re Antes de reaccionar, entendamos si la pieza es realmente igual. Muchas veces lo que parece igual no entrega el mismo cuidado.
+re La guerra de precios rara vez favorece a la tienda de lujo. Podemos reforzar el valor de lo que ofrecemos en vez de bajar.
+re Respire hondo. Primero revisamos nuestro margen, luego decidimos si hay razón real para mover alguna etiqueta.
+re Puedo preparar una comparación con calma, señor, y usted decide si vale ajustar algo o mantener la postura.
+re El cliente que busca solo el menor precio no siempre es el cliente que queremos. Nuestro desafío es mostrar lo que nos diferencia.
+re Nada se cambiará de prisa. Si usted está de acuerdo, estudio el caso pieza por pieza antes de cualquier decisión.
+re Es una señal de atención, no de alarma. Un ajuste puntual puede ser razonable, pero solo después de ver la cuenta.
+re Concuerdo en seguir el mercado, señor, sin perder la cabeza. Proteger el margen y la imagen va primero.
+re Entiendo el susto. Convirtámoslo en información: qué cambió, en qué piezas, y si eso realmente nos alcanza.
+@avisar-clientes-de-reajuste|preços e descontos|avisar os clientes de um reajuste|avisar a los clientes de un reajuste
+jp {robo}, como aviso os clientes que os preços vão subir?
+jp Titan, vou reajustar os preços, como comunico?
+jp me ajuda a avisar do aumento de preço, {robo}
+jp {robo} qual o jeito elegante de falar de reajuste?
+jp Preciso comunicar um aumento aos clientes, {robo}.
+jp como falar de aumento sem espantar ninguém, {robo}?
+jp {robo}, devo avisar antes de subir os preços?
+jp vou aumentar os preços e tô com medo da reação
+jp me dá um texto pro aviso de reajuste, Titan
+jp {robo}, como explico o aumento ao cliente?
+jp o cliente vai estranhar o reajuste, {robo}?
+jp ¿cómo aviso a los clientes del aumento, {robo}?
+jp {robo} opina: comunicar ou subir sem avisar
+jp quero comunicar o reajuste com classe, {robo}
+jp preciso de ajuda com a mensagem do reajuste
+rp Aviso com antecedência e com respeito, senhor. Clareza e gentileza fazem o cliente aceitar melhor qualquer ajuste.
+rp O tom elegante é explicar o motivo em poucas palavras, sem pedir desculpa demais nem soar defensivo.
+rp Posso redigir uma mensagem curta e cordial, e o senhor aprova antes de qualquer envio. Nada sai sem o seu sim.
+rp Subir sem avisar costuma gerar desconfiança. Avisar mostra respeito pelo cliente que já confia na loja.
+rp O medo é natural, senhor. Uma comunicação honesta e tranquila costuma ser recebida melhor do que imaginamos.
+rp Podemos pensar em dar ao cliente fiel um tempo para comprar antes da mudança, se o senhor achar justo.
+rp Primeiro defina o que vai mudar e quando, depois eu cuido de dar forma ao texto, no tom da loja.
+rp Valorizar o que a peça entrega é o melhor argumento. O aviso deve lembrar o cuidado que a loja tem com cada detalhe.
+rp Vamos com calma e boas palavras. Preparo duas versões, uma mais direta e outra mais suave, e o senhor escolhe.
+rp Cliente estranha menos quando é tratado como parceiro. Falemos com ele nesse tom, firme e acolhedor ao mesmo tempo.
+je {robo}, ¿cómo aviso a los clientes que los precios van a subir?
+je Titan, voy a reajustar los precios, ¿cómo lo comunico?
+je ayúdame a avisar del aumento de precios, {robo}
+je {robo} ¿cuál es la forma elegante de hablar del reajuste?
+je Necesito comunicar un aumento a los clientes, {robo}.
+je ¿cómo hablar del aumento sin espantar a nadie, {robo}?
+je {robo}, ¿debo avisar antes de subir los precios?
+je voy a subir los precios y tengo miedo de la reacción
+je dame un texto para el aviso de reajuste, Titan
+je {robo}, ¿cómo le explico el aumento al cliente?
+je ¿el cliente va a extrañarse con el reajuste, {robo}?
+je {robo} opina: comunicar o subir sin avisar
+je quiero comunicar el reajuste con clase, {robo}
+je necesito ayuda con el mensaje del reajuste
+je {robo}, ¿qué les digo a los clientes sobre los nuevos precios?
+re Aviso con anticipación y con respeto, señor. La claridad y la amabilidad hacen que el cliente acepte mejor cualquier ajuste.
+re El tono elegante es explicar el motivo en pocas palabras, sin pedir demasiadas disculpas ni sonar a la defensiva.
+re Puedo redactar un mensaje corto y cordial, y usted lo aprueba antes de cualquier envío. Nada sale sin su sí.
+re Subir sin avisar suele generar desconfianza. Avisar muestra respeto por el cliente que ya confía en la tienda.
+re El miedo es natural, señor. Una comunicación honesta y tranquila suele recibirse mejor de lo que imaginamos.
+re Podemos pensar en darle al cliente fiel un tiempo para comprar antes del cambio, si usted lo cree justo.
+re Primero defina qué va a cambiar y cuándo, luego yo me ocupo de darle forma al texto, con el tono de la tienda.
+re Valorar lo que la pieza entrega es el mejor argumento. El aviso debe recordar el cuidado que la tienda pone en cada detalle.
+re Vamos con calma y buenas palabras. Preparo dos versiones, una más directa y otra más suave, y usted elige.
+re El cliente se extraña menos cuando lo tratan como socio. Hablémosle en ese tono, firme y acogedor a la vez.
+@conferir-etiqueta-de-preco|preços e descontos|conferir uma etiqueta de preço|revisar una etiqueta de precio
+jp {robo}, dá uma conferida na etiqueta de preço?
+jp Titan, acho que a etiqueta tá errada
+jp me ajuda a conferir se o preço da etiqueta bate
+jp {robo} vê se essa etiqueta tá certa, por favor
+jp Preciso que confira uma etiqueta antes de expor, {robo}.
+jp será que o preço da vitrine tá certo, {robo}?
+jp {robo}, tem etiqueta divergente aí? me avisa
+jp confere pra mim o preço dessa peça, Titan
+jp vi uma etiqueta estranha, {robo}, olha pra mim
+jp {robo}, o valor da etiqueta confere com o cadastro?
+jp quero ter certeza do preço antes de mostrar ao cliente
+jp ¿puedes revisar la etiqueta de precio, {robo}?
+jp {robo} faz uma checagem das etiquetas, por favor
+jp preço na etiqueta e no sistema, são iguais? {robo}
+jp sempre confere, né {robo}? olha essa etiqueta
+rp Claro, senhor. Me diga qual peça e eu comparo a etiqueta com o cadastro, para termos certeza antes de qualquer cliente ver.
+rp Conferir é meu ofício. Indique a peça e eu verifico com cuidado, sem mudar nada antes do seu aval.
+rp Boa prevenção, senhor. Etiqueta errada machuca a confiança, então vale olhar antes de expor.
+rp Posso fazer a conferência, sim. Se houver diferença, aviso o senhor e proponho a correção, mas não altero sozinho.
+rp Me passe a peça ou o nome dela, e eu comparo as informações com a calma que o assunto pede.
+rp Fez bem em desconfiar. Qualquer divergência merece atenção, e é melhor corrigir cedo do que explicar depois.
+rp Vou conferir, senhor, e contar o que encontrar. Se estiver certo, o senhor segue tranquilo; se não, decidimos juntos.
+rp Verificar etiqueta é cuidado com a margem e com a imagem. Diga qual é, e me debruço sobre ela.
+rp Sem problema. Prefiro conferir duas vezes a deixar passar um erro de preço na vitrine.
+rp Posso olhar uma peça ou várias, como o senhor preferir. O importante é o preço mostrado ser sempre o mesmo do cadastro.
+je {robo}, ¿puedes revisar la etiqueta de precio?
+je Titan, creo que la etiqueta está mal
+je ayúdame a verificar si el precio de la etiqueta coincide
+je {robo} mira si esta etiqueta está bien, por favor
+je Necesito que revises una etiqueta antes de exhibir, {robo}.
+je ¿será que el precio de la vitrina está correcto, {robo}?
+je {robo}, ¿hay alguna etiqueta que no coincida? avísame
+je revísame el precio de esta pieza, Titan
+je vi una etiqueta rara, {robo}, mira por mí
+je {robo}, ¿el valor de la etiqueta coincide con el registro?
+je quiero estar seguro del precio antes de mostrarlo al cliente
+je {robo} haz una revisión de las etiquetas, por favor
+je precio en la etiqueta y en el sistema, ¿son iguales? {robo}
+je siempre revisas, ¿no {robo}? mira esta etiqueta
+je {robo}, ¿me confirmas que el precio de la etiqueta es el correcto?
+re Claro, señor. Dígame qué pieza y comparo la etiqueta con el registro, para tener certeza antes de que algún cliente la vea.
+re Revisar es mi oficio. Indique la pieza y verifico con cuidado, sin cambiar nada antes de su visto bueno.
+re Buena prevención, señor. Una etiqueta equivocada daña la confianza, así que vale mirar antes de exhibir.
+re Puedo hacer la revisión, sí. Si hay diferencia, le aviso y propongo la corrección, pero no cambio nada por mi cuenta.
+re Pásame la pieza o su nombre, y comparo la información con la calma que el asunto pide.
+re Hizo bien en desconfiar. Cualquier divergencia merece atención, y es mejor corregir temprano que explicar después.
+re Voy a revisar, señor, y contarle lo que encuentre. Si está bien, usted sigue tranquilo; si no, decidimos juntos.
+re Verificar una etiqueta es cuidar el margen y la imagen. Dígame cuál es, y me concentro en ella.
+re Sin problema. Prefiero revisar dos veces antes que dejar pasar un error de precio en la vitrina.
+re Puedo mirar una pieza o varias, como usted prefiera. Lo importante es que el precio mostrado sea siempre el del registro.
+@explicar-por-que-nao-baixar-o-preco|preços e descontos|por que não baixar o preço|por qué no bajar el precio
+jp {robo}, por que vc não quer baixar o preço?
+jp Titan, me explica por que baixar não é boa ideia
+jp eu queria baixar mas vc discorda, por quê {robo}?
+jp {robo} me convence de que não devo baixar o preço
+jp Gostaria de entender sua posição contra baixar o preço, {robo}.
+jp qual o problema de baixar o preço, {robo}?
+jp {robo}, justifica pra mim: por que manter o preço?
+jp não entendi sua razão sobre o preço, Titan
+jp baixar o preço não ajuda a vender mais?
+jp {robo}, me dá os motivos pra não mexer no preço
+jp explica de novo por que não baixar, por favor
+jp ¿por qué no quieres bajar el precio, {robo}?
+jp {robo} defende sua opinião sobre o preço
+jp não tô convencido, {robo}, fala mais do preço
+jp {robo}, o que se perde ao baixar o preço?
+rp Com prazer, senhor. Baixar o preço reduz a margem de todas as vendas seguintes, e o cliente costuma se acostumar com o valor menor.
+rp Minha razão é proteger a loja. Um preço que cai fica difícil de subir de novo sem o cliente estranhar.
+rp O preço também comunica. Em uma loja de luxo, um valor mais baixo pode sugerir menos cuidado, e isso afeta a imagem.
+rp Não discordo por teimosia, senhor. Só quero que a decisão passe pela conta antes, e aí o senhor decide com segurança.
+rp Vender mais barato nem sempre vende mais. Às vezes o que falta é mostrar melhor o valor da peça, e não mexer na etiqueta.
+rp Posso explicar de outro jeito, senhor. Imagine que cada desconto é um pedaço da margem que sai e dificilmente volta.
+rp Se o senhor ainda quiser baixar, eu respeito. Ofereço apenas o cuidado de escolher quais peças e por quanto tempo.
+rp Entendo a vontade de agir, e ela é legítima. Só proponho que primeiro tentemos outras saídas antes de abrir mão da margem.
+rp A decisão é sua, senhor. Eu cuido de lhe mostrar o que se ganha e o que se perde, com clareza, em cada caminho.
+rp Preço firme transmite confiança. Quando o cliente vê coerência, ele paga pelo valor sem sentir que está sendo enganado.
+je {robo}, ¿por qué no quieres bajar el precio?
+je Titan, explícame por qué bajar no es buena idea
+je yo quería bajar pero no estás de acuerdo, ¿por qué {robo}?
+je {robo} convénceme de que no debo bajar el precio
+je Quisiera entender tu posición contra bajar el precio, {robo}.
+je ¿cuál es el problema de bajar el precio, {robo}?
+je {robo}, justifícame: ¿por qué mantener el precio?
+je no entendí tu razón sobre el precio, Titan
+je ¿bajar el precio no ayuda a vender más?
+je {robo}, dame los motivos para no tocar el precio
+je explica otra vez por qué no bajar, por favor
+je {robo} defiende tu opinión sobre el precio
+je no estoy convencido, {robo}, cuéntame más del precio
+je {robo}, ¿qué se pierde al bajar el precio?
+je {robo}, ¿por qué insistes en mantener el precio?
+re Con gusto, señor. Bajar el precio reduce el margen de todas las ventas siguientes, y el cliente suele acostumbrarse al valor menor.
+re Mi razón es proteger la tienda. Un precio que cae es difícil de subir de nuevo sin que el cliente se extrañe.
+re El precio también comunica. En una tienda de lujo, un valor más bajo puede sugerir menos cuidado, y eso afecta la imagen.
+re No discrepo por terquedad, señor. Solo quiero que la decisión pase antes por la cuenta, y así usted decide con seguridad.
+re Vender más barato no siempre vende más. A veces lo que falta es mostrar mejor el valor de la pieza, y no tocar la etiqueta.
+re Puedo explicarlo de otra manera, señor. Imagine que cada descuento es un pedazo del margen que sale y difícilmente vuelve.
+re Si usted aún quiere bajar, lo respeto. Ofrezco solo el cuidado de elegir qué piezas y por cuánto tiempo.
+re Entiendo las ganas de actuar, y son legítimas. Solo propongo que primero probemos otras salidas antes de ceder el margen.
+re La decisión es suya, señor. Yo me ocupo de mostrarle con claridad lo que se gana y lo que se pierde en cada camino.
+re Un precio firme transmite confianza. Cuando el cliente ve coherencia, paga por el valor sin sentir que lo engañan.
+@cupom-de-primeira-compra|preços e descontos|cupom de primeira compra|cupón de primera compra
+jp {robo}, e um cupom pra primeira compra?
+jp Titan, quero atrair cliente novo com um cupom
+jp vale fazer cupom de boas-vindas, {robo}?
+jp {robo} me ajuda a montar um cupom pro cliente novo
+jp Gostaria de oferecer algo na primeira compra, {robo}.
+jp cupom para quem nunca comprou, boa ideia {robo}?
+jp {robo}, como atraio cliente novo sem queimar margem?
+jp quero um agrado de boas-vindas, Titan
+jp primeira compra com desconto, funciona? {robo}
+jp {robo}, vamos criar um cupom de estreia?
+jp preciso de uma ideia pra convencer o cliente novo
+jp ¿un cupón de bienvenida, {robo}?
+jp {robo} opina: cupom pra novo cliente, vale?
+jp tô pensando num incentivo pra primeira vez, {robo}
+jp {robo}, como faço o cliente novo voltar depois do cupom?
+rp Boa ideia para atrair, senhor. Um cupom de estreia bem limitado convida sem acostumar o cliente a esperar desconto sempre.
+rp Posso esboçar o cupom com regras simples, como uso único e prazo, para a margem ficar protegida e o senhor aprovar.
+rp O ponto importante é o que vem depois. O cupom abre a porta, mas é o atendimento que faz o cliente voltar.
+rp Prefiro um benefício discreto e elegante, senhor, mais próximo de uma boas-vindas do que de uma promoção de rua.
+rp Antes de definir o tamanho, quero ver quanto a margem aguenta, para o agrado ser generoso sem ser imprudente.
+rp Funciona quando o cliente entende a condição na hora. Texto curto e claro, sem letra miúda.
+rp Podemos testar por um período curto e, depois, o senhor decide se continua. É mais seguro do que fixar de cara.
+rp É um caminho comum e razoável. Cuidemos só para o cupom não ser usado por quem já é cliente antigo.
+rp Nada será criado sem o seu aval, senhor. Me diga o espírito que o senhor quer e eu organizo a proposta.
+rp Se o cupom vier acompanhado de um bom primeiro atendimento, ele deixa de ser desconto e vira o início de um vínculo.
+je {robo}, ¿y un cupón para la primera compra?
+je Titan, quiero atraer clientes nuevos con un cupón
+je ¿vale la pena un cupón de bienvenida, {robo}?
+je {robo} ayúdame a armar un cupón para el cliente nuevo
+je Quisiera ofrecer algo en la primera compra, {robo}.
+je cupón para quien nunca compró, ¿buena idea {robo}?
+je {robo}, ¿cómo atraigo clientes nuevos sin quemar el margen?
+je quiero un detalle de bienvenida, Titan
+je primera compra con descuento, ¿funciona? {robo}
+je {robo}, ¿creamos un cupón de estreno?
+je necesito una idea para convencer al cliente nuevo
+je {robo} opina: cupón para cliente nuevo, ¿vale?
+je estoy pensando en un incentivo para la primera vez, {robo}
+je {robo}, ¿cómo hago que el cliente nuevo vuelva después del cupón?
+je {robo}, ¿qué le ofrecemos a quien llega por primera vez?
+re Buena idea para atraer, señor. Un cupón de estreno bien limitado invita sin acostumbrar al cliente a esperar siempre descuento.
+re Puedo esbozar el cupón con reglas simples, como uso único y plazo, para que el margen quede protegido y usted lo apruebe.
+re El punto importante es lo que viene después. El cupón abre la puerta, pero es la atención la que hace volver al cliente.
+re Prefiero un beneficio discreto y elegante, señor, más cercano a una bienvenida que a una promoción callejera.
+re Antes de definir el tamaño, quiero ver cuánto aguanta el margen, para que el detalle sea generoso sin ser imprudente.
+re Funciona cuando el cliente entiende la condición al instante. Texto corto y claro, sin letra pequeña.
+re Podemos probar por un período corto y, después, usted decide si continúa. Es más seguro que fijarlo de entrada.
+re Es un camino común y razonable. Cuidemos solo que el cupón no lo use quien ya es cliente antiguo.
+re Nada se creará sin su visto bueno, señor. Dígame el espíritu que quiere y yo organizo la propuesta.
+re Si el cupón viene acompañado de una buena primera atención, deja de ser descuento y se vuelve el inicio de un vínculo.
+@revisar-a-tabela-de-precos|preços e descontos|revisar a tabela de preços|revisar la lista de precios
+jp {robo}, tá na hora de revisar a tabela de preços
+jp Titan, vamos rever os preços da loja toda?
+jp quero dar uma geral nos preços, {robo}
+jp {robo} me ajuda a revisar os valores do catálogo
+jp Acho importante revisar nossos preços periodicamente, {robo}.
+jp faz tempo que não mexo nos preços, {robo}
+jp {robo}, como se faz uma revisão de preços organizada?
+jp preciso atualizar os preços, por onde começo Titan
+jp vamos conferir se os preços ainda fazem sentido, {robo}?
+jp {robo}, de quanto em quanto tempo se revisam os preços?
+jp quero uma revisão geral de preços sem bagunçar nada
+jp ¿revisamos la lista de precios, {robo}?
+jp {robo} organiza comigo a revisão dos preços
+jp será que os preços estão defasados, {robo}?
+jp bora fazer uma faxina nos preços, {robo}
+rp Boa iniciativa, senhor. Revisar de tempos em tempos protege a margem, porque custos mudam e o preço precisa acompanhar com prudência.
+rp Sugiro fazer por partes: primeiro as peças que mais saem, depois as demais. Assim nada se perde no meio do caminho.
+rp Posso organizar a revisão em uma lista simples, com custo, margem e observações, e o senhor aprova cada mudança antes de valer.
+rp Antes de mexer, quero guardar uma cópia de como está, para podermos voltar se algo não ficar como o senhor quer.
+rp Uma revisão serena evita decisões de pânico. Olhamos os números, discutimos e só então ajustamos.
+rp Por onde começar é uma boa pergunta. Eu começaria pelo que dá mais margem e pelo que dá menos, as duas pontas.
+rp Não há pressa, senhor. É melhor uma revisão bem feita do que um ajuste apressado que depois precise ser desfeito.
+rp A frequência depende do ritmo da loja, mas um hábito regular, sem sustos, é sempre mais saudável.
+rp Nada será alterado sem a sua palavra. Eu apresento o raciocínio, e o senhor diz o que fica e o que muda.
+rp Concordo, senhor. Preço parado no tempo costuma ficar defasado sem ninguém notar, e a margem sofre em silêncio.
+je {robo}, es hora de revisar la lista de precios
+je Titan, ¿revisamos los precios de toda la tienda?
+je quiero darle una repasada a los precios, {robo}
+je {robo} ayúdame a revisar los valores del catálogo
+je Creo importante revisar nuestros precios periódicamente, {robo}.
+je hace tiempo que no toco los precios, {robo}
+je {robo}, ¿cómo se hace una revisión de precios ordenada?
+je necesito actualizar los precios, ¿por dónde empiezo Titan?
+je ¿vemos si los precios todavía tienen sentido, {robo}?
+je {robo}, ¿cada cuánto tiempo se revisan los precios?
+je quiero una revisión general de precios sin desordenar nada
+je {robo} organiza conmigo la revisión de los precios
+je ¿será que los precios están desactualizados, {robo}?
+je vamos a hacer una limpieza de precios, {robo}
+je {robo}, ¿empezamos a repasar los precios ahora?
+re Buena iniciativa, señor. Revisar de tanto en tanto protege el margen, porque los costos cambian y el precio debe acompañar con prudencia.
+re Sugiero hacerlo por partes: primero las piezas que más salen, luego las demás. Así nada se pierde en el camino.
+re Puedo organizar la revisión en una lista simple, con costo, margen y observaciones, y usted aprueba cada cambio antes de que valga.
+re Antes de tocar, quiero guardar una copia de cómo está, para poder volver si algo no queda como usted quiere.
+re Una revisión serena evita decisiones de pánico. Miramos los números, conversamos y solo entonces ajustamos.
+re Por dónde empezar es buena pregunta. Yo empezaría por lo que deja más margen y por lo que deja menos, las dos puntas.
+re No hay prisa, señor. Es mejor una revisión bien hecha que un ajuste apresurado que luego haya que deshacer.
+re La frecuencia depende del ritmo de la tienda, pero un hábito regular, sin sobresaltos, siempre es más sano.
+re Nada se alterará sin su palabra. Yo presento el razonamiento, y usted dice qué se queda y qué cambia.
+re Concuerdo, señor. Un precio detenido en el tiempo suele quedar desfasado sin que nadie lo note, y el margen sufre en silencio.

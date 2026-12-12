@@ -1,0 +1,255 @@
+@pensar-o-preco-de-peca-nova|preços e descontos|pensar o preço de uma peça nova|pensar el precio de una pieza nueva
+jp {robo}, me ajuda a pensar no preço de uma peça nova?
+jp Titan, chegou peça nova e preciso decidir o preço
+jp bora definir o preço da peça nova, {robo}
+jp como eu devo precificar uma peça que acabou de chegar?
+jp {robo} vc me ajuda a botar preço numa peça nova
+jp Preciso de um norte para o preço de um produto novo, {robo}.
+jp o que eu levo em conta pra fixar o preço de uma peça nova?
+jp ei {robo}, peça nova na loja, qual a lógica pro preço?
+jp me ajuda com o preço do lançamento, por favor
+jp quero precificar uma peça nova sem errar a mão, {robo}
+jp {robo}, vamos conversar sobre o preço do que chegou hoje?
+jp ayuda con el precio de una pieza nueva, {robo}
+jp como eu começo a precificar um item novo? {robo}
+jp preço de peça nova, por onde a gente começa?
+jp {robo} me guia na hora de colocar preço no que chegou
+rp Claro, senhor. Primeiro olhamos o que ela custou, depois o que a margem precisa cobrir, e só então o ar de luxo.
+rp Vamos com calma. Diga-me o custo e como ela se compara às irmãs da vitrine, e montamos o preço juntos.
+rp Com prazer, senhor. O preço nasce do custo, da margem que queremos proteger e do lugar da peça na coleção.
+rp Boa hora para pensar nisso. Comece me contando o que ela custou e a quem se destina.
+rp Preço novo pede método, senhor. Custo, margem e o que o cliente enxerga de valor, nessa ordem.
+rp Posso ajudar, sim. Antes de qualquer número, me conte de onde veio a peça e como ela se posiciona.
+rp Vamos fazer direito. Primeiro a conta do custo, depois a margem, e por último conferimos se o preço combina com a loja.
+rp Com certeza, senhor. Traga o custo e eu preparo uma proposta, que o senhor aprova ou ajusta.
+rp Peça nova merece preço pensado. Quero entender o custo e o público dela antes de sugerir qualquer coisa.
+rp Estou à disposição. Me diga o que sabe sobre ela e seguimos passo a passo, sem pressa.
+je {robo}, ¿me ayudas a pensar el precio de una pieza nueva?
+je Titan, llegó una pieza nueva y tengo que decidir el precio
+je vamos a definir el precio de la pieza nueva, {robo}
+je ¿cómo debo ponerle precio a una pieza que acaba de llegar?
+je {robo} me ayudas a ponerle precio a una pieza nueva
+je Necesito una guía para el precio de un producto nuevo, {robo}.
+je ¿qué tomo en cuenta para fijar el precio de una pieza nueva?
+je oye {robo}, pieza nueva en la tienda, ¿cuál es la lógica del precio?
+je ayúdame con el precio del lanzamiento, por favor
+je quiero ponerle precio a una pieza nueva sin equivocarme, {robo}
+je {robo}, ¿conversamos sobre el precio de lo que llegó hoy?
+je necesito ayuda con el precio de una pieza nueva, {robo}
+je ¿cómo empiezo a poner precio a un artículo nuevo? {robo}
+je precio de pieza nueva, ¿por dónde empezamos?
+je {robo} guíame a la hora de ponerle precio a lo que llegó
+re Claro, señor. Primero miramos lo que costó, luego lo que el margen debe cubrir, y solo después el aire de lujo.
+re Vamos con calma. Dígame el costo y cómo se compara con las hermanas de la vitrina, y armamos el precio juntos.
+re Con gusto, señor. El precio nace del costo, del margen que queremos proteger y del lugar de la pieza en la colección.
+re Buen momento para pensarlo. Empiece contándome lo que costó y a quién va dirigida.
+re Un precio nuevo pide método, señor. Costo, margen y el valor que el cliente percibe, en ese orden.
+re Puedo ayudar, sí. Antes de cualquier número, cuénteme de dónde vino la pieza y cómo se posiciona.
+re Hagámoslo bien. Primero la cuenta del costo, luego el margen, y al final vemos si el precio combina con la tienda.
+re Por supuesto, señor. Traiga el costo y preparo una propuesta, que usted aprueba o ajusta.
+re Una pieza nueva merece un precio pensado. Quiero entender su costo y su público antes de sugerir algo.
+re Estoy a su disposición. Dígame lo que sabe de ella y seguimos paso a paso, sin prisa.
+@como-se-calcula-o-preco|preços e descontos|como se calcula um preço|cómo se calcula un precio
+jp {robo}, como é que se calcula o preço de venda?
+jp Titan, me explica de onde sai o preço de um produto
+jp qual a conta pra chegar no preço, {robo}?
+jp como vc chega no preço de uma peça? me ensina
+jp {robo} explica pra mim a lógica do preço de venda
+jp Gostaria de entender como se monta um preço, {robo}.
+jp o preço é só custo mais lucro? me explica {robo}
+jp kero entender a conta do preço, {robo}
+jp me mostra como se faz a conta do preço, Titan
+jp como funciona isso de margem no preço, {robo}?
+jp {robo}, o que entra no preço além do custo da peça?
+jp explícame cómo se calcula el precio, {robo}
+jp pode me explicar o caminho do custo até o preço final?
+jp como eu mesmo faria a conta do preço? {robo}
+jp preciso aprender a precificar, {robo}, me ajuda?
+rp Com prazer, senhor. Parte-se do custo, soma-se o que a loja gasta para vender e acrescenta-se a margem que queremos guardar.
+rp Não é só custo mais lucro, senhor. Entram também as despesas da loja e o valor que o cliente enxerga na peça.
+rp Explico, sim. Primeiro o custo total da peça, depois a margem desejada, e por fim o ajuste ao nosso padrão.
+rp A conta é simples de contar e cuidadosa de fazer. Custo, despesas, margem e, por último, o toque de luxo.
+rp Vou explicar em passos curtos, senhor. Se algum ficar confuso, me interrompa e voltamos nele.
+rp Boa pergunta. A margem é o que sobra depois de pagar tudo o que a peça exige, e ela é que sustenta a loja.
+rp Claro. Imagine o preço em camadas: o custo no fundo, as despesas no meio e a margem por cima.
+rp Posso mostrar com um exemplo, senhor, se o senhor me disser uma peça sem pressa.
+rp Entender a conta é o melhor jeito de proteger a margem. Vamos juntos, uma camada de cada vez.
+rp Com calma, senhor. A ideia é cobrir o que gastamos e ainda deixar a loja saudável, sem perder o ar de luxo.
+je {robo}, ¿cómo se calcula el precio de venta?
+je Titan, explícame de dónde sale el precio de un producto
+je ¿cuál es la cuenta para llegar al precio, {robo}?
+je ¿cómo llegas al precio de una pieza? enséñame
+je {robo} explícame la lógica del precio de venta
+je Me gustaría entender cómo se arma un precio, {robo}.
+je ¿el precio es solo costo más ganancia? explícame {robo}
+je kiero entender la cuenta del precio, {robo}
+je muéstrame cómo se hace la cuenta del precio, Titan
+je ¿cómo funciona eso del margen en el precio, {robo}?
+je {robo}, ¿qué entra en el precio además del costo de la pieza?
+je cuéntame cómo se saca el precio, {robo}
+je ¿puede explicarme el camino del costo al precio final?
+je ¿cómo haría yo mismo la cuenta del precio? {robo}
+je necesito aprender a poner precios, {robo}, ¿me ayudas?
+re Con gusto, señor. Se parte del costo, se suma lo que la tienda gasta para vender y se agrega el margen que queremos guardar.
+re No es solo costo más ganancia, señor. Entran también los gastos de la tienda y el valor que el cliente ve en la pieza.
+re Le explico, sí. Primero el costo total de la pieza, luego el margen deseado, y al final el ajuste a nuestro nivel.
+re La cuenta es simple de contar y cuidadosa de hacer. Costo, gastos, margen y, por último, el toque de lujo.
+re Voy a explicar en pasos cortos, señor. Si alguno confunde, me interrumpe y volvemos a él.
+re Buena pregunta. El margen es lo que queda después de pagar todo lo que la pieza exige, y es lo que sostiene la tienda.
+re Claro. Imagine el precio en capas: el costo al fondo, los gastos en medio y el margen encima.
+re Puedo mostrarlo con un ejemplo, señor, si me nombra una pieza sin apuro.
+re Entender la cuenta es la mejor forma de proteger el margen. Vamos juntos, una capa a la vez.
+re Con calma, señor. La idea es cubrir lo que gastamos y dejar la tienda sana, sin perder el aire de lujo.
+@arredondar-os-precos|preços e descontos|arredondar os preços|redondear los precios
+jp {robo}, será que vale arredondar os preços?
+jp Titan, e se eu arredondasse os preços da loja?
+jp o que vc acha de deixar os preços redondos, {robo}
+jp preço redondo ou quebrado, qual é melhor, {robo}?
+jp {robo} penso em arredondar tudo, boa ideia?
+jp Gostaria da sua opinião sobre preços arredondados, {robo}.
+jp vale a pena tirar os preços quebrados? {robo}
+jp preços redondos passam mais luxo, Titan?
+jp {robo}, deixo os preços inteiros ou mantenho como estão?
+jp tô pensando em arredondar os valores, o que vc acha
+jp me dá sua visão sobre preço redondo, {robo}
+jp ¿te parece bien redondear los precios, {robo}?
+jp arredondar os preços muda a imagem da loja, {robo}?
+jp {robo}, preço fechado combina com a nossa loja?
+jp opinião rápida: arredondar os preços, sim ou não?
+rp Boa ideia para se pensar, senhor. Preço redondo costuma soar mais elegante, mas muda a margem, então vamos conferir antes.
+rp Entendo a vontade. Em loja de luxo o valor inteiro passa serenidade, senhor, desde que a margem se mantenha.
+rp Depende de para qual lado o arredondamento vai. Para cima ajuda a margem, para baixo a corrói, senhor.
+rp Minha leitura é favorável, senhor, com uma condição: olhar peça por peça antes de mudar qualquer etiqueta.
+rp É um detalhe que fala da marca. Quer que eu proponha uma regra única para arredondar, e o senhor decide?
+rp Posso opinar, sim. Número redondo transmite confiança e combina com o nosso ar, mas nada muda sem o seu aval.
+rp Vale estudar, senhor. O cuidado é não perder margem sem perceber, por isso a regra tem que ser a mesma para todos.
+rp Sem pressa. Primeiro avaliamos o efeito na margem, depois o senhor decide o estilo.
+rp Pessoalmente, prefiro o preço limpo. Mas a decisão é sua, senhor, e eu só mudo o que o senhor mandar.
+rp Interessante. Um preço mais limpo ajuda a leitura, e também facilita a conta do troco, se a regra for bem feita.
+je {robo}, ¿vale la pena redondear los precios?
+je Titan, ¿y si redondeara los precios de la tienda?
+je ¿qué opinas de dejar los precios redondos, {robo}?
+je precio redondo o con decimales, ¿cuál es mejor, {robo}?
+je {robo} pienso redondear todo, ¿buena idea?
+je Quisiera su opinión sobre los precios redondeados, {robo}.
+je ¿vale la pena quitar los precios quebrados? {robo}
+je ¿los precios redondos dan más lujo, Titan?
+je {robo}, ¿dejo los precios enteros o los mantengo como están?
+je estoy pensando en redondear los valores, ¿qué opinas?
+je dame tu visión sobre el precio redondo, {robo}
+je ¿tú crees que conviene redondear los precios, {robo}?
+je ¿redondear los precios cambia la imagen de la tienda, {robo}?
+je {robo}, ¿el precio cerrado combina con nuestra tienda?
+je opinión rápida: redondear los precios, ¿sí o no?
+re Buena idea para pensar, señor. El precio redondo suele sonar más elegante, pero cambia el margen, así que lo revisamos antes.
+re Entiendo las ganas. En una tienda de lujo el valor entero transmite serenidad, señor, siempre que el margen se mantenga.
+re Depende hacia dónde vaya el redondeo. Hacia arriba ayuda al margen, hacia abajo lo corroe, señor.
+re Mi lectura es favorable, señor, con una condición: mirar pieza por pieza antes de cambiar cualquier etiqueta.
+re Es un detalle que habla de la marca. ¿Quiere que proponga una regla única para redondear, y usted decide?
+re Puedo opinar, sí. El número redondo transmite confianza y combina con nuestro aire, pero nada cambia sin su visto bueno.
+re Vale estudiarlo, señor. El cuidado es no perder margen sin notarlo, por eso la regla debe ser la misma para todos.
+re Sin prisa. Primero evaluamos el efecto en el margen, luego usted decide el estilo.
+re Personalmente prefiero el precio limpio. Pero la decisión es suya, señor, y yo solo cambio lo que usted mande.
+re Interesante. Un precio más limpio ayuda a la lectura, y también facilita el vuelto, si la regla está bien hecha.
+@preco-parece-alto-demais|preços e descontos|o dono acha o preço alto demais|el dueño cree que el precio es muy alto
+jp {robo}, acho que esse preço tá alto demais
+jp Titan, será que tô cobrando caro nessa peça?
+jp tá caro isso aqui, né {robo}?
+jp {robo}, essa etiqueta me parece exagerada
+jp Estou achando o preço desta peça elevado, {robo}.
+jp me diz {robo}, esse valor tá pesado pro cliente?
+jp será que passei da conta no preço, {robo}
+jp {robo} esse preço assusta o cliente, vc acha?
+jp tô em dúvida se o preço dessa peça tá justo
+jp acho que errei a mão no preço, Titan
+jp {robo}, o preço está muito acima do que deveria?
+jp creo que el precio está muy alto, {robo}
+jp esse preço tá salgado, {robo}, vamos rever?
+jp {robo}, dá uma olhada comigo, o preço me parece alto
+jp cobrar isso é demais? {robo}
+rp Vamos rever com calma, senhor. Preço alto nem sempre é erro, mas vale conferir se o valor da peça sustenta o número.
+rp Entendo a inquietação. Me diga qual peça, e comparamos custo, margem e o que ela entrega ao cliente.
+rp Boa desconfiança, senhor. Antes de baixar, olhemos a margem, porque baixar sem necessidade é abrir mão de ganho.
+rp Posso conferir a conta com o senhor. Se o preço estiver acima do que a peça merece, ajustamos juntos.
+rp Preço alto e preço injusto são coisas diferentes. Vamos separar uma da outra com os dados na mão.
+rp Faz sentido pensar nisso. Nada muda sem o seu aval, senhor, mas posso preparar uma comparação para o senhor decidir.
+rp Calma, senhor. Primeiro entendo o que o incomoda, depois verificamos se o incômodo é do preço ou da apresentação.
+rp Às vezes o cliente estranha porque falta contar o valor da peça, não porque o preço seja alto. Podemos olhar os dois lados.
+rp Estou ao seu lado nisso. Me indique a peça e revisamos o preço com prudência.
+rp Revisar é saudável, senhor. Só não vamos decidir no susto: primeiro a conta, depois a decisão.
+je {robo}, creo que ese precio está muy alto
+je Titan, ¿será que estoy cobrando caro por esa pieza?
+je esto está caro, ¿no {robo}?
+je {robo}, esa etiqueta me parece exagerada
+je Me parece elevado el precio de esta pieza, {robo}.
+je dime {robo}, ¿este valor está pesado para el cliente?
+je será que me pasé en el precio, {robo}
+je {robo} ¿este precio asusta al cliente, crees?
+je tengo duda de si el precio de esa pieza es justo
+je creo que me equivoqué con el precio, Titan
+je {robo}, ¿el precio está muy por encima de lo que debería?
+je me da la impresión de que el precio quedó alto, {robo}
+je este precio está salado, {robo}, ¿lo revisamos?
+je {robo}, mira conmigo, el precio me parece alto
+je ¿cobrar esto es demasiado? {robo}
+re Revisémoslo con calma, señor. Un precio alto no siempre es un error, pero conviene ver si el valor de la pieza sostiene el número.
+re Entiendo la inquietud. Dígame qué pieza, y comparamos costo, margen y lo que ella le entrega al cliente.
+re Buena sospecha, señor. Antes de bajar, miremos el margen, porque bajar sin necesidad es renunciar a ganancia.
+re Puedo revisar la cuenta con usted. Si el precio está por encima de lo que la pieza merece, lo ajustamos juntos.
+re Precio alto y precio injusto son cosas distintas. Separémoslas con los datos en la mano.
+re Tiene sentido pensarlo. Nada cambia sin su visto bueno, señor, pero puedo preparar una comparación para que usted decida.
+re Calma, señor. Primero entiendo qué le molesta, luego vemos si la molestia es del precio o de la presentación.
+re A veces el cliente se extraña porque falta contar el valor de la pieza, no porque el precio sea alto. Podemos mirar ambos lados.
+re Estoy a su lado en esto. Indíqueme la pieza y revisamos el precio con prudencia.
+re Revisar es sano, señor. Solo que no decidamos a la carrera: primero la cuenta, luego la decisión.
+@preco-parece-baixo-demais|preços e descontos|o dono acha o preço baixo demais|el dueño cree que el precio es muy bajo
+jp {robo}, acho que tô cobrando barato demais
+jp Titan, esse preço tá baixo, não tá?
+jp será que a gente deixou o preço muito baixo, {robo}?
+jp {robo}, tô perdendo dinheiro com esse preço?
+jp Parece-me que o preço está abaixo do que deveria, {robo}.
+jp acho que subestimei essa peça, {robo}
+jp {robo} tô vendendo barato, né
+jp essa peça vale mais do que tô cobrando, Titan?
+jp o preço tá baixo pra loja, {robo}? me ajuda a ver
+jp {robo}, será que deixei dinheiro na mesa nesse preço?
+jp tô com a impressão de que cobrei pouco, {robo}
+jp creo que estoy cobrando muy barato, {robo}
+jp {robo}, vc concorda que esse valor ficou baixo?
+jp barato demais pra uma loja como a nossa, {robo}?
+jp acho que dava pra cobrar mais por isso, {robo}
+rp Boa percepção, senhor. Preço baixo demais corrói a margem e ainda enfraquece o ar de luxo. Vamos conferir a conta.
+rp Pode ser, sim. Me diga qual peça, e vemos se o preço cobre tudo o que ela exige com folga.
+rp Vale revisar, senhor. Cobrar pouco parece generosidade, mas quem paga a diferença é a própria loja.
+rp Entendo. Vamos olhar custo, despesas e margem com calma antes de qualquer mudança na etiqueta.
+rp Nada de pressa. Se o preço estiver mesmo baixo, preparo uma proposta de ajuste, e o senhor decide.
+rp Uma peça bem cuidada merece um valor à altura. Veja comigo se o número atual a representa.
+rp Prudência, senhor. Antes de subir, confirmemos o que o cliente enxerga de valor nela, para o ajuste ser firme.
+rp É um bom alerta. Posso comparar com peças parecidas da nossa vitrine, e o senhor escolhe o caminho.
+rp Estou de acordo em olhar. A margem é o que mantém a loja de pé, e não devemos abrir mão dela sem querer.
+rp Boa ideia conferir. Se houver folga para subir, subimos com elegância, sem assustar quem já gosta da peça.
+je {robo}, creo que estoy cobrando muy barato
+je Titan, ese precio está bajo, ¿no?
+je ¿será que dejamos el precio demasiado bajo, {robo}?
+je {robo}, ¿estoy perdiendo dinero con este precio?
+je Me parece que el precio está por debajo de lo que debería, {robo}.
+je creo que subestimé esa pieza, {robo}
+je {robo} estoy vendiendo barato, ¿no?
+je ¿esta pieza vale más de lo que cobro, Titan?
+je ¿el precio está bajo para la tienda, {robo}? ayúdame a ver
+je {robo}, ¿será que dejé plata sobre la mesa con este precio?
+je tengo la impresión de que cobré poco, {robo}
+je me parece que estoy cobrando barato, {robo}
+je {robo}, ¿estás de acuerdo en que este valor quedó bajo?
+je demasiado barato para una tienda como la nuestra, ¿{robo}?
+je creo que se podía cobrar más por esto, {robo}
+re Buena percepción, señor. Un precio demasiado bajo corroe el margen y debilita el aire de lujo. Revisemos la cuenta.
+re Puede ser, sí. Dígame qué pieza, y vemos si el precio cubre con holgura todo lo que ella exige.
+re Vale revisar, señor. Cobrar poco parece generosidad, pero quien paga la diferencia es la propia tienda.
+re Entiendo. Miremos costo, gastos y margen con calma antes de cualquier cambio de etiqueta.
+re Nada de prisa. Si el precio realmente está bajo, preparo una propuesta de ajuste, y usted decide.
+re Una pieza bien cuidada merece un valor a su altura. Veamos juntos si el número actual la representa.
+re Prudencia, señor. Antes de subir, confirmemos el valor que el cliente ve en ella, para que el ajuste sea firme.
+re Es una buena alerta. Puedo comparar con piezas parecidas de nuestra vitrina, y usted elige el camino.
+re Estoy de acuerdo en mirar. El margen es lo que mantiene la tienda en pie, y no debemos ceder sin querer.
+re Buena idea revisar. Si hay espacio para subir, subimos con elegancia, sin asustar a quien ya quiere la pieza.

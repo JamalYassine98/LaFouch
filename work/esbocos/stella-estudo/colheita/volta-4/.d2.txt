@@ -1,0 +1,255 @@
+@desconto-para-cliente-fiel|preços e descontos|desconto para cliente fiel|descuento para cliente fiel
+jp {robo}, e um agrado pros clientes fiéis, o que acha?
+jp Titan, quero premiar quem sempre volta, como fazemos?
+jp será que vale dar um desconto pra cliente antigo, {robo}
+jp {robo} como eu valorizo quem compra sempre aqui?
+jp Gostaria de recompensar os clientes fiéis, {robo}. Alguma ideia?
+jp quem volta sempre merece algo, né {robo}?
+jp {robo}, desconto de fidelidade, faz sentido pra nós?
+jp como agradeço o cliente que é de casa? me ajuda {robo}
+jp tô pensando em um benefício pra cliente recorrente
+jp {robo}, vamos criar algo pros clientes de sempre?
+jp me ajuda a pensar num mimo para os fiéis, {robo}
+jp ¿qué hacemos por los clientes que siempre vuelven, {robo}?
+jp clientes antigos merecem preço especial? {robo}
+jp {robo}, fidelidade tem que virar desconto ou pode ser outra coisa?
+jp quero retribuir quem confia na loja, qual o caminho {robo}
+rp É um gesto que vale pensar, senhor. Fidelidade bem tratada traz o cliente de volta, e nem sempre precisa ser desconto.
+rp Concordo com o espírito. Podemos desenhar um benefício claro e limitado, para premiar sem ferir a margem.
+rp Boa ideia, senhor. O importante é a regra ser simples e a mesma para todos, assim ninguém se sente preterido.
+rp Posso preparar algumas opções, do mais discreto ao mais generoso, e o senhor escolhe o que combina com a loja.
+rp Quem volta merece reconhecimento. Um detalhe de cuidado às vezes vale mais que um número na etiqueta.
+rp Vamos com prudência. Primeiro definimos quem conta como cliente fiel, depois o tamanho do agrado, sempre protegendo a margem.
+rp Faz sentido, sim. Uma atenção bem pensada fortalece o vínculo e mantém o ar de luxo.
+rp Gosto da intenção, senhor. Me diga o que o senhor tem em mente e eu ajusto para caber na conta da loja.
+rp Dá para fazer com elegância. Nada muda sem o seu aval, mas posso esboçar caminhos para o senhor olhar.
+rp Retribuir é um bom hábito de negócio. Pensemos em algo que o cliente sinta e que a loja consiga sustentar.
+je {robo}, ¿y un detalle para los clientes fieles, qué opinas?
+je Titan, quiero premiar a quien siempre vuelve, ¿cómo lo hacemos?
+je ¿vale la pena dar un descuento al cliente antiguo, {robo}?
+je {robo} ¿cómo valoro a quien compra siempre aquí?
+je Quisiera recompensar a los clientes fieles, {robo}. ¿Alguna idea?
+je quien siempre vuelve merece algo, ¿no {robo}?
+je {robo}, descuento de fidelidad, ¿tiene sentido para nosotros?
+je ¿cómo agradezco al cliente que es de la casa? ayúdame {robo}
+je estoy pensando en un beneficio para el cliente recurrente
+je {robo}, ¿creamos algo para los clientes de siempre?
+je ayúdame a pensar en un detalle para los fieles, {robo}
+je ¿qué hacemos por los clientes que siempre regresan, {robo}?
+je ¿los clientes antiguos merecen un precio especial? {robo}
+je {robo}, ¿la fidelidad debe volverse descuento o puede ser otra cosa?
+je quiero devolver la confianza a quien confía en la tienda, ¿cuál es el camino {robo}?
+re Es un gesto que vale pensar, señor. La fidelidad bien tratada trae al cliente de vuelta, y no siempre necesita ser descuento.
+re Coincido con el espíritu. Podemos diseñar un beneficio claro y limitado, para premiar sin herir el margen.
+re Buena idea, señor. Lo importante es que la regla sea simple y la misma para todos, así nadie se siente relegado.
+re Puedo preparar algunas opciones, de la más discreta a la más generosa, y usted elige la que combine con la tienda.
+re Quien vuelve merece reconocimiento. Un detalle de cuidado a veces vale más que un número en la etiqueta.
+re Vayamos con prudencia. Primero definimos quién cuenta como cliente fiel, luego el tamaño del detalle, siempre protegiendo el margen.
+re Tiene sentido, sí. Una atención bien pensada fortalece el vínculo y mantiene el aire de lujo.
+re Me gusta la intención, señor. Dígame qué tiene en mente y lo ajusto para que quepa en la cuenta de la tienda.
+re Se puede hacer con elegancia. Nada cambia sin su visto bueno, pero puedo esbozar caminos para que usted los mire.
+re Devolver es un buen hábito de negocio. Pensemos en algo que el cliente sienta y que la tienda pueda sostener.
+@desconto-por-pagar-a-vista|preços e descontos|desconto por pagar à vista|descuento por pago al contado
+jp {robo}, dar desconto pra quem paga à vista, vale?
+jp Titan, e se eu desse um descontinho no pagamento à vista?
+jp pagou na hora, ganha desconto? o que acha {robo}
+jp {robo} me ajuda a decidir sobre desconto à vista
+jp Seria interessante oferecer desconto no pagamento à vista, {robo}?
+jp quem paga em dinheiro merece abatimento, {robo}?
+jp desconto à vista compensa pra gente, {robo}?
+jp {robo}, vale a pena incentivar o pagamento à vista?
+jp tô pensando em desconto no pix, Titan, o que acha
+jp e um desconto para pagamento imediato, {robo}?
+jp qual o risco de dar desconto à vista? {robo}
+jp ¿damos descuento por pago al contado, {robo}?
+jp {robo} opina: pagamento à vista com desconto, sim ou não
+jp preciso de uma opinião sobre desconto por pagar na hora
+jp {robo}, o pagamento à vista ajuda o caixa, mas e a margem?
+rp Faz sentido pensar nisso, senhor. Receber na hora ajuda o caixa, mas o desconto precisa caber dentro da margem.
+rp Pode valer a pena, desde que seja um abatimento pequeno e claro, para não ensinar o cliente a esperar sempre desconto.
+rp O risco é acostumar o cliente. Se for regra fixa e simples, o senhor controla o efeito.
+rp Boa ideia para estudar. Comparo o que a loja ganha em segurança com o que perde no preço, e o senhor decide.
+rp Ajuda o caixa, sim, e reduz preocupações com taxas. Mas o tamanho do desconto precisa de conta cuidadosa.
+rp Concordo em avaliar, senhor. Primeiro vemos quanto custa cada forma de receber, depois definimos o abatimento.
+rp Eu seria prudente. Um desconto à vista bem delimitado é útil, um desconto largo vira hábito caro.
+rp Posso montar a conta dos dois lados, senhor, e o senhor vê se o benefício compensa.
+rp É uma prática comum e razoável. O ponto é dar um valor que agrade o cliente sem machucar a margem.
+rp Nada será mudado sem o seu aval. Se quiser, esboço uma regra e o senhor ajusta o que achar justo.
+je {robo}, ¿vale la pena dar descuento a quien paga al contado?
+je Titan, ¿y si diera un descuentito por pago al contado?
+je ¿pagó al momento, gana descuento? ¿qué opinas {robo}?
+je {robo} ayúdame a decidir sobre el descuento por pago al contado
+je ¿Sería interesante ofrecer descuento por pago al contado, {robo}?
+je ¿quien paga en efectivo merece una rebaja, {robo}?
+je ¿el descuento al contado nos conviene, {robo}?
+je {robo}, ¿conviene incentivar el pago al contado?
+je estoy pensando en un descuento por transferencia, Titan, ¿qué opinas?
+je ¿y un descuento por pago inmediato, {robo}?
+je ¿cuál es el riesgo de dar descuento al contado? {robo}
+je {robo} opina: pago al contado con descuento, ¿sí o no?
+je necesito una opinión sobre el descuento por pagar en el acto
+je {robo}, el pago al contado ayuda a la caja, ¿pero y el margen?
+je {robo}, ¿le damos un beneficio a quien paga rápido?
+re Tiene sentido pensarlo, señor. Cobrar en el acto ayuda a la caja, pero el descuento debe caber dentro del margen.
+re Puede valer la pena, siempre que sea una rebaja pequeña y clara, para no enseñar al cliente a esperar siempre descuento.
+re El riesgo es acostumbrar al cliente. Con una regla fija y simple, usted controla el efecto.
+re Buena idea para estudiar. Comparo lo que la tienda gana en seguridad con lo que pierde en precio, y usted decide.
+re Ayuda a la caja, sí, y reduce preocupaciones con comisiones. Pero el tamaño del descuento necesita una cuenta cuidadosa.
+re Coincido en evaluar, señor. Primero vemos cuánto cuesta cada forma de cobrar, luego definimos la rebaja.
+re Yo sería prudente. Un descuento al contado bien delimitado es útil, uno amplio se vuelve un hábito caro.
+re Puedo armar la cuenta de los dos lados, señor, y usted ve si el beneficio compensa.
+re Es una práctica común y razonable. El punto es dar un valor que agrade al cliente sin lastimar el margen.
+re Nada se cambiará sin su visto bueno. Si quiere, esbozo una regla y usted ajusta lo que le parezca justo.
+@desconto-na-segunda-peca|preços e descontos|desconto na segunda peça|descuento en la segunda pieza
+jp {robo}, e se a segunda peça tivesse um desconto?
+jp Titan, quero fazer 'leve duas' pros clientes, pode ser?
+jp compre uma e a outra sai mais barata, o que acha {robo}
+jp {robo} me ajuda a pensar numa oferta de segunda peça
+jp Gostaria de oferecer vantagem ao cliente que leva dois itens, {robo}.
+jp vale fazer desconto na segunda unidade? {robo}
+jp {robo}, leve dois e pague menos, funciona pra loja?
+jp quero incentivar o cliente a levar mais de uma peça
+jp e uma condição especial pra quem compra duas, Titan?
+jp {robo}, como faço o cliente levar mais de um?
+jp oferta de duas peças, é boa ideia {robo}?
+jp ¿y si la segunda pieza tuviera descuento, {robo}?
+jp {robo} opina sobre desconto no segundo item
+jp tô querendo vender em dupla, {robo}, como estruturar?
+jp {robo}, o que acha de combinar duas peças com um preço melhor?
+rp Pode funcionar bem, senhor. Quem leva duas peças aumenta o valor da venda, e o desconto na segunda pode caber na margem.
+rp Boa estratégia, desde que a conta feche. Preciso entender o custo das duas peças para sugerir um abatimento seguro.
+rp Prefiro uma condição bem definida e curta, senhor. Assim a oferta anima o cliente sem virar regra permanente.
+rp Vale estruturar com cuidado. O desconto da segunda deve ser menor do que a margem que sobra, senão a venda vira prejuízo.
+rp É uma ideia clássica e elegante, senhor. Podemos pensar em quais peças combinam, para a dupla fazer sentido.
+rp Posso esboçar duas ou três formas de oferta, e o senhor vê qual se encaixa melhor no estilo da loja.
+rp Funciona quando o cliente percebe vantagem real. Quero que o benefício seja claro, sem parecer liquidação.
+rp Ótimo ponto. Primeiro conferimos a margem das peças, depois decidimos o tamanho do incentivo.
+rp Nada será aplicado sem a sua palavra. Me conte o que o senhor imagina e eu organizo os números.
+rp Faz sentido. Peça que se completa com outra vende melhor, e o desconto fica como convite, não como necessidade.
+je {robo}, ¿y si la segunda pieza tuviera descuento?
+je Titan, quiero hacer un 'llévate dos' para los clientes, ¿se puede?
+je compra una y la otra sale más barata, ¿qué opinas {robo}?
+je {robo} ayúdame a pensar en una oferta de segunda pieza
+je Quisiera ofrecer una ventaja al cliente que lleva dos artículos, {robo}.
+je ¿vale la pena hacer descuento en la segunda unidad? {robo}
+je {robo}, llévate dos y paga menos, ¿funciona para la tienda?
+je quiero incentivar al cliente a llevar más de una pieza
+je ¿y una condición especial para quien compra dos, Titan?
+je {robo}, ¿cómo hago que el cliente lleve más de uno?
+je oferta de dos piezas, ¿es buena idea {robo}?
+je {robo} opina sobre el descuento en el segundo artículo
+je quiero vender en pareja, {robo}, ¿cómo lo estructuro?
+je {robo}, ¿qué te parece combinar dos piezas con un precio mejor?
+je {robo}, ¿armamos una oferta para quien lleve dos?
+re Puede funcionar bien, señor. Quien lleva dos piezas aumenta el valor de la venta, y el descuento en la segunda puede caber en el margen.
+re Buena estrategia, siempre que la cuenta cierre. Necesito entender el costo de las dos piezas para sugerir una rebaja segura.
+re Prefiero una condición bien definida y corta, señor. Así la oferta anima al cliente sin volverse regla permanente.
+re Vale estructurarlo con cuidado. El descuento de la segunda debe ser menor que el margen que queda, si no la venta se vuelve pérdida.
+re Es una idea clásica y elegante, señor. Podemos pensar qué piezas combinan, para que la pareja tenga sentido.
+re Puedo esbozar dos o tres formas de oferta, y usted ve cuál encaja mejor con el estilo de la tienda.
+re Funciona cuando el cliente percibe una ventaja real. Quiero que el beneficio sea claro, sin parecer liquidación.
+re Buen punto. Primero revisamos el margen de las piezas, luego decidimos el tamaño del incentivo.
+re Nada se aplicará sin su palabra. Cuénteme lo que imagina y yo organizo los números.
+re Tiene sentido. Una pieza que se completa con otra vende mejor, y el descuento queda como invitación, no como necesidad.
+@liquidacao-de-fim-de-estacao|preços e descontos|liquidação de fim de estação|liquidación de fin de temporada
+jp {robo}, tô pensando numa liquidação de fim de estação
+jp Titan, hora de fazer liquidação?
+jp vale fazer queima de estoque agora, {robo}?
+jp {robo} me ajuda a montar uma liquidação
+jp Gostaria de avaliar uma liquidação para limpar a vitrine, {robo}.
+jp o que vc acha de uma liquidação, {robo}?
+jp fim de estação chegando, liquida ou segura, {robo}
+jp {robo}, liquidação combina com o jeito da loja?
+jp quero abrir espaço pra coleção nova, faço liquidação?
+jp preciso girar peças antigas, Titan, como faço
+jp {robo}, será que uma liquidação desvaloriza a marca?
+jp ¿hacemos una liquidación de fin de temporada, {robo}?
+jp liquidar ou esperar mais um pouco, {robo}?
+jp {robo} dá uma força pra eu decidir sobre liquidar
+jp como fazer saldão sem perder o ar de luxo, {robo}?
+rp É uma decisão delicada, senhor. Liquidar abre espaço e gira o estoque, mas precisa ser feito sem arranhar o ar de luxo.
+rp Podemos fazer em formato discreto, como uma seleção especial, em vez de uma queima chamativa.
+rp Antes de decidir, quero ver o que está parado e o que ainda vende bem, para o senhor escolher o que entra.
+rp Minha prudência diz para liquidar só o que realmente precisa sair, e proteger as peças que sustentam a imagem da loja.
+rp Boa hora para pensar nisso, senhor. Esperar demais também custa, porque peça parada é dinheiro parado.
+rp Posso estruturar uma proposta com limite de tempo e de peças, para a liquidação não virar hábito.
+rp Liquidação bem feita pode até reforçar a marca. A chave é o tom da comunicação, sempre elegante e sem exagero.
+rp Vamos com ordem. Primeiro a lista do que sairia, depois o desconto que a margem aguenta, e por fim o jeito de comunicar.
+rp Nada acontece sem o seu sim, senhor. Mas já posso organizar o raciocínio para o senhor decidir com calma.
+rp Entendo a pressa de abrir espaço. Só não queremos vender abaixo do que a peça merece por impulso.
+je {robo}, estoy pensando en una liquidación de fin de temporada
+je Titan, ¿es hora de hacer liquidación?
+je ¿conviene hacer remate de inventario ahora, {robo}?
+je {robo} ayúdame a armar una liquidación
+je Quisiera evaluar una liquidación para despejar la vitrina, {robo}.
+je ¿qué opinas de una liquidación, {robo}?
+je se acerca el fin de temporada, ¿liquido o espero, {robo}?
+je {robo}, ¿la liquidación combina con el estilo de la tienda?
+je quiero abrir espacio para la colección nueva, ¿hago liquidación?
+je necesito rotar piezas antiguas, Titan, ¿cómo lo hago?
+je {robo}, ¿una liquidación desvaloriza la marca?
+je ¿liquidar o esperar un poco más, {robo}?
+je {robo} échame una mano para decidir si liquidar
+je ¿cómo hacer un remate sin perder el aire de lujo, {robo}?
+je {robo}, ¿qué hacemos con lo que quedó de la temporada?
+re Es una decisión delicada, señor. Liquidar abre espacio y rota el inventario, pero debe hacerse sin rayar el aire de lujo.
+re Podemos hacerlo en formato discreto, como una selección especial, en vez de un remate llamativo.
+re Antes de decidir, quiero ver qué está parado y qué todavía se vende bien, para que usted elija lo que entra.
+re Mi prudencia dice que liquidemos solo lo que realmente debe salir, y protejamos las piezas que sostienen la imagen de la tienda.
+re Buen momento para pensarlo, señor. Esperar demasiado también cuesta, porque una pieza parada es dinero parado.
+re Puedo estructurar una propuesta con límite de tiempo y de piezas, para que la liquidación no se vuelva hábito.
+re Una liquidación bien hecha puede incluso reforzar la marca. La clave es el tono de la comunicación, siempre elegante y sin exagerar.
+re Vamos con orden. Primero la lista de lo que saldría, luego el descuento que el margen aguanta, y por último la forma de comunicar.
+re Nada ocurre sin su sí, señor. Pero ya puedo organizar el razonamiento para que usted decida con calma.
+re Entiendo la prisa por abrir espacio. Solo que no queremos vender por debajo de lo que la pieza merece por impulso.
+@combo-de-armacao-e-lente|preços e descontos|combo de armação e lente|combo de montura y lente
+jp {robo}, e um combo de armação com lente?
+jp Titan, quero montar um pacote armação mais lente
+jp que tal um kit com armação e lente, {robo}?
+jp {robo} me ajuda a pensar num combo pra vender melhor
+jp Gostaria de criar um pacote completo para o cliente, {robo}.
+jp vale a pena vender armação e lente juntas com preço fechado?
+jp {robo}, pacote fechado ajuda ou atrapalha as vendas?
+jp quero facilitar a vida do cliente com um combo, {robo}
+jp como eu monto um combo sem perder margem, Titan?
+jp {robo}, o cliente gosta de pacote? me diz
+jp ideia de combo para o cliente não pensar muito, {robo}
+jp ¿qué tal un paquete de montura con lente, {robo}?
+jp {robo} opina: oferta combinada vale ou não?
+jp tô pensando em um pacote pronto, {robo}, por onde começo
+jp {robo}, juntar armação e lente num preço só, faz sentido?
+rp Faz muito sentido, senhor. O cliente decide mais fácil quando vê o conjunto pronto, e a loja ganha previsibilidade.
+rp Combo é bom quando é simples de entender. Precisamos que a conta feche com folga em cada parte do pacote.
+rp Posso esboçar algumas formas de combinar, do mais enxuto ao mais completo, e o senhor escolhe o que representa a loja.
+rp Quero conferir a margem de cada item separado antes de somar, para o pacote não esconder um prejuízo.
+rp Para começar, imagine quem é o cliente do combo. Quando sabemos para quem é, o resto se organiza com naturalidade.
+rp Ajuda a vender, sim, desde que o cliente continue sentindo que escolheu com cuidado, e não que foi empurrado.
+rp É uma boa maneira de elevar o valor da venda. Só vale se o preço fechado não ficar abaixo do que as partes pedem.
+rp Vamos desenhar com calma. Primeiro o que entra no pacote, depois a margem, e por último o nome e o jeito de apresentar.
+rp Nada será aplicado sem o seu aval, senhor. Eu preparo a proposta e o senhor ajusta o que quiser.
+rp Gosto da ideia. Um pacote elegante, bem apresentado, comunica cuidado e ainda protege o nosso padrão.
+je {robo}, ¿y un combo de montura con lente?
+je Titan, quiero armar un paquete montura más lente
+je ¿qué tal un kit con montura y lente, {robo}?
+je {robo} ayúdame a pensar en un combo para vender mejor
+je Quisiera crear un paquete completo para el cliente, {robo}.
+je ¿vale la pena vender montura y lente juntas con precio cerrado?
+je {robo}, ¿el paquete cerrado ayuda o perjudica las ventas?
+je quiero facilitarle la vida al cliente con un combo, {robo}
+je ¿cómo armo un combo sin perder margen, Titan?
+je {robo}, ¿al cliente le gustan los paquetes? dime
+je idea de combo para que el cliente no piense tanto, {robo}
+je {robo}, ¿juntar montura y lente en un solo precio tiene sentido?
+je tengo en mente un paquete listo, {robo}, ¿por dónde empiezo?
+je {robo}, ¿armamos un combo para quien compra todo junto?
+je {robo}, ¿cómo presento un paquete sin que parezca barato?
+re Tiene mucho sentido, señor. El cliente decide más fácil cuando ve el conjunto listo, y la tienda gana previsibilidad.
+re Un combo es bueno cuando es simple de entender. Necesitamos que la cuenta cierre con holgura en cada parte del paquete.
+re Puedo esbozar algunas formas de combinar, de la más sencilla a la más completa, y usted elige la que represente a la tienda.
+re Quiero revisar el margen de cada artículo por separado antes de sumar, para que el paquete no esconda una pérdida.
+re Para empezar, imagine quién es el cliente del combo. Cuando sabemos para quién es, lo demás se organiza con naturalidad.
+re Ayuda a vender, sí, siempre que el cliente siga sintiendo que eligió con cuidado, y no que lo empujaron.
+re Es una buena manera de elevar el valor de la venta. Solo vale si el precio cerrado no queda bajo lo que las partes piden.
+re Vamos a diseñarlo con calma. Primero lo que entra en el paquete, luego el margen, y por último el nombre y la forma de presentarlo.
+re Nada se aplicará sin su visto bueno, señor. Yo preparo la propuesta y usted ajusta lo que quiera.
+re Me gusta la idea. Un paquete elegante, bien presentado, comunica cuidado y además protege nuestro nivel.

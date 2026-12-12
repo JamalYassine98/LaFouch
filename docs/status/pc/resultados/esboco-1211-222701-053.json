@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:39:28",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.1,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:51:24",
+ "minutos": 11.7,
+ "resumo": "Escrevi as 50 situações novas do Titan, ofício \"titan\", categoria \"trabalho\", nos dois idiomas. Fizeram commit e push no ramo `pc/esboco/esboco-1211-222701-053`.\n\n- **Arquivos:** `work/esbocos/stella-estudo/colheita/volta-4/titan-trabalho-pt.jsonl` e `titan-trabalho-es.jsonl`. Têm as mesmas 50 chaves, e cada situação traz 15 jeitos e 10 respostas.\n- **Grupos:** preços e descontos (19 situações), contas e gastos (16) e as decisões da loja (15).\n- **Conferência feita com script Python:**\n  - Todas as linhas são JSON válido.\n  - Nenhuma chave se repete, nem entre as 986 do `chaves.txt` nem dentro dos meus arquivos.\n  - Não há dígito nas respostas, nenhuma passa de 25 palavras, e nenhuma tem símbolo (tirei dois pontos e ponto e vírgula).\n  - O pt usa só \"senhor\" e o es só \"señor\".\n  - Troquei o nome \"Titan\" por `{robo}` nos jeitos.\n  - Não rodei provas nem testes do projeto, como mandado.\n- **O que ficou de fora:** as situações que só se respondem com um fato (resumo de gastos, margem de uma peça, preço, estoque, câmbio do dia). As respostas só ajudam, explicam o passo ou pedem o que falta.\n- **Pontos de atenção:**\n  - Troquei uma chave repetida, `concorrente-baixou-o-preco`, por `rival-vendendo-mais-barato`.\n  - Algumas respostas dizem \"nada será mudado sem o seu aval\", promessa de não agir sem ordem. Não considerei isso fato inventado.\n  - Deixei na pasta `volta-4` uns arquivos auxiliares ocultos que não foram commitados: `.d1` a `.d7.txt`, `.monta.py`, `.confere.py`, `.fix*.py` e `.chaves.txt`. Dá para apagar.\n- **Não precisa do dono nem da sessão.**",
+ "voltas": 41,
+ "custo_usd": 1.8763416,
+ "tokens": {
+  "input_tokens": 72,
+  "cache_creation_input_tokens": 133687,
+  "cache_read_input_tokens": 3433896,
+  "output_tokens": 1165,
+  "falas": 36
+ }
 }

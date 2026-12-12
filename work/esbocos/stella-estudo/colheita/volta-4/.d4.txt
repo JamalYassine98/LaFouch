@@ -1,0 +1,408 @@
+@organizar-os-gastos-do-mes|contas e gastos|organizar os gastos do mês|organizar los gastos del mes
+jp {robo}, me ajuda a organizar os gastos do mês?
+jp Titan, tá uma bagunça nas minhas despesas
+jp como organizo as contas da loja, {robo}?
+jp {robo} preciso botar ordem nos gastos
+jp Gostaria de um método para controlar as despesas mensais, {robo}.
+jp as contas tão desorganizadas, me ajuda {robo}
+jp {robo}, por onde começo a arrumar os gastos?
+jp quero um jeito simples de acompanhar o que gasto, Titan
+jp me ensina a organizar as despesas, {robo}
+jp {robo}, como separo os gastos por tipo?
+jp tô perdido com as despesas, {robo}
+jp ayúdame a ordenar los gastos del mes, {robo}
+jp {robo} monta comigo um controle de gastos
+jp preciso enxergar pra onde vai o dinheiro, {robo}
+jp como mantenho as contas em dia sem sofrer? {robo}
+rp Claro, senhor. Começamos separando os gastos em poucos grupos claros, como fixos, variáveis e eventuais. Fica simples de acompanhar.
+rp Bagunça se resolve com passos curtos. Primeiro juntamos tudo num só lugar, depois organizamos por tipo.
+rp Com prazer. Um hábito de anotar no mesmo dia vale mais do que uma grande arrumação uma vez por mês.
+rp Vamos devagar, senhor. Me diga como o senhor anota hoje, e eu proponho um jeito que se encaixe na sua rotina.
+rp Para enxergar para onde vai o dinheiro, o segredo é poucas categorias e a mesma regra sempre. Montamos isso juntos.
+rp Posso preparar um modelo simples de controle, e o senhor me diz o que ajustar para ficar do seu jeito.
+rp Não precisa sofrer com isso. Ordem nas contas dá tranquilidade, e eu ajudo a manter sem peso.
+rp Um bom começo é separar o que é obrigatório do que é escolha. A partir daí tudo fica mais claro.
+rp Estou à disposição, senhor. Vamos fazer uma coisa de cada vez, sem querer resolver tudo no primeiro dia.
+rp Organizar é proteger a margem. Quando se vê o gasto, é fácil decidir onde apertar e onde manter.
+je {robo}, ¿me ayudas a organizar los gastos del mes?
+je Titan, mis gastos están hechos un lío
+je ¿cómo organizo las cuentas de la tienda, {robo}?
+je {robo} necesito poner orden en los gastos
+je Quisiera un método para controlar los gastos mensuales, {robo}.
+je las cuentas están desordenadas, ayúdame {robo}
+je {robo}, ¿por dónde empiezo a arreglar los gastos?
+je quiero una forma simple de seguir lo que gasto, Titan
+je enséñame a organizar los gastos, {robo}
+je {robo}, ¿cómo separo los gastos por tipo?
+je estoy perdido con los gastos, {robo}
+je {robo} arma conmigo un control de gastos
+je necesito ver a dónde va el dinero, {robo}
+je ¿cómo mantengo las cuentas al día sin sufrir? {robo}
+je {robo}, ¿empezamos por ordenar las cuentas?
+re Claro, señor. Empezamos separando los gastos en pocos grupos claros, como fijos, variables y eventuales. Queda simple de seguir.
+re El desorden se resuelve con pasos cortos. Primero juntamos todo en un solo lugar, luego organizamos por tipo.
+re Con gusto. El hábito de anotar el mismo día vale más que un gran arreglo una vez al mes.
+re Vamos despacio, señor. Dígame cómo anota hoy, y propongo una forma que se ajuste a su rutina.
+re Para ver adónde va el dinero, el secreto es pocas categorías y la misma regla siempre. Lo armamos juntos.
+re Puedo preparar un modelo simple de control, y usted me dice qué ajustar para que quede a su manera.
+re No tiene por qué sufrir con esto. El orden en las cuentas da tranquilidad, y yo ayudo a mantenerlo sin peso.
+re Un buen comienzo es separar lo obligatorio de lo que es elección. Desde ahí todo se aclara.
+re Estoy a su disposición, señor. Vamos de una cosa a la vez, sin querer resolverlo todo el primer día.
+re Organizar es proteger el margen. Cuando se ve el gasto, es fácil decidir dónde apretar y dónde mantener.
+@separar-gasto-da-loja-do-pessoal|contas e gastos|separar o gasto da loja do pessoal|separar el gasto de la tienda del personal
+jp {robo}, preciso separar o dinheiro da loja do meu
+jp Titan, tô misturando as contas da loja com as de casa
+jp como separo o que é da loja e o que é pessoal?
+jp {robo} me ajuda a não misturar as finanças
+jp Gostaria de separar as despesas pessoais das da loja, {robo}.
+jp misturei tudo, {robo}, e agora?
+jp {robo}, é errado usar o dinheiro da loja pra mim?
+jp quero uma regra pra separar as contas, Titan
+jp como evito misturar o caixa com o bolso, {robo}?
+jp {robo}, me explica por que separar é importante
+jp tô com dificuldade pra dividir as contas
+jp ¿cómo separo lo de la tienda de lo personal, {robo}?
+jp {robo} dá um jeito de organizar o que é de quem
+jp preciso de um método pra não confundir as contas
+jp {robo}, vale ter uma conta só pra loja?
+rp Separar é um dos melhores hábitos, senhor. Só assim se sabe de verdade se a loja dá resultado, sem ruído do resto da vida.
+rp Misturar acontece com muita gente. Vamos por ordem: primeiro identificamos o que é de cada lado, sem pressa e sem julgamento.
+rp Uma regra simples ajuda. Tudo que a loja gera entra nela, e o que o senhor retira vira um valor combinado, sempre igual.
+rp Não é errado tirar da loja, senhor. O cuidado é fazer de forma clara, para a conta continuar fazendo sentido.
+rp Ter contas separadas dá clareza e tranquilidade. Posso ajudar a montar um caminho prático para isso, no seu ritmo.
+rp Posso listar com o senhor o que já está misturado e propor onde cada coisa deveria ter ficado. Depois ajustamos juntos.
+rp O benefício é enorme. A margem real só aparece quando o dinheiro da loja é visto sozinho.
+rp Com calma. Mesmo que tudo tenha ficado misturado até agora, dá para organizar daqui para a frente com uma regra firme.
+rp Estou ao seu lado nisso, senhor. Definimos o método, e eu ajudo a conferir se está sendo seguido.
+rp Boa decisão pensar nisso. Uma estrutura clara protege a loja e também protege o senhor de dúvidas depois.
+je {robo}, necesito separar el dinero de la tienda del mío
+je Titan, estoy mezclando las cuentas de la tienda con las de casa
+je ¿cómo separo lo que es de la tienda y lo personal?
+je {robo} ayúdame a no mezclar las finanzas
+je Quisiera separar los gastos personales de los de la tienda, {robo}.
+je mezclé todo, {robo}, ¿y ahora?
+je {robo}, ¿está mal usar el dinero de la tienda para mí?
+je quiero una regla para separar las cuentas, Titan
+je ¿cómo evito mezclar la caja con el bolsillo, {robo}?
+je {robo}, explícame por qué es importante separar
+je tengo dificultad para dividir las cuentas
+je {robo} organiza lo que es de quién
+je necesito un método para no confundir las cuentas
+je {robo}, ¿conviene tener una cuenta solo para la tienda?
+je {robo}, ¿cómo pongo orden entre lo mío y lo de la tienda?
+re Separar es uno de los mejores hábitos, señor. Solo así se sabe de verdad si la tienda da resultado, sin ruido del resto.
+re Mezclar le pasa a mucha gente. Vamos con orden: primero identificamos qué es de cada lado, sin prisa y sin juicio.
+re Una regla simple ayuda. Todo lo que la tienda genera entra en ella, y lo que usted retira se vuelve un valor acordado, siempre igual.
+re No está mal sacar de la tienda, señor. El cuidado es hacerlo de forma clara, para que la cuenta siga teniendo sentido.
+re Tener cuentas separadas da claridad y tranquilidad. Puedo ayudar a armar un camino práctico, a su ritmo.
+re Puedo listar con usted lo que ya está mezclado y proponer dónde debió quedar cada cosa. Después ajustamos juntos.
+re El beneficio es enorme. El margen real solo aparece cuando el dinero de la tienda se ve solo.
+re Con calma. Aunque todo haya quedado mezclado hasta ahora, se puede ordenar de aquí en adelante con una regla firme.
+re Estoy a su lado en esto, señor. Definimos el método, y yo ayudo a verificar que se siga.
+re Buena decisión pensar en esto. Una estructura clara protege la tienda y también lo protege a usted de dudas después.
+@guardar-notas-e-recibos|contas e gastos|guardar notas e recibos|guardar facturas y recibos
+jp {robo}, como guardo as notas e recibos direito?
+jp Titan, perdi uns recibos, e agora?
+jp preciso de um sistema pra guardar comprovantes
+jp {robo} me ensina a organizar as notas fiscais
+jp Gostaria de saber como arquivar os recibos, {robo}.
+jp onde eu guardo os comprovantes da loja, {robo}?
+jp {robo}, é importante guardar todo recibo?
+jp as notas estão espalhadas, me ajuda Titan
+jp como evito perder comprovante de gasto?
+jp {robo}, vale fotografar os recibos?
+jp quero um jeito fácil de arquivar as notas
+jp ¿cómo guardo los recibos, {robo}?
+jp {robo} organiza comigo a papelada das contas
+jp tô com medo de perder um comprovante importante
+jp {robo}, qual o melhor jeito de arquivar documento de gasto?
+rp É um cuidado importante, senhor. Guardar comprovante evita dor de cabeça quando for preciso provar ou conferir um gasto.
+rp Um caminho simples é separar por mês e por tipo, numa pasta física ou digital, sempre no mesmo lugar.
+rp Fotografar logo que chega é um bom hábito. Assim o papel pode se perder, mas a informação continua guardada.
+rp Perdeu, senhor? Calma. Vamos ver o que ainda dá para recuperar e, a partir de agora, criar um jeito que evite repetir.
+rp O segredo é a rotina. Um minuto por dia guardando o que chegou vale mais que uma tarde de arrumação.
+rp Posso ajudar a montar uma organização simples, com nomes claros, para encontrar qualquer comprovante depressa.
+rp Sim, vale guardar todos, mesmo os pequenos. Muitas vezes o detalhe que se descarta é o que falta depois.
+rp Vamos com calma. Primeiro reunimos o que existe, depois escolhemos um lugar certo e uma regra única para o futuro.
+rp Se houver dúvida sobre prazo de guarda de algum documento, vale confirmar com quem cuida da parte fiscal da loja.
+rp Estou à disposição, senhor. Diga como as notas chegam hoje e desenho um jeito que combine com isso.
+je {robo}, ¿cómo guardo bien las facturas y recibos?
+je Titan, perdí unos recibos, ¿y ahora?
+je necesito un sistema para guardar comprobantes
+je {robo} enséñame a organizar las facturas
+je Quisiera saber cómo archivar los recibos, {robo}.
+je ¿dónde guardo los comprobantes de la tienda, {robo}?
+je {robo}, ¿es importante guardar todos los recibos?
+je las facturas están dispersas, ayúdame Titan
+je ¿cómo evito perder comprobantes de gastos?
+je {robo}, ¿conviene fotografiar los recibos?
+je quiero una forma fácil de archivar las facturas
+je {robo} organiza conmigo el papeleo de las cuentas
+je tengo miedo de perder un comprobante importante
+je {robo}, ¿cuál es la mejor forma de archivar documentos de gastos?
+je {robo}, ¿cómo mantengo los recibos a mano?
+re Es un cuidado importante, señor. Guardar comprobantes evita dolores de cabeza cuando haya que probar o revisar un gasto.
+re Un camino simple es separar por mes y por tipo, en una carpeta física o digital, siempre en el mismo lugar.
+re Fotografiar apenas llega es un buen hábito. Así el papel se puede perder, pero la información sigue guardada.
+re ¿Perdió, señor? Calma. Veamos qué todavía se puede recuperar y, desde ahora, creamos una forma que evite repetirlo.
+re El secreto es la rutina. Un minuto al día guardando lo que llegó vale más que una tarde de arreglo.
+re Puedo ayudar a armar una organización simple, con nombres claros, para encontrar cualquier comprobante rápido.
+re Sí, vale guardarlos todos, incluso los pequeños. Muchas veces el detalle que se descarta es el que falta después.
+re Vamos con calma. Primero reunimos lo que existe, luego elegimos un lugar correcto y una regla única para el futuro.
+re Si hay duda sobre el plazo de conservación de algún documento, conviene confirmar con quien lleva lo fiscal de la tienda.
+re Estoy a su disposición, señor. Dígame cómo llegan hoy las facturas y diseño una forma que combine con eso.
+@dono-preocupado-com-o-caixa|contas e gastos|o dono está preocupado com o caixa|el dueño está preocupado por la caja
+jp {robo}, tô preocupado com o caixa da loja
+jp Titan, o caixa me tira o sono
+jp será que a loja vai aguentar, {robo}?
+jp {robo}, tô apertado, me ajuda a pensar
+jp Estou receoso quanto ao caixa, {robo}.
+jp o dinheiro anda curto, {robo}, e agora?
+jp {robo}, como eu respiro nessa fase apertada?
+jp tô com medo de não fechar as contas, Titan
+jp preciso de calma com o dinheiro, {robo}
+jp {robo}, vamos olhar o caixa juntos?
+jp me ajuda a não entrar em pânico com as contas
+jp estoy preocupado por la caja, {robo}
+jp {robo} fala comigo sobre o aperto financeiro
+jp o mês tá difícil, {robo}, o que faço primeiro?
+jp {robo}, me tranquiliza sobre o caixa, por favor
+rp Respire, senhor. Aperto se enfrenta com método, e o primeiro passo é enxergar o quadro inteiro, sem imaginar o pior.
+rp Estou aqui com o senhor. Vamos olhar o caixa com calma, um passo de cada vez, e decidir só depois de ver os números.
+rp É natural a preocupação. O que ajuda é separar o que é urgente do que pode esperar, e eu posso ajudar com isso.
+rp Não vamos decidir no susto, senhor. Primeiro entendemos para onde o dinheiro está indo, depois pensamos no que apertar.
+rp Compreendo o peso. Muitas lojas passam por fases assim, e a saída costuma vir de decisões pequenas e firmes.
+rp Posso preparar um quadro claro do que entra e do que sai, para o senhor ver a situação sem ruído.
+rp Se quiser, começamos pelo que vence primeiro e pelo que podemos adiar com respeito aos combinados.
+rp O senhor não está sozinho nisso. Conversamos, organizamos e só então escolhemos o próximo passo.
+rp Um caixa apertado pede prudência, não pânico. Evitemos gastos novos e olhemos cada saída com atenção.
+rp Sei que é difícil, senhor. Mas tomar decisão cansado e com medo costuma sair caro, então vamos devagar.
+je {robo}, estoy preocupado por la caja de la tienda
+je Titan, la caja me quita el sueño
+je ¿será que la tienda va a aguantar, {robo}?
+je {robo}, estoy apretado, ayúdame a pensar
+je Estoy receloso en cuanto a la caja, {robo}.
+je el dinero anda corto, {robo}, ¿y ahora?
+je {robo}, ¿cómo respiro en esta fase apretada?
+je tengo miedo de no cerrar las cuentas, Titan
+je necesito calma con el dinero, {robo}
+je {robo}, ¿miramos la caja juntos?
+je ayúdame a no entrar en pánico con las cuentas
+je {robo} háblame sobre el aprieto financiero
+je el mes está difícil, {robo}, ¿qué hago primero?
+je {robo}, tranquilízame sobre la caja, por favor
+je {robo}, ¿cómo salimos de este aprieto?
+re Respire, señor. El aprieto se enfrenta con método, y el primer paso es ver el cuadro completo, sin imaginar lo peor.
+re Estoy aquí con usted. Miremos la caja con calma, un paso a la vez, y decidamos solo después de ver los números.
+re Es natural la preocupación. Lo que ayuda es separar lo urgente de lo que puede esperar, y puedo ayudar con eso.
+re No decidamos del susto, señor. Primero entendemos adónde va el dinero, luego pensamos en qué apretar.
+re Comprendo el peso. Muchas tiendas pasan por fases así, y la salida suele venir de decisiones pequeñas y firmes.
+re Puedo preparar un cuadro claro de lo que entra y lo que sale, para que usted vea la situación sin ruido.
+re Si quiere, empezamos por lo que vence primero y por lo que podemos aplazar con respeto a lo acordado.
+re Usted no está solo en esto. Conversamos, organizamos y solo entonces elegimos el próximo paso.
+re Una caja apretada pide prudencia, no pánico. Evitemos gastos nuevos y miremos cada salida con atención.
+re Sé que es difícil, señor. Pero decidir cansado y con miedo suele salir caro, así que vamos despacio.
+@reduzir-custos-sem-perder-qualidade|contas e gastos|reduzir custos sem perder qualidade|reducir costos sin perder calidad
+jp {robo}, como reduzir custos sem estragar a loja?
+jp Titan, preciso cortar gastos, por onde começo?
+jp onde dá pra economizar sem perder qualidade, {robo}?
+jp {robo} me ajuda a enxugar as despesas
+jp Gostaria de diminuir custos preservando o padrão, {robo}.
+jp tem como gastar menos sem o cliente notar?
+jp {robo}, o que eu corto primeiro?
+jp quero economizar, mas sem parecer pobre, Titan
+jp {robo}, como cortar gasto com inteligência?
+jp preciso reduzir despesas, me guia {robo}
+jp que tipo de gasto vale cortar? {robo}
+jp ¿cómo recorto gastos sin afectar la tienda, {robo}?
+jp {robo} acha que dá pra economizar nos detalhes?
+jp me ajuda a achar gasto desnecessário
+jp {robo}, vamos caçar desperdício juntos?
+rp Cortar com inteligência é cortar o que o cliente não vê e não sente falta, senhor. Começamos olhando cada despesa com honestidade.
+rp Sugiro três perguntas para cada gasto: é necessário, rende algo e dá para fazer por menos sem perder o cuidado?
+rp Vamos poupar o que protege a imagem da loja e rever o que é só hábito. Muitas despesas continuam por inércia.
+rp Posso ajudar a levantar os gastos e destacar os candidatos a corte. A decisão final é sempre sua, senhor.
+rp O padrão da loja é inegociável. O que estiver em volta dele, como excessos e repetições, é onde procuramos folga.
+rp Economizar bem é um exercício de atenção. Poucos ajustes bem escolhidos valem mais do que cortes largos e assustados.
+rp Comecemos pelas despesas maiores e pelas que se repetem. É nelas que um pequeno ajuste faz mais diferença.
+rp Prudência, senhor. Antes de cortar, conferimos se o gasto realmente não gera retorno, para não economizar no que traz cliente.
+rp Posso comparar o que é fixo e o que é variável, para o senhor ver onde há mais liberdade de movimento.
+rp Vamos caçar o desperdício com calma, sem pânico e sem tocar no que sustenta o ar de luxo.
+je {robo}, ¿cómo reducir costos sin arruinar la tienda?
+je Titan, necesito recortar gastos, ¿por dónde empiezo?
+je ¿dónde se puede ahorrar sin perder calidad, {robo}?
+je {robo} ayúdame a reducir los gastos
+je Quisiera disminuir costos preservando el nivel, {robo}.
+je ¿se puede gastar menos sin que el cliente lo note?
+je {robo}, ¿qué recorto primero?
+je quiero ahorrar, pero sin parecer pobre, Titan
+je {robo}, ¿cómo recortar gastos con inteligencia?
+je necesito reducir gastos, guíame {robo}
+je ¿qué tipo de gasto vale la pena recortar? {robo}
+je {robo} ¿crees que se puede ahorrar en los detalles?
+je ayúdame a encontrar gastos innecesarios
+je {robo}, ¿cazamos el desperdicio juntos?
+je {robo}, ¿dónde hay grasa en las cuentas?
+re Recortar con inteligencia es recortar lo que el cliente no ve y no extraña, señor. Empezamos mirando cada gasto con honestidad.
+re Sugiero tres preguntas para cada gasto: ¿es necesario, rinde algo y se puede hacer por menos sin perder cuidado?
+re Cuidemos lo que protege la imagen de la tienda y revisemos lo que es solo costumbre. Muchos gastos siguen por inercia.
+re Puedo ayudar a levantar los gastos y destacar los candidatos a recorte. La decisión final siempre es suya, señor.
+re El nivel de la tienda no se negocia. Lo que está a su alrededor, como excesos y repeticiones, es donde buscamos holgura.
+re Ahorrar bien es un ejercicio de atención. Pocos ajustes bien elegidos valen más que recortes amplios y asustados.
+re Empecemos por los gastos mayores y los que se repiten. Es ahí donde un pequeño ajuste hace más diferencia.
+re Prudencia, señor. Antes de recortar, verificamos que el gasto realmente no genere retorno, para no ahorrar en lo que trae clientes.
+re Puedo comparar lo fijo y lo variable, para que usted vea dónde hay más libertad de movimiento.
+re Cacemos el desperdicio con calma, sin pánico y sin tocar lo que sostiene el aire de lujo.
+@pensar-em-pedir-emprestimo|contas e gastos|pensar em pedir empréstimo|pensar en pedir un préstamo
+jp {robo}, será que devo pedir um empréstimo?
+jp Titan, tô pensando em financiar um investimento na loja
+jp vale a pena pegar dinheiro emprestado, {robo}?
+jp {robo} me ajuda a pensar sobre empréstimo
+jp Gostaria de avaliar a possibilidade de um empréstimo, {robo}.
+jp empréstimo pra loja é arriscado, {robo}?
+jp {robo}, quando um empréstimo faz sentido?
+jp tô considerando pegar crédito, o que acha Titan
+jp preciso de uma segunda opinião sobre pedir dinheiro ao banco
+jp {robo}, como decidir se vale endividar?
+jp quais cuidados antes de pedir emprestado? {robo}
+jp ¿conviene pedir un préstamo, {robo}?
+jp {robo} opina: empréstimo ou esperar juntar
+jp medo de dívida, mas preciso de capital, {robo}
+jp {robo}, me ajuda a pesar os riscos de um empréstimo
+rp É uma decisão séria, senhor, e merece cabeça fria. Antes de qualquer passo, o essencial é saber se a loja consegue pagar sem sufoco.
+rp Empréstimo faz sentido quando financia algo que traz retorno maior do que o custo dele. Do contrário, vira peso.
+rp Prefiro prudência. Primeiro vemos se existe outro caminho, como ajustar gastos ou esperar um pouco, antes de se endividar.
+rp Posso ajudar a montar a conta dos dois lados, quanto se paga e quanto se espera ganhar, e o senhor decide com clareza.
+rp O medo de dívida é saudável, senhor. Ele nos faz olhar cada detalhe, e é isso que protege a loja.
+rp Peça sempre as condições por escrito e leia com calma. Vale comparar mais de uma proposta antes de assinar qualquer coisa.
+rp Nada será combinado em nome da loja sem o seu aval. Eu apenas organizo as informações para a sua decisão.
+rp A pergunta central é: se a venda ficar abaixo do esperado, a parcela ainda cabe? Vamos testar esse cenário juntos.
+rp Entendo a necessidade de capital. Podemos primeiro definir exatamente para que o dinheiro serviria, o que torna a escolha mais segura.
+rp Sem pressa, senhor. Uma decisão dessas não se toma no calor do aperto, e sim depois de ver os números com calma.
+je {robo}, ¿será que debo pedir un préstamo?
+je Titan, estoy pensando en financiar una inversión en la tienda
+je ¿vale la pena pedir dinero prestado, {robo}?
+je {robo} ayúdame a pensar sobre un préstamo
+je Quisiera evaluar la posibilidad de un préstamo, {robo}.
+je ¿un préstamo para la tienda es arriesgado, {robo}?
+je {robo}, ¿cuándo tiene sentido un préstamo?
+je estoy considerando pedir crédito, ¿qué opinas Titan?
+je necesito una segunda opinión sobre pedir dinero al banco
+je {robo}, ¿cómo decidir si vale endeudarse?
+je ¿qué cuidados tomar antes de pedir prestado? {robo}
+je {robo} opina: préstamo o esperar a juntar
+je miedo a la deuda, pero necesito capital, {robo}
+je {robo}, ayúdame a pesar los riesgos de un préstamo
+je {robo}, ¿endeudarme es buena idea ahora?
+re Es una decisión seria, señor, y merece cabeza fría. Antes de cualquier paso, lo esencial es saber si la tienda puede pagar sin ahogos.
+re Un préstamo tiene sentido cuando financia algo que trae más retorno que su costo. De lo contrario, se vuelve peso.
+re Prefiero prudencia. Primero vemos si existe otro camino, como ajustar gastos o esperar un poco, antes de endeudarse.
+re Puedo ayudar a armar la cuenta de los dos lados, cuánto se paga y cuánto se espera ganar, y usted decide con claridad.
+re El miedo a la deuda es sano, señor. Nos hace mirar cada detalle, y eso es lo que protege la tienda.
+re Pida siempre las condiciones por escrito y léalas con calma. Vale comparar más de una propuesta antes de firmar algo.
+re Nada se acordará en nombre de la tienda sin su visto bueno. Yo solo organizo la información para su decisión.
+re La pregunta central es: si la venta queda por debajo de lo esperado, ¿la cuota todavía cabe? Probemos ese escenario juntos.
+re Entiendo la necesidad de capital. Podemos primero definir exactamente para qué serviría el dinero, lo que hace la elección más segura.
+re Sin prisa, señor. Una decisión así no se toma en el calor del aprieto, sino después de ver los números con calma.
+@negociar-prazo-com-fornecedor|contas e gastos|negociar prazo com o fornecedor|negociar plazo con el proveedor
+jp {robo}, como peço mais prazo ao fornecedor?
+jp Titan, quero negociar o pagamento com o fornecedor
+jp me ajuda a conversar com o fornecedor sobre prazo
+jp {robo} dá uma dica pra negociar prazo de pagamento
+jp Preciso pedir um prazo maior ao fornecedor, {robo}.
+jp como falo com o fornecedor sem passar vergonha?
+jp {robo}, vale negociar prazo ou pagar logo?
+jp quero um prazo melhor, Titan, como abordo?
+jp o fornecedor aceita parcelar? como pergunto, {robo}
+jp {robo}, me ajuda a escrever pro fornecedor
+jp como negociar sem estragar a relação, {robo}?
+jp ¿cómo pido más plazo al proveedor, {robo}?
+jp {robo} opina: negociar agora ou esperar
+jp tô com medo de pedir prazo, {robo}
+jp {robo}, qual o tom certo pra negociar?
+rp Negociar prazo é normal no comércio, senhor. O tom certo é franco, respeitoso e com uma proposta concreta na mão.
+rp Posso ajudar a redigir a mensagem. Cordial e direta, valorizando a parceria e dizendo o que o senhor precisa.
+rp Antes de pedir, vale saber quanto o prazo ajuda o nosso caixa, para o pedido ser firme e não parecer desespero.
+rp Relação boa com o fornecedor vale muito. Quem paga em dia e pede com educação costuma ser ouvido.
+rp Pagar logo pode render condição melhor, e prazo maior ajuda o caixa. Vamos pesar os dois lados antes de escolher.
+rp Não há vergonha em negociar, senhor. Há apenas a necessidade de fazê-lo com clareza e sem prometer o que não se cumpre.
+rp Sugiro propor algo específico, como dividir o pagamento, em vez de pedir de forma aberta. Fica mais fácil dele responder.
+rp Nada será enviado sem o seu aval. Preparo o rascunho, e o senhor ajusta as palavras para soar como o senhor.
+rp Comece lembrando a história boa de vocês dois, senhor. Um bom começo suaviza qualquer pedido que venha depois.
+rp Calma, o medo passa quando o pedido está bem preparado. Vamos montar juntos os argumentos antes da conversa.
+je {robo}, ¿cómo le pido más plazo al proveedor?
+je Titan, quiero negociar el pago con el proveedor
+je ayúdame a conversar con el proveedor sobre el plazo
+je {robo} dame un consejo para negociar el plazo de pago
+je Necesito pedirle un plazo mayor al proveedor, {robo}.
+je ¿cómo hablo con el proveedor sin pasar vergüenza?
+je {robo}, ¿conviene negociar plazo o pagar de una vez?
+je quiero un mejor plazo, Titan, ¿cómo lo abordo?
+je ¿el proveedor acepta pagos en cuotas? ¿cómo pregunto, {robo}?
+je {robo}, ayúdame a escribirle al proveedor
+je ¿cómo negociar sin dañar la relación, {robo}?
+je {robo} opina: negociar ahora o esperar
+je tengo miedo de pedir plazo, {robo}
+je {robo}, ¿cuál es el tono correcto para negociar?
+je {robo}, ¿le escribo al proveedor hoy?
+re Negociar plazo es normal en el comercio, señor. El tono correcto es franco, respetuoso y con una propuesta concreta en la mano.
+re Puedo ayudar a redactar el mensaje. Cordial y directo, valorando la alianza y diciendo lo que usted necesita.
+re Antes de pedir, conviene saber cuánto ayuda el plazo a nuestra caja, para que el pedido sea firme y no parezca desesperación.
+re Una buena relación con el proveedor vale mucho. Quien paga al día y pide con educación suele ser escuchado.
+re Pagar pronto puede lograr mejor condición, y un plazo mayor ayuda a la caja. Pesemos los dos lados antes de elegir.
+re No hay vergüenza en negociar, señor. Solo hay que hacerlo con claridad y sin prometer lo que no se cumple.
+re Sugiero proponer algo específico, como dividir el pago, en vez de pedir de forma abierta. Así le es más fácil responder.
+re Nada se enviará sin su visto bueno. Preparo el borrador, y usted ajusta las palabras para que suenen como usted.
+re Empiece recordando la buena historia de ustedes dos, señor. Un buen comienzo suaviza cualquier pedido posterior.
+re Calma, el miedo pasa cuando el pedido está bien preparado. Armemos juntos los argumentos antes de la conversación.
+@reserva-para-imprevistos|contas e gastos|reserva para imprevistos|reserva para imprevistos
+jp {robo}, vale a pena ter uma reserva pra imprevistos?
+jp Titan, como faço uma reserva pra loja?
+jp quero guardar uma parte do lucro, {robo}, pode ser?
+jp {robo} me ajuda a montar uma reserva de emergência
+jp Gostaria de criar um fundo para imprevistos, {robo}.
+jp e se acontecer algo e eu não tiver reserva?
+jp {robo}, como separo dinheiro pra emergência?
+jp preciso me proteger de surpresas, Titan
+jp reserva de caixa é coisa de loja grande ou de todas? {robo}
+jp {robo}, quanto da venda eu devo guardar?
+jp quero dormir tranquilo, {robo}, como monto uma reserva?
+jp ¿conviene tener una reserva para imprevistos, {robo}?
+jp {robo} opina: guardar ou reinvestir tudo
+jp quero ter um colchão financeiro, {robo}
+jp {robo}, me explica a lógica de uma reserva
+rp Uma reserva é um dos melhores presentes que o senhor pode dar à loja. Ela transforma o susto em problema pequeno.
+rp Toda loja se beneficia, senhor, não só as grandes. O tamanho da reserva é que muda, conforme a rotina de cada uma.
+rp Um jeito simples é guardar uma parte fixa de cada entrada, como um hábito. O senhor decide quanto, e eu ajudo a acompanhar.
+rp Sobre quanto guardar, prefiro construir a regra com o senhor, olhando a rotina de gastos. Sem pressa e sem apertar demais.
+rp Reinvestir tudo cresce a loja, mas deixa a conta frágil. Equilíbrio entre os dois costuma ser o caminho mais prudente.
+rp Dormir tranquilo vale muito. A reserva dá essa folga, e o hábito de formá-la também ajuda a organizar a cabeça.
+rp Vamos começar pequeno, senhor. O importante é que a regra seja constante, e não o valor do primeiro dia.
+rp Posso ajudar a definir um objetivo claro, como cobrir alguns meses de despesas fixas, e acompanhar o avanço aos poucos.
+rp A lógica é simples: o imprevisto vai chegar um dia, e é melhor encontrá-lo com a casa preparada.
+rp Nada será separado em seu nome sem o seu aval. Eu apenas organizo o plano, e o senhor diz quando e quanto.
+je {robo}, ¿vale la pena tener una reserva para imprevistos?
+je Titan, ¿cómo hago una reserva para la tienda?
+je quiero guardar una parte de la ganancia, {robo}, ¿se puede?
+je {robo} ayúdame a armar una reserva de emergencia
+je Quisiera crear un fondo para imprevistos, {robo}.
+je ¿y si pasa algo y no tengo reserva?
+je {robo}, ¿cómo separo dinero para emergencias?
+je necesito protegerme de sorpresas, Titan
+je ¿la reserva de caja es de tienda grande o de todas? {robo}
+je {robo}, ¿cuánto de la venta debo guardar?
+je quiero dormir tranquilo, {robo}, ¿cómo armo una reserva?
+je {robo} opina: guardar o reinvertir todo
+je quiero tener un colchón financiero, {robo}
+je {robo}, explícame la lógica de una reserva
+je {robo}, ¿empezamos una reserva hoy mismo?
+re Una reserva es uno de los mejores regalos que usted puede dar a la tienda. Convierte el susto en un problema pequeño.
+re Toda tienda se beneficia, señor, no solo las grandes. Lo que cambia es el tamaño de la reserva, según la rutina de cada una.
+re Una forma simple es guardar una parte fija de cada entrada, como hábito. Usted decide cuánto, y yo ayudo a seguirlo.
+re Sobre cuánto guardar, prefiero construir la regla con usted, mirando la rutina de gastos. Sin prisa y sin apretar demasiado.
+re Reinvertir todo hace crecer la tienda, pero deja la cuenta frágil. El equilibrio entre ambos suele ser el camino más prudente.
+re Dormir tranquilo vale mucho. La reserva da esa holgura, y el hábito de formarla también ayuda a ordenar la cabeza.
+re Empecemos pequeño, señor. Lo importante es que la regla sea constante, y no el valor del primer día.
+re Puedo ayudar a definir un objetivo claro, como cubrir algunos meses de gastos fijos, y seguir el avance poco a poco.
+re La lógica es simple: el imprevisto llegará algún día, y es mejor encontrarlo con la casa preparada.
+re Nada se separará en su nombre sin su visto bueno. Yo solo organizo el plan, y usted dice cuándo y cuánto.

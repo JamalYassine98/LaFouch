@@ -1,0 +1,408 @@
+@esqueci-de-anotar-um-gasto|contas e gastos|esqueci de anotar um gasto|olvidé anotar un gasto
+jp {robo}, esqueci de anotar um gasto, e agora?
+jp Titan, deixei uma despesa sem registrar
+jp não anotei uma compra de ontem, como resolvo?
+jp {robo} me ajuda a lembrar de registrar os gastos
+jp Esqueci de lançar uma despesa, {robo}. O que faço?
+jp tem como registrar um gasto atrasado, {robo}?
+jp {robo}, tô com um gasto sem anotação
+jp perdi o fio das despesas da semana, Titan
+jp como evito esquecer de anotar, {robo}?
+jp {robo}, deixei passar um recibo, tem problema?
+jp preciso acertar uma anotação que esqueci
+jp olvidé anotar un gasto, {robo}
+jp {robo} me ajuda a refazer o registro de um gasto
+jp será que isso bagunça as contas, {robo}?
+jp {robo}, como recupero um gasto que não anotei?
+rp Acontece, senhor, e tem conserto. Registramos agora com a data correta, e a conta volta a fazer sentido.
+rp Calma. Gasto esquecido não é problema grave quando se percebe a tempo. Me conte o que foi e vamos lançar com cuidado.
+rp Posso ajudar a reconstruir, senhor. Reunimos o que o senhor lembra, conferimos com comprovantes e fechamos o registro.
+rp Para não repetir, sugiro anotar no mesmo instante em que o gasto acontece, mesmo que de forma simples e curta.
+rp Não bagunça, desde que a gente ajuste logo. O que atrapalha é deixar acumular, e isso o senhor está evitando agora.
+rp Se houver comprovante, é só lançar com a data real. Se não houver, anotamos o que o senhor recorda e marcamos como estimado.
+rp Um lembrete diário curto ajuda muito. Posso propor uma rotina leve, de poucos minutos, para o fim do expediente.
+rp Sem culpa, senhor. O importante é registrar a verdade, e não esconder o esquecimento de si mesmo.
+rp Vamos por partes: primeiro o que lembra de ontem, depois a semana, e então tudo fica em ordem de novo.
+rp Nada será lançado sem o seu aval. Me diga os detalhes e eu organizo o registro para o senhor conferir.
+je {robo}, olvidé anotar un gasto, ¿y ahora?
+je Titan, dejé un gasto sin registrar
+je no anoté una compra de ayer, ¿cómo lo resuelvo?
+je {robo} ayúdame a acordarme de registrar los gastos
+je Olvidé cargar un gasto, {robo}. ¿Qué hago?
+je ¿se puede registrar un gasto atrasado, {robo}?
+je {robo}, tengo un gasto sin anotación
+je perdí el hilo de los gastos de la semana, Titan
+je ¿cómo evito olvidarme de anotar, {robo}?
+je {robo}, dejé pasar un recibo, ¿hay problema?
+je necesito corregir una anotación que olvidé
+je {robo} ayúdame a rehacer el registro de un gasto
+je ¿esto desordena las cuentas, {robo}?
+je {robo}, ¿cómo recupero un gasto que no anoté?
+je {robo}, ¿cómo pongo al día los registros?
+re Pasa, señor, y tiene arreglo. Lo registramos ahora con la fecha correcta, y la cuenta vuelve a tener sentido.
+re Calma. Un gasto olvidado no es grave cuando se nota a tiempo. Cuénteme qué fue y lo cargamos con cuidado.
+re Puedo ayudar a reconstruirlo, señor. Reunimos lo que usted recuerda, comparamos con comprobantes y cerramos el registro.
+re Para no repetirlo, sugiero anotar en el mismo instante en que ocurre el gasto, aunque sea de forma simple y corta.
+re No desordena, siempre que ajustemos pronto. Lo que perjudica es dejar acumular, y eso usted lo está evitando ahora.
+re Si hay comprobante, se carga con la fecha real. Si no lo hay, anotamos lo que usted recuerda y lo marcamos como estimado.
+re Un recordatorio diario corto ayuda mucho. Puedo proponer una rutina ligera, de pocos minutos, para el final de la jornada.
+re Sin culpa, señor. Lo importante es registrar la verdad, y no esconder el olvido ante uno mismo.
+re Vamos por partes: primero lo que recuerda de ayer, luego la semana, y entonces todo queda en orden otra vez.
+re Nada se cargará sin su visto bueno. Dígame los detalles y yo organizo el registro para que usted lo revise.
+@comprar-estoque-a-mais|contas e gastos|comprar estoque a mais|comprar más inventario
+jp {robo}, vale comprar mais estoque agora?
+jp Titan, quero abastecer bastante, é arriscado?
+jp comprar em quantidade sai mais barato, mas compensa?
+jp {robo} me ajuda a decidir quanto estoque comprar
+jp Gostaria de ampliar o estoque, {robo}. Qual o cuidado?
+jp comprar muito de uma vez, é boa ideia {robo}?
+jp {robo}, como evito encalhar peça?
+jp tô tentado a comprar um lote grande, Titan
+jp estoque parado é prejuízo, certo {robo}?
+jp {robo}, como equilibro estoque e caixa?
+jp vale arriscar numa compra maior?
+jp ¿conviene comprar más inventario, {robo}?
+jp {robo} opina: lote grande com desconto ou compra pequena
+jp quero estocar mais, {robo}, o que considero?
+jp {robo}, comprar a mais me trava o caixa?
+rp Comprar em quantidade pode baratear o custo, senhor, mas prende dinheiro no estoque. É preciso pesar os dois lados.
+rp Peça parada é dinheiro parado. Por isso prefiro comprar o que sabemos que sai, e testar o novo em quantidade menor.
+rp Boa pergunta. Vale olhar o que giram bem e o que encalha, para a compra seguir o ritmo real da loja.
+rp Um lote grande com desconto atrai, mas só compensa se vender no tempo certo. Vamos fazer essa conta juntos.
+rp Prudência, senhor. Antes de ampliar, confirmo se o caixa aguenta, sem apertar o pagamento de outras contas.
+rp Posso preparar um comparativo simples entre comprar grande e comprar pequeno, e o senhor escolhe com os números na mão.
+rp Equilíbrio é a palavra. Estoque suficiente para vender, e caixa suficiente para respirar.
+rp Não há pressa em decidir. É melhor perder uma oferta do que travar a loja com uma compra pesada demais.
+rp Nada será pedido ou fechado sem o seu aval. Eu apenas organizo a análise para o senhor decidir com tranquilidade.
+rp Uma dica: comprar escalonado, em etapas, dá flexibilidade. Se vender bem, repete; se não, o risco fica menor.
+je {robo}, ¿vale la pena comprar más inventario ahora?
+je Titan, quiero abastecerme bastante, ¿es arriesgado?
+je comprar en cantidad sale más barato, ¿pero compensa?
+je {robo} ayúdame a decidir cuánto inventario comprar
+je Quisiera ampliar el inventario, {robo}. ¿Qué cuidado debo tener?
+je comprar mucho de una vez, ¿es buena idea {robo}?
+je {robo}, ¿cómo evito que se estanquen las piezas?
+je estoy tentado a comprar un lote grande, Titan
+je el inventario parado es pérdida, ¿verdad {robo}?
+je {robo}, ¿cómo equilibro inventario y caja?
+je ¿vale la pena arriesgarse en una compra mayor?
+je {robo} opina: lote grande con descuento o compra pequeña
+je quiero almacenar más, {robo}, ¿qué debo considerar?
+je {robo}, ¿comprar de más me traba la caja?
+je {robo}, ¿cómo sé cuánto pedir?
+re Comprar en cantidad puede abaratar el costo, señor, pero inmoviliza dinero en el inventario. Hay que pesar los dos lados.
+re Una pieza parada es dinero parado. Por eso prefiero comprar lo que sabemos que sale, y probar lo nuevo en cantidad menor.
+re Buena pregunta. Conviene mirar qué rota bien y qué se estanca, para que la compra siga el ritmo real de la tienda.
+re Un lote grande con descuento atrae, pero solo compensa si se vende a tiempo. Hagamos esa cuenta juntos.
+re Prudencia, señor. Antes de ampliar, confirmo que la caja aguante, sin apretar el pago de otras cuentas.
+re Puedo preparar un comparativo simple entre comprar grande y comprar pequeño, y usted elige con los números en la mano.
+re Equilibrio es la palabra. Inventario suficiente para vender, y caja suficiente para respirar.
+re No hay prisa en decidir. Es mejor perder una oferta que trabar la tienda con una compra demasiado pesada.
+re Nada se pedirá ni cerrará sin su visto bueno. Yo solo organizo el análisis para que usted decida con tranquilidad.
+re Un consejo: comprar escalonado, por etapas, da flexibilidad. Si se vende bien, se repite; si no, el riesgo es menor.
+@gasto-com-anuncio-vale-a-pena|contas e gastos|vale a pena gastar com anúncio|vale la pena gastar en publicidad
+jp {robo}, vale a pena investir em anúncio?
+jp Titan, anúncio dá retorno mesmo?
+jp quero gastar com divulgação, mas tenho dúvida
+jp {robo} me ajuda a decidir sobre propaganda paga
+jp Gostaria de avaliar se compensa pagar por anúncios, {robo}.
+jp como sei se o anúncio tá valendo, {robo}?
+jp {robo}, gasto com anúncio é risco?
+jp tô pensando em impulsionar, Titan, o que acha
+jp quanto devo gastar com divulgação? {robo}
+jp {robo}, como medir o retorno do anúncio?
+jp anúncio ou fazer um bom post, qual vale mais?
+jp ¿vale la pena invertir en publicidad, {robo}?
+jp {robo} opina: pagar anúncio agora ou esperar
+jp preciso de ajuda pra planejar o gasto com propaganda
+jp {robo}, anúncio atrai o cliente certo?
+rp Pode valer, senhor, desde que o gasto tenha um objetivo claro e um limite definido. Sem isso, vira dinheiro solto.
+rp Antes de pagar, sugiro decidir o que queremos alcançar e como saberemos se funcionou. O retorno só se mede se houver meta.
+rp Comece pequeno e observe. Um teste curto mostra se o público certo está chegando, sem arriscar a margem.
+rp Um bom conteúdo sem custo também atrai, senhor. Podemos comparar os dois caminhos, e o senhor escolhe como dividir o esforço.
+rp O risco existe, mas é controlável com um teto de gasto e prazo. Define-se e acompanha-se, sem esticar por impulso.
+rp O cliente certo depende de como se fala e para quem. Posso ajudar a pensar no público e na mensagem antes de gastar.
+rp Quanto gastar é decisão sua, senhor. Eu ajudo a olhar o que a loja suporta sem apertar o caixa.
+rp Nada será pago em nome da loja sem o seu aval. Eu preparo a ideia e as contas, e o senhor aprova.
+rp Prefiro prudência. Se não houver como medir o resultado, é melhor esperar até ter um jeito de acompanhar.
+rp Divulgação é investimento quando bem planejada, e despesa quando solta. Vamos garantir que seja a primeira.
+je {robo}, ¿vale la pena invertir en publicidad?
+je Titan, ¿la publicidad realmente da retorno?
+je quiero gastar en difusión, pero tengo dudas
+je {robo} ayúdame a decidir sobre publicidad paga
+je Quisiera evaluar si compensa pagar por anuncios, {robo}.
+je ¿cómo sé si el anuncio está valiendo la pena, {robo}?
+je {robo}, ¿gastar en anuncios es un riesgo?
+je estoy pensando en promocionar una publicación, Titan, ¿qué opinas?
+je ¿cuánto debo gastar en difusión? {robo}
+je {robo}, ¿cómo medir el retorno del anuncio?
+je anuncio o hacer una buena publicación, ¿qué vale más?
+je {robo} opina: pagar anuncio ahora o esperar
+je necesito ayuda para planear el gasto en publicidad
+je {robo}, ¿el anuncio atrae al cliente correcto?
+je {robo}, ¿cómo hago rendir lo que gasto en difusión?
+re Puede valer, señor, siempre que el gasto tenga un objetivo claro y un límite definido. Sin eso, es dinero suelto.
+re Antes de pagar, sugiero decidir qué queremos lograr y cómo sabremos si funcionó. El retorno solo se mide si hay meta.
+re Empiece pequeño y observe. Una prueba corta muestra si llega el público correcto, sin arriesgar el margen.
+re Un buen contenido sin costo también atrae, señor. Podemos comparar los dos caminos, y usted elige cómo repartir el esfuerzo.
+re El riesgo existe, pero es controlable con un tope de gasto y un plazo. Se define y se sigue, sin estirar por impulso.
+re El cliente correcto depende de cómo se habla y a quién. Puedo ayudar a pensar en el público y el mensaje antes de gastar.
+re Cuánto gastar es decisión suya, señor. Yo ayudo a mirar lo que la tienda soporta sin apretar la caja.
+re Nada se pagará en nombre de la tienda sin su visto bueno. Yo preparo la idea y las cuentas, y usted aprueba.
+re Prefiero prudencia. Si no hay cómo medir el resultado, es mejor esperar hasta tener una forma de seguirlo.
+re La difusión es inversión cuando está bien planeada, y gasto cuando es suelta. Aseguremos que sea lo primero.
+@pagar-o-fornecedor-adiantado|contas e gastos|pagar o fornecedor adiantado|pagar al proveedor por adelantado
+jp {robo}, vale pagar o fornecedor adiantado?
+jp Titan, o fornecedor quer pagamento antecipado
+jp devo adiantar o pagamento pra garantir a peça?
+jp {robo} me ajuda a decidir sobre pagar antes
+jp Gostaria de saber se é seguro pagar adiantado, {robo}.
+jp {robo}, pagar na frente é arriscado?
+jp o fornecedor pediu sinal, o que faço Titan
+jp como me proteger ao adiantar dinheiro?
+jp {robo}, entrego o valor antes ou só na entrega?
+jp tô inseguro de pagar antes, {robo}
+jp pagamento antecipado dá desconto, mas vale?
+jp ¿pago por adelantado al proveedor, {robo}?
+jp {robo} opina: pagar adiantado ou na entrega
+jp fornecedor novo pede tudo adiantado, {robo}, e aí?
+jp {robo}, o que verifico antes de adiantar?
+rp Antecipar tem seus riscos, senhor. Quanto menos conhecemos o fornecedor, mais prudente é adiantar pouco ou nada.
+rp Com fornecedor de confiança antiga, adiantar pode ser razoável. Com um novo, prefiro pagar em partes, ligadas à entrega.
+rp Um desconto por antecipação pode compensar, mas só se o dinheiro não fizer falta no caixa e o fornecedor for sólido.
+rp Sugiro pedir tudo por escrito: o que está sendo comprado, quando chega e o que acontece se houver atraso ou problema.
+rp Sinal pequeno e o restante na entrega é um meio-termo comum e seguro. Podemos propor isso ao fornecedor.
+rp Fez bem em desconfiar, senhor. Insegurança aqui é sinal de prudência, e merece ser ouvida antes de transferir qualquer valor.
+rp Posso ajudar a listar o que verificar antes: histórico do fornecedor, condições combinadas e como se resolve um problema.
+rp Nada será pago sem o seu aval. Eu organizo as informações, e o senhor decide se confia ou se prefere esperar.
+rp Vale a pena comparar com outras opções antes de aceitar a exigência. Às vezes a condição é negociável.
+rp Pense em quanto a loja suporta perder, se algo der errado. Esse limite orienta quanto adiantar, se for o caso.
+je {robo}, ¿vale la pena pagar al proveedor por adelantado?
+je Titan, el proveedor quiere pago anticipado
+je ¿debo adelantar el pago para asegurar la pieza?
+je {robo} ayúdame a decidir sobre pagar antes
+je Quisiera saber si es seguro pagar por adelantado, {robo}.
+je {robo}, ¿pagar por adelantado es arriesgado?
+je el proveedor pidió una seña, ¿qué hago Titan?
+je ¿cómo me protejo al adelantar dinero?
+je {robo}, ¿entrego el valor antes o solo en la entrega?
+je estoy inseguro de pagar antes, {robo}
+je el pago anticipado da descuento, ¿pero vale?
+je {robo} opina: pagar adelantado o contra entrega
+je un proveedor nuevo pide todo por adelantado, {robo}, ¿y entonces?
+je {robo}, ¿qué verifico antes de adelantar?
+je {robo}, ¿cómo decido si confío en este proveedor?
+re Anticipar tiene sus riesgos, señor. Cuanto menos conocemos al proveedor, más prudente es adelantar poco o nada.
+re Con un proveedor de confianza antigua, adelantar puede ser razonable. Con uno nuevo, prefiero pagar en partes, ligadas a la entrega.
+re Un descuento por anticipo puede compensar, pero solo si el dinero no hace falta en la caja y el proveedor es sólido.
+re Sugiero pedir todo por escrito: qué se compra, cuándo llega y qué pasa si hay atraso o problema.
+re Una seña pequeña y el resto en la entrega es un punto medio común y seguro. Podemos proponerlo al proveedor.
+re Hizo bien en desconfiar, señor. La inseguridad aquí es señal de prudencia, y merece ser escuchada antes de transferir cualquier valor.
+re Puedo ayudar a listar qué verificar antes: historial del proveedor, condiciones acordadas y cómo se resuelve un problema.
+re Nada se pagará sin su visto bueno. Yo organizo la información, y usted decide si confía o prefiere esperar.
+re Vale comparar con otras opciones antes de aceptar la exigencia. A veces la condición es negociable.
+re Piense cuánto puede perder la tienda si algo sale mal. Ese límite orienta cuánto adelantar, si fuera el caso.
+@despesa-inesperada|contas e gastos|uma despesa inesperada|un gasto inesperado
+jp {robo}, apareceu uma despesa inesperada
+jp Titan, veio uma conta que eu não esperava
+jp tive um gasto imprevisto, e agora?
+jp {robo} me ajuda a lidar com uma despesa surpresa
+jp Surgiu um custo que eu não tinha planejado, {robo}.
+jp o conserto saiu mais caro do que pensei, {robo}
+jp {robo}, como encaixo um gasto que não estava no plano?
+jp um imprevisto apertou o caixa, Titan
+jp me ajuda a absorver uma conta surpresa
+jp {robo}, o que faço quando vem um gasto do nada?
+jp levei um susto com uma cobrança nova
+jp apareció un gasto imprevisto, {robo}
+jp {robo} acalma a minha cabeça com essa despesa
+jp {robo}, essa conta me pegou desprevenido
+jp como pago um gasto surpresa sem desequilibrar tudo? {robo}
+rp Calma, senhor. Imprevisto faz parte do comércio. O primeiro passo é entender exatamente do que se trata e o que é urgente.
+rp Vamos olhar com frieza: o que é obrigatório pagar já, o que pode esperar e o que podemos negociar.
+rp Posso ajudar a reorganizar o mês para encaixar o gasto, ajustando outras coisas sem tocar no essencial da loja.
+rp Respire. Susto passa mais fácil quando a gente transforma o assunto em um plano simples e passo a passo.
+rp Se a cobrança for estranha, vale conferir antes de pagar. Me conte o que veio e vemos se está correto.
+rp Isso mostra o valor de uma reserva, senhor. Para o futuro, podemos pensar em montar uma, mas agora vamos resolver o presente.
+rp Às vezes dá para pedir um prazo ou parcelar com quem cobra. Podemos pensar em como abordar isso com educação.
+rp Nada será pago sem o seu aval. Primeiro entendemos, depois decidimos juntos a melhor forma de lidar com isso.
+rp Entendo o aperto. Vamos evitar decisões apressadas e olhar o quadro com calma, para proteger a loja e o senhor.
+rp Conte comigo para organizar as ideias. Gasto inesperado pesa menos quando se vê o caminho para absorvê-lo.
+je {robo}, apareció un gasto inesperado
+je Titan, llegó una cuenta que no esperaba
+je tuve un gasto imprevisto, ¿y ahora?
+je {robo} ayúdame a lidiar con un gasto sorpresa
+je Surgió un costo que no había planeado, {robo}.
+je la reparación salió más cara de lo que pensé, {robo}
+je {robo}, ¿cómo encajo un gasto que no estaba en el plan?
+je un imprevisto apretó la caja, Titan
+je ayúdame a absorber una cuenta sorpresa
+je {robo}, ¿qué hago cuando llega un gasto de la nada?
+je me asusté con un cobro nuevo
+je {robo} calma mi cabeza con este gasto
+je {robo}, esta cuenta me tomó desprevenido
+je ¿cómo pago un gasto sorpresa sin desequilibrar todo? {robo}
+je {robo}, ¿qué hago con esta cuenta que no esperaba?
+re Calma, señor. El imprevisto forma parte del comercio. El primer paso es entender exactamente de qué se trata y qué es urgente.
+re Miremos con frialdad: qué es obligatorio pagar ya, qué puede esperar y qué podemos negociar.
+re Puedo ayudar a reorganizar el mes para encajar el gasto, ajustando otras cosas sin tocar lo esencial de la tienda.
+re Respire. El susto pasa más fácil cuando convertimos el asunto en un plan simple y paso a paso.
+re Si el cobro es extraño, vale revisarlo antes de pagar. Cuénteme qué llegó y vemos si está correcto.
+re Esto muestra el valor de una reserva, señor. Para el futuro podemos pensar en armar una, pero ahora resolvamos el presente.
+re A veces se puede pedir un plazo o dividir con quien cobra. Podemos pensar cómo abordarlo con educación.
+re Nada se pagará sin su visto bueno. Primero entendemos, luego decidimos juntos la mejor forma de manejarlo.
+re Entiendo el aprieto. Evitemos decisiones apresuradas y miremos el cuadro con calma, para proteger la tienda y a usted.
+re Cuente conmigo para ordenar las ideas. Un gasto inesperado pesa menos cuando se ve el camino para absorberlo.
+@cambio-mexeu-e-o-dono-se-preocupa|contas e gastos|o câmbio mexeu e o dono se preocupa|el tipo de cambio se movió y el dueño se preocupa
+jp {robo}, o câmbio mexeu, isso me preocupa
+jp Titan, o dólar mudou, o que eu faço?
+jp o câmbio me assusta, {robo}, me explica
+jp {robo} como o câmbio mexe com o meu custo?
+jp Estou inquieto com a variação do câmbio, {robo}.
+jp o câmbio subiu e agora, {robo}?
+jp {robo}, preciso mexer nos preços por causa do câmbio?
+jp câmbio é coisa que eu entendo pouco, Titan
+jp como me proteger de variação de moeda, {robo}?
+jp {robo}, o câmbio vai afetar a margem?
+jp tô com medo do câmbio, me ajuda
+jp el tipo de cambio cambió, {robo}, me preocupa
+jp {robo} explica de forma simples o efeito do câmbio
+jp devo comprar agora por causa do câmbio, {robo}?
+jp {robo}, o câmbio muda a minha estratégia?
+rp Calma, senhor. Câmbio oscila, e o que importa é entender o efeito no nosso custo antes de reagir por reflexo.
+rp Explico de forma simples: se a peça é comprada em outra moeda, quando ela sobe, o custo para nós também tende a subir.
+rp Não precisa mexer nos preços por impulso. Primeiro vemos o quanto a margem sente a mudança, depois decidimos se há ajuste.
+rp Posso acompanhar com o senhor, e quando o efeito for relevante, preparo uma proposta de ajuste para o senhor avaliar.
+rp Entendo que seja um assunto árido. Eu traduzo em palavras simples e mostro só o que importa para a decisão.
+rp Para se proteger, podemos pensar em comprar com antecedência, negociar condições ou ter uma margem de segurança no preço.
+rp Comprar de pressa por causa de variação pode sair mal. Prefiro olhar o quadro inteiro, e o senhor decide o momento.
+rp Variação de moeda faz parte do negócio. O segredo é não ser pego de surpresa, e é isso que nós faremos.
+rp Nada será alterado sem o seu aval, senhor. Eu apenas mantenho o senhor informado e aconselho com prudência.
+rp Respire. Câmbio assusta quem olha o dia a dia. Quem olha o conjunto, com método, decide melhor.
+je {robo}, el tipo de cambio se movió, eso me preocupa
+je Titan, el dólar cambió, ¿qué hago?
+je el cambio me asusta, {robo}, explícame
+je {robo} ¿cómo afecta el cambio a mi costo?
+je Estoy inquieto con la variación del cambio, {robo}.
+je el cambio subió, ¿y ahora, {robo}?
+je {robo}, ¿necesito mover precios por el cambio?
+je el cambio es algo que entiendo poco, Titan
+je ¿cómo me protejo de la variación de moneda, {robo}?
+je {robo}, ¿el cambio va a afectar el margen?
+je tengo miedo del cambio, ayúdame
+je {robo} explica de forma simple el efecto del cambio
+je ¿debo comprar ahora por el cambio, {robo}?
+je {robo}, ¿el cambio cambia mi estrategia?
+je {robo}, ¿cómo sigo el cambio sin obsesionarme?
+re Calma, señor. El cambio oscila, y lo que importa es entender el efecto en nuestro costo antes de reaccionar por reflejo.
+re Explico de forma simple: si la pieza se compra en otra moneda, cuando ella sube, el costo para nosotros también tiende a subir.
+re No hace falta mover precios por impulso. Primero vemos cuánto siente el margen el cambio, luego decidimos si hay ajuste.
+re Puedo acompañarlo con usted, y cuando el efecto sea relevante, preparo una propuesta de ajuste para que la evalúe.
+re Entiendo que es un tema árido. Yo lo traduzco en palabras simples y muestro solo lo que importa para la decisión.
+re Para protegerse, podemos pensar en comprar con anticipación, negociar condiciones o tener un margen de seguridad en el precio.
+re Comprar de prisa por una variación puede salir mal. Prefiero mirar el cuadro completo, y usted decide el momento.
+re La variación de moneda es parte del negocio. El secreto es no ser tomados por sorpresa, y eso es lo que haremos.
+re Nada se alterará sin su visto bueno, señor. Yo solo lo mantengo informado y aconsejo con prudencia.
+re Respire. El cambio asusta a quien mira el día a día. Quien mira el conjunto, con método, decide mejor.
+@conferir-se-a-conta-fecha|contas e gastos|conferir se a conta fecha|comprobar si la cuenta cuadra
+jp {robo}, será que a conta fecha?
+jp Titan, me ajuda a conferir se o balanço bate
+jp tá faltando dinheiro no caixa, como confiro?
+jp {robo} vê comigo se os números fecham
+jp Gostaria de conferir se as contas do mês estão corretas, {robo}.
+jp o caixa não bate, {robo}, e agora?
+jp {robo}, como faço uma conferência de caixa?
+jp preciso fechar o dia certinho, Titan
+jp me ajuda a achar uma diferença no caixa
+jp {robo}, tem um valor que não bate
+jp como concilio entradas e saídas, {robo}?
+jp ¿la cuenta cuadra, {robo}? ayúdame a revisar
+jp {robo} confere o fechamento comigo
+jp sobrou ou faltou? quero entender a diferença, {robo}
+jp {robo}, como descubro de onde veio a diferença?
+rp Vamos conferir com método, senhor. Primeiro o que entrou, depois o que saiu, e comparamos com o que deveria estar em caixa.
+rp Diferença de caixa é comum e quase sempre tem uma origem simples, como um lançamento esquecido ou trocado.
+rp Para achar a diferença, vamos por partes: conferimos dia a dia e o ponto onde os números se separam revela a causa.
+rp Posso ajudar a montar uma conferência simples para o fechamento diário. Com o hábito, o erro é pego cedo.
+rp Calma, senhor. Quando o caixa não bate, o pior é tentar resolver de cabeça quente. Façamos com papel e paciência.
+rp Me passe os números que o senhor tem, e eu faço as comparações e mostro onde pode estar a divergência.
+rp Conciliar é simples na ideia: tudo que entrou deve ter origem, tudo que saiu deve ter destino. Seguimos essa linha.
+rp Nada será ajustado nos registros sem o seu aval. Primeiro encontramos a causa, depois decidimos como corrigir.
+rp Fechar o dia com calma evita dor de cabeça no fim do mês. Vamos criar uma rotina leve e constante.
+rp Entendo a vontade de achar logo. Mas vale conferir com atenção, senhor, porque a pressa costuma esconder o erro.
+je {robo}, ¿será que la cuenta cuadra?
+je Titan, ayúdame a comprobar si el balance coincide
+je falta dinero en la caja, ¿cómo lo reviso?
+je {robo} mira conmigo si los números cierran
+je Quisiera comprobar si las cuentas del mes están correctas, {robo}.
+je la caja no cuadra, {robo}, ¿y ahora?
+je {robo}, ¿cómo hago un arqueo de caja?
+je necesito cerrar el día bien, Titan
+je ayúdame a encontrar una diferencia en la caja
+je {robo}, hay un valor que no cuadra
+je ¿cómo concilio entradas y salidas, {robo}?
+je {robo} revisa el cierre conmigo
+je ¿sobró o faltó? quiero entender la diferencia, {robo}
+je {robo}, ¿cómo descubro de dónde vino la diferencia?
+je {robo}, ¿repasamos el cierre de hoy?
+re Revisemos con método, señor. Primero lo que entró, luego lo que salió, y comparamos con lo que debería haber en caja.
+re La diferencia de caja es común y casi siempre tiene un origen simple, como un registro olvidado o cambiado.
+re Para hallar la diferencia, vamos por partes: revisamos día a día y el punto donde los números se separan revela la causa.
+re Puedo ayudar a armar una revisión simple para el cierre diario. Con el hábito, el error se detecta temprano.
+re Calma, señor. Cuando la caja no cuadra, lo peor es intentar resolverlo con la cabeza caliente. Hagámoslo con papel y paciencia.
+re Pásame los números que tiene, y hago las comparaciones y muestro dónde puede estar la divergencia.
+re Conciliar es simple en la idea: todo lo que entró debe tener origen, todo lo que salió debe tener destino. Seguimos esa línea.
+re Nada se ajustará en los registros sin su visto bueno. Primero encontramos la causa, luego decidimos cómo corregir.
+re Cerrar el día con calma evita dolores de cabeza a fin de mes. Creemos una rutina ligera y constante.
+re Entiendo las ganas de encontrarlo pronto. Pero vale revisar con atención, señor, porque la prisa suele esconder el error.
+@querer-ver-o-lucro|contas e gastos|o dono quer entender o lucro|el dueño quiere entender la ganancia
+jp {robo}, me explica o que é lucro de verdade?
+jp Titan, tô vendendo mas não sinto lucro
+jp qual a diferença entre faturamento e lucro?
+jp {robo} me ajuda a entender o lucro da loja
+jp Gostaria de compreender melhor o que sobra no fim, {robo}.
+jp vendo bastante e o dinheiro não aparece, por quê {robo}?
+jp {robo}, como sei se a loja dá lucro?
+jp quero entender pra onde vai o que eu vendo, Titan
+jp lucro é o que sobra depois de tudo, né {robo}?
+jp {robo}, me ensina a ler os números da loja
+jp não entendo a conta do lucro, {robo}
+jp explícame qué es la ganancia real, {robo}
+jp {robo} faz uma explicação simples sobre lucro
+jp vendas altas garantem lucro? {robo}
+jp {robo}, como separo lucro de dinheiro em caixa?
+rp Boa pergunta, senhor. Faturamento é tudo que entra com as vendas. Lucro é o que sobra depois de pagar tudo que a loja gasta.
+rp É comum vender bastante e sentir pouco, senhor. Muita coisa sai pelo caminho, e o lucro só aparece depois de descontar tudo.
+rp Dinheiro em caixa não é o mesmo que lucro. Parte dele já tem destino, como contas a pagar e reposição de estoque.
+rp Para saber se a loja dá lucro, comparamos o que entrou com todos os custos e despesas do mesmo período.
+rp Posso explicar com calma, em passos, e o senhor me interrompe sempre que quiser. Não existe pergunta boba nisso.
+rp Vendas altas ajudam, mas não garantem. Se os custos crescem junto, o que sobra pode ficar pequeno, e é por isso que olhamos a margem.
+rp Vamos aprender a ler os números juntos, senhor. Poucas contas bem entendidas valem mais do que muitos relatórios.
+rp Imagine o dinheiro que entra como uma água que passa por várias torneiras. O lucro é o que chega ao final do caminho.
+rp Estou à disposição para traduzir qualquer termo. A ideia é que o senhor decida com clareza, sem depender de jargão.
+rp Se quiser, começamos com um exemplo simples de uma venda, do preço pago até o que sobra para a loja.
+je {robo}, ¿me explicas qué es la ganancia de verdad?
+je Titan, estoy vendiendo pero no siento ganancia
+je ¿cuál es la diferencia entre facturación y ganancia?
+je {robo} ayúdame a entender la ganancia de la tienda
+je Quisiera comprender mejor lo que queda al final, {robo}.
+je vendo bastante y el dinero no aparece, ¿por qué {robo}?
+je {robo}, ¿cómo sé si la tienda da ganancia?
+je quiero entender adónde va lo que vendo, Titan
+je la ganancia es lo que queda después de todo, ¿no {robo}?
+je {robo}, enséñame a leer los números de la tienda
+je no entiendo la cuenta de la ganancia, {robo}
+je {robo} haz una explicación simple sobre la ganancia
+je ¿las ventas altas garantizan ganancia? {robo}
+je {robo}, ¿cómo separo la ganancia del dinero en caja?
+je {robo}, ¿qué me dicen los números de la tienda?
+re Buena pregunta, señor. La facturación es todo lo que entra por ventas. La ganancia es lo que queda tras pagar lo que la tienda gasta.
+re Es común vender bastante y sentir poco, señor. Mucho sale en el camino, y la ganancia solo aparece después de descontar todo.
+re El dinero en caja no es lo mismo que ganancia. Parte de él ya tiene destino, como cuentas por pagar y reposición de inventario.
+re Para saber si la tienda da ganancia, comparamos lo que entró con todos los costos y gastos del mismo período.
+re Puedo explicar con calma, en pasos, y usted me interrumpe cuando quiera. No existe pregunta tonta en esto.
+re Las ventas altas ayudan, pero no garantizan. Si los costos crecen igual, queda poco, y por eso miramos el margen.
+re Aprendamos a leer los números juntos, señor. Pocas cuentas bien entendidas valen más que muchos informes.
+re Imagine el dinero que entra como agua que pasa por varias llaves. La ganancia es lo que llega al final del camino.
+re Estoy a su disposición para traducir cualquier término. La idea es que usted decida con claridad, sin depender de jerga.
+re Si quiere, empezamos con un ejemplo simple de una venta, desde el precio pagado hasta lo que queda para la tienda.
