@@ -22,12 +22,16 @@ def tem_fonte(diz, fonte, minimo=0.6):
 # ---------- A CONFERÊNCIA DE CADA PARTE (dono 12/12: "tem uma ferramenta de conferência do Argus" · "a escada existe para isso") ----------
 # O Argus confere POR CÓDIGO o que cada olho devolveu, nunca de cabeça (teste 4, 12/12: o Haiku disse 26 telas, eram 59, e o Argus repassou):
 #   · o olho mexeu no app → a porta do Argus (setor_app/porta.py rapida); no site → setor_site/porta.py rapida;
-#   · a resposta → tem_fonte nas palavras E nos NÚMEROS: o número afirmado tem de estar na fonte; o que foi CONTADO (não está escrito em
-#     lugar nenhum) só vale confirmado pelo degrau de cima (--compara: a mesma parte refeita no motor acima dá o mesmo número);
+#   · a resposta → tem_fonte nas palavras E nos NÚMEROS, MEDIDOS pelo código (dono 12/12 14:57: "nem do Haiku precisava para determinar
+#     que no menu de início são 11 telas"): o código conta na fonte (as linhas de tabela e os itens de lista de cada título, os itens de
+#     uma pasta — medidas). O número que é uma CONTAGEM ("59 telas") tem de bater com uma medida (estar escrito em outro lugar não basta:
+#     o "26 telas" passava por haver um 26 qualquer no mapa); o número contado sem palavra ("Início 11") vale se bater com uma medida ou
+#     estiver escrito. Só o que o código não consegue medir sobe ao degrau de cima (--compara: a mesma parte refeita no motor acima);
 #   · o resultado volta à ESCADA (escada.anota_olho): é assim que ela aprende a pesar cada olho.
 # Grava docs/status/pc/resultados/<pedido>.conferencia.json na pasta do trabalho — o trabalho.py não dá o pedido por pronto sem ela.
 import json, os, subprocess
 NUM = re.compile(r'(?<![\w./:#-])\d+(?:[.,]\d+)?(?![\w/:-])')   # o número solto (não o pedaço de um id, de um caminho ou de arquivo:linha)
+CONTAGEM = re.compile(r'(?<![\w./:#-])(\d+)\s+(?:telas?|fichas?|linhas?|itens?|arquivos?|pastas?|se[cç][oõ]es|bot[oõ]es|aprovad[oa]s|olhos|regras|pedidos)\b', re.I)
 
 
 def numeros(t): return set(n.replace(',', '.') for n in NUM.findall(t or ''))
@@ -36,8 +40,29 @@ def numeros(t): return set(n.replace(',', '.') for n in NUM.findall(t or ''))
 def fonte(f):
     """o texto de uma fonte: o arquivo inteiro; a PASTA = os nomes do que tem dentro, com e sem a extensão (teste 5, 12/12: "7 fichas em
     .claude/agents/" estava certo e a conferência recusou, porque só sabia ler arquivo)."""
-    if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f))) + ' %d' % len(os.listdir(f))
+    if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f)))
     return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''
+
+
+_SEPARA = re.compile(r'^\s*\|[\s:|-]+\|?\s*$')
+
+
+def medidas(f):
+    """o que o CÓDIGO conta numa fonte → {(onde, o quê): quantos}: a pasta = quantos itens tem; o texto = as linhas de tabela e os itens
+    de lista de cada título (com as subseções dentro) e do arquivo inteiro. O cabeçalho e o separador da tabela não contam."""
+    if os.path.isdir(f): return {(f, 'itens'): len(os.listdir(f))}
+    M, pilha, L = {}, [], fonte(f).split('\n')
+    for i, l in enumerate(L):
+        m = re.match(r'^(#{1,6})\s+(.+)', l)
+        if m: n = len(m.group(1)); pilha = [p for p in pilha if p[0] < n] + [(n, m.group(2).strip())]; continue
+        s_ = l.strip()
+        if s_.startswith('|'):
+            if _SEPARA.match(s_) or (i + 1 < len(L) and _SEPARA.match(L[i + 1])): continue
+            o = 'linhas'
+        elif re.match(r'^([-*+]|\d+[.)])\s+', s_): o = 'itens'
+        else: continue
+        for onde in [p[1] for p in pilha] + [os.path.basename(f)]: M[(onde, o)] = M.get((onde, o), 0) + 1
+    return M
 
 
 def _mudou(base):
@@ -55,7 +80,18 @@ def parte(pedido, olho, modelo, peso_, resposta, fontes=(), compara=None, modelo
             else: motivo.append('a conferência do %s passou' % lado)
     texto = ' '.join(fonte(f) for f in fontes)
     if fontes and not tem_fonte(resposta, texto): passou = False; motivo.append('a resposta não está apoiada na fonte (%s)' % ', '.join(fontes))
-    soltos = sorted(numeros(resposta) - numeros(texto))
+    med = {}
+    for f in fontes: med.update(medidas(f))
+    fala = set(palavras(resposta)); num_secao = set(re.findall(r'\b(?:se[cç][aã]o|parte)\s+(\d+[a-z]?)\b', casa.sem_acento((resposta or '').lower())))
+    def citada(onde):   # o título que a resposta nomeia (por palavra) ou pelo número ("seção 2" → "2. Tela por tela")
+        m = re.match(r'^(\d+[a-z]?)[.)\s]', onde)
+        return bool(set(palavras(onde)) & fala) or bool(m and m.group(1) in num_secao)
+    if any(citada(k[0]) for k in med): med = {k: v for k, v in med.items() if citada(k[0])}   # a resposta diz ONDE contou: só ali vale (o 26 de outra seção não confirma)
+    contado = {str(v): '%s: %d %s' % (k[0][:40], v, k[1]) for k, v in sorted(med.items(), key=lambda kv: kv[1])}
+    medidos = sorted(n for n in numeros(resposta) if n in contado)
+    if medidos: motivo.append('contado pelo código (%s)' % '; '.join(contado[n] for n in medidos))
+    contagens = {m.group(1) for m in CONTAGEM.finditer(resposta or '')}
+    soltos = sorted((numeros(resposta) - numeros(texto) - set(contado)) | ({n for n in contagens if n not in contado} if med else set()))
     if soltos and compara is None:
         passou = False; fazer = 'subir'
         motivo.append('número sem fonte (%s): confirme no degrau de cima e rode de novo com --compara' % ', '.join(soltos))
