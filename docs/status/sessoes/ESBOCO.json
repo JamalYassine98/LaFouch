@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a ordem nova: a junção antes da colheita (registro)",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797067557.6801612,
@@ -44,17 +48,17 @@
    "r": "o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)"
   }
  ],
- "leu": 1797068074.233146,
+ "leu": 1797068165.8058329,
  "bateria": {
-  "C": 247042,
+  "C": 267084,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 104916,
-  "N": 117.8,
-  "passos": 69,
+  "G": 185411,
+  "N": 93.4,
+  "passos": 87,
   "renascer": false,
   "motivo": null,
-  "em": 1797067557.6927319
+  "em": 1797068185.9764538
  }
 }
