@@ -1,0 +1,29 @@
+v4 pt+es0 | r 6:paternalista com quem está irritado ("respire")
+v4 pt+es4 | r 0:assume um fato (que ele trabalha muito)
+v4 pt+es7 | r 5:"Sem desculpas" soa como bronca
+v4 pt+es8 | r 3:afirma que o pior já passou (fato que o robô não sabe); 7:minimiza ("foi só um susto")
+v4 pt+es9 | r 0:afirma fato falso ("amanhã ninguém lembra"); 7:afirma fato ("poucos notaram, e logo esquecem")
+v4 pt+es12 | r 1:afirma fato que o robô não sabe ("não está tão sozinho"); 7:afirma fato ("importa para muita gente")
+v4 pt+es14 | r 2:promessa que a frase não pediu; 6:afirma estado do caso ("estou atento ao seu caso"); 7:promessa ("ver o que dá para adiantar"); 8:promessa ("não vou deixá-lo sem resposta"); 9:promessa + "respire" paternalista
+v4 pt+es17 | r 0:afirma fato (vem da experiência dele)
+v4 pt+es18 | r 8:afirma fato ("já fez muita coisa")
+v4 pt+es20 | r 3:afirma fato ("já passou por prazos assim")
+v4 pt+es21 | r 0:afirma fato ("já provou o seu valor"); 8:falso ("eu vejo o seu esforço"; o robô não vê)
+v4 pt+es23 | r 8:repete a R0 (esforço compensou)
+v4 pt+es24 | r 7:afirma fato ("já enfrentou mudanças antes")
+v4 pt+es25 | cat dia a dia
+v4 pt+es26 | cat dia a dia
+v4 pt+es27 | r 0:conselho médico (hidratar); 2:conselho médico (procurar médico se piorar); 7:conselho médico (beber líquido) | cat momentos delicados
+v4 pt+es28 | r 6:afirma fato ("passa"); 8:afirma fato ("já superou dias difíceis") | cat momentos delicados | dono:desesperança forte ("não enxergo futuro", "estou no fundo do poço") — o dono decide se o robô deve sempre indicar ajuda de pessoa/profissional (hoje só a R1 e a R4 fazem)
+v4 pt+es29 | r 2:afirma fato desconhecido ("ainda pode haver como reparar")
+v4 pt+es33 | cat momentos delicados | dono:confirmar se luto é "sentimento" ou "momentos delicados"
+v4 pt+es37 | r 8:assume que ele tem a quem delegar
+v4 pt+es38 | r 7:"Muito bem" soa falso/frio para quem ainda treme
+v4 pt+es39 | r 1:afirma que já chegou; 4:afirma que chegou bem; 9:afirma que já passou
+v4 pt+es40 | r 1:minimiza e afirma fato ("o medo é maior que o fato")
+v4 pt+es41 | r 9:repete a R3 e afirma que já está passando
+v4 pt+es42 | r 6:afirma fato ("o senhor construiu muito")
+v4 pt+es43 | r 1:afirma fato ("falta pouco") e soa cobrança; 4:afirma fato ("já está chegando"); 6:afirma fato ("falta pouco"); 9:"tenha paciência" soa frio
+v4 pt+es45 | r 4:repete a R0 (chorar faz bem)
+v4 pt+es47 | r 5:afirma que passa com descanso (quase conselho de saúde); 6:afirma fato ("já superou coisas piores"); 7:contradiz o que ele sente ("nem tudo é tão ruim")
+v4 pt+es48 | r 2:crendice falsa ("boa energia atrai coisa boa")
