@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | estudo inteiro do Argus e da Stella, por dentro (achados no ESBOCO.md das sessões potenciadas) | work/esbocos/sessoes-potenciadas/ESBOCO.md |
+| ESBOCO | A COLHEITA: olhos do PC 2→5 (estudo junto), teto da nuvem 70, a fila longa | work/stella/central/trabalho.py, work/stella/central/olho_nuvem.py, tools/status.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
