@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:05:10",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.33,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:07:33",
+ "minutos": 2.2,
+ "resumo": "Conferi as duas fontes da volta 4, `todos-ordem-geral-pt.jsonl` e `-es.jsonl`: 81 situações em cada, 162 ao todo. Li tudo e anotei a mão. Não rodei o script de casos óbvios (dígitos, moeda, horas, nomes). Só li as 10 respostas de cada situação.\n\n- **Arquivo gravado:** `work/esbocos/stella-estudo/colheita/conferido/novo-todos-ordem-geral.jsonl`, com 40 linhas (uma por situação e língua que muda). Fiz um commit só, com os dois arquivos de fonte juntos, e subi nos ramos `pc/esboco/esboco-1211-235859-684` e `lf-pc/esboco/esboco-1211-235859-684`.\n- **Respostas tiradas:** 33. Os motivos:\n  - estado do sistema afirmado sem saber, em \"cancelar tudo\" e \"onde paramos\";\n  - fato inventado (\"o que deu certo\");\n  - tratamento misturado entre \"senhor\" e \"você\" ou \"tú\";\n  - fala estranha ou falsa (\"boa saída\", \"foi um prazer esperar\", \"fique à vontade\" para \"foi engano\");\n  - promessa que a frase não pediu (\"procuro outra saída\");\n  - resposta quase repetida.\n- **Jeitos apontados (`tira_jeitos`):** 8 linhas, entre elas misturas de língua sem sentido, como \"Mi tiempo ya pasó\" na frase em português.\n- **Situações que saem inteiras:** 0.\n- **Categorias corrigidas:** 4 linhas, que são 2 situações (testar o microfone e \"está me ouvindo?\") nas duas línguas. Sugeri \"sobre o próprio robô\", mas é palpite.\n- **Ao dono:** 2 linhas, que são 1 situação nas duas línguas. A situação `ponte-no-meu-lugar` tem o conteúdo \"só me ouve / desabafar\", e o nome não combina. Sugeri `so-escuta-sem-responder`.\n- **Provas e testes:** nenhum, como pedido. Só mexi na pasta indicada.\n\nNão preciso de nada da sessão nem do dono para isso. A decisão sobre as 4 categorias e o renome fica com quem aprova a colheita.",
+ "voltas": 26,
+ "custo_usd": 0.7658229000000001,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 108996,
+  "cache_read_input_tokens": 1699149,
+  "output_tokens": 1070,
+  "falas": 21
+ }
 }
