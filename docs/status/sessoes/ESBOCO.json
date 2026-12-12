@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da parte 2 da colheita valendo (a colheita na memória, sem mistura)",
+ "arquivos": [
+  "work/esbocos/stella-estudo/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797067023.4947016,
@@ -44,17 +46,17 @@
    "r": "o novo Argus parte 2: IDEIAS fora das listas (casa.OLHOS, pede_stella), olhos-ferramenta num lugar (ferramentas.py), nota-pc/notas, tokens do olho parado, interpretações dos 18 assuntos (todas a confirmar), mapa sem a linha velha; só compilado, nenhuma prova rodada; falta juntar a 1b (pede o PC e o teste do dono)"
   }
  ],
- "leu": 1797066734.0461066,
+ "leu": 1797067498.6369634,
  "bateria": {
-  "C": 235857,
+  "C": 238452,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 76289,
-  "N": 137.8,
-  "passos": 61,
+  "G": 89891,
+  "N": 132.6,
+  "passos": 65,
   "renascer": false,
   "motivo": null,
-  "em": 1797067023.508103
+  "em": 1797067499.1516268
  }
 }
