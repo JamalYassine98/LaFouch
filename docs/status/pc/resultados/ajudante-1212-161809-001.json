@@ -12,8 +12,27 @@
   "esboco-1212-161809-002"
  ],
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 6.12
+ "gasto_hoje_usd": 6.12,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.04,
+  "cinco_horas": 0.03,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 16:32:22",
+ "minutos": 12.2,
+ "resumo": "7 fichas em .claude/agents/ (ajudante, nuvem, esboco, pc, app, site, retratos), conferidas por mim com um Glob. Não mexi em nada.",
+ "voltas": 1,
+ "custo_usd": 0.22650288999999998,
+ "tokens": {
+  "input_tokens": 28,
+  "cache_creation_input_tokens": 69202,
+  "cache_read_input_tokens": 316766,
+  "output_tokens": 495,
+  "falas": 13
+ }
 }
