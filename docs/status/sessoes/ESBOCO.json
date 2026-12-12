@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a colheita na memória: o filtro de quem é e para quem, a entrada única (estudo.junta_colhido → aprende)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/escola/estudo.py",
+  "work/stella/provas/prova_aprende.py",
+  "work/stella/provas/prova_estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1797087549.764693,
@@ -44,17 +49,17 @@
    "r": "esboço: a bateria para toda sessão + os robôs guardam na hora nos planos — esperando o dono"
   }
  ],
- "leu": 1797093509.378613,
+ "leu": 1797094938.2719667,
  "bateria": {
-  "C": 465911,
+  "C": 524581,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 2436479,
-  "E": 14789,
-  "N": 30.6,
+  "G": 3989444,
+  "E": 17722,
+  "N": 25.5,
   "F": 3,
-  "passos": 312,
+  "passos": 407,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,6 +87,6 @@
    0,
    0
   ],
-  "em": 1797076086.061317
+  "em": 1797095000.5535388
  }
 }
