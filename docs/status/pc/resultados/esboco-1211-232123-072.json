@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:57:20",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.31,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:02:26",
+ "minutos": 4.9,
+ "resumo": "Estudei os 30 itens (linhas 121 a 150) e gravei os vereditos em `work/esbocos/stella-estudo/colheita/estudo/argus-5.jsonl`. O commit `069d2eead` foi enviado ao ramo `lf-pc/esboco/esboco-1211-232123-072`, não ao `pc/esboco/...` do pedido. Não rodei provas nem testes e não mexi em nenhum outro arquivo.\n\n**Vereditos:** 17 `fonte`, 9 `conversa`, 3 `nao-sei`, 1 `invencao`.\n\n- **Alarmes falsos (a maioria):** a conferência (`pede_stella.py:sem_fonte`) conta as palavras da frase na mensagem. Por isso resumos como \"o dono cumprimentou…\" e ausências como \"não há botão…\" saem como \"estranhos\". Pelo que li, os fatos têm fonte.\n- **Invenção (item 121):** \"nada fora do lugar nesta mesa\" não tem fonte. O estado da mesa só vem de consulta ao vivo.\n- **`nao-sei`:**\n  - 124: não existe consulta da hora em `ferramentas.py`.\n  - 129: o \"ele\" de \"ele usa a memória esboço?\" não tem dono claro.\n  - 140: \"LC\" não está definido em lugar nenhum que li.\n- **Lição com número parado:** `casa-licoes.md:16` guarda \"59 telas aprovadas\" escrito. Esse número muda, então devia ser `{quantas-telas-aprovadas-o-mapa-tem}`.\n- **Casos \"repetiu\":** são cumprimentos repetidos e confirmações fixas de recado (\"Avisei a Esboço\"), não falta de entendimento.\n\n**Limites:** os casos reais ficam na nuvem (`stellaAprendizado`), então não os li; só cruzei os ids, que mostram falas com poucos segundos de distância. O `chaves.txt` da separação não tem chave exata para \"hola\"; no item 122 anotei a mais próxima.\n\n**Precisa do dono:** dizer o que é \"LC\" (item 140) e de quem é o \"ele\" do item 129. Dizer também se quer uma consulta viva da hora (item 124).",
+ "voltas": 32,
+ "custo_usd": 0.8901232000000001,
+ "tokens": {
+  "input_tokens": 58,
+  "cache_creation_input_tokens": 95231,
+  "cache_read_input_tokens": 2184932,
+  "output_tokens": 1107,
+  "falas": 29
+ }
 }
