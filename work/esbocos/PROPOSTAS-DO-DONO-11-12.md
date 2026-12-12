@@ -1228,3 +1228,8 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Se a pessoa falou no microfone ele usa o ouvido.
 >
 > O sistema de comunicação é um só
+
+327 · 12/12 06:25–06:27 · NA CONVERSA ANTIGA · Contexto: a antiga desenhou dois fluxogramas novos (hoje × o sistema de comunicação único) e perguntou se passava para um Whiteboard.
+> Tem um circuito com o fluxograma completo
+(Contexto: a antiga reconheceu: o circuito da Stella — sessoes-potenciadas/circuito.png, a faixa O CAMINHO DE UMA FRASE de 11/12 — já tem tudo: o "entendimento só" é o LEITOR DA FRASE, a régua é a ESCOLA, o ouvido já dá texto e sentimento; o que falta nele é A JUNÇÃO e a colheita de 10.909; perguntou se atualizava o circuito em vez dos desenhos separados.)
+> Sim
