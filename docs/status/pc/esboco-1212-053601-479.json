@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1212-053601-479",
+ "papel": "ESBOCO",
+ "tarefa": "JUNTAR A COLHEITA NA MEMÓRIA DA STELLA (dono 12/12 05:32 \"Sim\" ao molde do estudo 1b–1d; o código já está no main: work/stella/cerebro/estudo.py junta_colheita). Só rodar e conferir — NÃO mexa em código nem em nenhum arquivo do projeto; sem provas longas.\n1) Rode, nesta pasta (o main mais novo):\npython3 -c \"import sys; sys.path.insert(0, \\\"work/stella/cerebro\\\"); import estudo; n = estudo.junta_colheita(\\\"work/esbocos/stella-estudo/colheita/juntado\\\"); C = estudo.colhidos(); print(\\\"novos\\\", n, \\\"no caderno\\\", len(C))\"\n2) Confira que foi para a NUVEM do cérebro e não só para a cópia: olhe se existe o arquivo <central>/aprendizado/colhido.jsonl.por-mandar (python3 -c \"import sys; sys.path.insert(0, \\\"work/stella\\\"); import casa, os; p = os.path.join(casa.pc_central(\\\"aprendizado\\\"), \\\"colhido.jsonl\\\"); print(os.path.getsize(p), os.path.exists(p + \\\".por-mandar\\\"))\") e as últimas linhas de <central>/sala/vigia.log com \"colhido\". Se ficou \"por mandar\" ou deu erro de crachá (por exemplo, se você está na nuvem e não no PC), escreva isso no resumo e PARE — não tente de outro jeito.\n3) Confira que NADA entrou nas lições: python3 -c \"import sys; sys.path.insert(0, \\\"work/stella/cerebro\\\"); import aprende; L = aprende._le(\\\"licoes.jsonl\\\"); print(len(L), sum(1 for l in L if l.get(\\\"de\\\") == \\\"colheita\\\"))\" — o segundo número tem que ser 0.\nNo resumo: os números dos três passos (novos, no caderno, tamanho, por-mandar sim/não, lições e as de colheita).",
+ "commit": "30db4c6209308aeea4def5452b6aa8439731da3e",
+ "quem": "ESBOCO",
+ "em": "2026-12-12 05:36:01",
+ "modelo": "haiku"
+}
