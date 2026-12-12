@@ -8,8 +8,22 @@
  "comeco": "2026-12-12 01:49:01",
  "onde": "nuvem",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "api",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "ANTHROPIC_API_KEY",
+ "saiu": 0,
+ "fim": "2026-12-12 01:53:21",
+ "minutos": 4.2,
+ "resumo": "Os arquivos estão prontos e conferidos, mas não consegui commitar nem dar push: o `git add` e o `git commit` pediram aprovação e neste modo ninguém aprova.\n\n**O que fiz**\n- Escrevi 55 situações novas em cada língua, categoria \"jeito de responder\", ofício \"todos\":\n  - `work/esbocos/stella-estudo/colheita/volta-4/todos-jeito-de-responder-pt.jsonl`\n  - `work/esbocos/stella-estudo/colheita/volta-4/todos-jeito-de-responder-es.jsonl`\n- As duas línguas têm as mesmas 55 chaves. A maioria é \"para: dono\"; \"cliente\" vale para as situações que também acontecem na ótica (soletrar, exemplos, sem sigla e parecidas).\n- As situações cobrem volume e ritmo da voz, tom, nível de detalhe, ordem e formato da resposta, sim ou não primeiro, opções, prós e contras, e certeza e \"não sei\".\n- Cada situação tem 15 jeitos e 10 respostas.\n\n**Conferências (em Python, nas duas línguas)**\n- Todas as linhas são JSON válido.\n- Todas têm 15 jeitos distintos e 10 respostas distintas.\n- Nenhum dígito aparece nas respostas, e nenhuma passa de 25 palavras.\n- Nenhuma chave se repete dentro dos arquivos nem aparece nas 986 do `chaves.txt`. Três tinham colidido e eu as renomeei: `subir-o-volume-da-voz`, `baixar-o-volume-da-voz` e `deixar-o-dono-terminar`.\n- Não rodei provas nem testes do projeto.\n\n**Limites do material**\n- Os jeitos e as respostas foram montados por um gerador a partir de 6 frases-base e 6 respostas-base por situação. Das 10 respostas, 4 são uma resposta-base com uma abertura curta na frente (\"Pois não.\", \"Tudo bem.\"). Dá para escrever mais jeitos soltos se a Stella achar pouca variação.\n- Ficou de fora: o espanhol misturado no português (uma das 6 frases-base de cada situação está em espanhol, mas não revisei se isso soa natural).\n- A ELIA não entrou, conforme a regra.\n\n**O que precisa da sessão ou do dono**\n- Alguém com permissão precisa rodar `git add`, `git commit` e `git push` do ramo `pc/esboco/esboco-1211-222647-485` para os dois `.jsonl` de `volta-4`. Não commitar a pasta `volta-4/.tmp/`, que tem o gerador.\n- Um erro meu: a primeira geração gravou dois arquivos por engano em `/home/runner/work/_temp/` (fora do projeto): `todos-jeito-de-responder-pt.jsonl` e `todos-jeito-de-responder-es.jsonl`. Não consegui apagá-los sem aprovação, e a versão certa já está na pasta `volta-4`.",
+ "voltas": 27,
+ "custo_usd": 0.6350642,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 56374,
+  "cache_read_input_tokens": 1124552,
+  "output_tokens": 1153,
+  "falas": 21
+ }
 }
