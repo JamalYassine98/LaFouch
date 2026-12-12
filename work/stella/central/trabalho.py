@@ -219,13 +219,13 @@ def modelo(p):
     parte dele) e para o ARGUS (o trabalho dele: coordenar e conferir as partes) — nenhuma regra fixa ao lado da escada."""
     if p.get('modelo'): return p['modelo']
     sys.path.insert(0, casa.cerebro()); import escada
-    return escada.modelo_sessao(p['tarefa'])[0]
+    return escada.modelo_sessao(p['tarefa'], p.get('papel'))[0]
 
 
 def modelo_argus(P):
     """o motor do ARGUS que acorda com o grupo P: a escada pesa o trabalho DELE — coordenar e conferir o que cada olho fizer."""
     P = P if isinstance(P, list) else [P]
-    return modelo({'tarefa': 'Coordenar e conferir o trabalho dos olhos: ' + ' | '.join(p['tarefa'][:300] for p in P)})
+    return modelo({'papel': 'ARGUS', 'tarefa': 'Coordenar e conferir o trabalho dos olhos: ' + ' | '.join(p['tarefa'][:300] for p in P)})
 
 
 def instrucao(P):

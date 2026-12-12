@@ -403,11 +403,31 @@ _LEVE = re.compile(r'^\W*(conta|conte|lista|liste|resume|resuma|l[eê]|leia|busc
 _MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[zç]|edit|commit|publi[cq])', re.I)   # a raiz do verbo: "Implemente…" também (PC 08/12)
 
 
-def modelo_sessao(pedido):
-    """o modelo do `claude -p` de um olho para este pedido → (haiku|sonnet|opus, o peso). Mexer em código = programar = opus."""
+def tipo_olho(olho, peso_):
+    """o TIPO do trabalho de um olho no caderno da escada (stellaAprendizado/roteador): o olho + o peso — é por ele que a escada aprende."""
+    return 'olho:%s:%s' % ((olho or 'argus').lower(), peso_)
+
+
+def modelo_sessao(pedido, olho=None):
+    """O MOTOR de um olho (ou do Argus) para este trabalho → (haiku|sonnet|opus, o peso). UMA ESCADA SÓ (dono 12/12 13:40: "a escada existe
+    para isso"): a MESMA rota da conversa — o palpite pelo peso (a lista de palavras: mexer em código = programar; ler/contar = simples)
+    corrigido pelo que as CONFERÊNCIAS já mostraram neste tipo (chance: o caderno da escada). O olho que errou num tipo de trabalho e foi
+    pego pela conferência faz a escada começar mais alto da próxima vez, sozinha (anota_olho). Antes: só a lista de palavras, que não aprendia."""
     p = 'muito' if _MEXE.search(pedido or '') else peso(pedido)
     if p == 'normal' and _LEVE.search(pedido or ''): p = 'simples'
-    return MODELO_SESSAO[p], p
+    # o palpite é o da dificuldade (a tabela); a CHANCE (a mesma conta da conversa, pelo caderno) só o faz SUBIR — num olho, errar custa
+    # um trabalho inteiro, não uma frase: a conta de preço da rota da conversa (começar barato e subir) não vale aqui
+    D = ['Haiku', 'Sonnet', 'Opus']; i = D.index(MODELO_SESSAO[p].capitalize())
+    try:
+        while i < len(D) - 1 and chance(D[i], p, tipo_olho(olho, p)) < PISO: i += 1
+    except Exception: pass   # o caderno fora do ar: fica o palpite (nunca para o trabalho)
+    return D[i].lower(), p
+
+
+def anota_olho(olho, peso_, modelo, passou):
+    """a CONFERÊNCIA do trabalho de um olho volta à escada: passou = o degrau resolveu; não passou = precisou subir. O mesmo caderno e a
+    mesma conta da conversa (_anota_subida → chance)."""
+    _anota_subida(tipo_olho(olho, peso_), str(modelo or '').capitalize(), not passou)
 
 
 def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):

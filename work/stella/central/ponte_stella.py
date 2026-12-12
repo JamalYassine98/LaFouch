@@ -272,7 +272,7 @@ def _mesa():
     sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import mesa; return mesa
 
 
-def modelo_da_mesa(M):
+def modelo_da_mesa(M, olho=None):
     """o modelo do olho que responde: pela MENSAGEM DO DONO (não pela instrução, que é sempre a mesma)."""
     sys.path.insert(0, casa.cerebro()); import escada, re
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
@@ -282,7 +282,7 @@ def modelo_da_mesa(M):
             m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
             if not m or m.group(1).lower() not in nomes: return t
             t = t[m.end():]
-    return escada.modelo_sessao(' '.join(sem_vocativo(m.get('texto', '')) for m in M if m.get('de') == 'dono') or 'conversa')[0]
+    return escada.modelo_sessao(' '.join(sem_vocativo(m.get('texto', '')) for m in M if m.get('de') == 'dono') or 'conversa', olho)[0]   # a escada aprende por olho (12/12)
 
 
 def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None, volta=None, rodando=None, prazo=3 * 3600, espera=5):
@@ -304,7 +304,7 @@ def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None
             M = novas(nome)
             if not M: continue
             fio = '\n'.join(linha(m)[:600] for m in ultimas(nome))
-            md = modelo_da_mesa(M)
+            md = modelo_da_mesa(M, nome)
             pid = pede(nome, MESA_RESPOSTA % (nome, fio, nome, nome), 'mesa ' + cod, modelo=md)
             log('ouvido %s: mensagem do dono → olho %s (%s)' % (nome, pid, md)); volta()
     except SystemExit as e: log('ouvido %s: %s' % (nome, e))   # a mesa fechou
