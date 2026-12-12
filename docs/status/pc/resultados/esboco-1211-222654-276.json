@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:38:59",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:47:19",
+ "minutos": 8.2,
+ "resumo": "Escrevi as 51 situações novas de \"fora do limite\" (ofício \"todos\") nos dois arquivos, e o commit e o push do ramo foram feitos.\n\n**Arquivos:**\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-fora-do-limite-pt.jsonl`\n- `work/esbocos/stella-estudo/colheita/volta-4/todos-fora-do-limite-es.jsonl`\n\nOs dois têm as mesmas 51 chaves. A maioria é `para: dono`, e umas poucas são `para: cliente`.\n\n**Conferência com python:**\n- Todas as linhas são JSON válido.\n- Cada situação tem 15 jeitos e 10 respostas, todos diferentes entre si.\n- Nenhuma resposta tem dígito, e nenhuma passa de 25 palavras.\n- Nenhuma chave repete, nem dentro dos meus arquivos nem em relação às 986 de `chaves.txt`.\n- Não rodei provas nem testes do projeto, como mandado.\n\n**Limitações:**\n- **Jeitos:** escrevi 8 jeitos à mão por situação. Os outros 7 vieram de variações automáticas (nome do robô no começo ou no fim, sem pontuação, abreviado, com \"por favor\"). Têm a mesma base, só mudam a forma.\n- **Mistura de línguas:** na maioria das situações há um jeito do pt em espanhol e um do es em português. Pode ser mais do que os \"poucos\" pedidos.\n- **Respostas:** não passei revisão linha a linha contra fatos, só a checagem automática de dígitos. Escrevi sem preço, prazo, nome nem estado do sistema.\n- **Ficou de fora:** as situações que só se respondem com um fato.\n- **Campo `grupo`:** vai vazio, pois é só do trabalho.\n\nApaguei os scripts auxiliares e o `.chaves.txt` temporário, então só os dois `.jsonl` ficaram na pasta. Nada precisa da sessão nem do dono.",
+ "voltas": 24,
+ "custo_usd": 1.2503643,
+ "tokens": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 99748,
+  "cache_read_input_tokens": 1591943,
+  "output_tokens": 923,
+  "falas": 22
+ }
 }
