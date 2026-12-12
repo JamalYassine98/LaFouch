@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:58:23",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.65,
+  "cinco_horas": 0.45,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:10:36",
+ "minutos": 12.0,
+ "resumo": "Fiz a volta 6 de \"todos · ordem geral\": 101 situações novas em português e as mesmas 101 em espanhol. Tudo foi commitado e enviado ao ramo `pc/esboco/esboco-1212-004417-986`, commit `6bbcb7fa6`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`):\n- `todos-ordem-geral-pt.jsonl`: 101 situações.\n- `todos-ordem-geral-es.jsonl`: 101 situações, com as mesmas chaves e na mesma ordem.\n\n**O que as situações cobrem:** pedir momento ou esperar para achar papel, ler mensagem, falar com outra pessoa, ir ao banheiro, almoçar, dormir, dirigir ou estar em reunião. Também as combinadas (cancelar e fazer outra coisa, adiar e pedir lembrete, trocar ordem, juntar ou separar pedidos) e as de fila. Entram ainda as de pressa, raiva e brincadeira, as de áudio (cortou, barulho, repetir só o final, teste de microfone) e as de tom e jeito de responder (só sim ou não, sem jargão, sem chute).\n\n**Conferido com Python** (regras da tarefa):\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas.\n- Nenhum dígito nas respostas e nenhuma resposta acima de 25 palavras.\n- Nenhuma chave repetida dentro dos arquivos nem contra as 131 de `juntado/todos/ordem-geral.jsonl`.\n- As chaves de pt e es são idênticas.\n- O `chaves.txt` não existe no repositório, então não o conferi.\n- Não rodei provas nem testes e não mexi em nada fora da pasta indicada.\n\n**Pontos de atenção:**\n- Em 23 situações do espanhol havia jeitos repetidos. O script de montagem prefixou a repetição com \"bueno,\", \"oye,\", \"pues\" ou \"mira,\", então esses jeitos soam um pouco formulaicos.\n- Os arquivos nasceram de textos em `/tmp/dados`, que não estão no projeto.\n- Todas as situações estão com `para: dono`, e nenhuma é para cliente.\n- Não pude revisar o espanhol com falante nativo.\n- Ficaram de fora as situações que só se respondem com um fato, como \"quanto falta\" e \"o que tem na fila\".\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 29,
+ "custo_usd": 1.7721055,
+ "tokens": {
+  "input_tokens": 46,
+  "cache_creation_input_tokens": 134379,
+  "cache_read_input_tokens": 2123675,
+  "output_tokens": 1136,
+  "falas": 23
+ }
 }
