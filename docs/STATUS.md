@@ -233,6 +233,7 @@
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **b4-testlab-nuvem** — APROVADO 02/12 13:22 — implementar depois da central da Stella
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
+- **bateria-argus-novo** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A BATERIA NO ARGUS NOVO'); depende da elaboração do Argus
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **colheita-valendo-1-peso** — feito por dentro (só simulação) — falta ver na nuvem de verdade e na mesa
 - **colheita-valendo-2-memoria** — esboço refeito pela ficha — esperando o dono (ESBOCO.md da stella-estudo, 'REFEITA PELA FICHA')
