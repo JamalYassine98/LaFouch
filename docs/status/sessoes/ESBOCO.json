@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "juntar: tirar acento (confere, caminhos) e quem tem corpo",
- "arquivos": [
-  "work/stella/cerebro/confere.py",
-  "work/stella/cerebro/caminhos.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/lugar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797069363.0695274,
+   "r": "a junção feita: aprende.junta (um senhor, um cumprimento, a mesma língua, frases inteiras), a fala do motor passa por ela; provas 131/131 e 25/25; não visto na mesa"
+  },
   {
    "t": 1797068302.8964715,
    "r": "esboço da junção — esperando o dono"
@@ -43,23 +42,19 @@
   {
    "t": 1797035470.063874,
    "r": "estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido"
-  },
-  {
-   "t": 1797034546.6374831,
-   "r": "sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento"
   }
  ],
  "leu": 1797069213.6463504,
  "bateria": {
-  "C": 289222,
+  "C": 303388,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 293918,
-  "N": 76.0,
-  "passos": 107,
+  "G": 364228,
+  "N": 68.0,
+  "passos": 118,
   "renascer": false,
   "motivo": null,
-  "em": 1797069273.0423782
+  "em": 1797069363.1017127
  }
 }
