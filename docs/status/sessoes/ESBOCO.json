@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o molde do estudo (1b–1d, dono 12/12 05:32 'Sim') e juntar o colhido na memória",
+ "arquivos": [
+  "work/stella/cerebro/estudo.py",
+  "work/stella/cerebro/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797052883.273593,
@@ -46,13 +49,11 @@
  ],
  "leu": 1797038070.854811,
  "bateria": {
-  "C": 289930,
-  "B": 131652,
-  "P": 131652,
-  "R": 164565,
-  "N": 10.4,
-  "passos": 119,
+  "C": 0,
+  "N": null,
   "renascer": true,
-  "em": 1796995507.2249796
+  "sem_medida": true,
+  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
+  "em": 1797064443.8398552
  }
 }
