@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:17:54",
  "onde": "pc",
  "modelo": "opus",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.58,
+  "cinco_horas": 0.03,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:18:55",
+ "minutos": 0.8,
+ "resumo": "O conserto chegou. Eu sou a Esboço no PC e recebi este pedido. O Argus escreveu \"Esboço\", com acento, e o recado chegou até mim, quando antes se perdia sem aviso. Esse é o próprio teste de que o conserto funciona no PC, e ele já está no main. Não mexi em nada, nem rodei outras provas além de conferir que o conserto está aqui.",
+ "voltas": 3,
+ "custo_usd": 0.29956699999999997,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 33454,
+  "cache_read_input_tokens": 99055,
+  "output_tokens": 8,
+  "falas": 3
+ }
 }
