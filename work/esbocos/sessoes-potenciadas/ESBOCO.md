@@ -421,7 +421,7 @@ Claude. Então a "opção 3" do Argus NÃO é 30× mais cara (a conta de antes e
 de novo (CLAUDE.md inteiro + papel + cartão) — o "ler uma vez" ataca isso; (b) um olho que trabalha muito numa tarefa grande (até 60 min,
 a releitura cresce com o quadrado) — repartir em partes ataca isso.
 
-## A MEMÓRIA JUNTA (ESBOCO 12/12 — o dono: "Concordo, por isso eu quero juntar") — ESBOÇO, ESPERANDO O DONO · nada mexido
+## A MEMÓRIA JUNTA — ESQUECIDO PELO DONO (12/12, fala 340: "Esquece esse esboço, PARA de criar por enquanto, você não esta analizando o que existe para atualizar o que EXISTE"). Não vale; o que existe: Fila stella-conhecimento-organizado, stella-limpeza-conhecimento e a reestruturação (stella-ferramentas/ESBOCO.md)
 ### O que foi visto (só lendo)
 | Parte | Código | Onde mora | Quem escreve | Quem lê |
 |---|---|---|---|---|

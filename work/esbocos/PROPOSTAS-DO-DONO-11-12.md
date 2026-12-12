@@ -1286,3 +1286,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 339 · 12/12
 > Exato, assim cada robô sabe exatamente qual é seu trabalho, mas também tem a ferramenta de COMUNICAÇÃO para eles comunicarem entre si
 > O sistema de comunicação, que tem o fluxograma
+
+340 · 12/12 (a fênix da ESBOCO) · Contexto: a sessão corrigiu o esboço "a memória junta" para seis partes.
+> Esquece esse esboço, PARA de criar por enquanto, você não esta analizando o que existe para atualizar o que EXISTE
