@@ -1374,3 +1374,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Exatamente, assim ele tem a mesma capacidade inicial, também tem mais um detalhe muito importante, que pode ajudar
 > Existe um monte de informação que explica os contextod, atualmente você só esta dando o gabarito certo? No ouvido ele dava o contexto também
 > Isso, por que palavra solta tem um significado, mas uma frase completa tem outro
+> Sim
+(Contexto: testar uma base maior e melhor, em rascunho.)
