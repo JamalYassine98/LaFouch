@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da junção",
+ "arquivos": [
+  "work/esbocos/stella-ferramentas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797068192.4896998,
@@ -44,17 +46,17 @@
    "r": "Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado"
   }
  ],
- "leu": 1797068165.8058329,
+ "leu": 1797068255.05531,
  "bateria": {
-  "C": 267084,
+  "C": 270086,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 185411,
-  "N": 93.4,
-  "passos": 87,
+  "G": 205363,
+  "N": 90.6,
+  "passos": 91,
   "renascer": false,
   "motivo": null,
-  "em": 1797068192.508677
+  "em": 1797068255.5645087
  }
 }
