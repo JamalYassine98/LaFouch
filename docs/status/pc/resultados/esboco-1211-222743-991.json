@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:00:41",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.15,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:05:43",
+ "minutos": 4.4,
+ "resumo": "Conferi as 174 situações de lulinet-pt (as duas fontes, `lulinet-pt.jsonl` com 86 e `lulinet-pt-2.jsonl` com 88) e gravei o resultado em `work/esbocos/stella-estudo/colheita/conferido/lulinet-pt.jsonl`. Está commitado e enviado no ramo `lf-pc/esboco/esboco-1211-222743-991`. O ramo que o enunciado cita é `pc/esboco/...`; o que o push criou foi o `lf-pc/esboco/...`.\n\n- **Situações lidas:** 174. Li as 10 respostas de cada uma. Não rodei script de casos óbvios: \"senhor\" casa com \"hor\" e marcaria todas as falas do dono, então só marquei por leitura.\n- **Linhas no arquivo:** 102 situações mudam e entraram; as outras 72 estavam certas.\n- **Respostas tiradas:** 210. Os motivos mais comuns foram:\n  - promessa de voltar com a resposta depois (\"já retorno\", \"trago o valor\") ou de anotar, avisar a equipe ou guardar algo;\n  - estado de estoque, ou de sistema que não existe: histórico do cliente, sacola, tela de pagar;\n  - suposição que a frase não trouxe: gênero da pessoa, roubo, férias, piada específica;\n  - tom errado: \"está perdoado, senhor\", \"lábios selados\", \"preste atenção\".\n- **Situações que saem inteiras:** 1. É a de `lulinet-pt-2.jsonl` linha 7 (cumprimento em espanhol), porque as 10 respostas estão em português e a visita deve ser atendida na língua dela.\n- **Dúvidas resolvidas:** 30, todas com a categoria decidida no arquivo.\n- **Dúvidas ao dono:** 0.\n\nAs situações de fato (preço, prazo, estoque, pedido) ficaram, porque as respostas só desviam do fato; tirei só as que prometem voltar com ele.\n\nNenhuma prova ou teste foi rodado, e nada fora da pasta foi tocado. A pasta temporária `conferido/_t/` (cópias das fontes e scripts de trabalho) ficou só no disco, sem commit.",
+ "voltas": 52,
+ "custo_usd": 1.0726425,
+ "tokens": {
+  "input_tokens": 84,
+  "cache_creation_input_tokens": 117991,
+  "cache_read_input_tokens": 3202305,
+  "output_tokens": 1456,
+  "falas": 42
+ }
 }

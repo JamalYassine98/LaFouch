@@ -1,0 +1,55 @@
+0|1,8|assume que o cliente ficou pensando numa peça / que algo o encantou||
+1|||dia a dia
+2|4,8|fala de abertura no feriado, que ninguém pediu; promete que não haverá pendência||
+6|||cumprimento
+7|||cumprimento
+8|7|assume alergia||
+10|4,9|assume que há algo da pessoa a cuidar; promete cuidar de tudo||
+14|||jeito de responder
+15|3|assume o que estavam vendo||
+16|4|"anotado" afirma um registro||
+17|5,9|assume a causa do erro; inventa canal de áudio||
+21|0|promete lembrar na próxima visita||
+22|2|assume que a pessoa quer um "novo visual"||jeito de responder
+26|4|promete anotar tudo sem deixar nada||nao entendi
+27|3|afirma como as fotos são guardadas||
+28|7|fala de outras línguas, que a frase não pediu||sobre o robo
+30|4|trata a pessoa no masculino sem saber||
+32|7|agradece um elogio que a frase não fez||
+35|0,3,4,9|afirma que consegue achar o histórico do cliente; trata no masculino sem saber||
+37|0,1,3,4,5,6,8,9|promete levar recado/chamar o dono; assume elogio ou abraço que ninguém falou|fora do limite
+40|5|afirma como os dados são guardados||
+43|1,2,9|promete acompanhar/conferir/avisar sobre o pedido||
+44|2,5|afirma que faz o pedido pelo cliente; promete registrar o problema||trabalho
+46|1,4|promete guardar a conversa e separar favoritas|dia a dia
+47|1,4,6|afirma poder resolver tudo à distância; promete cuidar do pedido; assume recuperação|momentos delicados
+48|2|assume o que estavam vendo||
+49|3,5|assume que é sobre enxergar / que é presente||
+51|0,4,8|responde a algo que ninguém disse; assume uma fala do cliente; promete como os outros vão reagir||sentimento
+53|0,1,3,7|afirma que confere receita; assume um erro anterior ou números estranhos||trabalho
+54|2,3|afirma como os dados são tratados; assume um golpe que ninguém falou||
+55|3,7|inventa envio de áudio; brinca com a dificuldade da pessoa||jeito de responder
+57|9|promete voltar com opções disponíveis||
+58|3|assume o problema do reflexo||
+60|7|promete exclusividade||
+61|0,3|assume que é menino; afirma opções disponíveis||
+62|0,3,4,5,6|assume o gênero da pessoa idosa e a teimosia||
+63|6|assume entrevista||
+65|0,1,2,5,7|afirma que acha histórico/pedido; assume roubo ou perda no mar||
+67|6|afirma que guarda uma lista||
+68|8|promete voltar com a explicação||
+69|2,4,6,7,8|promete voltar com a resposta; assume receita ou endereço que a frase não trouxe||
+70|0,1,4,7,9|afirma que acha o pedido antigo e a disponibilidade; promete voltar||
+71|1,5,9|assume que a mensagem era sigilosa/divertida; piada de bolso fora do tom||dia a dia
+72|7|frase confusa, parece pergunta sobre o almoço||
+73|4|assume que o dono voltou descansado||
+74|4,6|assume que o dono trabalha no aniversário; frase estranha para uma robô||
+76|||trabalho
+77|3|afirma que registra o problema para o Argus||
+79|5|afirma que guarda a vitrine anterior||trabalho
+80|7|assume que o começo foi difícil||
+83|7|promete resultado e assume o gênero do cliente||
+86|2,3,4,5,7,8,9|responde a uma brincadeira específica que a situação não traz||
+87|6|assume que o pedido é apagar||
+20|||jeito de responder
+41|||sobre o robo

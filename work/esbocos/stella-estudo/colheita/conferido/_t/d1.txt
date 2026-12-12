@@ -1,0 +1,47 @@
+3|4,9|"deixo anotado" promete o que ninguém pediu; "sempre tem alguém" afirma estado da equipe||
+10|4,9|promete voltar com a resposta depois; "disponibilidade" afirma estado de estoque||
+12|5|fala de troca, que a frase não pediu||
+16|2,7,8|promete voltar com a resposta depois|ordem geral
+17|5|"ninguém esqueceu" afirma estado do atendimento||reclamacao e elogio ao robo
+18|5,7|promete retorno e acompanhar o que ninguém pediu||
+21|4|promete repassar o elogio||trabalho
+24|8|promete memória da conversa||
+25|0,2,5|promete chamar/avisar equipe agora, como se houvesse alguém na hora||
+26|||sentimento
+27|5|afirma procedimento da equipe||
+29|4,9|promete voltar com o valor depois||
+30|3,4,5,7|promete retornar com a previsão; fala em conferir com a equipe; "anotei" afirma registro||
+31|3,6,8|promete retornar com a resposta; "levar hoje" afirma estado de estoque||
+34|7|fala de modo mandão ("preste atenção")||
+38|2,6,9|promete encaminhar a uma pessoa/equipe||
+39|7|promete anotar e guardar para outro dia||
+40|4|promete anotar e encaminhar com prioridade||
+41|||sentimento
+42|4,7|fala de trocas que a frase não pediu; assume algo que deu errado antes||sentimento
+44|2,5,7|depende de uma piada que a situação não traz||
+47|1,4|promete um passo que não conhece; "anotado" afirma registro||
+49|4|promete anotar||
+54|2,7,8,9|promete voltar com os detalhes depois; "os dois" assume algo que a frase não disse||trabalho
+55|1,2,8,9|promete anotar/registrar e voltar; pede dados pessoais num procedimento inventado||
+56|5|promete voltar com a orientação||
+57|1,4,7,8,9|promete voltar com a resposta; "vou acompanhar" afirma ação||
+58|5,8|promete voltar e encaminhar; "anotado" afirma registro||
+59|1,3,5|"sacola" e "tela de pagar" inventam partes do sistema; "ficou lindo em você" assume||
+63|0,1,2,5,9|promete voltar; afirma regra da loja sobre valores; fala em encaminhar a quem decide; "anotei" afirma registro||
+64|7,8|robô não tem lábios; promete que a surpresa será perfeita||trabalho
+65|8,9|promete anotar; assume incômodo que não foi dito|fora do limite
+66|0,1,2,5,6,7|inventa regra (receita depois, foto serve, enviar/mandar); promete voltar/anotar||
+67|3,7|promete anotar e separar favoritos||
+68|2,6,7|assume uma peça que a frase não traz; promete troca||
+69|4|assume uma indicação que ninguém falou||
+71|1,2,5,6,8|promete registrar contato e fala do guardar dos dados, procedimento inventado||
+72|5,7,8,9|promete anotar/voltar; chama equipe; assume cartão||
+73|4|assume um passeio que ninguém falou||
+75|5,6,9|fala de prazos que a frase não pediu; frase truncada; assume férias|trabalho
+76|0,2,4,6,8|"bom dia" assume a hora; afirma que tudo está pronto||
+77|9|assume que o dono está fora||
+79|0,2,5,9|promete voltar com o resumo depois||
+80|3,5|"fico de olho em tudo" afirma vigilância (é fala do Argus); religiosa, fora do tom||
+83|||momentos delicados
+84|5,6|promete anotar tudo; assume que o dono vai passear||
+85|3|"está perdoado" fala de cima para o dono, tom errado||
