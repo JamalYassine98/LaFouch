@@ -89,7 +89,7 @@ def bateria(o):
   try:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import bateria as B
     a=B.conversa()
-    m=B.mede(*B.leitura(a),parada=B.pausa(a)) if a else B.sem_medida(max([u.get('t',0) for u in o.get('ultimas') or []]+[0]))
+    m=B.agora(a) if a else B.sem_medida(max([u.get('t',0) for u in o.get('ultimas') or []]+[0]))
     if m: o['bateria']=dict(m,em=time.time())
     return m and B.linha(m)
   except Exception: return None

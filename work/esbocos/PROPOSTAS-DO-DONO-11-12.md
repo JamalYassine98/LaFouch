@@ -1243,3 +1243,10 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 330 · 12/12 (a fênix da ESBOCO) · Contexto: a 2ª pergunta (a resposta que o dono ensinou manda sobre as colhidas?); o dono não entendeu, a sessão explicou com o bom-dia: (1) só a dele, sempre "Bom dia, senhor." · (2) a dele no sorteio junto com as ~10 colhidas, variando mais.
 > Não entendi?
 > A opção 2
+
+331 · 12/12 (a fênix da ESBOCO) · Contexto: a bateria mandou renascer (já gastou 550k relendo o que cresceu ≥ 452k de nascer); a sessão agendou a fênix.
+> Antes, quero numeros dos gastos para ver se a bateria ta realmente funcionando
+(Contexto: a sessão desligou a tarefa da fênix e deu os números: peso 100k → 170k ao se ligar → 326k agora, 144 passos; R 452k, G 550k, ~7,8k a mais por passo.)
+> Então falar com você gasta mais do que você renascer e falar com o novo fenix?
+(Contexto: a sessão disse que não exatamente — renascer só compensa se faltarem mais de ~58 passos — e achou o defeito: a regra olha o já gasto, que não volta; o certo é olhar os passos que faltam.)
+> Sim, de essa melhoria na bateria

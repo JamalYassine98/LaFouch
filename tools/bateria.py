@@ -8,10 +8,14 @@ com o PONTO CERTO de 11/12 (dono 18:50–18:54, work/esbocos/sessoes-potenciadas
         o status, o código) — a nova paga o mesmo de novo
     G = o que esta conversa JÁ GASTOU A MAIS relendo o que cresceu desde que se ligou = LER · (C − P), somado passo a passo
         (C = o peso de cada passo; P = o peso logo depois de se ligar, o tamanho em que a nova vai trabalhar)
-    RENASCER quando G ≥ R (o gasto de reler o que cresceu igualou o custo de nascer: daqui em diante continuar sai mais caro), ou
-    quando a conversa ficou PARADA mais que a guarda do serviço (PAUSA) e acordá-la (ESCREVER · C: tudo relido pelo preço cheio)
-    custa mais que nascer (R). Nunca no meio de um passo: no próximo intervalo natural.
-    N = R / (LER · (C − P)) = em quantos passos, no peso de agora, renascer se paga (só informa).
+    E = LER · (C − P) = o que CADA PASSO daqui em diante custa a mais aqui do que na sessão nova
+    N = R / E = em quantos passos, no peso de agora, renascer se paga
+    F = os passos que FALTAM: a média das tarefas desta conversa (de cada "status.py comeco" ao "fim" seguinte), ou o que a sessão disser
+        (--faltam N) quando sabe que a próxima tarefa é maior
+    RENASCER quando F ≥ N (o que ainda vai gastar aqui passa do custo de nascer), ou quando a conversa ficou PARADA mais que a guarda do
+    serviço (PAUSA) e acordá-la (ESCREVER · C: tudo relido pelo preço cheio) custa mais que nascer (R). Nunca no meio de um passo.
+    G = o que já gastou a mais (só informa). OLHAR PARA FRENTE (dono 12/12: "de essa melhoria na bateria"): até 12/12 a regra era G ≥ R —
+    o que já foi gasto não volta, renascendo ou não; mandava renascer mesmo com pouco trabalho pela frente.
 
 Os preços (em "vezes o preço de entrada") saíram dos registros dos olhos–PC de 08–09/12: reler 0,20 e ler novo 8 por milhão, com a
 entrada a 4 → LER 0,05 · ESCREVER 2. Antes (08/12–11/12) a regra era um limite fixo (N ≤ 20) com 0,1 e 1,25, e antes ainda
@@ -35,21 +39,27 @@ def conversa(pasta=None):
     return fs[-1] if fs else None
 
 
-LIGOU = ('status.py comeco',)   # o 1º trabalho de verdade: a regra 1 manda marcar antes de mexer — até ali é o se ligar
+LIGOU = ('status.py comeco',)
+FIM = ('status.py fim',)   # o 1º trabalho de verdade: a regra 1 manda marcar antes de mexer — até ali é o se ligar
 
 
-def leitura(arq):
-    """os passos (tokens de entrada de cada um: novos + lidos do cache + escritos no cache) e o passo em que a sessão se LIGOU."""
-    out, ligou = [], None
+def leitura(arq, tarefas=None):
+    """os passos (tokens de entrada de cada um: novos + lidos do cache + escritos no cache) e o passo em que a sessão se LIGOU.
+    tarefas = uma lista: recebe o tamanho (em passos) de cada tarefa feita — de um "status.py comeco" ao "fim" seguinte."""
+    out, ligou, comeco = [], None, None
     for l in open(arq, encoding='utf-8', errors='ignore'):
         try: m = json.loads(l).get('message')
         except ValueError: continue
         if not isinstance(m, dict): continue
         u = m.get('usage')
         if u: out.append(u.get('input_tokens', 0) + u.get('cache_read_input_tokens', 0) + u.get('cache_creation_input_tokens', 0))
-        if ligou is None and out and isinstance(m.get('content'), list) and any(
-                isinstance(c, dict) and c.get('type') == 'tool_use' and any(x in json.dumps(c.get('input', {})) for x in LIGOU) for c in m['content']):
-            ligou = len(out) - 1
+        cmd = ' '.join(json.dumps(c.get('input', {})) for c in m.get('content') if isinstance(c, dict) and c.get('type') == 'tool_use') if out and isinstance(m.get('content'), list) else ''
+        if any(x in cmd for x in LIGOU):
+            if ligou is None: ligou = len(out) - 1
+            comeco = len(out) - 1
+        if any(x in cmd for x in FIM) and comeco is not None:
+            if tarefas is not None: tarefas.append(len(out) - 1 - comeco)
+            comeco = None
     return out, ligou
 
 
@@ -76,7 +86,7 @@ def pausa(arq):
     return max(0, ult)
 
 
-def mede(tam, ligou=None, parada=0):
+def mede(tam, ligou=None, parada=0, faltam=None):
     """C (agora), o nascer (o 1º passo depois do último resumo — uma queda de mais da metade), P (o peso ao se ligar), R, G, N e o conselho."""
     if not tam: return None
     ini = 0
@@ -88,10 +98,11 @@ def mede(tam, ligou=None, parada=0):
     G = sum(LER * max(0, tam[i] - P) for i in range(p + 1, len(tam)))
     E = LER * (C - P)
     N = R / E if E > 0 else float('inf')
-    motivo = ('já gastou relendo o que cresceu o mesmo que custa nascer' if G >= R else
+    F = round(faltam) if faltam else None
+    motivo = ('os ~%d passos que faltam custam aqui %dk a mais; nascer custa %dk' % (F, F * E // 1000, R // 1000) if F and F >= N else
               'parada há mais de 1 h: acordar custa mais que nascer' if parada > PAUSA and ESCREVER * C > R else None)
-    return {'C': C, 'B': B, 'P': P, 'R': round(R), 'G': round(G), 'N': round(N, 1) if N != float('inf') else None, 'passos': len(tam) - ini,
-            'renascer': bool(motivo), 'motivo': motivo}
+    return {'C': C, 'B': B, 'P': P, 'R': round(R), 'G': round(G), 'E': round(E), 'N': round(N, 1) if N != float('inf') else None, 'F': F,
+            'passos': len(tam) - ini, 'renascer': bool(motivo), 'motivo': motivo}
 
 
 def sem_medida(ultima, agora=None):
@@ -107,11 +118,21 @@ def linha(m):
     if not m: return 'bateria: não achei a conversa (sem medida)'
     if m.get('sem_medida'): return 'bateria: %s → RENASCER agora, antes de começar (FENIX.md)' % m['motivo']
     if m['N'] is None and not m['renascer']: return 'bateria: leve (C %dk = o peso de trabalho) — seguir' % (m['C'] // 1000)
-    return ('bateria: C %dk · ligada em P %dk · nascer custa %dk · já gastou %dk relendo o que cresceu → %s' %
-            (m['C'] // 1000, m['P'] // 1000, m['R'] // 1000, m['G'] // 1000,
+    return ('bateria: C %dk · ligada em P %dk · nascer custa %dk · cada passo aqui custa %.1fk a mais (renascer se paga em %s passos) · faltam ~%s · %s' %
+            (m['C'] // 1000, m['P'] // 1000, m['R'] // 1000, m.get('E', 0) / 1000, m['N'], m.get('F') or '?',
              ('RENASCER no próximo intervalo (FENIX.md): ' + m['motivo']) if m['renascer'] else 'seguir'))
 
 
+def agora(arq, faltam=None):
+    """A MEDIDA DE AGORA, num lugar só (o status.py comeco/fim e a linha de comando): os passos que FALTAM = o que a sessão disse, ou a
+    média das tarefas feitas nesta conversa (sem tarefa terminada ainda: nada — só a pausa fala)."""
+    T = []; tam, ligou = leitura(arq, T)
+    m = mede(tam, ligou, parada=pausa(arq), faltam=faltam or (sum(T) / len(T) if T else None))
+    if m: m['tarefas'] = T
+    return m
+
+
 if __name__ == '__main__':
-    a = conversa(); m = mede(*leitura(a), parada=pausa(a)) if a else None
+    a = conversa(); f = next((float(sys.argv[i + 1]) for i, x in enumerate(sys.argv[:-1]) if x == '--faltam'), None)
+    m = agora(a, f) if a else None
     print(json.dumps(m) if '--json' in sys.argv else linha(m))

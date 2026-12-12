@@ -3,8 +3,10 @@ Por quê: cada resposta relê a conversa INTEIRA; depois de um dia, cada respost
 A fênix é a MESMA sessão (o mesmo nome, a mesma chave da mesa, o mesmo papel) numa conversa nova e leve.
 
 ## Quando (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix")
-Quem diz a hora é a BATERIA (`tools/bateria.py`, mostrada pelo `status.py comeco` e `fim`): quando o que a conversa já gastou relendo
-o que cresceu iguala o custo de nascer, ou depois de mais de 1 h parada — ou quando o dono pedir "fênix". Nunca no meio de um passo:
+Quem diz a hora é a BATERIA (`tools/bateria.py`, mostrada pelo `status.py comeco` e `fim`): OLHANDO PARA FRENTE (dono 12/12: "de essa
+melhoria na bateria" — o que já foi gasto não volta, renascendo ou não): quando os passos que FALTAM × o que cada passo custa a mais aqui
+passam do custo de nascer, ou depois de mais de 1 h parada — ou quando o dono pedir "fênix". Os passos que faltam = a média das tarefas
+desta conversa; quando a sessão sabe que a próxima tarefa é maior, ela mesma diz: `python3 tools/bateria.py --faltam N`. Nunca no meio de um passo:
 termine o que está fazendo, publique, avise o dono numa linha ("a bateria mandou renascer: <motivo>") e então renasça.
 Onde a bateria não consegue medir (a sessão da nuvem sem o registro da conversa), ela diz isso e só a pausa fala.
 

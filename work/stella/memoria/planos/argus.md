@@ -227,3 +227,6 @@
 - [vale] decisão (12/12 05:39 · chat ESBOCO) “Esse é o objetivo, juntar tudo, deixar bem estruturado”
 - [elaborada] proposta (12/12 06:51 · chat ESBOCO — depois do estudo da escola (item 12) · toca: todos) “Assim como a escola, por que não juntamos tudo e fica tudo bem estruturado? Ao mesmo tempo vocês ja vêem as pontas soltas, funções duplicadas, e conflitos”
 - [decidida] decisão (12/12 06:53 · chat ESBOCO — a ordem das famílias: quem paga por último · toca: todos) “Vamos fazer isso depois, o do quem paga fica por ultimo”
+
+## a bateria e a fênix
+- [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — a bateria olha PARA FRENTE: renascer quando os passos que faltam × o a mais de cada passo passam do custo de nascer (antes: o já gasto ≥ nascer) · toca: todos) “Sim, de essa melhoria na bateria” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 331
