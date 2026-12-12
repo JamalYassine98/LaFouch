@@ -43,14 +43,21 @@ def grava(fila):
     import guarda; guarda.grava('stellaAprendizado', 'estudo', _arq(), fila)
 
 
-def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto=''):
+TIPOS = ('regra', 'frase')   # O MOLDE DO ESTUDO (1b, dono 12/12 05:32 "Sim"): 'regra' = uma regra/fato, com as travas de 07/12 (item sem tipo =
+# 'regra': os de antes continuam valendo) · 'frase' = uma SITUAÇÃO de conversa num ofício e numa língua — aqui respostas DIFERENTES são o
+# que se quer (fala 162: "eu gosto quando geram algumas frases variadas"): o motor devolve os jeitos de dizer e as respostas, e isso fica
+# COLHIDO (1d), não vira lição — quem promove é a régua das frases (as Aulas).
+
+
+def poe(fila, area, pergunta, dificuldade='medio', prioridade=3, de='', assunto='', tipo='regra'):
     """um item novo na lista do que ela NÃO sabe (o mesmo pergunta+área não entra duas vezes). assunto = o nome curto da coisa que
     o item estuda, nas palavras do dono ("descubra seu formato", "formato de rosto"): a lição herda o nome, e é por ele que
-    mudou() sabe o que cai quando a coisa muda."""
+    mudou() sabe o que cai quando a coisa muda. tipo: 'regra' ou 'frase' (TIPOS)."""
     if dificuldade not in DIFICULDADES: raise ValueError('dificuldade: %s' % ', '.join(DIFICULDADES))
+    if tipo not in TIPOS: raise ValueError('tipo: %s' % ', '.join(TIPOS))
     if any(x['area'] == area and x['pergunta'] == pergunta and x['estado'] != 'feito' for x in fila): return None
     it = {'id': '%s-%d' % (area, int(time.time() * 1000) % 10 ** 9 + len(fila)), 'area': area, 'pergunta': pergunta, 'dificuldade': dificuldade,
-          'prioridade': prioridade, 'de': de, 'assunto': assunto, 'estado': 'fila', 'tentativas': 0, 'onde_parou': None}
+          'prioridade': prioridade, 'de': de, 'assunto': assunto, 'tipo': tipo, 'estado': 'fila', 'tentativas': 0, 'onde_parou': None}
     fila.append(it); return it
 
 
@@ -253,6 +260,7 @@ def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 def faz(item, pensa=None, exame=None, fontes_=None):
     """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
     import escada, aprende
+    if item.get('tipo') == 'frase': return faz_frase(item, pensa)
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
     pergunta = item['pergunta'] + (' (ATENÇÃO — isto MUDOU, o que valia antes não vale mais: %s)' % item['mudou'] if item.get('mudou') else '')
@@ -269,10 +277,11 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     if antes is not None:
         try: gasto = max(cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - antes, 0.0)
         except IOError: pass
-    licoes_ = {_normal(x.get('licao')) for x in R}
     juntas = ' '.join(_normal(f) for f in F)
-    if len(licoes_) != 1 or not next(iter(licoes_)):   # as 3 não concordaram (ou não acharam fonte): não vira lição
-        return {'estado': 'caiu', 'onde_parou': 'as 3 respostas não concordaram', 'gasto_usd': gasto}
+    # AS 3 CONCORDAM = DIZEM A MESMA COISA (o molde 1b, dono 12/12 05:32 "Sim"): pela medida das palavras em comum (mesma_coisa), não letra
+    # por letra — 108 de 109 itens caíam aqui porque um motor que escreve livre não repete a frase. A trava continua; só para de exigir o impossível.
+    if not all((x.get('licao') or '').strip() for x in R) or not all(mesma_coisa(R[0]['licao'], x['licao']) for x in R[1:]):
+        return {'estado': 'caiu', 'onde_parou': 'as 3 respostas não disseram a mesma coisa', 'gasto_usd': gasto}
     trecho = _normal(R[0].get('trecho'))
     if not trecho or trecho not in juntas:              # o trecho citado não existe nas fontes: inventou
         return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes', 'gasto_usd': gasto}
@@ -310,17 +319,102 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
 
 
+# ---- O MOLDE 1c–1d · a FRASE estudada e o COLHIDO (dono 12/12 05:32 "Sim") ---------------------------------------------------------------
+# O item 'frase' é uma situação de conversa: o motor devolve os JEITOS de dizer (amanhã, os `nomes` da ficha) e N RESPOSTAS diferentes; a
+# TRAVA DO FATO (aprende.cortesia — a mesma do aprender com o uso) tira a resposta com número ou que afirma o que não é cortesia nem
+# {resposta viva}. O resultado NÃO vira lição nem entra em uso (1d, dono 11/12 13:09: "ela vai aprender se vocês injetarem diretamente?"):
+# fica no CADERNO DO COLHIDO (stellaAprendizado/colhido — o mesmo item, estado 'colhido'), separado da fila para a fila continuar leve
+# (o colhido é grande: a colheita de 11/12 tem ~11 mil situações). Quem promove a lição é a régua das frases (as Aulas, a parte seguinte).
+FRASE_N = 10
+PERGUNTA_FRASE = ('Você é a Stella, o cérebro de seis robôs, estudando uma situação de CONVERSA do ofício "%s", em %s: %s\n\nResponda SÓ com '
+                  'JSON: {"jeitos": [até 15 jeitos DIFERENTES de a pessoa dizer isso, como gente fala e escreve], "respostas": [%d respostas '
+                  'DIFERENTES do robô, curtas, naturais, sem número, sem afirmar nenhum fato da loja nem do sistema]}.')
+
+
+def _arq_colhido(): return os.path.join(os.path.dirname(_arq()), 'colhido.jsonl')
+
+
+def colhidos():
+    """o caderno do COLHIDO: os itens 'frase' com o material (jeitos e respostas), estado 'colhido' — não é lição, não responde a ninguém"""
+    import guarda; return [x for x in guarda.le('stellaAprendizado', 'colhido', _arq_colhido()) if isinstance(x, dict)]
+
+
+def _chave_colhido(x): return (x.get('area'), x.get('lingua'), x.get('situacao') or _normal(x.get('assunto')))
+
+
+def junta_colhido(novos):
+    """põe itens 'frase' colhidos no caderno: a MESMA situação (ofício, língua, situação) não entra duas vezes — os jeitos e as respostas
+    novos se somam aos que ela já tinha, sem repetir. → quantos itens novos"""
+    import guarda
+    with guarda._TRAVA:
+        C = colhidos(); ja = {_chave_colhido(x): x for x in C}; n = 0
+        for x in novos:
+            k = _chave_colhido(x); v = ja.get(k)
+            if v is None:
+                x = dict(x, tipo='frase', estado='colhido'); C.append(x); ja[k] = x; n += 1; continue
+            for campo in ('jeitos', 'respostas'):
+                tem = {_normal(t) for t in v['colhido'].get(campo, [])}
+                v['colhido'][campo] = v['colhido'].get(campo, []) + [t for t in x['colhido'].get(campo, []) if _normal(t) not in tem]
+        guarda.grava('stellaAprendizado', 'colhido', _arq_colhido(), C)
+    return n
+
+
+def faz_frase(item, pensa=None):
+    """estuda UM item 'frase': o motor devolve jeitos e respostas; a trava do fato filtra; o que sobra vai para o COLHIDO (não é lição)."""
+    import escada, aprende
+    lingua = item.get('lingua') or 'pt'
+    texto = PERGUNTA_FRASE % (item['area'], 'espanhol' if lingua == 'es' else 'português', item.get('assunto') or item['pergunta'], FRASE_N)
+    pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool(j.get('respostas')), prazo=90))
+    r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
+    if not j: return {'estado': 'pulou', 'onde_parou': 'o motor não respondeu'}
+    jeitos = [t.strip()[:200] for t in (j.get('jeitos') or []) if isinstance(t, str) and t.strip()][:15]
+    pedido = item.get('assunto') or item['pergunta']
+    respostas = [t.strip()[:300] for t in (j.get('respostas') or []) if isinstance(t, str) and aprende.cortesia(t, ' '.join([pedido] + jeitos))]
+    if not respostas: return {'estado': 'caiu', 'onde_parou': 'nenhuma resposta passou na trava do fato'}
+    junta_colhido([dict(item, colhido={'jeitos': jeitos, 'respostas': respostas}, de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
+    return {'estado': 'feito', 'onde_parou': 'colhido: %d jeitos, %d respostas (não é lição)' % (len(jeitos), len(respostas))}
+
+
+def junta_colheita(pasta):
+    """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; o molde: 12/12 05:32 "Sim") entra no caderno do
+    colhido: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/esbocos/stella-estudo/colheita/juntado — já conferidos pelos olhos:
+    fato inventado tirado). Cada situação vira um item 'frase' COLHIDO, não julgado. Roda no PC (o crachá). → quantos itens novos"""
+    import glob
+    N = []
+    for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
+        if os.path.basename(os.path.dirname(p)) == 'estudo': continue   # os vereditos do passo 2 não são frase
+        for l in open(p, encoding='utf-8'):
+            x = json.loads(l)
+            if x.get('oficio') not in AREAS or not x.get('respostas'): continue
+            N.append({'id': 'colheita-%d' % (zlib.crc32(('%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('situacao'))).encode()) % 10 ** 9),
+                      'area': x['oficio'], 'pergunta': x.get('assunto') or x.get('situacao'), 'assunto': x.get('assunto') or '', 'situacao': x.get('situacao'),
+                      'categoria': x.get('categoria'), 'grupo': x.get('grupo'), 'lingua': x.get('lingua'), 'para': x.get('para'),
+                      'colhido': {'jeitos': x.get('jeitos') or [], 'respostas': x['respostas']}, 'de': 'colheita', 'de_onde': x.get('de_onde'),
+                      'julgado': False, 'ao_dono': x.get('ao_dono'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
+    return junta_colhido(N)
+
+
 AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
 JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TUDO o que a velha tinha de certo e com o novo; tire só o que a fonte '
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 
 
-def parecida(L, area, texto, minimo=0.5):
-    """a lição VALENDO da mesma área que fala da mesma coisa (palavras em comum) — a candidata a ser aprimorada."""
+MESMA = 0.5   # a parte das palavras em comum para duas frases dizerem a mesma coisa
+
+
+def semelhanca(a, b):
+    """quanto de a está em b (palavras em comum ÷ palavras de a) — a medida única de "diz a mesma coisa" do estudo"""
     import aprende
-    q = aprende.palavras(texto)
-    if not q: return None
-    cands = [(len(q & aprende.palavras(l.get('texto'))) / max(len(q), 1), l) for l in L
+    q = aprende.palavras(a)
+    return len(q & aprende.palavras(b)) / len(q) if q else 0.0
+
+
+def mesma_coisa(a, b, minimo=MESMA): return min(semelhanca(a, b), semelhanca(b, a)) >= minimo   # nos dois sentidos: uma não cabe só por ser maior
+
+
+def parecida(L, area, texto, minimo=MESMA):
+    """a lição VALENDO da mesma área que fala da mesma coisa (palavras em comum) — a candidata a ser aprimorada."""
+    cands = [(semelhanca(texto, l.get('texto')), l) for l in L
              if l.get('robo') == area and l.get('estado') in ('aprovada', 'provada', 'pendente')]
     cands = [c for c in cands if c[0] >= minimo]
     return max(cands, key=lambda c: c[0])[1] if cands else None

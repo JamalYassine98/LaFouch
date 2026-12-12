@@ -110,7 +110,8 @@ P3 FEITO (estudo.faz: as fontes de dentro — o índice da memória + o que o c�
   sessões usando, e deixa os últimos 15% da semana para o dono. Já está paga e expira: no difícil vem ANTES do Claude da API.
   prova_estudo 29/29.
 
-# O ESTUDO NO NOVO MOLDE + O SUPER ESTUDO (ESBOCO 11/12 13:5x — ESBOÇO, esperando o dono; nada implementado)
+# O ESTUDO NO NOVO MOLDE + O SUPER ESTUDO (ESBOCO 11/12 13:5x; 1b–1d APROVADO pelo dono 12/12 05:32 "Sim" e FEITO: estudo.py TIPOS ·
+# mesma_coisa · faz_frase · o caderno do colhido; aprende.cortesia — prova_estudo 59/59. 1a já estava (estudo.AREAS = casa.oficios); 1e espera)
 # Dono 11/12 13:36: "tem muitas pontas 'soltas', a proposta é justamente reformular para este novo molde, e testarmos na mesa se continua
 # funcionando tudo"; 13:37: "podemos fazer o 'super estudo' ao mesmo tempo que você já coloca o novo molde, só precisa moldar primeiro o
 # estudo"; 13:34: "tomar cuidado com os nomes para não gerar duplicadas do que já existe". As falas inteiras: PROPOSTAS-DO-DONO-11-12.md,

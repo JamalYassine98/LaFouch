@@ -508,7 +508,18 @@ def ensina_pronta(robo, pergunta, resposta, oficio=None, de='dono', prova=None):
 # A reclamação logo depois de uma resposta da memória APOSENTA a lição aprendida sozinha (desaprende) — a do dono ninguém tira.
 APRENDE_EM = 3
 VIVAS_SEM_BUSCA = ('onde estou',)   # as consultas do cérebro (ferramentas.py) que respondem sem termo de busca
-_CORTESIA = set('senhor senhora ola oie bom boa dia tarde noite tudo bem como posso ajudar ajudo ajuda servir sirvo ordens disposicao disponha obrigado nada imagina aqui presente claro pois nao prazer'.split())   # palavras que não afirmam fato nenhum
+_CORTESIA = set('senhor senhora ola oie bom boa dia tarde noite tudo bem como posso ajudar ajudo ajuda servir sirvo ordens disposicao disponha obrigado nada imagina aqui presente claro pois nao prazer '
+                # o espanhol (molde do estudo 1c, dono 12/12 05:32 "Sim": a lista era só português — uma das raízes achadas no teste de 11/12)
+                'hola buen buena buenos buenas dias tardes noches todo bien puedo ayudar ayudo ayuda servirle sirvo sus ordenes usted disposicion gracias muchas nada claro gusto placer igualmente senor senora aqui presente'.split())   # palavras que não afirmam fato nenhum
+
+
+def cortesia(resposta, pedido=''):
+    """A TRAVA DO FATO, num lugar só (o molde do estudo 1c, dono 12/12 05:32 "Sim"; antes só dentro de aprende_do_uso): a resposta é só
+    cortesia — sem número e sem afirmar nada além do que o pedido disse e das palavras de cortesia (pt e es)? Quem usa: o aprender com o uso
+    e o estudo das frases (estudo.faz, item 'frase'). Resposta que afirma alguma coisa só vale como {resposta viva} — isso quem decide é quem chama."""
+    import confere
+    diz = set(confere.palavras(_sem_numero(resposta)))
+    return bool(diz) and not re.search(r'\d', resposta or '') and diz <= (set(confere.palavras(por_extenso(pedido))) | _CORTESIA)
 _NAO_SOUBE = ('nao sei', 'nao possuo', 'nao tenho', 'nao consegui', 'nao consigo', 'nao encontrei', 'nao achei', 'no se', 'no estoy')
 
 
@@ -536,9 +547,8 @@ def aprende_do_uso(robo, pedido):
     import ferramentas, confere
     if ferramentas.antecipa(pedido): return None   # a resposta depende de uma consulta (muda com o dia, com a tela)
     limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
-    diz = set(confere.palavras(_sem_numero(r)))
-    if not diz: return None
-    if not re.search(r'\d', r) and diz <= (set(confere.palavras(por_extenso(pedido))) | _CORTESIA): resposta = r   # cortesia: nada além do que foi dito
+    if not confere.palavras(_sem_numero(r)): return None
+    if cortesia(r, pedido): resposta = r   # cortesia: nada além do que foi dito
     else:   # afirma alguma coisa: só se for o que uma consulta viva diz AGORA
         viva = next((n for n in VIVAS_SEM_BUSCA if confere.tem_fonte(_sem_numero(r), ferramentas.viva(n, robo) or '', 0.8)), None)
         if not viva:   # um FATO sem consulta: não guardo sozinha — PERGUNTO ao dono, uma vez só (número parado nem pergunto: envelhece)

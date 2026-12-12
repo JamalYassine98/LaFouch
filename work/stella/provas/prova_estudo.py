@@ -91,7 +91,13 @@ caso('a lição com fonte, 3 vezes igual e a prova melhorou (10 → 12): entra V
 caso('a lição guarda a FONTE (o trecho) e de qual item veio', any(l.get('fonte', '').startswith('quando o dono apresenta') and l.get('item') == 'argus-x' for l in aprende._le('licoes.jsonl')))
 DIF = iter([{'resposta': BOA}, {'resposta': dict(BOA, licao='Peça a tela correspondente.')}, {'resposta': BOA}])
 r = estudo.faz(dict(IT, id='argus-y'), pensa=lambda t: next(DIF), exame=lambda a: 1, fontes_=FON)
-caso('as 3 respostas não concordaram: não vira lição', r['estado'] == 'caiu' and 'concordaram' in r['onde_parou'])
+caso('as 3 respostas não disseram a mesma coisa: não vira lição', r['estado'] == 'caiu' and 'mesma coisa' in r['onde_parou'])
+# O MOLDE 1b (dono 12/12 05:32 "Sim"): as 3 dizem A MESMA COISA com palavras diferentes — concordam (antes: só letra por letra, e 108 de 109 caíam)
+OUT = iter([{'resposta': BOA}, {'resposta': dict(BOA, licao='Quando o dono apresentar alguém da família: cumprimente com calor; não peça tela nem dados.')},
+            {'resposta': dict(BOA, licao='Cumprimente com calor quando o dono apresentar alguém da família, sem pedir dados nem tela.')},
+            {'resposta': {'licao': BOA['licao']}}])   # (a 4ª: juntar com a lição parecida que já existe)
+r = estudo.faz(dict(IT, id='argus-z'), pensa=lambda t: next(OUT), exame=lambda a: 1, fontes_=FON)
+caso('as 3 dizem a mesma coisa com outras palavras: concordam (o molde 1b)', 'mesma coisa' not in (r.get('onde_parou') or ''), r)
 r = estudo.faz(dict(IT, id='argus-z'), pensa=lambda t: {'resposta': dict(BOA, trecho='o senhor sempre quer ver a tela')}, exame=lambda a: 1, fontes_=FON)
 caso('o trecho citado NÃO está nas fontes (inventou): não vira lição', r['estado'] == 'caiu' and 'não está nas fontes' in r['onde_parou'])
 NOTAS = iter([12 / 12, 9 / 12])
@@ -179,4 +185,19 @@ caso('a regra do SABER vem primeiro ("com pessoas: educado e caloroso")', bool(_
 caso('a história do projeto continua entre as fontes, sem trecho repetido', any('conhecimentos/' not in f.split(']')[0] for f in _F) and len({f.split('] ', 1)[-1] for f in _F}) == len(_F))
 _fila = []; estudo.lista(_fila, [{'id': 'c1', 'robo': 'argus', 'pedido': 'Argus, qual o prazo?', 'resposta': 'Não sei, senhor.'}])
 caso('o item novo já nasce com o que procurar (a frase do caso)', bool(_fila) and _fila[0].get('busca') == 'Argus, qual o prazo?')
+# O MOLDE 1c–1d (dono 12/12 05:32 "Sim"): o item 'frase' → jeitos e respostas COLHIDOS, a trava do fato tira o número e o que afirma; nada vira lição
+aprende.PASTA = tempfile.mkdtemp(prefix='aprende_frase_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_frase_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
+_fr = estudo.poe([], 'todos', 'cumprimentar de manhã', tipo='frase', assunto='bom dia'); _fr['lingua'] = 'es'
+_J = {'jeitos': ['buenos días', 'buen día argus'], 'respostas': ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.', 'Son las 8, señor.', 'El pedido ya salió, señor.']}
+r = estudo.faz(_fr, pensa=lambda t: {'resposta': _J})
+_C = estudo.colhidos()
+caso('o item frase vai para o COLHIDO, com os jeitos', r['estado'] == 'feito' and len(_C) == 1 and _C[0]['estado'] == 'colhido' and _C[0]['colhido']['jeitos'] == _J['jeitos'], r)
+caso('a trava do fato (em espanhol também) tira o número e o que afirma; fica a cortesia', _C and _C[0]['colhido']['respostas'] == ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.'], _C and _C[0]['colhido'])
+caso('o colhido NÃO vira lição', not aprende._le('licoes.jsonl'))
+estudo.junta_colhido([dict(_C[0], colhido={'jeitos': ['buen día argus', 'buenas'], 'respostas': ['Buenos días, señor.']})])
+caso('a mesma situação colhida de novo SOMA o que é novo, sem repetir', len(estudo.colhidos()) == 1 and estudo.colhidos()[0]['colhido']['jeitos'] == ['buenos días', 'buen día argus', 'buenas'] and len(estudo.colhidos()[0]['colhido']['respostas']) == 2)
+_P = tempfile.mkdtemp(prefix='juntado_'); os.makedirs(os.path.join(_P, 'todos')); os.makedirs(os.path.join(_P, 'estudo'))
+open(os.path.join(_P, 'todos', 'datas.jsonl'), 'w', encoding='utf-8').write(_j.dumps({'oficio': 'todos', 'categoria': 'datas', 'lingua': 'pt', 'para': 'dono', 'situacao': 'feliz-natal', 'assunto': 'feliz natal', 'jeitos': ['feliz natal'], 'respostas': ['Feliz Natal, senhor.']}, ensure_ascii=False) + '\n')
+open(os.path.join(_P, 'estudo', 'argus.jsonl'), 'w', encoding='utf-8').write('{"id": "x", "veredito": "fonte"}\n')
+caso('a colheita juntada entra como itens frase COLHIDOS (os vereditos do estudo não)', estudo.junta_colheita(_P) == 1 and any(x.get('situacao') == 'feliz-natal' and x.get('julgado') is False for x in estudo.colhidos()))
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
