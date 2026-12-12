@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "o fluxograma atualizado com as decisões do dono (o mapa da arrumação)",
+ "agora": "a organização de todas as funções pelo fluxograma (esboço)",
  "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
  ],
  "ultimas": [
   {

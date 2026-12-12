@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o fluxograma atualizado com as decisões do dono (o mapa da arrumação) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
+| ESBOCO | a organização de todas as funções pelo fluxograma (esboço) | work/esbocos/sessoes-potenciadas/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
