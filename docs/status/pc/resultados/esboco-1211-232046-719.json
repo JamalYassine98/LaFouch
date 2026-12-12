@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:32:45",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.62,
+  "cinco_horas": 0.26,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:51:08",
+ "minutos": 18.2,
+ "resumo": "**Resumo da volta 5, momentos delicados.** Entreguei 101 situações novas em cada língua, e as mesmas chaves valem nas duas. Já está commitado e enviado no ramo `pc/esboco/esboco-1211-232046-719`.\n\n**Arquivos novos** (só a pasta `work/esbocos/stella-estudo/colheita/volta-5/`):\n- `todos-momentos-delicados-pt.jsonl`: 101 situações.\n- `todos-momentos-delicados-es.jsonl`: 101 situações.\n\n**Prova rodada.** Um script em python conferiu os dois arquivos juntos, e o resultado foi zero erros:\n- toda linha é JSON válido;\n- cada situação tem 15 jeitos e 10 respostas, todos diferentes entre si;\n- as respostas não têm dígitos nem passam de 25 palavras;\n- nenhuma chave repete outra dentro dos arquivos, nem das 986 de `chaves.txt`, nem das da volta 4.\n\nTirei as aspas das respostas, porque serão faladas em voz. Não rodei nenhuma outra prova ou teste.\n\n**O que cobre:**\n- **Dono, luto:** sogra, irmão, avó, filho, sócio, funcionário, cliente antigo, vizinho, missa de sétimo dia, datas sem quem partiu, não ter ido ao enterro, luto sem lágrimas, volta ao trabalho.\n- **Dono, saúde e família:** doença grave de familiares, cirurgia, UTI, bebê prematuro, cuidador esgotado, medo de hospital, medo de morrer, pai ou mãe com demência.\n- **Dono, emocional:** tristeza que não passa, pânico, esgotamento, solidão, culpa, raiva, fé abalada, madrugada sem sono.\n- **Dono, família e negócio:** separação, briga com irmão ou sócio, prejuízo, dívida, golpe, ameaça, demissão.\n- **Cliente:** 7 situações, como luto, doença, objeto de valor afetivo, pedido de desculpa, desabafo e mãe preocupada com a vista do filho.\n\n**O que ficou de fora:**\n- Situações que só se respondem com um fato, como prazo e preço.\n- Aconselhamento médico, jurídico ou financeiro: as respostas só acolhem e, quando cabe, sugerem procurar alguém de confiança ou um profissional.\n- A Elia, como pedido.\n\n**Atenção.** Em duas situações de cliente, uma delas \"cliente-pede-oracao-ou-bencao\", algumas respostas em português usam \"o senhor\" sem saber o gênero de quem fala. Vale revisar na hora de curar, se quiser neutralidade.\n\nNão precisa de nada da sessão nem do dono.",
+ "voltas": 55,
+ "custo_usd": 2.7674793999999996,
+ "tokens": {
+  "input_tokens": 70,
+  "cache_creation_input_tokens": 195215,
+  "cache_read_input_tokens": 3717194,
+  "output_tokens": 1171,
+  "falas": 35
+ }
 }
