@@ -658,6 +658,7 @@ PARTE 1 — o conserto por dentro (nenhuma tela muda; regra 6b):
    "recebido" do robô cujo corpo não existe mais (e o PC fora) — elas são atendidas de novo, nunca duas vezes (o pega é atômico).
    A regra do stellaPedidos aceita esse campo e essa volta só do crachá do próprio robô (NUVEM: firestore.rules + regras-teste).
 5. A TRAVA (Argus): a prova de vida velha → a função liga o escritório; o corpo derrubado → marca apagada; a conversa órfã → atendida.
+FEITO 12/12 ~20:15 (aprovado 19:55): 1, 2 e 3 no main + função e regras publicadas no TESTE (stellamesa 30 ok, regras-teste ok, prova_argus_chama_olho 18/18, prova_mesa_nuvem 17/19 = as 2 de antes). FALTA o 4 (quem pegou) — precisa da regra nova no stellaPedidos; até lá a conversa órfã só acontece se a máquina cair no meio de um olho.
 O que muda para o senhor: escrever ao Argus sem abrir nada → a máquina acorda (~80 s a primeira, hoje) e ele responde.
 
 PARTE 2 — o BALCÃO (a conversa rápida; esboço próprio depois da parte 1): um serviço do Google na casa da Stella, sempre montado,
