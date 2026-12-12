@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:47:26",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.12,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:56:32",
+ "minutos": 8.9,
+ "resumo": "Terminei e publiquei o ramo `pc/esboco/esboco-1211-222707-720`: são 57 situações novas do Lulinet \"trabalho\" (para o cliente), as mesmas em português e em espanhol.\n\n- **Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-4/`): `lulinet-trabalho-pt.jsonl` e `lulinet-trabalho-es.jsonl`, com 57 linhas cada.\n- **Grupos:**\n  - receber o cliente: 12\n  - o que o cliente procura: 12\n  - o pedido: 13\n  - as dúvidas: 12\n  - encerrar o atendimento: 8\n- **Conferência por script:** toda linha é JSON válido, com 15 jeitos e 10 respostas. Não há dígito nas respostas, nem resposta com mais de 25 palavras, nem jeito ou resposta repetidos dentro da situação. Nenhuma chave se repete, nem dentro dos arquivos nem contra as 986 de `chaves.txt`. Duas chaves coincidiam com as antigas e foram renomeadas. Não rodei provas nem testes do projeto, como mandado.\n- **Fora de escopo:** não toquei em nada fora da pasta `volta-4`, não usei o Groq e não coloquei a Elia.\n- **Respostas só com cortesia e pergunta do que falta:** pedem dado, explicam o passo ou dizem \"vou verificar com a loja\". Não afirmam preço, prazo, estoque nem se a troca ou o cancelamento é possível.\n- **Ficou de fora:** garantia, prazo de reserva, regras de troca e devolução, estoque e forma de pagamento aceita, porque só se respondem com fato.\n- **Frases trocadas:** retirei das respostas \"a conversa fica guardada\" e \"a loja estará sempre aberta\", por afirmarem estado do sistema ou da loja.\n- **Sobras na pasta:** os scripts temporários de geração (`_d1.py` a `_d4.py`, `_build.py`) e a pasta `__pycache__` continuam em `volta-4`, sem commit. A permissão para apagá-los foi negada, então peço que a sessão os remova.\n- **Precisa do dono:** nada.",
+ "voltas": 26,
+ "custo_usd": 1.4146226000000002,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 117615,
+  "cache_read_input_tokens": 1945586,
+  "output_tokens": 981,
+  "falas": 21
+ }
 }
