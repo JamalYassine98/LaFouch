@@ -357,7 +357,7 @@ def fala_do_olho(s, r):
     """o que o Argus diz quando o olho `s` termina (r = o resultado dele), num lugar só: na mesa (chama_olho) e no chat (as pendentes
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
-        txt = str(r.get('resumo') or ''); m = re.search(r'PARA O DONO:\s*(.+)', txt)
+        txt = str(r.get('resumo') or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', txt, re.M)
         return ('A %s conferiu, senhor: %s' % (s, (m.group(1) if m else txt).strip().strip('"')))[:500]
     return 'Senhor, a %s não conseguiu conferir: %s' % (s, str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
 

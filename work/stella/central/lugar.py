@@ -111,12 +111,18 @@ ESPERA_ESCRITORIO = 180   # o escritório pela nuvem: 3 min sem conversa nova e 
 OLHO_PARTE = ('/*', '!/work/obsoletos/', '!/work/ideias/', '!/work/s[0-9]*/', '!*.jpg', '!*.jpeg', '!*.png', '!*.webp', '!*.gif', '!*.mp4',
               '!*.wav', '!*.mp3', '!*.ogg', '!*.apk', '!*.zip')
 _ABERTO = []
+CLAUDE = os.path.expanduser('~/.local/bin/claude')   # onde o instalador oficial põe o programa dos olhos (trabalho.comeca procura aqui)
 
 
 def volta(log=print):
-    """a volta dos olhos no corpo da nuvem: abre o projeto (uma vez) e começa/fecha os olhos dos pedidos locais. Nunca levanta erro."""
-    import subprocess, trabalho as T
+    """a volta dos olhos no corpo da nuvem: o programa dos olhos (uma vez por acordada), o projeto aberto (uma vez) e começa/fecha os
+    olhos dos pedidos locais. Nunca levanta erro."""
+    import subprocess, shutil, trabalho as T
     raiz = casa.raiz()
+    if not (shutil.which('claude') or os.access(CLAUDE, os.X_OK)):   # a imagem é leve (acorda rápido): o 1º olho da acordada baixa o programa
+        log('olhos: baixando o programa dos olhos (o 1º olho desta acordada)')
+        r = subprocess.run('curl -fsSL https://claude.ai/install.sh | bash', shell=True, capture_output=True, text=True, timeout=600)
+        if not os.access(CLAUDE, os.X_OK): log('olhos: não baixei o programa (%s)' % (r.stderr or r.stdout).strip()[-200:]); return []
     if not _ABERTO:
         r = subprocess.run(['git', '-C', raiz, 'sparse-checkout', 'set', '--no-cone'] + list(OLHO_PARTE), capture_output=True, text=True, timeout=600)
         if r.returncode: log('olhos: não abri o projeto (%s)' % r.stderr.strip()[-200:]); return []

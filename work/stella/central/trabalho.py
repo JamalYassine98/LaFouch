@@ -273,8 +273,11 @@ def instrucao(P):
             'nem gcloud direto — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
             'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
-            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). Faça commits no caminho. No fim, escreva UMA linha por pedido, assim: "PEDIDO <id>: <resumo curto em português: o que fez, o que mudou (arquivos), as '
-            'provas e o resultado, o que precisa da sessão ou do dono>" — é ela que volta a quem pediu.'
+            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
+            'dono 12/12 17:31); não faça commit deles nem fale de commit ou git na resposta. No fim, escreva UMA linha por pedido, assim: '
+            '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, até 2 frases, em português simples, sem caminhos de arquivo, git nem termos '
+            'técnicos> — TÉCNICO: <o que fez, o que mudou (arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — é ela que '
+            'volta a quem pediu (o dono lê a parte dele).'
             % (pedidos, ramo(P[0])))
 
 
