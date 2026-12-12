@@ -2,7 +2,7 @@
 
 Base: o app REAL (Teste v692, src/nucleo/conversa.js + chat-unico.js) com os aprovados (chat único 08/12; a resposta sai de onde
 quem fala está, 08/12; a sua fala acima da caixa até responderem, 05/12; a Stella trabalhando v689; a mesa dentro do Argus 12/12).
-Pranchas: 1-fechado.jpg · 2-aberto.jpg (versão WhatsApp, 20:40; fechado = a barra do dono + o cartão da conversa, 20:47; a faixa fina, o campo vazio e a linha dentro da barra recusados) (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
+Pranchas: 1-fechado.jpg · 2-aberto.jpg · 3-fora-da-stella.jpg (versão WhatsApp, 20:40; fechado = a barra do dono + o cartão da conversa, 20:47; a faixa fina, o campo vazio e a linha dentro da barra recusados) (Hoje = o app de hoje; o "chegou" de hoje é a foto do celular do dono, 20:31).
 
 O QUE O DONO VIU (celular, 12/12 20:24–20:33):
 1. a fala do robô VOLTA a cada redesenho — no balão do robô (Stella), no ponteiro e na câmera ("ele spama essa mensagem");
@@ -26,7 +26,8 @@ PROPOSTA (e o fundamento de cada escolha):
     Enviar). Logo acima dela, o CARTÃO DA CONVERSA (56 px, a linha da lista de conversas do WhatsApp): o rosto de quem falou por
     último, o nome, a última fala cortada com "…", a hora e o número de não lidas; trabalhando = "digitando… <o passo>" na cor de
     destaque. Tocar no cartão = abre as Conversas. O cartão substitui o balão solto e o aviso do topo; com o app no fundo, a
-    notificação do celular. Sem conversa ainda = só a barra.
+    notificação do celular. Sem conversa ainda = só a barra. EM TODAS AS TELAS (3-fora-da-stella.jpg): o mesmo cartão e a mesma barra,
+    logo acima da barra de baixo do app; a tela reserva o lugar dos dois (o aprovado de 08/12: a barra nunca cobre um botão).
   · ABERTAS: quase a tela inteira; o cabeçalho com o globo da Stella, "Conversas" e quem está digitando; a data numa pílula no meio
     ("HOJE"); os balões com a hora e o ✓✓ DENTRO (o seu, azul à direita; o do robô, escuro à esquerda, com o nome colorido em cima);
     o pedido de tela é a linha do sistema numa pílula ("Você chamou a Esboço à sua tela · Pode › · ela entrou às 20:19");
