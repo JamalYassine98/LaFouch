@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "um Argus para mesa e chat (a mesa atende o chat; a função não liga o escritório com a nuvem presente)",
+ "arquivos": [
+  "work/stella/central/lugar.py",
+  "functions/stellamesa.js",
+  "functions/index.js",
+  "functions/teste-stellamesa.js"
+ ],
  "ultimas": [
   {
    "t": 1797102733.170776,
