@@ -1344,3 +1344,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Contexto: o Argus não contou a escada do motor; o dono prefere assim — é informação delicada.)
 > Sim
 (Contexto: estudar por que o leitor confunde situações parecidas, antes da próxima matéria.)
+> Calma ai, como assim juntar as quase iguais?
