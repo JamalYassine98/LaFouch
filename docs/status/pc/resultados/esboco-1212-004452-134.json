@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:27:02",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.57,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:40:22",
+ "minutos": 13.1,
+ "resumo": "Fiz as 104 situações novas do Laulinet/trabalho, as mesmas em português e em espanhol, e subi no ramo `pc/esboco/esboco-1212-004452-134`.\n\n**Arquivos (os dois no commit `b1a8c72d2`):**\n- `work/esbocos/stella-estudo/colheita/volta-6/laulinet-trabalho-pt.jsonl`\n- `work/esbocos/stella-estudo/colheita/volta-6/laulinet-trabalho-es.jsonl`\n\n**Grupos cobertos:**\n- **O teste de leitura:** 31 situações.\n- **Cuidar dos mais velhos com paciência:** 27.\n- **Receber e encerrar:** 22.\n- **As dúvidas do cliente:** 24.\n\n**Conferência com python3**, nos dois arquivos:\n- Toda linha é JSON válido.\n- Cada situação tem 15 jeitos diferentes e 10 respostas diferentes.\n- Nenhuma resposta tem dígito, \"senhor\"/\"señor\", símbolo, ou mais de 25 palavras.\n- Não há chave repetida dentro dos arquivos nem contra o que já estava juntado no main. A pasta `colheita` não tem `chaves.txt`, então comparei com as chaves de todos os `.jsonl` de `juntado/`.\n- As chaves são as mesmas em pt e es, na mesma ordem.\n\n**Como os jeitos foram montados:** escrevi 6 jeitos à mão por situação e língua. Os outros 9 saem de variações automáticas (nome do robô no começo ou no fim, sem pontuação, com \"oi\"/\"ei\" ou \"hola\"/\"oye\"). Por isso a variação dos jeitos é mais de forma do que de ideia.\n\n**Pontos fracos:**\n- As três situações de saudação (`cumprimenta-bom-dia`, `cumprimenta-boa-tarde`, `cumprimenta-boa-noite`) têm respostas quase iguais, só a saudação muda.\n- Pulei situações que só se respondem com um fato (resultado do teste, preço, política de dados, \"pode fazer em casa?\").\n\nNão rodei provas nem testes, e não mexi em nada fora da pasta `volta-6`. Também não rodei `tools/status.py`, como pedido.\n\n**Precisa da sessão ou do dono:** nada. Falta só a ESBOCO juntar o material ao `trabalho.jsonl`.",
+ "voltas": 53,
+ "custo_usd": 2.1053898,
+ "tokens": {
+  "input_tokens": 76,
+  "cache_creation_input_tokens": 152280,
+  "cache_read_input_tokens": 3771878,
+  "output_tokens": 1176,
+  "falas": 38
+ }
 }
