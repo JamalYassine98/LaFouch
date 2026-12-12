@@ -399,3 +399,6 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   "salva a conversa") 8,7% · nenhuma palavra conhecida 0,5% ("aaatchim"). Em 11,2% a certa estava em 2º ou 3º.
   As causas: (1) o material tem situações demais que dizem quase o mesmo (só mudam um detalhe); (2) frase curta não tem o que ler — falta o
   contexto da conversa; (3) ele escolhe direto entre ~4.500 situações, sem antes achar a categoria.
+- MELHORAR O ENSINO (dono 12/12 noite; só testes em rascunho, nada mudado; português, 4.000 frases nunca vistas, qualquer certa vale): hoje
+  (o perfil de cada gaveta) 41,5% · ensinando cada gaveta também com as frases das gavetas certas 40,1% · a frase já vista mais parecida
+  (vizinho mais perto) 40,5%. Nenhum dos dois melhorou: o teto é o jeito de aprender (contar palavras e sentidos). O dono ofereceu ajuda.
