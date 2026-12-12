@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:31:44",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.61,
+  "cinco_horas": 0.21,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 23:38:46",
+ "minutos": 6.8,
+ "resumo": "Escrevi 112 situações novas de \"jeito de responder\" em cada língua, pt e es, e fiz o commit e o push do ramo. O push foi no ramo local `lf-pc/esboco/esboco-1211-232043-404`. O pedido citava `pc/esboco/…`, mas isso fica com o plantão.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-5/`):\n- `todos-jeito-de-responder-pt.jsonl`\n- `todos-jeito-de-responder-es.jsonl`\n- `fonte/`, com os scripts que geram e conferem os arquivos (`d1.py` a `d4.py`, `build.py`, `valida.py`)\n\n**Conferência com python3** (rodei só ela; não rodei provas nem testes):\n- Todas as linhas são JSON válido, com 15 jeitos e 10 respostas, todos diferentes entre si.\n- Nenhum dígito, símbolo ou resposta com mais de 25 palavras nas respostas.\n- Nenhuma chave repetida, nem entre os dois arquivos, nem contra `chaves.txt`, nem contra a volta 4.\n- Três chaves minhas já existiam. Renomeei só `falar-mais-devagar`, que virou `ritmo-mais-lento-na-fala`, e `parar-de-falar`, que virou `encerrar-a-fala-agora`.\n\n**Conteúdo:** as situações são 90 pedidos do dono e 22 do cliente. Cobrem formato e tamanho, tom, hora e lugar, humor, explicação, repetição, idioma, como dizer números e datas, e reações a respostas longas, curtas, rápidas, formais ou confusas.\n\n**Limites do material:**\n- Os jeitos e as respostas saem de um molde: cada situação tem 5 a 6 frases-base, e o código monta as 15 variações com `{robo}` no começo ou no fim e sem pontuação. Em pt, a frase mista é o espanhol.\n- As 10 respostas são 6 escritas à mão e 4 repetidas com um prefixo (\"Pois não.\", \"Tudo bem.\", \"Claro.\"), como na volta 4. A variação de construção é, portanto, menor do que 10 respostas totalmente diferentes.\n- Não pus fatos nas respostas. Pulei situações que só se respondem com um fato.\n\n**Fora:** a Elia, o Groq e o guarani. Não revisei as frases com outra pessoa.\n\n**Precisa da sessão ou do dono:** nada, só decidir se o molde de 6 mais 4 serve para a memória.",
+ "voltas": 31,
+ "custo_usd": 1.0770032999999999,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 89174,
+  "cache_read_input_tokens": 1435733,
+  "output_tokens": 221,
+  "falas": 21
+ }
 }
