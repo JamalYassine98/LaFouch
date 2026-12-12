@@ -8,7 +8,7 @@ const ped = (o) => Object.assign({ para: 'argus', acao: 'sala_entra', dados: { c
 function nuvem({ pc = false, usado = 0, naNuvem = false } = {}) {
   const db = { marcas: new Set(), falas: [], ligou: [] };
   db.io = {
-    pcOn: async (r) => { db.pcPerguntado = r; return pc; }, nuvemOn: async () => naNuvem, usado: async (m) => { db.mes = m; return usado; },
+    pcOn: async (r) => { db.pcPerguntado = r; return pc; }, nuvem: async () => naNuvem, usado: async (m) => { db.mes = m; return usado; },
     marca: async (c, r) => { const k = c + '-' + r; if (db.marcas.has(k)) return false; db.marcas.add(k); return true; },
     fala: async (c, id, m) => db.falas.push([c, m, id]), liga: async (r, c, ...mais) => db.ligou.push([c, mais.length, r]),
     escritorio: async (r, ate) => { const v = db.esc[r] || 0; db.esc[r] = ate; return !(v > db.agora); },
@@ -51,9 +51,14 @@ function nuvem({ pc = false, usado = 0, naNuvem = false } = {}) {
   ok(r.faz === 'cota' && db.ligou.length === 0 && db.recusas[0] === M.textoFora('argus'), 'cota cheia: não liga e responde a conversa com "Argus fora…"');
   db = nuvem(); ok((await M.atende(db.io, conv({ dados: { texto: 'x', lugar: 'cozinha' } }), T)).faz === 'nada', 'conversa de lugar inventado: nada');
   // UM ARGUS PARA A MESA E O CHAT (dono 12/12 17:00): com a mesa aberta na nuvem (presenca/argus/nuvem), a conversa é dele — nada se liga
-  db = nuvem({ naNuvem: true }); r = await M.atende(db.io, conv(), T);
+  db = nuvem({ naNuvem: { on: true, desde: T - 600e3, visto: T - 20e3 } }); r = await M.atende(db.io, conv(), T);
   ok(r.faz === 'nuvem' && db.ligou.length === 0 && db.recusas.length === 0, 'conversa com o Argus já na nuvem (a mesa): ele atende, o escritório não é ligado');
-  db = nuvem({ naNuvem: true, pc: true }); ok((await M.atende(db.io, conv(), T)).faz === 'pc', 'o PC presente continua na frente da nuvem');
+  db = nuvem({ naNuvem: { on: true, desde: T - 600e3, visto: T - 20e3 }, pc: true }); ok((await M.atende(db.io, conv(), T)).faz === 'pc', 'o PC presente continua na frente da nuvem');
+  // A MARCA VIVA (dono 12/12 19:12: fora da mesa o Argus ficava "pensando…" sem fim): a máquina derrubada deixou on:true sem renovar
+  db = nuvem({ naNuvem: { on: true, desde: T - 3600e3, visto: T - M.VIVO - 1 } }); r = await M.atende(db.io, conv(), T);
+  ok(r.faz === 'liga' && db.ligou.length === 1, 'a marca da nuvem velha (não renovada): não confia, liga o escritório');
+  db = nuvem({ naNuvem: { on: true, desde: T - 3600e3 } }); ok((await M.atende(db.io, conv(), T)).faz === 'liga', 'a marca sem "visto" (a antiga): liga o escritório');
+  db = nuvem({ naNuvem: { on: false, desde: T, visto: T } }); ok((await M.atende(db.io, conv(), T)).faz === 'liga', 'a marca apagada: liga o escritório');
   // O GRAVADOR DE BORDO (12/12): o relatório novo do app acorda o escritório do Argus pela MESMA decisão da conversa
   const rel = { para: 'argus', acao: 'relatorio', dados: {} };
   db = nuvem(); r = await M.atende(db.io, rel, T);

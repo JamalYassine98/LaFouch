@@ -83,19 +83,33 @@ def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
     def troca():   # o PC deste robô está presente? (lido no máximo a cada 3 s)
         if time.time() - olhado[0] < cada: return False
         olhado[0] = time.time(); return bool((rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'))
-    marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}})   # o robô está trabalhando na nuvem
+    # A MARCA VIVA (dono 12/12 19:12: fora da mesa o Argus ficava "pensando…" sem fim — a máquina caiu e deixou on:true para sempre):
+    # o corpo diz que está na nuvem E renova 'visto' a cada 30 s; a função (stellamesa.decide) só confia na marca renovada
+    marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}, 'visto': {'.sv': 'timestamp'}})
+    vivo = lambda: rtdb(robo, 'presenca/%s/nuvem/visto' % robo, {'.sv': 'timestamp'})
     os.makedirs(TRAB, exist_ok=True)
-    fim = []
+    fim, ultimo = [], [0]
     def chat():   # UM ARGUS PARA A MESA E O CHAT (dono 12/12 17:00): com a mesa aberta, o mesmo corpo atende o chat (a função não liga o escritório)
+        visto = 0
         while not fim:
-            try: escritorio_volta(robo, log)
+            try:
+                if escritorio_volta(robo, log): ultimo[0] = time.time()
             except Exception as e: log('chat pela mesa (segue): %s' % str(e)[:200])
+            if time.time() - visto >= 30: vivo(); visto = time.time()
             time.sleep(3)   # o relógio do CHAT é o dele (o `dorme` é o da sala — o vigia — e as provas o usam como roteiro)
-    import threading; threading.Thread(target=chat, daemon=True).start()
-    try: corpo.vigia(S, TRAB, log, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_sair=lambda visto: marca(False), ao_entrar=lambda: marca(True))
+    # A SAÍDA LIMPA: o Cloud Run avisa com SIGTERM antes de derrubar — vira uma saída normal, e o finally apaga a marca
+    import signal, threading
+    try: signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
+    except ValueError: pass   # fora da linha principal (as provas): sem o aviso
+    threading.Thread(target=chat, daemon=True).start()
+    try:
+        corpo.vigia(S, TRAB, log, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_entrar=lambda: marca(True))
+        # UM CORPO ATÉ O FIM: a mesa fechou (ou o PC voltou), mas o que o chat começou aqui termina AQUI — o olho trabalhando, a conversa
+        # de agora há pouco (os mesmos 3 min do escritório); a marca segue viva, então a função não liga outra máquina no meio
+        while trabalhando(TRAB) or time.time() - ultimo[0] < ESPERA_ESCRITORIO: time.sleep(3)
     finally:
         fim.append(1)
-        marca(False)   # caiu no meio: a nuvem apaga mesmo assim
+        marca(False)   # saiu (a mesa acabou, o PC voltou, caiu ou o Cloud Run derrubou): a nuvem apaga a marca
         seg = time.time() - t0   # o que esta mesa gastou da cota do mês
         cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
     return 0

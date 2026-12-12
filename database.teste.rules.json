@@ -7,9 +7,10 @@
       "$robo": {
         "$onde": {
           ".write": "auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now",
-          ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && $onde.matches(/^(pc|nuvem)$/) && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean() && newData.child('desde').isNumber() && newData.child('desde').val() <= now",
+          ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && $onde.matches(/^(pc|nuvem)$/) && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean() && newData.child('desde').isNumber() && newData.child('desde').val() <= now && (!newData.hasChild('visto') || (newData.child('visto').isNumber() && newData.child('visto').val() <= now))",
           "on": {},
           "desde": {},
+          "visto": {},
           "$outro": {
             ".validate": false
           }

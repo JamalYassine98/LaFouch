@@ -421,8 +421,10 @@ def presenca():
                 '.write': 'auth != null && auth.token.robo === $robo && auth.token.onde === $onde && auth.token.ate > now',
                 '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && $onde.matches(/^(' + '|'.join(ONDES_PRESENCA) + ')$/)'
                              " && newData.hasChildren(['on', 'desde']) && newData.child('on').isBoolean()"
-                             " && newData.child('desde').isNumber() && newData.child('desde').val() <= now",
-                'on': {}, 'desde': {},
+                             " && newData.child('desde').isNumber() && newData.child('desde').val() <= now"
+                             # o corpo da NUVEM renova 'visto' (12/12 19:12): a marca vale viva, não para sempre (o PC tem o "ao desconectar")
+                             " && (!newData.hasChild('visto') || (newData.child('visto').isNumber() && newData.child('visto').val() <= now))",
+                'on': {}, 'desde': {}, 'visto': {},
                 '$outro': {'.validate': False},
             }},
         },
