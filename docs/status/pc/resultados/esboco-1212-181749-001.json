@@ -15,8 +15,28 @@
  "motores": {
   "esboco-1212-181749-001": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 8.52
+ "gasto_hoje_usd": 8.52,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.06,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 18:19:57",
+ "minutos": 0.4,
+ "resumo": "\"Início e Pendências\" lista **11 telas**; a seção 2 inteira lista **59 telas**. Critério: cada linha de tabela com nome de tela na coluna \"Tela\" conta como uma tela, incluindo as superadas e pausadas (a linha \"Reunião\" entra, mesmo superada).",
+ "voltas": 5,
+ "custo_usd": 0.013767440000000002,
+ "tokens": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 50212,
+  "cache_read_input_tokens": 187086,
+  "output_tokens": 38,
+  "falas": 7
+ },
+ "conferencia": "contado pelo código (Início e Pendências: 11 linhas; 2. Tela por tela (celular; PC e notebook: 59 linhas)"
 }
