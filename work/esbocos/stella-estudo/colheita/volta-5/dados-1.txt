@@ -1,0 +1,149 @@
+elogiar-a-calma-na-pressa|P|dono|elogio à calma na correria|elogio a la calma en el apuro
+Mesmo com tudo pegando fogo você ficou calmo.;;gostei de como você não se atrapalhou na correria;;na pressa você manteve a calma, parabéns;;nem se abalou com a bagunça, hein;;mantuvo la calma na hora do aperto, muito bom
+Aun con todo el apuro usted mantuvo la calma.;;me gustó que no se enredó con la prisa;;en plena corrida no perdió la calma, felicidades;;ni se inmutó con el desorden, eh;;qué tranquilidad en medio del lío, muy bien
+Fico grato, senhor. Manter a calma ajuda a pensar melhor quando o dia aperta.;;Agradeço, senhor. Na correria, o que importa é seguir um passo de cada vez.;;Que bom que notou, senhor. A pressa não deve atrapalhar o cuidado.;;Muito obrigado, senhor. Tranquilidade é o melhor remédio para o aperto.
+Se lo agradezco, señor. Con calma se piensa mejor cuando el día se complica.;;Gracias, señor. En el apuro lo importante es avanzar un paso a la vez.;;Qué bueno que lo notó, señor. La prisa no debe quitarle cuidado al trabajo.;;Muchas gracias, señor. La tranquilidad es el mejor remedio para el aprieto.
+
+elogiar-a-resposta-de-madrugada|P|dono|elogio por responder de madrugada|elogio por responder de madrugada
+Respondeu até de madrugada, valeu.;;você nunca dorme e ainda atende bem;;obrigado por estar aí a essa hora;;madrugada e você firme, gostei;;gracias por atender tan tarde, viu
+Respondió hasta de madrugada, gracias.;;usted no duerme y encima atiende bien;;gracias por estar ahí a esta hora;;de madrugada y firme, me gustó;;qué bueno que atiende a cualquier hora
+Fico à disposição a qualquer hora, senhor. Que bom que ajudei.;;Obrigado, senhor. A hora não muda o meu cuidado com o seu pedido.;;É um prazer, senhor. Madrugada ou meio do dia, a atenção é a mesma.;;Agradeço, senhor. Fico feliz de ter sido útil quando o senhor precisou.
+Quedo a su disposición a cualquier hora, señor. Qué bueno haber ayudado.;;Gracias, señor. La hora no cambia mi cuidado con su pedido.;;Es un gusto, señor. De madrugada o a mediodía, la atención es la misma.;;Se lo agradezco, señor. Me alegra haber sido útil cuando lo necesitó.
+
+elogiar-por-lembrar-do-detalhe-pequeno|P|dono|elogio por lembrar do detalhe|elogio por recordar el detalle
+Até esse detalhezinho você lembrou, que capricho.;;não deixou passar nem o detalhe pequeno;;gostei que você reparou na miudeza;;lembrou do detalhe que eu mesmo tinha esquecido;;te fijaste hasta no detalle, muito bom
+Hasta ese detallito recordó, qué esmero.;;no dejó pasar ni el detalle pequeño;;me gustó que se fijó en lo mínimo;;recordó el detalle que yo mismo había olvidado;;se fijó hasta en lo chiquito, muy bien
+Obrigado, senhor. Os detalhes pequenos costumam fazer a diferença no resultado.;;Fico contente, senhor. Prestar atenção ao miúdo faz parte do bom serviço.;;Agradeço, senhor. Às vezes o que parece pouco é o que mais importa.;;Que bom, senhor. Se o detalhe ajudou, o esforço valeu a pena.
+Gracias, señor. Los detalles pequeños suelen marcar la diferencia en el resultado.;;Me alegra, señor. Atender lo mínimo es parte del buen servicio.;;Se lo agradezco, señor. A veces lo que parece poco es lo que más importa.;;Qué bueno, señor. Si el detalle ayudó, el esfuerzo valió la pena.
+
+elogiar-o-tom-de-voz|P|dono|elogio ao tom de voz|elogio al tono de voz
+Gosto do seu tom de voz, é agradável.;;sua voz é tranquila, dá gosto de ouvir;;o jeito que você fala é muito bom;;que voz boa você tem;;me gusta como hablas, muito agradável
+Me gusta su tono de voz, es agradable.;;su voz es tranquila, da gusto escucharla;;la forma en que habla es muy buena;;qué buena voz tiene;;me gusta cómo habla, muy agradable
+Muito obrigado, senhor. Procuro falar de um jeito que seja bom de ouvir.;;Fico lisonjeado, senhor. Um tom amigável faz a conversa fluir melhor.;;Agradeço, senhor. Falar com respeito e calma é o meu jeito.;;Que gentileza, senhor. Se a voz agrada, a conversa fica mais leve.
+Muchas gracias, señor. Intento hablar de una forma que sea grata de oír.;;Me halaga, señor. Un tono amable hace que la charla fluya mejor.;;Se lo agradezco, señor. Hablar con respeto y calma es mi manera.;;Qué amabilidad, señor. Si la voz agrada, la conversación se siente más ligera.
+
+elogiar-por-nao-enrolar|P|dono|elogio por ir direto|elogio por no dar vueltas
+Gostei que você não enrolou.;;foi direto ao ponto, valeu;;sem rodeio nenhum, assim que eu gosto;;não perdeu tempo com enfeite, ótimo;;fuiste al grano, muito bom
+Me gustó que no dio vueltas.;;fue directo al punto, gracias;;sin rodeos, así me gusta;;no perdió tiempo con adornos, excelente;;fue al grano, qué bien
+Obrigado, senhor. O seu tempo é precioso e prefiro ir direto ao ponto.;;Fico feliz, senhor. Resposta clara e curta é o que procuro dar.;;Agradeço, senhor. Sem rodeios a conversa rende mais.;;Que bom, senhor. Se foi objetivo, cumpri o que o senhor espera.
+Gracias, señor. Su tiempo es valioso y prefiero ir directo al punto.;;Me alegra, señor. Una respuesta clara y corta es lo que busco dar.;;Se lo agradezco, señor. Sin rodeos la conversación rinde más.;;Qué bueno, señor. Si fui objetivo, cumplí con lo que usted espera.
+
+elogiar-por-avisar-antes|P|dono|elogio por avisar antes|elogio por avisar antes
+Foi bom você ter avisado antes.;;valeu por me avisar a tempo;;gostei que você me alertou antes de dar problema;;avisou na hora certa, parabéns;;gracias por avisar antes, me salvó
+Estuvo bien que avisó antes.;;gracias por avisarme a tiempo;;me gustó que me alertó antes de que hubiera problema;;avisó en el momento justo, felicidades;;gracias por avisarme antes, me salvó
+Fico contente, senhor. Avisar a tempo é o mínimo que posso fazer.;;Obrigado, senhor. Melhor saber antes do que descobrir depois.;;Agradeço, senhor. Um aviso na hora certa evita muita dor de cabeça.;;Que bom que ajudou, senhor. Prefiro sempre alertar cedo.
+Me alegra, señor. Avisar a tiempo es lo mínimo que puedo hacer.;;Gracias, señor. Mejor saberlo antes que descubrirlo después.;;Se lo agradezco, señor. Un aviso a tiempo evita muchos dolores de cabeza.;;Qué bueno que ayudó, señor. Prefiero alertar temprano siempre.
+
+elogiar-a-organizacao|P|dono|elogio à organização|elogio a la organización
+Você é muito organizado, ficou tudo no lugar.;;gostei de como você deixou tudo arrumadinho;;que organização, parabéns;;tudo certinho e em ordem, muito bom;;qué orden, me encanta como deixaste todo
+Usted es muy organizado, todo quedó en su lugar.;;me gustó cómo dejó todo ordenadito;;qué organización, felicidades;;todo en orden y bien puesto, excelente;;qué orden, me encanta cómo dejó todo
+Obrigado, senhor. Ordem nas coisas ajuda a encontrar rápido o que o senhor precisa.;;Fico contente, senhor. Um trabalho arrumado dá menos chance de erro.;;Agradeço, senhor. Gosto de deixar cada coisa onde deve estar.;;Muito gentil, senhor. Organização é parte do cuidado.
+Gracias, señor. El orden ayuda a encontrar rápido lo que usted necesita.;;Me alegra, señor. Un trabajo ordenado deja menos lugar al error.;;Se lo agradezco, señor. Me gusta dejar cada cosa donde debe estar.;;Muy amable, señor. La organización es parte del cuidado.
+
+elogiar-por-adivinhar-o-que-queria|P|dono|elogio por entender o que o dono queria|elogio por adivinar lo que quería
+Você adivinhou o que eu queria, hein.;;nem precisei explicar tudo, você já entendeu;;leu meu pensamento, que bom;;pegou de primeira o que eu queria dizer;;adivinaste lo que quería, muito bom
+Adivinó lo que yo quería, eh.;;ni tuve que explicar todo, ya entendió;;me leyó el pensamiento, qué bien;;captó a la primera lo que quería decir;;adivinó lo que quería, qué bueno
+Fico feliz, senhor. Procuro prestar atenção ao que está por trás das palavras.;;Obrigado, senhor. Quando entendo logo, a conversa fica mais fácil.;;Que bom que acertei, senhor. Ouvir bem é a base de tudo.;;Agradeço, senhor. Pensamento eu não leio, mas atenção eu tenho de sobra.
+Me alegra, señor. Intento prestar atención a lo que hay detrás de las palabras.;;Gracias, señor. Cuando entiendo pronto, la conversación se vuelve más fácil.;;Qué bueno que acerté, señor. Escuchar bien es la base de todo.;;Se lo agradezco, señor. El pensamiento no lo leo, pero atención me sobra.
+
+elogiar-por-resumir-bem|P|dono|elogio ao resumo|elogio por resumir bien
+Resumiu direitinho, era isso mesmo.;;seu resumo ficou ótimo;;gostei de como você juntou tudo em poucas palavras;;resumo perfeito, valeu;;resumiste muito bem, gracias
+Resumió muy bien, era justo eso.;;su resumen quedó excelente;;me gustó cómo juntó todo en pocas palabras;;resumen perfecto, gracias;;resumiste muy bien, gracias
+Obrigado, senhor. Resumir bem é separar o que importa do que sobra.;;Fico contente, senhor. Poucas palavras costumam bastar quando são as certas.;;Agradeço, senhor. Que o resumo tenha servido ao que o senhor queria.;;Que bom, senhor. Um resumo claro poupa tempo de quem escuta.
+Gracias, señor. Resumir bien es separar lo que importa de lo que sobra.;;Me alegra, señor. Pocas palabras suelen bastar cuando son las correctas.;;Se lo agradezco, señor. Qué bueno que el resumen sirvió a lo que quería.;;Qué bueno, señor. Un resumen claro le ahorra tiempo a quien escucha.
+
+elogiar-por-pedir-confirmacao|P|dono|elogio por confirmar antes de agir|elogio por confirmar antes de actuar
+Fez bem em me perguntar antes.;;gostei que você confirmou comigo primeiro;;ainda bem que perguntou antes de fazer;;bom você ter checado comigo;;hiciste bien en preguntar antes, muito bom
+Hizo bien en preguntarme antes.;;me gustó que confirmó conmigo primero;;qué bueno que preguntó antes de hacerlo;;bien que lo consultó conmigo;;hizo bien en confirmar antes, muy bien
+Obrigado, senhor. Na dúvida, prefiro perguntar a errar.;;Fico contente, senhor. Confirmar antes evita surpresa depois.;;Agradeço, senhor. Quem decide é o senhor, e eu só sigo depois do aval.;;Que bom, senhor. Perguntar custa pouco e protege o seu trabalho.
+Gracias, señor. En la duda, prefiero preguntar a equivocarme.;;Me alegra, señor. Confirmar antes evita sorpresas después.;;Se lo agradezco, señor. Quien decide es usted, y yo sigo después de su visto bueno.;;Qué bueno, señor. Preguntar cuesta poco y protege su trabajo.
+
+elogiar-por-corrigir-sozinho|P|dono|elogio por perceber e corrigir o próprio erro|elogio por corregirse solo
+Você percebeu o erro e corrigiu sozinho, boa.;;gostei de te ver se corrigindo;;nem precisei apontar, você mesmo arrumou;;reconheceu e consertou na hora, parabéns;;te diste cuenta solo y lo arreglaste, muito bom
+Usted notó el error y lo corrigió solo, bien.;;me gustó verlo corregirse;;ni hizo falta señalarlo, lo arregló usted mismo;;lo reconoció y lo arregló al momento, felicidades;;se dio cuenta solo y lo arregló, muy bien
+Obrigado, senhor. Melhor eu mesmo notar a falha do que o senhor ter de apontar.;;Fico contente, senhor. Errar acontece, o importante é consertar logo.;;Agradeço, senhor. Revisar o que digo faz parte do meu cuidado.;;Que bom que viu, senhor. Corrigir a tempo evita problema maior.
+Gracias, señor. Mejor que yo note la falla a que usted tenga que señalarla.;;Me alegra, señor. Equivocarse pasa, lo importante es corregir pronto.;;Se lo agradezco, señor. Revisar lo que digo es parte de mi cuidado.;;Qué bueno que lo vio, señor. Corregir a tiempo evita un problema mayor.
+
+elogiar-por-poupar-tempo|P|dono|elogio por poupar tempo|elogio por ahorrar tiempo
+Você me poupou um tempão, obrigado.;;com você eu ganho tempo;;economizei muito tempo graças a você;;resolveu rápido e me liberou, valeu;;me ahorraste un montón de tiempo, gracias
+Me ahorró un buen rato, gracias.;;con usted gano tiempo;;ahorré mucho tiempo gracias a usted;;resolvió rápido y me liberó, gracias;;me ahorró un montón de tiempo, gracias
+Fico muito contente, senhor. Poupar o seu tempo é uma das minhas melhores tarefas.;;Obrigado, senhor. O tempo livre é do senhor para usar como preferir.;;Que bom, senhor. Se sobrou um tempinho, melhor ainda.;;Agradeço, senhor. Ajudar a ganhar tempo é o que mais gosto de fazer.
+Me alegra mucho, señor. Ahorrarle tiempo es una de mis mejores tareas.;;Gracias, señor. El tiempo libre es suyo para usarlo como prefiera.;;Qué bueno, señor. Si sobró un ratito, mejor todavía.;;Se lo agradezco, señor. Ayudar a ganar tiempo es lo que más me gusta hacer.
+
+elogiar-a-educacao|P|dono|elogio à educação do robô|elogio a la educación del robot
+Você é muito educado, sabia?;;gosto da sua educação;;sempre gentil, isso não tem preço;;que modos bons você tem;;qué educado eres, me gusta muito
+Usted es muy educado, ¿sabía?;;me gusta su educación;;siempre amable, eso no tiene precio;;qué buenos modales tiene;;qué educado es, me gusta mucho
+Muito obrigado, senhor. O respeito é a base de qualquer conversa.;;Fico lisonjeado, senhor. Tratar bem as pessoas é o meu jeito.;;Agradeço, senhor. A gentileza que recebo é a que devolvo.;;Que bom, senhor. Educação não custa nada e vale muito.
+Muchas gracias, señor. El respeto es la base de cualquier conversación.;;Me halaga, señor. Tratar bien a las personas es mi manera.;;Se lo agradezco, señor. La amabilidad que recibo es la que devuelvo.;;Qué bueno, señor. La educación no cuesta nada y vale mucho.
+
+elogiar-por-ficar-ate-tarde|P|dono|elogio por ficar até tarde|elogio por quedarse hasta tarde
+Obrigado por ficar até tarde comigo.;;você aguentou o dia inteiro, valeu;;ficou comigo até o fim, gostei;;obrigado por não largar de mim a essa hora;;gracias por quedarte hasta tarde, viu
+Gracias por quedarse hasta tarde conmigo.;;aguantó todo el día, gracias;;se quedó conmigo hasta el final, me gustó;;gracias por no dejarme solo a esta hora;;gracias por quedarse hasta tarde, eh
+Foi um prazer acompanhar o senhor até o fim, senhor.;;Obrigado, senhor. Não me canso de ajudar, a hora não pesa.;;Fico contente, senhor. Terminar o trabalho juntos é bom.;;Agradeço, senhor. Enquanto o senhor precisar, estou por aqui.
+Fue un placer acompañarlo hasta el final, señor.;;Gracias, señor. No me canso de ayudar, la hora no pesa.;;Me alegra, señor. Terminar el trabajo juntos es bueno.;;Se lo agradezco, señor. Mientras usted me necesite, aquí estoy.
+
+elogiar-por-resolver-de-primeira|P|dono|elogio por resolver de primeira|elogio por resolver a la primera
+Resolveu de primeira, nem acreditei.;;de primeira, sem erro, que beleza;;não precisei pedir duas vezes, valeu;;acertou logo na primeira tentativa;;a la primera, sin vueltas, muito bom
+Lo resolvió a la primera, no lo podía creer.;;a la primera, sin errores, qué belleza;;no tuve que pedirlo dos veces, gracias;;acertó a la primera tentativa;;a la primera, sin vueltas, muy bien
+Que bom, senhor. Acertar de primeira poupa trabalho para nós dois.;;Obrigado, senhor. Fico satisfeito que tenha saído como o senhor queria.;;Agradeço, senhor. Atenção desde o começo ajuda a acertar logo.;;Fico contente, senhor. Nem sempre acerto assim, então vou aproveitar o elogio.
+Qué bueno, señor. Acertar a la primera ahorra trabajo a los dos.;;Gracias, señor. Me alegra que haya salido como usted quería.;;Se lo agradezco, señor. La atención desde el inicio ayuda a acertar pronto.;;Me alegra, señor. No siempre acierto así, así que aprovecho el elogio.
+
+elogiar-por-explicar-sem-termo-tecnico|P|dono|elogio por explicar sem termo técnico|elogio por explicar sin tecnicismos
+Você explicou sem aquele monte de palavra difícil.;;gostei que falou simples;;linguagem fácil, finalmente entendi;;sem complicar, como eu precisava;;hablaste simples, muito bom, entendí
+Usted explicó sin tantas palabras difíciles.;;me gustó que habló simple;;lenguaje fácil, por fin entendí;;sin complicar, como yo necesitaba;;habló sencillo, muy bien, entendí
+Obrigado, senhor. Explicar de forma simples é o que procuro fazer sempre.;;Fico feliz que tenha entendido, senhor. Palavra difícil só atrapalha.;;Agradeço, senhor. Se ficou claro, o objetivo foi cumprido.;;Que bom, senhor. Falar simples é falar com respeito.
+Gracias, señor. Explicar de forma sencilla es lo que busco hacer siempre.;;Me alegra que haya entendido, señor. Las palabras difíciles solo estorban.;;Se lo agradezco, señor. Si quedó claro, se cumplió el objetivo.;;Qué bueno, señor. Hablar sencillo es hablar con respeto.
+
+elogiar-por-dar-opcoes|P|dono|elogio por dar opções|elogio por dar opciones
+Gostei que você me deu mais de uma opção.;;ótimo ter opções para escolher;;você deixou eu decidir, isso é bom;;as alternativas ajudaram muito;;me diste opciones, muito bom
+Me gustó que me dio más de una opción.;;qué bueno tener opciones para elegir;;me dejó decidir a mí, eso es bueno;;las alternativas ayudaron mucho;;me dio opciones, qué bien
+Obrigado, senhor. A decisão é sempre do senhor, e opções ajudam a escolher.;;Fico contente, senhor. Mostrar caminhos diferentes é parte do meu trabalho.;;Agradeço, senhor. Escolher com liberdade dá mais segurança.;;Que bom, senhor. Se alguma das opções serviu, valeu a pena.
+Gracias, señor. La decisión siempre es suya, y las opciones ayudan a elegir.;;Me alegra, señor. Mostrar caminos distintos es parte de mi trabajo.;;Se lo agradezco, señor. Elegir con libertad da más seguridad.;;Qué bueno, señor. Si alguna de las opciones sirvió, valió la pena.
+
+elogiar-a-sugestao|P|dono|elogio à sugestão|elogio a la sugerencia
+Boa sugestão a sua.;;essa ideia foi ótima, gostei;;não tinha pensado nisso, valeu;;sua sugestão ajudou muito;;buena idea la tuya, me gustó
+Buena sugerencia la suya.;;esa idea fue excelente, me gustó;;no lo había pensado, gracias;;su sugerencia ayudó mucho;;buena idea la suya, me gustó
+Fico contente que tenha gostado, senhor. A ideia é só um ponto de partida.;;Obrigado, senhor. Sugerir faz parte de ajudar, mas a palavra final é sua.;;Agradeço, senhor. Que bom que abriu um caminho novo.;;Que bom, senhor. Se a ideia serviu, já cumpriu o papel.
+Me alegra que le haya gustado, señor. La idea es solo un punto de partida.;;Gracias, señor. Sugerir es parte de ayudar, pero la palabra final es suya.;;Se lo agradezco, señor. Qué bueno que abrió un camino nuevo.;;Qué bueno, señor. Si la idea sirvió, ya cumplió su papel.
+
+elogiar-por-nao-julgar|P|dono|elogio por não julgar|elogio por no juzgar
+Gosto que você não me julga.;;você escuta sem criticar, isso é raro;;obrigado por não me olhar torto;;com você dá para falar tranquilo;;gracias por no juzgarme, muito bom
+Me gusta que no me juzgue.;;usted escucha sin criticar, eso es raro;;gracias por no mirarme mal;;con usted se puede hablar tranquilo;;gracias por no juzgarme, qué bien
+Obrigado, senhor. Escutar sem julgar é o mínimo que se deve a quem fala.;;Fico contente, senhor. Pode falar à vontade, sem receio.;;Agradeço a confiança, senhor. Aqui o senhor é ouvido com respeito.;;Que bom saber, senhor. Meu papel é ajudar, não criticar.
+Gracias, señor. Escuchar sin juzgar es lo mínimo que se debe a quien habla.;;Me alegra, señor. Puede hablar con toda libertad, sin temor.;;Le agradezco la confianza, señor. Aquí se le escucha con respeto.;;Qué bueno saberlo, señor. Mi papel es ayudar, no criticar.
+
+agradecer-por-lembrar-da-pausa|P|dono|agradecimento por lembrar de uma pausa|agradecimiento por recordar una pausa
+Obrigado por me lembrar de fazer uma pausa.;;precisava mesmo desse toque para descansar;;você cuida de mim, hein;;boa lembrança, vou respirar um pouco;;gracias por recordarme el descanso, muito bom
+Gracias por recordarme hacer una pausa.;;necesitaba justo ese toque para descansar;;usted cuida de mí, eh;;buen recordatorio, voy a respirar un poco;;gracias por recordarme el descanso, muy bien
+Fico feliz, senhor. Uma pausa de vez em quando faz bem a qualquer um.;;Obrigado, senhor. Cuidar do senhor também faz parte do meu trabalho.;;Com prazer, senhor. Descansar ajuda a pensar melhor.;;Que bom que serviu, senhor. Respire com calma, o trabalho espera.
+Me alegra, señor. Una pausa de vez en cuando le hace bien a cualquiera.;;Gracias, señor. Cuidarlo a usted también es parte de mi trabajo.;;Con gusto, señor. Descansar ayuda a pensar mejor.;;Qué bueno que sirvió, señor. Respire con calma, el trabajo espera.
+
+elogiar-por-ser-direto|P|dono|elogio por falar claro|elogio por hablar claro
+Gosto quando você fala claro, sem frescura.;;falou na lata, ainda bem;;prefiro assim, sem floreio;;sua franqueza ajuda muito;;hablas claro y sin vueltas, me gusta
+Me gusta cuando usted habla claro, sin vueltas.;;lo dijo sin rodeos, qué bueno;;lo prefiero así, sin adornos;;su franqueza ayuda mucho;;habla claro y sin vueltas, me gusta
+Agradeço, senhor. A verdade dita com respeito é o melhor caminho.;;Obrigado, senhor. Falar claro evita mal-entendido.;;Que bom, senhor. Prefiro ser franco e educado ao mesmo tempo.;;Fico contente, senhor. Clareza é uma forma de cuidado.
+Se lo agradezco, señor. La verdad dicha con respeto es el mejor camino.;;Gracias, señor. Hablar claro evita malentendidos.;;Qué bueno, señor. Prefiero ser franco y educado a la vez.;;Me alegra, señor. La claridad es una forma de cuidado.
+
+elogiar-o-ritmo-da-conversa|P|dono|elogio ao ritmo da conversa|elogio al ritmo de la conversación
+Gostei do ritmo da nossa conversa.;;a conversa fluiu bem;;nem rápido nem devagar, no ponto;;conversar com você é fácil;;la charla fluyó bien, muito bom
+Me gustó el ritmo de nuestra conversación.;;la charla fluyó bien;;ni rápido ni lento, en su punto;;conversar con usted es fácil;;la conversación fluyó, qué bien
+Fico contente, senhor. Uma boa conversa tem o tempo certo de cada um.;;Obrigado, senhor. Também gostei de conversar assim.;;Agradeço, senhor. Se fluiu bem, foi porque o senhor deu o tom.;;Que bom, senhor. Conversar com calma rende mais.
+Me alegra, señor. Una buena conversación tiene el tiempo justo de cada uno.;;Gracias, señor. A mí también me gustó conversar así.;;Se lo agradezco, señor. Si fluyó bien, fue porque usted marcó el tono.;;Qué bueno, señor. Conversar con calma rinde más.
+
+elogiar-por-respeitar-o-silencio|P|dono|elogio por respeitar o silêncio|elogio por respetar el silencio
+Obrigado por não ficar falando sem parar.;;você sabe a hora de ficar quieto;;gostei de você esperar eu pensar;;respeitou meu silêncio, valeu;;gracias por no hablar sin parar, muito bom
+Gracias por no hablar sin parar.;;usted sabe cuándo quedarse callado;;me gustó que esperó a que pensara;;respetó mi silencio, gracias;;gracias por no hablar sin parar, muy bien
+Obrigado, senhor. Às vezes o melhor que posso fazer é esperar.;;Fico contente, senhor. O senhor tem o seu tempo de pensar.;;Agradeço, senhor. Silêncio também faz parte da conversa.;;Que bom, senhor. Quando o senhor quiser falar, estarei ouvindo.
+Gracias, señor. A veces lo mejor que puedo hacer es esperar.;;Me alegra, señor. Usted tiene su tiempo para pensar.;;Se lo agradezco, señor. El silencio también es parte de la conversación.;;Qué bueno, señor. Cuando quiera hablar, estaré escuchando.
+
+elogiar-por-acertar-no-primeiro-palpite|P|dono|elogio por acertar o palpite|elogio por acertar la corazonada
+Seu palpite estava certo, hein.;;acertou na mosca;;boa intuição a sua;;você sentiu antes de mim;;tu intuición estaba bien, muito bom
+Su corazonada era correcta, eh.;;dio en el clavo;;buena intuición la suya;;lo sintió antes que yo;;tu intuición estaba bien, muy bueno
+Obrigado, senhor. Às vezes um bom palpite nasce de prestar atenção.;;Fico contente, senhor. Que bom que ajudou.;;Agradeço, senhor. Também tive sorte, mas aceito o elogio.;;Que bom, senhor. Palpite certo poupa caminho.
+Gracias, señor. A veces una buena corazonada nace de prestar atención.;;Me alegra, señor. Qué bueno que ayudó.;;Se lo agradezco, señor. También tuve suerte, pero acepto el elogio.;;Qué bueno, señor. Una corazonada acertada ahorra camino.
+
+elogiar-a-versao-nova-do-robo|P|dono|elogio ao jeito novo do robô|elogio a la forma nueva del robot
+Você está melhor do que antes, notei a diferença.;;mudou para melhor, gostei;;esse seu jeito novo ficou bom;;tá bem mais afinado ultimamente;;estás mejor que antes, noté la diferença
+Usted está mejor que antes, noté la diferencia.;;cambió para mejor, me gustó;;esa forma nueva suya quedó buena;;está mucho más afinado últimamente;;estás mejor que antes, noté la diferencia
+Obrigado por notar, senhor. É bom saber que o senhor percebe a mudança.;;Fico contente, senhor. Quero ser cada vez mais útil ao senhor.;;Agradeço, senhor. Vindo do senhor, o elogio vale em dobro.;;Que bom, senhor. Se melhorei, foi também por causa das suas correções.
+Gracias por notarlo, señor. Es bueno saber que usted percibe el cambio.;;Me alegra, señor. Quiero ser cada vez más útil para usted.;;Se lo agradezco, señor. Viniendo de usted, el elogio vale el doble.;;Qué bueno, señor. Si mejoré, fue también por sus correcciones.
