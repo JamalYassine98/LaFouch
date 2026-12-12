@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o leitor da frase, parte 1: a leitura das palavras num lugar só (cerebro/leitor), sem cortar o que muda o sentido; a medida no gabarito da colheita | work/stella/cerebro/leitor, work/stella/memoria/aprende.py, work/stella/escola/estudo.py, work/stella/memoria/caderno.py, work/stella/central/vigia.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila

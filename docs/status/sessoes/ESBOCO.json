@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o leitor da frase, parte 1: a leitura das palavras num lugar só (cerebro/leitor), sem cortar o que muda o sentido; a medida no gabarito da colheita",
+ "arquivos": [
+  "work/stella/cerebro/leitor",
+  "work/stella/memoria/aprende.py",
+  "work/stella/escola/estudo.py",
+  "work/stella/memoria/caderno.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797095407.6602173,
@@ -44,17 +50,17 @@
    "r": "decisão guardada: o robô anota sozinho (fala 333)"
   }
  ],
- "leu": 1797094938.2719667,
+ "leu": 1797096172.119318,
  "bateria": {
-  "C": 587100,
+  "C": 609184,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 4744458,
-  "E": 20848,
-  "N": 21.7,
+  "G": 5342232,
+  "E": 21953,
+  "N": 20.6,
   "F": 5,
-  "passos": 445,
+  "passos": 473,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,6 +89,6 @@
    0,
    38
   ],
-  "em": 1797095407.7389927
+  "em": 1797096231.4867148
  }
 }
