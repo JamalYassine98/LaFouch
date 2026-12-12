@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Fênix pedida pelo dono (21:07): guardar tudo na memória para a sessão nova",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md",
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797034187.997226,
+   "r": "Fênix pedida pelo dono: tudo guardado (falas 233–305, planos, cartão FENIX-ESBOCO.md com onde paramos); a sessão nova continua a elaboração 'o Argus lê uma vez e reparte'; ramo pc/esboco/esboco-1211-202713 pronto, não conferido, não juntado, não publicado"
+  },
   {
    "t": 1797031284.6561518,
    "r": "o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)"
@@ -43,10 +42,6 @@
   {
    "t": 1797020833.6856353,
    "r": "esboço da reestruturação das ferramentas escrito (stella-ferramentas/ESBOCO.md), esperando o dono; a separação da colheita terminou no PC (30 arquivos, ramo pc/esboco/esboco-1211-170617); nada implementado"
-  },
-  {
-   "t": 1797020333.5704315,
-   "r": "o circuito da Stella atualizado e enviado ao dono (sessoes-potenciadas/circuito.png, pelo circuito_gera.py): a faixa nova do caminho de uma frase + o que mudou desde 08/12; falas 218–222 guardadas; esboço, esperando o dono"
   }
  ],
  "leu": 1797034095.0256753,
