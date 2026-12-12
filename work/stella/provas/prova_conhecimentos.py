@@ -3,13 +3,13 @@
 import os, sys, re, glob, subprocess
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'memoria'), os.path.join(R, 'cerebro')]
-subprocess.run([sys.executable, os.path.join(R, 'conhecimentos', 'gera.py')], check=True, capture_output=True)
+subprocess.run([sys.executable, os.path.join(R, 'memoria', 'conhecimentos', 'gera.py')], check=True, capture_output=True)
 import indice, ferramentas
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot
     tot += 1; ok_ += bool(c); print(('ok   ' if c else 'FALHA'), n, ('· %s' % d) if d and not c else '')
-P = sorted(glob.glob(os.path.join(R, 'conhecimentos', '*.md')))
+P = sorted(glob.glob(os.path.join(R, 'memoria', 'conhecimentos', '*.md')))
 ok('são 10 páginas', len(P) == 10, [os.path.basename(p) for p in P])
 sem = [(os.path.basename(p), l) for p in P for l in open(p, encoding='utf-8') if l.startswith('- ') and '(fonte:' not in l]
 ok('cada linha de cada página diz a FONTE', not sem, sem[:3])

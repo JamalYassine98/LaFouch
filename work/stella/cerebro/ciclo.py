@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # O CICLO DO CÉREBRO DA STELLA (08/12; POR MOTIVO desde 10/12 — ver abaixo). O plantão do PC chama motivos() a cada batida e passo() de
 # minuto em minuto, numa linha ao lado (central/plantao.py por_motivo e estudo_sozinho — o plantão nunca espera o cérebro), com as
 # funções de verdade (central/dono.py, a placa, as cotas). Tudo o que decide é injetável (a prova troca); nada aqui gasta sem passar
@@ -41,7 +42,7 @@ _TRAVA_LISTA = __import__('threading').Lock()
 
 def _marca_livros(agora):
     import glob
-    return tuple((os.path.basename(p), os.path.getsize(p), int(os.path.getmtime(p))) for p in sorted(glob.glob(os.path.join(LIVROS or casa.stella('conhecimentos'), '*.md'))))
+    return tuple((os.path.basename(p), os.path.getsize(p), int(os.path.getmtime(p))) for p in sorted(glob.glob(os.path.join(LIVROS or casa.memoria('conhecimentos'), '*.md'))))
 
 
 def _livros(agora):

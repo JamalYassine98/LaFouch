@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ (12/12, a casa arrumada); o cérebro ao lado
 # O APRENDIZADO DA STELLA (B5 do plano aprovado 06/12 20:56; dono 23:55: "sim, imediatamente… se consertarmos todos os bugs ele fica
 # sem coisas para consertar"). É da Stella, não do Argus nem do Groq: MORA NA NUVEM (dono 07/12 04:47, guarda.py — stellaAprendizado);
 # a máquina onde ela está (PC ou nuvem) guarda a cópia em <central>/aprendizado.
@@ -245,7 +246,7 @@ def le_livros(pasta_=None):
     """→ {'novas': n, 'sairam': n, 'livros': n}"""
     import glob, zlib
     feito = {'novas': 0, 'sairam': 0, 'livros': 0}; L = None; A = None
-    for p in sorted(glob.glob(os.path.join(pasta_ or casa.stella('conhecimentos'), '*.md'))):
+    for p in sorted(glob.glob(os.path.join(pasta_ or casa.memoria('conhecimentos'), '*.md'))):
         t = open(p, encoding='utf-8').read(); m = LIVRO_OFICIO.search(t)
         if not m: continue
         feito['livros'] += 1; nome = os.path.basename(p)[:-3]; oficio = m.group(1).lower()

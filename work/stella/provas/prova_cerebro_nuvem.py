@@ -2,10 +2,11 @@
 # nuvem, cada um com a sua cópia): o que um aprende e lembra o outro sabe; sem internet nada se perde; a primeira vez o arquivo antigo
 # sobe; o que o dono apagou não volta; a nuvem que recusa (403) fica escrita no registro e nada se perde; uma caixa de prova nunca
 # fala com a nuvem de verdade.
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 import os, sys, tempfile, importlib, itertools
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro', L + '/work/stella/central']
-import guarda, aprende, memoria
+import guarda, aprende, conversa as memoria
 ok = 0; casos = []
 
 

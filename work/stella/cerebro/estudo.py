@@ -1,4 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em memoria/ (12/12)
 # O ESTUDO DA STELLA · AS SESSÕES DE ESTUDO (dono 08/12: "nada impede a Stella de estudar TUDO, tudo que os 6 robôs precisam"; "a STELLA é
 # o cérebro"). O estudo é DELA; os robôs são as ÁREAS dela (Argus = conferências e conversa · Titan = finanças · Semp = marketing · Elia ·
 # Lulinet e Laulinet = atendimento). Desenho: work/esbocos/stella-estudo/ESBOCO.md. Prova: work/stella/provas/prova_estudo.py.

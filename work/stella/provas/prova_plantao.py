@@ -1,3 +1,4 @@
+import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
 """PROVA do passo 2 da Stella — o sinal de vida HONESTO do PC (escrita ANTES do código; dono 05/12 08:17: "precisamos aproveitar
 isso para nunca mais se repetir").
 O caso real (05/12): a internet de casa caiu; um `git fetch` sem limite de tempo prendeu o laço do plantão desde 04/12; o coração
