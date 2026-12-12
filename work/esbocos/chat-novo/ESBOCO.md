@@ -45,3 +45,7 @@ uma curva e um tempo só para tudo (regra 17; no app: a curva e o tempo de sempr
 1. o cartão chegando: sobe 8 px aparecendo · 2. a fala nova: a velha sobe e some, a nova entra por baixo; o não lido "salta" de leve ·
 3. digitando: os três pontinhos em onda (o "digitando…" do WhatsApp) · 4. o botão redondo: o microfone gira e vira a seta do Enviar
 quando há texto, e volta · 5. o cartão cresce e vira as Conversas; fechar = encolhe de volta ao cartão · 6. o balão novo sobe 8 px aparecendo.
+
+DETALHE (dono 12/12 20:53, depois do "aprovado": "não faz sentido ele ter esse risco de swipe E a flecha para baixo"): as Conversas abertas
+fecham só pela alça — arrastar para baixo (a alça e o cabeçalho), tocar fora ou o voltar do celular; SAI a seta ⌄ do cabeçalho
+(regra 15: a janela de baixo fecha arrastando, sem botão de fechar). O alto-falante (a voz dos robôs) fica.
