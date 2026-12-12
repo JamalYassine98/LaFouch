@@ -1294,3 +1294,13 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Não, VOCÊ não tava juntando certinho as estruturas e ferramentas??
 > Meu Deus por que você se perde? Vamos recapitular, o conceito é simples. Deixar a estrutura organizada, em um só lugar, remover funções duplicadas, conflitos de regra e lixo, Para isso precisamos juntar e resolver pontas soltas e dali o arquivo não fica espalhado. Entende?
 > Exato POR ISSO, você VAI SEMPRE fazer isto aqui: estuda as funções e depois junta, para garantir que não vai quebrar, consegui esclarecer?
+
+342 · 12/12 (a fênix da ESBOCO) · Contexto: a colheita (onde está, o que tem: ofício, para quem, língua); o modo visita; a pasta da Stella e a nuvem; o leitor da frase depois da reestruturação; o filtro planejado e só metade feito; o estudo da busca das fichas.
+> E se deixamos tido em um único lugar? Calma que vou te explicar
+> Imagina que eu falo com a luna e a lana pelo app para apresentar aos meus amigos
+> Recomendo estudar a estrutura para se atualizar, dali podemos ja colocar na memória. Mas me tira uma dúvida por que não colocar tudo? Não faça nada ainda
+> Espera ai, por que não tem o filtro se a gente planejou o filtro antes?
+> Então você recomenda terminar o filtro né? Mas ai entra mais uma coisa - você vai fazer função nova e bagunçar? Ou vai fazer organizado e atualizar o que existe?
+> Excelente, estude, SOMENTE estude, nada mais
+> Excelente agora que você tem as informações você não vai criar função duplicada, vai aprimorar a estrutura SOMENTE SE FOR NECESSÁRIO, e colocar a colheita na memória devidamente organizado, NÃO FAÇA NADA AINDA, apenas leia estas instruções
+> Pode fazer agora

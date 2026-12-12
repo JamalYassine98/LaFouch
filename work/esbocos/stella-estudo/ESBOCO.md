@@ -355,3 +355,15 @@ i) Quem roda a entrada na nuvem: o PC (tem o crachá), num pedido só; daqui só
 ## Como se confere
 Aqui: a prova do aprende com uma amostra da colheita (pt, es, dono, cliente, {robo}, jeito ambíguo) e a medida do peso de novo (com a
 colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a primeira vez que a colheita responde de verdade.
+
+## A COLHEITA NA MEMÓRIA — A ESTRUTURA FEITA (12/12, fala 342 "Pode fazer agora"; commit 6aacd9e38) · a colheita NÃO entrou na nuvem
+- memoria/aprende.py: `_de_quem` (a regra "de quem é", uma só, para lições e fichas) · `_para` (o dono vê tudo; cliente/visita só o do cliente)
+  · `_achados(pergunta, robo, quem)` com o ofício, o para quem e a língua da frase (empate = português) · `_pedacos` (as fichas das MESMAS
+  palavras = um pedaço, num sorteio; a que casou menos palavras dentro de uma maior sai) · `colhe` (a entrada única: situação → ficha com as
+  etiquetas, resposta → lição 'colhida', só como resposta pronta) · a reclamação aposenta a colhida que saiu.
+- escola/estudo.py: `junta_colhido` → aprende.colhe; dúvidas e sem etiqueta → Estuda ('duvida'); marcadas → 'dono'. O caderno "colhido" saiu.
+- Provas: aprende 137/137 · estudo 65/65 · ciclo 23/23 · memoria_porta 5/5.
+- SIMULADO com a colheita inteira (cópia local): 9.665 fichas, 96.527 lições, 4.164 dúvidas + 168 marcadas no Estuda; ler 0,003–0,014 s.
+  O ACHADO: os jeitos comuns ("bom dia", "obrigado", "tudo bem") estão em várias situações → viram dúvida → a memória não responde a eles;
+  sem tirá-los, respondia a situação errada ("Argus, tudo bem?" → "parar a conferência"). E 430 respostas de "todos" estão no feminino
+  (a voz da Luna/Lana na colheita), e há jeitos em português dentro de fichas em espanhol. Separar isso é o trabalho do leitor e da escola.
