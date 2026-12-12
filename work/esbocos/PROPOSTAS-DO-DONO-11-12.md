@@ -1264,3 +1264,6 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 333 · 12/12 (a fênix da ESBOCO) · Contexto: a 1ª pergunta do esboço "os robôs guardam na hora": o robô anota sozinho ou pergunta "anoto isso?". A sessão recomendou anotar sozinho (não corta o raciocínio; são as palavras exatas; entra como "ideia", decisão só quando o dono disser; "esquece isso" tira; o dono confere no mapa).
 > Boa pergunta, qual recomenda?
 > Sim
+
+334 · 12/12 (a fênix da ESBOCO) · Contexto: a 2ª pergunta do esboço "os robôs guardam na hora": os planos passam a morar na nuvem e isso pede uma regra nova no firestore.rules; a ESBOCO só tinha a autorização da regra de teste do banco de falas — "O senhor me libera esta também, só para a coleção dos planos?"
+> Sim
