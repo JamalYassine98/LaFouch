@@ -16,8 +16,28 @@
   "ajudante-1212-171903-001": "haiku",
   "esboco-1212-171903-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.8
+ "gasto_hoje_usd": 7.8,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:22:10",
+ "minutos": 0.9,
+ "resumo": "a seção 2 do `docs/APP-MAPA.md` lista 59 telas (linhas de tabela). Por subtítulo: Início e Pendências 11, Preços 10, Vender 7, Peças 9, Dinheiro 6, Resultados/Clientes/Atacado 4, Site/Marketing 8, Ajustes 4. O haiku errou nada, mas `confere.py` não aceitou o número \"11\" sem fonte e mandou subir. O sonnet deu o mesmo total e a conferência passou (\"o sonnet confirmou os números\"). Eu também contei por `grep`: 59. Sem arquivos alterados e sem commit, porque não houve mudança.",
+ "voltas": 11,
+ "custo_usd": 0.299480215,
+ "tokens": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 102476,
+  "cache_read_input_tokens": 481492,
+  "output_tokens": 562,
+  "falas": 17
+ },
+ "conferencia": "o sonnet confirmou os números (11)"
 }

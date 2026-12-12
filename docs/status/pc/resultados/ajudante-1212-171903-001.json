@@ -16,8 +16,28 @@
   "ajudante-1212-171903-001": "haiku",
   "esboco-1212-171903-002": "haiku"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 70.0,
- "gasto_hoje_usd": 7.8
+ "gasto_hoje_usd": 7.8,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.05,
+  "cinco_horas": 0.06,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 17:22:10",
+ "minutos": 0.9,
+ "resumo": "o olho AJUDANTE (haiku) contou 7 fichas em `.claude/agents/`: ajudante, nuvem, esboco, pc, app, site e retratos. Conferi com `ls` e com `confere.py` (passou). Não mexi em nada.",
+ "voltas": 11,
+ "custo_usd": 0.299480215,
+ "tokens": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 102476,
+  "cache_read_input_tokens": 481492,
+  "output_tokens": 562,
+  "falas": 17
+ },
+ "conferencia": "nada a conferir além da fonte"
 }
