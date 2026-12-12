@@ -46,6 +46,8 @@ def olho(nome):
     maiúsculas, com o apelido (11/12 22:02: o motor escreveu "Esboço", o "ESBOÇO" não estava nos OLHOS e o recado se perdeu calado)."""
     n = sem_acento(nome).strip().upper()
     return APELIDOS.get(n, n)
+CORPOS = {'argus': 'vigia'}   # QUEM TEM CORPO (12/12: estava em dois lugares — lugar.CORPOS e ponte_stella.CORPO): robô → o módulo do corpo
+                              # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem; os outros robôs entram aqui quando nascerem
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""

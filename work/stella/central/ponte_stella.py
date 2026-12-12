@@ -186,7 +186,7 @@ ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
 # enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
 # manda o crachá novo a cada renovação e lê dele se o Argus está trabalhando na nuvem (a troca da mesa, B8). O estado mora dentro do
 # _TOK, que o laço guarda ao recarregar o código: nunca dois Node, nem quando o plantão traz a ponte nova.
-CORPO = ('argus',)   # os robôs que têm corpo no PC — hoje só o Argus (o molde vale para qualquer um: é só pôr o nome aqui)
+CORPO = tuple(casa.CORPOS)   # os robôs que têm corpo — a lista da casa, uma só (o mesmo corpo no PC e na nuvem)
 
 
 def _pres(robo='argus'):

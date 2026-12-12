@@ -11,7 +11,7 @@
 import os, sys, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
 ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
-CORPOS = {'argus': 'vigia'}   # robô → módulo do corpo (em central/) com abre_sala, vigia e SEM_PC; os outros nascem e entram aqui
+CORPOS = casa.CORPOS   # quem tem corpo: a lista da casa, uma só
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca

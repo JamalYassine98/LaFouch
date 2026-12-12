@@ -2,14 +2,14 @@
 # O CAMINHO até uma tela é calculado pelo CÓDIGO, não pelo cérebro (dono 21:03: "não faz sentido ele ficar mais burro" sem o Groq):
 # o cérebro só precisa entender "ele quer Despesas"; os passos vêm dos RETRATOS APROVADOS (o caminho que o Argus já usa para abrir
 # cada tela na conferência) — fato, nada inventado. Vale para qualquer robô da Stella que tenha mãos.
-import os, re, json, glob, unicodedata
+import os, re, json, glob
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
 ABAS = ['Início', 'Vender', 'Peças', 'Dinheiro', 'Ajustes']
 RETRATOS = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'retratos', 'app')
 
 
-def _n(t): return re.sub(r'\s+', ' ', unicodedata.normalize('NFD', (t or '').lower()).encode('ascii', 'ignore').decode()).strip()
+def _n(t): return re.sub(r'\s+', ' ', casa.sem_acento((t or '').lower()).encode('ascii', 'ignore').decode()).strip()   # o sem-acento da casa; e só letras simples (sem ›, ·)
 
 
 def _passos(js):
