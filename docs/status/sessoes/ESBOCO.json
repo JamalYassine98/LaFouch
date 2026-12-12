@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o sistema de comunicação, parte 1: a junção mora com o leitor (cerebro/leitor) e os materiais da escola do leitor",
+ "arquivos": [
+  "work/stella/cerebro/leitor",
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797097605.0107992,
@@ -44,17 +49,17 @@
    "r": "análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)"
   }
  ],
- "leu": 1797097601.889743,
+ "leu": 1797097928.9938908,
  "bateria": {
-  "C": 637253,
+  "C": 651355,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 6350875,
-  "E": 23356,
-  "N": 19.4,
+  "G": 6803172,
+  "E": 24061,
+  "N": 18.8,
   "F": 5,
-  "passos": 517,
+  "passos": 536,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -85,6 +90,6 @@
    16,
    0
   ],
-  "em": 1797097605.0826051
+  "em": 1797097932.109272
  }
 }
