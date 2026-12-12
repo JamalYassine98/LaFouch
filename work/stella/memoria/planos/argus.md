@@ -202,4 +202,4 @@
 ## a casa arrumada: limpar e organizar TUDO, testando na mesa
 - [vale] decisão (11/12/2026 21:57 · mesa 227672) “Esse botão serve para atualizar o app e gerar um novo apk também, te dou autorização para publicar as mudanças e atualizar o app assim você testa tudo” · fonte: mesa 227672, 00:57:22 UTC
 - [vale] decisão (11/12/2026 21:48 · sessão ESBOCO nova, no app do Claude) “eu vou abrir a mesa, você vai testar tudo, e quando você mexer para limpar algo, você vai testar o que acabou de mexer na mesa, para se certificar de que esta funcionando corretamente. (21:49: te dou permissão; na mesa 21:53: Você pode escrever e dar instruções ao Argus, te dou autorização)” · fonte: o chat da sessão ESBOCO, 21:48–21:53
-- [superada] decisão (11/12 22:11 · chat ESBOCO) “te dei autorização para acessar a pasta stella, você também tem autorização total da nuvem, app implementa”
+- [decidida] decisão (11/12 22:11 · chat ESBOCO) “te dei autorização para acessar a pasta stella, você também tem autorização total da nuvem, app implementa”
