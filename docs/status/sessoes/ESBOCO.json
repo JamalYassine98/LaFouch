@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "leitor na escola: juntar as situações repetidas da colheita (limpar o material, backup antes) e medir de novo",
- "arquivos": [
-  "work/esbocos/stella-estudo/colheita/juntado"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797102733.170776,
+   "r": "colheita: as repetidas viraram uma (10.739 → 9.476, backup-2026-12-12-antes-juntar-repetidas; leitor sem mexer). Medida: medir.py baixou (29,0%) por causa de 19,7% de frases repetidas no treino; nas nunca vistas 33,3% → 36,4%, categoria 59,6%. Espera o dono: medir só as nunca vistas? depois matéria 2"
+  },
   {
    "t": 1797099610.7865212,
    "r": "conferência do Argus parte 1: mede os números pelo código (teste 8 na nuvem: 11 e 59 contados, sem subir, US$ 0,01); o chama do Argus na nuvem não chega ao olho (pede_local sem caixa na nuvem)"
@@ -40,26 +42,24 @@
   {
    "t": 1797075609.6537445,
    "r": "o esboço 'a memória junta' marcado como esquecido (fala 340)"
-  },
-  {
-   "t": 1797075520.361837,
-   "r": "corrigida a anotação: memória una com etiquetas; comunicação entre robôs pelo caminho de uma frase"
   }
  ],
  "leu": 1797100947.3037195,
  "bateria": {
-  "C": 134481,
+  "C": 179008,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 20,
+  "G": 66745,
+  "E": 2226,
+  "N": 172.3,
+  "F": 54,
+  "passos": 74,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797100997.6564894
+  "tarefas": [
+   54
+  ],
+  "em": 1797102733.1842988
  }
 }
