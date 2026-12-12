@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: juntar a memória num lugar só",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797074948.551803,
+   "r": "esboço: a memória junta (o molde do dono, uma pasta, uma casa, três casas) — esperando o dono"
+  },
   {
    "t": 1797074292.9311044,
    "r": "análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)"
@@ -42,23 +42,19 @@
   {
    "t": 1797071155.6063025,
    "r": "esboço da colheita na memória refeito pela ficha — esperando o dono"
-  },
-  {
-   "t": 1797069363.0695274,
-   "r": "a junção feita: aprende.junta (um senhor, um cumprimento, a mesma língua, frases inteiras), a fala do motor passa por ela; provas 131/131 e 25/25; não visto na mesa"
   }
  ],
  "leu": 1797074909.6545866,
  "bateria": {
-  "C": 432688,
+  "C": 437038,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1902141,
-  "E": 13128,
-  "N": 34.5,
+  "G": 1955334,
+  "E": 13345,
+  "N": 33.9,
   "F": 4,
-  "passos": 274,
+  "passos": 278,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +75,9 @@
    2,
    0,
    0,
-   7
+   7,
+   4
   ],
-  "em": 1797074910.359661
+  "em": 1797074948.6059556
  }
 }
