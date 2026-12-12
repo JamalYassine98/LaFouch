@@ -1,10 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "versão da nuvem: o recado/chamada pela caixa que o PC e a nuvem enxergam",
+ "agora": "o fluxograma atualizado com as decisões do dono (o mapa da arrumação)",
  "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "work/stella/central/olho_nuvem.py"
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
  ],
  "ultimas": [
   {

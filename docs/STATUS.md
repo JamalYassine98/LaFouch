@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | versão da nuvem: o recado/chamada pela caixa que o PC e a nuvem enxergam | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, work/stella/central/olho_nuvem.py |
+| ESBOCO | o fluxograma atualizado com as decisões do dono (o mapa da arrumação) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
