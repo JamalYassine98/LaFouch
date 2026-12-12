@@ -1,0 +1,15 @@
+{
+ "id": "esboco-1212-012222-610",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "55b5b383d3b14bdd035c220b1e225da7d31fa469",
+ "ramo": "pc/esboco/esboco-1212-012222-610",
+ "pedido_em": "2026-12-12 01:22:22",
+ "comeco": "2026-12-12 01:32:04",
+ "onde": "pc",
+ "modelo": "sonnet",
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 99.93,
+ "gasto_hoje_usd": 0.0
+}
