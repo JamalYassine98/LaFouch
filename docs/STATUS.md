@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | implementar a junção (aprovada: 'Sim') | work/stella/cerebro/aprende.py, work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/provas/prova_aprende.py |
+| ESBOCO | juntar: tirar acento (confere, caminhos) e quem tem corpo | work/stella/cerebro/confere.py, work/stella/cerebro/caminhos.py, work/stella/central/ponte_stella.py, work/stella/central/lugar.py |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -343,28 +343,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 12/12 09:38 — ESBOCO: esboço da junção — esperando o dono
-- 12/12 09:36 — ESBOCO: a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)
-- 12/12 09:25 — ESBOCO: esboço da parte 2 da colheita valendo — esperando o dono
-- 12/12 09:17 — ESBOCO: parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa
-- 12/12 08:57 — ESBOCO: esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita
-- 12/12 08:40 — ESBOCO: O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM
-- 12/12 05:21 — ESBOCO: A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono
-- 12/12 01:41 — ESBOCO: mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app
-- 12/12 00:31 — ESBOCO: estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido
-- 12/12 00:15 — ESBOCO: sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento
-- 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
-- 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
-- 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
-- 08/12 08:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
-- 08/12 08:06 — NUVEM: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
-- 08/12 07:24 — PC: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
-- 08/12 07:17 — APP: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
-- 08/12 07:11 — NUVEM: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
-- 08/12 07:06 — APP: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
-- 08/12 06:45 — NUVEM: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
-- 08/12 06:40 — PC: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
-- 08/12 06:33 — NUVEM: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
-- 08/12 05:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
-- 08/12 05:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
-- 07/12 22:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)
+- 12/12 06:38 — ESBOCO: esboço da junção — esperando o dono
+- 12/12 06:36 — ESBOCO: a ordem nova registrada: peso/variação (feito) → junção → colheita na memória → escola (fala 328)
+- 12/12 06:25 — ESBOCO: esboço da parte 2 da colheita valendo — esperando o dono
+- 12/12 06:17 — ESBOCO: parte 1 da colheita valendo feita: carimbo + mapa (10 s → 0,02 s por mensagem com a colheita) + variação; provas 30/30 e 121/121; não visto na nuvem real nem na mesa
+- 12/12 05:57 — ESBOCO: esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita
+- 12/12 05:40 — ESBOCO: O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM
+- 12/12 02:21 — ESBOCO: A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono
+- 11/12 22:41 — ESBOCO: mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app
+- 11/12 21:31 — ESBOCO: estudou o Argus e a Stella (fala 309): lidos por inteiro o cérebro, a casa, o caderno, o LEIA do Argus, o olho com motor (trabalho.py) e as conversas do vigia, da ponte e do pede_stella; o resto pelo cabeçalho e pelas funções; nada mexido
+- 11/12 21:15 — ESBOCO: sessão nova (21:11): leu todo o contexto (falas 0–690 de 09–10/12, 1–306 de 11/12, o esboço sessoes-potenciadas inteiro, os cartões do Argus); guardou a fala 306; nada implementado — esperando o 'sim' do dono ao entendimento
+- 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
+- 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
+- 08/12 11:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
+- 08/12 05:30 — NUVEM: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
+- 08/12 05:06 — NUVEM: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
+- 08/12 04:24 — PC: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
+- 08/12 04:17 — APP: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
+- 08/12 04:11 — NUVEM: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
+- 08/12 04:06 — APP: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
+- 08/12 03:45 — NUVEM: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
+- 08/12 03:40 — PC: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
+- 08/12 03:33 — NUVEM: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
+- 08/12 02:10 — PC: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
+- 08/12 02:06 — NUVEM: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
+- 07/12 19:53 — PC: cartilha 2: 205 áudios Tatoeba, mesma frase em 2–3 entonações (es+pt)

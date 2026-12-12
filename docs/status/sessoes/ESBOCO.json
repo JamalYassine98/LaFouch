@@ -1,11 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "implementar a junção (aprovada: 'Sim')",
+ "agora": "juntar: tirar acento (confere, caminhos) e quem tem corpo",
  "arquivos": [
-  "work/stella/cerebro/aprende.py",
-  "work/stella/central/vigia.py",
+  "work/stella/cerebro/confere.py",
+  "work/stella/cerebro/caminhos.py",
   "work/stella/central/ponte_stella.py",
-  "work/stella/provas/prova_aprende.py"
+  "work/stella/central/lugar.py"
  ],
  "ultimas": [
   {
