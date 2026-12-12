@@ -1218,3 +1218,7 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Então com isso ele tem combinações gigantescas é isso?
 (Contexto: sim — 10 × 10 × 10…; o cuidado: combinação grande não é junção boa.)
 > Exatamente e é o ponto que quero chegar, a ferramenta pode ter uma melhoria na parte de juntar frases também, para que a junção faça sentido e seja condizente com o que foi pedido
+
+325 · 12/12 06:21 · NA CONVERSA ANTIGA · Contexto: a antiga recomendou como a junção pode ficar boa (um tratamento só, mesma língua e tom, responder o que foi pedido na ordem, ligação natural, aprender junções da colheita e do veredito do dono).
+> Sim, mas da para ir além, como você sabe a voz ela vai futuramente ter toda uma interpretação de como é o sentimento da pessoa certo?
+> É o sistema de conversa
