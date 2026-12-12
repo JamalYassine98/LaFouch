@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "corrigir a anotação: a memória é uma só, o ofício é etiqueta; a comunicação entre robôs pelo sistema único",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md",
+  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
+  "work/stella/memoria/planos/elia.md",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797075128.860241,
@@ -44,17 +49,17 @@
    "r": "decisão 1 (para quem) guardada: app = tudo para Luna e Lana; site = cliente"
   }
  ],
- "leu": 1797075125.6933844,
+ "leu": 1797075467.0332193,
  "bateria": {
-  "C": 441003,
+  "C": 449178,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1995929,
-  "E": 13544,
-  "N": 33.4,
+  "G": 2175538,
+  "E": 13952,
+  "N": 32.5,
   "F": 4,
-  "passos": 281,
+  "passos": 294,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,8 +82,9 @@
    0,
    7,
    4,
+   0,
    0
   ],
-  "em": 1797075128.8977027
+  "em": 1797075517.0141354
  }
 }
