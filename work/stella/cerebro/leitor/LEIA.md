@@ -38,3 +38,5 @@ situação repetida por ofício, língua e para quem (ex.: "cumprimentar de manh
 **Depois de juntar as repetidas (12/12 noite, colheita/juntado/juntar.py repetidas):** medir.py — perfil 29,0% · memória 16,8% (baixou: o
 gabarito velho tinha 19,7% das frases guardadas já vistas no treino, acerto de graça; agora 4,7%). Só nas frases nunca vistas (amostra 3.000):
 a situação exata 33,3% → 36,4% · a categoria 57,3% → 59,6%.
+**A PROVA JUSTA (dono 12/12 "Sim"): o medir.py só conta as frases guardadas NUNCA vistas no treino.** Nela, o gabarito velho × o juntado:
+o perfil 28,3% → 29,8% · a memória 17,3% → 17,6%. Esta é a medida de referência daqui em diante.

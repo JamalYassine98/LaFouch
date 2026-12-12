@@ -35,8 +35,8 @@ juncao.py (a junção, saiu do aprende), entende.py (matéria 1: as formas e os 
 A SEGUIR (o dono aprovou a ordem): (1) juntar as situações REPETIDAS da colheita (a mesma situação em vários ofícios/línguas/para quem com
 nomes diferentes) numa só, com as etiquetas — limpar o material, não o leitor; (2) medir de novo; (3) a matéria 2, as EXPRESSÕES.
 FEITO 12/12 noite (a 4ª fênix): (1) as repetidas viraram uma (juntar.py repetidas; 10.739 → 9.476) e (2) medido: o medir.py baixou (29,0%) porque o
-gabarito velho tinha 19,7% de frases repetidas no treino; nas nunca vistas, 33,3% → 36,4% (categoria 59,6%). ESPERA o dono: contar só as
-nunca vistas no medir.py? Depois, (3) a matéria 2.
+gabarito velho tinha 19,7% de frases repetidas no treino; nas nunca vistas, 33,3% → 36,4% (categoria 59,6%). O dono disse "Sim": o medir.py conta só
+as nunca vistas (a prova justa): perfil 28,3% → 29,8%, memória 17,3% → 17,6%. Próximo: (3) a matéria 2, as expressões.
 O MÉTODO (fala 341): estudar as funções antes, depois juntar; atualizar o que existe, nunca criar ao lado; a base organizada antes.
 Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o leitor é a família 8 dela, "com a outra ESBOCO".
 

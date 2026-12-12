@@ -20,6 +20,14 @@ def mede(pasta, guarda_pct=20, log=print):
             fora = [j for j in J if zlib.crc32(j.encode()) % 100 < guarda_pct]
             if len(fora) == len(J): fora = fora[1:]
             S.append((x, [j for j in J if j not in fora], fora))
+    # A PROVA JUSTA (dono 12/12, "Sim"): só conta a frase guardada que o leitor NUNCA viu no treino — a mesma frase (as mesmas palavras, leitor.chave)
+    # em outra situação do treino era acerto de graça (no gabarito antes de juntar as repetidas: 19,7% das guardadas)
+    from leitor import chave
+    vistas = {(x.get('lingua'), chave(j)) for x, J, _ in S for j in J}
+    tirou = sum(len(f) for _, _, f in S)
+    S = [(x, J, [j for j in f if (x.get('lingua'), chave(j)) not in vistas]) for x, J, f in S]
+    tirou -= sum(len(f) for _, _, f in S)
+    log('a prova justa: %d frases guardadas já vistas no treino não contam' % tirou)
     aprende.PASTA = tempfile.mkdtemp(prefix='leitor_medir_'); guarda._VISTO.clear()
     aprende.colhe([{'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao'), 'categoria': x.get('categoria'),
                     'grupo': x.get('grupo'), 'colhido': {'jeitos': J, 'respostas': x['respostas']}} for x, J, _ in S])
