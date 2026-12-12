@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 01:25:58",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.67,
+  "cinco_horas": 0.57,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:40:20",
+ "minutos": 14.2,
+ "resumo": "A colheita da volta 6 (lulinet, trabalho) está pronta e enviada ao ramo `pc/esboco/esboco-1212-004448-801`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`):\n- `lulinet-trabalho-pt.jsonl` tem 114 situações novas.\n- `lulinet-trabalho-es.jsonl` tem as mesmas 114 situações, com as mesmas chaves e na mesma ordem.\n\nAs situações por grupo:\n\n| Grupo | Situações |\n|---|---|\n| receber o cliente | 20 |\n| o que o cliente procura | 27 |\n| o pedido (trocar, cancelar, reservar) | 24 |\n| as dúvidas | 22 |\n| encerrar o atendimento | 21 |\n\n**Conferência** (script em Python, rodado nos dois arquivos):\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, sem repetição dentro da situação.\n- Nenhum dígito nas respostas.\n- Nenhuma resposta passa de 25 palavras.\n- Nenhuma chave repete as do `trabalho.jsonl` já juntado, nem as dos meus arquivos.\n- As chaves de pt e es são idênticas.\n- O `chaves.txt` não existe no repositório, então comparei só com o `trabalho.jsonl` juntado.\n- A conferência de gênero (\"bem-vindo\", \"tranquilo\", \"señor\" e parecidos) não achou nada nas respostas. Dois avisos eram falsos alarmes (\"bem-vinda\" em \"dúvida sua é bem-vinda\" e \"sono tranquilo\"), então liberei a gravação.\n- Não rodei provas nem testes do projeto e não toquei em nada fora da pasta indicada.\n\n**O que ficou de fora:**\n- Tudo que só se responde com um fato (preço, prazo, estoque, horário).\n- A Elia e o Groq, como mandado.\n- Os jeitos em es têm poucas frases em português misturado, que servem de variação para o dono bilíngue.\n\nNão precisa de nada da sessão nem do dono. As pastas de rascunho `_r/` ficaram sem commit na pasta da volta-6 e não entraram no ramo; apago quando o PC liberar, porque o comando de limpeza foi negado.",
+ "voltas": 30,
+ "custo_usd": 2.2575849,
+ "tokens": {
+  "input_tokens": 56,
+  "cache_creation_input_tokens": 165343,
+  "cache_read_input_tokens": 3166109,
+  "output_tokens": 1071,
+  "falas": 28
+ }
 }
