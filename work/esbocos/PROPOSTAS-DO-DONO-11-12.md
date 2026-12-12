@@ -1371,3 +1371,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Eu acho vamos melhorar o ensinamento
 > Quer ajuda com isso?
 > Vamos analizar. Que metodologia usamos para o ouvido que funcionou, que não aplicamos no leitor?
+> Exatamente, assim ele tem a mesma capacidade inicial, também tem mais um detalhe muito importante, que pode ajudar
