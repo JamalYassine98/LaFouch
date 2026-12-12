@@ -100,6 +100,7 @@ def mapa(oficio=None):
     for d in lista(oficio):
         m = out.setdefault((d['oficio'], d['assunto']), {'oficio': d['oficio'], 'assunto': d['assunto'], 'falas': 0, 'estados': {}, 'aberto': False,
                                                          'confirmada': 0, 'a_confirmar': 0, 'como_fazer': 0, 'de': d['quando'], 'ate': d['quando']})
+        if d['tipo'] in ('interpretação', 'como-fazer') and d['estado'] in FECHADO: continue   # a leitura superada ou recusada não conta nem aparece
         if d['tipo'] == 'interpretação': m['confirmada' if d['estado'] == 'vale' else 'a_confirmar'] += 1
         elif d['tipo'] == 'como-fazer': m['como_fazer'] += 1
         else:
@@ -116,6 +117,7 @@ def cartao(oficio=None, assunto=None):
         if not m['aberto'] or (assunto and m['assunto'] != assunto): continue
         L.append('## %s · %s (%d falas do dono, %s → %s)' % (m['oficio'], m['assunto'], m['falas'], m['de'], m['ate']))
         for d in lista(m['oficio'], assunto=m['assunto']):
+            if d['estado'] in FECHADO: continue
             if d['tipo'] == 'interpretação':
                 L.append('- %s: %s%s' % ('ENTENDIDO (o dono confirmou)' if d['estado'] == 'vale' else 'A CONFIRMAR COM O DONO (não é decisão)', d['texto'],
                                          (' · ' + d['fonte']) if d['fonte'] else ''))

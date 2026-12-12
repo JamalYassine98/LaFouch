@@ -19,12 +19,36 @@ régua — estava). O dono: "você cometeu MAIS erros do que a sessão anterior 
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
-## DESDE 11/12 À NOITE — O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO (dono 19:41 e 19:52)
-`python3 work/stella/memoria/planos.py cartao` (por assunto: a interpretação — TODAS "a confirmar" até o dono dizer — e o endereço do
-como fazer) · `planos.py mapa` (o que falta) · `planos.py falas "<assunto>"` (as palavras exatas) · `python3
-work/stella/cerebro/ferramentas.py` (os olhos-ferramenta do Argus). O que foi feito no "novo Argus" e o que NÃO foi: o fim de
-work/esbocos/sessoes-potenciadas/ESBOCO.md ("FEITO 11/12"). As seções abaixo (de "A 2ª SESSÃO" em diante) são da manhã de 11/12: só consulta.
-A PRIMEIRA COISA A LEVAR AO DONO NA MESA: ele ler as interpretações e dizer quais estão certas (planos.muda … 'vale').
+## ONDE PARAMOS — 11/12/2026 21:10 (o dono: "você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes")
+O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO. Leia, nesta ordem, ANTES de responder qualquer coisa:
+1. `python3 work/stella/memoria/planos.py cartao argus "o Argus lê uma vez e reparte entre os olhos (as sessões do jeito dos robôs)"` — a
+   elaboração que estava em curso às 21:07 e NÃO terminou; e `planos.py falas "<o mesmo assunto>"` (as palavras exatas).
+2. `python3 work/stella/memoria/planos.py cartao argus "um Argus só, olhos como ferramentas, e o Fênix guardando na memória"` — o que ele
+   decidiu sobre o Argus e os olhos (27 falas), e o trabalho do Argus na tela dele que está PRONTO NUM RAMO, sem publicar.
+3. As falas 233–305 em work/esbocos/PROPOSTAS-DO-DONO-11-12.md (Partes 15, 16 e 17) — as palavras dele valem mais que qualquer leitura.
+4. O fim de work/esbocos/sessoes-potenciadas/ESBOCO.md: as contas medidas, o Argus de hoje peça por peça, o que foi FEITO e o que NÃO foi.
+5. `python3 work/stella/cerebro/ferramentas.py` — os olhos-ferramenta e os comandos.
+
+O QUE ELE DECIDIU, EM POUCAS LINHAS (confira nas falas): a Stella é o cérebro; o Argus é parte dela; as sessões são parte do Argus. O
+Argus é UM só (PC e nuvem = o mesmo) e NÃO tem mais o motor de pensar do PC. Os olhos são PARTE dele, só ferramentas: não nascem. A
+sessão do Argus é como a sessão na mesa: a mesma conversa, usa os olhos direto. Ele não precisa ficar na mesa (só quando há mais
+sessões). A mesa fica até o Argus estar completo. Quem decide se uma interpretação está certa é ELE, antes da implementação.
+
+OS ERROS GRAVES DESTA SESSÃO (não repita): (1) implementou em cima da própria interpretação, sem dizer antes o que entendeu e esperar
+o "sim" — fez só a parte de dentro (bateria, cartão, listas) e disse "pode abrir a mesa" sem haver nada novo para ele ver; (2) leu
+"olhos como ferramenta" errado TRÊS vezes (só para as sessões · o programa tocando sozinho · um Claude à parte que "nasce" a cada
+ordem) — a palavra "olho" no código nomeia a ferramenta E o Claude separado do PC; para o dono é só a ferramenta; (3) contradisse-se
+várias vezes sobre "8 sessões × 8 olhos" por usar o mesmo nome para coisas diferentes; (4) respondeu perguntas com contas longas quando
+ele queria a decisão. Ele: "você cometeu erros graves", "que bagunça", "do que adiantou elaborarmos tudo isso?".
+
+O QUE ESTÁ ESPERANDO O DONO: (a) continuar a elaboração da proposta dele (item 1) — ele sente que "não estamos vendo tudo que
+precisa"; (b) as interpretações "a confirmar" (só ele confirma: planos.muda … 'vale'); (c) o ramo pc/esboco/esboco-1211-202713 (o
+Argus ver e tocar a tela dele sem mesa): a sessão só leu o resumo, NÃO conferiu linha por linha, NÃO juntou, NÃO publicou — publicar
+pede ele (as regras do TESTE pelo robô da nuvem); (d) ele ver o Argus responder depois de o motor do PC sair (só compilado);
+(e) juntar a reestruturação 1b (ramo pc/esboco/esboco-1211-173801: pede o comando de limpeza no PC e o teste dele).
+Autorização dele por escrito (fala 293, 20:25): "Não existe sessão app e nuvem, te dou autorização" — a ESBOCO pode ler e mexer no app
+e na nuvem PARA o Argus ver e tocar a tela dele. As sessões APP e NUVEM não existem mais (há recados antigos para elas sem resposta).
+As seções abaixo, de "A 2ª SESSÃO DE 11/12" em diante, são da manhã de 11/12: só consulta.
 
 ## ONDE ESTÃO AS PALAVRAS DELE (valem mais que este cartão)
 - A MEMÓRIA DOS PLANOS (a 3ª parte da memória da Stella, feita em 11/12 13:1x a pedido dele): `work/stella/memoria/planos/<ofício>.md` — o que

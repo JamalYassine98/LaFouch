@@ -1102,3 +1102,30 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 299 · 20:58 · Contexto: a sessão respondeu que as conversas do Claude não dividem o pensamento, mas a memória da Stella é o cérebro em comum: o Argus lê e entende uma vez, escreve curto, e os olhos leem só isso.
 > tem coisa estranha, os robôs conseguem de forma eficiente fazer seu trabalho, apenas os olhos do Argus que tem esse problema de renascimento. Se encontrarmos uma forma de que o Argus leia apenas uma vez, e dali fragmente em 8 partes assignando cada tarefa com o respectivo olho em sua determinada função, tecnicamente, os olhos não precisariam renascer nunca mais. Além disso, existe a possibilidade de concluir uma parte do projeto e continuar de forma eficiente.
+
+## Parte 17 · as sessões do jeito dos robôs: o Argus lê uma vez e reparte (20:52–21:07) — a elaboração NÃO terminou
+
+300 · 20:59 · Contexto: a sessão analisou a proposta de o Argus ler uma vez e repartir em 8 partes.
+> ta mas em relação a esta proposta, qual é melhor para fazer o trabalho correto?
+
+301 · 21:00 · Contexto: a sessão disse que a proposta dele acerta mais, com três condições (o dono confirma o entendimento antes de repartir · cada parte diz como saber que terminou · o Argus junta e confere o todo).
+> mas então as correções e forma de interagir ficam identicas a quando eu te chamo na sessão?
+
+302 · 21:01 · Contexto: a sessão disse que sim: ele corrige o Argus, só a parte afetada é refeita.
+> e por que isso é melhor do que ter 8 sessões trabalhando?
+
+303 · 21:03 · Contexto: a sessão deu cinco motivos (explica uma vez · um entendimento só · o saber não depende de uma conversa existir · custa menos · some a coordenação) e onde as 8 sessões ganham (conhecem a fundo a área; um erro fica só numa).
+> eu acho que podemos ter os beneficios das 8 sessões, mas com as economias e facilidade desta ultima proposta
+
+304 · 21:04 · Contexto: a sessão propôs: a memória de cada ofício (o cartão da área), o olho escrever a lição ao terminar, o olho poder dizer "não encaixa", quem confere não é quem fez.
+> calma, quais os maleficios considerando sua proposta?
+
+305 · 21:07 · Contexto: a sessão listou nove malefícios (1 tudo depende da memória · 2 o Argus é o ponto único · 3 perde-se o que não está escrito · 4 nenhum olho vê o todo · 5 trabalho pequeno fica mais lento · 6 mais confirmações · 7 os limites do PC · 8 precisa ser construído · 9 quase nada está medido).
+> 1. tecnicamente se a memória estava errada, significa que a IA (claude, que anotou estava errada, é um looping, a memória de planos não passa de um caderno)
+> 2. O mesmo acontece quando a esboço erra e o app implementa errado.
+> 3. mas para isso se escreve na MEMÓRIA, que não pesa.
+> 4. Para isso serve as conferencias do propio argus.
+> 5. para isso podemos fazer um metodo de conferencia rapida (Que ja tem), e também podemos desenvolver uma alternativa, assim o Argus não dependeria de uma unica metodologia
+>
+>
+> eu sinto que não estamos vendo tudo que precisa, aqui vai minha proposta, você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes.
