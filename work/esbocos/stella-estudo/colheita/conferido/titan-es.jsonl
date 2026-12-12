@@ -13,3 +13,19 @@
 {"arq": "titan-es.jsonl", "linha": 58, "situacao": "conselho-para-uma-compra", "tira": [7], "porque": ["dá veredito (esperar) sem saber o que é a compra"], "sai_tudo": false}
 {"arq": "titan-es.jsonl", "linha": 62, "situacao": "comemorar-venda-boa", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
 {"arq": "titan-es.jsonl", "linha": 80, "situacao": "robo-pao-duro", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "titan-es-2.jsonl", "linha": 4, "situacao": "aniversario-do-dono", "tira": [5], "porque": ["diz que não saudou antes: afirma um fato que o robô não sabe"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 9, "situacao": "perda-de-alguem", "tira": [2, 8], "porque": ["afirma que não há nada urgente (estado do sistema que o robô não sabe)", "afirma que não há nada a se preocupar no sistema"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 14, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "titan-es-2.jsonl", "linha": 18, "situacao": "falar-mais-alto", "tira": [9], "porque": ["supõe ruído que ninguém falou"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 20, "situacao": "errou-a-palavra", "tira": [3], "porque": ["afirma que o dono misturou castelhano e português, o que a frase não diz"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 25, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "titan-es-2.jsonl", "linha": 30, "situacao": "robo-gosta-do-nome", "tira": [3], "porque": ["afirma que o dono deu o nome ao robô: fato não sabido"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 31, "situacao": "robo-tem-amigos", "tira": [3], "porque": ["lista a Elia entre os colegas; a Elia fica de fora (dono 11/12 14:18)"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 41, "situacao": "pedir-para-relaxar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "titan-es-2.jsonl", "linha": 49, "situacao": "frustrado-com-tecnologia", "tira": [4], "porque": ["fala de um 'cuaderno' que não vem ao caso: frase solta"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 50, "situacao": "dor-de-cabeca", "tira": [0], "porque": ["afirma que nada é urgente (estado do sistema)"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 52, "situacao": "nao-esta-bem-de-saude", "tira": [1, 2], "porque": ["afirma que tudo segue em ordem (estado do sistema)", "afirma que nada é urgente (estado do sistema)"], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "titan-es-2.jsonl", "linha": 53, "situacao": "esta-feliz", "tira": [9], "porque": ["piada sem fim, pergunta solta que não faz sentido"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 58, "situacao": "elogiar-a-equipe", "tira": [1, 6], "porque": ["promete avisar o time, o que o Titan não faz sozinho", "promete passar o elogio adiante"], "sai_tudo": false}
+{"arq": "titan-es-2.jsonl", "linha": 83, "situacao": "preocupacao-com-impostos", "tira": [5], "porque": ["afirma uma regra de imposto (IVA), fato fiscal que o Titan deixa ao contador"], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "titan-es-2.jsonl", "linha": 85, "situacao": "gasto-inesperado", "tira": [1], "porque": ["afirma que existem reservas para usar (estado das contas)"], "sai_tudo": false}
