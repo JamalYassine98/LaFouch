@@ -245,3 +245,7 @@
 
 ## testar para aprender a função
 - [vale] princípio (12/12/2026 09:44 · sessão ESBOCO) “Vou além: você pode testar o que precisar, assim você ja vai aprendendo como a função funciona, isso é excelente para você saber exatamente o que precisa para organizar” · fonte: dono
+
+## o fuso do dono
+- [implementada] correção (12/12/2026 10:09 · sessão ESBOCO) “Não, esse conserto não é suficiente, teria que considerar o propios fuso horario do local onde estou, então se algum dia eu viajo, ele acompanha” · fonte: dono
+- [implementada] decisão (12/12/2026 10:09 · sessão ESBOCO) “Não, você pode fazer tudo, te dou autorização” · fonte: dono
