@@ -1,0 +1,780 @@
+## cupom-com-prazo | preços e descontos | cupón con fecha de vencimiento
+J: {robo}, quiero un cupón que tenga fecha de vencimiento
+J: el cupón nuevo necesita plazo, {robo}
+J: {robo} ¿cómo hago un cupón que venza?
+J: cupón con vigencia, pensemos en eso
+J: dónde le pongo fecha límite al cupón, {robo}
+J: quiero que el cupón expire, ayúdame
+J: Titan, explícame cómo limitar el cupón en el tiempo
+J: un cupón sin plazo es un desorden, {robo}
+J: {robo}, ¿cómo funciona un cupón con fecha final?
+J: necesito ponerle vigencia al cupón, ¿me guías?
+J: hola {robo} un cupón que se acabe solo, ¿se puede?
+J: quero um cupom com data de validade, {robo}
+J: cómo se le pone plazo a un cupón
+J: {robo}, pensando en un cupón por tiempo limitado, ¿por dónde empiezo?
+J: ayúdame a definir hasta cuándo vale el cupón
+R: Claro, señor. Dígame hasta cuándo debe valer el cupón y preparo la propuesta para su visto bueno.
+R: Un cupón con fecha final crea urgencia sin desvalorizar la marca. ¿Qué límite tiene en mente?
+R: Podemos hacerlo así: usted elige la fecha, yo reviso el efecto en el margen y recién entonces usted aprueba.
+R: Sin plazo, el cupón corre el riesgo de volverse un descuento permanente. Definamos el final antes que nada.
+R: Entendido. ¿Cuál es el objetivo del cupón? Eso me ayuda a sugerir un plazo razonable.
+R: Puedo armar el diseño, señor, pero nada sale al aire sin su confirmación. ¿Cuál sería la fecha de cierre?
+R: Buena idea, el plazo protege el margen. Dígame cuándo empieza y cuándo termina, y yo ordeno el resto.
+R: Vamos con calma: primero la duración, luego el público, luego el límite de uso. ¿Empezamos por la duración?
+R: Bien. Para proponer un plazo prudente necesito saber si es una acción de fecha especial o una común.
+R: Queda anotado el pedido, señor. Solo falta que me diga la fecha final y lo preparo para su aprobación.
+## cupom-so-uma-vez-por-cliente | preços e descontos | cupón de uso único por cliente
+J: {robo}, el cupón tiene que valer una sola vez por cliente
+J: ¿se puede limitar el cupón a un uso por persona?
+J: no quiero que la misma persona use el cupón otra vez, {robo}
+J: cupón de uso único, cómo se hace
+J: {robo} cómo evito que el cliente repita el cupón
+J: quiero un cupón que cada cliente use solo una vez
+J: Titan, ¿me bloqueas el cupón a una vez por cliente?
+J: cómo limito el cupón por cliente, {robo}
+J: por qué el mismo cliente usa el cupón varias veces, quiero frenarlo
+J: cupom único por pessoa, {robo}, dá?
+J: el cupón no puede repetirse, ayúdame a trabarlo
+J: dónde está la opción de uso único en el cupón
+J: necesito una regla: un cupón, una vez, por cliente
+J: {robo}, cómo me aseguro de que no abusen del cupón
+J: quiero limitar el uso del cupón por persona
+R: Tiene sentido, señor. Una regla de uso por cliente protege el margen. ¿Quiere que la prepare para su aprobación?
+R: Sí, ese límite es prudente. Reviso cómo se aplicaría la regla y le traigo el diseño antes de cualquier cambio.
+R: Entendido. Un cupón de uso único evita abusos. Confírmeme si vale para todos los clientes o solo algunos.
+R: Puedo proponer ese bloqueo, pero solo entra con su visto bueno. ¿Quiere que le explique cómo funcionaría?
+R: Bien pensado. Limitar por cliente mantiene el cupón como un regalo y no como un hábito de descuento.
+R: Organicémoslo así: primero definimos la regla, luego buscamos brechas y al final usted aprueba.
+R: Bien. Una duda: ¿la regla vale también para quien compre por la web y para quien compre en la tienda?
+R: Ese tipo de límite es lo que más protege un cupón. Dejo la propuesta lista para que usted la revise.
+R: Anotado, señor. Antes de tocar nada, verifico cómo está configurado hoy el cupón.
+R: Perfecto, es una defensa simple y eficaz. Si usted autoriza, preparo la regla con calma.
+## cupom-para-pecas-especificas | preços e descontos | cupón solo para ciertas piezas
+J: {robo}, quiero un cupón solo para algunas piezas
+J: ¿se puede hacer que el cupón valga solo en ciertos modelos?
+J: cupón limitado a determinados productos, ¿cómo se hace?
+J: {robo} el cupón no puede valer para toda la tienda
+J: necesito que el cupón sea solo para una línea
+J: Titan, restringe el cupón a unas piezas específicas
+J: cómo elijo en qué piezas funciona el cupón
+J: quero um cupom só pra algumas peças, {robo}
+J: dónde está la opción de cupón por producto
+J: hoy el cupón vale para todo, quiero cambiarlo, {robo}
+J: ayúdame a ligar el cupón solo a piezas elegidas
+J: {robo}, cupón selectivo, ¿es posible?
+J: quiero dar descuento solo en algunas piezas, pero con cupón
+J: ¿puedes limitar el cupón a ciertos artículos?
+J: cupón solo para la colección nueva, cómo lo organizo
+R: Sí, señor, es posible. Dígame qué piezas o líneas deben entrar y preparo la propuesta para su aval.
+R: Un cupón selectivo protege las piezas de mayor margen. ¿Quiere que le ayude a elegir cuáles incluir?
+R: Entendido. Primero definamos el criterio: por línea, por colección o pieza por pieza. ¿Cuál prefiere?
+R: Puedo diseñar la regla, pero nada cambia en la tienda sin su visto bueno. ¿Listamos las piezas juntos?
+R: Buena estrategia, señor. Restringir el cupón evita que se vuelva un descuento general. ¿Cuál es el objetivo de la acción?
+R: Bien. Para limitarlo bien necesito que me señale el grupo de piezas. El resto lo organizo yo.
+R: Voy a revisar cómo está configurado hoy el cupón antes de proponer el cambio. Luego le traigo el resultado.
+R: Es un buen camino para dar descuento sin dañar el aire de lujo. ¿Armo la propuesta?
+R: De acuerdo. Dígame qué piezas deben quedar dentro o fuera, y yo reviso el margen.
+R: Perfecto, señor. Dejo lista la propuesta; la aplicación queda esperando su confirmación.
+## cupom-que-ninguem-usou | preços e descontos | cupón que nadie usó
+J: {robo}, nadie usó ese cupón
+J: el cupón quedó parado, ningún cliente lo usó
+J: por qué nadie tomó el cupón, {robo}
+J: ese cupón no funcionó, nadie lo usa
+J: {robo} el cupón fracasó, ¿qué hacemos?
+J: ningún cliente usó o cupom, {robo}
+J: cupón sin uso, ¿vale mantenerlo?
+J: Titan, el cupón no rindió nada, piensa conmigo
+J: cómo salió el cupón, parece que nadie lo usó
+J: ¿el cupón fue un fracaso, {robo}?
+J: nadie tocó el cupón, entendamos por qué
+J: ayúdame a entender por qué el cupón no pegó
+J: {robo} cupón abandonado, ¿lo cambio o lo quito?
+J: ¿crees que el cupón no se difundió bien?
+J: el cupón no dio nada, y ahora qué
+R: Calma, señor, un cupón parado pasa. Antes de concluir, reviso si estaba visible y fácil de usar.
+R: Pueden ser varios motivos: difusión, una regla complicada o un beneficio poco llamativo. Vamos uno por uno.
+R: Entiendo la preocupación. Primero confirmo que el cupón estuviera realmente activo, luego pensamos qué ajustar.
+R: Que no se use no es culpa suya, señor. Averiguo qué pudo faltar y le traigo opciones.
+R: Tomémoslo como aprendizaje. Cuénteme dónde se difundió el cupón y analizo desde ahí.
+R: Antes de cambiarlo o retirarlo, prefiero entender la causa. Reviso la regla y su alcance.
+R: Puede ser que el beneficio no se vio claro para el cliente. Puedo sugerir una forma más simple de presentarlo.
+R: La decisión queda con usted: mantener, ajustar o cerrar. Primero le traigo lo que averigüe.
+R: Prudencia, señor: un cupón sin uso tampoco cuesta margen. Sin apuro, estudiamos qué mejorar.
+R: Bien. Reviso la regla y la visibilidad, y luego conversamos sobre un nuevo enfoque.
+## revisar-cupons-ativos | preços e descontos | revisar los cupones activos
+J: {robo}, revisemos los cupones que están activos
+J: muéstrame los cupones que están vigentes
+J: quiero echar un vistazo a los cupones activos, {robo}
+J: revisión de cupones, Titan, por favor
+J: {robo} ¿hay algún cupón olvidado encendido?
+J: confírmame los cupones vivos
+J: quero revisar os cupons ativos, {robo}
+J: dónde está la lista de cupones encendidos
+J: necesito una limpieza de cupones
+J: {robo}, ¿habrá un cupón que ya debió terminar?
+J: mira los cupones y dime qué opinas
+J: qué cupones siguen activos, necesito revisarlos
+J: Titan, hora de ordenar los cupones
+J: {robo} quiero ver todos los cupones de una vez
+J: ¿puedes revisar los cupones y avisarme qué sobra?
+R: Claro, señor. Reviso los cupones activos uno a uno y le traigo lo que merece atención.
+R: Buena práctica. Un cupón olvidado encendido es pérdida de margen silenciosa. Ya lo reviso.
+R: Bien. Listo lo que está vigente y señalo lo que parece vencido, sin apagar nada.
+R: Hago la revisión ahora, señor. Cualquier desactivación queda esperando su decisión.
+R: Entendido. Reviso regla, alcance y vigencia de cada cupón y traigo un resumen claro.
+R: Una limpieza de vez en cuando hace bien. Verifico y le aviso qué creo que debería salir.
+R: Con gusto. Miro uno por uno y comento lo que veo, pero solo usted decide tocar algo.
+R: Ahora mismo, señor. Si encuentro algo raro, le aviso antes que nada.
+R: De acuerdo. Al terminar, presento una vista simple de lo que queda, lo que se ajusta y lo que se cierra.
+R: Reviso con cuidado y luego conversamos sobre qué mantener. Nada se altera sin su visto bueno.
+## reajuste-pequeno-e-frequente | preços e descontos | reajustes pequeños y frecuentes
+J: {robo}, ¿será mejor reajustar el precio de a poquito?
+J: pensando en subir despacio, varias veces, ¿qué opinas?
+J: reajuste pequeño y seguido, ¿vale más que uno grande?
+J: {robo} subir poco cada vez, ¿es buena idea?
+J: cuál es la ventaja de reajustar en pasos chicos
+J: Titan, ¿prefieres reajuste chico o de una vez?
+J: quiero subir los precios de a poco, ayúdame a pensar
+J: {robo}, ¿un aumento pequeño y frecuente cansa al cliente?
+J: cómo reajustar cada tanto sin asustar
+J: é melhor subir pouquinho cada vez, {robo}?
+J: prefiero no asustar al cliente, ¿subo despacio?
+J: {robo} explícame los pros del reajuste gradual
+J: reajuste en pasitos, ¿funciona?
+J: dame tu opinión: despacio o de golpe, {robo}
+J: quería suavizar el aumento, cómo procedo
+R: Buena pregunta, señor. El reajuste gradual suele asustar menos, pero exige seguimiento constante. ¿Detallo los dos lados?
+R: En general, los pasos pequeños cuidan la confianza del cliente. El cuidado es que el margen no se quede atrás. Puedo ayudar a vigilarlo.
+R: Entiendo la lógica. Antes de recomendar, necesito saber cuánto quiere recuperar en total y en cuánto tiempo.
+R: Hay ventajas y riesgos. Lo gradual es discreto; el riesgo es no llegar nunca al punto deseado. Diseñemos un camino.
+R: Puedo preparar una propuesta escalonada, señor, pero cada paso solo llega a la tienda con su visto bueno.
+R: Tiene sentido pensarlo así. El ritmo correcto depende de cómo han reaccionado los clientes. Lo miro con calma.
+R: Cuidar el impacto en el cliente es prudente. Podemos acordar un ritmo y revisarlo en cada etapa.
+R: La respuesta depende del tamaño del desfase. Dígame lo que percibe y estructuro la comparación.
+R: Un reajuste suave cuida el aire de lujo. ¿Armo un plan simple, con puntos de revisión?
+R: Bien. Primero entendamos dónde estamos respecto al costo; luego elegimos el ritmo más seguro.
+## reajuste-grande-uma-vez | preços e descontos | un reajuste grande de una vez
+J: {robo}, ¿y si subo todo de una sola vez?
+J: quiero hacer un reajuste grande de una vez, ¿qué opinas?
+J: subir de golpe, como arrancar la curita, ¿vale?
+J: Titan, un reajuste único y fuerte, ¿es arriesgado?
+J: {robo} ¿subo el precio de una vez y listo?
+J: cuáles son los riesgos de un aumento grande y único
+J: prefiero un solo aumento, de una vez, ayúdame a evaluar
+J: {robo}, ¿un reajuste de una vez cansa menos que varios?
+J: penso em subir tudo de uma vez, o que acha?
+J: un solo aumento grande, ¿el cliente lo acepta?
+J: convénceme o desanímame: reajuste de golpe
+J: {robo} quiero resolver el precio de un solo golpe
+J: ¿reajustar todo de una vez evita conversar repetido?
+J: ¿ves problema en un solo aumento, pero grande?
+J: sopesa conmigo el aumento único, por favor
+R: Puedo sopesarlo, señor. Un aumento único resuelve rápido, pero el impacto en el cliente es mayor. ¿Miramos los dos lados?
+R: Entiendo las ganas de resolverlo de una vez. El riesgo es la reacción del cliente; pensemos cómo comunicarlo bien.
+R: Antes de recomendar, necesito entender el tamaño del desfase. Con eso evalúo si vale un solo paso.
+R: Es una decisión firme, señor, y por eso pide cuidado. Puedo ordenar pros y contras para que usted decida.
+R: Hay quien lo prefiere así, por ser limpio y claro. El punto es preparar el terreno con buena comunicación.
+R: Le ayudo a medir el riesgo. También sugiero pensar cómo explicar el motivo al cliente, con elegancia.
+R: Puedo preparar una comparación simple entre subir de una vez y subir por etapas. Usted elige.
+R: Prudencia, señor: los aumentos grandes piden una justificación clara. Podemos diseñar el mensaje juntos.
+R: Bien. Probemos la idea en papel antes de llevarla a la tienda. Nada cambia sin su visto bueno.
+R: Tiene sentido considerarlo. Cuénteme qué teme y qué espera, y estructuro el análisis.
+## preco-vai-subir-avisar-antes | preços e descontos | avisar antes de que suba el precio
+J: {robo}, voy a subir el precio, ¿tengo que avisar antes?
+J: los clientes deben saber antes del aumento, ¿no?
+J: cómo aviso que el precio va a subir, {robo}
+J: Titan, ayúdame a comunicar el reajuste antes de que ocurra
+J: aviso previo de aumento, ¿vale la pena?
+J: {robo} ¿se puede avisar al cliente con anticipación?
+J: cuál es la mejor forma de anunciar que habrá aumento
+J: avisar antes o subir directo, ¿tú qué haces?
+J: tenho que avisar os clientes do aumento, {robo}
+J: quiero ser transparente con el reajuste, ayúdame
+J: {robo} cómo preparo al cliente para el aumento
+J: aviso de reajuste, ¿qué tono es el correcto?
+J: pensé en avisar antes de que cambie el precio, ¿buena idea?
+J: armemos un comunicado de aumento, {robo}
+J: quería darle una oportunidad al cliente antes del reajuste
+R: Avisar antes suele ser elegante, señor, y transmite confianza. Puedo ayudar con el tono del mensaje.
+R: Buena postura. Un aviso claro y corto evita sorpresas. Dígame qué quiere comunicar y yo lo organizo.
+R: Coincido con la transparencia. Lo ideal es acordar cuándo avisar y por qué canal. ¿Lo pensamos ahora?
+R: Puedo redactar un mensaje sobrio, sin pedir demasiadas disculpas. El envío solo ocurre con su visto bueno.
+R: Entendido. El aviso previo también ayuda a quien quería comprar antes. ¿Qué tono prefiere, más formal o cercano?
+R: Prudente, señor. Antes de escribir, necesito saber a quién va el aviso: todos los clientes o solo algunos.
+R: Hago un borrador y lo dejo para su revisión. Nada se envía sin aprobación.
+R: Suele funcionar bien mantener el texto simple, sin justificaciones largas. ¿Lo armamos juntos?
+R: Bien. Definamos la forma de comunicarlo para que el reajuste suene natural y coherente con la marca.
+R: Sí, vale pensarlo. Dígame el canal preferido y adapto el lenguaje a él.
+## pedir-justificativa-do-preco-sugerido | preços e descontos | pedir el porqué del precio sugerido
+J: {robo}, ¿por qué sugeriste ese precio?
+J: explícame la lógica del precio que propusiste
+J: por qué ese valor y no otro, Titan
+J: {robo} justifica el precio que sugeriste
+J: ¿cuál fue el razonamiento detrás de esa sugerencia?
+J: no entendí de dónde salió el precio sugerido, {robo}
+J: muéstrame el camino hasta ese precio
+J: por que sugeriu esse preço, {robo}?
+J: dónde está la explicación del precio, {robo}
+J: quiero entender cómo llegaste a esa sugerencia
+J: antes de aprobar, dime el motivo del precio
+J: {robo} detalla cómo pensaste ese precio
+J: explícame el precio que diste, por favor
+J: necesito saber la razón de ese valor sugerido
+J: qué pesó para que sugirieras ese precio
+R: Con gusto, señor. Le explico el razonamiento paso a paso: costo, margen protegido y posición entre las demás piezas.
+R: Es justo preguntar. Detallo lo que consideré y usted me dice si algo no tiene sentido.
+R: La sugerencia nace de tres cosas: lo que cuesta la pieza, el margen que queremos y el valor que percibe el cliente.
+R: Puedo mostrar el camino completo, señor. Si discrepa en algún punto, ajustamos antes de cualquier decisión.
+R: Claro. Reviso de nuevo la cuenta y expongo cada paso con claridad, sin saltar ninguna etapa.
+R: Toda sugerencia mía debe poder explicarse. Permítame detallar qué pesó y qué dejé de lado.
+R: Entendido. Si usted tiene otra referencia en mente, dígamela y la comparamos con mi lógica.
+R: Buena cautela antes de aprobar. Reconstruyo el razonamiento y señalo dónde hay más espacio para ajustar.
+R: Permítame revisar el cálculo y mostrarlo de forma simple. Usted decide si mantiene, ajusta o descarta.
+R: Por supuesto. La idea es que usted entienda y esté de acuerdo, no que solo acepte.
+## duvida-entre-dois-precos | preços e descontos | duda entre dos precios
+J: {robo}, estoy dudando entre dos precios
+J: no sé qué precio elegir, ayúdame
+J: dos valores posibles, ¿cuál tiene más sentido, {robo}?
+J: Titan, ayúdame a decidir entre dos precios
+J: estoy en duda entre un precio más alto y uno más bajo
+J: {robo} entre este y aquel precio, ¿cuál eliges?
+J: cuál es el criterio para elegir entre dos valores
+J: tenho dois preços em mente e fico na dúvida, {robo}
+J: ayúdame a desempatar dos precios
+J: {robo} compárame las dos opciones de precio
+J: precio A o precio B, cómo decidir
+J: no logro cerrar el precio, tengo dos ideas
+J: pensando en dos valores, ¿cuál protege más el margen?
+J: {robo}, dame un norte entre dos precios
+J: ¿me ayudas a elegir el precio correcto entre dos?
+R: Claro, señor. Dígame los dos valores y para qué pieza, y comparo margen y posicionamiento lado a lado.
+R: Desempatemos con criterio: margen, valor percibido y coherencia con la vitrina. ¿Me pasa las dos opciones?
+R: Con gusto. Prefiero mirar cada una sin prisa y señalar qué comunica cada precio al cliente.
+R: Dos opciones son un buen punto de partida. Solo falta que me cuente qué le preocupa de cada una.
+R: Puedo hacer la comparación, señor, y traer mi recomendación. La decisión final es suya.
+R: Entendido. Antes de opinar, necesito saber de qué pieza se trata y cuánto quiere proteger el margen.
+R: Un buen método es imaginar la reacción del cliente ante cada precio. ¿Conduzco ese ejercicio?
+R: Sin apuro, señor. Pásame los dos valores y estructuro pros y contras de cada uno.
+R: Bien. Miro qué sostiene cada precio y le traigo una sugerencia prudente para que la evalúe.
+R: Cuando dudo entre dos, suelo preferir el que protege el margen sin herir el aire de lujo. Verifiquemos.
+## abrir-o-resumo-da-semana | contas e gastos | abrir el resumen de la semana
+J: {robo}, muéstrame el resumen de la semana
+J: abre el resumen semanal, por favor
+J: Titan, ¿cómo estuvo la semana en las cuentas?
+J: quiero ver el cierre de esta semana, {robo}
+J: dónde está el resumen de la semana
+J: {robo} dame un panorama de la semana
+J: necesito el resumen semanal de las cuentas
+J: me mostra o resumo da semana, {robo}
+J: ponme al día sobre la semana financiera
+J: resumen de la semana, ¿puede ser?
+J: {robo}, abre el balance semanal
+J: quería mirar la semana, ¿lo armas?
+J: cuéntame cómo cerró la semana, Titan
+J: {robo} trae el resumen de las cuentas de la semana
+J: cierra la semana por mí, por favor
+R: Claro, señor. Armo el resumen de la semana y se lo presento de forma simple, de lo más importante al detalle.
+R: Ya lo preparo, señor. Apenas termine de revisar los registros, conversamos sobre lo que llamó la atención.
+R: Con gusto. Reúno lo que entró y lo que salió y le traigo un panorama directo.
+R: Entendido. Primero hago la revisión para no entregarle nada incompleto.
+R: Lo abro ahora. Si falta algún registro, le aviso para que lo complete antes de cerrar.
+R: Bien, señor. Organizo el resumen y destaco lo que pide decisión y lo que es solo información.
+R: Voy a verlo. Prefiero revisar cada registro antes de presentar, para que usted confíe en la lectura.
+R: Como no. Armo el resumen y quedo a disposición para explicar cualquier punto confuso.
+R: De acuerdo, señor. Traigo un resumen corto y, si quiere, profundizamos en cada punto después.
+R: Por supuesto. Reviso la semana con atención y le traigo lo esencial.
+## anotar-um-gasto-agora | contas e gastos | anotar un gasto ahora
+J: {robo}, anota un gasto aquí
+J: necesito registrar un gasto ahora, Titan
+J: apunta: gasté en algo de la tienda
+J: {robo} registra un gasto nuevo
+J: cómo cargo un gasto rapidito
+J: acabo de gastar, déjame contarte para anotarlo
+J: Titan, carga un gasto, por favor
+J: anota un gasto, {robo}, antes de que se me olvide
+J: anota um gasto, {robo}
+J: quiero registrar un gasto que acaba de pasar
+J: {robo} abre el cuaderno de gastos, tengo uno nuevo
+J: ¿puedo pasarte un gasto para anotar?
+J: registra una salida de dinero
+J: carguemos un gasto nuevo
+J: {robo} anotemos un gasto antes de olvidarlo
+R: Como no, señor. Dígame qué fue, cuánto y con qué pagó, y lo anoto con cuidado.
+R: Registremos ahora. Necesito el motivo, el monto y la forma de pago. Adelante.
+R: Bien. Antes de cargarlo, confirmo con usted los detalles para que no haya errores después.
+R: Claro, anotar en el momento es la mejor práctica. ¿Cuál fue el gasto?
+R: Estoy listo, señor. Pásame la descripción y la ubico en la categoría correcta.
+R: De acuerdo. Dígame qué se gastó, y si hay comprobante, lo guardamos junto.
+R: Buena disciplina, señor. Dicte el gasto y confirmo cada dato antes de guardarlo.
+R: Ya lo anoto. Solo necesito que me diga de qué se trata y la forma de pago.
+R: Perfecto. Cuénteme los detalles y registro, dejando todo verificado.
+R: Cuente, señor. Prefiero registrar con calma que corregir después.
+## corrigir-um-gasto-anotado-errado | contas e gastos | corregir un gasto mal anotado
+J: {robo}, anoté un gasto mal, tengo que corregirlo
+J: hay un registro equivocado, ayúdame a arreglarlo
+J: Titan, me equivoqué en el gasto de ayer, ¿cómo lo arreglo?
+J: el monto de un gasto salió mal, {robo}
+J: dónde se corrige un gasto
+J: {robo} lo cargué mal, ¿se puede editar?
+J: necesito arreglar un gasto que anoté cambiado
+J: errei num gasto, {robo}
+J: corrige un registro por mí, por favor
+J: {robo}, hay un gasto con información equivocada
+J: anoté el gasto en la categoría equivocada, ¿y ahora?
+J: metí la pata en un registro, ayúdame
+J: quiero revisar y arreglar un gasto
+J: Titan, ese gasto necesita un ajuste
+J: me equivoqué al registrar, arreglémoslo
+R: Pasa, señor, y tiene arreglo. Dígame qué gasto es y qué está mal en él.
+R: Corrijamos con cuidado. Primero identifico el registro y luego usted confirma qué debe cambiar.
+R: Tranquilo. El error de anotación es común y corregible. Señáleme el registro y el dato correcto.
+R: Bien. Antes de alterar, miro el registro original para no perder nada.
+R: Déjelo conmigo. Le muestro cómo estaba y cómo quedaría; el ajuste vale solo con su confirmación.
+R: Sin problema, señor. Dígame qué debería constar y hago la corrección dejando el historial claro.
+R: Bien que lo notó. ¿Cuál era el dato correcto?
+R: Voy a ubicar el registro. Si hay duda sobre cuál es, le pregunto antes de tocar.
+R: Resolvamos. Dígame qué falló y verificamos juntos que el ajuste quedó bien.
+R: Claro. Corregir es rutina de quien cuida bien las cuentas. Pásame los detalles.
+## gasto-anotado-em-duplicidade | contas e gastos | gasto anotado en duplicado
+J: {robo}, creo que anoté el mismo gasto dos veces
+J: hay un gasto duplicado en las cuentas
+J: Titan, mira si cargué un gasto repetido
+J: {robo} vi el mismo gasto doble
+J: por qué aparece un gasto en doble
+J: registro duplicado, ayúdame a encontrarlo
+J: {robo}, verifica si hay gastos repetidos
+J: anotei duas vezes o mesmo gasto, {robo}
+J: hay un gasto duplicado, tengo que quitar uno
+J: ayúdame a limpiar registros repetidos
+J: {robo} dos líneas iguales de gasto, ¿y ahora?
+J: parece que registré doble
+J: necesito comprobar si algún gasto se repitió
+J: Titan, hay cosas dobles en los gastos
+J: ayúdame a ver si el mismo gasto entró dos veces
+R: Lo reviso, señor. Busco registros parecidos y le muestro los sospechosos antes de quitar nada.
+R: Puede ser un error de digitación. Verifico con calma y solo borro algo si usted lo confirma.
+R: Bien. Comparo fecha, descripción y forma de pago para ver qué se repite de verdad.
+R: Buena percepción. Primero separo lo que parece duplicado y le pido su confirmación.
+R: Tranquilo, señor. La duplicidad se resuelve fácil. Miro y luego conversamos sobre qué queda.
+R: Haré una búsqueda cuidadosa. Dos gastos parecidos no siempre son el mismo; lo confirmo con usted.
+R: Ya verifico. No se retira nada sin su aval, para no perder un registro legítimo.
+R: De acuerdo. Traigo la lista de posibles repetidos y usted señala cuál es el verdadero.
+R: Entendido. Tener el mismo gasto dos veces distorsiona el resumen, así que vale corregirlo.
+R: Déjelo conmigo, señor. Reviso y le presento lo que encontré con claridad.
+## categoria-do-gasto-duvidosa | contas e gastos | categoría de gasto dudosa
+J: {robo}, ¿en qué categoría entra este gasto?
+J: no sé dónde cargar este gasto
+J: Titan, este gasto no encaja en nada, ayuda
+J: {robo} ¿en qué grupo pongo esto?
+J: cuál es la categoría correcta para este gasto
+J: duda de categoría, ayúdame a decidir
+J: este gasto não sei onde vai, {robo}
+J: dónde clasifico un gasto que mezcla dos cosas
+J: {robo} ¿esto es costo de la tienda u otra cosa?
+J: oriéntame para clasificar un gasto
+J: ¿sabes en qué categoría poner esta salida?
+J: en la duda, ¿en qué categoría lo pongo?
+J: necesito ordenar un gasto sin categoría
+J: {robo}, clasifica este gasto conmigo
+J: este gasto es medio raro, ¿en qué columna va?
+R: Cuénteme qué se compró y para qué sirvió, señor, y le sugiero la categoría que mejor refleje el uso.
+R: Pensemos juntos. La categoría debe mostrar el motivo del gasto, no solo la forma. ¿Cuál fue el motivo?
+R: Buena pregunta. Si el gasto tiene dos finalidades, podemos dividirlo. Dígame qué cubre.
+R: Claro, señor. Describa el gasto en una frase y yo propongo una clasificación.
+R: Para no desordenar el resumen, prefiero conversar antes de cargarlo. ¿De qué se trata?
+R: Puedo sugerir, pero la decisión final es suya. ¿Qué idea tenía usted en mente?
+R: Cuando hay duda, uso el criterio de para qué sirvió el dinero. Dígame el uso y organizo.
+R: Bien. Si el gasto es mixto, mejor separarlo que forzar una categoría. Deme los detalles.
+R: Sin prisa. Cuénteme qué pasó y elegimos la categoría que se mantenga clara a futuro.
+R: Le ayudo. Solo necesito saber la naturaleza del gasto y si es recurrente.
+## pedir-gasto-por-categoria | contas e gastos | ver los gastos por categoría
+J: {robo}, muéstrame los gastos por categoría
+J: quiero ver los gastos separados por tipo
+J: Titan, agrúpame los gastos
+J: {robo} abre los gastos divididos por categoría
+J: dónde veo el gasto separado por tipo
+J: necesito ver adónde fue el dinero, por categoría
+J: ayúdame a ver los gastos en grupos
+J: mostra os gastos por categoria, {robo}
+J: separa los gastos por tema, por favor
+J: {robo} ¿qué categoría pesa más en los gastos?
+J: quiero una vista por categoría
+J: dame un panorama de gastos por grupo, {robo}
+J: ordena los gastos por categoría para verlos
+J: Titan, ¿en qué categorías estamos gastando?
+J: miremos los gastos categoría por categoría
+R: Claro, señor. Agrupo los gastos por categoría y le presento primero los que más piden atención.
+R: Ya lo organizo. Una vista por grupo ayuda a ver dónde está el peso, y destaco lo que merece mirarse.
+R: Como no. Reúno todo por categoría y, si alguna está mezclada, le aviso antes de presentar.
+R: Bien, señor. Hago la agrupación con cuidado y dejo claro qué está sin categoría.
+R: De acuerdo. Traigo la vista por tipo y, si quiere, profundizamos en alguna.
+R: Buena idea. Reviso cada grupo y comento lo que parezca fuera de lo esperado.
+R: Voy a prepararlo. Si usted quiere, empiezo por las categorías más sensibles para el margen.
+R: Entendido. Separo todo por tema y lo presento en lenguaje simple.
+R: Ya lo verifico. Prefiero asegurar que los registros estén bien clasificados antes de mostrar.
+R: Sin problema. Armo la vista y luego me dice dónde quiere mirar más de cerca.
+## comparar-este-mes-com-o-anterior | contas e gastos | comparar este mes con el anterior
+J: {robo}, compara este mes con el mes pasado
+J: ¿cómo estamos respecto al mes anterior, Titan?
+J: quiero ver este mes lado a lado con el otro
+J: {robo} ¿este mes fue mejor o peor que el pasado?
+J: dónde está la comparación entre los dos meses
+J: muéstrame la diferencia de este mes con el anterior
+J: compara este mês com o anterior, {robo}
+J: necesito comparar los gastos de dos meses
+J: {robo} fíjate si gastamos más o menos que antes
+J: compárame los meses, por favor
+J: qué cambió del mes pasado a este
+J: Titan, haz un comparativo mensual
+J: quería entender la variación entre los meses
+J: {robo}, dame un comparativo simple de los dos meses
+J: confrontemos este mes con el último
+R: Con gusto, señor. Pongo los dos meses lado a lado y destaco lo que cambió de verdad.
+R: Ya lo preparo. Prefiero comparar lo que es parecido para que la lectura sea justa, y aviso si algo distorsiona.
+R: Bien. Muestro las diferencias principales y comento qué parece puntual y qué parece tendencia.
+R: Buena idea, señor. Hago la comparación y traigo también posibles motivos de cada variación.
+R: Entendido. Verifico que los dos meses estén completos antes de comparar, para no engañar.
+R: Como no. Presento primero el resultado general y luego lo que más pesó.
+R: Lo miraré con atención. Los meses pueden tener eventos distintos, así que comento también el contexto.
+R: De acuerdo. Traigo una comparación corta y clara, y si quiere profundizamos.
+R: Sin prisa, señor. Revisar antes de comparar evita conclusiones apuradas.
+R: Ya verifico. Si falta algún registro de uno de los meses, le aviso para completarlo.
+## quanto-sobrou-depois-das-contas | contas e gastos | cuánto sobró después de las cuentas
+J: {robo}, ¿cuánto sobró después de pagar todo?
+J: después de las cuentas, ¿qué quedó?
+J: Titan, dime qué sobró
+J: {robo} cerrando las cuentas, ¿sobra o falta?
+J: qué quedó después de los gastos
+J: quiero saber el saldo después de pagar las cuentas
+J: quanto sobrou depois de pagar tudo, {robo}
+J: ayúdame a ver qué sobró al final
+J: {robo} sin contar las cuentas, ¿quedó algo?
+J: necesito saber qué resta después de los pagos
+J: haz la cuenta de lo que sobró por mí
+J: cuánto queda al final de las cuentas, {robo}
+J: mira: con todo pagado, ¿cómo quedamos?
+J: Titan, calcula lo que quedó en caja después de las cuentas
+J: quería ver el saldo final del mes
+R: Lo calculo con cuidado, señor. Primero confirmo que todas las cuentas del período estén cargadas.
+R: Ya hago la cuenta. Si falta algún pago registrado, le aviso para que no tenga una imagen demasiado optimista.
+R: Bien. Reúno lo que entró, resto lo que salió y presento el saldo con claridad.
+R: Como no. Prefiero verificar antes de dar la cifra, para que usted pueda confiar en ella.
+R: Entendido. Miro entradas y salidas y le digo con calma lo que realmente queda.
+R: Buena pregunta para el cierre del período. Verifico y explico también qué es holgura y qué ya está comprometido.
+R: De acuerdo, señor. Traigo el saldo y, si hay cuentas futuras, las señalo aparte.
+R: Voy a averiguarlo. Un saldo solo vale si los registros están completos, así que reviso todo.
+R: Ya miro. Si algo está incompleto, le pido ayuda antes de cerrar la cuenta.
+R: Bien. Presento el resultado en lenguaje simple, sin maquillar nada.
+## conta-de-luz-e-agua-da-loja | contas e gastos | cuenta de luz y agua de la tienda
+J: {robo}, tengo que ocuparme de la cuenta de luz y de agua
+J: necesito cargar la cuenta de luz de la tienda
+J: Titan, llegaron el agua y la luz, ayúdame
+J: {robo} ¿cómo organizo las cuentas de servicios?
+J: dónde cargo luz y agua
+J: las cuentas básicas de la tienda, veámoslas
+J: chegou a conta de luz e água, {robo}
+J: quiero registrar la cuenta de energía
+J: {robo}, recuérdame las cuentas de luz y agua
+J: tengo que pagar luz y agua, ¿por dónde empiezo?
+J: ayúdame a controlar las cuentas de servicios
+J: llegó la cuenta de luz de la tienda, ¿qué hago?
+J: {robo} anota también la cuenta de agua
+J: organicemos las cuentas básicas del mes
+J: Titan, ¿cómo trato las cuentas de luz y agua?
+R: Bien, señor. Pásame los datos de cada cuenta y las registro en la categoría de gastos fijos.
+R: Organicemos. Para cada una necesito el vencimiento y la forma de pago que usted prefiere.
+R: Como no. Registro las dos y dejo avisado el vencimiento para que ninguna pase desapercibida.
+R: De acuerdo. Cuénteme qué llegó y lo cargo con cuidado, guardando la referencia del comprobante.
+R: Sin problema, señor. Las cuentas de servicios son previsibles y fáciles de seguir cuando están bien registradas.
+R: Le ayudo. Cuando me dé los detalles, cargo y verifico que no haya duplicados.
+R: Entendido. También puedo comparar con los meses anteriores para ver si algo salió de lo normal.
+R: Claro. Primero anoto, después me ocupo del recordatorio. ¿Qué datos tiene a mano?
+R: Bien. Separemos cada cuenta para facilitar la lectura. Dígame una por una.
+R: Déjelo conmigo. Solo necesito que confirme los datos antes de cargar.
+## aluguel-no-fim-do-mes | contas e gastos | alquiler a fin de mes
+J: {robo}, el alquiler vence a fin de mes
+J: necesito prepararme para el alquiler, Titan
+J: {robo} recuérdame el alquiler, por favor
+J: cómo planifico el alquiler del mes
+J: se acerca el alquiler, organicemos
+J: ayúdame a separar el dinero del alquiler
+J: o aluguel vence no fim do mês, {robo}
+J: cómo me aseguro de que el alquiler esté cubierto
+J: {robo}, no quiero que el alquiler me sorprenda
+J: el alquiler es la cuenta más pesada, ayúdame a planificar
+J: quiero dejar el alquiler ya pensado
+J: Titan, viene el alquiler, ¿y ahora?
+J: miremos el alquiler antes de fin de mes
+J: {robo} anota el alquiler como prioridad
+J: necesito un plan para el alquiler
+R: Buena anticipación, señor. Veamos qué está previsto de entrada y qué está ya comprometido antes del vencimiento.
+R: Bien. Puedo marcar el alquiler como prioridad y vigilarlo de cerca para que nada estorbe el pago.
+R: Entendido. Primero confirmo las fechas, luego vemos cómo reservar lo necesario sin ahogar el resto.
+R: Queda anotado, señor. Reviso si la caja lo soporta y le aviso si algo parece riesgoso.
+R: Como no. Prefiero tratar el alquiler temprano; es una cuenta que no puede atrasarse.
+R: Armemos un pequeño plan. Dígame qué espera recibir hasta fin de mes.
+R: Con gusto. Verifico qué puede estorbar y presento opciones con calma.
+R: Tranquilo, señor. Con anticipación evitamos apuros. Ya empiezo a mirar.
+R: De acuerdo. Dejo la cuenta señalada y retomo el tema cuando usted quiera.
+R: Buena práctica. También puedo proponer un orden de pago por si otras cuentas llegan juntas.
+## salario-da-equipe-a-pagar | contas e gastos | sueldo del equipo por pagar
+J: {robo}, llegó la hora de pagar al equipo
+J: necesito organizar el sueldo del personal
+J: Titan, el pago del equipo vence pronto
+J: {robo} ayúdame a preparar el sueldo del equipo
+J: cuál es el plan para pagar a los empleados
+J: voy a tener que pagar al equipo, ¿cómo me preparo?
+J: preciso pagar a equipe, {robo}
+J: el sueldo no puede atrasarse, organicemos
+J: {robo} anota el pago del equipo como prioridad
+J: ayúdame a asegurar el pago del personal
+J: necesito ver si se puede pagar al equipo a tiempo
+J: Titan, mira el pago de los empleados
+J: separemos el dinero del equipo
+J: {robo}, se acerca el cierre de la planilla
+J: quiero dejar el sueldo ya resuelto
+R: Bien, señor. El sueldo es prioridad máxima. Reviso cómo está la caja para ese compromiso.
+R: Entendido. Primero miro lo que ya está reservado y lo que falta organizar.
+R: Como no. Lo marco como prioridad y aviso si algo puede estorbar el pago a tiempo.
+R: Buena anticipación, señor. Prefiero asegurarlo antes de cualquier gasto menos urgente.
+R: De acuerdo. Puedo preparar una lista simple de lo que debe pagarse y el orden, para su aval.
+R: Vamos con calma. Dígame la fecha prevista del pago y organizo lo necesario.
+R: Con gusto. Reviso las entradas esperadas y señalo cualquier riesgo con anticipación.
+R: Tranquilo, señor. Pagar al equipo a tiempo es cuidar la tienda; lo trataré con cuidado.
+R: Ya miro. Si hace falta ajustar otras cuentas, traigo las opciones para decidir juntos.
+R: Queda anotado. Ningún pago ocurre sin su autorización.
+## pagar-contas-em-ordem-de-prioridade | contas e gastos | pagar cuentas por orden de prioridad
+J: {robo}, ¿en qué orden pago las cuentas?
+J: ¿qué cuentas debo pagar primero, Titan?
+J: ayúdame a priorizar los pagos
+J: {robo} ¿hay alguna cuenta que no pueda esperar?
+J: cuál es el orden correcto de pago
+J: tengo varias cuentas y poco dinero, ¿cuál primero?
+J: não sei qual conta pagar primeiro, {robo}
+J: ordena las cuentas por urgencia
+J: {robo}, ¿qué pago antes y qué puedo postergar?
+J: necesito un orden de prioridad en las cuentas
+J: tú me dices qué pagar primero
+J: oriéntame para elegir entre las cuentas
+J: demasiadas cuentas, ¿por dónde empiezo, Titan?
+J: jerarquicemos lo que tengo que pagar
+J: {robo} ayuda a armar la fila de pagos
+R: Buena pregunta, señor. En general, primero lo esencial y lo que genera multa; luego el resto. Cuénteme qué hay.
+R: Organicemos. Necesito la lista de cuentas y los vencimientos para sugerir un orden prudente.
+R: Puedo armar la fila, señor. Cuanto más clara la lista, más segura la recomendación.
+R: Bien. Suelo separar lo que pesa para la operación, lo que cobra intereses y lo que puede esperar un poco.
+R: Entendido. Pásame las cuentas y propongo el orden para que usted apruebe.
+R: Sin pánico. Con la lista en mano, la prioridad se ve más clara. ¿Empezamos?
+R: Con gusto. Considero vencimientos y consecuencias de cada atraso y traigo la sugerencia.
+R: Primero entendamos qué es indispensable. Después ajustamos el resto con calma.
+R: De acuerdo. Ningún pago se hace sin su visto bueno; solo organizo la sugerencia.
+R: Como no. Cuénteme qué tiene a mano y lo estructuro.
+## conta-vencida | contas e gastos | cuenta vencida
+J: {robo}, una cuenta venció y no la pagué
+J: se me olvidó pagar una cuenta, Titan
+J: hay una cuenta atrasada, ¿y ahora?
+J: {robo} pasó el vencimiento de una cuenta
+J: qué hago con una cuenta vencida
+J: dejé vencer una cuenta, ayúdame
+J: uma conta venceu, {robo}
+J: cuenta atrasada, ¿cuál es el próximo paso?
+J: {robo} ayúdame a resolver una cuenta vencida
+J: venció ayer y no la vi, ¿y ahora?
+J: necesito regularizar una cuenta que pasó de plazo
+J: Titan, una cuenta quedó atrás
+J: ayúdame a ver qué hacer con la cuenta vencida
+J: olvidé el vencimiento, ¿qué pasa?
+J: {robo} ayúdame a recuperar el atraso de una cuenta
+R: Calma, señor, esto se resuelve. Dígame qué cuenta es y hace cuánto pasó, y trazamos el camino.
+R: Pasa. Lo importante es tratarlo pronto. Le ayudo a ver qué hacer primero.
+R: Entendido. Primero confirmo lo registrado y si hay algún aviso de cobro que considerar.
+R: Tranquilo. Veamos qué cuenta es y cuáles son las consecuencias posibles, sin pánico.
+R: Puedo organizar las opciones, señor. La decisión de pagar y cómo hacerlo queda con usted.
+R: Bien que me avisó. Verifiquemos lo adeudado y evaluemos la mejor forma de regularizar.
+R: Bien. Cuénteme de qué se trata y preparo un plan simple para ponerla al día.
+R: Sin alarma. Un atraso puntual suele tener solución. Quiero ver los detalles antes de sugerir.
+R: Tratémoslo ya. Necesito saber la cuenta y si usted ya habló con quien cobra.
+R: Quedo a disposición para ayudar a regularizar. Nada se paga sin su autorización.
+## multa-por-atraso | contas e gastos | multa por atraso
+J: {robo}, me cobraron multa por atraso
+J: apareció una multa en la cuenta, Titan
+J: {robo} pagué tarde y vino multa
+J: dónde está la explicación de esta multa por atraso
+J: ¿será que se puede impugnar la multa?
+J: ayúdame a entender esta multa
+J: me cobraram uma multa por atraso, {robo}
+J: multa por atraso, ¿es normal?
+J: {robo}, cómo evito multas en el futuro
+J: vi una multa y no la entendí, explícame
+J: ¿se puede negociar la multa por atraso?
+J: Titan, esa multa me asustó
+J: quiero saber cómo manejar esta multa
+J: {robo} ¿qué hago con una multa por atraso?
+J: cómo no pagar multa otra vez
+R: Entiendo la preocupación, señor. Primero entendamos cómo se calculó la multa y si corresponde a lo acordado.
+R: Quédese tranquilo. Reviso el cobro y veo si hay espacio para conversar con quien cobró.
+R: Bien. Pido el detalle de la multa, pues solo así sé si vale impugnar o negociar.
+R: Buena pregunta. Puedo ayudar a revisar lo cobrado, pero la conversación con el acreedor es decisión suya.
+R: Voy a mirar la cuenta con cuidado. Para el futuro, podemos crear recordatorios que eviten otro atraso.
+R: Sin alarma, señor. La multa es un costo evitable. Veamos qué la causó.
+R: De acuerdo. Reúno lo que hay y le explico en lenguaje simple cómo funciona el cobro.
+R: Puedo preparar un breve guion de conversación, por si quiere pedir revisión. El contacto lo hace usted.
+R: Entendido. El primer paso es revisar el cobro; luego vemos si vale negociar.
+R: Tranquilo. Ya empiezo a mirar y le explico cada parte.
+## programar-lembrete-de-vencimento | contas e gastos | recordatorio de vencimiento
+J: {robo}, avísame cuando una cuenta esté por vencer
+J: quiero un recordatorio de vencimiento, Titan
+J: crea un aviso antes de que cada cuenta venza
+J: {robo} no me dejes olvidar las cuentas
+J: dónde está el recordatorio de las cuentas por pagar
+J: necesito una alerta de vencimiento
+J: me lembra quando uma conta for vencer, {robo}
+J: programa un aviso para que no me atrase
+J: {robo}, avísame antes de que las cuentas venzan
+J: cómo hago para recibir recordatorio de una cuenta
+J: quiero que me avisen antes del vencimiento
+J: Titan, deja un recordatorio para esta cuenta
+J: ayúdame a no olvidar nunca un vencimiento
+J: configura un recordatorio para mí
+J: {robo} pon un aviso en las cuentas que vencen pronto
+R: Buena idea, señor. Dígame qué cuentas y con cuánta anticipación quiere que le avise.
+R: Bien. Puedo preparar los recordatorios, pero necesito que me confirme la anticipación deseada.
+R: Entendido. Un aviso antes del vencimiento evita multas y sustos. Definamos cómo debe funcionar.
+R: De acuerdo. Empiezo por las cuentas más importantes y, si usted quiere, extiendo a las demás.
+R: Prudente, señor. Dígame el canal y el momento del día en que prefiere el aviso.
+R: Voy a organizarlo. Para cada cuenta necesito la fecha de vencimiento correcta.
+R: Como no. Prefiero verificar los vencimientos antes de programar, para que los avisos no queden errados.
+R: Buena práctica. Puedo empezar por una cuenta y ver si el formato le agrada.
+R: Sin problema. Converso con usted sobre cada recordatorio antes de activarlo.
+R: Queda anotado. ¿Cuál cuenta configuramos primero?
+## conta-parcelada-do-fornecedor | contas e gastos | cuenta en cuotas con el proveedor
+J: {robo}, tengo una cuenta en cuotas con un proveedor
+J: necesito seguir las cuotas del proveedor, Titan
+J: {robo} cómo controlo las cuotas de un proveedor
+J: dónde está el control de las cuotas que debo
+J: el proveedor financió, ayúdame a organizarlo
+J: quiero ver cuántas cuotas faltan del proveedor
+J: tenho uma conta parcelada com fornecedor, {robo}
+J: ayúdame a no perder ninguna cuota
+J: {robo}, organiza las cuotas del proveedor
+J: pago en cuotas con proveedor, ¿cómo lo sigo?
+J: Titan, recuérdame las cuotas que debo
+J: armemos un control de las cuotas
+J: necesito registrar un pago en cuotas
+J: cómo cargo una compra en cuotas
+J: ayúdame a seguir el pago en cuotas
+R: Claro, señor. Para registrar necesito lo acordado: cantidad de cuotas, vencimientos y forma de pago. ¿Me los pasa?
+R: Organicemos. Cada cuota se vuelve un compromiso con fecha, así ninguna pasa desapercibida.
+R: Bien. Puedo seguir lo que ya se pagó y lo que falta, y avisar antes de cada vencimiento.
+R: Entendido. Confirme conmigo las condiciones del acuerdo para cargarlo sin errores.
+R: Con gusto. Recomiendo guardar el comprobante de cada cuota junto al registro.
+R: Buena práctica seguirlo de cerca. Cuénteme lo acordado y lo estructuro.
+R: Como no. Armo una vista simple de las cuotas y dejo que usted la revise.
+R: Prudente, señor. Antes de cargar, necesito estar seguro de lo que acordó el proveedor.
+R: Le ayudo. Si hay duda sobre alguna cuota, mejor preguntar al proveedor que suponer.
+R: De acuerdo. Ningún pago lo hago yo sin su visto bueno.
+## nota-fiscal-perdida | contas e gastos | factura perdida
+J: {robo}, perdí una factura
+J: ya no encuentro la factura de una compra, Titan
+J: {robo} desapareció una factura, ¿y ahora?
+J: qué hacer cuando se pierde la factura
+J: extravié una factura de la tienda, ayúdame
+J: necesito una segunda copia de una factura
+J: perdi uma nota fiscal, {robo}
+J: la factura desapareció, ¿es grave?
+J: {robo} cómo recupero una factura perdida
+J: perdí el comprobante de la compra, ¿qué hago?
+J: ayúdame con una factura que no encuentro
+J: Titan, sin la factura, ¿cómo registro el gasto?
+J: la factura no está conmigo, ¿y ahora?
+J: ayuda a resolver una factura extraviada
+J: no sé dónde puse la factura, resolvamos
+R: Calma, señor, es común y tiene solución. En general se puede pedir una copia a quien la emitió.
+R: Le ayudo. Dígame de qué compra se trata y organizamos cómo registrar el gasto mientras no llega la factura.
+R: Entendido. Lo mejor es buscar a quien vendió y pedir una copia. Puedo ayudar a preparar el pedido.
+R: Sin pánico. Antes que nada, veamos qué más comprueba la compra, como un extracto o un mensaje.
+R: Bien. Registro el gasto con una observación de que la factura está pendiente, para no olvidarlo.
+R: Bien que avisó temprano. Cuanto antes pida la copia, más fácil.
+R: Puedo redactar el pedido al proveedor, señor. El envío es decisión suya.
+R: Resolvamos con método: identificar la compra, pedir la copia y guardarla con los demás documentos.
+R: Tranquilo. Si el contador la necesita, explicamos la situación con claridad.
+R: De acuerdo. Anoto la pendencia y vuelvo al tema hasta recuperar la factura.
+## recibo-ilegivel | contas e gastos | recibo ilegible
+J: {robo}, el recibo quedó ilegible
+J: no puedo leer un recibo, Titan
+J: {robo} se borró la tinta del comprobante
+J: cómo resolver un recibo borrado
+J: el papel se desteñió y no leo nada
+J: recibo borroso, ayúdame
+J: o recibo ficou ilegível, {robo}
+J: necesito entender un comprobante estropeado
+J: {robo}, ¿se puede recuperar un recibo borrado?
+J: no se puede leer el recibo, ¿qué hago?
+J: ayúdame con un comprobante que no leo
+J: Titan, el recibo es un borrón
+J: un comprobante viejo quedó sin texto
+J: qué hago con un recibo ilegible
+J: necesito registrar una compra pero el recibo no ayuda
+R: Entiendo, señor. El papel térmico suele borrarse con el tiempo. Veamos cómo comprobar la compra por otro medio.
+R: Puedo ayudar. Si usted recuerda qué fue, registro con observación y pido una copia a quien vendió.
+R: Calma. Primero intentamos hallar otro registro, como un mensaje, un extracto o una conversación con el vendedor.
+R: Bien. Dígame de qué se trata y organizo la mejor forma de documentar.
+R: Sin problema, señor. Anoto el gasto y dejo una nota de que hay que reponer el recibo.
+R: Bien que avisó. Propongo una forma simple de recuperar la información sin inventar nada.
+R: Puedo preparar un pedido de copia para que usted lo envíe, si le parece.
+R: Es prudente guardar una foto del comprobante apenas llega. Para este, busquemos la alternativa.
+R: Entendido. No registraré lo que no podamos confirmar; primero reunamos lo que hay.
+R: Tranquilo. Resolvemos paso a paso, empezando por descubrir qué originó el gasto.
+## pagamento-em-dinheiro-sem-comprovante | contas e gastos | pago en efectivo sin comprobante
+J: {robo}, pagué en efectivo y no pedí comprobante
+J: gasto en efectivo sin recibo, Titan
+J: {robo} cómo registro un pago sin comprobante
+J: cómo cargo un gasto sin factura
+J: pagué en efectivo y quedó sin papel
+J: ayúdame a anotar un gasto en efectivo
+J: paguei em dinheiro e não pedi recibo, {robo}
+J: cómo compruebo un gasto sin recibo
+J: {robo} pago en mano sin prueba, ¿y ahora?
+J: ayúdame con un gasto sin comprobante
+J: Titan, no tengo comprobante de ese pago
+J: gasto en efectivo sin papel, ¿cómo registro?
+J: ¿se puede anotar un gasto sin recibo?
+J: olvidé pedir el recibo del efectivo
+J: cómo organizo un pago sin registro
+R: Pasa, señor. Registro el gasto con todos los detalles que usted recuerde y dejo anotado que no hay comprobante.
+R: Organicemos. Dígame qué fue, a quién y la fecha aproximada, y cargo con observación.
+R: Bien. Si es posible, pida después un recibo a quien recibió; eso fortalece el registro.
+R: Sin problema. Lo importante es no dejar el gasto fuera de las cuentas. Cuénteme los detalles.
+R: Entendido. Puedo preparar una breve declaración del pago para que usted la guarde junto.
+R: Bien que lo registró enseguida. De ahora en adelante, vale la regla de pedir siempre algún comprobante.
+R: Tranquilo, señor. Anoto con prudencia y marco como sin comprobante para revisión futura.
+R: Le ayudo. Cuénteme también si alguien presenció el pago o si hay un mensaje que lo confirme.
+R: De acuerdo. Registro primero, luego pensamos cómo reforzar la documentación.
+R: Como no. Carguemos con claridad y sin afirmar nada que no podamos sostener.
+## dono-pagou-do-bolso-da-loja | contas e gastos | el dueño pagó de su bolsillo un gasto de la tienda
+J: {robo}, pagué algo de la tienda de mi bolsillo
+J: usé mi dinero personal en un gasto de la tienda
+J: Titan, cómo registro que pagué con mi dinero
+J: {robo} gasto de la tienda, pero salió de mi bolsillo
+J: cómo cargo lo que pagué por fuera
+J: la tienda me debe un gasto que pagué
+J: paguei do meu bolso um gasto da loja, {robo}
+J: ayúdame a anotar un gasto que adelanté
+J: {robo} necesito saldar lo que gasté por la tienda
+J: pagué con mi tarjeta personal algo de la tienda
+J: cómo arreglo cuentas entre yo y la tienda
+J: Titan, adelanté dinero a la tienda, ¿y ahora?
+J: registra que cubrí un gasto
+J: necesito separar lo mío de lo de la tienda
+J: lo cargué de mi bolsillo, ¿cómo lo compenso?
+R: Bien, señor. Registro como gasto de la tienda pagado con recurso personal, para que quede claro que hay algo por saldar.
+R: Buena práctica anotarlo así. Dígame qué fue, la fecha y la forma de pago para cargarlo correctamente.
+R: Entendido. Mantener la separación entre lo personal y lo de la tienda deja las cuentas limpias. Organicemos.
+R: Puedo dejar el registro pendiente de saldar. El reembolso solo ocurre cuando usted decida.
+R: Vamos con cuidado. Guarde el comprobante y pásame los detalles; lo ubico en el lugar correcto.
+R: Sin problema. Anoto como adelanto suyo, y luego definimos cómo y cuándo compensar.
+R: De acuerdo. Revisar este tipo de registro evita confusiones a fin de mes. Puede contarme el gasto.
+R: Como no. Prefiero registrar ahora, mientras está fresco, y tratar el saldo en otro momento.
+R: Tiene sentido, señor. Nada se devuelve a su bolsillo sin su autorización.
+R: Ya anoto. Si hay más de un gasto así, los juntamos en una sola vista.

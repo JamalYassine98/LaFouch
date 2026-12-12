@@ -1,0 +1,30 @@
+loja-pagou-algo-do-dono | contas e gastos
+retirada-do-dono-neste-mes | contas e gastos
+gasto-com-embalagens | contas e gastos
+gasto-com-transporte | contas e gastos
+gasto-com-internet-e-celular | contas e gastos
+assinaturas-que-podem-sair | contas e gastos
+gasto-que-parece-alto | contas e gastos
+mes-fraco-como-fechar | contas e gastos
+dinheiro-parado-no-estoque | contas e gastos
+giro-do-estoque | contas e gastos
+conta-do-cartao-da-loja | contas e gastos
+limite-do-cartao | contas e gastos
+juros-do-cartao-assusta | contas e gastos
+trocar-dolar-na-hora-certa | contas e gastos
+compra-do-fornecedor-em-moeda-estrangeira | contas e gastos
+relatorio-para-o-contador | contas e gastos
+fechamento-semanal | contas e gastos
+meta-de-economia | contas e gastos
+dono-cansado-de-numeros | contas e gastos
+pedir-explicacao-simples-de-um-numero | contas e gastos
+contratar-ajuda-por-temporada | as decisões da loja
+fechar-mais-cedo-em-dia-fraco | as decisões da loja
+abrir-aos-domingos | as decisões da loja
+trocar-a-vitrine-agora | as decisões da loja
+mudar-a-disposicao-da-loja | as decisões da loja
+escolher-entre-duas-marcas | as decisões da loja
+testar-peca-nova-em-pouca-quantidade | as decisões da loja
+parar-de-vender-uma-linha | as decisões da loja
+aceitar-pedido-de-parceria | as decisões da loja
+recusar-proposta-ruim | as decisões da loja

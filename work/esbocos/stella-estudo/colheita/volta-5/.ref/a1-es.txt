@@ -1,0 +1,809 @@
+## simular-desconto-antes-de-aplicar | preços e descontos | simular un descuento antes de aplicarlo
+J: {robo}, simúlame un descuento antes de aplicarlo
+J: quiero ver cómo queda si doy descuento, pero sin aplicarlo todavía
+J: haz primero una simulación del descuento, {robo}
+J: antes de que valga, muéstrame el efecto de un descuento
+J: {robo} ¿y la simulación del descuento? quiero verla antes de tocar nada
+J: ¿se puede probar un descuento en papel antes?
+J: simula el descuento, tú no apliques nada todavía
+J: quero ver a simulação do desconto antes de aplicar, {robo}
+J: Titan, necesito ver el resultado de un descuento sin hacerlo efectivo
+J: muéstrame qué pasa si bajo el precio, solo de prueba
+J: {robo} simulación de descuento sin aplicar por favor
+J: primero simula y después yo decido si aplico
+J: ¿puedes correr un descuento de mentira para ver el efecto?
+J: quiero revisar el impacto del descuento antes de confirmar, {robo}
+J: haz una vista previa del descuento sin que valga
+R: Claro, señor. Hago solo la simulación y no se aplicará nada. Dígame qué descuento y en qué piezas quiere verlo.
+R: Puedo simular sin tocar nada. Dígame el tamaño del descuento y dónde entraría.
+R: Buena idea probar primero, señor. Le muestro el efecto en el margen y solo aplico con su sí.
+R: Queda como vista previa, señor. Para armarla necesito saber el descuento pensado y las piezas involucradas.
+R: Simular es seguro, no cambia nada en la tienda. ¿Qué escenario quiere ver, señor?
+R: Con gusto. Pásame el descuento y las piezas, y le muestro lo que queda del margen.
+R: Se hace como ensayo, señor. La aplicación real ocurre solo después de su aprobación.
+R: Miremos primero en papel. Dígame qué quiere rebajar y preparo la comparación.
+R: Entendido. Será solo una vista previa. ¿En qué piezas y con qué descuento quiere probar?
+R: Esa es la prudencia correcta, señor. Simulo, usted evalúa, y nada vale hasta que autorice.
+
+## desconto-so-para-um-produto | preços e descontos | descuento solo para un producto
+J: quiero dar descuento solo en una pieza, {robo}
+J: descuento solo en un producto, no en toda la tienda
+J: {robo}, ¿se puede aplicar descuento a un solo artículo?
+J: necesito bajar el precio de unos lentes específicos, solo de esos
+J: ¿dónde está la opción de descuento individual? es para una sola pieza
+J: desconto só para um produto, não para todos
+J: Titan, quiero la promoción de una sola pieza
+J: solo este modelo tendrá descuento, lo demás queda igual
+J: ¿se puede tocar el precio de un artículo sin afectar a los otros?
+J: {robo} descontemos una sola pieza, ayúdame
+J: quiero un descuento puntual en un producto
+J: descuento aislado de una pieza, ¿cómo lo hago?
+J: ¿puedes hacer descuento solo en un artículo?
+J: ayúdame a dar descuento en un producto sin mover todo el catálogo
+J: solo un modelo en promoción, {robo}, ¿cómo lo organizamos?
+R: Se puede, señor. Dígame qué pieza y qué descuento, y le muestro el efecto antes de cualquier cambio.
+R: Un descuento puntual es posible. ¿Cuál es el modelo, señor? Preparo la cuenta y espero su sí.
+R: Claro. Los demás artículos quedan como están. Solo necesito saber qué pieza y de cuánto es el descuento.
+R: Tiene sentido enfocarse en una pieza. Indíqueme cuál es y evalúo el margen que le queda.
+R: Entendido, señor. Antes de aplicar, confirmo con usted la pieza y el monto del descuento.
+R: Puedo prepararlo. Usted elige la pieza, yo reviso el margen y recién entonces aplicamos.
+R: Sin problema. Un solo artículo, nada más se toca. ¿Qué modelo tiene en mente?
+R: Vamos con cuidado. Dígame la pieza y el descuento, calculo el impacto y se lo devuelvo para que decida.
+R: Perfecto, señor. Un descuento aislado exige mirar el margen de ese artículo. ¿Cuál es?
+R: Claro que sí. Pero nada cambia sin su autorización. ¿Qué pieza entra en la promoción?
+
+## desconto-com-data-para-acabar | preços e descontos | descuento con fecha de término
+J: quiero un descuento que termine en una fecha fija
+J: {robo}, descuento con plazo, ¿cómo funciona?
+J: ¿se puede programar el fin del descuento?
+J: el descuento tiene que terminar solo el día que yo defina
+J: promoción con fecha de cierre, ayúdame
+J: ¿dónde está la opción de descuento hasta cierto día?
+J: Titan, necesito que el descuento venza en una fecha
+J: desconto com data de fim, dá pra fazer, {robo}?
+J: quiero un descuento temporal que luego vuelva a lo normal
+J: ayúdame a marcar cuándo termina el descuento
+J: el precio debe volver a la normalidad en la fecha que elija
+J: pongámosle plazo al descuento, {robo}
+J: descuento que vence, ¿es posible?
+J: ¿cómo dejo la promoción vigente solo hasta un día cierto?
+J: quiero un fin programado para el descuento, ¿tú te encargas?
+R: Se puede pensar así, señor. Dígame la fecha final y el descuento, y armo la propuesta para su aprobación.
+R: Tiene sentido ponerle plazo, crea urgencia con elegancia. ¿Cuál es el día de cierre?
+R: Puedo organizarlo, señor. Confirmo la fecha y las piezas con usted antes de programar nada.
+R: Entendido. El precio vuelve a lo normal al terminar el plazo. ¿Qué fecha prefiere?
+R: Claro. Solo necesito el último día y qué piezas entran. Después usted da el sí.
+R: Un descuento con plazo protege el margen. Dígame hasta cuándo debe valer.
+R: Lo preparo con cuidado, señor. ¿Cuál es el día final y de cuánto es el descuento?
+R: Buen camino. Defina la fecha de cierre y dejo la programación lista para su autorización.
+R: Sí, señor. Pero antes quiero confirmar la fecha de término y lo que entra en la promoción.
+R: De acuerdo. Un plazo corto y claro funciona mejor. ¿Cuál será el último día?
+
+## preco-de-lancamento-temporario | preços e descontos | precio de lanzamiento temporal
+J: quiero un precio de lanzamiento solo por un tiempo
+J: {robo}, ¿cómo hago un precio especial de lanzamiento?
+J: la pieza nueva tendrá precio de estreno y luego sube
+J: ¿un precio de lanzamiento que después vuelva a lo normal, se puede?
+J: ayúdame a pensar un precio de apertura para la pieza nueva
+J: preço de lançamento por tempo limitado, {robo}
+J: ¿dónde andas? quiero armar el precio de estreno
+J: Titan, lanzamiento con precio más bajo al comienzo, ¿qué opinas?
+J: ¿vale la pena un precio de lanzamiento para esta colección?
+J: quería un precio de presentación solo las primeras semanas
+J: ¿cómo se da un precio de estreno sin dañar el valor de la pieza?
+J: {robo} diseñemos el precio de lanzamiento
+J: precio inaugural y luego ajuste, oriéntame
+J: lanzamiento con precio promocional temporal, ¿cómo lo hago?
+J: ¿cómo afecta el precio de lanzamiento a la imagen de lujo?
+R: Se puede, señor, con cuidado. El precio de estreno debe parecer una invitación, no una liquidación. ¿Qué pieza es?
+R: Vale la pena conversarlo. El riesgo es que el cliente vea el precio normal como caro. Cuénteme más del lanzamiento.
+R: Puedo armar la propuesta, señor. Necesito saber la pieza, el período y cuánto acepta ceder.
+R: El precio de estreno funciona mejor con inicio y fin claros. ¿Qué período imagina?
+R: Buena idea, siempre que el margen esté protegido. Yo reviso y usted decide.
+R: Diseñémoslo juntos. Primero dígame el objetivo: atraer miradas o rotar más rápido.
+R: El lujo pide discreción, señor. Sugiero tratarlo como un privilegio de apertura. ¿Qué pieza entra?
+R: Puedo ayudar a pensarlo. No se cambia nada sin su sí. Dígame la pieza y el período.
+R: Entendido. Evalúo el margen de la pieza y vuelvo con una propuesta para su aprobación.
+R: Con gusto. ¿Cuánto tiempo quiere que dure el precio de estreno?
+
+## preco-de-teste-por-uma-semana | preços e descontos | precio de prueba por una semana
+J: quiero probar un precio nuevo por una semana
+J: {robo}, ¿se puede hacer una prueba de precio corta?
+J: experimentemos otro precio unos días para ver la reacción
+J: prueba de precio de una semana, ¿cómo la organizamos?
+J: quiero ver si el cliente acepta un precio distinto, solo de prueba
+J: Titan, ¿pongo el precio nuevo por poco tiempo y después decido?
+J: ¿cómo se prueba un precio sin compromiso?
+J: testar um preço novo por uma semana, ¿cómo lo hacemos?
+J: precio experimental, después comparamos, ¿puede ser?
+J: ayúdame a armar una prueba de precio
+J: ¿cómo sé si un precio nuevo funciona antes de fijarlo?
+J: {robo} corramos un precio de prueba y midamos
+J: quiero cambiar el precio de una sola pieza para ver qué pasa
+J: prueba corta de precio, y si no me gusta vuelvo al anterior
+J: ¿cómo hago una prueba de precio sin desordenar la tienda?
+R: Buena práctica, señor. Una prueba con inicio y fin claros. ¿Qué pieza y qué precio quiere experimentar?
+R: Puedo organizarlo. Defino con usted la pieza, el período y cómo vamos a comparar después.
+R: Probar con prudencia vale la pena. Nada cambia sin su sí. ¿Qué pieza elige?
+R: Entendido. Para que la prueba sea justa, tocamos una pieza a la vez. ¿Cuál será?
+R: Claro, señor. Lo ideal es anotar cómo estaba antes, para comparar. Dígame qué desea probar.
+R: Tiene sentido. Armamos el plan de la prueba y usted lo aprueba antes de empezar.
+R: Se puede. Necesito saber la pieza y el precio pensado. Después acordamos cómo medir.
+R: Una prueba corta reduce el riesgo. Cuénteme su hipótesis y preparo el diseño.
+R: Sin problema, señor. Guardo el precio anterior para volver cuando quiera. ¿Qué pieza entra?
+R: Vamos despacio y con método. Elija la pieza y preparo la prueba para su aprobación.
+
+## desfazer-um-desconto-dado | preços e descontos | deshacer un descuento dado
+J: quiero deshacer el descuento que di
+J: {robo}, vuelve el precio a lo normal, el descuento terminó
+J: cancela ese descuento, por favor
+J: el descuento no funcionó, ¿cómo lo quito?
+J: ¿se puede revertir un descuento que ya apliquei?
+J: Titan, necesito quitar la promoción de una pieza
+J: ¿dónde está el botón para terminar el descuento?
+J: desfazer o desconto que dei, {robo}
+J: ayúdame a retirar el descuento y volver al precio de antes
+J: me equivoqué al dar ese descuento, ¿cómo lo deshago?
+J: quita la promoción, quiero el precio completo otra vez
+J: {robo} cerremos ese descuento
+J: el descuento ya cumplió su papel, quiero terminarlo
+J: ¿cómo vuelvo al precio anterior después de una promoción?
+J: necesito revertir el descuento sin enredos
+R: Puedo preparar la reversión, señor. Dígame qué descuento y confirmo lo que vuelve al precio de antes.
+R: Entendido. Antes de cualquier cambio, confirmo con usted la pieza y el precio que debe volver.
+R: Sin problema, señor. Deshacer es parte del trabajo. ¿Qué descuento quiere terminar?
+R: Claro. Reviso lo que se aplicó y solo después devuelvo el precio anterior, con su sí.
+R: Tranquilo. Los errores de precio se corrigen. Indíqueme la pieza y organizo la vuelta.
+R: Puedo ayudar. Primero verifico el precio original y después le pido confirmación para restaurar.
+R: Bien, señor. Dígame si es una pieza o varias y armo el paso a paso.
+R: Terminar una promoción es decisión suya. Confirme cuál y lo dejo todo listo.
+R: Vamos con calma, sin apuro. Dígame qué descuento sale y yo me ocupo de la revisión.
+R: De acuerdo. Revierto apenas usted autorice. ¿Qué pieza vuelve al precio completo?
+
+## pedir-lista-de-pecas-sem-margem-boa | preços e descontos | lista de piezas con margen débil
+J: {robo}, muéstrame las piezas que dejan poco margen
+J: quiero ver cuáles piezas están al límite de ganancia
+J: lista de las piezas que casi no dejan ganancia, por favor
+J: ¿y las piezas con mal margen? necesito verlas
+J: Titan, ¿qué productos tienen el margen ajustado?
+J: tráeme la lista de las piezas que menos convienen
+J: lista de peças com pouca margem, {robo}
+J: quiero saber dónde estoy ganando poco
+J: ¿qué piezas debería revisar de precio por el margen?
+J: haz un relevamiento de las piezas de margen flojo
+J: {robo} sepárame las piezas de baja ganancia
+J: necesito mirar las piezas que dan poco retorno
+J: muéstrame lo que no está rindiendo bien
+J: ¿puedes listar los artículos con margen bajo?
+J: ¿qué piezas me cuestan más de lo que deberían?
+R: Puedo levantarlo, señor. Miro pieza por pieza y le traigo la lista para que la evalúe.
+R: Claro. Preparo un relevamiento de las piezas de margen ajustado y se lo entrego ordenado.
+R: Buena revisión, señor. Separo las que más atención piden y se las presento con calma.
+R: Entendido. Hago la lista y, si quiere, sugiero qué revisar en cada una.
+R: Ya voy a mirarlo. Solo dígame si quiere ver todo o apenas las peores.
+R: Hecho, señor. La lista es solo de lectura, no se alterará ningún precio.
+R: Con gusto. Reviso los márgenes y traigo los puntos que merecen cuidado.
+R: Bien. La ordeno por prioridad de atención, para que usted decida dónde tocar primero.
+R: Voy a revisar, señor. Si falta algún dato de costo, aviso antes de concluir.
+R: Buena idea revisar. Preparo el informe y usted elige qué hacer con cada pieza.
+
+## comparar-preco-antes-e-depois | preços e descontos | comparar precio antes y después
+J: quiero comparar el precio de antes con el de ahora
+J: {robo}, ¿cómo quedó el precio después del cambio?
+J: muéstrame el antes y el después del precio
+J: ¿funcionó el ajuste de precio? ayúdame a comparar
+J: Titan, compara el precio viejo con el nuevo
+J: ¿dónde está el comparativo antes y después del reajuste?
+J: quero comparar o preço de antes e o de agora, {robo}
+J: veamos si valió la pena cambiar el precio
+J: hazme un antes y después de la pieza que toqué
+J: necesito entender el efecto de ese cambio de precio
+J: {robo} compara la situación anterior con la actual de esta pieza
+J: quiero evaluar el resultado del precio nuevo
+J: ¿qué cambió después de que ajusté el precio?
+J: ayúdame a revisar si el precio nuevo fue bueno
+J: haz un paralelo del precio viejo con el nuevo
+R: Puedo hacerlo, señor. Dígame qué pieza y qué cambio, y armo el antes y después con calma.
+R: Claro. Para que la comparación sea justa, necesito saber la fecha del cambio. ¿Cuál fue?
+R: Buen análisis, señor. Comparo lo que cambió y señalo qué se puede concluir y qué todavía no.
+R: Lo preparo. Si el período es corto, aviso que la conclusión es temprana.
+R: Entendido. ¿Qué pieza quiere mirar? Hago el paralelo y se lo entrego de forma sencilla.
+R: Con gusto. Miro el antes y el después y lo explico en lenguaje directo.
+R: Bien, señor. Solo necesito confirmar la pieza y la fecha del ajuste para no mezclar los períodos.
+R: Buena idea medir. Armaré el cuadro y usted decide si lo mantiene o lo cambia.
+R: Claro que sí. Comparo con prudencia, porque otros factores también pesan en las ventas.
+R: Ya me ocupo. Indíqueme la pieza y vuelvo con la comparación ordenada.
+
+## pecas-com-preco-desatualizado | preços e descontos | piezas con precio desactualizado
+J: creo que hay piezas con precio desactualizado
+J: {robo}, revisa si algún precio quedó viejo
+J: hay productos con precio antiguo en el catálogo, ayúdame a encontrarlos
+J: ¿y los precios que no se actualizaron?
+J: Titan, haz un barrido de los precios desactualizados
+J: precios atrasados, necesito ver cuáles son
+J: preços desatualizados no catálogo, ¿puedes revisar, {robo}?
+J: quiero una lista de los precios que quedaron atrás
+J: ¿puedes ver si algún precio está fuera de lo que debería?
+J: algunos precios no acompañaron el costo, revísalo por mí
+J: {robo} revisa si hay etiquetas viejas en el sistema
+J: avísame si encuentras un precio que no cuadra con el costo actual
+J: necesito actualizar unos precios, ¿por dónde empiezo?
+J: ayúdame a encontrar lo que quedó atrasado
+J: hay cosas con precio de hace mucho tiempo, míralo
+R: Voy a revisarlo, señor. Comparo el precio de cada pieza con el costo registrado y señalo las que no cuadran.
+R: Buen recordatorio. Hago el barrido y le traigo la lista, sin cambiar nada.
+R: Claro. Si falta el costo actualizado en alguna pieza, le aviso para que usted lo informe.
+R: Entendido. Reviso y le entrego por orden de atención, para que decida qué corregir.
+R: Puedo ayudar, señor. La actualización solo ocurre después de su sí.
+R: De acuerdo. Empiezo por las piezas más antiguas del catálogo y sigo. Aviso al terminar la revisión.
+R: Es prudente verificar. Preparo el informe y usted elige qué ajustar.
+R: Ya miro. Si usted sospecha de alguna pieza en particular, dígamelo primero.
+R: Sí, señor. Le muestro dónde el precio quedó atrás y sugiero cómo proceder.
+R: Con gusto. Hacer esta revisión cada cierto tiempo protege el margen.
+
+## corrigir-preco-digitado-errado | preços e descontos | corregir un precio mal digitado
+J: digité un precio equivocado, {robo}
+J: me equivoqué en el precio de una pieza, ¿cómo lo corrijo?
+J: {robo} necesito corregir un valor que puse mal
+J: ¿dónde está la opción de ajustar el precio que escribí mal?
+J: Titan, un precio salió mal en el catálogo
+J: ayúdame a arreglar un precio que digité cambiado
+J: erré o preço de uma peça, ¿cómo lo arreglo?
+J: puse el precio equivocado, quiero arreglarlo ya
+J: un error de tipeo en el precio, ¿y ahora?
+J: ¿me ayudas a corregir el valor de una pieza?
+J: ups, precio errado ahí, ayúdame
+J: necesito rectificar el precio de un artículo
+J: {robo} el precio de una pieza está incorrecto, ¿cómo lo cambio?
+J: me equivoqué con un cero o algo así en el precio, guíame
+J: necesito arreglar el valor antes de que alguien lo vea
+R: Calma, señor, es corregible. Dígame qué pieza y cuál debería ser el precio correcto.
+R: Sin problema. Confirmo con usted la pieza y el valor correcto antes de cambiar.
+R: Pasa. Corrijamos con cuidado: ¿qué artículo y qué precio pretendía?
+R: Entendido. Verifico lo que está registrado y propongo la corrección para su aprobación.
+R: Tranquilo, señor. Indique la pieza, preparo el ajuste y lo reviso después.
+R: Puedo ayudar. Solo necesito que usted confirme el valor correcto para prepararlo.
+R: Resolvámoslo ya. ¿Qué pieza está mal? Le muestro lo que consta y usted valida.
+R: Bien. La corrección de un precio pasa por su sí. Dígame el artículo y el valor correcto.
+R: Quédese tranquilo. Un error de tipeo es simple de ajustar. ¿Cuál es la pieza?
+R: Cuente conmigo, señor. Revisaremos también que otras piezas no hayan sido afectadas.
+
+## preco-em-guaranis-e-dolar-juntos | preços e descontos | precio en guaraníes y en dólares juntos
+J: quiero mostrar el precio en guaraníes y en dólares juntos
+J: {robo}, ¿se pueden mostrar las dos monedas en el precio?
+J: precio en guaraníes y dólares lado a lado, ¿cómo lo hago?
+J: ¿cómo queda el precio mostrando las dos monedas?
+J: Titan, quiero que el cliente vea guaraní y dólar
+J: ¿dónde está la opción de mostrar el precio en dos monedas?
+J: preço em guaranis e dólares ao mesmo tempo, {robo}
+J: ayúdame a presentar el precio en dos monedas
+J: el cliente pide el precio en dólar y en guaraní, ¿se pueden mostrar los dos?
+J: ¿cómo organizar el precio en las dos monedas sin confundir?
+J: {robo} mostremos los dos valores en la etiqueta
+J: mostrar dólar y guaraní en el mismo precio, ¿es buena idea?
+J: necesito una forma clara de presentar dos monedas
+J: quería los dos precios visibles, oriéntame
+J: ¿cómo evitar confusión con el precio en dos monedas?
+R: Se puede pensar, señor. El cuidado es mantener la conversión coherente. ¿Quiere que prepare la propuesta de presentación?
+R: Buena idea para el cliente paraguayo. Mostrar las dos monedas con claridad evita dudas. ¿Cómo lo imagina?
+R: Puedo ayudar. Sugiero una moneda principal y la otra de apoyo, para no recargar. ¿Qué opina?
+R: Entendido. La conversión depende del cambio del día, así que debo confirmar la fuente antes de presentar.
+R: Claro. Preparo un modelo de presentación y usted lo aprueba antes de cualquier cambio.
+R: Tiene sentido, señor. Para el lujo, poca información y bien alineada. ¿Qué moneda va primero?
+R: Organicémoslo. Defina cuál es la moneda principal y yo me ocupo de la forma de mostrar la otra.
+R: Claro que sí. Solo aviso que el cambio varía, así que el valor convertido necesita actualización.
+R: Buena pregunta. Prefiero mostrarlo con discreción. Puedo esbozarlo y usted elige.
+R: Con gusto. Dígame en qué lugar aparece el precio y adapto la forma.
+
+## mostrar-preco-sem-centavos | preços e descontos | mostrar el precio sin centavos
+J: quiero mostrar el precio sin centavos
+J: {robo}, quita los centavos del precio en la presentación
+J: precio limpio, sin centavos, ¿es posible?
+J: ¿cómo dejo los valores sin decimales?
+J: Titan, el precio tiene que verse redondo, sin centavos
+J: ¿dónde está la opción de esconder los centavos?
+J: preço sem centavos, ¿cómo lo muestro, {robo}?
+J: me parece más elegante el precio sin centavos, ayúdame
+J: ¿se puede redondear la forma en que se ve el precio?
+J: quiero que solo aparezca el valor entero
+J: precio sin coma, ¿cómo queda visualmente?
+J: {robo} ¿cómo presento el precio de forma más limpia?
+J: ayúdame a quitar la parte decimal del precio
+J: valor entero, sin centavos, para el aire de lujo
+J: ¿sin centavos hace que el precio parezca más sofisticado?
+R: Tiene sentido, señor. Un precio sin centavos transmite sobriedad. Dígame dónde desea aplicarlo.
+R: Puedo prepararlo. Solo quiero confirmar si es únicamente en la presentación o si cambia el valor cobrado.
+R: Buena elección para el lujo. Mostrar el entero deja la presentación más limpia. ¿En qué pantallas lo quiere?
+R: Entendido, señor. Cuidado con que la presentación no genere diferencia a la hora de cobrar. ¿Quiere que lo revise?
+R: Claro. Le explico cómo quedaría y usted aprueba antes de cualquier alteración.
+R: Puedo ayudar. Lo ideal es unificar en todo el catálogo. ¿Quiere que arme la propuesta?
+R: Coincido con usted, el valor entero es más elegante. Necesito saber si la regla vale para todo.
+R: Bien. Antes dígame si quiere redondear el precio de verdad o solo la apariencia.
+R: Buena idea, señor. Queda más limpio. Preparo el modelo y espero su aprobación.
+R: Sin problema. Defino con usted la regla y solo entonces aplico.
+
+## desconto-para-funcionario | preços e descontos | descuento para empleados
+J: quiero pensar en un descuento para empleados
+J: {robo}, ¿cómo hago un descuento para quienes trabajan aquí?
+J: descuento de equipo, ¿qué opinas?
+J: Titan, ¿vale la pena dar descuento a los de la casa?
+J: ¿tienes alguna idea de descuento para los empleados?
+J: quería dar un beneficio de compra al equipo
+J: desconto para funcionários, ¿cómo lo pensamos, {robo}?
+J: ¿cómo organizo un descuento para el equipo sin desordenar el margen?
+J: ayúdame a definir una regla de descuento interno
+J: descuento de empleado en lentes, ¿se puede armar?
+J: {robo} necesito una política de descuento para el equipo
+J: quien trabaja conmigo merece descuento, ¿cómo lo estructuro?
+J: ¿cómo evito abusos en un descuento de empleados?
+J: creemos un beneficio de compra para el equipo
+J: ¿qué considerar en un descuento para los empleados?
+R: Bonito gesto, señor. Necesitamos una regla clara para no pesar en el margen. ¿Cuál es la intención?
+R: Puedo ayudar a diseñarlo. Sugiero un límite y una frecuencia para evitar abusos. ¿Qué prefiere?
+R: Buena idea. Definamos quién entra, en qué piezas vale y si tiene límite. ¿Por dónde empieza?
+R: Entendido. Un beneficio bien definido evita confusiones. Cuénteme la idea general y lo estructuro.
+R: Claro, señor. Preparo una propuesta por escrito para su aprobación. Nada vale antes de su sí.
+R: Tiene sentido valorar al equipo. Necesito entender si es por pieza o por período.
+R: Con gusto. El punto de atención es no vender por debajo del costo. Miremos con calma.
+R: Puedo armarlo. Primero dígame si el beneficio es para todos o solo para algunos.
+R: Buena pregunta. Reglas simples y registradas lo protegen a usted y al equipo.
+R: Conversemos. ¿Cuál es el objetivo del beneficio: reconocer o incentivar las ventas?
+
+## desconto-para-quem-indica | preços e descontos | descuento para quien recomienda
+J: quiero dar descuento a quien recomiende la tienda
+J: {robo}, ¿cómo funciona un descuento por recomendación?
+J: el cliente que trae a otro gana descuento, ¿se puede?
+J: Titan, idea de beneficio para quien recomienda a un amigo
+J: ¿cuál es el modelo de descuento por recomendación?
+J: quería premiar a quien trae clientes nuevos
+J: desconto por indicação, ¿se puede, {robo}?
+J: ¿cómo armo un programa de recomendación con descuento?
+J: ayúdame a pensar en un agradecimiento para quien recomienda
+J: recomendó y gana descuento, ¿cuál es la mejor forma?
+J: {robo} creemos el descuento por recomendación
+J: ¿cómo controlar quién recomendó a quién?
+J: quiero recompensar el boca a boca
+J: ¿vale la pena para la tienda el descuento por recomendación?
+J: oriéntame en una regla simple de recomendación
+R: Buena idea, señor, el boca a boca es valioso. Necesito saber cómo quiere reconocer a quien recomienda.
+R: Puedo armarlo. El punto es saber quién recomendó, para que el descuento no se pierda. ¿Cómo prefiere registrarlo?
+R: Tiene sentido. Sugiero una regla simple y discreta. Dígame qué imagina ofrecer.
+R: Entendido. Preparo un diseño del beneficio y usted decide si lo aprueba.
+R: Claro. Definamos quién recibe, cuándo y en qué condiciones. ¿Por dónde quiere empezar?
+R: Con gusto, señor. Atención a que el beneficio no corroa el margen. Yo reviso las cuentas.
+R: Vale conversarlo. La recomendación trae un cliente ya confiado. ¿Qué ventaja piensa darle?
+R: Puedo ayudar. Antes de que valga, traigo la propuesta completa para su aprobación.
+R: Buena pregunta, señor. Depende del costo del beneficio. Puedo comparar opciones para usted.
+R: Organicémoslo. Dígame si el descuento va para quien recomienda, para quien llega, o para los dos.
+
+## desconto-em-peca-de-vitrine-usada | preços e descontos | descuento en pieza de vitrina usada
+J: tengo una pieza de vitrina usada, quiero darle descuento
+J: {robo}, ¿cómo trato una pieza que estuvo mucho en la vitrina?
+J: lentes de muestrario, ¿vale bajar el precio?
+J: Titan, pieza de exhibición desgastada, ¿cómo le pongo precio?
+J: ¿cuál es la regla para una pieza de vitrina con uso?
+J: ¿cómo hago descuento en un artículo que ya estuvo expuesto?
+J: peça de vitrine usada, ¿cómo la precifico, {robo}?
+J: pieza de muestrario con señales de uso, ayúdame a decidir
+J: ¿puedo vender con descuento lo que estuvo en la vitrina?
+J: oriéntame en el precio de una pieza que fue manipulada
+J: {robo} ¿vale la pena dar descuento al modelo de exhibición?
+J: ¿cómo justifico un descuento en una pieza de muestrario?
+J: la pieza de vitrina va con precio normal o menor?
+J: quiero dar salida a lo que quedó expuesto, ¿cómo hago?
+J: ¿cómo manejar una pieza tocada por mucha gente?
+R: Una pieza de vitrina pide honestidad con el cliente, señor. Si tiene señales de uso, un descuento es justo. ¿En qué estado está?
+R: Vale pensarlo. Necesito saber si hay marcas o solo exposición. Con eso le ayudo a decidir.
+R: Entendido. Lo ideal es avisar al cliente del estado. ¿Quiere que arme la explicación?
+R: Puedo ayudar. Primero usted evalúa la condición de la pieza y yo me ocupo de la cuenta del margen.
+R: Tiene sentido tratarlas aparte. ¿Quiere crear una regla para todas las piezas de muestrario?
+R: Claro, señor. Un descuento acorde con el estado mantiene el aire de lujo. Descríbame la pieza.
+R: Buena pregunta. Cuide que no parezca un descarte. Podemos presentarlo como una oportunidad.
+R: Sí, es común. Preparo una propuesta y usted aprueba antes de aplicar.
+R: Miremos pieza por pieza, señor. Dígame cuál primero.
+R: La prudencia aquí ayuda. Necesito saber si el estado afecta el uso o solo la apariencia.
+
+## desconto-em-peca-com-defeito-pequeno | preços e descontos | descuento en pieza con defecto pequeño
+J: una pieza llegó con un defecto pequeño, ¿doy descuento?
+J: {robo}, ¿cómo trato unos lentes con un rayón leve?
+J: hay un artículo con defectito, quería venderlo más barato
+J: Titan, pieza con un detalle de fábrica, ¿cómo hago?
+J: ¿cuál es la orientación para vender una pieza con defecto leve?
+J: ¿vale bajar el precio de una pieza con una pequeña falla?
+J: peça com defeito menor, ¿hago desconto, {robo}?
+J: ¿cómo le explico al cliente un defecto pequeño?
+J: ¿devuelvo o vendo con descuento lo que tiene un defecto leve?
+J: pieza con una marquita, ¿qué opinas de dar descuento?
+J: {robo} ayúdame a decidir sobre una pieza imperfecta
+J: ¿cómo no perder el lujo vendiendo una pieza con defecto pequeño?
+J: quería usar el descuento para dar salida al artículo con falla
+J: oriéntame para manejar una pieza levemente dañada
+J: defecto pequeño en la montura, ¿cuál es el camino?
+R: Ante todo, señor, el cliente debe ser informado del defecto. ¿Cuál es exactamente la falla?
+R: Vale considerar devolverla al proveedor primero. Si no es posible, el descuento es un camino honesto.
+R: Entendido. Describa la pieza y el defecto, y le ayudo a pensar el descuento de forma justa.
+R: Puedo ayudar. El lujo no combina con esconder fallas, mejor la transparencia. ¿Quiere que arme el texto?
+R: Buena duda, señor. Primero verifique si la falla afecta el uso. Después pensamos el precio.
+R: Claro. Sugiero registrar el defecto para tener respaldo. El descuento lo aprueba usted después.
+R: Vamos con cuidado. Una pieza con falla puede manchar la imagen. ¿Qué tan grave es?
+R: Sí, es posible. Dígame el tipo de defecto y preparo una propuesta para que la evalúe.
+R: Con calma, señor. Primero vemos si hay garantía del proveedor. Luego decidimos el descuento.
+R: Puedo orientar. En general, un defecto pequeño justifica una rebaja clara y comunicada al cliente.
+
+## combo-dois-pares-por-um-preco | preços e descontos | combo de dos pares por un precio
+J: quiero hacer un combo de dos pares con precio único
+J: {robo}, dos lentes juntos por un precio, ¿es buena idea?
+J: ¿cómo armo una oferta de dos pares?
+J: Titan, combo con dos pares, ayúdame a pensar
+J: ¿y la simulación del combo de dos pares?
+J: llevar dos pares con precio especial, ¿vale la pena?
+J: combo de dois pares por um preço só, ¿qué opinas, {robo}?
+J: quería incentivar la compra de dos lentes de una vez
+J: ¿cómo no perder margen en un combo de dos pares?
+J: oferta de segundo par, ¿cuál es la mejor forma?
+J: {robo} diseñemos un paquete de dos pares
+J: combo de lentes de graduación y de sol, ¿tiene sentido?
+J: ayúdame a calcular un combo sin pérdida
+J: ¿cómo presentar el combo sin que parezca liquidación?
+J: necesito una estructura para la oferta de dos pares
+R: Puede funcionar, señor. El punto es proteger el margen del conjunto. ¿Qué pares imagina juntar?
+R: Armémoslo con cuidado. Necesito saber qué piezas entran, para hacer la cuenta con seguridad.
+R: Buena idea para aumentar la venta por cliente. Yo simulo y usted decide si aplica.
+R: Entendido. Para el lujo, presentarlo como par complementario suena mejor que descuento. ¿Cuál es la idea?
+R: Puedo ayudar. La regla debe ser fácil de explicar. Cuénteme cómo imagina el combo.
+R: Claro, señor. Primero confirmo el margen de cada pieza y después propongo un límite.
+R: Vale probar. Sugiero empezar con pocas combinaciones. ¿Cuáles prefiere?
+R: Con gusto. No se aplicará nada sin su aprobación. Dígame las piezas.
+R: Buena pregunta. Un combo bien pensado atrae sin desvalorizar. Miremos primero la cuenta.
+R: Claro que sí. Necesito saber si el combo vale para cualquier par o para modelos elegidos.
+
+## compre-um-leve-outro-com-desconto | preços e descontos | compre uno y lleve otro con descuento
+J: quiero la promoción compre uno y lleve otro con descuento
+J: {robo}, segundo par con descuento, ¿cómo lo hago?
+J: lleve el segundo a menor precio, ¿qué opinas?
+J: Titan, idea de compró uno y tiene descuento en el otro
+J: ¿cuál es el modelo de segundo artículo con descuento?
+J: quería hacer el clásico de llevar el segundo más barato
+J: compre um e leve o segundo com desconto, ¿cómo lo armamos, {robo}?
+J: ¿cómo estructuro una oferta de segundo par con rebaja?
+J: ¿el segundo artículo con descuento atrae más gente?
+J: {robo} ayúdame a armar esta promoción
+J: ¿cómo proteger el margen en un lleve uno y otro con descuento?
+J: ¿el descuento del segundo vale para cualquier pieza?
+J: quiero que el cliente vuelva a comprar el segundo
+J: oriéntame en esta promoción de dos artículos
+J: ¿vale la pena la promoción de segundo artículo?
+R: Puede funcionar, señor. El punto es decidir si el descuento vale para cualquier pieza o solo algunas. ¿Qué prefiere?
+R: Buena estrategia. Yo simulo el efecto en el margen antes, y usted aprueba.
+R: Claro. Necesito saber si el segundo par debe ser de igual o menor valor, para cerrar la cuenta.
+R: Entendido. Para mantener el lujo, sugiero tratarlo como privilegio y no como liquidación. ¿Qué plazo desea?
+R: Puedo armarlo. Primero cuénteme en qué líneas entra la promoción.
+R: Vale la prueba, señor. Empezamos con algo pequeño y observamos el resultado.
+R: Con gusto. Defino las reglas y usted lo revisa todo antes de que valga.
+R: Buena pregunta. Atrae a quien ya quiere comprar, pero exige cuidado con el margen. Veamos la cuenta.
+R: Sí, es posible. ¿Cuál es la idea: segundo par más barato o el de menor valor entre los dos?
+R: Organicémoslo con calma. Nada entra en vigor sin su autorización.
+
+## preco-de-queima-de-estoque-final | preços e descontos | precio de liquidación del stock final
+J: quiero liquidar el stock final de una línea
+J: {robo}, ¿cómo hago una liquidación de las últimas piezas?
+J: quedaron pocas piezas, quiero venderlas de una vez
+J: Titan, precio de remate para las últimas unidades
+J: ¿cuál es la orientación para vender el resto de la colección?
+J: ¿cómo acabo con lo que sobró sin dañar la marca?
+J: queimar as últimas peças, ¿cómo lo hago, {robo}?
+J: las últimas piezas de una línea, ¿qué precio sugieres?
+J: quería cerrar una colección con descuento fuerte
+J: ¿cómo hago una liquidación sin perder el aire de lujo?
+J: {robo} ayúdame a armar el fin de línea
+J: piezas que sobraron, ¿cómo darles salida?
+J: necesito despejar la vitrina de las últimas unidades
+J: ¿cómo comunico una liquidación sin parecer desesperado?
+J: ¿vale la pena liquidar el resto o guardarlo?
+R: Entiendo, señor. Antes, conviene revisar el costo de las últimas piezas para no vender por debajo de él. ¿Qué línea es?
+R: Puedo ayudar. Sugiero presentarlo como cierre de colección, con elegancia. ¿Quiere que prepare la propuesta?
+R: Buena duda. A veces guardar protege la marca. Pesemos las dos opciones.
+R: Claro, señor. Necesito saber la línea y cuánto acepta ceder.
+R: Con cuidado. Una liquidación mal comunicada afecta el valor percibido. Puedo ayudar con el texto.
+R: Entendido. Miremos el costo de cada pieza y definamos un piso. Después usted aprueba.
+R: Puedo armar un plan por etapas, señor. Primero un descuento leve y luego más, si hace falta.
+R: Tiene sentido liberar espacio. Pero nada cambia sin su sí. ¿Qué línea sale?
+R: Vamos con método. Defino el piso del precio y usted decide el resto.
+R: Buena pregunta. Prefiero avisar de una vez el fin de la colección, sin dramatizar.
+
+## faixa-de-preco-por-linha | preços e descontos | rango de precio por línea
+J: quiero definir un rango de precio para cada línea
+J: {robo}, ¿cómo organizo los precios por línea de producto?
+J: cada colección con su rango de precio, ayúdame
+J: Titan, necesito una lógica de precio por línea
+J: ¿cuál es la forma de separar rangos de precio?
+J: líneas más accesibles y líneas más caras, ¿cómo estructuro?
+J: faixa de preço para cada linha, ¿cómo la defino, {robo}?
+J: quería que cada línea tuviera su nivel
+J: ¿cómo evito que una línea canibalice a la otra?
+J: oriéntame para escalonar los precios entre las líneas
+J: {robo} organicemos los precios por categoría
+J: rango de entrada, intermedio y tope, ¿cómo lo hago?
+J: ¿cómo dejar clara la diferencia de valor entre las líneas?
+J: necesito coherencia de precio entre colecciones
+J: ¿cómo saber si los rangos están bien separados?
+R: Buena organización, señor. Necesito conocer las líneas y el papel de cada una en la tienda. ¿Por cuál empezamos?
+R: Puedo ayudar. La idea es que el cliente entienda solo la diferencia entre ellas. ¿Qué líneas existen hoy?
+R: Entendido. Sugiero definir primero la línea de tope, que marca el tono. ¿Cuál es?
+R: Tiene sentido separar. Evita que una línea le haga sombra a la otra. ¿Quiere que arme un cuadro?
+R: Claro, señor. Preparo una propuesta y usted la ajusta. Nada vale antes de su aprobación.
+R: Vamos con calma. Primero dígame el público de cada línea y luego pensamos los rangos.
+R: Con gusto. La coherencia de precio refuerza el lujo. ¿Por dónde quiere empezar?
+R: Puedo ayudar. Un buen rango deja un espacio claro entre una línea y otra. Diseñémoslo.
+R: Buena pregunta. Miro la distancia entre las líneas y señalo dónde hay superposición.
+R: Entendido. Necesito las líneas actuales y lo que usted piensa cambiar.
+
+## preco-psicologico-de-numero-redondo | preços e descontos | precio psicológico de número redondo
+J: un precio redondo transmite más lujo, ¿no?
+J: {robo}, ¿qué opinas de usar números redondos en los precios?
+J: ¿vale la pena un precio terminado en cero?
+J: Titan, precio psicológico, ¿redondo o quebrado?
+J: ¿cuál es la recomendación sobre el número redondo?
+J: quiero que los precios parezcan más elegantes, redondos
+J: preço redondo ou quebrado, ¿qué recomiendas, {robo}?
+J: ¿el precio redondo atrae o aleja al cliente?
+J: explícame la psicología del precio redondo
+J: ¿las tiendas de lujo suelen usar números redondos?
+J: {robo} conversemos sobre el precio redondo
+J: quiero unificar los precios en números redondos
+J: ¿la terminación del precio le importa al cliente?
+J: ¿cómo influye la forma del número en la compra?
+J: ¿debo cambiar los precios quebrados por redondos?
+R: En general, señor, un número redondo transmite sobriedad y combina con el lujo. ¿Quiere que lo evalúe para nuestra tienda?
+R: Buena pregunta. Lo redondo da confianza; lo quebrado recuerda una promoción. ¿Qué impresión prefiere?
+R: Puedo explicarlo. Un precio redondo simplifica la lectura y suena más refinado. ¿Quiere unificar?
+R: Entendido. Antes de cambiar, quiero ver el efecto en el margen de cada pieza.
+R: Claro, señor. La decisión es suya, y yo preparo las cuentas de cada alternativa.
+R: Tiene sentido para el posicionamiento. Cuide que el redondeo no le quite margen.
+R: Vale pensarlo. Para el público del lujo, la discreción en los números ayuda. Cuénteme la idea.
+R: Sí, muchas casas de lujo prefieren valores enteros y limpios. ¿Quiere que simule?
+R: Puedo ayudar. Nada cambia sin su sí. ¿Quiere ver cómo quedarían algunas piezas?
+R: Buena observación. Empiece por una sola línea y acompañe la reacción.
+
+## manter-preco-no-natal | preços e descontos | mantener el precio en Navidad
+J: en Navidad quiero mantener el precio, sin promoción
+J: {robo}, ¿vale la pena no bajar el precio en Navidad?
+J: Titan, creo que en Navidad el precio queda como está
+J: ¿qué opinas de no hacer descuento de Navidad?
+J: quiero sostener el precio en las fiestas, ¿está bien?
+J: no pienso dar descuento en Navidad, ¿qué te parece?
+J: manter o preço no Natal, ¿es buena idea, {robo}?
+J: ¿una tienda de lujo necesita promoción de fin de año?
+J: ¿vale la pena sostener el valor aunque la competencia esté en promoción?
+J: ayúdame a justificar que no bajo el precio a fin de año
+J: {robo} a fin de año voy a mantener todo igual, ¿ok?
+J: ¿cómo atraer clientes sin descuento en Navidad?
+J: ¿puedo mantener el precio y ofrecer otro tipo de detalle?
+J: precio firme en las fiestas, ¿estás de acuerdo?
+J: ¿cómo explico que no haremos promoción de Navidad?
+R: Tiene sentido, señor. Mantener el precio protege el valor de la marca. Podemos compensar con un cuidado especial en la atención.
+R: Concuerdo con la prudencia. En vez de descuento, un detalle bien elegido encanta sin tocar el valor.
+R: Buena postura. Un precio firme refuerza el lujo. ¿Quiere que piense formas de atraer sin bajar?
+R: Entendido. Puedo ayudar a comunicar con elegancia lo que el cliente recibe de más.
+R: Claro, señor. La decisión es suya y yo apoyo. ¿Hay algún beneficio que quiera considerar?
+R: Conviene recordar que el fin de año ya trae movimiento. Quizás el precio firme sea suficiente.
+R: Puedo ayudar a armar una presentación especial de Navidad que no incluya descuento.
+R: Prudente, señor. Los descuentos acostumbran al cliente. Mantenga la regla e invierta en la experiencia.
+R: Comprendo. Si cambia de idea, simulo el efecto de cualquier alternativa antes.
+R: Buena duda. Sin descuento, la explicación debe hablar de valor, no de precio. ¿Quiere ayuda con el texto?
+
+## preco-diferente-por-cor | preços e descontos | precio distinto por color
+J: ¿se puede tener un precio distinto por color del mismo modelo?
+J: {robo}, ¿la misma montura en colores distintos puede tener precios distintos?
+J: Titan, un color raro cuesta más, ¿vale cobrar más?
+J: ¿cuál es la regla para precio por color?
+J: color especial con precio mayor, ¿tiene sentido?
+J: el mismo modelo, un color más caro, ¿cómo lo justifico?
+J: preço diferente por cor, ¿tiene sentido, {robo}?
+J: quería cobrar distinto según el color
+J: ¿debo mantener el mismo precio para todos los colores?
+J: ¿cómo explicarle al cliente que un color cuesta más?
+J: {robo} oriéntame en el precio por color
+J: ¿el color más buscado puede tener un precio mayor?
+J: ¿cómo organizar precios por variación de color?
+J: ¿el cliente puede extrañarse de un precio distinto en la misma montura?
+J: ¿vale simplificar y dejar todo igual?
+R: Puede tener sentido, señor, si el costo del color realmente es distinto. Si no, el cliente se extraña.
+R: Buena pregunta. La simplicidad tiene valor en el lujo. Un precio único por modelo suele ser más limpio.
+R: Puedo ayudar. Necesito saber si la diferencia viene del costo o de la rareza del color.
+R: Entendido. Si hay diferencia, conviene tener una razón clara para explicársela al cliente.
+R: Claro. Preparo una propuesta con las dos opciones y usted decide cuál combina más con la tienda.
+R: Cuidado, señor. Una diferencia sin motivo claro puede generar desconfianza. ¿Cuál es el motivo aquí?
+R: Vale analizarlo. Puedo mirar el costo de cada variación y decir dónde el margen pide ajuste.
+R: Con gusto. La regla debe ser la misma para toda la tienda, para que sea coherente.
+R: Entiendo. Dígame qué color y qué modelo, y evalúo con el margen a mano.
+R: Claro que sí. Si decide seguir adelante, usted aprueba antes de cualquier cambio.
+
+## cliente-negociou-e-o-dono-pergunta-se-cede | preços e descontos | el cliente negoció y el dueño pregunta si cede
+J: el cliente negoció el precio, ¿cedo o no?
+J: {robo}, quiere descuento, ¿debo aceptar?
+J: Titan, un cliente me pide que baje, ¿qué hago?
+J: ¿tu opinión? el cliente apretó con el precio
+J: ¿vale ceder para cerrar la venta?
+J: el cliente regateó, ¿cómo decido?
+J: o cliente negociou o preço, ¿cedo, {robo}?
+J: ayúdame a decidir si cedo al pedido del cliente
+J: negociaron conmigo ahora, ¿cuál es el camino?
+J: ¿acepto su propuesta o sostengo el precio?
+J: {robo} ¿cómo manejo a un cliente que insiste en descuento?
+J: ¿cedo solo esta vez?
+J: ¿cedo un poco o me mantengo firme?
+J: ¿cómo negocio sin desvalorizar la pieza?
+J: el cliente es bueno, pero pidió mucho, ¿qué opinas?
+R: Con calma, señor. Antes de ceder, miro el margen de la pieza. Dígame qué pidió y lo reviso.
+R: Buena pregunta. Si cede, puede crear un precedente. Pero depende del cliente. Cuénteme más.
+R: Entendido. Puedo sugerir un punto medio, como un detalle, sin bajar el valor. ¿Quiere verlo?
+R: Vale pensar en el valor del cliente a largo plazo. Necesito saber si es un cliente antiguo.
+R: Claro. ¿Cuál es la pieza y cuál es su oferta? Reviso si el margen aguanta.
+R: La decisión es suya, señor. Yo me ocupo de la cuenta para que conozca el límite seguro.
+R: Puedo ayudar. Sugiero no ceder nunca por debajo de un piso que definamos ahora. ¿Cuál sería?
+R: Prudencia, señor. Si cede, que sea con un motivo claro para que no se vuelva regla.
+R: Miremos primero el margen. Después usted decide, sin prisa.
+R: Entiendo la presión. Puedo redactar una respuesta elegante, tanto para ceder como para mantener.
+
+## limite-de-desconto-que-o-robo-sugere | preços e descontos | límite de descuento sugerido por el robot
+J: {robo}, ¿qué límite de descuento sugieres?
+J: ¿hasta dónde puedo llegar con un descuento?
+J: Titan, dime un tope de descuento seguro
+J: ¿cuál es el límite máximo de descuento?
+J: necesito un tope para los descuentos, ayúdame
+J: ¿cuánto es lo máximo que puedo bajar sin perder?
+J: ¿até quanto posso baixar o preço, {robo}?
+J: ¿cómo definir un límite para no exagerar con el descuento?
+J: ¿me recomiendas un límite de descuento por pieza?
+J: quiero una regla de tope para todo descuento
+J: {robo} sugiere un piso para no vender por debajo de lo que vale
+J: ¿cómo sé si el descuento se pasó?
+J: necesito un límite claro para que el equipo lo siga
+J: ¿cuál es el descuento máximo que aguanta el margen?
+J: ayúdame a definir un tope de descuento
+R: Buena práctica, señor. El límite depende del margen de cada pieza. Puedo calcular un tope para cada línea.
+R: Para sugerir con seguridad, necesito mirar el costo de cada artículo. ¿Quiere que haga ese relevamiento?
+R: Entendido. Lo ideal es nunca bajar de un piso que proteja el margen. Definámoslo juntos.
+R: Puedo ayudar. Sugiero un tope por línea y no uno único para todo. ¿Quiere ver el diseño?
+R: Claro, señor. Preparo una propuesta de límites y usted la aprueba antes de que valga.
+R: Con gusto. Antes de señalar una cifra, necesito confirmar los costos actualizados.
+R: Buena pregunta. Un tope claro evita decisiones en el calor del momento. Armémoslo con calma.
+R: Claro que sí. ¿Cuál es el margen mínimo que usted acepta preservar? Con eso calculo el resto.
+R: Es prudente definirlo. También conviene pensar en excepciones, como los clientes antiguos.
+R: Entendido. Hago el cálculo por pieza y lo presento de forma simple para el equipo.
+
+## desconto-nunca-abaixo-do-custo | preços e descontos | descuento nunca por debajo del costo
+J: no quiero vender nada por debajo del costo
+J: {robo}, ponme un freno para que nunca dé descuento bajo el costo
+J: Titan, regla de nunca vender con pérdida
+J: ¿dónde está la alerta de descuento bajo el costo?
+J: quiero un aviso si el descuento pasa del costo
+J: ayúdame a garantizar que ningún descuento deje pérdida
+J: não quero vender abaixo do custo, ¿cómo lo cuido, {robo}?
+J: ¿cómo impido descuentos que dejan pérdida?
+J: necesito una salvaguarda contra el precio bajo el costo
+J: {robo} avísame cuando un descuento reviente el margen
+J: regla de protección: nunca vender por menos de lo que pagué
+J: ¿cómo hago seguimiento para no bajar demasiado?
+J: quería un límite automático de seguridad
+J: ¿cómo evito que alguien dé demasiado descuento?
+J: revisa siempre el costo antes de aceptar un descuento
+R: Regla sensata, señor. Puedo revisar el costo antes de cualquier descuento y avisar si pasa del límite.
+R: Concuerdo plenamente. Una pérdida en la venta no se recupera fácil. Propongo una alerta, ¿la aprueba?
+R: Entendido. Confirmo el piso de cada pieza y aviso cada vez que un descuento se acerque a él.
+R: Buena protección. Para que funcione bien, los costos deben estar actualizados. ¿Quiere que los revise?
+R: Puedo, señor. Pero la decisión final de cualquier descuento sigue siendo suya.
+R: Claro. Armo la regla y usted la valida antes de que empiece a valer.
+R: Es prudente. Sugiero también definir un margen mínimo, no solo el costo. ¿Quiere pensarlo?
+R: Organicémoslo. Primero revisamos que todos los costos estén correctos en el registro.
+R: De acuerdo. Cualquier descuento bajo el piso lo aviso antes, y usted decide.
+R: Buen recordatorio. Cuidado con los costos ocultos, como el empaque y las comisiones. ¿Quiere que los incluya?
+
+## explicar-ao-cliente-por-que-o-preco | preços e descontos | explicar al cliente por qué ese precio
+J: ¿cómo le explico al cliente por qué la pieza cuesta eso?
+J: {robo}, el cliente se extrañó con el precio, ¿qué le digo?
+J: Titan, ayúdame a justificar el valor de una pieza
+J: ¿cuál es una forma elegante de explicar el precio?
+J: el cliente lo encontró caro, ¿cómo respondo?
+J: necesito argumentos para sostener el precio
+J: ¿como explico ao cliente por que custa isso, {robo}?
+J: ¿cómo hablar de precio sin parecer a la defensiva?
+J: dame una forma de mostrar el valor de la pieza
+J: el cliente pregunta el porqué del precio, ¿qué digo?
+J: {robo} sugiere palabras para defender el valor
+J: ¿cómo presentar el precio con seguridad?
+J: quiero explicar sin justificar de más
+J: ¿cómo mostrar lo que hay detrás del precio?
+J: ayúdame a responder a quien lo encuentra caro
+R: Buena pregunta, señor. Hable de lo que la pieza entrega: material, acabado, durabilidad. ¿Quiere que escriba un guion?
+R: Puedo ayudar. La mejor defensa de un precio es mostrar valor, no pedir disculpas. ¿Qué pieza es?
+R: Entendido. Dígame qué considera el diferencial de la pieza y armo la explicación.
+R: Con gusto. Sugiero un tono calmado y seguro, sin entrar en comparaciones con otras tiendas.
+R: Claro, señor. Preparo algunas frases cortas y elegantes para que usted elija.
+R: Recuerde que el cliente de lujo busca confianza. Explicar con serenidad ayuda más que discutir.
+R: Puedo armar una respuesta lista para quien lo encuentra caro. ¿Cuál es el perfil del cliente?
+R: Buen enfoque. Menos justificación y más descripción de lo que recibe.
+R: Entendido. Necesito saber qué tiene de especial la pieza. Con eso escribo.
+R: Puedo ayudar. La voz de usted es la que vale, yo solo ordeno las ideas.
+
+## resposta-pronta-para-pedido-de-desconto | preços e descontos | respuesta lista para pedido de descuento
+J: dame una respuesta lista para cuando pidan descuento
+J: {robo}, escribe un texto estándar para pedido de descuento
+J: Titan, necesito una frase para negar un descuento con educación
+J: ¿cuál es el mensaje modelo para quien pide descuento?
+J: quiero una respuesta elegante cuando piden descuento
+J: ¿cómo respondo sin ofender cuando piden descuento?
+J: resposta pronta para quando pedirem desconto, {robo}
+J: ayúdame a tener un guion para pedidos de descuento
+J: una frase firme y amable para decir no al descuento
+J: necesito un texto para quien insiste en descuento
+J: {robo} arma un modelo de respuesta para descuento
+J: ¿cómo decir que el precio es fijo, con clase?
+J: quiero una respuesta que mantenga al cliente cerca
+J: sugiéreme palabras para negociar sin ceder
+J: ¿puedes darme una respuesta para el pedido de descuento por pago al contado?
+R: Puedo prepararla, señor. ¿Prefiere una respuesta que mantenga el precio o una que abra alguna posibilidad?
+R: Claro. Un texto cortés, firme y sin pedir disculpas. Puedo escribir varias versiones para que elija.
+R: Entendido. El tono ideal valora al cliente y explica el valor de la pieza. ¿Quiere que empiece?
+R: Con gusto. Dígame si la respuesta es para un mensaje escrito o para una conversación en la tienda.
+R: Buena idea tener un guion. Preparo opciones y usted las adapta a su estilo.
+R: Puedo ayudar. Sugiero algo como agradecer el interés y reforzar lo que ofrece la pieza.
+R: Vamos con elegancia, señor. Escribo una versión corta y otra algo más cálida.
+R: Bien. Antes dígame si hay alguna condición en la que usted aceptaría negociar.
+R: Es fácil de hacer. ¿Qué tono prefiere: más formal o más cercano?
+R: Claro que sí. La respuesta nunca promete descuento, solo deja la puerta abierta a la conversación.
+
+## black-friday-vale-a-pena | preços e descontos | si vale la pena el Black Friday
+J: ¿vale la pena hacer Black Friday en la tienda?
+J: {robo}, ¿qué opinas de participar en el Black Friday?
+J: Titan, ¿el Black Friday combina con una tienda de lujo?
+J: ¿tu opinión sobre la promoción de Black Friday?
+J: ¿entro o no entro al Black Friday?
+J: ¿el Black Friday ayuda o perjudica la imagen de la marca?
+J: ¿vale a pena a Black Friday, {robo}?
+J: ayúdame a decidir sobre el Black Friday
+J: ¿debo hacer algo distinto en el Black Friday?
+J: pros y contras de entrar al Black Friday
+J: {robo} pensemos en el Black Friday
+J: ¿cómo participar sin quemar la marca?
+J: ¿el cliente espera descuento de Black Friday?
+J: ¿hay forma de hacer algo sutil para esa fecha?
+J: ¿puedo ignorar el Black Friday sin perder ventas?
+R: Buena pregunta, señor. Depende de lo que quiera proteger: la rotación o la imagen. ¿Qué pesa más ahora?
+R: Puedo listar pros y contras con calma. En el lujo, el riesgo es enseñar al cliente a esperar descuentos.
+R: Entendido. Hay un punto medio: algo discreto, como un detalle, sin bajar el precio. ¿Quiere pensarlo?
+R: Conviene analizar el margen antes de decidir. Preparo las cuentas de algunos escenarios.
+R: Ignorarlo también es una elección válida, señor. Resulta coherente con el posicionamiento.
+R: Claro. Si participa, sugiero una acción corta y controlada. ¿Quiere que la diseñe?
+R: La decisión es suya y apoyo cualquier rumbo. Antes, cuénteme qué siente usted sobre la fecha.
+R: Puedo ayudar. Primero miremos qué suele hacer la competencia del mismo nivel.
+R: Es prudente evaluar. Una acción mal medida puede costar más de lo que rinde.
+R: Con gusto. Dígame si prefiere crecer en volumen o mantener la exclusividad.
+
+## desconto-para-primeiros-compradores-do-site | preços e descontos | descuento para primeros compradores del sitio
+J: quiero dar descuento a quien compra en el sitio por primera vez
+J: {robo}, beneficio para la primera compra en línea, ¿qué opinas?
+J: Titan, descuento de bienvenida en el sitio, ¿cómo lo armo?
+J: ¿cuál es la idea de estreno para clientes nuevos del sitio?
+J: quería atraer gente nueva al sitio con un descuento
+J: ¿cómo incentivar la primera compra en línea?
+J: desconto para a primeira compra no site, ¿cómo lo armamos, {robo}?
+J: ayúdame a diseñar una oferta para compradores nuevos
+J: ¿vale la pena el descuento en el primer pedido?
+J: ¿cómo evito abuso en el descuento de primera compra?
+J: {robo} sugiere un incentivo para los que estrenan en el sitio
+J: quiero que el cliente nuevo pierda el miedo a comprar en línea
+J: ¿descuento de bienvenida u otro tipo de detalle?
+J: ¿cómo comprueba el cliente que es su primera vez?
+J: armemos una oferta para clientes nuevos
+R: Buena idea para ganar confianza, señor. Podemos pensar en un descuento o en un detalle. ¿Qué prefiere?
+R: Puedo ayudar. El cuidado es impedir que la misma persona lo use varias veces. Definamos una regla.
+R: Entendido. Preparo una propuesta con el beneficio y las condiciones. Usted aprueba antes de que valga.
+R: Claro. La primera compra en el sitio pide seguridad, no solo precio. ¿Quiere incluir un mensaje de bienvenida?
+R: Vale probar con cuidado, señor. Reviso el efecto en el margen antes de cualquier lanzamiento.
+R: Con gusto. Dígame si el beneficio vale para cualquier pieza o para algunas.
+R: Puedo armarlo. También sugiero un plazo corto, para crear la decisión sin presionar de más.
+R: Buena pregunta. El cliente nuevo valora la claridad. Reglas simples y visibles ayudan.
+R: Bien. No se activará nada sin su sí. ¿Cuál es el objetivo principal de la oferta?
+R: Conversemos. Un detalle bien pensado conquista sin desvalorizar la tienda.
