@@ -6,5 +6,10 @@
  "quem": "ESBOCO",
  "em": "2026-12-12 01:54:15",
  "modelo": "sonnet",
- "estudo": true
+ "estudo": true,
+ "nota": {
+  "nota": "certo",
+  "porque": "conferido pela ESBOCO: arquivo e contas do resumo batem",
+  "em": "2026-12-12 02:21:04"
+ }
 }
