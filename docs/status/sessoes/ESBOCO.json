@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o molde do estudo (1b–1d, dono 12/12 05:32 'Sim') e juntar o colhido na memória",
- "arquivos": [
-  "work/stella/cerebro/estudo.py",
-  "work/stella/cerebro/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797064820.7673397,
+   "r": "O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM"
+  },
   {
    "t": 1797052883.273593,
    "r": "A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797028652.8542342,
    "r": "estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)"
-  },
-  {
-   "t": 1797028429.7384703,
-   "r": "estudo do Argus de hoje peça por peça guardado no esboço sessoes-potenciadas (só leitura, nada mudou)"
   }
  ],
  "leu": 1797038070.854811,
