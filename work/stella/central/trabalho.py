@@ -146,7 +146,6 @@ def valida(p):
 # O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
 # pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o olho–PC, o ramo pc/<papel>/<id>, o resultado no ramo).
 LOCAIS = os.path.join(SESSOES, 'pedidos')
-CHAMADA = dict({p.lower(): p for p in PAPEIS}, ideias='ESBOCO')   # o nome dito no chat → o papel (a mesma lista); "Ideias" = a ESBOCO (dono 11/12 18:07)
 _SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
 
 
@@ -158,8 +157,9 @@ def chamadas(texto):
     out = []
     for parte in _SEP.split(n):
         w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
-        if w not in CHAMADA: break
-        if CHAMADA[w] not in out: out.append(CHAMADA[w])
+        p = casa.olho(w)   # o nome dito → o papel (a regra única da casa: acento e o apelido "Ideias")
+        if p not in PAPEIS: break
+        if p not in out: out.append(p)
         if ',' not in n: break
     return out
 

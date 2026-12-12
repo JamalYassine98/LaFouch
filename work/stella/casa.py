@@ -36,6 +36,13 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
 OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
+APELIDOS = {'IDEIAS': 'ESBOCO'}   # "Ideias" chama a ESBOCO (dono 11/12 18:07)
+def olho(nome):
+    """o nome de uma sessão como foi dito ou escrito ("Esboço", "esboco", "Ideias") → o papel dela (ESBOCO). UM lugar só: sem acento, em
+    maiúsculas, com o apelido (11/12 22:02: o motor escreveu "Esboço", o "ESBOÇO" não estava nos OLHOS e o recado se perdeu calado)."""
+    import unicodedata
+    n = ''.join(c for c in unicodedata.normalize('NFD', str(nome or '')) if unicodedata.category(c) != 'Mn').strip().upper()
+    return APELIDOS.get(n, n)
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""

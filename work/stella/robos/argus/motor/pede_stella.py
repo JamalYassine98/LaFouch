@@ -169,7 +169,7 @@ def _mesma_resposta(a, b):
     return ac(a) == ac(b) and num(a) == num(b)
 
 
-PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar)|respondo assim que', re.I)   # a promessa de buscar o fato
+PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|respondo assim que|\b(avisei|chamei|enviei|mandei)\b|\bfo(i|ram) enviad', re.I)   # a promessa de buscar o fato — e o "já avisei/enviei" sem recado nem chamada (mesa 11/12 22:02: "Avisei a Esboço" e nada saiu)
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
@@ -250,11 +250,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     acoes = [x for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
     if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
-    ch = {'sessao': ch['sessao'].upper(), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
-          and ch['sessao'].upper() in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
+    ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
+          and casa.olho(ch['sessao']) in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
     rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
-    rc = {'sessao': rc['sessao'].upper(), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
-          and rc['sessao'].upper() in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
+    rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
+          and casa.olho(rc['sessao']) in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
     if t and not ch and not rc and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém (mesa 08/12 20:10) = promessa falsa: diz a verdade
         t = 'Não sei isso agora, senhor, e não chamei nenhuma sessão para conferir. Pergunte de novo que eu chamo.'
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
