@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "parte 1 por dentro: o Argus atende sem a reunião (marca viva, saída limpa, um corpo até o fim)",
- "arquivos": [
-  "work/stella/central/lugar.py",
-  "functions/stellamesa.js",
-  "functions/index.js",
-  "tools/regras-teste.py",
-  "database.teste.rules.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797116495.9878464,
+   "r": "o Argus atende sem a reunião: marca viva + saída limpa + um corpo até o fim (função e regras no TESTE); falta o 4 (quem pegou)"
+  },
   {
    "t": 1797115989.9601934,
    "r": "esboços nas Pendências (esperando o dono)"
@@ -44,10 +42,6 @@
   {
    "t": 1797106331.7998285,
    "r": "um Argus para mesa e chat (funções no teste) + a fala do olho no chat + B14 no app v688 (Teste)"
-  },
-  {
-   "t": 1797102733.170776,
-   "r": "colheita: as repetidas viraram uma (10.739 → 9.476, backup-2026-12-12-antes-juntar-repetidas; leitor sem mexer). Medida: medir.py baixou (29,0%) por causa de 19,7% de frases repetidas no treino; nas nunca vistas 33,3% → 36,4%, categoria 59,6%. Espera o dono: medir só as nunca vistas? depois matéria 2"
   }
  ],
  "leu": 1797100947.3037195,
