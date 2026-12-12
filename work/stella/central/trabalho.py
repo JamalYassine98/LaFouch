@@ -195,10 +195,12 @@ def locais(pasta=None):
     return L
 
 
-def pedidos(raiz, pasta_locais=None):
-    """os pedidos que estão no main (o canal é o mesmo dos recados) + os do chat do app (a pasta local)."""
-    _g(raiz, 'fetch', '-q', 'origin', 'main', '+refs/heads/pc/*:refs/remotes/origin/pc/*')
+def pedidos(raiz, pasta_locais=None, so_locais=False):
+    """os pedidos que estão no main (o canal é o mesmo dos recados) + os do chat do app (a pasta local). so_locais = só os da pasta local
+    (o corpo da nuvem, 12/12: os do main ainda são do olho-nuvem do GitHub até a parte 2 de juntar a casa nuvem)."""
     L = locais(pasta_locais)
+    if so_locais: return L
+    _g(raiz, 'fetch', '-q', 'origin', 'main', '+refs/heads/pc/*:refs/remotes/origin/pc/*')
     for f in _g(raiz, 'ls-tree', '--name-only', 'origin/main', PASTA + '/').stdout.split():
         if not f.endswith('.json'): continue
         try: L.append(json.loads(_g(raiz, 'show', 'origin/main:' + f).stdout))
@@ -207,8 +209,10 @@ def pedidos(raiz, pasta_locais=None):
 
 
 def resultado(raiz, p):
-    """o resultado que está no ramo do pedido (o que o olho–PC já contou), ou None."""
+    """o resultado que está no ramo do pedido (o que o olho–PC já contou), ou None. O ramo do GitHub primeiro; sem ele, o ramo LOCAL do
+    trabalho (lf-<ramo>): o corpo da nuvem não empurra para o GitHub (12/12, juntar a casa nuvem) e o resultado mora só aqui."""
     r = _g(raiz, 'show', 'origin/%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
+    if r.returncode: r = _g(raiz, 'show', 'lf-%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
     try: return json.loads(r.stdout) if r.returncode == 0 else None
     except ValueError: return None
 
@@ -429,17 +433,17 @@ _VOLTA = globals().get('_VOLTA') or threading.Lock()   # o laço do plantão (de
                                                        # olha: uma volta por vez, senão os dois começam o mesmo pedido
 
 
-def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print):
+def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print, so_locais=False):
     """uma volta: fecha o que terminou, para o que o dono mandou parar (ou passou do tempo) e começa o que é novo. Nunca levanta erro."""
-    with _VOLTA: return _olha(raiz, claude, pasta_sessoes, avisa)
+    with _VOLTA: return _olha(raiz, claude, pasta_sessoes, avisa, so_locais)
 
 
-def _olha(raiz, claude, pasta_sessoes, avisa):
+def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
     raiz = raiz or casa.raiz(); feitos = []
     for pid, e in list(_RODANDO.items()):
         if e['proc'].poll() is not None: feitos.append((pid, _fecha(pid)))
         elif time.time() - e['t'] > TEMPO_MAX: para(pid, 'passou de %d min' % (TEMPO_MAX // 60)); feitos.append((pid, 'parado'))
-    try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'))
+    try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'), so_locais)
     except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
     for bruto in L:
         try: p = valida(bruto)

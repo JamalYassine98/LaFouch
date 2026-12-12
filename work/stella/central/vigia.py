@@ -316,7 +316,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')
         if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
             diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))   # no CHAT, quem entrega é a ponte (ponte_stella.responde)
-        if rp.get('chama'):   # o Argus chamou o olho certo: o pedido vai ao PC agora e a resposta chega na mesa quando a sessão conferir
+        if rp.get('chama') and S is not None:   # na MESA: o Argus chamou o olho certo e a resposta chega na mesa quando a sessão conferir
+            # (no CHAT e no escritório, quem pede é a conversa — ponte_stella.conversa — e a resposta chega pelas pendentes, como a do recado)
             threading.Thread(target=chama_olho, args=(rp['chama'], texto, fala, log), daemon=True).start()
         if rp.get('acao') and len(acoes) > 1:   # B2: os passos em ordem, cada um conferido; o "Feito" só quando todos deram
             import queue
@@ -356,12 +357,13 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
     """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao olho–PC da sessão (pelo plano primeiro; o plantão
     roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
     import trabalho as T
-    s = ch['sessao']
+    s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)
     try: pid = (pede or T.pede_local)(s, OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa']), 'ARGUS')
     except Exception as e: fala('Senhor, não consegui chamar a %s agora (%s).' % (s, str(e)[:120])); return None
     log('o Argus chamou o olho %s: %s' % (s, pid))
     fim = time.time() + prazo
     while time.time() < fim:
+        if nuvem: import lugar; lugar.volta(log)
         time.sleep(espera)
         r = (resultado or T.resultado)(raiz or casa.raiz(), {'id': pid, 'papel': s})
         if not r or r.get('estado') not in T.ESTADOS_FIM: continue

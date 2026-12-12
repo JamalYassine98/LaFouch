@@ -569,18 +569,22 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
-    rc = r.get('recado')
-    if rc:   # O RECADO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu): vai à
-        # sessão de verdade — o pedido ao olho–PC dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta dela
-        # chega ao chat quando terminar. PC desligado = o pedido espera na caixa e a fala diz isso.
+    # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
+    # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
+    # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
+    # ela terminar (fecha_pendentes). No PC quem roda o olho é o plantão; na nuvem, o próprio corpo (lugar.volta).
+    rc, ch = r.get('recado'), r.get('chama')
+    pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
+               'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
+            ([(ch['sessao'], vigia.OLHO_TAREFA % (texto[:300], ch['tarefa']))] if ch else [])
+    if pedir:
         try:
-            i = trabalho.pede_local(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça '
-                                    'o que couber ao seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto), 'chat')
-            _pendente(CX, doc, [{'sessao': rc['sessao'], 'id': i}]); log('recado → pedido ao PC: %s' % i)
-            return None   # o MESMO caminho do "APP, …": a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
+            T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
+            _pendente(CX, doc, T); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
+            return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
-            falas.append('Senhor, não consegui entregar o recado à %s agora (%s).' % (rc['sessao'], str(e)[:120]))
+            falas.append('Senhor, não consegui chamar a %s agora (%s).' % (pedir[0][0], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala

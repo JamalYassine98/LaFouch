@@ -1,7 +1,7 @@
 # PROVA · O ARGUS CHAMA O OLHO (dono 08/12 18:17, na mesa: "Isso é o exemplo PERFEITO" — o Argus disse que a ESBOCO podia contar o mapa,
 # mas que "ainda não chama as sessões"): quando falta um FATO do projeto, ele mesmo pede ao olho–PC da sessão certa, espera e fala na
 # mesa o que ela achou, dizendo quem conferiu. Tudo de mentira (o cérebro, o PC e o resultado).
-import os, sys, json, tempfile, threading, time
+import os, sys, types, json, tempfile, threading, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/central'); sys.path.insert(0, L + '/work/stella/robos/argus/motor')
 import vigia as V, pede_stella as PS, escada
@@ -47,10 +47,15 @@ caso('o PC não respondeu no prazo: o Argus avisa que ainda não terminou', FALA
 # 3 · o atende liga tudo: a resposta "Vou pedir…" sai na hora e o olho é chamado
 CX = tempfile.mkdtemp(); FALAS.clear(); CHAMOU = []
 _co = V.chama_olho; V.chama_olho = lambda ch, t, f, l: CHAMOU.append(ch)
-V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='reuniao',
-         pensa=lambda *a: {'texto': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []})
-time.sleep(0.2); V.chama_olho = _co
+PENSA_CHAMA = lambda *a: {'texto': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []}
+V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='reuniao', pensa=PENSA_CHAMA, S=types.SimpleNamespace())
+time.sleep(0.2)
 caso('na mesa: o Argus diz que vai pedir e chama o olho', FALAS and 'Vou pedir à ESBOCO' in FALAS[0] and CHAMOU == [{'sessao': 'ESBOCO', 'tarefa': 'contar'}], (FALAS, CHAMOU))
+# no CHAT e no escritório (sem a sala) quem pede é a conversa (ponte_stella.conversa → pendentes): o atende não chama de novo (12/12)
+FALAS.clear(); CHAMOU.clear()
+r = V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='sala', pensa=PENSA_CHAMA)
+time.sleep(0.2); V.chama_olho = _co
+caso('no chat: o atende devolve o chamado à conversa e não chama ele mesmo', CHAMOU == [] and r.get('chama') == {'sessao': 'ESBOCO', 'tarefa': 'contar'}, (CHAMOU, r.get('chama')))
 # 4 · O RECADO (dono 09/12 04:44: "Argus, você consegue avisar a Esboço que acabou a luz?" → ele dizia que não chama as sessões)
 escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei a ESBOCO, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'esboco', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
 ferramentas.antecipa = lambda m: []
