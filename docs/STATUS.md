@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço do chat no jeito do WhatsApp | work/esbocos/chat-novo |
 
 ## Fila
 
