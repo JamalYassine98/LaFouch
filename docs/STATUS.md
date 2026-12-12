@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço da parte 1 (peso e variação) da colheita valendo | work/esbocos/stella-estudo/ESBOCO.md |
 | NUVEM | Peça 1 da mesa: lista única de sessões (functions/sessoes.json) ao lado das antigas | functions/sessoes.json, functions/sala.js, functions/mesa.js, functions/teste-sala.js, tools/regras-teste.py, firestore.rules, firestore.teste.rules, work/stella/casa.py |
 
 ## Fila
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 08:57 — ESBOCO: esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita
 - 12/12 08:40 — ESBOCO: O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM
 - 12/12 05:21 — ESBOCO: A COLHEITA (dono 11/12 22:05-22:20): olhos do PC 2→5 (estudo ao lado de estudo), teto da nuvem 70; 99 pedidos (voltas 3-6, passo 2: 150 vereditos, passo 3: tudo conferido), todos com nota; juntado em colheita/juntado (10.909 situações, colhido não julgado). Nada entrou na memória da Stella: espera o molde (1b-1d) e o dono
 - 12/12 01:41 — ESBOCO: mesa: recado volta (casa.olho + caminho do APP), PC não se acha nuvem, versão/mudou hoje pelo origin/main — provados no app
@@ -350,7 +350,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 11/12 23:21 — ESBOCO: o motor de pensar do PC saiu de vez da escada (degrau, conversa_qwen, tetos, a vez da placa → obsoletos); só compilado, nenhuma prova rodada; falas 284–292 guardadas (os olhos são ferramentas do Argus e não nascem)
 - 11/12 22:57 — ESBOCO: o novo Argus parte 2: IDEIAS fora das listas (casa.OLHOS, pede_stella), olhos-ferramenta num lugar (ferramentas.py), nota-pc/notas, tokens do olho parado, interpretações dos 18 assuntos (todas a confirmar), mapa sem a linha velha; só compilado, nenhuma prova rodada; falta juntar a 1b (pede o PC e o teste do dono)
 - 11/12 22:50 — ESBOCO: o novo Argus parte 1: bateria nova (G≥R ou pausa), planos com interpretação/como-fazer/mapa/cartão, nascer pelo cartão (instrucao, FENIX.md, regra 1e), PAPEIS/CHAMADA da casa; só compilado, nenhuma prova rodada; falta o caminho único dos olhos-ferramenta
-- 11/12 22:37 — ESBOCO: estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
 - 08/12 14:19 — PC: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado

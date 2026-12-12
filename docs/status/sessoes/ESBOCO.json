@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço da parte 1 (peso e variação) da colheita valendo",
- "arquivos": [
-  "work/esbocos/stella-estudo/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797065842.8209028,
+   "r": "esboço da parte 1 da colheita valendo (peso e variação) — esperando o dono; medido: ~10 s por mensagem para ler a memória com a colheita"
+  },
   {
    "t": 1797064820.7673397,
    "r": "O MOLDE DO ESTUDO 1b–1d (dono 12/12 05:32 'Sim') feito por dentro: tipo regra|frase, concordam = mesma coisa, aprende.cortesia (pt+es), item frase → caderno do colhido; prova_estudo 59/59, prova_aprende 114/114. A colheita (9.832 itens) entrou na cópia do PC; a nuvem recusou (403: firestore.rules sem 'colhido') — recado à NUVEM"
@@ -40,23 +42,19 @@
   {
    "t": 1797029445.346507,
    "r": "o novo Argus parte 1: bateria nova (G≥R ou pausa), planos com interpretação/como-fazer/mapa/cartão, nascer pelo cartão (instrucao, FENIX.md, regra 1e), PAPEIS/CHAMADA da casa; só compilado, nenhuma prova rodada; falta o caminho único dos olhos-ferramenta"
-  },
-  {
-   "t": 1797028652.8542342,
-   "r": "estudo da conferência completa/inteligente e das sessões na mesa guardado no esboço (só leitura)"
   }
  ],
  "leu": 1797065720.110802,
  "bateria": {
-  "C": 170133,
+  "C": 177744,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 0,
-  "N": null,
-  "passos": 17,
+  "G": 2116,
+  "N": 1189.9,
+  "passos": 26,
   "renascer": false,
   "motivo": null,
-  "em": 1797065760.9955683
+  "em": 1797065842.8365633
  }
 }
