@@ -21,7 +21,7 @@ def _casos(busca, robo):
 
 def _mudou_hoje(busca, robo):
     import consulta; st = consulta.status() or ''
-    try: g = subprocess.run(['git', '-C', R, 'log', '--since=midnight', '--format=%h %s', '-n', '12'], capture_output=True, text=True, timeout=10).stdout.strip()
+    try: g = subprocess.run(['git', '-C', R, 'log', casa.ref(R), '--since=midnight', '--format=%h %s', '-n', '12'], capture_output=True, text=True, timeout=10).stdout.strip()
     except Exception: g = ''
     return (st + ('\nO que foi enviado hoje:\n' + '\n'.join('- ' + l[:160] for l in g.splitlines()) if g else '')).strip()
 

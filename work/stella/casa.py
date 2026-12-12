@@ -48,6 +48,14 @@ def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
     return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
 
+def ref(r=None):
+    """o código que esta cópia RODA, para o git: o PC atualiza as peças com "checkout origin/main -- <peças>" e a HEAD dele fica parada
+    (mesa 11/12: "versão 5b6653c81" e "o que mudou hoje" de 07/12) — então é o origin/main; numa cópia sem ele, a HEAD. Um lugar só."""
+    import subprocess
+    try: ok = subprocess.run(['git', '-C', r or raiz(), 'rev-parse', '--verify', '-q', 'origin/main'], capture_output=True, timeout=10).returncode == 0
+    except Exception: ok = False
+    return 'origin/main' if ok else 'HEAD'
+
 def raiz():
     if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')
     return _RAIZ

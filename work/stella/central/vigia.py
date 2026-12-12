@@ -257,7 +257,7 @@ def quem_sou():
     nuvem = bool(os.environ.get('STELLA_TRABALHO')); stella = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     try: versao = open(os.path.join(stella, 'VERSAO')).read().strip()   # a imagem da nuvem traz a versão escrita (central/nuvem/sobe.sh)
     except OSError:
-        try: versao = subprocess.run(['git', '-C', stella, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True, timeout=10).stdout.strip()
+        try: versao = subprocess.run(['git', '-C', stella, 'rev-parse', '--short', casa.ref(stella)], capture_output=True, text=True, timeout=10).stdout.strip()
         except Exception: versao = ''
     ponte = sys.modules.get('ponte_stella'); visto = getattr(ponte, '_MT', {}); inicio = getattr(ponte, '_INICIO', _NASCI)
     velhos = []
