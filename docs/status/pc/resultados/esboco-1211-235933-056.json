@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:14:48",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.64,
+  "cinco_horas": 0.39,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:21:50",
+ "minutos": 6.9,
+ "resumo": "Conferi as 318 situações de lulinet-trabalho das voltas 4 e 5, em português e espanhol. O resultado está commitado e enviado, sem push forçado, no ramo `lf-pc/esboco/esboco-1211-235933-056`.\n\nLi todas as respostas. O script de casos óbvios (dígitos, moeda, horas, nomes próprios) quase não achou fato inventado; o que saiu veio da leitura. O arquivo em espanhol segue a mesma ordem e as mesmas situações do português. Apliquei as marcas do português ao espanhol conferindo o texto de cada resposta marcada. Em 3 situações o espanhol não tem o defeito do português e fiquei com o que vale em cada língua.\n\n**Resultado** (`work/esbocos/stella-estudo/colheita/conferido/novo-lulinet-trabalho.jsonl`, 100 linhas):\n- **Situações lidas:** 318.\n- **Situações que mudam:** 100.\n- **Respostas tiradas:** 163. Os motivos:\n  - Promessa de voltar ou avisar depois.\n  - Prometem \"continuamos de onde paramos\", que seria memória da conversa.\n  - Supõem que o robô recebe foto.\n  - Supõem gênero: criança menina, presenteado mulher, idoso mulher, amigo homem.\n  - Mandam \"respirar\".\n  - Prometem disponibilidade (\"amanhã\", \"sempre\") ou garantem ao cliente que o robô aprende.\n  - Dizem \"este pedido\" sem pedido nenhum.\n- **Situações que saem inteiras:** 4. São \"atende por voz?\" e \"me avisa quando ficar pronto?\", cada uma em português e em espanhol. Só se respondem com fato do sistema.\n- **Categorias corrigidas:** 0.\n- **Ao dono:** 4. São duas situações, cada uma em português e em espanhol:\n  - \"Quem é você / é robô / o que você faz / como te chamar\" pode ficar em \"sobre o próprio robô\" (de todos) ou no ofício.\n  - \"Cliente some no meio\" mistura quem chama (\"ainda aí?\") com quem volta.\n\n**Achado geral, que não entrou como linha:** a volta 5 em português trata quase toda situação por \"o senhor\", em 94 das 102 situações. Isso supõe um cliente homem, e o espanhol usa \"usted\", que é neutro. Só marquei os casos em que os jeitos mostram uma mulher. O dono deve decidir se \"o senhor\" fica como tratamento padrão. Isso não vale só para a volta 5: o português da volta 4 usa \"bem-vindo\" e \"recebê-lo\" no masculino genérico.\n\n**Provas e testes:** não rodei nenhum, como o pedido mandava. Não mexi em nada fora da pasta indicada. O ramo de status tem um arquivo de resultado do PC já mexido antes de eu começar, e deixei como estava. Não precisa de nada da sessão da nuvem nem do dono, a não ser as decisões acima.",
+ "voltas": 41,
+ "custo_usd": 1.5992343999999998,
+ "tokens": {
+  "input_tokens": 80,
+  "cache_creation_input_tokens": 187908,
+  "cache_read_input_tokens": 4512224,
+  "output_tokens": 1329,
+  "falas": 40
+ }
 }
