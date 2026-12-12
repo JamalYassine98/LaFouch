@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "a organização de todas as funções pelo fluxograma (esboço)",
+ "agora": "a mudança de lugar: a memória numa pasta só",
  "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+  "work/stella/cerebro",
+  "work/stella/memoria",
+  "work/stella/conhecimentos"
  ],
  "ultimas": [
   {
