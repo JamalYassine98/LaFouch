@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 23:51:12",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.63,
+  "cinco_horas": 0.32,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 00:04:35",
+ "minutos": 13.2,
+ "resumo": "Entreguei a volta 5 do Laulinet (trabalho): 104 situações novas em cada língua, commitadas e enviadas no ramo `lf-pc/esboco/esboco-1211-232106-512`.\n\n**Arquivos**, em `work/esbocos/stella-estudo/colheita/volta-5/`:\n- `laulinet-trabalho-pt.jsonl`: 104 situações.\n- `laulinet-trabalho-es.jsonl`: as mesmas 104, com as mesmas chaves.\n\n**Por grupo:**\n- o teste de leitura: 26\n- cuidar dos mais velhos com paciência: 27\n- receber e encerrar: 27\n- as dúvidas do cliente: 24\n\n**Conferência feita com python3** (não rodei provas nem testes do projeto):\n- Todas as linhas são JSON válido, com 15 jeitos diferentes e 10 respostas diferentes.\n- Nenhum dígito nas respostas, nenhuma com mais de 25 palavras, nenhuma usa \"senhor\" ou \"señor\" (o cliente é tratado por \"você\"/\"usted\").\n- Nenhuma chave repete dentro dos arquivos, das 986 do `chaves.txt` ou das 57 da volta 4. Duas colidiram e foram renomeadas.\n- Nos jeitos em espanhol, retirei os que traziam palavras em português, que só ficam nos jeitos em português. Faltou ver se os 15 jeitos de cada situação ficaram naturais depois da remoção. Os jeitos com `{robo}` são montados por padrões automáticos sobre os jeitos escritos à mão, então são variações de pontuação e posição do nome, não frases novas.\n\n**Ficou de fora:** tudo o que só se responde com um fato (preço, prazo, resultado do teste, dados do cliente, senha). Também deixei de fora \"chegou sem saber o que pedir\", porque a volta 4 já tem uma situação de sentido igual.\n\nNão toquei em nada fora da pasta indicada e não rodei `tools/status.py`. Nada precisa do dono.",
+ "voltas": 41,
+ "custo_usd": 2.0769949000000003,
+ "tokens": {
+  "input_tokens": 66,
+  "cache_creation_input_tokens": 147393,
+  "cache_read_input_tokens": 3968809,
+  "output_tokens": 1205,
+  "falas": 33
+ }
 }
