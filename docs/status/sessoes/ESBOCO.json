@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço do chat: fechado = a linha da conversa",
+ "arquivos": [
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797118813.1765184,

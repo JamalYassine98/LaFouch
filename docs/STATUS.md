@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço do chat: fechado = a linha da conversa | work/esbocos/chat-novo |
 
 ## Fila
 
