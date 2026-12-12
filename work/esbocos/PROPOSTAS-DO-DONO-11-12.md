@@ -1239,3 +1239,7 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 329 · 12/12 (a fênix da ESBOCO) · Contexto: o esboço da colheita na memória refeito pela ficha; a 1ª pergunta: Luna e Lana falando com o dono na mesa usam só as situações "para o dono" e as de todos (as de cliente ficam para o atendimento de verdade)?
 > Assim no app elas podem usar tudo, no site é o atendimento para cliente
+
+330 · 12/12 (a fênix da ESBOCO) · Contexto: a 2ª pergunta (a resposta que o dono ensinou manda sobre as colhidas?); o dono não entendeu, a sessão explicou com o bom-dia: (1) só a dele, sempre "Bom dia, senhor." · (2) a dele no sorteio junto com as ~10 colhidas, variando mais.
+> Não entendi?
+> A opção 2

@@ -60,6 +60,7 @@
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — o sim à parte 1 (o peso e a variação), feita no mesmo dia · toca: todos) “Excelente pode continuar” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 323
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — a ordem nova: (1) peso e variação (feito) → (2) A JUNÇÃO → (3) a colheita na memória, pela ficha do leitor → (4) a régua (a escola) · toca: todos) “Recomendo atualizar, antes da colheita” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 328
 - [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — o para quem da colheita na memória: no app Luna e Lana usam as situações para o dono e para o cliente; no site só as de cliente · toca: lulinet, laulinet) “Assim no app elas podem usar tudo, no site é o atendimento para cliente” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 329
+- [decidida] decisão (12/12/2026 · sessão ESBOCO (fênix) — a resposta que o dono ensinou entra no sorteio junto com as colhidas da mesma situação (não manda sozinha) · toca: todos) “A opção 2” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 330
 
 ## a memória em três partes e a memória dos planos
 - [implementada] proposta (11/12/2026 12:53 · sessão ESBOCO, no app do Claude · toca: todos) “Falta então uma terceira parte: a memória dos PLANOS: e a que vocês podem usar” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 170
