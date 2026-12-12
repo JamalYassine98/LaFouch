@@ -611,3 +611,18 @@ Achados (só o que foi lido; nada mudado):
 - V. O formato do Firestore (python ↔ nuvem) está escrito à mão em vários lugares: para a nuvem em ponte._fs, aovivo._v, setor_app/ao_vivo e central/video.py; da nuvem em casos._valor, central/ponte_stella._v, setor_app/ao_vivo e cerebro/cotas.py. E o motor/aovivo tem o seu próprio pedido de crachá (login, gcloud print-identity-token), separado do central/lugar.passe.
 RESUMO DO ESTUDO (para a proposta, que ainda NÃO foi feita): a conferência das TELAS é grande, provada por ela mesma (autoprova) e quase toda medida por código — o modelo certo. A conferência do TEXTO (confere.parte) é a fraca: compara texto em vez de medir, não tem autoprova, e não usa o que o código já sabe (caminhos.telas, retratos, mapa das telas). Os duplicados (B, E, F, J, K, N, P, Q, U, V) são de organização e não mudam o que se confere.
 
+
+## JUNTAR A CASA NUVEM (dono 12/12 15:28: "É UM ÚNICO argus, uma única stella, e eles podem funcionar no pc mais fortes ou na nuvem"; "vamos juntar")
+Lido inteiro: central/nuvem/{Dockerfile, sobe.sh, mesa.py} · robos/argus/nuvem/{Dockerfile, sobe.sh, entrada.py, acompanha.sh} · .github/workflows/{olho-nuvem, stella-argus, argus-android, argus-nuvem}.yml · central/{olho_nuvem, lugar}.py · functions/{stellamesa, ambiente}.js e o stellaMesa do index.js.
+Hoje a casa nuvem tem QUATRO máquinas e DOIS projetos:
+- stella-mesa (Google, lafouch-stella, 1 vCPU): a conversa e o escritório; acordada pelas funções stellaMesa/stellaRelatorio; nasce do main; SEM o programa dos olhos (sem Node, sem Claude Code) e SEM o plano no cofre ligado.
+- stella-argus (Google, lafouch-teste, 4 vCPU, imagem do Playwright com Node): só a conferência (porta); ligada à mão pelo stella-argus.yml.
+- olho-nuvem (GitHub): os olhos (claude -p, plano primeiro); acordado pelo push em docs/status/pc ou o relógio de 15 min.
+- argus-android / argus-nuvem (GitHub): o Android emulado e o Firebase da completa.
+- Os dados: o cérebro, a memória, as cotas e o cofre no lafouch-stella; a conversa (pedidos, salas, presença, funções) no lafouch-teste ("passo 5" nunca feito).
+O furo de hoje: o Argus da mesa (stella-mesa) chama o olho pelo pede_local = uma pasta que só o PC lê; com o PC desligado, ninguém pega.
+O PLANO (em partes, cada uma testada no app):
+1. UMA máquina na nuvem: a stella-mesa vira o corpo inteiro — a imagem com Node + Claude Code (a do Playwright, que o stella-argus já usa), o plano do cofre ligado (plano primeiro, créditos depois), e o Argus chama o olho NA MESMA MÁQUINA (o olho_nuvem.roda que já existe), sem caixa. Teste: perguntar no celular e a resposta voltar.
+2. Os pedidos das sessões (status.py pede-pc → docs/status/pc) acordam a MESMA máquina (o robô do GitHub só a acorda, segundos); saem o olho-nuvem.yml e o relógio de 15 min; a conferência (entrada.py) vira um papel da mesma máquina e sai o stella-argus separado.
+3. UMA casa no Google: a conversa (pedidos, salas, presença, funções) passa do lafouch-teste para o lafouch-stella (o passo 5) — mexe no app; vai por último.
+Limite que não muda: o Android emulado precisa de KVM, que o Cloud Run não tem — fica no PC (ou no GitHub quando o dono pedir a completa). O Firebase emulado cabe na máquina da nuvem.
