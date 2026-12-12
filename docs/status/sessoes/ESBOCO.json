@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "análise do Argus (estrutura, o que falta, o que melhorar)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797074292.9311044,
+   "r": "análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)"
+  },
   {
    "t": 1797073371.4748027,
    "r": "decisão guardada: a regra dos planos na nuvem liberada (fala 334)"
@@ -40,23 +42,19 @@
   {
    "t": 1797069363.0695274,
    "r": "a junção feita: aprende.junta (um senhor, um cumprimento, a mesma língua, frases inteiras), a fala do motor passa por ela; provas 131/131 e 25/25; não visto na mesa"
-  },
-  {
-   "t": 1797068302.8964715,
-   "r": "esboço da junção — esperando o dono"
   }
  ],
  "leu": 1797074231.0987408,
  "bateria": {
-  "C": 408671,
+  "C": 419887,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1634729,
-  "E": 11927,
-  "N": 38.0,
+  "G": 1720997,
+  "E": 12488,
+  "N": 36.3,
   "F": 4,
-  "passos": 253,
+  "passos": 260,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +74,9 @@
    0,
    2,
    0,
-   0
+   0,
+   7
   ],
-  "em": 1797074231.588884
+  "em": 1797074292.9692483
  }
 }
