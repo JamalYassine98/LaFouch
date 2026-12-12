@@ -209,3 +209,32 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
   pede o molde (1b–1d acima: o estado 'colhido' que a pronta() ignora), que espera o dono. As 181 situações das 3ªs voltas de lulinet-pt e
   laulinet-pt ficaram "sem-etiqueta" (não passaram pela separação).
 
+
+# A COLHEITA VALENDO · PARTE 1: O PESO E A VARIAÇÃO (ESBOCO 12/12, a fênix — esboço, ESPERANDO O DONO; nada implementado)
+# A ordem do dono (fala 322 → "Concordo"): (1) o peso e a variação → (2) a colheita na memória, cuidando da mistura → (3) a régua.
+# Lido por inteiro: cerebro/aprende.py, estudo.py, guarda.py, e quem chama (central/vigia.py: pronta() antes de qualquer cérebro).
+## O que foi MEDIDO (simulação, cópia local, sem a nuvem; a colheita juntada posta como fichas + lições: 10.909 fichas, 99.658 lições, 34 MB)
+- Cada mensagem: `pronta()` 4,0–4,6 s + `para_o_cerebro()` 5,5–6,1 s = ~10 s SÓ PARA LER A MEMÓRIA, antes de responder. Hoje (2 lições): instantâneo.
+- Com a nuvem é pior: `guarda.le` relê o caderno INTEIRO a cada 3 s (FRESCO), página por página — 34 MB = ~85 páginas, uma atrás da outra.
+## As raízes (o PESO)
+a) guarda.le não sabe se o caderno mudou: para saber, baixa tudo.
+b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nomes de TODAS as fichas (`_entende_lista`, `_achados`)
+   e de TODAS as lições (`pronta`, `_escolhe`) — 163 mil jeitos e 100 mil respostas relidos para cada "oi".
+## A proposta (melhorar o que existe; nada novo ao lado)
+1. guarda.py — O CARIMBO: toda gravação põe um carimbo (a hora) na 1ª página do caderno. Quem lê pergunta SÓ o carimbo (um pedido
+   pequeno); igual ao da cópia = usa a cópia, sem baixar nada. Mudou = baixa só as páginas que mudaram (já sabe mandar só elas).
+2. aprende.py — O MAPA DA MEMÓRIA, num lugar só: palavra → fichas que têm essa palavra num nome; ficha → as lições com resposta dela;
+   palavra → lições (para `_escolhe`). Feito UMA vez e refeito só quando o carimbo muda. `_entende_lista`, `_achados`, `pronta` e
+   `_escolhe` passam a perguntar ao mapa (olham só as fichas que têm as palavras ditas) — a conta de cada uma sai e fica a do mapa.
+## A VARIAÇÃO
+3. `pronta()` hoje pega sempre a 1ª que empata. Passa a: juntar TODAS as respostas da ficha que servem (a nota mais alta) e sortear
+   uma, NUNCA a mesma da última vez naquela ficha (se só houver uma, ela). A última fica guardada por ficha.
+4. Dois achados ao ler (consertos junto, mesma raiz): `aprende_do_uso` e `desaprende` chamam `pronta()` só para CONFERIR — e isso
+   conta um uso que não houve; e, com o sorteio, `desaprende` poderia aposentar outra resposta. Passam a usar a resposta que REALMENTE
+   saiu (a última guardada) e a conferir sem contar.
+## O que esta parte NÃO faz (é a parte 2, a mistura — achado ao medir)
+- "Hola Argus" casou 13 situações de 2 ofícios (Argus e Lulinet), em pt e es: as fichas não olham o ofício nem a língua. E o índice da
+  memória (`indice.da_casa`) copiaria as 100 mil respostas para a busca. Fica para a parte 2, com o desenho dela.
+## Como se confere (regra do dono: o teste vale no app de verdade)
+- Aqui só: compilar, prova_aprende.py e prova_cerebro_nuvem.py (uma vez cada) e a mesma medida acima — o alvo: ler a memória em
+  menos de 0,1 s por mensagem com as 100 mil lições. O teste que vale: o dono na mesa, depois da parte 2.
