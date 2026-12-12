@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:54:33",
  "onde": "pc",
  "modelo": "haiku",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.6,
+  "cinco_horas": 0.11,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:55:30",
+ "minutos": 0.8,
+ "resumo": "Resumo da colheita (ESBOCO–PC):\n\n- **Feito:** copiei a lista do estudo da Stella (`work/stella/cerebro/estudo.py`, `le()`) para `work/esbocos/stella-estudo/colheita/estudo-lista.jsonl`. A pasta `colheita` não existia, então criei.\n- **Quantidade:** 150 itens. Todos são da área **argus** (150); estado: 150 em `fila`.\n- **Git:** commit `baec4cb3b` só com esse arquivo, enviado para o ramo `lf-pc/esboco/esboco-1211-222720-922` (push sem força). O ramo atual é `lf-pc/…`, não `pc/esboco/…` como dizia o pedido; usei o ramo que já estava checado.\n- **Não fiz:** não mexi em outros arquivos, não rodei provas, não toquei em src/, www/, functions/, catalogo nem work/stella/, e não publiquei nada.\n- **Para o dono ou a sessão:** nada. Só observação: os itens são só do Argus, então se a colheita precisar de outras áreas, a lista não as tem.",
+ "voltas": 8,
+ "custo_usd": 0.014365820000000001,
+ "tokens": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 49647,
+  "cache_read_input_tokens": 299472,
+  "output_tokens": 46,
+  "falas": 6
+ }
 }
