@@ -1,0 +1,2 @@
+esboço pronto — esperando o dono (ESBOCO.md da stella-estudo, 'PARTE 2')
+A colheita na memória sem mistura: ofício, língua, para quem; jeito ambíguo vira dúvida para a régua; respostas 'colhida' só na resposta pronta; um caminho só (o caderno colhido sai).
