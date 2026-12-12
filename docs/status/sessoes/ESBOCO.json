@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "decisão do dono: o robô anota sozinho",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797073161.5202258,
@@ -44,17 +46,17 @@
    "r": "esboço da parte 2 da colheita valendo — esperando o dono"
   }
  ],
- "leu": 1797073124.8331604,
+ "leu": 1797073247.0529394,
  "bateria": {
-  "C": 381703,
+  "C": 386479,
   "B": 100475,
   "P": 170133,
   "R": 452806,
-  "G": 1207048,
-  "E": 10578,
-  "N": 42.8,
+  "G": 1250217,
+  "E": 10817,
+  "N": 41.9,
   "F": 4,
-  "passos": 215,
+  "passos": 219,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +74,9 @@
    0,
    0,
    0,
-   2
+   2,
+   0
   ],
-  "em": 1797073161.553251
+  "em": 1797073247.6183558
  }
 }
