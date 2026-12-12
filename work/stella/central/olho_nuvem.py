@@ -2,7 +2,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # OS OLHOS NA NUVEM (dono 09/12: "Sim! É a mesma lógica: tudo na nuvem e o PC é o potenciador" · "Sim use o github actions"; esboço
 # work/esbocos/olhos-nuvem). O MESMO pedido de sempre (docs/status/pc/<id>.json no main), o MESMO trabalho.py (a instrução, o ramo
 # pc/<papel>/<id>, o resumo) — só muda ONDE: quando o PC não pegou o pedido em ESPERA (está desligado), uma máquina do GitHub Actions
-# (.github/workflows/olho-nuvem.yml) o faz pelos CRÉDITOS da API (lá não existe o login do plano). O resultado leva onde="nuvem": o PC,
+# (.github/workflows/olho-nuvem.yml) o faz pela MESMA hierarquia do PC (dono 12/12 12:13: "precisa ser uma única hierarquia"): o PLANO
+# primeiro (o login do plano na nuvem = o CLAUDE_CODE_OAUTH_TOKEN do cofre da casa, feito pelo dono com `claude setup-token`) e os
+# CRÉDITOS só com o plano cheio — a mesma trabalho.conta/_fecha. O resultado leva onde="nuvem": o PC,
 # quando volta, não toca nesse pedido. Teto: o gasto de HOJE dos olhos na nuvem (somado dos resultados nos ramos) até TETO_USD.
 import os, time, json, subprocess
 sys.path.insert(0, casa.central()); import trabalho as T
@@ -53,8 +55,7 @@ def pendentes(raiz, agora=None):
 
 def roda(raiz, p, pasta):
     """um pedido inteiro aqui (em primeiro plano): começa, espera, fecha — pelos créditos."""
-    os.environ['STELLA_ONDE'] = 'nuvem'
-    T.conta = lambda *a, **k: 'api'                                  # na nuvem só há os créditos
+    os.environ['STELLA_ONDE'] = 'nuvem'   # (a conta é a do PC: trabalho.conta — o plano primeiro; o teto dos créditos é o da nuvem)
     T.teto_hoje = lambda *a, **k: TETO_USD; T.gasto_hoje = lambda *a, **k: gasto_hoje(raiz)
     est = T.comeca(raiz, p, claude=os.environ.get('STELLA_CLAUDE') or 'claude', pasta_sessoes=pasta)
     if est != 'rodando': return est
@@ -63,7 +64,7 @@ def roda(raiz, p, pasta):
         if time.time() - t0 > T.TEMPO_MAX: T.para(p['id'], 'passou de %d min' % (T.TEMPO_MAX // 60)); return 'parado'
         time.sleep(10)
     est = T._fecha(p['id'])
-    while est == 'rodando' and p['id'] in T._RODANDO:   # (a nuvem não tem plano: não há o "segue pelos créditos", mas espera por segurança)
+    while est == 'rodando' and p['id'] in T._RODANDO:   # o plano bateu no limite no meio: o MESMO trabalho segue pelos créditos (trabalho._fecha)
         time.sleep(10)
         if T._RODANDO[p['id']]['proc'].poll() is not None: est = T._fecha(p['id'])
     return est
@@ -71,7 +72,7 @@ def roda(raiz, p, pasta):
 
 def main(raiz=None, pasta=None, maximo=3):
     raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/olho-nuvem'
-    if not T._chave(): print('olho na nuvem: sem a chave da API (segredo ANTHROPIC_API_KEY) — nada a fazer'); return []
+    if not (T._plano_aqui() or T._chave()): print('olho na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
     feitos = []
     for p in pendentes(raiz)[:maximo]:
         if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje (US$ %.2f) foi atingido — o resto espera' % TETO_USD); break

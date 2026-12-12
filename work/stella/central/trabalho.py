@@ -81,6 +81,7 @@ def teto_hoje(agora=None):
 
 
 def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
+def _plano_aqui(): return bool(os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')) or os.path.isfile(os.path.expanduser('~/.claude/.credentials.json'))   # há um login do plano nesta máquina
 
 
 def creditos(agora=None, arq=None):
@@ -268,8 +269,9 @@ def comeca(raiz, p, claude=None, pasta_sessoes=SESSOES):
 def _lanca(pasta, p, info, qual, claude, pasta_sessoes=SESSOES):
     """roda o `claude -p` do pedido na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
     info.update(estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
-    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão
-    if qual == 'api': env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano)
+    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
+    # CLAUDE_CODE_OAUTH_TOKEN do cofre, o `claude setup-token` do dono — UMA hierarquia só, dono 12/12 12:13: "precisa ser uma única hierarquia")
+    if qual == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano; um login por vez)
     env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')

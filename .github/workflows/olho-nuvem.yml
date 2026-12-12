@@ -44,9 +44,12 @@ jobs:
       - name: O Claude Code
         if: steps.chave.outcome == 'success'
         run: |
+          # UMA hierarquia só (dono 12/12 12:13): o PLANO primeiro (o `claude setup-token` do dono, guardado no cofre) e os CRÉDITOS depois
+          L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null)
           K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null)
-          if [ -z "$K" ]; then echo "sem a chave no cofre da casa: o olho na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
-          echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"
+          if [ -z "$L$K" ]; then echo "sem o plano nem a chave no cofre da casa: o olho na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
+          if [ -n "$L" ]; then echo "::add-mask::$L"; echo "CLAUDE_CODE_OAUTH_TOKEN=$L" >> "$GITHUB_ENV"; echo "o plano: sim"; else echo "o plano: não está no cofre (só os créditos)"; fi
+          if [ -n "$K" ]; then echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"; fi
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
           git config --global user.name "Argus nuvem"; git config --global user.email "argus-nuvem@lafouch"
       - name: O navegador das provas (Playwright + Chromium, como no PC — o olho não instala nada sozinho)
