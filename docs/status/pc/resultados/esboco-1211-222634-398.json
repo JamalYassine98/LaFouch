@@ -8,8 +8,27 @@
  "comeco": "2026-12-11 22:27:53",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 49.97,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.59,
+  "cinco_horas": 0.05,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-11 22:34:34",
+ "minutos": 6.5,
+ "resumo": "Fiz os dois arquivos de \"datas\" (ofício \"todos\"), cada um com 52 situações novas, e o commit foi enviado ao ramo `pc/esboco/esboco-1211-222634-398`.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-4/`):\n- `todos-datas-pt.jsonl`\n- `todos-datas-es.jsonl`\n\nAs duas línguas têm as mesmas 52 chaves, na mesma ordem. 47 situações são para \"dono\" e 5 para \"cliente\".\n\n**Conferência em python3:**\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, todos distintos dentro da situação.\n- Nenhum dígito nas respostas e nenhuma resposta com mais de 25 palavras.\n- Nenhuma chave repetida, nem entre as 986 de `chaves.txt` nem dentro dos meus arquivos. O `chaves.txt` que usei tem 986 linhas.\n- Não rodei provas nem testes do projeto, como o pedido mandava.\n\n**Temas cobertos:**\n- Natal, Ano Novo e Páscoa, em vários ângulos.\n- Aniversários (do robô, de filho, de funcionário, da esposa).\n- Dia das Mães e dos Pais, com e sem saudade.\n- Feriados do Paraguai e do Brasil.\n- Carnaval, Finados, festa junina, Halloween e Black Friday.\n- Fim de mês, dia de pagamento, férias e recesso de fim de ano, feriadão e volta às aulas.\n\n**Pontos de atenção:**\n- Oito dos 15 jeitos de cada situação vêm de variações automáticas de sete frases escritas à mão: com ou sem {robo}, sem pontuação, abreviados. O espanhol misturado no pt também vem dessas frases.\n- Em cada situação, duas das 10 respostas são outra resposta com um \"Entendo.\" ou \"Muito bem.\" na frente (em es, \"Entiendo.\" e \"Muy bien.\"). A sessão pode querer revisar essas duas.\n- Escrevi o campo \"gerou\" como \"claude-sonnet-5-5\" e deixei de fora o campo \"grupo\", que é só do trabalho.\n\n**Ficou de fora:**\n- Situações que só se respondem com um fato (por exemplo, \"o senhor abre no feriado?\").\n- Datas muito parecidas com as 986 já colhidas, como `natal`, `ano-novo`, `dia-das-maes`, `dia-dos-pais` e `aniversario-do-dono`.\n\nNão preciso de nada da sessão nem do dono.",
+ "voltas": 19,
+ "custo_usd": 0.957514,
+ "tokens": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 81789,
+  "cache_read_input_tokens": 1182000,
+  "output_tokens": 1122,
+  "falas": 17
+ }
 }
