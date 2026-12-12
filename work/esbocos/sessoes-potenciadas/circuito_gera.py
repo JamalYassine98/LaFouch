@@ -112,7 +112,7 @@ trilha('M1372 1160 H1240', OURO); num(1352, 1160, 3)
 trilha('M1160 1160 H1122 V335 H1097', OURO, tracejado=True); num(1122, 900, 4)
 
 # ---------- COMPONENTES ----------
-chip(34, 140, 206, 150, OURO, '◉ DONO', ('o chat único (app LaFouch)', 'a voz (o microfone)', 'o app do Claude: os olhos', 'a DIGITAL muda a loja'), 17)
+chip(34, 140, 206, 150, OURO, '◉ DONO', ('o chat único (app LaFouch)', 'a voz (o microfone)', 'a mesa: até o Argus fazer tudo', 'a DIGITAL muda a loja'), 17)
 chip(34, 350, 206, 130, ROSA, '☺ CLIENTES · VISITAS', ('o site · o WhatsApp', 'a Lulinet atende', 'o teste de leitura', 'modo visita: só o público'), 14)
 chip(34, 530, 206, 120, OURO, '▤ A LOJA (oficial)', ('lafouch-2f6bd', 'clientes · vendas · catálogo', 'a Stella só LÊ'), 15)
 chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia da loja · livre'), 15)

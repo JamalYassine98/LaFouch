@@ -158,6 +158,7 @@
 - [espera] interpretação (11/12/2026 19:5x · sessão ESBOCO, a interpretação é da sessão) “Quem implementa testa o próprio trabalho (APP e SITE); a casa da Stella: a NUVEM implementa na nuvem e o PC implementa no PC. Não existe olho só para cuidar da Stella: as ferramentas já fazem isso de graça.” · fonte: falas 236, 238
 - [espera] interpretação (11/12/2026 19:5x · sessão ESBOCO, a interpretação é da sessão) “O "olho que conversa com o dono" (242–245) ficou resolvido de outro jeito: o dono fala com o próprio Argus (fala 262). A sessão entendeu assim; o dono não disse que a ideia do olho da conversa saiu.” · fonte: falas 242, 243, 244, 245, 262
 - [vale] como-fazer (11/12/2026 19:5x · sessão ESBOCO, a interpretação é da sessão) “work/esbocos/sessoes-potenciadas/ESBOCO.md — "O ARGUS DE HOJE, PEÇA POR PEÇA", item 5 (A) e item 7 (as quatro listas de olhos; a mesa por nome de sessão)”
+- [decidida] decisão (12/12 09:13 · chat ESBOCO — depois do fluxograma atualizado · toca: todos) “E por último, eventualmente as "sessões" já não precisaria eventualmente da mesa, já que o Argus faria literalmente tudo. (Isso é só quando ele estiver completo e funcionando)”
 
 ## um Argus só, olhos como ferramentas, e o Fênix guardando na memória
 - [elaborada] proposta (11/12/2026 18:13 · sessão ESBOCO, no app do Claude) “nova proposta, e se o argus for as 8 sessões, tipo você, e os olhos só são as suas multiplas mãos? o que acha?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 248
