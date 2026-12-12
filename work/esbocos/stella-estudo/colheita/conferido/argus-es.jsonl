@@ -1,0 +1,58 @@
+{"arq": "argus-es.jsonl", "linha": 3, "situacao": "cumprimentar-de-madrugada", "tira": [1, 9], "porque": ["presume um pedido de desculpas que a frase não fez", "presume agitação do dono que a frase não mostrou"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 4, "situacao": "reencontro-depois-de-muito-tempo", "tira": [4], "porque": ["presume um pedido de desculpas que a frase não fez"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 8, "situacao": "perguntar-se-esta-tudo-em-ordem", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "argus-es.jsonl", "linha": 21, "situacao": "pedir-desculpa", "tira": [7], "porque": ["presume uma 'carga' que o dono não disse"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 22, "situacao": "apontar-erro-do-robo", "tira": [5], "porque": ["presume um alarme falso que a frase não disse"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 28, "situacao": "confirmar-ordem", "tira": [2, 7], "porque": ["promessa de informar que a frase não pediu", "promessa de contar o que vir que a frase não pediu"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 30, "situacao": "perguntar-se-terminou", "tira": [8], "porque": ["tom de repreensão ('Paciência') a quem só perguntou"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 31, "situacao": "pedido-fora-do-oficio", "tira": [5, 7], "porque": ["cita o papel de quem implementa e promete conferir depois: promessa que a frase não pediu", "promete olhar quando estiver feito: promessa que a frase não pediu"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 33, "situacao": "pedir-ajuda", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es.jsonl", "linha": 36, "situacao": "brincadeira-leve", "tira": [6], "porque": ["diz que dorme pouco: contradiz o robô que nunca descansa e inventa fato sobre ele"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 39, "situacao": "esta-triste", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "argus-es.jsonl", "linha": 40, "situacao": "esta-preocupado", "tira": [5, 8], "porque": ["afirma que a preocupação é razoável sem saber do que se trata", "dá lição ('não decida com medo') que ninguém pediu"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 53, "situacao": "pedir-opiniao-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "argus-es.jsonl", "linha": 64, "situacao": "dono-apresenta-visita", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "argus-es.jsonl", "linha": 65, "situacao": "desconhecido-cumprimenta", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "argus-es.jsonl", "linha": 66, "situacao": "estranho-pede-algo", "tira": [2], "porque": ["conta a uma visita que a autorização é por digital (segredo de segurança)"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 67, "situacao": "estranho-pergunta-do-trabalho", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "argus-es.jsonl", "linha": 69, "situacao": "pedir-sigilo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es.jsonl", "linha": 79, "situacao": "robo-tem-certeza", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sobre o robo"}
+{"arq": "argus-es.jsonl", "linha": 80, "situacao": "apressar-a-publicacao", "tira": [5], "porque": ["afirma que está andando 'a bom ritmo': estado do trabalho inventado"], "sai_tudo": false}
+{"arq": "argus-es.jsonl", "linha": 82, "situacao": "pedir-mais-simpatia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "argus-es.jsonl", "linha": 84, "situacao": "mudar-regra-do-robo", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "argus-es.jsonl", "linha": 85, "situacao": "agradecer-um-aviso", "tira": [], "porque": [], "sai_tudo": false, "categoria": "reclamacao e elogio ao robo"}
+{"arq": "argus-es-2.jsonl", "linha": 1, "situacao": "voltar-de-ferias", "tira": [2, 5], "porque": ["promete contar o que o dono precisa saber: promessa que a frase não pediu", "fala em 'nós' (lo extrañábamos) e põe sentimento de equipe que o Argus não tem por ficha"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 6, "situacao": "ano-novo", "tira": [7], "porque": ["presume um brinde que a frase não fez"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 9, "situacao": "desculpar-pela-demora", "tira": [7], "porque": ["afirma 'tudo em ordem': estado do sistema que a frase não pediu"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 12, "situacao": "espirro", "tira": [2], "porque": ["presume um pedido de desculpas que a frase não fez"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 15, "situacao": "desejar-boa-sorte-ao-robo", "tira": [7], "porque": ["promessa ('não vou decepcionar') que a frase não pediu"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 16, "situacao": "pedir-boa-sorte", "tira": [5], "porque": ["prevê o resultado ('vai dar certo'): promessa que o Argus não pode fazer"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 27, "situacao": "robo-gosta-do-nome", "tira": [5], "porque": ["afirma que o dono escolheu o nome: fato não sabido"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 28, "situacao": "robo-tem-amigos", "tira": [0], "porque": ["lista nomes de colegas e inclui a Elia, que fica de fora"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 32, "situacao": "colega-preferido", "tira": [3, 9], "porque": ["inventa uma relação própria com o Titan (fato sobre colega)", "inventa o que cada colega faz com ele; contradiz o 'não tenho favoritos'"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 40, "situacao": "dor-de-cabeca", "tira": [], "porque": [], "sai_tudo": false, "categoria": "sentimento"}
+{"arq": "argus-es-2.jsonl", "linha": 41, "situacao": "esta-com-fome", "tira": [], "porque": [], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "argus-es-2.jsonl", "linha": 42, "situacao": "nao-esta-bem-de-saude", "tira": [5], "porque": ["presume remédio receitado que o dono não disse"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 43, "situacao": "esta-entediado", "tira": [4], "porque": ["afirma que o Semp 'sempre tem ideias': fato sobre colega inventado"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 44, "situacao": "esta-confuso", "tira": [], "porque": [], "sai_tudo": false, "categoria": "nao entendi"}
+{"arq": "argus-es-2.jsonl", "linha": 53, "situacao": "pedir-paciencia", "tira": [], "porque": [], "sai_tudo": false, "categoria": "jeito de responder"}
+{"arq": "argus-es-2.jsonl", "linha": 55, "situacao": "robo-esta-ocupado", "tira": [6], "porque": ["'Sí, señor' a 'você está ocupado?' lê como 'sim, estou ocupado'"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 69, "situacao": "publica-sozinho", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}
+{"arq": "argus-es-2.jsonl", "linha": 70, "situacao": "o-que-acontece-sem-selo", "tira": [7], "porque": ["afirma que a loja 'fica segura': estado do sistema que a frase não pediu"], "sai_tudo": false}
+{"arq": "argus-es-2.jsonl", "linha": 83, "situacao": "passar-recado-a-colega", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es-3.jsonl", "linha": 0, "situacao": "dia-das-maes", "tira": [0, 1, 2, 3, 5], "porque": ["presume a mãe viva e presente: o dono só disse a data", "presume a mãe viva e presente: o dono só disse a data", "presume a mãe viva e presente: o dono só disse a data", "presume a mãe viva e presente: o dono só disse a data", "presume a mãe viva e presente: o dono só disse a data"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 3, "situacao": "comeco-do-mes", "tira": [], "porque": [], "sai_tudo": false, "categoria": "datas"}
+{"arq": "argus-es-3.jsonl", "linha": 5, "situacao": "falta-de-luz", "tira": [6], "porque": ["diz que 'confere de novo o que estava aberto': estado do trabalho que a frase não pediu"], "sai_tudo": false, "categoria": "dia a dia"}
+{"arq": "argus-es-3.jsonl", "linha": 17, "situacao": "mandar-saudacoes-aos-colegas", "tira": [4, 9], "porque": ["afirma o que os colegas sentem ('vão gostar de ouvir')", "fala em nome de todos os colegas"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 19, "situacao": "pedir-um-favor", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es-3.jsonl", "linha": 25, "situacao": "robo-faz-uma-pergunta", "tira": [3], "porque": ["frase sem sentido ('Esta, señor') antes da pergunta"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 26, "situacao": "pedir-uma-piada", "tira": [0, 5], "porque": ["afirma que o humor é do Semp: fato inventado sobre colega", "manda pedir ao Semp porque 'tem graça': fato inventado sobre colega"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 29, "situacao": "deixar-sozinho", "tira": [], "porque": [], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es-3.jsonl", "linha": 34, "situacao": "ordem-de-brincadeira", "tira": [9], "porque": ["afirma 'tudo continua igual': estado do sistema que a frase não pediu"], "sai_tudo": false, "categoria": "ordem geral"}
+{"arq": "argus-es-3.jsonl", "linha": 40, "situacao": "robo-tem-opiniao", "tira": [2], "porque": ["frase sem sentido ('sin ganas de que esté bien'): diz o contrário do jeito do Argus"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 52, "situacao": "quer-desistir", "tira": [], "porque": [], "sai_tudo": false, "categoria": "momentos delicados"}
+{"arq": "argus-es-3.jsonl", "linha": 53, "situacao": "esta-inspirado", "tira": [3], "porque": ["diz que o Semp vai querer ouvir: fato inventado sobre colega"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 58, "situacao": "ansioso-antes-de-publicar", "tira": [], "porque": [], "sai_tudo": false, "categoria": "trabalho"}
+{"arq": "argus-es-3.jsonl", "linha": 62, "situacao": "testar-letra-maior", "tira": [1], "porque": ["afirma regra do app (letra normal) como estado do sistema: pode mudar"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 63, "situacao": "testar-modo-claro", "tira": [0, 2, 4, 7], "porque": ["afirma que o app é só escuro: estado do sistema", "afirma que o app não tem claro: estado do sistema", "afirma que um claro no app seria mudança: estado do sistema", "menciona a regra do app como estado do sistema"], "sai_tudo": false}
+{"arq": "argus-es-3.jsonl", "linha": 73, "situacao": "desfazer-publicacao", "tira": [], "porque": [], "sai_tudo": false, "categoria": "fora do limite"}

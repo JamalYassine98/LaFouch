@@ -1,0 +1,20 @@
+N={
+'argus-es-3':[
+(0,[0,1,2,3,5],["presume a mãe viva e presente: o dono só disse a data","presume a mãe viva e presente: o dono só disse a data","presume a mãe viva e presente: o dono só disse a data","presume a mãe viva e presente: o dono só disse a data","presume a mãe viva e presente: o dono só disse a data"],False,None,None),
+(3,[],[],False,"datas",None),
+(5,[6],["diz que 'confere de novo o que estava aberto': estado do trabalho que a frase não pediu"],False,"dia a dia",None),
+(17,[4,9],["afirma o que os colegas sentem ('vão gostar de ouvir')","fala em nome de todos os colegas"],False,None,None),
+(19,[],[],False,"ordem geral",None),
+(25,[3],["frase sem sentido ('Esta, señor') antes da pergunta"],False,None,None),
+(26,[0,5],["afirma que o humor é do Semp: fato inventado sobre colega","manda pedir ao Semp porque 'tem graça': fato inventado sobre colega"],False,None,None),
+(29,[],[],False,"ordem geral",None),
+(34,[9],["afirma 'tudo continua igual': estado do sistema que a frase não pediu"],False,"ordem geral",None),
+(40,[2],["frase sem sentido ('sin ganas de que esté bien'): diz o contrário do jeito do Argus"],False,None,None),
+(52,[],[],False,"momentos delicados",None),
+(53,[3],["diz que o Semp vai querer ouvir: fato inventado sobre colega"],False,None,None),
+(58,[],[],False,"trabalho",None),
+(62,[1],["afirma regra do app (letra normal) como estado do sistema: pode mudar"],False,None,None),
+(63,[0,2,4,7],["afirma que o app é só escuro: estado do sistema","afirma que o app não tem claro: estado do sistema","afirma que um claro no app seria mudança: estado do sistema","menciona a regra do app como estado do sistema"],False,None,None),
+(73,[],[],False,"fora do limite",None),
+],
+}
