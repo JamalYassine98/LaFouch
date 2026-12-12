@@ -229,9 +229,13 @@ def modelo(p):
 
 
 def modelo_argus(P):
-    """o motor do ARGUS que acorda com o grupo P: a escada pesa o trabalho DELE — coordenar e conferir o que cada olho fizer."""
+    """o motor e o peso do ARGUS que acorda com o grupo P: a escada pesa o trabalho dele pelo PEDIDO MAIS PESADO do grupo (dono 12/12
+    14:32: a frase fixa "coordenar e conferir…" caía sempre no peso normal → Sonnet até para contar fichas). A experiência do Argus
+    fica no caderno dele, por peso (escada.tipo_olho 'olho:argus:<peso>'), anotada pela trava do _fecha."""
     P = P if isinstance(P, list) else [P]
-    return modelo({'papel': 'ARGUS', 'tarefa': 'Coordenar e conferir o trabalho dos olhos: ' + ' | '.join(p['tarefa'][:300] for p in P)})
+    sys.path.insert(0, casa.cerebro()); import escada
+    D = ['haiku', 'sonnet', 'opus']
+    return max((escada.modelo_sessao(p['tarefa'], 'ARGUS') for p in P), key=lambda m: D.index(m[0]))
 
 
 def instrucao(P):
@@ -299,7 +303,7 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, P, info); return 'erro'
-    info.update(modelo=modelo_argus(P), motores={x['id']: modelo(x) for x in P}); _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
+    info['modelo'], info['peso'] = modelo_argus(P); info['motores'] = {x['id']: modelo(x) for x in P}; _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
     _conta(pasta, P, info); return 'rodando'
 
 
@@ -390,6 +394,10 @@ def _fecha(pid, estado=None, motivo=None):
             elif not c.get('passou') and c.get('fazer') != 'usar a resposta do degrau de cima':
                 por.setdefault(x['id'], {}).update(estado='erro', motivo='a conferência não passou: ' + str(c.get('motivo'))[:300])
             else: por.setdefault(x['id'], {})['conferencia'] = c.get('motivo')
+        try:   # o Argus no motor dele deu conta de conferir todas as partes? → a escada aprende o degrau do Argus (como o de cada olho)
+            sys.path.insert(0, casa.cerebro()); import escada
+            escada.anota_olho('ARGUS', info.get('peso') or 'normal', info.get('modelo'), not any('não conferiu' in str(v.get('motivo')) for v in por.values()))
+        except Exception: pass
     _conta(e['pasta'], e.get('P') or [e['p']], info, saida, por)
     return info['estado']
 
