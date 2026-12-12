@@ -62,8 +62,8 @@ jobs:
         if: steps.chave.outcome == 'success'
         run: |
           # UMA hierarquia só (dono 12/12 12:13): o PLANO primeiro (o `claude setup-token` do dono, guardado no cofre) e os CRÉDITOS depois
-          L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null)
-          K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null)
+          L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
+          K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
           if [ -z "$L$K" ]; then echo "sem o plano nem a chave no cofre da casa: o olho na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
           if [ -n "$L" ]; then echo "::add-mask::$L"; echo "CLAUDE_CODE_OAUTH_TOKEN=$L" >> "$GITHUB_ENV"; echo "o plano: sim"; else echo "o plano: não está no cofre (só os créditos)"; fi
           if [ -n "$K" ]; then echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"; fi
