@@ -8,8 +8,27 @@
  "comeco": "2026-12-12 00:48:49",
  "onde": "pc",
  "modelo": "sonnet",
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 99.93,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.65,
+  "cinco_horas": 0.42,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 01:01:22",
+ "minutos": 12.3,
+ "resumo": "Entreguei os dois arquivos da volta 6, com 103 situações novas em cada um e as mesmas chaves nas duas línguas. O push foi no ramo `lf-pc/esboco/esboco-1212-004400-855`, que é o ramo em que a sessão já estava. O ramo `pc/esboco/...` citado no pedido eu não usei.\n\n**Arquivos** (em `work/esbocos/stella-estudo/colheita/volta-6/`)\n- `todos-cumprimento-pt.jsonl` e `todos-cumprimento-es.jsonl`.\n- Em `src/` ficam os textos de origem e os dois scripts (`gera.py`, `confere.py`) que montam os arquivos. Foram só ferramenta minha e podem ser descartados.\n\n**Conferência** (script `confere.py`, feita nos dois arquivos)\n- Toda linha é JSON válido, com 15 jeitos e 10 respostas, todos diferentes entre si.\n- Nenhum dígito e no máximo 25 palavras em cada resposta.\n- Nenhuma chave repetida, nem dentro dos arquivos nem contra as 417 já juntadas em `juntado/todos/cumprimento.jsonl`.\n- As chaves de pt e es são as mesmas, na mesma ordem.\n\n**O que cobre**\n- Quem fala com pressa, com raiva, brincando, rindo, cansado ou doente, por áudio ruim ou com erros de digitação.\n- Pessoas e lugares: criança ou outra pessoa no aparelho, funcionário novo, troca de turno.\n- Cumprimentos em guarani e árabe, e despedidas combinadas (agradece e sai, pede desculpa e sai).\n- Clima e momento: calor, chuva, frio, trânsito, começo e fim de mês, feriado.\n- Clientes: tímido, idoso, apressado, irritado, religioso, com bênção, com beijo.\n\n**Limitações**\n- Um jeito é cópia de outro com o nome do robô: sobre uns 10 a 12 jeitos escritos à mão por situação, o script acrescentou até 5 variações, com `{robo}` no começo ou no fim, sem pontuação ou sem o nome.\n- Nas respostas, \"senhor\" e \"señor\" aparecem só nas situações em que a pessoa é o dono.\n- No pt entraram poucas misturas com espanhol, e no es uma mistura com português numa situação.\n- Evitei respostas que dependessem de fato (horário, preço, estoque, estado do sistema). Duas situações ficaram de fora por isso: perguntar o que o robô fez enquanto o dono estava fora e perguntar a agenda do dia.\n\nNão rodei provas nem testes e não mexi em nada fora da pasta `volta-6`. Também não rodei o `status.py`, como mandado. Não precisa de nada do dono. A sessão da nuvem só precisa juntar o colhido, se quiser usar.",
+ "voltas": 29,
+ "custo_usd": 1.8929590000000005,
+ "tokens": {
+  "input_tokens": 42,
+  "cache_creation_input_tokens": 143173,
+  "cache_read_input_tokens": 2245430,
+  "output_tokens": 1113,
+  "falas": 21
+ }
 }
