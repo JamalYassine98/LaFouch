@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "guardar na hora: a proposta do dono — o leitor aprende na escola (sentido, contexto, gírias) e a Stella formula as frases",
- "arquivos": [
-  "work/esbocos/PROPOSTAS-DO-DONO-11-12.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797097605.0107992,
+   "r": "guardada a proposta do dono (fala 343)"
+  },
   {
    "t": 1797096940.8290653,
    "r": "o leitor da frase parte 1 feito (cerebro/leitor); a medida no gabarito: certo 22,6%, errado 9,8%, não respondeu 67,6% — a colheita não entrou na nuvem"
@@ -41,10 +42,6 @@
   {
    "t": 1797074292.9311044,
    "r": "análise do Argus registrada (sessoes-potenciadas/ESBOCO.md, ANÁLISE DO ARGUS)"
-  },
-  {
-   "t": 1797073371.4748027,
-   "r": "decisão guardada: a regra dos planos na nuvem liberada (fala 334)"
   }
  ],
  "leu": 1797097601.889743,
@@ -88,6 +85,6 @@
    16,
    0
   ],
-  "em": 1797097602.5255313
+  "em": 1797097605.0826051
  }
 }
