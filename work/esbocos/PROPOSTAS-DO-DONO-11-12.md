@@ -1134,3 +1134,14 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 
 306 · 21:13 · Contexto: a sessão nova (renascida às 21:11) leu o cartão, os dois assuntos do Argus, as falas 233–305, o fim do esboço e a lista dos olhos, e disse em cinco pontos o que entendeu da proposta "o Argus lê uma vez e reparte" (a base · a proposta · os benefícios das 8 sessões · as respostas aos malefícios · onde parou), perguntando "Entendi certo?".
 > quase, leia todo contexto, por favor
+
+307 · 21:19 · Contexto: a sessão leu todo o contexto (falas de 09 a 11/12) e disse que a proposta de hoje era a ideia de 09/12 (os 8 papéis que um cérebro só veste), em sete pontos, perguntando "Agora entendi certo?".
+> não se trata disso, vou explicar o meu objetivo:
+>
+> como você sabe existe a mesa, e nela eu posso chamar qualquer sessão para trabalhar comigo, e assim testamos os bugs e fazemos as correções e ajustes. Uma coisa que eu percebi é que ter varias sessões trabalhando ao mesmo tempo é muito mais rapido mas tem maior chances de errar a implementação.
+>
+> Foi ai que nasceu Argus, um sistema que basicamente garante que o que eu estou propondo seja implementado exatamente como foi esboçado. Ele evoluiu para uma IA e agora o que eu DESEJO, é que ele faça o trabalho de VOCÊS, mas com enormes vantagens:
+>
+> ferramentas que ele pode utilizar, olhos que permitem ver, ouvidos, memória, motor mais eficiente, sistema de eficiencia de uso do claude (a escada inteligente).
+>
+>  O que eu QUERO saber, é como posso ter os beneficios de uma SESSÃO do claude, sem ter que lidar com O PROBLEMA de "peso" quando a conversa fica longa demais? Por isso sugeri o sistema fenix mas eu sinto que esse sistema é lixo
