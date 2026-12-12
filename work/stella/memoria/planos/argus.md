@@ -249,3 +249,6 @@
 ## o fuso do dono
 - [implementada] correção (12/12/2026 10:09 · sessão ESBOCO) “Não, esse conserto não é suficiente, teria que considerar o propios fuso horario do local onde estou, então se algum dia eu viajo, ele acompanha” · fonte: dono
 - [implementada] decisão (12/12/2026 10:09 · sessão ESBOCO) “Não, você pode fazer tudo, te dou autorização” · fonte: dono
+
+## os olhos na nuvem
+- [implementada] decisão (12/12/2026 12:13 · sessão ESBOCO) “1. Exatamente precisa ser uma única hierarquia. Concordo com suas propostas” · fonte: dono
