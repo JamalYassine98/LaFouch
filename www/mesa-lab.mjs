@@ -15,7 +15,8 @@ const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
 // maior em volta do mesmo centro (o globo e a mesa idênticos, só menores), entre o título e o cartão da conversa
 const MENOR = 0.85;
 let SUBIDA = 0;   // quantos px a cena sobe para ficar acima do cartão/caixa (A MESA ACIMA DO QUE ESTÁ EMBAIXO, no quadro)
-const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2 + SUBIDA, W / MENOR, H / MENOR);
+let ENC = 1;   // o quanto a cena encolhe a mais quando não cabe entre o título e a caixa (o teclado aberto; A MESA ACIMA DO QUE ESTÁ EMBAIXO)
+const janela = () => { const m = MENOR * ENC; cam.setViewOffset(W, H, -(W / m - W) / 2, -70 * W / 390 - (H / m - H) / 2 + SUBIDA, W / m, H / m); };
 const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
 // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
 // SÓ DESENHA COM A CAIXA MEDIDA (dono 12/12 21:48: "a mesa é menor, às vezes pisca" ao abrir — a cena nascia com a tela ainda escondida,
@@ -218,7 +219,7 @@ const seats = R.map((b, i) => {
   return { b, a, pos, ret, hal, el, chao, cn };
 });
 // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
-const TEC = { r: 0, alvo: 0, t: 0, fundo: 0 };   // o teclado (ver quadro)
+const TEC = { r: 0, alvo: 0, t: 0, fundo: 0, topo: 0 };   // o teclado (ver quadro)
 const varre = new THREE.Mesh(new THREE.TorusGeometry(0.75 * GLOBO, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0, blending: ADD, depthWrite: false }));
 varre.rotation.x = Math.PI / 2; varre.material.toneMapped = false; varre.visible = false; varre.renderOrder = 7; cena.add(varre);   // o anel de varredura do recolher
 const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
@@ -297,7 +298,12 @@ const quadro = (t0) => { const t = t0 / RITMO;
   const agoraS = performance.now() / 1000, dt = Math.min(0.1, agoraS - (TEC.t || agoraS)); TEC.t = agoraS;
   TEC.r += Math.sign(TEC.alvo - TEC.r) * Math.min(Math.abs(TEC.alvo - TEC.r), dt / 1.6);   // o holograma se desfaz com calma (1,6 s; dono 00:22: "extremamente rápida")
   const lisoT = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
-  const lim = op.limite ? op.limite() : 0, alvoPx = lim > 0 && TEC.fundo ? Math.max(0, SUBIDA + TEC.fundo - (lim - 16)) : 0;
+  // e, com o teclado aberto (o globo guardado), o retrato de cima não sobe além do título (op.teto() + 16 px): se a mesa não cabe entre
+  // os dois, ela ENCOLHE por igual o que falta (dono 13/12 01:22: "ele ainda toca no Semp"); fechou o teclado, volta ao tamanho de sempre
+  const lim = op.limite ? op.limite() : 0, teto = TEC.alvo && op.teto ? op.teto() : 0;
+  const cabe = lim > 0 && teto > 0 && TEC.fundo > TEC.topo ? Math.min(1, ENC * ((lim - 16) - (teto + 16)) / (TEC.fundo - TEC.topo)) : 1;
+  const encNova = ENC + (cabe - ENC) * Math.min(1, dt / 0.2); if (Math.abs(encNova - ENC) > 0.002) { ENC = encNova; janela(); cam.updateProjectionMatrix(); }
+  const alvoPx = lim > 0 && TEC.fundo ? Math.max(0, SUBIDA + TEC.fundo - (lim - 16)) : 0;
   const sobeNova = SUBIDA + (alvoPx - SUBIDA) * Math.min(1, dt / 0.2);   // chega com calma (~0,6 s), na curva que freia
   if (Math.abs(sobeNova - SUBIDA) > 0.3) { SUBIDA = sobeNova; janela(); cam.updateProjectionMatrix(); }
   // O RECOLHER TECNOLÓGICO (dono 13/12 00:06–00:22: "mais tecnológico", "cartunesco" não): o globo se DESFAZ EM DADOS — um anel de
@@ -372,7 +378,7 @@ const quadro = (t0) => { const t = t0 / RITMO;
       o.n.material.color.copy(NEUTRO).lerp(o.dado, k); o.h.material.color.copy(o.n.material.color); o.h.material.opacity = 0.3 + 0.35 * k + b * 0.3; }
   });
   hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
-  let fundo = 0;
+  let fundo = 0, topo = Infinity;
   seats.forEach((s, i) => {
     s.k = (s.k || 0) + (((FALA === s.b.id) ? 1 : 0) - (s.k || 0)) * 0.12;   // QUEM FALA CRESCE (dono 03/12 08:55): suave, e volta ao terminar
     s.ret.scale.setScalar(1 + s.k * 0.28); s.hal.scale.setScalar(1 + s.k * 0.5); s.ret.material.uniforms.c.value.copy(s.cor0 || (s.cor0 = s.ret.material.uniforms.c.value.clone())).lerp(BRANCO_FALA, s.k * 0.6);
@@ -386,8 +392,9 @@ const quadro = (t0) => { const t = t0 / RITMO;
     v3.copy(p).addScaledVector(CIMA.set(0, 1, 0).applyQuaternion(cam.quaternion), 0.3 * s.ret.scale.y).project(cam); const rr = cy - (1 - v3.y) / 2 * H + 8;
     s.el.style.left = cx + 'px'; s.el.style.top = (cy + rr) + 'px';
     fundo = Math.max(fundo, cy + rr + ((s.b.sub || s.b.fora) ? 30 : 16));   // o pé do nome mais baixo (o teclado usa)
+    topo = Math.min(topo, cy - (rr - 8));   // o alto do retrato mais alto
   });
-  TEC.fundo = fundo;
+  TEC.fundo = fundo; TEC.topo = topo === Infinity ? 0 : topo;
   // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
   { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
     gBt.style.left = ((c.x + 1) / 2 * 100) + '%'; gBt.style.top = ((1 - c.y) / 2 * 100) + '%'; gBt.style.width = (2 * rr) + '%';

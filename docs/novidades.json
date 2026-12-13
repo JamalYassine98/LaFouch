@@ -1,7 +1,7 @@
 {
- "nome": "5.86.3",
+ "nome": "5.86.4",
  "notas": [
-  "O cabeçalho da Stella ficou compacto e o globo subiu: mais espaço para a mesa."
+  "Com o teclado aberto, a mesa da Stella cabe inteira entre o título e a conversa: se precisar, ela encolhe um pouco e volta ao fechar."
  ],
- "build": 699
+ "build": 700
 }
