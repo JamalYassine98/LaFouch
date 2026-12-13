@@ -1399,3 +1399,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Perfeito é isso mesmo
 (Contexto: confirmou — a escola forma as ferramentas (ouvido, leitor) com prova; a memória guarda o que a Stella sabe e aprende com o uso e com o que a escola manda.)
 > Só pra te avisar vou reestruturar o cérebro inteiro, assim que se alguma coisa quebrar para você me avisa
+> duvida, me ajuda com uma coisa por favor
+> eu quero demais fazer a reestruturação do cerébro inteiro da stella para ficar mais limpo e organizado, mas eu não sei como é o sistema de escola atualmente, o problema é que a outra sessão não sabe de todos os detalhes

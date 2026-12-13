@@ -78,3 +78,32 @@ Entre a memória (ou os motores) e a resposta: monta a resposta de vários peda�
 mesma língua e o tom da ficha (o sentimento que o ouvido ou a escrita deram), cada pedaço do pedido respondido na ordem, nada sobrando, e a
 ligação natural entre as partes. Aprende com junções colhidas e com o veredito do dono (a escola). O sistema de comunicação é UM só: a escrita
 entra pelo leitor, o microfone pelo ouvido; dali o caminho é o mesmo (fala 326).
+
+## A ESCOLA HOJE, PEÇA POR PEÇA (13/12, sessão ESBOCO, a pedido do dono: "a outra sessão não sabe de todos os detalhes")
+A definição do dono (13/12, confirmada): a ESCOLA forma as FERRAMENTAS (ouvido, leitor) — aprendizado lento, com prova antes e depois; a
+MEMÓRIA guarda o que a Stella sabe (fichas, lições, respostas) e aprende com o uso e com o que a escola manda. ATENÇÃO AO NOME: o que hoje se
+chama "escola" no código (`escola/estudo.py`) é, pela definição dele, estudo da MEMÓRIA — duas coisas com o mesmo nome.
+1. O ESTUDO DA MEMÓRIA — `work/stella/escola/estudo.py` (415 linhas; prova `provas/prova_estudo.py`): a fila de estudo por área (robô), as
+   travas (orçamento da sobra do Claude, o dono chamou = para, a lição só entra se o exame da área não piorar), `junta_colheita()` /
+   `junta_colhido()` (a colheita entra na memória pela entrada única `memoria/aprende.colhe`). A fila mora em `D:\Stella\central\aprendizado`.
+2. O RODAR NO PC — `central/estuda.py`: o pedido "estuda" (roda um estudo longo na placa com ESTUDO_DADOS = `casa.pc_escola()`).
+3. A ESCOLA DO OUVIDO (formar a voz): `ferramentas/voz/regua/` (`estudo.py` e `aprende.py` = o banco de erros da voz, `sons.py`,
+   `ritmo.py`, `ouvido.py`…) + `ferramentas/voz/verdade/` (o gabarito) + 56 estudos FORA da casa em `work/esbocos/voz-qualidade/medir/`
+   (cada um carrega os modelos por conta própria). Dados no PC: `casa.pc_escola()` = `D:\Stella\escola\voz` (até 13/12 `escola-voz`;
+   a pasta AINDA NÃO FOI MOVIDA no PC: o olho não tinha acesso ao disco — pedido pc-1213-161252-637). Modelos abertos: `D:\huggingface`
+   (`casa.PC_MODELOS`; a voz lê em `ferramentas/voz/porta.py`).
+4. A ESCOLA DO LEITOR DA FRASE (formar o leitor; 12–13/12):
+   - o leitor: `cerebro/leitor/` (porta.py a entrada · juncao.py a saída · entende.py matéria 1 formas e sentidos + matéria 2 expressões ·
+     medir.py a prova oficial, só frases nunca vistas) — LEIA.md tem as medidas;
+   - o MATERIAL: a colheita `work/esbocos/stella-estudo/colheita/juntado/<ofício>/<categoria>.jsonl` (`juntar.py`; `juntar.py repetidas`
+     junta as repetidas) + o GABARITO das gavetas certas `_gabarito-1.jsonl` (cada situação: certas, erradas e o porquê; pt lido um a um,
+     es espelhado do pt + as só-es lidas). A colheita NÃO entrou na memória da nuvem (espera o dono);
+   - o TREINO (a metodologia do ouvido: uma base já treinada + as nossas aulas): `work/esbocos/stella-estudo/leitor-treino/treina.py`
+     (ainda ESBOÇO, fora de `cerebro/`); base aberta intfloat/multilingual-e5-base (MIT). Medidas: leitor de hoje ~41% · base 53% · treinado
+     em pt 66,2% · o treinado em pt já acerta 62,7% em es; o treino do es rodando 13/12;
+   - onde moram os modelos treinados: na nuvem, a pasta de rascunho da sessão (some em até 30 dias); no PC: `casa.pc_escola(materia='leitor')`
+     = `D:\Stella\escola\leitor` (ainda não criada). O modelo treinado ainda NÃO está ligado no leitor (muda o leitor: espera o dono).
+O QUE A REESTRUTURAÇÃO PRECISA DECIDIR (só o dono): (a) o nome — "escola" (formar ferramentas) × "estudo da memória"; (b) `cerebro/escola/`
+reunir o MÉTODO comum (base treinada → aulas com contexto → gabarito → prova em quem nunca viu → travas do ouvido → o dono por último) e
+cada ferramenta guardar o SEU material e gabarito em `verdade/`; (c) o `treina.py` do leitor sair do esboço para dentro da escola;
+(d) os 56 estudos do ouvido fora da casa.
