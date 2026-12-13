@@ -71,9 +71,10 @@ def _mapa_vivo(agora=None, pede=None):
     except (OSError, ValueError): feito = None
     if feito == v: return None
     if pede is None: sys.path.insert(0, casa.central()); import trabalho; pede = trabalho.pede_local
-    pid = pede('ARGUS', 'MAPA VIVO da versão %s do Teste: baixe o app publicado (https://lafouch-teste.web.app/www-%s.zip), abra numa pasta '
-               'temporária, sirva numa porta livre (python3 -m http.server) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s`; faça commit só de '
-               'work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). Não mexe em mais nada.' % (v, v, v), 'mapa', modelo='haiku')
+    pid = pede('ARGUS', 'MAPA VIVO da versão %s do Teste: sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e '
+               '`git worktree add /tmp/mapa-vivo-%s origin/app/atualiza-ao-vivo` (o www/ desse ramo é o app publicado), sirva esse www/ numa '
+               'porta livre (python3 -m http.server --directory) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s`; faça commit só de '
+               'work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v, v), 'mapa', modelo='haiku')
     return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
 
 
