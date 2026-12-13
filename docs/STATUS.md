@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: cenas e rosto, com os consertos de abrir a mesa | work/esbocos/chat-novo |
 
 ## Fila
 
