@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço da mesa alinhada + uma pendência por cota | work/stella/cerebro/cotas.py, work/stella/provas/prova_cotas.py |
+| ESBOCO | o treino completo do leitor na nuvem (~4 h) | work/esbocos/stella-estudo/leitor-treino |
 
 ## Fila
 
