@@ -49,10 +49,10 @@ _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
 # olhos do Argus): PRIMEIRO O LOGIN DO PLANO; quando o plano bate no limite (o Claude Code diz), o MESMO trabalho continua na mesma
 # pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos ATÉ A HORA QUE O CLAUDE CODE DISSE que o plano volta
 # (o rate_limit_event do stream-json; sem a hora, PLANO_DESCANSA). Qualquer outra falha do plano também segue uma vez pelos créditos.
-# Os créditos têm o TETO DO DIA = o que sobra ÷ os dias que faltam até CREDITO_ATE ("com calma, que eu quero ver os progressos");
-# passou do teto, acabou ou passou a data → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo (caderno + resultado).
-CREDITO_ATE = '2026-12-12 02:00'   # dono 11/12: "ele termina sábado mais ou menos 2 da manhã" (antes: 11/12 23:59)
-GASTOS = os.path.join(SESSOES, 'gasto-api.jsonl')
+# OS CRÉDITOS: A MESMA REGRA DA ESCADA (a hierarquia única, dono 13/12 20:39 "Concordo"): o caderno das cotas diz se o bolso do mês tem
+# (cotas.bolso, o mesmo que a escada usa para pensar); acabou → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo no
+# caderno das cotas. (Até 13/12 as sessões tinham uma regra própria — um teto por dia até CREDITO_ATE, a campanha de 11/12, vencida em 12/12
+# 02:00, que deixava as sessões sem créditos — e um diário de gasto próprio, gasto-api.jsonl, ao lado do caderno das cotas: saíram.)
 PLANO_CHEIO = os.path.join(SESSOES, 'plano.json')   # o que o Claude Code disse do plano na última vez (o uso e até quando está cheio)
 PLANO_DESCANSA = 3600   # s: limite sem a hora da volta (só pela frase) → os novos trabalhos vão aos créditos por este tempo
 _LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
@@ -62,24 +62,12 @@ def _cotas():
     sys.path.insert(0, casa.cerebro()); import cotas; return cotas
 
 
-def gasto_hoje(arq=None, hoje=None):
-    arq = arq or GASTOS; hoje = hoje or time.strftime('%Y-%m-%d'); t = 0.0
-    try:
-        for l in open(arq, encoding='utf-8'):
-            x = json.loads(l); t += x.get('usd', 0) if x.get('dia') == hoje else 0
-    except (OSError, ValueError): pass
-    return t
+def gasto_hoje():   # o gasto de hoje do CORPO que tem teto por dia: o PC não tem (só o caderno das cotas); a nuvem troca pelo dela (casa_nuvem)
+    return 0.0
 
 
-def teto_hoje(agora=None):
-    """o teto de hoje = o que sobra dos créditos ÷ os dias que faltam até CREDITO_ATE (o dia de hoje conta). 0 = acabou ou passou a data."""
-    agora = agora or time.time(); fim = time.mktime(time.strptime(CREDITO_ATE, '%Y-%m-%d %H:%M'))
-    if agora > fim: return 0.0
-    c = _cotas()
-    try: sobra = max(0.0, c.limite('claude_mes_usd', agora) - (c._cad().le(c.periodo('claude_mes_usd', agora)).get('claude_mes_usd', 0)))
-    except Exception: return 0.0
-    dias = int((time.mktime(time.strptime(time.strftime('%Y-%m-%d', time.localtime(fim)), '%Y-%m-%d')) - time.mktime(time.strptime(time.strftime('%Y-%m-%d', time.localtime(agora)), '%Y-%m-%d'))) // 86400) + 1
-    return sobra / max(1, dias)
+def teto_hoje(agora=None):   # o teto por dia do CORPO: o PC não tem; a nuvem troca pelo dela (casa_nuvem.TETO_USD, a variável do robô)
+    return float('inf')
 
 
 def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
@@ -110,9 +98,10 @@ def anota_plano(saida, j=None, conta_='plano'):
     return rl
 
 
-def creditos(agora=None, arq=None):
-    """os créditos de API podem pagar um trabalho agora? (há chave e o gasto de hoje está abaixo do teto do dia)"""
-    return bool(_chave()) and gasto_hoje(arq) < teto_hoje(agora)
+def creditos(agora=None):
+    """os créditos de API podem pagar um trabalho agora? (há chave, o caderno das cotas diz que o bolso do mês tem — a regra da escada — e o
+    corpo não passou do teto dele por dia)"""
+    return bool(_chave()) and _cotas().bolso(0, agora=agora) == 'mes' and gasto_hoje() < teto_hoje(agora)
 
 
 def plano(arq=None):
@@ -126,9 +115,9 @@ def plano_cheio(agora=None, arq=None):
     return (agora or time.time()) < float(plano(arq).get('cheio_ate') or 0)
 
 
-def conta(agora=None, arq=None, cheio=None):
+def conta(agora=None, cheio=None):
     """de onde o Argus no PC começa agora: 'plano' (o login da semana) primeiro; 'api' (os créditos) só com o plano no limite."""
-    return 'api' if plano_cheio(agora, cheio) and creditos(agora, arq) else 'plano'
+    return 'api' if plano_cheio(agora, cheio) and creditos(agora) else 'plano'
 
 
 def le_plano(saida):
@@ -405,7 +394,7 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
 def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     """roda o `claude -p` do ARGUS (o grupo P) na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
     P = P if isinstance(P, list) else [P]; p = P[0]
-    info.update(estado='rodando', conta=qual, teto_hoje_usd=round(teto_hoje(), 2), gasto_hoje_usd=round(gasto_hoje(), 2))
+    info.update(estado='rodando', conta=qual)
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
     # CLAUDE_CODE_OAUTH_TOKEN do cofre, o `claude setup-token` do dono — UMA hierarquia só, dono 12/12 12:13: "precisa ser uma única hierarquia")
     if qual == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano; um login por vez)
@@ -608,19 +597,16 @@ def _fecha(pid, estado=None, motivo=None):
             _RODANDO[resto[0]['id']] = {'t': e['t'], 'feitos': e.get('feitos') or set()}   # (o _lanca reaproveita o começo e os entregues; a chave é o 1º do resto)
             _lanca(e['pasta'], resto, info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)
             _conta(e['pasta'], resto, info, saida); return 'rodando'
-        if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos de hoje acabaram (ou passou a data) — continua quando o plano voltar'
+        if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos do mês acabaram — continua quando o plano voltar'
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
                 minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],
                 voltas=j.get('num_turns'), custo_usd=custo)
     tk = _tokens(saida)
     if tk: info['tokens'] = tk   # o gasto cru, mesmo quando o custo não veio (o olho parado)
-    if info.get('conta') == 'api' and custo:   # o gasto dos créditos: no caderno das cotas (o bolso 'mes') e no diário de hoje
+    if info.get('conta') == 'api' and custo:   # o gasto dos créditos: no caderno das cotas (o bolso 'mes'), o único
         try: _cotas().gastou('claude_mes_usd', custo)
         except Exception: pass
-        os.makedirs(os.path.dirname(GASTOS), exist_ok=True)
-        with open(GASTOS, 'a', encoding='utf-8') as f: f.write(json.dumps({'dia': time.strftime('%Y-%m-%d'), 'usd': custo, 'id': pid}) + '\n')
-        info['gasto_hoje_usd'] = round(gasto_hoje(), 2)
     if motivo: info['motivo'] = motivo
     por = resumos(_falas(saida) or info['resumo'])
     if info['estado'] == 'pronto':
