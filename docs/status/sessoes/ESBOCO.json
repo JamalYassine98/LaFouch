@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "APROVADO 12/12 21:34: ajustes do chat e da mesa da Stella",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797122086.1765907,
+   "r": "ajustes aprovados e guardados"
+  },
   {
    "t": 1797121554.7901225,
    "r": "vídeo do globo maior"
@@ -41,10 +42,6 @@
   {
    "t": 1797119222.804467,
    "r": "esboço do chat fora da Stella"
-  },
-  {
-   "t": 1797119124.7336118,
-   "r": "esboço do chat: o cartão da conversa (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
