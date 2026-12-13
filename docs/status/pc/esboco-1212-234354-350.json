@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1212-234354-350",
+ "papel": "ESBOCO",
+ "tarefa": "ESBOÇO (só esboço, nada no app): o ARGUS CALMO COM O ROSTO VIVO (dono 12/12 23:39: 'quando está calmo está literalmente parado… só o aro se mexe, ele nem sorri'). Hoje o calmo aprovado (work/esbocos/argus-aro-3d/saida/vida_calmo_20s.mp4) é o retrato parado + o aro. Fazer, de graça, no PC: (1) com o LivePortrait do setor gesto (work/stella/ferramentas/gesto; região 'pose'+expressão leve), animar o retrato APROVADO SEM ARO (work/esbocos/argus-aro-3d — o mesmo quadro 0 da corrente) usando como movimento o vídeo work/stella/robos/argus/identidade/videos/parado.mp4 (respirar, piscar, um sorriso leve); 20 s, laço fechado (Início = Fim = retrato aprovado), 1280x720 como os rostos do Flow; (2) pôr o aro aprovado pela CORRENTE: python3 work/esbocos/argus-aro-3d/rosto.py com esse vídeo (o calmo por dentro do aro: vida.roteiro_calmo) — saída saida/rosto_calmo.mp4 e o lado a lado rosto_calmo_lado.mp4 (Hoje × Proposta). Conferir o queixo e a gola inteiros, sem sombra bugada (o Virando foi reprovado por isso). Gravar em work/esbocos/argus-aro-3d/saida/ e no fim commit+push no main. Nada de Flow (créditos), nada no app.",
+ "commit": "ce5168fe951625f73c1879a6f90506363653d788",
+ "quem": "ESBOCO",
+ "em": "2026-12-12 23:43:54",
+ "modelo": "opus"
+}
