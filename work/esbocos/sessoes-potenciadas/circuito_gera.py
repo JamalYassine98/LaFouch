@@ -79,7 +79,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o que aprendem volta para a memória · linha cheia = funciona hoje · tracejada = aprovado, a fazer · atualizado em 13/12/2026</text>')
+  'a COMUNICAÇÃO e o CÉREBRO, dois sistemas · linha cheia = funciona hoje · tracejada = aprovado, a fazer · atualizado em 13/12/2026 19:3x</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -107,12 +107,12 @@ trilha('M740 418 V352', ROXO, tracejado=True); num(740, 385, 'B', ROXO); rotulo(
 # Argus: vê tudo, só informa (até o barramento dos robôs)
 trilha('M910 205 H1104 V792', CIANO, seta=False); rot_v(1094, 560, 'Argus: vê tudo, só informa', '#9be7f2'); via(1104, 792, CIANO)
 # a central ↔ o barramento dos robôs
-trilha('M490 722 V792', ROSA, seta=False); via(490, 792, ROSA); trilha('M797 722 V792', OURO, seta=False); via(797, 792, OURO)
+trilha('M470 722 V792', ROSA, seta=False); via(470, 792, ROSA); trilha('M666 722 V792', OURO, seta=False); via(666, 792, OURO); trilha('M891 722 V792', ROXO, seta=False); via(891, 792, ROXO)
 a('<path d="M300 792 H1104" stroke="#f0a5c0" stroke-width="5" opacity=".9" filter="url(#glow)"/>')
 for i in range(5): trilha(f'M{359 + i * 130} 792 V812', ROSA, seta=False)
 trilha('M1021 792 V812', ROSA, seta=False)
 # a escada: o cérebro → o Groq e o Claude (de fora)
-trilha('M895 460 V400 H1140 V180 H1150', OURO); trilha('M1140 260 H1150', OURO); trilha('M1140 340 H1150', OURO, tracejado=True)
+trilha('M760 460 V400 H1140 V180 H1150', OURO); trilha('M1140 260 H1150', OURO); trilha('M1140 340 H1150', OURO, tracejado=True)
 via(1140, 260, OURO); via(1140, 340, OURO); rotulo(1010, 393, 'a escada', '#e9dcb5', 'middle')
 # a batida do PC → a presença
 trilha('M1372 190 H1352 V445 H1012', VERDE); rotulo(1250, 438, 'a batida: PC presente', '#b9f3c6', 'middle', 11.5)
@@ -121,7 +121,7 @@ trilha('M1372 290 H1358 V610 H1012', ROSA); rotulo(1250, 603, 'os pedidos da cen
 # o corpo dos robôs no PC ↔ o barramento
 trilha('M1372 400 H1364 V770 H1112 V792', ROSA, seta=False); rotulo(1240, 764, 'o corpo no PC', '#f6c6d6', 'middle', 11.5)
 # a placa → a voz de cada robô
-trilha('M1372 760 H1366 V850 H1112 V800', VERDE); rotulo(1240, 844, 'a voz de cada robô', '#b9f3c6', 'middle', 11.5)
+trilha('M1372 660 H1014', VERDE); rotulo(1255, 653, 'os ouvidos · a voz · o gesto', '#b9f3c6', 'middle', 11.5)
 # os olhos pedem ao PC pelo código: 1 pede · 2 o PC puxa · 3 devolve no ramo · 4 o olho confere e junta
 trilha('M1097 320 H1132 V1100 H1160', OURO); num(1132, 700, 1)
 trilha('M1240 1100 H1372', OURO); num(1352, 1100, 2)
@@ -146,22 +146,27 @@ silk(300, 372, 'OS OLHOS = AS FERRAMENTAS DO ARGUS')
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
-chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'A CAIXA ÚNICA de pedidos', '(onde mora: a analisar)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
-# O CÉREBRO DA STELLA = UM SISTEMA (dono 13/12 16:12: "você ainda deixou dividido em 5 peças o cérebro"): um sistema só, com cinco FUNÇÕES
-# (ler, guardar, escolher o motor, achar a fonte, ensinar) — não cinco peças separadas — em cima da base comum que todos usam
-a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>')
-a('<text x="797" y="486" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · UM SISTEMA</text>')
-a(f'<rect x="610" y="498" width="374" height="160" rx="8" fill="url(#chip)" stroke="{ROXO}" stroke-width="1.6"/>')
-a('<text x="797" y="520" class="s" text-anchor="middle">as cinco funções do mesmo sistema</text>')
-for k_, (t_, l_) in enumerate((('lê a frase', 'o leitor · a junção'), ('guarda', 'a memória: Sabe · Estuda · Conversas · Ofícios'),
-        ('escolhe o motor', 'a escada: plano → créditos → reserva'), ('acha a fonte', 'a consulta e a conferência'), ('ensina', 'a escola: todos · um placar'))):
-    y_ = 545 + k_ * 25
-    a(f'<text x="624" y="{y_}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
-# A BASE COMUM (esboço work/esbocos/cerebro-sistema-unico): o sistema todo usa a MESMA — melhorou aqui, vale para todos (ler as palavras mora AQUI)
-a(f'<rect x="610" y="666" width="374" height="30" rx="6" fill="#0a161b" stroke="{CIANO}" stroke-width="1.6"/>')
-a('<text x="797" y="685" class="lbl" font-size="11.5" text-anchor="middle" fill="#9be7f2">BASE COMUM: endereços · nuvem · palavras · hierarquia</text>')
+chip(390, 460, 160, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'a CAIXA ÚNICA', '(onde: a analisar)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
+def sistema(x, cor, titulo, funcs, base1, base2):
+    a(f'<rect x="{x}" y="460" width="213" height="245" rx="9" fill="#0c0814" stroke="{cor}" stroke-width="2" filter="url(#glow)"/>')
+    a(f'<text x="{x + 106}" y="484" class="h" font-size="13" text-anchor="middle">{esc(titulo)}</text>')
+    a(f'<rect x="{x + 10}" y="496" width="193" height="158" rx="8" fill="url(#chip)" stroke="{ROXO}" stroke-width="1.4"/>')
+    a(f'<text x="{x + 106}" y="516" class="s" font-size="11" text-anchor="middle">as funções do mesmo sistema</text>')
+    for k_, (t_, l_) in enumerate(funcs):
+        y_ = 541 + k_ * 24
+        a(f'<text x="{x + 20}" y="{y_}" class="h" font-size="12">{esc(t_)}</text><text x="{x + 196}" y="{y_}" class="s" font-size="10.5" text-anchor="end">{esc(l_)}</text>')
+    a(f'<rect x="{x + 10}" y="660" width="193" height="38" rx="6" fill="#0a161b" stroke="{CIANO}" stroke-width="1.4"/>')
+    a(f'<text x="{x + 106}" y="676" class="lbl" font-size="10.5" text-anchor="middle" fill="#9be7f2">{esc(base1)}</text>')
+    a(f'<text x="{x + 106}" y="691" class="lbl" font-size="10.5" text-anchor="middle" fill="#9be7f2">{esc(base2)}</text>')
+# DOIS SISTEMAS, O MESMO FORMATO (dono 13/12 19:25–19:33: "são ferramentas demais, e todas usam a mesma base"): o CÉREBRO com quatro
+# funções (o "lê a frase" foi para a comunicação) e a COMUNICAÇÃO — o ouvido, o leitor, a junção, o gerador, a régua e o gesto deixam de
+# ser ferramentas soltas e viram as funções de UM sistema, em cima da base dele (os ouvidos, a verdade, o veredito do dono, a placa)
+sistema(560, OURO, '⚙ O CÉREBRO · UM SISTEMA', (('guarda', 'a memória'), ('escolhe o motor', 'a escada'), ('acha a fonte', 'a consulta'), ('ensina', 'a escola · um placar')),
+        'BASE COMUM: endereços · nuvem', 'palavras · hierarquia')
+sistema(785, ROXO, '◈ COMUNICAÇÃO · UM SISTEMA', (('percebe', 'os sentidos'), ('entende', 'a ficha'), ('monta', 'a junção'), ('expressa', 'a voz · o gesto'), ('confere', 'a régua · a verdade')),
+        'BASE: os ouvidos · a verdade', 'o veredito do dono · a placa')
 
-silk(300, 784, 'OS ROBÔS · CADA UM É UM OFÍCIO · PENSAM PELO CÉREBRO · CONVERSAM PELA CENTRAL')
+silk(300, 784, 'OS ROBÔS · FALAM PELA COMUNICAÇÃO · PENSAM PELO CÉREBRO · CONVERSAM PELA CENTRAL')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
@@ -198,14 +203,14 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a voz nova de cada robô (o Qwen · a régua)', 'o gesto (as cenas · a boca certa)', 'a escola: as matérias de SOM', 'a voz nova: SÓ aqui (dono 12/12 09:11)', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 600, 390, 200, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('a base da COMUNICAÇÃO: os ouvidos, a voz', 'o gesto (as cenas · a boca certa)', 'a escola: as matérias de SOM', 'a voz nova: SÓ aqui (dono 12/12 09:11)', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS (Claude Code)', ('na NUVEM (GitHub) e no PC: o mesmo olho', 'pega da caixa · paga: plano → créditos', 'uma pasta e um ramo de cada pedido'), 14, fundo='url(#argus)')
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
 # faixas repetiam o leitor, a memória e os motores). O caminho de uma frase para TODOS os robôs, cada peça uma vez só: 1 o leitor → 2 a
 # memória → 3 a escada (aberta: o fluxograma de work/esbocos/escada-inteligente/fluxo-2-proposta, 13/12 15:49) → 4 a consulta e a
 # conferência → a junção → a resposta, a voz, as mãos; 5 a escola ensina. Linha cheia = existe; tracejada = a fazer ----------
-regiao(20, 1280, W - 40, 946, 'O CÉREBRO DA STELLA, UM SISTEMA · AS CINCO FUNÇÕES NO CAMINHO DE UMA FRASE · PARA TODOS OS ROBÔS (13/12)')
+regiao(20, 1280, W - 40, 946, 'O CAMINHO DE UMA FRASE · A COMUNICAÇÃO E O CÉREBRO, DOIS SISTEMAS · PARA TODOS OS ROBÔS (13/12)')
 CW = 220
 def cx(c): return 300 + c * 244            # as colunas 0–5
 YA, YB, YC, YD, YE, YF, YG, YH, YI = 1326, 1416, 1506, 1616, 1696, 1796, 1956, 2046, 2136
@@ -220,7 +225,7 @@ trilha(f'M{cx(1) + CW} {YC + 28} H{cx(2) - 12} V{YG - 30} H{cx(4) + 150} V{YG}',
 rotulo(cx(2) - 18, YC + 120, 'sabe: sem motor', '#e2c3ff', 'end', 11); via(cx(4) + 24, YG - 30, ROXO)
 trilha(f'M{cx(1) + 110} {YC + 56} V{YC + 80} H{cx(3) + 40} V{YD}', ROXO); rotulo(cx(1) + 122, YC + 74, 'não sabe', '#e2c3ff', 'start', 11)
 a(f'<rect x="{cx(2)}" y="{YD - 26}" width="{cx(5) + CW - cx(2)}" height="{YF + 146 - YD + 26}" rx="12" fill="none" stroke="{OURO}" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8"/>')
-silk(cx(5) + CW - 14, YD - 8, '3 · ESCOLHE O MOTOR · a escada por dentro (o fluxograma)', 'end')
+silk(cx(5) + CW - 14, YD - 8, '2 · ESCOLHE O MOTOR · a escada por dentro (o fluxograma)', 'end')
 for c_ in (2, 4, 5): trilha(f'M{cx(c_) + 110} {YD + 56} V{YE}', {2: OURO, 4: ROXO, 5: CIANO}[c_])   # decide → os três caminhos
 trilha(f'M{cx(2) + CW} {YE + 30} H{cx(3)}', CINZA, tracejado=True)                      # a conversa sem certeza → sobe
 trilha(f'M{cx(3) + CW} {YE + 22} H{cx(4)}', CINZA, tracejado=True); trilha(f'M{cx(4)} {YE + 42} H{cx(3) + CW}', CINZA, tracejado=True)
@@ -240,12 +245,12 @@ trilha(f'M{cx(0) + CW} {YI + 28} H{cx(1)}', OURO)                               
 trilha(f'M{cx(1) + 60} {YI} V{YI - 14} H{cx(1) - 12} V{YB + 40} H{cx(1)}', ROXO, tracejado=True)   # a escola ensina o leitor (o treinado: a ligar)
 trilha(f'M{cx(1) + 110} {YI + 56} V{YI + 74} H{cx(0) - 26} V{YA - 16} H{cx(1) + 110} V{YA}', ROXO)   # a escola ensina o ouvido (existe)
 chip(cx(0), YA, CW, 56, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
-chip(cx(1), YA, CW, 56, VERDE, 'O OUVIDO', ('o som vira texto',), 13)
+chip(cx(1), YA, CW, 56, ROXO, 'PERCEBE · o som', ('palavras · sotaque · sentimento',), 13)
 chip(cx(2), YA, CW, 56, CINZA, 'O TEXTO', ('a qualquer robô · dono ou cliente',), 13, glow=False)
 chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
-chip(cx(1), YB, CW, 56, OURO, '1 · LÊ · o leitor', ('a única porta de ler a frase',), 13)
+chip(cx(1), YB, CW, 56, ROXO, 'ENTENDE · a ficha', ('o que é · o peso · a ordem',), 13)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
-chip(cx(1), YC, CW, 56, ROXO, '2 · GUARDA · a memória', ('UM caderno · tem a resposta?',), 13)
+chip(cx(1), YC, CW, 56, OURO, '1 · GUARDA · a memória', ('UM caderno · tem a resposta?',), 13)
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'DECIDE ANTES DE GASTAR (parte 2 · feita)', ('lê: quem pede (o robô) · para quem (o dono ou o cliente) · o peso · o tipo',), 14)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
 chip(cx(3), YE + 6, CW, 64, CINZA, 'SEM CERTEZA → SOBE', ('um degrau · vira caso',), 12, tracejado=True)
@@ -255,22 +260,26 @@ chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus'
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
 chip(cx(2), YG, CW, 56, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=False)
-chip(cx(3), YG, CW, 56, OURO, '4 · ACHA A FONTE', ('a consulta e a conferência',), 12)
-chip(cx(4), YG, CW, 56, ROXO, 'A JUNÇÃO (do leitor)', ('um tratamento · a ordem',), 13)
+chip(cx(3), YG, CW, 56, OURO, '3 · ACHA A FONTE', ('a consulta e a conferência',), 12)
+chip(cx(4), YG, CW, 56, ROXO, 'MONTA · a junção', ('um tratamento · a ordem',), 13)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
 chip(cx(4), YH, CW, 56, CIANO, 'AS MÃOS DO ROBÔ', ('pelo mapa vivo · sem IA',), 13)
-chip(cx(5), YH, CW, 56, VERDE, 'A VOZ', ('pausada',), 13, tracejado=True)
+chip(cx(5), YH, CW, 56, ROXO, 'EXPRESSA · CONFERE', ('a voz · a régua · outra tomada',), 12, tracejado=True)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
-chip(cx(1), YI, CW, 56, ROXO, '5 · ENSINA · a escola', ('TODOS · um placar',), 13)
+chip(cx(1), YI, CW, 56, OURO, '4 · ENSINA · a escola', ('os dois sistemas · um placar',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('cada frase vivida · colheita',), 13)
+a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(2) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
+silk(cx(2) + CW - 4, YB + 34, '◈ A COMUNICAÇÃO · ENTRADA', 'end')
+a(f'<rect x="{cx(4) - 12}" y="{YG - 12}" width="{cx(5) + CW - cx(4) + 24}" height="{YH + 56 - YG + 44}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
+silk(cx(5) + CW, YH + 82, '◈ A COMUNICAÇÃO · SAÍDA: monta · expressa · confere', 'end')
 a('<rect x="40" y="1318" width="216" height="886" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
-silk(54, 1340, 'UM SISTEMA SÓ')
-for i_, l in enumerate(('as mesmas funções para', 'os seis robôs: o que muda é', 'o OFÍCIO (a etiqueta) e', 'o que cada um pode.', '',
-                        'CINCO REGRAS', 'só o leitor lê a frase', 'só a memória guarda', 'só a escada chama motor', 'só a consulta acha a fonte', 'só a escola ensina', '',
+silk(54, 1340, 'DOIS SISTEMAS')
+for i_, l in enumerate(('a comunicação e o cérebro,', 'as mesmas funções para os', 'seis robôs: muda o OFÍCIO', '(a etiqueta) e o que pode.', '',
+                        'CINCO REGRAS', 'só a comunicação percebe', 'só a memória guarda', 'só a escada chama motor', 'só a consulta acha a fonte', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'A ESCADA', '2 · decide antes: feita', '3 · sem motor: a fazer', '4 · a escola da escada:', 'dentro da escola única', '',
-                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', '"qual das cinco faz?"', '',
-                        'O QUE JUNTA (13/12)', 'a régua → o leitor · as', 'palavras → 1 · 3 placares', '→ 1 · sem cópias · o', 'caderno morto sai')):
+                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
+                        'O QUE JUNTA (13/12)', 'ouvido · leitor · junção ·', 'gerador · régua · gesto', '→ UMA comunicação · 5', 'jeitos de aprender → 1')):
     a(f'<text x="54" y="{1364 + i_ * 22}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
 a(f'<rect x="20" y="2252" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
@@ -278,7 +287,7 @@ a('<text x="40" y="2276" class="t" font-size="13"><tspan fill="#d4a843" font-wei
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a('<text x="40" y="2296" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2), o sistema só · 13/12 16:12</text>')
+a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2), o sistema só · 13/12 19:3x</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
