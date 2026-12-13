@@ -52,9 +52,35 @@ def _livros(agora):
 def _titan(agora): cotas.semanal(agora); return None   # a pendência da semana tem id fixo: não repete
 
 
+TESTE = 'https://lafouch-teste.web.app/version.json'
+MAPA_VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')
+
+
+def _versao_teste(agora=None):
+    """a versão publicada no LaFouch Teste (o motivo do mapa vivo mudar: dono 13/12 14:56)."""
+    import urllib.request, json
+    return str(json.load(urllib.request.urlopen(TESTE, timeout=15))['v'])
+
+
+def _mapa_vivo(agora=None, pede=None):
+    """O MAPA VIVO na versão do app (dono 13/12 14:56: refeito a cada publicação do Teste, por motivo e não por tempo): se o mapa guardado
+    é de outra versão, um pedido ao Argus no PC refaz o passeio (motor/explorador.py mapa-vivo; longo, por isso o PC)."""
+    import json
+    v = _versao_teste()
+    try: feito = str(json.load(open(MAPA_VIVO, encoding='utf-8')).get('versao'))
+    except (OSError, ValueError): feito = None
+    if feito == v: return None
+    if pede is None: sys.path.insert(0, casa.central()); import trabalho; pede = trabalho.pede_local
+    pid = pede('ARGUS', 'MAPA VIVO da versão %s do Teste: baixe o app publicado (https://lafouch-teste.web.app/www-%s.zip), abra numa pasta '
+               'temporária, sirva numa porta livre (python3 -m http.server) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s`; faça commit só de '
+               'work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). Não mexe em mais nada.' % (v, v, v), 'mapa', modelo='haiku')
+    return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
+
+
 MOTIVOS = (('livros', _marca_livros, _livros),                                                             # qualquer corpo
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
-           ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan))
+           ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
+           ('mapa vivo', _versao_teste, _mapa_vivo))                                                       # a versão do Teste mudou
 
 
 def motivos(agora=None, quais=None):
