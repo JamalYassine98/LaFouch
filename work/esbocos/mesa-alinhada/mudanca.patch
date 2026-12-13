@@ -1,0 +1,245 @@
+diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
+index 1ac444d24..05982ec8d 100644
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -208,8 +208,10 @@
+     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
+       var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
+-        .filter(function (o) { return o.robo === 'argus'; })
+-        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
++        .filter(function (o) { return o.robo === 'argus' && !(+o.ate && +o.ate < Date.now()); })   // o aviso vencido ('ate': a cota já virou) não aparece
++        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes || String(b.em || '').localeCompare(String(a.em || '')); });
++      // UM AVISO POR ASSUNTO (dono 12/12 22:16: "stackando urgências como groq acabou"): o mesmo título é a mesma coisa — fica o mais grave/novo
++      var visto = {}; casos = casos.filter(function (o) { var k = o.titulo || o.id; if (visto[k]) return false; visto[k] = 1; return true; });
+       var txt = JSON.stringify(casos);
+       if (txt === PD_VIVO.ultimo) return;
+       PD_VIVO.ultimo = txt; S.argCasos = casos;
+@@ -241,6 +243,9 @@
+   }
+   function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
+   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
++  // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
++  AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
++  AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
+   function mesaExtra(k) {
+     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
+     return [];
+@@ -261,6 +266,10 @@
+     var el = $('v-mesa');
+     if (!el || S.view !== 'mesa') return;
+     var por = itensMesa();
++    // A MESA NASCE UMA VEZ POR ENTRADA (dono 12/12 22:16: "a animação de entrada se repete múltiplas vezes… devia fazer uma vez e somente
++    // quando entra na Stella"): cada volta do app (a presença, as pendências, o voltar do segundo plano) só ATUALIZA a cena que já está aí.
++    if (ML.cena && !ML.entra && document.body.contains(ML.caixa)) { ML.cena.atualiza(mesaRobos(por)); if (typeof chatDesenha === 'function') chatDesenha(); return; }
++    ML.entra = false;
+     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
+       '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
+     el.innerHTML = h;
+@@ -328,6 +337,7 @@
+     var caixa = $('msLab');
+     if (!caixa) return;
+     if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
++    ML.caixa = caixa;
+     var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
+     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
+     var vai = function (m) {
+diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
+index a62da8f4e..dc05dbfa2 100644
+--- a/src/89a-sala-argus.js
++++ b/src/89a-sala-argus.js
+@@ -70,6 +70,12 @@
+   }
+   // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
+   function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
++  // OS VÍDEOS VOLTAM A ANDAR (dono 12/12 22:16: "a foto dele tá estática sem animação no rosto"): ao ir para o segundo plano o celular
++  // pausa todo vídeo e o autoplay não volta sozinho — na volta, um lugar só retoma os vídeos de laço que estão na tela (o rosto do Argus).
++  document.addEventListener('visibilitychange', function () {
++    if (document.hidden) return;
++    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
++  });
+   function renderSalaArgus() {
+     var el = $('v-argus');
+     if (!el || S.view !== 'argus') return;
+diff --git a/www/app.js b/www/app.js
+index 34f1f70d2..38ba28c6a 100644
+--- a/www/app.js
++++ b/www/app.js
+@@ -23692,8 +23692,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
+       var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
+-        .filter(function (o) { return o.robo === 'argus'; })
+-        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
++        .filter(function (o) { return o.robo === 'argus' && !(+o.ate && +o.ate < Date.now()); })   // o aviso vencido ('ate': a cota já virou) não aparece
++        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes || String(b.em || '').localeCompare(String(a.em || '')); });
++      // UM AVISO POR ASSUNTO (dono 12/12 22:16: "stackando urgências como groq acabou"): o mesmo título é a mesma coisa — fica o mais grave/novo
++      var visto = {}; casos = casos.filter(function (o) { var k = o.titulo || o.id; if (visto[k]) return false; visto[k] = 1; return true; });
+       var txt = JSON.stringify(casos);
+       if (txt === PD_VIVO.ultimo) return;
+       PD_VIVO.ultimo = txt; S.argCasos = casos;
+@@ -23725,6 +23727,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   }
+   function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
+   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
++  // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
++  AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
++  AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
+   function mesaExtra(k) {
+     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
+     return [];
+@@ -23745,6 +23750,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     var el = $('v-mesa');
+     if (!el || S.view !== 'mesa') return;
+     var por = itensMesa();
++    // A MESA NASCE UMA VEZ POR ENTRADA (dono 12/12 22:16: "a animação de entrada se repete múltiplas vezes… devia fazer uma vez e somente
++    // quando entra na Stella"): cada volta do app (a presença, as pendências, o voltar do segundo plano) só ATUALIZA a cena que já está aí.
++    if (ML.cena && !ML.entra && document.body.contains(ML.caixa)) { ML.cena.atualiza(mesaRobos(por)); if (typeof chatDesenha === 'function') chatDesenha(); return; }
++    ML.entra = false;
+     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
+       '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
+     el.innerHTML = h;
+@@ -23812,6 +23821,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     var caixa = $('msLab');
+     if (!caixa) return;
+     if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
++    ML.caixa = caixa;
+     var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
+     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
+     var vai = function (m) {
+@@ -23899,6 +23909,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   }
+   // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
+   function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
++  // OS VÍDEOS VOLTAM A ANDAR (dono 12/12 22:16: "a foto dele tá estática sem animação no rosto"): ao ir para o segundo plano o celular
++  // pausa todo vídeo e o autoplay não volta sozinho — na volta, um lugar só retoma os vídeos de laço que estão na tela (o rosto do Argus).
++  document.addEventListener('visibilitychange', function () {
++    if (document.hidden) return;
++    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
++  });
+   function renderSalaArgus() {
+     var el = $('v-argus');
+     if (!el || S.view !== 'argus') return;
+diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
+index c66ecd697..e8b37a6af 100644
+--- a/www/mesa-lab.mjs
++++ b/www/mesa-lab.mjs
+@@ -65,7 +65,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
+ proj.position.y = TOPO + 0.03; cena.add(proj);
+ const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
+ lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
+-const CENTRO = new THREE.Vector3(0, 3.35, 0);   // um pouco mais baixo (ajuste 12/12 21:34, dono 21:25)   // mais alto ainda (dono 03/12 08:34: as falas não cobrem a esfera)   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
++const CENTRO = new THREE.Vector3(0, 3.1, 0);   // mais baixo: o globo não toca a descrição (dono 12/12 22:16)   // um pouco mais baixo (ajuste 12/12 21:34, dono 21:25)   // mais alto ainda (dono 03/12 08:34: as falas não cobrem a esfera)   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
+ const ALT = CENTRO.y - TOPO;
+ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
+   uniforms: { t: { value: 0 }, c: { value: AZUL } },
+@@ -112,12 +112,12 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
+ // TODOS OS ROBÔS NO AZUL DO HOLOGRAMA (dono 10:56–11:01: o branco não ficou bom; a referência é o azulado do globo):
+ // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
+ const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
+-const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
++const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.3, BORDA = 0.86;     // sentados na borda da mesa (o pé do retrato no tampo, dono 22:16), o fundo bem afastado do holograma
+ // O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
+ // luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
+ const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
+ const gBt = document.createElement('button'); gBt.type = 'button'; gBt.className = 'msGlobo'; gBt.dataset.act = 'view'; gBt.dataset.id = 'central'; gBt.setAttribute('aria-label', 'Central Stella'); op.rotulos.appendChild(gBt);
+-const loader = new THREE.TextureLoader(), rots = op.rotulos, centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
++const CIMA = new THREE.Vector3(), loader = new THREE.TextureLoader(), rots = op.rotulos, centroMesa = new THREE.Vector3(0, TOPO + 0.012, 0);
+ function canal(pA, pB, larg, cor, fora, curva) {
+   // um canal no tampo, de pA a pB (curva = quanto ele se curva para o centro). A luz de base diz: acesa = de pé · tracejada = fora do ar.
+   const meio = pA.clone().lerp(pB, 0.5).multiplyScalar(curva ? (1 - curva) : 1); meio.y = pA.y;
+@@ -134,13 +134,24 @@ function canal(pA, pB, larg, cor, fora, curva) {
+     fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float fora; void main(){ float borda=1.-abs(u.y-.5)*2.; float tr=fora>.5 ? step(.5,fract(u.x*28.)) : 1.; float b=(fora>.5?.4:.85)*smoothstep(0.,.5,borda)*tr; gl_FragColor=vec4(c*b, b);}' }));
+   m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
+ }
++// UM LUGAR SÓ para a cor, o brilho e o nome de cada robô: servem ao nascer e ao ATUALIZAR (dono 12/12 22:16: a cena nasce uma vez ao
++// entrar na Stella; o que muda depois — a contagem, o aviso, "fora do ar" — muda no lugar, sem refazer nem reacender a mesa)
++const corDe = b => new THREE.Color(b.estado === 'urgente' ? 0xff4a4a : b.estado === 'atencao' ? 0xffd24a : b.cor);
++const brilho = b => b.fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16);
++function rotulo(el, b) {
++  const fora = !!b.fora, sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
++  el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
++  el.innerHTML = '<b>' + b.nome + '<s>· ' + (b.n || '—') + '</s></b>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
++}
+ const canais = [], vidas = [];
+ let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
+ const seats = R.map((b, i) => {
+   const a = -Math.PI / 2 - Math.PI / 6 + i / 6 * Math.PI * 2;
+-  const chao = new THREE.Vector3(Math.cos(a) * RX * 0.8, TOPO + 0.012, Math.sin(a) * RZ * 0.8);   // onde o canal nasce, no tampo
+-  const pos = new THREE.Vector3(Math.cos(a) * RX, Y0, Math.sin(a) * RZ);
+-  const cor = new THREE.Color(b.estado === 'urgente' ? 0xff4a4a : b.estado === 'atencao' ? 0xffd24a : b.cor), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
++  // O RETRATO NA PONTA DA SUA LINHA (dono 12/12 22:16: "alinhar melhor os retratos com as linhas da mesa"): a linha vai do centro até a
++  // BORDA do tampo, exatamente embaixo do retrato, e o retrato pousa ali (o pé na borda, PE) — a linha entra no retrato, não para antes.
++  const chao = new THREE.Vector3(Math.cos(a) * RX * BORDA, TOPO + 0.012, Math.sin(a) * RZ * BORDA);   // onde o canal nasce: a borda, embaixo do retrato
++  const pos = new THREE.Vector3(Math.cos(a) * RX, Y0, Math.sin(a) * RZ);   // logo depois da borda, na direção da linha
++  const cor = corDe(b), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
+   const tex = loader.load(op.foto(b.id)); tex.colorSpace = THREE.SRGBColorSpace;
+   const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.ShaderMaterial({ transparent: true,
+     uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 } },
+@@ -178,13 +189,12 @@ const seats = R.map((b, i) => {
+     vida.proxima();
+     vidas.push(vida);
+   }
+-  const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
++  const hal = halo(1.0, brilho(b), cor); hal.position.copy(pos); cena.add(hal);
+   // o canal: pelo tampo até o projetor (a parte que sobe é a luz do projetor, comum a todos); grossura = assuntos abertos
+   const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
+   const cn = canal(chao, centroMesa.clone(), larg, cor, fora, 0); canais.push(cn);
+-  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id; el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
+-  const sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
+-  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : '')); rots.appendChild(el);
++  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id;
++  rotulo(el, b); rots.appendChild(el);
+   return { b, a, pos, ret, hal, el, chao, cn };
+ });
+ // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
+@@ -305,7 +315,10 @@ const quadro = (t0) => { const t = t0 / RITMO;
+     s.ret.quaternion.copy(cam.quaternion);
+     const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
+     const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
+-    v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * 100) + '%'; s.el.style.top = ((1 - v3.y) / 2 * 100) + '%';   // em %: o nome fica embaixo do retrato em qualquer tamanho
++    // O NOME ALINHADO AO RETRATO (dono 12/12 22:08): o eixo do nome é o centro do retrato NA TELA e ele começa na borda de baixo do
++    // retrato NA TELA (o retrato perto é maior: um recuo fixo no mundo deixava o nome longe de um e em cima do outro); o espaço é o do CSS.
++    v3.copy(p).project(cam); s.el.style.left = ((v3.x + 1) / 2 * 100) + '%';
++    v3.copy(p).addScaledVector(CIMA.set(0, 1, 0).applyQuaternion(cam.quaternion), -0.3 * s.ret.scale.y).project(cam); s.el.style.top = ((1 - v3.y) / 2 * 100) + '%';
+   });
+   // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
+   { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
+@@ -316,7 +329,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
+ // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
+ let t0 = performance.now(), raf = 0, vivo = true;
+ const anda = () => { raf = 0; if (!medida) return; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
+-const vis = () => { if (!document.hidden && !raf) anda(); };
++// a volta do segundo plano: o celular pausou os vídeos; cada retrato segue a cena de onde parou (sem isso ficava parado até sair e entrar)
++const vis = () => { if (document.hidden) return; vidas.forEach(v => { const x = v.vs[v.cur]; if (x && x.paused) x.play().catch(() => {}); }); if (!raf) anda(); };
+ // A CENA ACENDE PRONTA (dono 12/12 21:48: ao abrir, "a mesa é menor, às vezes pisca, tem sombra estranha"): ela nasce durante a troca de
+ // tela (a caixa ainda se mexendo) e com as fotos ainda carregando (os rostos pretos) — então só aparece com tudo carregado e o 1º quadro
+ // no tamanho certo, de uma vez, na curva do app (.msLab.acesa)
+@@ -325,6 +339,12 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+ let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
+ return {
+   fala(id) { FALA = id || null; if (!raf) anda(); },
++  atualiza(lista) {   // os dados novos dos mesmos robôs: o nome, a cor e a linha mudam no lugar (a cena não nasce de novo)
++    lista.forEach(b => { const s = seats.find(x => x.b.id === b.id); if (!s) return; s.b = b; rotulo(s.el, b); const cor = corDe(b);
++      s.ret.material.uniforms.c.value.copy(cor); s.cor0 = null; s.hal.material.color.copy(cor); s.hal.material.opacity = brilho(b);
++      s.cn.material.uniforms.c.value.copy(b.fora ? new THREE.Color(0x4a5a70) : cor); s.cn.material.uniforms.fora.value = b.fora ? 1 : 0; });
++    if (!raf) anda();
++  },
+   estado(id, base, fila) { const v = vidas.find(x => x.id === id); if (v) { v.base = base || 'parado'; v.fila = (fila || []).slice(); } },   // a cena muda no fim da que está tocando (o quadro neutro)
+   ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
+   onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
+diff --git a/www/style.css b/www/style.css
+index 97e70386c..bbb1f3a93 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3168,8 +3168,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ @keyframes msLiga{0%{height:50%;opacity:1;border-color:transparent;box-shadow:none}15%{height:50%;border-color:#bfe8ff}88%{height:0;opacity:1}100%{height:0;opacity:0}}   /* as tampas cobrem desde o 1º quadro; só a luz acende */
+ @media (prefers-reduced-motion:reduce){.msLab.acesa::before,.msLab.acesa::after{animation:none}}
+ .msRots{position:absolute;inset:0;pointer-events:none}
+-.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+-.msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
++.msLab .rot{position:absolute;transform:translate(-50%,0);padding:4px 8px 8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
++.msLab .rot b{position:relative}.msLab .rot b s{position:absolute;left:100%;top:0;padding-left:4px;font-weight:400;text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}   /* o número ao lado, fora da conta do centro: o NOME fica no eixo do retrato (dono 12/12 22:08) */.msLab .rot.urg s{color:var(--bad)}
+ .msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
+ .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
+ 

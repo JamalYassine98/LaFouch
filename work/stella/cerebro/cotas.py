@@ -146,6 +146,29 @@ def _cad():
     return _CADERNO[0]
 
 
+def _fim(pag):
+    """quando a página da cota vira (o aviso dela deixa de valer): o fim do dia/mês em ms; o ciclo e o estado não vencem sozinhos."""
+    try:
+        if len(pag) == 10: d = datetime.datetime.strptime(pag, '%Y-%m-%d') + datetime.timedelta(days=1)
+        elif len(pag) == 7: y, m = map(int, pag.split('-')); d = datetime.datetime(y + m // 12, m % 12 + 1, 1)
+        else: return None
+    except ValueError: return None
+    return int((d - datetime.datetime(1970, 1, 1)).total_seconds() * 1000)
+
+
+def _poe(cota, pag, doc, nivel):
+    """UMA pendência por cota (dono 12/12 22:16: as pendências do Argus "stackando" urgências como "groq acabou"): o id é a COTA, não o
+    dia nem o nível — o aviso novo SUBSTITUI o anterior (80% → acabou; o dia seguinte → o novo), e leva até quando vale ('ate'): o app
+    não mostra o aviso vencido. Nunca desce de nível no mesmo período (o 80% não apaga o "acabou")."""
+    doc = dict(doc, nivel=nivel, periodo=pag); ate = _fim(pag)
+    if ate: doc['ate'] = ate
+    try:
+        c = _cad()
+        if (c.le(pag).get(cota + '_aviso') or 0) >= nivel: return   # o nível já avisado neste período mora no caderno (o robô não lê as pendências)
+        c.poe_pendencia('cota-' + cota, doc); c.poe(pag, cota + '_aviso', nivel)
+    except IOError: pass
+
+
 def _avisa(cota, usado, limite, pag):
     """a Pendência da Central (uma por nível e período: o id fixo não deixa repetir). 80% = atenção, 100% = urgente."""
     t = TABELA[cota]; nivel = 100 if usado >= limite * FECHA else 80 if usado >= limite * AVISO else 0
@@ -154,8 +177,7 @@ def _avisa(cota, usado, limite, pag):
     quanto = '%s de %s %s' % (num(usado), num(limite), t.get('unid', '')) if limite else ''
     texto = ('Cota de %s em %d%%' % (t['nome'], nivel)) if nivel == 80 else ('Cota de %s acabou' % t['nome'])
     sub = quanto + (' · ' + t['fecha'] if nivel == 100 else '')
-    try: _cad().pendencia('cota-%s-%s-%d' % (cota, pag, nivel), {'robo': t.get('robo', 'argus'), 'titulo': texto, 'sub': sub.strip(' ·'), 'grave': nivel == 100})
-    except IOError: pass
+    _poe(cota, pag, {'robo': t.get('robo', 'argus'), 'titulo': texto, 'sub': sub.strip(' ·'), 'grave': nivel == 100}, nivel)
 
 
 def pode(cota, quanto=0, agora=None):
@@ -195,8 +217,7 @@ def fecha(cota, agora=None):
     try: _cad().poe(pag, cota + '_fechado', True)
     except IOError: return
     t = TABELA[cota]
-    try: _cad().pendencia('cota-%s-%s-100' % (cota, pag), {'robo': t.get('robo', 'argus'), 'titulo': 'Cota de %s acabou' % t['nome'], 'sub': t['fecha'], 'grave': True})
-    except IOError: pass
+    _poe(cota, pag, {'robo': t.get('robo', 'argus'), 'titulo': 'Cota de %s acabou' % t['nome'], 'sub': t['fecha'], 'grave': True}, 100)
 
 
 def abre(cota, agora=None):
