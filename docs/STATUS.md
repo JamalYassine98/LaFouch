@@ -300,7 +300,7 @@
 - **stella-um-argus-so** — APROVADO (ESBOCO) — dono 10/12 08:51: UM Argus que vive no PC e na nuvem; PC ligado = mais forte, desligado = continua normal
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
-- **titulo-stella** — APROVADO 13/12 01:15 — implementando v699
+- **titulo-stella** — v699 publicado no Teste
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — FAZENDO (ESBOCO) — dono 07/12: a RÉGUA ATÉ O FIM (1 Brasil×Portugal ✓ com 'dúvida' · 2 neutro×regional · 3 entonação · 4 espanhol PY × rio da Prata × Espanha) e DEPOIS o Argus com a conferência inteligente para as sessões usarem
 
