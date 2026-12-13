@@ -275,3 +275,6 @@
 
 ## as cenas do Flow, o rosto do Argus e a mesa ligando
 - [aprovada] decisão (12/12/2026 22:03 · chat ESBOCO — cada robô mostra a cena do Flow do seu estado; tocar no rosto do Argus troca rosto × retrato; a mesa só aparece pronta e liga do meio · toca: todos) “Aprovado” · fonte: dono
+
+## as câmeras do Argus se abrindo
+- [aprovada] decisão (12/12/2026 23:27 · chat ESBOCO — o busto do Argus pousa numa base de luz (a linha de onde as câmeras se abrem); o fundo do vídeo liso, sem a luz suave em volta da cabeça; a mesa volta à v9, sem os números · toca: todos) “aprovado a base, mas tira a luz suave” · fonte: dono
