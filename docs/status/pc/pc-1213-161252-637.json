@@ -1,0 +1,8 @@
+{
+ "id": "pc-1213-161252-637",
+ "papel": "PC",
+ "tarefa": "A ESCOLA NUM LUGAR SÓ NO PC (dono 13/12: 'a escola não ia ficar em um só lugar?' / 'Deixo a seu cargo isso'; o olho ESBOCO não tinha acesso aos discos: pedido esboco-1213-160512-795). O código já está no main: casa.pc_escola() aponta D:\\Stella\\escola\\voz (era D:\\Stella\\escola-voz) e D:\\Stella\\escola\\leitor; a base aberta do leitor mora em D:\\huggingface (casa.PC_MODELOS, o mesmo HF_HOME da voz). O ANTES já contado: D:\\Stella\\escola-voz = 19.536 arquivos, 1.296.284.544 bytes; C:\\Users\\jamal\\.cache\\huggingface\\hub\\models--intfloat--multilingual-e5-base = 9 arquivos, 792.653.445 bytes. Faça SEM apagar nada: (1) confira de novo que nenhum estudo 'estuda' está rodando (se houver, PARE e relate); (2) crie D:\\Stella\\escola e MOVA (renomear no mesmo disco) D:\\Stella\\escola-voz para D:\\Stella\\escola\\voz; conte depois — tem de bater; se não bater, desfaça e relate; (3) MOVA a pasta models--intfloat--multilingual-e5-base do cache do C: para D:\\huggingface\\hub\\ (crie hub se faltar; conte antes/depois); (4) com o python de D:\\Stella\\ferramentas\\leitor\\venv e HF_HOME=D:\\huggingface, baixe a base inteira: python -c \"from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-base')\"; (5) crie D:\\Stella\\escola\\leitor (vazia, para os modelos treinados). Não treine. Relate: as contagens antes/depois, se a base baixou inteira (tamanho), e qualquer caminho 'escola-voz' em configuração do PC (~/.argus/*.json, D:\\Stella\\central) — só relate.",
+ "commit": "a18fedb3ae0d3393037ca00cf23c20a99d4bd3c0",
+ "quem": "PC",
+ "em": "2026-12-13 16:12:52"
+}
