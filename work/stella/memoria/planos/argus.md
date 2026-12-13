@@ -278,3 +278,6 @@
 
 ## as câmeras do Argus se abrindo
 - [aprovada] decisão (12/12/2026 23:27 · chat ESBOCO — o busto do Argus pousa numa base de luz (a linha de onde as câmeras se abrem); o fundo do vídeo liso, sem a luz suave em volta da cabeça; a mesa volta à v9, sem os números · toca: todos) “aprovado a base, mas tira a luz suave” · fonte: dono
+
+## a mesa alinhada e o escritório do Argus
+- [aprovada] decisão (12/12/2026 23:31 · chat ESBOCO — o pacote mesa-alinhada v12 (mesa da Stella, cenas do Argus, câmeras se abrindo, base, uma pendência por assunto) · toca: todos) “aprovado” · fonte: dono
