@@ -66,6 +66,8 @@ AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço
 4. OS RETRATOS SEM SOMBRA (dono 21:21: "os retratos estão com uma cor estranha, uma espécie de sombra"): a causa é a "luz azul do holograma"
    do v15 — o shader do retrato escurece um lado do rosto (72%) e põe azul no outro. Sai essa luz: o rosto com a cor de verdade; fica o
    anel na cor do estado. Vídeo 5-stella-mesa.mp4 (Hoje × Proposta, com o movimento: o globo continua com as variações de tamanho).
+   E O GLOBO (dono 21:25: "descer só um pouco mais o globo, e aumentar o tamanho dele"): o globo 14% maior (GLOBO 1,4 → 1,6) e mais
+   baixo (o centro 3,6 → 3,35); o feixe e a cruz acompanham (saem das mesmas medidas). A mesa e os robôs não mudam.
 5. AS CENAS DO FLOW NOS RETRATOS (dono 21:20: "implementar as animações que a gente elaborou no google flow"; regras aprovadas 29/11 e
    as do Argus 02/12): ouvindo · pensando (o Argus: conferindo) · contente (o Titan: satisfeito) — esboço próprio a seguir.
 6. O ROSTO DO ARGUS NO ESCRITÓRIO (dono 21:20): tocar no rostinho do canto = o retrato grande (o de parado); tocar no retrato = as câmeras.
