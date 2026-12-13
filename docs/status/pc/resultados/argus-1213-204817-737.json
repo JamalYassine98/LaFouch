@@ -17,6 +17,9 @@
  "motores": {
   "argus-1213-204817-737": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito pela quarta vez, e ele vai parar sempre no mesmo ponto até o senhor liberar uma autorização. A sessão do Argus pode baixar a versão publicada, mas não pode montar a cópia separada dela, e neste modo ninguém consegue autorizar isso. — TÉCNICO: o olho RETRATOS (opus, pela escada) rodou um comando por vez. Passo 1 `git fetch origin app/atualiza-ao-vivo` passou; conferi que FETCH_HEAD = 15eef89fb, a v705. Passo 2 `git worktree add /tmp/mapa-vivo-705 origin/app/atualiza-ao-vivo` foi barrado com \"This command requires approval\", e ele parou ali sem reescrever o comando. Conferi por código que nenhum worktree mapa foi criado, que a pasta continua limpa e que `mapa_vivo_app.json` não mudou; sem servidor, explorador, commit ou push. O confere.py não passou: pediu \"subir\", mas não há motor acima do opus, e o bloqueio não aparece em nenhum arquivo. Precisa do dono: liberar `git worktree add` e `git worktree remove` (para /tmp/mapa-vivo-705 e /tmp/main-mapa-705) nas permissões da sessão argus no PC, ou rodar uma vez à mão `git worktree add /tmp/mapa-vivo-705 origin/app/atualiza-ao-vivo`. Repetir o pedido sem liberar isso vai parar no mesmo passo.",
+ "fim": "2026-12-13 20:50:14",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json); número sem fonte (1, 2): confirme no degrau de cima e rode de novo com --compara"
 }

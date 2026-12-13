@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1213-204817-737",
+ "olho": "RETRATOS",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json); número sem fonte (1, 2): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
