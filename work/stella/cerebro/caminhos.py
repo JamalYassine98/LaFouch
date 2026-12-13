@@ -38,13 +38,29 @@ def mapa(pasta=None):
     return M
 
 
+VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')
+
+
+def vivo(arq=None):
+    """O MAPA VIVO (13/12): o que o próprio app mostrou no passeio da versão (motor/explorador.grava_mapa) → o mesmo formato do mapa
+    dos retratos. É ele que vale primeiro: está sempre na versão do app; os retratos ficam de reserva."""
+    try: M = json.load(open(arq or VIVO, encoding='utf-8'))
+    except (OSError, ValueError): return {}
+    out = {}
+    for nome, v in (M.get('lugares') or {}).items():
+        ps = [('aba', ABAS[p[1]]) if p[0] == 'aba' and isinstance(p[1], int) and p[1] < len(ABAS) else ('toca', p[1]) for p in v.get('passos') or []]
+        tela = re.split(r'[›\]|]', nome.split(' | janela:')[0])[-1].strip() or nome
+        out.setdefault(_n(tela), {'tela': tela, 'passos': ps, 'tocaveis': v.get('tocaveis') or []})
+    return out
+
+
 def plano(destino, pasta=None):
     """o caminho até a tela pedida ("despesas", "a aba de câmbio") → {'tela', 'passos'} ou None. Primeiro o nome inteiro; depois a
     tela cujo nome aparece no pedido (o mais comprido ganha: "Ajustes do catálogo" antes de "Ajustes")."""
-    M = mapa(pasta); d = _n(destino)
+    M = dict(mapa(pasta), **vivo()) if pasta is None else mapa(pasta); d = _n(destino)   # o mapa vivo vale por cima dos retratos
     if d in M: return M[d]
     achados = [k for k in M if re.search(r'\b%s\b' % re.escape(k), d)]
     return M[max(achados, key=len)] if achados else None
 
 
-def telas(pasta=None): return sorted(v['tela'] for v in mapa(pasta).values())
+def telas(pasta=None): return sorted(v['tela'] for v in (dict(mapa(pasta), **vivo()) if pasta is None else mapa(pasta)).values())

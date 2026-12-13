@@ -38,20 +38,39 @@ def explora(pw, profundidade=2, porta=None, max_toques=400, cobertura=True):
     nav = sim.navegador(pw); cov = {} if cobertura else None
     lug = collections.OrderedDict(); erros = []; fila = []; n = 0
     b, pg, cdp, er = _abre(pw, nav, [], porta, cov); nabas = pg.evaluate(NNAV); _junta(cov, cdp); b.close()
-    for k in range(nabas): fila.append(([('aba', k)], 1))
+    for k in range(nabas): fila.append(([('aba', k)], 1, [('aba', k)]))
     while fila and n < max_toques:
-        cam, nivel = fila.pop(0)
+        cam, nivel, passos = fila.pop(0)
         b, pg, cdp, er = _abre(pw, nav, cam, porta, cov); nome = _lugar(pg); n += 1
         erros += [(nome, e) for e in er]
         if nome in lug: _junta(cov, cdp); b.close(); continue
-        lug[nome] = {'caminho': cam, 'nivel': nivel}
-        toc = pg.evaluate(retrato.TOCAVEIS) if nivel < profundidade + 1 and ' | janela: ' not in nome else []
+        toc = pg.evaluate(retrato.TOCAVEIS) if ' | janela: ' not in nome else []
+        # O MAPA VIVO (dono 13/12 14:48): cada lugar guarda também o caminho PELO NOME (o dedo de qualquer aparelho acha o botão pelo
+        # nome e a posição é a de lá, na hora) e o que dá para tocar nele — é daqui que o Argus e os olhos navegam sem pensar
+        lug[nome] = {'caminho': cam, 'nivel': nivel, 'passos': passos,
+                     'tocaveis': [{k: t.get(k) for k in ('nome', 'act', 'aba', 'sinal')} for t in toc if not perigo.perigoso(t)]}
+        if nivel >= profundidade + 1: toc = []
         _junta(cov, cdp); b.close()
         for t in toc:
             if perigo.perigoso(t): continue
-            fila.append((cam + [('toque', t['i'])], nivel + 1))
+            kk = sum(1 for x in toc[:toc.index(t)] if x.get('nome') == t.get('nome'))   # o k-ésimo botão com o mesmo nome (tocaNome)
+            fila.append((cam + [('toque', t['i'])], nivel + 1, passos + [('toca', t.get('nome'), kk)]))
     nav.close()
     return {'lugares': lug, 'erros': erros, 'cobertura': cov, 'toques': n, 'fila_restante': len(fila)}
+MAPA_VIVO = os.path.join(A, 'dados', 'mapa_vivo_app.json')
+
+
+def grava_mapa(X, versao, arq=None):
+    """O MAPA VIVO DO APP (dono 13/12 14:48: "uma melhoria do mapa (ele sempre é atualizado) e permite vocês saberem a navegação
+    perfeita da minha tela e do simulador"): o passeio do explorador numa versão → {versao, lugares: {nome: {passos, tocaveis}}}. Um mapa
+    só para a tela do dono e a réplica (o mesmo app); quem anda por ele é o código (cerebro/caminhos.py), não a IA."""
+    M = {'versao': versao, 'feito': __import__('time').strftime('%Y-%m-%d %H:%M'),
+         'lugares': {n: {'passos': v['passos'], 'tocaveis': v.get('tocaveis') or []} for n, v in X['lugares'].items() if v.get('passos')}}
+    arq = arq or MAPA_VIVO; os.makedirs(os.path.dirname(arq), exist_ok=True)
+    json.dump(M, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    return M
+
+
 def morto(cov):
     """Funções do app.js que nunca rodaram no passeio inteiro (candidatas a código morto; a regra 12d manda conferir rodando)."""
     return sorted(k[0] for k, v in cov.items() if v == 0)
@@ -62,3 +81,10 @@ def mapa(lugares, retratos_dir):
         if f.endswith('.json'):
             x = json.load(open(os.path.join(retratos_dir, f))); pl[x.get('titulo') or ''] = (f, retrato.valida(x))
     return {nome: (pl.get(nome) or (None, 'sem retrato')) for nome in lugares}
+
+
+if __name__ == '__main__':   # python3 explorador.py mapa-vivo <porta> <versão> — o passeio só para o mapa vivo (o PC faz: é longo)
+    if sys.argv[1:2] == ['mapa-vivo']:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw: X = explora(pw, profundidade=2, max_toques=400, porta=int(sys.argv[2]), cobertura=False)
+        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s' % (len(M['lugares']), sys.argv[3], MAPA_VIVO))

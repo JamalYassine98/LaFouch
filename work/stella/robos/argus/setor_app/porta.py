@@ -236,6 +236,8 @@ def roda(modo='rapida', so_telas=None, pedido=None):
             # 7 mapa e código morto (completa de verdade: o passeio é do app inteiro)
             if completa and not inteligente:
                 X = _passeio_fim(*FUNDO['passeio'])   # B: o passeio correu em paralelo desde o começo
+                try: explorador.grava_mapa(X, json.load(open(os.path.join(R, 'www', 'version.json'))).get('version'))   # o MAPA VIVO (13/12) sai do mesmo passeio
+                except Exception as e: RD.etapa('mapa vivo', 'aviso', ['não gravou: %s' % e])
                 M = explorador.mapa(X['lugares'], retrato.P_APP); sem = [n for n, v in M.items() if v[1] != 'aprovada']
                 # os lugares que já existiam em 28/11 (passeio da FASE 1) e ficaram fora do mapa aprovado são aviso; lugar NOVO sem retrato é falha
                 hoje = set(json.load(open(os.path.join(A, 'retratos', 'lotes', 'lote2_lugares.json'))))
