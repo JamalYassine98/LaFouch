@@ -17,8 +17,11 @@
  "motores": {
   "argus-1213-181012-894": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito pela sétima vez, e nada foi mudado. A sessão do computador continua sem permissão para montar o app a partir do projeto, e reenviar não resolve: o senhor precisa liberar essa permissão no computador ou rodar o primeiro passo à mão. — TÉCNICO: o olho RETRATOS (opus) rodou `git fetch origin app/atualiza-ao-vivo` com sucesso. O passo seguinte, `git worktree add --detach work/tmp-mapa-705 origin/app/atualiza-ao-vivo`, foi barrado de novo com \"This command requires approval\". Conferi que `work/tmp-mapa-705` não existe. O explorador não rodou e não há json novo, commit nem push. O mapa vivo (endereço único `work/stella/robos/argus/dados/mapa_vivo_app.json`) continua o da 703, com 105 lugares, fora do git. A conferência foi gravada com o novo `cerebro/fonte/confere.py` e deu \"passou: false\"; o opus já é o motor mais alto. Para destravar, o dono escolhe: (a) liberar nas permissões da sessão sem janela do Argus `git worktree add/remove`, `git add/commit`, `git push origin HEAD:main` e `rm`; (b) rodar ele mesmo o `git worktree add` acima, e aí o olho segue do passo 2, mas o commit e o push ainda vão precisar de liberação; (c) autorizar ler o `www/` do ramo com `git archive`. O plantão deve parar de reenviar este pedido até lá.",
+ "fim": "2026-12-13 18:12:09",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json)"
 }
