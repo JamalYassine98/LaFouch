@@ -1,8 +1,8 @@
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index adbfe951b..0946a9195 100644
+index adbfe951b..28c29d08f 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
-@@ -113,10 +113,12 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
+@@ -113,10 +113,11 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
  // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
  const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
  const Y0 = TOPO + 0.04;     // sentados na borda da mesa (o pé do retrato no tampo, dono 22:16), o fundo bem afastado do holograma
@@ -10,16 +10,15 @@ index adbfe951b..0946a9195 100644
 -// MESMA distância NA TELA entre um retrato e o próximo, em espelho — medida na roda vista pela câmera (o comprimento da borda na tela
 -// dividido em 6 partes iguais, a partir do fundo; igual em 360×780, 412×828 e 768×1024). Ordem: Semp, Titan, Elia, Lulinet, Laulinet, Argus.
 -const LUGAR = [-120, -60, 8.5, 67.5, 112.5, 171.5];
-+// OS LUGARES: UM HEXÁGONO PERFEITO DENTRO DA MESA OVAL (dono 12/12 22:56–23:45: "deixar os retratos numa distância perfeita entre eles…
-+// considerando a forma oval"; "são 60 graus de distância"): na TELA, os seis ficam num círculo a 60° uns dos outros — a mesma distância
-+// entre vizinhos — e o maior círculo que cabe na mesa: os do fundo e os da frente pousam NA borda, os dos lados ficam um pouco para dentro.
-+// Medido pela câmera (raio 100 px em 412×828; o mesmo desenho em 360×780 e 768×1024). [grau no tampo, fração do raio da borda]; ordem:
-+// Semp, Titan, Elia, Lulinet, Laulinet, Argus.
-+const LUGAR = [[-114.88, 1], [-65.12, 1], [11.34, 0.742], [71.32, 1], [108.68, 1], [168.66, 0.742]];
++// OS LUGARES: NA PONTA DA OVAL, À MESMA DISTÂNCIA (dono 12/12 22:56–23:54, opção A: "eles precisam ficar na ponta da oval"; "uma
++// distância perfeita entre eles"): os seis pousam na borda do tampo e a distância NA TELA de um retrato ao vizinho é a mesma (115 px em
++// 412×828; o mesmo desenho em 360×780 e 768×1024), em espelho. Numa oval, 60° e distâncias iguais juntos só fora da ponta (esboço
++// mesa-hexagono). [grau no tampo, fração do raio da borda]; ordem: Semp, Titan, Elia, Lulinet, Laulinet, Argus.
++const LUGAR = [[-118.75, 1], [-61.25, 1], [8.25, 1], [68.25, 1], [111.75, 1], [171.75, 1]];
  // O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
  // luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
  const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
-@@ -158,11 +160,11 @@ function rotulo(el, b) {
+@@ -158,11 +159,11 @@ function rotulo(el, b) {
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
  const seats = R.map((b, i) => {
