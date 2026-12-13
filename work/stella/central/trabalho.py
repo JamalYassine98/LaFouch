@@ -519,6 +519,41 @@ def passo(pid, olho=''):
     return 'trabalhando…'
 
 
+def _olhos_do_argus(e):
+    """os olhos que o Argus pôs para trabalhar e ainda não terminaram: cada chamada de olho (Agent/Task com o nome dele) sem a resposta
+    no registro do Claude Code → {SESSÃO: o que ele faz}. Só lê o registro (nenhum custo)."""
+    try:
+        with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 200000)); txt = f.read()
+    except (OSError, KeyError, AttributeError): return {}
+    abertos = {}
+    for l in txt.splitlines():
+        try: x = json.loads(l)
+        except ValueError: continue
+        m = x.get('message') if isinstance(x, dict) else None
+        for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
+            if not isinstance(b, dict): continue
+            if b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
+                i = b.get('input') or {}; o = str(i.get('subagent_type') or '').upper()
+                if o in casa.OLHOS + ('AJUDANTE',): abertos[b.get('id')] = (o, str(i.get('description') or 'trabalhando'))
+            elif b.get('type') == 'tool_result': abertos.pop(b.get('tool_use_id'), None)
+    return {o: d for o, d in abertos.values()}
+
+
+def olhos_agora():
+    """OS OLHOS TRABALHANDO, para as câmeras do app (dono 13/12 14:4x: "as câmeras mostrariam os olhos trabalhando"): {SESSÃO: {'faz'}} —
+    o olho com pedido próprio rodando (o passo dele) e os que o Argus pôs para trabalhar. O app já desenha cada um (olhoEstado 'pc');
+    faltava quem contasse. O formato é o da regra da NUVEM (olhoOk: faz até 80, uma linha)."""
+    out = {}
+    for e in list(_RODANDO.values()):
+        if 'log' not in e: continue
+        for p in e.get('P') or [e.get('p') or {}]:
+            if p.get('id') in (e.get('feitos') or set()): continue
+            if p.get('papel') in casa.OLHOS + ('AJUDANTE',): out.setdefault(p['papel'], passo(p['id'], p['papel']))
+            elif p.get('papel') == 'ARGUS':
+                for o, d in _olhos_do_argus(e).items(): out.setdefault(o, d)
+    return {o: {'faz': re.sub(r'\s+', ' ', str(f)).strip()[:80] or 'trabalhando'} for o, f in out.items()}
+
+
 def _tokens(saida):
     """os tokens que o trabalho gastou, somados das falas do Claude Code na saída (uma por id; a última linha de cada fala vale). Serve
     ao olho PARADO pelo dono ou pelo tempo, que não deixa o resumo com o custo (11/12: as duas colheitas, de 30 e 60 min, ficaram com

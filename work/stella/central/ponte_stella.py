@@ -159,7 +159,9 @@ def maquina_campos(CX):
     try: e = json.load(open(os.path.join(CX, 'estado.json'), encoding='utf-8-sig'))
     except Exception: e = {}
     s = S.saude(e); f = e.get('fazendo')
-    return {'por': ROBO_DA_MAQUINA,
+    try: import trabalho; olhos = trabalho.olhos_agora()   # os olhos trabalhando (as câmeras do app; o plantão e a ponte moram no mesmo processo)
+    except Exception: olhos = {}
+    return {'por': ROBO_DA_MAQUINA, 'olhos': olhos,
             'fazendo': {'robo': ROBO_DA_MAQUINA, 'o_que': ((e.get('etapa') or f.get('setor') or 'pedido') + ' · ' + str(f.get('pedido', '')))[:80],
                         'desde': {'_hora': float(f.get('desde') or time.time())}} if f else None,
             'pausado': bool(e.get('pausado')),
@@ -181,7 +183,7 @@ def conta_maquina(CX, log, manda=None, fs=FS):
     """conta o estado à Central se mudou o que importa ou se passaram 2 min (CADA). True = escreveu. O registro do que já foi contado
     fica na caixa (maquina.json): sobrevive à ponte se recarregar e as sessões que chegam ao PC veem o que a Central sabe."""
     c = maquina_campos(CX); s = c['saude']
-    chave = json.dumps([c['fazendo'] and c['fazendo']['o_que'], c['pausado'], s['situacao'], s['online'], s['etapa']], ensure_ascii=False)
+    chave = json.dumps([c['fazendo'] and c['fazendo']['o_que'], c['pausado'], s['situacao'], s['online'], s['etapa'], c.get('olhos')], ensure_ascii=False, sort_keys=True)
     reg = os.path.join(CX, 'maquina.json')
     try: ult = json.load(open(reg, encoding='utf-8'))
     except Exception: ult = {}
