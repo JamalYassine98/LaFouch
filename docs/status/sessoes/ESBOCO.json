@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a mesa da Stella em vídeo (cena menor, retratos sem sombra)",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797121373.855407,
+   "r": "vídeo da mesa da Stella"
+  },
   {
    "t": 1797121157.48231,
    "r": "esboço da cena da Stella refeito"
@@ -40,10 +42,6 @@
   {
    "t": 1797119050.4009662,
    "r": "esboço do chat: a linha da conversa (esperando o dono)"
-  },
-  {
-   "t": 1797118813.1765184,
-   "r": "esboço do chat WhatsApp (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
