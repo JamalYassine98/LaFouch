@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1213-004523-519",
+ "papel": "ESBOCO",
+ "tarefa": "ESBOÇO (refazer, nada no app): o ARGUS CALMO COM O ROSTO VIVO — o dono 13/12 00:44: 'não parece muito vivo, parece que tá soluçando'. CAUSA medida em work/esbocos/argus-aro-3d/saida/rosto_calmo.mp4: 127 de 479 quadros PARADOS e depois saltos de 5 a 8 (a mediana é 0,7) — o movimento-guia work/stella/robos/argus/identidade/videos/parado.mp4 tem 192 quadros (8 s) e foi esticado para 20 s REPETINDO quadros (para-e-anda). REFAZER pela causa: (1) o guia esticado com quadros intermediários de verdade (ffmpeg minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1, a mesma receita aprovada em work/esbocos/escritorio-b/video_argus.sh), sem nenhum quadro repetido; (2) o LivePortrait com o movimento mais CALMO (o multiplicador do movimento ~0,6: respirar e piscar, uma inclinação pequena, o sorriso leve — nada de virar a cabeça); (3) o aro aprovado pela corrente (rosto.py, o calmo por dentro); laço fechado (fim = começo = retrato aprovado). (4) CONFERIR com números antes de entregar: nenhum trecho de mais de 3 quadros parados e nenhum salto maior que 2× a mediana; queixo e gola inteiros. Saída: saida/rosto_calmo.mp4 + rosto_calmo_lado.mp4 (Hoje × Proposta); commit+push no main. Nada de Flow, nada no app.",
+ "commit": "8c7a860c1ad989c75799a34a589900180fb993ad",
+ "quem": "ESBOCO",
+ "em": "2026-12-13 00:45:23",
+ "modelo": "opus"
+}
