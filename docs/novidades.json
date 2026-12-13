@@ -1,7 +1,7 @@
 {
- "nome": "5.86.4",
+ "nome": "5.86.5",
  "notas": [
-  "Com o teclado aberto, a mesa da Stella cabe inteira entre o título e a conversa: se precisar, ela encolhe um pouco e volta ao fechar."
+  "Nas Conversas, arraste a fala de alguém para a direita para responder só a ele: a citação aparece em cima da caixa e vai junto no seu balão."
  ],
- "build": 700
+ "build": 701
 }

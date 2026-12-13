@@ -3342,6 +3342,20 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .tvB{margin:0;max-width:86%;padding:6px 10px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
 .cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
 .cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
+/* RESPONDER ARRASTANDO (conversa de grupo, aprovada 07/12 04:16): o balão segue o dedo para a direita e volta na curva única;
+   a citação é UMA peça — em cima da caixa antes de enviar e dentro do seu balão depois */
+.cvz .cvL[data-em]{touch-action:pan-y;transition:transform .25s var(--ease)}
+.cvz .cvL.cvArr{transition:none}
+.cvz .cvL.cvVai .tvB{box-shadow:0 0 0 1px var(--accent-fg)}
+.cvz .cvCita{display:block;min-width:0;padding:4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvz .tvB .cvCita{cursor:pointer}
+.cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg);overflow:hidden;text-overflow:ellipsis}
+.cvz .cvCitaCx{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvCitaCx[hidden]{display:none}
+.cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
+.cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 64px)}
+.cvz:not(.aberta) .cvCitaCx{left:16px;right:72px}
 .cvz .cvL .tvB{max-width:none;flex:1;background:var(--panel2)}
 .cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
 .cvz .cvVoz,.cvz .cvSom{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%}

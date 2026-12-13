@@ -78,7 +78,7 @@
     c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><span class="cvG">' + CV_GLOBO + '</span>' +
       '<span class="cvTit"><b>Conversas</b><small class="cvEst"></small></span>' + (o.som ? '<button type="button" class="cvSom"></button>' : '') + '</div><div class="tvLista" aria-live="polite"></div></section>' +
       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
-      '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+      '<form class="tvCx"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
       '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
     var api = { el: c, msgs: [], nAnt: 0 };
@@ -112,12 +112,20 @@
     };
     // a rubrica do balão (o jeito do WhatsApp): a hora DENTRO dele, embaixo à direita; na sua, o ✓✓ de entregue
     var rubrica = function (m) { return '<small class="cvH">' + (m.em ? cvHora(m.em) : '') + (m.de === 'dono' && !m.indo && !m.erro ? '<i>✓✓</i>' : '') + '</small>'; };
+    // RESPONDER ARRASTANDO (conversa de grupo, aprovada pelo dono 07/12 04:16 — "como no WhatsApp", work/esbocos/conversa-grupo parte B):
+    // a citação = barra na cor do tema + quem falou + a 1ª linha da mensagem; a MESMA peça em cima da caixa (antes de enviar) e dentro do
+    // seu balão (depois). r = {de, sessao, em}: a mensagem citada é achada na conversa pela hora (o texto não viaja; a sala guarda só isso)
+    var cita = function (r) {
+      if (!r || !r.em) return '';
+      var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono' && k.de !== 'sistema'; })[0] || r, q = o.quem ? o.quem(x) : '';
+      return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(String(x.texto || '').replace(/```/g, '').split('\n')[0]) + '</span>';
+    };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
+      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + cita(m.responde) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
-      return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
@@ -200,7 +208,7 @@
     // não fecha"): a janela SEGUE o dedo; soltou depois de descer 1/4 da altura, ou num puxão rápido = fecha (encolhe); senão volta.
     // A alça e o cabeçalho arrastam sempre; na lista, só quando ela já está no topo (senão o dedo rola a conversa) — a raiz do "não fecha":
     // a lista abre na última mensagem, quase nunca no topo, e antes o gesto inteiro valia só com ela no topo.
-    var arr = null, lista = pn.querySelector('.tvLista');
+    var arr = null, resp = null, lista = pn.querySelector('.tvLista');
     pn.addEventListener('touchstart', function (e) {
       var cab = e.target.closest && e.target.closest('.cvAlca, .tvTopo');
       if (e.target.closest && e.target.closest('button') && !cab) return;
@@ -209,6 +217,7 @@
     }, { passive: true });
     pn.addEventListener('touchmove', function (e) {
       if (!arr) return;
+      if (resp && resp.lado) { arr = null; pn.classList.remove('arrasta'); pn.style.transform = ''; return; }   // o dedo foi de lado: é responder, não fechar
       var d = e.touches[0].clientY - arr.y;
       if (!arr.cab && lista.scrollTop > 0) { arr = null; return; }   // a lista rolou: o dedo é da conversa
       if (d <= 0) { if (arr.d) { arr.d = 0; pn.style.transform = ''; } return; }
@@ -226,7 +235,37 @@
       pn.classList.add('volta'); pn.style.transform = '';
     });
     c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); o.envia(t, api); };
+    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); var r = api.resp; api.responde(null); o.envia(t, api, r); };
+    api.resp = null;
+    api.responde = function (m) {   // m = a mensagem de quem respondeu (null = desfaz): a faixa em cima da caixa mostra a quem vai
+      api.resp = m ? { de: m.de, sessao: m.sessao || '', em: m.em } : null;
+      var f = c.querySelector('.cvCitaCx'); f.hidden = !m; f.firstElementChild.outerHTML = m ? cita(api.resp) : '<span class="cvCita"></span>';
+      c.classList.toggle('cvCitando', !!m);   // a janela abre o lugar da faixa (ela nunca cobre a última mensagem)
+      if (m) { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} inp.focus(); var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
+    };
+    c.querySelector('.cvCitaX').onclick = function () { api.responde(null); inp.focus(); };
+    // O GESTO: arrastar o balão de quem falou para a DIREITA, só na horizontal (na vertical a lista rola e a janela fecha como sempre):
+    // ele segue o dedo até 72 px; passou de 56 px = responde, com o toque leve. Solto, volta ao lugar na curva única do app.
+    if (o.responde) lista.addEventListener('touchstart', function (e) {
+      var b = e.target.closest && e.target.closest('.cvL[data-em]');
+      resp = b ? { b: b, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lado: null } : null;
+    }, { passive: true });
+    if (o.responde) lista.addEventListener('touchmove', function (e) {
+      if (!resp) return; var dx = e.touches[0].clientX - resp.x, dy = e.touches[0].clientY - resp.y;
+      if (resp.lado === null && Math.abs(dx) + Math.abs(dy) > 8) resp.lado = Math.abs(dx) > Math.abs(dy) * 1.5 && dx > 0;
+      if (!resp.lado) return;
+      resp.dx = Math.max(0, Math.min(dx, 72)); resp.b.classList.add('cvArr'); resp.b.style.transform = 'translateX(' + resp.dx + 'px)';
+      if ((resp.dx >= 56) !== resp.b.classList.contains('cvVai')) { resp.b.classList.toggle('cvVai'); if (resp.dx >= 56) try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
+    }, { passive: true });
+    if (o.responde) lista.addEventListener('touchend', function () {
+      if (!resp) return; var b = resp.b, vai = resp.lado && resp.dx >= 56; resp = null;
+      b.classList.remove('cvArr', 'cvVai'); b.style.transform = '';
+      if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
+    });
+    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada
+      var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
+      var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+    });
     inp.addEventListener('input', function () { api.botao(); });
     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
