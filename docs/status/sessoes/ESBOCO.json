@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a cena menor sem mudar o globo",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797121157.48231,
+   "r": "esboço da cena da Stella refeito"
+  },
   {
    "t": 1797120945.154533,
    "r": "esboço dos ajustes do chat (esperando o dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1797118813.1765184,
    "r": "esboço do chat WhatsApp (esperando o dono)"
-  },
-  {
-   "t": 1797118626.1448016,
-   "r": "esboço do chat novo pronto (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,

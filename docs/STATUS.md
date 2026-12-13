@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | esboço: a cena menor sem mudar o globo | work/esbocos/chat-novo |
 
 ## Fila
 
@@ -347,6 +346,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 12/12 21:19 — ESBOCO: esboço da cena da Stella refeito
 - 12/12 21:15 — ESBOCO: esboço dos ajustes do chat (esperando o dono)
 - 12/12 21:03 — ESBOCO: chat novo publicado no Teste (v692)
 - 12/12 20:53 — ESBOCO: chat novo: sai a seta, fica a alça
@@ -356,7 +356,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 12/12 20:45 — ESBOCO: esboço do chat: o cartão da conversa (esperando o dono)
 - 12/12 20:44 — ESBOCO: esboço do chat: a linha da conversa (esperando o dono)
 - 12/12 20:40 — ESBOCO: esboço do chat WhatsApp (esperando o dono)
-- 12/12 20:37 — ESBOCO: esboço do chat novo pronto (esperando o dono)
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
