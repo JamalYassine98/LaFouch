@@ -85,6 +85,30 @@ def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STEL
 def _plano_aqui(): return bool(os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')) or os.path.isfile(os.path.expanduser('~/.claude/.credentials.json'))   # há um login do plano nesta máquina
 
 
+def claude_bin():
+    """onde está o Claude Code nesta máquina (o instalador põe em ~/.local/bin, que o plantão — aberto pela Stella — pode não ter no
+    caminho). None = não está instalado. Um lugar só: o Argus (comeca) e a escada da Stella (pensar pelo plano) usam este."""
+    return os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(
+        (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)
+
+
+def plano_livre(agora=None):
+    """o PLANO DA SEMANA pode pagar um pensamento agora? (há o Claude Code, o login do plano e ele não está no limite) — o 1º bolso
+    da hierarquia da Stella (dono 13/12 13:01: plano → créditos do mês → reserva só em emergência)."""
+    return bool(claude_bin()) and _plano_aqui() and not plano_cheio(agora)
+
+
+def anota_plano(saida, j=None, conta_='plano'):
+    """guarda o retrato do plano que o Claude Code mandou (o uso da semana e das 5 h, e até quando está cheio): é ele que decide o
+    próximo pensamento e o próximo trabalho. Bateu no limite sem dizer a hora = cheio por PLANO_DESCANSA. Volta o retrato ({} = não veio)."""
+    rl = le_plano(saida)
+    cheio = conta_ == 'plano' and bateu_limite(j or {}, saida, rl)
+    if rl and not rl['cheio_ate'] and cheio: rl['cheio_ate'] = time.time() + PLANO_DESCANSA
+    if not rl and cheio: rl = {'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}
+    if rl: os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump(rl, open(PLANO_CHEIO, 'w'))
+    return rl
+
+
 def creditos(agora=None, arq=None):
     """os créditos de API podem pagar um trabalho agora? (há chave e o gasto de hoje está abaixo do teto do dia)"""
     return bool(_chave()) and gasto_hoje(arq) < teto_hoje(agora)
@@ -298,8 +322,7 @@ def _conta(pasta, P, info, log='', por=None):
 def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     """o ARGUS acorda com o grupo P (ou um pedido): a pasta no commit do 1º, o ramo e o `claude -p` sem as chaves. Volta o estado."""
     P = P if isinstance(P, list) else [P]; p = P[0]
-    claude = claude or os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(   # o instalador põe em ~/.local/bin, que o
-        (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)   # plantão (aberto pela Stella) pode não ter no caminho
+    claude = claude or claude_bin()
     pasta = _pasta(p, pasta_sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
             'onde': os.environ.get('STELLA_ONDE') or 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos que acordaram juntos
@@ -388,18 +411,13 @@ def _fecha(pid, estado=None, motivo=None):
         except ValueError: j = {}
     info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
-    rl = le_plano(saida)
-    if rl:   # o retrato do plano (o uso da semana e das 5 h) fica guardado: é ele que decide o próximo trabalho
-        if not rl['cheio_ate'] and info.get('conta') == 'plano' and bateu_limite(j, saida, rl): rl['cheio_ate'] = time.time() + PLANO_DESCANSA
-        os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump(rl, open(PLANO_CHEIO, 'w'))
-        info['plano'] = {k: rl.get(k) for k in ('semana', 'cinco_horas', 'estado')}
+    rl = anota_plano(saida, j, info.get('conta'))   # o retrato do plano fica guardado: é ele que decide o próximo trabalho
+    if rl.get('semana') is not None or rl.get('cinco_horas') is not None: info['plano'] = {k: rl.get(k) for k in ('semana', 'cinco_horas', 'estado')}
     falhou = not estado and (rc != 0 or j.get('is_error') or not j)
     if falhou and info.get('conta') == 'plano' and not info.get('do_plano'):
         # O PROJETO NUNCA ESTANCA (dono 08/12: "precisa garantir que isso funciona"): o plano falhou — pelo limite (o Claude Code
         # disse) ou por QUALQUER outro motivo (frase nova, queda) — → o MESMO trabalho segue UMA vez pelos créditos, na mesma pasta.
-        cheio = bateu_limite(j, saida, rl)
-        if cheio and not rl:
-            os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump({'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}, open(PLANO_CHEIO, 'w'))
+        cheio = bateu_limite(j, saida, rl)   # (o retrato "cheio" já foi guardado por anota_plano)
         if creditos():
             info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'limite': cheio, 'resumo': str(j.get('result') or saida[-300:])[:300]})
             _lanca(e['pasta'], e.get('P') or [e['p']], info, 'api', e.get('claude') or 'claude', e.get('sessoes') or SESSOES)

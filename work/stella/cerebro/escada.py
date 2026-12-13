@@ -7,8 +7,11 @@
 # é 'burro', realmente não compensa manter, pode remover"; 11/12 20:18: "EU SOLICITEI A REMOÇÃO DO PC na escada, o ARGUS NÃO TEM MAIS O
 # MOTOR DO PC"). Saíram o degrau, a conversa no formato dele, os tetos dele e a "vez da placa" (cerebro/placa.py → work/obsoletos/
 # motor-do-pc-11-12/). O PC continua sendo o CORPO onde a Stella roda quando está ligado (um Argus só, no PC e na nuvem) — não um motor.
-# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis). Pagos = primeiro os
-# CRÉDITOS DO MÊS do plano; a RESERVA só com emergencia=True (o plano do mês, cotas.py — 08/12).
+# Os degraus pagos só com o dono autorizando (regra 23): quem pede diz até onde pode subir (ate='Groq' = só os grátis).
+# A HIERARQUIA DA STELLA (dono 13/12 12:56–13:01: "a stella pega a hierarquia e passa ao Argus"; aprovado 13:01): o Claude sai PRIMEIRO
+# DO PLANO DA SEMANA (o Claude Code com o login do plano, `claude -p`, sem chave nenhuma — _pelo_plano); o plano no limite, sem o Claude
+# Code ou sem o login nesta máquina → os CRÉDITOS DO MÊS (a chave); a RESERVA só com emergencia=True (cotas.py — 08/12). Uma regra só,
+# no PC e na nuvem, para a conversa, o trabalho de dentro e o estudo — a mesma do Argus e dos olhos (central/trabalho.py conta).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
 # As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY, ANTHROPIC_API_KEY e ANTHROPIC_RESERVA_API_KEY; regra 22) — nunca no projeto.
 # DUAS CONTAS ANTHROPIC (dono 08/12): a do PLANO (a conta pessoal, os créditos do mês do Max/Ultra) = ANTHROPIC_API_KEY; a da RESERVA (a
@@ -87,8 +90,66 @@ def chave_do_bolso(d, b):
     return RESERVA_CHAVE if b == 'reserva' and d.get('usd_mtok') else d.get('chave')
 
 
+def _trabalho():
+    import casa as _c
+    sys.path.insert(0, _c.central()); import trabalho; return trabalho
+
+
+def plano_livre():
+    """o plano da semana pode pensar agora? (o 1º bolso). Fora do ar o que diz isso = não (segue para os créditos, nunca para a Stella)."""
+    try: return _trabalho().plano_livre()
+    except Exception: return False
+
+
+def bolso(emergencia=False):
+    """de onde sai o próximo pensamento do Claude, NA ORDEM DA HIERARQUIA: 'plano' · 'mes' (os créditos) · 'reserva' (emergência) · None."""
+    return 'plano' if plano_livre() else cotas.bolso(0, emergencia)
+
+
+def claude_pode():   # há Claude para conferir/decidir agora sem a reserva? (o plano ou os créditos do mês)
+    return bolso() in ('plano', 'mes')
+
+
+PENSA_PASTA = os.path.join(os.path.expanduser('~'), '.stella', 'pensa')   # uma pasta neutra: o pensamento não lê o projeto (nem o CLAUDE.md)
+
+
+def _pelo_plano(d, texto, imagens, prazo=None):
+    """o degrau do Claude pelo PLANO DA SEMANA: o Claude Code sem janela (`claude -p`), no modelo do degrau, com o login do plano (as
+    chaves saem do ambiente: nunca gasta os créditos). A foto vai como arquivo, que ele lê. Volta o texto; o plano no limite ou qualquer
+    falha levanta Pula — e o MESMO degrau segue pelos créditos (pensa)."""
+    import subprocess
+    T = _trabalho(); os.makedirs(PENSA_PASTA, exist_ok=True)
+    fotos = []
+    for k, i in enumerate(imagens):
+        f = os.path.join(PENSA_PASTA, 'foto-%d-%d.%s' % (os.getpid(), k, 'jpg' if _tipo(i) == 'image/jpeg' else 'png'))
+        open(f, 'wb').write(_bytes(i)); fotos.append(f)
+    pedido = texto + (('\n\n(As fotos estão nestes arquivos — abra cada uma com a ferramenta Read antes de responder: %s)' % ', '.join(fotos)) if fotos else '')
+    env = {k: v for k, v in os.environ.items() if k not in T.SEM_CHAVES}
+    try:
+        r = subprocess.run([T.claude_bin(), '-p', pedido, '--model', d['nome'].lower(), '--output-format', 'stream-json', '--verbose',
+                            '--max-turns', str(2 + len(fotos))] + (['--allowedTools', 'Read'] if fotos else []),   # sem janela: o que não está liberado é recusado
+                           cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=prazo or 90, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
+    except OSError as e: raise Pula('o Claude Code não abriu (%s)' % e)
+    finally:
+        for f in fotos:
+            try: os.remove(f)
+            except OSError: pass
+    j = {}
+    for l in r.stdout.splitlines():
+        try: x = json.loads(l)
+        except ValueError: continue
+        if isinstance(x, dict) and x.get('type') == 'result': j = x
+    T.anota_plano(r.stdout, j)   # o retrato do plano (o uso da semana): o próximo pensamento sabe se o plano está cheio
+    if T.plano_cheio(): raise Pula('o plano da semana está no limite')
+    if r.returncode or j.get('is_error') or not j.get('result'): raise Pula('o plano falhou (%s)' % str(j.get('result') or r.stderr or r.stdout[-200:])[:120])
+    return j['result']
+
+
 def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
-    """Uma pergunta a UM degrau (b = o bolso de onde sai, para o pago). Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo)."""
+    """Uma pergunta a UM degrau (b = o bolso de onde sai, para o pago). Volta (resposta em JSON, (tokens de entrada, de saída)) ou levanta Pula(motivo).
+    b = 'plano' → pelo plano da semana (sem gasto de crédito; uso None)."""
+    if b == 'plano': return _pelo_plano(d, texto, imagens, prazo), None
     nome_chave = chave_do_bolso(d, b)
     # no olho–PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (PC 08/12)
     chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
@@ -189,8 +250,8 @@ def _acertou(nome):
     if _SAUDE.pop(nome, None) is not None or _saude_le().get(nome): _saude_grava(nome, 0)
 
 
-# QUEM PENSA O GRÁTIS: o Groq (o modelo grande, grátis). Os de cima são o Claude — Haiku → Sonnet → Opus, pagos pelos CRÉDITOS DO MÊS do
-# plano (cotas.bolso; sem plano ou sem créditos, são pulados sozinhos; a reserva nunca na conversa). A CONVERSA começa no Groq e SÓ SOBE
+# QUEM PENSA O GRÁTIS: o Groq (o modelo grande, grátis). Os de cima são o Claude — Haiku → Sonnet → Opus, pelo PLANO DA SEMANA primeiro e
+# depois pelos CRÉDITOS DO MÊS (bolso; sem os dois, são pulados sozinhos; a reserva nunca na conversa). A CONVERSA começa no Groq e SÓ SOBE
 # quando ele não tem certeza ou está fora (soma(), mais abaixo). Quem fala com o dono continua sendo o robô; o degrau fica por baixo.
 PENSAR = ('Groq',)
 # A PORTA ÚNICA DOS MOTORES (dono 11/12 13:45: "POR isso eu solicitei a escada inteligente, para essa escada ser responsável do uso correto
@@ -217,16 +278,24 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] in ('openai', 'anthropic')]   # um degrau antigo que ficou no escada.json do PC (o modelo do PC, tirado em 11/12) não entra na escada
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (os do USO); sem ordem, a escada de sempre
-        b = cotas.bolso(0, emergencia) if d.get('usd_mtok') else None
+        b = bolso(emergencia) if d.get('usd_mtok') else None   # o Claude: o plano primeiro, depois os créditos (a hierarquia da Stella)
         if d.get('usd_mtok') and not b:
-            caminho.append('%s: pulado (sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
+            caminho.append('%s: pulado (sem o plano, sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
         elif _doente(d['nome']):
             caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(max((_SAUDE.get(d['nome']) or {}).get('ate', 0), _saude_le().get(d['nome'], 0))))))
         else:
             try:
-                txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b); _anota_gasto(d, uso, b)
+                try: txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b)
+                except Pula as e:
+                    if b != 'plano': raise
+                    b2 = cotas.bolso(0, emergencia)   # o plano não deu (limite ou falha): o MESMO degrau segue pelos créditos
+                    if not b2: raise Pula('%s; e sem os créditos do mês' % e)
+                    caminho.append('%s: o plano não deu (%s) — segue pelos créditos' % (d['nome'], e)); b = b2
+                    txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b)
+                if b == 'plano': caminho.append('%s: pelo plano da semana' % d['nome'])
+                _anota_gasto(d, uso, b)
                 if uso and d.get('usd_mtok'): g['usd'] += custo(d, uso); g['pedacos'] += sum(uso[:2])
                 r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
                 if aceita is None or aceita(r):
@@ -442,10 +511,10 @@ def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 
         return {'resposta': j, 'degrau': nome, 'caminho': caminho + ['%s pediu uma consulta (o Claude não paga por isso)' % nome], 'gasto': zero}
     rasc = ['- %s: %s' % (nome, _resumo(j))] if j else []
     if serviu:
-        if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o Groq costuma errar com certeza neste tipo: o Claude confere (se há créditos)
+        if arriscado(tipo) and claude_pode():   # o Groq costuma errar com certeza neste tipo: o Claude confere (pelo plano ou pelos créditos)
             caminho.append('o tipo "%s" é arriscado — o Claude confere' % tipo)
         else:
-            if not imagens and SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a amostra confere só texto (conferir sem ver a foto seria errado)   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
+            if not imagens and SORTE() < AUDITA and claude_pode():   # a amostra confere só texto (conferir sem ver a foto seria errado)   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
                 import threading; threading.Thread(target=_audita, args=(texto, j, rasc, aceita, prazo, compara, cima), daemon=True).start()
             return {'resposta': j, 'degrau': nome, 'caminho': caminho, 'gasto': zero}
     else: caminho.append(('sem certeza' if j else '%s fora' % nome) + ' — sobe para o Claude com os fatos' + (' e o rascunho' if j else ''))
