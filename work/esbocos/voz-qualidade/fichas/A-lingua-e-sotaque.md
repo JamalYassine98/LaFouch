@@ -19,7 +19,7 @@ Leia antes `LEIA.md` (as regras). Estado: PASSO 1 MEDIDO em 11/12 (ver MEDIDAS);
   de estúdio e a voz do Argus — nenhuma pessoa de verdade, nenhum microfone ruim, nenhum sotaque de fora.
 - `../medir/sotaque_frase.py` — o sotaque da frase inteira (XLS-R): 1º exame 82,7%; faltava acervo de Portugal, do rio da Prata e da Espanha.
 - O estudo do "sh" do rio da Prata (sheísmo) e as marcas do sotaque neutro do português na régua.
-- Os dados estão no PC do dono: `D:\Stella\escola-voz` (o livro do Common Voice — pessoas reais, microfones reais — e os professores).
+- Os dados estão no PC do dono: `D:\Stella\escola\voz` (até 13/12: escola-voz) (o livro do Common Voice — pessoas reais, microfones reais — e os professores).
 
 ## PASSO 1 (o próximo) — a língua desde a 1ª frase, em GENTE DE VERDADE
 Pergunta: a mesma peça (ouvido_gente.py, sem dizer a língua) acerta português × espanhol em frases CURTAS de pessoas reais do acervo que

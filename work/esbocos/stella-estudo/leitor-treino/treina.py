@@ -4,14 +4,16 @@
 # a descrição e as respostas) e o gabarito das gavetas certas (_gabarito-1.jsonl: as certas ensinam "dizem o mesmo"; as ERRADAS lidas uma a
 # uma ensinam "parece, mas não é" — o "repete" × "não repete"). A PROVA: as mesmas frases guardadas (20% pelo crc, nunca vistas no treino),
 # vale qualquer gaveta certa. AS TRAVAS (as do ouvido): o exame antes e depois na mesma prova; piorou = fica a base; a base nunca é apagada;
-# o juiz final é o dono. Fora do projeto: a base e o modelo treinado (~1 GB) ficam em ~/.stella/leitor/ (ou STELLA_LEITOR).
+# o juiz final é o dono. Fora do projeto: a base, o cache dela e os modelos treinados (~1 GB cada) moram na ESCOLA do PC,
+# D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'); dono 13/12: a escola num lugar só) — na nuvem, STELLA_LEITOR=/a/pasta.
 # Uso: python3 treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, os, json, glob, zlib, random, collections, time, pathlib
 R = next(str(p) for p in pathlib.Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file())
-sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); import leitor
+sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); sys.path.insert(0, os.path.join(R, 'work/stella')); import leitor, casa
 COLHEITA = os.path.join(R, 'work/esbocos/stella-estudo/colheita/juntado')
 BASE = 'intfloat/multilingual-e5-base'
-SAIDA = os.environ.get('STELLA_LEITOR') or os.path.join(os.path.expanduser('~'), '.stella', 'leitor')
+SAIDA = os.environ.get('STELLA_LEITOR') or casa.pc_escola(materia='leitor')
+os.environ.setdefault('HF_HOME', os.path.join(SAIDA, 'hf'))   # a base baixada mora na escola também (não no C:\Users\…\.cache)
 GUARDA = 20   # os mesmos 20% guardados do medir.py
 cl = lambda t: 'query: ' + (t or '').replace('{robo}', '').strip(' ,')
 

@@ -1391,3 +1391,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Que tal o progreso?
 > Boas noticias! Meu computador está ligado e com internet boa. Mas antes me diga onde esta guardando a escola no meu computador?
 > Pode ser, mas a escola não ia ficar em um só lugar?
+> Deixo a seu cargo isso
+(Contexto: mover a escola de voz para D:\Stella\escola\voz e pôr a do leitor em D:\Stella\escola\leitor — uma escola só no PC.)
