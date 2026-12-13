@@ -1,8 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "o treino completo do leitor na nuvem (~4 h)",
+ "agora": "v695 mesa-alinhada (aprovado 23:31)",
  "arquivos": [
-  "work/esbocos/stella-estudo/leitor-treino"
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {
@@ -48,22 +49,11 @@
  ],
  "leu": 1797123839.8864298,
  "bateria": {
-  "C": 379598,
-  "B": 100728,
-  "P": 134481,
-  "R": 383620,
-  "G": 2262232,
-  "E": 12256,
-  "N": 31.3,
-  "F": 28,
-  "passos": 376,
-  "renascer": false,
-  "motivo": null,
-  "tarefas": [
-   54,
-   7,
-   24
-  ],
-  "em": 1797128956.582965
+  "C": 0,
+  "N": null,
+  "renascer": true,
+  "sem_medida": true,
+  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
+  "em": 1797129094.9624882
  }
 }
