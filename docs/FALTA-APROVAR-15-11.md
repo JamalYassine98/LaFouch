@@ -1912,3 +1912,4 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
   5. "O Argus diz fora do ar mas não faz sentido" — ele atende (a nuvem acorda ao chamar).
   6. "Menu de acesso rápido buga" — a barra de baixo sumiu no Início (foto v701 01:53); não repetiu no simulador: conferir no celular.
   7. "Falta a animação de swipe e de responder igual WhatsApp" — a setinha de responder atrás do balão.
+- 13/12 02:1x · ✅ PUBLICADO no Teste v703: pontos 1, 2, 3, 4, 5 e 7 corrigidos (swipe segue o dedo — a causa eram as animações de entrada com "both"; citação no fundo da caixa; cartão some em 12 s e não briga com a citação; Argus "dormindo"; setinha de responder). Ponto 6 (barra de baixo sumida no Início) espera o celular. Testado no simulador; falta o celular.
