@@ -1904,3 +1904,11 @@ Não são esquecimento (estavam na lista, parados de propósito ou por ordem do 
 - 13/12 01:42 · DONO: "Sim" → APROVADO o esboço MANDAR FOTOS NO CHAT (work/esbocos/chat-fotos) → Fila: implementar (app + NUVEM + ponte do PC). Pergunta do dono: funciona com o Argus?
 - 13/12 01:5x · FOTOS NO CHAT: app pronto no ramo app/fotos-chat (não publicado: sem a regra a foto não sobe); ponte_stella baixa a foto (stellaFotos), reduz a 1024 px e passa à escada (Groq que enxerga → Claude), sessões leem o arquivo; recado à NUVEM com as 4 regras do teste.
 - 13/12 01:5x · ✅ PUBLICADO no Teste v702: fotos no chat; regras do teste publicadas pela ESBOCO (dono autorizou 01:49: "Te dou autorização para publicar na nuvem"). Incidente sem efeito: um commit errado (aa0296741, montado numa pasta velha) foi cancelado antes de publicar e desfeito com revert (a9a71cc05), sem forçar.
+- 13/12 01:58–02:02 · DONO (celular, v702) — anotado antes de corrigir ("Anota tudo primeiro e depois corrige e publica"):
+  1. "O swipe basicamente não acompanha o dedo" — a janela das Conversas e o balão ao responder não seguem o dedo (a resposta funciona).
+  2. "A cor da mensagem está estranha" — a citação em cima da caixa (o bloco cinza dentro da faixa).
+  3. "Balão de fala e mensagem marcada ficam em conflito" — com as Conversas fechadas, a faixa da citação cobre o cartão da última fala.
+  4. "Balão de fala deveria desaparecer depois de um tempo" — o cartão da última fala fica para sempre.
+  5. "O Argus diz fora do ar mas não faz sentido" — ele atende (a nuvem acorda ao chamar).
+  6. "Menu de acesso rápido buga" — a barra de baixo sumiu no Início (foto v701 01:53); não repetiu no simulador: conferir no celular.
+  7. "Falta a animação de swipe e de responder igual WhatsApp" — a setinha de responder atrás do balão.
