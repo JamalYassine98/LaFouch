@@ -59,7 +59,7 @@ caso('o modelo veio do peso (contar = haiku: o simples não gasta o Opus)', E['a
 caso('as chaves da API NÃO foram ao claude (usa o login do plano, nunca os créditos)', not E['chave'] and not E['reserva'], E)
 caso('o status.py dentro do olho roda sem git (LF_GIT=0: nunca escreve no main)', E['lf_git'] == '0')
 caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma sessão, só o lugar muda', 'FENIX-ESBOCO.md' in E['args'][1] and 'MESMA sessão' in E['args'][1])
-caso('o olho trabalhou na pasta só do papel', E['cwd'].endswith(os.path.join('sessoes', 'esboco')), E['cwd'])
+caso('o Argus trabalhou na pasta dele (uma só: é por ela que a conversa continua — 13/12, parte 2)', E['cwd'].endswith(os.path.join('sessoes', 'argus')), E['cwd'])
 _P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
 caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
 caso('o OFICIAL continua fechado: push forçado, promover-app, publicar-nuvem, APK, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'publicar-nuvem.yml', 'build-apk.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))

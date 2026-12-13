@@ -316,7 +316,7 @@ def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None
                                                capture_output=True, text=True, timeout=300).returncode == 0)
     novas = novas or (lambda s: mesa.novas(s, 60)); ultimas = ultimas or (lambda s: mesa.ultimas(s, FIO))
     pede = pede or trabalho.pede_local; volta = volta or (lambda: trabalho.olha(avisa=log))
-    rodando = rodando or (lambda pid: pid in trabalho._RODANDO)
+    rodando = rodando or trabalho.rodando   # (o pedido pode estar no grupo de um Argus)
     linha = mesa.linha if mesa else (lambda m: '%s: %s' % (m.get('de'), m.get('texto')))
     try:
         if not entra(nome): return log('ouvido %s: não entrou na mesa %s' % (nome, cod))

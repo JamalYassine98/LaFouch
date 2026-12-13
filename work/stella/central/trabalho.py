@@ -8,7 +8,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # OS CUIDADOS (esboço §Os cuidados): sem janela ninguém aprova um comando — o que ele pode fazer é uma lista (PODE); o resto (push, gh,
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
-# o olho–PC nunca escreve no main. Um pedido por papel (o ESTUDO pode ter vários juntos: _pasta); no máximo MAX_JUNTOS ao mesmo tempo;
+# o olho–PC nunca escreve no main. UM ARGUS SÓ (13/12, parte 2): os pedidos que esperam vão JUNTOS a ele (até 8), numa sessão que continua;
+# o olho na mesa fica à parte (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess
 
@@ -152,6 +153,47 @@ def bateu_limite(j, saida='', rl=None):
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
 
 
+def _grupo(pid):
+    """a chave em _RODANDO do trabalho que leva o pedido pid: o Argus acorda com VÁRIOS pedidos (o grupo P) e a chave é a do 1º."""
+    if pid in _RODANDO: return pid
+    return next((k for k, e in _RODANDO.items() if any(x['id'] == pid for x in e.get('P') or [])), None)
+
+
+def rodando(pid): return _grupo(pid) is not None
+
+
+def _mesa(p): return str(p.get('quem') or '').startswith('mesa')   # o olho na MESA (a sessão chamada na reunião): fica à parte do Argus
+
+
+# O ARGUS É UMA SESSÃO QUE CONTINUA (aprovado 13/12 13:01, parte 2): ele não nasce a cada pedido — a conversa dele (o id que o Claude
+# Code dá) fica guardada aqui e a próxima vez RETOMA (`--resume`), na MESMA pasta (o Claude Code guarda a conversa por pasta). Quem
+# decide renascer é a BATERIA (tools/bateria.py, a conta do dono: o que ainda vai gastar aqui × o que custa nascer, ou parada > 1 h):
+# renascer = começar uma conversa nova, que lê a memória (os planos) — o que importa já está guardado nela e nos resultados.
+def _sessao_arq(pasta_sessoes=SESSOES): return os.path.join(pasta_sessoes, 'argus-sessao.json')
+
+
+def sessao_argus(pasta_sessoes=SESSOES):
+    try: return json.load(open(_sessao_arq(pasta_sessoes), encoding='utf-8'))
+    except (OSError, ValueError): return None
+
+
+def _conversa_de(sid):   # o registro da conversa que o Claude Code guarda (~/.claude/projects/<pasta>/<id>.jsonl)
+    return next(iter(glob.glob(os.path.join(os.path.expanduser('~/.claude/projects'), '*', sid + '.jsonl'))), None)
+
+
+def continua(pasta_sessoes=SESSOES):
+    """(o id da conversa do Argus para retomar, ou None, o motivo). None = nasce: não há conversa, ela sumiu, ou a bateria manda."""
+    s = sessao_argus(pasta_sessoes)
+    if not s or not s.get('id'): return None, 'primeira vez'
+    arq = _conversa_de(s['id'])
+    if not arq: return None, 'a conversa de antes não está nesta máquina'
+    sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import bateria
+    tam = bateria.passos(arq)
+    m = bateria.mede(tam, None, parada=bateria.pausa(arq), faltam=len(tam) / max(1, int(s.get('vezes') or 1)))   # faltam = a média de passos por vez
+    if m and m['renascer']: return None, 'a bateria mandou renascer: ' + m['motivo']
+    return s['id'], 'continua (%d vezes nesta conversa)' % int(s.get('vezes') or 1)
+
+
 def _agora(): return time.strftime('%Y-%m-%d %H:%M:%S')
 def _g(raiz, *a, **k): return subprocess.run(['git', '-C', raiz] + list(a), capture_output=True, text=True, **k)
 def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
@@ -161,6 +203,7 @@ def _pasta(p, pasta_sessoes=SESSOES):
     """a pasta do trabalho: a do papel (~/.stella/sessoes/<papel>). O ESTUDO (pedido com estudo=true: lê e escreve só no próprio ramo)
     pode rodar junto com outro estudo do mesmo papel (dono 11/12 22:20, A COLHEITA) — cada um na primeira vaga livre (<papel>-2,
     <papel>-3…); as vagas se reusam, não acumulam pastas."""
+    if not _mesa(p): return os.path.join(pasta_sessoes, 'argus')   # o ARGUS: uma pasta só (é por ela que o Claude Code acha a conversa para continuar)
     usadas = {e['pasta'] for q, e in _RODANDO.items() if q != p['id']}
     base = os.path.join(pasta_sessoes, p['papel'].lower())
     return next(c for c in [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)] if c not in usadas)
@@ -266,7 +309,7 @@ def modelo_argus(P):
     return max((escada.modelo_sessao(p['tarefa'], 'ARGUS') for p in P), key=lambda m: D.index(m[0]))
 
 
-def instrucao(P):
+def instrucao(P, continua_=False):
     """O ARGUS COM OS OLHOS COMO FERRAMENTAS (dono 11/12 20:11–20:16: "os olhos são parte do Argus e apenas ferramentas — por que precisariam
     nascer?"; 12/12 13:06: "atualiza o olho da nuvem para o modelo novo"): UMA sessão é o Argus, com TODOS os pedidos da vez; lê a memória
     UMA vez, reparte e dá cada parte ao olho da função pela ficha dele (.claude/agents/<olho>.md, a ferramenta Agent/Task) — o olho trabalha
@@ -276,10 +319,14 @@ def instrucao(P):
                             'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                             % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa']) for p in P)
     return ('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
-            'pela ferramenta de agentes (Agent/Task), com o nome da ficha. LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
+            'pela ferramenta de agentes (Agent/Task), com o nome da ficha. ' + (
+            'VOCÊ CONTINUA NA MESMA CONVERSA (a sessão do Argus continua de vez em vez): o que você já leu continua valendo — releia só o que '
+            'mudou desde a sua última vez (git log --oneline -15) e, para um assunto novo, python3 work/stella/memoria/planos.py cartao. '
+            if continua_ else
+            'LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
             'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
-            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
+            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. ') + 'Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
             'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o '
             'parâmetro model da chamada) — quem decide o motor é a escada, nunca você nem a ficha. Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
             'dele ali mesmo — nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). '
@@ -333,6 +380,8 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, P, info); return 'erro'
+    if not _mesa(p):
+        info['continua'], info['sessao'] = continua(pasta_sessoes)   # retoma a conversa do Argus, ou nasce (com o motivo)
     info['modelo'], info['peso'] = modelo_argus(P); info['motores'] = {x['id']: modelo(x) for x in P}; _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
     _conta(pasta, P, info); return 'rodando'
 
@@ -348,9 +397,10 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
-    tarefa = instrucao(P) if not info.get('do_plano') else (instrucao(P) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
+    tarefa = instrucao(P, bool(info.get('continua'))) if not info.get('do_plano') else (instrucao(P, bool(info.get('continua'))) + ' (CONTINUAÇÃO: o trabalho começou pelo plano, que bateu no limite '
              'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
-    pr = subprocess.Popen([claude, '-p', tarefa, '--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
+    pr = subprocess.Popen([claude, '-p', tarefa] + (['--resume', info['continua']] if info.get('continua') else []) +
+                          ['--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': _RODANDO.get(p['id'], {}).get('t') or time.time(), 'log': log, 'p': p, 'P': P, 'claude': claude, 'sessoes': pasta_sessoes}
@@ -360,7 +410,7 @@ def passo(pid, olho=''):
     """o passo em que o trabalho do pedido está, em palavras simples, lido do que o Claude Code já escreve (a última ferramenta que o
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
-    e = _RODANDO.get(pid)
+    e = _RODANDO.get(_grupo(pid))
     if not e: return 'chamando a %s…' % o if o else 'chamando…'
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
@@ -411,6 +461,15 @@ def _fecha(pid, estado=None, motivo=None):
         except ValueError: j = {}
     info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
+    if not _mesa(e['p']):   # a conversa do Argus fica guardada para a próxima vez continuar (a que não abriu não é guardada)
+        sid, ant, arq = ini.get('session_id'), sessao_argus(e.get('sessoes') or SESSOES), _sessao_arq(e.get('sessoes') or SESSOES)
+        if sid and (rc == 0 or j):
+            info['sessao_id'] = sid
+            vezes = int((ant or {}).get('vezes') or 0) + 1 if (ant or {}).get('id') == sid else 1
+            json.dump({'id': sid, 'vezes': vezes, 'em': _agora()}, open(arq, 'w', encoding='utf-8'))
+        elif info.get('continua'):   # retomar falhou (a conversa sumiu ou quebrou): a próxima vez nasce
+            try: os.remove(arq)
+            except OSError: pass
     rl = anota_plano(saida, j, info.get('conta'))   # o retrato do plano fica guardado: é ele que decide o próximo trabalho
     if rl.get('semana') is not None or rl.get('cinco_horas') is not None: info['plano'] = {k: rl.get(k) for k in ('semana', 'cinco_horas', 'estado')}
     falhou = not estado and (rc != 0 or j.get('is_error') or not j)
@@ -467,7 +526,7 @@ def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
 
 
 def para(pid, motivo='o dono mandou parar'):
-    e = _RODANDO.get(pid)
+    pid = _grupo(pid); e = _RODANDO.get(pid)
     if not e: return False
     e['proc'].kill()
     try: e['proc'].wait(10)
@@ -492,11 +551,12 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
         elif time.time() - e['t'] > TEMPO_MAX: para(pid, 'passou de %d min' % (TEMPO_MAX // 60)); feitos.append((pid, 'parado'))
     try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'), so_locais)
     except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
+    grupo = []   # o ARGUS acorda UMA vez com os pedidos que esperam (até 8: os olhos), e reparte entre os olhos dentro da sessão dele
     for bruto in L:
         try: p = valida(bruto)
         except ValueError as x: avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x)); continue
-        if bruto.get('para') and p['id'] in _RODANDO: para(p['id']); feitos.append((p['id'], 'parado')); continue
-        if p['id'] in _RODANDO: continue
+        if bruto.get('para') and rodando(p['id']): para(p['id']); feitos.append((p['id'], 'parado')); continue
+        if rodando(p['id']): continue
         r = resultado(raiz, p)
         if r and r.get('onde') == 'nuvem': continue   # o OLHO NA NUVEM pegou (o PC estava desligado): é dele até o fim (work/esbocos/olhos-nuvem)
         if r and r.get('estado') == 'rodando':   # ficou "rodando" de antes de o plantão religar: ninguém o acompanha mais — conta por quê
@@ -504,10 +564,14 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
             except Exception as x: avisa('trabalho %s: não marquei o órfão (%s)' % (p['id'], x))
             continue
         if r or bruto.get('para'): continue   # já começou (ou terminou) uma vez: nunca roda duas vezes o mesmo pedido
-        mesa = str(p.get('quem') or '').startswith('mesa')   # o olho na mesa passa o tempo ESCUTANDO (quase nada de máquina): não espera a vez
-        if any(e['p']['papel'] == p['papel'] and not (p.get('estudo') and e['p'].get('estudo')) for e in _RODANDO.values()): continue   # um por papel (estudo ao lado de estudo, sim)
-        if not mesa and sum(1 for e in _RODANDO.values() if not str(e['p'].get('quem') or '').startswith('mesa')) >= MAX_JUNTOS: continue
+        if not _mesa(p): grupo.append(p); continue
+        # o olho na MESA passa o tempo ESCUTANDO (quase nada de máquina): fica à parte do Argus, um por papel
+        if any(_mesa(e['p']) and e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue
         try: feitos.append((p['id'], comeca(raiz, p, claude, pasta_sessoes)))
         except Exception as x: avisa('trabalho %s não começou: %s' % (p['id'], x))
+    if grupo and not any(not _mesa(e['p']) for e in _RODANDO.values()):   # um Argus só: os que chegam enquanto ele trabalha vão na próxima vez
+        G = grupo[:8]
+        try: est = comeca(raiz, G, claude, pasta_sessoes); feitos += [(x['id'], est) for x in G]
+        except Exception as x: avisa('o Argus não começou (%s): %s' % (', '.join(y['id'] for y in G), x))
     for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
     return feitos
