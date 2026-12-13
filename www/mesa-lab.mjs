@@ -218,7 +218,7 @@ const seats = R.map((b, i) => {
   return { b, a, pos, ret, hal, el, chao, cn };
 });
 // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
-const TEC = { r: 0, m: 0, alvo: 0, px: 0, t: 0 };   // o teclado (ver quadro)
+const TEC = { r: 0, m: 0, alvo: 0, px: 0, t: 0, fundo: 0, bar: 0 };   // o teclado (ver quadro)
 const varre = new THREE.Mesh(new THREE.TorusGeometry(0.75 * GLOBO, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0, blending: ADD, depthWrite: false }));
 varre.rotation.x = Math.PI / 2; varre.material.toneMapped = false; varre.visible = false; varre.renderOrder = 7; cena.add(varre);   // o anel de varredura do recolher
 const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
@@ -296,6 +296,7 @@ const quadro = (t0) => { const t = t0 / RITMO;
   TEC.m += Math.sign(TEC.alvo - TEC.m) * Math.min(Math.abs(TEC.alvo - TEC.m), dt / 0.6);   // a mesa sobe com calma (0,6 s; dono 00:22) — o teclado do Android chega antes e a caixa já mora em cima dele
   TEC.r += Math.sign(TEC.alvo - TEC.r) * Math.min(Math.abs(TEC.alvo - TEC.r), dt / 1.6);   // o holograma se desfaz com calma (1,6 s; dono 00:22: "extremamente rápida")
   const lisoT = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
+  if (TEC.alvo && TEC.bar && TEC.fundo) TEC.px = Math.max(0, TEC.px + (TEC.fundo - (TEC.bar - 8)) * (TEC.m >= 1 ? 1 : 0.5));   // corrige pelo que está desenhado (a janela do Android encolhe no meio)
   const sobeNova = TEC.px * lisoT(TEC.m); if (Math.abs(sobeNova - SUBIDA) > 0.5) { SUBIDA = sobeNova; janela(); cam.updateProjectionMatrix(); }
   // O RECOLHER TECNOLÓGICO (dono 13/12 00:06–00:22: "mais tecnológico", "cartunesco" não): o globo se DESFAZ EM DADOS — um anel de
   // varredura desce por ele de cima para baixo e, por onde passa, a superfície vira 1 e 0 que caem na lente (os de cima primeiro); a
@@ -369,6 +370,7 @@ const quadro = (t0) => { const t = t0 / RITMO;
       o.n.material.color.copy(NEUTRO).lerp(o.dado, k); o.h.material.color.copy(o.n.material.color); o.h.material.opacity = 0.3 + 0.35 * k + b * 0.3; }
   });
   hAzul.material.opacity = 0.22;   // fixo (dono 11:03: o brilho atrás do globo repetia o globo)
+  let fundo = 0;
   seats.forEach((s, i) => {
     s.k = (s.k || 0) + (((FALA === s.b.id) ? 1 : 0) - (s.k || 0)) * 0.12;   // QUEM FALA CRESCE (dono 03/12 08:55): suave, e volta ao terminar
     s.ret.scale.setScalar(1 + s.k * 0.28); s.hal.scale.setScalar(1 + s.k * 0.5); s.ret.material.uniforms.c.value.copy(s.cor0 || (s.cor0 = s.ret.material.uniforms.c.value.clone())).lerp(BRANCO_FALA, s.k * 0.6);
@@ -381,7 +383,9 @@ const quadro = (t0) => { const t = t0 / RITMO;
     v3.copy(p).project(cam); const cx = (v3.x + 1) / 2 * W, cy = (1 - v3.y) / 2 * H;
     v3.copy(p).addScaledVector(CIMA.set(0, 1, 0).applyQuaternion(cam.quaternion), 0.3 * s.ret.scale.y).project(cam); const rr = cy - (1 - v3.y) / 2 * H + 8;
     s.el.style.left = cx + 'px'; s.el.style.top = (cy + rr) + 'px';
+    fundo = Math.max(fundo, cy + rr + ((s.b.sub || s.b.fora) ? 30 : 16));   // o pé do nome mais baixo (o teclado usa)
   });
+  TEC.fundo = fundo;
   // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
   { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
     gBt.style.left = ((c.x + 1) / 2 * 100) + '%'; gBt.style.top = ((1 - c.y) / 2 * 100) + '%'; gBt.style.width = (2 * rr) + '%';
@@ -401,7 +405,9 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
 let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
 return {
   fala(id) { FALA = id || null; if (!raf) anda(); },
-  teclado(px) { TEC.alvo = px > 0 ? 1 : 0; if (px > 0) TEC.px = px; if (!raf) anda(); },   // px = quanto a cena precisa subir (0 = o teclado fechou)
+  // bar = o alto da caixa de conversa na tela (0 = o teclado fechou): a cena sobe o que falta para o nome mais baixo ficar 8 px acima dela
+  // (vale para o teclado que cobre a tela e para o do Android, que encolhe a janela: mede o que está desenhado, não adivinha o teclado)
+  teclado(bar) { TEC.alvo = bar > 0 ? 1 : 0; if (bar > 0) TEC.bar = bar; if (!raf) anda(); },
   atualiza(lista) {   // os dados novos dos mesmos robôs: o nome, a cor e a linha mudam no lugar (a cena não nasce de novo)
     lista.forEach(b => { const s = seats.find(x => x.b.id === b.id); if (!s) return; s.b = b; rotulo(s.el, b); const cor = corDe(b);
       s.ret.material.uniforms.c.value.copy(cor); s.cor0 = null; s.hal.material.color.copy(cor); s.hal.material.opacity = brilho(b);

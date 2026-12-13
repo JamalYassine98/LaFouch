@@ -94,7 +94,7 @@
     var livre = !nt && !roda, abre = !livre && S.saProj !== true; S.saProj = !livre;
     var tot = pend.length + novos + esb;
     var ck = S.saCena || (roda ? 'conferindo' : 'calmo'), laco = SA_LACO[ck];
-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" data-k="' + ck + '" muted playsinline autoplay' + (laco ? ' loop' : '') + ' src="' + VI('sala', ck) + '"></video>';
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" data-k="' + ck + '" muted playsinline autoplay preload="auto" poster="img/stella/vida/sala-poster.jpg"' + (laco ? ' loop' : '') + ' src="' + VI('sala', ck) + '"></video>';   // o poster = o quadro neutro em que toda cena começa (dono 13/12 00:55: "o play cinza" do Android enquanto o vídeo novo não toca)
     var cab = '<div class="saCab2"><div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
     var meio = '<div class="saQuadro">' + rosto + '</div>' + (livre ? '' : '<div class="saProj' + (abre && !REDUCED ? ' abre' : '') + '"><i class="saFeixe" aria-hidden="true"></i>' +
       (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +

@@ -245,18 +245,32 @@
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
   // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
-  // Começa JUNTO com o teclado: o toque na caixa (focusin) já dispara, com o último tamanho conhecido (ou 40% da tela, o do Android); o
-  // tamanho de verdade chega pelo visualViewport e corrige; sair da caixa (enviar fecha o teclado) = ele se forma de novo.
-  var MS_KB = 0;
+  // Começa JUNTO com o teclado: o toque na caixa (focusin) já dispara, com o último tamanho conhecido (ou 40% da tela, o do Android).
+  // O TAMANHO DO TECLADO (dono 13/12 00:48, foto: o teclado aberto e nada recolheu): no app do Android a janela ENCOLHE (o teclado não
+  // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
+  // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
+  // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
+  var MS_KB = 0, MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  function mesaKb() {
+    if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
+    MS_ALTO = Math.max(MS_ALTO, innerHeight);
+    var sobre = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0;
+    return Math.max(0, MS_ALTO - innerHeight, sobre);
+  }
   function mesaTeclado(e) {
+    var kb = mesaKb(); if (kb > 80) MS_KB = kb;
     if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado) return;
-    var kb = window.visualViewport ? Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) : 0;
-    if (kb > 80) MS_KB = kb;
-    var naCaixa = e && e.type === 'focusin' ? !!(e.target.closest && e.target.closest('.cvz')) : e && e.type === 'focusout' ? false : kb > 80;
-    ML.cena.teclado(naCaixa ? (kb > 80 ? kb : MS_KB || innerHeight * 0.4) + 40 : 0);   // +40: a caixa mora 16 px acima do teclado, e o nome de baixo fica inteiro acima dela
+    var t = e && e.type, el = document.activeElement, naCaixa = !!(el && el.closest && el.closest('.cvz') && /INPUT|TEXTAREA/.test(el.tagName));
+    if (t === 'focusin' && naCaixa) MS_FOCO = Date.now();
+    var aberto = t === 'focusout' ? false : naCaixa && (kb > 80 || Date.now() - MS_FOCO < 900);
+    // onde a caixa vai ficar: agora (o teclado já abriu) ou, no toque, o pé da tela menos o teclado esperado (o último ou 40% da tela)
+    var cx = el && el.closest ? el.closest('.cvz') : null, bar = cx && cx.querySelector('input') ? cx.querySelector('input').getBoundingClientRect().top - 12 : 0;
+    if (aberto && kb < 80) bar = Math.min(bar || innerHeight, innerHeight - (MS_KB || innerHeight * 0.4) - 72);
+    ML.cena.teclado(aberto ? bar : 0);
   }
   if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
-  document.addEventListener('focusin', mesaTeclado); document.addEventListener('focusout', mesaTeclado);
+  addEventListener('resize', mesaTeclado);
+  document.addEventListener('focusin', function (e) { setTimeout(function () { mesaTeclado(e); }, 0); }); document.addEventListener('focusout', mesaTeclado);
   // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
   AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
   AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
