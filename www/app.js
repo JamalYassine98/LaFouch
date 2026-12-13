@@ -52,7 +52,7 @@
   //                                     o pedido ao olho–PC dela (a ponte do PC; o resumo volta aqui — chatSessaoPC);
   //   sem nome                         → quem estava falando com o senhor (a regra da mesa, CLAUDE.md 1d); ninguém = o Argus.
   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
-  var CHAT = null, CHAT_PRAZO = 60000, CHAT_DESDE = Date.now(), CHAT_AVISADO = {};
+  var CHAT = null, CHAT_DESDE = Date.now(), CHAT_VIU = {}, CHAT_TELA = null;
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
   var CHAT_SESSAO = { esboco: 'ESBOCO', app: 'APP', site: 'SITE', nuvem: 'NUVEM', pc: 'PC', plantas: 'PLANTAS', ideias: 'IDEIAS', retratos: 'RETRATOS', claude: '' };
@@ -103,27 +103,29 @@
       },
       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+      responde: !rep,   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
       envia: rep ? function () {} : chatEnvia });
-    if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+    if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
     if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
     chatDesenha();
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
-  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro; fora da tela → do TOPO, como a notificação do WhatsApp (o aviso
-  // do app, lfAvisoTopo, com a foto e o nome; tocar abre a conversa). Só a resposta NOVA avisa (a de antes fica nas Conversas).
+  // sessão) → do lugar dele (na Stella, desde 12/12 21:34: só quem fala cresce — a fala fica no cartão); com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
+  // que ele responde a última mensagem ele spama essa mensagem na bolha", e o mesmo no ponteiro): a fala nasce animada quando CHEGA;
+  // enquanto o dono fica na mesma tela ela fica (a tela redesenhada a põe de volta parada, sem nascer de novo); saiu da tela, ela acabou —
+  // mora no cartão e nas Conversas. Sai o aviso do topo (o cartão da conversa mostra a fala nova e o não lido); com o app no FUNDO, a
+  // notificação do celular. A conversa de antes de o app abrir nunca volta à tela.
   function chatFala(m) {
-    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
-    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m)) return true;
+    if (S.view !== CHAT_TELA) { CHAT_TELA = S.view; Object.keys(CHAT_VIU).forEach(function (k) { CHAT_VIU[k] = 'saiu'; }); }
+    if (!m) { if (typeof msFala === 'function') msFala(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
+    var k = m.de + '|' + (m.em || '') + '|' + m.texto, st = CHAT_VIU[k];
+    if (st === 'saiu' || !(Date.parse(m.em) >= CHAT_DESDE - 5000)) { chatPerto(null); return true; }
+    var nova = !st; CHAT_VIU[k] = 'na';
+    if (nova && document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo
+    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0) { if (nova) msFala(m); return true; }   // na Stella: quem fala cresce (a fala fica no cartão)
     if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
     var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
     chatPerto(null);
-    var k = m.de + '|' + (m.em || '') + '|' + m.texto;
-    if (!CHAT_AVISADO[k] && Date.parse(m.em) >= CHAT_DESDE - 5000 && typeof lfAvisoTopo === 'function') {
-      CHAT_AVISADO[k] = 1;
-      var r = CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : 'img/stella/argus.jpg';
-      if (document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo (navegador e PC)
-      else lfAvisoTopo(chatQuem(m) + ' · agora', m.texto, function () { if (CHAT) CHAT.abre(true); }, { rosto: r, tempo: 8000, semVer: true });
-    }
     return true;
   }
   function chatPonteiro(m) {   // o olho de quem falou, se está na tela: o dele mora no cômodo dele — à vista só na visita (comodos.js)
@@ -140,16 +142,36 @@
     if (y + b.offsetHeight > innerHeight - 160) y = Math.max(16, q.top - b.offsetHeight - 8);   // perto do pé: a fala vai para cima do ponteiro
     b.style.left = x + 'px'; b.style.top = y + 'px';
   }
-  function chatEnvia(t) {
-    var d = chatPara(t), agora = new Date().toISOString(), eu = null;
+  // r = a fala que o dono arrastou para responder ({de, sessao, em}): a mensagem vai SÓ a quem falou (o robô, ou a sessão), sem precisar
+  // do nome; a citação viaja junto (na sala: responde {sessao, em} — a regra única de quem responde, work/stella/central/quem.py)
+  function chatEnvia(t, cv, r) {
+    var d = r ? (r.de === 'claude' ? { robos: [], sessoes: [r.sessao || ''] } : { robos: [CHAT_ROBOS.indexOf(r.de) >= 0 ? r.de : 'argus'], sessoes: [] }) : chatPara(t);
+    var agora = new Date().toISOString(), eu = null, cit = r ? { de: r.de, sessao: r.sessao || '', em: r.em } : null;
     bfAbre();   // o toque de Enviar abre o tocador (o aparelho só toca som depois de um toque)
     if (d.sessoes.length && chatMesa()) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
-      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }; TV_MSG.push(m);
-      tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos({ de: 'dono', texto: t, em: m.em }) })
+      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }, dd = { de: 'dono', texto: t, em: m.em }; TV_MSG.push(m);
+      if (cit && cit.de === 'claude' && cit.sessao) m.responde = dd.responde = { sessao: cit.sessao, em: cit.em };
+      tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(dd) })
         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
-    } else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
-    d.robos.forEach(function (r) { chatRobo(r, t, eu); eu = eu || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+    } else if (d.sessoes.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = chatPedeTela(d.sessoes, t);   // "Esboço, vem na minha tela"
+    else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    if (cit && eu && eu !== true && !eu.responde) eu.responde = cit;
+    d.robos.forEach(function (x) { var e = chatRobo(x, t, eu, cit); eu = eu || e || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
     chatDesenha();
+  }
+  // A MESA PELO PEDIDO (aprovado 12/12 19:55): o dono chama uma sessão À TELA dele ("Esboço, vem na minha tela", "APP, entra na mesa") →
+  // o aviso do topo, o mesmo do 'puxa': "<quem> · Posso ir até a sua tela? · Pode ›"; o Pode dele abre a mesa com ela (reuChamaNaTela).
+  function chatQuerTela(t) { return /\b(vem|venha|vir|entra|entre|tela|mesa)\b/.test(chatSemAcento(t)); }
+  function chatPedeTela(ses, t) {
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString() }, quem = ses.filter(Boolean);
+    L.push(eu);
+    if (!quem.length) { L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
+    var nomes = quem.map(function (x) { return tvOlhoNome(x).replace(/^Claude · /, ''); }).join(' e '), sis = { de: 'sistema', em: eu.em, texto: 'Você chamou ' + nomes + ' à sua tela · Pode ›' };
+    L.push(sis); saveSoon();
+    lfAvisoTopo(quem.map(tvOlhoNome).join(' e '), 'Posso ir até a sua tela?', function () {
+      reuChamaNaTela(quem); sis.texto = 'Você chamou ' + nomes + ' à sua tela · a mesa abriu às ' + cvHora(new Date().toISOString()); saveSoon(); chatDesenha();
+    }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });
+    return eu;
   }
   // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
   // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
@@ -199,11 +221,16 @@
   }
   // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
   // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
-  function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
+  function chatRobo(para, t, jaDisse, cit) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala); cit = a citação
     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+    if (cit && !jaDisse) eu.responde = cit;
     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+    // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
+    var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
+    cena(para, 'pensando', ['ouvindo']);
     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
-      delete eu.indo; delete ele.pensando; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
+      cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
+      delete eu.indo; delete ele.pensando; delete ele.passo; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
       if (Array.isArray(falas) && falas.length) ele.falas = falas;
       if (lingua) ele.lingua = lingua;
       saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
@@ -218,9 +245,13 @@
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
           if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas, r.lingua); }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
-          if (Date.now() - t0 > CHAT_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
-          setTimeout(olha, 3000);
-        }, function () { if (Date.now() - t0 > CHAT_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, 3000); });
+          var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
+          if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
+          // B14 (dono 12/12 17:00): a espera acaba pelo ESTADO do pedido (feito/falhou), não por 1 minuto — a máquina da nuvem leva mais que isso
+          // para acordar, e o olho que o Argus chama leva minutos (o pedido fica "recebido"). O teto é o mesmo das sessões (CHAT_PC_PRAZO).
+          if (Date.now() - t0 > CHAT_PC_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
+          setTimeout(olha, Date.now() - t0 < 60000 ? 3000 : 20000);
+        }, function () { if (Date.now() - t0 > CHAT_PC_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, Date.now() - t0 < 60000 ? 3000 : 20000); });
       })();
     });
   }
@@ -528,14 +559,13 @@
   }
   // ===== A CONVERSA — UM COMPONENTE SÓ (dono 03/12 08:40: "uma caixa de conversa única"; 05/12 17:19: "é o mesmo chat") =====
   // O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar): UMA conversa para o app inteiro (src/nucleo/chat-unico.js diz com
-  // quem se fala e para onde vai). Dois estados — sai o botão redondo ("na janela de conversas eu já falo com o robô"):
-  //   FECHADA: a BARRA presa embaixo em todas as telas (a tela reserva o lugar dela: nunca cobre um botão);
-  //   ABERTA: a janela "Conversas" com a caixa DENTRO dela (uma peça só); abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
-  // A caixa: o ÍCONE DE CONVERSAS no começo (um toque abre a janela "Conversas": hoje inteira + as anteriores ⌄; puxar a caixa para
-  // cima também abre — aprovado 03/12 09:09, opção A), o campo "Fale com …" com o MICROFONE dentro e o enviar redondo ao lado.
-  // FECHADA: a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
-  // (o.fala(m) devolve true quando a tela tem esse lugar: a câmera na Reunião, o robô na Stella) — senão, acima da caixa, com o nome.
-  // Padrão de TODAS as conversas (dono 05/12 22:21–22:28: "padronizar o chat da Stella com o chat flutuante").
+  // quem se fala e para onde vai). O CHAT NOVO (aprovado 12/12 20:52, work/esbocos/chat-novo): no jeito do WhatsApp, com o tema LaFouch.
+  //   FECHADA: a BARRA é do dono — o ícone de Conversas · o campo · o BOTÃO REDONDO (o microfone com o campo vazio; com texto, o Enviar);
+  //            acima dela, o CARTÃO DA CONVERSA (quem falou por último, a fala, a hora, o não lido; trabalhando = os pontinhos e o passo);
+  //            tocar no cartão (ou puxar a barra para cima) abre as Conversas. A tela reserva o lugar dos dois (nunca cobrem um botão).
+  //   ABERTA: a janela "Conversas" quase da tela inteira, com a caixa DENTRO; fecha só pela ALÇA (arrastar para baixo), tocando fora,
+  //           Esc ou o voltar do celular (dono 12/12 20:53: sai a seta). O cartão cresce e vira a janela; fechar, ela encolhe de volta.
+  // A resposta nova sai de onde quem fala está (o.fala: o balão do robô na Stella, a câmera, o ponteiro) — UMA vez (chat-unico decide).
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
@@ -545,6 +575,10 @@
   //      lingua() (a língua em que o microfone ouve: a da conversa) }
   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
+  var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
+  var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
+  var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
+  var CV_VISTO = 'lf_cvVisto';   // até quando o dono já viu as Conversas (o não lido do cartão)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // O OUVIDO do modo conversa — um jeito só para a conversa, o aparelho certo por baixo (conserto 10/12, dono: "apertar [o microfone]
@@ -600,19 +634,27 @@
     var c = document.getElementById(o.id);
     if (c && c._cv) return c._cv;
     c = document.createElement('div'); c.id = o.id; c.className = 'cvz';
-    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
-      (o.som ? '<button type="button" class="cvSom"></button>' : '') +
-      '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
-      '<div class="cvUlt" aria-live="polite"></div>' +
-      '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
-      '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
-      '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
-    var api = { el: c, msgs: [] };
-    var inp = c.querySelector('input');
-    api.abre = function (sim) {
-      c.classList.toggle('aberta', !!sim); document.documentElement.classList.toggle('tvTrava', !!sim);
-      if (sim) { api.desenha(); api.teclado(); } else inp.blur();
+    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><span class="cvG">' + CV_GLOBO + '</span>' +
+      '<span class="cvTit"><b>Conversas</b><small class="cvEst"></small></span>' + (o.som ? '<button type="button" class="cvSom"></button>' : '') + '</div><div class="tvLista" aria-live="polite"></div></section>' +
+      '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
+      '<form class="tvCx"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></span>' +
+      '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
+    var api = { el: c, msgs: [], nAnt: 0 };
+    var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
+    try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
+    // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
+    api.abre = function (sim, ja) {   // ja = já saiu da tela (o dedo levou a janela embora): fecha sem o encolher
+      clearTimeout(api.fecha);
+      if (sim) {
+        c.classList.add('aberta'); document.documentElement.classList.add('tvTrava'); pn.classList.remove('encolhe');
+        if (!REDUCED) { pn.classList.remove('cresce'); void pn.offsetWidth; pn.classList.add('cresce'); }
+        api.desenha(); api.teclado(); return;
+      }
+      inp.blur(); pn.classList.remove('cresce');
+      var fim = function () { pn.classList.remove('encolhe'); c.classList.remove('aberta'); document.documentElement.classList.remove('tvTrava'); api.desenha(); };
+      if (REDUCED || ja || !c.classList.contains('aberta')) return fim();
+      pn.classList.add('encolhe'); api.fecha = setTimeout(fim, 360);
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
       if (!window.visualViewport) return;
@@ -627,13 +669,26 @@
         return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : esc(x);
       }).join('');
     };
+    // a rubrica do balão (o jeito do WhatsApp): a hora DENTRO dele, embaixo à direita; na sua, o ✓✓ de entregue
+    var rubrica = function (m) { return '<small class="cvH">' + (m.em ? cvHora(m.em) : '') + (m.de === 'dono' && !m.indo && !m.erro ? '<i>✓✓</i>' : '') + '</small>'; };
+    // RESPONDER ARRASTANDO (conversa de grupo, aprovada pelo dono 07/12 04:16 — "como no WhatsApp", work/esbocos/conversa-grupo parte B):
+    // a citação = barra na cor do tema + quem falou + a 1ª linha da mensagem; a MESMA peça em cima da caixa (antes de enviar) e dentro do
+    // seu balão (depois). r = {de, sessao, em}: a mensagem citada é achada na conversa pela hora (o texto não viaja; a sala guarda só isso)
+    var cita = function (r) {
+      if (!r || !r.em) return '';
+      var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono' && k.de !== 'sistema'; })[0] || r, q = o.quem ? o.quem(x) : '';
+      return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(String(x.texto || '').replace(/```/g, '').split('\n')[0]) + '</span>';
+    };
     var fala = function (m) {
-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
+      if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
+      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + cita(m.responde) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
-      return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
-        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
-        (m.pensando ? '<small>pensando…</small>' : cvTexto(m.texto)) + '</p>' +
+      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
+        // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
+        // (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+        (m.pensando ? '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' : cvTexto(m.texto) + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -648,28 +703,54 @@
           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
-      if (L.innerHTML !== h) { L.innerHTML = h; L.scrollTop = L.scrollHeight; }   // desenha só o que mudou (a tela parada não muda), sempre na última
+      if (L.innerHTML !== h) {   // desenha só o que mudou (a tela parada não muda), sempre na última; o balão que acabou de chegar NASCE subindo
+        L.innerHTML = h; L.scrollTop = L.scrollHeight;
+        if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
+      }
+      api.nAnt = api.msgs.length;
+      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), et = tr ? (o.quem ? o.quem(tr) : '') + ' está digitando…' : '';
+      if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
-    // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
+    // O BOTÃO REDONDO: um lugar, um botão por vez (o WhatsApp) — o campo vazio = o MICROFONE (o modo conversa); com texto = o ENVIAR.
+    // Aparelho que não sabe ouvir = sempre o Enviar.
+    api.botao = function () {
+      var tx = !ouv && (!!inp.value.trim() || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
+      if (env.dataset.k === k) return; env.dataset.k = k;
+      env.innerHTML = CV_ICO(tx ? CV_SETA : CV_MIC); env.type = tx ? 'submit' : 'button';
+      env.classList.toggle('mic', !tx); env.classList.toggle('on', k === 'ouve'); env.setAttribute('aria-pressed', k === 'ouve');
+      env.setAttribute('aria-label', tx ? 'Enviar' : k === 'ouve' ? 'Parar de ouvir' : 'Conversar falando');
+    };
+    // FECHADA: O CARTÃO DA CONVERSA (aprovado 12/12 20:52 — a linha da lista de conversas do WhatsApp): quem falou por último, a fala, a
+    // hora e o não lido; alguém trabalhando = ele, os pontinhos e o passo. A resposta nova também sai de onde quem fala está (o.fala: o
+    // balão na Stella, a câmera, o ponteiro) — UMA vez por chegada, quem decide é o chat-unico. Aberta: a resposta entra direto na conversa.
     api.ultima = function () {
-      var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
-      if (c.classList.contains('aberta')) {   // a janela aberta: a resposta entra direto na conversa (sem balão nem aviso)
-        var z = M[i]; if (z && z.de !== 'dono' && !z.pensando && api.respostaNova) api.respostaNova(z);
-        if (u.innerHTML) u.innerHTML = ''; return;
+      var M = api.msgs, z = M[M.length - 1], aberta = c.classList.contains('aberta');
+      if (aberta) { if (z && z.de !== 'dono' && z.de !== 'sistema' && !z.pensando && api.respostaNova) api.respostaNova(z); api.viu(); }
+      var u = M.filter(function (m) { return m.pensando; }).pop() || M.filter(function (m) { return m.de !== 'sistema'; }).pop();
+      if (!u) { card.hidden = true; card._h = ''; return; }
+      var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
+      var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
+      var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
+      var h = (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+        '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
+      if (card.hidden) { card.hidden = false; if (!REDUCED) { card.classList.remove('entra'); void card.offsetWidth; card.classList.add('entra'); } }
+      if (card._h !== h) {   // a fala nova: a velha sobe e some, a nova entra por baixo; o não lido salta
+        var velha = card._h && card.querySelector('.cvTx');
+        var tro = velha && card._t !== (u.pensando ? 'p' : u.de + '|' + u.texto);
+        card.innerHTML = h; card._h = h; card._t = u.pensando ? 'p' : u.de + '|' + u.texto;
+        if (tro && !REDUCED) { var n = card.querySelector('.cvTx'), cl = card.querySelector('.cvCl'); velha.classList.add('sai'); cl.insertBefore(velha, n); n.classList.add('entra'); setTimeout(function () { velha.remove(); }, 360); }
       }
-      while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
-      var m = M[i], h = '';
-      if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
-      else if (m && !m.pensando && cvDia(m.em) === cvDia()) {   // só a resposta de HOJE vira balão (a conversa de ontem fica nas Conversas)
-        // a cada desenho (a tela pode ter sido redesenhada, a cena 3D pode ter nascido agora): o.fala é idempotente — põe ou mantém
-        if (!(o.fala && o.fala(m))) h = fala(m);
-        if (api.respostaNova) api.respostaNova(m);
-      }
-      if (u.innerHTML !== h) u.innerHTML = h;
+      if (aberta) return;
+      var ult = M.filter(function (m) { return m.de !== 'sistema' && !m.pensando; }).pop();
+      if (ult && ult.de === 'dono') { if (o.fala) o.fala(null); }   // a vez do dono: os balões de antes saem
+      else if (ult) { if (o.fala) o.fala(ult); if (api.respostaNova) api.respostaNova(ult); }
+    };
+    api.viu = function () {   // abriu as Conversas: tudo o que chegou até agora está lido
+      var t = Date.now(); if (t - api.visto < 1000) return; api.visto = t; try { localStorage.setItem(CV_VISTO, String(t)); } catch (e) {}
     };
     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
-    c.querySelector('.cvHist').onclick = function () { api.abre(true); };
+    c.querySelector('.cvHist').onclick = card.onclick = function () { api.abre(true); };
     c.addEventListener('click', function (e) {   // o Copiar de cada bloco, o alto-falante de cada fala e a chave de som (um ouvinte só para a conversa inteira)
       var z = e.target.closest && e.target.closest('.cvVoz, .cvSom');
       if (z) { e.stopPropagation(); if (z.classList.contains('cvSom')) o.somMuda(); else if (api.msgs[z.dataset.i]) o.vozToque(api.msgs[z.dataset.i]); return; }
@@ -678,29 +759,88 @@
       var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
     });
-    // puxar a caixa para cima abre as Conversas; puxar a janela para baixo fecha (o jeito das janelas de baixo)
-    var y0 = null, cx = c.querySelector('.tvCx'), pn = c.querySelector('.tvPainel');
+    // puxar a caixa (ou o cartão) para cima abre as Conversas; puxar a janela para baixo pela ALÇA fecha (o jeito das janelas de baixo)
+    var y0 = null, cx = c.querySelector('.tvCx');
     cx.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     cx.addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 40) api.abre(true); y0 = null; });
-    pn.addEventListener('touchstart', function (e) { y0 = pn.querySelector('.tvLista').scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
-    pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
-    c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; o.envia(t, api); };
+    // ARRASTAR PARA FECHAR (ajuste aprovado 12/12 21:34, dono 21:10: "a janela se mova acompanhando o dedo… às vezes dou o swipe e ele
+    // não fecha"): a janela SEGUE o dedo; soltou depois de descer 1/4 da altura, ou num puxão rápido = fecha (encolhe); senão volta.
+    // A alça e o cabeçalho arrastam sempre; na lista, só quando ela já está no topo (senão o dedo rola a conversa) — a raiz do "não fecha":
+    // a lista abre na última mensagem, quase nunca no topo, e antes o gesto inteiro valia só com ela no topo.
+    var arr = null, resp = null, lista = pn.querySelector('.tvLista');
+    pn.addEventListener('touchstart', function (e) {
+      var cab = e.target.closest && e.target.closest('.cvAlca, .tvTopo');
+      if (e.target.closest && e.target.closest('button') && !cab) return;
+      arr = (cab || lista.scrollTop <= 0) ? { y: e.touches[0].clientY, t: Date.now(), d: 0, cab: !!cab } : null;
+      pn.classList.remove('volta');
+    }, { passive: true });
+    pn.addEventListener('touchmove', function (e) {
+      if (!arr) return;
+      if (resp && resp.lado) { arr = null; pn.classList.remove('arrasta'); pn.style.transform = ''; return; }   // o dedo foi de lado: é responder, não fechar
+      var d = e.touches[0].clientY - arr.y;
+      if (!arr.cab && lista.scrollTop > 0) { arr = null; return; }   // a lista rolou: o dedo é da conversa
+      if (d <= 0) { if (arr.d) { arr.d = 0; pn.style.transform = ''; } return; }
+      if (!arr.cab && e.cancelable) e.preventDefault();
+      arr.d = d; pn.classList.add('arrasta'); pn.style.transform = 'translateY(' + d + 'px)';
+    }, { passive: false });
+    pn.addEventListener('touchend', function () {
+      if (!arr) return; var a = arr; arr = null; pn.classList.remove('arrasta');
+      if (!a.d) return;
+      var rapido = a.d / Math.max(1, Date.now() - a.t) > 0.6, longe = a.d > pn.offsetHeight / 4;
+      if (rapido || longe) {   // a janela continua descendo para fora, na mesma curva, e fecha
+        pn.classList.add('volta'); pn.style.transform = 'translateY(' + pn.offsetHeight + 'px)';
+        setTimeout(function () { pn.classList.remove('volta'); pn.style.transform = ''; api.abre(false, true); }, REDUCED ? 0 : 360); return;
+      }
+      pn.classList.add('volta'); pn.style.transform = '';
+    });
+    c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
+    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); var r = api.resp; api.responde(null); o.envia(t, api, r); };
+    api.resp = null;
+    api.responde = function (m) {   // m = a mensagem de quem respondeu (null = desfaz): a faixa em cima da caixa mostra a quem vai
+      api.resp = m ? { de: m.de, sessao: m.sessao || '', em: m.em } : null;
+      var f = c.querySelector('.cvCitaCx'); f.hidden = !m; f.firstElementChild.outerHTML = m ? cita(api.resp) : '<span class="cvCita"></span>';
+      c.classList.toggle('cvCitando', !!m);   // a janela abre o lugar da faixa (ela nunca cobre a última mensagem)
+      if (m) { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} inp.focus(); var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
+    };
+    c.querySelector('.cvCitaX').onclick = function () { api.responde(null); inp.focus(); };
+    // O GESTO: arrastar o balão de quem falou para a DIREITA, só na horizontal (na vertical a lista rola e a janela fecha como sempre):
+    // ele segue o dedo até 72 px; passou de 56 px = responde, com o toque leve. Solto, volta ao lugar na curva única do app.
+    if (o.responde) lista.addEventListener('touchstart', function (e) {
+      var b = e.target.closest && e.target.closest('.cvL[data-em]');
+      resp = b ? { b: b, x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, lado: null } : null;
+    }, { passive: true });
+    if (o.responde) lista.addEventListener('touchmove', function (e) {
+      if (!resp) return; var dx = e.touches[0].clientX - resp.x, dy = e.touches[0].clientY - resp.y;
+      if (resp.lado === null && Math.abs(dx) + Math.abs(dy) > 8) resp.lado = Math.abs(dx) > Math.abs(dy) * 1.5 && dx > 0;
+      if (!resp.lado) return;
+      resp.dx = Math.max(0, Math.min(dx, 72)); resp.b.classList.add('cvArr'); resp.b.style.transform = 'translateX(' + resp.dx + 'px)';
+      if ((resp.dx >= 56) !== resp.b.classList.contains('cvVai')) { resp.b.classList.toggle('cvVai'); if (resp.dx >= 56) try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
+    }, { passive: true });
+    if (o.responde) lista.addEventListener('touchend', function () {
+      if (!resp) return; var b = resp.b, vai = resp.lado && resp.dx >= 56; resp = null;
+      b.classList.remove('cvArr', 'cvVai'); b.style.transform = '';
+      if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
+    });
+    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada
+      var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
+      var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+    });
+    inp.addEventListener('input', function () { api.botao(); });
     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
     // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
     // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
-    var OUV = cvOuvido(), mic = c.querySelector('.cvMic'), ouv = null, ouvL = '', quieto = 0, fala0 = 0;
+    var OUV = cvOuvido(), ouv = null, ouvL = '', quieto = 0, fala0 = 0;
     var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
       var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
       return L.some(function (x) { return n.indexOf(x) === 0 && !/[a-z]/.test(n.charAt(x.length)); });
     };
     api.ouvindo = function (sim, nivel, parcial) {   // o desenho do modo conversa (também usado pelas fotos do esboço)
-      c.classList.toggle('ouve', !!sim); mic.classList.toggle('on', !!sim); mic.setAttribute('aria-pressed', !!sim);
-      mic.setAttribute('aria-label', sim ? 'Parar de ouvir' : 'Conversar falando');
+      c.classList.toggle('ouve', !!sim);
       if (parcial !== undefined) inp.value = parcial;
+      api.botao();
       if (o.ouve) o.ouve(sim ? Math.max(0, Math.min(1, +nivel || 0)) : 0, !!sim);
     };
     var para = function () {
@@ -721,11 +861,14 @@
         nivel: o.ouve ? function (n) { if (ouv !== eu) return; api.nivel = n; o.ouve(n, true); } : null,
         erro: function (m) { if (ouv !== eu) return; para(); if (m === 'permissao') lfToast('Sem permissão para o microfone', 'erro'); }
       });
+      api.botao();
       quieto = setInterval(function () { if (Date.now() - fala0 > 120000 || document.hidden || !c.isConnected) para(); }, 2000);
     };
     api.para = para;
-    if (!OUV) mic.hidden = true;
-    else mic.onclick = function () { if (ouv) para(); else liga(); };
+    env.addEventListener('click', function (e) {   // o botão redondo: com o campo vazio é o microfone (com texto, o submit envia)
+      if (!OUV || (!ouv && inp.value.trim())) return;
+      e.preventDefault(); if (ouv) para(); else liga();
+    });
     // as respostas faladas pela voz do APARELHO, só com o modo conversa ligado e a chave de som ligada — para quem ainda não tem voz
     // própria; a fala que tem etiquetas no banco (m.falas: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
     api.diz = function (txt) {
@@ -739,7 +882,7 @@
     };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
-    c._cv = api; document.body.appendChild(c); api.desenha();
+    c._cv = api; document.body.appendChild(c); api.botao(); api.desenha();
     return api;
   }
   // ===== O BANCO DE FALAS: A VOZ DOS ROBÔS NA CONVERSA (esboço argus-fala, dono 10/12: "será que não tem um banco de voz?") =====
@@ -2719,9 +2862,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 687;
+  var APP_BUILD = 701;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.82.4'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.5'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -23595,17 +23738,78 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
       var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
-        .filter(function (o) { return o.robo === 'argus'; })
-        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
+        .filter(function (o) { return o.robo === 'argus' && !(+o.ate && +o.ate < Date.now()); })   // o aviso vencido ('ate': a cota já virou) não aparece
+        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes || String(b.em || '').localeCompare(String(a.em || '')); });
+      // UM AVISO POR ASSUNTO (dono 12/12 22:16: "stackando urgências como groq acabou"): o mesmo título é a mesma coisa — fica o mais grave/novo
+      var visto = {}; casos = casos.filter(function (o) { var k = o.titulo || o.id; if (visto[k]) return false; visto[k] = 1; return true; });
       var txt = JSON.stringify(casos);
       if (txt === PD_VIVO.ultimo) return;
       PD_VIVO.ultimo = txt; S.argCasos = casos;
       if (PD_TELAS.indexOf(S.view) >= 0) render();
     }, function () {});
   }
-  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); }
-  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } }
+  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); setTimeout(presLiga, 0); }
+  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } if (S.view !== 'mesa') presDesliga(); }
+  // ONDE CADA ROBÔ ESTÁ (o chat novo, 12/12 20:52: "Argus · fora do ar" com ele atendendo pela nuvem): a presença ao vivo da nuvem de teste
+  // (presenca/<robô>/{pc, nuvem}, a mesma que a função lê), ESCUTADA enquanto a Mesa da Stella está aberta — chega quando muda, sem
+  // relógio (o canal de eventos do Realtime Database). Fechou a Mesa, fecha o canal.
+  var PRES = { es: null };
+  function presLiga() {
+    if (S.view !== 'mesa' || PRES.es || !CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return;
+    PRES.es = 1;
+    nvToken().then(function (t) {
+      if (S.view !== 'mesa') { PRES.es = null; return; }
+      var es = PRES.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/presenca.json?auth=' + encodeURIComponent(t));
+      var poe = function (e) {   // put = troca o que está no caminho; patch = mistura
+        var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
+        var P = S.stellaPres = S.stellaPres || {}, k = String(d.path || '/').split('/').filter(Boolean);
+        if (!k.length) { if (e.type === 'put') S.stellaPres = d.data || {}; else Object.assign(P, d.data || {}); }
+        else { var o = P; for (var i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; o[k[k.length - 1]] = e.type === 'patch' ? Object.assign(o[k[k.length - 1]] || {}, d.data) : d.data; }
+        if (S.view === 'mesa') render();
+      };
+      es.addEventListener('put', poe); es.addEventListener('patch', poe);
+      es.addEventListener('auth_revoked', function () { presDesliga(); presLiga(); });
+    }, function () { PRES.es = null; });
+  }
+  function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
+  // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
+  // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
+  // Começa JUNTO com o teclado: o toque na caixa (focusin) já dispara, com o último tamanho conhecido (ou 40% da tela, o do Android).
+  // O TAMANHO DO TECLADO (dono 13/12 00:48, foto: o teclado aberto e nada recolheu): no app do Android a janela ENCOLHE (o teclado não
+  // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
+  // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
+  // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
+  var MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  // o alto do que está embaixo da mesa (a cena sobe até o nome mais baixo ficar 16 px acima): o cartão da conversa, se aparece, senão a
+  // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
+  function mesaLimite() {
+    var z = document.querySelector('.cvz'); if (!z || z.hidden) return 0;
+    var y = Infinity, c = z.querySelector('.cvCard'), i = z.querySelector('input');
+    var rc = c && !c.hidden ? c.getBoundingClientRect() : null; if (rc && rc.height > 0) y = Math.min(y, rc.top);   // (fixo na tela: offsetParent é sempre null)
+    if (i) y = Math.min(y, i.getBoundingClientRect().top - 12);
+    return y === Infinity ? 0 : y;
+  }
+  function mesaKb() {
+    if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
+    MS_ALTO = Math.max(MS_ALTO, innerHeight);
+    var sobre = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0;
+    return Math.max(0, MS_ALTO - innerHeight, sobre);
+  }
+  function mesaTeclado(e) {
+    var kb = mesaKb();
+    if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado) return;
+    var t = e && e.type, el = document.activeElement, naCaixa = !!(el && el.closest && el.closest('.cvz') && /INPUT|TEXTAREA/.test(el.tagName));
+    if (t === 'focusin' && naCaixa) MS_FOCO = Date.now();
+    var aberto = t === 'focusout' ? false : naCaixa && (kb > 80 || Date.now() - MS_FOCO < 900);
+    ML.cena.teclado(aberto);
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
+  addEventListener('resize', mesaTeclado);
+  document.addEventListener('focusin', function (e) { setTimeout(function () { mesaTeclado(e); }, 0); }); document.addEventListener('focusout', mesaTeclado);
+  // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
+  AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
+  AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
   function mesaExtra(k) {
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];
@@ -23626,9 +23830,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var el = $('v-mesa');
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
+    // A MESA NASCE UMA VEZ POR ENTRADA (dono 12/12 22:16: "a animação de entrada se repete múltiplas vezes… devia fazer uma vez e somente
+    // quando entra na Stella"): cada volta do app (a presença, as pendências, o voltar do segundo plano) só ATUALIZA a cena que já está aí.
+    if (ML.cena && !ML.entra && document.body.contains(ML.caixa)) { ML.cena.atualiza(mesaRobos(por)); if (typeof chatDesenha === 'function') chatDesenha(); return; }
+    ML.entra = false;
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
-      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
     el.innerHTML = h;
     mesaLab(por);
   }
@@ -23666,26 +23873,51 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
   var ML = { mod: null, cena: null, ant: null };
   // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
-  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
-  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
+  // AS CENAS DO FLOW (regras aprovadas 29/11 19:20 "valem para todos"; dono 12/12 21:20: "implementar as animações que a gente elaborou
+  // no google flow"): cada robô, as cenas por ESTADO — parado (a vida em repouso) · ouvindo · pensando (o Argus: conferindo) · contente
+  // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
+  var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
+  // O ARO APROVADO (a corrente 01/12 23:32 + o calmo e os 6 comportamentos de 01/12 18:20–19:25; work/esbocos/argus-aro-3d/saida, 720p) —
+  // dono 12/12 22:38: "tinha uma ferramenta 3D que fez o aro encaixar na cabeça… MUITAS animações preparadas para esse aro". Na Mesa da
+  // Stella, pelo mapa das cenas aprovado (02/12 17:28: "Mesa da Stella (pequeno): só Parado, Conferindo, Alerta, Selo"): parado = calmo,
+  // pensando = conferindo. O recorte guarda o queixo e a gola (dono 22:41).
+  var VIDA = { argus: { parado: [VI('argus', 'calmo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
+  ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
+  // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
+  // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
+  var MS_EST = {};
+  function mesaCena(k, base, fila) {
+    MS_EST[k] = { base: base || 'parado', fila: (fila || []).slice() };
+    if (ML.cena && ML.cena.estado) ML.cena.estado(k, MS_EST[k].base, MS_EST[k].fila);
+    // o MESMO momento no escritório do Argus, pelo mapa das cenas (02/12 17:28): o dono escreve = Ouvindo; antes de responder = o aro em
+    // atenção; respondendo = Falando; não conseguiu = Preocupado. (A conversa com outro robô não mexe no Argus.)
+    if (k === 'argus' && typeof salaCena === 'function') {
+      if (base === 'pensando') salaCena(['ouvindo', 'atencao']);
+      else if ((fila || []).indexOf('contente') >= 0) salaCena(['falando']);
+      else if (base === 'parado' && !(fila || []).length) salaCena(['preocupado']);
+    }
+  }
   function mesaRobos(por) {
     var pres = (S.stellaPres || {});
     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
     return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'].map(function (k) { var r = MESA.filter(function (x) { return x[0] === k; })[0];
       var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
-      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !pres[r[0]] : false;
-      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+      // de pé no PC · NA NUVEM (a marca viva: renovada há menos de 90 s, a mesma regra da função) · fora do ar; os do app, de pé com o app
+      var p = pres[r[0]] || {}, pc = !!(p.pc && p.pc.on), nv = !!(p.nuvem && p.nuvem.on && Date.now() - (+p.nuvem.visto || 0) < 90000);
+      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !(pc || nv) : false;
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
     });
   }
   function mesaLab(por) {
     var caixa = $('msLab');
     if (!caixa) return;
     if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
+    ML.caixa = caixa;
     var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
     var vai = function (m) {
       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
+      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, limite: mesaLimite, teto: function () { var t = document.querySelector('#v-mesa > .top'); return t ? t.getBoundingClientRect().bottom : 0; }, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
@@ -23768,21 +24000,49 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
   function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
+  // OS VÍDEOS VOLTAM A ANDAR (dono 12/12 22:16: "a foto dele tá estática sem animação no rosto"): ao ir para o segundo plano o celular
+  // pausa todo vídeo e o autoplay não volta sozinho — na volta, um lugar só retoma os vídeos de laço que estão na tela (o rosto do Argus).
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+  });
+  // AS CENAS DO ROSTO NO ESCRITÓRIO (mapa das cenas do Argus, aprovado 02/12 17:28; o aro aprovado da corrente, work/esbocos/argus-aro-3d):
+  // em repouso = calmo · rodada = conferindo (o aro gira) · escreve = Ouvindo → atenção até a resposta (o Virando está REPROVADO — a
+  // sombra fica bugada — e só faria sentido na mesa, olhando para o centro: dono 12/12 23:11)
+  // · responde = Falando · não conseguiu = Preocupado. As de laço tocam até mudar o estado; as outras tocam uma vez e passam à seguinte.
+  var SA_LACO = { calmo: 1, conferindo: 1, atencao: 1 };
+  function salaCena(lista) { S.saCena = lista[0] || ''; S.saCenaFila = lista.slice(1); if (S.view === 'argus') renderSalaArgus(); }
   function renderSalaArgus() {
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
-    var tot = pend.length + novos, parado = !nt && !roda;
-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
-    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
-    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
-      : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
-        '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
-          .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
-        '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
+    var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+    // O RETRATO FICA E AS CÂMERAS SE ABREM EMBAIXO (dono 12/12 22:56: "e se ele abre a tela embaixo em vez de diminuir o retrato? …
+    // BEM tecnológico… ele abrindo as câmeras, uma coisa bem futurista"): o Argus nunca encolhe; quando os olhos trabalham, uma PROJEÇÃO
+    // nasce do pé do retrato — a linha de luz desce, abre o painel e cada câmera acende como uma tela de holograma, uma depois da outra.
+    // (Substitui o rosto no canto e o toque que trocava rosto × retrato, de 12/12 21:20.)
+    var livre = !nt && !roda, abre = !livre && S.saProj !== true; S.saProj = !livre;
+    var tot = pend.length + novos + esb;
+    var ck = S.saCena || (roda ? 'conferindo' : 'calmo'), laco = SA_LACO[ck];
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" data-k="' + ck + '" muted playsinline autoplay preload="auto" poster="img/stella/vida/sala-poster.jpg"' + (laco ? ' loop' : '') + ' src="' + VI('sala', ck) + '"></video>';   // o poster = o quadro neutro em que toda cena começa (dono 13/12 00:55: "o play cinza" do Android enquanto o vídeo novo não toca)
+    var cab = '<div class="saCab2"><div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+    var meio = '<div class="saQuadro">' + rosto + '</div>' + (livre ? '' : '<div class="saProj' + (abre && !REDUCED ? ' abre' : '') + '"><i class="saFeixe" aria-hidden="true"></i>' +
+      (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+      '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+        .map(function (id, i) { return olhoCartao(id, 'fila').replace('class="saMon', 'style="--i:' + i + '" class="saMon'); }).join('') + '</div>' +
+      '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div></div>');
     var pe = '<button type="button" class="saPend" data-act="view" data-id="argpend"><span>Pendências' + (tot ? ' · ' + tot : '') +
-      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
-    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+      '<small>' + (tot ? [novos ? '<b>' + novos + ' novo</b>' : '', esb ? esb + (esb === 1 ? ' esboço' : ' esboços') : '', pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : ''].filter(Boolean).join(' · ') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
+    var h = '<section class="saB' + (livre ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+    // O CARTÃO VIVO (dono 12/12 20:25: "a foto do Argus fica bugando" e "se eu arrastar as câmeras, ficam puxando pro início"): o cartão
+    // era refeito inteiro a cada volta — o vídeo do rosto nascia de novo (o Android mostra o ▶ antes de tocar) e a fila voltava ao começo.
+    // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
+    if (el._h === h && el.firstChild) return;
+    var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
+    el.innerHTML = h; el._h = h;
+    var nv = el.querySelector('.saRostoV'); if (v && nv && v.dataset.k === nv.dataset.k) nv.replaceWith(v); else v = null;   // a mesma cena segue tocando; cena nova = vídeo novo
+    if (nv && !SA_LACO[nv.dataset.k]) nv.onended = function () { S.saCena = (S.saCenaFila || []).shift() || ''; if (S.view === 'argus') renderSalaArgus(); };
+    var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
   }
   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
   // sozinhos como NOVOS (nenhuma linha de aviso no escritório) e não se perdem: tocar = as fotos do aviso, agora × aprovado. Sem o "+":
@@ -23790,12 +24050,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   function renderArgPend() {
     var el = $('v-argpend');
     if (!el || S.view !== 'argpend') return;
-    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus;
-    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · fale com ele para mostrar um problema</p></div></div>';
+    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus, esb = typeof reuEsbocos === 'function' ? reuEsbocos() : [];
+    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · ' + (esb.length ? 'esboços para aprovar e avisos' : 'fale com ele para mostrar um problema') + '</p></div></div>';
     if (av) h += '<section class="nvLista"><div class="saGr">Novos · 1</div><button type="button" class="nvL ntL" data-act="saFotos" data-id="0"><span class="nvIc"><i class="ntPt" style="background:var(--warn)"></i></span>' +
       '<span class="nvTx"><b>' + esc(av.texto || '') + '</b><small>' + esc(saNomeOlho(av.olho || 1)) + ' achou · agora × aprovado</small></span><i aria-hidden="true">›</i></button></section>';
-    if (pend.length) h += '<section class="nvLista">' + (av ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
-    if (!av && !pend.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
+    if (esb.length) h += '<section class="nvLista"><div class="saGr">Esboços para aprovar · ' + esb.length + '</div>' + esb.map(reuEsbocoLinha).join('') + '</section>';
+    if (pend.length) h += '<section class="nvLista">' + (av || esb.length ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
+    if (!av && !pend.length && !esb.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
     el.innerHTML = h;
   }
   // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)
@@ -23918,41 +24179,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (SA_VIVO.erro) return 'sem notícia da nuvem agora';
     return 'nenhuma conferência agora';
   }
-  // A MESA DA STELLA — o BALÃO de quem fala (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô
-  // no chat único (src/nucleo/chat-unico.js) aparece em BALÃO no lugar dele — quem fala cresce e o aro acende (a cena), o balão nunca
-  // cobre outro retrato (sobe até ficar livre). A conversa em si é a do chat único (saíram a do escritório e a da Mesa, 08/12).
-  function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
-    var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
+  // A MESA DA STELLA — QUEM FALA (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô no chat único
+  // (src/nucleo/chat-unico.js) faz QUEM FALA crescer e o aro dele acender (a cena). A fala em si fica só no CARTÃO da conversa
+  // (ajuste aprovado 12/12 21:34, dono 21:13: "o balão de baixo é melhor para conversas, assim polui menos a tela") — saiu o balão
+  // holográfico em cima do retrato. null = a vez do dono (ninguém cresce).
+  function msFala(m) {
+    var cena = typeof ML === 'object' && ML.cena;
     if (cena && cena.fala) cena.fala(m ? m.de : null);
-    if (!m) { if (velho) velho.remove(); return true; }
-    var rot = cena && cena.onde && cena.onde(m.de), caixa = document.getElementById('msLab');
-    if (!rot || !caixa) { if (velho) velho.remove(); return false; }   // sem a cena (sem 3D): a resposta fica acima da caixa
-    var b = velho && velho.dataset.k === m.de + '|' + m.texto ? velho : null;   // o mesmo balão: não anima de novo, só se ajeita
-    if (!b) {
-      if (velho) velho.remove();
-      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.dataset.k = m.de + '|' + m.texto;
-      b.innerHTML = '<b>' + esc((RB_NOME[m.de] || '').replace(/^[OA] /, '')) + '</b><span></span>';
-      caixa.querySelector('.msRots').appendChild(b);
-      // as letras chegam como a fala (≈ 40 por segundo; reduzir movimento = de uma vez): o balão cresce junto, preso pela BASE (sobe)
-      var sp = b.querySelector('span'), tx = m.texto, n = 0;
-      if (!REDUCED) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
-      else sp.textContent = tx;
-    }
-    // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)
-    var poe = function () { if (b.isConnected) msPoe(b, rot, caixa); };
-    poe(); requestAnimationFrame(function () { poe(); requestAnimationFrame(poe); });
-    return true;
-  }
-  function msPoe(b, rot, caixa) {
-    var cx = caixa.getBoundingClientRect(), r = rot.getBoundingClientRect(), x = r.left + r.width / 2 - cx.left, y = r.top - cx.top - 72;   // em cima do retrato
-    var bx0 = Math.max(8, Math.min(cx.width - b.offsetWidth - 8, x - b.offsetWidth / 2)), bx1 = bx0 + b.offsetWidth, top = y - b.offsetHeight, voltas = 0;
-    // nunca cobre outro retrato: sobe até ficar livre (os retratos = o quadrado de 64 px em cima de cada nome)
-    var outros = [].slice.call(caixa.querySelectorAll('.rot')).filter(function (e) { return e !== rot; }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left + q.width / 2 - 32 - cx.left, r: q.left + q.width / 2 + 32 - cx.left, t: q.top - 64 - cx.top, b: q.top - cx.top }; });
-    while (voltas++ < 20 && outros.some(function (o) { return bx0 < o.r && bx1 > o.l && top < o.b && top + b.offsetHeight > o.t; })) top -= 16;
-    var base = Math.max(8, top) + b.offsetHeight;   // a BASE do balão: ele cresce para cima com as letras, sem pular
-    b.style.left = bx0 + 'px'; b.style.top = 'auto'; b.style.bottom = (cx.height - base) + 'px';
-    b.style.setProperty('--fio', Math.max(8, y + 8 - base) + 'px');   // o fio de luz vai até o retrato
-    b.style.setProperty('--seta', Math.max(16, Math.min(b.offsetWidth - 16, x - bx0)) + 'px');
+    return !!(m && cena && cena.fala);
   }
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
@@ -42707,8 +42941,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ===== A MESA DO LABORATÓRIO (só no LaFouch Teste) — UMA REUNIÃO SÓ (dono 08/12: "vocês sessões ficarão como parte do Argus, serão
   // os olhos dele, então vocês irão ficar no escritório dele" · "eu posso falar com vocês no escritório particular e também na sala de
   // reunião da Stella"). A tela "Reunião" saiu; as partes dela foram reaproveitadas:
-  //   · a SALA DE REUNIÃO da Stella (89-notificacoes renderMesa, embaixo da mesa redonda): abrir/fechar a mesa (Quem vem), chamar mais,
-  //     as câmeras de quem está na mesa (o Argus e os olhos dele) e os esboços para aprovar — reuPainelHtml;
+  //   · (12/12 19:55, A MESA DENTRO DO ARGUS: a sala de reunião saiu da Stella — a mesa abre pelo pedido no chat, reuChamaNaTela; os
+  //     esboços para aprovar estão nas Pendências do Argus, reuEsbocos);
   //   · o ESCRITÓRIO do Argus (89a): cada um dos 8 olhos é uma sessão; na mesa, o olho mostra a tela DELA ao vivo (reuOlho).
   // Quem está na mesa vem da SALA do teste ao vivo (o código do dono, 1 h): cada sessão que entrou pela porta salaEntra é uma cadeira;
   // a câmera é o CÔMODO dela ao vivo (src/nucleo/comodos.js — a reunião nova, Fila 144). O Argus tem cadeira fixa. Tocar numa câmera =
@@ -42717,7 +42951,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
   var REU_CADEIRAS = [['ARGUS', 'Argus'], ['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias']];
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem o dono pode chamar ao abrir a mesa (todos marcados)   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.
@@ -42762,20 +42996,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     f.classList.add('esb');
     f.innerHTML = '<span>ESBOÇO · ' + esc(REU.aberto.nome) + '</span><button type="button" data-act="esbDecide" aria-label="Decidir sobre o esboço">Decidir <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>';
   }
-  // A MESA NA SALA DE REUNIÃO DA STELLA (embaixo da mesa redonda): fechada = "Abrir mesa" (Quem vem); aberta = quantos na mesa, o "+"
-  // (chamar mais), as câmeras (o Argus e os olhos dele) e "Fechar mesa"; e os esboços para aprovar. O mesmo de antes, num lugar só.
-  function reuPainelHtml() {
-    if (!reuTeste()) return '';
-    var M = reuNaMesa(), L = REU.lista || [], nA = M.filter(function (p) { return !p.vem; }).length;
-    var h = '<section class="reuSala"><div class="saCab reuCabSala"><b>Mesa</b><div class="saDir"><span class="saNums">' +
-      (REU.sala ? '<b>' + nA + '</b> na mesa' : 'mesa fechada') + '</span>' +
-      (REU.sala && reuFaltam().length ? '<button type="button" class="pl78" data-act="reuMais" aria-label="Chamar mais para a mesa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') + '</div></div>';
-    h += REU.sala ? '<div class="reuGrade">' + M.map(function (p) { return olhoCartao(p.id, 'grade'); }).join('') + '</div><button type="button" class="tvSes reuFecha" data-act="tvParar">Fechar mesa</button>'
-      : '<p class="hint">Abra a mesa e escolha quem vem: o Argus e os olhos dele (as sessões) sentam aqui com a tela de cada um.</p><div class="col reuPorta"><button type="button" class="go" data-act="reuAbre">Abrir mesa</button></div>';
-    h += '<div class="lbl">Esboços na mesa</div>' + (L.length ? '<section class="nvLista">' + L.map(function (e) {
-      return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
-    }).join('') + '</section>' : '<p class="hint">Nenhum esboço esperando.</p>');
-    return h + '</section>';
+  // OS ESBOÇOS PARA APROVAR moram nas PENDÊNCIAS do Argus (aprovado 12/12 19:55; dono 19:52: "tecnicamente é uma pendência a ser
+  // feita") — a lista e a linha de cada um num lugar só; a mesa não os mostra mais
+  function reuEsbocos() { return reuTeste() ? (REU.lista || []) : []; }
+  function reuEsbocoLinha(e) {
+    return '<button type="button" class="nvL" data-act="esbAbre" data-id="' + esc(e.id) + '"><span class="nvTx"><b>' + esc(e.nome) + '</b><small>' + esc(e.desde + ' · ' + e.onde) + '</small></span><i aria-hidden="true">›</i></button>';
   }
   // A VISITA (aprovada 06/12 19:41; a reunião nova 08/12): o CÔMODO da pessoa na tela inteira (html.visita, emVisita) — a vaga da tela
   // inteira; o cômodo cresce da câmera até ela na curva do app (comodos.js, cmdTroca) e o dedo do dono entra nele. Por cima só o que é
@@ -42792,42 +43017,18 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
   }
   AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
-  // ABRIR MESA (dono 05/12 17:57–18:31): a porta única do laboratório. Uma tarefa → a janela de baixo: QUEM VEM (todos marcados, cada
-  // linha liga/desliga) e Abrir. Abrir = o mesmo código de sempre (a sala, 1 h) + a lista dos marcados no pedido (a NUVEM só deixa
-  // entrar quem foi marcado). Quem chama é o DONO ("Chamar ›" em cada câmera, 05/12 21:18); o dono não vê nem copia código nenhum.
-  ACT.reuAbre = function () {
-    reuQuemVem({ titulo: 'Abrir mesa', cadeiras: REU_CADEIRAS, marca: (S.reuQuem || REU_CHAMAVEIS).slice(), verbo: 'Abrir',
-      faz: function (marca) { S.reuQuem = marca.slice(); saveSoon(); reuAbre(marca); } });
-  };
-  // CHAMAR MAIS (dono 06/12 21:53: "adicionar as sessões depois que a mesa já foi criada"): o "+" redondo ao lado do título, com a
-  // mesa aberta — a MESMA janela "Quem vem", só com quem ainda não está nem foi chamado; Chamar = a lista da sala cresce (o mesmo
-  // pedido da porta, com todos os chamados) e cada novo aparece na grade com "chamando…" e o "Chamar ›" de sempre.
-  function reuFaltam() {
-    var q = (REU.sala && REU.sala.quem) || {}, ch = S.reuChama || [];
-    return REU_CADEIRAS.filter(function (c) { return !q[c[0]] && ch.indexOf(c[0]) < 0 && c[0] !== 'ARGUS'; });
-  }
-  ACT.reuMais = function () {
-    var L = reuFaltam(); if (!L.length || !TV.codigo) return;
-    reuQuemVem({ titulo: 'Chamar mais', cadeiras: L, marca: L.map(function (c) { return c[0]; }), verbo: 'Chamar',
-      faz: function (marca) {
-        S.reuChama = (S.reuChama || []).concat(marca.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
-        tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render();
-      } });
-  };
-  // QUEM VEM (uma janela só, para abrir a mesa e para chamar mais): cada linha liga/desliga; o botão diz quantos
-  function reuQuemVem(o) {
-    var marca = o.marca;
-    lfJanela({ titulo: o.titulo, cls: 'tvJn reuJn', monta: function (c, api) {
-      var desenha = function () {
-        c.innerHTML = '<div class="lbl">Quem vem</div><section class="nvLista reuQuem">' + o.cadeiras.map(function (x) {
-          var on = marca.indexOf(x[0]) >= 0;
-          return '<button type="button" class="nvL" role="checkbox" aria-checked="' + on + '" data-q="' + x[0] + '"><span class="nvTx"><b>' + esc(x[1]) + '</b></span><i class="reuCk' + (on ? ' on' : '') + '" aria-hidden="true"></i></button>';
-        }).join('') + '</section><button type="button" class="go" id="reuAbrir"' + (marca.length ? '' : ' disabled') + '>' + o.verbo + (marca.length ? ' · ' + marca.length + (marca.length === 1 ? ' chamado' : ' chamados') : '') + '</button>';
-        [].forEach.call(c.querySelectorAll('[data-q]'), function (b) { b.onclick = function () { var q = b.dataset.q, i = marca.indexOf(q); if (i >= 0) marca.splice(i, 1); else marca.push(q); desenha(); }; });
-        c.querySelector('#reuAbrir').onclick = function () { if (!marca.length) return; api.fecha(); o.faz(marca.slice()); };
-      };
-      desenha();
-    } });
+  // A MESA DENTRO DO ARGUS (aprovado 12/12 19:55; work/esbocos/mesa-no-argus): sem cartão "Mesa" e sem "Abrir mesa" — a mesa abre por
+  // PEDIDO. O dono pede no chat ("Esboço, vem na minha tela") → o aviso do topo "<quem> · Posso ir até a sua tela? · Pode ›" (o mesmo do
+  // 'puxa') → o toque dele abre a sala só com quem foi chamado (o mesmo código e a mesma porta de sempre; a NUVEM só deixa entrar quem
+  // está no 'chama') — ou, com a sala já aberta, a lista cresce (o mesmo pedido da porta). As câmeras moram no escritório do Argus.
+  function reuChamaNaTela(ses) {
+    var nova = ses.filter(function (x) { return REU_CHAMAVEIS.indexOf(x) >= 0; });
+    if (!nova.length) return;
+    if (TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando')) {   // a mesa já está aberta: chama mais
+      S.reuChama = (S.reuChama || []).concat(nova.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
+      tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render(); return;
+    }
+    reuAbre(nova);
   }
   function reuAbre(marca) {
     S.reuChama = marca.slice(); saveSoon();
@@ -54292,7 +54493,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   // as linhas "lugar" (.nvLista: índice do grupo, Dashboard, fim do Inventário) e as vagas de Compras (.cpLs)
   // 46 e 89b: as linhas de interruptor das janelas de liga e desliga (.lgJn) e a linha "Investido em <mês>" (.lt89)
-  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b'], ['.reuGrade', '.saEt'], ['.saFila', '.saEt'], ['.obEt', '.obEt b']]; // listas de linhas: a lista inteira é um grupo (a grade das câmeras: as etiquetas "Argus · em Catálogo"; a etiqueta da obra)
+  var LISTAS_CABE = [['.nvLista', '.nvTx>b,.nvTx>small'], ['.cpLs', '.cpTx>b,.cpTx>small'], ['.lgJn .ljCorpo', '.paSw b,.paSw small'], ['.lt89', '.lt89>span,.lt89>b'], ['.ofFicha', '.ofL b,.ofL small,.ofL em'], ['.ofJn .ljCorpo', '.ofJn .cxL>span,.ofJn .cxL>b'], ['.saFila', '.saEt'], ['.obEt', '.obEt b']]; // listas de linhas: a lista inteira é um grupo (a grade das câmeras: as etiquetas "Argus · em Catálogo"; a etiqueta da obra)
   function nvListaCabe(v) {
     LISTAS_CABE.forEach(function (lc) { [].forEach.call(v.querySelectorAll(lc[0]), function (l) {
       var tx = l.querySelectorAll(lc[1]);
@@ -54995,8 +55196,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       'vistas',
       'vistasTs',
       'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
-      'reuChama',
-      'reuQuem'
+      'reuChama'
     ];
   // Carrega o estado salvo.
   function loadSaved() {

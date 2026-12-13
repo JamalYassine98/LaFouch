@@ -70,21 +70,49 @@
   }
   // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
   function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
+  // OS VÍDEOS VOLTAM A ANDAR (dono 12/12 22:16: "a foto dele tá estática sem animação no rosto"): ao ir para o segundo plano o celular
+  // pausa todo vídeo e o autoplay não volta sozinho — na volta, um lugar só retoma os vídeos de laço que estão na tela (o rosto do Argus).
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+  });
+  // AS CENAS DO ROSTO NO ESCRITÓRIO (mapa das cenas do Argus, aprovado 02/12 17:28; o aro aprovado da corrente, work/esbocos/argus-aro-3d):
+  // em repouso = calmo · rodada = conferindo (o aro gira) · escreve = Ouvindo → atenção até a resposta (o Virando está REPROVADO — a
+  // sombra fica bugada — e só faria sentido na mesa, olhando para o centro: dono 12/12 23:11)
+  // · responde = Falando · não conseguiu = Preocupado. As de laço tocam até mudar o estado; as outras tocam uma vez e passam à seguinte.
+  var SA_LACO = { calmo: 1, conferindo: 1, atencao: 1 };
+  function salaCena(lista) { S.saCena = lista[0] || ''; S.saCenaFila = lista.slice(1); if (S.view === 'argus') renderSalaArgus(); }
   function renderSalaArgus() {
     var el = $('v-argus');
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
-    var tot = pend.length + novos, parado = !nt && !roda;
-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
-    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
-    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
-      : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
-        '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
-          .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
-        '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div>';
+    var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+    // O RETRATO FICA E AS CÂMERAS SE ABREM EMBAIXO (dono 12/12 22:56: "e se ele abre a tela embaixo em vez de diminuir o retrato? …
+    // BEM tecnológico… ele abrindo as câmeras, uma coisa bem futurista"): o Argus nunca encolhe; quando os olhos trabalham, uma PROJEÇÃO
+    // nasce do pé do retrato — a linha de luz desce, abre o painel e cada câmera acende como uma tela de holograma, uma depois da outra.
+    // (Substitui o rosto no canto e o toque que trocava rosto × retrato, de 12/12 21:20.)
+    var livre = !nt && !roda, abre = !livre && S.saProj !== true; S.saProj = !livre;
+    var tot = pend.length + novos + esb;
+    var ck = S.saCena || (roda ? 'conferindo' : 'calmo'), laco = SA_LACO[ck];
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" data-k="' + ck + '" muted playsinline autoplay preload="auto" poster="img/stella/vida/sala-poster.jpg"' + (laco ? ' loop' : '') + ' src="' + VI('sala', ck) + '"></video>';   // o poster = o quadro neutro em que toda cena começa (dono 13/12 00:55: "o play cinza" do Android enquanto o vídeo novo não toca)
+    var cab = '<div class="saCab2"><div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+    var meio = '<div class="saQuadro">' + rosto + '</div>' + (livre ? '' : '<div class="saProj' + (abre && !REDUCED ? ' abre' : '') + '"><i class="saFeixe" aria-hidden="true"></i>' +
+      (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+      '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+        .map(function (id, i) { return olhoCartao(id, 'fila').replace('class="saMon', 'style="--i:' + i + '" class="saMon'); }).join('') + '</div>' +
+      '<div class="saPts">' + SA_NOMES.map(function (x) { var c = olhoEstado(x[0]); return '<i class="' + c.e + (c.at ? ' at' : '') + '"></i>'; }).join('') + '</div></div>');
     var pe = '<button type="button" class="saPend" data-act="view" data-id="argpend"><span>Pendências' + (tot ? ' · ' + tot : '') +
-      '<small>' + (tot ? (novos ? '<b>' + novos + ' novo</b>' + (pend.length ? ' · ' : '') : '') + (pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : '') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
-    el.innerHTML = '<section class="saB' + (parado ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+      '<small>' + (tot ? [novos ? '<b>' + novos + ' novo</b>' : '', esb ? esb + (esb === 1 ? ' esboço' : ' esboços') : '', pend.length ? pend.length + (pend.length === 1 ? ' coisa' : ' coisas') : ''].filter(Boolean).join(' · ') : 'nada agora') + '</small></span><i aria-hidden="true">›</i></button>';
+    var h = '<section class="saB' + (livre ? ' parado' : '') + '">' + cab + meio + pe + '</section>';
+    // O CARTÃO VIVO (dono 12/12 20:25: "a foto do Argus fica bugando" e "se eu arrastar as câmeras, ficam puxando pro início"): o cartão
+    // era refeito inteiro a cada volta — o vídeo do rosto nascia de novo (o Android mostra o ▶ antes de tocar) e a fila voltava ao começo.
+    // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
+    if (el._h === h && el.firstChild) return;
+    var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
+    el.innerHTML = h; el._h = h;
+    var nv = el.querySelector('.saRostoV'); if (v && nv && v.dataset.k === nv.dataset.k) nv.replaceWith(v); else v = null;   // a mesma cena segue tocando; cena nova = vídeo novo
+    if (nv && !SA_LACO[nv.dataset.k]) nv.onended = function () { S.saCena = (S.saCenaFila || []).shift() || ''; if (S.view === 'argus') renderSalaArgus(); };
+    var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
   }
   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
   // sozinhos como NOVOS (nenhuma linha de aviso no escritório) e não se perdem: tocar = as fotos do aviso, agora × aprovado. Sem o "+":
@@ -92,12 +120,13 @@
   function renderArgPend() {
     var el = $('v-argpend');
     if (!el || S.view !== 'argpend') return;
-    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus;
-    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · fale com ele para mostrar um problema</p></div></div>';
+    var r = saRodada(), av = r && r.aviso, pend = itensMesa().argus, esb = typeof reuEsbocos === 'function' ? reuEsbocos() : [];
+    var h = '<div class="top"><div><h1>Pendências</h1><p class="saNums">o que falta com o Argus · ' + (esb.length ? 'esboços para aprovar e avisos' : 'fale com ele para mostrar um problema') + '</p></div></div>';
     if (av) h += '<section class="nvLista"><div class="saGr">Novos · 1</div><button type="button" class="nvL ntL" data-act="saFotos" data-id="0"><span class="nvIc"><i class="ntPt" style="background:var(--warn)"></i></span>' +
       '<span class="nvTx"><b>' + esc(av.texto || '') + '</b><small>' + esc(saNomeOlho(av.olho || 1)) + ' achou · agora × aprovado</small></span><i aria-hidden="true">›</i></button></section>';
-    if (pend.length) h += '<section class="nvLista">' + (av ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
-    if (!av && !pend.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
+    if (esb.length) h += '<section class="nvLista"><div class="saGr">Esboços para aprovar · ' + esb.length + '</div>' + esb.map(reuEsbocoLinha).join('') + '</section>';
+    if (pend.length) h += '<section class="nvLista">' + (av || esb.length ? '<div class="saGr">Para o senhor · ' + pend.length + '</div>' : '') + pend.map(linhaAv).join('') + '</section>';
+    if (!av && !pend.length && !esb.length) h += lfVazioHtml(ICO_OLHO.replace(/<svg[^>]*>|<\/svg>/g, ''), 'Nada pendente', 'O que o Argus achar entra aqui sozinho; para mostrar um problema, fale com ele.');
     el.innerHTML = h;
   }
   // a câmera ampliada: o MESMO olho, com a lista real do que ele conferiu e do que falta (parte 2 traz a tela ao vivo e os avisos)

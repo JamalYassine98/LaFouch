@@ -208,17 +208,78 @@
     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
       var casos = (j.documents || []).map(function (d) { var o = fsMapa(d.fields); o.id = d.name.split('/').pop(); o.vezes = +o.vezes || 0; return o; })
-        .filter(function (o) { return o.robo === 'argus'; })
-        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes; });
+        .filter(function (o) { return o.robo === 'argus' && !(+o.ate && +o.ate < Date.now()); })   // o aviso vencido ('ate': a cota já virou) não aparece
+        .sort(function (a, b) { return (b.grave ? 1 : 0) - (a.grave ? 1 : 0) || b.vezes - a.vezes || String(b.em || '').localeCompare(String(a.em || '')); });
+      // UM AVISO POR ASSUNTO (dono 12/12 22:16: "stackando urgências como groq acabou"): o mesmo título é a mesma coisa — fica o mais grave/novo
+      var visto = {}; casos = casos.filter(function (o) { var k = o.titulo || o.id; if (visto[k]) return false; visto[k] = 1; return true; });
       var txt = JSON.stringify(casos);
       if (txt === PD_VIVO.ultimo) return;
       PD_VIVO.ultimo = txt; S.argCasos = casos;
       if (PD_TELAS.indexOf(S.view) >= 0) render();
     }, function () {});
   }
-  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); }
-  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } }
+  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); setTimeout(presLiga, 0); }
+  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } if (S.view !== 'mesa') presDesliga(); }
+  // ONDE CADA ROBÔ ESTÁ (o chat novo, 12/12 20:52: "Argus · fora do ar" com ele atendendo pela nuvem): a presença ao vivo da nuvem de teste
+  // (presenca/<robô>/{pc, nuvem}, a mesma que a função lê), ESCUTADA enquanto a Mesa da Stella está aberta — chega quando muda, sem
+  // relógio (o canal de eventos do Realtime Database). Fechou a Mesa, fecha o canal.
+  var PRES = { es: null };
+  function presLiga() {
+    if (S.view !== 'mesa' || PRES.es || !CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return;
+    PRES.es = 1;
+    nvToken().then(function (t) {
+      if (S.view !== 'mesa') { PRES.es = null; return; }
+      var es = PRES.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/presenca.json?auth=' + encodeURIComponent(t));
+      var poe = function (e) {   // put = troca o que está no caminho; patch = mistura
+        var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
+        var P = S.stellaPres = S.stellaPres || {}, k = String(d.path || '/').split('/').filter(Boolean);
+        if (!k.length) { if (e.type === 'put') S.stellaPres = d.data || {}; else Object.assign(P, d.data || {}); }
+        else { var o = P; for (var i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; o[k[k.length - 1]] = e.type === 'patch' ? Object.assign(o[k[k.length - 1]] || {}, d.data) : d.data; }
+        if (S.view === 'mesa') render();
+      };
+      es.addEventListener('put', poe); es.addEventListener('patch', poe);
+      es.addEventListener('auth_revoked', function () { presDesliga(); presLiga(); });
+    }, function () { PRES.es = null; });
+  }
+  function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
+  // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
+  // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
+  // Começa JUNTO com o teclado: o toque na caixa (focusin) já dispara, com o último tamanho conhecido (ou 40% da tela, o do Android).
+  // O TAMANHO DO TECLADO (dono 13/12 00:48, foto: o teclado aberto e nada recolheu): no app do Android a janela ENCOLHE (o teclado não
+  // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
+  // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
+  // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
+  var MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  // o alto do que está embaixo da mesa (a cena sobe até o nome mais baixo ficar 16 px acima): o cartão da conversa, se aparece, senão a
+  // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
+  function mesaLimite() {
+    var z = document.querySelector('.cvz'); if (!z || z.hidden) return 0;
+    var y = Infinity, c = z.querySelector('.cvCard'), i = z.querySelector('input');
+    var rc = c && !c.hidden ? c.getBoundingClientRect() : null; if (rc && rc.height > 0) y = Math.min(y, rc.top);   // (fixo na tela: offsetParent é sempre null)
+    if (i) y = Math.min(y, i.getBoundingClientRect().top - 12);
+    return y === Infinity ? 0 : y;
+  }
+  function mesaKb() {
+    if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
+    MS_ALTO = Math.max(MS_ALTO, innerHeight);
+    var sobre = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0;
+    return Math.max(0, MS_ALTO - innerHeight, sobre);
+  }
+  function mesaTeclado(e) {
+    var kb = mesaKb();
+    if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado) return;
+    var t = e && e.type, el = document.activeElement, naCaixa = !!(el && el.closest && el.closest('.cvz') && /INPUT|TEXTAREA/.test(el.tagName));
+    if (t === 'focusin' && naCaixa) MS_FOCO = Date.now();
+    var aberto = t === 'focusout' ? false : naCaixa && (kb > 80 || Date.now() - MS_FOCO < 900);
+    ML.cena.teclado(aberto);
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
+  addEventListener('resize', mesaTeclado);
+  document.addEventListener('focusin', function (e) { setTimeout(function () { mesaTeclado(e); }, 0); }); document.addEventListener('focusout', mesaTeclado);
+  // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
+  AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
+  AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
   function mesaExtra(k) {
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];
@@ -239,9 +300,12 @@
     var el = $('v-mesa');
     if (!el || S.view !== 'mesa') return;
     var por = itensMesa();
+    // A MESA NASCE UMA VEZ POR ENTRADA (dono 12/12 22:16: "a animação de entrada se repete múltiplas vezes… devia fazer uma vez e somente
+    // quando entra na Stella"): cada volta do app (a presença, as pendências, o voltar do segundo plano) só ATUALIZA a cena que já está aí.
+    if (ML.cena && !ML.entra && document.body.contains(ML.caixa)) { ML.cena.atualiza(mesaRobos(por)); if (typeof chatDesenha === 'function') chatDesenha(); return; }
+    ML.entra = false;
     var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
-      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>' +
-      (typeof reuPainelHtml === 'function' ? reuPainelHtml() : '');   // a SALA DE REUNIÃO: a mesa do laboratório embaixo da mesa redonda (uma reunião só, 08/12)
+      '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
     el.innerHTML = h;
     mesaLab(por);
   }
@@ -279,26 +343,51 @@
   // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
   var ML = { mod: null, cena: null, ant: null };
   // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
-  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
-  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
+  // AS CENAS DO FLOW (regras aprovadas 29/11 19:20 "valem para todos"; dono 12/12 21:20: "implementar as animações que a gente elaborou
+  // no google flow"): cada robô, as cenas por ESTADO — parado (a vida em repouso) · ouvindo · pensando (o Argus: conferindo) · contente
+  // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
+  var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
+  // O ARO APROVADO (a corrente 01/12 23:32 + o calmo e os 6 comportamentos de 01/12 18:20–19:25; work/esbocos/argus-aro-3d/saida, 720p) —
+  // dono 12/12 22:38: "tinha uma ferramenta 3D que fez o aro encaixar na cabeça… MUITAS animações preparadas para esse aro". Na Mesa da
+  // Stella, pelo mapa das cenas aprovado (02/12 17:28: "Mesa da Stella (pequeno): só Parado, Conferindo, Alerta, Selo"): parado = calmo,
+  // pensando = conferindo. O recorte guarda o queixo e a gola (dono 22:41).
+  var VIDA = { argus: { parado: [VI('argus', 'calmo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
+  ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
+  // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
+  // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
+  var MS_EST = {};
+  function mesaCena(k, base, fila) {
+    MS_EST[k] = { base: base || 'parado', fila: (fila || []).slice() };
+    if (ML.cena && ML.cena.estado) ML.cena.estado(k, MS_EST[k].base, MS_EST[k].fila);
+    // o MESMO momento no escritório do Argus, pelo mapa das cenas (02/12 17:28): o dono escreve = Ouvindo; antes de responder = o aro em
+    // atenção; respondendo = Falando; não conseguiu = Preocupado. (A conversa com outro robô não mexe no Argus.)
+    if (k === 'argus' && typeof salaCena === 'function') {
+      if (base === 'pensando') salaCena(['ouvindo', 'atencao']);
+      else if ((fila || []).indexOf('contente') >= 0) salaCena(['falando']);
+      else if (base === 'parado' && !(fila || []).length) salaCena(['preocupado']);
+    }
+  }
   function mesaRobos(por) {
     var pres = (S.stellaPres || {});
     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
     return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'].map(function (k) { var r = MESA.filter(function (x) { return x[0] === k; })[0];
       var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
-      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !pres[r[0]] : false;
-      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+      // de pé no PC · NA NUVEM (a marca viva: renovada há menos de 90 s, a mesma regra da função) · fora do ar; os do app, de pé com o app
+      var p = pres[r[0]] || {}, pc = !!(p.pc && p.pc.on), nv = !!(p.nuvem && p.nuvem.on && Date.now() - (+p.nuvem.visto || 0) < 90000);
+      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !(pc || nv) : false;
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
     });
   }
   function mesaLab(por) {
     var caixa = $('msLab');
     if (!caixa) return;
     if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
+    ML.caixa = caixa;
     var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
     var vai = function (m) {
       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
+      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, limite: mesaLimite, teto: function () { var t = document.querySelector('#v-mesa > .top'); return t ? t.getBoundingClientRect().bottom : 0; }, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });

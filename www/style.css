@@ -3155,13 +3155,27 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 #v-central .lbl.ctUrg{color:var(--bad)}
 .ctVazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 16px;color:var(--mute)}.ctVazio b{color:var(--fg);font-size:15px}.ctVazio p{margin:0;font-size:13px;max-width:280px}
 #v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
-.msSub{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.msSub{margin:2px 0 0;font-size:12px;color:var(--mute)}
+#v-mesa>.top h1{font-size:20px!important}   /* O CABEÇALHO COMPACTO DA STELLA (dono 13/12 01:07–01:10: "o Stella com a descrição está muito grande… deixa o Início também menor"): */
+#v-mesa .nvVs{font-size:10px;margin-bottom:-26px}#v-mesa .nvVs i{font-size:13px}   /* o título, a descrição e o "‹ INÍCIO" menores (o toque continua 44 px): o lugar vai para o globo e a mesa */
 .msLab{position:absolute;left:-16px;right:-16px;top:-24px;height:calc(100dvh - 200px);overflow:hidden}   /* o laboratório atrás da tela inteira, como no v15 */
 .msLab canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+/* A CENA LIGA DO MEIO, COMO UM HOLOGRAMA (12/12 21:48–21:59, dono: "mais suave… mais tecnológico… liga a partir do meio"): antes de pronta
+   nada aparece; pronta, uma linha de luz acende no meio da tela e se abre para cima e para baixo, revelando a cena já com as cores certas. */
+.msLab canvas,.msLab .msRots{opacity:0}.msLab.acesa canvas,.msLab.acesa .msRots,.msLab.msParado .msRots{opacity:1}
+.msLab::before,.msLab::after{content:"";position:absolute;left:0;right:0;height:50%;z-index:4;pointer-events:none;background:var(--bg);opacity:0}
+.msLab::before{top:0;border-bottom:1px solid #bfe8ff;box-shadow:0 2px 16px 2px rgba(127,212,255,.5)}
+.msLab::after{bottom:0;border-top:1px solid #bfe8ff;box-shadow:0 -2px 16px 2px rgba(127,212,255,.5)}
+.msLab.acesa::before,.msLab.acesa::after{animation:msLiga 1.1s cubic-bezier(.4,0,.2,1) both}
+@keyframes msLiga{0%{height:50%;opacity:1;border-color:transparent;box-shadow:none}15%{height:50%;border-color:#bfe8ff}88%{height:0;opacity:1}100%{height:0;opacity:0}}   /* as tampas cobrem desde o 1º quadro; só a luz acende */
+@media (prefers-reduced-motion:reduce){.msLab.acesa::before,.msLab.acesa::after{animation:none}}
 .msRots{position:absolute;inset:0;pointer-events:none}
-.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
-.msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
+/* O NOME COMO NOS MAPAS (dono 12/12 22:27–22:56): o HALO DE TEXTO da cartografia — um contorno fino da cor do fundo colado às letras, sem
+   caixa (Google Maps, Apple Maps) — só o nome, embaixo do retrato, no eixo dele, 8 px da borda. O toque continua ≥ 44 px (::before). */
+.msLab .rot{position:absolute;transform:translate(-50%,0);padding:0;background:none;border:0;color:var(--fg);font:600 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  text-shadow:0 0 1px #040a15,0 0 1px #040a15,1px 0 1px #040a15,-1px 0 1px #040a15,0 1px 1px #040a15,0 -1px 1px #040a15,0 0 4px #040a15,0 0 8px rgba(4,10,21,.9)}
+.msLab .rot::before{content:"";position:absolute;inset:-14px -8px}
+.msLab .rot i{display:block;font-style:normal;font-weight:500;font-size:11px;line-height:14px;color:#a9bbd2}
 .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
 
 /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
@@ -3169,9 +3183,25 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
    parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
 .saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
 .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
-.saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
 .saRostoV{display:block;width:100%;height:100%;object-fit:cover}
 .saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
+/* A PROJEÇÃO DAS CÂMERAS (dono 12/12 22:56–23:04: "ele abre a tela embaixo em vez de diminuir o retrato… BEM tecnológico… as câmeras, bem
+   futurista"): ao abrir, a linha de luz nasce no pé do retrato e desce (saFeixe), o painel se abre a partir dela e cada câmera acende como
+   tela de holograma — sobe da linha, pisca de leve e ganha os cantos de mira — uma depois da outra (--i). Só ao ABRIR (livre → trabalhando);
+   depois fica parada. "Reduzir movimento" = aparece pronta. */
+.saProj{position:relative;padding-top:16px}
+.saFeixe{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#bfe8ff;box-shadow:0 0 12px 2px rgba(127,212,255,.6);opacity:0;pointer-events:none}
+.saProj.abre .saFeixe{animation:saDesce .5s var(--ease) both}
+.saProj::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,#7fd4ff 20%,#bfe8ff 50%,#7fd4ff 80%,transparent);box-shadow:0 0 10px rgba(127,212,255,.45);pointer-events:none}   /* A BASE DE LUZ (aprovada 12/12 23:27) (dono 12/12 23:23: "parece que o pescoço dele está cortado"): o busto pousa nesta linha — trabalhando, como em repouso ele pousa na linha de Pendências; é dela que as câmeras se abrem */
+.saProj.abre::before{transform:scaleX(0);animation:saAbre .9s .3s var(--ease) both}
+.saProj.abre .saMon.fila{animation:saAcende .6s var(--ease) both;animation-delay:calc(.45s + var(--i) * .08s)}
+.saProj.abre .saPts,.saProj.abre .saBar{animation:cvSobe .36s 1.1s var(--ease) both}
+.saMon.fila::after{content:"";position:absolute;inset:4px;pointer-events:none;z-index:7;opacity:.7;
+  background:linear-gradient(#7fd4ff,#7fd4ff) 0 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 0/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/1px 10px,
+             linear-gradient(#7fd4ff,#7fd4ff) 0 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 100%/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/1px 10px;background-repeat:no-repeat}   /* os cantos de mira */
+@keyframes saDesce{0%{opacity:0;height:0}30%{opacity:1}100%{opacity:0;height:24px}}
+@keyframes saAbre{0%{transform:scaleX(0);filter:brightness(2.2)}60%{transform:scaleX(1);filter:brightness(2.2)}100%{transform:scaleX(1);filter:none}}
+@keyframes saAcende{0%{opacity:0;transform:scaleY(.02);filter:brightness(2.4)}45%{opacity:1;transform:scaleY(1);filter:brightness(1.8)}60%{opacity:.6}75%{opacity:1;filter:brightness(1.2)}100%{transform:none;filter:none}}
 
 .saB .saBar{margin:8px 16px}
 .saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
@@ -3293,24 +3323,40 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
    Fechada = a barra presa embaixo, com a sua última fala em cima (a tela reserva o lugar dela); aberta = a janela "Conversas" com a caixa DENTRO */
 .cvz .tvFundo,.cvz .tvPainel{display:none}
 .cvz.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
-.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:9986;max-height:min(78vh,calc(100vh - var(--tvTec,0px) - 80px));background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(var(--tvTec,0px) + 76px);box-sizing:border-box}
+.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:9986;height:calc(100vh - var(--tvTec,0px) - 40px);max-height:calc(100vh - var(--tvTec,0px) - 40px);background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(var(--tvTec,0px) + 76px);box-sizing:border-box}
 .cvz .cvAlca{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 8px}
 .cvz .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
 .cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (dentro dela) */
 .cvz:not(.aberta) .tvCx{z-index:50;left:0;right:0;padding:8px 16px;bottom:var(--chao,0px);background:var(--bg)}   /* fechada, a caixa mora numa FAIXA com o fundo da tela (dono 07/12 00:20 "o meu chat ta sem fundo"; 08/12 "ele tá sem caixa de mensagens"): o conteúdo nunca aparece por trás nem ao redor dela */
-.cvz:not(.aberta) .tvCx::after{content:"";position:absolute;left:0;right:0;bottom:100%;height:24px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
 html.semBarra .cvz{--accent-fg:#5cc8ff}   /* na família da Stella (a Mesa, o escritório do Argus, a Central…), a caixa azulada de antes (dono 08/12: "voltar a temática azulada da caixa de mensagens") — uma regra só, pela família, não por tela */
-body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
-.cvz:not(.aberta) .cvUlt{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;pointer-events:none}
-.cvz .tvTopo{display:flex;align-items:center;justify-content:space-between;min-height:44px}
-.cvz .tvTopo b{font:400 24px/1.2 var(--serif,Georgia,serif)}
-.cvz .tvFecha{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mute)}
+body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}
+body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72px + 64px)}   /* o cartão da conversa também tem o lugar dele (o chat novo, 12/12) */   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
+/* O CHAT NOVO (aprovado 12/12 20:52, work/esbocos/chat-novo): o jeito do WhatsApp com o tema — o cabeçalho com o globo e quem digita */
+.cvz .tvTopo{display:flex;align-items:center;gap:12px;min-height:48px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cvz .cvG{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1e6d9a,#0b2236);border:1px solid #2a5a7a}
+.cvz .cvG svg{width:22px;height:22px;fill:none;stroke:#e9f6ff;stroke-width:1.6;stroke-linecap:round}
+.cvz .cvTit{flex:1;min-width:0}.cvz .cvTit b{display:block;font:400 22px/1.2 var(--serif,Georgia,serif)}
+.cvz .cvEst{display:block;font-size:13px;color:var(--accent-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvz .cvEst:empty{display:none}
 .cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
-.cvz .tvLista .lbl{margin:8px 0 0}
-.cvz .tvB{margin:0;max-width:86%;padding:8px 16px;border-radius:16px;font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
+.cvz .tvLista .lbl{align-self:center;margin:8px auto 4px;padding:4px 12px;border-radius:8px;background:var(--panel2);color:var(--mute)}   /* a data numa pílula no meio */
+.cvz .tvB{margin:0;max-width:86%;padding:6px 10px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
 .cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
 .cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
-.cvz .cvL .tvB{max-width:none;flex:1;border:1px solid var(--line);background:var(--panel)}
+/* RESPONDER ARRASTANDO (conversa de grupo, aprovada 07/12 04:16): o balão segue o dedo para a direita e volta na curva única;
+   a citação é UMA peça — em cima da caixa antes de enviar e dentro do seu balão depois */
+.cvz .cvL[data-em]{touch-action:pan-y;transition:transform .25s var(--ease)}
+.cvz .cvL.cvArr{transition:none}
+.cvz .cvL.cvVai .tvB{box-shadow:0 0 0 1px var(--accent-fg)}
+.cvz .cvCita{display:block;min-width:0;padding:4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvz .tvB .cvCita{cursor:pointer}
+.cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg);overflow:hidden;text-overflow:ellipsis}
+.cvz .cvCitaCx{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvCitaCx[hidden]{display:none}
+.cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
+.cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 64px)}
+.cvz:not(.aberta) .cvCitaCx{left:16px;right:72px}
+.cvz .cvL .tvB{max-width:none;flex:1;background:var(--panel2)}
 .cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
 .cvz .cvVoz,.cvz .cvSom{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%}
 .cvz .cvL.comVoz{max-width:none}
@@ -3321,7 +3367,13 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .cvz .cvSom[aria-pressed="false"]{color:var(--mute)}
 .cvz .tvB.err{color:var(--bad)}
 .cvz .tvB small{color:var(--mute);font-size:12px}
-.cvz .tvQuem{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.cvz .tvQuem{display:block;font-size:13px;font-weight:600;color:var(--accent-fg);margin-bottom:2px}.cvz .tvQuem span{font-weight:400;color:var(--mute)}   /* o nome colorido, em cima */
+.cvz .cvH{float:right;margin:6px 0 -4px 10px;font-size:11px;color:var(--mute);white-space:nowrap}.cvz .cvH i{font-style:normal;color:var(--accent-fg);margin-left:3px;letter-spacing:-2px}   /* a hora e o ✓✓ DENTRO do balão */
+.cvz .cvSis{align-self:center;margin:4px auto;max-width:86%;padding:6px 12px;border-radius:8px;background:var(--panel2);color:var(--mute);font-size:12px;text-align:center}   /* o que o sistema fez, numa pílula */
+.cvz .cvPts{display:inline-flex;gap:3px;flex:none}.cvz .cvPts i{width:6px;height:6px;border-radius:50%;background:var(--accent-fg);animation:cvOnda 1.2s ease-in-out infinite}
+.cvz .cvPts i:nth-child(2){animation-delay:.15s}.cvz .cvPts i:nth-child(3){animation-delay:.3s}
+@keyframes cvOnda{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
+.cvz .cvTrab{display:flex;align-items:center;gap:8px}
 .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
 .cvz .cvAnt{border-bottom:1px solid var(--line)}
 .cvz .cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
@@ -3330,28 +3382,41 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .cvz .cvAnt summary small{color:var(--mute);font-size:13px}
 .cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
 .cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
-.cvz .cvUlt .tvB.eu{align-self:flex-end;pointer-events:auto}
 .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
-.cvz input{flex:1;min-width:0;min-height:48px;padding:0 48px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.cvz input{flex:1;min-width:0;min-height:48px;padding:0 16px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
 .cvHist{position:absolute;left:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
-.cvMic{position:absolute;right:2px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
-.cvMic.on{color:var(--bad)}
 .cvz[hidden]{display:none}
 .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
-/* REUNIÃO (só no LaFouch Teste, dono 05/12 15:44–17:21): as câmeras de quem está na mesa = o monitor dos olhos do Argus, em grade de 2 */
-.reuGrade{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}
-/* A SALA DE REUNIÃO da Stella (uma reunião só, 08/12): a mesa do laboratório embaixo da mesa redonda — rola por cima da cena, num cartão */
-#v-mesa .reuSala{margin-top:calc(100dvh - 232px);padding:16px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
-.reuCabSala{display:flex;align-items:center;justify-content:space-between;min-height:44px}.reuCabSala>b{font:400 24px/1.2 var(--serif,Georgia,serif)}
-.saMon.grade{position:relative;top:auto;left:auto;right:auto;width:auto;height:184px;opacity:1;border-color:var(--accent);background:#0d1117}   /* o cartão do olho na mesa da sala de reunião */
+.cvz .tvEnv svg{animation:cvGira .36s var(--ease) both}   /* o microfone gira e vira o Enviar (e volta) */
+.cvz .tvEnv.on{background:var(--bad);color:#fff}   /* ouvindo: o botão é o "parar" */
+@keyframes cvGira{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
+/* O CARTÃO DA CONVERSA (fechada): a linha da lista de conversas do WhatsApp, logo acima da barra; tocar abre as Conversas */
+.cvz .cvCard{position:fixed;left:16px;right:16px;bottom:calc(var(--chao,0px) + 64px);z-index:50;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cvz.aberta .cvCard,.cvz .cvCard[hidden]{display:none}
+.cvz .cvCard .cvRosto{width:40px;height:40px}
+.cvz .cvCt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cvz .cvCt b{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}.cvz .cvCt b em{font-style:normal;font-weight:400;font-size:11px;color:var(--accent-fg)}
+.cvz .cvCl{position:relative;display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--mute);overflow:hidden}
+.cvz .cvCl.dig{color:var(--accent-fg)}
+.cvz .cvTx{display:flex;align-items:center;gap:6px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvz .cvNl{flex:none;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--accent-fg);color:var(--bg);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;animation:cvPula .36s var(--ease) both}
+.cvz .cvCard.entra{animation:cvSobe .36s var(--ease) both}
+.cvz .cvTx.entra{animation:cvSobe .36s var(--ease) both}
+.cvz .cvTx.sai{position:absolute;left:0;right:24px;animation:cvSai .36s var(--ease) both}
+.cvz.aberta .tvPainel.cresce{transform-origin:50% 100%;animation:cvCresce .36s var(--ease) both}
+.cvz.aberta .tvPainel.encolhe{transform-origin:50% 100%;animation:cvCresce .36s var(--ease) reverse both}
+.cvz .tvLista .nasce{animation:cvSobe .36s var(--ease) both}
+.cvz .tvPainel.arrasta{transition:none}.cvz .tvPainel.volta{transition:transform .36s var(--ease)}   /* arrastar: a janela segue o dedo; soltou sem fechar = volta na curva do app */
+.cvz .cvAlca{touch-action:none}.cvz .tvTopo{touch-action:none}
+@keyframes cvSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes cvSai{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
+@keyframes cvPula{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:none}}
+@keyframes cvCresce{from{opacity:.6;transform:translateY(calc(100% - 140px)) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cvz .tvEnv svg,.cvz .cvNl,.cvz .cvCard.entra,.cvz .cvTx.entra,.cvz .cvTx.sai,.cvz .tvPainel.cresce,.cvz .tvPainel.encolhe,.cvz .tvLista .nasce,.cvz .cvPts i{animation:none}}
 .saMon.olho-mesa .saEt i{background:var(--ok)}.saMon.olho-pc .saEt i{background:var(--accent-fg)}
 .saMon.olho-chamado{border-color:var(--line)}.saMon.olho-chamado .saLivre,.saMon.olho-chamado .saEt{opacity:.55}.saMon.olho-chamado .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
 .saMon.olho-chamado .saTela,.saMon.olho-pc .saTela{display:grid;place-items:center;align-content:center;gap:16px}.reuChama{min-height:44px}
 .saMon .saLivre small{display:block;max-width:100%;padding:0 8px;font-size:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.reuPorta{gap:8px;align-items:stretch;margin:24px 0}.reuFecha{display:block;margin:24px auto 0}
-.reuQuem .nvL{min-height:56px}.reuCk{width:24px;height:24px;border-radius:8px;border:2px solid var(--line);flex:none}
-.reuCk.on{border-color:var(--accent-fg);background:var(--accent-fg) center/14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E")}
-.reuJn .ljCorpo{align-items:stretch;text-align:left}
 /* a resposta de cada um em BALÃO em cima da câmera dele (o mesmo balão dos robôs na Mesa da Stella, 03/12 08:55) */
 .reuBal{position:absolute;left:8px;right:8px;top:8px;z-index:6;padding:8px 12px;border-radius:14px;background:#eef2f8;color:#141a26;font-size:13px;line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;animation:reuBal .4s var(--lux-in) both}
@@ -3365,24 +3430,10 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}   /* presa, a cai
 .esbVolta{border:0;background:none;font:inherit;min-height:44px;cursor:pointer;align-self:flex-start;color:var(--fg);padding:0}
 html.tvTrava body{overflow:hidden}
 
-/* a conversa na MESA DA STELLA (aprovada 03/12 08:55): a resposta em balão em cima do retrato de quem falou — HOLOGRÁFICO, da mesma luz
-   do laboratório (vidro azul-escuro com o fundo desfocado, borda fina que acende, o nome dele em cima, as letras chegando como a fala) */
-.msBalao{position:absolute;z-index:4;width:max-content;max-width:208px;margin:0;padding:8px 12px 10px;border-radius:14px;color:#e6f2ff;font-size:13px;line-height:1.4;
-  background:linear-gradient(180deg,rgba(20,52,92,.78),rgba(8,22,44,.86));border:1px solid rgba(127,212,255,.55);
-  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
-  box-shadow:0 0 0 1px rgba(127,212,255,.08) inset,0 0 24px rgba(92,200,255,.28),0 12px 32px rgba(0,0,0,.45);
-  pointer-events:none;transform-origin:var(--seta,50%) 100%;animation:msBal .5s var(--lux-in) both}
-.msBalao b{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7fd4ff;margin-bottom:2px}
-.msBalao span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.msBalao::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#bfeaff,transparent);opacity:.9}   /* o brilho na borda de cima */
-.msBalao::after{content:"";position:absolute;left:var(--seta,50%);top:100%;width:1px;height:var(--fio,14px);margin-left:-.5px;background:linear-gradient(#7fd4ff,rgba(127,212,255,0))}   /* o fio de luz até o retrato */
-@keyframes msBal{from{opacity:0;transform:translateY(10px) scale(.92);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){.msBalao{animation:none}}
 /* O MODO CONVERSA (dono 05/12 22:19–22:31): ouvindo = a borda da caixa acende azul e "OUVINDO" em cima; na Stella, o globo pulsa */
 .cvz.ouve .cvCampo input{border-color:#7fc8ff;box-shadow:0 0 18px rgba(100,180,255,.45)}
-.cvz.ouve .cvMic{color:#cfe6ff;background:rgba(110,190,255,.22)}
 .cvz.ouve .tvCx::before{content:"OUVINDO";position:absolute;left:0;right:0;top:-24px;text-align:center;color:#9fd4ff;font-size:12px;letter-spacing:.12em;pointer-events:none}
-.cvz.ouve:not(.aberta) .cvUlt{bottom:calc(var(--chao,0px) + 88px)}
+.cvz.ouve:not(.aberta) .cvCard{bottom:calc(var(--chao,0px) + 88px)}
 .msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;
   background:radial-gradient(circle,rgba(120,210,255,.55) 0%,rgba(80,170,255,.25) 35%,rgba(60,140,255,0) 70%);mix-blend-mode:screen;transition:opacity .3s}
 .msAura.on{opacity:calc(.25 + var(--n,0) * .75)}
@@ -3432,7 +3483,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .obEt .obLinha{left:16px;right:16px;bottom:-1px}
 .obEt ~ .vsBal{bottom:calc(var(--cxAlt) + var(--chao,0px) + 60px)}   /* a fala de quem constrói fica em cima da etiqueta */
 .saMon .saEt{z-index:6}   /* a etiqueta ("Esboço · em Ajustes") por cima do cômodo */
-.reuGrade[data-cabe='1'] .saEt,.saFila[data-cabe='1'] .saEt{font-size:11px}.reuGrade[data-cabe='2'] .saEt,.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.reuGrade[data-cabe='3'] .saEt,.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
+.saFila[data-cabe='1'] .saEt{font-size:11px}.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
 /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
 .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
