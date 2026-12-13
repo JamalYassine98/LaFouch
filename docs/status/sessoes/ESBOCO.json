@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: as cenas do Flow e o rosto do Argus",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797122698.6353014,
+   "r": "esboço das cenas e do rosto (esperando o dono)"
+  },
   {
    "t": 1797122086.1765907,
    "r": "ajustes aprovados e guardados"
@@ -40,10 +42,6 @@
   {
    "t": 1797119512.606982,
    "r": "esboço do chat: as animações (esperando o dono)"
-  },
-  {
-   "t": 1797119222.804467,
-   "r": "esboço do chat fora da Stella"
   }
  ],
  "leu": 1797100947.3037195,
