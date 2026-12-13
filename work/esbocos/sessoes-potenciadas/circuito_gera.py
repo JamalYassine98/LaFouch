@@ -82,7 +82,7 @@ def rot_v(x, y, t, cor):   # rótulo em pé, ao lado de uma trilha vertical
 # o dono fala com o Argus e os olhos; e com os robôs (o chat único)
 trilha('M240 205 H470', OURO); rotulo(355, 197, 'fala', '#e9dcb5', 'middle')
 trilha('M240 260 H282 V800 H300', OURO, tracejado=True); rot_v(292, 400, 'o chat único: fala com os robôs', '#e9dcb5')
-# clientes → Lulinet e Laulinet (sempre pela API)
+# clientes → Lulinet e Laulinet (a mesma hierarquia única: dono 13/12 15:47)
 trilha('M240 420 H270 V948 H749 V924', ROSA, tracejado=True); trilha('M619 948 V924', ROSA, tracejado=True); via(619, 948, ROSA)
 rotulo(330, 942, 'clientes: a mesma hierarquia', '#f6c6d6', 'start', 11.5)
 # a loja: a Stella só LÊ; mudar = a digital · o laboratório: livre
