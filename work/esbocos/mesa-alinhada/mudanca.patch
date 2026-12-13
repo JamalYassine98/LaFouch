@@ -1,5 +1,5 @@
 diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
-index 1ac444d24..05982ec8d 100644
+index 1ac444d24..794cc06e5 100644
 --- a/src/89-notificacoes.js
 +++ b/src/89-notificacoes.js
 @@ -208,8 +208,10 @@
@@ -36,7 +36,16 @@ index 1ac444d24..05982ec8d 100644
      var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
        '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
      el.innerHTML = h;
-@@ -328,6 +337,7 @@
+@@ -305,6 +314,8 @@
+   // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
+   var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
+   var VIDA = { argus: { parado: [VI('argus', 'calmo')], ouvindo: [VI('argus', 'ouvindo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
++  // o rosto do Argus no escritório dele: o MESMO calmo aprovado (o aro da corrente, 01/12 23:32), num quadro mais largo — o aro inteiro
++  var ROSTO_ARGUS = VI('argus', 'escritorio');
+   ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
+   // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
+   // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
+@@ -328,6 +339,7 @@
      var caixa = $('msLab');
      if (!caixa) return;
      if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
@@ -45,7 +54,7 @@ index 1ac444d24..05982ec8d 100644
      if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
      var vai = function (m) {
 diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
-index a62da8f4e..dc05dbfa2 100644
+index a62da8f4e..38a06fc83 100644
 --- a/src/89a-sala-argus.js
 +++ b/src/89a-sala-argus.js
 @@ -70,6 +70,12 @@
@@ -61,8 +70,17 @@ index a62da8f4e..dc05dbfa2 100644
    function renderSalaArgus() {
      var el = $('v-argus');
      if (!el || S.view !== 'argus') return;
+@@ -77,7 +83,7 @@
+     var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+     var livre = !nt && !roda; if (livre) S.saRetrato = false;
+     var tot = pend.length + novos + esb, parado = livre || !!S.saRetrato;   // o retrato grande: livre, ou o dono tocou no rosto
+-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus.parado[0] + '"></video>';
++    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + ROSTO_ARGUS + '"></video>';
+     var cab = '<div class="saCab2">' + (parado ? '' : '<button type="button" class="saRosto" data-act="saRetrato" aria-label="Ver o Argus">' + rosto + '</button>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+     var meio = parado ? (livre ? '<div class="saQuadro">' + rosto + '</div>' : '<button type="button" class="saQuadro" data-act="saRetrato" aria-label="Ver os olhos trabalhando">' + rosto + '</button>')
+       : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
 diff --git a/www/app.js b/www/app.js
-index 34f1f70d2..38ba28c6a 100644
+index 34f1f70d2..312a7f1b2 100644
 --- a/www/app.js
 +++ b/www/app.js
 @@ -23692,8 +23692,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
@@ -99,7 +117,16 @@ index 34f1f70d2..38ba28c6a 100644
      var h = '<div class="msLab" id="msLab" role="group" aria-label="Mesa da Stella"><div class="msRots"></div></div>' +
        '<div class="top"><div><h1>Stella</h1><p class="msSub">Señor, Tu Eres La Luz, Amén</p></div></div>';   // a mesa do laboratório mora no Argus (12/12 19:55)
      el.innerHTML = h;
-@@ -23812,6 +23821,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+@@ -23789,6 +23798,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
+   var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
+   var VIDA = { argus: { parado: [VI('argus', 'calmo')], ouvindo: [VI('argus', 'ouvindo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
++  // o rosto do Argus no escritório dele: o MESMO calmo aprovado (o aro da corrente, 01/12 23:32), num quadro mais largo — o aro inteiro
++  var ROSTO_ARGUS = VI('argus', 'escritorio');
+   ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
+   // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
+   // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
+@@ -23812,6 +23823,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
      var caixa = $('msLab');
      if (!caixa) return;
      if (ML.cena) { ML.cena.destroi(); ML.cena = null; }
@@ -107,7 +134,7 @@ index 34f1f70d2..38ba28c6a 100644
      var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
      if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
      var vai = function (m) {
-@@ -23899,6 +23909,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+@@ -23899,6 +23911,12 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
    }
    // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
    function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
@@ -120,8 +147,26 @@ index 34f1f70d2..38ba28c6a 100644
    function renderSalaArgus() {
      var el = $('v-argus');
      if (!el || S.view !== 'argus') return;
+@@ -23906,7 +23924,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+     var livre = !nt && !roda; if (livre) S.saRetrato = false;
+     var tot = pend.length + novos + esb, parado = livre || !!S.saRetrato;   // o retrato grande: livre, ou o dono tocou no rosto
+-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus.parado[0] + '"></video>';
++    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + ROSTO_ARGUS + '"></video>';
+     var cab = '<div class="saCab2">' + (parado ? '' : '<button type="button" class="saRosto" data-act="saRetrato" aria-label="Ver o Argus">' + rosto + '</button>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+     var meio = parado ? (livre ? '<div class="saQuadro">' + rosto + '</div>' : '<button type="button" class="saQuadro" data-act="saRetrato" aria-label="Ver os olhos trabalhando">' + rosto + '</button>')
+       : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+diff --git a/www/img/stella/vida/argus-calmo.mp4 b/www/img/stella/vida/argus-calmo.mp4
+index 83ed82c85..8c5082f55 100644
+Binary files a/www/img/stella/vida/argus-calmo.mp4 and b/www/img/stella/vida/argus-calmo.mp4 differ
+diff --git a/www/img/stella/vida/argus-conferindo.mp4 b/www/img/stella/vida/argus-conferindo.mp4
+index 46f167854..1c1d824f7 100644
+Binary files a/www/img/stella/vida/argus-conferindo.mp4 and b/www/img/stella/vida/argus-conferindo.mp4 differ
+diff --git a/www/img/stella/vida/argus-ouvindo.mp4 b/www/img/stella/vida/argus-ouvindo.mp4
+index b5b4a7825..731c0e8a8 100644
+Binary files a/www/img/stella/vida/argus-ouvindo.mp4 and b/www/img/stella/vida/argus-ouvindo.mp4 differ
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index c66ecd697..e8b37a6af 100644
+index c66ecd697..21f8e2116 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -65,7 +65,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
@@ -159,7 +204,7 @@ index c66ecd697..e8b37a6af 100644
 +function rotulo(el, b) {
 +  const fora = !!b.fora, sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
 +  el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
-+  el.innerHTML = '<b>' + b.nome + '<s>· ' + (b.n || '—') + '</s></b>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
++  el.innerHTML = '<span><b>' + b.nome + '</b><s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : '') + '</span>'; el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
 +}
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
@@ -229,17 +274,23 @@ index c66ecd697..e8b37a6af 100644
    ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
    onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
 diff --git a/www/style.css b/www/style.css
-index 97e70386c..bbb1f3a93 100644
+index 97e70386c..849b7ae8c 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3168,8 +3168,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3168,9 +3168,13 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  @keyframes msLiga{0%{height:50%;opacity:1;border-color:transparent;box-shadow:none}15%{height:50%;border-color:#bfe8ff}88%{height:0;opacity:1}100%{height:0;opacity:0}}   /* as tampas cobrem desde o 1º quadro; só a luz acende */
  @media (prefers-reduced-motion:reduce){.msLab.acesa::before,.msLab.acesa::after{animation:none}}
  .msRots{position:absolute;inset:0;pointer-events:none}
 -.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 -.msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
-+.msLab .rot{position:absolute;transform:translate(-50%,0);padding:4px 8px 8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-+.msLab .rot b{position:relative}.msLab .rot b s{position:absolute;left:100%;top:0;padding-left:4px;font-weight:400;text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}   /* o número ao lado, fora da conta do centro: o NOME fica no eixo do retrato (dono 12/12 22:08) */.msLab .rot.urg s{color:var(--bad)}
- .msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
+-.msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
++/* O NOME NUMA PLACA DE VIDRO (dono 12/12 22:27: "o nome está em conflito com os efeitos luminosos… mal dá pra perceber"): texto em cima de
++   luz que anda precisa de um fundo próprio (o "scrim" do Material / os "materiais" da Apple) — uma placa do azul da tela, translúcida e com
++   desfoque, centrada no eixo do retrato a 8 px dele; nome, número e onde ele está dentro dela, na mesma linha de base. O toque continua ≥ 44 px. */
++.msLab .rot{position:absolute;transform:translate(-50%,0);padding:4px 8px 8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
++.msLab .rot span{display:inline-block;padding:4px 8px;border-radius:8px;background:rgba(4,10,21,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(127,212,255,.14)}
++.msLab .rot s{margin-left:4px;font-weight:400;text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
++.msLab .rot i{display:block;font-style:normal;font-weight:400;font-size:11px;line-height:14px;color:var(--mute)}
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
+ /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
