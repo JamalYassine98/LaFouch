@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: o globo maior e mais baixo",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797121554.7901225,
+   "r": "vídeo do globo maior"
+  },
   {
    "t": 1797121373.855407,
    "r": "vídeo da mesa da Stella"
@@ -40,10 +42,6 @@
   {
    "t": 1797119124.7336118,
    "r": "esboço do chat: o cartão da conversa (esperando o dono)"
-  },
-  {
-   "t": 1797119050.4009662,
-   "r": "esboço do chat: a linha da conversa (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
