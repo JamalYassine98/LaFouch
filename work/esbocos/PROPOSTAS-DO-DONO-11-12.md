@@ -1394,3 +1394,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Deixo a seu cargo isso
 (Contexto: mover a escola de voz para D:\Stella\escola\voz e pôr a do leitor em D:\Stella\escola\leitor — uma escola só no PC.)
 > meu pc esta ligado, estou consertando esse problema. Aguarde
+> Vou corrigir, por enquanto, você consegue continuar a escola na nuvem?
