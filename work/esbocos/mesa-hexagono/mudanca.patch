@@ -37,7 +37,7 @@ index 262c98ee8..a4f4b9e9a 100644
    AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
    AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index adbfe951b..4c6f60bf4 100644
+index adbfe951b..a2f749ac6 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -14,7 +14,8 @@ const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
@@ -50,7 +50,26 @@ index adbfe951b..4c6f60bf4 100644
  const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
  // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
  // SÓ DESENHA COM A CAIXA MEDIDA (dono 12/12 21:48: "a mesa é menor, às vezes pisca" ao abrir — a cena nascia com a tela ainda escondida,
-@@ -113,10 +114,11 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
+@@ -37,12 +38,16 @@ const grade = new THREE.GridHelper(30, 60, 0x1a4a78, 0x0d2440); grade.position.y
+ // ── A MESA ──
+ const mesa = new THREE.Group(); mesa.scale.set(sx, 1, sz); cena.add(mesa);
+ const RM = 1.75;
+-const corpo = new THREE.Mesh(new THREE.CylinderGeometry(RM, RM * 0.92, 0.22, 128), new THREE.MeshStandardMaterial({ color: 0x1b2533, metalness: 0.85, roughness: 0.35 }));
++// A PISCADA DA MESA (dono 12/12 23:49–00:11, gravação quadro a quadro: num quadro só o tampo some e aparece a tampa de metal de baixo,
++// acesa pela luz): o tampo de vidro e a tampa de cima do corpo ficavam NO MESMO PLANO (1 mm) — no celular a profundidade tem pouca
++// precisão e às vezes a tampa de metal "ganhava" do vidro. O corpo agora é só a lateral (sem tampas: openEnded) e o tampo é opaco
++// (alfa 1, desenhado com os opacos): não há mais nada disputando o lugar do vidro.
++const corpo = new THREE.Mesh(new THREE.CylinderGeometry(RM, RM * 0.92, 0.22, 128, 1, true), new THREE.MeshStandardMaterial({ color: 0x1b2533, metalness: 0.85, roughness: 0.35, side: THREE.DoubleSide }));
+ corpo.position.y = TOPO - 0.11; mesa.add(corpo);
+ const pe = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.75, 1.0, 64), new THREE.MeshStandardMaterial({ color: 0x121a26, metalness: 0.8, roughness: 0.5 }));
+ pe.position.y = TOPO - 0.72; mesa.add(pe);
+ // o tampo de vidro escuro com painéis: anéis concêntricos, raios finos e "telas" pequenas acesas
+-const tampo = new THREE.Mesh(new THREE.CircleGeometry(RM - 0.02, 128), new THREE.ShaderMaterial({ transparent: true,
++const tampo = new THREE.Mesh(new THREE.CircleGeometry(RM - 0.02, 128), new THREE.ShaderMaterial({ transparent: false,
+   uniforms: { t: { value: 0 }, c: { value: AZUL } },
+   vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader: `varying vec2 u; uniform float t; uniform vec3 c;
+@@ -113,10 +118,11 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
  // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
  const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
  const Y0 = TOPO + 0.04;     // sentados na borda da mesa (o pé do retrato no tampo, dono 22:16), o fundo bem afastado do holograma
@@ -66,7 +85,7 @@ index adbfe951b..4c6f60bf4 100644
  // O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
  // luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
  const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
-@@ -158,11 +160,11 @@ function rotulo(el, b) {
+@@ -158,11 +164,11 @@ function rotulo(el, b) {
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
  const seats = R.map((b, i) => {
@@ -80,7 +99,7 @@ index adbfe951b..4c6f60bf4 100644
    const chao = new THREE.Vector3(px, TOPO + 0.012, pz);   // onde o canal nasce: no centro do retrato
    const pos = new THREE.Vector3(px, Y0, pz);
    const cor = corDe(b), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
-@@ -212,6 +214,7 @@ const seats = R.map((b, i) => {
+@@ -212,6 +218,7 @@ const seats = R.map((b, i) => {
    return { b, a, pos, ret, hal, el, chao, cn };
  });
  // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
@@ -88,7 +107,7 @@ index adbfe951b..4c6f60bf4 100644
  const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
  // O FEIXE DE LUZ, fino (dono 09:52–10:13): não é tiro nem fio sempre ligado — quando um dado chega à mesa central, um FEIXE largo e suave
  // acende de baixo para cima até o globo, na cor do dado; o dado sobe dentro dele no mesmo ritmo da linha e, ao chegar, o feixe se
-@@ -268,8 +271,17 @@ const v3 = new THREE.Vector3();
+@@ -268,8 +275,17 @@ const v3 = new THREE.Vector3();
  const RITMO = 1.5;
  const quadro = (t0) => { const t = t0 / RITMO;
    const w = (k) => (t / P) * Math.PI * 2 * k;
@@ -108,7 +127,7 @@ index adbfe951b..4c6f60bf4 100644
    fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
    aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
    [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
-@@ -354,6 +366,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+@@ -354,6 +370,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
  let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
  return {
    fala(id) { FALA = id || null; if (!raf) anda(); },
