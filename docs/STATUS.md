@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: a mesa da Stella em vídeo (cena menor, retratos sem sombra) | work/esbocos/chat-novo |
 
 ## Fila
 
