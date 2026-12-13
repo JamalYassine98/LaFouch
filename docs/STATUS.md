@@ -260,7 +260,7 @@
 - **mesa-encaminhar-lugar** — SUBSTITUÍDO 06/12 20:33 por mesa-sessao-ve-celular (regra 7)
 - **mesa-faxina** — IMPLEMENTAR (NUVEM) — aprovado 22:02, depois da publicação do f127
 - **mesa-gemeas** — SUBSTITUÍDO 06/12 22:33 por argus-recepcao (regra 7)
-- **mesa-hexagono** — APROVADO 23:54 (opção A) — implementar junto com o conserto da piscada
+- **mesa-hexagono** — APROVADO 13/12 00:40 — implementando v696 (opção A + piscada + teclado + 1 e 0)
 - **mesa-mais-sessoes** — esboço a fazer (ESBOCO) — dono 21:53: adicionar sessões depois que a mesa já foi criada (o '+')
 - **mesa-no-argus** — IMPLEMENTADO no TESTE v691 (12/12 20:3x) — o pacote inteiro: Stella sem o cartão Mesa, a mesa pelo pedido no chat + Pode ›, os esboços nas Pendências; o Argus sem a reunião (nuvem). Esperando o teste do dono na mesa. Falta o 4 (quem pegou).
 - **mesa-sem-prazo** — IMPLEMENTAR — aprovado pelo dono 06/12 23:40–23:45 (um pacote: NUVEM última atividade + regras + faxina · APP sem fim pelo vence + Fechar com confirmação + sai o 'até HH:MM' · ESBOCO/PC feito no main d697307be)
