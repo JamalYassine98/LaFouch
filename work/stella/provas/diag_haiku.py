@@ -3,6 +3,7 @@
 import os, sys, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); sys.path.insert(0, L + '/work/stella/central')
+sys.path.insert(0, L + '/work/stella'); import casa   # a casa traz a base comum (13/12)
 import cotas, escada, ponte_stella
 cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))   # o caderno de verdade, como o plantão
 print('plano:', cotas.plano())

@@ -112,7 +112,7 @@ def _valor(v):   # um campo do Firestore → o valor
 
 def traz(cad):
     """os relatórios crus que o app mandou (relatorios/ da nuvem do escritório), lidos com o crachá do Argus pelo caderno da nuvem
-    (cerebro/cotas.py CadernoNuvem — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
+    (base/cotas.py CadernoNuvem — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
     out, tok = [], ''
     while True:
         j = cad._http('GET', cad.FS_PEND + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))

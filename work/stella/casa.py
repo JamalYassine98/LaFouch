@@ -17,6 +17,12 @@ def _sobe(de):
 
 try: _RAIZ = _sobe(os.path.dirname(os.path.abspath(__file__)))
 except RuntimeError: _RAIZ = None   # fora do projeto (o escudinho instalado no Windows leva esta casa junto): só os endereços do PC valem
+# A BASE COMUM ENTRA COM A CASA (o circuito, 13/12): quem chega à casa já alcança a base — `import guarda`, `import cotas` — sem caminho
+# próprio; ela vai para o FIM da busca, para nunca passar na frente do que cada um pôs na dele
+if _RAIZ is not None:
+    import sys as _sys
+    _b = os.path.join(_RAIZ, 'work', 'stella', 'base')
+    if _b not in _sys.path: _sys.path.append(_b)
 
 # ── o PROJETO ── (as únicas linhas que dizem onde mora cada coisa)
 LUGAR = {
@@ -28,6 +34,7 @@ LUGAR = {
     'ferramentas': ('work', 'stella', 'ferramentas'),
     'robos':     ('work', 'stella', 'robos'),
     'cerebro':   ('work', 'stella', 'cerebro'),    # o cérebro da Stella: a escada de IA (um cérebro só para os seis — dono 05/12 14:33)
+    'base':      ('work', 'stella', 'base'),       # A BASE COMUM do cérebro (dono 13/12 16:1x, o circuito): o que o sistema todo usa — a porta da nuvem (guarda), as cotas
     'esbocos':   ('work', 'esbocos'),
     'kit':       ('work', 'kit'),
     'obsoletos': ('work', 'obsoletos'),
@@ -89,6 +96,7 @@ def kit(*m): return _l('kit', *m)
 def obsoletos(*m): return _l('obsoletos', *m)
 def ferramenta(nome, *m): return _l('ferramentas', nome, *m)
 def cerebro(*m): return _l('cerebro', *m)
+def base(*m): return _l('base', *m)
 def robos(): return list(ROBOS)
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))

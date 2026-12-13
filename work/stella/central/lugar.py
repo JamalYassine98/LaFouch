@@ -5,7 +5,7 @@
 #   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
 #   · a troca: a nuvem responde tudo o que já estava escrito, apaga a presença dela e sai calada; o PC entra calado e segue de
 #     respondido_ate (lido da própria conversa da sala — nenhum caminho a mais)
-#   · as cotas: o caderno único (cerebro/cotas.py) com o crachá do robô; a mesa soma o que a máquina gastou ao terminar
+#   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; a mesa soma o que a máquina gastou ao terminar
 # O CORPO de cada robô (o que ele faz na mesa) é dele: o do Argus é o vigia (central/vigia.py). Robô sem corpo ainda não conversa.
 # Prova: work/stella/provas/prova_mesa_nuvem.py (Argus e um segundo robô com o mesmo molde).
 import os, sys, json, time
@@ -15,7 +15,7 @@ CORPOS = casa.CORPOS   # quem tem corpo: a lista da casa, uma só
 NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
-# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (memoria/guarda.py, ata.py) reconhece o trabalho de
+# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (base/guarda.py, ata.py) reconhece o trabalho de
 # verdade e o crachá da máquina por STELLA_TRABALHO — o trabalho da nuvem só recebia STELLA_RTDB, e sem ela a memória ficava só na
 # cópia da máquina (não ia à nuvem) (lido 09/12)
 # A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: o vigia do PC importa lugar para o

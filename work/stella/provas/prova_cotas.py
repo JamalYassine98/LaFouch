@@ -1,6 +1,6 @@
 # PROVA · A TRAVA DAS COTAS (aprovada 06/12 00:12): um caderno só, uma tabela só; 80% avisa uma vez, 100% fecha; sem caderno, o que
 # se paga fecha. Sem rede: o caderno é de memória e o da nuvem é conferido pelo que ELE mandaria ao Firestore.
-import sys as _sys, os as _os; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'memoria'))   # a memória mora em memoria/ (12/12)
+import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
 import os, sys, time, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas
@@ -98,5 +98,5 @@ caso('nuvem: a soma é um INCREMENTO do Firestore (duas máquinas não se atrope
 N.pendencia('cota-x-2026-12-80', {'robo': 'stella', 'titulo': 't', 'grave': False})
 w = ENV[-1][2]['writes'][0]
 caso('nuvem: a Pendência nasce com id fixo e SÓ SE NÃO EXISTE (uma vez por período)', w['currentDocument'] == {'exists': False} and w['update']['name'].endswith('/stellaPendencias/cota-x-2026-12-80') and '/projects/lafouch-teste/' in ENV[-1][1], w)   # a pendência no escritório (o app lê lá)
-import re; caso('nenhum livro local: o caderno não grava arquivo nenhum', not re.search(r'(?<![.\w])open\(', open(L + '/work/stella/cerebro/cotas.py').read()))
+import re; caso('nenhum livro local: o caderno não grava arquivo nenhum', not re.search(r'(?<![.\w])open\(', open(L + '/work/stella/base/cotas.py').read()))
 print('\n'.join(casos)); print('prova_cotas: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

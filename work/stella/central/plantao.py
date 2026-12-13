@@ -108,6 +108,11 @@ def carregados():
     return sorted(out)
 
 
+def _conteudo(f):   # o arquivo que o main TIROU ou MUDOU DE LUGAR (13/12: a base comum) some do PC: sumir também é "mudou", nunca um erro
+    try: return open(f, 'rb').read()
+    except OSError: return None
+
+
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
@@ -115,7 +120,7 @@ def atualiza_argus():
     # ele pode publicar no Teste — chegou ao disco, mas o trabalho.py já carregado seguia com a velha)
     # (10/12: valia só para o trabalho.py; o ciclo do cérebro — ciclo, estudo, aprende, cotas — também é carregado uma vez e o código
     # novo dele só valia no próximo religar. Agora: TODO módulo da Stella que este processo carregou.)
-    eu = os.path.abspath(__file__); meus = [eu] + carregados(); antes = [open(f, 'rb').read() for f in meus]
+    eu = os.path.abspath(__file__); meus = [eu] + carregados(); antes = [_conteudo(f) for f in meus]
     entra('buscando o código')
     r = S.busca_codigo(R)   # com prazo: rede caída = desiste e conta por quê (05/12: um fetch sem prazo prendeu o plantão por horas)
     REDE.clear(); REDE.update({'online': r['online'], 'atualizado': r['atualizado'], 'commit': r['commit'], 'motivo_rede': r['motivo']})
@@ -133,7 +138,7 @@ def atualiza_argus():
     ferramentas()
     # NUNCA no meio de um trabalho do Argus no PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
     # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
-    mudou = [open(f, 'rb').read() for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
+    mudou = [_conteudo(f) for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
     atualiza_argus.pendente = recomeco(mudou, T._RODANDO) == 'espera'
     if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho em curso terminar', flush=True); return
     if mudou and __name__ == '__main__' and sys.argv[1:] != ['uma']:
