@@ -1,7 +1,7 @@
 {
- "nome": "5.86.7",
+ "nome": "5.86.8",
  "notas": [
-  "Conversas: a janela e o balão agora seguem o dedo; a setinha de responder aparece atrás do balão; o cartão da última fala some depois de 12 s; o Argus aparece 'dormindo' (acorda quando o senhor chama)."
+  "O Argus vem à sua tela: peça no chat (\"Argus, abre Despesas\") e o cursor dele anda e toca na sua tela, pelo mapa; ele conta no chat onde chegou."
  ],
- "build": 703
+ "build": 704
 }

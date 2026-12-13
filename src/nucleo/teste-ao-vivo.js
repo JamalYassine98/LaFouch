@@ -300,6 +300,34 @@
     desfaz: function (o) { return cmdPonto(o.sessao, 'desfaz'); },
     refaz: function (o) { return cmdPonto(o.sessao, 'refaz'); }
   };
+  // O ARGUS NA TELA DO DONO (esboço aprovado 13/12 14:38, work/esbocos/argus-na-tela): o dono pede no chat ("Argus, vem na minha tela e
+  // abre Despesas") e o pedido JÁ É o "Pode". O caminho vem do mapa (o PC calcula: work/stella/cerebro/caminhos.py, sem IA) — só aba e
+  // toque, pelo nome; aqui o MESMO cursor da mesa (tvOlho 'ARGUS', tvOlhoToca) anda e toca na tela dele. As Conversas descem para ele ver.
+  // Com uma sessão na tela dele (a vez da mesa), o Argus não entra por cima. Volta o que aconteceu, para o chat.
+  function argusNaTela(passos) {
+    if (TV_VEZ.de && TV_VEZ.de !== 'ARGUS') return Promise.resolve('Não fui, senhor: ' + tvOlhoNome(TV_VEZ.de) + ' está na sua tela agora.');
+    tvArgus(); if (CHAT) CHAT.abre(false);
+    var A = window.__argus, era = TV_QUEM, feitos = [], vai = tvPausa(400);
+    TV_QUEM = 'ARGUS';
+    (passos || []).slice(0, 6).forEach(function (p) {
+      vai = vai.then(function (parou) {
+        if (parou) return parou;
+        var alvo = String(p && p[1] || ''), e = null;
+        if (p[0] === 'aba') e = [].filter.call(document.querySelectorAll('#mainnav .mn'), function (x) { return A.chaveNome(A.nome(x)).indexOf(A.chaveNome(alvo)) >= 0; })[0];
+        else if (p[0] === 'toca') {   // o nome inteiro do mapa (sem os números, que mudam); senão, o botão que começa com ele
+          var c = A.chaveNome(alvo).replace(/\s*›$/, ''), L = A.tocaveis();
+          e = L.filter(function (x) { return A.chaveNome(A.nome(x)).replace(/\s*›$/, '') === c; })[0] || L.filter(function (x) { return A.chaveNome(A.nome(x)).indexOf(c) === 0; })[0];
+        }
+        if (!e) return 'parei: não achei "' + alvo.replace(/\s*›$/, '').slice(0, 40) + '" na sua tela';
+        return tvOlhoToca(e).then(function () { feitos.push(alvo.replace(/\s*›$/, '').split(' ')[0]); return tvPausa(500); });
+      });
+    });
+    return vai.then(function (parou) {
+      setTimeout(function () { if (TV_OLHOS.ARGUS && TV_VEZ.de !== 'ARGUS') { TV_OLHOS.ARGUS.remove(); delete TV_OLHOS.ARGUS; } }, 1500);
+      TV_QUEM = era;
+      return parou ? 'Senhor, ' + parou + (feitos.length ? ' (fiz: ' + feitos.join(' → ') + ')' : '') + '.' : 'Pronto, senhor: ' + tvTela() + '.';
+    }, function (e) { TV_QUEM = era; return 'Senhor, o toque falhou (' + String(e && e.message || e).slice(0, 80) + ').'; });
+  }
   // OS DOIS LUGARES (dono 09/12 18:35: os olhos testam à vontade na réplica — o cômodo de cada um, comodos.js — "e para testes que
   // requerem o app de verdade (minha tela) só fica 1 por vez"). Sem a vez, as ordens de tela da sessão são cumpridas no cômodo dela e
   // a tela do dono não muda. A VEZ da tela do dono é de UM olho, e quem a dá é o DONO (v680): 'puxa' PEDE — a sessão entra na fila, o

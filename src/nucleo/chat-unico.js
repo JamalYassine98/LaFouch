@@ -203,7 +203,14 @@
       (function olha() {
         nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
           var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-          if (est === 'feito') { var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {} return fim(r.texto || '…', false, r.falas, r.lingua); }
+          if (est === 'feito') {
+            var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+            fim(r.texto || '…', false, r.falas, r.lingua);
+            // o Argus na tela do dono (aprovado 13/12 14:38): o caminho do mapa → o cursor dele anda; o que aconteceu volta ao chat
+            if (para === 'argus' && Array.isArray(r.maos) && r.maos.length && typeof argusNaTela === 'function')
+              argusNaTela(r.maos).then(function (diz) { (S.chat = S.chat || []).push({ de: 'argus', texto: diz, em: new Date().toISOString() }); saveSoon(); chatDesenha(); });
+            return;
+          }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
           var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
           if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
