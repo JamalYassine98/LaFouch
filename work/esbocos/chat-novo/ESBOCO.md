@@ -63,3 +63,9 @@ AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço
    e mudava a perspectiva; agora é a janela da câmera que fica maior, a imagem só diminui: o globo e a mesa idênticos), assentada entre o título e o cartão — o globo começa abaixo da descrição e os nomes da mesa ficam acima do cartão, no
    celular do dono e nas telas altas. Fundamento: o enquadramento guardado pela largura (02/12) não cabia na altura de um celular
    com as barras do Android; o cartão novo tirou mais 64 px.
+4. OS RETRATOS SEM SOMBRA (dono 21:21: "os retratos estão com uma cor estranha, uma espécie de sombra"): a causa é a "luz azul do holograma"
+   do v15 — o shader do retrato escurece um lado do rosto (72%) e põe azul no outro. Sai essa luz: o rosto com a cor de verdade; fica o
+   anel na cor do estado. Vídeo 5-stella-mesa.mp4 (Hoje × Proposta, com o movimento: o globo continua com as variações de tamanho).
+5. AS CENAS DO FLOW NOS RETRATOS (dono 21:20: "implementar as animações que a gente elaborou no google flow"; regras aprovadas 29/11 e
+   as do Argus 02/12): ouvindo · pensando (o Argus: conferindo) · contente (o Titan: satisfeito) — esboço próprio a seguir.
+6. O ROSTO DO ARGUS NO ESCRITÓRIO (dono 21:20): tocar no rostinho do canto = o retrato grande (o de parado); tocar no retrato = as câmeras.
