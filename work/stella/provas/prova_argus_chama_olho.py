@@ -13,7 +13,7 @@ def com_resposta(j):
     PS.escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
     return PS.conversa('Argus, quantas telas aprovadas tem o mapa?', lugar='reuniao')
 _soma = escada.soma
-import ferramentas; _ant = ferramentas.antecipa; ferramentas.antecipa = lambda m: []
+from fonte import ferramentas; _ant = ferramentas.antecipa; ferramentas.antecipa = lambda m: []
 r = com_resposta({'resposta': 'Vou pedir à ESBOCO, senhor; respondo assim que ela conferir.', 'certeza': 0.9, 'tipo': 'andamento',
                   'chama': {'sessao': 'esboco', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
 caso('o cérebro chamou a ESBOCO: a conversa devolve o pedido ao olho', r['chama'] == {'sessao': 'ESBOCO', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'} and 'ESBOCO' in r['texto'], r)

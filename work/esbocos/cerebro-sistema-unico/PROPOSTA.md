@@ -87,6 +87,13 @@ Os três vão para um lugar só, o funcionamento.
 
 **Um caminho só para o mapa vivo:** hoje ele está escrito duas vezes (`ciclo.MAPA_VIVO` e `caminhos.VIVO`).
 
+**FEITA 13/12 (commit da parte 4):**
+- a saúde dos degraus saiu da escada para o funcionamento (`base/cotas.py`: bolso, cotas e saúde — "o degrau pode ser usado agora?");
+- o roteador FICA no aprendizado: é o placar da escada (o que ela aprende por tipo), que a parte 5 junta aos outros placares;
+- `cerebro/fonte/`: ferramentas (as consultas; o `consulta.py` entrou nelas), caminhos e confere, num lugar só;
+- o mapa vivo tinha TRÊS endereços (explorador, ciclo, caminhos): agora um só, `caminhos.VIVO`;
+- falta só a NUVEM abrir o endereço próprio da saúde na nuvem (hoje ainda `stellaAprendizado/saude`; um nome só: `cotas.SAUDE_NA_NUVEM`).
+
 ## Parte 5 · ENSINA (a escola única)
 
 **Juntam-se na escola, cada um como uma matéria:**

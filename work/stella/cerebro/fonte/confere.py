@@ -3,6 +3,7 @@
 # ARGUS de cada parte que um olho devolve (parte, abaixo; o trabalho.py exige que ela rode para cada pedido).
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
+sys.path.insert(0, casa.cerebro())   # a escada (anota_olho) mora em cerebro/, ao lado da fonte
 
 VAZIAS = set('a o e é de do da dos das que em no na nos nas um uma uns umas para pra por com sem se ao aos à às ele ela isso esse essa este esta '
              'não nao sim mais muito já ja eu você voce senhor tela está esta estão tem há foi ser são sao como mas ou'.split())
@@ -116,7 +117,6 @@ def _porta(lado):
 
 if __name__ == '__main__':
     import argparse, sys
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     a = argparse.ArgumentParser(description='a conferência do Argus para a parte de um olho')
     a.add_argument('acao', choices=['parte']); a.add_argument('pedido'); a.add_argument('olho'); a.add_argument('modelo'); a.add_argument('peso')
     a.add_argument('--resposta', required=True); a.add_argument('--fonte', nargs='*', default=[]); a.add_argument('--compara'); a.add_argument('--modelo-cima')

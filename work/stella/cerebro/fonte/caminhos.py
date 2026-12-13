@@ -38,7 +38,7 @@ def mapa(pasta=None):
     return M
 
 
-VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')
+VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')   # o ÚNICO endereço do mapa vivo (quem grava: motor/explorador; quem vê a versão: cerebro/ciclo)
 
 
 def vivo(arq=None):

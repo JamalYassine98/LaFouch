@@ -4,7 +4,8 @@
 import os, sys, json
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 for p in ('cerebro', os.path.join('robos', 'argus', 'motor')): sys.path.insert(0, os.path.join(R, p))
-import escada, ferramentas, pede_stella
+import escada, pede_stella
+from fonte import ferramentas
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot

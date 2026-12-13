@@ -5,6 +5,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
 # na casa da Stella, para os seis robôs (cada ficha diz quais usa). O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
 import os, re, json, glob, subprocess
+sys.path.insert(0, casa.cerebro())   # o leitor e a escada, ao lado
 MAX_CONSULTAS = 2
 TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta)
 R = casa.raiz()
@@ -20,8 +21,30 @@ def _casos(busca, robo):
     import aprende; return aprende.para_o_cerebro(robo, busca or '')
 
 
+# O STATUS DO TIME (B3 · R1 da recepção, 06/12: consultar em vez de inventar — veio do consulta.py, 13/12): o docs/STATUS.md que o
+# status.py monta a cada passo de cada sessão (quem faz o quê agora, as últimas mudanças), lido na hora (o PC traz o main a cada 5 min).
+STATUS = os.path.join(casa.raiz(), 'docs', 'STATUS.md')
+
+
+def _secao(t, titulo):
+    m = re.search(r'(?m)^## +%s.*$' % re.escape(titulo), t)
+    if not m: return ''
+    fim = re.search(r'(?m)^## ', t[m.end():])
+    return t[m.end(): m.end() + fim.start()] if fim else t[m.end():]
+
+
+def status(ultimas=6, arq=None):
+    """o retrato do time agora, curto: quem está fazendo o quê (Em andamento) + as últimas mudanças (as mais novas)."""
+    try: t = open(arq or STATUS, encoding='utf-8').read()
+    except OSError: return ''
+    agora = [l for l in _secao(t, 'Em andamento').splitlines() if l.startswith('| ') and not l.startswith(('| Sessão', '|---'))]
+    linhas = ['- %s: %s' % tuple(c.strip() for c in l.strip('|').split('|')[:2]) for l in agora]
+    mud = [l.strip() for l in _secao(t, 'Últimas mudanças').splitlines() if l.startswith('- ')][:ultimas]
+    return ('Quem está fazendo o quê agora:\n' + '\n'.join(linhas) if linhas else '') + ('\nÚltimas mudanças:\n' + '\n'.join(m[:220] for m in mud) if mud else '')
+
+
 def _mudou_hoje(busca, robo):
-    import consulta; st = consulta.status() or ''
+    st = status() or ''
     try: g = subprocess.run(['git', '-C', R, 'log', casa.ref(R), '--since=midnight', '--format=%h %s', '-n', '12'], capture_output=True, text=True, timeout=10).stdout.strip()
     except Exception: g = ''
     return (st + ('\nO que foi enviado hoje:\n' + '\n'.join('- ' + l[:160] for l in g.splitlines()) if g else '')).strip()
@@ -118,8 +141,8 @@ def consulta(pedido, robo='argus', quais=None):
 # OS OLHOS-FERRAMENTA DO ARGUS (dono 11/12 18:50: "1 argus com 8 sessoes e olhos de ferramentas"; 19:31: "sem duplicados"). A sessão É o
 # Argus e estes são os olhos e as mãos dele: cada um JÁ EXISTE — aqui fica só a LISTA, num lugar só, para a sessão que nasce achar o
 # caminho sem procurar (nome · para que serve · o comando). As consultas acima (só leitura) são as mesmas do robô, agora também para as
-# sessões:  python3 work/stella/cerebro/ferramentas.py            (a lista inteira)
-#           python3 work/stella/cerebro/ferramentas.py consulta <nome> "<o quê>"
+# sessões:  python3 work/stella/cerebro/fonte/ferramentas.py            (a lista inteira)
+#           python3 work/stella/cerebro/fonte/ferramentas.py consulta <nome> "<o quê>"
 OLHOS_FERRAMENTA = (
     ('memória', 'o que o dono decidiu (a interpretação e o como fazer por assunto, as palavras exatas, o mapa dos planos) e a busca em tudo',
      'python3 work/stella/memoria/planos.py cartao | mapa | falas "<assunto>" | busca "<palavras>"  ·  python3 work/stella/memoria/indice.py busca "<assunto>"'),
@@ -127,7 +150,7 @@ OLHOS_FERRAMENTA = (
     ('ver e tocar', 'o LaFouch Teste com a mesa aberta: o cômodo da sessão e, com a vez dada pelo dono (puxa/solta), a tela dele. Ordens: view, aba, toca, rola, digita, coleta, foto, espera, puxa, solta, diagnostico',
      'python3 tools/mesa.py entra <SESSÃO> -   (a chave vem do Cofre; falar: mesa.py diz · o fio: mesa.py ultimas)  ·  laboratório por código: python3 work/stella/robos/argus/setor_app/ao_vivo.py <código> --sessao <SESSÃO>'),
     ('conferir a parte de um olho', 'OBRIGATÓRIO para cada parte que um olho devolve: o app/site pela porta, a resposta pela fonte e os NÚMEROS, que o código mede na fonte (linhas de tabela, itens de lista, itens de pasta; só o que ele não consegue medir sobe ao degrau de cima) — e a escada aprende com o resultado',
-     'python3 work/stella/cerebro/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
+     'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',
      'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
     ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),
@@ -142,7 +165,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['consulta'] and len(a) > 2: print(consulta({'onde': a[1], 'busca': ' '.join(a[2:])}))
     else:
-        print('CONSULTAS (só leitura): python3 work/stella/cerebro/ferramentas.py consulta <nome> "<o quê>"')
+        print('CONSULTAS (só leitura): python3 work/stella/cerebro/fonte/ferramentas.py consulta <nome> "<o quê>"')
         for n in FERRAMENTAS: print('  %s — %s' % (n, FERRAMENTAS[n][0][:150]))
         print('\nOS OLHOS-FERRAMENTA DO ARGUS:')
         for n, serve, cmd in OLHOS_FERRAMENTA: print('  %s — %s\n      %s' % (n, serve, cmd))

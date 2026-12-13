@@ -4,7 +4,8 @@ import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_
 import os, sys, tempfile, json
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'memoria'), os.path.join(R, 'cerebro')]
-import guarda, aprende, indice, ferramentas
+import guarda, aprende, indice
+from fonte import ferramentas
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot

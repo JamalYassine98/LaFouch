@@ -82,7 +82,7 @@ def _ficha(pergunta=''):
         sys.path.insert(0, casa.memoria()); import caderno
         b = caderno.base('argus', pergunta, teto=1500)
         # B3 (dono 08/12, work/esbocos/cerebro-final): CONSULTAR, NÃO DECORAR — o caderno vem curto (o mais perto da pergunta) e o time
-        # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
+        # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/fonte/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b
         # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
         import aprende; ap = aprende.para_o_cerebro('argus', pergunta)
@@ -91,7 +91,7 @@ def _ficha(pergunta=''):
     # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
     # nuvem. Conferido." — lia a conversa antiga e chutava): onde ele está vai em TODA pergunta, numa linha, e vale mais que a conversa.
     try:
-        import ferramentas; v = ferramentas.viva('onde estou', 'argus')
+        from fonte import ferramentas; v = ferramentas.viva('onde estou', 'argus')
         if v: t += ('\n\nONDE VOCÊ ESTÁ AGORA (fato deste instante — vale mais que qualquer coisa dita antes na conversa; se perguntarem onde '
                     'você está, cadê você, se está no PC ou na nuvem ou qual a sua versão, responda SÓ com isto): ' + v)
     except Exception: pass
@@ -130,12 +130,12 @@ ONDE = {'laboratorio': 'na SALA DO LABORATÓRIO, conversando com o dono pelo app
 
 def _telas():
     try:
-        sys.path.insert(0, casa.cerebro()); import caminhos; return caminhos.telas()
+        sys.path.insert(0, casa.cerebro()); from fonte import caminhos; return caminhos.telas()
     except Exception: return []
 
 
-def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/confere.py)
-    sys.path.insert(0, casa.cerebro()); import confere; return confere.palavras(t)
+def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/fonte/confere.py)
+    sys.path.insert(0, casa.cerebro()); from fonte import confere; return confere.palavras(t)
 
 
 def sem_fonte(fatos, fontes, mensagem=''):
@@ -173,7 +173,7 @@ OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista �
 
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
-    sys.path.insert(0, casa.cerebro()); import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '

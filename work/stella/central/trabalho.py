@@ -334,7 +334,7 @@ def instrucao(P, continua_=False, aberto=True):
             'LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
             'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
-            'conferir, a memória): python3 work/stella/cerebro/ferramentas.py. ') + 'Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
+            'conferir, a memória): python3 work/stella/cerebro/fonte/ferramentas.py. ') + 'Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
             'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o '
             'parâmetro model da chamada) — quem decide o motor é a escada, nunca você nem a ficha. ' + (
             # O ARGUS ABERTO (aprovado 13/12 13:17: "e não dá para ele fazer 8 coisas por vez?"): os olhos trabalham AO MESMO TEMPO e o
@@ -347,7 +347,7 @@ def instrucao(P, continua_=False, aberto=True):
             'Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
             'dele ali mesmo — nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). ') +
             'CONFIRA CADA PARTE POR CÓDIGO, nunca de cabeça (é OBRIGATÓRIO: sem a conferência gravada o pedido volta como erro): '
-            'python3 work/stella/cerebro/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
+            'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
             'que ele leu>. Se ela disser "subir", chame o MESMO olho de novo no motor de cima (haiku → sonnet → opus) e rode de novo com '
             '--compara "<a resposta de cima>" --modelo-cima <motor>; se disser "usar a resposta do degrau de cima", é essa que vale. '
             'Dê a cada olho só a parte dele, já com o que você '

@@ -5,7 +5,8 @@
 import os, sys, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro']
-import confere, escada
+import escada
+from fonte import confere
 escada.anota_olho = lambda *a, **k: None   # a prova não ensina a escada
 ok = 0; casos = []
 

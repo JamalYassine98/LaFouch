@@ -126,10 +126,10 @@ def olha(A):
 
 
 def vai(A, destino):
-    """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/caminhos.py), passo a passo:
+    """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/fonte/caminhos.py), passo a passo:
     olha → toca → CONFERE (a tela mudou?) → próximo. Um passo que não muda a tela para tudo e conta onde parou: ele nunca diz que
     chegou sem ter chegado. No fim confere o título da tela (o destino)."""
-    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
     p = caminhos.plano(destino or '')
     if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (destino, ', '.join(caminhos.telas()))
     feitos = []
@@ -154,7 +154,8 @@ def exercicio(pasta, log=print):
     defeito), cada um andando pelas telas pelo mapa de caminhos — o aparelho da mesa segue onde está."""
     from playwright.sync_api import sync_playwright
     sys.path[:0] = [os.path.join(AQUI, '..', 'estudo'), os.path.join(AQUI, '..', '..', '..', 'cerebro')]
-    import exercicio as E, caminhos
+    import exercicio as E
+    from fonte import caminhos
     www = baixa()[0]; portas = iter((PORTA + 11, PORTA + 12))
     with sync_playwright() as pw:
         abertos = []
@@ -210,7 +211,7 @@ def no_comodo(S, o, espera=25):
     faz_ = (o or {}).get('faz')
     if faz_ == 'olha': return olha_()
     if faz_ == 'vai':
-        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')
         if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (o.get('tela'), ', '.join(caminhos.telas()))
         feitos = []

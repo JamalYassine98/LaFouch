@@ -215,7 +215,7 @@ for i in range(3): conv('Argus, mais ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klm
 v(not A3.aprendidas('argus'), 'pergunta que pede consulta (o mapa, o que mudou hoje) não vira resposta pronta')
 for i in range(3): conv('Argus, essa ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, qual o preço', 'Não sei, senhor.')
 v(not A3.aprendidas('argus'), '"não sei" não é aprendido')
-import ferramentas as Fm
+from fonte import ferramentas as Fm
 for i, ver in enumerate(('aaa111', 'bbb222', 'ccc333')):
     conv('Argus, anda ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); viva = Fm.viva('onde estou', 'argus'); conv('Argus, kd tu?', re.sub(r'Vers\S+ \S+', 'Versão %s.' % ver, viva) if 'Vers' in viva else viva)
 U = [l for l in A3.aprendidas('argus') if '{' in l['resposta']]

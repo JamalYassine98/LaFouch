@@ -465,7 +465,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     def poe(m):
         k = _chave(m.group(1)); v = F.get(k)
         if v is None:   # não é fato da loja: é uma RESPOSTA VIVA? (as consultas do cérebro, ferramentas.py — um mecanismo só)
-            import ferramentas; v = ferramentas.viva(m.group(1), robo)
+            from fonte import ferramentas; v = ferramentas.viva(m.group(1), robo)
         if v is None: falta.append(m.group(1).strip())
         return str(v or '')
     pedacos = [re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas]
@@ -631,7 +631,7 @@ def cortesia(resposta, pedido=''):
     """A TRAVA DO FATO, num lugar só (o molde do estudo 1c, dono 12/12 05:32 "Sim"; antes só dentro de aprende_do_uso): a resposta é só
     cortesia — sem número e sem afirmar nada além do que o pedido disse e das palavras de cortesia (pt e es)? Quem usa: o aprender com o uso
     e o estudo das frases (estudo.faz, item 'frase'). Resposta que afirma alguma coisa só vale como {resposta viva} — isso quem decide é quem chama."""
-    import confere
+    from fonte import confere
     diz = set(confere.palavras(_sem_numero(resposta)))
     return bool(diz) and not re.search(r'\d', resposta or '') and diz <= (set(confere.palavras(por_extenso(pedido))) | _CORTESIA)
 _NAO_SOUBE = ('nao sei', 'nao possuo', 'nao tenho', 'nao consegui', 'nao consigo', 'nao encontrei', 'nao achei', 'no se', 'no estoy')
@@ -658,7 +658,7 @@ def aprende_do_uso(robo, pedido):
     import unicodedata
     cru = ''.join(x for x in unicodedata.normalize('NFD', r.lower()) if unicodedata.category(x) != 'Mn')
     if any(n in cru for n in _NAO_SOUBE): return None
-    import ferramentas, confere
+    from fonte import ferramentas, confere
     if ferramentas.antecipa(pedido): return None   # a resposta depende de uma consulta (muda com o dia, com a tela)
     limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
     if not confere.palavras(_sem_numero(r)): return None

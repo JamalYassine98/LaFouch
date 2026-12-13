@@ -44,7 +44,7 @@ def mandou_mexer(mensagem):
     return bool(set(_palavras(mensagem)) & set(TOQUE))
 
 
-# ── das consultas (cerebro/ferramentas.py) ──
+# ── das consultas (cerebro/fonte/ferramentas.py) ──
 # A PRÉ-CONSULTA (PC 08/12: "o que mudou hoje?" e "quantas telas tem o mapa?" saíram inventadas — o modelo pequeno não pedia a consulta):
 # as perguntas comuns já chegam com o fato que precisam, pelo código (grátis, antes de pensar). Cada uma conta como UMA consulta.
 PRE_CONSULTAS = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b|\bhoje\b.{0,20}(mudou|fizeram|aconteceu)|\bandamento\b', re.I), 'mudou_hoje', None),

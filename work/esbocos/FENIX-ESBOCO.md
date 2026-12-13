@@ -55,7 +55,7 @@ O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO. Leia, nesta ordem, ANTE
    decidiu sobre o Argus e os olhos (27 falas), e o trabalho do Argus na tela dele que está PRONTO NUM RAMO, sem publicar.
 3. As falas 233–305 em work/esbocos/PROPOSTAS-DO-DONO-11-12.md (Partes 15, 16 e 17) — as palavras dele valem mais que qualquer leitura.
 4. O fim de work/esbocos/sessoes-potenciadas/ESBOCO.md: as contas medidas, o Argus de hoje peça por peça, o que foi FEITO e o que NÃO foi.
-5. `python3 work/stella/cerebro/ferramentas.py` — os olhos-ferramenta e os comandos.
+5. `python3 work/stella/cerebro/fonte/ferramentas.py` — os olhos-ferramenta e os comandos.
 
 O QUE ELE DECIDIU, EM POUCAS LINHAS (confira nas falas): a Stella é o cérebro; o Argus é parte dela; as sessões são parte do Argus. O
 Argus é UM só (PC e nuvem = o mesmo) e NÃO tem mais o motor de pensar do PC. Os olhos são PARTE dele, só ferramentas: não nascem. A

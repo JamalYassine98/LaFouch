@@ -57,16 +57,16 @@ def explora(pw, profundidade=2, porta=None, max_toques=400, cobertura=True):
             fila.append((cam + [('toque', t['i'])], nivel + 1, passos + [('toca', t.get('nome'), kk)]))
     nav.close()
     return {'lugares': lug, 'erros': erros, 'cobertura': cov, 'toques': n, 'fila_restante': len(fila)}
-MAPA_VIVO = os.path.join(A, 'dados', 'mapa_vivo_app.json')
+sys.path.insert(0, os.path.join(A, '..', '..', 'cerebro')); from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
 
 
 def grava_mapa(X, versao, arq=None):
     """O MAPA VIVO DO APP (dono 13/12 14:48: "uma melhoria do mapa (ele sempre é atualizado) e permite vocês saberem a navegação
     perfeita da minha tela e do simulador"): o passeio do explorador numa versão → {versao, lugares: {nome: {passos, tocaveis}}}. Um mapa
-    só para a tela do dono e a réplica (o mesmo app); quem anda por ele é o código (cerebro/caminhos.py), não a IA."""
+    só para a tela do dono e a réplica (o mesmo app); quem anda por ele é o código (cerebro/fonte/caminhos.py), não a IA."""
     M = {'versao': versao, 'feito': __import__('time').strftime('%Y-%m-%d %H:%M'),
          'lugares': {n: {'passos': v['passos'], 'tocaveis': v.get('tocaveis') or []} for n, v in X['lugares'].items() if v.get('passos')}}
-    arq = arq or MAPA_VIVO; os.makedirs(os.path.dirname(arq), exist_ok=True)
+    arq = arq or caminhos.VIVO; os.makedirs(os.path.dirname(arq), exist_ok=True)
     json.dump(M, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return M
 
@@ -87,4 +87,4 @@ if __name__ == '__main__':   # python3 explorador.py mapa-vivo <porta> <versão>
     if sys.argv[1:2] == ['mapa-vivo']:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw: X = explora(pw, profundidade=2, max_toques=400, porta=int(sys.argv[2]), cobertura=False)
-        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s' % (len(M['lugares']), sys.argv[3], MAPA_VIVO))
+        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s' % (len(M['lugares']), sys.argv[3], caminhos.VIVO))

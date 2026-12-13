@@ -40,7 +40,8 @@ ok('sem gestos: nada a dizer, nada feito', vigia.executa([], faz)[:2] == ('', Fa
 # LIGADO (09/12): o cérebro pede "acoes" → a conversa devolve a lista → o atende faz um por vez pelas mãos e conta o que deu
 import tempfile, threading, queue
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); sys.path.insert(0, os.path.join(R, 'cerebro'))
-import pede_stella as PS, escada, ferramentas
+import pede_stella as PS, escada
+from fonte import ferramentas
 _s, _a = escada.soma, ferramentas.antecipa; ferramentas.antecipa = lambda m: []
 def conv(j, msg='Argus, abre Despesas e toca em Nova despesa'):
     escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}

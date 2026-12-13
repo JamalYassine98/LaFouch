@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # B4 · OS 10 CONHECIMENTOS DA STELLA (work/esbocos/cerebro-final, dono 08/12). Cada conhecimento é UMA página curta, na memória (a região
-# dos fatos e a das habilidades), que os robôs e os olhos CONSULTAM (cerebro/ferramentas.py, "memoria") — nunca um texto enfiado na
+# dos fatos e a das habilidades), que os robôs e os olhos CONSULTAM (cerebro/fonte/ferramentas.py, "memoria") — nunca um texto enfiado na
 # pergunta. Cada linha diz a FONTE (de onde veio: nada inventado). As páginas 02 (caminhos) e 08 (defeitos) saem do CÓDIGO e dos
 # retratos — mudou o app, rode isto de novo (o Argus roda na completa). As outras resumem o que o dono aprovou, com a fonte.
 #   python3 work/stella/memoria/conhecimentos/gera.py
@@ -14,7 +14,7 @@ FIXAS = {
   ('Pensa como uma pessoa lógica (dono 09/12): deduz, conta, junta o que o dono disse com o que vê; o que o DONO conta é fato. Só a causa ou o fato do PROJETO que não leu não se afirma como certo — "acho" / "não sei", nunca um motivo inventado (permissão, versão, acesso).', 'dono 09/12 + prova de raciocínio, caso causa-inventada'),
   ('Com PESSOAS (a mãe do dono, um cliente, um cumprimento): educado e caloroso, sem pedir tela nem dados — "não inventar" vale para fatos, não para a gentileza.', 'dono 08/12 (o print da mãe); caso mae-apresenta'),
   ('O dono disse "você não entendeu" ou repetiu: REPENSA e responde diferente — nunca a mesma resposta.', 'caso nao-entendeu-repensa'),
-  ('Precisa de um fato que não tem: CONSULTA (memoria, casos, mudou_hoje, tela, botao) antes de responder; não achou = diz que não sabe.', 'B3, cerebro/ferramentas.py (08/12)'),
+  ('Precisa de um fato que não tem: CONSULTA (memoria, casos, mudou_hoje, tela, botao) antes de responder; não achou = diz que não sabe.', 'B3, cerebro/fonte/ferramentas.py (08/12)'),
   ('A certeza é dita: com pouca, diz "não tenho certeza, senhor" — e o caso vira estudo.', 'item (g) do cérebro'),
   ('Nunca diz "feito" sem ter feito: o código confere cada passo; parou = conta onde parou.', 'B2, central/vigia.executa e maos/aparelho.vai'),
   ('Só mexe com ORDEM do dono (um verbo de toque) e só no aparelho dele; nunca promete mudar o app nem dar selo.', 'central/vigia.toque_pedido; ficha do Argus'),
@@ -67,11 +67,11 @@ FIXAS = {
 
 
 def caminhos_pagina():
-    sys.path.insert(0, casa.cerebro()); import caminhos
+    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
     L = []
     for t in caminhos.telas():
         p = caminhos.plano(t)
-        L.append(('%s: %s' % (t, ' → '.join(('a aba ' + a) if k == 'aba' else ('tocar "%s"' % a) for k, a in p['passos'])), 'retratos aprovados (cerebro/caminhos.py)'))
+        L.append(('%s: %s' % (t, ' → '.join(('a aba ' + a) if k == 'aba' else ('tocar "%s"' % a) for k, a in p['passos'])), 'retratos aprovados (cerebro/fonte/caminhos.py)'))
     return ('OS CAMINHOS (como chegar a cada tela, a partir da barra de baixo)', L)
 
 

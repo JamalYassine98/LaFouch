@@ -175,7 +175,7 @@ Desvio: ver `work/s435/desvios/DESVIOS-24-11.md` (conferido no v641, 29/11).
 - Toque de dedo (25/11 08:13: `work/esbocos/argus-toque-de-dedo.jpg`) · letra Roboto nas telas de celular (25/11 10:07, `letra-roboto*.jpg`; já no `motor/abrir.py`) · sinal × destino (25/11 10:07, `argus-sinal-destino.jpg`) · defeitos conhecidos só avisam, defeito novo trava (28/11 16:55) · mapa dos aprovados (29/11, `motor/mapa.py`) · versão montada (29/11, `setor_app/versao.py`).
 
 ## 5b. Ferramentas de hoje
-- **A lista viva das ferramentas (11/12):** `python3 work/stella/cerebro/ferramentas.py` — as consultas e os olhos-ferramenta do Argus, com o comando de cada um. As três linhas abaixo são de 24–29/11 (a 2ª e a 3ª apontam ferramentas antigas).
+- **A lista viva das ferramentas (11/12):** `python3 work/stella/cerebro/fonte/ferramentas.py` — as consultas e os olhos-ferramenta do Argus, com o comando de cada um. As três linhas abaixo são de 24–29/11 (a 2ª e a 3ª apontam ferramentas antigas).
 - Simulador e retratos: Argus (`work/stella/robos/argus/LEIA.md`; abrir o app: `work/stella/robos/argus/motor/abrir.py`). O `aprovados.py`, o `base_app.py` e o `ap.py` antigos foram aposentados em 24/11 (obsoletos).
 - Conferência rápida do app publicado: `work/s435/desvios/ap2.py`, `checa.py`, `fotos.py`.
 - Botões de cada tela: `docs/APP-BOTOES.md` (19/11, antigo; o Argus explorador é o atual).

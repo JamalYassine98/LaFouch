@@ -214,41 +214,8 @@ def espera_429(headers, corpo):
 GRATIS = 'Groq'   # o degrau mais alto sem gasto: o padrão de quem pede (regra 23)
 
 
-# DEGRAU DOENTE (teste da v655, 06/12 18:41: o PC devolvia resposta ilegível em TODA mensagem do Argus e cada uma perdia ~20 s antes
-# do Groq): o degrau que falha 3 vezes seguidas fica pulado por 10 minutos e volta sozinho; um acerto zera a conta. Na memória do
-# processo (cada máquina sabe do seu); a causa continua sendo consertada no degrau — isto só não deixa o dono esperando por ela.
-FALHAS_SEGUIDAS, PAUSA_DOENTE = 3, 600
-_SAUDE = {}   # nome do degrau -> {'falhas': n, 'ate': instante em que volta}
-# (b) A SAÚDE DOS DEGRAUS NA NUVEM (07/12, aprovada): o degrau doente numa máquina fica doente para TODAS (o PC e o Argus da nuvem não
-# perdem 20 s cada um descobrindo a mesma coisa) — stellaAprendizado/saude, pela guarda (sem nuvem, vale a memória desta máquina).
-_SAUDE_NUVEM = [0.0, {}]   # (quando li, {degrau: até quando está doente})
-def _saude_arq():
-    import casa as _c
-    p = _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'saude.jsonl')
-def _saude_le():
-    if time.time() - _SAUDE_NUVEM[0] > 60:
-        try:
-            import guarda; L = guarda.le('stellaAprendizado', 'saude', _saude_arq())
-            _SAUDE_NUVEM[1] = {x['degrau']: x['ate'] for x in L if isinstance(x, dict) and x.get('degrau')}
-        except Exception: pass
-        _SAUDE_NUVEM[0] = time.time()
-    return _SAUDE_NUVEM[1]
-def _saude_grava(nome, ate):
-    try:
-        import guarda; L = [x for x in guarda.le('stellaAprendizado', 'saude', _saude_arq()) if isinstance(x, dict) and x.get('degrau') != nome]
-        guarda.grava('stellaAprendizado', 'saude', _saude_arq(), L + ([{'degrau': nome, 'ate': ate}] if ate else []))
-        _SAUDE_NUVEM[1][nome] = ate; _SAUDE_NUVEM[1] = {k: v for k, v in _SAUDE_NUVEM[1].items() if v}
-    except Exception: pass
-def _culpa(nome, e):   # a falha conta para a saúde do degrau? (sem a chave neste computador = não é doença)
-    if 'sem a chave' not in str(e): _falhou(nome)
-def _doente(nome):
-    s = _SAUDE.get(nome) or {}
-    return s.get('ate', 0) > time.time() or _saude_le().get(nome, 0) > time.time()
-def _falhou(nome):
-    s = _SAUDE.setdefault(nome, {'falhas': 0, 'ate': 0}); s['falhas'] += 1
-    if s['falhas'] >= FALHAS_SEGUIDAS: s['ate'] = time.time() + PAUSA_DOENTE; s['falhas'] = 0; _saude_grava(nome, s['ate'])
-def _acertou(nome):
-    if _SAUDE.pop(nome, None) is not None or _saude_le().get(nome): _saude_grava(nome, 0)
+# A SAÚDE DOS DEGRAUS (o degrau doente fica pulado 10 min) mora no FUNCIONAMENTO, com as cotas (base/cotas.py, 13/12: a arrumação pelo
+# circuito, parte 4): a escada só pergunta se o degrau pode ser usado agora — o bolso, a cota e a saúde, todos lá (cotas.doente…).
 
 
 # QUEM PENSA O GRÁTIS: o Groq (o modelo grande, grátis). Os de cima são o Claude — Haiku → Sonnet → Opus, pelo PLANO DA SEMANA primeiro e
@@ -284,8 +251,8 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
             caminho.append('%s: pulado (sem o plano, sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
-        elif _doente(d['nome']):
-            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(max((_SAUDE.get(d['nome']) or {}).get('ate', 0), _saude_le().get(d['nome'], 0))))))
+        elif cotas.doente(d['nome']):
+            caminho.append('%s: pulado (falhou %d vezes seguidas; volta às %s)' % (d['nome'], cotas.FALHAS_SEGUIDAS, time.strftime('%H:%M', time.localtime(cotas.volta(d['nome'])))))
         else:
             try:
                 try: txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b)
@@ -298,12 +265,12 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
                 if b == 'plano': caminho.append('%s: pelo plano da semana' % d['nome'])
                 _anota_gasto(d, uso, b)
                 if uso and d.get('usd_mtok'): g['usd'] += custo(d, uso); g['pedacos'] += sum(uso[:2])
-                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); _acertou(d['nome'])
+                r = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); ultima = (r, d['nome']); cotas.acertou(d['nome'])
                 if aceita is None or aceita(r):
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu'], 'gasto': g}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
-            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); _culpa(d['nome'], e)
-            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); _falhou(d['nome'])
+            except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); cotas.culpa(d['nome'], e)
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); cotas.falhou(d['nome'])
         if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
 

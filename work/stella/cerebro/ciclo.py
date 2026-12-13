@@ -53,7 +53,7 @@ def _titan(agora): cotas.semanal(agora); return None   # a pendência da semana 
 
 
 TESTE = 'https://lafouch-teste.web.app/version.json'
-MAPA_VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')
+sys.path.insert(0, casa.cerebro()); from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
 
 
 def _versao_teste(agora=None):
@@ -67,14 +67,14 @@ def _mapa_vivo(agora=None, pede=None):
     é de outra versão, um pedido ao Argus no PC refaz o passeio (motor/explorador.py mapa-vivo; longo, por isso o PC)."""
     import json
     v = _versao_teste()
-    try: feito = str(json.load(open(MAPA_VIVO, encoding='utf-8')).get('versao'))
+    try: feito = str(json.load(open(caminhos.VIVO, encoding='utf-8')).get('versao'))
     except (OSError, ValueError): feito = None
     if feito == v: return None
     if pede is None: sys.path.insert(0, casa.central()); import trabalho; pede = trabalho.pede_local
     pid = pede('ARGUS', 'MAPA VIVO da versão %s do Teste: sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e '
                '`git worktree add /tmp/mapa-vivo-%s origin/app/atualiza-ao-vivo` (o www/ desse ramo é o app publicado), sirva esse www/ numa '
                'porta livre (python3 -m http.server --directory) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s`; faça commit só de '
-               'work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v, v), 'mapa', modelo='haiku')
+               '%s em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v, v, os.path.relpath(caminhos.VIVO, casa.raiz())), 'mapa', modelo='haiku')
     return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
 
 

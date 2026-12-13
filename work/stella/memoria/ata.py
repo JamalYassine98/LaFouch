@@ -22,8 +22,8 @@ def _pensa_padrao(p):
 
 
 def _confere(itens, conversa, chave='t'):
-    """só fica o item cujas palavras estão na conversa (a regra do ponto 2, cerebro/confere.py: sem fonte, não entra)"""
-    import confere; fica = []
+    """só fica o item cujas palavras estão na conversa (a regra do ponto 2, cerebro/fonte/confere.py: sem fonte, não entra)"""
+    from fonte import confere; fica = []
     for x in itens or []:
         if not isinstance(x, dict) or not str(x.get(chave) or '').strip(): continue
         if confere.palavras(x[chave]) and confere.tem_fonte(x[chave], conversa): fica.append({k: str(v)[:300] for k, v in x.items() if k in ('t', 'quem', 'hora')})

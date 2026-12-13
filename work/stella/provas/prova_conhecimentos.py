@@ -4,7 +4,8 @@ import os, sys, re, glob, subprocess
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(R, 'memoria'), os.path.join(R, 'cerebro')]
 subprocess.run([sys.executable, os.path.join(R, 'memoria', 'conhecimentos', 'gera.py')], check=True, capture_output=True)
-import indice, ferramentas
+import indice
+from fonte import ferramentas
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot
