@@ -1,8 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: a mesa em círculo (60°) e o Argus calmo vivo",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797133391.1644018,
+   "r": "v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC"
+  },
   {
    "t": 1797129256.4544272,
    "r": "v695 (mesa alinhada + escritório do Argus) publicado no Teste; cotas uma por assunto na nuvem; falta o teste no celular na mesa"
@@ -38,10 +42,6 @@
   {
    "t": 1797120206.65509,
    "r": "chat novo publicado no Teste (v692)"
-  },
-  {
-   "t": 1797119624.2982297,
-   "r": "chat novo: sai a seta, fica a alça"
   }
  ],
  "leu": 1797123839.8864298,
