@@ -1,0 +1,26 @@
+{
+ "id": "ajudante-1213-130858-134",
+ "papel": "AJUDANTE",
+ "quem": "AJUDANTE",
+ "commit": "0dfabf2196ffb801046b1d1ed5e334981921086b",
+ "ramo": "pc/ajudante/ajudante-1213-130858-134",
+ "pedido_em": "2026-12-13 13:08:58",
+ "comeco": "2026-12-13 13:34:16",
+ "onde": "pc",
+ "argus": [
+  "ajudante-1213-130858-134",
+  "pc-1213-161252-637"
+ ],
+ "continua": "2732bb58-0d30-4244-a586-bb687ef7494b",
+ "sessao": "continua (1 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "ajudante-1213-130858-134": "sonnet",
+  "pc-1213-161252-637": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 0.0,
+ "gasto_hoje_usd": 0.0
+}
