@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: o globo maior e mais baixo | work/esbocos/chat-novo |
 
 ## Fila
 
