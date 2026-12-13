@@ -99,7 +99,7 @@ caso('sem o Claude Code no Ubuntu: o ramo diz "erro" e o que falta (nada fica mu
 # 7 · PRIMEIRO O PLANO, DEPOIS OS CRÉDITOS (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos")
 sys.path.insert(0, L + '/work/stella/cerebro'); import cotas
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
-T.PLANO_CHEIO = os.path.join(B, 'plano-cheio.txt')   # os créditos: a regra da escada (o caderno das cotas), não mais um teto próprio (13/12)
+T.E.PLANO_CHEIO = os.path.join(B, 'plano-cheio.txt')   # os créditos: a regra da escada (o caderno das cotas), não mais um teto próprio (13/12)
 def roda(pid, papel, tarefa):
     pede(pid, papel=papel, tarefa=tarefa); espera(pid)
     return json.load(open(ESPIA)), T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, pid + '.json')))))
@@ -113,20 +113,20 @@ caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (os c
 caso('o custo dos créditos é anotado no caderno das cotas (o único)', abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, C.le(cotas.periodo('claude_mes_usd')))
 E, r = roda('site-1208-100600', 'SITE', 'conta as telas')
 caso('com o plano no limite (menos de 1 h): o próximo já começa pelos créditos', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
-caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.PLANO_DESCANSA + 5) == 'plano')
-cotas.sem_credito('mes'); os.remove(T.PLANO_CHEIO)   # o bolso do mês fechou (a Anthropic recusou) e o plano também acaba
+caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.E.PLANO_DESCANSA + 5) == 'plano')
+cotas.sem_credito('mes'); os.remove(T.E.PLANO_CHEIO)   # o bolso do mês fechou (a Anthropic recusou) e o plano também acaba
 E, r = roda('ajudante-1208-100650', 'AJUDANTE', 'LIMITE: pesquisa')
 caso('plano no limite E os créditos do mês acabados: para com o motivo (nunca gasta sem saldo)', not E['chave'] and r and r['estado'] == 'erro' and 'limite' in r.get('motivo', ''), r)
-os.remove(T.PLANO_CHEIO) if os.path.exists(T.PLANO_CHEIO) else None; cotas.recarregou('mes')
+os.remove(T.E.PLANO_CHEIO) if os.path.exists(T.E.PLANO_CHEIO) else None; cotas.recarregou('mes')
 E, r = roda('app-1208-100700', 'APP', 'conta os botões')
-caso('o olho lê o USO DO PLANO que o Claude Code manda (semana 87%, 5 h 45%) e guarda', r and r.get('plano', {}).get('semana') == 0.87 and T.plano().get('cinco_horas') == 0.45 and not T.plano_cheio(), (r and r.get('plano'), T.plano()))
+caso('o olho lê o USO DO PLANO que o Claude Code manda (semana 87%, 5 h 45%) e guarda', r and r.get('plano', {}).get('semana') == 0.87 and T.E.plano().get('cinco_horas') == 0.45 and not T.E.plano_cheio(), (r and r.get('plano'), T.E.plano()))
 E, r = roda('esboco-1208-100800', 'ESBOCO', 'REJEITA: confere o mapa')
 caso('o plano no limite dito SÓ pelo Claude Code (rate_limit_event "rejected", sem frase): segue pelos créditos', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r['do_plano']['limite'], r)
-caso('fica nos créditos até a HORA que o Claude Code disse que o plano volta (e volta ao plano depois)', T.plano_cheio(1797051600 - 60) and not T.plano_cheio(1797051600 + 60) and T.conta(1797051600 + 60) == 'plano')
-os.remove(T.PLANO_CHEIO)
+caso('fica nos créditos até a HORA que o Claude Code disse que o plano volta (e volta ao plano depois)', T.E.plano_cheio(1797051600 - 60) and not T.E.plano_cheio(1797051600 + 60) and T.conta(1797051600 + 60) == 'plano')
+os.remove(T.E.PLANO_CHEIO)
 E, r = roda('pc-1208-100900', 'PC', 'QUEBRA: fotografa')
 caso('o plano falhou por OUTRO motivo, sem dizer nada: o mesmo trabalho segue UMA vez pelos créditos (o projeto não estanca)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api', r)
-caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T.plano_cheio() and T.conta() == 'plano')
+caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T.E.plano_cheio() and T.conta() == 'plano')
 caso('os créditos das sessões seguem a MESMA regra da escada: o caderno das cotas sem saldo = sem créditos', (cotas.sem_credito('mes'), not T.creditos(), cotas.recarregou('mes'))[1])
 for pid in list(T._RODANDO): T.para(pid)
 print('\n'.join(casos)); # 09/12: o recomeço do plantão (código novo no main) NUNCA no meio de um trabalho — app-1209-023728 morreu assim

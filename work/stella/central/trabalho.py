@@ -12,6 +12,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o olho na mesa fica à parte (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess
+sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
 PAPEIS = casa.OLHOS + ('AJUDANTE', 'ARGUS')   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
@@ -42,20 +43,13 @@ NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origi
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-windows.yml:*)',
          'Bash(gh api -X DELETE:*)', 'Bash(gh api -X PUT:*)', 'Bash(gh api -X PATCH:*)',
          'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
-SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
-# DE ONDE O OLHO TRABALHA (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos" — as sessões SÃO os
-# olhos do Argus): PRIMEIRO O LOGIN DO PLANO; quando o plano bate no limite (o Claude Code diz), o MESMO trabalho continua na mesma
-# pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos ATÉ A HORA QUE O CLAUDE CODE DISSE que o plano volta
-# (o rate_limit_event do stream-json; sem a hora, PLANO_DESCANSA). Qualquer outra falha do plano também segue uma vez pelos créditos.
 # OS CRÉDITOS: A MESMA REGRA DA ESCADA (a hierarquia única, dono 13/12 20:39 "Concordo"): o caderno das cotas diz se o bolso do mês tem
 # (cotas.bolso, o mesmo que a escada usa para pensar); acabou → sem créditos, o trabalho para com o motivo. Cada trabalho anota o custo no
 # caderno das cotas. (Até 13/12 as sessões tinham uma regra própria — um teto por dia até CREDITO_ATE, a campanha de 11/12, vencida em 12/12
 # 02:00, que deixava as sessões sem créditos — e um diário de gasto próprio, gasto-api.jsonl, ao lado do caderno das cotas: saíram.)
-PLANO_CHEIO = os.path.join(SESSOES, 'plano.json')   # o que o Claude Code disse do plano na última vez (o uso e até quando está cheio)
-PLANO_DESCANSA = 3600   # s: limite sem a hora da volta (só pela frase) → os novos trabalhos vão aos créditos por este tempo
-_LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
+# O PLANO DA SEMANA (o login, o retrato que o Claude Code manda, o limite) mora na ESCADA (13/12): aqui só se pergunta a ela (E.).
 
 
 def _cotas():
@@ -71,31 +65,6 @@ def teto_hoje(agora=None):   # o teto por dia do CORPO: o PC não tem; a nuvem t
 
 
 def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
-def _plano_aqui(): return bool(os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')) or os.path.isfile(os.path.expanduser('~/.claude/.credentials.json'))   # há um login do plano nesta máquina
-
-
-def claude_bin():
-    """onde está o Claude Code nesta máquina (o instalador põe em ~/.local/bin, que o plantão — aberto pela Stella — pode não ter no
-    caminho). None = não está instalado. Um lugar só: o Argus (comeca) e a escada da Stella (pensar pelo plano) usam este."""
-    return os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(
-        (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)
-
-
-def plano_livre(agora=None):
-    """o PLANO DA SEMANA pode pagar um pensamento agora? (há o Claude Code, o login do plano e ele não está no limite) — o 1º bolso
-    da hierarquia da Stella (dono 13/12 13:01: plano → créditos do mês → reserva só em emergência)."""
-    return bool(claude_bin()) and _plano_aqui() and not plano_cheio(agora)
-
-
-def anota_plano(saida, j=None, conta_='plano'):
-    """guarda o retrato do plano que o Claude Code mandou (o uso da semana e das 5 h, e até quando está cheio): é ele que decide o
-    próximo pensamento e o próximo trabalho. Bateu no limite sem dizer a hora = cheio por PLANO_DESCANSA. Volta o retrato ({} = não veio)."""
-    rl = le_plano(saida)
-    cheio = conta_ == 'plano' and bateu_limite(j or {}, saida, rl)
-    if rl and not rl['cheio_ate'] and cheio: rl['cheio_ate'] = time.time() + PLANO_DESCANSA
-    if not rl and cheio: rl = {'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}
-    if rl: os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump(rl, open(PLANO_CHEIO, 'w'))
-    return rl
 
 
 def creditos(agora=None):
@@ -104,41 +73,11 @@ def creditos(agora=None):
     return bool(_chave()) and _cotas().bolso(0, agora=agora) == 'mes' and gasto_hoje() < teto_hoje(agora)
 
 
-def plano(arq=None):
-    """o último retrato do plano que o próprio Claude Code mandou (rate_limit_event): o uso da semana e das 5 h, e até quando está cheio."""
-    try: return json.load(open(arq or PLANO_CHEIO, encoding='utf-8'))
-    except (OSError, ValueError): return {}
-
-
-def plano_cheio(agora=None, arq=None):
-    """o plano está no limite agora? (cheio até a hora que o Claude Code disse que volta)"""
-    return (agora or time.time()) < float(plano(arq).get('cheio_ate') or 0)
-
-
 def conta(agora=None, cheio=None):
     """de onde o Argus no PC começa agora: 'plano' (o login da semana) primeiro; 'api' (os créditos) só com o plano no limite."""
-    return 'api' if plano_cheio(agora, cheio) and creditos(agora) else 'plano'
+    return 'api' if E.plano_cheio(agora, cheio) and creditos(agora) else 'plano'
 
 
-def le_plano(saida):
-    """o retrato do plano na saída do Claude Code (a linha rate_limit_event do stream-json; a última vale). {} = não veio."""
-    rl = {}
-    for l in (saida or '').splitlines():
-        if '"rate_limit_event"' not in l: continue
-        try: rl = json.loads(l).get('rate_limit_info') or rl
-        except ValueError: pass
-    if not rl: return {}
-    jan = rl.get('unifiedWindows') or {}
-    fora = [w for w in jan.values() if isinstance(w, dict) and w.get('status') == 'rejected'] or ([rl] if rl.get('status') == 'rejected' else [])
-    return {'em': time.time(), 'semana': (jan.get('seven_day') or {}).get('utilization'), 'cinco_horas': (jan.get('five_hour') or {}).get('utilization'),
-            'estado': rl.get('status'), 'cheio_ate': max([float(w.get('resetsAt') or 0) for w in fora] or [0])}
-
-
-def bateu_limite(j, saida='', rl=None):
-    """o Claude Code parou porque o PLANO bateu no limite? 1º pelo que ele mesmo manda (rate_limit_event "rejected"); 2º pela frase."""
-    rl = le_plano(saida) if rl is None else rl
-    if rl.get('cheio_ate'): return True
-    return bool((j.get('is_error') or not j) and _LIMITE.search(str(j.get('result') or '') + ' ' + (saida or '')[-3000:]))
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'info', 'pasta', 't', 'log'} (a ponte recarrega o código: o dicionário fica)
 
 
@@ -374,7 +313,7 @@ def _conta(pasta, P, info, log='', por=None):
 def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     """o ARGUS acorda com o grupo P (ou um pedido): a pasta no commit do 1º, o ramo e o `claude -p` sem as chaves. Volta o estado."""
     P = P if isinstance(P, list) else [P]; p = P[0]
-    claude = claude or claude_bin()
+    claude = claude or E.claude_bin()
     pasta = _pasta(p, pasta_sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
             'onde': os.environ.get('STELLA_ONDE') or 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos que acordaram juntos
@@ -395,10 +334,10 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     """roda o `claude -p` do ARGUS (o grupo P) na pasta dele, pela conta `qual` ('plano' = o login, sem chaves · 'api' = os créditos)."""
     P = P if isinstance(P, list) else [P]; p = P[0]
     info.update(estado='rodando', conta=qual)
-    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
+    env = {k: v for k, v in os.environ.items() if k not in E.SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
     # CLAUDE_CODE_OAUTH_TOKEN do cofre, o `claude setup-token` do dono — UMA hierarquia só, dono 12/12 12:13: "precisa ser uma única hierarquia")
     if qual == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano; um login por vez)
-    env.update({'STELLA_' + k: os.environ[k] for k in SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
+    env.update({'STELLA_' + k: os.environ[k] for k in E.SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (PC 08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
@@ -584,13 +523,13 @@ def _fecha(pid, estado=None, motivo=None):
         elif info.get('continua'):   # retomar falhou (a conversa sumiu ou quebrou): a próxima vez nasce
             try: os.remove(arq)
             except OSError: pass
-    rl = anota_plano(saida, j, info.get('conta'))   # o retrato do plano fica guardado: é ele que decide o próximo trabalho
+    rl = E.anota_plano(saida, j, info.get('conta'))   # o retrato do plano fica guardado: é ele que decide o próximo trabalho
     if rl.get('semana') is not None or rl.get('cinco_horas') is not None: info['plano'] = {k: rl.get(k) for k in ('semana', 'cinco_horas', 'estado')}
     falhou = not estado and (rc != 0 or j.get('is_error') or not j)
     if falhou and info.get('conta') == 'plano' and not info.get('do_plano'):
         # O PROJETO NUNCA ESTANCA (dono 08/12: "precisa garantir que isso funciona"): o plano falhou — pelo limite (o Claude Code
         # disse) ou por QUALQUER outro motivo (frase nova, queda) — → o MESMO trabalho segue UMA vez pelos créditos, na mesma pasta.
-        cheio = bateu_limite(j, saida, rl)   # (o retrato "cheio" já foi guardado por anota_plano)
+        cheio = E.bateu_limite(j, saida, rl)   # (o retrato "cheio" já foi guardado por anota_plano)
         if creditos() and resto:
             info.update(do_plano={'fim': _agora(), 'voltas': j.get('num_turns'), 'limite': cheio, 'resumo': str(j.get('result') or saida[-300:])[:300]})
             if info.get('sessao_id'): info['continua'] = info['sessao_id']   # a MESMA conversa segue pelos créditos

@@ -11,14 +11,14 @@
 # A HIERARQUIA DA STELLA (dono 13/12 12:56–13:01: "a stella pega a hierarquia e passa ao Argus"; aprovado 13:01): o Claude sai PRIMEIRO
 # DO PLANO DA SEMANA (o Claude Code com o login do plano, `claude -p`, sem chave nenhuma — _pelo_plano); o plano no limite, sem o Claude
 # Code ou sem o login nesta máquina → os CRÉDITOS DO MÊS (a chave); a RESERVA só com emergencia=True (cotas.py — 08/12). Uma regra só,
-# no PC e na nuvem, para a conversa, o trabalho de dentro e o estudo — a mesma do Argus e dos olhos (central/trabalho.py conta).
+# no PC e na nuvem, para a conversa, o trabalho de dentro e o estudo — a mesma do Argus e dos olhos (central/trabalho.py pergunta aqui: plano_cheio, claude_bin, anota_plano).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
 # As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY, ANTHROPIC_API_KEY e ANTHROPIC_RESERVA_API_KEY; regra 22) — nunca no projeto.
 # DUAS CONTAS ANTHROPIC (dono 08/12): a do PLANO (a conta pessoal, os créditos do mês do Max/Ultra) = ANTHROPIC_API_KEY; a da RESERVA (a
 # conta da loja, US$ 10 de emergência) = ANTHROPIC_RESERVA_API_KEY. A chave segue o BOLSO (chave_do_bolso): o dia a dia nunca alcança a reserva.
 # Os nomes dos modelos e as datas em que as chaves vencem ficam em ~/.argus/escada.json (sem segredo nenhum), para trocar sem mexer no código.
 # Prova: work/stella/provas/prova_cerebro.py
-import os, re, sys, json, time, base64, datetime, urllib.request, urllib.error
+import os, re, sys, json, time, shutil, base64, datetime, urllib.request, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import casa   # a casa traz a base comum (as cotas, a porta da nuvem)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import cotas
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'memoria'))   # a porta da memória (guarda) mora em memoria/ (12/12)   # o caderno único das cotas (06/12 00:12)
@@ -91,15 +91,73 @@ def chave_do_bolso(d, b):
     return RESERVA_CHAVE if b == 'reserva' and d.get('usd_mtok') else d.get('chave')
 
 
-def _trabalho():
-    import casa as _c
-    sys.path.insert(0, _c.central()); import trabalho; return trabalho
+# DE ONDE O OLHO TRABALHA (dono 08/12 18:5x: "o certo é ele usar o plano de uso primeiro E DEPOIS os créditos" — as sessões SÃO os
+# olhos do Argus): PRIMEIRO O LOGIN DO PLANO; quando o plano bate no limite (o Claude Code diz), o MESMO trabalho continua na mesma
+# pasta pelos CRÉDITOS DE API (a chave), e os próximos vão direto aos créditos ATÉ A HORA QUE O CLAUDE CODE DISSE que o plano volta
+# (o rate_limit_event do stream-json; sem a hora, PLANO_DESCANSA). Qualquer outra falha do plano também segue uma vez pelos créditos.
+PLANO_CHEIO = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes', 'plano.json')   # o que o Claude Code disse do plano na última vez (o uso e até quando está cheio)
+PLANO_DESCANSA = 3600   # s: limite sem a hora da volta (só pela frase) → os novos trabalhos vão aos créditos por este tempo
+_LIMITE = re.compile(r"usage limit|limit reached|hit your (usage )?limit|out of (extra )?usage|weekly limit|limite de uso", re.I)
+SEM_CHAVES = ('ANTHROPIC_API_KEY', 'ANTHROPIC_RESERVA_API_KEY', 'ANTHROPIC_AUTH_TOKEN')   # saem do ambiente do Claude Code do plano (nunca gasta os créditos)
 
 
-def plano_livre():
-    """o plano da semana pode pensar agora? (o 1º bolso). Fora do ar o que diz isso = não (segue para os créditos, nunca para a Stella)."""
-    try: return _trabalho().plano_livre()
-    except Exception: return False
+def _plano_aqui(): return bool(os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')) or os.path.isfile(os.path.expanduser('~/.claude/.credentials.json'))   # há um login do plano nesta máquina
+
+
+def claude_bin():
+    """onde está o Claude Code nesta máquina (o instalador põe em ~/.local/bin, que o plantão — aberto pela Stella — pode não ter no
+    caminho). None = não está instalado. Um lugar só: a escada (pensar pelo plano) e o Argus (trabalho.comeca) usam este."""
+    return os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(
+        (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)
+
+
+def plano_livre(agora=None):
+    """o PLANO DA SEMANA pode pagar um pensamento agora? (há o Claude Code, o login do plano e ele não está no limite) — o 1º bolso
+    da hierarquia da Stella (dono 13/12 13:01: plano → créditos do mês → reserva só em emergência)."""
+    return bool(claude_bin()) and _plano_aqui() and not plano_cheio(agora)
+
+
+def anota_plano(saida, j=None, conta_='plano'):
+    """guarda o retrato do plano que o Claude Code mandou (o uso da semana e das 5 h, e até quando está cheio): é ele que decide o
+    próximo pensamento e o próximo trabalho. Bateu no limite sem dizer a hora = cheio por PLANO_DESCANSA. Volta o retrato ({} = não veio)."""
+    rl = le_plano(saida)
+    cheio = conta_ == 'plano' and bateu_limite(j or {}, saida, rl)
+    if rl and not rl['cheio_ate'] and cheio: rl['cheio_ate'] = time.time() + PLANO_DESCANSA
+    if not rl and cheio: rl = {'em': time.time(), 'estado': 'rejected', 'cheio_ate': time.time() + PLANO_DESCANSA}
+    if rl: os.makedirs(os.path.dirname(PLANO_CHEIO), exist_ok=True); json.dump(rl, open(PLANO_CHEIO, 'w'))
+    return rl
+
+
+def plano(arq=None):
+    """o último retrato do plano que o próprio Claude Code mandou (rate_limit_event): o uso da semana e das 5 h, e até quando está cheio."""
+    try: return json.load(open(arq or PLANO_CHEIO, encoding='utf-8'))
+    except (OSError, ValueError): return {}
+
+
+def plano_cheio(agora=None, arq=None):
+    """o plano está no limite agora? (cheio até a hora que o Claude Code disse que volta)"""
+    return (agora or time.time()) < float(plano(arq).get('cheio_ate') or 0)
+
+
+def le_plano(saida):
+    """o retrato do plano na saída do Claude Code (a linha rate_limit_event do stream-json; a última vale). {} = não veio."""
+    rl = {}
+    for l in (saida or '').splitlines():
+        if '"rate_limit_event"' not in l: continue
+        try: rl = json.loads(l).get('rate_limit_info') or rl
+        except ValueError: pass
+    if not rl: return {}
+    jan = rl.get('unifiedWindows') or {}
+    fora = [w for w in jan.values() if isinstance(w, dict) and w.get('status') == 'rejected'] or ([rl] if rl.get('status') == 'rejected' else [])
+    return {'em': time.time(), 'semana': (jan.get('seven_day') or {}).get('utilization'), 'cinco_horas': (jan.get('five_hour') or {}).get('utilization'),
+            'estado': rl.get('status'), 'cheio_ate': max([float(w.get('resetsAt') or 0) for w in fora] or [0])}
+
+
+def bateu_limite(j, saida='', rl=None):
+    """o Claude Code parou porque o PLANO bateu no limite? 1º pelo que ele mesmo manda (rate_limit_event "rejected"); 2º pela frase."""
+    rl = le_plano(saida) if rl is None else rl
+    if rl.get('cheio_ate'): return True
+    return bool((j.get('is_error') or not j) and _LIMITE.search(str(j.get('result') or '') + ' ' + (saida or '')[-3000:]))
 
 
 def bolso(emergencia=False):
@@ -119,15 +177,15 @@ def _pelo_plano(d, texto, imagens, prazo=None):
     chaves saem do ambiente: nunca gasta os créditos). A foto vai como arquivo, que ele lê. Volta o texto; o plano no limite ou qualquer
     falha levanta Pula — e o MESMO degrau segue pelos créditos (pensa)."""
     import subprocess
-    T = _trabalho(); os.makedirs(PENSA_PASTA, exist_ok=True)
+    os.makedirs(PENSA_PASTA, exist_ok=True)
     fotos = []
     for k, i in enumerate(imagens):
         f = os.path.join(PENSA_PASTA, 'foto-%d-%d.%s' % (os.getpid(), k, 'jpg' if _tipo(i) == 'image/jpeg' else 'png'))
         open(f, 'wb').write(_bytes(i)); fotos.append(f)
     pedido = texto + (('\n\n(As fotos estão nestes arquivos — abra cada uma com a ferramenta Read antes de responder: %s)' % ', '.join(fotos)) if fotos else '')
-    env = {k: v for k, v in os.environ.items() if k not in T.SEM_CHAVES}
+    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}
     try:
-        r = subprocess.run([T.claude_bin(), '-p', pedido, '--model', d['nome'].lower(), '--output-format', 'stream-json', '--verbose',
+        r = subprocess.run([claude_bin(), '-p', pedido, '--model', d['nome'].lower(), '--output-format', 'stream-json', '--verbose',
                             '--max-turns', str(2 + len(fotos))] + (['--allowedTools', 'Read'] if fotos else []),   # sem janela: o que não está liberado é recusado
                            cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=prazo or 90, stdin=subprocess.DEVNULL)
     except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
@@ -141,8 +199,8 @@ def _pelo_plano(d, texto, imagens, prazo=None):
         try: x = json.loads(l)
         except ValueError: continue
         if isinstance(x, dict) and x.get('type') == 'result': j = x
-    T.anota_plano(r.stdout, j)   # o retrato do plano (o uso da semana): o próximo pensamento sabe se o plano está cheio
-    if T.plano_cheio(): raise Pula('o plano da semana está no limite')
+    anota_plano(r.stdout, j)   # o retrato do plano (o uso da semana): o próximo pensamento sabe se o plano está cheio
+    if plano_cheio(): raise Pula('o plano da semana está no limite')
     if r.returncode or j.get('is_error') or not j.get('result'): raise Pula('o plano falhou (%s)' % str(j.get('result') or r.stderr or r.stdout[-200:])[:120])
     return j['result']
 

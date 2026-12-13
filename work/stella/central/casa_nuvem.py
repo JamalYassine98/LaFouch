@@ -87,7 +87,7 @@ def roda(raiz, P, pasta):
 
 def main(raiz=None, pasta=None, maximo=8):   # até 8 pedidos numa acordada (os 8 olhos)
     raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/argus-nuvem'
-    if not (T._plano_aqui() or T._chave()): print('Argus na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
+    if not (T.E._plano_aqui() or T._chave()): print('Argus na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
     feitos = []; ligado = pc_ligado()
     print('Argus na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
     P = [p for p in pendentes(raiz, ligado=ligado)[:maximo] if not T.resultado(raiz, p)]
