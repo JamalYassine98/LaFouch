@@ -1396,3 +1396,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > meu pc esta ligado, estou consertando esse problema. Aguarde
 > Vou corrigir, por enquanto, você consegue continuar a escola na nuvem?
 > Só me tira uma dúvida: vocês sabem se é diferente o aprendizado da escola? A escola é o que alimenta o aprendizado da  stella? É isso? Só responde
+> Perfeito é isso mesmo
+(Contexto: confirmou — a escola forma as ferramentas (ouvido, leitor) com prova; a memória guarda o que a Stella sabe e aprende com o uso e com o que a escola manda.)

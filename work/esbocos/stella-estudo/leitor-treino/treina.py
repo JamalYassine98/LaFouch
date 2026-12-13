@@ -11,7 +11,7 @@ import sys, os, json, glob, zlib, random, collections, time, pathlib
 R = next(str(p) for p in pathlib.Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file())
 sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); sys.path.insert(0, os.path.join(R, 'work/stella')); import leitor, casa
 COLHEITA = os.path.join(R, 'work/esbocos/stella-estudo/colheita/juntado')
-BASE = 'intfloat/multilingual-e5-base'
+BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um leitor só)
 SAIDA = os.environ.get('STELLA_LEITOR') or casa.pc_escola(materia='leitor')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
 GUARDA = 20   # os mesmos 20% guardados do medir.py
