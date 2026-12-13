@@ -166,7 +166,7 @@ diff --git a/www/img/stella/vida/argus-ouvindo.mp4 b/www/img/stella/vida/argus-o
 index b5b4a7825..731c0e8a8 100644
 Binary files a/www/img/stella/vida/argus-ouvindo.mp4 and b/www/img/stella/vida/argus-ouvindo.mp4 differ
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index c66ecd697..21f8e2116 100644
+index c66ecd697..e8b37a6af 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -65,7 +65,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
@@ -204,7 +204,7 @@ index c66ecd697..21f8e2116 100644
 +function rotulo(el, b) {
 +  const fora = !!b.fora, sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
 +  el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
-+  el.innerHTML = '<span><b>' + b.nome + '</b><s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : '') + '</span>'; el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
++  el.innerHTML = '<b>' + b.nome + '<s>· ' + (b.n || '—') + '</s></b>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
 +}
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
@@ -274,7 +274,7 @@ index c66ecd697..21f8e2116 100644
    ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
    onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
 diff --git a/www/style.css b/www/style.css
-index 97e70386c..849b7ae8c 100644
+index 97e70386c..5645bfe0f 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3168,9 +3168,13 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
@@ -284,13 +284,13 @@ index 97e70386c..849b7ae8c 100644
 -.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 -.msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
 -.msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
-+/* O NOME NUMA PLACA DE VIDRO (dono 12/12 22:27: "o nome está em conflito com os efeitos luminosos… mal dá pra perceber"): texto em cima de
-+   luz que anda precisa de um fundo próprio (o "scrim" do Material / os "materiais" da Apple) — uma placa do azul da tela, translúcida e com
-+   desfoque, centrada no eixo do retrato a 8 px dele; nome, número e onde ele está dentro dela, na mesma linha de base. O toque continua ≥ 44 px. */
-+.msLab .rot{position:absolute;transform:translate(-50%,0);padding:4px 8px 8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-+.msLab .rot span{display:inline-block;padding:4px 8px;border-radius:8px;background:rgba(4,10,21,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(127,212,255,.14)}
-+.msLab .rot s{margin-left:4px;font-weight:400;text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
-+.msLab .rot i{display:block;font-style:normal;font-weight:400;font-size:11px;line-height:14px;color:var(--mute)}
++/* O NOME COMO NOS MAPAS (dono 12/12 22:27–22:35: o nome some nos efeitos de luz; a placa ficou feia): a cartografia resolve texto em cima
++   de fundo movimentado com o HALO DE TEXTO — um contorno fino da cor do fundo colado às letras (Google Maps, Apple Maps), sem caixa: a luz
++   passa por trás e a letra continua limpa. Nome centrado no eixo do retrato, a 8 px; número e "onde ele está" na cor secundária. */
++.msLab .rot{position:absolute;transform:translate(-50%,0);padding:4px 8px 8px;min-height:44px;background:none;border:0;color:var(--fg);font:600 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
++  text-shadow:0 0 1px #040a15,0 0 1px #040a15,1px 0 1px #040a15,-1px 0 1px #040a15,0 1px 1px #040a15,0 -1px 1px #040a15,0 0 4px #040a15,0 0 8px rgba(4,10,21,.9)}
++.msLab .rot b{position:relative}.msLab .rot b s{position:absolute;left:100%;top:0;padding-left:4px;font-weight:500;text-decoration:none;color:#a9bbd2;font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}   /* o número ao lado, fora da conta do centro */
++.msLab .rot i{display:block;font-style:normal;font-weight:500;font-size:11px;line-height:14px;color:#a9bbd2}
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
  /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
