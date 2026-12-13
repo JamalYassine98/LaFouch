@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: a cena menor sem mudar o globo | work/esbocos/chat-novo |
 
 ## Fila
 

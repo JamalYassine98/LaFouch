@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a cena menor sem mudar o globo",
+ "arquivos": [
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797120945.154533,
