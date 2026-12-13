@@ -1386,3 +1386,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > não tem problema ser opus, o simples fato de usar o PC ja economiza
 > ah sobre isso estou com extrema dificuldade de internet, realmente o PC não ajuda muito assim
 > o que ta no PC não da pra testar agora rodando na placa, e você faz o outro em paralelo?
+> sim, somente na nuvem
+(Contexto: o treino completo do leitor, ~4 h, só na nuvem.)
