@@ -17,6 +17,9 @@
  "motores": {
   "argus-1213-205359-650": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito pela quinta vez. O computador continua pedindo uma autorização que ninguém pode dar neste modo, e mandar o pedido de novo não adianta enquanto ela não for liberada. — TÉCNICO: o olho RETRATOS (opus, pela escada) rodou um comando por vez. Passou: `git fetch origin app/atualiza-ao-vivo`. Barrado com \"This command requires approval\": `git worktree add /tmp/mapa-vivo-705 origin/app/atualiza-ao-vivo`. O `git worktree list` confirma que nenhum worktree mapa foi criado; `mapa_vivo_app.json` não mudou, e não houve servidor, explorador, commit nem push. O confere.py não passou porque o bloqueio não aparece em nenhum arquivo, e não há motor acima do opus. Precisa do dono, uma de duas: (a) liberar nas permissões da sessão argus no PC `git worktree add` e `git worktree remove` (para /tmp/mapa-vivo-705 e /tmp/main-mapa-705); ou (b) rodar uma vez à mão, na pasta da sessão argus, `git worktree add /tmp/mapa-vivo-705 origin/app/atualiza-ao-vivo` e, só então, repetir o pedido.",
+ "fim": "2026-12-13 20:55:54",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json)"
 }
