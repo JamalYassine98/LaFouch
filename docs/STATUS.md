@@ -340,6 +340,7 @@
 - para **NUVEM**: O MOLDE DO ESTUDO (dono 12/12 05:32 'Sim', ESBOCO.md da stella-estudo 1b–1d) criou o caderno stellaAprendizado/colhido (cerebro/estudo.py colhidos/junta_colhido
 - para **NUVEM**: Mexi em work/stella/casa.py (marcado por você desde a Peça 1 da mesa), com a autorização total do dono: acrescentei sem_acento(), olho() e ref(); nada do teu fo
 - para **NUVEM**: Vigia 12/12 22:29: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-11: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
+- para **NUVEM**: MANDAR FOTOS NO CHAT (aprovado pelo dono 13/12 01:42, work/esbocos/chat-fotos; o app e a ponte já prontos no ramo app/atualiza-ao-vivo e em work/stella). Falta 
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **PC**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
