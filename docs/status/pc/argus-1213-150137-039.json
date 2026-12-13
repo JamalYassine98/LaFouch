@@ -1,0 +1,9 @@
+{
+ "id": "argus-1213-150137-039",
+ "papel": "ARGUS",
+ "tarefa": "MAPA VIVO da versão 703 do Teste: sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e `git worktree add /tmp/mapa-vivo-703 origin/app/atualiza-ao-vivo` (o www/ desse ramo é o app publicado), sirva esse www/ numa porta livre (python3 -m http.server --directory) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 703`; faça commit só de work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.",
+ "commit": "86eb052db4e56edfd3a2c7a79d116ec9f0d2cf2c",
+ "quem": "ARGUS",
+ "em": "2026-12-13 15:01:37",
+ "modelo": "haiku"
+}
