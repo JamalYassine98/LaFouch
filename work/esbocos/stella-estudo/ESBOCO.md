@@ -409,3 +409,8 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   parecida 48,9% (hoje 41,5%) · somando a descrição e as respostas sem treino, 47%. O contexto só ajuda quando a base é TREINADA com ele.
   2º teste (dono "Sim"; intfloat/multilingual-e5-base, MIT, maior, sem treino nosso; a mesma prova): a média das frases de cada gaveta 52,5% ·
   a frase mais parecida 49,6% · frases + descrição + respostas (o contexto) 54,6%. Com a base maior, o contexto já ajuda. ~17 min aqui (2 CPUs).
+- O 1º TREINO (o PILOTO, 13/12 madrugada; leitor-treino/treina.py): 3.000 aulas (frase · o que quer dizer, com o contexto · o que parece mas
+  não é, das ERRADAS do gabarito), o dicionário de palavras da base parado (cabe na memória da nuvem). Exame na mesma prova (1.500 frases
+  nunca vistas, qualquer certa vale): ANTES 54,1% → DEPOIS 59,6%. 11 min de treino na nuvem. O PC: a placa pronta pelo Windows
+  (D:\Stella\ferramentas\leitor\venv), mas a base (~1,1 GB) não baixou com a internet do dono — o treino fica na nuvem por ora.
+  O completo (~55 mil aulas) levaria ~4 h aqui.
