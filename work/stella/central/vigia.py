@@ -75,9 +75,7 @@ def _frase(tela, tx):
     return 'a tela %s' % (tela or '?') + (' (%s)' % ' · '.join(tx[:3]) if tx else '')
 
 
-def _palavras(t):
-    import re, unicodedata
-    return re.findall(r'[\wç]+', unicodedata.normalize('NFC', (t or '').lower()))
+
 
 
 def para_mim(texto, historico=()):
@@ -90,13 +88,14 @@ def para_mim(texto, historico=()):
     return QUEM in quem.para_quem(m, lambda: h)
 
 
-TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'clique', 'clicar', 'abre', 'abra', 'abrir', 'entra', 'entre',
-         'entrar', 'vai', 'vá', 'ir', 'volta', 'volte', 'voltar', 'mostra', 'mostre', 'toque', 'pulsa', 'pulse', 'abrí', 'tocá')
+sys.path.insert(0, casa.cerebro()); from leitor import TOQUE, ANUNCIA, mandou_mexer   # A RÉGUA DA FRASE mora no leitor (13/12)
+
+
 def toque_pedido(mensagem, acao, textos, historico=()):
     """AS MÃOS SÓ COM ORDEM (dono 06/12 20:00: "Eu não solicitei isso Argus"): o gesto vale só se a mensagem do dono MANDA mexer
     (um verbo de toque) e o alvo está na tela dele — nunca o texto de uma fala da conversa (ele tentou tocar na própria mensagem)."""
     if not acao: return None
-    if not set(_palavras(mensagem)) & set(TOQUE): return None
+    if not mandou_mexer(mensagem): return None
     if acao.get('faz') == 'vai':   # B2: ir até uma tela — o caminho é do código (cerebro/caminhos.py), nunca inventado
         sys.path.insert(0, casa.cerebro()); import caminhos
         return acao if isinstance(acao.get('tela'), str) and caminhos.plano(acao['tela']) else None
@@ -114,7 +113,7 @@ def na_tela_do_dono(mensagem):
     """O ARGUS NA TELA DO DONO (esboço aprovado 13/12 14:38, work/esbocos/argus-na-tela): no chat do app, a ordem de mexer ("Argus, vem
     na minha tela e abre Despesas") com um destino que o MAPA conhece = o caminho calculado pelo código (cerebro/caminhos.py, o mapa vivo
     primeiro), sem IA. O pedido do dono já é o "Pode": o app anda com o cursor do Argus na tela dele. None = não é isso (segue a escada)."""
-    if not set(_palavras(mensagem)) & set(TOQUE): return None   # as mãos só com ordem (a mesma trava de sempre)
+    if not mandou_mexer(mensagem): return None   # as mãos só com ordem (a mesma trava de sempre)
     sys.path.insert(0, casa.cerebro()); import caminhos
     p = caminhos.plano(mensagem or '')
     if not p or not p.get('passos'): return None
@@ -155,8 +154,7 @@ def _pensa_licao(p):   # a Stella pensa a lição (trabalho de dentro: a escada 
     return r['resposta']
 
 
-ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|clicar|entrar|voltar|mostrar|ir)|tocando|toquei|aperta?ndo|apertei|'
-                     r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando)\b', re.I)
+
 
 
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
@@ -164,7 +162,7 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
     MANDOU mexer e não deu. Sem ordem e sem anúncio, o toque é descartado calado e a resposta certa do cérebro vai inteira."""
     if not quis or acao: return texto
-    mandou = bool(set(_palavras(mensagem)) & set(TOQUE))
+    mandou = mandou_mexer(mensagem)
     if not mandou and not ANUNCIA.search(texto or ''): return texto
     if sem_maos: return 'Não toquei, senhor: daqui do escritório eu não tenho as minhas mãos (elas ficam na Reunião).'
     return nao_toquei(mensagem, quis, textos)
@@ -172,7 +170,7 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
 
 def nao_toquei(mensagem, acao, textos):
     """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
-    if not set(_palavras(mensagem)) & set(TOQUE): return 'Não toquei, senhor: o senhor não mandou mexer.'
+    if not mandou_mexer(mensagem): return 'Não toquei, senhor: o senhor não mandou mexer.'
     if not textos: return 'Não toquei, senhor: não consegui ver a minha tela agora.'
     alvo = acao.get('tela') if acao.get('faz') == 'vai' else acao.get('texto')
     return ('Não toquei, senhor: não achei "%s" na minha tela.' % alvo) if alvo else 'Não toquei, senhor: não entendi em qual botão.'

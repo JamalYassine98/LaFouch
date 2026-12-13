@@ -354,6 +354,9 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
 
 
+from leitor import peso, _MUITO, _PESADO, _SIMPLES, _LEVE, _MEXE, _ORDEM   # A RÉGUA DA FRASE mora no leitor (cerebro/leitor/regua.py, 13/12)
+
+
 # A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,
 # economizando tokens"; "o Claude alterna Haiku, Sonnet e Opus de forma inteligente, usando o Groq e o PC como suporte" (o PC saiu em 11/12); "os tokens já são
 # calculados antes: rotas de maior eficiência — o menor gasto para os mesmos resultados"; work/esbocos/escada-inteligente). Quatro peças:
@@ -362,16 +365,6 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
 # (2) o de baixo como SUPORTE: a consulta que o Groq pede é feita sem o Claude, e o que sobe é o rascunho RESUMIDO;
 # (3) SUBIR SEM RECOMEÇAR: quem sobe recebe o que o degrau pago de baixo disse e confere;
 # (4) a CONTA de cada pergunta (US$ e pedaços) volta na resposta.
-_MUITO = re.compile(r'(c[oó]digo|programa[rç]|programaci|\bfun[cç][aã]o\b|\bfunci[oó]n\b|algoritmo|l[oó]gica|refator|\bscript\b|python|javascript|\bdebug)', re.I)
-_PESADO = re.compile(r'(\bpor ?qu[eé]\b|\bcausa\b|\bmotivo\b|\bcompar|\bdiferen[cç]a|\bexplica|\banalis|\bpasso a passo\b|\bplaneja)', re.I)
-_SIMPLES = re.compile(r'^\W*(\w+[,!]?\s+)?(oi|ol[aá]|bom dia|boa (tarde|noite)|buen[oa]s|hola|obrigad|gracias|valeu|ok\b|sil[eê]ncio|falta muito|tudo bem|muito prazer)', re.I)
-def peso(mensagem):
-    """o peso da pergunta, pelo código (grátis, ~0 s): simples · normal · pesado · muito (programação e lógica pesada)."""
-    m = mensagem or ''
-    if _MUITO.search(m): return 'muito'
-    if _PESADO.search(m): return 'pesado'
-    if _SIMPLES.search(m) and len(m.split()) <= 8: return 'simples'
-    return 'normal'
 
 
 # a chance de cada degrau RESOLVER (sem precisar subir), por peso, antes de haver experiência; a experiência do tipo corrige (CONFIA = quantas
@@ -469,8 +462,7 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
 # modelo: o trabalho do olho vem com o modelo do peso — o Opus para programar e para a lógica pesada, o Sonnet para investigar e
 # comparar, o Haiku para o simples (ler, contar, resumir, conferir uma lista). Na dúvida, sobe (os mesmos resultados vêm antes do gasto).
 MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'muito': 'opus'}
-_LEVE = re.compile(r'^\W*(conta|conte|lista|liste|resume|resuma|l[eê]|leia|busca|busque|procura|procure|confere a lista|copia|copie|mostra|mostre)\b', re.I)   # o imperativo e o presente (PC 08/12: "Leia…" ia ao sonnet)
-_MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[zç]|edit|commit|publi[cq])', re.I)   # a raiz do verbo: "Implemente…" também (PC 08/12)
+
 
 
 def tipo_olho(olho, peso_):
@@ -507,9 +499,6 @@ def anota_olho(olho, peso_, modelo, passou):
 #   'claude'   a PERGUNTA DIFÍCIL (pesada, ou de programação): o Claude que pensa, direto (o Groq não gasta a cota dele à toa);
 #   'conversa' a conversa simples: o Groq (soma).
 # A régua é o peso (a lista de palavras): é o primeiro aluno da ESCOLA DA ESCADA (parte 4). Para o CLIENTE, o Claude fica no Haiku.
-_ORDEM = re.compile(r'^\W*(?:argus\W+)?(?:(?:por favor|pf|porfa)\W+)?(?:me\s+)?(implement|consert|corri[gj]|mud[ae]\b|muda\b|troqu|troca\b|refa[zç]|arrum|'
-                    r'organiz|ajust|cri[ae]\b|fa[cç]a\b|faz\b|apag|tir[ae]\b|coloqu|coloca\b|p[oõ]e\b|adicion|acrescent|publi[cq]|instal|configur|'
-                    r'atualiz|limp[ae]\b|confer[ei]\b|test[ae]\b|rod[ae]\b|abr[ae]\b|ger[ae]\b|prepar|escrev|edit|commit)', re.I)
 CLIENTE_ATE = ('Haiku',)
 def decide(mensagem, robo='argus', para='dono'):
     """→ (o caminho, o peso): 'argus' · 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
