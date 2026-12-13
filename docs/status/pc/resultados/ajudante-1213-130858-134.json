@@ -19,8 +19,11 @@
   "ajudante-1213-130858-134": "sonnet",
   "pc-1213-161252-637": "opus"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa do app tem 173 linhas de tela. — TÉCNICO: o AJUDANTE (sonnet) contou 173 linhas de `docs/APP-MAPA.md` que começam com '|'. O mesmo olho no opus e um `grep -c '^|'` deram 173 também. A conferência passou (\"o opus confirmou os números\").",
+ "fim": "2026-12-13 13:35:17",
+ "conferencia": "o opus confirmou os números (173)"
 }
