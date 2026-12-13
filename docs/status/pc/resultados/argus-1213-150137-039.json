@@ -1,0 +1,26 @@
+{
+ "id": "argus-1213-150137-039",
+ "papel": "ARGUS",
+ "quem": "ARGUS",
+ "commit": "59ddfefa446da6bad7c76897cde2999ada57e6bc",
+ "ramo": "pc/argus/argus-1213-150137-039",
+ "pedido_em": "2026-12-13 15:01:37",
+ "comeco": "2026-12-13 15:01:46",
+ "onde": "pc",
+ "argus": [
+  "argus-1213-145754-320",
+  "argus-1213-150137-039"
+ ],
+ "continua": "2732bb58-0d30-4244-a586-bb687ef7494b",
+ "sessao": "continua (3 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "argus-1213-145754-320": "haiku",
+  "argus-1213-150137-039": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 0.0,
+ "gasto_hoje_usd": 0.0
+}

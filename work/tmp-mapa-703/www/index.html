@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1216">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>LaFouch</title>
+
+<style id="lfiCss">
+#lfIntro{position:fixed;inset:0;z-index:99999;background:#0f1216;display:flex;align-items:center;justify-content:center;animation:lfiOut .8s 3.1s ease forwards;--lg:url(logo-app.png)}
+#lfIntro .il{position:relative;width:min(78vw,360px);aspect-ratio:720/452}
+#lfIntro i{position:absolute;inset:0;background:var(--lg) center/contain no-repeat}
+#lfIntro .la{clip-path:inset(0 0 100% 0);animation:lfi1 1.2s .2s cubic-bezier(.3,.7,.2,1) forwards}
+#lfIntro .lb{clip-path:inset(54% 100% 13% 0);animation:lfi2 1s 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+#lfIntro .lc{clip-path:inset(90% 0 0 0);opacity:0;animation:lfi3 .8s 2s ease forwards}
+@keyframes lfi1{to{clip-path:inset(0 0 48% 0)}}@keyframes lfi2{to{clip-path:inset(54% 0 13% 0)}}@keyframes lfi3{to{opacity:1}}
+@keyframes lfiOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#lfIntro{animation-duration:.01s;animation-delay:.8s}#lfIntro i{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<link rel="stylesheet" href="style.css">
+<div id="lfIntro" aria-hidden="true"><div class="il"><i class="la"></i><i class="lb"></i><i class="lc"></i></div></div>
+<script>/*INTRO*/(function(){var e=document.getElementById('lfIntro'),r=function(){if(e&&e.parentNode)e.remove()};try{if(sessionStorage.getItem('lf_ni')){sessionStorage.removeItem('lf_ni');r()}}catch(x){}setTimeout(r,4300)})();</script>
+<div id="lockScr" hidden role="dialog" aria-modal="true" aria-label="App bloqueado">
+  <h1 id="lockT">La Fouch</h1>
+  <div class="hint" id="lockM" role="status"></div>
+  <input class="in" id="lockPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN" aria-label="PIN" style="max-width:220px;text-align:center;font-size:24px">
+  <button class="go" id="lockGo" style="max-width:220px">Entrar</button>
+  <button class="mini" id="lockBio" hidden>Usar digital ou rosto</button>
+  <button class="chip" id="lockCancel" hidden>Cancelar</button>
+</div>
+<div class="wrap">
+  <div class="top logo-top">
+    <button type="button" class="sino" id="sino" data-act="view" data-id="notif" aria-label="Notificações"></button>
+    <div class="brand"><img class="lg-e" src="logo-app.png" alt="La Fouch - Tudo em Óculos"></div>
+  </div>
+  <nav class="mainnav" id="mainnav" aria-label="Seções"></nav>
+  <div class="gtabs" id="grpTabs" hidden role="group" aria-label="Telas do grupo"></div>
+<div id="pinModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pinMT"><div class="modal-box" style="max-width:420px;margin-top:12vh">
+  <div><h2 id="pinMT" style="margin:0;font-size:18px">PIN de emergência</h2><div class="hint" id="pinMH" style="margin:6px 0 0"></div></div>
+  <input class="in" id="pinM1" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (4 números)" autocomplete="off" aria-label="PIN">
+  <input class="in" id="pinM2" type="password" inputmode="numeric" maxlength="4" placeholder="Repita o PIN" autocomplete="off" aria-label="Repita o PIN">
+  <div class="note n-warn" id="pinME" role="alert" hidden></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="chip" id="pinMC" type="button">Cancelar</button><button class="chip on" id="pinMOk" type="button">Criar e ativar</button></div>
+</div></div>
+<div id="dscModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Desconto"><div class="modal-box" id="dscBox" style="max-width:480px"></div></div>
+<div id="descModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Descrição das peças"><div class="modal-box" id="descBox" style="max-width:560px"></div></div>
+<div id="lotModal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Editar lote"><div class="modal-box" id="lotModalBox" style="max-width:480px"></div></div>
+<div id="addModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="addTitle">
+ <div class="modal-box">
+  <div class="mhead" style="align-items:flex-start"><div class="mheadL" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><button class="tab ibtn" id="addBack" type="button" hidden aria-label="Voltar" title="Voltar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="addTitle" style="margin:0;font-size:18px">Adicionar</h2></div><button class="tab" id="addClose" type="button">Fechar</button></div>
+  <div id="addMenu" class="col" style="gap:16px">
+    <div id="addPhotoB"><div id="addRasc" hidden style="margin-bottom:10px"></div>
+      <div class="adTiles"><button class="adTile" id="btnLeitor" type="button" aria-label="Ler haste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 9h10M7 12h7M7 15h9"/></svg><b>Ler haste</b></button><button class="adTile" id="btnFoto" type="button" aria-label="Foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Foto</b></button></div>
+      <div id="addDeNovo" hidden></div></div>
+    <div id="addMenuB" class="adLista">
+      <button class="adRow" id="addToLote" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><span>Chegou mercadoria</span><svg class="adSeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="adRow" id="addToMan" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Preencher à mão</span><svg class="adSeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div id="addLoteB" class="col" style="gap:16px"><div><div class="lbl">Começar por uma foto</div>
+      <div class="addpick"><button class="go" id="btnLotFoto" type="button" aria-label="Abrir a câmera"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Câmera</button></div>
+      <input type="file" id="fileL" accept="image/*" capture="environment" hidden><input type="file" id="fileLG" accept="image/*" hidden>
+      <div id="lotMsg" role="status" style="font-size:14px;margin-top:8px"></div>
+      <div class="hint" style="margin-top:8px">O app lê a nota do lote (quantidade, custo por peça, tipo) e preenche o cadastro. Você confere antes de criar.</div></div>
+    <div id="lotForm"></div></div>
+    <div id="addQuickB" class="col" hidden></div>
+    <div id="addProdRest" class="col" style="gap:16px">
+    <div><div class="lbl">Tipo de produto</div><div class="tabs" id="mTipos" role="group" aria-label="Tipo do produto a adicionar"></div><div id="mTipoNew"></div></div>
+      <div class="tabs" hidden><button class="tab" id="mV">Vender</button><button class="tab" id="mE">Dar entrada</button></div>
+      <div class="hint" id="pc" style="margin:0"></div>
+
+      <div id="vBox"><div class="lbl">Peça</div><div class="nav" id="vLines"></div></div>
+
+      <div id="eBox" class="col" hidden>
+        <div id="eCloneB" class="col" hidden style="gap:6px;margin-bottom:10px"></div>
+        <div id="eNomeB" style="margin-bottom:10px"><div class="lbl">Nome do produto <span class="hint" style="display:inline;margin:0">(opcional)</span></div><input class="in" id="eNome" placeholder="Ex.: Gatinho preto fosco" maxlength="60"></div>
+        <div class="erow2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="lbl" id="eRefL">Código da haste</div><input class="in" id="eRef" placeholder="Ex.: SP57765"><div class="hint" id="eRefH" style="color:var(--ok)"></div></div>
+        <div id="eMedB"><div class="lbl">Medidas</div><input class="in" id="eMed" placeholder="Ex.: 53□18-140"></div></div>
+        <div id="eGrauB"><div class="lbl">Grau (como está na peça)</div><input class="in" id="eGrau" placeholder="Ex.: +175"><div class="hint" id="eGrauH"></div></div>
+        <div id="eVarB"><div class="lbl" id="eVarL">Classificação de cor (C1 a C6)</div><div class="nav" id="eVars"></div></div>
+        <div class="descp"><div class="lbl">Descrição do produto <span class="hint" style="display:inline;margin:0">(opcional)</span></div><textarea class="in" id="eDescP" rows="3" placeholder="Ex.: Armação de acetato verde, haste larga, formato diferente" maxlength="200"></textarea><div class="hint" id="eDescPH">Escreva o que ajuda a reconhecer o produto (cor, material, detalhes). Ao tirar a foto, o app sugere sozinho.</div></div><div id="eFmtB"><div class="lbl">Formato</div><div class="nav" id="eFmts"></div><div id="eFmtNew"></div></div>
+        <div><div class="lbl" id="eCorL">Cor</div><div class="sel"><span class="dot" id="eDot" style="width:22px;height:22px"></span><input class="in" id="eCor" placeholder="Ex.: Bege translúcido"></div><div class="nav" id="eCorChips" style="margin-top:8px"></div><div id="eCorNew"></div></div>
+      </div>
+
+      <div id="eCustoB"><div class="lbl">Custo por peça (US$)</div><input class="in" id="eCusto" inputmode="decimal" placeholder="Ex.: 0,50"><div class="hint" id="eCustoH"></div></div>
+      <div id="ePkgB" class="gone"><details id="ePkgD"><summary class="lbl" style="cursor:pointer;margin:0">Entrada por pacote</summary><div class="col" style="gap:10px;margin-top:8px">
+        <div><div class="hint" style="margin:0 0 4px">Peças por pacote</div><div class="nav" id="pkChips"></div><input class="in" id="pkN" inputmode="numeric" placeholder="Outra quantidade" style="max-width:180px;margin-top:8px"></div>
+        <div class="erow2" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="hint" style="margin:0 0 4px">Nº de pacotes</div><input class="in" id="pkQ" inputmode="numeric" placeholder="1"></div><div><div class="hint" style="margin:0 0 4px">Custo do pacote (US$)</div><input class="in" id="pkC" inputmode="decimal" placeholder="Ex.: 12,00"></div></div>
+        <div class="note n-info" id="pkH" hidden></div><button class="chip on" id="pkGo" type="button" style="align-self:flex-start">Usar nestes valores</button></div></details></div>
+      <div id="eFaixaB"><div class="lbl">Faixa</div><div class="nav" id="eFaixas"></div></div>
+      <div id="eLoteB" hidden><div class="lbl">Lote de origem</div><div class="nav" id="eLote"></div></div>
+      <div><div class="lbl">Quantidade</div>
+        <div class="sel"><button class="step" id="mn" aria-label="Diminuir quantidade">−</button><input class="in" id="qv" type="text" inputmode="numeric" autocomplete="off" aria-label="Quantidade" style="width:84px;min-height:48px;text-align:center;font-size:24px;font-weight:800;padding:0 6px"><button class="step" id="pl" aria-label="Aumentar quantidade">+</button></div></div>
+
+      <div id="st" role="status"></div>
+      <button class="go" id="go"></button>
+
+    </div>
+    <div id="emsg" role="status" style="color:var(--ok);font-size:14px"></div>
+  </div>
+  <section class="card col" id="photoCard" hidden aria-label="Confirmar foto da peça">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font-size:16px">Confirmar foto da peça</h2><button class="tab" id="phCancel" type="button">Cancelar</button></div>
+    <div class="phgrid">
+      <img id="phImg" class="phimg" alt="Foto da peça tirada agora">
+      <div class="col">
+        <div id="phRead" class="note n-info" hidden role="status"></div>
+        <button class="tab" id="phSplit" type="button" hidden></button>
+        <div class="tabs"><button class="mini" id="phCodeBtn" type="button" aria-label="Leitor de código"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:6px"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>Leitor: ler o código da haste</button><input type="file" id="phCodeFile" accept="image/*" capture="environment" hidden></div>
+        <div id="phMatch" class="note"></div>
+        <details id="phMais" class="mais"><summary>Mais detalhes (opcional)</summary><div class="col" style="gap:10px;margin-top:10px"><div><div class="lbl">Nome do produto <span class="hint" style="display:inline;margin:0">(opcional)</span></div><input class="in" id="phNome" placeholder="Ex.: Gatinho preto fosco" maxlength="60"></div>
+        <div id="phIdent" class="col" style="gap:10px"></div><div class="descp"><div class="lbl">Descrição do produto <span class="hint" style="display:inline;margin:0">(opcional)</span></div><textarea class="in" id="phDescP" rows="3" placeholder="Ex.: Armação de acetato verde, haste larga, formato diferente" maxlength="200"></textarea><div class="hint" id="phDescPH">Sugerida a partir da foto. Confira e corrija se precisar.</div></div>
+        </div></details>
+        <div id="phSimilar" class="col" hidden style="gap:8px"></div>
+        <div><div class="lbl">Código da haste</div><input class="in" id="phRef" placeholder="Ex.: SP57765, BR44118 ou CX012"><div class="hint" id="phRefH">Se a foto tiver o código, o app tenta ler sozinho. Confira sempre.</div></div>
+        <div id="phTipoB" hidden><div class="lbl">Tipo do produto novo</div><div class="nav" id="phTipos"></div></div>
+        <div><div class="lbl">Cor desta variação</div><div class="sel"><span class="dot" id="phDot" style="width:22px;height:22px"></span><input class="in" id="phCor" placeholder="Ex.: Bege translúcido"></div><div class="nav" id="phCorChips" style="margin-top:8px"></div><div id="phCorNew"></div><div class="hint" id="phCorH"></div></div>
+        <div id="phFmtB" class="gone"><div class="lbl">Formato (referência nova)</div><div class="nav" id="phFmts"></div><div id="phFmtNew"></div></div>
+        <div id="phGrauB"><div class="lbl">Grau (como está na peça)</div><input class="in" id="phGrau" placeholder="Ex.: +175"><div class="hint" id="phGrauH"></div></div>
+        <div id="phVarB"><div class="lbl">Classificação de cor (C1 a C6) e medidas</div><div class="nav" id="phVars" style="margin-bottom:8px"></div><input class="in" id="phMed" placeholder="Medidas, ex.: 53□18-140"></div>
+        <div id="phNotB" class="gone"><div class="lbl">Detalhes lidos da etiqueta (vão para a descrição)</div><input class="in" id="phNotas" placeholder="Ex.: Clip-on · Alumínio"></div>
+        <div id="phCustoB"><div class="lbl">Custo por peça (US$)</div><input class="in" id="phCusto" inputmode="decimal" placeholder="Ex.: 0,50"><div class="hint" id="phCustoH"></div></div>
+        <div id="phLoteB" hidden><div class="lbl">Lote de origem</div><div class="nav" id="phLote"></div></div>
+        <div id="phQB"><div class="lbl">Quantidade que entra no estoque</div><div class="sel"><button class="step" id="phMn" type="button" aria-label="Diminuir quantidade">−</button><input class="in" id="phQ" type="text" inputmode="numeric" autocomplete="off" aria-label="Quantidade que entra no estoque" style="width:84px;min-height:48px;text-align:center;font-size:24px;font-weight:800;padding:0 6px"><button class="step" id="phPl" type="button" aria-label="Aumentar quantidade">+</button></div></div>
+        <div id="phErr" role="status" class="note n-bad" hidden></div>
+        <button class="go" id="phOk" type="button">Confirmar e adicionar</button>
+        <button class="tab" id="phNext" type="button">Salvar e próxima cor</button>
+      </div>
+    </div>
+  </section>
+  <section class="card col" id="batchCard" hidden aria-label="Várias peças na foto">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font-size:16px">Várias peças na foto</h2><button class="tab" id="bCancel" type="button">Cancelar</button></div>
+    <div id="bInfo" class="note n-info" role="status"></div>
+    <div><div class="lbl">Nome do produto <span class="hint" style="display:inline;margin:0">(opcional)</span></div><input class="in" id="bNome" placeholder="Ex.: Gatinho preto fosco" maxlength="60"></div>
+    <div><div class="lbl">Código (o que fica na haste)</div><input class="in" id="bRef" placeholder="Ex.: PA-2867"></div>
+    <div><div class="lbl">Tipo</div><div class="nav" id="bTipos"></div></div>
+    <div id="bFmtB"><div class="lbl">Formato (referência nova)</div><div class="nav" id="bFmts"></div></div>
+    <div><div class="lbl">Medidas (opcional)</div><input class="in" id="bMed" placeholder="Ex.: 53□18-140"></div>
+    <div id="bCustoB"><div class="lbl">Custo por peça (US$)</div><input class="in" id="bCusto" inputmode="decimal" placeholder="Ex.: 0,50"><div class="hint" id="bCustoH"></div></div>
+    <div id="bLoteB" hidden><div class="lbl">Lote de origem</div><div class="nav" id="bLote"></div></div>
+    <div id="bList" class="col"></div>
+    <div id="bErr" role="status" class="note n-bad" hidden></div>
+    <button class="go" id="bOk" type="button">Adicionar peças marcadas</button>
+  </section>
+ </div>
+</div>
+
+
+  <div id="v-inicio" class="view"></div>
+  <div id="v-dash" class="view"></div>
+  <div id="v-ped" class="view" hidden></div>
+  <div id="v-onl" class="view" hidden></div>
+  <div id="v-clientes" class="view" hidden></div>
+  <div id="v-notif" class="view" hidden></div>
+  <div id="v-mesa" class="view" hidden></div>
+  <div id="v-robo" class="view" hidden></div>
+  <div id="v-central" class="view" hidden></div>
+  <div id="v-caso" class="view" hidden></div>
+  <div id="v-voz" class="view" hidden></div>
+  <div id="v-argus" class="view" hidden></div>
+  <div id="v-argcam" class="view" hidden></div>
+  <div id="v-argfotos" class="view" hidden></div>
+  <div id="v-argpend" class="view" hidden></div>
+  <div id="v-reucam" class="view" hidden></div>
+  <div id="v-caixa" class="view"></div>
+  <div id="v-desp" class="view"></div>
+  <div id="v-fx" class="view"></div>
+  <div id="v-hist" class="view"></div>
+  <div id="v-ajustes" class="view" hidden></div>
+  <div id="v-dia" class="view" hidden></div>
+  <div id="v-vendas" class="view" hidden>
+    <div class="nav uniTabs" id="uniV" role="group" aria-label="Seções de produtos" style="margin:4px 0 8px"></div>
+    <div class="top"><div><h1 style="margin:0">Catálogo</h1><div class="crumb">Escolha a peça e venda.</div></div></div>
+    <div class="main">
+      <section class="card col" id="vListCard" aria-label="Escolher a peça">
+        <div style="display:flex;gap:10px;align-items:flex-start"><div id="vTabBar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;min-width:0"></div><button type="button" class="ic wa" id="vWa" data-act="tabenviar" aria-label="Enviar no WhatsApp" title="Enviar no WhatsApp"></button></div><div><input class="in" id="vq" placeholder="Código, nome, cor, grau, formato, medida…" style="max-width:420px" autocomplete="off"></div>
+        <div id="vMoedaBar" style="display:flex;gap:8px;align-items:center" role="group" aria-label="Moeda dos preços"></div><div class="hint" id="vMoedaHint" hidden style="margin:-4px 0 0"></div>
+        <div id="vFiltPanel" hidden class="col" style="gap:10px"><div id="vProdB"><div class="lbl">Produto</div><div class="nav" id="vTabs" role="group" aria-label="Produto"></div></div><div id="vGradesB" hidden><div class="lbl">Grau que o cliente pede</div><div class="gradechips" id="vGrades" role="group" aria-label="Grau"></div></div><div id="vFaixaB" hidden><div class="lbl">Faixa</div><div class="nav" id="vFaixas" role="group" aria-label="Filtrar por faixa"></div></div></div>
+        <div class="list" id="vRows"></div>
+        <div id="vLinesB" hidden><div class="lbl" id="vProdL"></div><div class="nav" id="sLines"></div></div>
+      </section>
+      <section class="card col" id="vDetail" hidden aria-label="Produto"></section>
+      <section class="card col" id="vSaleCard" hidden aria-label="Venda">
+        <div id="pagHead" hidden><div style="display:flex;align-items:center;gap:10px"><button type="button" class="chip" data-act="cartvolta" aria-label="Voltar ao pedido" style="min-height:42px;width:42px;padding:0;justify-content:center;font-size:20px;flex:0 0 auto">←</button><h2 style="margin:0;font-size:20px">Pagamento</h2></div></div>
+        <div class="hint" id="spc" style="margin:0"></div>
+        <div id="qtyB"><div class="lbl">Quantidade</div>
+          <div class="sel"><button class="step" id="smn" aria-label="Diminuir quantidade">−</button><input class="in" id="sqv" type="text" inputmode="numeric" autocomplete="off" aria-label="Quantidade" style="width:84px;min-height:48px;text-align:center;font-size:24px;font-weight:800;padding:0 6px"><button class="step" id="spl" aria-label="Aumentar quantidade">+</button></div></div>
+        <div id="sst" role="status"></div>
+      <div id="sumB" class="col" style="gap:12px">
+        <div class="sum"><span class="hint" style="margin:0" id="unit"></span><b style="font-size:22px" id="tot"></b></div>
+        <div id="payB" class="col" style="gap:12px">
+        <div id="brB" hidden><div class="lbl">Brinde</div><div class="nav" id="brChips"></div></div>
+        <div><div class="lbl">Pagamento</div><div class="trk" id="formaChips" role="group" aria-label="Forma de pagamento"></div><div class="hint esHt" id="formaTx" hidden></div></div>
+        <div><div class="lbl">Recebido em</div><div class="trk" id="moedas" role="group" aria-label="Moeda recebida"></div></div>
+        <div><div class="lbl">Valor recebido</div><input class="in" id="recIn" inputmode="decimal" data-in="rec" aria-label="Valor recebido"><div class="hint" id="recH" role="status"></div></div>
+        <div id="cliPickB"><div class="lbl">Cliente (opcional)</div><div id="cliPick" class="col" style="gap:8px"></div></div>
+        <div id="pagMixB" class="col" style="gap:10px">
+          <div id="rate1B" hidden><div class="lbl">Câmbio desta moeda (opcional)</div><input class="in" id="rate1In" inputmode="numeric" aria-label="Câmbio desta moeda em guaranis" autocomplete="off"></div>
+          <div id="pmExtra" class="col" style="gap:10px"></div>
+          <div class="hint" id="pmRes" role="status" style="margin:0"></div>
+          <div id="trocoB" class="col" style="gap:10px" hidden><div class="lbl">Troco devolvido</div><div class="nav" id="trChips"></div><div class="col" id="trRows" style="gap:10px"></div><div class="hint" id="trH" role="status" style="margin:0"></div><div class="note n-warn" id="trW" hidden></div></div>
+        </div>
+        <div id="pisoSt" role="status"></div>
+        </div>
+      </div>
+        <button class="go" id="sCartAdd" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-5px;margin-right:8px"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Adicionar pedido</button>
+        <button class="go" id="sgo">Finalizar venda</button>
+        <button type="button" class="esMais" id="pagMais" data-act="cartclose" hidden>+ Adicionar outra peça ao pedido</button>
+        <div id="vmsg" role="status" style="color:var(--ok);font-size:14px"></div>
+      </section>
+    </div>
+  <section class="card col" id="splitCard" hidden aria-label="Divisão da venda">
+    <div class="splitHd"><span class="okMini" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 style="margin:0;font-size:16px;flex:1">Para onde foi o dinheiro desta venda</h2><button type="button" class="tab ibtn" id="splitX" aria-label="Fechar">✕</button></div>
+      <div class="hint" id="splitH" style="margin:-4px 0 0"></div>
+    <div class="bar" id="splitBar"></div>
+    <div class="split" id="splitRows"></div>
+    <div class="note n-info" id="splitNote"></div>
+    <div class="hint">Valores de exemplo: câmbio G$ 6.500 por dólar, contas mensais divididas pelo volume típico. O app real usa o câmbio do dia e as suas contas.</div>
+  </section>
+  </div>
+  <div id="v-estoque" class="view">
+
+  <div class="top">
+    <div><h1>Inventário</h1><div class="crumb" id="crumb"></div></div>
+    <div class="tabs"><button class="pl78" id="btnAdd" type="button" aria-label="Adicionar" style="margin:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><input type="file" id="file" accept="image/*" capture="environment" hidden><input type="file" id="fileG" accept="image/*" hidden></div>
+  </div>
+
+  <div id="msg" role="status" style="color:var(--ok);font-size:14px"></div>
+
+  <div class="nav" id="eTabs" role="group" aria-label="Seções do inventário" style="margin:4px 0 8px"></div>
+  <section class="card col" id="mapaB" hidden aria-label="Mapa de graus" style="margin-bottom:12px"></section>
+  <section class="card col" id="repoView" hidden aria-label="Reposição" style="margin-bottom:12px"></section>
+  <section class="kpis" id="kpisE" aria-label="Resumo">
+    <button class="kpi" id="kCont" type="button" aria-pressed="false" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="lbl">Em estoque (filtro) ›</div><b id="k1" style="color:var(--ok)"></b><div class="hint" hidden></div></button>
+    <div class="kpi"><div class="lbl">Referências</div><b id="k2"></b></div>
+    <button class="kpi" id="kLot" type="button" hidden aria-pressed="false" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="lbl">Lotes pendentes</div><b id="kLotN" style="color:var(--accent-fg)"></b><div class="hint" id="kLotH">lotes com peças por detalhar · toque para ver</div></button>
+  </section>
+
+
+
+
+
+
+
+
+  <div class="main" style="grid-template-columns:minmax(0,1fr)">
+    <section class="card col" id="contCard" hidden aria-label="Contagem de estoque"></section>
+    <section class="card" id="listCard" aria-label="Lista do estoque">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0;font-size:16px" id="lt"></h2><button class="chip" id="btnSelP" type="button" aria-pressed="false" style="margin-left:auto">Selecionar</button><button class="trash" id="btnTrashP" type="button" aria-label="Excluir um produto" title="Excluir um produto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button></div>
+      <div class="hint" id="lh" style="margin:2px 0 0"></div>
+  <div class="col" aria-label="Filtros" style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    
+    <div style="display:flex;gap:8px;align-items:center;max-width:480px"><div style="position:relative;flex:1 1 auto"><input class="in" id="q" placeholder="Peça, código, cor…" aria-label="Buscar produto" style="width:100%;padding-right:42px" autocomplete="off"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);opacity:.6;pointer-events:none"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><button class="chip" id="btnFilt" type="button" aria-pressed="false" aria-label="Filtros e ordem" title="Filtros e ordem" style="min-height:44px;width:48px;padding:0;justify-content:center;flex:0 0 auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8Z"/></svg></button></div>
+    <div id="fsum" role="status" aria-live="polite" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
+    <div id="filtPanel" hidden><div id="filtBox" role="dialog" aria-modal="true" aria-label="Filtros e ordem" class="col" style="gap:12px"><div><div class="lbl">Ordem</div><div class="nav" id="sortChips"></div></div><div id="fFaixaB" hidden><div class="lbl">Faixa</div><div class="nav" id="fFaixas"></div></div>  <section class="col" style="gap:10px;padding:0;border:0;background:none;box-shadow:none" aria-label="Tipo de produto">
+      <div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="lbl" style="margin:0">Tipo de produto</div><button class="chip" id="btnMulti" type="button" aria-pressed="false" style="min-height:32px;height:32px;padding:0 12px;font-size:12px;margin-left:4px">Selecionar vários</button><button class="trash" id="btnTrash" hidden style="margin-left:auto" type="button" aria-label="Excluir um tipo" title="Excluir um tipo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button></div><div class="tabs" id="tipos" style="margin-top:8px" role="group" aria-label="Tipo de produto"></div>
+      <div class="sel" id="tipoAdd" hidden style="margin-top:10px;flex-wrap:wrap"><input class="in" id="tNome" placeholder="Nome do tipo (ex.: Estojos)" style="flex:1 1 180px;width:auto"><input id="tCusto" type="hidden" value=""><button class="mini" id="btnAddTipo" type="button">Criar tipo</button></div>
+      <div id="tipoDel" role="status" hidden></div><div class="hint" id="tipoH" role="status" hidden></div></div>
+      <div class="hint" id="tipoSum" hidden style="margin:0"></div>
+      <div><div class="lbl">Formato</div><div class="nav" id="fmts"></div>
+      <div class="sel" id="fmtAdd" hidden style="margin-top:10px;flex-wrap:wrap"><input class="in" id="newFmt" placeholder="Nome do formato (ex.: Oval)" style="flex:1 1 200px;width:auto"><button class="mini" id="btnAddFmt">Adicionar formato</button></div></div>
+    </section><div style="display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--panel2);padding-top:8px"><button id="filtApply" type="button" style="min-height:44px;padding:0 20px;border-radius:10px;background:#3a4556;border:1px solid #4b586c;color:#fff;font-size:14px;font-weight:600">Ok</button><button id="filtCancel" type="button" style="min-height:44px;padding:0 18px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--sub);font-size:14px">Cancelar</button></div></div></div>
+    <div hidden id="corFilt"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="lbl" style="margin:0">Cor (nome real da peça)</div><button class="mini" id="btnManCor" type="button">Gerenciar cores</button></div><div class="nav" id="cores" style="margin-top:8px"></div>
+      <div id="palMan" hidden><div class="sel" style="margin-top:10px;flex-wrap:wrap"><input type="color" id="palHex" value="#4a6fa5" aria-label="Tom da nova cor" style="width:48px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);padding:2px"><input class="in" id="palName" placeholder="Nova cor (ex.: Azul marinho)" style="flex:1 1 200px;width:auto"><button class="mini" id="palAdd" type="button">Adicionar cor</button></div>
+      <div class="hint" id="palH" role="status">Aqui você cria e remove cores. Uma cor só sai quando não tem nenhuma peça em estoque, em nenhum tipo.</div></div></div>
+  </div>
+      <div id="prodDel" hidden></div>
+      <div class="list" id="rows"></div>
+      <div class="hint" style="margin-top:14px"><span class="cell zero">Esgotado</span> some do catálogo · <span class="cell low">2</span> baixo, repor</div>
+    </section>
+    <div id="lotView" class="col" hidden style="gap:12px"></div>
+
+
+  </div>
+
+
+
+  <section class="card col" id="detail" hidden aria-label="Catálogo do produto"></section>
+
+  <div id="lotes" class="col" style="gap:12px"></div>
+  </div>
+</div>
+
+<section id="notaOv" class="catov" aria-label="Venda registrada" hidden></section>
+  <div id="notaCf" class="notacf" hidden></div>
+  <div id="notaPrint" aria-hidden="true"></div>
+  <script src="app.js"></script>
+
