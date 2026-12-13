@@ -39,7 +39,7 @@ work/stella/
 | cerebro/leitor/juncao.py | monta | → comunica/ |
 | central/quem.py | entende (para quem é a frase) | → comunica/ (as sessões e a mesa usam: precisa do sim do dono — já era assim na parte 2) |
 | ferramentas/voz/geracao/fala.py (o estúdio) | expressa (a voz) | → comunica/ |
-| ferramentas/voz/geracao/{chatterbox_fala, desenho, troca, fonemas, prosodia, melodia} | expressa: as fases de teste da voz | ? quais ainda servem — o estúdio de 10/12 usa só o Chatterbox; as outras podem ser material da escola ou obsoletas |
+| ferramentas/voz/geracao/{chatterbox_fala, desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes e o material da escola (corrigido 20:06: fonemas e prosodia.acabamento estão em uso pela régua e pelo estúdio; o desenho e a troca fizeram o timbre e o áudio-modelo — servem aos robôs que vão nascer) | → comunica/ (ficam todas) |
 | ferramentas/voz/regua/{confere, sons, ritmo, medidas, natural, regua_forte, estudo} | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
 | ferramentas/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
 | ferramentas/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
@@ -53,7 +53,7 @@ work/stella/
 | Arquivo | Estado |
 |---|---|
 | memoria/conversa.py, planos.py, indice.py, camadas.py, caderno.py, ata.py, conhecimentos/gera.py | → cerebro/guarda/ (só o endereço) |
-| memoria/tira_licao.py | ? um conserto de uma vez (10/12): se já rodou, vai para obsoletos |
+| memoria/tira_licao.py | → obsoletos (dono 13/12 20:06: sim; o jeito normal hoje é "Argus, esquece: …") |
 | memoria/aprende.py (720 linhas) | ✗ metade é guardar (as lições, as fichas, a resposta pronta) e metade é APRENDER (o caso, o veredito do dono, o rascunho da lição): a parte de aprender vai à escola |
 | base/guarda.py | ✓ fica (a porta da nuvem, na base) |
 
@@ -103,7 +103,7 @@ work/stella/
 | central/vigia.py | o corpo dos robôs (atende a conversa na mesa) | ✓ fica; a ordem dentro do atende segue o circuito (ver 3) |
 | central/lugar.py, casa_nuvem.py, nuvem/mesa.py, video.py | o corpo no PC e na nuvem, as câmeras | ✓ |
 | central/trabalho.py (fora a hierarquia) | os olhos (as sessões no PC e na nuvem) | ✓ |
-| cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ? não tem peça no circuito: é o plantão dizendo ao cérebro "aconteceu o motivo X". Proposta: fica no cérebro como a porta de entrada dos motivos, e o circuito ganha a linha plantão → cérebro |
+| cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ✓ fica no cérebro, a porta dos motivos (dono 13/12 20:06: sim); o circuito ganha a linha plantão → cérebro |
 | robos/argus/* | o Argus e os olhos (o ofício dele: conferir o app e o site) | ✓ |
 | robos/argus/motor/olho_tela.py | a sua tela ao vivo (parte 6) | ✓ |
 | robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ? os .py do Semp são esboços de telas de 20/11 (fazem quadros, não trabalham): são do robô ou obsoletos? |
