@@ -1,0 +1,9 @@
+{
+ "id": "argus-1213-145711-870",
+ "papel": "ARGUS",
+ "tarefa": "MAPA VIVO da versão 703 do Teste: baixe o app publicado (https://lafouch-teste.web.app/www-703.zip), abra numa pasta temporária, sirva numa porta livre (python3 -m http.server) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 703`; faça commit só de work/stella/robos/argus/dados/mapa_vivo_app.json em main e push (sem forçar). Não mexe em mais nada.",
+ "commit": "317f42b5929ecadc291cbfe5c521e18a7fd9d096",
+ "quem": "ARGUS",
+ "em": "2026-12-13 14:57:11",
+ "modelo": "haiku"
+}
