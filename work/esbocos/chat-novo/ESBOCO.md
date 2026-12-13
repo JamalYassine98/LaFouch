@@ -68,6 +68,13 @@ AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço
    anel na cor do estado. Vídeo 5-stella-mesa.mp4 (Hoje × Proposta, com o movimento: o globo continua com as variações de tamanho).
    E O GLOBO (dono 21:25: "descer só um pouco mais o globo, e aumentar o tamanho dele"): o globo 14% maior (GLOBO 1,4 → 1,6) e mais
    baixo (o centro 3,6 → 3,35); o feixe e a cruz acompanham (saem das mesmas medidas). A mesa e os robôs não mudam.
-5. AS CENAS DO FLOW NOS RETRATOS (dono 21:20: "implementar as animações que a gente elaborou no google flow"; regras aprovadas 29/11 e
-   as do Argus 02/12): ouvindo · pensando (o Argus: conferindo) · contente (o Titan: satisfeito) — esboço próprio a seguir.
-6. O ROSTO DO ARGUS NO ESCRITÓRIO (dono 21:20): tocar no rostinho do canto = o retrato grande (o de parado); tocar no retrato = as câmeras.
+5. AS CENAS DO FLOW NOS RETRATOS (dono 21:20; regras aprovadas 29/11 e as do Argus 02/12) — 6-cenas-e-rosto.mp4 + 6-cenas-zoom.mp4,
+   MONTÁVEL (6-mudanca.patch sobre a v693, no app real): cada robô toca as cenas por ESTADO — parado (a vida em repouso) · ao receber
+   o pedido OUVE uma vez e depois PENSA até responder (o Argus: conferindo) · respondeu = CONTENTE (o Titan: satisfeito) e os outros
+   OUVEM uma vez · depois volta ao parado. A troca é sempre no fim da cena que está tocando (todas começam e terminam no mesmo quadro
+   neutro: nunca pula). Os vídeos do Flow (work/stella/robos/<robô>/identidade/videos) reduzidos a 256 px como os de hoje (14–40 KB cada).
+   A Elia só tem o parado. Reduzir movimento = o retrato parado.
+6. O ROSTO DO ARGUS NO ESCRITÓRIO (dono 21:20): tocar no rostinho do canto = o retrato grande (o de quando ele está livre); tocar no
+   retrato = as câmeras de volta; livre de novo, a escolha some (o retrato de sempre). No mesmo vídeo, no fim.
+ACHADO (fora do pedido, para o dono decidir depois): dois módulos do app usam o mesmo nome `ML` (a cena da Stella e o modo cliente da
+loja) — o segundo sobrescreve o primeiro ao abrir; hoje funciona por sorte. As cenas novas não dependem dele (MS_EST).

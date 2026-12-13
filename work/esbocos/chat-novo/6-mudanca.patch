@@ -1,0 +1,221 @@
+diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
+index f6b78d95f..1ac444d24 100644
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -300,8 +300,19 @@
+   // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
+   var ML = { mod: null, cena: null, ant: null };
+   // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
+-  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
+-  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
++  // AS CENAS DO FLOW (regras aprovadas 29/11 19:20 "valem para todos"; dono 12/12 21:20: "implementar as animações que a gente elaborou
++  // no google flow"): cada robô, as cenas por ESTADO — parado (a vida em repouso) · ouvindo · pensando (o Argus: conferindo) · contente
++  // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
++  var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
++  var VIDA = { argus: { parado: [VI('argus', 'calmo')], ouvindo: [VI('argus', 'ouvindo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
++  ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
++  // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
++  // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
++  var MS_EST = {};
++  function mesaCena(k, base, fila) {
++    MS_EST[k] = { base: base || 'parado', fila: (fila || []).slice() };
++    if (ML.cena && ML.cena.estado) ML.cena.estado(k, MS_EST[k].base, MS_EST[k].fila);
++  }
+   function mesaRobos(por) {
+     var pres = (S.stellaPres || {});
+     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
+@@ -321,7 +332,7 @@
+     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
+     var vai = function (m) {
+       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
+-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
++      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
+       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
+       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
+       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
+diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
+index 7fd3f8b05..51879ca3a 100644
+--- a/src/89a-sala-argus.js
++++ b/src/89a-sala-argus.js
+@@ -75,10 +75,11 @@
+     if (!el || S.view !== 'argus') return;
+     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
+     var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+-    var tot = pend.length + novos + esb, parado = !nt && !roda;
+-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
+-    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+-    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
++    var livre = !nt && !roda; if (livre) S.saRetrato = false;
++    var tot = pend.length + novos + esb, parado = livre || !!S.saRetrato;   // o retrato grande: livre, ou o dono tocou no rosto
++    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus.parado[0] + '"></video>';
++    var cab = '<div class="saCab2">' + (parado ? '' : '<button type="button" class="saRosto" data-act="saRetrato" aria-label="Ver o Argus">' + rosto + '</button>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
++    var meio = parado ? (livre ? '<div class="saQuadro">' + rosto + '</div>' : '<button type="button" class="saQuadro" data-act="saRetrato" aria-label="Ver os olhos trabalhando">' + rosto + '</button>')
+       : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+         '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+           .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
+diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
+index 644db760a..a66df822c 100644
+--- a/src/97w-guardiao.js
++++ b/src/97w-guardiao.js
+@@ -74,6 +74,9 @@
+   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
+   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
+   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
++  // O ROSTO DO ARGUS (dono 12/12 21:20): no escritório, tocar no rostinho do canto = o retrato grande (o de quando ele está livre); tocar
++  // no retrato = as câmeras dos olhos de volta. Livre de novo, o retrato é o de sempre (89a: a escolha some sozinha).
++  ACT.saRetrato = function () { S.saRetrato = !S.saRetrato; render(); };
+   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
+   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
+   ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 59c7fc2b4..41a2b98f1 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -173,7 +173,11 @@
+   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
+     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
++    // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
++    var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
++    cena(para, 'pensando', ['ouvindo']);
+     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
++      cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
+       delete eu.indo; delete ele.pensando; delete ele.passo; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
+       if (Array.isArray(falas) && falas.length) ele.falas = falas;
+       if (lingua) ele.lingua = lingua;
+diff --git a/www/app.js b/www/app.js
+index 406824670..63e13de6d 100644
+--- a/www/app.js
++++ b/www/app.js
+@@ -218,7 +218,11 @@
+   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
+     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
++    // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
++    var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
++    cena(para, 'pensando', ['ouvindo']);
+     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
++      cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
+       delete eu.indo; delete ele.pensando; delete ele.passo; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
+       if (Array.isArray(falas) && falas.length) ele.falas = falas;
+       if (lingua) ele.lingua = lingua;
+@@ -23780,8 +23784,19 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
+   var ML = { mod: null, cena: null, ant: null };
+   // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
+-  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
+-  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
++  // AS CENAS DO FLOW (regras aprovadas 29/11 19:20 "valem para todos"; dono 12/12 21:20: "implementar as animações que a gente elaborou
++  // no google flow"): cada robô, as cenas por ESTADO — parado (a vida em repouso) · ouvindo · pensando (o Argus: conferindo) · contente
++  // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
++  var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
++  var VIDA = { argus: { parado: [VI('argus', 'calmo')], ouvindo: [VI('argus', 'ouvindo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
++  ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
++  // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
++  // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
++  var MS_EST = {};
++  function mesaCena(k, base, fila) {
++    MS_EST[k] = { base: base || 'parado', fila: (fila || []).slice() };
++    if (ML.cena && ML.cena.estado) ML.cena.estado(k, MS_EST[k].base, MS_EST[k].fila);
++  }
+   function mesaRobos(por) {
+     var pres = (S.stellaPres || {});
+     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
+@@ -23801,7 +23816,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
+     var vai = function (m) {
+       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
+-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
++      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
+       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
+       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
+       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
+@@ -23889,10 +23904,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     if (!el || S.view !== 'argus') return;
+     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
+     var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
+-    var tot = pend.length + novos + esb, parado = !nt && !roda;
+-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
+-    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+-    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
++    var livre = !nt && !roda; if (livre) S.saRetrato = false;
++    var tot = pend.length + novos + esb, parado = livre || !!S.saRetrato;   // o retrato grande: livre, ou o dono tocou no rosto
++    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus.parado[0] + '"></video>';
++    var cab = '<div class="saCab2">' + (parado ? '' : '<button type="button" class="saRosto" data-act="saRetrato" aria-label="Ver o Argus">' + rosto + '</button>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
++    var meio = parado ? (livre ? '<div class="saQuadro">' + rosto + '</div>' : '<button type="button" class="saQuadro" data-act="saRetrato" aria-label="Ver os olhos trabalhando">' + rosto + '</button>')
+       : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
+         '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
+           .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
+@@ -46254,6 +46270,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
+   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
+   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
++  // O ROSTO DO ARGUS (dono 12/12 21:20): no escritório, tocar no rostinho do canto = o retrato grande (o de quando ele está livre); tocar
++  // no retrato = as câmeras dos olhos de volta. Livre de novo, o retrato é o de sempre (89a: a escolha some sozinha).
++  ACT.saRetrato = function () { S.saRetrato = !S.saRetrato; render(); };
+   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
+   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
+   ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
+diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
+index 23154a178..035cdac88 100644
+--- a/www/mesa-lab.mjs
++++ b/www/mesa-lab.mjs
+@@ -148,16 +148,27 @@ const seats = R.map((b, i) => {
+         
+         float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
+   ret.position.copy(pos); cena.add(ret);
+-  // A VIDA EM REPOUSO (dono 02/12 13:34; cenas aprovadas 29/11–01/12): o retrato respira em vídeo — cenas que começam e terminam no
+-  // mesmo quadro neutro, sorteadas sem repetir. Dois vídeos, um para cada cena: a troca é só de textura no quadro neutro (nunca trocar
+-  // o src de um vídeo, isso pisca). Só com a Stella aberta e a tela acesa; "reduzir movimento" = o retrato parado.
+-  const cenas = !REDUZ && op.vida ? op.vida(b.id) : [];
+-  if (cenas.length) {
+-    const vs = cenas.map(u => { const v = document.createElement('video'); v.src = u; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.loop = cenas.length === 1; v.setAttribute('playsinline', ''); return v; });
++  // A VIDA (dono 02/12 13:34; as cenas do Flow por estado, 12/12 21:20 — regras aprovadas 29/11): o retrato respira em vídeo. Cada
++  // cena começa e termina no MESMO quadro neutro: no fim de cada uma o app emenda a próxima — a fila (as de uma vez: ouvindo ao receber,
++  // contente ao responder) e depois a base (parado; pensando enquanto trabalha), sorteada sem repetir. Um vídeo por cena: a troca é só
++  // de textura no quadro neutro (nunca trocar o src, isso pisca). Só com a Stella aberta e a tela acesa; reduzir movimento = parado.
++  const cenas = !REDUZ && op.vida ? op.vida(b.id) : null;
++  if (cenas && cenas.parado && cenas.parado.length) {
++    const lista = []; Object.keys(cenas).forEach(e => cenas[e].forEach(u => lista.push({ e, u })));
++    const vs = lista.map(x => { const v = document.createElement('video'); v.src = x.u; v.muted = true; v.playsInline = true; v.preload = x.e === 'parado' ? 'auto' : 'metadata'; v.setAttribute('playsinline', ''); return v; });
+     const ts = vs.map(v => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; return t; });
+-    const vida = { vs, ts, cur: 0, toca() { const v = vs[this.cur]; if (v.paused) v.play().then(() => { ret.material.uniforms.m.value = ts[this.cur]; }).catch(() => {}); }, para() { vs.forEach(v => v.pause()); } };
+-    vs.forEach((v, i) => v.addEventListener('ended', () => { if (vs.length < 2) return; let n; do { n = Math.floor(Math.random() * vs.length); } while (n === i);
+-      vida.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {}); }));
++    const est = (op.estado && op.estado(b.id)) || {};
++    const vida = { id: b.id, vs, ts, cur: 0, base: est.base || 'parado', fila: (est.fila || []).slice(),
++      toca() { const v = vs[this.cur]; if (v.paused) v.play().then(() => { ret.material.uniforms.m.value = ts[this.cur]; }).catch(() => {}); },
++      para() { vs.forEach(v => v.pause()); },
++      proxima() {   // o fim de uma cena: a próxima da fila, senão a base (sem repetir a que acabou, quando há outra)
++        const e = this.fila.length ? this.fila.shift() : this.base;
++        let ix = lista.map((x, i) => x.e === e ? i : -1).filter(i => i >= 0); if (!ix.length) ix = lista.map((x, i) => x.e === 'parado' ? i : -1).filter(i => i >= 0);
++        const n = ix.length > 1 ? ix.filter(i => i !== this.cur)[Math.floor(Math.random() * (ix.length - 1))] : ix[0];
++        this.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {});
++      } };
++    vs.forEach(v => v.addEventListener('ended', () => vida.proxima()));
++    vida.proxima();
+     vidas.push(vida);
+   }
+   const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
+@@ -303,6 +314,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+ let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
+ return {
+   fala(id) { FALA = id || null; if (!raf) anda(); },
++  estado(id, base, fila) { const v = vidas.find(x => x.id === id); if (v) { v.base = base || 'parado'; v.fila = (fila || []).slice(); } },   // a cena muda no fim da que está tocando (o quadro neutro)
+   ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
+   onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
+   envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono
+diff --git a/www/style.css b/www/style.css
+index 99d790f8f..24387062a 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3171,7 +3171,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
+ .saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
+ .saRostoV{display:block;width:100%;height:100%;object-fit:cover}
+-.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
++.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}
++button.saRosto,button.saQuadro{border:0;padding:0;background:none;color:inherit;display:block}   /* o rosto e o retrato também são o botão que troca um pelo outro (12/12 21:20) */   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
+ 
+ .saB .saBar{margin:8px 16px}
+ .saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
