@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: cenas e rosto, com os consertos de abrir a mesa",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797123171.2947006,
+   "r": "esboço refeito: abrir a mesa e o rosto do Argus"
+  },
   {
    "t": 1797122698.6353014,
    "r": "esboço das cenas e do rosto (esperando o dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1797119597.7368116,
    "r": "chat novo aprovado e guardado"
-  },
-  {
-   "t": 1797119512.606982,
-   "r": "esboço do chat: as animações (esperando o dono)"
   }
  ],
  "leu": 1797100947.3037195,
