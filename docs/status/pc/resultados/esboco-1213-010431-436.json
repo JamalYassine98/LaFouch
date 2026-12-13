@@ -15,8 +15,28 @@
  "motores": {
   "esboco-1213-010431-436": "opus"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.12,
+  "cinco_horas": 0.03,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-12 22:44:02",
+ "minutos": 38.4,
+ "resumo": "PARA O DONO: O leitor não treinou desta vez, então não há nota de antes nem de depois. A preparação no Windows deu certo e levou uns 4 minutos, mas o tempo todo do pedido foi gasto baixando o modelo base (cerca de 1,1 GB), que vem a uns 0,45 MB/s e não terminou. Proposta: baixar esse modelo sozinho e sem prazo (uns 40 minutos nessa velocidade); depois o piloto deve ser curto. — TÉCNICO: O ambiente da placa foi montado pela função que já existe na casa, em D:\\Stella\\ferramentas\\leitor\\venv, com o torch 2.6.0+cu124 vindo do cache; conferi aqui que o pronto.txt e os pacotes estão lá. O treina.py piloto abriu sem erro, mas ficou baixando a base intfloat/multilingual-e5-base. A 1ª rodada parou com 536 MB, cortada pelo limite de 10 min por comando. A 2ª não continuou esse download: começou outro arquivo e chegou a 256 MB antes de ser parada perto do teto de 60 min. Por isso não há nota antes/depois nem modelo; ele ficaria em C:\\Users\\jamal\\.stella\\leitor\\. Os pedaços baixados estão no cache do HuggingFace do Windows; não consegui olhar essa pasta daqui. Nenhum arquivo do projeto foi mudado; só apareceram avisos de módulos do sentence_transformers que vão mudar de lugar numa versão futura, sem efeito agora. A conferência por código não passou: pediu fonte para os números de tempo e de MB, que vêm só da execução, e não há motor acima do opus para subir. Precisa da sessão ou do dono: autorizar o download prévio da base, pelo pedido \"estudar\" ou pelo plantão, sem o teto de 60 min; depois, um pedido novo só para `treina.py piloto` com o mesmo python do Windows.",
+ "voltas": 7,
+ "custo_usd": 2.027023,
+ "tokens": {
+  "input_tokens": 80,
+  "cache_creation_input_tokens": 259733,
+  "cache_read_input_tokens": 1654178,
+  "output_tokens": 449,
+  "falas": 38
+ },
+ "motivo": "a conferência não passou: número sem fonte (0.45, 1.1, 256, 4.3, 536): confirme no degrau de cima e rode de novo com --compara"
 }

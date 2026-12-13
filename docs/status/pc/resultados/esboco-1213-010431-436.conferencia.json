@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1213-010431-436",
+ "olho": "ESBOCO",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (0.45, 1.1, 256, 4.3, 536): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
