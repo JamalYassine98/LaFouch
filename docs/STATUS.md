@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | arrumação pelo circuito: juntar o que é repetido (1ª rodada: as palavras da frase) | work/stella |
 
 ## Fila
 

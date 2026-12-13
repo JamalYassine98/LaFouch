@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "arrumação pelo circuito: juntar o que é repetido (1ª rodada: as palavras da frase)",
+ "arquivos": [
+  "work/stella"
+ ],
  "ultimas": [
   {
    "t": 1797143613.6624794,
@@ -46,23 +48,11 @@
  ],
  "leu": 1797203652.9595687,
  "bateria": {
-  "C": 387675,
-  "B": 100728,
-  "P": 134481,
-  "R": 383620,
-  "G": 2661424,
-  "E": 12660,
-  "N": 30.3,
-  "F": 29,
-  "passos": 408,
-  "renascer": false,
-  "motivo": null,
-  "tarefas": [
-   54,
-   7,
-   24,
-   31
-  ],
-  "em": 1797143613.7937398
+  "C": 0,
+  "N": null,
+  "renascer": true,
+  "sem_medida": true,
+  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
+  "em": 1797204431.3514786
  }
 }
