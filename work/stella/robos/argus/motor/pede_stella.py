@@ -43,13 +43,11 @@ def olha_foto(foto, linhas=None, ate=escada.GRATIS, de=None):
             return bool(it) and (not quer or quer <= ns) and all(x.get('veredito') in ('defeito', 'igual') and float(x.get('certeza') or 0) >= minimo for x in it)
         except (TypeError, ValueError, KeyError, AttributeError): return False
     lista = '; '.join(linhas) if linhas else 'a lista está escrita embaixo da imagem, com os números'
-    licao = caderno.texto_exemplos('argus', linhas or [])   # C2: o que o dono já julgou em casos parecidos vem antes (ela aprende)
-    p = escada.pensa(licao + PERGUNTA_FOTO % lista, [foto], aceita=serve, ate=ate, de=de)
+    p = escada.pensa(PERGUNTA_FOTO % lista, [foto], aceita=serve, ate=ate, de=de)
     r, degrau = p['resposta'], p['degrau']
     if r is None and p.get('ultima'): r, degrau = p['ultima'][0], p['ultima'][1] + ', sem certeza'   # ninguém teve certeza: a melhor tentativa, dita como tal
     it = [x for x in ((r or {}).get('itens') or []) if isinstance(x, dict)]
-    return {'itens': sorted(it, key=lambda x: int(x.get('n', 0) or 0)), 'degrau': degrau, 'caminho': p['caminho'], 'segundos': round(time.time() - t, 1),
-            'licoes': licao.count(' → o dono disse ')}
+    return {'itens': sorted(it, key=lambda x: int(x.get('n', 0) or 0)), 'degrau': degrau, 'caminho': p['caminho'], 'segundos': round(time.time() - t, 1)}
 
 
 def frase(x, degrau):

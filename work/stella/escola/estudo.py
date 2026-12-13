@@ -33,9 +33,9 @@ def le():
     import guarda, json
     L = [x for x in guarda.le('stellaAprendizado', 'estudo', _arq()) if isinstance(x, dict)]
     fila = [x for x in L if 'pergunta' in x]; outros = [x for x in L if 'pergunta' not in x]
-    if outros:
-        with open(os.path.join(os.path.dirname(_arq()), 'exercicios.jsonl'), 'a', encoding='utf-8') as f:
-            for x in outros: f.write(json.dumps(x, ensure_ascii=False) + '\n')
+    if outros:   # pela porta da nuvem, como o placar deles (13/12: antes só no arquivo desta máquina)
+        arq = os.path.join(os.path.dirname(_arq()), 'exercicios.jsonl')
+        guarda.grava('stellaAprendizado', 'exercicios', arq, guarda.le('stellaAprendizado', 'exercicios', arq) + outros)
         grava(fila)
     return fila
 

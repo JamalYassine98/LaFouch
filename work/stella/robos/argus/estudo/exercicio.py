@@ -69,19 +69,22 @@ ARQ = 'exercicios.jsonl'   # o placar DOS EXERCÍCIOS (08/12: antes 'estudo.json
                            # dois escritores num lugar só quebravam o ciclo: KeyError 'area' em estudo.poe; achado do PC)
 
 
+def _linhas(pasta):   # o placar dos exercícios mora na NUVEM como o resto do cérebro (a porta: base/guarda.py, 13/12); o arquivo é a cópia
+    import guarda; return [x for x in guarda.le('stellaAprendizado', 'exercicios', os.path.join(pasta, ARQ)) if isinstance(x, dict)]
+
+
 def placar(pasta, ex, acertou, achados):
+    import guarda
     os.makedirs(pasta, exist_ok=True)
-    with open(os.path.join(pasta, ARQ), 'a', encoding='utf-8') as f:
-        f.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'exercicio': ex['id'], 'habilidade': ex.get('habilidade'),
-                            'acertou': acertou, 'achou': achados[:3]}, ensure_ascii=False) + '\n')
-    linhas = [json.loads(l) for l in open(os.path.join(pasta, ARQ), encoding='utf-8') if l.strip()]
-    return sum(1 for l in linhas if l['acertou']), len(linhas)
+    guarda.acrescenta('stellaAprendizado', 'exercicios', os.path.join(pasta, ARQ), {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'exercicio': ex['id'],
+                      'habilidade': ex.get('habilidade'), 'acertou': acertou, 'achou': achados[:3]})
+    linhas = _linhas(pasta)
+    return sum(1 for l in linhas if l.get('acertou')), len(linhas)
 
 
 def escolhe(pasta):
     """o próximo exercício: um que ele ainda não acertou (os errados voltam); todos acertados = qualquer um."""
-    try: feitos = {json.loads(l)['exercicio'] for l in open(os.path.join(pasta, ARQ), encoding='utf-8') if l.strip() and json.loads(l)['acertou']}
-    except OSError: feitos = set()
+    feitos = {l['exercicio'] for l in _linhas(pasta) if l.get('acertou') and l.get('exercicio')}
     L = lista(); faltam = [e for e in L if e['id'] not in feitos]
     return random.choice(faltam or L) if L else None
 

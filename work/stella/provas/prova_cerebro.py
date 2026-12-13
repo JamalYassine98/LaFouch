@@ -89,28 +89,6 @@ for setor in ('app', 'site'):
     ok('%s: a rodada pede à Stella cada foto marcada, como enfeite (fora do ar não derruba)' % setor, "RD.enfeite('a Stella olhando %s' % os.path.basename(f), pede_stella.olha_foto" in P
        and P.find('fotos.append((f, Dm))') < P.find('pede_stella.olha_foto'))
     ok('%s: a Stella só explica — a etapa dela é aviso e a do comparador não muda' % setor, "RD.etapa('a Stella olhou as diferenças (explica; não decide)', 'aviso', olhou)" in P and 'pede_stella' not in P[P.find("RD.etapa('comparador"):P.find("RD.etapa('comparador") + 200])
-# C2 · o CADERNO DA STELLA (o livro dos vereditos, dono 14:59): o dono julga, a Stella recebe a lição na próxima olhada e o placar mede
-import caderno; caderno.RAIZ = os.path.join(CASA, 'caderno_de_mentira')
-FT = os.path.join(CASA, 'f.jpg'); open(FT, 'wb').write(JPG)
-L1 = caderno.anota('argus', 'Caixa (escuro): borda do cartão 1 px mais clara', 'falsa', 'um pixel na borda ninguém vê; não é defeito',
-                   stella={'veredito': 'defeito', 'certeza': 0.8, 'motivo': 'borda diferente', 'degrau': 'PC'}, foto=FT, assunto='comparador')
-L2 = caderno.anota('argus', 'Ajustes: botão Salvar saiu do lugar', 'verdadeira', 'o botão fora do lugar o dono nota',
-                   stella={'veredito': 'defeito', 'certeza': 0.9, 'motivo': 'fora do lugar', 'degrau': 'Groq'})
-ok('C2 a lição fica no caderno da Stella, com a foto, o que ela disse e o veredito do dono', [x['id'] for x in caderno.licoes('argus')] == ['argus-0001', 'argus-0002']
-   and os.path.exists(caderno.pasta(L1['foto'])) and caderno.licoes('argus')[0]['frase'].startswith('um pixel'))
-try: caderno.anota('argus', 'x', 'talvez', 'y'); v = False
-except ValueError: v = True
-try: caderno.anota('mochi', 'x', 'falsa', 'y'); v2 = False
-except ValueError: v2 = True
-ok('C2 veredito só verdadeira/falsa/nao_sei e só os seis robôs', v and v2)
-ex = caderno.exemplos('argus', 'Início (escuro): borda do botão 1 px mais clara')
-ok('C2 acha a lição parecida (palavras em comum) e não a que não tem nada a ver', ex and ex[0]['id'] == 'argus-0001', str([x['id'] for x in ex]))
-FOTO['pc'] = [{'n': 1, 'veredito': 'igual', 'certeza': 0.9, 'motivo': 'pc'}]; PERGUNTAS.clear()
-r = pede_stella.olha_foto(JPG, ['1 · Início · borda 1 px mais clara'])
-ok('C2 na próxima olhada a Stella recebe a lição do dono ANTES da pergunta', r['licoes'] == 1 and 'NÃO É DEFEITO: um pixel na borda' in PERGUNTAS[-1], PERGUNTAS[-1][:200])
-pl = caderno.placar('argus')
-ok('C2 o placar mede quantas vezes ela concordou com o dono', pl == {'julgadas': 2, 'concordou': 1, 'pct': 50, 'erros': ['argus-0001']}, str(pl))
-ok('C2 a prova nunca escreve no caderno de verdade', caderno.pagina('argus').startswith(CASA) and not caderno.pagina('argus').startswith(casa.cerebro()))
 # CONVERSAR com o Argus (dono 15:10): a Stella responde no jeito dele, com a ficha, a tela e a conversa; prazo curto por degrau
 _srv_ant = S.do_POST
 def _conv(self):
