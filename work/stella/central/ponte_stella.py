@@ -598,23 +598,30 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
         E = etiquetas(robo, o['texto'], 'pt')
         if E: o['falas'] = E
         return json.dumps(o, ensure_ascii=False)
-    # A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à sessão do Argus no PC
-    # (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta difícil vai direto ao
-    # Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.
+    # A MEMÓRIA ANTES DA ESCADA (o circuito 13/12: comunica → 2 guarda → 3 escada; dono: "a memória é onde está guardado os dados"):
+    # o atendimento (vigia.atende) dá a vez primeiro à memória — os comandos de aprender, o veredito, a resposta pronta; só o que ela não
+    # sabe chega a p4, e ali A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à
+    # sessão do Argus no PC (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta
+    # difícil vai direto ao Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.
     sys.path.insert(0, casa.cerebro()); import escada
-    via, pes = escada.decide(texto, 'argus', 'dono')
-    log('a escada decidiu antes: %s (peso %s) — "%s"' % (via, pes, texto[:60]))
-    if via == 'argus':
-        junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
-        pid = trabalho.pede_local('ARGUS', 'O dono escreveu ao Argus no chat do app LaFouch: "%s".%s É uma ORDEM DE FAZER: faça (repartindo '
-                                  'entre os olhos), confira e responda curto ao dono (até 4 frases, em português, sem código).' % (texto, junto), 'chat')
-        _pendente(CX, doc, [{'sessao': 'ARGUS', 'id': pid}], argus=True); log('conversa → a sessão do Argus: %s' % pid)
-        return None   # a conversa fica "recebido" (o app mostra o Argus trabalhando) até ele terminar
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
-    if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
-    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else (), caminho_=via)
+    ida = {}
+    def p4(m, tl, tx, h):
+        via, pes = escada.decide(m, 'argus', 'dono')
+        log('a escada decidiu (depois da memória): %s (peso %s) — "%s"' % (via, pes, texto[:60]))
+        if via == 'argus':
+            junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
+            ida['argus'] = trabalho.pede_local('ARGUS', 'O dono escreveu ao Argus no chat do app LaFouch: "%s".%s É uma ORDEM DE FAZER: faça (repartindo '
+                                               'entre os olhos), confira e responda curto ao dono (até 4 frases, em português, sem código).' % (texto, junto), 'chat')
+            return {'texto': 'Recebido, senhor. A ordem foi à sessão do Argus: ele faz, confere e responde aqui.', 'degrau': 'Argus',
+                    'caminho': ['a escada decidiu: ordem de fazer → a sessão do Argus (%s)' % ida['argus']]}
+        if pensa: return pensa(m, h)
+        return vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else (), caminho_=via)
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto))
+    if ida.get('argus'):
+        _pendente(CX, doc, [{'sessao': 'ARGUS', 'id': ida['argus']}], argus=True); log('conversa → a sessão do Argus: %s' % ida['argus'])
+        return None   # a conversa fica "recebido" (o app mostra o Argus trabalhando) até ele terminar
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
