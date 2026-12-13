@@ -45,9 +45,8 @@
   }
   // Foto ampliada em tela cheia; tocar fecha.
   function zoomFoto(src) {
-    var ov = mk('div', 'modal'),
+    var ov = mk('div', 'modal fotoGrande'),   // a foto ampliada fica acima de tudo (também da conversa aberta, esboço 13/12)
       im = mk('img');
-    ov.style.alignItems = 'center';
     ov.style.cursor = 'zoom-out';
     im.src = src;
     im.alt = 'Foto ampliada';

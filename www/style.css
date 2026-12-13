@@ -140,6 +140,7 @@ select.in{appearance:auto}
 #eBox{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 #eBox[hidden]{display:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
+.modal.fotoGrande{z-index:10001;align-items:center}   /* a foto ampliada (zoomFoto): acima de tudo, no centro */
 .modal[hidden]{display:none}
 .modal-box{background:var(--panel,#161a22);border:1px solid var(--line);border-radius:16px;width:100%;max-width:780px;padding:18px;display:flex;flex-direction:column;gap:16px}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -3350,12 +3351,29 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .cvCita{display:block;min-width:0;padding:4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvz .tvB .cvCita{cursor:pointer}
 .cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg);overflow:hidden;text-overflow:ellipsis}
-.cvz .cvCitaCx{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvCitaCx{display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
 .cvz .cvCitaCx[hidden]{display:none}
 .cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
 .cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvz .cvJunto{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px}
+.cvz:not(.aberta) .cvJunto{left:16px;right:72px}
+.cvz .cvJunto>div{position:static}
 .cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 64px)}
-.cvz:not(.aberta) .cvCitaCx{left:16px;right:72px}
+.cvz.aberta.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 72px)}
+.cvz.aberta.cvCitando.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 136px)}
+/* A FOTO (esboço 13/12): o ícone dentro da caixa, à direita (o lugar do clipe no WhatsApp); a foto escolhida espera na faixa de cima;
+   no balão, a foto ocupa a largura dele, com o canto do balão, e o texto vira a legenda */
+.cvz .cvFoto{position:absolute;right:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+.cvz .cvCampo:has(.cvFoto) input{padding-right:52px}
+.cvz .cvFotoCx{display:flex;align-items:center;gap:12px;height:64px;padding:0 0 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvFotoCx[hidden]{display:none}
+.cvz .cvMini{width:48px;height:48px;flex:none;object-fit:cover;border-radius:8px}
+.cvz .cvFotoTx{flex:1;min-width:0}.cvz .cvFotoTx b{display:block;font-size:13px;font-weight:600;color:var(--accent-fg)}
+.cvz .cvFotoTx small{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cvz .cvFotoX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
+.cvz .tvB.comFoto{padding:4px 4px 6px;width:248px;max-width:86%;box-sizing:border-box}
+.cvz .tvB.comFoto .cvCita{margin:0 0 4px}
+.cvz .cvFt{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:0 0 4px;cursor:zoom-in}
 .cvz .cvL .tvB{max-width:none;flex:1;background:var(--panel2)}
 .cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
 .cvz .cvVoz,.cvz .cvSom{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%}

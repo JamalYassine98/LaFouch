@@ -16,6 +16,7 @@
   //      lingua() (a língua em que o microfone ouve: a da conversa) }
   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
+  var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
   var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
@@ -78,8 +79,10 @@
     c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><span class="cvG">' + CV_GLOBO + '</span>' +
       '<span class="cvTit"><b>Conversas</b><small class="cvEst"></small></span>' + (o.som ? '<button type="button" class="cvSom"></button>' : '') + '</div><div class="tvLista" aria-live="polite"></div></section>' +
       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
-      '<form class="tvCx"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></span>' +
+      '<form class="tvCx"><div class="cvJunto"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div>' +
+      '<div class="cvFotoCx" hidden><img class="cvMini" alt=""><span class="cvFotoTx"><b>Foto</b><small></small></span><button type="button" class="cvFotoX" aria-label="Não mandar esta foto">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
+      (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
     var api = { el: c, msgs: [], nAnt: 0 };
     var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
@@ -122,7 +125,8 @@
     };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + cita(m.responde) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
+      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
+        (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
       return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
@@ -156,7 +160,7 @@
     // O BOTÃO REDONDO: um lugar, um botão por vez (o WhatsApp) — o campo vazio = o MICROFONE (o modo conversa); com texto = o ENVIAR.
     // Aparelho que não sabe ouvir = sempre o Enviar.
     api.botao = function () {
-      var tx = !ouv && (!!inp.value.trim() || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
+      var tx = !ouv && (!!inp.value.trim() || !!api.anexo || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
       if (env.dataset.k === k) return; env.dataset.k = k;
       env.innerHTML = CV_ICO(tx ? CV_SETA : CV_MIC); env.type = tx ? 'submit' : 'button';
       env.classList.toggle('mic', !tx); env.classList.toggle('on', k === 'ouve'); env.setAttribute('aria-pressed', k === 'ouve');
@@ -235,7 +239,33 @@
       pn.classList.add('volta'); pn.style.transform = '';
     });
     c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); var r = api.resp; api.responde(null); o.envia(t, api, r); };
+    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t && !api.anexo) return; inp.value = ''; var r = api.resp, f = api.anexo; api.responde(null); api.anexa(null); api.botao(); o.envia(t, api, r, f); };
+    // A FOTO (proposta 13/12, dono 00:52: "aproveitando para poder enviar imagens"): o ícone dentro da caixa abre a escolha do próprio
+    // aparelho (a câmera ou a galeria); a foto é reduzida AQUI (até 1600 px, JPEG — o que sobe é leve) e espera na mesma faixa da citação,
+    // em cima da caixa, com o × para desistir; o texto escrito vai junto, como legenda. Sem texto, o redondo já é o Enviar.
+    api.anexo = null;
+    api.anexa = function (f) {
+      api.anexo = f || null; var x = c.querySelector('.cvFotoCx'); if (!x) return;
+      x.hidden = !f; c.classList.toggle('cvComFoto', !!f);
+      if (f) { x.querySelector('.cvMini').src = f.url; x.querySelector('small').textContent = f.w + ' × ' + f.h + ' · ' + Math.max(1, Math.round(f.kb)) + ' KB'; var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
+      api.botao();
+    };
+    if (o.foto) {
+      var arq = c.querySelector('.cvArq');
+      c.querySelector('.cvFoto').onclick = function () { arq.value = ''; arq.click(); };
+      c.querySelector('.cvFotoX').onclick = function () { api.anexa(null); inp.focus(); };
+      arq.onchange = function () {
+        var a = arq.files && arq.files[0]; if (!a || !/^image\//.test(a.type)) return;
+        var u = URL.createObjectURL(a), im = new Image();
+        im.onload = function () {
+          var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k), cv = document.createElement('canvas');
+          cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u);
+          var url = cv.toDataURL('image/jpeg', 0.82); api.anexa({ url: url, w: w, h: h, kb: url.length * 0.75 / 1024 }); inp.focus();
+        };
+        im.onerror = function () { URL.revokeObjectURL(u); lfToast('Não deu para abrir esta foto', 'erro'); };
+        im.src = u;
+      };
+    }
     api.resp = null;
     api.responde = function (m) {   // m = a mensagem de quem respondeu (null = desfaz): a faixa em cima da caixa mostra a quem vai
       api.resp = m ? { de: m.de, sessao: m.sessao || '', em: m.em } : null;
@@ -262,7 +292,8 @@
       b.classList.remove('cvArr', 'cvVai'); b.style.transform = '';
       if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
     });
-    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada
+    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada; numa foto, ela abre grande
+      var ft = e.target.closest && e.target.closest('.cvFt'); if (ft && typeof zoomFoto === 'function') { e.stopPropagation(); return zoomFoto(ft.src); }
       var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
     });
