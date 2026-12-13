@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da mesa alinhada + uma pendência por cota",
+ "arquivos": [
+  "work/stella/cerebro/cotas.py",
+  "work/stella/provas/prova_cotas.py"
+ ],
  "ultimas": [
   {
    "t": 1797123171.2947006,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço da mesa alinhada + uma pendência por cota | work/stella/cerebro/cotas.py, work/stella/provas/prova_cotas.py |
 
 ## Fila
 
