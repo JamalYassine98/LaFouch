@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: ajustes do chat novo (arrastar, Stella)",
+ "arquivos": [
+  "work/esbocos/chat-novo"
+ ],
  "ultimas": [
   {
    "t": 1797120206.65509,

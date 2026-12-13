@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: ajustes do chat novo (arrastar, Stella) | work/esbocos/chat-novo |
 
 ## Fila
 
