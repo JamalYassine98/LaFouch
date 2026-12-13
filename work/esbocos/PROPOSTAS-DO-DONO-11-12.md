@@ -1385,3 +1385,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > me passa o prompt
 > não tem problema ser opus, o simples fato de usar o PC ja economiza
 > ah sobre isso estou com extrema dificuldade de internet, realmente o PC não ajuda muito assim
+> o que ta no PC não da pra testar agora rodando na placa, e você faz o outro em paralelo?
