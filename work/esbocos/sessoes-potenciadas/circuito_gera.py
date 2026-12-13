@@ -17,6 +17,8 @@
 # da escada de vez em 11/12 — escada.py).
 # 12/12/2026 06:27 (dono "Sim", falas 324–327): A JUNÇÃO entre a memória/os motores e a resposta (um tratamento, o tom da ficha, a ordem
 # do que foi pedido) e a colheita de 11/12 (10.909 situações conferidas, várias respostas cada — stella-estudo/ESBOCO.md).
+# 13/12/2026 16:08 (dono "no circuito, como ficaria"): o sistema só (work/esbocos/cerebro-sistema-unico) — a BASE COMUM dentro do cérebro,
+# os robôs entram pela mesma porta, e "o novo entra dentro de uma peça" no quadro da estrutura.
 # 13/12/2026 16:02 (dono "Ta agora atualiza o fluxograma inteiro então"): a Stella com DUAS caixas — a Central e O CÉREBRO DA STELLA,
 # uma casa com as cinco peças (a memória é a peça 2, não uma caixa ao lado).
 # 13/12/2026 15:53 (dono "Sim, é uma única estrutura esqueceu?"): as duas faixas de baixo viram UMA — a estrutura com a escada aberta
@@ -149,11 +151,14 @@ a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="
 a('<text x="797" y="484" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · uma casa, cinco peças</text>')
 for k_, (t_, l_, c_) in enumerate((('1 · O LEITOR', 'lê a frase · a junção', OURO), ('2 · A MEMÓRIA', 'Sabe · Estuda · Conversas · Ofícios · Planos', ROXO),
         ('3 · A ESCADA', 'plano → créditos → reserva', OURO), ('4 · CONSULTA · CONFERÊNCIA', 'a fonte', OURO), ('5 · A ESCOLA', 'ensina todos · um placar', ROXO))):
-    y_ = 496 + k_ * 41
-    a(f'<rect x="610" y="{y_}" width="374" height="35" rx="6" fill="url(#chip)" stroke="{c_}" stroke-width="1.6"/>')
-    a(f'<text x="622" y="{y_ + 22}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_ + 22}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
+    y_ = 494 + k_ * 34
+    a(f'<rect x="610" y="{y_}" width="374" height="29" rx="6" fill="url(#chip)" stroke="{c_}" stroke-width="1.6"/>')
+    a(f'<text x="622" y="{y_ + 19}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_ + 19}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
+# A BASE COMUM (esboço work/esbocos/cerebro-sistema-unico, 13/12 16:07): as cinco peças usam a MESMA — melhorou aqui, vale para todos
+a(f'<rect x="610" y="666" width="374" height="30" rx="6" fill="#0a161b" stroke="{CIANO}" stroke-width="1.6"/>')
+a('<text x="797" y="685" class="lbl" font-size="11.5" text-anchor="middle" fill="#9be7f2">BASE COMUM: endereços · nuvem · palavras · hierarquia</text>')
 
-silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · FALAM PELO CAMINHO DE UMA FRASE · ANOTAM NA HORA')
+silk(300, 784, 'OS ROBÔS · CADA UM É UM OFÍCIO · TODOS ENTRAM PELA MESMA PORTA (O CÉREBRO) · ANOTAM NA HORA')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
@@ -261,8 +266,8 @@ for i_, l in enumerate(('as mesmas peças para os', 'seis robôs: o que muda é'
                         'CINCO REGRAS', 'só o leitor lê a frase', 'só a memória guarda', 'só a escada chama motor', 'só a consulta acha a fonte', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'A ESCADA', '2 · decide antes: feita', '3 · sem motor: a fazer', '4 · a escola da escada:', 'dentro da escola única', '',
-                        'MELHORAR = ENSINAR', 'depois de juntar, o', 'cérebro melhora na', 'escola, não no código.', '',
-                        'O QUE JUNTA (13/12)', 'a régua (5 lugares) →', 'o leitor · 5 jeitos de', 'limpar a frase → 1 ·', '3 placares → 1 · a conversa', 'e os livros sem cópia ·', 'o caderno morto sai')):
+                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'peça nova: só se for', 'tarefa que nenhuma faz', '"qual das cinco faz?"', '',
+                        'O QUE JUNTA (13/12)', 'a régua → o leitor · as', 'palavras → 1 · 3 placares', '→ 1 · sem cópias · o', 'caderno morto sai')):
     a(f'<text x="54" y="{1364 + i_ * 22}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
 a(f'<rect x="20" y="2252" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
@@ -270,7 +275,7 @@ a('<text x="40" y="2276" class="t" font-size="13"><tspan fill="#d4a843" font-wei
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a('<text x="40" y="2296" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2) · 13/12 16:02</text>')
+a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2), o sistema só · 13/12 16:08</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
