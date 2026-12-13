@@ -173,7 +173,11 @@
   function chatRobo(para, t, jaDisse) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala)
     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+    // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
+    var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
+    cena(para, 'pensando', ['ouvindo']);
     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
+      cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
       delete eu.indo; delete ele.pensando; delete ele.passo; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
       if (Array.isArray(falas) && falas.length) ele.falas = falas;
       if (lingua) ele.lingua = lingua;

@@ -3,7 +3,7 @@ import * as THREE from './lib/three.module.min.js';
 // (dono 12:52): monta(caixa, {robos, rotulos, foto}) → {atualiza, envia, destroi}. Para sozinha fora da tela; reduzir movimento = parada.
 export function monta(caixa, op) {
 const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600; const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
+let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600, medida = !!(caixa.clientWidth && caixa.clientHeight); const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
 const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' })   // sem preserveDrawingBuffer: no celular ele trava a placa a cada quadro;
 r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(W, H); r.setClearColor(0x040a15, 1); caixa.prepend(r.domElement);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -17,7 +17,10 @@ const MENOR = 0.85;
 const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2, W / MENOR, H / MENOR);
 const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
 // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
-const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
+// SÓ DESENHA COM A CAIXA MEDIDA (dono 12/12 21:48: "a mesa é menor, às vezes pisca" ao abrir — a cena nascia com a tela ainda escondida,
+// num tamanho de mentira, e pulava para o certo): sem medida não há quadro; a 1ª medida de verdade começa a cena
+const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (medida && w === W && h === H)) return; W = w; H = h;
+  if (!medida) { medida = true; r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); janela(); cam.updateProjectionMatrix(); if (pronta) anda(); return; }
   r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); janela(); cam.updateProjectionMatrix();
   if (pronta) quadro((performance.now() - t0) / 1000); };   // desenha NA HORA no tamanho novo (sem esperar o próximo quadro: nunca esticado)
 let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);   // tudo um pouco mais baixo: a órbita longe do texto (dono 10:16)
@@ -148,16 +151,31 @@ const seats = R.map((b, i) => {
         
         float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
   ret.position.copy(pos); cena.add(ret);
-  // A VIDA EM REPOUSO (dono 02/12 13:34; cenas aprovadas 29/11–01/12): o retrato respira em vídeo — cenas que começam e terminam no
-  // mesmo quadro neutro, sorteadas sem repetir. Dois vídeos, um para cada cena: a troca é só de textura no quadro neutro (nunca trocar
-  // o src de um vídeo, isso pisca). Só com a Stella aberta e a tela acesa; "reduzir movimento" = o retrato parado.
-  const cenas = !REDUZ && op.vida ? op.vida(b.id) : [];
-  if (cenas.length) {
-    const vs = cenas.map(u => { const v = document.createElement('video'); v.src = u; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.loop = cenas.length === 1; v.setAttribute('playsinline', ''); return v; });
+  // A VIDA (dono 02/12 13:34; as cenas do Flow por estado, 12/12 21:20 — regras aprovadas 29/11): o retrato respira em vídeo. Cada
+  // cena começa e termina no MESMO quadro neutro: no fim de cada uma o app emenda a próxima — a fila (as de uma vez: ouvindo ao receber,
+  // contente ao responder) e depois a base (parado; pensando enquanto trabalha), sorteada sem repetir. Um vídeo por cena: a troca é só
+  // de textura no quadro neutro (nunca trocar o src, isso pisca). Só com a Stella aberta e a tela acesa; reduzir movimento = parado.
+  const cenas = !REDUZ && op.vida ? op.vida(b.id) : null;
+  if (cenas && cenas.parado && cenas.parado.length) {
+    const lista = []; Object.keys(cenas).forEach(e => cenas[e].forEach(u => lista.push({ e, u })));
+    const vs = lista.map(x => { const v = document.createElement('video'); v.src = x.u; v.muted = true; v.playsInline = true; v.preload = x.e === 'parado' ? 'auto' : 'metadata'; v.setAttribute('playsinline', ''); return v; });
     const ts = vs.map(v => { const t = new THREE.VideoTexture(v); t.colorSpace = THREE.SRGBColorSpace; return t; });
-    const vida = { vs, ts, cur: 0, toca() { const v = vs[this.cur]; if (v.paused) v.play().then(() => { ret.material.uniforms.m.value = ts[this.cur]; }).catch(() => {}); }, para() { vs.forEach(v => v.pause()); } };
-    vs.forEach((v, i) => v.addEventListener('ended', () => { if (vs.length < 2) return; let n; do { n = Math.floor(Math.random() * vs.length); } while (n === i);
-      vida.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {}); }));
+    const est = (op.estado && op.estado(b.id)) || {};
+    // o vídeo só entra no retrato com um QUADRO de verdade (dono 21:48: "sombra estranha" — o vídeo ainda vazio pintava o rosto de
+    // preto): até lá fica a foto; depois, cada cena entra no seu 1º quadro
+    const poe = n => { const v = vs[n], f = () => { if (vida.cur === n) ret.material.uniforms.m.value = ts[n]; };
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(f); else v.addEventListener('playing', f, { once: true }); };
+    const vida = { id: b.id, vs, ts, cur: 0, base: est.base || 'parado', fila: (est.fila || []).slice(),
+      toca() { const v = vs[this.cur]; if (v.paused) v.play().catch(() => {}); },
+      para() { vs.forEach(v => v.pause()); },
+      proxima() {   // o fim de uma cena: a próxima da fila, senão a base (sem repetir a que acabou, quando há outra)
+        const e = this.fila.length ? this.fila.shift() : this.base;
+        let ix = lista.map((x, i) => x.e === e ? i : -1).filter(i => i >= 0); if (!ix.length) ix = lista.map((x, i) => x.e === 'parado' ? i : -1).filter(i => i >= 0);
+        const n = ix.length > 1 ? ix.filter(i => i !== this.cur)[Math.floor(Math.random() * (ix.length - 1))] : ix[0];
+        this.cur = n; vs[n].currentTime = 0; poe(n); vs[n].play().catch(() => {});
+      } };
+    vs.forEach(v => v.addEventListener('ended', () => vida.proxima()));
+    vida.proxima();
     vidas.push(vida);
   }
   const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
@@ -297,12 +315,17 @@ const quadro = (t0) => { const t = t0 / RITMO;
 };
 // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
 let t0 = performance.now(), raf = 0, vivo = true;
-const anda = () => { raf = 0; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
+const anda = () => { raf = 0; if (!medida) return; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
 const vis = () => { if (!document.hidden && !raf) anda(); };
-document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
+// A CENA ACENDE PRONTA (dono 12/12 21:48: ao abrir, "a mesa é menor, às vezes pisca, tem sombra estranha"): ela nasce durante a troca de
+// tela (a caixa ainda se mexendo) e com as fotos ainda carregando (os rostos pretos) — então só aparece com tudo carregado e o 1º quadro
+// no tamanho certo, de uma vez, na curva do app (.msLab.acesa)
+const acende = () => requestAnimationFrame(() => requestAnimationFrame(() => caixa.classList.add('acesa')));
+document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => { anda(); acende(); }; pronta = true; anda();
 let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
 return {
   fala(id) { FALA = id || null; if (!raf) anda(); },
+  estado(id, base, fila) { const v = vidas.find(x => x.id === id); if (v) { v.base = base || 'parado'; v.fila = (fila || []).slice(); } },   // a cena muda no fim da que está tocando (o quadro neutro)
   ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
   onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
   envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono

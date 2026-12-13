@@ -74,6 +74,9 @@
   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
   ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
   // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
+  // O ROSTO DO ARGUS (dono 12/12 21:20): no escritório, tocar no rostinho do canto = o retrato grande (o de quando ele está livre); tocar
+  // no retrato = as câmeras dos olhos de volta. Livre de novo, o retrato é o de sempre (89a: a escolha some sozinha).
+  ACT.saRetrato = function () { S.saRetrato = !S.saRetrato; render(); };
   ACT.saFotos = function (i) { S.saFi = +i ? 1 : 0; S.saFt = 'um'; return ACT.view('argfotos'); };
   ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
   ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };

@@ -300,8 +300,19 @@
   // Um ENVIO de verdade = uma pendência nova de um robô: o dado anda pela linha dele, a lente toma a cor, o feixe sobe e o globo absorve.
   var ML = { mod: null, cena: null, ant: null };
   // a vida em repouso de cada um (www/img/stella/vida/): as duas cenas "parado"; o Argus, o aro calmo com os olhos (01/12)
-  var VIDA = { argus: ['img/stella/vida/argus-calmo.mp4'] };
-  ['semp', 'titan', 'elia', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = ['img/stella/vida/' + k + '-parado.mp4', 'img/stella/vida/' + k + '-parado2.mp4']; });
+  // AS CENAS DO FLOW (regras aprovadas 29/11 19:20 "valem para todos"; dono 12/12 21:20: "implementar as animações que a gente elaborou
+  // no google flow"): cada robô, as cenas por ESTADO — parado (a vida em repouso) · ouvindo · pensando (o Argus: conferindo) · contente
+  // (o Titan: satisfeito). Todas começam e terminam no mesmo quadro neutro: o app emenda no fim de cada uma. A Elia só tem o parado.
+  var VI = function (k, c) { return 'img/stella/vida/' + k + '-' + c + '.mp4'; };
+  var VIDA = { argus: { parado: [VI('argus', 'calmo')], ouvindo: [VI('argus', 'ouvindo')], pensando: [VI('argus', 'conferindo')] }, elia: { parado: [VI('elia', 'parado'), VI('elia', 'parado2')] } };
+  ['semp', 'titan', 'lulinet', 'laulinet'].forEach(function (k) { VIDA[k] = { parado: [VI(k, 'parado'), VI(k, 'parado2')], ouvindo: [VI(k, 'ouvindo')], pensando: [VI(k, 'pensando')], contente: [VI(k, 'contente')] }; });
+  // o estado de cada um (fica fora da cena: a Mesa é redesenhada e a cena nasce de novo no mesmo estado): base = o que toca sem parar
+  // (parado; pensando enquanto trabalha) · fila = as cenas de uma vez antes de voltar à base (ouvindo ao receber, contente ao responder)
+  var MS_EST = {};
+  function mesaCena(k, base, fila) {
+    MS_EST[k] = { base: base || 'parado', fila: (fila || []).slice() };
+    if (ML.cena && ML.cena.estado) ML.cena.estado(k, MS_EST[k].base, MS_EST[k].fila);
+  }
   function mesaRobos(por) {
     var pres = (S.stellaPres || {});
     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
@@ -321,7 +332,7 @@
     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
     var vai = function (m) {
       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || []; } });
+      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });

@@ -75,10 +75,11 @@
     if (!el || S.view !== 'argus') return;
     var r = saRodada(), pend = itensMesa().argus, roda = r && !saSelo(r) && r.feitas < r.total, nt = saTrabalhando(), novos = r && r.aviso ? 1 : 0;
     var esb = typeof reuEsbocos === 'function' ? reuEsbocos().length : 0;   // os esboços para aprovar também são pendências (12/12 19:55)
-    var tot = pend.length + novos + esb, parado = !nt && !roda;
-    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus[0] + '"></video>';
-    var cab = '<div class="saCab2">' + (parado ? '' : '<span class="saRosto">' + rosto + '</span>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
-    var meio = parado ? '<div class="saQuadro">' + rosto + '</div>'
+    var livre = !nt && !roda; if (livre) S.saRetrato = false;
+    var tot = pend.length + novos + esb, parado = livre || !!S.saRetrato;   // o retrato grande: livre, ou o dono tocou no rosto
+    var est = saEstado(r, roda, nt), rosto = '<video class="saRostoV" muted playsinline loop autoplay src="' + VIDA.argus.parado[0] + '"></video>';
+    var cab = '<div class="saCab2">' + (parado ? '' : '<button type="button" class="saRosto" data-act="saRetrato" aria-label="Ver o Argus">' + rosto + '</button>') + '<div class="saTit"><div class="saNome"><h1>Argus</h1><span class="saEst' + (est[0] ? ' ' + est[0] : '') + '">' + est[1] + '</span></div><p class="saNums">' + saLinha(r, roda, nt) + '</p></div></div>';
+    var meio = parado ? (livre ? '<div class="saQuadro">' + rosto + '</div>' : '<button type="button" class="saQuadro" data-act="saRetrato" aria-label="Ver os olhos trabalhando">' + rosto + '</button>')
       : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
         '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
           .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
@@ -90,9 +91,18 @@
     // era refeito inteiro a cada volta — o vídeo do rosto nascia de novo (o Android mostra o ▶ antes de tocar) e a fila voltava ao começo.
     // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
     if (el._h === h && el.firstChild) return;
-    var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
+    var v = el.querySelector('.saRostoV'), de = v && v.parentNode.getBoundingClientRect(), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
     el.innerHTML = h; el._h = h;
     var nv = el.querySelector('.saRostoV'); if (v && nv) nv.replaceWith(v);
+    // O ROSTO VAI E VOLTA (dono 12/12 21:48: "a animação que acompanha quando ele aumenta ou diminui o retrato"): mudou de lugar (o canto ↔
+    // o retrato grande) = ele sai de onde estava e cresce/encolhe até o lugar novo, na curva do app; as câmeras chegam subindo
+    var cx = v && v.parentNode, para = cx && cx.getBoundingClientRect();
+    if (de && para && para.width && Math.abs(para.width - de.width) > 2 && !REDUCED) {
+      cx.style.transformOrigin = '0 0'; cx.style.transition = 'none';
+      cx.style.transform = 'translate(' + (de.left - para.left) + 'px,' + (de.top - para.top) + 'px) scale(' + (de.width / para.width) + ',' + (de.height / para.height) + ')';
+      void cx.offsetWidth; cx.style.transition = 'transform .36s var(--ease)'; cx.style.transform = '';
+      var fl = el.querySelector('.saFila'); if (fl) fl.style.animation = 'cvSobe .36s var(--ease) both';
+    }
     var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
   }
   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
