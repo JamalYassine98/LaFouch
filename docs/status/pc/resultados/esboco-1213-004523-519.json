@@ -15,8 +15,10 @@
  "motores": {
   "esboco-1213-004523-519": "opus"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-13 12:53:55"
 }
