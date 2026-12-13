@@ -43,7 +43,7 @@ def passe(robo, projeto=None):
     projeto = projeto or casa.ESCRITORIO; k = (robo, projeto); PASSE = casa.porta_passe(projeto)
     t = _PASSE.get(k)
     if t and t['ate'] > time.time() + 120: return t['id']
-    # a prova de quem pede: a que já veio pronta (STELLA_PROVA: o olho na nuvem no GitHub, 12/12 — lá não há o metadata do Google) ou a
+    # a prova de quem pede: a que já veio pronta (STELLA_PROVA: o Argus na nuvem no GitHub, 12/12 — lá não há o metadata do Google) ou a
     # do Google do corpo (o endereço é service-accounts/default/identity; 08/12: era service-account/identity, que dá 404)
     prova = os.environ.get('STELLA_PROVA') or urllib.request.urlopen(urllib.request.Request(METADATA_ID % PASSE,
                                headers={'Metadata-Flavor': 'Google'}), timeout=10).read().decode()

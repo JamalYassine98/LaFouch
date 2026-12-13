@@ -27,7 +27,7 @@ os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (i
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 sys.path.append(casa.central()); import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
-import trabalho as T   # o pedido "trabalho": o olho–PC das sessões potenciadas (Fila 140, aprovado 08/12)
+import trabalho as T   # o pedido "trabalho": o Argus no PC das sessões potenciadas (Fila 140, aprovado 08/12)
 import estuda as E   # o pedido "estuda" (as sessões usam a placa do PC: pedido-estudar, dono 08/12)
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
@@ -87,7 +87,7 @@ LEITURA = ('docs/status', 'docs/APP-MAPA.md', 'docs/MEMORIA-PROJETO.md', 'docs/F
 
 
 def recomeco(mudou, rodando):
-    """o código do plantão mudou no main: 'agora' (recomeça), 'espera' (há trabalho do olho–PC rodando — nunca no meio) ou None."""
+    """o código do plantão mudou no main: 'agora' (recomeça), 'espera' (há trabalho do Argus no PC rodando — nunca no meio) ou None."""
     return None if not mudou else ('espera' if rodando else 'agora')
 
 
@@ -111,7 +111,7 @@ def carregados():
 def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
-    # o plantão recomeça quando ELE ou um módulo que ele carrega uma vez só muda no main (08/12 noite: a lista nova do olho–PC — o que
+    # o plantão recomeça quando ELE ou um módulo que ele carrega uma vez só muda no main (08/12 noite: a lista nova do Argus no PC — o que
     # ele pode publicar no Teste — chegou ao disco, mas o trabalho.py já carregado seguia com a velha)
     # (10/12: valia só para o trabalho.py; o ciclo do cérebro — ciclo, estudo, aprende, cotas — também é carregado uma vez e o código
     # novo dele só valia no próximo religar. Agora: TODO módulo da Stella que este processo carregou.)
@@ -131,7 +131,7 @@ def atualiza_argus():
         for f in git('diff', '--cached', '--name-only', '--diff-filter=A', 'origin/main', '--', *pecas).stdout.split():
             git('rm', '-q', '-f', '--', f)
     ferramentas()
-    # NUNCA no meio de um trabalho do olho–PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
+    # NUNCA no meio de um trabalho do Argus no PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
     # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
     mudou = [open(f, 'rb').read() for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
     atualiza_argus.pendente = recomeco(mudou, T._RODANDO) == 'espera'
@@ -505,7 +505,7 @@ if __name__ == '__main__':
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
-        if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o olho–PC
+        if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o Argus no PC
             ULTIMO_TRABALHO[0] = time.time()
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=lambda t: print(t, flush=True))

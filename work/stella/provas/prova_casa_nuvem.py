@@ -1,8 +1,8 @@
-# PROVA · OS OLHOS NA NUVEM (dono 09/12, work/esbocos/olhos-nuvem): o pedido que o PC não pegou em 6 min roda na nuvem pelos créditos;
+# PROVA · OS O ARGUS NA NUVEM (dono 09/12, work/esbocos/olhos-nuvem): o pedido que o PC não pegou em 6 min roda na nuvem pelos créditos;
 # o PC, quando volta, não toca nele; o teto do dia vale. Tudo de mentira (nada roda o Claude Code).
 import os, sys, time, json
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/central'); import trabalho as T, olho_nuvem as O
+sys.path.insert(0, L + '/work/stella/central'); import trabalho as T, casa_nuvem as O
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))

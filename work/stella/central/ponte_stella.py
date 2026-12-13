@@ -271,7 +271,7 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
 
 
 # OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: "cadê as outras sessões? não era que já não preciso mais chamar vocês na nuvem? o Claude
-# Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o olho–PC de cada uma (central/trabalho.py, pelos créditos),
+# Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o Argus no PC de cada uma (central/trabalho.py, pelos créditos),
 # que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: NUVEM), ouve (mesa.py escuta) e responde (mesa.py
 # diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
 # O OUVIDO DA MESA (dono 09/12 09:12, na mesa: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE: por que você não muda seus
@@ -308,7 +308,7 @@ def modelo_da_mesa(M, olho=None):
 
 
 def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None, volta=None, rodando=None, prazo=3 * 3600, espera=5):
-    """escuta a mesa pela sessão `nome` até ela fechar: cada mensagem do dono para ela → um pedido ao olho–PC (um por vez: as que
+    """escuta a mesa pela sessão `nome` até ela fechar: cada mensagem do dono para ela → um pedido ao Argus no PC (um por vez: as que
     chegam enquanto ele trabalha vão juntas para o próximo)."""
     import trabalho
     mesa = None if (entra and novas and ultimas) else _mesa()
@@ -582,7 +582,7 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho
     ses = trabalho.chamadas(texto)
-    if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao olho–PC de cada sessão; a resposta vai quando terminarem
+    if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao Argus no PC de cada sessão; a resposta vai quando terminarem
         junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de responder.' % foto) if foto else ''
         ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
                                       'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat') for s in ses]

@@ -151,7 +151,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     b = 'plano' → pelo plano da semana (sem gasto de crédito; uso None)."""
     if b == 'plano': return _pelo_plano(d, texto, imagens, prazo), None
     nome_chave = chave_do_bolso(d, b)
-    # no olho–PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (PC 08/12)
+    # no Argus no PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (PC 08/12)
     chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
@@ -464,7 +464,7 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
 
 
 # AS SESSÕES TAMBÉM ESCOLHEM O MODELO (dono 08/12: "o Claude mesmo precisa alternar entre Haiku, Sonnet e Opus de forma inteligente";
-# work/esbocos/sessoes-potenciadas: o olho–PC roda `claude -p`). A sessão gasta o LIMITE DA SEMANA do plano, que pesa como o preço do
+# work/esbocos/sessoes-potenciadas: o Argus no PC roda `claude -p`). A sessão gasta o LIMITE DA SEMANA do plano, que pesa como o preço do
 # modelo: o trabalho do olho vem com o modelo do peso — o Opus para programar e para a lógica pesada, o Sonnet para investigar e
 # comparar, o Haiku para o simples (ler, contar, resumir, conferir uma lista). Na dúvida, sobe (os mesmos resultados vêm antes do gasto).
 MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'muito': 'opus'}

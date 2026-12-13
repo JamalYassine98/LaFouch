@@ -1,6 +1,8 @@
 name: Olho na nuvem (o PC desligado)
+# (o NOME deste robô, o arquivo e a conta olho-nuvem@ ficam como estão: a ponte de login do Google exige este nome exato
+#  — tools/configura-olho-nuvem.sh; trocar pede o dono rodar o configura de novo. O que roda aqui é o ARGUS na casa nuvem: 13/12.)
 
-# OS OLHOS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
+# OS O ARGUS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
 # no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — o mesmo trabalho.py, o mesmo ramo pc/<papel>/<id>.
 # Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
 # do COFRE DA CASA (Secret Manager do lafouch-stella; dono 09/12: "eu criei uma chave versão nuvem") por uma ponte só deste robô
@@ -32,7 +34,7 @@ jobs:
         with: { fetch-depth: 0, ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (olho_nuvem.pc_ligado) — saiu o "dormir 6,5 min"
+      # POR MOTIVO, não por relógio (dono 12/12 12:13): o olho lê a PRESENÇA do PC (casa_nuvem.pc_ligado) — saiu o "dormir 6,5 min"
       - name: A porta do crachá e a presença (os endereços da casa, um lugar só)
         id: porta
         run: |
@@ -64,7 +66,7 @@ jobs:
           # UMA hierarquia só (dono 12/12 12:13): o PLANO primeiro (o `claude setup-token` do dono, guardado no cofre) e os CRÉDITOS depois
           L=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_PLANO || 'stella-claude-plano' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
           K=$(gcloud secrets versions access latest --secret="${{ vars.OLHO_CHAVE || 'stella-anthropic' }}" --project=lafouch-stella 2>/dev/null || true)   # a chave que ainda não está no cofre não derruba o passo
-          if [ -z "$L$K" ]; then echo "sem o plano nem a chave no cofre da casa: o olho na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
+          if [ -z "$L$K" ]; then echo "sem o plano nem a chave no cofre da casa: o Argus na nuvem não liga (tools/configura-olho-nuvem.sh)"; exit 0; fi
           if [ -n "$L" ]; then echo "::add-mask::$L"; echo "CLAUDE_CODE_OAUTH_TOKEN=$L" >> "$GITHUB_ENV"; echo "o plano: sim"; else echo "o plano: não está no cofre (só os créditos)"; fi
           if [ -n "$K" ]; then echo "::add-mask::$K"; echo "ANTHROPIC_API_KEY=$K" >> "$GITHUB_ENV"; fi
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version
@@ -81,4 +83,4 @@ jobs:
           GH_TOKEN: '${{ github.token }}'
           OLHO_NUVEM_TETO_USD: '${{ vars.OLHO_NUVEM_TETO_USD }}'
           STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
-        run: python3 work/stella/central/olho_nuvem.py
+        run: python3 work/stella/central/casa_nuvem.py

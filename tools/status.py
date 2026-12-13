@@ -12,7 +12,7 @@ Comandos:
   status.py recado <DE> <PARA> "texto"           deixa recado
   status.py lido  <SESSAO>                       apaga os recados lidos
   status.py fila  <SESSAO> <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
-  status.py pede-pc <PAPEL> "tarefa" [haiku|sonnet|opus] [estudo]   o olho–PC faz o trabalho (sessões potenciadas, aprovado 08/12)
+  status.py pede-pc <PAPEL> "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho (sessões potenciadas, aprovado 08/12)
   status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
   status.py para-pc <id>                         para o pedido no PC
   status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)
@@ -177,7 +177,7 @@ def main(a):
       else: os.remove(p)
     envia('status: %s leu os recados'%a[1]);print('ok');return 0
   if c=='pede-pc':
-    # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao olho–PC (o plantão: work/stella/central/trabalho.py)
+    # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao Argus no PC (o plantão: work/stella/central/trabalho.py)
     # extras (em qualquer ordem): o modelo (haiku|sonnet|opus) e "estudo" — o pedido que pode rodar ao lado de outro estudo do mesmo papel (A COLHEITA, dono 11/12 22:20)
     papel=a[1].upper();tarefa=a[2];ex=[x.lower() for x in a[3:]];mod=next((x for x in ex if x!='estudo'),None)
     pid='%s-%s-%03d'%(papel.lower(),time.strftime('%m%d-%H%M%S'),int(time.time()*1000)%1000)   # (o milésimo: vários pedidos no mesmo segundo)

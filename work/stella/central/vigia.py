@@ -363,7 +363,7 @@ def fala_do_olho(s, r):
 
 
 def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
-    """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao olho–PC da sessão (pelo plano primeiro; o plantão
+    """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao Argus no PC da sessão (pelo plano primeiro; o plantão
     roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
     import trabalho as T
     s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)

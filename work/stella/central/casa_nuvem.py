@@ -1,16 +1,16 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella
-# OS OLHOS NA NUVEM (dono 09/12: "Sim! É a mesma lógica: tudo na nuvem e o PC é o potenciador" · "Sim use o github actions"; esboço
+# OS O ARGUS NA NUVEM (dono 09/12: "Sim! É a mesma lógica: tudo na nuvem e o PC é o potenciador" · "Sim use o github actions"; esboço
 # work/esbocos/olhos-nuvem). O MESMO pedido de sempre (docs/status/pc/<id>.json no main), o MESMO trabalho.py (a instrução, o ramo
 # pc/<papel>/<id>, o resumo) — só muda ONDE: quando o PC não pegou o pedido em ESPERA (está desligado), uma máquina do GitHub Actions
 # (.github/workflows/olho-nuvem.yml) o faz pela MESMA hierarquia do PC (dono 12/12 12:13: "precisa ser uma única hierarquia"): o PLANO
 # primeiro (o login do plano na nuvem = o CLAUDE_CODE_OAUTH_TOKEN do cofre da casa, feito pelo dono com `claude setup-token`) e os
 # CRÉDITOS só com o plano cheio — a mesma trabalho.conta/_fecha. O resultado leva onde="nuvem": o PC,
-# quando volta, não toca nesse pedido. Teto: o gasto de HOJE dos olhos na nuvem (somado dos resultados nos ramos) até TETO_USD.
+# quando volta, não toca nesse pedido. Teto: o gasto de HOJE do Argus na nuvem (somado dos resultados nos ramos) até TETO_USD.
 import os, time, json, subprocess
 sys.path.insert(0, casa.central()); import trabalho as T
 
 ESPERA = 6 * 60                                          # s: o PC olha a cada minuto; sem resultado em 6 min = o PC não está
-TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 70)   # por dia, dos olhos na nuvem (o dono muda na variável do robô; 10 → 70: dono 11/12 22:20, A COLHEITA)
+TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 70)   # por dia, do Argus na nuvem (o dono muda na variável do robô; 10 → 70: dono 11/12 22:20, A COLHEITA)
 
 
 def _em(p):
@@ -19,7 +19,7 @@ def _em(p):
 
 
 def gasto_hoje(raiz):
-    """o que os olhos na nuvem gastaram HOJE (UTC), somado dos resultados nos ramos pc/* (a máquina do GitHub não guarda nada)."""
+    """o que o Argus na nuvem gastaram HOJE (UTC), somado dos resultados nos ramos pc/* (a máquina do GitHub não guarda nada)."""
     dia, t = '-%s-' % time.strftime('%m%d', time.gmtime()), 0.0
     for r in T._g(raiz, 'for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/pc').stdout.split():
         pid = r.rsplit('/', 1)[-1]
@@ -75,28 +75,29 @@ def roda(raiz, P, pasta):
     if est != 'rodando': return est
     t0 = time.time()
     while T._RODANDO[p['id']]['proc'].poll() is None:
-        if time.time() - t0 > T.TEMPO_MAX: T.para(p['id'], 'passou de %d min' % (T.TEMPO_MAX // 60)); return 'parado'
+        T.acompanha(p['id'])   # cada pedido sai assim que o Argus escreve a linha dele; todos entregues = a entrada fecha e ele sai
+        if time.time() - T._RODANDO[p['id']].get('ultimo', t0) > T.TEMPO_MAX: T.para(p['id'], 'passou de %d min sem notícia' % (T.TEMPO_MAX // 60)); return 'parado'
         time.sleep(10)
     est = T._fecha(p['id'])
-    while est == 'rodando' and p['id'] in T._RODANDO:   # o plano bateu no limite no meio: o MESMO trabalho segue pelos créditos (trabalho._fecha)
-        time.sleep(10)
-        if T._RODANDO[p['id']]['proc'].poll() is not None: est = T._fecha(p['id'])
+    while est == 'rodando' and T.rodando(p['id']):   # o plano bateu no limite no meio: o MESMO trabalho segue pelos créditos (trabalho._fecha)
+        time.sleep(10); k = T._grupo(p['id']) or p['id']; T.acompanha(k)
+        if T._RODANDO[k]['proc'].poll() is not None: est = T._fecha(k)
     return est
 
 
 def main(raiz=None, pasta=None, maximo=8):   # até 8 pedidos numa acordada (os 8 olhos)
-    raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/olho-nuvem'
-    if not (T._plano_aqui() or T._chave()): print('olho na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
+    raiz = raiz or casa.raiz(); pasta = pasta or os.environ.get('RUNNER_TEMP') or '/tmp/argus-nuvem'
+    if not (T._plano_aqui() or T._chave()): print('Argus na nuvem: sem o login do plano nem a chave dos créditos no cofre — nada a fazer'); return []
     feitos = []; ligado = pc_ligado()
-    print('olho na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
+    print('Argus na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
     P = [p for p in pendentes(raiz, ligado=ligado)[:maximo] if not T.resultado(raiz, p)]
     if not P: return feitos
-    if gasto_hoje(raiz) >= TETO_USD: print('olho na nuvem: o teto de hoje dos créditos (US$ %.2f) foi atingido — a vez espera' % TETO_USD); return feitos
-    print('olho na nuvem: o Argus acorda com %d pedido(s): %s' % (len(P), ', '.join('%s (%s)' % (p['id'], p['papel']) for p in P)), flush=True)
+    if gasto_hoje(raiz) >= TETO_USD: print('Argus na nuvem: o teto de hoje dos créditos (US$ %.2f) foi atingido — a vez espera' % TETO_USD); return feitos
+    print('Argus na nuvem: o Argus acorda com %d pedido(s): %s' % (len(P), ', '.join('%s (%s)' % (p['id'], p['papel']) for p in P)), flush=True)
     try: est = roda(raiz, P, pasta)
     except Exception as e: est = 'erro: %s' % str(e)[:200]
     feitos = [(p['id'], est) for p in P]
-    print('olho na nuvem: o Argus → %s' % est, flush=True)
+    print('Argus na nuvem: o Argus → %s' % est, flush=True)
     return feitos
 
 
