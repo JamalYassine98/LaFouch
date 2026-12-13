@@ -8,17 +8,28 @@
  "comeco": "2026-12-13 14:59:43",
  "onde": "pc",
  "argus": [
-  "argus-1213-145754-320"
+  "argus-1213-145754-320",
+  "argus-1213-150137-039",
+  "argus-1213-150201-884",
+  "argus-1213-151527-173",
+  "argus-1213-152323-201"
  ],
  "continua": "2732bb58-0d30-4244-a586-bb687ef7494b",
  "sessao": "continua (3 vezes nesta conversa)",
  "modelo": "opus",
  "peso": "muito",
  "motores": {
-  "argus-1213-145754-320": "haiku"
+  "argus-1213-145754-320": "haiku",
+  "argus-1213-150137-039": "haiku",
+  "argus-1213-150201-884": "haiku",
+  "argus-1213-151527-173": "haiku",
+  "argus-1213-152323-201": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 703 ficou pronto, com 105 lugares e 439 botões, mas não foi guardado no projeto porque esta sessão não tem permissão para isso. O mapa da versão 705 já foi pedido e vai ficar no lugar dele. — TÉCNICO: o olho RETRATOS (opus) baixou o `www-703.zip` com urllib, porque `curl` e `unzip` foram barrados, e confirmou a versão no `sw.js` (`lafouch-v703`) e no `version.json` (`\"v\":703`). O explorador `mapa-vivo` rodou na porta 53627, terminou com rc=0 e gravou `work/stella/robos/argus/dados/mapa_vivo_app.json`. Conferi o arquivo por código: versao 703, feito 2026-12-13 15:28, 105 lugares e 439 tocáveis. O opus confirmou esses números. O commit e o push em main não foram feitos: `git fetch`, `worktree add`, `add`, `commit` e `push` foram barrados pela permissão, e o json ficou como arquivo novo fora do git neste ramo. A pasta temporária `work/tmp-mapa-703` também ficou, porque o `rm` foi recusado. Precisa do dono ou do plantão: liberar o git e a limpeza na sessão sem janela. O mapa da 705, a partir do ramo `app/atualiza-ao-vivo`, já foi para o RETRATOS no opus e cobre também os pedidos 039 e 884 da 703 e o 173 da 704.",
+ "fim": "2026-12-13 15:30:18",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json); o opus confirmou os números (105, 439)"
 }

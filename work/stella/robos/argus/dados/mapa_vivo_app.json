@@ -1,0 +1,4496 @@
+{
+ "versao": "703",
+ "feito": "2026-12-13 15:28",
+ "lugares": {
+  " [inicio]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Stella · 7 coisas para olhar ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Vendido hoje · 5 vendas G$ 360.000 ›",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Grupo Resultados: Dashboard · Histórico",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Preços 2 a decidir",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Clientes 0 cadastrados",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Atacado Orçamentos",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Catálogo [vendas]": {
+   "passos": [
+    [
+     "aba",
+     1
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Modo cliente (iPad da loja)",
+     "act": "mcLiga",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Buscar com a câmera",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ajustes do catálogo",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Compartilhar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Lote Kazwini G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de acetato unissex G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura Kazwini de acetato masculino G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de acetato unissex G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de plástico feminino G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura #15 G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Gucci de metal feminino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Ray-Ban de metal masculino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Armani de acetato feminino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #10 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #11 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #12 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Ray-Ban de metal masculino G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Kazwini de tr90 feminino G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #13 G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #14 G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Peças [grp]": {
+   "passos": [
+    [
+     "aba",
+     2
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Inventário Cadastro, estoque e preço de cada peça ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Estúdio Fotos das peças ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Compras Lista de compras e fornecedores ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Gerenciar grupo ›",
+     "act": "nvGer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Dinheiro [grp]": {
+   "passos": [
+    [
+     "aba",
+     3
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Caixa O dinheiro da loja, por moeda ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Reservas Livre e separado ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Despesas Contas do mês e imprevistos ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Câmbio Cotações e trocas ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Gerenciar grupo ›",
+     "act": "nvGer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Ajustes [ajustes]": {
+   "passos": [
+    [
+     "aba",
+     4
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Instagram não ligado",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Cópias e nuvem Nenhuma cópia",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Impressora Nenhuma",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Segurança Desligada",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Sons e avisos Ligados",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Atualização 5.86.7",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Notificações [notif]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Notificações",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Stella [mesa]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Stella · 7 coisas para olhar ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Voltar para Início",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Central Stella",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Semp, 1",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Titan, 9",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Elia",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Lulinet, 1",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Laulinet, fora do ar",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Argus, 1, dormindo",
+     "act": "msVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Dashboard [dia]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Vendido hoje · 5 vendas G$ 360.000 ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Hoje ›",
+     "act": "dPer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Contas do dia G$ 140.000 1/30 de G$ 4.200.000 por mês",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "1× YS8815 C2 · Verde V-2010 · 24/11 às 01:34 · Solares R$ 50",
+     "act": "hopen",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "1× YS8815 C2 · Verde V-2009 · 24/11 às 01:29 · Solares G$ 60",
+     "act": "hopen",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "1× YS8801 C1 · Preto V-2012 · 24/11 às 01:20 · Solares G$ 60",
+     "act": "hopen",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "2× SL2210 C1 · Preto V-2013 · 24/11 às 01:14 · Solares G$ 12",
+     "act": "hopen",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "1× YS8801 C4 · Marrom V-2011 · 24/11 às 01:03 · Solares US$ ",
+     "act": "hopen",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Dias anteriores no Histórico ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Resultados [grp]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Resultados: Dashboard · Histórico",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Dashboard Os números do período ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Histórico Todas as vendas, dia por dia ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Gerenciar grupo ›",
+     "act": "nvGer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Preços [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Preço automático · desligado",
+     "act": "ligaAbre",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "10 preços para corrigir 5 com sugestão · 5 sem custo ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Natal em 7 dias nenhuma peça entra pela regra ›",
+     "act": "temaVer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Regras contas, taxas, meta e cotação da loja ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ofertas nenhuma no ar · automático desligado ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Atacado 7 tabelas · margens do Titan ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ferramentas calculadora de preço · e se…? ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Histórico o que mudou, quando e por quê ›",
+     "act": "tiAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Site [grp]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Resumo Resumo da loja online ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pedidos O que chegou pelo site ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Mensagens Contato e atacado ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Vitrine Destaque da semana e ordem do catálogo ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Modelos O que aparece no site ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Gerenciar grupo ›",
+     "act": "nvGer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Marketing [mkt]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Marketing",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Marca La Fouch · PT e ES",
+     "act": "mkMarca",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Girar o parado",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Novos clientes BR",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mais solar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Lançamentos",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Ray-Ban de metal masculino 33 vendidas em 30 di",
+     "act": "",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Post",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Story",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Status",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Carrossel",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Vídeo",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Roteiro",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Seg · Post · 20h Peça do objetivo — Óculos solar Ray-Ban de ",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ter · Status · 12h Status do dia — Óculos de leitura Kazwini",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Qua · Carrossel · 20h Carrossel com 4 peças — Óculos solar #",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Qui · Story · 20h Bastidores / chegada — Óculos solar #14",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Sex · Vídeo · 20h Vídeo de 15 s — Óculos de leitura #15, Arm",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Feito",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Sáb · Post · 20h Oferta ou mais vendido — Armação Ray-Ban de",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Listas por perfil",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Resultados",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Clientes [clientes]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Clientes 0 cadastrados",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Novo cliente",
+     "act": "clinovo",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Atacado [ata]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Atacado Orçamentos",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "+ Novo acesso",
+     "act": "ataNovo",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mensagens",
+     "act": "ataAba",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Lojistas",
+     "act": "ataAba",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Lotes",
+     "act": "ataAba",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  " [inicio] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  " [vendas]": {
+   "passos": [
+    [
+     "aba",
+     1
+    ],
+    [
+     "toca",
+     "Modo cliente (iPad da loja)",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Buscar com a câmera",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ajustes do catálogo",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Compartilhar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Lote Kazwini G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de acetato unissex G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura Kazwini de acetato masculino G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de acetato unissex G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura de plástico feminino G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura #15 G$ 25.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Gucci de metal feminino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Ray-Ban de metal masculino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Armani de acetato feminino G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #10 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #11 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #12 G$ 45.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Ray-Ban de metal masculino G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Kazwini de tr90 feminino G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #13 G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #14 G$ 60.000",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Catálogo [vendas] | janela: Ler haste": {
+   "passos": [
+    [
+     "aba",
+     1
+    ],
+    [
+     "toca",
+     "Buscar com a câmera",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Catálogo [vendas] | janela: Ajustes do catálogo": {
+   "passos": [
+    [
+     "aba",
+     1
+    ],
+    [
+     "toca",
+     "Ajustes do catálogo",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Catálogo [vendas] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     1
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Inventário [estoque]": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Inventário Cadastro, estoque e preço de cada peça ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Peças",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Adicionar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Buscar com a câmera",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Filtros e ordem",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Lote Kazwini Pré-graduados G$ 25.000 343 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Óculos de leitura de acetato unissex 2 modelos 26 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos de leitura Kazwini de acetato masculino Código SP5811",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Óculos de leitura de plástico feminino Código SP60627 Pré-gr",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Óculos de leitura #15 Pré-graduados G$ 25.000 12 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Armação Gucci de metal feminino Código BR44118 Armações G$ 4",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Ray-Ban de metal masculino Código BR44120 Armações G",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação Armani de acetato feminino Código BR44133 Armações G",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #10 Armações G$ 45.000! 7 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #11 Armações G$ 45.000! 7 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Armação #12 Armações G$ 45.000! 3 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Ray-Ban de metal masculino Código SL2201 Solare",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar Kazwini de tr90 feminino Código SL2210 Solares ",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #13 Solares G$ 60.000! 9 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óculos solar #14 Solares G$ 60.000! 4 em estoque",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Contar o estoque 3 dos mais valiosos sem conferir há 10+ dia",
+     "act": "contTroca",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Compras [comp]": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Peças",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Solares · Masculino · Metal faltam 68 · até US$ 3 estrela · ",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Solares faltam 87 · até US$ 4,50 estrela · repor o mesmo YS8",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Solares · Feminino · TR90 faltam 37 · até US$ 3 estrela · re",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +0,25 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +0,50 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +0,75 faltam 18 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +1,00 faltam 9 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +1,25 faltam 14 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +1,50 faltam 4 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +1,75 faltam 5 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +2,00 faltam 28 · 2 pacotes ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +2,25 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +2,50 faltam 6 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +2,75 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +3,00 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +3,25 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +3,50 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +3,75 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pré-graduados · +4,00 faltam 24 · 1 pacote ›",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Armações · Feminino · Metal faltam 12 · até US$ 2,50 estrela",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Armações · Feminino · Metal faltam 13 · até US$ 2,50 no luga",
+     "act": "cpVaga",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Pedir · 21 vagas sem fechar",
+     "act": "cpPedir",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Fornecedores 1 compra · 1 para conferir ›",
+     "act": "cpForn",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Peças [grp] | janela: Grupo": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Gerenciar grupo ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Peças [grp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Caixa [caixa]": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Caixa O dinheiro da loja, por moeda ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Dinheiro",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ações do caixa",
+     "act": "cxmenu",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Reservas ›",
+     "act": "cxReservas",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "+ Novo objetivo",
+     "act": "cxabre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver o que falta ›",
+     "act": "d48Res",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver todos os movimentos ›",
+     "act": "famAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Reservas [dash]": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Reservas Livre e separado ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Dinheiro",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "G$",
+     "act": "totm",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "R$",
+     "act": "totm",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "US$",
+     "act": "totm",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver para onde vai o que já tem dono: reposição, contas, colc",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Próximos 30 dias Saldo G$ 6.880.861 · contas em PYG pedem tr",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Despesas [desp]": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Despesas Contas do mês e imprevistos ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Dinheiro",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "+ Nova",
+     "act": "despNova",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Aluguel da loja fixa · vence dia 5 G$ 900.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Marcar como paga neste mês",
+     "act": "exppay",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Luz venceu há 9 dias · informe o valor G$ 180.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Internet fixa · vence dia 10 G$ 120.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Marcar como paga neste mês",
+     "act": "exppay",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Contas de casa venceu há 12 dias · informe o valor G$ 1.000.",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Salário (retirada) fixa · vence dia 5 G$ 1.500.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Contador fixa · vence dia 20 G$ 300.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Provisão de imprevistos fixa · vence dia 1 G$ 200.000 ⌄",
+     "act": "despAb",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Imprevistos do mês Gasto G$ 60.000 de G$ 200.000 · 1 registr",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Contas pagas neste mês 5 conta(s) paga(s) ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Câmbio [fx]": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Dinheiro",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "DÓLAR G$ 6.487 — estável",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "REAL G$ 1.196 ▼ 0,7% 7 dias",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "DÓLAR EM REAIS R$ 5,43 ▲ 0,9% 7 dias",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Faltam US$ 2.875 Normal ›",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Registrar troca",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Últimas trocas 12 ›",
+     "act": "fjAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Dinheiro [grp] | janela: Grupo": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Gerenciar grupo ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Dinheiro [grp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Ajustes [ajustes] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     4
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Notificações [notif] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Notificações",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Central Stella [central]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Stella · 7 coisas para olhar ›",
+     0
+    ],
+    [
+     "toca",
+     "Central Stella",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Voltar para Stella",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Pendências 3",
+     "act": "ctAba",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Máquinas",
+     "act": "ctAba",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Conferir o caixa ainda não conferiu ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Peça sem custo (lucro errado) · 11 SP57765, SP58110, SP60627",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Lote sem detalhe · 343 ›",
+     "act": "inicio",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Margem da loja em 2,0% o dólar está 2,4% acima da menor cota",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Contas de casa venceu há 12 dias ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Luz venceu há 9 dias ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Fechar o dia? sem vendas há mais de 1 hora ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "10 preços para corrigir 5 não cobrem o custo e as contas ›",
+     "act": "pcAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Repor mercadoria 9 produto(s) vão acabar logo ›",
+     "act": "cpAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Natal em 7 dias nenhuma peça entra no desconto pela regra",
+     "act": "temaVer",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Backup ainda não guardou fora do celular ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "No seu celular · 5.86.7 (703) a próxima versão só chega com ",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Stella [mesa] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Stella · 7 coisas para olhar ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Dashboard [dia] | janela: Hoje": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Vendido hoje · 5 vendas G$ 360.000 ›",
+     0
+    ],
+    [
+     "toca",
+     "Hoje ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Histórico [hist]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Vendido hoje · 5 vendas G$ 360.000 ›",
+     0
+    ],
+    [
+     "toca",
+     "Dias anteriores no Histórico ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para dia",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ir para uma data",
+     "act": "hcal",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Filtros",
+     "act": "hfopen",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 24/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 23/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 22/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 21/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 20/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 19/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 18/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 17/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Abrir o dia 16/11/2026",
+     "act": "opendia",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Semana 09/11 a 15/11 G$ 2.260.000 · 44 vendas · 7 dias ⌄",
+     "act": "hSem",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Semana 02/11 a 08/11 G$ 2.108.500 · 37 vendas · 7 dias ⌄",
+     "act": "hSem",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Semana 01/11 G$ 0 · 0 vendas · 1 dia ⌄",
+     "act": "hSem",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Semana 26/10 a 31/10 G$ 1.791.000 · 39 vendas · 6 dias ⌄",
+     "act": "hSem",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Semana 19/10 a 25/10 G$ 107.000 · 2 vendas · 1 dia ⌄",
+     "act": "hSem",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Carregar mais 30 dias ›",
+     "act": "hmais",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Dashboard [dia] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Vendido hoje · 5 vendas G$ 360.000 ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Resultados [grp] | janela: Grupo": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Resultados: Dashboard · Histórico",
+     0
+    ],
+    [
+     "toca",
+     "Gerenciar grupo ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Resultados [grp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Resultados: Dashboard · Histórico",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Preços [dash] | janela: Preço automático": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Preço automático · desligado",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Preços para corrigir [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "10 preços para corrigir 5 com sugestão · 5 sem custo ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Corrigir os 5 de uma vez",
+     "act": "pcUsaTodos",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Usar G$ 86.500",
+     "act": "pcUsa",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Usar G$ 86.500",
+     "act": "pcUsa",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Usar G$ 86.500",
+     "act": "pcUsa",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Usar G$ 121.500",
+     "act": "pcUsa",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Usar G$ 121.500",
+     "act": "pcUsa",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Informar",
+     "act": "pcInforma",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Informar",
+     "act": "pcInforma",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Informar",
+     "act": "pcInforma",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Informar",
+     "act": "pcInforma",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Informar",
+     "act": "pcInforma",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Preços [dash] | janela: Natal": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Natal em 7 dias nenhuma peça entra pela regra ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Regras [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Regras contas, taxas, meta e cotação da loja ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Contas do mês G$ 4.200.000 · 7 contas · em Dinheiro ›",
+     "act": "view",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Taxas da maquininha débito 2% · crédito 4% ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "IVA · 10% incluído no preço · em guaranis ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Colchão · 13,0% reserva da mercadoria · amortece ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Cotação nos preços · G$ 6.800 travada ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Vendas por mês · 184 pelas vendas reais, sem digitar ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Seu jeito de cobrar · aprendido aprende com cada correção ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Ofertas [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Ofertas nenhuma no ar · automático desligado ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Nova oferta",
+     "act": "ofNova",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Folga de hoje · até 0% 10 preços sem folga ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Natal evento · nenhuma peça entra ainda ›",
+     "act": "temaVer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Cartões dos clientes os cupons moram em Clientes › Cartões ›",
+     "act": "cupAbre",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "De/por honesto o \"de\" é um preço que já vendeu ⌄",
+     "act": "dfold",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Atacado [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Atacado 7 tabelas · margens do Titan ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Óptica lucro US$ 1,95 (25%) por peça 56%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Vendedor lucro US$ 1,45 (20%) por peça 45%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Atacado 1K lucro US$ 1,02 (15%) por peça 36%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Atacado 2K lucro US$ 0,86 (13%) por peça 32%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Atacado 5K lucro US$ 0,71 (11%) por peça 29%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Atacado 10K lucro US$ 0,64 (10%) por peça 27%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Óptica com frete grátis lucro US$ 1,90 (25%) por peça 56%",
+     "act": "ataTabAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Ferramentas [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Ferramentas calculadora de preço · e se…? ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Calculadora de preço antes de comprar: quanto cobrar ›",
+     "act": "cntCalc",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "E se…? dólar, fornecedor, cupom e mais ›",
+     "act": "cntEse",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Histórico [dash]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Histórico o que mudou, quando e por quê ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Preços",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Preços [dash] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Preços 2 a decidir",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Resumo [site]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Resumo Resumo da loja online ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Site",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Estado do site toque para conferir ›",
+     "act": "stEstado",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Prévia do site preços e descontos ›",
+     "act": "stPrev",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "PEDIDOS 0 nenhum novo",
+     "act": "stAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "MENSAGENS — abra para atualizar",
+     "act": "stAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "MODELOS — abra para atualizar",
+     "act": "stAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "VITRINE — abra para atualizar",
+     "act": "stAbre",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Pedidos online [ped]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Pedidos O que chegou pelo site ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Site",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Impressão automática · ligado",
+     "act": "ligaAbre",
+     "aba": -1,
+     "sinal": "⌄"
+    },
+    {
+     "nome": "Agir agora",
+     "act": "pedf",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Em andamento",
+     "act": "pedf",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Feitos",
+     "act": "pedf",
+     "aba": 0,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Mensagens [onl]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Mensagens Contato e atacado ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Site",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Vitrine [onl]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Vitrine Destaque da semana e ordem do catálogo ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Site",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Modelos [onl]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Modelos O que aparece no site ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Site",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Site [grp] | janela: Grupo": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Gerenciar grupo ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Site [grp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Site: Resumo · Pedidos · Mensagens · Vitrine · Modelos",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [grp]": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Voltar para Marketing",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Marketing Posts, vídeos e plano ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Temática Calendário do site ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Cartões Cartões de desconto e cliente fiel ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Analisador Visitas do site e o que trouxe cliente ›",
+     "act": "nvIr",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Gerenciar grupo ›",
+     "act": "nvGer",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Marketing [mkt] | janela: Marca": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Marca La Fouch · PT e ES",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Status": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Óculos solar Ray-Ban de metal masculino 33 vendidas em 30 di",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Post": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Post",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Story": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Story",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Carrossel": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Carrossel",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Vídeo": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Vídeo",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Roteiro de vídeo": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Roteiro",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Marketing [mkt] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Grupo Marketing: Marketing · Temática · Cartões · Analisador",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Clientes [clientes] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Clientes 0 cadastrados",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Atacado [ata] | janela: Novo acesso ao atacado": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Atacado Orçamentos",
+     0
+    ],
+    [
+     "toca",
+     "+ Novo acesso",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Atacado [ata] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     0
+    ],
+    [
+     "toca",
+     "Atacado Orçamentos",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Inventário [estoque] | janela: Adicionar": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Inventário Cadastro, estoque e preço de cada peça ›",
+     0
+    ],
+    [
+     "toca",
+     "Adicionar",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Inventário [estoque] | janela: Ler haste": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Inventário Cadastro, estoque e preço de cada peça ›",
+     0
+    ],
+    [
+     "toca",
+     "Buscar com a câmera",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Inventário [estoque] | janela: Filtros do inventário": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Inventário Cadastro, estoque e preço de cada peça ›",
+     0
+    ],
+    [
+     "toca",
+     "Filtros e ordem",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Inventário [estoque] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Inventário Cadastro, estoque e preço de cada peça ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Solares · Masculino · Metal": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Solares · Masculino · Metal faltam 68 · até US$ 3 estrela · ",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Solares": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Solares faltam 87 · até US$ 4,50 estrela · repor o mesmo YS8",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Solares · Feminino · TR90": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Solares · Feminino · TR90 faltam 37 · até US$ 3 estrela · re",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +0,25": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +0,25 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +0,50": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +0,50 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +0,75": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +0,75 faltam 18 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +1,00": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +1,00 faltam 9 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +1,25": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +1,25 faltam 14 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +1,50": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +1,50 faltam 4 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +1,75": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +1,75 faltam 5 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +2,00": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +2,00 faltam 28 · 2 pacotes ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +2,25": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +2,25 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +2,50": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +2,50 faltam 6 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +2,75": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +2,75 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +3,00": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +3,00 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +3,25": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +3,25 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +3,50": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +3,50 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +3,75": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +3,75 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pré-graduados · +4,00": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pré-graduados · +4,00 faltam 24 · 1 pacote ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Armações · Feminino · Metal": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Armações · Feminino · Metal faltam 12 · até US$ 2,50 estrela",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: No lugar de YM7790": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Armações · Feminino · Metal faltam 13 · até US$ 2,50 no luga",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Compras [comp] | janela: Pedir": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Pedir · 21 vagas sem fechar",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Fornecedores [estoque]": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Fornecedores 1 compra · 1 para conferir ›",
+     0
+    ]
+   ],
+   "tocaveis": [
+    {
+     "nome": "Notificações",
+     "act": "view",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Voltar para Compras",
+     "act": "nvVolta",
+     "aba": -1,
+     "sinal": "‹"
+    },
+    {
+     "nome": "Adicionar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Editar",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Ver peças (57) ›",
+     "act": "",
+     "aba": -1,
+     "sinal": "›"
+    },
+    {
+     "nome": "Ver as conversas",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Mandar uma foto",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    },
+    {
+     "nome": "Conversar falando",
+     "act": "",
+     "aba": -1,
+     "sinal": ""
+    }
+   ]
+  },
+  "Compras [comp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     2
+    ],
+    [
+     "toca",
+     "Compras Lista de compras e fornecedores ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Caixa [caixa] | janela: Novo objetivo": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Caixa O dinheiro da loja, por moeda ›",
+     0
+    ],
+    [
+     "toca",
+     "+ Novo objetivo",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Caixa [caixa] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Caixa O dinheiro da loja, por moeda ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Reservas [dash] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Reservas Livre e separado ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Despesas [desp] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Despesas Contas do mês e imprevistos ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Dólar · G$ 6.487": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "DÓLAR G$ 6.487 — estável",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Real · G$ 1.196": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "REAL G$ 1.196 ▼ 0,7% 7 dias",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Dólar em reais · R$ 5,43": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "DÓLAR EM REAIS R$ 5,43 ▲ 0,9% 7 dias",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Por que está normal": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "Faltam US$ 2.875 Normal ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Registrar troca": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "Registrar troca",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Últimas trocas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "Últimas trocas 12 ›",
+     0
+    ]
+   ],
+   "tocaveis": []
+  },
+  "Câmbio [fx] | janela: Conversas": {
+   "passos": [
+    [
+     "aba",
+     3
+    ],
+    [
+     "toca",
+     "Câmbio Cotações e trocas ›",
+     0
+    ],
+    [
+     "toca",
+     "Ver as conversas",
+     0
+    ]
+   ],
+   "tocaveis": []
+  }
+ }
+}
