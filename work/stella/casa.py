@@ -122,6 +122,7 @@ def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a esc
     # · leitor (13/12): a base já treinada, o cache dela e os modelos treinados (work/esbocos/stella-estudo/leitor-treino/treina.py).
     # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_LEITOR (leitor).
     return os.path.join((os.environ.get('ESTUDO_DADOS') if materia == 'voz' else None) or _pc('escola', materia), *m)
+PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em ferramentas/voz/porta.py)
 ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a PC 08/12, sem admin: msiexec /a)
 def pc_espeak():   # as variáveis que o phonemizer lê no python das vozes (o ouvido de sons wav2vec2-espeak): a biblioteca e os dados
     return {'PHONEMIZER_ESPEAK_LIBRARY': ESPEAK_WIN + r'\libespeak-ng.dll', 'PHONEMIZER_ESPEAK_DATA_PATH': ESPEAK_WIN + r'\espeak-ng-data'}
