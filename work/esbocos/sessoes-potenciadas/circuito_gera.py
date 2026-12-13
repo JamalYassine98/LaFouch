@@ -254,7 +254,7 @@ trilha('M440 2196 V2305 H1390 V2289', VERDE)                                 # o
 trilha('M1180 2257 H1290', VERDE)                                            # o Claude / o Argus respondem ou fazem
 trilha('M860 2289 V2330 H1640 V2289', CINZA, tracejado=True); via(860, 2305, CINZA); rotulo(1500, 2324, 'todos os motores fora', '#c9d3e0', 'middle', 11)
 trilha('M1390 2225 V2153 H1520', ROXO, tracejado=True)                       # o que aconteceu → a escola da escada
-chip(300, 1880, 220, 64, CINZA, 'A MENSAGEM', ('do dono ou do cliente',), 13, glow=False)
+chip(300, 1880, 220, 64, CINZA, 'A MENSAGEM', ('a qualquer robô · o leitor lê',), 13, glow=False)
 chip(580, 1880, 240, 64, ROXO, 'A MEMÓRIA', ('tem resposta pronta?',), 13)
 chip(880, 1880, 240, 64, VERDE, 'RESPONDE', ('grátis · sem motor',), 13)
 chip(540, 1985, 640, 80, OURO, 'A ESCADA DECIDE ANTES DE GASTAR (parte 2 · feita)', ('lê: quem pede (o robô) · para quem (o dono ou o cliente) · o peso · o tipo',), 14)
