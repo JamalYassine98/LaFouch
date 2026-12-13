@@ -1390,3 +1390,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Contexto: o treino completo do leitor, ~4 h, só na nuvem.)
 > Que tal o progreso?
 > Boas noticias! Meu computador está ligado e com internet boa. Mas antes me diga onde esta guardando a escola no meu computador?
+> Pode ser, mas a escola não ia ficar em um só lugar?
