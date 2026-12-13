@@ -17,8 +17,11 @@
  "motores": {
   "argus-1213-164443-217": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito pela quarta vez, porque a sessão do computador continua sem permissão para montar o app a partir do projeto. Nada foi mudado. Mandar o mesmo pedido de novo vai parar no mesmo ponto até essa permissão ser liberada. — TÉCNICO: o olho RETRATOS (opus) fez `git fetch origin app/atualiza-ao-vivo` com sucesso. Parou de novo em `git worktree add --detach work/tmp-mapa-705 origin/app/atualiza-ao-vivo`, barrado com \"This command requires approval\". Conferi que `work/tmp-mapa-705` não existe. O explorador não rodou e não há json novo, commit nem push. O `mapa_vivo_app.json` continua o da 703 (105 lugares), fora do git. A conferência gravou \"passou: false\", com o opus já no topo. Precisa do dono ou do plantão, uma destas: (a) liberar na sessão sem janela do Argus `git worktree add/remove`, `git add`, `commit`, `push` e `rm`; (b) o dono criar a cópia `work/tmp-mapa-705` a partir de `origin/app/atualiza-ao-vivo`, e o olho retoma do passo 2, mas ainda vai precisar de commit e push liberados; (c) autorizar ler o `www/` do ramo com `git archive` (só leitura). Recomendo parar de reenviar o pedido até uma delas acontecer.",
+ "fim": "2026-12-13 16:47:16",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json)"
 }
