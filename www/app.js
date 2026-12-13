@@ -1484,10 +1484,9 @@
     },
     view: function (o) { if (!document.getElementById('v-' + o.id)) throw new Error('tela não existe'); setView(o.id); return tvOlhoPisca(); },
     toca: function (o) {
-      // o mesmo "o que se pode tocar" e o mesmo nome que o Argus usa (work/stella/robos/argus/motor/js/base.js: tocaveis, nome)
-      tvArgus(); var k = o.k || 0, nome = String(o.nome || ''), achados = window.__argus.tocaveis().filter(function (e) { return window.__argus.nome(e) === nome; });
-      if (!achados[k]) throw new Error('não achei "' + nome.slice(0, 40) + '"');
-      return tvOlhoToca(achados[k]);
+      var e = tvAchaNome(String(o.nome || ''), o.k || 0);
+      if (!e) throw new Error('não achei "' + String(o.nome || '').slice(0, 40) + '"');
+      return tvOlhoToca(e);
     },
     rola: function (o) { // o arrasto é dedo: a seta desce ou sobe no meio da tela, e a tela rola junto
       var y = +o.y || 0, sobe = y > scrollY, x = innerWidth / 2;
@@ -1554,6 +1553,15 @@
   // abre Despesas") e o pedido JÁ É o "Pode". O caminho vem do mapa (o PC calcula: work/stella/cerebro/caminhos.py, sem IA) — só aba e
   // toque, pelo nome; aqui o MESMO cursor da mesa (tvOlho 'ARGUS', tvOlhoToca) anda e toca na tela dele. As Conversas descem para ele ver.
   // Com uma sessão na tela dele (a vez da mesa), o Argus não entra por cima. Volta o que aconteceu, para o chat.
+  // ACHAR UM BOTÃO PELO NOME (um lugar só: a ordem 'toca' das sessões e do Argus, e o Argus na tela do dono): o mesmo "o que se pode
+  // tocar" e o mesmo nome que o Argus usa (motor/js/base.js: tocaveis, nome, chaveNome). O nome igual primeiro; sem os números (eles
+  // mudam com os dados: "Vendido hoje · 5 vendas"); e, por último, o botão que COMEÇA com ele (o mapa dos retratos guarda a parte fixa)
+  function tvAchaNome(nome, k) {
+    tvArgus(); var A = window.__argus, L = A.tocaveis(), c = A.chaveNome(nome).replace(/\s*›$/, ''), ch = function (e) { return A.chaveNome(A.nome(e)).replace(/\s*›$/, ''); };
+    var por = [function (e) { return A.nome(e) === nome; }, function (e) { return ch(e) === c; }, function (e) { return c && ch(e).indexOf(c) === 0; }];
+    for (var i = 0; i < por.length; i++) { var x = L.filter(por[i])[k || 0]; if (x) return x; }
+    return null;
+  }
   function argusNaTela(passos) {
     if (TV_VEZ.de && TV_VEZ.de !== 'ARGUS') return Promise.resolve('Não fui, senhor: ' + tvOlhoNome(TV_VEZ.de) + ' está na sua tela agora.');
     tvArgus(); if (CHAT) CHAT.abre(false);
@@ -1564,10 +1572,7 @@
         if (parou) return parou;
         var alvo = String(p && p[1] || ''), e = null;
         if (p[0] === 'aba') e = [].filter.call(document.querySelectorAll('#mainnav .mn'), function (x) { return A.chaveNome(A.nome(x)).indexOf(A.chaveNome(alvo)) >= 0; })[0];
-        else if (p[0] === 'toca') {   // o nome inteiro do mapa (sem os números, que mudam); senão, o botão que começa com ele
-          var c = A.chaveNome(alvo).replace(/\s*›$/, ''), L = A.tocaveis();
-          e = L.filter(function (x) { return A.chaveNome(A.nome(x)).replace(/\s*›$/, '') === c; })[0] || L.filter(function (x) { return A.chaveNome(A.nome(x)).indexOf(c) === 0; })[0];
-        }
+        else if (p[0] === 'toca') e = tvAchaNome(alvo, 0);
         if (!e) return 'parei: não achei "' + alvo.replace(/\s*›$/, '').slice(0, 40) + '" na sua tela';
         return tvOlhoToca(e).then(function () { feitos.push(alvo.replace(/\s*›$/, '').split(' ')[0]); return tvPausa(500); });
       });
@@ -2960,9 +2965,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 704;
+  var APP_BUILD = 705;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.8'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.9'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
