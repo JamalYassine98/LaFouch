@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: as cenas do Flow e o rosto do Argus | work/esbocos/chat-novo |
 
 ## Fila
 
