@@ -1395,3 +1395,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 (Contexto: mover a escola de voz para D:\Stella\escola\voz e pôr a do leitor em D:\Stella\escola\leitor — uma escola só no PC.)
 > meu pc esta ligado, estou consertando esse problema. Aguarde
 > Vou corrigir, por enquanto, você consegue continuar a escola na nuvem?
+> Só me tira uma dúvida: vocês sabem se é diferente o aprendizado da escola? A escola é o que alimenta o aprendizado da  stella? É isso? Só responde
