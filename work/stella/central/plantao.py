@@ -468,6 +468,15 @@ def por_motivo(log=print, motivos=None):
     return MOTIVO['linha']
 
 
+def avisa_trabalho(t):
+    """o que o Argus no PC conta dos pedidos vai também à CAIXA (trabalho.log, ao lado do ponte.log): o registro do plantão mora no
+    Ubuntu, onde o dono e a sessão não veem — 13/12: dois pedidos parados 15 min sem ninguém saber por quê."""
+    print(t, flush=True)
+    try:
+        with open(os.path.join(CX, 'trabalho.log'), 'a', encoding='utf-8') as f: f.write(time.strftime('%d/%m %H:%M:%S ') + str(t) + '\n')
+    except OSError: pass
+
+
 if __name__ == '__main__':
     if sys.argv[1:] == ['uma']: uma(); sys.exit(0)
     # um plantão só: a trava fica com este processo enquanto ele vive (o ícone só manda ligar; se já há um, este sai)
@@ -508,8 +517,8 @@ if __name__ == '__main__':
         if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o Argus no PC
             ULTIMO_TRABALHO[0] = time.time()
             if not P.pausado('trabalho'):
-                try: T.olha(R, avisa=lambda t: print(t, flush=True))
-                except Exception as e: print('trabalho (segue):', e, flush=True)
+                try: T.olha(R, avisa=avisa_trabalho)
+                except Exception as e: avisa_trabalho('trabalho (segue): %r' % e)
         try: por_motivo(lambda t: print(t, flush=True))   # os livros e a lista do que ela não sabe: quando o motivo acontece, não de 30 em 30 min
         except Exception as e: print('o cérebro por motivo (segue):', e, flush=True)
         try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
