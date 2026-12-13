@@ -58,7 +58,8 @@ AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço
    ela já está no topo (senão, rola a conversa).
 2. NA STELLA A FALA FICA SÓ NO CARTÃO ("o balão de baixo é melhor para conversas, assim polui menos a tela"): sai o balão holográfico
    em cima do robô; quem fala ainda cresce e o aro acende (a cena) quando a fala chega.
-3. A CENA NO LUGAR LIVRE ("mover a mesa um pouco pra cima; o título Stella e a descrição estão tampando o globo"): a cena fica 15%
-   menor e assentada entre o título e o cartão — o globo começa abaixo da descrição e os nomes da mesa ficam acima do cartão, no
+3. A CENA NO LUGAR LIVRE ("mover a mesa um pouco pra cima; o título Stella e a descrição estão tampando o globo"): a IMAGEM inteira
+   fica 15% menor por igual, com a MESMA câmera (dono 21:16: "o formato do globo ta diferente?" — a 1ª versão abria o ângulo da câmera
+   e mudava a perspectiva; agora é a janela da câmera que fica maior, a imagem só diminui: o globo e a mesa idênticos), assentada entre o título e o cartão — o globo começa abaixo da descrição e os nomes da mesa ficam acima do cartão, no
    celular do dono e nas telas altas. Fundamento: o enquadramento guardado pela largura (02/12) não cabia na altura de um celular
    com as barras do Android; o cartão novo tirou mais 64 px.
