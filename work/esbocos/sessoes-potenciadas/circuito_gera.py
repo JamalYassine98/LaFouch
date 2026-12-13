@@ -17,6 +17,8 @@
 # da escada de vez em 11/12 — escada.py).
 # 12/12/2026 06:27 (dono "Sim", falas 324–327): A JUNÇÃO entre a memória/os motores e a resposta (um tratamento, o tom da ficha, a ordem
 # do que foi pedido) e a colheita de 11/12 (10.909 situações conferidas, várias respostas cada — stella-estudo/ESBOCO.md).
+# 13/12/2026 15:51 (dono "esse fluxograma precisa estar no circuito… se certifique de não ter ponta solta"): a faixa A ESCADA POR DENTRO
+# refeita caixa por caixa igual ao fluxo-2-proposta atualizado (o leitor, o sobe, o motor fora, o nenhum motor, a escola).
 # 13/12/2026 15:44 (dono "Concordo, assim você tem uma visão clara de como fica no final"): A ESCADA POR DENTRO — o fluxograma da
 # escada (confirmado 14:16) vira a faixa de baixo do circuito, como a peça 3 da estrutura: um desenho só.
 # 13/12/2026 15:40 (dono "Fluxograma disso e aproveitando vamos atualizar nosso circuito"): A ESTRUTURA ÚNICA DO CÉREBRO — a faixa de
@@ -243,28 +245,36 @@ for i, l in enumerate(('a régua espalhada em 5 lugares → o leitor',
 
 # ---------- A ESCADA POR DENTRO (o fluxograma confirmado pelo dono 13/12 14:16, work/esbocos/escada-inteligente/fluxo-2-proposta; posto no
 # circuito 13/12 15:44: "assim você tem uma visão clara de como fica no final"). A peça 3 da estrutura: a parte 2 feita; a 3 e a 4, a fazer ----------
-regiao(20, 1830, W - 40, 520, 'A ESCADA POR DENTRO · A PEÇA 3 · UMA HIERARQUIA PARA TODOS OS ROBÔS (confirmado 13/12 14:16)')
-trilha('M520 1912 H580', OURO)                                              # a mensagem → a memória
-trilha('M820 1912 H880', VERDE); rotulo(850, 1904, 'sim', '#b9f3c6', 'middle', 11.5)
-trilha('M700 1944 V1985', ROXO); rotulo(712, 1970, 'não', '#e2c3ff', 'start', 11.5)
-trilha('M640 2065 V2088 H440 V2110', OURO); trilha('M780 2065 V2110', ROXO); trilha('M1080 2065 V2088 H1120 V2110', CIANO)
-trilha('M580 2153 H640', CINZA, tracejado=True); rotulo(610, 2145, 'sobe', '#c9d3e0', 'middle', 11)
-trilha('M780 2196 V2225', OURO); trilha('M1120 2196 V2225', OURO)          # o Claude e o Argus pagam pela hierarquia
-trilha('M440 2196 V2305 H1390 V2289', VERDE)                                 # o Groq responde
-trilha('M1180 2257 H1290', VERDE)                                            # o Claude / o Argus respondem ou fazem
-trilha('M860 2289 V2330 H1640 V2289', CINZA, tracejado=True); via(860, 2305, CINZA); rotulo(1500, 2324, 'todos os motores fora', '#c9d3e0', 'middle', 11)
-trilha('M1390 2225 V2153 H1520', ROXO, tracejado=True)                       # o que aconteceu → a escola da escada
-chip(300, 1880, 220, 64, CINZA, 'A MENSAGEM', ('a qualquer robô · o leitor lê',), 13, glow=False)
-chip(580, 1880, 240, 64, ROXO, 'A MEMÓRIA', ('tem resposta pronta?',), 13)
-chip(880, 1880, 240, 64, VERDE, 'RESPONDE', ('grátis · sem motor',), 13)
-chip(540, 1985, 640, 80, OURO, 'A ESCADA DECIDE ANTES DE GASTAR (parte 2 · feita)', ('lê: quem pede (o robô) · para quem (o dono ou o cliente) · o peso · o tipo',), 14)
-chip(300, 2110, 280, 86, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
-chip(640, 2110, 280, 86, ROXO, 'PERGUNTA DIFÍCIL', ('→ o Claude: Haiku · Sonnet · Opus', 'cliente: no máximo o Haiku'), 13)
-chip(980, 2110, 280, 86, CIANO, 'ORDEM DE FAZER', ('→ a sessão do Argus + os olhos', 'só do dono · mexe, testa, Teste'), 13, fundo='url(#argus)')
-chip(540, 2225, 640, 64, OURO, 'TODO CLAUDE PAGA IGUAL · UMA HIERARQUIA', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 14)
-chip(1290, 2225, 200, 64, VERDE, 'RESPONDE · FAZ', ('o andamento no chat',), 13)
-chip(1520, 2110, 240, 86, ROXO, 'A ESCOLA DA ESCADA', ('(parte 4 · a fazer)', 'cada caso ensina · o dono julga'), 13, tracejado=True)
-chip(1520, 2225, 240, 64, CINZA, 'NENHUM MOTOR (parte 3)', ('a memória · avisa o dono', ), 12, tracejado=True)
+regiao(20, 1830, W - 40, 520, 'A ESCADA POR DENTRO · A PEÇA 3 · UM CIRCUITO SÓ PARA TODOS OS ROBÔS (o fluxograma da escada, 13/12 15:49)')
+# o mesmo fluxograma de work/esbocos/escada-inteligente/fluxo-2-proposta (atualizado 13/12 15:49): CADA caixa e CADA seta dele está aqui
+trilha('M520 1900 H550', CINZA)                                               # a mensagem → o leitor
+trilha('M750 1900 H780', OURO)                                                # o leitor → a memória
+trilha('M1000 1900 H1040', VERDE); rotulo(1020, 1892, 'sim', '#b9f3c6', 'middle', 11.5)
+trilha('M890 1930 V1960', ROXO); rotulo(902, 1950, 'não', '#e2c3ff', 'start', 11.5)
+trilha('M700 2032 V2050 H420 V2070', OURO); trilha('M950 2032 V2070', ROXO); trilha('M1200 2032 V2050 H1240 V2070', CIANO)
+trilha('M540 2110 H570', CINZA, tracejado=True)                               # a conversa sem certeza → sobe
+trilha('M790 2104 H820', CINZA, tracejado=True); trilha('M820 2124 H790', CINZA, tracejado=True)   # sobe ↔ a pergunta difícil (de degrau em degrau)
+trilha('M950 2150 V2180', OURO); trilha('M1240 2150 V2180', OURO)            # o Claude e o Argus pagam pela hierarquia
+trilha('M420 2150 V2180', VERDE)                                              # o Groq responde
+trilha('M820 2205 H540', VERDE); via(680, 2205, VERDE)                        # a hierarquia → responde / faz
+trilha('M680 2142 V2298 H540', ROXO, tracejado=True)                          # o que subiu vira caso → a escola
+trilha('M420 2240 V2270', ROXO, tracejado=True)                               # o que foi respondido → a escola
+trilha('M1095 2240 V2270', CINZA, tracejado=True)                             # motor fora → o seguinte do trilho
+trilha('M1200 2298 H1230', CINZA, tracejado=True)
+chip(300, 1870, 220, 60, CINZA, 'A MENSAGEM', ('a qualquer robô · dono ou cliente',), 13, glow=False)
+chip(550, 1870, 200, 60, OURO, 'O LEITOR', ('lê a frase',), 13)
+chip(780, 1870, 220, 60, ROXO, 'A MEMÓRIA', ('tem resposta pronta?',), 13)
+chip(1040, 1870, 200, 60, VERDE, 'RESPONDE', ('grátis · sem motor',), 13)
+chip(600, 1960, 700, 72, OURO, 'A ESCADA DECIDE ANTES DE GASTAR (parte 2 · feita)', ('lê: quem pede (o robô) · para quem (o dono ou o cliente) · o peso · o tipo',), 14)
+chip(300, 2070, 240, 80, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
+chip(570, 2078, 220, 64, CINZA, 'SEM CERTEZA → SOBE', ('um degrau · vira caso',), 12, tracejado=True)
+chip(820, 2070, 260, 80, ROXO, 'PERGUNTA DIFÍCIL', ('→ o Claude: Haiku · Sonnet · Opus', 'cliente: no máximo o Haiku'), 13)
+chip(1110, 2070, 260, 80, CIANO, 'ORDEM DE FAZER', ('→ a sessão do Argus + os olhos', 'só do dono · mexe, testa, Teste'), 13, fundo='url(#argus)')
+chip(820, 2180, 550, 60, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
+chip(300, 2180, 240, 60, VERDE, 'RESPONDE · FAZ', ('o andamento no chat',), 13)
+chip(300, 2270, 240, 60, ROXO, 'A ESCOLA DA ESCADA', ('parte 4 · na escola única · a fazer',), 12, tracejado=True)
+chip(990, 2270, 210, 56, CINZA, 'MOTOR FORA', ('o seguinte · todos fora →',), 12, tracejado=True)
+chip(1230, 2270, 530, 60, ROXO, 'NENHUM MOTOR (parte 3 · a fazer)', ('volta à memória · app: o robô avisa o dono · site: a Lulinet encaminha ao dono',), 12, tracejado=True)
 a('<rect x="40" y="1868" width="216" height="462" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1890, 'AS PARTES DA ESCADA')
 for i, l in enumerate(('2 · decide antes: feita', '3 · sem motor: as regras', 'de cada robô · a fazer', '4 · a escola da escada:', 'a fazer (o leitor lê,', 'a escola ensina)', '',
@@ -277,7 +287,7 @@ a('<text x="40" y="2394" class="t" font-size="13"><tspan fill="#d4a843" font-wei
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a('<text x="40" y="2414" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="2434" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2) · 13/12 15:44</text>')
+a('<text x="40" y="2434" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2) · 13/12 15:51</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
