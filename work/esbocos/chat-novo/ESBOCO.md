@@ -49,3 +49,16 @@ quando há texto, e volta · 5. o cartão cresce e vira as Conversas; fechar = e
 DETALHE (dono 12/12 20:53, depois do "aprovado": "não faz sentido ele ter esse risco de swipe E a flecha para baixo"): as Conversas abertas
 fecham só pela alça — arrastar para baixo (a alça e o cabeçalho), tocar fora ou o voltar do celular; SAI a seta ⌄ do cabeçalho
 (regra 15: a janela de baixo fecha arrastando, sem botão de fechar). O alto-falante (a voz dos robôs) fica.
+
+AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço 4-ajustes-stella.jpg:
+1. ARRASTAR PARA FECHAR ("a janela se mova acompanhando o dedo, agora ela meio que trava… às vezes dou o swipe e ele não fecha"):
+   a janela ACOMPANHA o dedo; solta depois de descer 1/4 da altura (ou num puxão rápido) = fecha (o encolher de sempre); menos que isso
+   = volta ao lugar na curva do app. A RAIZ do "não fecha": hoje o gesto só vale com a lista no topo, e a lista abre na última
+   mensagem — quase nunca está no topo. Agora a ALÇA e o CABEÇALHO arrastam sempre; na lista, o arrasto para baixo só fecha quando
+   ela já está no topo (senão, rola a conversa).
+2. NA STELLA A FALA FICA SÓ NO CARTÃO ("o balão de baixo é melhor para conversas, assim polui menos a tela"): sai o balão holográfico
+   em cima do robô; quem fala ainda cresce e o aro acende (a cena) quando a fala chega.
+3. A CENA NO LUGAR LIVRE ("mover a mesa um pouco pra cima; o título Stella e a descrição estão tampando o globo"): a cena fica 15%
+   menor e assentada entre o título e o cartão — o globo começa abaixo da descrição e os nomes da mesa ficam acima do cartão, no
+   celular do dono e nas telas altas. Fundamento: o enquadramento guardado pela largura (02/12) não cabia na altura de um celular
+   com as barras do Android; o cartão novo tirou mais 64 px.
