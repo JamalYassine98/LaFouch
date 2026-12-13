@@ -265,7 +265,7 @@
 - **mesa-no-argus** — IMPLEMENTADO no TESTE v691 (12/12 20:3x) — o pacote inteiro: Stella sem o cartão Mesa, a mesa pelo pedido no chat + Pode ›, os esboços nas Pendências; o Argus sem a reunião (nuvem). Esperando o teste do dono na mesa. Falta o 4 (quem pegou).
 - **mesa-sem-prazo** — IMPLEMENTAR — aprovado pelo dono 06/12 23:40–23:45 (um pacote: NUVEM última atividade + regras + faxina · APP sem fim pelo vence + Fechar com confirmação + sai o 'até HH:MM' · ESBOCO/PC feito no main d697307be)
 - **mesa-sessao-ve-celular** — APROVADO 06/12 20:33 — esboço refinado a fazer (ESBOCO), depois IMPLEMENTAR
-- **mesa-teclado** — aprovado 03/12 10:14, nunca implementado — esboço montável + implementar no pacote v696 (com a opção A e a piscada)
+- **mesa-teclado** — v696 bugado no Android (a janela encolhe) — conserto no montável mudanca-teclado-android.patch; conferir e publicar v697
 - **mesa-video** — IMPLEMENTAR — APROVADO 06/12 21:13 (pacote com a Stella inteligente). V1 primeiro: ESBOCO faz o Transmissor + o montável do <video> e a regra; depois PC/NUVEM/APP
 - **mesa-visita** — IMPLEMENTAR (APP) — APROVADO 06/12 19:41, montável pronto (fad97b47d): work/esbocos/reuniao-encaminhar/visita.patch + COMO-FAZER-VISITA.md; publicar só no Teste com selo + OK ESBOCO
 - **modo-visita** — aprovado pelo dono 02/12 12:16 — sem tela nem botão; entra com a 112b (robôs com IA); digital do dono só no 'sim' do que mexe na loja (mapa, linha da Mesa da Stella)

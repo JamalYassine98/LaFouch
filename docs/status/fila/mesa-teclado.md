@@ -1,2 +1,2 @@
-aprovado 03/12 10:14, nunca implementado — esboço montável + implementar no pacote v696 (com a opção A e a piscada)
+v696 bugado no Android (a janela encolhe) — conserto no montável mudanca-teclado-android.patch; conferir e publicar v697
 
