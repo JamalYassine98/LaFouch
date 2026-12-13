@@ -15,8 +15,28 @@
  "motores": {
   "esboco-1213-000105-873": "sonnet"
  },
- "estado": "rodando",
+ "estado": "parado",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.12,
+  "cinco_horas": 0.01,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-12 22:02:55",
+ "minutos": 60.8,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "tokens": {
+  "input_tokens": 50,
+  "cache_creation_input_tokens": 294300,
+  "cache_read_input_tokens": 758216,
+  "output_tokens": 292,
+  "falas": 25
+ },
+ "motivo": "passou de 60 min"
 }
