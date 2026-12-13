@@ -1,0 +1,20 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="#0b0f17", pad=0.4, nodesep=0.35, ranksep=0.45, fontname="Inter", fontcolor="#e8eef6", fontsize=26, label="HOJE — a conversa com o robô (como o código faz agora)\n ", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#141c2b", color="#3a4a66", fontname="Inter", fontcolor="#e8eef6", fontsize=15, penwidth=1.4, margin="0.22,0.12"];
+  edge [color="#7f93b3", fontname="Inter", fontcolor="#aab8cc", fontsize=13, penwidth=1.3];
+  m [label="Mensagem do senhor\n(ou do cliente)", fillcolor="#1e2a40"];
+  mem [label="Memória da Stella\ntem resposta pronta?", shape=diamond, fillcolor="#18263a"];
+  r1 [label="Responde (grátis)", fillcolor="#123524", color="#2e8b57"];
+  groq [label="Groq — SEMPRE primeiro\n(qualquer pergunta, até programação)", fillcolor="#3a2a12", color="#c98a2e"];
+  cert [label="O Groq tem certeza?", shape=diamond, fillcolor="#18263a"];
+  r2 [label="Responde\n(10% vai ao Claude conferir por trás)", fillcolor="#123524", color="#2e8b57"];
+  rota [label="Só AGORA a escada escolhe\no degrau do Claude pelo peso\n(Haiku · Sonnet · Opus)"];
+  bolso [label="De onde paga\n1º plano da semana → 2º créditos do mês\n(reserva só em emergência)", fillcolor="#1a2236"];
+  r3 [label="O Claude responde\n(só conversa — não mexe em nada)", fillcolor="#123524", color="#2e8b57"];
+  sem [label="Sem Claude: fala o que o Groq disse\nou \"não consegui pensar agora\"", fillcolor="#3a1616", color="#c0392b"];
+  m -> mem; mem -> r1 [label=" sim"]; mem -> groq [label=" não"];
+  groq -> cert; cert -> r2 [label=" sim"]; cert -> rota [label=" não / fora"];
+  rota -> bolso -> r3; bolso -> sem [label=" nenhum dos dois", style=dashed];
+  nota [shape=note, fillcolor="#2a1f12", color="#c98a2e", fontsize=13, label="O problema: a ordem de FAZER (\"conserta…\", \"implementa…\")\ngasta o Groq primeiro e, no fim, o Claude só conversa.\nPara mexer, hoje é preciso chamar a sessão pelo nome (\"APP, …\")."];
+  r3 -> nota [style=invis];
+}
