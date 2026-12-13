@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "esboço: ajustes do chat novo (arrastar, Stella)",
- "arquivos": [
-  "work/esbocos/chat-novo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797120945.154533,
+   "r": "esboço dos ajustes do chat (esperando o dono)"
+  },
   {
    "t": 1797120206.65509,
    "r": "chat novo publicado no Teste (v692)"
@@ -40,10 +42,6 @@
   {
    "t": 1797118626.1448016,
    "r": "esboço do chat novo pronto (esperando o dono)"
-  },
-  {
-   "t": 1797117345.1335797,
-   "r": "a mesa dentro do Argus publicada no Teste (v691), esperando o teste do dono"
   }
  ],
  "leu": 1797100947.3037195,
