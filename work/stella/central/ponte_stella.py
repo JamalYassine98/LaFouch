@@ -589,6 +589,13 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
         return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
+    nt = vigia.na_tela_do_dono(texto) if not foto else None
+    if nt:   # O ARGUS NA TELA DO DONO (aprovado 13/12 14:38): o caminho é do mapa (código, sem motor); o app anda com o cursor dele
+        log('conversa → na tela do dono: %s (%s)' % (nt['tela'], ' → '.join(a for _, a in nt['passos'])))
+        o = {'texto': 'Indo à sua tela, senhor: %s.' % nt['tela'], 'maos': nt['passos'], 'lingua': 'pt'}
+        E = etiquetas(robo, o['texto'], 'pt')
+        if E: o['falas'] = E
+        return json.dumps(o, ensure_ascii=False)
     # A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à sessão do Argus no PC
     # (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta difícil vai direto ao
     # Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.

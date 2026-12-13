@@ -110,6 +110,17 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     return acao
 
 
+def na_tela_do_dono(mensagem):
+    """O ARGUS NA TELA DO DONO (esboço aprovado 13/12 14:38, work/esbocos/argus-na-tela): no chat do app, a ordem de mexer ("Argus, vem
+    na minha tela e abre Despesas") com um destino que o MAPA conhece = o caminho calculado pelo código (cerebro/caminhos.py, o mapa vivo
+    primeiro), sem IA. O pedido do dono já é o "Pode": o app anda com o cursor do Argus na tela dele. None = não é isso (segue a escada)."""
+    if not set(_palavras(mensagem)) & set(TOQUE): return None   # as mãos só com ordem (a mesma trava de sempre)
+    sys.path.insert(0, casa.cerebro()); import caminhos
+    p = caminhos.plano(mensagem or '')
+    if not p or not p.get('passos'): return None
+    return {'tela': p['tela'], 'passos': [[t, a] for t, a in p['passos']]}
+
+
 def _aprende(CX=None):   # o aprendizado da Stella (memoria/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
     try:
         sys.path.insert(0, casa.memoria()); import aprende
