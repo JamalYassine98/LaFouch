@@ -1,0 +1,206 @@
+diff --git a/src/10-estoque-detalhe.js b/src/10-estoque-detalhe.js
+index 1ac579573..6f75df330 100644
+--- a/src/10-estoque-detalhe.js
++++ b/src/10-estoque-detalhe.js
+@@ -45,9 +45,8 @@
+   }
+   // Foto ampliada em tela cheia; tocar fecha.
+   function zoomFoto(src) {
+-    var ov = mk('div', 'modal'),
++    var ov = mk('div', 'modal fotoGrande'),   // a foto ampliada fica acima de tudo (também da conversa aberta, esboço 13/12)
+       im = mk('img');
+-    ov.style.alignItems = 'center';
+     ov.style.cursor = 'zoom-out';
+     im.src = src;
+     im.alt = 'Foto ampliada';
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index eca57a634..1a089b14e 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -58,7 +58,7 @@
+       },
+       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
+       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
+-      responde: !rep,   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
++      responde: !rep, foto: !rep,   // arrastar a fala de alguém = responder a ele (07/12 04:16); o ícone da foto na caixa (proposta 13/12)   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
+       envia: rep ? function () {} : chatEnvia });
+     if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
+     if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+@@ -99,7 +99,7 @@
+   }
+   // r = a fala que o dono arrastou para responder ({de, sessao, em}): a mensagem vai SÓ a quem falou (o robô, ou a sessão), sem precisar
+   // do nome; a citação viaja junto (na sala: responde {sessao, em} — a regra única de quem responde, work/stella/central/quem.py)
+-  function chatEnvia(t, cv, r) {
++  function chatEnvia(t, cv, r, foto) {
+     var d = r ? (r.de === 'claude' ? { robos: [], sessoes: [r.sessao || ''] } : { robos: [CHAT_ROBOS.indexOf(r.de) >= 0 ? r.de : 'argus'], sessoes: [] }) : chatPara(t);
+     var agora = new Date().toISOString(), eu = null, cit = r ? { de: r.de, sessao: r.sessao || '', em: r.em } : null;
+     bfAbre();   // o toque de Enviar abre o tocador (o aparelho só toca som depois de um toque)
+@@ -111,7 +111,9 @@
+     } else if (d.sessoes.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = chatPedeTela(d.sessoes, t);   // "Esboço, vem na minha tela"
+     else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+     if (cit && eu && eu !== true && !eu.responde) eu.responde = cit;
+-    d.robos.forEach(function (x) { var e = chatRobo(x, t, eu, cit); eu = eu || e || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
++    // A FOTO (esboço 13/12): na conversa, a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
++    if (foto) { var alvo = eu && eu !== true ? eu : null; if (alvo) alvo.foto = chatMini(foto); }
++    d.robos.forEach(function (x) { var e = chatRobo(x, t, eu, cit, foto); eu = eu || e || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+     chatDesenha();
+   }
+   // A MESA PELO PEDIDO (aprovado 12/12 19:55): o dono chama uma sessão À TELA dele ("Esboço, vem na minha tela", "APP, entra na mesa") →
+@@ -176,9 +178,10 @@
+   }
+   // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 3 s,
+   // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+-  function chatRobo(para, t, jaDisse, cit) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala); cit = a citação
++  function chatRobo(para, t, jaDisse, cit, foto) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala); cit = a citação
+     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
+     if (cit && !jaDisse) eu.responde = cit;
++    if (foto && !jaDisse) eu.foto = chatMini(foto);
+     if (!jaDisse) L.push(eu); L.push(ele); chatDesenha();
+     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
+     var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
+@@ -210,6 +213,12 @@
+       })();
+     });
+   }
++  // a miniatura que mora na conversa (localStorage é pequeno): a foto reduzida a 480 px; a grande vai só à nuvem
++  function chatMini(f) {
++    if (f.w <= 480 && f.h <= 480) return f.url;
++    var k = 480 / Math.max(f.w, f.h), cv = document.createElement('canvas'), im = new Image(); cv.width = Math.round(f.w * k); cv.height = Math.round(f.h * k);
++    im.src = f.url; try { cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); return cv.toDataURL('image/jpeg', 0.8); } catch (e) { return f.url; }
++  }
+   function chatPede(t, lugar) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo)
+     if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
+     var id = 'conv' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index ccccf9508..368c29832 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -16,6 +16,7 @@
+   //      lingua() (a língua em que o microfone ouve: a da conversa) }
+   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
+   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
++  var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
+   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
+   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
+   var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
+@@ -78,8 +79,10 @@
+     c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><span class="cvG">' + CV_GLOBO + '</span>' +
+       '<span class="cvTit"><b>Conversas</b><small class="cvEst"></small></span>' + (o.som ? '<button type="button" class="cvSom"></button>' : '') + '</div><div class="tvLista" aria-live="polite"></div></section>' +
+       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
+-      '<form class="tvCx"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></span>' +
++      '<form class="tvCx"><div class="cvJunto"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div>' +
++      '<div class="cvFotoCx" hidden><img class="cvMini" alt=""><span class="cvFotoTx"><b>Foto</b><small></small></span><button type="button" class="cvFotoX" aria-label="Não mandar esta foto">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
++      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
++      (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
+       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
+     var api = { el: c, msgs: [], nAnt: 0 };
+     var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
+@@ -122,7 +125,8 @@
+     };
+     var fala = function (m) {
+       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
+-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + cita(m.responde) + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
++      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
++        (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
+       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
+       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
+       return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+@@ -156,7 +160,7 @@
+     // O BOTÃO REDONDO: um lugar, um botão por vez (o WhatsApp) — o campo vazio = o MICROFONE (o modo conversa); com texto = o ENVIAR.
+     // Aparelho que não sabe ouvir = sempre o Enviar.
+     api.botao = function () {
+-      var tx = !ouv && (!!inp.value.trim() || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
++      var tx = !ouv && (!!inp.value.trim() || !!api.anexo || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
+       if (env.dataset.k === k) return; env.dataset.k = k;
+       env.innerHTML = CV_ICO(tx ? CV_SETA : CV_MIC); env.type = tx ? 'submit' : 'button';
+       env.classList.toggle('mic', !tx); env.classList.toggle('on', k === 'ouve'); env.setAttribute('aria-pressed', k === 'ouve');
+@@ -235,7 +239,33 @@
+       pn.classList.add('volta'); pn.style.transform = '';
+     });
+     c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
+-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); var r = api.resp; api.responde(null); o.envia(t, api, r); };
++    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t && !api.anexo) return; inp.value = ''; var r = api.resp, f = api.anexo; api.responde(null); api.anexa(null); api.botao(); o.envia(t, api, r, f); };
++    // A FOTO (proposta 13/12, dono 00:52: "aproveitando para poder enviar imagens"): o ícone dentro da caixa abre a escolha do próprio
++    // aparelho (a câmera ou a galeria); a foto é reduzida AQUI (até 1600 px, JPEG — o que sobe é leve) e espera na mesma faixa da citação,
++    // em cima da caixa, com o × para desistir; o texto escrito vai junto, como legenda. Sem texto, o redondo já é o Enviar.
++    api.anexo = null;
++    api.anexa = function (f) {
++      api.anexo = f || null; var x = c.querySelector('.cvFotoCx'); if (!x) return;
++      x.hidden = !f; c.classList.toggle('cvComFoto', !!f);
++      if (f) { x.querySelector('.cvMini').src = f.url; x.querySelector('small').textContent = f.w + ' × ' + f.h + ' · ' + Math.max(1, Math.round(f.kb)) + ' KB'; var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
++      api.botao();
++    };
++    if (o.foto) {
++      var arq = c.querySelector('.cvArq');
++      c.querySelector('.cvFoto').onclick = function () { arq.value = ''; arq.click(); };
++      c.querySelector('.cvFotoX').onclick = function () { api.anexa(null); inp.focus(); };
++      arq.onchange = function () {
++        var a = arq.files && arq.files[0]; if (!a || !/^image\//.test(a.type)) return;
++        var u = URL.createObjectURL(a), im = new Image();
++        im.onload = function () {
++          var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k), cv = document.createElement('canvas');
++          cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u);
++          var url = cv.toDataURL('image/jpeg', 0.82); api.anexa({ url: url, w: w, h: h, kb: url.length * 0.75 / 1024 }); inp.focus();
++        };
++        im.onerror = function () { URL.revokeObjectURL(u); lfToast('Não deu para abrir esta foto', 'erro'); };
++        im.src = u;
++      };
++    }
+     api.resp = null;
+     api.responde = function (m) {   // m = a mensagem de quem respondeu (null = desfaz): a faixa em cima da caixa mostra a quem vai
+       api.resp = m ? { de: m.de, sessao: m.sessao || '', em: m.em } : null;
+@@ -262,7 +292,8 @@
+       b.classList.remove('cvArr', 'cvVai'); b.style.transform = '';
+       if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
+     });
+-    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada
++    c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada; numa foto, ela abre grande
++      var ft = e.target.closest && e.target.closest('.cvFt'); if (ft && typeof zoomFoto === 'function') { e.stopPropagation(); return zoomFoto(ft.src); }
+       var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
+       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+     });
+diff --git a/www/style.css b/www/style.css
+index 8d30d935f..15eb0e11e 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -140,6 +140,7 @@ select.in{appearance:auto}
+ #eBox{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+ #eBox[hidden]{display:none}
+ .modal{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow-y:auto}
++.modal.fotoGrande{z-index:10001;align-items:center}   /* a foto ampliada (zoomFoto): acima de tudo, no centro */
+ .modal[hidden]{display:none}
+ .modal-box{background:var(--panel,#161a22);border:1px solid var(--line);border-radius:16px;width:100%;max-width:780px;padding:18px;display:flex;flex-direction:column;gap:16px}
+ .mhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@@ -3350,12 +3351,29 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
+ .cvz .cvCita{display:block;min-width:0;padding:4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cvz .tvB .cvCita{cursor:pointer}
+ .cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg);overflow:hidden;text-overflow:ellipsis}
+-.cvz .cvCitaCx{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
++.cvz .cvCitaCx{display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+ .cvz .cvCitaCx[hidden]{display:none}
+ .cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
+ .cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
++.cvz .cvJunto{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px}
++.cvz:not(.aberta) .cvJunto{left:16px;right:72px}
++.cvz .cvJunto>div{position:static}
+ .cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 64px)}
+-.cvz:not(.aberta) .cvCitaCx{left:16px;right:72px}
++.cvz.aberta.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 72px)}
++.cvz.aberta.cvCitando.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 136px)}
++/* A FOTO (esboço 13/12): o ícone dentro da caixa, à direita (o lugar do clipe no WhatsApp); a foto escolhida espera na faixa de cima;
++   no balão, a foto ocupa a largura dele, com o canto do balão, e o texto vira a legenda */
++.cvz .cvFoto{position:absolute;right:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
++.cvz .cvCampo:has(.cvFoto) input{padding-right:52px}
++.cvz .cvFotoCx{display:flex;align-items:center;gap:12px;height:64px;padding:0 0 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
++.cvz .cvFotoCx[hidden]{display:none}
++.cvz .cvMini{width:48px;height:48px;flex:none;object-fit:cover;border-radius:8px}
++.cvz .cvFotoTx{flex:1;min-width:0}.cvz .cvFotoTx b{display:block;font-size:13px;font-weight:600;color:var(--accent-fg)}
++.cvz .cvFotoTx small{display:block;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
++.cvz .cvFotoX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
++.cvz .tvB.comFoto{padding:4px 4px 6px;width:248px;max-width:86%;box-sizing:border-box}
++.cvz .tvB.comFoto .cvCita{margin:0 0 4px}
++.cvz .cvFt{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:0 0 4px;cursor:zoom-in}
+ .cvz .cvL .tvB{max-width:none;flex:1;background:var(--panel2)}
+ .cvz .cvRosto{width:32px;height:32px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600}
+ .cvz .cvVoz,.cvz .cvSom{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%}
