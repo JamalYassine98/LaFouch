@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1213-184746-843",
+ "olho": "ESBOCO",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/base/guarda.py); o opus NÃO confirmou os números (289, 291, 484)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}
