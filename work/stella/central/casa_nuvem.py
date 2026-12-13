@@ -5,29 +5,16 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # (.github/workflows/olho-nuvem.yml) o faz pela MESMA hierarquia do PC (dono 12/12 12:13: "precisa ser uma única hierarquia"): o PLANO
 # primeiro (o login do plano na nuvem = o CLAUDE_CODE_OAUTH_TOKEN do cofre da casa, feito pelo dono com `claude setup-token`) e os
 # CRÉDITOS só com o plano cheio — a mesma trabalho.conta/_fecha. O resultado leva onde="nuvem": o PC,
-# quando volta, não toca nesse pedido. Teto: o gasto de HOJE do Argus na nuvem (somado dos resultados nos ramos) até TETO_USD.
+# quando volta, não toca nesse pedido. O gasto: o MESMO caderno das cotas de todos (sem teto próprio por dia; dono 13/12 20:52).
 import os, time, json, subprocess
 sys.path.insert(0, casa.central()); import trabalho as T
 
 ESPERA = 6 * 60                                          # s: o PC olha a cada minuto; sem resultado em 6 min = o PC não está
-TETO_USD = float(os.environ.get('OLHO_NUVEM_TETO_USD') or 70)   # por dia, do Argus na nuvem (o dono muda na variável do robô; 10 → 70: dono 11/12 22:20, A COLHEITA)
 
 
 def _em(p):
     try: return time.mktime(time.strptime(str(p.get('em'))[:19], '%Y-%m-%d %H:%M:%S'))
     except (ValueError, TypeError): return 0
-
-
-def gasto_hoje(raiz):
-    """o que o Argus na nuvem gastaram HOJE (UTC), somado dos resultados nos ramos pc/* (a máquina do GitHub não guarda nada)."""
-    dia, t = '-%s-' % time.strftime('%m%d', time.gmtime()), 0.0
-    for r in T._g(raiz, 'for-each-ref', '--format=%(refname:short)', 'refs/remotes/origin/pc').stdout.split():
-        pid = r.rsplit('/', 1)[-1]
-        if dia not in pid: continue   # o id já traz o dia (esboco-1209-…): só os de hoje
-        try: j = json.loads(T._g(raiz, 'show', '%s:%s/resultados/%s.json' % (r, T.PASTA, pid)).stdout)
-        except ValueError: continue
-        if j.get('onde') == 'nuvem': t += float(j.get('custo_usd') or 0)
-    return t
 
 
 ORFAO = (T.TEMPO_MAX // 60 + 10) * 60   # s: o PC dá no máximo TEMPO_MAX a um pedido; sem notícia além disso, ele caiu
@@ -69,8 +56,7 @@ def roda(raiz, P, pasta):
     """O ARGUS acorda UMA vez com o grupo P (os pedidos que esperam; dono 12/12 13:06 — os olhos são as ferramentas dele, dentro da
     mesma sessão): começa, espera, fecha — pela hierarquia única (o plano primeiro)."""
     P = P if isinstance(P, list) else [P]; p = P[0]
-    os.environ['STELLA_ONDE'] = 'nuvem'   # (a conta é a do PC: trabalho.conta — o plano primeiro; o teto dos créditos é o da nuvem)
-    T.teto_hoje = lambda *a, **k: TETO_USD; T.gasto_hoje = lambda *a, **k: gasto_hoje(raiz)
+    os.environ['STELLA_ONDE'] = 'nuvem'   # (a conta é a do PC: trabalho.conta — o plano primeiro, depois os créditos do mês pelas cotas)
     est = T.comeca(raiz, P, claude=os.environ.get('STELLA_CLAUDE') or 'claude', pasta_sessoes=pasta)
     if est != 'rodando': return est
     t0 = time.time()
@@ -92,7 +78,6 @@ def main(raiz=None, pasta=None, maximo=8):   # até 8 pedidos numa acordada (os 
     print('Argus na nuvem: o PC está %s' % {True: 'LIGADO (o pedido é dele)', False: 'desligado (faço eu)', None: 'sem notícia (a espera de antes)'}[ligado], flush=True)
     P = [p for p in pendentes(raiz, ligado=ligado)[:maximo] if not T.resultado(raiz, p)]
     if not P: return feitos
-    if gasto_hoje(raiz) >= TETO_USD: print('Argus na nuvem: o teto de hoje dos créditos (US$ %.2f) foi atingido — a vez espera' % TETO_USD); return feitos
     print('Argus na nuvem: o Argus acorda com %d pedido(s): %s' % (len(P), ', '.join('%s (%s)' % (p['id'], p['papel']) for p in P)), flush=True)
     try: est = roda(raiz, P, pasta)
     except Exception as e: est = 'erro: %s' % str(e)[:200]

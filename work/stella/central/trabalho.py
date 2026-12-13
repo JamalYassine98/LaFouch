@@ -56,21 +56,13 @@ def _cotas():
     sys.path.insert(0, casa.cerebro()); import cotas; return cotas
 
 
-def gasto_hoje():   # o gasto de hoje do CORPO que tem teto por dia: o PC não tem (só o caderno das cotas); a nuvem troca pelo dela (casa_nuvem)
-    return 0.0
-
-
-def teto_hoje(agora=None):   # o teto por dia do CORPO: o PC não tem; a nuvem troca pelo dela (casa_nuvem.TETO_USD, a variável do robô)
-    return float('inf')
-
-
 def _chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
 
 
 def creditos(agora=None):
-    """os créditos de API podem pagar um trabalho agora? (há chave, o caderno das cotas diz que o bolso do mês tem — a regra da escada — e o
-    corpo não passou do teto dele por dia)"""
-    return bool(_chave()) and _cotas().bolso(0, agora=agora) == 'mes' and gasto_hoje() < teto_hoje(agora)
+    """os créditos de API podem pagar um trabalho agora? (há chave e o caderno das cotas diz que o bolso do mês tem — a regra da escada,
+    a mesma no PC e na nuvem; sem teto por dia: dono 13/12 20:52)"""
+    return bool(_chave()) and _cotas().bolso(0, agora=agora) == 'mes'
 
 
 def conta(agora=None, cheio=None):

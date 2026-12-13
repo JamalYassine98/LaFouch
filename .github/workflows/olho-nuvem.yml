@@ -81,6 +81,5 @@ jobs:
         if: steps.chave.outcome == 'success'
         env:
           GH_TOKEN: '${{ github.token }}'
-          OLHO_NUVEM_TETO_USD: '${{ vars.OLHO_NUVEM_TETO_USD }}'
           STELLA_PROVA: '${{ steps.prova.outputs.id_token }}'
         run: python3 work/stella/central/casa_nuvem.py

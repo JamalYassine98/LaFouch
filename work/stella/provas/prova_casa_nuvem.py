@@ -44,13 +44,11 @@ def g(raiz, *a):
     if a[0] == 'for-each-ref': return R('\n'.join(REFS))
     ref, cam = a[1].split(':', 1); return R(json.dumps(REFS[ref]))
 T._g = g
-caso('o gasto de hoje soma só os olhos na NUVEM de HOJE (não o PC, não outro dia)', O.gasto_hoje('/x') == 6.5, O.gasto_hoje('/x'))
 os.environ.pop('ANTHROPIC_API_KEY', None); os.environ.pop('STELLA_ANTHROPIC_API_KEY', None)
 caso('sem o segredo da chave: não faz nada', O.main('/x', '/tmp/x') == [])
-os.environ['ANTHROPIC_API_KEY'] = 'k'; O.TETO_USD = 5; O.pendentes = lambda raiz: [P[0]]
-caso('o teto do dia atingido: nenhum pedido começa', O.main('/x', '/tmp/x') == [])
-O.TETO_USD = 10; FEZ = []; O.roda = lambda raiz, p, pasta: FEZ.append(p['id']) or 'pronto'; T.resultado = lambda raiz, p: None
-caso('abaixo do teto: roda o pedido (um por vez)', O.main('/x', '/tmp/x') == [('app-1209-010000', 'pronto')] and FEZ == ['app-1209-010000'])
+os.environ['ANTHROPIC_API_KEY'] = 'k'; O.pendentes = lambda raiz, **k: [P[0]]
+FEZ = []; O.pc_ligado = lambda: False; O.roda = lambda raiz, P, pasta: FEZ.extend(x['id'] for x in P) or 'pronto'; T.resultado = lambda raiz, p: None
+caso('com a chave e um pedido: roda o pedido (o gasto vai às cotas, sem teto próprio)', O.main('/x', '/tmp/x') == [('app-1209-010000', 'pronto')] and FEZ == ['app-1209-010000'])
 y = open(os.path.join(L, '.github/workflows/olho-nuvem.yml'), encoding='utf-8').read()
 caso('o robô: a chave LIDA do cofre da casa pela ponte (nunca guardada no GitHub, mascarada), espera do PC no push, rede de 15 min, um de cada vez', 'secrets.ANTHROPIC_API_KEY' not in y and 'google-github-actions/auth' in y and 'add-mask' in y and 'id-token: write' in y and 'sleep 390' in y and 'cron' in y and 'cancel-in-progress: false' in y and 'playwright install' in y and 'ARGUS_CHROMIUM' in y)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)
