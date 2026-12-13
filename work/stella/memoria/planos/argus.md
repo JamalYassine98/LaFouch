@@ -271,3 +271,4 @@
 
 ## o chat novo
 - [aprovada] decisão (12/12/2026 20:52 · chat ESBOCO — o chat no jeito do WhatsApp (work/esbocos/chat-novo) · toca: todos) “aprovado, só tem um detalhe pequeno” · fonte: dono
+- [aprovada] decisão (12/12/2026 21:34 · chat ESBOCO — os ajustes: arrastar acompanhando o dedo, a fala só no cartão na Stella, a cena menor, o globo maior e mais baixo, os retratos sem sombra · toca: todos) “Aprovado” · fonte: dono
