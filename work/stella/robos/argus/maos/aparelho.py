@@ -187,6 +187,45 @@ def faz(A, o):
     return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
 
 
+# O ARGUS NO CÔMODO DELE (dono 13/12 14:4x: "a câmera do aparelho do Argus não devia ser quadros e sim o ao vivo, um sistema só"): com a
+# mesa aberta, as mãos dele mexem no CÔMODO dele dentro do app do dono — as MESMAS ordens das sessões (ARGUS-nnnn pela sala, cumpridas
+# pelo tvCumpre no cômodo; o cursor é o olho dele) — e a câmera dele é esse cômodo, ao vivo, como a de todos. O navegador do PC (e o
+# vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
+def no_comodo(S, o, espera=25):
+    """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê)."""
+    import time
+    def ordem(x):
+        S._n = max(getattr(S, '_n', 0), getattr(S, 'inicio', 0)) + 1; n = S._n; S.manda(n, x); t0 = time.time()
+        while time.time() - t0 < espera:
+            r = S.resposta(n)
+            if r: return r
+            time.sleep(0.7)
+        return {'ok': False, 'erro': 'o app não respondeu a tempo'}
+    def olha_():
+        r = ordem({'faz': 'coleta', 'modo': 'retrato'}); c = r.get('coleta') or {}; nomes = []
+        for p in c.get('pecas') or []:
+            t = str((p or {}).get('texto') or '').strip()
+            if t and t not in nomes: nomes.append(t[:60])
+        return {'tela': r.get('tela', ''), 'textos': ([c['titulo']] if c.get('titulo') else []) + nomes[:30]}
+    faz_ = (o or {}).get('faz')
+    if faz_ == 'olha': return olha_()
+    if faz_ == 'vai':
+        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import caminhos
+        p = caminhos.plano(o.get('tela') or '')
+        if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (o.get('tela'), ', '.join(caminhos.telas()))
+        feitos = []
+        for tipo, alvo in p['passos']:
+            x = {'faz': 'aba', 'aba': caminhos.ABAS.index(alvo)} if tipo == 'aba' else {'faz': 'toca', 'nome': alvo}
+            r = ordem(x)
+            if not r.get('ok'): return 'parei antes de "%s": %s (fiz: %s)' % (alvo, r.get('erro'), ' → '.join(feitos) or 'nada')
+            feitos.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
+        return 'cheguei em %s: %s' % (p['tela'], ' → '.join(feitos))
+    alvo = str((o or {}).get('texto') or '').strip()
+    if faz_ != 'toca' or not alvo: return 'não entendi o gesto pedido'
+    r = ordem({'faz': 'toca', 'nome': alvo})
+    return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
+
+
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
 
 
@@ -205,6 +244,24 @@ def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
         velho.set(); t0 = time.time()
         while _VIVOS.get(quem) is velho and time.time() - t0 < 15: time.sleep(0.5)
     _ATIVOS[quem] = para; _VIVOS[quem] = para
+    if quem == 'ARGUS' and not teste:   # o Argus na mesa = o cômodo dele no app do dono (acima): sem navegador no PC
+        try:
+            log('mãos: o Argus está na mesa pelo cômodo dele (o app do dono)')
+            viva_em = 0
+            while not para.is_set():
+                if time.time() - viva_em > 20:   # quem diz que a mesa acabou é a sala (a cada 20 s, como o aparelho)
+                    viva_em = time.time()
+                    try: viva = (S.sala() or {}).get('estado') in ('ligada', 'esperando')
+                    except SystemExit: viva = False
+                    if not viva: log('mãos: a mesa acabou (a sala disse)'); break
+                while pedidos is not None and not pedidos.empty():
+                    o, volta = pedidos.get()
+                    try: volta.put(no_comodo(S, o))
+                    except Exception as e: volta.put('o toque falhou (%s)' % str(e)[:120])
+                para.wait(1)
+        finally:
+            if _VIVOS.get(quem) is para: _VIVOS[quem] = None
+        log('mãos: o Argus saiu da mesa'); return
     try:
         www = (teste or {}).get('pasta') or baixa()[0]
         with sync_playwright() as pw:
