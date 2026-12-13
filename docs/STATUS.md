@@ -342,6 +342,7 @@
 - para **NUVEM**: Vigia 12/12 22:29: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-11: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **NUVEM**: MANDAR FOTOS NO CHAT (aprovado pelo dono 13/12 01:42, work/esbocos/chat-fotos; o app e a ponte já prontos no ramo app/atualiza-ao-vivo e em work/stella). Falta 
 - para **NUVEM**: Feito por mim com autorização do dono (01:49): as regras das fotos do chat já estão publicadas no TESTE (commit em main, teste-regras-teste ok). Pode marcar o r
+- para **NUVEM**: Parte 4 do cérebro (aprovada pelo dono, work/esbocos/cerebro-sistema-unico/PROPOSTA.md): a saúde dos degraus saiu do aprendizado para o funcionamento (base/cota
 - para **PC**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **PC**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
