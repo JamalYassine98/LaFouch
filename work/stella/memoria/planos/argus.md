@@ -272,3 +272,6 @@
 ## o chat novo
 - [aprovada] decisão (12/12/2026 20:52 · chat ESBOCO — o chat no jeito do WhatsApp (work/esbocos/chat-novo) · toca: todos) “aprovado, só tem um detalhe pequeno” · fonte: dono
 - [aprovada] decisão (12/12/2026 21:34 · chat ESBOCO — os ajustes: arrastar acompanhando o dedo, a fala só no cartão na Stella, a cena menor, o globo maior e mais baixo, os retratos sem sombra · toca: todos) “Aprovado” · fonte: dono
+
+## as cenas do Flow, o rosto do Argus e a mesa ligando
+- [aprovada] decisão (12/12/2026 22:03 · chat ESBOCO — cada robô mostra a cena do Flow do seu estado; tocar no rosto do Argus troca rosto × retrato; a mesa só aparece pronta e liga do meio · toca: todos) “Aprovado” · fonte: dono
