@@ -250,7 +250,16 @@
   // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
   // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
   // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
-  var MS_KB = 0, MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  var MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  // o alto do que está embaixo da mesa (a cena sobe até o nome mais baixo ficar 16 px acima): o cartão da conversa, se aparece, senão a
+  // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
+  function mesaLimite() {
+    var z = document.querySelector('.cvz'); if (!z || z.hidden) return 0;
+    var y = Infinity, c = z.querySelector('.cvCard'), i = z.querySelector('input');
+    var rc = c && !c.hidden ? c.getBoundingClientRect() : null; if (rc && rc.height > 0) y = Math.min(y, rc.top);   // (fixo na tela: offsetParent é sempre null)
+    if (i) y = Math.min(y, i.getBoundingClientRect().top - 12);
+    return y === Infinity ? 0 : y;
+  }
   function mesaKb() {
     if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
     MS_ALTO = Math.max(MS_ALTO, innerHeight);
@@ -258,15 +267,12 @@
     return Math.max(0, MS_ALTO - innerHeight, sobre);
   }
   function mesaTeclado(e) {
-    var kb = mesaKb(); if (kb > 80) MS_KB = kb;
+    var kb = mesaKb();
     if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado) return;
     var t = e && e.type, el = document.activeElement, naCaixa = !!(el && el.closest && el.closest('.cvz') && /INPUT|TEXTAREA/.test(el.tagName));
     if (t === 'focusin' && naCaixa) MS_FOCO = Date.now();
     var aberto = t === 'focusout' ? false : naCaixa && (kb > 80 || Date.now() - MS_FOCO < 900);
-    // onde a caixa vai ficar: agora (o teclado já abriu) ou, no toque, o pé da tela menos o teclado esperado (o último ou 40% da tela)
-    var cx = el && el.closest ? el.closest('.cvz') : null, bar = cx && cx.querySelector('input') ? cx.querySelector('input').getBoundingClientRect().top - 12 : 0;
-    if (aberto && kb < 80) bar = Math.min(bar || innerHeight, innerHeight - (MS_KB || innerHeight * 0.4) - 72);
-    ML.cena.teclado(aberto ? bar : 0);
+    ML.cena.teclado(aberto);
   }
   if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
   addEventListener('resize', mesaTeclado);
@@ -381,7 +387,7 @@
     if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
     var vai = function (m) {
       if (S.view !== 'mesa' || !document.body.contains(caixa)) return;
-      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
+      ML.cena = m.monta(caixa, { ativo: function () { return S.view === 'mesa'; }, robos: robos, limite: mesaLimite, rotulos: caixa.querySelector('.msRots'), foto: function (k) { return FOTO[k]; }, vida: function (k) { return VIDA[k] || null; }, estado: function (k) { return MS_EST[k] || null; } });
       // as pendências novas desde a última vez = os envios (a primeira abertura só mostra; nada é inventado)
       if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
       ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
