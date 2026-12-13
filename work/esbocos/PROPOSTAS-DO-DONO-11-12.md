@@ -1379,3 +1379,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Sim, mas ainda não vou conferir, você ainda não precisa da minha ajuda
 (Contexto: treinar a base maior com as aulas — frases, contexto e gabarito — no PC quando ligar, com um piloto curto.)
 > boas noticias, o pc voltou
+> quer ajuda?
+(Contexto: o 1º pedido do treino ao PC caiu porque o plantão do PC religou no meio.)
