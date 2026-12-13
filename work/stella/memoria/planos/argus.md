@@ -282,3 +282,4 @@
 ## a mesa alinhada e o escritório do Argus
 - [aprovada] decisão (12/12/2026 23:31 · chat ESBOCO — o pacote mesa-alinhada v12 (mesa da Stella, cenas do Argus, câmeras se abrindo, base, uma pendência por assunto) · toca: todos) “aprovado” · fonte: dono
 - [aprovada] decisão (12/12/2026 23:54 · chat ESBOCO — os retratos na ponta da oval, à mesma distância na tela (work/esbocos/mesa-hexagono, A) · toca: todos) “opção A.” · fonte: dono
+- [aprovada] decisão (13/12/2026 00:40 · chat ESBOCO — o teclado da mesa (o globo se desfaz em dados), os 1 e 0 em toda a área do holograma, mais lentos · toca: todos) “Aprovado (00:40)” · fonte: dono
