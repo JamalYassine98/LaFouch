@@ -1,8 +1,56 @@
+diff --git a/src/89-notificacoes.js b/src/89-notificacoes.js
+index 924a24754..f25099a6b 100644
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -243,6 +243,14 @@
+   }
+   function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
+   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
++  // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
++  // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
++  function mesaTeclado() {
++    if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado || !window.visualViewport) return;
++    var kb = Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop);
++    ML.cena.teclado(kb > 80 ? kb + 40 : 0);   // +40: a caixa mora 16 px acima do teclado, e o nome de baixo fica inteiro acima dela
++  }
++  if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
+   // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
+   AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
+   AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
+diff --git a/www/app.js b/www/app.js
+index 262c98ee8..a4f4b9e9a 100644
+--- a/www/app.js
++++ b/www/app.js
+@@ -23727,6 +23727,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+   }
+   function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
+   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
++  // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
++  // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
++  function mesaTeclado() {
++    if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado || !window.visualViewport) return;
++    var kb = Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop);
++    ML.cena.teclado(kb > 80 ? kb + 40 : 0);   // +40: a caixa mora 16 px acima do teclado, e o nome de baixo fica inteiro acima dela
++  }
++  if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
+   // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
+   AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
+   AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index adbfe951b..28c29d08f 100644
+index adbfe951b..4c6f60bf4 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
-@@ -113,10 +113,11 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
+@@ -14,7 +14,8 @@ const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
+ // A CENA NO LUGAR LIVRE (ajuste 12/12 21:34, dono 21:13): a imagem inteira 15% menor por igual, com a MESMA câmera — a janela dela fica
+ // maior em volta do mesmo centro (o globo e a mesa idênticos, só menores), entre o título e o cartão da conversa
+ const MENOR = 0.85;
+-const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2, W / MENOR, H / MENOR);
++let SUBIDA = 0;   // quantos px a cena sobe com o teclado aberto (o teclado da mesa, abaixo)
++const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2 + SUBIDA, W / MENOR, H / MENOR);
+ const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
+ // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
+ // SÓ DESENHA COM A CAIXA MEDIDA (dono 12/12 21:48: "a mesa é menor, às vezes pisca" ao abrir — a cena nascia com a tela ainda escondida,
+@@ -113,10 +114,11 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
  // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
  const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
  const Y0 = TOPO + 0.04;     // sentados na borda da mesa (o pé do retrato no tampo, dono 22:16), o fundo bem afastado do holograma
@@ -18,7 +66,7 @@ index adbfe951b..28c29d08f 100644
  // O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
  // luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
  const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
-@@ -158,11 +159,11 @@ function rotulo(el, b) {
+@@ -158,11 +160,11 @@ function rotulo(el, b) {
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
  const seats = R.map((b, i) => {
@@ -32,3 +80,39 @@ index adbfe951b..28c29d08f 100644
    const chao = new THREE.Vector3(px, TOPO + 0.012, pz);   // onde o canal nasce: no centro do retrato
    const pos = new THREE.Vector3(px, Y0, pz);
    const cor = corDe(b), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
+@@ -212,6 +214,7 @@ const seats = R.map((b, i) => {
+   return { b, a, pos, ret, hal, el, chao, cn };
+ });
+ // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
++const TEC = { r: 0, alvo: 0, px: 0, t: 0 };   // o teclado (ver quadro)
+ const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
+ // O FEIXE DE LUZ, fino (dono 09:52–10:13): não é tiro nem fio sempre ligado — quando um dado chega à mesa central, um FEIXE largo e suave
+ // acende de baixo para cima até o globo, na cor do dado; o dado sobe dentro dele no mesmo ritmo da linha e, ao chegar, o feixe se
+@@ -268,8 +271,17 @@ const v3 = new THREE.Vector3();
+ const RITMO = 1.5;
+ const quadro = (t0) => { const t = t0 / RITMO;
+   const w = (k) => (t / P) * Math.PI * 2 * k;
+-  holo.position.y = CENTRO.y + Math.sin(w(1)) * 0.02;
+-  holo.scale.setScalar(GLOBO);   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
++  // O TECLADO DA MESA (aprovado 03/12 10:14, mesa_teclado.mp4; refeito na mesa de hoje 12/12 23:56): o teclado abre = o holograma se
++  // recolhe no projetor (a cruz primeiro) e a cena sobe junto, no mesmo movimento e na mesma curva; fecha (ao enviar) = ele se forma de
++  // novo, a cruz por último. TEC.r anda de 0 a 1 no tempo do teclado (.36 s); a subida em px vem do tamanho de verdade do teclado.
++  const agoraS = performance.now() / 1000, dt = Math.min(0.1, agoraS - (TEC.t || agoraS)); TEC.t = agoraS;
++  TEC.r += Math.sign(TEC.alvo - TEC.r) * Math.min(Math.abs(TEC.alvo - TEC.r), dt / 0.36);
++  const lisoT = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }, rt = lisoT(TEC.r);
++  const sobeNova = TEC.px * rt; if (Math.abs(sobeNova - SUBIDA) > 0.5) { SUBIDA = sobeNova; janela(); cam.updateProjectionMatrix(); }
++  holo.position.y = CENTRO.y + (BASE - CENTRO.y) * rt + Math.sin(w(1)) * 0.02 * (1 - rt);
++  holo.scale.setScalar(Math.max(0.001, GLOBO * (1 - rt)));   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
++  cruz.scale.setScalar(Math.max(0.001, lisoT((0.5 - TEC.r) / 0.5)));   // a cruz some primeiro e volta por último
++  cone.scale.y = Math.max(0.001, 1 - rt); cone.position.y = TOPO + ALT * (1 - rt) / 2;
+   fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
+   aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
+   [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
+@@ -354,6 +366,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+ let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
+ return {
+   fala(id) { FALA = id || null; if (!raf) anda(); },
++  teclado(px) { TEC.alvo = px > 0 ? 1 : 0; if (px > 0) TEC.px = px; if (!raf) anda(); },   // px = quanto a cena precisa subir (0 = o teclado fechou)
+   atualiza(lista) {   // os dados novos dos mesmos robôs: o nome, a cor e a linha mudam no lugar (a cena não nasce de novo)
+     lista.forEach(b => { const s = seats.find(x => x.b.id === b.id); if (!s) return; s.b = b; rotulo(s.el, b); const cor = corDe(b);
+       s.ret.material.uniforms.c.value.copy(cor); s.cor0 = null; s.hal.material.color.copy(cor); s.hal.material.opacity = brilho(b);
