@@ -1,0 +1,8 @@
+{
+ "id": "esboco-1213-010431-436",
+ "papel": "ESBOCO",
+ "tarefa": "O TREINO DO LEITOR — 2ª VEZ, SÓ O PILOTO (o pedido esboco-1213-000105-873 gastou os 60 min instalando o torch com CUDA no Ubuntu a 0,58 MB/s e não treinou). NÃO instale torch no Ubuntu. Use a placa pelo WINDOWS, do jeito da casa: o venv próprio de ferramenta pela função que já existe, work/stella/central/plantao.py venv_python(pasta, req, log) — pasta = casa.pc_ferramenta('leitor') e req = ['sentence-transformers', 'datasets', 'accelerate', 'simplemma', 'wn']; o torch dela é o mesmo pin (TORCH, cu124) dos outros venvs, que o pip do Windows já tem em cache (rápido). Depois rode com esse python.exe: work/esbocos/stella-estudo/leitor-treino/treina.py piloto (leia o topo do arquivo; o caminho do projeto pelo wslpath -w). Sem o Wordnet no Windows tudo bem (o leitor só entende menos as formas; não afeta o treino). Relate: o tempo da instalação, a nota ANTES e DEPOIS do piloto, o tempo do piloto, onde o modelo ficou. Se o DEPOIS não passar do ANTES, só relate. NÃO rode o 'completo' neste pedido (cabe no teto de 60 min só o piloto). Nada de commit de modelo; não mexa no leitor nem na colheita; se o script der erro, corrija SÓ o treina.py no ramo de vocês e diga o que mudou.",
+ "commit": "9980c831a596a07043722333543c25c694141891",
+ "quem": "ESBOCO",
+ "em": "2026-12-13 01:04:31"
+}
