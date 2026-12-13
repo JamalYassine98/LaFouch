@@ -323,7 +323,7 @@ deleted file mode 100644
 index b5b4a7825..000000000
 Binary files a/www/img/stella/vida/argus-ouvindo.mp4 and /dev/null differ
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index c66ecd697..308cd9c8a 100644
+index c66ecd697..157a9ad71 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -27,7 +27,7 @@ let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);
@@ -379,7 +379,7 @@ index c66ecd697..308cd9c8a 100644
      pos.push(p.x + lado.x, p.y, p.z + lado.z, p.x - lado.x, p.y, p.z - lado.z); uv.push(t, 0, t, 1);
      if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
    }
-@@ -134,13 +144,26 @@ function canal(pA, pB, larg, cor, fora, curva) {
+@@ -134,13 +144,28 @@ function canal(pA, pB, larg, cor, fora, curva) {
      fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float fora; void main(){ float borda=1.-abs(u.y-.5)*2.; float tr=fora>.5 ? step(.5,fract(u.x*28.)) : 1.; float b=(fora>.5?.4:.85)*smoothstep(0.,.5,borda)*tr; gl_FragColor=vec4(c*b, b);}' }));
    m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
  }
@@ -390,7 +390,9 @@ index c66ecd697..308cd9c8a 100644
 +function rotulo(el, b) {
 +  const fora = !!b.fora, sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
 +  el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
-+  el.innerHTML = '<b>' + b.nome + '<s>· ' + (b.n || '—') + '</s></b>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
++  // O NÚMERO VIRA UM SELO NO RETRATO (dono 12/12 23:23: "essa questão do número deixa feio"): como o número no ícone de um app, ele mora no
++  // canto de cima do retrato (a quantidade de assuntos; vermelho = urgente; sem assunto, sem selo) e o nome fica sozinho, no eixo.
++  el.innerHTML = '<b>' + b.nome + '</b>' + (sub ? '<i>' + sub + '</i>' : '') + (b.n ? '<s aria-hidden="true">' + (b.n > 99 ? '99+' : b.n) + '</s>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : ''));
 +}
  const canais = [], vidas = [];
  let FALA = null; const BRANCO_FALA = new THREE.Color(0xffffff);   // quem está falando agora na conversa da Mesa (o balão dele está na tela)
@@ -410,7 +412,7 @@ index c66ecd697..308cd9c8a 100644
    const tex = loader.load(op.foto(b.id)); tex.colorSpace = THREE.SRGBColorSpace;
    const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.ShaderMaterial({ transparent: true,
      uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 } },
-@@ -150,7 +173,7 @@ const seats = R.map((b, i) => {
+@@ -150,7 +175,7 @@ const seats = R.map((b, i) => {
          float cinza=dot(t,vec3(.3,.59,.11)); t=mix(t, vec3(cinza)*.55, g);
          
          float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
@@ -419,7 +421,7 @@ index c66ecd697..308cd9c8a 100644
    // A VIDA (dono 02/12 13:34; as cenas do Flow por estado, 12/12 21:20 — regras aprovadas 29/11): o retrato respira em vídeo. Cada
    // cena começa e termina no MESMO quadro neutro: no fim de cada uma o app emenda a próxima — a fila (as de uma vez: ouvindo ao receber,
    // contente ao responder) e depois a base (parado; pensando enquanto trabalha), sorteada sem repetir. Um vídeo por cena: a troca é só
-@@ -178,13 +201,12 @@ const seats = R.map((b, i) => {
+@@ -178,13 +203,12 @@ const seats = R.map((b, i) => {
      vida.proxima();
      vidas.push(vida);
    }
@@ -438,7 +440,7 @@ index c66ecd697..308cd9c8a 100644
    return { b, a, pos, ret, hal, el, chao, cn };
  });
  // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
-@@ -305,7 +327,11 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -305,7 +329,11 @@ const quadro = (t0) => { const t = t0 / RITMO;
      s.ret.quaternion.copy(cam.quaternion);
      const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
      const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
@@ -447,11 +449,11 @@ index c66ecd697..308cd9c8a 100644
 +    // TELA e o nome começa 8 px abaixo da borda dele NA TELA (o retrato perto é maior; um recuo fixo no mundo deixava o nome torto).
 +    v3.copy(p).project(cam); const cx = (v3.x + 1) / 2 * W, cy = (1 - v3.y) / 2 * H;
 +    v3.copy(p).addScaledVector(CIMA.set(0, 1, 0).applyQuaternion(cam.quaternion), 0.3 * s.ret.scale.y).project(cam); const rr = cy - (1 - v3.y) / 2 * H + 8;
-+    s.el.style.left = cx + 'px'; s.el.style.top = (cy + rr) + 'px';
++    s.el.style.left = cx + 'px'; s.el.style.top = (cy + rr) + 'px'; s.el.style.setProperty('--r', (rr - 8).toFixed(1) + 'px');   // o raio do retrato na tela: o selo fica no canto dele
    });
    // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
    { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
-@@ -316,7 +342,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -316,7 +344,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
  // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
  let t0 = performance.now(), raf = 0, vivo = true;
  const anda = () => { raf = 0; if (!medida) return; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
@@ -461,7 +463,7 @@ index c66ecd697..308cd9c8a 100644
  // A CENA ACENDE PRONTA (dono 12/12 21:48: ao abrir, "a mesa é menor, às vezes pisca, tem sombra estranha"): ela nasce durante a troca de
  // tela (a caixa ainda se mexendo) e com as fotos ainda carregando (os rostos pretos) — então só aparece com tudo carregado e o 1º quadro
  // no tamanho certo, de uma vez, na curva do app (.msLab.acesa)
-@@ -325,6 +352,12 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+@@ -325,6 +354,12 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
  let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
  return {
    fala(id) { FALA = id || null; if (!raf) anda(); },
@@ -475,10 +477,10 @@ index c66ecd697..308cd9c8a 100644
    ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
    onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
 diff --git a/www/style.css b/www/style.css
-index 97e70386c..9b32b8c99 100644
+index 97e70386c..c1eade4bd 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3168,9 +3168,13 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3168,9 +3168,15 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  @keyframes msLiga{0%{height:50%;opacity:1;border-color:transparent;box-shadow:none}15%{height:50%;border-color:#bfe8ff}88%{height:0;opacity:1}100%{height:0;opacity:0}}   /* as tampas cobrem desde o 1º quadro; só a luz acende */
  @media (prefers-reduced-motion:reduce){.msLab.acesa::before,.msLab.acesa::after{animation:none}}
  .msRots{position:absolute;inset:0;pointer-events:none}
@@ -490,12 +492,14 @@ index 97e70386c..9b32b8c99 100644
 +.msLab .rot{position:absolute;transform:translate(-50%,0);padding:0;background:none;border:0;color:var(--fg);font:600 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
 +  text-shadow:0 0 1px #040a15,0 0 1px #040a15,1px 0 1px #040a15,-1px 0 1px #040a15,0 1px 1px #040a15,0 -1px 1px #040a15,0 0 4px #040a15,0 0 8px rgba(4,10,21,.9)}
 +.msLab .rot::before{content:"";position:absolute;inset:-14px -8px}
-+.msLab .rot b{position:relative}.msLab .rot b s{position:absolute;left:100%;top:0;padding-left:4px;font-weight:500;text-decoration:none;color:#a9bbd2;font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}   /* o número ao lado, fora da conta do centro: o NOME no eixo */
++.msLab .rot s{position:absolute;left:50%;top:0;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#7fd4ff;color:#040a15;font:600 11px/18px var(--font,inherit);text-decoration:none;text-shadow:none;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #040a15;
++  transform:translate(-50%,-50%) translate(calc(var(--r,22px) * .72),calc(-8px - var(--r,22px) * 1.72))}   /* o selo no canto de cima, à direita, do retrato */
++.msLab .rot.urg s{background:var(--bad);color:#040a15}
 +.msLab .rot i{display:block;font-style:normal;font-weight:500;font-size:11px;line-height:14px;color:#a9bbd2}
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
  /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
-@@ -3178,10 +3182,25 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3178,10 +3184,26 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
     parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
  .saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
  .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
@@ -508,17 +512,18 @@ index 97e70386c..9b32b8c99 100644
 +   futurista"): ao abrir, a linha de luz nasce no pé do retrato e desce (saFeixe), o painel se abre a partir dela e cada câmera acende como
 +   tela de holograma — sobe da linha, pisca de leve e ganha os cantos de mira — uma depois da outra (--i). Só ao ABRIR (livre → trabalhando);
 +   depois fica parada. "Reduzir movimento" = aparece pronta. */
-+.saProj{position:relative;padding-top:8px}
++.saProj{position:relative;padding-top:16px}
 +.saFeixe{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#bfe8ff;box-shadow:0 0 12px 2px rgba(127,212,255,.6);opacity:0;pointer-events:none}
 +.saProj.abre .saFeixe{animation:saDesce .5s var(--ease) both}
-+.saProj.abre::before{content:"";position:absolute;left:16px;right:16px;top:8px;height:1px;background:linear-gradient(90deg,transparent,#bfe8ff,transparent);box-shadow:0 0 10px rgba(127,212,255,.6);transform:scaleX(0);animation:saAbre .9s .3s var(--ease) both;pointer-events:none}
++.saProj::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,#7fd4ff 20%,#bfe8ff 50%,#7fd4ff 80%,transparent);box-shadow:0 0 10px rgba(127,212,255,.45);pointer-events:none}   /* A BASE DE LUZ (dono 12/12 23:23: "parece que o pescoço dele está cortado"): o busto pousa nesta linha — trabalhando, como em repouso ele pousa na linha de Pendências; é dela que as câmeras se abrem */
++.saProj.abre::before{transform:scaleX(0);animation:saAbre .9s .3s var(--ease) both}
 +.saProj.abre .saMon.fila{animation:saAcende .6s var(--ease) both;animation-delay:calc(.45s + var(--i) * .08s)}
 +.saProj.abre .saPts,.saProj.abre .saBar{animation:cvSobe .36s 1.1s var(--ease) both}
 +.saMon.fila::after{content:"";position:absolute;inset:4px;pointer-events:none;z-index:7;opacity:.7;
 +  background:linear-gradient(#7fd4ff,#7fd4ff) 0 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 0/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/1px 10px,
 +             linear-gradient(#7fd4ff,#7fd4ff) 0 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 100%/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/1px 10px;background-repeat:no-repeat}   /* os cantos de mira */
 +@keyframes saDesce{0%{opacity:0;height:0}30%{opacity:1}100%{opacity:0;height:24px}}
-+@keyframes saAbre{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
++@keyframes saAbre{0%{transform:scaleX(0);filter:brightness(2.2)}60%{transform:scaleX(1);filter:brightness(2.2)}100%{transform:scaleX(1);filter:none}}
 +@keyframes saAcende{0%{opacity:0;transform:scaleY(.02);filter:brightness(2.4)}45%{opacity:1;transform:scaleY(1);filter:brightness(1.8)}60%{opacity:.6}75%{opacity:1;filter:brightness(1.2)}100%{transform:none;filter:none}}
  
  .saB .saBar{margin:8px 16px}
