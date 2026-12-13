@@ -373,12 +373,12 @@ def _confere_degrau(texto, rasc, j, nome, de_cima, aceita, prazo, compara, tipo)
     guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
 
 
-def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None, compara=None):
+def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None, compara=None, imagens=()):
     """o Claude decide, do degrau `comeca` para cima; cada um recebe os rascunhos + o que o degrau pago de baixo disse (confere, não recomeça)."""
     cima = list(cima); i = cima.index(comeca) if comeca in cima else 0
     caminho, g, ultima, primeiro = [], {'usd': 0.0, 'pedacos': 0}, None, None
     for nome in cima[i:]:
-        r = pensa(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), (), aceita=aceita, prazo=prazo, ordem=(nome,))
+        r = pensa(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), imagens, aceita=aceita, prazo=prazo, ordem=(nome,))
         caminho += r['caminho']; g['usd'] += r['gasto']['usd']; g['pedacos'] += r['gasto']['pedacos']
         u = r['resposta'] or (r.get('ultima') or (None,))[0]
         if isinstance(u, dict) and primeiro is None: primeiro = nome
@@ -430,11 +430,12 @@ def anota_olho(olho, peso_, modelo, passou):
     _anota_subida(tipo_olho(olho, peso_), str(modelo or '').capitalize(), not passou)
 
 
-def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None):
+def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None, imagens=()):
     """A conversa: o Groq responde; com certeza = vale (uma amostra vai ao Claude conferir em segundo plano); sem certeza, fora, ou num
     tipo em que ele costuma errar com certeza = o Claude decide, começando no degrau que a rota escolhe (o peso + o tipo que o Groq disse)."""
     nome = PENSAR[0]; zero = {'usd': 0.0, 'pedacos': 0}
-    r0 = pensa(texto, (), aceita=aceita, prazo=prazo, uso='conversa'); caminho = list(r0['caminho'])
+    # imagens = a foto que o dono mandou no chat (aprovado 13/12 01:42): o Groq que enxerga a vê primeiro; quem sobe a vê também
+    r0 = pensa(texto, imagens, aceita=aceita, prazo=prazo, uso='conversa'); caminho = list(r0['caminho'])
     j = r0['resposta'] or (r0.get('ultima') or (None,))[0]; j = j if isinstance(j, dict) else None   # o que o Groq disse (None = fora)
     serviu = bool(r0['resposta']); tipo = j.get('tipo') if j else None
     if serviu and isinstance(j.get('consulta'), dict):   # peça 2: a consulta que o Groq pede é feita sem o Claude
@@ -444,13 +445,13 @@ def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 
         if arriscado(tipo) and cotas.bolso(0) == 'mes':   # o Groq costuma errar com certeza neste tipo: o Claude confere (se há créditos)
             caminho.append('o tipo "%s" é arriscado — o Claude confere' % tipo)
         else:
-            if SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
+            if not imagens and SORTE() < AUDITA and cotas.bolso(0) == 'mes':   # a amostra confere só texto (conferir sem ver a foto seria errado)   # a AMOSTRA: o Claude confere em segundo plano (o dono não espera)
                 import threading; threading.Thread(target=_audita, args=(texto, j, rasc, aceita, prazo, compara, cima), daemon=True).start()
             return {'resposta': j, 'degrau': nome, 'caminho': caminho, 'gasto': zero}
     else: caminho.append(('sem certeza' if j else '%s fora' % nome) + ' — sobe para o Claude com os fatos' + (' e o rascunho' if j else ''))
     comeca, C = rota(texto + (RASCUNHOS % '\n'.join(rasc) if rasc else ''), cima, peso or 'normal', tipo)   # peça 1: a rota de menor gasto
     if comeca: caminho.append('rota: começa no %s (peso %s%s; esperado %s)' % (comeca, peso or 'normal', ', tipo ' + tipo if tipo else '', ' · '.join('%s US$ %.4f' % (k, C[k]) for k in cima if k in C)))
-    r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo, compara)
+    r = sobe(texto, rasc, aceita, prazo, cima, comeca, tipo, compara, imagens)
     if r['resposta']: r['caminho'] = caminho + r['caminho']; return r
     # o Claude não pôde decidir (sem créditos, fora do ar): fala a resposta do Groq, mesmo sem certeza — o robô nunca fica mudo
     return {'resposta': None, 'degrau': None, 'caminho': caminho + r['caminho'], 'ultima': (j, nome) if j else r.get('ultima'), 'gasto': r['gasto']}

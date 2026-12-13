@@ -189,7 +189,7 @@ def executa(acoes, faz_um):
     return ('Feito: %s.' % '; '.join(str(x) for _, x in feitos)) if feitos else '', bool(feitos), feitos
 
 
-def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
+def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=()):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella, importlib
     # o código novo do cérebro vale na PRÓXIMA resposta, sem religar (09/12: o conserto "menos rígido" chegou ao disco do PC, mas o Argus
     # seguia respondendo com o módulo de antes — "não sei a causa" à luz que caiu): mudou o arquivo, recarrega
@@ -198,7 +198,7 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio'):   # a S
         if getattr(pensa_argus, 'mtime', m) != m: pede_stella = importlib.reload(pede_stella)
         pensa_argus.mtime = m
     except OSError: pass
-    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar)
+    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens)
 
 
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
@@ -259,7 +259,7 @@ def quem_sou():
                else 'Todo o meu código em uso é o do disco.'))
 
 
-def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None):
+def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False):
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
@@ -291,7 +291,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         rp['tela'], rp['textos'] = tl, tx
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
-        if ap:   # antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
+        if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto)
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar']}

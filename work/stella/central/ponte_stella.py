@@ -569,10 +569,12 @@ def fora(CX):
     except Exception: return False
 
 
-def conversa(CX, doc, robo, pensa=None, log=print):
+def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
     """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
     (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
     d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
+    foto = baixa_foto(CX, d.get('foto'), robo, log, tok)   # A FOTO DO CHAT (aprovado 13/12 01:42): o arquivo no PC (ou None)
+    if foto and not texto.strip(): texto = '(o dono mandou só uma foto)'
     if not texto.strip(): raise ValueError('conversa sem texto')
     if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     casa.fuso(str(d.get('fuso') or ''))   # o fuso do celular do dono (12/12): o que esta máquina mostrar daqui em diante sai na hora dele
@@ -581,16 +583,17 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     import trabalho
     ses = trabalho.chamadas(texto)
     if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao olho–PC de cada sessão; a resposta vai quando terminarem
-        ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s". Faça o que ele pediu à %s. O seu '
-                                      'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, s), 'chat') for s in ses]
+        junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de responder.' % foto) if foto else ''
+        ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
+                                      'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat') for s in ses]
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
         return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
     if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
-    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar)
+    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else ())
     falas = []
-    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4)
+    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto))
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
@@ -614,6 +617,33 @@ def conversa(CX, doc, robo, pensa=None, log=print):
     E = etiquetas(robo, o['texto'], o['lingua'])
     if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
     return json.dumps(o, ensure_ascii=False)
+
+
+def baixa_foto(CX, cam, robo, log=print, tok=None):
+    """a foto que o dono mandou no chat: stellaFotos/<pedido>.jpg (o app sobe antes de criar o pedido) → CX/fotos-chat/<pedido>.jpg.
+    Fica no PC (a sessão chamada lê o arquivo). Sem foto, ou fora do lugar combinado = None (a conversa segue só com o texto)."""
+    cam = str(cam or '')
+    if not re.match(r'^stellaFotos/conv[0-9]{10,24}\.jpg$', cam): return None
+    try:
+        q = urllib.request.Request('https://firebasestorage.googleapis.com/v0/b/%s/o/%s?alt=media' % (BALDE, urllib.parse.quote(cam, safe='')), headers={'Authorization': 'Bearer ' + (tok or cracha(robo))})
+        with urllib.request.urlopen(q, timeout=60) as x: b = x.read(1600 * 1024 + 1)
+        if len(b) > 1600 * 1024: raise ValueError('foto grande demais')
+        if not (isinstance(b, (bytes, bytearray)) and b[:3] == b'\xff\xd8\xff'): raise ValueError('não veio uma foto')
+        pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); arq = os.path.join(pasta, cam.split('/')[-1])
+        open(arq, 'wb').write(bytes(b)); return arq
+    except Exception as e:
+        log('foto do chat (segue só com o texto): %s' % str(e)[:160]); return None
+
+
+def para_o_cerebro(arq, lado=1024):
+    """a foto ao cérebro em até 1024 px (o Groq que enxerga recusou foto grande no plano grátis — 05/12, "request too large")"""
+    b = open(arq, 'rb').read()
+    try:
+        from PIL import Image; import io
+        im = Image.open(io.BytesIO(b)).convert('RGB')
+        if max(im.size) <= lado: return b
+        im.thumbnail((lado, lado)); o = io.BytesIO(); im.save(o, 'JPEG', quality=82); return o.getvalue()
+    except Exception: return b
 
 
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)

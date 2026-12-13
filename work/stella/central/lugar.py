@@ -166,7 +166,7 @@ def escritorio_volta(robo, log=print):
         if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
         veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])
         try:
-            res = P.conversa(TRAB, doc, robo, log=log)
+            res = P.conversa(TRAB, doc, robo, log=log, tok=tok)
             if res is not None: P.responde(doc, 'feito', res, passe(robo))   # None = virou pedido ao olho: a resposta vai pelas pendentes
         except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
     return veio
