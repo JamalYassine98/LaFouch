@@ -59,24 +59,24 @@
       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       envia: rep ? function () {} : chatEnvia });
-    if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+    if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
     if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
     chatDesenha();
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
-  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
+  // sessão) → do lugar dele (na Stella, desde 12/12 21:34: só quem fala cresce — a fala fica no cartão); com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
   // que ele responde a última mensagem ele spama essa mensagem na bolha", e o mesmo no ponteiro): a fala nasce animada quando CHEGA;
   // enquanto o dono fica na mesma tela ela fica (a tela redesenhada a põe de volta parada, sem nascer de novo); saiu da tela, ela acabou —
   // mora no cartão e nas Conversas. Sai o aviso do topo (o cartão da conversa mostra a fala nova e o não lido); com o app no FUNDO, a
   // notificação do celular. A conversa de antes de o app abrir nunca volta à tela.
   function chatFala(m) {
     if (S.view !== CHAT_TELA) { CHAT_TELA = S.view; Object.keys(CHAT_VIU).forEach(function (k) { CHAT_VIU[k] = 'saiu'; }); }
-    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
+    if (!m) { if (typeof msFala === 'function') msFala(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
     var k = m.de + '|' + (m.em || '') + '|' + m.texto, st = CHAT_VIU[k];
     if (st === 'saiu' || !(Date.parse(m.em) >= CHAT_DESDE - 5000)) { chatPerto(null); return true; }
     var nova = !st; CHAT_VIU[k] = 'na';
     if (nova && document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo
-    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m, !nova)) return true;
+    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0) { if (nova) msFala(m); return true; }   // na Stella: quem fala cresce (a fala fica no cartão)
     if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
     var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
     chatPerto(null);

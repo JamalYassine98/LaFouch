@@ -85,7 +85,7 @@
     var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
     try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
     // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
-    api.abre = function (sim) {
+    api.abre = function (sim, ja) {   // ja = já saiu da tela (o dedo levou a janela embora): fecha sem o encolher
       clearTimeout(api.fecha);
       if (sim) {
         c.classList.add('aberta'); document.documentElement.classList.add('tvTrava'); pn.classList.remove('encolhe');
@@ -94,7 +94,7 @@
       }
       inp.blur(); pn.classList.remove('cresce');
       var fim = function () { pn.classList.remove('encolhe'); c.classList.remove('aberta'); document.documentElement.classList.remove('tvTrava'); api.desenha(); };
-      if (REDUCED || !c.classList.contains('aberta')) return fim();
+      if (REDUCED || ja || !c.classList.contains('aberta')) return fim();
       pn.classList.add('encolhe'); api.fecha = setTimeout(fim, 360);
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
@@ -196,8 +196,35 @@
     var y0 = null, cx = c.querySelector('.tvCx');
     cx.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     cx.addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 40) api.abre(true); y0 = null; });
-    pn.addEventListener('touchstart', function (e) { y0 = pn.querySelector('.tvLista').scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
-    pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
+    // ARRASTAR PARA FECHAR (ajuste aprovado 12/12 21:34, dono 21:10: "a janela se mova acompanhando o dedo… às vezes dou o swipe e ele
+    // não fecha"): a janela SEGUE o dedo; soltou depois de descer 1/4 da altura, ou num puxão rápido = fecha (encolhe); senão volta.
+    // A alça e o cabeçalho arrastam sempre; na lista, só quando ela já está no topo (senão o dedo rola a conversa) — a raiz do "não fecha":
+    // a lista abre na última mensagem, quase nunca no topo, e antes o gesto inteiro valia só com ela no topo.
+    var arr = null, lista = pn.querySelector('.tvLista');
+    pn.addEventListener('touchstart', function (e) {
+      var cab = e.target.closest && e.target.closest('.cvAlca, .tvTopo');
+      if (e.target.closest && e.target.closest('button') && !cab) return;
+      arr = (cab || lista.scrollTop <= 0) ? { y: e.touches[0].clientY, t: Date.now(), d: 0, cab: !!cab } : null;
+      pn.classList.remove('volta');
+    }, { passive: true });
+    pn.addEventListener('touchmove', function (e) {
+      if (!arr) return;
+      var d = e.touches[0].clientY - arr.y;
+      if (!arr.cab && lista.scrollTop > 0) { arr = null; return; }   // a lista rolou: o dedo é da conversa
+      if (d <= 0) { if (arr.d) { arr.d = 0; pn.style.transform = ''; } return; }
+      if (!arr.cab && e.cancelable) e.preventDefault();
+      arr.d = d; pn.classList.add('arrasta'); pn.style.transform = 'translateY(' + d + 'px)';
+    }, { passive: false });
+    pn.addEventListener('touchend', function () {
+      if (!arr) return; var a = arr; arr = null; pn.classList.remove('arrasta');
+      if (!a.d) return;
+      var rapido = a.d / Math.max(1, Date.now() - a.t) > 0.6, longe = a.d > pn.offsetHeight / 4;
+      if (rapido || longe) {   // a janela continua descendo para fora, na mesma curva, e fecha
+        pn.classList.add('volta'); pn.style.transform = 'translateY(' + pn.offsetHeight + 'px)';
+        setTimeout(function () { pn.classList.remove('volta'); pn.style.transform = ''; api.abre(false, true); }, REDUCED ? 0 : 360); return;
+      }
+      pn.classList.add('volta'); pn.style.transform = '';
+    });
     c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
     c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); o.envia(t, api); };
     inp.addEventListener('input', function () { api.botao(); });

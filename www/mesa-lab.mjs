@@ -11,10 +11,14 @@ const cena = new THREE.Scene(); cena.fog = new THREE.Fog(0x040a15, 17, 30);   //
 // o enquadramento do v15 (390 × 844, 28°) guardado pela LARGURA: em caixa mais baixa a cena não encolhe nem achata (dono 02/12 13:29)
 const FOV_H = 2 * Math.atan(Math.tan(14 * Math.PI / 180) * 390 / 844);
 const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
-const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); cam.setViewOffset(W, H, 0, -70 * W / 390, W, H);
+// A CENA NO LUGAR LIVRE (ajuste 12/12 21:34, dono 21:13): a imagem inteira 15% menor por igual, com a MESMA câmera — a janela dela fica
+// maior em volta do mesmo centro (o globo e a mesa idênticos, só menores), entre o título e o cartão da conversa
+const MENOR = 0.85;
+const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2, W / MENOR, H / MENOR);
+const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
 // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
 const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
-  r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); cam.setViewOffset(W, H, 0, -70 * W / 390, W, H); cam.updateProjectionMatrix();
+  r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); janela(); cam.updateProjectionMatrix();
   if (pronta) quadro((performance.now() - t0) / 1000); };   // desenha NA HORA no tamanho novo (sem esperar o próximo quadro: nunca esticado)
 let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);   // tudo um pouco mais baixo: a órbita longe do texto (dono 10:16)
 const AZUL = new THREE.Color(0x5cc8ff), AZUL2 = new THREE.Color(0x2f7fd6);
@@ -58,7 +62,7 @@ const proj = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.06, 48), new
 proj.position.y = TOPO + 0.03; cena.add(proj);
 const lente = new THREE.Mesh(new THREE.CircleGeometry(0.14, 48), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0.95, blending: ADD }));
 lente.rotation.x = -Math.PI / 2; lente.position.y = TOPO + 0.065; cena.add(lente);
-const CENTRO = new THREE.Vector3(0, 3.6, 0);   // mais alto ainda (dono 03/12 08:34: as falas não cobrem a esfera)   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
+const CENTRO = new THREE.Vector3(0, 3.35, 0);   // um pouco mais baixo (ajuste 12/12 21:34, dono 21:25)   // mais alto ainda (dono 03/12 08:34: as falas não cobrem a esfera)   // bem mais alto: espaço largo entre o globo e os robôs (dono 09:49 e 09:52)   // a luz NO ALTO, acima de todos (dono 09:30)
 const ALT = CENTRO.y - TOPO;
 const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
   uniforms: { t: { value: 0 }, c: { value: AZUL } },
@@ -66,7 +70,7 @@ const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, t
   fragmentShader: 'varying vec2 u; uniform float t; uniform vec3 c; void main(){ float l=0.5+0.5*sin(u.y*90.-t*6.); float a=(1.-u.y)*.22*(.75+.25*l)*(.6+.4*sin(u.x*6.2832*8.)); gl_FragColor=vec4(c, a*(.4+.6*(1.-u.y)));}' }));
 cone.position.y = TOPO + ALT / 2; cena.add(cone);
 // ── O HOLOGRAMA: o globo de luz azul, com linhas de varredura (sem tremor: o globo nunca pula) ──
-const GLOBO = 1.4;   // o globo maior (dono 10:13)
+const GLOBO = 1.6;   // o globo maior (dono 10:13; e mais 14%, 12/12 21:25)
 const holo = new THREE.Group(); holo.position.copy(CENTRO); cena.add(holo);
 const scan = (op) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD,
   uniforms: { t: { value: 0 }, c: { value: AZUL }, k: { value: op }, bY: { value: -99 }, bC: { value: new THREE.Color() }, bK: { value: 0 }, tK: { value: 0 } },
@@ -136,12 +140,12 @@ const seats = R.map((b, i) => {
   const cor = new THREE.Color(b.estado === 'urgente' ? 0xff4a4a : b.estado === 'atencao' ? 0xffd24a : b.cor), fora = !!b.fora;   // fora = sem notícia dele: só a LINHA fica tracejada; o retrato continua
   const tex = loader.load(op.foto(b.id)); tex.colorSpace = THREE.SRGBColorSpace;
   const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.ShaderMaterial({ transparent: true,
-    uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 }, L: { value: new THREE.Vector2() } },
+    uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 } },
     vertexShader: 'varying vec2 u; void main(){u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: `varying vec2 u; uniform sampler2D m; uniform vec3 c; uniform float g; uniform vec2 L;
+    fragmentShader: `varying vec2 u; uniform sampler2D m; uniform vec3 c; uniform float g;
       void main(){ float d=length(u-.5)*2.; if(d>1.) discard; vec3 t=texture2D(m,(u-.5)*1.12+.5).rgb;
         float cinza=dot(t,vec3(.3,.59,.11)); t=mix(t, vec3(cinza)*.55, g);
-        float lado=clamp(dot(normalize(u-.5+1e-4), L)*.5+.5,0.,1.); t=t*(.72+.28*lado) + vec3(.36,.78,1.)*.16*pow(lado,3.);   // a luz azul do holograma no lado do rosto que olha para ele
+        
         float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
   ret.position.copy(pos); cena.add(ret);
   // A VIDA EM REPOUSO (dono 02/12 13:34; cenas aprovadas 29/11–01/12): o retrato respira em vídeo — cenas que começam e terminam no
@@ -283,7 +287,6 @@ const quadro = (t0) => { const t = t0 / RITMO;
     s.ret.quaternion.copy(cam.quaternion);
     const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
     const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
-    const a2 = p.clone().project(cam), b2 = holo.position.clone().project(cam); s.ret.material.uniforms.L.value.set(b2.x - a2.x, b2.y - a2.y).normalize();
     v3.set(p.x, y - 0.42, p.z).project(cam); s.el.style.left = ((v3.x + 1) / 2 * 100) + '%'; s.el.style.top = ((1 - v3.y) / 2 * 100) + '%';   // em %: o nome fica embaixo do retrato em qualquer tamanho
   });
   // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma

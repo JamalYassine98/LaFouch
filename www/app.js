@@ -104,24 +104,24 @@
       nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       envia: rep ? function () {} : chatEnvia });
-    if (S.view !== 'mesa' && typeof msBalao === 'function') msBalao(null);
+    if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
     if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
     chatDesenha();
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
-  // sessão) → do lugar dele; com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
+  // sessão) → do lugar dele (na Stella, desde 12/12 21:34: só quem fala cresce — a fala fica no cartão); com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
   // que ele responde a última mensagem ele spama essa mensagem na bolha", e o mesmo no ponteiro): a fala nasce animada quando CHEGA;
   // enquanto o dono fica na mesma tela ela fica (a tela redesenhada a põe de volta parada, sem nascer de novo); saiu da tela, ela acabou —
   // mora no cartão e nas Conversas. Sai o aviso do topo (o cartão da conversa mostra a fala nova e o não lido); com o app no FUNDO, a
   // notificação do celular. A conversa de antes de o app abrir nunca volta à tela.
   function chatFala(m) {
     if (S.view !== CHAT_TELA) { CHAT_TELA = S.view; Object.keys(CHAT_VIU).forEach(function (k) { CHAT_VIU[k] = 'saiu'; }); }
-    if (!m) { if (typeof msBalao === 'function') msBalao(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
+    if (!m) { if (typeof msFala === 'function') msFala(null); if (typeof reuFala === 'function') reuFala(null); chatPerto(null); return true; }
     var k = m.de + '|' + (m.em || '') + '|' + m.texto, st = CHAT_VIU[k];
     if (st === 'saiu' || !(Date.parse(m.em) >= CHAT_DESDE - 5000)) { chatPerto(null); return true; }
     var nova = !st; CHAT_VIU[k] = 'na';
     if (nova && document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo
-    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0 && msBalao(m, !nova)) return true;
+    if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0) { if (nova) msFala(m); return true; }   // na Stella: quem fala cresce (a fala fica no cartão)
     if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
     var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
     chatPerto(null);
@@ -633,7 +633,7 @@
     var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
     try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
     // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
-    api.abre = function (sim) {
+    api.abre = function (sim, ja) {   // ja = já saiu da tela (o dedo levou a janela embora): fecha sem o encolher
       clearTimeout(api.fecha);
       if (sim) {
         c.classList.add('aberta'); document.documentElement.classList.add('tvTrava'); pn.classList.remove('encolhe');
@@ -642,7 +642,7 @@
       }
       inp.blur(); pn.classList.remove('cresce');
       var fim = function () { pn.classList.remove('encolhe'); c.classList.remove('aberta'); document.documentElement.classList.remove('tvTrava'); api.desenha(); };
-      if (REDUCED || !c.classList.contains('aberta')) return fim();
+      if (REDUCED || ja || !c.classList.contains('aberta')) return fim();
       pn.classList.add('encolhe'); api.fecha = setTimeout(fim, 360);
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
@@ -744,8 +744,35 @@
     var y0 = null, cx = c.querySelector('.tvCx');
     cx.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     cx.addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 40) api.abre(true); y0 = null; });
-    pn.addEventListener('touchstart', function (e) { y0 = pn.querySelector('.tvLista').scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
-    pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
+    // ARRASTAR PARA FECHAR (ajuste aprovado 12/12 21:34, dono 21:10: "a janela se mova acompanhando o dedo… às vezes dou o swipe e ele
+    // não fecha"): a janela SEGUE o dedo; soltou depois de descer 1/4 da altura, ou num puxão rápido = fecha (encolhe); senão volta.
+    // A alça e o cabeçalho arrastam sempre; na lista, só quando ela já está no topo (senão o dedo rola a conversa) — a raiz do "não fecha":
+    // a lista abre na última mensagem, quase nunca no topo, e antes o gesto inteiro valia só com ela no topo.
+    var arr = null, lista = pn.querySelector('.tvLista');
+    pn.addEventListener('touchstart', function (e) {
+      var cab = e.target.closest && e.target.closest('.cvAlca, .tvTopo');
+      if (e.target.closest && e.target.closest('button') && !cab) return;
+      arr = (cab || lista.scrollTop <= 0) ? { y: e.touches[0].clientY, t: Date.now(), d: 0, cab: !!cab } : null;
+      pn.classList.remove('volta');
+    }, { passive: true });
+    pn.addEventListener('touchmove', function (e) {
+      if (!arr) return;
+      var d = e.touches[0].clientY - arr.y;
+      if (!arr.cab && lista.scrollTop > 0) { arr = null; return; }   // a lista rolou: o dedo é da conversa
+      if (d <= 0) { if (arr.d) { arr.d = 0; pn.style.transform = ''; } return; }
+      if (!arr.cab && e.cancelable) e.preventDefault();
+      arr.d = d; pn.classList.add('arrasta'); pn.style.transform = 'translateY(' + d + 'px)';
+    }, { passive: false });
+    pn.addEventListener('touchend', function () {
+      if (!arr) return; var a = arr; arr = null; pn.classList.remove('arrasta');
+      if (!a.d) return;
+      var rapido = a.d / Math.max(1, Date.now() - a.t) > 0.6, longe = a.d > pn.offsetHeight / 4;
+      if (rapido || longe) {   // a janela continua descendo para fora, na mesma curva, e fecha
+        pn.classList.add('volta'); pn.style.transform = 'translateY(' + pn.offsetHeight + 'px)';
+        setTimeout(function () { pn.classList.remove('volta'); pn.style.transform = ''; api.abre(false, true); }, REDUCED ? 0 : 360); return;
+      }
+      pn.classList.add('volta'); pn.style.transform = '';
+    });
     c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
     c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); o.envia(t, api); };
     inp.addEventListener('input', function () { api.botao(); });
@@ -2785,9 +2812,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 692;
+  var APP_BUILD = 693;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.83.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.83.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24017,42 +24044,14 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (SA_VIVO.erro) return 'sem notícia da nuvem agora';
     return 'nenhuma conferência agora';
   }
-  // A MESA DA STELLA — o BALÃO de quem fala (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô
-  // no chat único (src/nucleo/chat-unico.js) aparece em BALÃO no lugar dele — quem fala cresce e o aro acende (a cena), o balão nunca
-  // cobre outro retrato (sobe até ficar livre). A conversa em si é a do chat único (saíram a do escritório e a da Mesa, 08/12).
-  function msBalao(m, parado) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce); parado = já nasceu (a tela redesenhou): volta sem animar
-    var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
+  // A MESA DA STELLA — QUEM FALA (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô no chat único
+  // (src/nucleo/chat-unico.js) faz QUEM FALA crescer e o aro dele acender (a cena). A fala em si fica só no CARTÃO da conversa
+  // (ajuste aprovado 12/12 21:34, dono 21:13: "o balão de baixo é melhor para conversas, assim polui menos a tela") — saiu o balão
+  // holográfico em cima do retrato. null = a vez do dono (ninguém cresce).
+  function msFala(m) {
+    var cena = typeof ML === 'object' && ML.cena;
     if (cena && cena.fala) cena.fala(m ? m.de : null);
-    if (!m) { if (velho) velho.remove(); return true; }
-    var rot = cena && cena.onde && cena.onde(m.de), caixa = document.getElementById('msLab');
-    if (!rot || !caixa) { if (velho) velho.remove(); return false; }   // sem a cena (sem 3D): a resposta fica acima da caixa
-    var b = velho && velho.dataset.k === m.de + '|' + m.texto ? velho : null;   // o mesmo balão: não anima de novo, só se ajeita
-    if (!b) {
-      if (velho) velho.remove();
-      b = document.createElement('p'); b.id = 'msBalao'; b.className = 'msBalao'; b.dataset.k = m.de + '|' + m.texto;
-      b.innerHTML = '<b>' + esc((RB_NOME[m.de] || '').replace(/^[OA] /, '')) + '</b><span></span>';
-      caixa.querySelector('.msRots').appendChild(b);
-      // as letras chegam como a fala (≈ 40 por segundo; reduzir movimento = de uma vez): o balão cresce junto, preso pela BASE (sobe)
-      var sp = b.querySelector('span'), tx = m.texto, n = 0;
-      if (parado) b.classList.add('parado');
-      if (!REDUCED && !parado) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
-      else sp.textContent = tx;
-    }
-    // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)
-    var poe = function () { if (b.isConnected) msPoe(b, rot, caixa); };
-    poe(); requestAnimationFrame(function () { poe(); requestAnimationFrame(poe); });
-    return true;
-  }
-  function msPoe(b, rot, caixa) {
-    var cx = caixa.getBoundingClientRect(), r = rot.getBoundingClientRect(), x = r.left + r.width / 2 - cx.left, y = r.top - cx.top - 72;   // em cima do retrato
-    var bx0 = Math.max(8, Math.min(cx.width - b.offsetWidth - 8, x - b.offsetWidth / 2)), bx1 = bx0 + b.offsetWidth, top = y - b.offsetHeight, voltas = 0;
-    // nunca cobre outro retrato: sobe até ficar livre (os retratos = o quadrado de 64 px em cima de cada nome)
-    var outros = [].slice.call(caixa.querySelectorAll('.rot')).filter(function (e) { return e !== rot; }).map(function (e) { var q = e.getBoundingClientRect(); return { l: q.left + q.width / 2 - 32 - cx.left, r: q.left + q.width / 2 + 32 - cx.left, t: q.top - 64 - cx.top, b: q.top - cx.top }; });
-    while (voltas++ < 20 && outros.some(function (o) { return bx0 < o.r && bx1 > o.l && top < o.b && top + b.offsetHeight > o.t; })) top -= 16;
-    var base = Math.max(8, top) + b.offsetHeight;   // a BASE do balão: ele cresce para cima com as letras, sem pular
-    b.style.left = bx0 + 'px'; b.style.top = 'auto'; b.style.bottom = (cx.height - base) + 'px';
-    b.style.setProperty('--fio', Math.max(8, y + 8 - base) + 'px');   // o fio de luz vai até o retrato
-    b.style.setProperty('--seta', Math.max(16, Math.min(b.offsetWidth - 16, x - bx0)) + 'px');
+    return !!(m && cena && cena.fala);
   }
   // ===== Navegação entre abas e Dashboard. =====
   // Troca de aba.
