@@ -1388,3 +1388,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > o que ta no PC não da pra testar agora rodando na placa, e você faz o outro em paralelo?
 > sim, somente na nuvem
 (Contexto: o treino completo do leitor, ~4 h, só na nuvem.)
+> Que tal o progreso?
