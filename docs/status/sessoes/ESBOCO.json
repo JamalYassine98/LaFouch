@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797143613.6624794,
+   "r": "treino completo do leitor (nuvem): 52,9% → 66,2% em português; modelo fora do projeto, ainda não ligado"
+  },
+  {
    "t": 1797133391.1644018,
    "r": "v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC"
   },
@@ -38,19 +42,27 @@
   {
    "t": 1797120945.154533,
    "r": "esboço dos ajustes do chat (esperando o dono)"
-  },
-  {
-   "t": 1797120206.65509,
-   "r": "chat novo publicado no Teste (v692)"
   }
  ],
  "leu": 1797123839.8864298,
  "bateria": {
-  "C": 0,
-  "N": null,
-  "renascer": true,
-  "sem_medida": true,
-  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797129094.9624882
+  "C": 387675,
+  "B": 100728,
+  "P": 134481,
+  "R": 383620,
+  "G": 2661424,
+  "E": 12660,
+  "N": 30.3,
+  "F": 29,
+  "passos": 408,
+  "renascer": false,
+  "motivo": null,
+  "tarefas": [
+   54,
+   7,
+   24,
+   31
+  ],
+  "em": 1797143613.7937398
  }
 }
