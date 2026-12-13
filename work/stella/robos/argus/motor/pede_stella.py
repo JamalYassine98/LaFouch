@@ -173,7 +173,7 @@ PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
-def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=()):
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     sys.path.insert(0, casa.cerebro()); import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
@@ -188,8 +188,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
          'diferente. O QUE VOCÊ JÁ FAZ: ler a tela do SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera — nunca o '
          'celular dele), conversar, TOCAR quando o dono MANDAR ("acao": {"faz": "toca", "texto": "<o texto do botão>"}, e diga '
-         'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE AINDA NÃO FAZ: mudar o app de verdade, ensinar — diga '
-         'isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
+         'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE NÃO FAZ AQUI NA CONVERSA: mudar o app de verdade (a ORDEM DE '
+         'FAZER vai à sua sessão no PC, com os olhos — a escada manda antes) e ensinar — diga isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '
          '%s'
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
@@ -223,7 +223,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         except (TypeError, ValueError): return True
     # 08/12: os degraus por pergunta. O Groq responde; com certeza = vale; sem certeza ou fora = o Claude (pelo plano do mês) recebe os
     # FATOS + o rascunho dele e DECIDE, começando no degrau que a rota escolhe (11/12: o modelo de pensar do PC saiu da conversa)
-    pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens) if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
+    pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     for c in ferramentas.antecipa(mensagem):   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)
         n_cons[0] += 1; res = ferramentas.consulta(c, 'argus'); achou.append(res); caminho.append('pré-consulta %s "%s"' % (c['onde'], c['busca'][:40]))

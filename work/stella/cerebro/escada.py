@@ -499,12 +499,39 @@ def anota_olho(olho, peso_, modelo, passou):
     _anota_subida(tipo_olho(olho, peso_), str(modelo or '').capitalize(), not passou)
 
 
-def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None, imagens=()):
+# A ESCADA DECIDE ANTES DE GASTAR (parte 2, aprovada 11/12; o fluxograma confirmado pelo dono 13/12 14:16 —
+# work/esbocos/escada-inteligente/fluxo-2-proposta.png): lê quem pede (o robô), para quem (o dono ou o cliente), o peso e o tipo, e dá
+# UM caminho, antes de qualquer motor:
+#   'argus'    a ORDEM DE FAZER (só o dono, só ao Argus): a sessão do Argus no PC — o Claude Code com os olhos — faz, confere e responde;
+#   'claude'   a PERGUNTA DIFÍCIL (pesada, ou de programação): o Claude que pensa, direto (o Groq não gasta a cota dele à toa);
+#   'conversa' a conversa simples: o Groq (soma).
+# A régua é o peso (a lista de palavras): é o primeiro aluno da ESCOLA DA ESCADA (parte 4). Para o CLIENTE, o Claude fica no Haiku.
+_ORDEM = re.compile(r'^\W*(?:argus\W+)?(?:(?:por favor|pf|porfa)\W+)?(?:me\s+)?(implement|consert|corri[gj]|mud[ae]\b|muda\b|troqu|troca\b|refa[zç]|arrum|'
+                    r'organiz|ajust|cri[ae]\b|fa[cç]a\b|faz\b|apag|tir[ae]\b|coloqu|coloca\b|p[oõ]e\b|adicion|acrescent|publi[cq]|instal|configur|'
+                    r'atualiz|limp[ae]\b|confer[ei]\b|test[ae]\b|rod[ae]\b|abr[ae]\b|ger[ae]\b|prepar|escrev|edit|commit)', re.I)
+CLIENTE_ATE = ('Haiku',)
+def decide(mensagem, robo='argus', para='dono'):
+    """→ (o caminho, o peso): 'argus' · 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
+    p = peso(mensagem)
+    if robo == 'argus' and para == 'dono' and _ORDEM.search(mensagem or ''): return 'argus', 'muito' if _MEXE.search(mensagem or '') else p
+    if p in ('pesado', 'muito'): return 'claude', p
+    return 'conversa', p
+
+
+def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 'Opus'), peso=None, imagens=(), direto=False):
     """A conversa: o Groq responde; com certeza = vale (uma amostra vai ao Claude conferir em segundo plano); sem certeza, fora, ou num
     tipo em que ele costuma errar com certeza = o Claude decide, começando no degrau que a rota escolhe (o peso + o tipo que o Groq disse)."""
     nome = PENSAR[0]; zero = {'usd': 0.0, 'pedacos': 0}
+    if direto:   # a escada DECIDIU antes (decide → 'claude'): a pergunta difícil vai direto ao Claude, sem gastar o Groq
+        comeca, C = rota(texto, cima, peso or 'normal')
+        r = sobe(texto, [], aceita, prazo, cima, comeca, None, compara, imagens)
+        r['caminho'] = ['a escada decidiu antes: pergunta difícil (peso %s) → o Claude direto, começando no %s' % (peso or 'normal', comeca)] + r['caminho']
+        if r['resposta']: return r
+        caminho = list(r['caminho']) + ['o Claude não pôde: o Groq tenta']   # (sem Claude, o robô não fica mudo)
+    else: caminho = []
     # imagens = a foto que o dono mandou no chat (aprovado 13/12 01:42): o Groq que enxerga a vê primeiro; quem sobe a vê também
-    r0 = pensa(texto, imagens, aceita=aceita, prazo=prazo, uso='conversa'); caminho = list(r0['caminho'])
+    r0 = pensa(texto, imagens, aceita=aceita, prazo=prazo, uso='conversa'); caminho += list(r0['caminho'])
+    if direto and r0['resposta']: return dict(r0, caminho=caminho, gasto=zero)
     j = r0['resposta'] or (r0.get('ultima') or (None,))[0]; j = j if isinstance(j, dict) else None   # o que o Groq disse (None = fora)
     serviu = bool(r0['resposta']); tipo = j.get('tipo') if j else None
     if serviu and isinstance(j.get('consulta'), dict):   # peça 2: a consulta que o Groq pede é feita sem o Claude

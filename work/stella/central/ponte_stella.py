@@ -589,9 +589,21 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
         return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
+    # A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à sessão do Argus no PC
+    # (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta difícil vai direto ao
+    # Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.
+    sys.path.insert(0, casa.cerebro()); import escada
+    via, pes = escada.decide(texto, 'argus', 'dono')
+    log('a escada decidiu antes: %s (peso %s) — "%s"' % (via, pes, texto[:60]))
+    if via == 'argus':
+        junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
+        pid = trabalho.pede_local('ARGUS', 'O dono escreveu ao Argus no chat do app LaFouch: "%s".%s É uma ORDEM DE FAZER: faça (repartindo '
+                                  'entre os olhos), confira e responda curto ao dono (até 4 frases, em português, sem código).' % (texto, junto), 'chat')
+        _pendente(CX, doc, [{'sessao': 'ARGUS', 'id': pid}], argus=True); log('conversa → a sessão do Argus: %s' % pid)
+        return None   # a conversa fica "recebido" (o app mostra o Argus trabalhando) até ele terminar
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
     if pensa: p4 = lambda m, tl, tx, h: pensa(m, h)
-    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else ())
+    else: p4 = lambda m, tl, tx, h: vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else (), caminho_=via)
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto))
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:

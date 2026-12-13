@@ -287,3 +287,14 @@ do pensamento (11/12) · a amostra conferida pelo degrau de cima.
   (ajustada, só compilada) e o conjunto inteiro. NÃO visto rodando no PC nem na mesa.
 - Backup de antes: ramo `backup-2026-12-11-antes-porta-unica-da-escada`. Faltam as partes 2 (escolher antes na conversa), 3 (sem motor,
   volta à Memória) e 4 (a escola da escada).
+
+### PARTE 2 FEITA (13/12 14:2x, "Sim" do dono às 14:17; o fluxograma confirmado às 14:16 — fluxo-2-proposta.png)
+- `escada.decide(mensagem, robo, para)` — um lugar só, ANTES de qualquer motor: ORDEM DE FAZER (só o dono, só ao Argus; a régua `_ORDEM`)
+  → 'argus' · pergunta pesada/de programação (o `peso`) → 'claude' · o resto → 'conversa' (o Groq). Para o cliente, o Claude fica no Haiku
+  (`CLIENTE_ATE`, para quando a Lulinet conversar).
+- 'argus': `ponte_stella.conversa` manda a ordem, nas palavras do dono, à SESSÃO DO ARGUS no PC (papel ARGUS em trabalho.PAPEIS: ele mesmo
+  reparte entre os olhos); a resposta volta ao chat quando ele termina (fecha_pendentes → vigia.fala_do_olho, "Senhor, …").
+- 'claude': `escada.soma(direto=True)` pula o Groq e começa no degrau que a `rota` escolhe (plano → créditos); sem Claude, o Groq tenta.
+- "Argus, …" não é mais chamada de sessão pelo nome (trabalho.chamadas): falar com ele passa pela escada.
+- Conferência rápida só (decide em 11 frases; o caminho da ordem até o pedido; escada 20/20, soma 10/10, doente 19/19). Falta a prova no app.
+- Backup de antes: ramo `backup-2026-12-13-antes-escada-parte2`. Faltam: parte 3 (as regras de cada robô sem motor) e parte 4 (a escola).

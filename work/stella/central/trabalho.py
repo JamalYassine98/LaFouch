@@ -13,7 +13,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess
 
-PAPEIS = casa.OLHOS + ('AJUDANTE',)   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
+PAPEIS = casa.OLHOS + ('AJUDANTE', 'ARGUS')   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
@@ -236,7 +236,7 @@ def chamadas(texto):
     for parte in _SEP.split(n):
         w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
         p = casa.olho(w)   # o nome dito → o papel (a regra única da casa: acento e o apelido "Ideias")
-        if p not in PAPEIS: break
+        if p not in PAPEIS or p == 'ARGUS': break   # o Argus não se chama pelo nome como sessão: falar com ele passa pela escada (decide)
         if p not in out: out.append(p)
         if ',' not in n: break
     return out
@@ -310,9 +310,13 @@ def modelo_argus(P):
 
 
 def _pedidos_txt(P):
-    return '\n\n'.join('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
-                         'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
-                         % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa']) for p in P)
+    um = lambda p: (('PEDIDO %s — para VOCÊ, o Argus (a ORDEM DE FAZER do dono: reparta entre os olhos da função, cada parte com o motor que a '
+                     'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
+                     % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
+                    ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
+                     'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
+                     % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
+    return '\n\n'.join(um(p) for p in P)
 
 
 def instrucao(P, continua_=False, aberto=True):
@@ -494,7 +498,7 @@ def passo(pid, olho=''):
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
     e = _RODANDO.get(_grupo(pid))
-    if not e: return 'chamando a %s…' % o if o else 'chamando…'
+    if not e: return 'o Argus está começando…' if o == 'ARGUS' else ('chamando a %s…' % o if o else 'chamando…')
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
     except OSError: return 'o Argus está lendo o pedido…'

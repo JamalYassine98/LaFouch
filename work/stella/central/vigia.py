@@ -189,7 +189,7 @@ def executa(acoes, faz_um):
     return ('Feito: %s.' % '; '.join(str(x) for _, x in feitos)) if feitos else '', bool(feitos), feitos
 
 
-def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=()):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
+def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=(), caminho_='conversa'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella, importlib
     # o código novo do cérebro vale na PRÓXIMA resposta, sem religar (09/12: o conserto "menos rígido" chegou ao disco do PC, mas o Argus
     # seguia respondendo com o módulo de antes — "não sei a causa" à luz que caiu): mudou o arquivo, recarrega
@@ -198,7 +198,7 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=
         if getattr(pensa_argus, 'mtime', m) != m: pede_stella = importlib.reload(pede_stella)
         pensa_argus.mtime = m
     except OSError: pass
-    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens)
+    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
 
 
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
@@ -358,8 +358,9 @@ def fala_do_olho(s, r):
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         txt = str(r.get('resumo') or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', txt, re.M)
-        return ('A %s conferiu, senhor: %s' % (s, (m.group(1) if m else txt).strip().strip('"')))[:500]
-    return 'Senhor, a %s não conseguiu conferir: %s' % (s, str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
+        dito = (m.group(1) if m else txt).strip().strip('"')
+        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'A %s conferiu, senhor: %s' % (s, dito))[:500]   # ARGUS = a ordem que ele mesmo fez (13/12)
+    return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, a ' + s + ' não conseguiu conferir: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
 
 
 def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
