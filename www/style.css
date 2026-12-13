@@ -3168,9 +3168,12 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 @keyframes msLiga{0%{height:50%;opacity:1;border-color:transparent;box-shadow:none}15%{height:50%;border-color:#bfe8ff}88%{height:0;opacity:1}100%{height:0;opacity:0}}   /* as tampas cobrem desde o 1º quadro; só a luz acende */
 @media (prefers-reduced-motion:reduce){.msLab.acesa::before,.msLab.acesa::after{animation:none}}
 .msRots{position:absolute;inset:0;pointer-events:none}
-.msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
-.msLab .rot i{display:block;font-style:normal;font-size:11px;color:#5b6b80}
+/* O NOME COMO NOS MAPAS (dono 12/12 22:27–22:56): o HALO DE TEXTO da cartografia — um contorno fino da cor do fundo colado às letras, sem
+   caixa (Google Maps, Apple Maps) — só o nome, embaixo do retrato, no eixo dele, 8 px da borda. O toque continua ≥ 44 px (::before). */
+.msLab .rot{position:absolute;transform:translate(-50%,0);padding:0;background:none;border:0;color:var(--fg);font:600 12px/16px var(--font,inherit);white-space:nowrap;text-align:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  text-shadow:0 0 1px #040a15,0 0 1px #040a15,1px 0 1px #040a15,-1px 0 1px #040a15,0 1px 1px #040a15,0 -1px 1px #040a15,0 0 4px #040a15,0 0 8px rgba(4,10,21,.9)}
+.msLab .rot::before{content:"";position:absolute;inset:-14px -8px}
+.msLab .rot i{display:block;font-style:normal;font-weight:500;font-size:11px;line-height:14px;color:#a9bbd2}
 .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
 
 /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
@@ -3178,10 +3181,25 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
    parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
 .saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
 .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
-.saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
 .saRostoV{display:block;width:100%;height:100%;object-fit:cover}
 .saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
-button.saRosto,button.saQuadro{border:0;padding:0;background:none;color:inherit;display:block}   /* o rosto e o retrato também são o botão que troca um pelo outro (12/12 21:20) */
+/* A PROJEÇÃO DAS CÂMERAS (dono 12/12 22:56–23:04: "ele abre a tela embaixo em vez de diminuir o retrato… BEM tecnológico… as câmeras, bem
+   futurista"): ao abrir, a linha de luz nasce no pé do retrato e desce (saFeixe), o painel se abre a partir dela e cada câmera acende como
+   tela de holograma — sobe da linha, pisca de leve e ganha os cantos de mira — uma depois da outra (--i). Só ao ABRIR (livre → trabalhando);
+   depois fica parada. "Reduzir movimento" = aparece pronta. */
+.saProj{position:relative;padding-top:16px}
+.saFeixe{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#bfe8ff;box-shadow:0 0 12px 2px rgba(127,212,255,.6);opacity:0;pointer-events:none}
+.saProj.abre .saFeixe{animation:saDesce .5s var(--ease) both}
+.saProj::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;background:linear-gradient(90deg,transparent,#7fd4ff 20%,#bfe8ff 50%,#7fd4ff 80%,transparent);box-shadow:0 0 10px rgba(127,212,255,.45);pointer-events:none}   /* A BASE DE LUZ (aprovada 12/12 23:27) (dono 12/12 23:23: "parece que o pescoço dele está cortado"): o busto pousa nesta linha — trabalhando, como em repouso ele pousa na linha de Pendências; é dela que as câmeras se abrem */
+.saProj.abre::before{transform:scaleX(0);animation:saAbre .9s .3s var(--ease) both}
+.saProj.abre .saMon.fila{animation:saAcende .6s var(--ease) both;animation-delay:calc(.45s + var(--i) * .08s)}
+.saProj.abre .saPts,.saProj.abre .saBar{animation:cvSobe .36s 1.1s var(--ease) both}
+.saMon.fila::after{content:"";position:absolute;inset:4px;pointer-events:none;z-index:7;opacity:.7;
+  background:linear-gradient(#7fd4ff,#7fd4ff) 0 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 0/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 0/1px 10px,
+             linear-gradient(#7fd4ff,#7fd4ff) 0 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 0 100%/1px 10px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/10px 1px,linear-gradient(#7fd4ff,#7fd4ff) 100% 100%/1px 10px;background-repeat:no-repeat}   /* os cantos de mira */
+@keyframes saDesce{0%{opacity:0;height:0}30%{opacity:1}100%{opacity:0;height:24px}}
+@keyframes saAbre{0%{transform:scaleX(0);filter:brightness(2.2)}60%{transform:scaleX(1);filter:brightness(2.2)}100%{transform:scaleX(1);filter:none}}
+@keyframes saAcende{0%{opacity:0;transform:scaleY(.02);filter:brightness(2.4)}45%{opacity:1;transform:scaleY(1);filter:brightness(1.8)}60%{opacity:.6}75%{opacity:1;filter:brightness(1.2)}100%{transform:none;filter:none}}
 
 .saB .saBar{margin:8px 16px}
 .saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
