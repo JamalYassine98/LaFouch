@@ -3,7 +3,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
 import os, json, re
-sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno   # o cérebro e o caderno da Stella (um só para os seis)
+sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno
+from fonte import confere   # as palavras da conferência: a regra única da fonte (13/12: aqui havia um atalho para ela)   # o cérebro e o caderno da Stella (um só para os seis)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
             'diferença: "%s". Responda SÓ com JSON: {"veredito": "defeito" | "igual" | "nao_sei", "certeza": 0 a 1, "motivo": '
@@ -134,10 +135,6 @@ def _telas():
     except Exception: return []
 
 
-def _palavras(t):   # a regra única da conferência mora no cérebro da Stella (cerebro/fonte/confere.py)
-    sys.path.insert(0, casa.cerebro()); from fonte import confere; return confere.palavras(t)
-
-
 def sem_fonte(fatos, fontes, mensagem=''):
     """PENSAR E CONFERIR = EXERCÍCIO (dono 07/12): os fatos que NÃO aparecem na fonte que ela disse. Um fato vale se a maior parte das
     palavras dele está na fonte; 'conta' vale se as palavras saem da mensagem (a conta pode dar um número novo); regra e língua são
@@ -146,13 +143,13 @@ def sem_fonte(fatos, fontes, mensagem=''):
     ruins = []
     for f in fatos:
         if not isinstance(f, dict) or not str(f.get('diz') or '').strip(): continue
-        fonte = str(f.get('fonte') or '').lower(); diz = _palavras(f.get('diz'))
+        fonte = str(f.get('fonte') or '').lower(); diz = confere.palavras(f.get('diz'))
         if fonte in ('regra', 'lingua', 'língua', 'pessoas'): continue
         if fonte == 'conta':
-            base = set(_palavras(mensagem)) | {w for v in fontes.values() for w in _palavras(v)}
+            base = set(confere.palavras(mensagem)) | {w for v in fontes.values() for w in confere.palavras(v)}
             if [w for w in diz if not w.isdigit() and w not in base]: ruins.append(f)
             continue
-        txt = set(_palavras(fontes.get(fonte, '')))
+        txt = set(confere.palavras(fontes.get(fonte, '')))
         if not txt: ruins.append(f); continue
         conteudo = [w for w in diz if not w.isdigit()] or diz
         if conteudo and sum(w in txt for w in conteudo) / len(conteudo) < 0.6: ruins.append(f)

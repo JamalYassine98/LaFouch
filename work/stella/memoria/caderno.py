@@ -5,6 +5,7 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 # página nunca existiu e a olhada da foto recebia sempre nada. O veredito do dono mora num lugar só: os casos (memoria/aprende.py).
 # Prova: work/stella/provas/prova_cerebro.py
 import os, re
+from leitor import palavras   # as palavras da frase: a porta do leitor (13/12: aqui havia um atalho para ela)
 
 RAIZ = casa.memoria('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
 def pasta(*m): return os.path.join(RAIZ, *m)
@@ -36,28 +37,21 @@ def _blocos(secao, pergunta, n=5):
     blocos = re.split(r'(?m)^(?=### )', secao); topo = blocos[0].strip() if blocos and not blocos[0].startswith('### ') else ''
     lic = [b.strip() for b in blocos if b.startswith('### ')]
     sempre = [b for b in lic if b.lower().startswith('### sempre')]
-    q = _palavras(pergunta)
-    def nota(b): t = b.split('\n', 1)[0]; return 2 * len(q & _palavras(t)) + len(q & _palavras(b))
+    q = palavras(pergunta)
+    def nota(b): t = b.split('\n', 1)[0]; return 2 * len(q & palavras(t)) + len(q & palavras(b))
     outras = [b for b in sorted((b for b in lic if b not in sempre), key=nota, reverse=True)[:n] if nota(b) > 0]
     return [x for x in [topo] + sempre if x], outras
 
 
 def do_mapa(pergunta, n=4, teto=2400):
     """as n linhas do mapa aprovado que mais têm a ver com a pergunta (palavras em comum; a 1ª coluna — o nome da tela — vale o dobro)"""
-    q = _palavras(pergunta)
+    q = palavras(pergunta)
     if not q: return ''
     try: linhas = [l for l in open(os.path.join(casa.raiz(), 'docs', 'APP-MAPA.md'), encoding='utf-8') if l.startswith('| ') and not l.startswith('| ---')]
     except (OSError, RuntimeError): return ''
     def nota(l):
         c = [x.strip() for x in l.strip().strip('|').split('|')]
-        return 2 * len(q & _palavras(c[0] if c else '')) + len(q & _palavras(l))
+        return 2 * len(q & palavras(c[0] if c else '')) + len(q & palavras(l))
     melhores = [l for l in sorted(linhas, key=nota, reverse=True)[:n] if nota(l) > 0]
     limpa = lambda l: re.sub(r'`[^`]*`|\*\*|\s+', ' ', l).strip(' |')[:600]
     return '\n'.join('- ' + limpa(l) for l in melhores)[:teto]
-
-
-
-
-
-def _palavras(t):   # UMA função só de limpar a frase, a do Conhecimento (limpeza 10/12: havia dez, cada uma com a sua lista de palavras vazias): sem acento,
-    sys.path.insert(0, casa.cerebro()); import leitor; return leitor.palavras(t)   # sem plural, abreviação por extenso (tá, kd, vc), sem as palavras vazias
