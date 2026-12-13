@@ -1384,3 +1384,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > qual o nome da sessão PC atual?
 > me passa o prompt
 > não tem problema ser opus, o simples fato de usar o PC ja economiza
+> ah sobre isso estou com extrema dificuldade de internet, realmente o PC não ajuda muito assim
