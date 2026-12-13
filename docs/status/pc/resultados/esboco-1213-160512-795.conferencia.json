@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1213-160512-795",
+ "olho": "ESBOCO",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/casa.py); o opus NÃO confirmou os números (1296284544, 19536, 2, 792653445, 9)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}
