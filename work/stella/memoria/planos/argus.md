@@ -300,3 +300,8 @@
 
 ## o rosto vivo do Argus
 - [espera] proposta (13/12/2026 00:44 · chat ESBOCO — causa: 127/479 quadros parados + saltos (o guia de 8 s esticado repetindo quadros); refazer pedido ao PC esboco-1213-004523-519) “Não parece muito vivo, parece que tá soluçando” · fonte: dono
+
+## o Argus mexe como a sessão: réplica e o app do dono pelo crachá
+- [decidida] decisão (13/12/2026 14:27–14:28 · dono no app do Claude) “Se eu peço para você vir a minha tela, você vem com o seu cursor e meche o que pedi CORRETO? Então é só o Argus ter essas mesmas habilidades, mas ele não precisa entrar na mesa, ele tem o crachá dele, ele já é parte do app.”
+- [vale] correção (13/12/2026 14:30 · dono no app do Claude) “Quase perfeito, lembra que você tem uma réplica do meu app? E a mesma lógica pra ele e os olhos dele”
+- [vale] interpretação (13/12/2026 14:31 · sessão ESBOCO, confirmada pelo dono) “ELABORADO E CONFIRMADO ('Sim', 14:31) — o Argus terá as mesmas habilidades da sessão: (1) a RÉPLICA (o aparelho dele no PC, o LaFouch Teste do laboratório) para ele e os olhos tentarem e conferirem sem tocar no celular do dono; (2) o APP DE VERDADE do dono, onde ele vem quando o dono pede ('vem na minha tela') e faz a prova final — com o CURSOR dele (ver · ir à aba · tocar · foto, as mesmas ordens da sala), pelo CRACHÁ dele, sem entrar na mesa (ele já é parte do app). Coisa rápida = o cérebro da conversa manda as ordens (hoje o 'vai'/'toca' só alcança a réplica); trabalho grande = a sessão dele no PC usa o mesmo caminho para testar no fim. A mesa continua para as sessões de fora. Hoje falta o caminho do crachá até o app do dono (o app só escuta as ordens quando a mesa está aberta). Ainda não estudado nem esboçado; muda o app (o cursor do Argus) = esboço antes.”
