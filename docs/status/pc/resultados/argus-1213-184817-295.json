@@ -5,7 +5,7 @@
  "commit": "e44a0621ffb41c4708c4779c8249cd18362cbc55",
  "ramo": "pc/argus/argus-1213-184817-295",
  "pedido_em": "2026-12-13 18:48:17",
- "comeco": "2026-12-13 18:49:00",
+ "comeco": "2026-12-13 18:47:59",
  "onde": "pc",
  "argus": [
   "esboco-1213-184746-843",
@@ -19,8 +19,11 @@
   "esboco-1213-184746-843": "haiku",
   "argus-1213-184817-295": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito, pela oitava vez, e nada foi mudado. A sessão do computador continua sem permissão para montar o app a partir do projeto, e isso só se resolve com o senhor liberando essa permissão ou rodando esse passo à mão. — TÉCNICO: o olho RETRATOS (opus) rodou `git fetch origin app/atualiza-ao-vivo` sem problema (foi para FETCH_HEAD). Parou de novo em `git worktree add --detach work/tmp-mapa-705 origin/app/atualiza-ao-vivo`, com \"This command requires approval\". Conferi que `work/tmp-mapa-705` não existe. O explorador não rodou e não há json novo, commit nem push; o mapa vivo continua o da 703, fora do git. A conferência deu \"passou: false\", e o opus já é o motor mais alto. Precisa do dono: liberar nas permissões da sessão sem janela do Argus os comandos `git worktree add/remove`, `git add/commit`, `git push origin HEAD:main` e `rm`, ou rodar o `worktree add` à mão. Peço ao plantão que pare de reenviar o mapa vivo até isso acontecer, porque cada vez gasta uma rodada do opus sem resultado.",
+ "fim": "2026-12-13 18:50:03",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/dados/mapa_vivo_app.json)"
 }
