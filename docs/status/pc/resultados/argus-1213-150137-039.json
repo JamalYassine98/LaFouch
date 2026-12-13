@@ -5,11 +5,14 @@
  "commit": "59ddfefa446da6bad7c76897cde2999ada57e6bc",
  "ramo": "pc/argus/argus-1213-150137-039",
  "pedido_em": "2026-12-13 15:01:37",
- "comeco": "2026-12-13 15:01:46",
+ "comeco": "2026-12-13 14:59:43",
  "onde": "pc",
  "argus": [
   "argus-1213-145754-320",
-  "argus-1213-150137-039"
+  "argus-1213-150137-039",
+  "argus-1213-150201-884",
+  "argus-1213-151527-173",
+  "argus-1213-152323-201"
  ],
  "continua": "2732bb58-0d30-4244-a586-bb687ef7494b",
  "sessao": "continua (3 vezes nesta conversa)",
@@ -17,10 +20,16 @@
  "peso": "muito",
  "motores": {
   "argus-1213-145754-320": "haiku",
-  "argus-1213-150137-039": "haiku"
+  "argus-1213-150137-039": "haiku",
+  "argus-1213-150201-884": "haiku",
+  "argus-1213-151527-173": "haiku",
+  "argus-1213-152323-201": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: É o mesmo mapa da versão 703, que ficou pronto mas não foi guardado no projeto por falta de permissão. A versão nova, a 705, vai tomar o lugar dele. — TÉCNICO: o mapa da 703 foi feito no pedido argus-1213-145754-320 (105 lugares, 439 tocáveis, conferido por código no json). Commit e push foram barrados pela permissão. Fica superado pela 705, que está travada pelo mesmo bloqueio do git (pedido argus-1213-152323-201).",
+ "fim": "2026-12-13 15:30:20",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
