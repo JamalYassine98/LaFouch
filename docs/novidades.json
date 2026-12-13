@@ -1,7 +1,7 @@
 {
- "nome": "5.86.5",
+ "nome": "5.82.4",
  "notas": [
-  "Nas Conversas, arraste a fala de alguém para a direita para responder só a ele: a citação aparece em cima da caixa e vai junto no seu balão."
+  "O Argus fala na sua hora: o celular diz o fuso de onde você está e ele acompanha, inclusive quando você viaja."
  ],
- "build": 701
+ "build": 687
 }
