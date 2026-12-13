@@ -313,17 +313,17 @@ index 34f1f70d2..9344a06ff 100644
    ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
    ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
 diff --git a/www/img/stella/vida/argus-calmo.mp4 b/www/img/stella/vida/argus-calmo.mp4
-index 83ed82c85..807b2413f 100644
+index 83ed82c85..f5259709a 100644
 Binary files a/www/img/stella/vida/argus-calmo.mp4 and b/www/img/stella/vida/argus-calmo.mp4 differ
 diff --git a/www/img/stella/vida/argus-conferindo.mp4 b/www/img/stella/vida/argus-conferindo.mp4
-index 46f167854..e79944dcc 100644
+index 46f167854..9a7d50c93 100644
 Binary files a/www/img/stella/vida/argus-conferindo.mp4 and b/www/img/stella/vida/argus-conferindo.mp4 differ
 diff --git a/www/img/stella/vida/argus-ouvindo.mp4 b/www/img/stella/vida/argus-ouvindo.mp4
 deleted file mode 100644
 index b5b4a7825..000000000
 Binary files a/www/img/stella/vida/argus-ouvindo.mp4 and /dev/null differ
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index c66ecd697..29b583650 100644
+index c66ecd697..308cd9c8a 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -27,7 +27,7 @@ let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);
@@ -344,7 +344,7 @@ index c66ecd697..29b583650 100644
  const ALT = CENTRO.y - TOPO;
  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.13, ALT, 64, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: ADD, side: THREE.DoubleSide,
    uniforms: { t: { value: 0 }, c: { value: AZUL } },
-@@ -112,18 +112,27 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
+@@ -112,18 +112,28 @@ const R = op.robos;   // [{id, nome, n, urg, cor, estado: ativo|urgente|atencao|
  // TODOS OS ROBÔS NO AZUL DO HOLOGRAMA (dono 10:56–11:01: o branco não ficou bom; a referência é o azulado do globo):
  // o azul é o normal; só o AVISO tem cor — amarelo atenção, vermelho urgente.
  const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
@@ -366,10 +366,12 @@ index c66ecd697..29b583650 100644
  function canal(pA, pB, larg, cor, fora, curva) {
 -  // um canal no tampo, de pA a pB (curva = quanto ele se curva para o centro). A luz de base diz: acesa = de pé · tracejada = fora do ar.
 -  const meio = pA.clone().lerp(pB, 0.5).multiplyScalar(curva ? (1 - curva) : 1); meio.y = pA.y;
+-  const c = new THREE.QuadraticBezierCurve3(pA, meio, pB); const N = 120, pos = [], uv = [], idx = [];
 +  // um canal no tampo, de pA a pB (curva = quanto ele se curva para o centro, ou o PONTO que ele contorna). A luz de base diz: acesa = de
 +  // pé · tracejada = fora do ar.
-+  const meio = curva && curva.isVector3 ? curva.clone() : pA.clone().lerp(pB, 0.5).multiplyScalar(curva ? (1 - curva) : 1); meio.y = pA.y;
-   const c = new THREE.QuadraticBezierCurve3(pA, meio, pB); const N = 120, pos = [], uv = [], idx = [];
++  // curva = [c1, c2]: os dois pontos que ele contorna (o circuito: sai do retrato DEITADO, na altura dele, e só depois desce para o centro)
++  const c = Array.isArray(curva) ? new THREE.CubicBezierCurve3(pA, curva[0].clone().setY(pA.y), curva[1].clone().setY(pA.y), pB)
++    : new THREE.QuadraticBezierCurve3(pA, (() => { const m = curva && curva.isVector3 ? curva.clone() : pA.clone().lerp(pB, 0.5).multiplyScalar(curva ? (1 - curva) : 1); m.y = pA.y; return m; })(), pB); const N = 120, pos = [], uv = [], idx = [];
    for (let i = 0; i <= N; i++) {
 -    const t = i / N, p = c.getPoint(t), tg = c.getTangent(t), lado = new THREE.Vector3(-tg.z, 0, tg.x).normalize().multiplyScalar(larg);
 +    const t = i / N, p = c.getPoint(t), tg = c.getTangent(t), dir = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
@@ -377,7 +379,7 @@ index c66ecd697..29b583650 100644
      pos.push(p.x + lado.x, p.y, p.z + lado.z, p.x - lado.x, p.y, p.z - lado.z); uv.push(t, 0, t, 1);
      if (i < N) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
    }
-@@ -134,13 +143,26 @@ function canal(pA, pB, larg, cor, fora, curva) {
+@@ -134,13 +144,26 @@ function canal(pA, pB, larg, cor, fora, curva) {
      fragmentShader: 'varying vec2 u; uniform vec3 c; uniform float fora; void main(){ float borda=1.-abs(u.y-.5)*2.; float tr=fora>.5 ? step(.5,fract(u.x*28.)) : 1.; float b=(fora>.5?.4:.85)*smoothstep(0.,.5,borda)*tr; gl_FragColor=vec4(c*b, b);}' }));
    m.renderOrder = 5; m.material.toneMapped = false; cena.add(m); m.curva = c; return m;
  }
@@ -408,7 +410,7 @@ index c66ecd697..29b583650 100644
    const tex = loader.load(op.foto(b.id)); tex.colorSpace = THREE.SRGBColorSpace;
    const ret = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.ShaderMaterial({ transparent: true,
      uniforms: { m: { value: tex }, c: { value: cor }, g: { value: 0 } },
-@@ -150,7 +172,7 @@ const seats = R.map((b, i) => {
+@@ -150,7 +173,7 @@ const seats = R.map((b, i) => {
          float cinza=dot(t,vec3(.3,.59,.11)); t=mix(t, vec3(cinza)*.55, g);
          
          float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
@@ -417,7 +419,7 @@ index c66ecd697..29b583650 100644
    // A VIDA (dono 02/12 13:34; as cenas do Flow por estado, 12/12 21:20 — regras aprovadas 29/11): o retrato respira em vídeo. Cada
    // cena começa e termina no MESMO quadro neutro: no fim de cada uma o app emenda a próxima — a fila (as de uma vez: ouvindo ao receber,
    // contente ao responder) e depois a base (parado; pensando enquanto trabalha), sorteada sem repetir. Um vídeo por cena: a troca é só
-@@ -178,13 +200,12 @@ const seats = R.map((b, i) => {
+@@ -178,13 +201,12 @@ const seats = R.map((b, i) => {
      vida.proxima();
      vidas.push(vida);
    }
@@ -430,13 +432,13 @@ index c66ecd697..29b583650 100644
 -  const sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
 -  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : '')); rots.appendChild(el);
 +  const larg = 0.05;   // a MESMA grossura (a dos fios mais grossos de antes) para todos (dono 12/12 23:11: "padronizar a espessura dos fios"); quantos assuntos, o número ao lado do nome diz
-+  const cn = canal(chao, centroMesa.clone(), larg, cor, fora, new THREE.Vector3(px * 0.35, 0, pz)); canais.push(cn);   // chega de lado
++  const cn = canal(chao, centroMesa.clone(), larg, cor, fora, [new THREE.Vector3(px * 0.3, 0, pz), new THREE.Vector3(0, 0, pz * 0.6)]); canais.push(cn);   // sai do retrato de lado, na altura dele, e só longe do nome desce ao centro (dono 23:18: o Semp encostava no fio)
 +  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id;
 +  rotulo(el, b); rots.appendChild(el);
    return { b, a, pos, ret, hal, el, chao, cn };
  });
  // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
-@@ -305,7 +326,11 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -305,7 +327,11 @@ const quadro = (t0) => { const t = t0 / RITMO;
      s.ret.quaternion.copy(cam.quaternion);
      const p = s.ret.position.clone(), dx = new THREE.Vector3(CENTRO.x - p.x, 0, CENTRO.z - p.z).normalize();
      const lado = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quaternion); s.ret.rotateY(Math.max(-1, Math.min(1, dx.dot(lado))) * 0.44);   // virado para a luz
@@ -449,7 +451,7 @@ index c66ecd697..29b583650 100644
    });
    // o GLOBO é a porta da Central Stella (dono 03/12 07:51): um botão invisível do tamanho do globo, que acompanha o holograma
    { const c = holo.position.clone().project(cam), bd = holo.position.clone().add(new THREE.Vector3(0.66 * GLOBO, 0, 0)).project(cam), rr = Math.abs(bd.x - c.x) / 2 * 100;
-@@ -316,7 +341,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -316,7 +342,8 @@ const quadro = (t0) => { const t = t0 / RITMO;
  // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
  let t0 = performance.now(), raf = 0, vivo = true;
  const anda = () => { raf = 0; if (!medida) return; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
@@ -459,7 +461,7 @@ index c66ecd697..29b583650 100644
  // A CENA ACENDE PRONTA (dono 12/12 21:48: ao abrir, "a mesa é menor, às vezes pisca, tem sombra estranha"): ela nasce durante a troca de
  // tela (a caixa ainda se mexendo) e com as fotos ainda carregando (os rostos pretos) — então só aparece com tudo carregado e o 1º quadro
  // no tamanho certo, de uma vez, na curva do app (.msLab.acesa)
-@@ -325,6 +351,12 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+@@ -325,6 +352,12 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
  let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
  return {
    fala(id) { FALA = id || null; if (!raf) anda(); },
@@ -473,7 +475,7 @@ index c66ecd697..29b583650 100644
    ouve(n, ligado) { aura.classList.toggle('on', !!ligado); aura.style.setProperty('--n', REDUZ ? (ligado ? 0.4 : 0) : Math.max(0, Math.min(1, n || 0)).toFixed(3)); },   // a conversa da Mesa: quem responde cresce; null = ninguém
    onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
 diff --git a/www/style.css b/www/style.css
-index 97e70386c..d53a010fa 100644
+index 97e70386c..9b32b8c99 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3168,9 +3168,13 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
@@ -493,7 +495,7 @@ index 97e70386c..d53a010fa 100644
  .msParado{background:radial-gradient(circle at 50% 42%,rgba(92,200,255,.18),transparent 60%)}
  
  /* ===== SALA DO ARGUS (dono 03/12 14:17): uma tela de celular, sem rolar; a cena do trabalho + a faixa azulada ===== */
-@@ -3178,10 +3182,24 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+@@ -3178,10 +3182,25 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
     parado = o rosto inteiro no quadro; trabalhando = o rosto no canto e as câmeras deslizando; Pendências é o pé. */
  .saB{border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
  .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
@@ -501,6 +503,7 @@ index 97e70386c..d53a010fa 100644
  .saRostoV{display:block;width:100%;height:100%;object-fit:cover}
  .saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
 -button.saRosto,button.saQuadro{border:0;padding:0;background:none;color:inherit;display:block}   /* o rosto e o retrato também são o botão que troca um pelo outro (12/12 21:20) */
++.saQuadro .saRostoV{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 8%);mask-composite:intersect}   /* o quadro do vídeo se desfaz no fundo dos lados e de cima (dono 12/12 23:18: "a cabeça… estranha com esse fundo"); o pé fica: o busto apoiado na linha */
 +/* A PROJEÇÃO DAS CÂMERAS (dono 12/12 22:56–23:04: "ele abre a tela embaixo em vez de diminuir o retrato… BEM tecnológico… as câmeras, bem
 +   futurista"): ao abrir, a linha de luz nasce no pé do retrato e desce (saFeixe), o painel se abre a partir dela e cada câmera acende como
 +   tela de holograma — sobe da linha, pisca de leve e ganha os cantos de mira — uma depois da outra (--i). Só ao ABRIR (livre → trabalhando);
