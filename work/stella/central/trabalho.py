@@ -257,7 +257,7 @@ def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):
 def locais(pasta=None):
     L = []
     for f in sorted(glob.glob(os.path.join(pasta or LOCAIS, '*.json'))):
-        try: L.append(json.load(open(f, encoding='utf-8')))
+        try: L.append(dict(json.load(open(f, encoding='utf-8')), _arq=f))   # _arq: o pedido local recusado sai da fila (_olha)
         except ValueError: continue
     return L
 
@@ -637,7 +637,13 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
     grupo = []   # o ARGUS acorda UMA vez com os pedidos que esperam (até 8: os olhos), e reparte entre os olhos dentro da sessão dele
     for bruto in L:
         try: p = valida(bruto)
-        except ValueError as x: avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x)); continue
+        except ValueError as x:
+            avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x))
+            if bruto.get('_arq'):   # o pedido LOCAL recusado sai da fila (vai para pedidos/recusados/), em vez de ser recusado de minuto em minuto
+                d = os.path.join(os.path.dirname(bruto['_arq']), 'recusados'); os.makedirs(d, exist_ok=True)
+                try: os.replace(bruto['_arq'], os.path.join(d, os.path.basename(bruto['_arq'])))
+                except OSError: pass
+            continue
         if bruto.get('para') and rodando(p['id']): para(p['id']); feitos.append((p['id'], 'parado')); continue
         if rodando(p['id']): continue
         r = resultado(raiz, p)
