@@ -76,5 +76,12 @@ AJUSTES DEPOIS DE PUBLICADO (dono 12/12 21:10–21:13, celular v692) — esboço
    A Elia só tem o parado. Reduzir movimento = o retrato parado.
 6. O ROSTO DO ARGUS NO ESCRITÓRIO (dono 21:20): tocar no rostinho do canto = o retrato grande (o de quando ele está livre); tocar no
    retrato = as câmeras de volta; livre de novo, a escolha some (o retrato de sempre). No mesmo vídeo, no fim.
+7. ABRIR A MESA SEM PISCAR (dono 21:48: "no segundo 0 a 2 o bug estranho de como a mesa é menor, às vezes pisca, tem sombra estranha? E o
+   globo também?") — sim, o globo também (é a cena inteira). As raízes: (a) a cena nascia durante a troca de tela, com a caixa ainda se
+   mexendo, e desenhava num tamanho de mentira antes do certo; (b) os rostos ficavam pretos até a foto/o vídeo carregar. Agora: a cena só
+   desenha com a caixa medida e ACENDE de uma vez, pronta (tudo carregado, 1º quadro no tamanho certo); cada vídeo só entra no retrato
+   com um quadro de verdade (até lá, a foto). Valia para o app de antes também (não veio das cenas).
+8. O ROSTO DO ARGUS CRESCE E ENCOLHE (dono 21:48: "a animação que acompanha quando ele aumenta ou diminui o retrato"): o rosto sai de onde
+   estava e cresce até o retrato grande (ou encolhe até o canto), na curva do app; as câmeras chegam subindo. Reduzir movimento = troca seca.
 ACHADO (fora do pedido, para o dono decidir depois): dois módulos do app usam o mesmo nome `ML` (a cena da Stella e o modo cliente da
 loja) — o segundo sobrescreve o primeiro ao abrir; hoje funciona por sorte. As cenas novas não dependem dele (MS_EST).

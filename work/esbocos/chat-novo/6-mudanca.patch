@@ -34,7 +34,7 @@ index f6b78d95f..1ac444d24 100644
        if (ML.ant) robos.forEach(function (b) { var d = b.n - (ML.ant[b.id] || 0); for (var i = 0; i < Math.min(d, 3); i++) ML.cena.envia(b.id, b.estado === 'urgente' ? 'u' : 'r'); });
        ML.ant = {}; robos.forEach(function (b) { ML.ant[b.id] = b.n; });
 diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
-index 7fd3f8b05..51879ca3a 100644
+index 7fd3f8b05..a62da8f4e 100644
 --- a/src/89a-sala-argus.js
 +++ b/src/89a-sala-argus.js
 @@ -75,10 +75,11 @@
@@ -53,6 +53,26 @@ index 7fd3f8b05..51879ca3a 100644
        : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
          '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
            .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
+@@ -90,9 +91,18 @@
+     // era refeito inteiro a cada volta — o vídeo do rosto nascia de novo (o Android mostra o ▶ antes de tocar) e a fila voltava ao começo.
+     // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
+     if (el._h === h && el.firstChild) return;
+-    var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
++    var v = el.querySelector('.saRostoV'), de = v && v.parentNode.getBoundingClientRect(), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
+     el.innerHTML = h; el._h = h;
+     var nv = el.querySelector('.saRostoV'); if (v && nv) nv.replaceWith(v);
++    // O ROSTO VAI E VOLTA (dono 12/12 21:48: "a animação que acompanha quando ele aumenta ou diminui o retrato"): mudou de lugar (o canto ↔
++    // o retrato grande) = ele sai de onde estava e cresce/encolhe até o lugar novo, na curva do app; as câmeras chegam subindo
++    var cx = v && v.parentNode, para = cx && cx.getBoundingClientRect();
++    if (de && para && para.width && Math.abs(para.width - de.width) > 2 && !REDUCED) {
++      cx.style.transformOrigin = '0 0'; cx.style.transition = 'none';
++      cx.style.transform = 'translate(' + (de.left - para.left) + 'px,' + (de.top - para.top) + 'px) scale(' + (de.width / para.width) + ',' + (de.height / para.height) + ')';
++      void cx.offsetWidth; cx.style.transition = 'transform .36s var(--ease)'; cx.style.transform = '';
++      var fl = el.querySelector('.saFila'); if (fl) fl.style.animation = 'cvSobe .36s var(--ease) both';
++    }
+     var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
+   }
+   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
 diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
 index 644db760a..a66df822c 100644
 --- a/src/97w-guardiao.js
@@ -84,7 +104,7 @@ index 59c7fc2b4..41a2b98f1 100644
        if (Array.isArray(falas) && falas.length) ele.falas = falas;
        if (lingua) ele.lingua = lingua;
 diff --git a/www/app.js b/www/app.js
-index 406824670..63e13de6d 100644
+index 406824670..46efd4030 100644
 --- a/www/app.js
 +++ b/www/app.js
 @@ -218,7 +218,11 @@
@@ -146,7 +166,27 @@ index 406824670..63e13de6d 100644
        : (roda ? '<div class="saBar"><i style="width:' + Math.round(100 * r.feitas / Math.max(1, r.total)) + '%"></i></div>' : '') +
          '<div class="saFila">' + SA_NOMES.map(function (x) { return x[0]; }).sort(function (a, b) { return SA_ORDEM[olhoEstado(a).e] - SA_ORDEM[olhoEstado(b).e]; })
            .map(function (id) { return olhoCartao(id, 'fila'); }).join('') + '</div>' +
-@@ -46254,6 +46270,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+@@ -23904,9 +23920,18 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+     // era refeito inteiro a cada volta — o vídeo do rosto nascia de novo (o Android mostra o ▶ antes de tocar) e a fila voltava ao começo.
+     // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
+     if (el._h === h && el.firstChild) return;
+-    var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
++    var v = el.querySelector('.saRostoV'), de = v && v.parentNode.getBoundingClientRect(), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
+     el.innerHTML = h; el._h = h;
+     var nv = el.querySelector('.saRostoV'); if (v && nv) nv.replaceWith(v);
++    // O ROSTO VAI E VOLTA (dono 12/12 21:48: "a animação que acompanha quando ele aumenta ou diminui o retrato"): mudou de lugar (o canto ↔
++    // o retrato grande) = ele sai de onde estava e cresce/encolhe até o lugar novo, na curva do app; as câmeras chegam subindo
++    var cx = v && v.parentNode, para = cx && cx.getBoundingClientRect();
++    if (de && para && para.width && Math.abs(para.width - de.width) > 2 && !REDUCED) {
++      cx.style.transformOrigin = '0 0'; cx.style.transition = 'none';
++      cx.style.transform = 'translate(' + (de.left - para.left) + 'px,' + (de.top - para.top) + 'px) scale(' + (de.width / para.width) + ',' + (de.height / para.height) + ')';
++      void cx.offsetWidth; cx.style.transition = 'transform .36s var(--ease)'; cx.style.transform = '';
++      var fl = el.querySelector('.saFila'); if (fl) fl.style.animation = 'cvSobe .36s var(--ease) both';
++    }
+     var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
+   }
+   // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
+@@ -46254,6 +46279,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
    // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
    ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
    // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
@@ -157,10 +197,31 @@ index 406824670..63e13de6d 100644
    ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
    ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index 23154a178..035cdac88 100644
+index 23154a178..c66ecd697 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
-@@ -148,16 +148,27 @@ const seats = R.map((b, i) => {
+@@ -3,7 +3,7 @@ import * as THREE from './lib/three.module.min.js';
+ // (dono 12:52): monta(caixa, {robos, rotulos, foto}) → {atualiza, envia, destroi}. Para sozinha fora da tela; reduzir movimento = parada.
+ export function monta(caixa, op) {
+ const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+-let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600; const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
++let W = caixa.clientWidth || 390, H = caixa.clientHeight || 600, medida = !!(caixa.clientWidth && caixa.clientHeight); const P = 16;   // mais calmo: o ciclo emenda a cada 16 s (dono 10:23: "rápido demais")
+ const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' })   // sem preserveDrawingBuffer: no celular ele trava a placa a cada quadro;
+ r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); r.setSize(W, H); r.setClearColor(0x040a15, 1); caixa.prepend(r.domElement);
+ r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+@@ -17,7 +17,10 @@ const MENOR = 0.85;
+ const janela = () => cam.setViewOffset(W, H, -(W / MENOR - W) / 2, -70 * W / 390 - (H / MENOR - H) / 2, W / MENOR, H / MENOR);
+ const cam = new THREE.PerspectiveCamera(fovV(), W / H, 0.1, 100); cam.position.set(0, 6.8, 17.2); cam.lookAt(0, 0.6, 0); janela();
+ // o tamanho de verdade da caixa (e quando ela muda: girar o celular, abrir o teclado): um lugar só
+-const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
++// SÓ DESENHA COM A CAIXA MEDIDA (dono 12/12 21:48: "a mesa é menor, às vezes pisca" ao abrir — a cena nascia com a tela ainda escondida,
++// num tamanho de mentira, e pulava para o certo): sem medida não há quadro; a 1ª medida de verdade começa a cena
++const tamanho = () => { const w = caixa.clientWidth, h = caixa.clientHeight; if (!w || !h || (medida && w === W && h === H)) return; W = w; H = h;
++  if (!medida) { medida = true; r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); janela(); cam.updateProjectionMatrix(); if (pronta) anda(); return; }
+   r.setSize(W, H, false); cam.aspect = W / H; cam.fov = fovV(); janela(); cam.updateProjectionMatrix();
+   if (pronta) quadro((performance.now() - t0) / 1000); };   // desenha NA HORA no tamanho novo (sem esperar o próximo quadro: nunca esticado)
+ let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);   // tudo um pouco mais baixo: a órbita longe do texto (dono 10:16)
+@@ -148,16 +151,31 @@ const seats = R.map((b, i) => {
          
          float aro=smoothstep(.86,.9,d)*(1.-smoothstep(.97,1.,d)); gl_FragColor=vec4(mix(t, c*1.15, aro), smoothstep(1.,.97,d)); }` }));
    ret.position.copy(pos); cena.add(ret);
@@ -183,21 +244,37 @@ index 23154a178..035cdac88 100644
 -    vs.forEach((v, i) => v.addEventListener('ended', () => { if (vs.length < 2) return; let n; do { n = Math.floor(Math.random() * vs.length); } while (n === i);
 -      vida.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {}); }));
 +    const est = (op.estado && op.estado(b.id)) || {};
++    // o vídeo só entra no retrato com um QUADRO de verdade (dono 21:48: "sombra estranha" — o vídeo ainda vazio pintava o rosto de
++    // preto): até lá fica a foto; depois, cada cena entra no seu 1º quadro
++    const poe = n => { const v = vs[n], f = () => { if (vida.cur === n) ret.material.uniforms.m.value = ts[n]; };
++      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(f); else v.addEventListener('playing', f, { once: true }); };
 +    const vida = { id: b.id, vs, ts, cur: 0, base: est.base || 'parado', fila: (est.fila || []).slice(),
-+      toca() { const v = vs[this.cur]; if (v.paused) v.play().then(() => { ret.material.uniforms.m.value = ts[this.cur]; }).catch(() => {}); },
++      toca() { const v = vs[this.cur]; if (v.paused) v.play().catch(() => {}); },
 +      para() { vs.forEach(v => v.pause()); },
 +      proxima() {   // o fim de uma cena: a próxima da fila, senão a base (sem repetir a que acabou, quando há outra)
 +        const e = this.fila.length ? this.fila.shift() : this.base;
 +        let ix = lista.map((x, i) => x.e === e ? i : -1).filter(i => i >= 0); if (!ix.length) ix = lista.map((x, i) => x.e === 'parado' ? i : -1).filter(i => i >= 0);
 +        const n = ix.length > 1 ? ix.filter(i => i !== this.cur)[Math.floor(Math.random() * (ix.length - 1))] : ix[0];
-+        this.cur = n; vs[n].currentTime = 0; vs[n].play().then(() => { ret.material.uniforms.m.value = ts[n]; }).catch(() => {});
++        this.cur = n; vs[n].currentTime = 0; poe(n); vs[n].play().catch(() => {});
 +      } };
 +    vs.forEach(v => v.addEventListener('ended', () => vida.proxima()));
 +    vida.proxima();
      vidas.push(vida);
    }
    const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
-@@ -303,6 +314,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+@@ -297,12 +315,17 @@ const quadro = (t0) => { const t = t0 / RITMO;
+ };
+ // o relógio de verdade; para fora da tela e com a tela apagada (dono 12:52); reduzir movimento = um quadro só
+ let t0 = performance.now(), raf = 0, vivo = true;
+-const anda = () => { raf = 0; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
++const anda = () => { raf = 0; if (!medida) return; if (!vivo || document.hidden || (op.ativo && !op.ativo())) { vidas.forEach(v => v.para()); return; } vidas.forEach(v => v.toca()); quadro((performance.now() - t0) / 1000); if (!REDUZ) raf = requestAnimationFrame(anda); };
+ const vis = () => { if (!document.hidden && !raf) anda(); };
+-document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => anda(); pronta = true; anda();
++// A CENA ACENDE PRONTA (dono 12/12 21:48: ao abrir, "a mesa é menor, às vezes pisca, tem sombra estranha"): ela nasce durante a troca de
++// tela (a caixa ainda se mexendo) e com as fotos ainda carregando (os rostos pretos) — então só aparece com tudo carregado e o 1º quadro
++// no tamanho certo, de uma vez, na curva do app (.msLab.acesa)
++const acende = () => requestAnimationFrame(() => requestAnimationFrame(() => caixa.classList.add('acesa')));
++document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.onLoad = () => { anda(); acende(); }; pronta = true; anda();
  let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
  return {
    fala(id) { FALA = id || null; if (!raf) anda(); },
@@ -206,16 +283,23 @@ index 23154a178..035cdac88 100644
    onde(id) { const s = seats.find(x => x.b.id === id); return s ? s.el : null; },   // o nome dele na tela (o balão nasce em cima do retrato)
    envia(id, tipo) {   // tipo: 'r' normal · 'a' atenção · 'u' urgente · 'o' ordem do dono
 diff --git a/www/style.css b/www/style.css
-index 99d790f8f..24387062a 100644
+index 99d790f8f..6690b549c 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3171,7 +3171,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
- .saCab2{display:flex;align-items:center;gap:16px;padding:16px 16px 8px}.saTit h1{margin:0}.saNome{display:flex;align-items:baseline;gap:8px}.saTit .saNums{display:block;margin:4px 0 0;font-size:13px}
+@@ -3158,6 +3158,8 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+ .msSub{margin:4px 0 0;font-size:13px;color:var(--mute)}
+ .msLab{position:absolute;left:-16px;right:-16px;top:-24px;height:calc(100dvh - 200px);overflow:hidden}   /* o laboratório atrás da tela inteira, como no v15 */
+ .msLab canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
++.msLab canvas,.msLab .msRots{opacity:0;transition:opacity .36s var(--ease)}.msLab.acesa canvas,.msLab.acesa .msRots,.msLab.msParado .msRots{opacity:1}   /* a cena acende pronta (12/12 21:48) */
++@media (prefers-reduced-motion:reduce){.msLab canvas,.msLab .msRots{transition:none}}
+ .msRots{position:absolute;inset:0;pointer-events:none}
+ .msLab .rot{position:absolute;transform:translate(-50%,0);padding:8px;min-height:44px;background:none;border:0;color:var(--fg);font:500 12px/1.3 inherit;white-space:nowrap;text-align:center;text-shadow:0 1px 6px #000;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .msLab .rot s{text-decoration:none;color:var(--mute);font-variant-numeric:tabular-nums}.msLab .rot.urg s{color:var(--bad)}
+@@ -3172,6 +3174,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
  .saRosto{position:relative;flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden}
  .saRostoV{display:block;width:100%;height:100%;object-fit:cover}
--.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
-+.saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}
-+button.saRosto,button.saQuadro{border:0;padding:0;background:none;color:inherit;display:block}   /* o rosto e o retrato também são o botão que troca um pelo outro (12/12 21:20) */   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
+ .saQuadro{position:relative;width:208px;aspect-ratio:256/220;margin:8px auto 0}   /* o busto inteiro, apoiado na linha do pé (sem esmaecer o queixo) */
++button.saRosto,button.saQuadro{border:0;padding:0;background:none;color:inherit;display:block}   /* o rosto e o retrato também são o botão que troca um pelo outro (12/12 21:20) */
  
  .saB .saBar{margin:8px 16px}
  .saFila{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:8px 16px;scrollbar-width:none}.saFila::-webkit-scrollbar{display:none}
