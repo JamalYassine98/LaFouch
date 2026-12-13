@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | APROVADO 12/12 21:34: ajustes do chat e da mesa da Stella | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
