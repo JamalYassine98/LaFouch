@@ -187,7 +187,7 @@ def continua(pasta_sessoes=SESSOES):
     if not s or not s.get('id'): return None, 'primeira vez'
     arq = _conversa_de(s['id'])
     if not arq: return None, 'a conversa de antes não está nesta máquina'
-    sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import bateria
+    sys.path.insert(0, str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'tools' / 'bateria.py').is_file()) / 'tools')); import bateria   # (o projeto deste arquivo: no PC, casa.raiz() é outra pasta — 13/12)
     tam = bateria.passos(arq)
     m = bateria.mede(tam, None, parada=bateria.pausa(arq), faltam=len(tam) / max(1, int(s.get('vezes') or 1)))   # faltam = a média de passos por vez
     if m and m['renascer']: return None, 'a bateria mandou renascer: ' + m['motivo']
