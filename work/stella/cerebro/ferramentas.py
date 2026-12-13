@@ -138,7 +138,7 @@ OLHOS_FERRAMENTA = (
      'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
     ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),
     ('esboço montável', 'a mudança do esboço aplicada numa cópia do app (o src/ real não muda)', 'work/stella/robos/argus/motor/esboco.py (prepara) · na mesa: python3 tools/esbocos_mesa.py'),
-    ('bateria', 'o peso da conversa: diz quando renascer e por quê', 'python3 tools/bateria.py'),
+    ('bateria', 'o peso da conversa: diz quando renascer e por quê', 'python3 work/stella/central/bateria.py'),
     ('olho com motor', 'o trabalho PESADO ou MECÂNICO num olho do PC (ou da nuvem, com o PC desligado): o mecânico vai no haiku; depois, a nota do resultado',
      'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>  ·  nota-pc <id> certo|corrigido ["o quê"]  ·  notas'),
 )
