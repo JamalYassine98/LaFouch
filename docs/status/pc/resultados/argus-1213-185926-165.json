@@ -17,8 +17,11 @@
  "motores": {
   "argus-1213-185926-165": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 ainda não foi feito. O computador barrou o passo que separa a cópia do app publicado e, neste modo, ninguém pode autorizar. Liberando esse passo, o pedido roda de novo sem mudar nada. — TÉCNICO: o olho RETRATOS (opus) rodou só o `git fetch origin app/atualiza-ao-vivo`, que passou (FETCH_HEAD 15eef89fb = v705). O `git worktree add`, o `git archive` e a escrita em /tmp foram barrados pelas permissões do modo sem janela. Por isso não houve servidor nem explorador, e não houve commit nem push. Conferi por código: nenhum worktree novo no `git worktree list`, a pasta continua limpa e `mapa_vivo_app.json` não mudou. O www/ deste ramo difere do publicado em 45 arquivos (`git diff --name-only HEAD FETCH_HEAD -- www/`), então não serve como substituto. O confere.py pediu \"subir\", mas o opus já é o degrau mais alto; os 45 arquivos conferi eu mesmo pelo git. Precisa do dono: liberar nas permissões do PC `git worktree add/remove` (ou `git archive`) e a escrita em /tmp para a sessão argus.",
+ "fim": "2026-12-13 19:02:23",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py, .gitignore); número sem fonte (45): confirme no degrau de cima e rode de novo com --compara"
 }

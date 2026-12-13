@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1213-185926-165",
+ "olho": "RETRATOS",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py, .gitignore); número sem fonte (45): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
