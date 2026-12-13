@@ -17,6 +17,8 @@
 # da escada de vez em 11/12 — escada.py).
 # 12/12/2026 06:27 (dono "Sim", falas 324–327): A JUNÇÃO entre a memória/os motores e a resposta (um tratamento, o tom da ficha, a ordem
 # do que foi pedido) e a colheita de 11/12 (10.909 situações conferidas, várias respostas cada — stella-estudo/ESBOCO.md).
+# 13/12/2026 16:02 (dono "Ta agora atualiza o fluxograma inteiro então"): a Stella com DUAS caixas — a Central e O CÉREBRO DA STELLA,
+# uma casa com as cinco peças (a memória é a peça 2, não uma caixa ao lado).
 # 13/12/2026 15:53 (dono "Sim, é uma única estrutura esqueceu?"): as duas faixas de baixo viram UMA — a estrutura com a escada aberta
 # no lugar dela; cada peça aparece uma vez só.
 # 13/12/2026 15:51 (dono "esse fluxograma precisa estar no circuito… se certifique de não ter ponta solta"): a faixa A ESCADA POR DENTRO
@@ -141,8 +143,15 @@ a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" str
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
 chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos', 'A CAIXA ÚNICA de pedidos', '(onde mora: a analisar)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
-chip(596, 460, 196, 245, ROXO, '◈ A MEMÓRIA', ('UMA memória · UM caderno', 'o ofício é ETIQUETA, não casa', 'Sabe · Estuda · Conversas ·', 'Ofícios = os nomes das partes', 'cada robô lê o dele + "todos"', 'PLANOS: todos anotam na hora', 'a juntar: o caderno morto,', 'a conversa em dobro, os livros'), 15, fundo='#0c0814')
-chip(802, 460, 196, 245, OURO, '⚙ O CÉREBRO', ('UMA estrutura para os seis:', 'o LEITOR lê a frase', 'a ESCADA: plano → créditos', '→ reserva · decide antes', 'a CONSULTA e a CONFERÊNCIA', 'a ESCOLA ensina todos', 'o funcionamento à parte', '(cotas · saúde dos degraus)'), 15, fundo='#0c0814')
+# O CÉREBRO DA STELLA, UMA CASA (dono 13/12 16:02): a memória é uma das cinco peças do cérebro, não uma caixa ao lado — cada peça com uma
+# tarefa só (só o leitor lê, só a memória guarda, só a escada chama motor, só a consulta acha a fonte, só a escola ensina)
+a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>')
+a('<text x="797" y="484" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · uma casa, cinco peças</text>')
+for k_, (t_, l_, c_) in enumerate((('1 · O LEITOR', 'lê a frase · a junção', OURO), ('2 · A MEMÓRIA', 'Sabe · Estuda · Conversas · Ofícios · Planos', ROXO),
+        ('3 · A ESCADA', 'plano → créditos → reserva', OURO), ('4 · CONSULTA · CONFERÊNCIA', 'a fonte', OURO), ('5 · A ESCOLA', 'ensina todos · um placar', ROXO))):
+    y_ = 496 + k_ * 41
+    a(f'<rect x="610" y="{y_}" width="374" height="35" rx="6" fill="url(#chip)" stroke="{c_}" stroke-width="1.6"/>')
+    a(f'<text x="622" y="{y_ + 22}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_ + 22}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
 
 silk(300, 784, 'OS ROBÔS · ÁREAS DA STELLA · FALAM PELO CAMINHO DE UMA FRASE · ANOTAM NA HORA')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
@@ -261,7 +270,7 @@ a('<text x="40" y="2276" class="t" font-size="13"><tspan fill="#d4a843" font-wei
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a('<text x="40" y="2296" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2) · 13/12 15:53</text>')
+a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, APP-MAPA §3, lugar.py, ponte_stella.py, escada.py, casa-stella, PROPOSTAS-DO-DONO-11-12, o estudo da memória e do cérebro, a escada (fluxo-2) · 13/12 16:02</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
