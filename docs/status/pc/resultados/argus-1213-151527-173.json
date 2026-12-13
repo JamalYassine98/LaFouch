@@ -5,13 +5,14 @@
  "commit": "59ddfefa446da6bad7c76897cde2999ada57e6bc",
  "ramo": "pc/argus/argus-1213-151527-173",
  "pedido_em": "2026-12-13 15:15:27",
- "comeco": "2026-12-13 15:15:59",
+ "comeco": "2026-12-13 14:59:43",
  "onde": "pc",
  "argus": [
   "argus-1213-145754-320",
   "argus-1213-150137-039",
   "argus-1213-150201-884",
-  "argus-1213-151527-173"
+  "argus-1213-151527-173",
+  "argus-1213-152323-201"
  ],
  "continua": "2732bb58-0d30-4244-a586-bb687ef7494b",
  "sessao": "continua (3 vezes nesta conversa)",
@@ -21,10 +22,14 @@
   "argus-1213-145754-320": "haiku",
   "argus-1213-150137-039": "haiku",
   "argus-1213-150201-884": "haiku",
-  "argus-1213-151527-173": "haiku"
+  "argus-1213-151527-173": "haiku",
+  "argus-1213-152323-201": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa da versão 704 não foi feito porque o Teste já está na 705, e é o mapa dela que vale. Ele também está esperando a mesma permissão. — TÉCNICO: `origin/app/atualiza-ao-vivo` já está na 705 (`15eef89fb`, `version.json` `\"v\":705`), então a 704 não está mais nesse ramo. O pedido fica coberto pelo argus-1213-152323-201, travado no `git worktree add` barrado.",
+ "fim": "2026-12-13 15:30:24",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
