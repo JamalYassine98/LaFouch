@@ -2,13 +2,14 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # B6 · O EXERCÍCIO DO BUG (dono 07/12 00:00: "Sim" — ideia dele 23:55: "deveríamos deixar um bug para ver se ele conserta sozinho").
 # Etapa 1 · ACHAR ONDE: uma CÓPIA do app de hoje com UM defeito escondido (exercicios/<id>.json: a troca e o gabarito, que o cérebro
 # nunca vê). O Argus abre as duas no aparelho dele, anda pelas telas pelo MAPA DE CAMINHOS (o mesmo das ordens do dono), lê cada tela
-# nas duas e diz onde está a diferença. A resposta é conferida com o gabarito → a nota vai ao placar (aprendizado/exercicios.jsonl) e o
+# nas duas e diz onde está a diferença. A resposta é conferida com o gabarito → a nota vai ao placar da escola (escola/placar.py) e o
 # erro vira caso. O app de verdade (o Teste do dono) nunca é mexido: a cópia mora numa pasta própria.
 # INFINITO (dono 07/12 00:17: "não adianta você preparar, precisa ser infinito"): ninguém prepara — a Stella INVENTA cada exercício
 # na hora (gera): lê as telas do app de hoje, sorteia uma tela e um texto que exista UMA vez no app.js e estraga de um jeito sorteado
 # (some uma letra, some o acento, troca um número, o botão fica sem nome). A resposta fica só com ela. Cada versão do app = exercícios
 # novos. Os de exercicios/*.json ficam como reserva (o app de hoje sem texto que sirva).
 # Etapa 2 (depois): ele propõe COMO consertar.   Prova: work/stella/provas/prova_exercicio.py
+# (Mora na ESCOLA desde 13/12, parte 5 da arrumação; antes em robos/argus/estudo/.)
 import glob, json, os, random, shutil, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -65,26 +66,19 @@ def frase(achados):
     return 'Achei na tela %s: %s.' % (a['tela'], ' e '.join(partes)) + (' (e mais %d diferença%s)' % (len(achados) - 1, 's' if len(achados) > 2 else '') if len(achados) > 1 else '')
 
 
-ARQ = 'exercicios.jsonl'   # o placar DOS EXERCÍCIOS (08/12: antes 'estudo.jsonl', o mesmo nome da FILA DO ESTUDO do cérebro na mesma pasta —
-                           # dois escritores num lugar só quebravam o ciclo: KeyError 'area' em estudo.poe; achado do PC)
-
-
-def _linhas(pasta):   # o placar dos exercícios mora na NUVEM como o resto do cérebro (a porta: base/guarda.py, 13/12); o arquivo é a cópia
-    import guarda; return [x for x in guarda.le('stellaAprendizado', 'exercicios', os.path.join(pasta, ARQ)) if isinstance(x, dict)]
+def _placar():   # o placar único da escola (13/12): as notas dos exercícios são as linhas de 'exercicio'
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import placar; return placar
 
 
 def placar(pasta, ex, acertou, achados):
-    import guarda
-    os.makedirs(pasta, exist_ok=True)
-    guarda.acrescenta('stellaAprendizado', 'exercicios', os.path.join(pasta, ARQ), {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'exercicio': ex['id'],
-                      'habilidade': ex.get('habilidade'), 'acertou': acertou, 'achou': achados[:3]})
-    linhas = _linhas(pasta)
-    return sum(1 for l in linhas if l.get('acertou')), len(linhas)
+    P = _placar(); P.anota('exercicio', 'argus', {'exercicio': ex['id'], 'habilidade': ex.get('habilidade'), 'acertou': acertou, 'achou': achados[:3]})
+    L = P.linhas('exercicio')
+    return sum(1 for l in L if l.get('acertou')), len(L)
 
 
 def escolhe(pasta):
     """o próximo exercício: um que ele ainda não acertou (os errados voltam); todos acertados = qualquer um."""
-    feitos = {l['exercicio'] for l in _linhas(pasta) if l.get('acertou') and l.get('exercicio')}
+    feitos = {l['exercicio'] for l in _placar().linhas('exercicio') if l.get('acertou') and l.get('exercicio')}
     L = lista(); faltam = [e for e in L if e['id'] not in feitos]
     return random.choice(faltam or L) if L else None
 

@@ -77,7 +77,7 @@ for arq in quais:
     if sem_cerebro == len(P['casos']):
         print('SEM CÉREBRO AQUI: nenhuma resposta (faltam as chaves de pensar — rode no PC ou no trabalho da nuvem)'); continue
     if '--grava' in sys.argv and not falso:   # B6: o resultado de cada caso vai para o PLACAR por habilidade (o cérebro)
-        import placar; placar.grava(P['robo'], res); print('placar gravado (%d casos)' % len(res))
+        sys.path.insert(0, casa.escola()); import placar; placar.grava(P['robo'], res); print('placar gravado (%d casos)' % len(res))
     total_ok += ok; total += len(P['casos'])
     print('Prova de raciocínio · %s: %d de %d' % (P['robo'].capitalize(), ok, len(P['casos'])))
     for e, ids in erros.items(): print('  erro "%s": %s' % (e, ', '.join(ids)))

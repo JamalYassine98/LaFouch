@@ -108,6 +108,12 @@ Os três vão para um lugar só, o funcionamento.
 - o da escada;
 - o morto do caderno.
 
+**FEITA 13/12 (commit da parte 5):**
+- a escola é UMA pasta, `work/stella/escola/`: o estudo, o placar, o exercício do bug (vinha de robos/argus/estudo/) e a medida do leitor (vinha de cerebro/leitor/medir.py);
+- UM placar (`escola/placar.py`, stellaAprendizado/placar) com o campo 'de': prova · exercicio · escada. O que era o roteador da escada e o exercicios.jsonl (que só existia no PC, sem documento na nuvem) entra nele; a escada lê e anota por ele, com a mesma conta de antes;
+- o placar morto do caderno já tinha saído na parte 3;
+- a escola da escada (a régua do peso aprendendo) ainda não existe para juntar: quando for feita, nasce aqui dentro.
+
 ## Parte 6 · O ARGUS TERMINADO, EM CIMA DISSO
 
 - **A ordem de fazer:** vai pela ficha do leitor e pela escada até a sessão do Argus (a parte 3 da escada: um pedido novo no meio do trabalho).

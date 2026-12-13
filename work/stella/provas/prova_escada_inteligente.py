@@ -13,7 +13,7 @@ class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); escada._ARQ_ROT = tempfile.mkdtemp(); guarda._VISTO.clear()
+guarda.NUVEM = NuvemMentira(); import casa; sys.path.insert(0, casa.escola()); import placar; placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl'); guarda._VISTO.clear()
 _T = tempfile.mkdtemp(); cotas.saude_arq = lambda: os.path.join(_T, 'saude.jsonl')
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 1, 10)
 os.environ['GROQ_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_API_KEY'] = 'mentira'

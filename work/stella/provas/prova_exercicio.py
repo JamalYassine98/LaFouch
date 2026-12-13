@@ -1,7 +1,8 @@
 # PROVA: o exercício do bug (B6, dono 07/12 00:00) — a cópia com o defeito, a busca tela a tela, a conferência com o gabarito e o placar
 import json, os, sys, tempfile
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'robos/argus/estudo')]
-import exercicio as E
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'escola'), os.path.join(R, 'base')]
+import exercicio as E, placar
+placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl')   # o placar da escola numa pasta de mentira
 ok = 0; tot = 0
 def v(c, n):
     global ok, tot; tot += 1; ok += bool(c); print(('ok  ' if c else 'FALHA ') + n)

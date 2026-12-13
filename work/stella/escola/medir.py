@@ -3,7 +3,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # (work/esbocos/stella-estudo/colheita/juntado: cada situação com os seus jeitos de dizer). 20% dos jeitos de cada situação ficam GUARDADOS
 # (o leitor nunca os vê); os outros 80% entram numa memória de MENTIRA (uma pasta à parte: nada vai à nuvem) pela entrada única
 # (aprende.colhe); cada jeito guardado é perguntado ao robô da situação e conta: CERTO (a resposta veio da situação dele) · ERRADO (de outra)
-# · NÃO RESPONDEU (a memória não soube: vai ao motor). Uso: python3 work/stella/cerebro/leitor/medir.py [pasta do juntado]
+# · NÃO RESPONDEU (a memória não soube: vai ao motor). Uso: python3 work/stella/escola/medir.py [pasta do juntado]
+# (Mora na ESCOLA desde 13/12, parte 5 da arrumação: o que ensina e mede fica num lugar só; antes em cerebro/leitor/.)
 import os, json, glob, zlib, tempfile, collections
 sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]
 import aprende, guarda

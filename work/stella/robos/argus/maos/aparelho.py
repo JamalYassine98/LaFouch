@@ -150,10 +150,10 @@ def vai(A, destino):
 
 
 def exercicio(pasta, log=print):
-    """B6 · o exercício do bug (estudo/exercicio.py) com os olhos e as mãos DELE: dois aparelhos novos (o app de hoje e a cópia com o
+    """B6 · o exercício do bug (escola/exercicio.py) com os olhos e as mãos DELE: dois aparelhos novos (o app de hoje e a cópia com o
     defeito), cada um andando pelas telas pelo mapa de caminhos — o aparelho da mesa segue onde está."""
     from playwright.sync_api import sync_playwright
-    sys.path[:0] = [os.path.join(AQUI, '..', 'estudo'), os.path.join(AQUI, '..', '..', '..', 'cerebro')]
+    sys.path[:0] = [os.path.join(AQUI, '..', '..', '..', 'escola'), os.path.join(AQUI, '..', '..', '..', 'cerebro')]
     import exercicio as E
     from fonte import caminhos
     www = baixa()[0]; portas = iter((PORTA + 11, PORTA + 12))

@@ -4,7 +4,8 @@
 import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
 import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/escola']; import cotas, estudo, guarda, escada
+sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/escola']; import cotas, estudo, guarda, escada, placar
+placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl')   # o placar da escola numa pasta de mentira
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
@@ -141,8 +142,8 @@ import json as _j
 estudo.grava([{'id': 'argus-1', 'area': 'argus', 'pergunta': 'p?', 'dificuldade': 'medio', 'prioridade': 3, 'estado': 'novo', 'de': ''},
               {'em': '2026-12-08T03:00:00', 'exercicio': 'ex-1', 'habilidade': 'tela', 'acertou': True, 'achou': []}])
 F2 = estudo.le(); estudo.poe(F2, 'titan', 'nova?')
-EX = [_j.loads(l) for l in open(os.path.join(estudo.PASTA, 'exercicios.jsonl'), encoding='utf-8')]
-caso('a fila mista não quebra o poe, e a nota do exercício volta ao placar dele (exercicios.jsonl)',
+EX = placar.linhas('exercicio')
+caso('a fila mista não quebra o poe, e a nota do exercício volta ao placar da escola (de "exercicio")',
      len(F2) == 2 and all('pergunta' in x for x in F2) and EX and EX[0]['exercicio'] == 'ex-1' and all('pergunta' in x for x in estudo.le()), (F2, EX))
 # O CASO COM FATO ESTRANHO não derruba a lista (10/12: derrubava o ciclo inteiro do cérebro desde 08/12 — ela não aprendia nada)
 FE = []; CE = [{'id': 'argus-9', 'robo': 'argus', 'pedido': 'onde você está?', 'resposta': 'Estou na nuvem. Conferido.', 'estudar': [{'diz': 'estou na nuvem', 'fonte': None}]}]
@@ -176,8 +177,9 @@ estuda_um(it, 'No provador virtual o cliente experimenta a armação pela câmer
 Ln = aprende._le('licoes.jsonl')
 caso('ao reestudar, a pergunta leva o que mudou e a lição nova entra sem se juntar com a aposentada', 'MUDOU' in VISTO[0] and 'provador virtual' in VISTO[0] and any(l['estado'] == 'provada' and 'câmera' in l['texto'] and not l.get('aprimora') for l in Ln) and sum(l['estado'] == 'aposentada' for l in Ln) == 1, Ln)
 caso('assunto que ela nunca estudou: diz que não tem, e lista os que tem', 'Não tenho nada estudado' in aprende.comando('argus', 'mudou: a política de troca') and 'formato de rosto' in aprende.comando('argus', 'mudou: a política de troca'))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'robos', 'argus', 'estudo')); import exercicio as _ex
-caso('o exercício do Argus escreve no placar DELE, nunca no nome da fila do estudo', _ex.ARQ == 'exercicios.jsonl' and _ex.ARQ != os.path.basename(estudo._arq()))
+import exercicio as _ex; _antes = len(estudo.le())
+_ex.placar(tempfile.mkdtemp(), {'id': 'ex-prova', 'habilidade': 'ler tela'}, True, [])
+caso('o exercício do Argus anota no PLACAR DA ESCOLA (de "exercicio"), nunca na fila do estudo', any(x.get('exercicio') == 'ex-prova' for x in placar.linhas('exercicio')) and len(estudo.le()) == _antes)
 # A BUSCA DO ESTUDO (10/12: a regra existia nos conhecimentos e vinha em 6º de 6 — o estudo procurava pelo MOLDE da pergunta)
 _it = {'area': 'argus', 'pergunta': 'Não soube responder "Quero lhe apresentar a minha mãe". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'}
 caso('o estudo procura pela FRASE do caso (o campo busca, ou o que está entre aspas), não pelo molde', estudo.do_que_fala(_it) == 'Quero lhe apresentar a minha mãe' and estudo.do_que_fala(dict(_it, busca='a frase do caso')) == 'a frase do caso')

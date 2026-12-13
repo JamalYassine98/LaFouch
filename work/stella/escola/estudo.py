@@ -29,13 +29,13 @@ def _arq():
 def le():
     """a fila do estudo (mora na nuvem, como o resto do cérebro — guarda.py; a cópia desta máquina se a internet cair). Só itens da fila
     (com 'pergunta'): as notas dos exercícios do Argus que caíram aqui quando os dois usavam o nome estudo.jsonl (até 08/12) voltam ao
-    placar deles (exercicios.jsonl, a mesma pasta) e saem da fila — uma vez, sem perder nenhuma."""
-    import guarda, json
+    placar da escola (o único, 13/12: as linhas de 'exercicio') e saem da fila — uma vez, sem perder nenhuma."""
+    import guarda
     L = [x for x in guarda.le('stellaAprendizado', 'estudo', _arq()) if isinstance(x, dict)]
     fila = [x for x in L if 'pergunta' in x]; outros = [x for x in L if 'pergunta' not in x]
-    if outros:   # pela porta da nuvem, como o placar deles (13/12: antes só no arquivo desta máquina)
-        arq = os.path.join(os.path.dirname(_arq()), 'exercicios.jsonl')
-        guarda.grava('stellaAprendizado', 'exercicios', arq, guarda.le('stellaAprendizado', 'exercicios', arq) + outros)
+    if outros:
+        sys.path.insert(0, casa.escola()); import placar
+        for x in outros: placar.anota('exercicio', 'argus', x)
         grava(fila)
     return fila
 

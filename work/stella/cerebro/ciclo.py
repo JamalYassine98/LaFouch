@@ -106,7 +106,7 @@ def conversa_guardada(pasta=None):
         if pasta and estudo.PASTA != pasta: estudo.PASTA = pasta
         fila = estudo.le(); r = {'novos': estudo.lista(fila)}
         try:
-            import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
+            sys.path.insert(0, casa.escola()); import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
         except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
         if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)): estudo.grava(fila)
         return r

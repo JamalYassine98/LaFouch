@@ -284,25 +284,24 @@ RASCUNHOS = ('\n\nRASCUNHOS DOS COLEGAS (podem estar ERRADOS — confira cada co
 
 # (d) O ROTEADOR QUE APRENDE + A AUDITORIA POR AMOSTRA (dono 08/12: "e se … concordam mas estão errados?"): cada resposta diz o seu TIPO
 # (pessoas, conta, tela, toque, regra, andamento, outro). Uma AMOSTRA das que o Groq resolveu vai ao Claude conferir (em segundo plano,
-# só com os créditos do mês); o placar por tipo mora no cérebro (stellaAprendizado/roteador). O tipo em que o Groq erra com certeza
+# só com os créditos do mês); o placar por tipo mora no PLACAR DA ESCOLA (escola/placar.py, as linhas de 'escada'; até 13/12 roteador). O tipo em que o Groq erra com certeza
 # (< 80% em 10+ conferências) passa a subir SEMPRE para o Claude conferir — quando há créditos; sem eles, vale o Groq.
 # (O placar guardado até 11/12 foi anotado quando o Groq e o PC respondiam juntos.)
 AUDITA, MINIMO_AUDITADAS, ACERTO_MINIMO = 0.10, 10, 0.80
 SORTE = __import__('random').random
-_ARQ_ROT = None
 
 
-def _rot_arq():
-    import casa as _c
-    p = _ARQ_ROT or _c.pc_central('aprendizado'); os.makedirs(p, exist_ok=True); return os.path.join(p, 'roteador.jsonl')
+def _placar():   # o placar ÚNICO da escola (13/12, parte 5): o que a escada aprende são as linhas de 'escada'
+    sys.path.insert(0, casa.escola()); import placar as P; return P
+def _linhas(): return _placar().linhas('escada')
+def _anota(linha): _placar().anota('escada', 'stella', linha)
 
 
 def placar(tipo=None):
-    """{tipo: (conferidas, acerto do Groq)} — da auditoria guardada no cérebro."""
-    import guarda
+    """{tipo: (conferidas, acerto do Groq)} — da auditoria guardada no placar da escola."""
     P = {}
-    for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
-        if isinstance(x, dict) and x.get('tipo') and 'subiu' not in x: n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
+    for x in _linhas():
+        if x.get('tipo') and 'subiu' not in x: n, ok = P.get(x['tipo'], (0, 0)); P[x['tipo']] = (n + 1, ok + bool(x.get('ok')))
     P = {k: (n, ok / n) for k, (n, ok) in P.items()}
     return P.get(tipo) if tipo else P
 
@@ -314,11 +313,10 @@ def arriscado(tipo):
 
 def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     """o Claude confere uma resposta que o Groq resolveu; anota no placar do tipo se o Groq estava certo."""
-    import guarda
     r = pensa(texto + RASCUNHOS % '\n'.join(rasc), (), aceita=aceita, prazo=prazo, ordem=cima)
     if not r['resposta']: return
     ok = compara(j, r['resposta']) if compara else True
-    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': j.get('tipo') or 'outro', 'ok': bool(ok), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
+    _anota({'tipo': j.get('tipo') or 'outro', 'ok': bool(ok)})
 
 
 from leitor import peso, _MUITO, _PESADO, _SIMPLES, _LEVE, _MEXE, _ORDEM   # A RÉGUA DA FRASE mora no leitor (cerebro/leitor/regua.py, 13/12)
@@ -348,15 +346,14 @@ def pedacos(texto):
 
 
 def chance(nome, peso_, tipo=None):
-    """a chance de o degrau resolver: o palpite do peso, corrigido pelas subidas já vividas neste tipo (stellaAprendizado/roteador)."""
+    """a chance de o degrau resolver: o palpite do peso, corrigido pelas subidas já vividas neste tipo (o placar da escola, 'escada')."""
     # = a chance de ACEITAR (não precisou subir) × a chance de estar CERTO quando aceitou (a amostra conferida pelo de cima):
     # responder com certeza e errado derruba a segunda parte — é o "o Haiku também erra" do dono.
     p0 = CHANCE.get(peso_, CHANCE['normal']).get(nome, 1.0)
     n, ok, na, certo = 0, 0, 0, 0
     if tipo:
-        import guarda
-        for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()):
-            if isinstance(x, dict) and 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome:
+        for x in _linhas():
+            if 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome:
                 if x.get('auditado'): na += 1; certo += not x['subiu']
                 else: n += 1; ok += not x['subiu']
     return (p0 * CONFIA + ok) / (CONFIA + n) * (CERTO_PALPITE * CONFIA + certo) / (CONFIA + na)
@@ -379,8 +376,7 @@ def _resumo(j):   # o rascunho que sobe: só o que decide (o JSON inteiro dobrav
 
 
 def _anota_subida(tipo, nome, subiu):
-    import guarda
-    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
+    _anota({'tipo': tipo or 'outro', 'degrau': nome, 'subiu': bool(subiu)})
 
 
 # O HAIKU TAMBÉM ERRA (dono 08/12: "se até o Haiku errar fica difícil"): não basta contar quando ele sobe — o perigo é ele responder com
@@ -391,16 +387,14 @@ AUDITA_NOVO = 0.30
 
 
 def _conferidas(tipo, nome):
-    import guarda
-    return sum(1 for x in guarda.le('stellaAprendizado', 'roteador', _rot_arq()) if isinstance(x, dict) and x.get('auditado') and x.get('tipo') == tipo and x.get('degrau') == nome)
+    return sum(1 for x in _linhas() if x.get('auditado') and x.get('tipo') == tipo and x.get('degrau') == nome)
 
 
 def _confere_degrau(texto, rasc, j, nome, de_cima, aceita, prazo, compara, tipo):
     r = pensa(texto + RASCUNHOS % '\n'.join(list(rasc) + ['- %s (resolveu com certeza — confira): %s' % (nome, _resumo(j))]), (), aceita=aceita, prazo=prazo, ordem=(de_cima,))
     if not r['resposta']: return
     certo = compara(j, r['resposta']) if compara else True
-    import guarda
-    guarda.acrescenta('stellaAprendizado', 'roteador', _rot_arq(), {'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
+    _anota({'tipo': tipo or 'outro', 'degrau': nome, 'subiu': not certo, 'auditado': True, 'por': de_cima})
 
 
 def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'), comeca=None, tipo=None, compara=None, imagens=()):
@@ -433,7 +427,7 @@ MODELO_SESSAO = {'simples': 'haiku', 'normal': 'sonnet', 'pesado': 'sonnet', 'mu
 
 
 def tipo_olho(olho, peso_):
-    """o TIPO do trabalho de um olho no caderno da escada (stellaAprendizado/roteador): o olho + o peso — é por ele que a escada aprende."""
+    """o TIPO do trabalho de um olho no caderno da escada (o placar da escola, 'escada'): o olho + o peso — é por ele que a escada aprende."""
     return 'olho:%s:%s' % ((olho or 'argus').lower(), peso_)
 
 

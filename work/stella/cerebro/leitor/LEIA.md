@@ -19,7 +19,7 @@ de antes e os nomes de chamar os robôs (a lista do `central/quem.py`).
 caminhos) — cada uma com o estudo antes, porque cada uma tem um uso diferente — e as palavras soltas da escada; a ficha
 (categoria, situação, para quem, sentimento); aprender a separar com o gabarito da colheita (a escola).
 
-**A escola dele:** `medir.py` — o gabarito é a colheita (cada situação com os seus jeitos); 20% dos jeitos ficam guardados e o leitor é
+**A escola dele:** `work/stella/escola/medir.py` (na escola desde 13/12) — o gabarito é a colheita (cada situação com os seus jeitos); 20% dos jeitos ficam guardados e o leitor é
 medido neles: certo · errado · não respondeu.
 
 **O plano decidido (dono 12/12, falas 343–344):** o leitor APRENDE na escola — o dicionário e a colheita são o MATERIAL ESCOLAR, como os
