@@ -28,7 +28,12 @@ ok((stSala.match(/allow /g) || []).length === 2 && /allow create:/.test(stSala) 
   && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG), só a sessão da marca lê; ninguém apaga nem lista outra sala');
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
   && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
-  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 10, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 3)');
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 12, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 3 + fotos do chat 2)');
+const stFt = st.slice(st.indexOf('match /stellaFotos/'));
+ok(st.indexOf('match /stellaFotos/') > 0 && (stFt.slice(0, stFt.indexOf('\n    }')).match(/allow /g) || []).length === 2 && /allow create: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'/.test(stFt)
+  && /\^conv\[0-9\]\{10,24\}\[\.\]jpg\$/.test(stFt) && /1600 \* 1024/.test(stFt) && /image\/jpeg/.test(stFt) && /token\.get\('robo', ''\) == 'argus'/.test(stFt) && !/allow (write|update|delete)/.test(stFt.slice(0, stFt.indexOf('\n    }'))),
+  'a foto do chat (13/12): só o dono do teste sobe (conv<n>.jpg, até 1,6 MB, JPEG); leem o dono e o crachá do Argus; ninguém troca nem apaga');
+ok(/\^dono-\[0-9\]\{10,16\}\[\.\]jpg\$/.test(stSala) && /1600 \* 1024/.test(stSala), 'a foto do chat na sala (13/12): o aparelho dono da sala sobe dono-<hora>.jpg (até 1,6 MB); as sessões da sala leem');
 const stVoz = st.slice(st.indexOf('match /stellaVozes/'));
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stVoz) && /token\.get\('robo', ''\) == robo/.test(stVoz)
   && /token\.get\('onde', ''\) == 'pc'/.test(stVoz) && /2 \* 1024 \* 1024/.test(stVoz) && /audio\/mpeg/.test(stVoz), 'áudio das vozes: só o crachá daquele robô no PC grava (até 2 MB, MP3), só o dono do teste ouve');

@@ -21,11 +21,11 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && vivaS(c)
-        && arq.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4}[.]jpg$')
-        && request.resource.size < 400 * 1024
+        && (arq.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)-[0-9]{4}[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024))   // + a foto do chat (13/12)
+        && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && arq.split('-')[0] == request.auth.token.get('sessao', '') && daSalaS(c);
+        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-[0-9]{10,16}[.]jpg$')) && daSalaS(c);   // a foto do dono: toda sessão da sala lê
     }
     // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
     match /salas/{c}/aqui/{arq} {
@@ -65,6 +65,15 @@ service firebase.storage {
         && request.auth.token.get('onde', '') == 'pc'
         && request.auth.token.get('ate', 0) > request.time.toMillis()
         && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$');
+    }
+    // A FOTO DO CHAT (aprovado 13/12 01:42): o app do dono sobe stellaFotos/<pedido>.jpg antes de criar o pedido de conversa (o mesmo
+    // nome); só JPEG, até 1,6 MB; o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
+    match /stellaFotos/{arq} {
+      allow create: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'
+        && arq.matches('^conv[0-9]{10,24}[.]jpg$')
+        && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'
+        || (request.auth.token.get('robo', '') == 'argus' && request.auth.token.get('onde', '') in ['pc', 'nuvem'] && request.auth.token.get('ate', 0) > request.time.toMillis()));
     }
   }
 }

@@ -154,8 +154,12 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve do aparelho, o Claude pela sessão da marca; os dois leem
       match /mensagens/{m} {
         allow create: if viva(c) && sala(c).estado == 'ligada'
-          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao', 'responde']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
-          && texto(request.resource.data.texto, 500) && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          && request.resource.data.keys().hasOnly(['de', 'texto', 'em', 'sessao', 'responde', 'foto']) && request.resource.data.keys().hasAll(['de', 'texto', 'em'])
+          && (texto(request.resource.data.texto, 500) || ('foto' in request.resource.data && request.resource.data.texto == ''))
+          && request.resource.data.em is string && request.resource.data.em.size() <= 40
+          // a FOTO do chat (aprovado 13/12 01:42): só a do dono, no lugar das fotos da sala com o nome dono-<hora>
+          && (!('foto' in request.resource.data) || (request.resource.data.de == 'dono' && request.resource.data.foto is string
+              && request.resource.data.foto.matches('^salas/' + c + '/fotos/dono-[0-9]{10,16}[.]jpg$')))
           // conversa de grupo (aprovada 07/12 04:16): a fala do dono pode responder a uma sessão — responde:{sessao (da lista), em ≤ 40}
           && (!('responde' in request.resource.data) || (request.resource.data.de == 'dono' && respondeOk(request.resource.data.responde)))
           && ((doAparelho(c) && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
@@ -235,11 +239,11 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && vivaS(c)
-        && arq.matches('^""" + NOME + """[.]jpg$')
-        && request.resource.size < 400 * 1024
+        && (arq.matches('^""" + NOME + """[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024))   // + a foto do chat (13/12)
+        && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && arq.split('-')[0] == request.auth.token.get('sessao', '') && daSalaS(c);
+        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-[0-9]{10,16}[.]jpg$')) && daSalaS(c);   // a foto do dono: toda sessão da sala lê
     }
     // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
     match /salas/{c}/aqui/{arq} {
@@ -279,6 +283,15 @@ service firebase.storage {
         && request.auth.token.get('onde', '') == 'pc'
         && request.auth.token.get('ate', 0) > request.time.toMillis()
         && arq.matches('^[A-Za-z0-9]{1,40}[.]mp3$');
+    }
+    // A FOTO DO CHAT (aprovado 13/12 01:42): o app do dono sobe stellaFotos/<pedido>.jpg antes de criar o pedido de conversa (o mesmo
+    // nome); só JPEG, até 1,6 MB; o Argus lê (a ponte baixa: ponte_stella.baixa_foto) e o dono lê a dele
+    match /stellaFotos/{arq} {
+      allow create: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """'
+        && arq.matches('^conv[0-9]{10,24}[.]jpg$')
+        && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
+      allow read: if request.auth != null && (request.auth.uid == '""" + UID_TESTE + """'
+        || (request.auth.token.get('robo', '') == 'argus' && request.auth.token.get('onde', '') in ['pc', 'nuvem'] && request.auth.token.get('ate', 0) > request.time.toMillis()));
     }
   }
 }
