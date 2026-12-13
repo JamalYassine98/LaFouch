@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1213-184746-843",
+ "papel": "ESBOCO",
+ "tarefa": "PARTE 5 DO CÉREBRO · juntar os placares velhos no placar único (UMA vez). Em main atualizado, na pasta do projeto, rode só este python3 (nada mais, sem mudar arquivo do projeto, sem commit):\npython3 - <<FIM\nimport sys, os, json; sys.path.insert(0, \"work/stella\"); import casa; sys.path[:0] = [casa.base(), casa.escola()]\nimport guarda, placar\np = casa.pc_central(\"aprendizado\")\nrot = [x for x in guarda.le(\"stellaAprendizado\", \"roteador\", os.path.join(p, \"roteador.jsonl\")) if isinstance(x, dict)]\nf = os.path.join(p, \"exercicios.jsonl\"); ex = [json.loads(l) for l in open(f, encoding=\"utf-8\") if l.strip()] if os.path.exists(f) else []\nk = lambda x: (x.get(\"de\", \"prova\"), x.get(\"em\"), x.get(\"tipo\"), x.get(\"degrau\"), x.get(\"exercicio\"), x.get(\"por\"))\nja = {k(x) for x in placar.linhas()}\nnovas = [dict(x, de=\"escada\", robo=\"stella\") for x in rot] + [dict(x, de=\"exercicio\", robo=\"argus\") for x in ex]\nnovas = [x for x in novas if k(x) not in ja]\nL = guarda.le(\"stellaAprendizado\", \"placar\", placar._a()); ok = guarda.grava(\"stellaAprendizado\", \"placar\", placar._a(), L + novas)\nprint(\"roteador\", len(rot), \"exercicios\", len(ex), \"entraram\", len(novas), \"placar agora\", len(placar.linhas()), \"gravou\", ok)\nFIM\nResponda só a linha que ele imprimir. Não apague o roteador nem o exercicios.jsonl (o dono decide depois).",
+ "commit": "e44a0621ffb41c4708c4779c8249cd18362cbc55",
+ "quem": "ESBOCO",
+ "em": "2026-12-13 18:47:46",
+ "modelo": "haiku"
+}
