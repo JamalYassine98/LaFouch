@@ -1,0 +1,8 @@
+{
+ "id": "esboco-1213-160512-795",
+ "papel": "ESBOCO",
+ "tarefa": "A ESCOLA NUM LUGAR SÓ NO PC (dono 13/12: 'a escola não ia ficar em um só lugar?' / 'Deixo a seu cargo isso'). O código já está no main (casa.pc_escola agora aponta D:\\Stella\\escola\\voz e D:\\Stella\\escola\\leitor). Faça no PC, com cuidado, SEM apagar nada: (1) ANTES: conte arquivos e bytes de D:\\Stella\\escola-voz (e anote); confira que nenhum estudo de voz está rodando agora (pedidos 'estuda' em andamento) — se houver, PARE e relate. (2) Crie D:\\Stella\\escola e MOVA (renomear no mesmo disco, sem copiar) D:\\Stella\\escola-voz para D:\\Stella\\escola\\voz. (3) DEPOIS: conte de novo em D:\\Stella\\escola\\voz — tem de bater com o ANTES; se não bater, desfaça o movimento e relate. (4) O leitor: crie D:\\Stella\\escola\\leitor\\hf\\hub e MOVA para lá a pasta C:\\Users\\jamal\\.cache\\huggingface\\hub\\models--intfloat--multilingual-e5-base (os pedaços do download de ontem), se existir; conte antes e depois do mesmo jeito. (5) Baixe a base inteira com o python do venv D:\\Stella\\ferramentas\\leitor\\venv: HF_HOME=D:\\Stella\\escola\\leitor\\hf e python -c \"from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-base')\" (a internet do dono está boa agora). NÃO treine neste pedido. Relate: as contagens antes/depois de cada pasta, se a base baixou inteira e o tamanho, e qualquer caminho antigo (escola-voz) que você achar em arquivo de configuração do PC (~/.argus/*.json, D:\\Stella\\central) — só relate, não mude.",
+ "commit": "834be37d244ffa439c598688e9037ec9907f274d",
+ "quem": "ESBOCO",
+ "em": "2026-12-13 16:05:12"
+}
