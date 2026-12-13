@@ -4,18 +4,29 @@ A corrente aprovada: cabeça -> aro -> olho -> luz. O movimento da cabeça é me
 luz no cabelo vão juntos, no mesmo quadro, sem atraso. A máscara de cada quadro sai do próprio quadro
 (camadas.mascara), então o aro passa atrás do cabelo de verdade, mesmo quando a cabeça vira.
 O que o aro faz por dentro é o calmo aprovado (vida.roteiro_calmo): giros e piscadas sorteados.
-python3 rosto.py ouvindo   -> saida/rosto_ouvindo.mp4 + saida/rosto_ouvindo_lado.mp4 (Flow x com aro)"""
+python3 rosto.py ouvindo   -> saida/rosto_ouvindo.mp4 + saida/rosto_ouvindo_lado.mp4 (Flow x com aro)
+A cabeça vem do Flow (flow/rostos/<nome>-flow.mp4) ou do setor gesto (flow/rostos/<nome>-gesto.mp4: o retrato aprovado
+animado pelo LivePortrait; o calmo vivo, dono 12/12 23:39 "quando está calmo está literalmente parado")."""
 import sys, math, json, pathlib, subprocess, cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 import camadas as C, olho as O, vida as V
 
 AQUI = pathlib.Path(__file__).resolve().parent; SAIDA = AQUI / 'saida'; ROSTOS = AQUI / 'flow' / 'rostos'
-MODELO_ROSTO = pathlib.Path('/home/claude/modelos/face_landmarker.task')   # MediaPipe Face Landmarker (pose da cabeça)
+# MediaPipe Face Landmarker (pose da cabeça): o da nuvem ou o baixado ao lado (modelos/, fora do git), no PC
+MODELO_ROSTO = next((p for p in (pathlib.Path('/home/claude/modelos/face_landmarker.task'), AQUI / 'modelos' / 'face_landmarker.task')
+                     if p.exists()), AQUI / 'modelos' / 'face_landmarker.task')
+# o HOJE do lado a lado: o que está em uso hoje. Os rostos do Flow: o vídeo sem aro; o calmo: o retrato parado com o aro (vida.py)
+HOJE = {'calmo': SAIDA / 'vida_calmo_20s.mp4'}
+
+
+def entrada(nome):
+    """a cabeça sem aro: do Flow, ou do setor gesto (o retrato aprovado animado)."""
+    return next((p for p in (ROSTOS / f'{nome}-flow.mp4', ROSTOS / f'{nome}-gesto.mp4') if p.exists()), ROSTOS / f'{nome}-flow.mp4')
 
 
 def quadros(nome):
-    cap = cv2.VideoCapture(str(ROSTOS / f'{nome}-flow.mp4')); fs = []
+    cap = cv2.VideoCapture(str(entrada(nome))); fs = []
     while True:
         ok, f = cap.read()
         if not ok: break
@@ -62,11 +73,18 @@ def pose(fs, qps=24):
     from mediapipe.tasks.python import vision
     op = vision.FaceLandmarkerOptions(base_options=mpt.BaseOptions(model_asset_path=str(MODELO_ROSTO)), num_faces=1,
                                       running_mode=vision.RunningMode.VIDEO)
-    lm = vision.FaceLandmarker.create_from_options(op); P = []
-    for i, f in enumerate([fs[0]] + list(fs)):              # o quadro 0 duas vezes: a 1ª só acerta o rastreio
-        L = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f)), i * 1000 // qps).face_landmarks
-        P.append(np.array([[L[0][k].x * 1280, L[0][k].y * 720, L[0][k].z * 1280] for k in RIGIDOS]) if L else None)
-    lm.close(); P = P[1:]
+    lm = vision.FaceLandmarker.create_from_options(op); i = 0
+
+    def mede(f):
+        nonlocal i
+        L = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(f)), i * 1000 // qps).face_landmarks; i += 1
+        return np.array([[L[0][k].x * 1280, L[0][k].y * 720, L[0][k].z * 1280] for k in RIGIDOS]) if L else None
+    # o rastreio leva ~6 medidas para assentar (12/12: na 2ª medida do mesmo quadro 0 ainda faltavam 3 px, e o aro dava um pulo
+    # no começo de todo rosto e ficava 3 px acima no resto): o quadro 0 é medido até parar de mudar, e essa é a referência
+    ant, P0 = None, mede(fs[0])
+    while ant is None or (np.abs(P0 - ant)[:, :2].mean() > 0.02 and i < 40): ant, P0 = P0, mede(fs[0])
+    P = [P0] + [mede(f) for f in fs[1:]]
+    lm.close()
     cx, topo, larg = contorno(fs[0])
     A0 = np.array([cx, topo, P[0][:, 2].min() + EIXO * larg])          # onde o aro é preso no crânio
     ult = (np.eye(3), np.zeros(3)); v = []
@@ -122,8 +140,8 @@ def rodar(nome, qps=24, semente=157):
     destino = SAIDA / f'rosto_{nome}.mp4'
     ff = ['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(qps), '-i', str(d / '%04d.png')]
     subprocess.run(ff + ['-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '16', '-preset', 'veryfast', str(destino)], check=True)
-    lado = SAIDA / f'rosto_{nome}_lado.mp4'                            # o vídeo do Flow sem aro ao lado do montado
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(ROSTOS / f'{nome}-flow.mp4'), '-i', str(destino), '-filter_complex',
+    lado = SAIDA / f'rosto_{nome}_lado.mp4'                            # o Hoje ao lado do montado
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(HOJE.get(nome, entrada(nome))), '-i', str(destino), '-filter_complex',
                     '[0:v]scale=960:540[a];[1:v]scale=960:540[b];[a][b]hstack', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20',
                     '-preset', 'veryfast', str(lado)], check=True)
     for f in d.glob('*.png'): f.unlink()

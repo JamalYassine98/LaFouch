@@ -42,6 +42,11 @@ não uma) completo em português (_gabarito-1.jsonl; LEIA.md); falta o espanhol 
 O MÉTODO (fala 341): estudar as funções antes, depois juntar; atualizar o que existe, nunca criar ao lado; a base organizada antes.
 Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o leitor é a família 8 dela, "com a outra ESBOCO".
 
+## 13/12 00:2x — O CALMO VIVO DO ARGUS (pedido esboco-1212-234354-350; dono 12/12 23:39 "quando está calmo está literalmente parado… ele nem sorri")
+Feito só esboço: `work/esbocos/argus-aro-3d/saida/rosto_calmo.mp4` e `rosto_calmo_lado.mp4` (Hoje vida_calmo_20s × Proposta), 20 s em laço,
+o retrato aprovado animado pelo LivePortrait (gesto `"laco"`) + o aro pela corrente. O rastreio do rosto.py agora assenta no quadro 0 (tirou
+um pulo de ~3 px do aro no começo de todo rosto). ESPERA O DONO: aprovar/recusar; a piscada sai meio fechada (do LivePortrait).
+
 ## ONDE PARAMOS — 11/12/2026 21:10 (o dono: "você esta pesado, quero que guarde na memória, e dali eu vou criar uma nova sessão para continuar, não se esqueça dos detalhes")
 O FEITO E O ABERTO SAEM DA MEMÓRIA, NÃO DESTE CARTÃO. Leia, nesta ordem, ANTES de responder qualquer coisa:
 1. `python3 work/stella/memoria/planos.py cartao argus "o Argus lê uma vez e reparte entre os olhos (as sessões do jeito dos robôs)"` — a

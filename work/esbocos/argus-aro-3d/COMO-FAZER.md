@@ -29,6 +29,11 @@ Rodar um rosto: entrada `flow/rostos/<nome>-flow.mp4` →
 python3 rosto.py <nome>
 ```
 saída `saida/rosto_<nome>_lado.mp4` (Hoje × Proposta lado a lado).
+- **Calmo vivo (12/12, dono 23:39 "quando está calmo está literalmente parado")**: a cabeça é o retrato aprovado animado de graça pelo
+  setor gesto (LivePortrait, `"regiao": "all", "laco": 20` — ver `work/stella/ferramentas/gesto/LEIA.md`) com o `parado.mp4` da identidade;
+  o gesto.mp4 vira `flow/rostos/calmo-gesto.mp4` e `python3 rosto.py calmo` monta o aro (o lado a lado usa o Hoje `vida_calmo_20s.mp4`).
+  No PC (sem a nuvem): `.venv` própria ao lado (numpy, opencv, scipy, pillow, mediapipe, imageio-ffmpeg), o modelo em `modelos/`,
+  o libGLESv2 tirado do .deb para `.venv/syslib` (LD_LIBRARY_PATH) — tudo fora do git.
 
 ## 3. Google Flow — lições (custaram créditos)
 - **Imagem custa 0 crédito** (Nano Banana Pro / 2.1). Vídeo: 360p ≈ 3 créditos a cada 3 s; 720p ≈ 3 créditos/s (8 s = 24).

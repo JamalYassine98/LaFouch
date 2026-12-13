@@ -1,2 +1,5 @@
 node_modules/
 saida/quadros/
+.venv/
+modelos/
+saida/calmo_gesto/

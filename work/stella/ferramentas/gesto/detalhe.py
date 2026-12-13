@@ -17,8 +17,10 @@ def ffmpeg():
     sys.path.insert(0, casa.robo('argus', 'motor'))
     import mundo; return mundo.ffmpeg()
 
-def roda(retrato, video, saida):
-    cap = cv2.VideoCapture(video); fps = cap.get(cv2.CAP_PROP_FPS) or 25
+def roda(retrato, video, saida, ancora=0.0):
+    """ancora (segundos, o laço do porta.py): nas duas pontas o vídeo passa devagar (cosseno) ao retrato aprovado EXATO, então o
+    primeiro e o último quadro são o retrato, pixel por pixel; 0 = sem âncora."""
+    cap = cv2.VideoCapture(video); fps = cap.get(cv2.CAP_PROP_FPS) or 25; total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     ok, f0 = cap.read()
     if not ok: raise SystemExit('vídeo vazio: ' + video)
     h, w = f0.shape[:2]
@@ -44,6 +46,9 @@ def roda(retrato, video, saida):
         peso = np.exp(-(dif / TOLERA) ** 2)              # o retrato só vale onde ele e a ferramenta concordam
         F_alta = F - F_baixa
         out = F_baixa + peso * alta + (1 - peso) * F_alta
+        if ancora > 0:
+            d = min(n, total - 1 - n) / fps                 # segundos até a ponta mais perto
+            if d < ancora: a = (1 + np.cos(np.pi * d / ancora)) / 2; out = a * Sf + (1 - a) * out
         enc.stdin.write(np.clip(out, 0, 255).astype(np.uint8).tobytes()); n += 1
         ok, f = cap.read()
     enc.stdin.close(); enc.wait()
