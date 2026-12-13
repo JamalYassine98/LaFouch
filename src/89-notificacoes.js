@@ -243,6 +243,20 @@
   }
   function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
+  // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
+  // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
+  // Começa JUNTO com o teclado: o toque na caixa (focusin) já dispara, com o último tamanho conhecido (ou 40% da tela, o do Android); o
+  // tamanho de verdade chega pelo visualViewport e corrige; sair da caixa (enviar fecha o teclado) = ele se forma de novo.
+  var MS_KB = 0;
+  function mesaTeclado(e) {
+    if (S.view !== 'mesa' || !ML.cena || !ML.cena.teclado) return;
+    var kb = window.visualViewport ? Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) : 0;
+    if (kb > 80) MS_KB = kb;
+    var naCaixa = e && e.type === 'focusin' ? !!(e.target.closest && e.target.closest('.cvz')) : e && e.type === 'focusout' ? false : kb > 80;
+    ML.cena.teclado(naCaixa ? (kb > 80 ? kb : MS_KB || innerHeight * 0.4) + 40 : 0);   // +40: a caixa mora 16 px acima do teclado, e o nome de baixo fica inteiro acima dela
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', mesaTeclado);
+  document.addEventListener('focusin', mesaTeclado); document.addEventListener('focusout', mesaTeclado);
   // entrar na Stella = a mesa nasce (e acende) de novo; sair = a cena se desfaz (sem 3D rodando escondido)
   AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
   AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
