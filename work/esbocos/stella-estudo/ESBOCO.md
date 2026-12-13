@@ -414,3 +414,6 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   nunca vistas, qualquer certa vale): ANTES 54,1% → DEPOIS 59,6%. 11 min de treino na nuvem. O PC: a placa pronta pelo Windows
   (D:\Stella\ferramentas\leitor\venv), mas a base (~1,1 GB) não baixou com a internet do dono — o treino fica na nuvem por ora.
   O completo (~55 mil aulas) levaria ~4 h aqui.
+- O TREINO COMPLETO (dono "sim, somente na nuvem", 13/12): 55.734 aulas, 3h28 de treino na nuvem. Exame (4.000 frases nunca vistas, qualquer
+  certa vale): ANTES 52,9% → DEPOIS 66,2%. Só português. O modelo treinado ficou na pasta de rascunho desta máquina (sai em até 30 dias):
+  falta um lugar fixo para ele, o espanhol, e ligar no leitor (isso muda o leitor: espera o dono).
