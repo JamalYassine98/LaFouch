@@ -3348,12 +3348,17 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .cvL[data-em]{touch-action:pan-y;transition:transform .25s var(--ease)}
 .cvz .cvL.cvArr{transition:none}
 .cvz .cvL.cvVai .tvB{box-shadow:0 0 0 1px var(--accent-fg)}
+/* a SETINHA de responder (o WhatsApp): mora à esquerda do balão, fora da vista; vem junto com o dedo, aparece e cresce até o ponto de responder */
+.cvz .cvL[data-em]{position:relative}
+.cvz .cvL[data-em]::before{content:"";position:absolute;left:-40px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:color-mix(in srgb,var(--fg) 10%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8eef6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10a6 6 0 0 1 6 6v3'/%3E%3C/svg%3E") center/18px no-repeat;opacity:var(--rp,0);transform:scale(calc(.6 + var(--rp,0) * .4));pointer-events:none}
+.cvz .cvL.cvVai::before{background-color:var(--accent-fg)}
 .cvz .cvCita{display:block;min-width:0;padding:4px 8px;margin:0 0 4px;border-left:3px solid var(--accent-fg);border-radius:8px;background:color-mix(in srgb,var(--fg) 6%,transparent);font-size:13px;line-height:1.35;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvz .tvB .cvCita{cursor:pointer}
 .cvz .cvCita b{display:block;font-weight:600;color:var(--accent-fg);overflow:hidden;text-overflow:ellipsis}
-.cvz .cvCitaCx{display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvCitaCx{display:flex;align-items:center;gap:4px;padding:0 0 0 8px;border-radius:16px;border:1px solid var(--line);background:var(--bg)}   /* o fundo da caixa (dono 13/12 02:01: "a cor está estranha" — eram dois cinzas) */
 .cvz .cvCitaCx[hidden]{display:none}
-.cvz .cvCitaCx .cvCita{flex:1;margin:4px 0}
+.cvz .cvCitaCx .cvCita{flex:1;margin:4px 0;background:none}
+.cvz.cvCitando:not(.aberta) .cvCard,.cvz.cvComFoto:not(.aberta) .cvCard{display:none}   /* fechada: o que vai junto ocupa o lugar do cartão (dono 02:02: "ficam em conflito") */
 .cvz .cvCitaX{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;background:none;color:var(--mute);border-radius:50%}
 .cvz .cvJunto{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px}
 .cvz:not(.aberta) .cvJunto{left:16px;right:72px}
@@ -3365,7 +3370,7 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
    no balão, a foto ocupa a largura dele, com o canto do balão, e o texto vira a legenda */
 .cvz .cvFoto{position:absolute;right:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
 .cvz .cvCampo:has(.cvFoto) input{padding-right:52px}
-.cvz .cvFotoCx{display:flex;align-items:center;gap:12px;height:64px;padding:0 0 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.cvz .cvFotoCx{display:flex;align-items:center;gap:12px;height:64px;padding:0 0 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
 .cvz .cvFotoCx[hidden]{display:none}
 .cvz .cvMini{width:48px;height:48px;flex:none;object-fit:cover;border-radius:8px}
 .cvz .cvFotoTx{flex:1;min-width:0}.cvz .cvFotoTx b{display:block;font-size:13px;font-weight:600;color:var(--accent-fg)}
@@ -3418,12 +3423,14 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .cvCl.dig{color:var(--accent-fg)}
 .cvz .cvTx{display:flex;align-items:center;gap:6px;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cvz .cvNl{flex:none;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--accent-fg);color:var(--bg);font-style:normal;font-size:11px;font-weight:700;display:grid;place-items:center;animation:cvPula .36s var(--ease) both}
-.cvz .cvCard.entra{animation:cvSobe .36s var(--ease) both}
-.cvz .cvTx.entra{animation:cvSobe .36s var(--ease) both}
+.cvz .cvCard.entra{animation:cvSobe .36s var(--ease) backwards}
+.cvz .cvTx.entra{animation:cvSobe .36s var(--ease) backwards}
 .cvz .cvTx.sai{position:absolute;left:0;right:24px;animation:cvSai .36s var(--ease) both}
-.cvz.aberta .tvPainel.cresce{transform-origin:50% 100%;animation:cvCresce .36s var(--ease) both}
+/* as ENTRADAS só animam a chegada e soltam (backwards, nunca both): com both a animação segurava o transform para sempre e o dedo não movia
+   nem a janela nem o balão (dono 13/12 02:01: "o swipe não acompanha o dedo") */
+.cvz.aberta .tvPainel.cresce{transform-origin:50% 100%;animation:cvCresce .36s var(--ease) backwards}
 .cvz.aberta .tvPainel.encolhe{transform-origin:50% 100%;animation:cvCresce .36s var(--ease) reverse both}
-.cvz .tvLista .nasce{animation:cvSobe .36s var(--ease) both}
+.cvz .tvLista .nasce{animation:cvSobe .36s var(--ease) backwards}
 .cvz .tvPainel.arrasta{transition:none}.cvz .tvPainel.volta{transition:transform .36s var(--ease)}   /* arrastar: a janela segue o dedo; soltou sem fechar = volta na curva do app */
 .cvz .cvAlca{touch-action:none}.cvz .tvTopo{touch-action:none}
 @keyframes cvSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

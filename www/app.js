@@ -602,7 +602,8 @@
   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
   var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
-  var CV_VISTO = 'lf_cvVisto';   // até quando o dono já viu as Conversas (o não lido do cartão)
+  var CV_VISTO = 'lf_cvVisto';
+  var CV_FICA = 12000;   // quanto a fala nova fica no cartão (12 s: dá para ler duas linhas com calma; depois ele some — dono 13/12 02:02)   // até quando o dono já viu as Conversas (o não lido do cartão)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // O OUVIDO do modo conversa — um jeito só para a conversa, o aparelho certo por baixo (conserto 10/12, dono: "apertar [o microfone]
@@ -761,12 +762,19 @@
       var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
       var h = (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
+      // O CARTÃO SOME DEPOIS DE UM TEMPO (dono 13/12 02:02: "deveria desaparecer depois de um tempo"): cada fala nova fica CV_FICA e sai;
+      // quem está digitando fica enquanto digita; a próxima fala o traz de volta. As Conversas continuam no ícone da caixa.
+      var chave = u.pensando ? 'p' : u.de + '|' + (u.em || '') + '|' + u.texto;
+      if (card._sumiu === chave) { card.hidden = true; card._h = ''; }
+      else {
       if (card.hidden) { card.hidden = false; if (!REDUCED) { card.classList.remove('entra'); void card.offsetWidth; card.classList.add('entra'); } }
+      if (card._chave !== chave) { card._chave = chave; clearTimeout(api.somem); if (!u.pensando) api.somem = setTimeout(function () { card._sumiu = chave; api.ultima(); }, CV_FICA); }
       if (card._h !== h) {   // a fala nova: a velha sobe e some, a nova entra por baixo; o não lido salta
         var velha = card._h && card.querySelector('.cvTx');
         var tro = velha && card._t !== (u.pensando ? 'p' : u.de + '|' + u.texto);
         card.innerHTML = h; card._h = h; card._t = u.pensando ? 'p' : u.de + '|' + u.texto;
         if (tro && !REDUCED) { var n = card.querySelector('.cvTx'), cl = card.querySelector('.cvCl'); velha.classList.add('sai'); cl.insertBefore(velha, n); n.classList.add('entra'); setTimeout(function () { velha.remove(); }, 360); }
+      }
       }
       if (aberta) return;
       var ult = M.filter(function (m) { return m.de !== 'sistema' && !m.pensando; }).pop();
@@ -867,11 +875,12 @@
       if (resp.lado === null && Math.abs(dx) + Math.abs(dy) > 8) resp.lado = Math.abs(dx) > Math.abs(dy) * 1.5 && dx > 0;
       if (!resp.lado) return;
       resp.dx = Math.max(0, Math.min(dx, 72)); resp.b.classList.add('cvArr'); resp.b.style.transform = 'translateX(' + resp.dx + 'px)';
+      resp.b.style.setProperty('--rp', Math.min(1, resp.dx / 56).toFixed(2));   // a setinha de responder nasce atrás do balão (o WhatsApp)
       if ((resp.dx >= 56) !== resp.b.classList.contains('cvVai')) { resp.b.classList.toggle('cvVai'); if (resp.dx >= 56) try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} }
     }, { passive: true });
     if (o.responde) lista.addEventListener('touchend', function () {
       if (!resp) return; var b = resp.b, vai = resp.lado && resp.dx >= 56; resp = null;
-      b.classList.remove('cvArr', 'cvVai'); b.style.transform = '';
+      b.classList.remove('cvArr', 'cvVai'); b.style.transform = ''; b.style.removeProperty('--rp');
       if (vai) api.responde(api.msgs.filter(function (k) { return k.em === b.dataset.em && k.de !== 'dono'; })[0] || null);
     });
     c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada; numa foto, ela abre grande
@@ -2916,9 +2925,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 702;
+  var APP_BUILD = 703;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.6'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.7'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -23838,8 +23847,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
   function mesaLimite() {
     var z = document.querySelector('.cvz'); if (!z || z.hidden) return 0;
-    var y = Infinity, c = z.querySelector('.cvCard'), i = z.querySelector('input');
-    var rc = c && !c.hidden ? c.getBoundingClientRect() : null; if (rc && rc.height > 0) y = Math.min(y, rc.top);   // (fixo na tela: offsetParent é sempre null)
+    // tudo o que mora em cima da caixa: o cartão da fala e o que vai junto (a citação, a foto — dono 13/12 02:02); o que não aparece mede 0
+    var y = Infinity, i = z.querySelector('input[type=text]');
+    z.querySelectorAll('.cvCard, .cvJunto > div').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height > 0) y = Math.min(y, r.top); });   // (fixo na tela: offsetParent é sempre null)
     if (i) y = Math.min(y, i.getBoundingClientRect().top - 12);
     return y === Infinity ? 0 : y;
   }
@@ -23957,8 +23967,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
       // de pé no PC · NA NUVEM (a marca viva: renovada há menos de 90 s, a mesma regra da função) · fora do ar; os do app, de pé com o app
       var p = pres[r[0]] || {}, pc = !!(p.pc && p.pc.on), nv = !!(p.nuvem && p.nuvem.on && Date.now() - (+p.nuvem.visto || 0) < 90000);
-      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !(pc || nv) : false;
-      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+      // o ARGUS nunca está fora do ar (dono 13/12 01:58: "não faz sentido"): sem o PC e sem a nuvem acordada, ele DORME — a mensagem
+      // acorda a nuvem (functions/stellamesa.js, decide → 'liga'). Fora do ar é só quem ainda não atende (a Laulinet)
+      var fora = r[0] === 'laulinet' ? !(pc || nv) : false, dorme = r[0] === 'argus' && !(pc || nv);
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : dorme ? 'dormindo' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
     });
   }
   function mesaLab(por) {

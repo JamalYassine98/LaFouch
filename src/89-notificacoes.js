@@ -255,8 +255,9 @@
   // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
   function mesaLimite() {
     var z = document.querySelector('.cvz'); if (!z || z.hidden) return 0;
-    var y = Infinity, c = z.querySelector('.cvCard'), i = z.querySelector('input');
-    var rc = c && !c.hidden ? c.getBoundingClientRect() : null; if (rc && rc.height > 0) y = Math.min(y, rc.top);   // (fixo na tela: offsetParent é sempre null)
+    // tudo o que mora em cima da caixa: o cartão da fala e o que vai junto (a citação, a foto — dono 13/12 02:02); o que não aparece mede 0
+    var y = Infinity, i = z.querySelector('input[type=text]');
+    z.querySelectorAll('.cvCard, .cvJunto > div').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.height > 0) y = Math.min(y, r.top); });   // (fixo na tela: offsetParent é sempre null)
     if (i) y = Math.min(y, i.getBoundingClientRect().top - 12);
     return y === Infinity ? 0 : y;
   }
@@ -374,8 +375,10 @@
       var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
       // de pé no PC · NA NUVEM (a marca viva: renovada há menos de 90 s, a mesma regra da função) · fora do ar; os do app, de pé com o app
       var p = pres[r[0]] || {}, pc = !!(p.pc && p.pc.on), nv = !!(p.nuvem && p.nuvem.on && Date.now() - (+p.nuvem.visto || 0) < 90000);
-      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !(pc || nv) : false;
-      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+      // o ARGUS nunca está fora do ar (dono 13/12 01:58: "não faz sentido"): sem o PC e sem a nuvem acordada, ele DORME — a mensagem
+      // acorda a nuvem (functions/stellamesa.js, decide → 'liga'). Fora do ar é só quem ainda não atende (a Laulinet)
+      var fora = r[0] === 'laulinet' ? !(pc || nv) : false, dorme = r[0] === 'argus' && !(pc || nv);
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : dorme ? 'dormindo' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
     });
   }
   function mesaLab(por) {
