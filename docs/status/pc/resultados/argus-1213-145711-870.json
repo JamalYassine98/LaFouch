@@ -17,8 +17,11 @@
  "motores": {
   "argus-1213-145711-870": "haiku"
  },
- "estado": "rodando",
+ "estado": "erro",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "resumo": "PARA O DONO: O mapa vivo da versão 703 não foi feito, porque esta sessão do computador não tem permissão de baixar o app publicado do Teste, e nada foi mudado. Para seguir, é preciso liberar esse acesso à internet para a sessão, ou deixar o pacote da versão 703 já baixado na pasta dela. — TÉCNICO: o olho RETRATOS (opus) teve o `curl -sSfL https://lafouch-teste.web.app/www-703.zip` recusado pela permissão, junto com o primeiro comando que baixava, descompactava e escolhia a porta. Por isso o explorador `mapa-vivo` não rodou, `work/stella/robos/argus/dados/mapa_vivo_app.json` ficou como estava, e não houve commit nem push em main. A pasta temporária foi criada e apagada. A árvore está limpa (só a conferência solta) e o ramo continua em `lf-pc/argus/argus-1213-145711-870`. A conferência deu \"passou: false\" e pediu para subir de motor, mas o opus já é o degrau mais alto e o bloqueio é de permissão. É o mesmo problema dos pedidos da escola (sem acesso a `/mnt/d` e `/mnt/c`). Precisa do dono ou do plantão: abrir a sessão sem janela com a rede para `lafouch-teste.web.app` e as pastas de fora liberadas, ou pôr o `www-703.zip` em `work/tmp-mapa-703/`. Depois é reenviar o mesmo pedido.",
+ "fim": "2026-12-13 14:58:38",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py); número sem fonte (703): confirme no degrau de cima e rode de novo com --compara"
 }
