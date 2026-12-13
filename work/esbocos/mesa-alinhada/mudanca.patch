@@ -72,10 +72,10 @@ index 1ac444d24..924a24754 100644
      if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
      var vai = function (m) {
 diff --git a/src/89a-sala-argus.js b/src/89a-sala-argus.js
-index a62da8f4e..118e6de47 100644
+index a62da8f4e..1a4c5b9d6 100644
 --- a/src/89a-sala-argus.js
 +++ b/src/89a-sala-argus.js
-@@ -70,39 +70,47 @@
+@@ -70,39 +70,48 @@
    }
    // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
    function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
@@ -86,7 +86,8 @@ index a62da8f4e..118e6de47 100644
 +    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
 +  });
 +  // AS CENAS DO ROSTO NO ESCRITÓRIO (mapa das cenas do Argus, aprovado 02/12 17:28; o aro aprovado da corrente, work/esbocos/argus-aro-3d):
-+  // em repouso = calmo · rodada = conferindo (o aro gira) · o dono entra = Virando para ele · escreve = Ouvindo → atenção até a resposta
++  // em repouso = calmo · rodada = conferindo (o aro gira) · escreve = Ouvindo → atenção até a resposta (o Virando está REPROVADO — a
++  // sombra fica bugada — e só faria sentido na mesa, olhando para o centro: dono 12/12 23:11)
 +  // · responde = Falando · não conseguiu = Preocupado. As de laço tocam até mudar o estado; as outras tocam uma vez e passam à seguinte.
 +  var SA_LACO = { calmo: 1, conferindo: 1, atencao: 1 };
 +  function salaCena(lista) { S.saCena = lista[0] || ''; S.saCenaFila = lista.slice(1); if (S.view === 'argus') renderSalaArgus(); }
@@ -144,19 +145,6 @@ index a62da8f4e..118e6de47 100644
      var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
    }
    // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
-diff --git a/src/89b-sala-argus-vivo.js b/src/89b-sala-argus-vivo.js
-index 116d455b1..96e77dfb9 100644
---- a/src/89b-sala-argus-vivo.js
-+++ b/src/89b-sala-argus-vivo.js
-@@ -71,6 +71,8 @@
-   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
-   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
-   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
-+  // o dono ENTRA no escritório (vindo de fora dele, não das telas do próprio Argus) = ele vira para o senhor (mapa das cenas, 02/12 17:28)
-+  AO_ABRIR.argus = function () { saLiga(); if (['argcam', 'argfotos', 'argpend'].indexOf(S.view) < 0) { S.saCena = 'virando'; S.saCenaFila = []; } };
-   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
-   function saSemRodada() {
-     if (!CANAL_NUVEM_TESTE) return 'o ao vivo do Argus é só do LaFouch Teste';
 diff --git a/src/97w-guardiao.js b/src/97w-guardiao.js
 index a66df822c..644db760a 100644
 --- a/src/97w-guardiao.js
@@ -172,7 +160,7 @@ index a66df822c..644db760a 100644
    ACT.saFt = function (k) { S.saFt = k === 'cmp' ? 'cmp' : 'um'; render(); };
    ACT.saFi = function (i) { S.saFi = +i ? 1 : 0; render(); };
 diff --git a/www/app.js b/www/app.js
-index 34f1f70d2..e5fcc7d24 100644
+index 34f1f70d2..9344a06ff 100644
 --- a/www/app.js
 +++ b/www/app.js
 @@ -23692,8 +23692,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
@@ -244,7 +232,7 @@ index 34f1f70d2..e5fcc7d24 100644
      var robos = mesaRobos(por), sem3D = !window.WebGLRenderingContext;
      if (sem3D) { caixa.classList.add('msParado'); return; }   // sem 3D: a mesa parada (as linhas e os nomes continuam no HTML)
      var vai = function (m) {
-@@ -23899,39 +23920,47 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+@@ -23899,39 +23920,48 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
    }
    // a pílula do estado, ao lado do nome (discreta, na linha dele): o mesmo lugar nos dois momentos
    function saEstado(r, roda, nt) { return r && saSelo(r) ? ['ok', 'Selo dado'] : roda ? ['', 'Conferindo'] : nt ? ['', 'Trabalhando'] : ['', 'Em repouso']; }
@@ -255,7 +243,8 @@ index 34f1f70d2..e5fcc7d24 100644
 +    Array.prototype.forEach.call(document.querySelectorAll('video[autoplay][loop]'), function (v) { if (v.paused && v.isConnected) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
 +  });
 +  // AS CENAS DO ROSTO NO ESCRITÓRIO (mapa das cenas do Argus, aprovado 02/12 17:28; o aro aprovado da corrente, work/esbocos/argus-aro-3d):
-+  // em repouso = calmo · rodada = conferindo (o aro gira) · o dono entra = Virando para ele · escreve = Ouvindo → atenção até a resposta
++  // em repouso = calmo · rodada = conferindo (o aro gira) · escreve = Ouvindo → atenção até a resposta (o Virando está REPROVADO — a
++  // sombra fica bugada — e só faria sentido na mesa, olhando para o centro: dono 12/12 23:11)
 +  // · responde = Falando · não conseguiu = Preocupado. As de laço tocam até mudar o estado; as outras tocam uma vez e passam à seguinte.
 +  var SA_LACO = { calmo: 1, conferindo: 1, atencao: 1 };
 +  function salaCena(lista) { S.saCena = lista[0] || ''; S.saCenaFila = lista.slice(1); if (S.view === 'argus') renderSalaArgus(); }
@@ -313,16 +302,7 @@ index 34f1f70d2..e5fcc7d24 100644
      var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
    }
    // PENDÊNCIAS (lugar ›, "‹ Argus"; dono 08/12: "a aba de pendências ter tela própria"): o que falta com o Argus. Os AVISOS entram
-@@ -24062,6 +24091,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
-   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
-   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
-   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
-+  // o dono ENTRA no escritório (vindo de fora dele, não das telas do próprio Argus) = ele vira para o senhor (mapa das cenas, 02/12 17:28)
-+  AO_ABRIR.argus = function () { saLiga(); if (['argcam', 'argfotos', 'argpend'].indexOf(S.view) < 0) { S.saCena = 'virando'; S.saCenaFila = []; } };
-   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
-   function saSemRodada() {
-     if (!CANAL_NUVEM_TESTE) return 'o ao vivo do Argus é só do LaFouch Teste';
-@@ -46279,9 +46310,6 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
+@@ -46279,9 +46309,6 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
    // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)
    ACT.saOlho = function (n) { n = +n; if (!(n >= 1 && n <= 8)) return; S.saVez = n; return ACT.view('argcam'); };
    // Fotos do aviso: tocar numa foto do aviso abre as duas (a tocada primeiro); a escolha de dois lados troca o jeito de ver
@@ -343,7 +323,7 @@ deleted file mode 100644
 index b5b4a7825..000000000
 Binary files a/www/img/stella/vida/argus-ouvindo.mp4 and /dev/null differ
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index c66ecd697..bcaff9896 100644
+index c66ecd697..13c391878 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -27,7 +27,7 @@ let pronta = false; const ro = new ResizeObserver(tamanho); ro.observe(caixa);
@@ -370,10 +350,10 @@ index c66ecd697..bcaff9896 100644
  const COR_P = { a: new THREE.Color(0xffd24a), u: new THREE.Color(0xff4a4a), o: new THREE.Color(0xffffff) };
 -const RX = 1.92 * sx, RZ = 2.02 * sz, Y0 = TOPO + 0.42;     // sentados na borda da mesa, o fundo bem afastado do holograma
 +const Y0 = TOPO + 0.04;     // sentados na borda da mesa (o pé do retrato no tampo, dono 22:16), o fundo bem afastado do holograma
-+// OS LUGARES (dono 12/12 22:56: "os retratos podiam ter melhor espaçamento em volta da mesa"): simétricos em espelho; a roda mais funda
-+// (RZ: as três fileiras — fundo, lados, frente — com espaço para o retrato E o nome) e os do fundo um pouco mais abertos (os nomes saem
-+// de cima do feixe do holograma). A linha vai até embaixo do retrato, ou até a borda do tampo quando ele está além.
-+const LUGAR = [-125, -55, -8, 65, 115, 188];
++// OS LUGARES (dono 12/12 22:56–23:12: "melhor espaçamento em volta da mesa"; "o espaçamento entre os retratos não está simétrico"): a
++// MESMA distância NA TELA entre um retrato e o próximo, em espelho — medida na roda vista pela câmera (o comprimento da borda na tela
++// dividido em 6 partes iguais, a partir do fundo; igual em 360×780, 412×828 e 768×1024). Ordem: Semp, Titan, Elia, Lulinet, Laulinet, Argus.
++const LUGAR = [-120, -60, 8.5, 67.5, 112.5, 171.5];
  // O MODO CONVERSA (dono 05/12 22:31, prévia aprovada "gostei"): enquanto o dono fala, o GLOBO pulsa com a voz — uma aura e um anel de
  // luz em volta dele, do tamanho do volume (ouve(nível, ligado)); sem fala, ficam apagados. Acompanham o globo como o botão dele.
  const aura = document.createElement('span'); aura.className = 'msAura'; aura.innerHTML = '<i></i>'; aura.setAttribute('aria-hidden', 'true'); op.rotulos.appendChild(aura);
@@ -436,11 +416,12 @@ index c66ecd697..bcaff9896 100644
 -  const hal = halo(1.0, fora ? 0.05 : (b.estado === 'urgente' ? 0.3 : b.estado === 'quieto' ? 0.07 : 0.16), cor); hal.position.copy(pos); cena.add(hal);
 +  const hal = halo(1.0, brilho(b), cor); hal.position.copy(pos); cena.add(hal);
    // o canal: pelo tampo até o projetor (a parte que sobe é a luz do projetor, comum a todos); grossura = assuntos abertos
-   const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
+-  const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
 -  const cn = canal(chao, centroMesa.clone(), larg, cor, fora, 0); canais.push(cn);
 -  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id; el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
 -  const sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
 -  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : '')); rots.appendChild(el);
++  const larg = 0.03;   // a MESMA grossura para todos (dono 12/12 23:11: "padronizar a espessura dos fios"); quantos assuntos, o número ao lado do nome diz
 +  const cn = canal(chao, centroMesa.clone(), larg, cor, fora, new THREE.Vector3(px * 0.35, 0, pz)); canais.push(cn);   // chega de lado
 +  const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id;
 +  rotulo(el, b); rots.appendChild(el);
