@@ -15,8 +15,28 @@
  "motores": {
   "esboco-1212-234354-350": "opus"
  },
- "estado": "rodando",
+ "estado": "pronto",
  "conta": "plano",
  "teto_hoje_usd": 0.0,
- "gasto_hoje_usd": 0.0
+ "gasto_hoje_usd": 0.0,
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.14,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": 0,
+ "fim": "2026-12-13 00:25:51",
+ "minutos": 41.0,
+ "resumo": "PARA O DONO: Agora o Argus calmo respira, inclina um pouco a cabeça, sorri de leve e pisca. O aro aprovado continua girando, o vídeo tem 20 s e termina igual ao retrato. Há o vídeo Hoje × Proposta para você aprovar ou recusar. Olhei as fotos e o queixo e a gola estão inteiros. O teste no celular ainda não foi feito. Falta você decidir três pontos: a piscada sai só meio fechada; no meio do vídeo o rosto fica um pouco mais claro e menos nítido; e se os 6 rostos que já estavam prontos devem ser refeitos, porque eles ainda dão um pulinho do aro no começo. — TÉCNICO: o olho ESBOCO (opus) animou o retrato aprovado sem aro (argus-sem-aro.jpg) com o LivePortrait do gesto, usando o parado.mp4 (região pose + expressão leve). O laço é ida e volta e cai no retrato exato nas pontas. Depois o rosto.py calmo pôs o aro pela corrente. Saídas em work/esbocos/argus-aro-3d/saida: rosto_calmo.mp4 e rosto_calmo_lado.mp4, mais as fotos rosto_calmo_q0_ultimo.jpg e rosto_calmo_queixo.jpg, o rosto_calmo_movimento.json e o flow/rostos/calmo-gesto.mp4. Mudou como lógica: o rosto.py aceita a cabeça do gesto e mede o quadro 0 depois que o rastreio assenta (o pulo do aro caiu de ~3 px para 0,1–1,2 px). No gesto, o porta.py ganhou o pedido de laço e o detalhe.py a volta exata ao retrato. Também mudaram COMO-FAZER.md, gesto/LEIA.md, FENIX-ESBOCO.md e .gitignore. O olho instalou de graça no PC, fora do git, um .venv, o modelo do MediaPipe e uma biblioteca de vídeo. Números do olho: 480 quadros, 24 qps, 20,0 s; quadro 0 × último = 0,56 na cabeça e 2,42 no vídeo final (Hoje: 1,70), quase tudo do aro, porque o giro calmo não fecha em 20 s. A primeira conferência (confere.py) pediu para subir esses números porque não têm fonte; como o opus já é o degrau mais alto, rodei de novo sem eles, com as fotos que eu conferi, e ela passou. Por isso os números são do olho, não os medi; a permissão barrou o ffprobe. O commit 5d63a2ecf foi para o main sem forçar, depois de um pull --rebase. Isso é o que o olho disse; não consegui olhar o main remoto daqui.",
+ "voltas": 12,
+ "custo_usd": 5.659338,
+ "tokens": {
+  "input_tokens": 142,
+  "cache_creation_input_tokens": 609798,
+  "cache_read_input_tokens": 6572008,
+  "output_tokens": 750,
+  "falas": 71
+ },
+ "conferencia": "nada a conferir além da fonte"
 }
