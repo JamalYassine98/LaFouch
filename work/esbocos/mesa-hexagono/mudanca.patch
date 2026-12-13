@@ -49,7 +49,7 @@ index 262c98ee8..9cc3a5d66 100644
    AO_ABRIR.mesa = function () { ML.entra = true; pdLiga(); };
    AO_SAIR.mesa = function () { if (ML.cena) { ML.cena.destroi(); ML.cena = null; } setTimeout(pdDesliga, 0); };
 diff --git a/www/mesa-lab.mjs b/www/mesa-lab.mjs
-index adbfe951b..0e706d15b 100644
+index adbfe951b..4d53cdee5 100644
 --- a/www/mesa-lab.mjs
 +++ b/www/mesa-lab.mjs
 @@ -14,7 +14,8 @@ const fovV = () => 2 * Math.atan(Math.tan(FOV_H / 2) * H / W) * 180 / Math.PI;
@@ -115,7 +115,7 @@ index adbfe951b..0e706d15b 100644
    return { b, a, pos, ret, hal, el, chao, cn };
  });
  // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos
-+const TEC = { r: 0, alvo: 0, px: 0, t: 0 };   // o teclado (ver quadro)
++const TEC = { r: 0, m: 0, alvo: 0, px: 0, t: 0 };   // o teclado (ver quadro)
 +const varre = new THREE.Mesh(new THREE.TorusGeometry(0.75 * GLOBO, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0xbfeaff, transparent: true, opacity: 0, blending: ADD, depthWrite: false }));
 +varre.rotation.x = Math.PI / 2; varre.material.toneMapped = false; varre.visible = false; varre.renderOrder = 7; cena.add(varre);   // o anel de varredura do recolher
  const conversa = null;   // a linha entre dois só nasce de uma conversa real entre robôs (central da Stella)
@@ -133,7 +133,16 @@ index adbfe951b..0e706d15b 100644
  // OS DADOS EM SINERGIA: cada envio é um PACOTE que faz o caminho inteiro sem parar — do robô pela linha até a mesa central e, sem
  // pausa, subindo pelo laser até o globo (a ordem do dono faz o contrário: desce do globo e vai até o robô). Os envios ficam numa FILA:
  // cada um chega à mesa na SUA vez (1 s entre eles), então nunca dois andam no laser ao mesmo tempo — nenhum atropela o outro.
-@@ -253,7 +256,22 @@ R.forEach((b, i) => { const anel = aneis[i % 3], fase = (i < 3 ? 0 : Math.PI) +
+@@ -230,7 +233,7 @@ const FILA = [];   // os envios de verdade entram por envia(id, tipo); a fila gu
+ 
+ // a viagem de cada dado: pela linha (TL) → a lente do projetor toma a COR dele (LT) → o feixe acende e o dado sobe como um FLUXO de
+ // pedaços (FL) → a Stella compila (CP). Com 2,3 s entre os envios, cada fase acaba antes de a mesma fase do próximo começar.
+-const LT = 0.35, FL = 0.15, SOBE = 0.6, CP = 0.7;   // FL curto: o feixe não fica "carregando" (dono 11:16); a corrente toda ~0,7 s mais rápida   // em CORRENTE (dono 11:03): lente (LT) → feixe e fluxo (SOBE+FL) → compilação (CP) → orbe; tudo cabe nos 2,3 s até o próximo
++const LT = 0.35, FL = 0.15, SOBE = 0.9, CP = 0.7;   // FL curto: o feixe não fica "carregando" (dono 11:16); a corrente toda ~0,7 s mais rápida   // em CORRENTE (dono 11:03): lente (LT) → feixe e fluxo (SOBE+FL) → compilação (CP) → orbe; tudo cabe nos 2,3 s até o próximo
+ const CONVERSA = [];   // Titan e Argus conversando (pela linha entre os dois, fora do laser)
+ function pacote(cor) {
+   const g = new THREE.Group(); const k = halo(0.32, 0.95, cor); g.add(k);
+@@ -253,7 +256,25 @@ R.forEach((b, i) => { const anel = aneis[i % 3], fase = (i < 3 ? 0 : Math.PI) +
    n.material.color.copy(b.estado === 'fora' ? cor : NEUTRO); h.material.color.copy(n.material.color);
    orbes.push({ id: b.id, n, h, anel, fase, fora: b.estado === 'fora', base: cor.clone() }); });
  // o fluxo de dados no feixe: pedacinhos que sobem um atrás do outro
@@ -148,6 +157,9 @@ index adbfe951b..0e706d15b 100644
 +  h.material.toneMapped = false; h.scale.setScalar(0.17); h.visible = false; h.renderOrder = 8;
 +  // espalhados por TODA a área do holograma (dono 13/12 00:18): cada dígito tem o seu ângulo e a sua fração do raio do cone de luz
 +  h.userData = { ang: j * 2.39996, fr: Math.sqrt(((j * 37) % NF + 0.5) / NF), atraso: ((j * 53) % NF) / NF, troca: 0.18 + (j * 13 % 7) / 7 * 0.25 }; cena.add(h); return h; });
++const desfaz = [...Array(90)].map((_, j) => { const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: DIG[j % 2], color: new THREE.Color(0xbfeaff), transparent: true, blending: ADD, depthWrite: false, depthTest: false }));
++  const y = 1 - 2 * (j + 0.5) / 90, rr = Math.sqrt(1 - y * y), a = j * 2.39996, v = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr);
++  h.material.toneMapped = false; h.scale.setScalar(0.15); h.visible = false; h.renderOrder = 8; h.userData = { v, ini: (1 - y) / 2 * 0.5, d: j % 2 }; cena.add(h); return h; });   // os dígitos em que o globo se desfaz (a varredura passa de cima para baixo)
 +const RC0 = 0.13, RC1 = 0.85;   // o raio do cone de luz embaixo (na lente) e em cima (no globo) — o mesmo do cone
 +const noCone = (h, y, topo) => { const q = Math.max(0, Math.min(1, (y - TOPO) / Math.max(0.01, topo - TOPO))), r = (RC0 + (RC1 - RC0) * q) * h.userData.fr * 0.9;
 +  h.position.set(Math.cos(h.userData.ang) * r, y, Math.sin(h.userData.ang) * r); };
@@ -157,7 +169,7 @@ index adbfe951b..0e706d15b 100644
  function ondeEsta(pk, t) {          // onde o pacote está no tempo t (ou null se não está andando)
    if (pk.tipo === 'o') {            // a ordem: desce do globo (TU) e vai pela linha até o robô (TL)
      const d = ao(t - pk.hora); if (d > TU + TL) return null;
-@@ -268,8 +286,25 @@ const v3 = new THREE.Vector3();
+@@ -268,8 +289,34 @@ const v3 = new THREE.Vector3();
  const RITMO = 1.5;
  const quadro = (t0) => { const t = t0 / RITMO;
    const w = (k) => (t / P) * Math.PI * 2 * k;
@@ -165,27 +177,36 @@ index adbfe951b..0e706d15b 100644
 -  holo.scale.setScalar(GLOBO);   // sem o tremor (dono 11:10: "tira esse pulo que o orbe dá")
 +  // O TECLADO DA MESA (aprovado 03/12 10:14, mesa_teclado.mp4; refeito na mesa de hoje 12/12 23:56): o teclado abre = o holograma se
 +  // recolhe no projetor (a cruz primeiro) e a cena sobe junto, no mesmo movimento e na mesma curva; fecha (ao enviar) = ele se forma de
-+  // novo, a cruz por último. TEC.r anda de 0 a 1 no tempo do teclado do Android (0,3 s); a subida em px vem do tamanho de verdade do teclado.
++  // novo, a cruz por último. TEC.m (a mesa) anda no tempo do teclado do Android (0,3 s) e TEC.r (o holograma) com calma; a subida em px vem do tamanho de verdade do teclado.
 +  const agoraS = performance.now() / 1000, dt = Math.min(0.1, agoraS - (TEC.t || agoraS)); TEC.t = agoraS;
-+  TEC.r += Math.sign(TEC.alvo - TEC.r) * Math.min(Math.abs(TEC.alvo - TEC.r), dt / 0.3);   // 0,3 s: o tempo do teclado do Android
-+  const lisoT = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); }, rt = lisoT(TEC.r);
-+  const sobeNova = TEC.px * rt; if (Math.abs(sobeNova - SUBIDA) > 0.5) { SUBIDA = sobeNova; janela(); cam.updateProjectionMatrix(); }
-+  // O RECOLHER TECNOLÓGICO (dono 13/12 00:06: "uma animação mais tecnológica na hora que o holograma volta para dentro"): o globo é
-+  // PUXADO para a lente — estreita e se estica como fios de luz (scale y > x), os pontos são sugados antes, um ANEL DE VARREDURA desce
-+  // do globo até a lente e a lente dá um clarão ao guardar. Ao voltar, tudo ao contrário (a cruz por último).
-+  const estica = Math.sin(Math.PI * rt);
-+  holo.position.y = CENTRO.y + (BASE - CENTRO.y) * rt + Math.sin(w(1)) * 0.02 * (1 - rt);
-+  holo.scale.set(Math.max(0.001, GLOBO * (1 - rt) * (1 - 0.35 * estica)), Math.max(0.001, GLOBO * (1 - rt) * (1 + 1.1 * estica)), Math.max(0.001, GLOBO * (1 - rt) * (1 - 0.35 * estica)));
-+  pts.scale.setScalar(Math.max(0.001, 1 - lisoT(TEC.r / 0.6)));   // os pontos de luz são sugados primeiro (e voltam por último, antes da cruz)
-+  cruz.scale.setScalar(Math.max(0.001, lisoT((0.5 - TEC.r) / 0.5)));   // a cruz some primeiro e volta por último
-+  cone.scale.y = Math.max(0.001, 1 - rt); cone.position.y = TOPO + ALT * (1 - rt) / 2;
-+  varre.visible = TEC.r > 0.01 && TEC.r < 0.99; varre.position.y = CENTRO.y + 0.7 * GLOBO + (BASE - CENTRO.y - 0.7 * GLOBO) * rt;
-+  varre.scale.setScalar(Math.max(0.05, 1 - rt * 0.85)); varre.material.opacity = 0.9 * estica;
-+  lente.scale.setScalar(1 + 1.6 * Math.exp(-Math.pow((TEC.r - 0.93) / 0.06, 2)));   // o clarão da lente ao guardar
++  TEC.m += Math.sign(TEC.alvo - TEC.m) * Math.min(Math.abs(TEC.alvo - TEC.m), dt / 0.6);   // a mesa sobe com calma (0,6 s; dono 00:22) — o teclado do Android chega antes e a caixa já mora em cima dele
++  TEC.r += Math.sign(TEC.alvo - TEC.r) * Math.min(Math.abs(TEC.alvo - TEC.r), dt / 1.6);   // o holograma se desfaz com calma (1,6 s; dono 00:22: "extremamente rápida")
++  const lisoT = (q) => { q = Math.max(0, Math.min(1, q)); return q * q * (3 - 2 * q); };
++  const sobeNova = TEC.px * lisoT(TEC.m); if (Math.abs(sobeNova - SUBIDA) > 0.5) { SUBIDA = sobeNova; janela(); cam.updateProjectionMatrix(); }
++  // O RECOLHER TECNOLÓGICO (dono 13/12 00:06–00:22: "mais tecnológico", "cartunesco" não): o globo se DESFAZ EM DADOS — um anel de
++  // varredura desce por ele de cima para baixo e, por onde passa, a superfície vira 1 e 0 que caem na lente (os de cima primeiro); a
++  // cruz se apaga primeiro, o globo some por igual (sem esticar) e a lente dá um clarão ao guardar. Ao voltar, tudo ao contrário: os
++  // dígitos sobem da lente e montam o globo de baixo para cima, a cruz por último.
++  const vz = lisoT(TEC.r), gs = 1 - lisoT((TEC.r - 0.2) / 0.75);
++  // enquanto se desfaz, o globo fica NO MESMO LUGAR DA TELA (a cena sobe por baixo dele): desce no mundo o tanto que a câmera subiu
++  const pxU = Math.abs(v3.copy(CENTRO).project(cam).y - v3.set(CENTRO.x, CENTRO.y + 1, CENTRO.z).project(cam).y) * H / 2, desce = pxU > 0 ? SUBIDA / pxU : 0;
++  holo.position.y = CENTRO.y - desce + Math.sin(w(1)) * 0.02 * gs;
++  holo.scale.setScalar(Math.max(0.001, GLOBO * gs));
++  cruz.scale.setScalar(Math.max(0.001, lisoT((0.35 - TEC.r) / 0.35)));   // a cruz some primeiro e volta por último
++  cone.scale.y = Math.max(0.001, 1 - vz); cone.position.y = TOPO + ALT * (1 - vz) / 2;
++  const topoV = holo.position.y + 0.7 * GLOBO, baseV = holo.position.y - 0.7 * GLOBO;
++  varre.visible = TEC.r > 0.01 && TEC.r < 0.99; varre.position.y = topoV + (baseV - topoV) * Math.min(1, TEC.r / 0.8);
++  varre.scale.setScalar(Math.max(0.05, Math.sqrt(Math.max(0, 1 - Math.pow((varre.position.y - holo.position.y) / (0.7 * GLOBO), 2))))); varre.material.opacity = 0.9 * Math.sin(Math.PI * Math.min(1, TEC.r / 0.8));
++  desfaz.forEach(h => { const u = h.userData, p = lisoT((TEC.r - u.ini) / 0.45);   // u.ini: a hora em que a varredura passa por ele
++    if (p <= 0 || p >= 1) { h.visible = false; return; } h.visible = true;
++    const sx0 = u.v.x * 0.66 * GLOBO, sy0 = holo.position.y + u.v.y * 0.66 * GLOBO, sz0 = u.v.z * 0.66 * GLOBO;
++    h.position.set(sx0 * (1 - p), sy0 + (BASE - sy0) * p, sz0 * (1 - p)); h.material.opacity = Math.sin(Math.PI * p);
++    h.material.map = DIG[(u.d + Math.floor(p * 5)) % 2]; });
++  lente.scale.setScalar(1 + 1.6 * Math.exp(-Math.pow((TEC.r - 0.95) / 0.05, 2)));   // o clarão da lente ao guardar
    fios.rotation.y = w(1) * 0.25; fios.rotation.x = 0.35; pts.rotation.copy(fios.rotation); casca.rotation.y = -w(1) * 0.125;
    aneis.forEach((o, i) => { o.o.rotation.y = w(1) * 0.125 * (i + 1); });
    [nucleo, casca].forEach(m => m.material.uniforms.t.value = t); cone.material.uniforms.t.value = t; tampo.material.uniforms.t.value = t;
-@@ -288,19 +323,20 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -288,19 +335,20 @@ const quadro = (t0) => { const t = t0 / RITMO;
    pacotes.forEach(pk => { const d = ao(t - pk.hora); if (d < LT + FL + SOBE + 0.4 && (!vez || d < vez.d)) vez = { pk, d }; });   // a lente e o feixe: o envio na vez
    // a compilação: começa NO INSTANTE em que o feixe toca o globo (dono 11:16) e vai até o fim
    let comp = null; pacotes.forEach(pk => { if (pk.tipo === 'o') return; const cq = (ao(t - pk.hora) - LT - SOBE) / CP; if (cq > 0 && cq < 1.25) comp = { pk, cq }; });   // a compilação: vai até o fim
@@ -211,7 +232,7 @@ index adbfe951b..0e706d15b 100644
        cl.copy(AZ).lerp(cor, Math.max(0, Math.min(1, (e - SOBE) / 0.3))); if (e > FL + SOBE + 0.3) cl.copy(cor).lerp(AZ, Math.min(1, (e - FL - SOBE - 0.3) / 0.4));
      }
    } else cl.copy(AZ);
-@@ -308,7 +344,6 @@ const quadro = (t0) => { const t = t0 / RITMO;
+@@ -308,7 +356,6 @@ const quadro = (t0) => { const t = t0 / RITMO;
      bK = cq < 1 ? 1 : 1 - (cq - 1) / 0.25; bY = yG0 + (yG1 - yG0) * Math.min(1, cq);   // a faixa sobe até o topo e só então some
      [nucleo, casca].forEach(m => m.material.uniforms.bC.value.copy(cor)); recebe = Math.max(recebe, 0.6 * bK);
    }   // o orbe não reage durante a compilação: ele só ganha a cor no FIM (corrente, dono 11:03)
@@ -219,7 +240,7 @@ index adbfe951b..0e706d15b 100644
    const tK = comp ? Math.sin(Math.min(1, comp.cq / 1.25) * Math.PI) : 0;   // sobe e desce suave: só um toque da cor
    [nucleo, casca].forEach(m => { m.material.uniforms.bK.value = bK; m.material.uniforms.bY.value = bY; m.material.uniforms.tK.value = tK; });
    orbes.forEach((o, i) => { const b = o.boost || 0;
-@@ -354,6 +389,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
+@@ -354,6 +401,7 @@ document.addEventListener('visibilitychange', vis); THREE.DefaultLoadingManager.
  let prox = 0;   // a hora (no relógio da Mesa) em que o próximo envio pode chegar à mesa central
  return {
    fala(id) { FALA = id || null; if (!raf) anda(); },
