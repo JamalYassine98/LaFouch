@@ -1,7 +1,7 @@
   // A MESA DA STELLA — o BALÃO de quem fala (aprovado 03/12 08:40–09:09; parte 2 das Conversas, dono 05/12 22:39): a resposta do robô
   // no chat único (src/nucleo/chat-unico.js) aparece em BALÃO no lugar dele — quem fala cresce e o aro acende (a cena), o balão nunca
   // cobre outro retrato (sobe até ficar livre). A conversa em si é a do chat único (saíram a do escritório e a da Mesa, 08/12).
-  function msBalao(m) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce)
+  function msBalao(m, parado) {   // o balão em cima do retrato de quem falou; null = a vez do dono (sai o balão, ninguém cresce); parado = já nasceu (a tela redesenhou): volta sem animar
     var velho = document.getElementById('msBalao'), cena = typeof ML === 'object' && ML.cena;
     if (cena && cena.fala) cena.fala(m ? m.de : null);
     if (!m) { if (velho) velho.remove(); return true; }
@@ -15,7 +15,8 @@
       caixa.querySelector('.msRots').appendChild(b);
       // as letras chegam como a fala (≈ 40 por segundo; reduzir movimento = de uma vez): o balão cresce junto, preso pela BASE (sobe)
       var sp = b.querySelector('span'), tx = m.texto, n = 0;
-      if (!REDUCED) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
+      if (parado) b.classList.add('parado');
+      if (!REDUCED && !parado) (function letra() { if (!b.isConnected) return; n = Math.min(tx.length, n + 2); sp.textContent = tx.slice(0, n); msPoe(b, rot, caixa); if (n < tx.length) setTimeout(letra, 50); })();
       else sp.textContent = tx;
     }
     // a cena põe os nomes no lugar a cada quadro: o balão se ajeita no próximo quadro (e no seguinte, quando a cena acabou de nascer)

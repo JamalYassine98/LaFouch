@@ -161,7 +161,8 @@ const seats = R.map((b, i) => {
   const larg = 0.018 + Math.min(b.n, 10) * 0.004;   // grossura = quantos assuntos abertos
   const cn = canal(chao, centroMesa.clone(), larg, cor, fora, 0); canais.push(cn);
   const el = document.createElement('button'); el.type = 'button'; el.dataset.act = 'msVer'; el.dataset.id = b.id; el.className = 'rot' + (b.estado === 'urgente' ? ' urg' : '') + (fora ? ' fora' : '');
-  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (fora ? '<i>fora do ar</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (fora ? ', fora do ar' : '')); rots.appendChild(el);
+  const sub = b.sub || (fora ? 'fora do ar' : '');   // onde ele está, embaixo do nome ("na nuvem" · "fora do ar"), o app diz
+  el.innerHTML = '<b>' + b.nome + '</b> <s>· ' + (b.n || '—') + '</s>' + (sub ? '<i>' + sub + '</i>' : ''); el.setAttribute('aria-label', b.nome + (b.n ? ', ' + b.n : '') + (sub ? ', ' + sub : '')); rots.appendChild(el);
   return { b, a, pos, ret, hal, el, chao, cn };
 });
 // os dois conversando (Titan pedindo um número ao Argus): a linha ENTRE os dois acende, com pulsos nos dois sentidos

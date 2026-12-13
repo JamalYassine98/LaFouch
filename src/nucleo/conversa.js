@@ -1,13 +1,12 @@
   // ===== A CONVERSA — UM COMPONENTE SÓ (dono 03/12 08:40: "uma caixa de conversa única"; 05/12 17:19: "é o mesmo chat") =====
   // O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar): UMA conversa para o app inteiro (src/nucleo/chat-unico.js diz com
-  // quem se fala e para onde vai). Dois estados — sai o botão redondo ("na janela de conversas eu já falo com o robô"):
-  //   FECHADA: a BARRA presa embaixo em todas as telas (a tela reserva o lugar dela: nunca cobre um botão);
-  //   ABERTA: a janela "Conversas" com a caixa DENTRO dela (uma peça só); abre na última mensagem, sobe com o teclado, fecha no ⌄, Esc ou fora.
-  // A caixa: o ÍCONE DE CONVERSAS no começo (um toque abre a janela "Conversas": hoje inteira + as anteriores ⌄; puxar a caixa para
-  // cima também abre — aprovado 03/12 09:09, opção A), o campo "Fale com …" com o MICROFONE dentro e o enviar redondo ao lado.
-  // FECHADA: a sua mensagem fica logo acima da caixa até alguém responder; a resposta aparece em BALÃO no lugar de quem falou
-  // (o.fala(m) devolve true quando a tela tem esse lugar: a câmera na Reunião, o robô na Stella) — senão, acima da caixa, com o nome.
-  // Padrão de TODAS as conversas (dono 05/12 22:21–22:28: "padronizar o chat da Stella com o chat flutuante").
+  // quem se fala e para onde vai). O CHAT NOVO (aprovado 12/12 20:52, work/esbocos/chat-novo): no jeito do WhatsApp, com o tema LaFouch.
+  //   FECHADA: a BARRA é do dono — o ícone de Conversas · o campo · o BOTÃO REDONDO (o microfone com o campo vazio; com texto, o Enviar);
+  //            acima dela, o CARTÃO DA CONVERSA (quem falou por último, a fala, a hora, o não lido; trabalhando = os pontinhos e o passo);
+  //            tocar no cartão (ou puxar a barra para cima) abre as Conversas. A tela reserva o lugar dos dois (nunca cobrem um botão).
+  //   ABERTA: a janela "Conversas" quase da tela inteira, com a caixa DENTRO; fecha só pela ALÇA (arrastar para baixo), tocando fora,
+  //           Esc ou o voltar do celular (dono 12/12 20:53: sai a seta). O cartão cresce e vira a janela; fechar, ela encolhe de volta.
+  // A resposta nova sai de onde quem fala está (o.fala: o balão do robô na Stella, a câmera, o ponteiro) — UMA vez (chat-unico decide).
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
   // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
@@ -17,6 +16,10 @@
   //      lingua() (a língua em que o microfone ouve: a da conversa) }
   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
+  var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
+  var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
+  var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
+  var CV_VISTO = 'lf_cvVisto';   // até quando o dono já viu as Conversas (o não lido do cartão)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   // O OUVIDO do modo conversa — um jeito só para a conversa, o aparelho certo por baixo (conserto 10/12, dono: "apertar [o microfone]
@@ -72,19 +75,27 @@
     var c = document.getElementById(o.id);
     if (c && c._cv) return c._cv;
     c = document.createElement('div'); c.id = o.id; c.className = 'cvz';
-    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><b>Conversas</b>' +
-      (o.som ? '<button type="button" class="cvSom"></button>' : '') +
-      '<button type="button" class="tvFecha" aria-label="Fechar as conversas">' + CV_ICO('M6 9l6 6 6-6') + '</button></div><div class="tvLista" aria-live="polite"></div></section>' +
-      '<div class="cvUlt" aria-live="polite"></div>' +
+    c.innerHTML = '<div class="tvFundo"></div><section class="tvPainel" role="dialog" aria-label="Conversas"><span class="cvAlca" aria-hidden="true"></span><div class="tvTopo"><span class="cvG">' + CV_GLOBO + '</span>' +
+      '<span class="cvTit"><b>Conversas</b><small class="cvEst"></small></span>' + (o.som ? '<button type="button" class="cvSom"></button>' : '') + '</div><div class="tvLista" aria-live="polite"></div></section>' +
+      '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
       '<form class="tvCx"><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
-      '<button type="button" class="cvMic" aria-label="Falar em vez de escrever">' + CV_ICO(CV_MIC) + '</button></span>' +
-      '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO('M5 12h14M13 6l6 6-6 6') + '</button></form>';
-    var api = { el: c, msgs: [] };
-    var inp = c.querySelector('input');
+      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></span>' +
+      '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
+    var api = { el: c, msgs: [], nAnt: 0 };
+    var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
+    try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
+    // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
     api.abre = function (sim) {
-      c.classList.toggle('aberta', !!sim); document.documentElement.classList.toggle('tvTrava', !!sim);
-      if (sim) { api.desenha(); api.teclado(); } else inp.blur();
+      clearTimeout(api.fecha);
+      if (sim) {
+        c.classList.add('aberta'); document.documentElement.classList.add('tvTrava'); pn.classList.remove('encolhe');
+        if (!REDUCED) { pn.classList.remove('cresce'); void pn.offsetWidth; pn.classList.add('cresce'); }
+        api.desenha(); api.teclado(); return;
+      }
+      inp.blur(); pn.classList.remove('cresce');
+      var fim = function () { pn.classList.remove('encolhe'); c.classList.remove('aberta'); document.documentElement.classList.remove('tvTrava'); api.desenha(); };
+      if (REDUCED || !c.classList.contains('aberta')) return fim();
+      pn.classList.add('encolhe'); api.fecha = setTimeout(fim, 360);
     };
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
       if (!window.visualViewport) return;
@@ -99,15 +110,18 @@
         return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : esc(x);
       }).join('');
     };
+    // a rubrica do balão (o jeito do WhatsApp): a hora DENTRO dele, embaixo à direita; na sua, o ✓✓ de entregue
+    var rubrica = function (m) { return '<small class="cvH">' + (m.em ? cvHora(m.em) : '') + (m.de === 'dono' && !m.indo && !m.erro ? '<i>✓✓</i>' : '') + '</small>'; };
     var fala = function (m) {
-      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + '</p>';
+      if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
+      if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + '">' + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
       return '<div class="cvL' + (v ? ' comVoz' : '') + '">' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
-        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc([q, m.em && cvHora(m.em), vt].filter(Boolean).join(' · ')) + '</small>' +
-        // A STELLA TRABALHANDO (dono 12/12 18:30: "algo assim mas com a stella no lugar"): o globo com a cruz respirando e o passo em que o
-        // pedido está (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? '<span class="cvTrab"><svg class="cvStella" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg><small>' + esc(m.passo || 'pensando…') + '</small></span>' : cvTexto(m.texto)) + '</p>' +
+        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
+        // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
+        // (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+        (m.pensando ? '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' : cvTexto(m.texto) + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -122,28 +136,54 @@
           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
-      if (L.innerHTML !== h) { L.innerHTML = h; L.scrollTop = L.scrollHeight; }   // desenha só o que mudou (a tela parada não muda), sempre na última
+      if (L.innerHTML !== h) {   // desenha só o que mudou (a tela parada não muda), sempre na última; o balão que acabou de chegar NASCE subindo
+        L.innerHTML = h; L.scrollTop = L.scrollHeight;
+        if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
+      }
+      api.nAnt = api.msgs.length;
+      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), et = tr ? (o.quem ? o.quem(tr) : '') + ' está digitando…' : '';
+      if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
-    // presa: a sua última mensagem acima da caixa até responderem; a resposta vai para o lugar de quem falou (o.fala) ou fica aqui
+    // O BOTÃO REDONDO: um lugar, um botão por vez (o WhatsApp) — o campo vazio = o MICROFONE (o modo conversa); com texto = o ENVIAR.
+    // Aparelho que não sabe ouvir = sempre o Enviar.
+    api.botao = function () {
+      var tx = !ouv && (!!inp.value.trim() || !OUV), k = tx ? 'env' : ouv ? 'ouve' : 'mic';
+      if (env.dataset.k === k) return; env.dataset.k = k;
+      env.innerHTML = CV_ICO(tx ? CV_SETA : CV_MIC); env.type = tx ? 'submit' : 'button';
+      env.classList.toggle('mic', !tx); env.classList.toggle('on', k === 'ouve'); env.setAttribute('aria-pressed', k === 'ouve');
+      env.setAttribute('aria-label', tx ? 'Enviar' : k === 'ouve' ? 'Parar de ouvir' : 'Conversar falando');
+    };
+    // FECHADA: O CARTÃO DA CONVERSA (aprovado 12/12 20:52 — a linha da lista de conversas do WhatsApp): quem falou por último, a fala, a
+    // hora e o não lido; alguém trabalhando = ele, os pontinhos e o passo. A resposta nova também sai de onde quem fala está (o.fala: o
+    // balão na Stella, a câmera, o ponteiro) — UMA vez por chegada, quem decide é o chat-unico. Aberta: a resposta entra direto na conversa.
     api.ultima = function () {
-      var u = c.querySelector('.cvUlt'), M = api.msgs, i = M.length - 1;
-      if (c.classList.contains('aberta')) {   // a janela aberta: a resposta entra direto na conversa (sem balão nem aviso)
-        var z = M[i]; if (z && z.de !== 'dono' && !z.pensando && api.respostaNova) api.respostaNova(z);
-        if (u.innerHTML) u.innerHTML = ''; return;
+      var M = api.msgs, z = M[M.length - 1], aberta = c.classList.contains('aberta');
+      if (aberta) { if (z && z.de !== 'dono' && z.de !== 'sistema' && !z.pensando && api.respostaNova) api.respostaNova(z); api.viu(); }
+      var u = M.filter(function (m) { return m.pensando; }).pop() || M.filter(function (m) { return m.de !== 'sistema'; }).pop();
+      if (!u) { card.hidden = true; card._h = ''; return; }
+      var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
+      var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
+      var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
+      var h = (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+        '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
+      if (card.hidden) { card.hidden = false; if (!REDUCED) { card.classList.remove('entra'); void card.offsetWidth; card.classList.add('entra'); } }
+      if (card._h !== h) {   // a fala nova: a velha sobe e some, a nova entra por baixo; o não lido salta
+        var velha = card._h && card.querySelector('.cvTx');
+        var tro = velha && card._t !== (u.pensando ? 'p' : u.de + '|' + u.texto);
+        card.innerHTML = h; card._h = h; card._t = u.pensando ? 'p' : u.de + '|' + u.texto;
+        if (tro && !REDUCED) { var n = card.querySelector('.cvTx'), cl = card.querySelector('.cvCl'); velha.classList.add('sai'); cl.insertBefore(velha, n); n.classList.add('entra'); setTimeout(function () { velha.remove(); }, 360); }
       }
-      while (i >= 0 && M[i].de !== 'dono' && M[i].pensando) i--;
-      var m = M[i], h = '';
-      if (m && m.de === 'dono') { h = '<p class="tvB eu">' + esc(m.texto) + '</p>'; if (o.fala) o.fala(null); }   // a sua vez: os balões de antes saem
-      else if (m && !m.pensando && cvDia(m.em) === cvDia()) {   // só a resposta de HOJE vira balão (a conversa de ontem fica nas Conversas)
-        // a cada desenho (a tela pode ter sido redesenhada, a cena 3D pode ter nascido agora): o.fala é idempotente — põe ou mantém
-        if (!(o.fala && o.fala(m))) h = fala(m);
-        if (api.respostaNova) api.respostaNova(m);
-      }
-      if (u.innerHTML !== h) u.innerHTML = h;
+      if (aberta) return;
+      var ult = M.filter(function (m) { return m.de !== 'sistema' && !m.pensando; }).pop();
+      if (ult && ult.de === 'dono') { if (o.fala) o.fala(null); }   // a vez do dono: os balões de antes saem
+      else if (ult) { if (o.fala) o.fala(ult); if (api.respostaNova) api.respostaNova(ult); }
+    };
+    api.viu = function () {   // abriu as Conversas: tudo o que chegou até agora está lido
+      var t = Date.now(); if (t - api.visto < 1000) return; api.visto = t; try { localStorage.setItem(CV_VISTO, String(t)); } catch (e) {}
     };
     api.remove = function () { if (c.classList.contains('aberta')) api.abre(false); if (api.para) api.para(); c.remove(); };
-    c.querySelector('.cvHist').onclick = function () { api.abre(true); };
+    c.querySelector('.cvHist').onclick = card.onclick = function () { api.abre(true); };
     c.addEventListener('click', function (e) {   // o Copiar de cada bloco, o alto-falante de cada fala e a chave de som (um ouvinte só para a conversa inteira)
       var z = e.target.closest && e.target.closest('.cvVoz, .cvSom');
       if (z) { e.stopPropagation(); if (z.classList.contains('cvSom')) o.somMuda(); else if (api.msgs[z.dataset.i]) o.vozToque(api.msgs[z.dataset.i]); return; }
@@ -152,29 +192,30 @@
       var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
     });
-    // puxar a caixa para cima abre as Conversas; puxar a janela para baixo fecha (o jeito das janelas de baixo)
-    var y0 = null, cx = c.querySelector('.tvCx'), pn = c.querySelector('.tvPainel');
+    // puxar a caixa (ou o cartão) para cima abre as Conversas; puxar a janela para baixo pela ALÇA fecha (o jeito das janelas de baixo)
+    var y0 = null, cx = c.querySelector('.tvCx');
     cx.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
     cx.addEventListener('touchend', function (e) { if (y0 !== null && y0 - e.changedTouches[0].clientY > 40) api.abre(true); y0 = null; });
     pn.addEventListener('touchstart', function (e) { y0 = pn.querySelector('.tvLista').scrollTop > 0 ? null : e.touches[0].clientY; }, { passive: true });
     pn.addEventListener('touchend', function (e) { if (y0 !== null && e.changedTouches[0].clientY - y0 > 60) api.abre(false); y0 = null; });
-    c.querySelector('.tvFecha').onclick = c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
-    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; o.envia(t, api); };
+    c.querySelector('.tvFundo').onclick = function () { api.abre(false); };
+    c.querySelector('form').onsubmit = function (ev) { ev.preventDefault(); var t = inp.value.trim(); if (!t) return; inp.value = ''; api.botao(); o.envia(t, api); };
+    inp.addEventListener('input', function () { api.botao(); });
     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
     // aparelho, grátis). O nível da sua voz vai para o.ouve(0–1) (a Stella: o globo pulsa). Desliga sozinho quando a conversa sai da
     // tela, o app vai para o fundo ou depois de 2 min sem nenhuma fala. Aparelho que não sabe ouvir = o microfone não aparece.
-    var OUV = cvOuvido(), mic = c.querySelector('.cvMic'), ouv = null, ouvL = '', quieto = 0, fala0 = 0;
+    var OUV = cvOuvido(), ouv = null, ouvL = '', quieto = 0, fala0 = 0;
     var semAcento = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     api.chamado = function (txt) {   // a frase começa com um nome? (só ela vira mensagem)
       var n = semAcento(txt).replace(/^[^a-z]+/, ''), L = (o.nomes ? o.nomes() : []).map(semAcento);
       return L.some(function (x) { return n.indexOf(x) === 0 && !/[a-z]/.test(n.charAt(x.length)); });
     };
     api.ouvindo = function (sim, nivel, parcial) {   // o desenho do modo conversa (também usado pelas fotos do esboço)
-      c.classList.toggle('ouve', !!sim); mic.classList.toggle('on', !!sim); mic.setAttribute('aria-pressed', !!sim);
-      mic.setAttribute('aria-label', sim ? 'Parar de ouvir' : 'Conversar falando');
+      c.classList.toggle('ouve', !!sim);
       if (parcial !== undefined) inp.value = parcial;
+      api.botao();
       if (o.ouve) o.ouve(sim ? Math.max(0, Math.min(1, +nivel || 0)) : 0, !!sim);
     };
     var para = function () {
@@ -195,11 +236,14 @@
         nivel: o.ouve ? function (n) { if (ouv !== eu) return; api.nivel = n; o.ouve(n, true); } : null,
         erro: function (m) { if (ouv !== eu) return; para(); if (m === 'permissao') lfToast('Sem permissão para o microfone', 'erro'); }
       });
+      api.botao();
       quieto = setInterval(function () { if (Date.now() - fala0 > 120000 || document.hidden || !c.isConnected) para(); }, 2000);
     };
     api.para = para;
-    if (!OUV) mic.hidden = true;
-    else mic.onclick = function () { if (ouv) para(); else liga(); };
+    env.addEventListener('click', function (e) {   // o botão redondo: com o campo vazio é o microfone (com texto, o submit envia)
+      if (!OUV || (!ouv && inp.value.trim())) return;
+      e.preventDefault(); if (ouv) para(); else liga();
+    });
     // as respostas faladas pela voz do APARELHO, só com o modo conversa ligado e a chave de som ligada — para quem ainda não tem voz
     // própria; a fala que tem etiquetas no banco (m.falas: hoje o Argus) toca com a voz dele, pelo banco de falas (falas.js)
     api.diz = function (txt) {
@@ -213,6 +257,6 @@
     };
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && c.classList.contains('aberta')) api.abre(false); });
     if (window.visualViewport) visualViewport.addEventListener('resize', api.teclado);
-    c._cv = api; document.body.appendChild(c); api.desenha();
+    c._cv = api; document.body.appendChild(c); api.botao(); api.desenha();
     return api;
   }

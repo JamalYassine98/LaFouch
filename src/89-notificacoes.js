@@ -216,8 +216,30 @@
       if (PD_TELAS.indexOf(S.view) >= 0) render();
     }, function () {});
   }
-  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); }
-  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } }
+  function pdLiga() { setTimeout(pdLe, 0); if (!PD_VIVO.t) PD_VIVO.t = setInterval(pdLe, 30000); setTimeout(presLiga, 0); }
+  function pdDesliga() { if (PD_VIVO.t && PD_TELAS.indexOf(S.view) < 0) { clearInterval(PD_VIVO.t); PD_VIVO.t = 0; } if (S.view !== 'mesa') presDesliga(); }
+  // ONDE CADA ROBÔ ESTÁ (o chat novo, 12/12 20:52: "Argus · fora do ar" com ele atendendo pela nuvem): a presença ao vivo da nuvem de teste
+  // (presenca/<robô>/{pc, nuvem}, a mesma que a função lê), ESCUTADA enquanto a Mesa da Stella está aberta — chega quando muda, sem
+  // relógio (o canal de eventos do Realtime Database). Fechou a Mesa, fecha o canal.
+  var PRES = { es: null };
+  function presLiga() {
+    if (S.view !== 'mesa' || PRES.es || !CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return;
+    PRES.es = 1;
+    nvToken().then(function (t) {
+      if (S.view !== 'mesa') { PRES.es = null; return; }
+      var es = PRES.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/presenca.json?auth=' + encodeURIComponent(t));
+      var poe = function (e) {   // put = troca o que está no caminho; patch = mistura
+        var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
+        var P = S.stellaPres = S.stellaPres || {}, k = String(d.path || '/').split('/').filter(Boolean);
+        if (!k.length) { if (e.type === 'put') S.stellaPres = d.data || {}; else Object.assign(P, d.data || {}); }
+        else { var o = P; for (var i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; o[k[k.length - 1]] = e.type === 'patch' ? Object.assign(o[k[k.length - 1]] || {}, d.data) : d.data; }
+        if (S.view === 'mesa') render();
+      };
+      es.addEventListener('put', poe); es.addEventListener('patch', poe);
+      es.addEventListener('auth_revoked', function () { presDesliga(); presLiga(); });
+    }, function () { PRES.es = null; });
+  }
+  function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   function mesaExtra(k) {
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
@@ -285,8 +307,10 @@
     // na ordem S.T.E.L.L.A em volta da mesa (v15), a partir do fundo no sentido do relógio
     return ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'].map(function (k) { var r = MESA.filter(function (x) { return x[0] === k; })[0];
       var L = por[r[0]], urg = L.some(function (i) { return i.urg; });
-      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !pres[r[0]] : false;
-      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
+      // de pé no PC · NA NUVEM (a marca viva: renovada há menos de 90 s, a mesma regra da função) · fora do ar; os do app, de pé com o app
+      var p = pres[r[0]] || {}, pc = !!(p.pc && p.pc.on), nv = !!(p.nuvem && p.nuvem.on && Date.now() - (+p.nuvem.visto || 0) < 90000);
+      var fora = (r[0] === 'argus' || r[0] === 'laulinet') ? !(pc || nv) : false;
+      return { id: r[0], nome: r[1], n: L.length, cor: 0x7fd4ff, fora: fora, sub: fora ? 'fora do ar' : (!pc && nv ? 'na nuvem' : ''), estado: urg ? 'urgente' : L.length ? 'ativo' : 'quieto' };
     });
   }
   function mesaLab(por) {
