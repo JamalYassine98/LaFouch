@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | esboço: a mesa em círculo (60°) e o Argus calmo vivo | — |
 
 ## Fila
 
