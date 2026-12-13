@@ -84,6 +84,9 @@ def treina(modo='piloto', lingua='pt', log=print):
     from datasets import Dataset
     tr, G, prova = material(lingua)
     base = SentenceTransformer(BASE, device=None); base.max_seq_length = 64
+    # o dicionário de palavras da base (192 dos 278 milhões de números) fica PARADO: as aulas ensinam a ler a frase, não palavras novas — e o
+    # treino cabe numa máquina pequena (na nuvem, com ele solto, a memória estourou duas vezes)
+    for p_ in base[0].auto_model.embeddings.parameters(): p_.requires_grad = False
     n = 4000 if modo == 'piloto' else None
     antes = exame(base, tr, G, prova, n=1500 if modo == 'piloto' else 4000, log=lambda t: log('ANTES ' + t))
     A = aulas(tr, G, n=3000 if modo == 'piloto' else None)
