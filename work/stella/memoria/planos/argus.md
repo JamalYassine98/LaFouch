@@ -272,6 +272,7 @@
 ## o chat novo
 - [aprovada] decisão (12/12/2026 20:52 · chat ESBOCO — o chat no jeito do WhatsApp (work/esbocos/chat-novo) · toca: todos) “aprovado, só tem um detalhe pequeno” · fonte: dono
 - [aprovada] decisão (12/12/2026 21:34 · chat ESBOCO — os ajustes: arrastar acompanhando o dedo, a fala só no cartão na Stella, a cena menor, o globo maior e mais baixo, os retratos sem sombra · toca: todos) “Aprovado” · fonte: dono
+- [espera] proposta (13/12/2026 00:50–00:52 · chat ESBOCO — (1) o arrastar das Conversas acompanhando o dedo (v693) — conferir no celular e consertar; (2) RESPONDER COM SWIPE como no WhatsApp (arrastar a mensagem de um robô/olho para o lado = a resposta vai só para ele, citada em cima da caixa; pedido 08/12); (3) ENVIAR IMAGENS no chat. Esboço primeiro (2 e 3)) “Os dois, e aproveitando para poder enviar imagens” · fonte: dono
 
 ## as cenas do Flow, o rosto do Argus e a mesa ligando
 - [aprovada] decisão (12/12/2026 22:03 · chat ESBOCO — cada robô mostra a cena do Flow do seu estado; tocar no rosto do Argus troca rosto × retrato; a mesa só aparece pronta e liga do meio · toca: todos) “Aprovado” · fonte: dono
@@ -283,3 +284,10 @@
 - [aprovada] decisão (12/12/2026 23:31 · chat ESBOCO — o pacote mesa-alinhada v12 (mesa da Stella, cenas do Argus, câmeras se abrindo, base, uma pendência por assunto) · toca: todos) “aprovado” · fonte: dono
 - [aprovada] decisão (12/12/2026 23:54 · chat ESBOCO — os retratos na ponta da oval, à mesma distância na tela (work/esbocos/mesa-hexagono, A) · toca: todos) “opção A.” · fonte: dono
 - [aprovada] decisão (13/12/2026 00:40 · chat ESBOCO — o teclado da mesa (o globo se desfaz em dados), os 1 e 0 em toda a área do holograma, mais lentos · toca: todos) “Aprovado (00:40)” · fonte: dono
+- [publicada] proposta (13/12/2026 00:03–00:11 · chat ESBOCO — a piscada: 1 quadro, o tampo some (tampo × tampa do corpo no mesmo plano); consertada na v696) “Encontrei o momento que a mesa da bugada da "piscada"” · fonte: dono
+
+## o teclado da mesa
+- [espera] proposta (13/12/2026 00:45–00:50 · chat ESBOCO — v696 no celular: ao abrir o teclado nada recolheu (o Android ENCOLHE a janela: a medida dava 0 e o resize desligava); depois de enviar a mesa ficou em cima e o globo não voltou. Conserto no montável work/esbocos/mesa-hexagono/mudanca-teclado-android.patch — falta conferir no simulador (Android: set_viewport_size menor depois do clique) e publicar v697 com o teste no celular) “Tudo bem, a nova animação de retrair o globo esta bugada” · fonte: dono
+
+## o rosto vivo do Argus
+- [espera] proposta (13/12/2026 00:44 · chat ESBOCO — causa: 127/479 quadros parados + saltos (o guia de 8 s esticado repetindo quadros); refazer pedido ao PC esboco-1213-004523-519) “Não parece muito vivo, parece que tá soluçando” · fonte: dono
