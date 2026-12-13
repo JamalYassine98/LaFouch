@@ -319,7 +319,7 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     _anota({'tipo': j.get('tipo') or 'outro', 'ok': bool(ok)})
 
 
-from leitor import peso, _MUITO, _PESADO, _SIMPLES, _LEVE, _MEXE, _ORDEM   # A RÉGUA DA FRASE mora no leitor (cerebro/leitor/regua.py, 13/12)
+from leitor import peso, ficha   # A FICHA DA FRASE vem do leitor (cerebro/leitor/regua.py, 13/12): a escada só lê a ficha, nunca as listas por dentro
 
 
 # A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,
@@ -436,8 +436,8 @@ def modelo_sessao(pedido, olho=None):
     para isso"): a MESMA rota da conversa — o palpite pelo peso (a lista de palavras: mexer em código = programar; ler/contar = simples)
     corrigido pelo que as CONFERÊNCIAS já mostraram neste tipo (chance: o caderno da escada). O olho que errou num tipo de trabalho e foi
     pego pela conferência faz a escada começar mais alto da próxima vez, sozinha (anota_olho). Antes: só a lista de palavras, que não aprendia."""
-    p = 'muito' if _MEXE.search(pedido or '') else peso(pedido)
-    if p == 'normal' and _LEVE.search(pedido or ''): p = 'simples'
+    f = ficha(pedido); p = 'muito' if f['mexe_no_codigo'] else f['peso']
+    if p == 'normal' and f['leve']: p = 'simples'
     # o palpite é o da dificuldade (a tabela); a CHANCE (a mesma conta da conversa, pelo caderno) só o faz SUBIR — num olho, errar custa
     # um trabalho inteiro, não uma frase: a conta de preço da rota da conversa (começar barato e subir) não vale aqui
     D = ['Haiku', 'Sonnet', 'Opus']; i = D.index(MODELO_SESSAO[p].capitalize())
@@ -463,8 +463,8 @@ def anota_olho(olho, peso_, modelo, passou):
 CLIENTE_ATE = ('Haiku',)
 def decide(mensagem, robo='argus', para='dono'):
     """→ (o caminho, o peso): 'argus' · 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
-    p = peso(mensagem)
-    if robo == 'argus' and para == 'dono' and _ORDEM.search(mensagem or ''): return 'argus', 'muito' if _MEXE.search(mensagem or '') else p
+    f = ficha(mensagem); p = f['peso']
+    if robo == 'argus' and para == 'dono' and f['ordem']: return 'argus', 'muito' if f['mexe_no_codigo'] else p
     if p in ('pesado', 'muito'): return 'claude', p
     return 'conversa', p
 

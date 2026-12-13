@@ -116,13 +116,13 @@ Os três vão para um lugar só, o funcionamento.
 
 ## Parte 6 · O ARGUS TERMINADO, EM CIMA DISSO
 
-- **A ordem de fazer:** vai pela ficha do leitor e pela escada até a sessão do Argus (a parte 3 da escada: um pedido novo no meio do trabalho).
+- **A ordem de fazer:** vai pela ficha do leitor e pela escada até a sessão do Argus. FEITA 13/12: a escada lê só a ficha (`leitor.ficha`), nunca as listas por dentro. (Correção minha: a "parte 3 da escada" é o NENHUM MOTOR — as regras de cada robô quando todos os motores estão fora, que o dono disse que vai elaborar —, não "um pedido novo no meio do trabalho"; fica para quando ele escrever essas regras.)
 - **As mãos:** andam pelo mapa vivo, na sua tela (v704) e no cômodo dele (v705).
 - **As câmeras ao vivo:** v705.
 - **A sua tela ao vivo (aprovada 15:25/16:16):**
   - o LfTelaPlugin;
   - a faixa verde;
-  - o olho que marca piscou, travou e apagou.
+  - o olho que marca piscou, travou e apagou — FEITO 13/12: `robos/argus/motor/olho_tela.py` (sem IA; vale já para um vídeo gravado à mão).
 
 Testar cada coisa na mesa, com o senhor.
 
