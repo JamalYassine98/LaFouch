@@ -1,0 +1,24 @@
+{
+ "id": "argus-1213-185926-165",
+ "papel": "ARGUS",
+ "quem": "mapa",
+ "commit": "b1c8e563ffcfc40259550710dbbc126d504a3a91",
+ "ramo": "pc/argus/argus-1213-185926-165",
+ "pedido_em": "2026-12-13 18:59:26",
+ "comeco": "2026-12-13 19:00:21",
+ "onde": "pc",
+ "argus": [
+  "argus-1213-185926-165"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~11 passos que faltam custam aqui 77k a mais; nascer custa 77k",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "argus-1213-185926-165": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 0.0,
+ "gasto_hoje_usd": 0.0
+}
