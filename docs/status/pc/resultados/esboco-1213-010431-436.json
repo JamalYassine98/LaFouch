@@ -1,0 +1,22 @@
+{
+ "id": "esboco-1213-010431-436",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "9980c831a596a07043722333543c25c694141891",
+ "ramo": "pc/esboco/esboco-1213-010431-436",
+ "pedido_em": "2026-12-13 01:04:31",
+ "comeco": "2026-12-12 22:05:24",
+ "onde": "pc",
+ "argus": [
+  "esboco-1213-010431-436"
+ ],
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "esboco-1213-010431-436": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano",
+ "teto_hoje_usd": 0.0,
+ "gasto_hoje_usd": 0.0
+}
