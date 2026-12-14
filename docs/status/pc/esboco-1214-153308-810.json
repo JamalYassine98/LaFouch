@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-153308-810",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA e necessária (v717, commit bef474ff7 no ramo app/atualiza-ao-vivo, pedida pelo dono às 15:31). Rodar uma vez (volta VAZIO quando dá certo, HTTP 204): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo",
+ "commit": "f44e590b18eb26d2548e38739fa6c5d4a1bbd9d8",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:33:08",
+ "modelo": "haiku"
+}
