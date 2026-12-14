@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a ponte não religa no meio da conversa + liga quente",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797262281.2125804,
+   "r": "ponte: não religa no meio da conversa + liga quente"
+  },
   {
    "t": 1797260303.1048222,
    "r": "anotado tudo o que falta (até H)"
@@ -41,10 +42,6 @@
   {
    "t": 1797249906.4077997,
    "r": "F1: a conversa aprovada vira jeito da gaveta e material do leitor"
-  },
-  {
-   "t": 1797246737.4456363,
-   "r": "C-fim: a memória guarda a ferramenta que resolveu (pelo veredito do dono)"
   }
  ],
  "leu": 1797251207.4716408,
