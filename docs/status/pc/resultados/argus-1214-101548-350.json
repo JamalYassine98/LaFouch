@@ -5,7 +5,7 @@
  "commit": "960622b139759d1fcd6d9e508948d36656210378",
  "ramo": "pc/argus/argus-1214-101548-350",
  "pedido_em": "2026-12-14 10:15:48",
- "comeco": "2026-12-14 10:16:16",
+ "comeco": "2026-12-14 10:11:12",
  "onde": "pc",
  "argus": [
   "esboco-1214-101039-406",
@@ -19,6 +19,9 @@
   "esboco-1214-101039-406": "sonnet",
   "argus-1214-101548-350": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 707 não foi feito, pela sexta vez. O computador barra a criação da pasta de trabalho, e neste modo ninguém pode aprovar. — TÉCNICO: É o mesmo bloqueio de antes, por isso não chamei o olho RETRATOS. Tentei o `git worktree add /tmp/mapa-vivo-707 origin/app/atualiza-ao-vivo` daqui, e foi barrado por pedir aprovação. Sem a pasta, não subi o servidor nem rodei o `explorador.py mapa-vivo … 707`, então o mapa da v707 não foi guardado na memória da Stella. Nada foi mudado e não há pasta temporária. A conferência ficou gravada com \"passou: false\", porque a resposta não se apoia num arquivo. Precisa do dono: liberar no PC `git worktree add/remove/prune`, o acesso a /tmp e o `python3 -m http.server` rodando atrás, ou rodar o mapa vivo à mão no PC. O mapa vivo da 706 também continua pendente.",
+ "fim": "2026-12-14 10:17:19",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py)"
 }
