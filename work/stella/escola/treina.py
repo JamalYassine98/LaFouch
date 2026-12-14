@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\entende (casa.pc_escola(materia='entende'));
 # na nuvem, STELLA_ENTENDE=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\entende
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
@@ -276,6 +276,84 @@ def ensaio(log=print, passos=50, lote=64):
     return R
 
 
+PROFESSORES = ('BAAI/bge-m3', 'intfloat/multilingual-e5-large')   # os motores prontos maiores (abertos, no PC: D:\\huggingface) — o dono 14/12 11:50
+
+
+def professor(log=print, n=2000):
+    """A ESCOLHA DO PROFESSOR (o método aprovado 14/12 11:50–11:51: "o entende ABSORVE um motor pronto maior"): cada motor maior lê, sem
+    treino nenhum, as MESMAS frases nunca vistas (pt e es) com as gavetas lidas por ele — e o entende de hoje também, para comparar.
+    Grava professor.json na escola do Entende; o melhor dos maiores é o professor da destilação. Uso: treina.py professor."""
+    from sentence_transformers import SentenceTransformer
+    import gc
+    R = {}
+    _, hoje = entende.carrega(); hoje.float()
+    for nome in ('hoje',) + PROFESSORES:
+        m = hoje if nome == 'hoje' else SentenceTransformer(nome, device=None)
+        if nome != 'hoje':
+            try: m.half()
+            except Exception: pass
+        m.max_seq_length = 64; R[nome] = {}
+        for lg in ('pt', 'es'):
+            tr, G, prova = material(lg); R[nome][lg] = round(exame(m, tr, G, prova, n=n, log=lambda t: None), 1)
+        log('%-34s pt %.1f%% · es %.1f%%' % (nome, R[nome]['pt'], R[nome]['es']))
+        if nome != 'hoje': del m; gc.collect()
+        try: import torch; torch.cuda.empty_cache()
+        except Exception: pass
+    melhor = max(PROFESSORES, key=lambda k: R[k]['pt'] + R[k]['es']); R['_escolhido'] = melhor
+    os.makedirs(SAIDA, exist_ok=True); json.dump(R, open(os.path.join(SAIDA, 'professor.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('o professor: %s' % melhor); return R
+
+
+def destila(log=print, maximo=40000, professor_=None):
+    """O MÉTODO NOVO (aprovado 14/12 11:50–11:51): o entende de hoje ABSORVE o professor sem esquecer o que sabe.
+    As aulas são as de sempre (a colheita) + todo o material do Entende (materiais: os nomes da casa, os antônimos, a pontuação e a vírgula,
+    os acentos, a interpretação, o contexto, o que o Ouvido ouviu). Para cada aula (frase · o que quer dizer · o que parece mas não é) a
+    nota-alvo é a MARGEM (o quanto o certo ganha do que parece): a do PROFESSOR quando ele acerta o lado; senão a do ENTENDE DE HOJE
+    (ele ensina o velho, para não esquecer); se nenhum acerta, uma margem fixa a favor do certo (o gabarito manda). As leituras dos dois
+    são feitas UMA vez antes do treino. Trava: o novo só vai ao cérebro se não piorar em NENHUMA língua (as mesmas frases nunca vistas);
+    depois, a régua da dúvida. Uso: treina.py destila (o "Claude nos erros" vem na rodada seguinte, com os erros desta)."""
+    import numpy as np, gc
+    from sentence_transformers import SentenceTransformer, losses
+    from sentence_transformers.trainer import SentenceTransformerTrainer
+    from sentence_transformers.training_args import SentenceTransformerTrainingArguments
+    from datasets import Dataset
+    nome = professor_ or (json.load(open(os.path.join(SAIDA, 'professor.json'), encoding='utf-8')).get('_escolhido') if os.path.exists(os.path.join(SAIDA, 'professor.json')) else PROFESSORES[0])
+    rnd = random.Random(3); A = []
+    for lg, k in (('pt', 0.62), ('es', 0.38)):   # as duas línguas num treino só (um Entende só); o português tem mais situações
+        tr, G, _ = material(lg); M = materiais(tr, lg); C = aulas(tr, G); rnd.shuffle(C)
+        A += M + C[:max(0, int(maximo * k) - len(M))]
+    rnd.shuffle(A); T = sorted({t for x in A for t in x}); ix = {t: i for i, t in enumerate(T)}
+    log('%d aulas, %d frases a ler; o professor: %s' % (len(A), len(T), nome))
+    def margens(m):
+        E = m.encode(T, batch_size=128, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True).astype(np.float32)
+        return np.array([float(E[ix[a]] @ E[ix[p]] - E[ix[a]] @ E[ix[n]]) for a, p, n in A], dtype=np.float32)
+    pr = SentenceTransformer(nome, device=None)
+    try: pr.half()
+    except Exception: pass
+    pr.max_seq_length = 64; mP = margens(pr); del pr; gc.collect()
+    try: import torch; torch.cuda.empty_cache()
+    except Exception: pass
+    _, aluno = entende.carrega(); aluno.float(); aluno.max_seq_length = 64; mH = margens(aluno)
+    escala = float(np.std(mH) / (np.std(mP) + 1e-9))   # as duas réguas na mesma escala (cada motor espalha as notas do seu jeito)
+    alvo = np.where(mP > 0, mP * escala, np.where(mH > 0, mH, 0.2 * float(np.std(mH) + 1e-3)))
+    log('o professor acerta o lado em %.1f%% das aulas, o de hoje em %.1f%%; a escala %.2f' % (100 * (mP > 0).mean(), 100 * (mH > 0).mean(), escala))
+    for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
+    ds = Dataset.from_dict({'anchor': [a for a, _, _ in A], 'positive': [p for _, p, _ in A], 'negative': [n for _, _, n in A], 'label': [float(x) for x in alvo]})
+    out = os.path.join(SAIDA, 'destila-%s' % time.strftime('%Y%m%d-%H%M'))
+    args = SentenceTransformerTrainingArguments(output_dir=out, num_train_epochs=1, per_device_train_batch_size=int(os.environ.get('STELLA_LOTE') or 32), dataloader_pin_memory=False,
+                                                learning_rate=2e-5, warmup_ratio=0.1, logging_steps=50, save_strategy='no', report_to=[])
+    t0 = time.time(); SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MarginMSELoss(aluno)).train()
+    log('treino: %.1f min' % ((time.time() - t0) / 60))
+    _, hoje = entende.carrega(); hoje.float(); ok = True; R = {}
+    for lg in ('pt', 'es'):
+        tr, G, prova = material(lg)
+        a = exame(hoje, tr, G, prova, log=lambda t: log('HOJE (%s) %s' % (lg, t))); b = exame(aluno, tr, G, prova, log=lambda t: log('NOVO (%s) %s' % (lg, t)))
+        R[lg] = (round(a, 1), round(b, 1)); ok = ok and b >= a
+    aluno.save(out); log('a completa guardada na escola: %s' % out)
+    if not ok: log('o novo piorou numa língua %s: o cérebro fica com o de hoje (a trava)' % R); return R
+    log('entregue ao cérebro: %s' % entrega(aluno)); duvida(log=log); return R
+
+
 def todas_gavetas(modelo):
     """as gavetas de TODAS as línguas da colheita, lidas por este entende → {língua: gavetas}"""
     S, _ = medir.separa(COLHEITA, GUARDA)
@@ -321,4 +399,6 @@ if __name__ == '__main__':
     if a[:1] == ['gavetas']: refaz_gavetas(); sys.exit()
     if a[:1] == ['tudo']: tudo(); sys.exit()
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
+    if a[:1] == ['professor']: professor(); sys.exit()
+    if a[:1] == ['destila']: destila(); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
