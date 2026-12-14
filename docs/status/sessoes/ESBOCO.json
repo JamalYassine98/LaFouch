@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "o modelo do Argus no PC: respeitar o que quem pediu escolheu (o Opus de 00:38 numa tarefa de uma linha)",
+ "agora": "aperfeiçoar o leitor treinado (estudo em rascunho)",
  "arquivos": [
-  "work/stella/central/trabalho.py"
+  "work/stella/escola/treina.py"
  ],
  "ultimas": [
   {
@@ -48,23 +48,23 @@
  ],
  "leu": 1797218972.336403,
  "bateria": {
-  "C": 484746,
+  "C": 498284,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 5460391,
-  "E": 17513,
-  "N": 21.9,
+  "G": 5908696,
+  "E": 18190,
+  "N": 21.1,
   "F": 29,
-  "passos": 590,
+  "passos": 615,
   "renascer": true,
-  "motivo": "os ~29 passos que faltam custam aqui 507k a mais; nascer custa 383k",
+  "motivo": "os ~29 passos que faltam custam aqui 527k a mais; nascer custa 383k",
   "tarefas": [
    54,
    7,
    24,
    31
   ],
-  "em": 1797215932.908825
+  "em": 1797222309.070406
  }
 }
