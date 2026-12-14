@@ -69,3 +69,11 @@ O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados e
 **PARA QUEM NAS GAVETAS (14/12):** cada gaveta leva o `para` (dono · cliente · todos; sem = dono) e `treina.notas(V, q, robo, quem)` filtra pelos
 dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
 cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
+**O LEITOR NA CONVERSA (14/12, a parte C2 aprovada pelo dono 04:11):** `entende.gaveta(frase, robo, quem)` — o leitor treinado do cérebro
+(a meia + gavetas + `regua.json`) lê a frase inteira, no PROCESSADOR, dentro da conversa (liga uma vez; liga de novo quando o cérebro muda;
+fica vivo quando a ponte recarrega o código), e diz a gaveta só com certeza (a régua). A memória pergunta primeiro a ele
+(`memoria/aprende._do_leitor`, dentro de `_achados`): a gaveta vira a ficha da colheita de mesmo nome (`_nome_colhido`); dúvida, sem leitor
+(a nuvem, o PC sem o torch) ou sem `regua.json` = a reserva, as palavras. `notas`, `cl` e `carrega` moram aqui (a escola usa os mesmos).
+A régua vai com o leitor: `treina.py duvida` grava `regua.json`. Os Perfis (o entender antigo, só da medida) saíram: work/obsoletos/leitor-perfis-ate-14-12.py.
+Conferido aqui com um leitor de mentira: o caminho inteiro roda (entrega → régua → a memória); a medida da escola (medir.py) passa a medir a
+memória COM o leitor quando ele está ligado. prova_aprende 137/137.

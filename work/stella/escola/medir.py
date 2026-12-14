@@ -55,40 +55,6 @@ def mede(pasta=COLHEITA, guarda_pct=GUARDA, log=print):
             k = 'nao_respondeu' if not r or not r.get('resposta') else 'certo' if r['licao'].get('assunto') == nome else 'errado'
             conta[k] += 1; por[(x.get('categoria'), x.get('lingua'))][k] += 1
             if k == 'errado' and len(erros) < 15: erros.append((j, nome, r['licao'].get('assunto')))
-    # A MATÉRIA 1 (as formas e os sentidos): o PERFIL de cada situação aprendido dos 80%; a régua da DÚVIDA (a margem sobre a segunda e a
-    # nota mínima) escolhida numa parte dos 80% (a validação: 1 jeito em 8), nunca nos 20% guardados — o alvo: errar no máximo 5%
-    import leitor
-    treino, valida = {}, []
-    for x, J, _ in S:
-        nome = aprende._nome_colhido({'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao')})
-        tr = [j for j in J if zlib.crc32(('v' + j).encode()) % 8]; treino[nome] = (x, tr or J)
-        valida += [(x, nome, j) for j in J if j not in tr]
-    P = leitor.Perfis({n: J for n, (x, J) in treino.items()}, {n: x.get('lingua') for n, (x, J) in treino.items()})
-    vis = {}
-    def entre(x, j):
-        robo = 'argus' if x['oficio'] == casa.TODOS else x['oficio']; lg = leitor.lingua(j.replace('{robo}', '')) or 'pt'
-        k = (robo, lg)
-        if k not in vis: vis[k] = {n for n, (y, _) in treino.items() if y['oficio'] in (robo, casa.TODOS) and y.get('lingua') == lg}
-        return vis[k], lg
-    def julga(lote, margem, minimo, notas):
-        c = collections.Counter()
-        for (x, nome, j), R in zip(lote, notas):
-            if not R or R[0][0] < minimo or (len(R) > 1 and R[0][0] < margem * R[1][0]): c['nao_respondeu'] += 1
-            else: c['certo' if R[0][1] == nome else 'errado'] += 1
-        return c
-    NV = [P.notas(j.replace('{robo}', ''), *reversed(entre(x, j)))[:2] for x, nome, j in valida]
-    melhor = None
-    for mg in (1.0, 1.1, 1.25, 1.5, 2.0, 3.0):
-        for mn in (0, 2, 4, 6, 8, 10):
-            c = julga(valida, mg, mn, NV); t = sum(c.values()) or 1
-            if c['errado'] / t <= 0.05 and (not melhor or c['certo'] > melhor[0]['certo']): melhor = (c, mg, mn)
-    mg, mn = (melhor[1], melhor[2]) if melhor else (3.0, 10)
-    log('a régua da dúvida (escolhida na validação, %d jeitos): margem %.2f · nota mínima %d' % (len(valida), mg, mn))
-    lote = [(x, aprende._nome_colhido({'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao')}), j) for x, _, fora in S for j in fora]
-    NT = [P.notas(j.replace('{robo}', ''), *reversed(entre(x, j)))[:2] for x, nome, j in lote]
-    cp = julga(lote, mg, mn, NT); tp = sum(cp.values()) or 1
-    log('MATÉRIA 1 (formas e sentidos, o perfil): CERTO %.1f%% · ERRADO %.1f%% · DÚVIDA %.1f%%' % (100 * cp['certo'] / tp, 100 * cp['errado'] / tp, 100 * cp['nao_respondeu'] / tp))
-    cpc = julga(lote, 1.0, 0, NT); log('  sem a régua da dúvida (sempre responde a melhor): CERTO %.1f%% · ERRADO %.1f%%' % (100 * cpc['certo'] / tp, 100 * cpc['errado'] / tp))
     n = sum(conta.values()) or 1
     log('O LEITOR NO GABARITO: %d jeitos guardados · CERTO %.1f%% · ERRADO %.1f%% · NÃO RESPONDEU %.1f%%' % (n, 100 * conta['certo'] / n, 100 * conta['errado'] / n, 100 * conta['nao_respondeu'] / n))
     for (cat, lg), c in sorted(por.items(), key=lambda kv: -sum(kv[1].values()))[:14]:

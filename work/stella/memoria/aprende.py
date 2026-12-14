@@ -386,12 +386,27 @@ def _achados(pergunta, robo=None, quem='dono'):
     todos (o filtro do ofício aprovado em 10/12, que só as lições tinham), na língua da frase; quem = quem fala (_para). robo None = todas
     (o dono ensinando)."""
     L = _entende_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
+    f = _do_leitor(pergunta, robo, quem, M) if robo else None
+    if f: return [(0, f, q)]   # O LEITOR ENTENDEU A FRASE INTEIRA (C2): a gaveta dele cobre todas as palavras
     for i in sorted({i for w in q for i in M['por'].get(w, ())}):   # só as fichas que têm alguma palavra dita (pelo mapa)
         if robo and not (_de_quem(M['A'][i], robo) and _para(M['A'][i], quem)): continue
         if lg and M['A'][i].get('lingua') not in (None, lg): continue   # a língua da frase (quando ela diz; a ficha do dono não tem língua)
         p = max((p for p in M['nomes'][i] if p <= q), key=len, default=None)
         if p: out.append((min(L.index(w) for w in p), M['A'][i], set(p)))
     return sorted(out, key=lambda x: x[0])
+
+
+def _do_leitor(pergunta, robo, quem, M):
+    """O LEITOR TREINADO PRIMEIRO (14/12, a parte C2 aprovada pelo dono 04:11): ele lê a frase INTEIRA — o contexto, não palavras soltas —
+    e diz a gaveta quando tem certeza (a régua da dúvida). A gaveta dele é a ficha da colheita com o mesmo nome (_nome_colhido: a situação,
+    o ofício, a língua, o para quem). Dúvida, sem leitor (a nuvem, o PC sem o torch) ou ficha que não está aqui → None: vale a reserva,
+    as palavras (o resto de _achados — também a frase de vários pedaços, "bom dia, cadê você?")."""
+    try:
+        import leitor; g = leitor.gaveta(pergunta, robo, quem)
+    except Exception: return None
+    if not g: return None
+    f = M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']})))
+    return f if f and _de_quem(f, robo) and _para(f, quem) else None
 
 
 def do_assunto(pergunta, robo=None):
