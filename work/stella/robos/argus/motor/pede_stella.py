@@ -177,7 +177,7 @@ def _o_que_pede(mensagem):
         _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)
 
 
-def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', foto_de='dono'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
     quais = [n for n in caderno.ferramentas('argus') if n in ferramentas.FERRAMENTAS] or None   # AS DA FICHA DELE (o caderno, 14/12): só elas
@@ -229,7 +229,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
-    if imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
+    if imagens and foto_de == 'tela': p += ('\n\nA TELA DO DONO AGORA (14/12): anexada aqui está a tela do celular DELE como ele a vê neste instante '
+                                         '(não é a sua tela). Olhe-a para responder (o que você vê nela é fonte "foto"); não invente o que não dá para ver.')
+    elif imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
                       '(o que você vê nela é fonte "foto"). Não invente o que não dá para ver.' % ('uma foto' if len(imagens) == 1 else '%d fotos' % len(imagens)))
     minimo = escada.cfg()['certeza_minima']; n_cons = [0]; trabalho_ = [False]   # B3: quantas consultas nesta mensagem
     def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau

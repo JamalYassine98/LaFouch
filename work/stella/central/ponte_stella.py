@@ -554,7 +554,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # vai direto ao Claude; a conversa simples, ao Groq. O que FAZER o cérebro escolhe pelas ferramentas; a última é a sessão do Argus no PC
     # (o "chama" ARGUS, 14/12: faz, confere e a resposta chega quando terminar — fecha_pendentes).
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
-    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else ())
+    img = {'arq': foto, 'de': 'dono'}   # a imagem que vai ao cérebro: a foto do chat, ou a TELA do dono agora (abaixo)
+    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(img['arq'])] if img['arq'] else (), foto_de=img['de'])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
     ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # só existe se uma conferência o abriu (aovivo.camera)
@@ -562,8 +563,18 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
     mv = None if ab else vigia.maos_vivas()
+    sys.path.insert(0, casa.cerebro()); import leitor as leitor_
     if mv is not None: tl_ = lambda: vigia._olhos(mv)
-    elif ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)
+    if mv is not None and not foto and leitor_.VE_DONO.search(texto) and not vigia.mandou_mexer(texto):   # OLHAR A TELA DO DONO (14/12): o quadro de agora vai ao cérebro
+        import queue as _q; volta = _q.Queue(); mv.put(({'faz': 've_dono'}, volta))
+        try: q = volta.get(timeout=12)
+        except _q.Empty: q = {}
+        if isinstance(q, dict) and q.get('jpg'):
+            pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True)
+            img['arq'] = os.path.join(pasta, 'tela-%s.jpg' % (doc.get('_id') or int(time.time()))); open(img['arq'], 'wb').write(q['jpg']); img['de'] = 'tela'
+            log('conversa: olhei a tela do dono (%d KB)' % (len(q['jpg']) // 1024))
+        else: log('conversa: a tela do dono não veio (%s)' % (q.get('erro') if isinstance(q, dict) else q))
+    if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)
         try:
             sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
             ab = aparelho.do_argus(log)
@@ -579,7 +590,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto), cita=cita, tela=tl_, pedidos=ab['pedidos'] if ab else mv)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(img['arq']), cita=cita, tela=tl_, pedidos=ab['pedidos'] if ab else mv)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:

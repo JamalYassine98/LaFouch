@@ -222,6 +222,14 @@ def no_comodo(S, o, espera=25):
             time.sleep(2)
         return 'não fui à sua tela: o senhor não tocou em "Pode" (ou outro olho está nela)'
     if faz_ == 'sai': r = ordem({'faz': 'solta'}); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
+    if faz_ == 've_dono':   # OLHAR A TELA DO DONO (14/12): o quadro de agora (o celular tira a cada mudança; sem mudança, o último vale)
+        t0 = time.time(); r = ordem({'faz': 'olhar'})
+        if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não respondeu'}
+        while time.time() - t0 < 5:
+            b = S.baixa(r['foto'], desde=t0 - 1)
+            if b: return {'jpg': b}
+            time.sleep(0.5)
+        b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela ainda não chegou'}
     if faz_ == 'vai':
         sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')

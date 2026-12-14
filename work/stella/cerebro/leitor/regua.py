@@ -30,6 +30,11 @@ TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'cliq
          'vem', 'venha', 'vir', 'ven', 'vení')   # "vem na minha tela" (14/12: o Argus vem à tela do dono pela fila, como as sessões)   # "me leva para Clientes" (13/12, teste na mesa: sem o verbo, a ordem caía na conversa e ele dizia "Conferido")
 
 
+# A TELA DO DONO (14/12): a frase pede para OLHAR o que ele vê agora (o quadro do 'olhar' vai ao cérebro como a foto do chat)
+VE_DONO = re.compile(r'\b(minha tela|meu celular|na minha frente|o que (eu )?(vejo|estou vendo|t[ôo] vendo)|olh[ae] (a |na |pra |para a )?minha|'
+                     r'v[eê] (a |na )?minha|mi pantalla|mi celular)\b', re.I)
+
+
 ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|clicar|entrar|voltar|mostrar|ir)|tocando|toquei|aperta?ndo|apertei|'
                      r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando|levando|te levo|levei)\b', re.I)
 

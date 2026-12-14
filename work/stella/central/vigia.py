@@ -191,9 +191,9 @@ def executa(acoes, faz_um):
     return ('Feito: %s.' % '; '.join(str(x) for _, x in feitos)) if feitos else '', bool(feitos), feitos
 
 
-def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=(), caminho_='conversa'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
+def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=(), caminho_='conversa', foto_de='dono'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
     sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella   # (o código novo chega pelo plantão religando — uma atualização só, 14/12)
-    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
+    return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_, foto_de=foto_de)
 
 
 def no_jeito(ap, robo, texto, pr, log=print):
@@ -214,7 +214,7 @@ def no_jeito(ap, robo, texto, pr, log=print):
     except Exception as e: log('a ficha única (segue para o cérebro): %s' % str(e)[:160]); return None
 
 
-def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
+def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), foto_de='dono'):
     """A ESCADA ESCOLHE O MOTOR DE PENSAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando
     ela não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas
     ao robô e não à mesa"): a pergunta difícil vai direto ao Claude; a conversa, ao Groq. O que FAZER o cérebro decide pelas ferramentas
@@ -224,7 +224,7 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
     import leitor
     log('a escada decidiu (depois da memória; o leitor: %s): %s (peso %s) — "%s"' % (leitor.ultima(), via, pes, str(m)[:60]))
     if pensa: return pensa(m, h)
-    return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via)
+    return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via, foto_de=foto_de)   # foto_de: a foto do chat ('dono') ou a TELA dele agora ('tela')
 
 
 def maos_na_mesa(S, log, para, pedidos=None):

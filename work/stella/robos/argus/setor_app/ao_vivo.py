@@ -24,7 +24,11 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     # o pacote dos últimos minutos do gravador de bordo, do CÔMODO desta sessão (Fila 144 + gravador parte 2, dono 08/12); a resposta
     # traz 'diagnostico' (o texto do pacote) — o __main__ o guarda em work/relatorios/ e o lê com tools/relatorios.py pacote
     'diagnostico': ({}, {}),
+    # OLHAR A TELA DO DONO (14/12, dono 13:42: "assim você vê o que eu vejo e o Argus também"): por 30 s o celular sobe um quadro da tela
+    # DELE a cada mudança (sempre o mesmo arquivo: a resposta traz onde — 'foto'); não toca nada e não precisa da vez. Ler: SalaNuvem.baixa
+    'olhar': ({}, {}),
 }
+BALDE = PROJETO + '.firebasestorage.app'   # as fotos da sala (o Storage do teste)
 ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita
 
 
@@ -183,6 +187,19 @@ class SalaNuvem:
     def resposta(self, n):
         j = self._pede('GET', self._doc('/respostas/' + self._id(n)))
         return {k: _py(v) for k, v in j['fields'].items()} if j else None
+    def baixa(self, caminho, desde=None):
+        """uma foto da sala (Storage do teste) com o crachá desta sessão → os bytes (ou None). desde = só se ela foi gravada depois dessa hora
+        (s): o quadro NOVO da tela do dono ('olhar') — sem um novo, None."""
+        if self.renova and time.time() > self.tok_vence - 300: self._renova()
+        u = 'https://firebasestorage.googleapis.com/v0/b/%s/o/%s' % (BALDE, urllib.parse.quote(caminho, safe=''))
+        h = {'Authorization': 'Firebase ' + (self.token or '')}
+        try:
+            if desde is not None:
+                m = json.load(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=20))
+                import calendar
+                if calendar.timegm(time.strptime(m.get('updated', '')[:19], '%Y-%m-%dT%H:%M:%S')) < desde: return None
+            return urllib.request.urlopen(urllib.request.Request(u + '?alt=media', headers=h), timeout=30).read()
+        except (urllib.error.HTTPError, ValueError): return None
     def mensagens(self):   # o chat da sala (Fale com o Claude), em ordem: [{de, sessao, texto, em}] — o vigia e as sessões leem aqui
         j = self._pede('GET', self._doc('/mensagens?pageSize=300&orderBy=em')) or {}
         return [{k: _py(v) for k, v in d.get('fields', {}).items()} for d in j.get('documents', [])]
