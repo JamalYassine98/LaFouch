@@ -2,4 +2,4 @@ from .porta import (VAZIAS, lista, palavras, chave, por_extenso, perto, MESMA, s
 from .porta import _ABREV, _CURTAS   # as listas, para quem precisa ler o que o leitor considera
 from .juncao import junta   # a SAÍDA: a junção monta a resposta (juncao.py)
 from .entende import gaveta, ultima, ligado, notas, carrega, cl, PESO_CENTRO, unidades, forma, sentidos   # o leitor ENTENDE: o treinado (gaveta) e as formas e os sentidos
-from .regua import peso, ficha, mandou_mexer, TOQUE, ANUNCIA, VE_DONO   # A RÉGUA DA FRASE (13/12): o que a frase É
+from .regua import peso, ficha, mandou_mexer, TOQUE, ANUNCIA, VE_DONO, VIDEO_DONO   # A RÉGUA DA FRASE (13/12): o que a frase É

@@ -229,7 +229,10 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
-    if imagens and foto_de == 'tela': p += ('\n\nA TELA DO DONO AGORA (14/12): anexada aqui está a tela do celular DELE como ele a vê neste instante '
+    if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): o olho do PC marcou: %s. As '
+                                                        'fotos anexadas são desses momentos (antes · o momento · depois), ou a tela de agora. Olhe-as para '
+                                                        'responder (fonte "foto"); não invente o que não dá para ver.' % foto_de[6:])
+    elif imagens and foto_de == 'tela': p += ('\n\nA TELA DO DONO AGORA (14/12): anexada aqui está a tela do celular DELE como ele a vê neste instante '
                                          '(não é a sua tela). Olhe-a para responder (o que você vê nela é fonte "foto"); não invente o que não dá para ver.')
     elif imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
                       '(o que você vê nela é fonte "foto"). Não invente o que não dá para ver.' % ('uma foto' if len(imagens) == 1 else '%d fotos' % len(imagens)))

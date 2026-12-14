@@ -24,9 +24,11 @@ VOCABULARIO = {                # o mesmo do condutor do app (src/nucleo/teste-ao
     # o pacote dos últimos minutos do gravador de bordo, do CÔMODO desta sessão (Fila 144 + gravador parte 2, dono 08/12); a resposta
     # traz 'diagnostico' (o texto do pacote) — o __main__ o guarda em work/relatorios/ e o lê com tools/relatorios.py pacote
     'diagnostico': ({}, {}),
-    # OLHAR A TELA DO DONO (14/12, dono 13:42: "assim você vê o que eu vejo e o Argus também"): por 30 s o celular sobe um quadro da tela
-    # DELE a cada mudança (sempre o mesmo arquivo: a resposta traz onde — 'foto'); não toca nada e não precisa da vez. Ler: SalaNuvem.baixa
-    'olhar': ({}, {}),
+    # A SUA TELA AO VIVO (aprovada pelo dono 13/12 15:25/16:16, work/esbocos/tela-ao-vivo): 'olhar' = o Android pede a permissão do dono
+    # (a cada vez) e o celular passa a gravar a tela em vídeo (o anel de 20 s) e a subir um quadro a cada mudança (no máximo 1/s, sempre
+    # o mesmo arquivo: a resposta traz onde — 'foto'), por 10 min a cada pedido; 'video' = os últimos 20 s em MP4. Não toca nada e não
+    # precisa da vez. Ler: SalaNuvem.baixa. Sem o app novo (o APK com o LfTela): erro 'precisa do app novo'.
+    'olhar': ({}, {}), 'video': ({}, {}),
 }
 BALDE = PROJETO + '.firebasestorage.app'   # as fotos da sala (o Storage do teste)
 ESPERA_MAX = 10000             # ms, o maior "espera" que o app aceita

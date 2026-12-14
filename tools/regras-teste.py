@@ -227,15 +227,17 @@ service firebase.storage {
       allow create: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
         && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
         && vivaS(c)
-        && (arq.matches('^""" + NOME + """[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024) || (arq == 'dono-tela.jpg' && request.resource.size < 400 * 1024))   // + a foto do chat (13/12) + a tela (14/12)
-        && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
-        && request.resource.contentType == 'image/jpeg';
+        && ((((arq.matches('^""" + NOME + """[.]jpg$') || (arq.matches('^dono-[0-9]{10,16}[.]jpg$') && request.resource.size <= 1600 * 1024) || (arq == 'dono-tela.jpg' && request.resource.size < 400 * 1024))   // + a foto do chat (13/12) + a tela (14/12)
+             && (request.resource.size < 400 * 1024 || arq.matches('^dono-.*'))
+             && request.resource.contentType == 'image/jpeg')
+            || (arq == 'dono-video.mp4' && request.resource.size < 8 * 1024 * 1024 && request.resource.contentType == 'video/mp4'));   // os 20 s da tela (14/12)
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
-        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}|tela)[.]jpg$')) && daSalaS(c);   // a foto do dono e a TELA dele: toda sessão da sala lê
-      // OLHAR A TELA DO DONO (14/12): o quadro da tela dele vai sempre por cima do anterior (dono-tela.jpg) — o mesmo celular dono da sala
-      allow update: if arq == 'dono-tela.jpg' && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
-        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid
-        && vivaS(c) && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg';
+        && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-([0-9]{10,16}[.]jpg|tela[.]jpg|video[.]mp4)$')) && daSalaS(c);   // a foto do dono e a TELA dele: toda sessão da sala lê
+      // A SUA TELA AO VIVO (aprovada 13/12 15:25/16:16): o quadro da tela e os 20 s em vídeo vão sempre por cima do anterior — o mesmo celular dono da sala
+      allow update: if (arq == 'dono-tela.jpg' || arq == 'dono-video.mp4') && request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
+        && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid && vivaS(c)
+        && ((arq == 'dono-tela.jpg' && request.resource.size < 400 * 1024 && request.resource.contentType == 'image/jpeg')
+            || (arq == 'dono-video.mp4' && request.resource.size < 8 * 1024 * 1024 && request.resource.contentType == 'video/mp4'));
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
