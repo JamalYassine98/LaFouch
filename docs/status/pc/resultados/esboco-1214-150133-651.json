@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-150133-651": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: As duas publicações no Teste foram enviadas: a tela ao vivo (versão 715, no app) e as regras do vídeo na nuvem. O GitHub não deu erro, mas ainda não vi se as execuções terminaram sem falha. — TÉCNICO: O olho esboco (haiku) disparou, nesta ordem, `publicar-app` (ref app/atualiza-ao-vivo) e `publicar-nuvem` (regras, teste, ramo main). Os dois voltaram com saída vazia e sem bloqueio, o que indica aceite (HTTP 204). A conferência por código reprovou (\"não apoiada na fonte\"), porque a resposta do GitHub não está em arquivo. Nenhum arquivo foi mudado e nada foi commitado. Falta conferir no Actions se as duas execuções entraram na fila e terminaram sem falha.",
+ "fim": "2026-12-14 15:02:50",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py)"
 }
