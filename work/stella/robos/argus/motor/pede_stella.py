@@ -254,7 +254,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
         n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde')))
-        achou.append(res); caminho.append('consultou %s "%s"' % (c.get('onde'), str(c.get('busca') or '')[:40]))
+        achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))
     r = dict(r, caminho=caminho)
