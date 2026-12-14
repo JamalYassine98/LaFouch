@@ -196,9 +196,11 @@ def lista(fila, casos=None):
         # a RESPOSTA que se estuda é a do CÉREBRO: o caso em que NINGUÉM respondeu (o cérebro fora) traz só o aviso da queda ("não consegui pensar
         # agora") — uma queda não é o que ela não sabe (14/12: o caso passou a morar na conversa, com a fala inteira)
         pedido, resp = c.get('pedido', ''), ('' if c.get('degrau') == aprende.NINGUEM else c.get('resposta', ''))
-        if c.get('veredito') == 'ruim':
-            entra(c, 'ruim', 'O dono pediu "%s" e eu respondi "%s"; ele disse: "%s". O que ele queria e como eu devia ter respondido?'
-                  % (pedido[:160], resp[:160], c.get('porque', '')[:120]), 'dificil', 1)
+        v = c.get('veredito')
+        if v in ('ruim', 'misto'):   # F3 (dono 14/12 09:32 "Sim"): o MISTO ("obrigado, mas ainda não resolveu") também vai ao estudo — ajudou, faltou algo
+            entra(c, v, 'O dono pediu "%s" e eu respondi "%s"; ele disse: "%s". %s' % (pedido[:160], resp[:160], c.get('porque', '')[:120],
+                  'O que ele queria e como eu devia ter respondido?' if v == 'ruim' else 'Ajudou, mas não resolveu tudo: o que faltou?'),
+                  'dificil' if v == 'ruim' else 'medio', 1 if v == 'ruim' else 2)
         ant = next((x for x in reversed(C[:i]) if x.get('robo') == c.get('robo')), None)
         if ant and resp and _normal(ant.get('resposta')) == _normal(resp):
             entra(c, 'repetiu', 'Respondi a mesma coisa duas vezes ("%s") — primeiro a "%s", depois a "%s". Por que o dono repetiu e o que eu não entendi?'

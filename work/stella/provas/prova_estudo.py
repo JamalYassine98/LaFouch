@@ -82,6 +82,10 @@ caso('o caso da mãe vira 3+ itens: o ruim, a REPETIÇÃO e o "não possuo dados
 caso('o ruim e a repetição são difíceis e prioridade 1 (vão para o Claude)', all(x['dificuldade'] == 'dificil' and x['prioridade'] == 1 for x in F if x['de'].endswith((':ruim', ':repetiu'))))
 caso('a pergunta do estudo traz o pedido, a resposta e o que o dono disse', any('apresentar você para a minha mãe' in x['pergunta'] and 'Você não entendeu' in x['pergunta'] for x in F))
 caso('rodar a lista de novo não duplica', estudo.lista(F, MAE) == 0 and len(F) == 4)
+# F3 (dono 14/12 09:32): o MISTO vai ao estudo, com a pergunta do que faltou; sem veredito, não
+_FM = []; estudo.lista(_FM, [{'id': 'm1', 'robo': 'argus', 'pedido': 'Argus, resume os avisos', 'resposta': 'Dois avisos, senhor.', 'veredito': 'misto', 'porque': 'obrigado, mas faltou o terceiro'},
+                             {'id': 'm2', 'robo': 'argus', 'pedido': 'Argus, bom dia', 'resposta': 'Bom dia, senhor.'}])
+caso('o misto vai ao estudo (o que faltou), o caso sem veredito não', [x.get('de') for x in _FM] == ['caso:m1:misto'] and 'o que faltou' in _FM[0]['pergunta'])
 # P3 · estudar UM item: 3 respostas iguais, o trecho existe nas fontes, o exame da área não piora
 import aprende; aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_'), 'aprendizado')
 IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o que fazer?', 'dificuldade': 'dificil'}
