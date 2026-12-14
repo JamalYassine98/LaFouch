@@ -11,7 +11,7 @@
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
 # Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, json, glob, zlib, random, collections, time
+import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
 COLHEITA, GUARDA = medir.COLHEITA, medir.GUARDA   # o material e os 20% guardados: os da medida (um lugar só)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um entende só)
@@ -77,6 +77,51 @@ def aulas(tr, G, n=None, semente=7):
             elif J: A.append((cl(J[0]), contexto(x), cl(fr)))
     rnd.shuffle(A)
     return A[:n] if n else A
+
+
+MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretacao', 'contexto')   # o material do Entende além da colheita (escola/entende)
+
+
+def _le_material(nome):
+    try: return [x for x in (json.loads(l) for l in open(casa.escola('entende', nome + '.jsonl'), encoding='utf-8')) if '_sobre' not in x]
+    except OSError: return []
+
+
+def materiais(tr, lingua, semente=7):
+    """AS AULAS DO MATERIAL DO ENTENDE (dono 14/12 08:45 e 16:33: os nomes da casa, os antônimos, a pontuação e a vírgula, os acentos, a
+    interpretação de texto e o contexto da conversa) → as mesmas aulas (frase · o que quer dizer · o que parece mas não é) das da colheita,
+    para irem juntas no mesmo treino. Um lugar só: cada material vira aula aqui."""
+    rnd = random.Random(semente); A = []
+    N = [x for x in _le_material('nomes-da-casa') if (x.get('jeitos') or {}).get(lingua)]
+    for x in N:   # os jeitos de chamar a mesma tela dizem o mesmo; o de outra tela parece mas não é
+        J = x['jeitos'][lingua] + [x['nome']]
+        for j in J:
+            outro = rnd.choice([y for y in N if y is not x]); A.append((cl(j), cl(rnd.choice([k for k in J if k != j] or [x['nome']])), cl(rnd.choice(outro['jeitos'][lingua]))))
+    for nome in ('pontuacao', 'acentos'):   # a mesma frase com outra pontuação ou outro acento: quando muda o sentido, é a aula "parece mas não é"
+        for x in _le_material(nome):
+            if x.get('lingua') != lingua: continue
+            if x.get('mesmo'): A.append((cl(x['a']), cl(x['b']), cl(x.get('sentido_b') if not x.get('mesmo') else rnd.choice(['ainda não sei', 'outra coisa']))))
+            else: A += [(cl(x['a']), cl(x['sentido_a']), cl(x['b'])), (cl(x['b']), cl(x['sentido_b']), cl(x['a']))]
+    for x in _le_material('interpretacao'):   # o que a frase quer dizer × a leitura literal errada
+        if x.get('lingua') == lingua: A.append((cl(x['frase']), cl(x['quer_dizer']), cl(x['nao_quer_dizer'])))
+    C = [x for x in _le_material('contexto') if x.get('lingua') == lingua]
+    for x in C:   # a frase curta com a conversa de antes: o que ela quer dizer AQUI × o que a mesma frase quer dizer noutra conversa
+        outro = rnd.choice([y for y in C if y is not x] or [x])
+        A.append((cl(conversa_e_frase(x['conversa'], x['ultima'])), cl(x['quer_dizer']), cl(outro['quer_dizer'])))
+    ANT = [x[lingua] for x in _le_material('antonimos') if x.get(lingua)]; POR_PAR = 200   # cada par de antônimos ensina até 200 frases (um par comum não engole o treino)
+    conta = collections.Counter(); G_ = list(tr.items()); rnd.shuffle(G_)
+    for g, (reg, J) in G_:   # os antônimos: a mesma frase da gaveta com a palavra trocada pelo contrário parece, mas não é
+        for j in J:
+            for k_, (a, b) in enumerate(ANT):
+                for de, para in ((a, b), (b, a)):
+                    if conta[k_] < POR_PAR and re.search(r'\b%s\b' % re.escape(de), j, re.I):
+                        conta[k_] += 1; A.append((cl(j), cl(rnd.choice([k for k in J if k != j] or [j])), cl(re.sub(r'\b%s\b' % re.escape(de), para, j, flags=re.I)))); break
+    return A
+
+
+def conversa_e_frase(conversa, frase):
+    """a frase COM a conversa de antes, num texto só (o mesmo jeito no treino e na conversa de verdade): as últimas falas, depois a frase"""
+    return ' · '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else 'robô', m.get('texto', '')) for m in (conversa or [])[-4:]) + ' · agora: ' + frase
 
 
 def _enc(modelo, T): return modelo.encode(T, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
@@ -157,8 +202,9 @@ def treina(modo='piloto', lingua='pt', log=print, entregar=True):
     for p_ in base[0].auto_model.embeddings.parameters(): p_.requires_grad = False
     n = 4000 if modo == 'piloto' else None
     antes = exame(base, tr, G, prova, n=1500 if modo == 'piloto' else 4000, log=lambda t: log('ANTES ' + t))
-    A = aulas(tr, G, n=3000 if modo == 'piloto' else None)
-    log('%d aulas (frase · o que quer dizer · o que parece mas não é)' % len(A))
+    A = aulas(tr, G, n=3000 if modo == 'piloto' else None); M = materiais(tr, lingua); A += M[:300] if modo == 'piloto' else M
+    random.Random(11).shuffle(A)
+    log('%d aulas (frase · o que quer dizer · o que parece mas não é), %d delas do material do Entende' % (len(A), len(M) if modo != 'piloto' else min(len(M), 300)))
     ds = Dataset.from_dict({'anchor': [a for a, _, _ in A], 'positive': [p for _, p, _ in A], 'negative': [r for _, _, r in A]})
     out = os.path.join(SAIDA, 'treino-%s-%s' % (lingua, time.strftime('%Y%m%d-%H%M')))
     args = SentenceTransformerTrainingArguments(output_dir=out, num_train_epochs=1, per_device_train_batch_size=int(os.environ.get('STELLA_LOTE') or (16 if modo == 'piloto' else 64)),   # a nuvem (pouca memória): STELLA_LOTE=8

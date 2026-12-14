@@ -1,0 +1,35 @@
+{"_sobre": "O Entende: a INTERPRETAÇÃO DE TEXTO (dono 14/12 16:33) — o que a frase QUER DIZER além das palavras (gíria, ironia, pedido indireto) e o que ela NÃO quer dizer (a leitura literal errada). Material do treino."}
+{"lingua": "pt", "frase": "Pode deixar.", "quer_dizer": "o dono vai cuidar disso (ou: não precisa fazer)", "nao_quer_dizer": "dar licença para deixar algo em algum lugar"}
+{"lingua": "pt", "frase": "Não tem como.", "quer_dizer": "é impossível", "nao_quer_dizer": "perguntar se existe um 'como'"}
+{"lingua": "pt", "frase": "Vê aí pra mim.", "quer_dizer": "pede para conferir/olhar e contar", "nao_quer_dizer": "pede para enxergar algo sem dizer nada depois"}
+{"lingua": "pt", "frase": "Tá, e daí?", "quer_dizer": "quer saber o que isso muda / o próximo passo", "nao_quer_dizer": "concorda"}
+{"lingua": "pt", "frase": "Que maravilha, travou de novo.", "quer_dizer": "reclamação irônica: travou e ele está irritado", "nao_quer_dizer": "elogio"}
+{"lingua": "pt", "frase": "Faz aquele esquema de sempre.", "quer_dizer": "repetir o que costuma ser feito (procurar na memória o de sempre)", "nao_quer_dizer": "um pedido novo e vago para inventar"}
+{"lingua": "pt", "frase": "Me dá uma força aqui.", "quer_dizer": "pede ajuda", "nao_quer_dizer": "pede para dar força física"}
+{"lingua": "pt", "frase": "Deixa quieto.", "quer_dizer": "esquece, não faça", "nao_quer_dizer": "ficar em silêncio"}
+{"lingua": "pt", "frase": "Manda ver.", "quer_dizer": "pode fazer, vai em frente", "nao_quer_dizer": "pede para mandar algo para ver"}
+{"lingua": "pt", "frase": "Tô nem aí.", "quer_dizer": "não se importa", "nao_quer_dizer": "informa onde está"}
+{"lingua": "pt", "frase": "Isso aí!", "quer_dizer": "está certo, aprovado", "nao_quer_dizer": "aponta para um lugar"}
+{"lingua": "pt", "frase": "Nada a ver.", "quer_dizer": "não tem relação / está errado", "nao_quer_dizer": "não há nada para ver"}
+{"lingua": "pt", "frase": "Fica tranquilo.", "quer_dizer": "não se preocupe", "nao_quer_dizer": "fique parado"}
+{"lingua": "pt", "frase": "Bora.", "quer_dizer": "vamos começar agora", "nao_quer_dizer": "nada"}
+{"lingua": "pt", "frase": "Valeu.", "quer_dizer": "obrigado (e às vezes: encerrou)", "nao_quer_dizer": "perguntar o valor"}
+{"lingua": "pt", "frase": "Beleza, mas e o outro?", "quer_dizer": "aceita e pergunta pelo outro item da conversa", "nao_quer_dizer": "elogio de beleza"}
+{"lingua": "pt", "frase": "Quebra esse galho.", "quer_dizer": "pede um favor / uma solução provisória", "nao_quer_dizer": "quebrar um galho de árvore"}
+{"lingua": "pt", "frase": "Tá osso.", "quer_dizer": "está difícil", "nao_quer_dizer": "fala de osso"}
+{"lingua": "pt", "frase": "Faz de conta que eu sou cliente.", "quer_dizer": "pede um teste: tratar o dono como cliente", "nao_quer_dizer": "o dono virou cliente de verdade"}
+{"lingua": "pt", "frase": "Some com isso.", "quer_dizer": "esconde/remove isso da tela", "nao_quer_dizer": "fazer algo desaparecer magicamente sem regra"}
+{"lingua": "pt", "frase": "Tá vendendo bem?", "quer_dizer": "pergunta como vão as vendas (números)", "nao_quer_dizer": "pergunta se alguém vende bem como pessoa"}
+{"lingua": "pt", "frase": "Quero ver isso no meu celular.", "quer_dizer": "pede para mostrar na tela do dono (vir à tela dele)", "nao_quer_dizer": "quer comprar um celular"}
+{"lingua": "pt", "frase": "Olha a minha tela.", "quer_dizer": "pede para a Visão ver a tela do dono agora", "nao_quer_dizer": "olhar a tela do próprio robô"}
+{"lingua": "pt", "frase": "Não acredito.", "quer_dizer": "surpresa (boa ou ruim, ver o tom)", "nao_quer_dizer": "dúvida literal"}
+{"lingua": "pt", "frase": "De novo isso?", "quer_dizer": "o mesmo erro voltou: reclamação", "nao_quer_dizer": "pede para repetir"}
+{"lingua": "es", "frase": "Dale.", "quer_dizer": "sí, adelante", "nao_quer_dizer": "dar algo"}
+{"lingua": "es", "frase": "Ni ahí.", "quer_dizer": "de ninguna manera / no le importa", "nao_quer_dizer": "un lugar"}
+{"lingua": "es", "frase": "Echale un ojo.", "quer_dizer": "revisalo y contame", "nao_quer_dizer": "tirar un ojo"}
+{"lingua": "es", "frase": "Ya fue.", "quer_dizer": "se terminó / no importa más", "nao_quer_dizer": "algo se fue"}
+{"lingua": "es", "frase": "Joya.", "quer_dizer": "perfecto, aprobado", "nao_quer_dizer": "una joya"}
+{"lingua": "es", "frase": "Qué bárbaro, se colgó otra vez.", "quer_dizer": "queja irónica", "nao_quer_dizer": "elogio"}
+{"lingua": "es", "frase": "Tranqui.", "quer_dizer": "no te preocupes", "nao_quer_dizer": "quedarse quieto"}
+{"lingua": "es", "frase": "Mirá mi pantalla.", "quer_dizer": "pide que la Visión vea la pantalla del dueño", "nao_quer_dizer": "mirar la pantalla del robot"}
+{"lingua": "es", "frase": "¿Y el otro?", "quer_dizer": "pregunta por el otro ítem de la conversación", "nao_quer_dizer": "pregunta nueva sin contexto"}

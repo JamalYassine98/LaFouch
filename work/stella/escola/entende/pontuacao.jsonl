@@ -27,3 +27,31 @@
 {"lingua": "es", "a": "Ven, Argus.", "b": "¿Viene Argus?", "sentido_a": "llama al Argus a la pantalla", "sentido_b": "pregunta si el Argus viene", "mesmo": false}
 {"lingua": "es", "a": "Mal.", "b": "¿Mal?", "sentido_a": "dice que está mal", "sentido_b": "pregunta si está mal", "mesmo": false}
 {"lingua": "es", "a": "Hazlo ahora, no después.", "b": "Ahora no, después.", "sentido_a": "hacer ahora", "sentido_b": "hacer después", "mesmo": false}
+{"lingua": "pt", "a": "Argus, vende.", "b": "Argus vende.", "sentido_a": "manda o Argus vender", "sentido_b": "diz que o Argus vende (afirmação)", "mesmo": false}
+{"lingua": "pt", "a": "Fecha o caixa, Argus.", "b": "Fecha o caixa Argus.", "sentido_a": "ordem ao Argus", "sentido_b": "o mesmo: a vírgula do vocativo faltou (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Não, apaga.", "b": "Não apaga.", "sentido_a": "manda apagar", "sentido_b": "proíbe apagar", "mesmo": false}
+{"lingua": "pt", "a": "Não, muda o preço.", "b": "Não muda o preço.", "sentido_a": "manda mudar o preço", "sentido_b": "proíbe mudar o preço", "mesmo": false}
+{"lingua": "pt", "a": "Espera, não publica.", "b": "Espera não publica.", "sentido_a": "manda esperar e não publicar", "sentido_b": "o mesmo, sem a vírgula (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Sim, mas depois.", "b": "Sim mas depois.", "sentido_a": "aceita para depois", "sentido_b": "o mesmo (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Vende, o óculos redondo.", "b": "Vende o óculos redondo.", "sentido_a": "vírgula sem sentido: vender o redondo", "sentido_b": "vender o redondo (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Ajustes, abre.", "b": "Ajustes abre?", "sentido_a": "manda abrir Ajustes", "sentido_b": "pergunta se Ajustes abre", "mesmo": false}
+{"lingua": "pt", "a": "Certo.", "b": "Certo?", "sentido_a": "confirma", "sentido_b": "pergunta se está certo", "mesmo": false}
+{"lingua": "pt", "a": "Já vendeu.", "b": "Já vendeu?", "sentido_a": "afirma que vendeu", "sentido_b": "pergunta se vendeu", "mesmo": false}
+{"lingua": "pt", "a": "Não é isso.", "b": "Não é isso?", "sentido_a": "nega", "sentido_b": "pergunta confirmando", "mesmo": false}
+{"lingua": "pt", "a": "Tá bom.", "b": "Tá bom?", "sentido_a": "aceita", "sentido_b": "pergunta se está bom", "mesmo": false}
+{"lingua": "pt", "a": "Toca em Salvar!", "b": "Toca em Salvar?", "sentido_a": "ordem urgente", "sentido_b": "pede licença / pergunta", "mesmo": false}
+{"lingua": "pt", "a": "Mostra as vendas de hoje, e de ontem.", "b": "Mostra as vendas de hoje e de ontem.", "sentido_a": "as duas (mesmo)", "sentido_b": "as duas (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Mostra as vendas: hoje, não ontem.", "b": "Mostra as vendas hoje, não ontem.", "sentido_a": "as de HOJE (não as de ontem)", "sentido_b": "mostrar HOJE (agora), e não ontem", "mesmo": false}
+{"lingua": "pt", "a": "Comprei, ontem, três armações.", "b": "Comprei ontem três armações.", "sentido_a": "o mesmo (mesmo)", "sentido_b": "o mesmo (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Quanto custa, o de metal?", "b": "Quanto custa o de metal?", "sentido_a": "pergunta o preço do de metal (mesmo)", "sentido_b": "o mesmo (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Faz isso... depois.", "b": "Faz isso depois.", "sentido_a": "fazer depois (com hesitação)", "sentido_b": "fazer depois (mesmo)", "mesmo": true}
+{"lingua": "pt", "a": "Faz isso, depois aquilo.", "b": "Faz isso depois daquilo.", "sentido_a": "primeiro isso, depois aquilo", "sentido_b": "primeiro aquilo, depois isso", "mesmo": false}
+{"lingua": "pt", "a": "Vende só a preta, a azul não.", "b": "Vende só a preta a azul não.", "sentido_a": "vende a preta; a azul não (mesmo, sem vírgula)", "sentido_b": "o mesmo (mesmo)", "mesmo": true}
+{"lingua": "es", "a": "No, hazlo.", "b": "No hazlo.", "sentido_a": "rechaza lo anterior y manda hacer", "sentido_b": "el dueño sin coma: lo mismo probablemente (ver el contexto)", "mesmo": false}
+{"lingua": "es", "a": "Argus, cierra la caja.", "b": "Argus cierra la caja.", "sentido_a": "orden al Argus", "sentido_b": "dice que el Argus cierra (o la coma faltó: mismo)", "mesmo": false}
+{"lingua": "es", "a": "¿Está bien?", "b": "Está bien.", "sentido_a": "pregunta", "sentido_b": "afirma", "mesmo": false}
+{"lingua": "es", "a": "Ya vendió.", "b": "¿Ya vendió?", "sentido_a": "afirma que vendió", "sentido_b": "pregunta si vendió", "mesmo": false}
+{"lingua": "es", "a": "Sí, pero después.", "b": "Si, pero después.", "sentido_a": "acepta para después", "sentido_b": "lo mismo sin tilde (mismo)", "mesmo": true}
+{"lingua": "es", "a": "Primero esto, después aquello.", "b": "Primero esto después de aquello.", "sentido_a": "primero esto", "sentido_b": "primero aquello", "mesmo": false}
+{"lingua": "es", "a": "No, borra.", "b": "No borra.", "sentido_a": "manda borrar", "sentido_b": "prohíbe borrar", "mesmo": false}
+{"lingua": "es", "a": "Mirá, eso parpadea.", "b": "Mirá eso, ¿parpadea?", "sentido_a": "avisa que parpadea", "sentido_b": "pide mirar y pregunta", "mesmo": false}

@@ -1,0 +1,41 @@
+{"_sobre": "O Entende: os ACENTOS (dono 14/12 16:33). Pares em que o acento muda o sentido (mesmo=false) e pares em que o dono escreve sem acento e quer dizer o mesmo (mesmo=true) — o Entende aprende os dois: separar quando o acento muda, juntar quando só faltou. Material do treino (a destilação)."}
+{"lingua": "pt", "a": "Está aberto?", "b": "Esta aberta?", "mesmo": false, "sentido_a": "pergunta se algo está aberto (verbo estar)", "sentido_b": "pergunta sobre 'esta' (esta coisa) aberta — demonstrativo"}
+{"lingua": "pt", "a": "Ele é o dono.", "b": "Ele e o dono.", "mesmo": false, "sentido_a": "afirma quem ele é", "sentido_b": "fala de duas pessoas: ele e o dono"}
+{"lingua": "pt", "a": "Não pode.", "b": "Não pôde.", "mesmo": false, "sentido_a": "proíbe agora", "sentido_b": "conta que não conseguiu (passado)"}
+{"lingua": "pt", "a": "O preço é público.", "b": "Eu publico o preço.", "mesmo": false, "sentido_a": "diz que o preço é aberto a todos", "sentido_b": "diz que eu ponho o preço no ar"}
+{"lingua": "pt", "a": "Vou pôr o preço.", "b": "Vou por o preço.", "mesmo": true, "sentido_a": "pôr = colocar (com acento)", "sentido_b": "o dono escreveu sem acento: o mesmo pôr"}
+{"lingua": "pt", "a": "Eles têm estoque.", "b": "Ele tem estoque.", "mesmo": false, "sentido_a": "vários têm (plural)", "sentido_b": "um só tem"}
+{"lingua": "pt", "a": "Fala com o meu avô.", "b": "Fala com a minha avó.", "mesmo": false, "sentido_a": "o avô (homem)", "sentido_b": "a avó (mulher)"}
+{"lingua": "pt", "a": "O país inteiro", "b": "Os pais inteiros", "mesmo": false, "sentido_a": "a nação", "sentido_b": "pai e mãe"}
+{"lingua": "pt", "a": "Ela é sábia.", "b": "Ela sabia.", "mesmo": false, "sentido_a": "diz que ela é sábia", "sentido_b": "conta que ela já sabia"}
+{"lingua": "pt", "a": "Você está aí?", "b": "Voce esta ai?", "mesmo": true, "sentido_a": "pergunta se a pessoa está", "sentido_b": "o mesmo, escrito sem acento"}
+{"lingua": "pt", "a": "Não sei.", "b": "Nao sei.", "mesmo": true, "sentido_a": "não sei", "sentido_b": "o mesmo, sem til"}
+{"lingua": "pt", "a": "Abre as configurações", "b": "Abre as configuracoes", "mesmo": true, "sentido_a": "abrir Ajustes", "sentido_b": "o mesmo, sem cedilha e sem til"}
+{"lingua": "pt", "a": "Já vendeu?", "b": "Ja vendeu?", "mesmo": true, "sentido_a": "pergunta se já vendeu", "sentido_b": "o mesmo, sem acento"}
+{"lingua": "pt", "a": "Que horas são?", "b": "Que horas sao?", "mesmo": true, "sentido_a": "pergunta a hora", "sentido_b": "o mesmo, sem til"}
+{"lingua": "pt", "a": "Está ótimo.", "b": "Esta otimo.", "mesmo": true, "sentido_a": "está ótimo", "sentido_b": "o mesmo, sem acentos (o contexto mostra o verbo)"}
+{"lingua": "pt", "a": "O caixa fechou às 18h.", "b": "O caixa fechou as 18h.", "mesmo": true, "sentido_a": "às = a hora", "sentido_b": "o mesmo, sem crase"}
+{"lingua": "pt", "a": "Tem óculos de grau?", "b": "Tem oculos de grau?", "mesmo": true, "sentido_a": "pergunta por óculos", "sentido_b": "o mesmo, sem acento"}
+{"lingua": "pt", "a": "Dá pra mim.", "b": "Da pra mim.", "mesmo": true, "sentido_a": "dar (dá)", "sentido_b": "o mesmo, sem acento"}
+{"lingua": "pt", "a": "É a Ajustes.", "b": "E a Ajustes?", "mesmo": false, "sentido_a": "afirma: é a tela Ajustes", "sentido_b": "pergunta 'e a Ajustes?' (e quanto à Ajustes)"}
+{"lingua": "pt", "a": "Por que não vendeu?", "b": "Porque não vendeu.", "mesmo": false, "sentido_a": "pergunta o motivo", "sentido_b": "explica o motivo"}
+{"lingua": "pt", "a": "Ele vem amanhã.", "b": "Eles vêm amanhã.", "mesmo": false, "sentido_a": "um vem", "sentido_b": "vários vêm"}
+{"lingua": "pt", "a": "A peça é cara.", "b": "A peça e cara?", "mesmo": false, "sentido_a": "afirma que é cara", "sentido_b": "pergunta incompleta ('e cara?')"}
+{"lingua": "pt", "a": "Isso é só seu.", "b": "Isso e so seu.", "mesmo": true, "sentido_a": "só = somente", "sentido_b": "o mesmo, sem acentos"}
+{"lingua": "pt", "a": "Revisa a análise.", "b": "Revisa a analise.", "mesmo": true, "sentido_a": "a análise (substantivo)", "sentido_b": "o mesmo, sem acento"}
+{"lingua": "es", "a": "Sí, hazlo.", "b": "Si, hazlo.", "mesmo": false, "sentido_a": "afirma: sí", "sentido_b": "condicional 'si' (o el dueño escribió sin tilde: ver el contexto)"}
+{"lingua": "es", "a": "Tú decides.", "b": "Tu decides.", "mesmo": true, "sentido_a": "tú (la persona)", "sentido_b": "lo mismo sin tilde (el dueño escribe rápido)"}
+{"lingua": "es", "a": "Él viene.", "b": "El viene.", "mesmo": true, "sentido_a": "él (la persona)", "sentido_b": "lo mismo sin tilde"}
+{"lingua": "es", "a": "Quiero más.", "b": "Quiero mas.", "mesmo": true, "sentido_a": "más = cantidad", "sentido_b": "lo mismo sin tilde"}
+{"lingua": "es", "a": "Sé que vino.", "b": "Se que vino.", "mesmo": true, "sentido_a": "sé = saber", "sentido_b": "lo mismo sin tilde"}
+{"lingua": "es", "a": "¿Qué precio tiene?", "b": "Que precio tiene?", "mesmo": true, "sentido_a": "pregunta el precio", "sentido_b": "lo mismo sin tilde ni signo"}
+{"lingua": "es", "a": "¿Cómo está el stock?", "b": "Como esta el stock?", "mesmo": true, "sentido_a": "pregunta el estado del stock", "sentido_b": "lo mismo sin tildes"}
+{"lingua": "es", "a": "Está abierto.", "b": "Esta abierto.", "mesmo": true, "sentido_a": "estar abierto", "sentido_b": "lo mismo sin tilde (el contexto muestra el verbo)"}
+{"lingua": "es", "a": "Esta caja está vacía.", "b": "Esta caja esta vacía.", "mesmo": true, "sentido_a": "'esta' demostrativo + 'está' verbo", "sentido_b": "lo mismo sin una tilde"}
+{"lingua": "es", "a": "Él compró té.", "b": "El compró te.", "mesmo": true, "sentido_a": "él compró té", "sentido_b": "lo mismo sin tildes (el contexto)"}
+{"lingua": "es", "a": "Mi casa", "b": "Mí", "mesmo": false, "sentido_a": "mi = posesivo", "sentido_b": "mí = pronombre (a mí)"}
+{"lingua": "es", "a": "Aún no llegó.", "b": "Aun así, llegó.", "mesmo": false, "sentido_a": "aún = todavía", "sentido_b": "aun = incluso"}
+{"lingua": "es", "a": "Papa", "b": "Papá", "mesmo": false, "sentido_a": "la papa (comida) o el Papa", "sentido_b": "papá (el padre)"}
+{"lingua": "es", "a": "Él cambió el precio.", "b": "El cambio del precio.", "mesmo": false, "sentido_a": "él hizo el cambio (verbo)", "sentido_b": "el cambio (sustantivo)"}
+{"lingua": "es", "a": "Revisa la configuración", "b": "Revisa la configuracion", "mesmo": true, "sentido_a": "Ajustes", "sentido_b": "lo mismo sin tilde"}
+{"lingua": "es", "a": "¿Dónde está?", "b": "Donde esta?", "mesmo": true, "sentido_a": "pregunta dónde", "sentido_b": "lo mismo sin tildes"}
