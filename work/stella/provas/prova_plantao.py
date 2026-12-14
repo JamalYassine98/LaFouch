@@ -253,7 +253,7 @@ if S:
     CX4 = os.path.join(T, 'caixa18'); os.makedirs(CX4)
     def est4(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, online=True, atualizado=True, commit='abc1234', pausado=False), **k), open(os.path.join(CX4, 'estado.json'), 'w'))
     est4(); m = PS.maquina_campos(CX4)
-    caso('18 só as chaves da regra', set(m) <= {'por', 'fazendo', 'pausado', 'saude'} and m['por'] == 'argus')
+    caso('18 só as chaves da regra (+ os olhos trabalhando: as câmeras do Argus, 13/12)', set(m) <= {'por', 'olhos', 'fazendo', 'pausado', 'saude'} and m['por'] == 'argus')
     caso('18 a saúde com o juízo do saude.py (≤ 8 chaves)', m['saude']['situacao'] == 'esperando' and m['saude']['online'] is True and len(m['saude']) <= 8)
     caso('18 esperando = sem fazendo e sem pausa', m['fazendo'] is None and m['pausado'] is False)
     est4(etapa='conferindo o app', desde=time.time() - 60, prazo=5400, fazendo={'pedido': 'dono-x', 'setor': 'app', 'modo': 'completa', 'desde': time.time() - 60})
@@ -395,8 +395,8 @@ if S:
     ra = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, aprende: no escritório também sou o mesmo Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto']
     caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
     caso('21 um Argus só: "Argus, exercício" no escritório não finge (o exercício é na Reunião)', json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('O exercício é na Reunião'))
-    caso('21 um Argus só: pediu para tocar no escritório → "Não toquei" honesto (as mãos ficam na Reunião)', json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus',
-         pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))['texto'].startswith('Não toquei'))
+    _t = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))
+    caso('21 um Argus só: pediu para tocar no chat → vai à TELA DO DONO pelo mapa (v704, dono 13/12 14:38), sem motor', _t['texto'].startswith('Indo à sua tela') and bool(_t.get('maos')))
     r4 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora'))))
     caso('21 a Stella fora do ar: ele responde mesmo assim (nunca fica mudo)', r4['texto'].startswith('Senhor, não consegui pensar agora') and r4['degrau'] is None)
     try: PS.conversa(CX8, {'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
