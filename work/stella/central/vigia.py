@@ -91,7 +91,7 @@ def para_mim(texto, historico=()):
     return QUEM in quem.para_quem(m, lambda: h)
 
 
-sys.path.insert(0, casa.cerebro()); from leitor import TOQUE, ANUNCIA, mandou_mexer   # A RÉGUA DA FRASE mora no leitor (13/12)
+sys.path.insert(0, casa.cerebro()); from entende import TOQUE, ANUNCIA, mandou_mexer   # A RÉGUA DA FRASE mora no entende (13/12)
 
 
 def toque_pedido(mensagem, acao, textos, historico=()):
@@ -227,8 +227,8 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), foto_de='dono'
     (14/12, a parte A: o trabalho no PC é a última delas, rp['chama'] com a sessão ARGUS — pedido_do_olho)."""
     sys.path.insert(0, casa.cerebro()); import escada
     via, pes = escada.decide(m)
-    import leitor
-    log('a escada decidiu (depois da memória; o leitor: %s): %s (peso %s) — "%s"' % (leitor.ultima(), via, pes, str(m)[:60]))
+    import entende
+    log('a escada decidiu (depois da memória; o entende: %s): %s (peso %s) — "%s"' % (entende.ultima(), via, pes, str(m)[:60]))
     if pensa: return pensa(m, h)
     return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via, foto_de=foto_de)   # foto_de: a foto do chat ('dono') ou a TELA dele agora ('tela')
 
@@ -307,7 +307,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         ruim = False
         if ap:
             try:
-                sys.path.insert(0, casa.cerebro()); import leitor; leitor.ligado(); marca('o leitor pronto')
+                sys.path.insert(0, casa.cerebro()); import entende; entende.ligado(); marca('o entende pronto')
                 ruim = ap.veredito(QUEM.lower(), texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
                 marca('veredito'); ensinou = ap.comando(QUEM.lower(), texto) or ap.decide(QUEM.lower(), texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
@@ -335,7 +335,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         marca('resposta pronta')
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
-        sys.path.insert(0, casa.cerebro()); import leitor; dito = leitor.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
+        sys.path.insert(0, casa.cerebro()); import entende; dito = entende.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
         try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12)
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         marca('a conversa lida + o cérebro')
@@ -349,7 +349,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
         rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None)   # nunca dizer que fez o que não fez
-        if rp['texto'] and rp.get('degrau') != 'Memória': rp['texto'] = leitor.junta(rp['texto'])   # A JUNÇÃO (12/12): a fala do motor também passa por ela (a da memória já veio juntada)
+        if rp['texto'] and rp.get('degrau') != 'Memória': rp['texto'] = entende.junta(rp['texto'])   # A JUNÇÃO (12/12): a fala do motor também passa por ela (a da memória já veio juntada)
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))

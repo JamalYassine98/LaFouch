@@ -5,7 +5,7 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 # página nunca existiu e a olhada da foto recebia sempre nada. O veredito do dono mora num lugar só: os casos (memoria/aprende.py).
 # Prova: work/stella/provas/prova_cerebro.py
 import os, re
-from leitor import palavras   # as palavras da frase: a porta do leitor (13/12: aqui havia um atalho para ela)
+from entende import palavras   # as palavras da frase: a porta do entende (13/12: aqui havia um atalho para ela)
 
 RAIZ = casa.memoria('caderno')   # a prova troca por uma pasta de mentira (nunca escreve no caderno de verdade)
 def pasta(*m): return os.path.join(RAIZ, *m)

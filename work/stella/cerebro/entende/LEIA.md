@@ -1,8 +1,8 @@
-# O LEITOR DA FRASE (cerebro/leitor) — o sistema de comunicação: a ENTRADA (ler) e a SAÍDA (a junção)
+# O ENTENDE DA FRASE (cerebro/entende) — o sistema de comunicação: a ENTRADA (ler) e a SAÍDA (a junção)
 
 **O que é:** a ferramenta que lê a frase de quem fala (escrita; a do microfone chega pelo ouvido já como texto) e diz o que ela é.
 Não guarda nada — os nomes das fichas, os jeitos de dizer e as respostas moram na MEMÓRIA (`work/stella/memoria`).
-**As três regras do circuito:** só o leitor lê a frase · só a escada chama motor · só a memória guarda.
+**As três regras do circuito:** só o entende lê a frase · só a escada chama motor · só a memória guarda.
 
 **Para que serve hoje (12/12):** a ENTRADA (porta.py) — as palavras da frase (`lista`, `palavras`, `chave`), a frase por extenso para
 o cérebro (`por_extenso`), o erro de uma letra (`perto`), "dizem a mesma coisa" (`semelhanca`, `mesma_coisa`) e a língua da frase
@@ -19,41 +19,41 @@ de antes e os nomes de chamar os robôs (a lista do `central/quem.py`).
 caminhos) — cada uma com o estudo antes, porque cada uma tem um uso diferente — e as palavras soltas da escada; a ficha
 (categoria, situação, para quem, sentimento); aprender a separar com o gabarito da colheita (a escola).
 
-**A escola dele:** `work/stella/escola/medir.py` (na escola desde 13/12) — o gabarito é a colheita (cada situação com os seus jeitos); 20% dos jeitos ficam guardados e o leitor é
+**A escola dele:** `work/stella/escola/medir.py` (na escola desde 13/12) — o gabarito é a colheita (cada situação com os seus jeitos); 20% dos jeitos ficam guardados e o entende é
 medido neles: certo · errado · não respondeu.
 
-**O plano decidido (dono 12/12, falas 343–344):** o leitor APRENDE na escola — o dicionário e a colheita são o MATERIAL ESCOLAR, como os
+**O plano decidido (dono 12/12, falas 343–344):** o entende APRENDE na escola — o dicionário e a colheita são o MATERIAL ESCOLAR, como os
 áudios treinaram o ouvido: as formas e as gírias, os sentidos, o sentido de cada palavra na frase (o contexto), as expressões, o spam, o
 erro de digitação; e então a ficha. Primeiro ENTENDER (medível já com a colheita); depois FORMULAR (a junção, com o vocabulário que ele
 aprendeu). Material: a colheita, as conversas reais, listas abertas (com a licença conferida) e, só com a autorização e o teto do dono,
 colher exemplos com o Claude.
 
-**A matéria 1 — as formas e os sentidos (entende.py, 12/12):** `unidades` (a forma base de cada palavra + os sentidos dela, os mesmos em pt
+**A matéria 1 — as formas e os sentidos (modelo.py, 12/12):** `unidades` (a forma base de cada palavra + os sentidos dela, os mesmos em pt
 e es) e `Perfis` (o perfil de cada situação aprendido dos jeitos dela; a nota de uma frase nova; "dúvida" quando a melhor não ganha da
 segunda). Os dicionários ficam fora do projeto: `pip install simplemma wn` e o Wordnet em ~/.stella/wn (ou STELLA_WN); sem eles, só as formas.
 **A medida de 12/12 (medir.py, os mesmos 20% guardados):** palavras iguais (a parte 1): certo 22,6% · errado 9,8% · não respondeu 67,6%.
 O perfil, sempre respondendo a melhor: certo 30,3% · errado 68,8%; com a régua da dúvida (errar ≤ 5%): certo 8,6% · errado 3,4% · dúvida 88%.
 Numa amostra de 3.000: a situação exata 31,8% · a CATEGORIA certa 59,9% · a certa entre as 5 primeiras 48,2% — o gabarito tem a mesma
 situação repetida por ofício, língua e para quem (ex.: "cumprimentar de manhã" de todos para o dono e para o cliente, e "dono diz bom dia" do Argus).
-**Depois de juntar as repetidas (12/12 noite, escola/leitor/colheita/juntar.py repetidas):** medir.py — perfil 29,0% · memória 16,8% (baixou: o
+**Depois de juntar as repetidas (12/12 noite, escola/entende/colheita/juntar.py repetidas):** medir.py — perfil 29,0% · memória 16,8% (baixou: o
 gabarito velho tinha 19,7% das frases guardadas já vistas no treino, acerto de graça; agora 4,7%). Só nas frases nunca vistas (amostra 3.000):
 a situação exata 33,3% → 36,4% · a categoria 57,3% → 59,6%.
 **A PROVA JUSTA (dono 12/12 "Sim"): o medir.py só conta as frases guardadas NUNCA vistas no treino.** Nela, o gabarito velho × o juntado:
 o perfil 28,3% → 29,8% · a memória 17,3% → 17,6%. Esta é a medida de referência daqui em diante.
-**A matéria 2 — as EXPRESSÕES (entende.py, Perfis.aprende_expressoes, 12/12 noite):** as duas formas vizinhas que andam juntas nos jeitos
+**A matéria 2 — as EXPRESSÕES (modelo.py, Perfis.aprende_expressoes, 12/12 noite):** as duas formas vizinhas que andam juntas nos jeitos
 (5 vezes ou mais, ~7× mais que o acaso) viram uma unidade a mais ("direto ponto", "boa tarde", "abaixar voz"): 8.277 aprendidas da colheita.
 Na prova justa: o perfil 29,8% → 30,2% · com a régua da dúvida, certo 7,8% → 8,7% (errado 3,5% → 3,9%). Ganho pequeno.
 **O GABARITO DAS GAVETAS CERTAS (dono 12/12 noite: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta"):**
-escola/leitor/colheita/_gabarito-1.jsonl — as 3.493 situações em português com gaveta parecida, cada uma com as certas e as erradas lidas uma a uma
+escola/entende/colheita/_gabarito-1.jsonl — as 3.493 situações em português com gaveta parecida, cada uma com as certas e as erradas lidas uma a uma
 (critério do dono: certa = as respostas dela servem para aquelas frases; na dúvida, errada): 1.448 têm outra certa, 2.487 certas, 250 dúvidas.
 Medida (português, 13.005 frases nunca vistas, amostra fora do medir.py): uma certa só 36,6% → qualquer certa 40,9%; pegando tantas quantas
 são as certas, pegou 35% delas e 12.826 erradas. O espanhol ainda não tem gabarito; o medir.py ainda não usa o gabarito.
 **A BASE TREINADA (a metodologia do ouvido, 13/12; na escola: work/stella/escola/treina.py):** a base aberta
 multilingual-e5-base treinada com as aulas da colheita (frase · o contexto · o que parece mas não é) — português, 4.000 frases nunca vistas:
-a base sozinha 52,9% → treinada 66,2% (o leitor de hoje: ~41%). Ainda NÃO está ligada no leitor.
-Espanhol (13/12, o treino continuou o do português — um leitor só): o treinado só em pt já acertava 62,7% em es → treinado em es 65,7%;
+a base sozinha 52,9% → treinada 66,2% (o entende de hoje: ~41%). Ainda NÃO está ligada no entende.
+Espanhol (13/12, o treino continuou o do português — um entende só): o treinado só em pt já acertava 62,7% em es → treinado em es 65,7%;
 e o português, depois do espanhol, 67,3% (não esqueceu). O modelo final: a pasta de rascunho da nuvem (treino-es-20261213-1957).
-**O PESO DO LEITOR TREINADO (14/12, medido na nuvem, 2 processadores, sem placa):** só o modelo (sem pontos de treino nem otimizador):
+**O PESO DO ENTENDE TREINADO (14/12, medido na nuvem, 2 processadores, sem placa):** só o modelo (sem pontos de treino nem otimizador):
 CHEIO 1,1 GB (1.112.197.096 bytes) · MEIA PRECISÃO 547 MB (556.109.672 bytes), a MESMA nota (2.000 frases nunca vistas: 66,8% × 66,8%).
 Para rodar (meia): ~0,9 GB de memória com o torch · carregar ~2 s (+ ~4 s para importar) · 1ª frase ~1 s · cada frase depois ~0,02–0,07 s.
 As gavetas lidas uma vez e guardadas (o centro das frases + o contexto de cada uma): 14 MB por língua em meia — ninguém relê as gavetas
@@ -61,7 +61,7 @@ ao ligar. Sem a régua da dúvida medida ainda. O dos 30,5% "nunca julgados" (14
 a nota de verdade é ~73%, não "bem mais".
 **AS GAVETAS NA ENTREGA (14/12, a parte C1):** a conta das gavetas (o centro das frases + o contexto, 0,7 × 0,3) mora num lugar só,
 `escola/treina.py: gavetas` — o exame mede com ela e a `entrega` grava no cérebro, junto com a meia, `gavetas-<língua>.npz` de TODAS as
-línguas (nomes · oficio · centro · contexto, em meia), lidas pelo leitor novo ANTES de virar meia. Conferido: o exame dá a mesma nota antes × depois.
+línguas (nomes · oficio · centro · contexto, em meia), lidas pelo entende novo ANTES de virar meia. Conferido: o exame dá a mesma nota antes × depois.
 **A RÉGUA DA DÚVIDA MEDIDA (14/12 04:03, no PC do dono, `treina.py duvida`: a meia + as gavetas do cérebro, frases nunca vistas, a régua
 escolhida numa metade e medida na outra, alvo errar ≤ 5%):** pt — nota mínima 0,731, margem 0,05 → CERTO 38,3% · ERRADO 4,8% · DÚVIDA 56,9%
 (sem a régua: 67,0% × 33,0%) · es — mínimo 0,726, margem 0,05 → CERTO 37,5% · ERRADO 4,5% · DÚVIDA 58,0% (sem a régua: 65,7% × 34,3%).
@@ -69,11 +69,11 @@ O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados e
 **PARA QUEM NAS GAVETAS (14/12):** cada gaveta leva o `para` (dono · cliente · todos; sem = dono) e `treina.notas(V, q, robo, quem)` filtra pelos
 dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
 cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
-**O LEITOR NA CONVERSA (14/12, a parte C2 aprovada pelo dono 04:11):** `entende.gaveta(frase, robo, quem)` — o leitor treinado do cérebro
+**O ENTENDE NA CONVERSA (14/12, a parte C2 aprovada pelo dono 04:11):** `entende.gaveta(frase, robo, quem)` — o entende treinado do cérebro
 (a meia + gavetas + `regua.json`) lê a frase inteira, no PROCESSADOR, dentro da conversa (liga uma vez; liga de novo quando o cérebro muda;
 fica vivo quando a ponte recarrega o código), e diz a gaveta só com certeza (a régua). A memória pergunta primeiro a ele
-(`memoria/aprende._do_leitor`, dentro de `_achados`): a gaveta vira a ficha da colheita de mesmo nome (`_nome_colhido`); dúvida, sem leitor
+(`memoria/aprende._do_entende`, dentro de `_achados`): a gaveta vira a ficha da colheita de mesmo nome (`_nome_colhido`); dúvida, sem entende
 (a nuvem, o PC sem o torch) ou sem `regua.json` = a reserva, as palavras. `notas`, `cl` e `carrega` moram aqui (a escola usa os mesmos).
-A régua vai com o leitor: `treina.py duvida` grava `regua.json`. Os Perfis (o entender antigo, só da medida) saíram: work/obsoletos/leitor-perfis-ate-14-12.py.
-Conferido aqui com um leitor de mentira: o caminho inteiro roda (entrega → régua → a memória); a medida da escola (medir.py) passa a medir a
-memória COM o leitor quando ele está ligado. prova_aprende 137/137.
+A régua vai com o entende: `treina.py duvida` grava `regua.json`. Os Perfis (o entender antigo, só da medida) saíram: work/obsoletos/entende-perfis-ate-14-12.py.
+Conferido aqui com um entende de mentira: o caminho inteiro roda (entrega → régua → a memória); a medida da escola (medir.py) passa a medir a
+memória COM o entende quando ele está ligado. prova_aprende 137/137.

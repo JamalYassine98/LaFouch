@@ -34,17 +34,17 @@ regras do teste) · F3 (o misto vai ao estudo; a conversa de antes como PONTE: a
 escritório: com a câmera aberta, o toque do chat vai às mãos dele (aparelho.no_escritorio, v709) · o ao vivo usa o crachá da ponte (a conta velha
 não existia) · o PC publica as REGRAS DO TESTE pelo comando exato (trabalho.PUBLICA_REGRAS_TESTE; dono 09:52) · o estudo de uma matéria roda no
 python DELA (estuda: dados.materia — começo do G2) · treina.py tudo/ensaio · F4 parte 1 (material): a colheita marca 'continua' (19 linhas) +
-esclarecer-o-que-pedi (pt/es, 30 jeitos cada) + a marca nas fichas + aprende.segue (a frase que o leitor lê como continuação segue o assunto do
+esclarecer-o-que-pedi (pt/es, 30 jeitos cada) + a marca nas fichas + aprende.segue (a frase que o entende lê como continuação segue o assunto do
 caso anterior).
-OS TESTES DE 5 MIN (11:32, o leitor de hoje como base): hoje = prova antiga 67,0% · continuação 47,5% (40 frases nunca vistas) · 1) só o novo
+OS TESTES DE 5 MIN (11:32, o entende de hoje como base): hoje = prova antiga 67,0% · continuação 47,5% (40 frases nunca vistas) · 1) só o novo
 (1,6 min) = 63,0% · 70,0% — aprendeu o novo e PERDEU o velho; 2) novo + revisão: conferir o resultado em resultados/estudo-1797258759775.log.
 O DIAGNÓSTICO DO DONO (11:47): "Não é que ele esta esquecendo, e sim nossa metodologia faz ele esquecer". REPROVADO (11:50): as âncoras e o treino
-só na camada de cima. APROVADO (11:50–11:51, "Concordo"): o leitor ABSORVE um motor pronto maior (destilação: o motor é o professor; o leitor de
+só na camada de cima. APROVADO (11:50–11:51, "Concordo"): o entende ABSORVE um motor pronto maior (destilação: o motor é o professor; o entende de
 hoje também ensina o velho, para não esquecer; e o Claude é professor dos ERROS — aulas só do ponto fraco, os casos difíceis).
 A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
  0. FEITO 12:00–12:42 (o item 1): o CRONÔMETRO no registro (vigia: 'tempos'; ⏱ por motor e consulta) · a VARIÁVEL achada: a 1ª mensagem depois
-    de a ponte RELIGAR (o leitor e o mapa das fichas frios: 14–16 s) e o RECOMEÇO no meio de uma conversa (12:06: a dos óculos redondos morreu) →
-    a ponte LIGA QUENTE (aquece, 16,6 s ao ligar) e o plantão NÃO recomeça com conversa em curso (ponte_stella.EM_CURSO). Medido 12:42: o leitor
+    de a ponte RELIGAR (o entende e o mapa das fichas frios: 14–16 s) e o RECOMEÇO no meio de uma conversa (12:06: a dos óculos redondos morreu) →
+    a ponte LIGA QUENTE (aquece, 16,6 s ao ligar) e o plantão NÃO recomeça com conversa em curso (ponte_stella.EM_CURSO). Medido 12:42: o entende
     0,0 · memória 0,9 · o Haiku pelo plano 8,8 s (a partida do `claude -p` a cada pergunta) · total 12,7 s.
  0b. NOVOS (dono 12:44–12:52, "Vamos fazer tudo isso que estamos planejando também"), PRIMEIRO no Argus e depois as gêmeas herdam (uma estrutura só):
     · a SESSÃO QUENTE do Claude pelo plano (um Claude Code sempre aberto recebendo as perguntas — sem a partida de ~6 s) e, para muita gente,
@@ -62,30 +62,30 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
       (no lugar de pedir foto por foto à sala). Melhorar o que existe (o vídeo das câmeras; o SinalSala da mesa velha está na limpeza).
     · FEITO 13:44–14:10: sem fila · mensagens seguidas (v712) · a pergunta por último no pedido · a FICHA ÚNICA (casa.personalidade/
       sem_motor; a colhida de todos crua → no jeito dele; sem motor espera um motor).
- 0c. A ORDEM APROVADA 14:23–14:25 (dono: "fazer isso tudo e todos os planos originais… a gente só testa no final"; "Sem treino do leitor,
+ 0c. A ORDEM APROVADA 14:23–14:25 (dono: "fazer isso tudo e todos os planos originais… a gente só testa no final"; "Sem treino do entende,
     isso fica pro final"; "Um olho por vez"): 1 UMA atualização só (sai o ponte_stella.recarrega; fica o plantão que religa sem ninguém
     rodando) · 2 o ARGUS COMO OLHO na tela do dono (sai o atalho argusNaTela/vigia.na_tela_do_dono; a sala, as ordens, a fila e o "Pode",
     um olho por vez; tudo pelo atendimento — grava) · 3 o CORPO do Argus (o aparelho dele sempre ligado com a ponte, filmado; minha tela ×
     sua tela) + a limpeza da mesa velha com backup · 4 o vídeo da tela do dono · 5 F4 completo (material) · 6 D · 7 G2/G3 · 8 H (motivo +
-    só o novo). NO FINAL: o treino do leitor (teste 2, professor, método novo) e depois tirar a ponte do F3. Testes do dono só no final.
+    só o novo). NO FINAL: o treino do entende (teste 2, professor, método novo) e depois tirar a ponte do F3. Testes do dono só no final.
     · FEITO (0c): 1 uma atualização só (8915dc7) · 2 o Argus olho pela sala, vem/sai pela vez; sai o atalho (app v713) · 3 o corpo (cômodo
       com a sala; o aparelho dele no PC sem ela — aparelho.do_argus) + a limpeza da mesa velha (camera.py, SinalSala, regras videoPede,
-      sala.liga_aparelho, as regras aqui/videoPede). · 4 olhar a tela do dono (ordem 'olhar', dono-tela.jpg, leitor.VE_DONO; app v714, regras
-      publicadas 14:46) · 5 F4 material (escola/leitor/nomes-da-casa.jsonl — o caminho já usa; antonimos.jsonl) · 6 D (trabalho.mudou_no_projeto
+      sala.liga_aparelho, as regras aqui/videoPede). · 4 olhar a tela do dono (ordem 'olhar', dono-tela.jpg, entende.VE_DONO; app v714, regras
+      publicadas 14:46) · 5 F4 material (escola/entende/nomes-da-casa.jsonl — o caminho já usa; antonimos.jsonl) · 6 D (trabalho.mudou_no_projeto
       → escada.anota_pc) · 7 G2 (o 'estuda' de uma matéria: casa.MATERIAS). PERGUNTADO AO DONO (não inventar): G3 "uma lição ensina todos"
       (o que falta, se a lição já tem 'toca'?) · a "pontuação" do F4 (o que foi combinado?) · o caminho de volta ("Sim, é a Ajustes" vira
-      jeito) fica com o leitor novo · H (a escola pelo motivo + só o novo) é do treino → vai com ele, no final.
+      jeito) fica com o entende novo · H (a escola pelo motivo + só o novo) é do treino → vai com ele, no final.
     · A ELABORAR DEPOIS (dono 12:49): de onde sai o pensamento quando quem fala é CLIENTE — o dono quer o plano (12:45 "o plano dura muito mais
       que a api"; 12:47 "o cérebro é um só… reaproveitando o mesmo plano para atender clientes"); a sessão avisou que os Termos de Consumidor
       (Pro/Max) não cobrem atender clientes pelo plano e propôs, no mesmo circuito, o "para quem" escolher o bolso (cliente → memória, Groq,
       API). E conferir na documentação o boato do `claude -p` ir para um saldo de créditos separado da cota da assinatura.
- 1. MEDIR os ~40 s do Argus (cada etapa: o leitor, a escada, a partida do Haiku pelo plano — carrega o CLAUDE.md/ferramentas a cada pergunta? —,
+ 1. MEDIR os ~40 s do Argus (cada etapa: o entende, a escada, a partida do Haiku pelo plano — carrega o CLAUDE.md/ferramentas a cada pergunta? —,
     o pensamento, a conferência do Sonnet depois do Haiku, a fila do plantão, a voz) e corrigir a CAUSA (ex.: a sessão do Haiku sempre ligada).
  2. Fechar os testes de 5 min (o 2: novo + revisão).
  3. Escolher o PROFESSOR: teste curto medido no PC (bge-m3 · multilingual-e5-large) na mesma prova.
- 4. O MÉTODO NOVO do leitor: destilação (as leituras do professor guardadas uma vez; meia precisão; frases curtas) + o leitor de hoje ensinando o
+ 4. O MÉTODO NOVO do entende: destilação (as leituras do professor guardadas uma vez; meia precisão; frases curtas) + o entende de hoje ensinando o
     velho + o Claude nos erros; dentro dele, o treino da CONVERSA DE ANTES (F4 parte 1) — o treino "tudo" de 11:25 foi PARADO (do jeito velho).
- 5. Tirar a PONTE do F3 (aprende.em_aberto, o caso 'feito', ferramentas.consulta.achou) quando o leitor novo entrar no cérebro.
+ 5. Tirar a PONTE do F3 (aprende.em_aberto, o caso 'feito', ferramentas.consulta.achou) quando o entende novo entrar no cérebro.
  6. F4 completo: os nomes da casa (sinônimos: configurações = Ajustes), os antônimos nas aulas "parece mas não é", a pontuação.
  7. O RESTO DOS PLANOS A–H (cerebro-sistema-unico/MAPA.md):
     · D-resto: o _fecha anota "terminou sem mudar nada";
@@ -95,7 +95,7 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
     · G2: a escola com um método só (o venv de cada matéria — começou: estuda dados.materia; o pedido "estuda" só com a matéria); G3: uma lição
       ensina todos;
     · H: a escola anda pelo MOTIVO (não por relógio) + a ideia do dono: guardar só o novo (a prova, 5–10% de amostra contra o esquecimento,
-      uma versão só de cada modelo; apagar com o sim dele) + o leitor (meia, 556 MB) na nuvem.
+      uma versão só de cada modelo; apagar com o sim dele) + o entende (meia, 556 MB) na nuvem.
  8. Depois: a PROVA DO TOQUE (o olho toca e confere contra as ligações do retrato — toques.py; dono 10:49: "é aqui que os retratos valem a
     pena") · a conferência da conversa acender o escritório quando não há câmera aberta · revisar as respostas prontas estranhas ("a equipe toda
     trabalha bem", "Senhor, pode contar.") · o retrato de Ajustes desatualizado (as sobras são a barra do chat — decisão do dono) · a LIMPEZA
@@ -103,28 +103,28 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
     GITHUB PRIVADO (o dono: "decidir entre ficar protegido e testar"; o meio-termo: o código privado + só o app montado num repositório público
     pequeno; as provas pesadas no PC) · os 3,4 GB do .git, D:\Dev e C:\Users\jamal\LaFouch-status.
 
-## ONDE PARAMOS — 14/12/2026 manhã (a sessão da REESTRUTURAÇÃO, ESBOCO): O LEITOR LIGADO NA CONVERSA (parte C)
+## ONDE PARAMOS — 14/12/2026 manhã (a sessão da REESTRUTURAÇÃO, ESBOCO): O ENTENDE LIGADO NA CONVERSA (parte C)
 Plano: work/esbocos/cerebro-sistema-unico/MAPA.md (partes A…H; o método: para cada passo, estudar o arquivo e a gaveta, procurar o que já
 existe, mostrar ao dono, backup, testar na mesa com frases novas). FEITO hoje: A (a escada sem o ramo argus) · gavetas 1–2 (o caso na
 conversa; placar.anota) · D (a descida pela escada) · E(a)(b) (as ferramentas no caderno; confere_tela) · pastas: D:\Stella = arquivo ·
-central · cerebro · escola (voz, leitor) · ferramentas · robos; D:\LaFouch = projeto · apks · chaves · pacotes · backups (casa.pc_lafouch).
-PARTE C (aprovada 04:11) FEITA E TESTADA NA MESA: o leitor treinado (meia + gavetas + regua.json em D:\Stella\cerebro\leitor) roda no
+central · cerebro · escola (voz, entende) · ferramentas · robos; D:\LaFouch = projeto · apks · chaves · pacotes · backups (casa.pc_lafouch).
+PARTE C (aprovada 04:11) FEITA E TESTADA NA MESA: o entende treinado (meia + gavetas + regua.json em D:\Stella\cerebro\entende) roda no
 PROCESSADOR dentro da conversa (o torch-cpu e o sentence-transformers no /home/jamal/.argus/venv); a memória pergunta a ele primeiro
-(aprende._do_leitor); a régua da dúvida (pt 38,4 certo · 4,8 errado · 56,8 dúvida); o "para quem" nas gavetas (casa.VE_O_CLIENTE); o
-registro diz o que o leitor fez (leitor.ultima()); a COLHEITA ENTROU NA MEMÓRIA VIVA (07:02, pelo dono à mão: 9.285 fichas, 96.676 lições;
+(aprende._do_entende); a régua da dúvida (pt 38,4 certo · 4,8 errado · 56,8 dúvida); o "para quem" nas gavetas (casa.VE_O_CLIENTE); o
+registro diz o que o entende fez (entende.ultima()); a COLHEITA ENTROU NA MEMÓRIA VIVA (07:02, pelo dono à mão: 9.285 fichas, 96.676 lições;
 backup aprendizado/copias/antes-colheita-2026-12-14). Mesa: "Argus, boa noite, já vou deitar" → "Pode dormir tranquilo, senhor." em 1 s,
 da memória, sem pensar. O Argus do PC não trava mais pedindo aprovação (trabalho.pode: os Pythons da casa + ler/organizar; 07:39 "Sim").
 ABERTO (o dono decide): (1) a G ampliada — um método só de ensino para todas as matérias (o venv de cada matéria na escola; o pedido
 "estuda" sem campo por ferramenta) e A GAVETA DE AÇÃO leva à ferramenta, não a texto pronto ("resume os avisos de hoje" → "Certo, senhor.
 Desde onde?"; "confere essa tela" é a gaveta olhar-uma-tela) — ESTUDAR e propor; (2) o "confere a tela" pela pré-consulta de palavras
-(leitor/regua PRE_CONSULTAS) — sai quando a G der o caminho; (3) F, H; (4) os 3,4 GB do .git do projeto, D:\Dev (2 cópias quebradas) e
+(entende/regua PRE_CONSULTAS) — sai quando a G der o caminho; (3) F, H; (4) os 3,4 GB do .git do projeto, D:\Dev (2 cópias quebradas) e
 C:\Users\jamal\LaFouch-status — analisar; (5) o retrato de Ajustes desatualizado.
 
-## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O LEITOR "O QUANTO ANTES" (dono 14/12)
-FEITO 14/12 03:1x · O LEITOR NO PC (decisão do dono 02:10–02:26; parte B): enviado pela conversa e posto pelo dono, sha256 conferido no PC:
-D:\Stella\escola\leitor = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\Stella\cerebro\leitor = a MEIA (f1ab652fc848df53…,
+## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O ENTENDE "O QUANTO ANTES" (dono 14/12)
+FEITO 14/12 03:1x · O ENTENDE NO PC (decisão do dono 02:10–02:26; parte B): enviado pela conversa e posto pelo dono, sha256 conferido no PC:
+D:\Stella\escola\entende = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\Stella\cerebro\entende = a MEIA (f1ab652fc848df53…,
 556.109.672 bytes) + gavetas-pt.npz e gavetas-es.npz. NÃO está ligado (parte C é da sessão da reestruturação). Nada foi ao GitHub (público).
-A outra sessão arrumou a escola (13/12): o material em work/stella/escola/leitor/colheita, o treino em work/stella/escola/treina.py, a
+A outra sessão arrumou a escola (13/12): o material em work/stella/escola/entende/colheita, o treino em work/stella/escola/treina.py, a
 prova em work/stella/escola/medir.py (medir.separa = a separação única). CONFERIDO no lugar novo (14/12): medir.py = 30,2 · 8,7 · 17,6
 (igual) e treina.py piloto = 54,1 → 59,6 (igual). O modelo bom: a pasta de rascunho da nuvem (treino-es-20261213-1957) — se sumiu, refazer:
 treina.py completo (pt, ~3h30) e depois STELLA_BASE=<o pt> treina.py completo lingua=es (~3h30); STELLA_LOTE=8 na nuvem.
@@ -133,40 +133,40 @@ minha própria conversa entenda o contexto para decidir a escada de forma inteli
  1. o que já dá sem treino novo: a nota (centro das frases × contexto × vizinho mais perto) afinada na VALIDAÇÃO, nunca na prova;
  2. mais aulas: 2ª volta (época) com pt+es juntos; as frases difíceis (as erradas do gabarito) mais vezes;
  3. a CONVERSA DE ANTES (as frases curtas: "e o preto?"): falta material com conversa — colher com o Claude só com o sim e o teto do dono;
- 4. a ESCADA pelo leitor: o gabarito é o caderno da escada (qual motor resolveu cada pedido); hoje: leitor/regua.py (lista de palavras).
+ 4. a ESCADA pelo entende: o gabarito é o caderno da escada (qual motor resolveu cada pedido); hoje: entende/regua.py (lista de palavras).
 Ligar na Stella, o lugar fixo do modelo e a colheita na memória: só com o sim do dono (texto pronto ao dono em PROPOSTAS, 14/12).
 NA NUVEM, o que roda em segundo plano morre quando a vez acaba: acompanhar sem encerrar (sleep ≤ 595 s por chamada).
 
-## ONDE PARAMOS — 14/12/2026 madrugada (a 4ª fênix): O LEITOR TREINADO (a metodologia do ouvido)
+## ONDE PARAMOS — 14/12/2026 madrugada (a 4ª fênix): O ENTENDE TREINADO (a metodologia do ouvido)
 FEITO (12–14/12, falas 345+ de PROPOSTAS-DO-DONO-11-12.md): a prova justa (medir.py só conta frases nunca vistas) · o GABARITO das gavetas
-certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em escola/leitor/colheita/_gabarito-1.jsonl (pt lido um a
+certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em escola/entende/colheita/_gabarito-1.jsonl (pt lido um a
 um, es espelhado + as só-es lidas) · a METODOLOGIA DO OUVIDO (dono: "a mesma capacidade inicial"; "no ouvido ele dava o contexto"): base
 aberta multilingual-e5-base + aulas (frase · contexto · o que parece mas não é) em work/stella/escola/treina.py (na escola desde 13/12).
-Medidas (frases nunca vistas, qualquer certa vale): leitor de hoje ~41% · base 53% · treinado pt 66,2% → depois do es: pt 67,3%, es 65,7%.
-O modelo final está na pasta de rascunho da sessão da nuvem (treino-es-20261213-1957; some em até 30 dias) — NÃO ligado no leitor.
+Medidas (frases nunca vistas, qualquer certa vale): entende de hoje ~41% · base 53% · treinado pt 66,2% → depois do es: pt 67,3%, es 65,7%.
+O modelo final está na pasta de rascunho da sessão da nuvem (treino-es-20261213-1957; some em até 30 dias) — NÃO ligado no entende.
 O dono definiu (13/12): a ESCOLA forma as ferramentas; a MEMÓRIA guarda o que a Stella sabe. Ele vai reestruturar o cérebro inteiro (outra
 sessão): o sistema da escola está escrito em stella-ferramentas/ESBOCO.md ("A ESCOLA HOJE, PEÇA POR PEÇA"); avisar se algo quebrar.
-A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'leitor') = D:\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
-D:\Stella\escola-voz MOVIDA para D:\Stella\escola\voz (14/12 02:58, ESBOCO pela ponte do dono: só troca de nome no mesmo disco, 15 itens e 25 subitens iguais antes/depois); D:\Stella\cerebro criada (vazia, espera o leitor).
-ABERTO (o dono decide): um lugar fixo para o modelo treinado · ligar o modelo no leitor · a colheita na memória da nuvem.
+A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'entende') = D:\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
+D:\Stella\escola-voz MOVIDA para D:\Stella\escola\voz (14/12 02:58, ESBOCO pela ponte do dono: só troca de nome no mesmo disco, 15 itens e 25 subitens iguais antes/depois); D:\Stella\cerebro criada (vazia, espera o entende).
+ABERTO (o dono decide): um lugar fixo para o modelo treinado · ligar o modelo no entende · a colheita na memória da nuvem.
 ATENÇÃO: nesta máquina da nuvem, o que roda em segundo plano morre quando a conversa para — acompanhar o treino sem encerrar a vez.
 
-## ONDE PARAMOS — 12/12/2026 tarde (a 3ª fênix): O LEITOR DA FRASE NA ESCOLA
-O plano DECIDIDO pelo dono (falas 343–344 de PROPOSTAS-DO-DONO-11-12.md): o leitor aprende na ESCOLA — os dicionários e a colheita são o
+## ONDE PARAMOS — 12/12/2026 tarde (a 3ª fênix): O ENTENDE DA FRASE NA ESCOLA
+O plano DECIDIDO pelo dono (falas 343–344 de PROPOSTAS-DO-DONO-11-12.md): o entende aprende na ESCOLA — os dicionários e a colheita são o
 MATERIAL ESCOLAR, como os áudios treinaram o ouvido; ele aprende as formas, as gírias, os sentidos, o contexto (o sentido de cada palavra na
 frase), as expressões, o spam e o erro de digitação, e faz a ficha; primeiro ENTENDER (medível com a colheita), depois FORMULAR (a junção).
-FEITO hoje (só simulação): cerebro/leitor/ (LEIA.md — leia primeiro) = o sistema de comunicação: porta.py (as palavras, a língua),
+FEITO hoje (só simulação): cerebro/entende/ (LEIA.md — leia primeiro) = o sistema de comunicação: porta.py (as palavras, a língua),
 juncao.py (a junção, saiu do aprende), entende.py (matéria 1: as formas e os sentidos, o perfil de cada situação), medir.py (a prova nos
 20% guardados). A medida: a situação exata 31,8% (antes 22,6%), a categoria certa 59,9%. A colheita NÃO entrou na nuvem.
 A SEGUIR (o dono aprovou a ordem): (1) juntar as situações REPETIDAS da colheita (a mesma situação em vários ofícios/línguas/para quem com
-nomes diferentes) numa só, com as etiquetas — limpar o material, não o leitor; (2) medir de novo; (3) a matéria 2, as EXPRESSÕES.
+nomes diferentes) numa só, com as etiquetas — limpar o material, não o entende; (2) medir de novo; (3) a matéria 2, as EXPRESSÕES.
 FEITO 12/12 noite (a 4ª fênix): (1) as repetidas viraram uma (juntar.py repetidas; 10.739 → 9.476) e (2) medido: o medir.py baixou (29,0%) porque o
 gabarito velho tinha 19,7% de frases repetidas no treino; nas nunca vistas, 33,3% → 36,4% (categoria 59,6%). O dono disse "Sim": o medir.py conta só
 as nunca vistas (a prova justa): perfil 28,3% → 29,8%, memória 17,3% → 17,6%. (3) a matéria 2 feita (as expressões, entende.py): perfil
 29,8% → 30,2%, ganho pequeno — ver LEIA.md; o gabarito das gavetas certas (todas as certas,
 não uma) completo em português (_gabarito-1.jsonl; LEIA.md); falta o espanhol e o medir.py usar o gabarito.
 O MÉTODO (fala 341): estudar as funções antes, depois juntar; atualizar o que existe, nunca criar ao lado; a base organizada antes.
-Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o leitor é a família 8 dela, "com a outra ESBOCO".
+Outra sessão (a da organização, "item 10" em sessoes-potenciadas/ESBOCO.md) arruma a estrutura: o entende é a família 8 dela, "com a outra ESBOCO".
 
 ## 13/12 00:2x — O CALMO VIVO DO ARGUS (pedido esboco-1212-234354-350; dono 12/12 23:39 "quando está calmo está literalmente parado… ele nem sorri")
 Feito só esboço: `work/esbocos/argus-aro-3d/saida/rosto_calmo.mp4` e `rosto_calmo_lado.mp4` (Hoje vida_calmo_20s × Proposta), 20 s em laço,
@@ -289,4 +289,4 @@ NÃO está ligado. Perguntar ao dono se essa diferença é aceitável ANTES de l
 - `work/stella/escola/voz/estudos/ouvido_gente.py` repete a conta da língua quatro vezes e carrega o modelo por conta própria.
 - O estúdio ficou um pouco mais lento com a conferência da língua (uma passada a mais no processador) — não medido.
 - A faixa de estudo do PC ainda usa o modelo de pensar do PC? (pergunta sem resposta).
-    · FEITO (14/12 tarde, "Excelente faça tudo"): 1 a tela ao vivo do jeito aprovado (app v715 + regras do vídeo publicados; o APK novo só quando o dono pedir) · 2 F4 pontuação (pontuacao.jsonl) · 3 G3 (o veredito ensina a escada; a voz no placar único; falta a situação 'reclama da voz' para o treino). A SEGUIR: o treino do leitor (teste 2, professor, destilação com nomes/antônimos/pontuação) → tirar a ponte do F3 → os testes do dono.
+    · FEITO (14/12 tarde, "Excelente faça tudo"): 1 a tela ao vivo do jeito aprovado (app v715 + regras do vídeo publicados; o APK novo só quando o dono pedir) · 2 F4 pontuação (pontuacao.jsonl) · 3 G3 (o veredito ensina a escada; a voz no placar único; falta a situação 'reclama da voz' para o treino). A SEGUIR: o treino do entende (teste 2, professor, destilação com nomes/antônimos/pontuação) → tirar a ponte do F3 → os testes do dono.

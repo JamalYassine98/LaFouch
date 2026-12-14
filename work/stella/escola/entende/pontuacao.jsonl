@@ -1,4 +1,4 @@
-{"_sobre": "F4 (dono 14/12: 'contexto com pontos, vírgulas'): pares em que só a pontuação (ou ela e uma palavra) muda o sentido. Material da destilação do leitor no final; 'mesmo' marca o par em que a pontuação NÃO muda nada (o leitor não deve separar)."}
+{"_sobre": "F4 (dono 14/12: 'contexto com pontos, vírgulas'): pares em que só a pontuação (ou ela e uma palavra) muda o sentido. Material da destilação do Entende no final; 'mesmo' marca o par em que a pontuação NÃO muda nada (o Entende não deve separar)."}
 {"lingua": "pt", "a": "Não, faz.", "b": "Não faz.", "sentido_a": "recusa o anterior e manda fazer", "sentido_b": "proíbe fazer", "mesmo": false}
 {"lingua": "pt", "a": "Não, abre.", "b": "Não abre.", "sentido_a": "manda abrir", "sentido_b": "diz que não abre (defeito) / não abrir", "mesmo": false}
 {"lingua": "pt", "a": "Ajustes?", "b": "Ajustes.", "sentido_a": "pergunta se é a Ajustes (confirmar)", "sentido_b": "afirma: é a Ajustes", "mesmo": false}

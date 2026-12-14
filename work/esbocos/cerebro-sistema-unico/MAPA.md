@@ -9,7 +9,7 @@ recebe um de quatro estados:
 - **? ponta solta**: não cabe em nenhuma peça do circuito. Vai ao dono.
 
 **O que foi lido:**
-- Por inteiro: o leitor, a fonte, a escola (placar, exercício), a voz (porta, lugares, motor, cache, régua/confere, sons, ouvido, estúdio, chatterbox, troca, desenho, escolha), a escada (a parte do funcionamento, do roteador e da decisão), a conversa da ponte e o caderno.
+- Por inteiro: o entende, a fonte, a escola (placar, exercício), a voz (porta, lugares, motor, cache, régua/confere, sons, ouvido, estúdio, chatterbox, troca, desenho, escolha), a escada (a parte do funcionamento, do roteador e da decisão), a conversa da ponte e o caderno.
 - Só pelo inventário (o cabeçalho e as funções de cada arquivo): o resto.
 - Regra deste mapa: antes de mexer numa parte, os arquivos dela são lidos por inteiro. O mapa pode mudar com essa leitura, e o dono vê a mudança.
 
@@ -33,10 +33,10 @@ work/stella/
 
 | Arquivo | O passo | Estado |
 |---|---|---|
-| cerebro/leitor/porta.py | percebe (a frase) · as palavras · a língua | → comunica/ (as palavras e a língua → base/) |
-| cerebro/leitor/entende.py | entende (formas, sentidos, perfis) | → comunica/ |
-| cerebro/leitor/regua.py | entende (a ficha) | → comunica/ |
-| cerebro/leitor/juncao.py | monta | → comunica/ |
+| cerebro/entende/porta.py | percebe (a frase) · as palavras · a língua | → comunica/ (as palavras e a língua → base/) |
+| cerebro/entende/entende.py | entende (formas, sentidos, perfis) | → comunica/ |
+| cerebro/entende/regua.py | entende (a ficha) | → comunica/ |
+| cerebro/entende/juncao.py | monta | → comunica/ |
 | central/quem.py | entende (para quem é a frase) | → comunica/ (as sessões e a mesa usam: precisa do sim do dono — já era assim na parte 2) |
 | ferramentas/voz/geracao/fala.py (o estúdio) | expressa (a voz) | → comunica/ |
 | ferramentas/voz/geracao/{desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes (fonemas e prosodia.acabamento em uso) | ✓ ficam (dono 13/12 20:06) · o chatterbox_fala ✓ FEITO 13/12: saiu (o estúdio é o único gerador) |
@@ -46,7 +46,7 @@ work/stella/
 | o caminho da voz de 03/12 (VOZ.py/VOZ.bat, escolha.py, ponte gera/ensina/acabamento) | ✓ FEITO 13/12 (dono 22:15 "pode deletar"): em work/obsoletos/voz-antiga-13-12; a NUVEM tira voz_gera/voz_ensina da lista de ações |
 | ferramentas/gesto/{porta, detalhe} | expressa (o gesto) | → comunica/ |
 | ferramentas/gesto/regua.py | confere (o gesto) | → comunica/ |
-| central/ponte_stella.py: frases, etiquetas, banco_fala, banco_le, lingua_da | expressa no app (o banco de falas) | ✓ conferido 13/12: lingua_da já só chama o leitor (uma porta só) e põe o empate em português — fica |
+| central/ponte_stella.py: frases, etiquetas, banco_fala, banco_le, lingua_da | expressa no app (o banco de falas) | ✓ conferido 13/12: lingua_da já só chama o entende (uma porta só) e põe o empate em português — fica |
 
 ## 2 · GUARDA
 
@@ -78,7 +78,7 @@ work/stella/
 
 | Arquivo | Estado |
 |---|---|
-| escola/{placar, exercicio, medir, treina} · escola/voz/ (21 estudos + o material) | ✓ FEITO 13/12: o estudo da memória foi para memoria/estudo.py; o treino do leitor entrou (treina.py); a separação da prova num lugar só (medir.separa); os estudos do ouvido entraram, os 31 que acabaram em obsoletos |
+| escola/{placar, exercicio, medir, treina} · escola/voz/ (21 estudos + o material) | ✓ FEITO 13/12: o estudo da memória foi para memoria/estudo.py; o treino do entende entrou (treina.py); a separação da prova num lugar só (medir.separa); os estudos do ouvido entraram, os 31 que acabaram em obsoletos |
 | ferramentas/voz/regua/aprende.py (o banco de erros) e ouvido.py (o ouvido aprendido) | ✗ dois jeitos de aprender só da voz → matérias da escola, no mesmo placar, o veredito do dono num lugar só |
 | memoria/aprende.py: caso, veredito, rascunha, ultimo_ruim | ✓ ficam na memória (corrigido 13/12, a definição do dono) |
 | central/estuda.py (o pedido "estuda" na placa) | ✓ fica na central (é o pedido ao corpo); quem decide o que estudar é a escola |
@@ -89,7 +89,7 @@ work/stella/
 |---|---|---|
 | a porta da nuvem | base/guarda.py | ✓ |
 | as cotas | base/cotas.py | ✓ |
-| as palavras | 6 cópias (caderno e pede_stella já juntadas 13/12): leitor/porta, regua, fonte/confere, fonte/ferramentas, indice, aprende (_pal = o cache do leitor, fica) | ✗ somem quando ficar UM leitor (o treinado — decisão (e) do dono) |
+| as palavras | 6 cópias (caderno e pede_stella já juntadas 13/12): entende/porta, regua, fonte/confere, fonte/ferramentas, indice, aprende (_pal = o cache do entende, fica) | ✗ somem quando ficar UM entende (o treinado — decisão (e) do dono) |
 | os ouvidos (Whisper, wav2vec2) | ferramentas/voz/regua/sons.py | → base/ |
 | a verdade de cada sentido | voz/verdade, os retratos aprovados, a colheita | → base/ (a da voz); as outras ficam onde estão, com o endereço na casa.py |
 | o entender comum | ainda não existe (o treino: work/stella/escola/treina.py) | a fazer, quando o treino terminar |
@@ -112,18 +112,18 @@ work/stella/
 
 1. **Trocar todos os nomes de uma vez** (dono 16:30–16:33: "faça com calma e troca tudo"; Plantas → Retratos levou mais de um mês aos
    pedaços): Ouvido · Visão · Entende · Memória · Escada · Fonte · Voz e Mãos · Escola — o código, os documentos, os comentários e os
-   endereços de fora (a pasta do leitor treinado no PC, os nomes na nuvem). Backup num ramo antes; levantar TODAS as formas de cada nome
+   endereços de fora (a pasta do entende treinado no PC, os nomes na nuvem). Backup num ramo antes; levantar TODAS as formas de cada nome
    velho; trocar; RELER procurando de novo e repetir até não sobrar nenhum, sem quebrar nada (as provas antes × depois). Junto: as pastas
    do circuito (o item 1 da lista antiga).
 2. **O material do Entende** (dono 16:33): interpretação de texto · acentos ("é" × "e", "está" × "esta", o dono sem acento) · pontuação e
    vírgula (além dos 28 pares) · o contexto da frase inteira e do conjunto de mensagens da conversa. Ao lado dos nomes da casa e dos
-   antônimos (escola/leitor → escola/entende).
+   antônimos (escola/entende → escola/entende).
 3. **O áudio: o Entende e o Ouvido aprendem juntos** (dono 16:33): a mesma lição em texto e falada — o Ouvido aprende a escutar com o que
    o Entende sabe; o Entende aprende a entender o áudio com o que o Ouvido escuta. Material de som: as vozes do estúdio falando a colheita
    (pt/es) para começar; a voz do dono quando o app guardar o áudio do microfone (hoje só o texto).
 4. **O treino** (na placa do PC, grátis): a escolha do professor (bge-m3 · e5-large) → a destilação (o Entende de hoje ensina o novo, o
    Claude nos erros) com todo o material (1–3).
-5. **Sair os remendos do leitor fraco**: a ponte do F3 (aprende.em_aberto · o caso 'feito' · consulta.achou) — o Entende novo percebe a
+5. **Sair os remendos do entende fraco**: a ponte do F3 (aprende.em_aberto · o caso 'feito' · consulta.achou) — o Entende novo percebe a
    continuação da conversa sozinho. O "Sim, é a Ajustes" NÃO vira regra (dono 16:35: é remendo): entra só como lição comum da escola.
 6. **H**: a escola pelo motivo (não pelo relógio) · guardar só o novo · o Entende também na nuvem.
 7. **A voz ouve o veredito**: a situação "reclama da voz" no material → o "errado" do dono chega à voz.
@@ -138,9 +138,9 @@ Ajustes · o GitHub privado · o .git de 3,4 GB.
 1. **As pastas** (só os endereços, nada por dentro): `cerebro/{comunica, guarda, escada, escola, base}`, com a casa.py dizendo onde mora cada uma.
 2. **A ordem do caminho**: comunica → memória → escada. ✓ FEITO 13/12.
 3. **A hierarquia num lugar só** e a saúde dos degraus de volta à escada. ✓ FEITO 13/12.
-4. **As palavras numa só**: 2 juntadas; as 6 que leem de jeitos diferentes somem com o leitor único (decisão (e) do dono).
+4. **As palavras numa só**: 2 juntadas; as 6 que leem de jeitos diferentes somem com o entende único (decisão (e) do dono).
 5. **O comunica**: a voz e o gesto entram como passos dele, com os ouvidos e a verdade na base.
-6. **Um ensinar só**: o banco de erros e o ouvido aprendido da voz viram matérias da escola (o veredito da conversa fica na memória: definição do dono 13/12). A escola já reuniu o treino do leitor e os estudos do ouvido.
+6. **Um ensinar só**: o banco de erros e o ouvido aprendido da voz viram matérias da escola (o veredito da conversa fica na memória: definição do dono 13/12). A escola já reuniu o treino do entende e os estudos do ouvido.
 7. **As pontas soltas**: as fases da voz ✓ ficam · o tira_licao ✓ obsoleto · o ciclo ✓ fica · os esboços do Semp ✓ obsoletos · so_chamou e toques._passa (código morto) ✓ saíram.
 8. **O entender comum**, quando o treino da outra sessão terminar.
 9. **O Argus terminado** (a parte 6): a sua tela ao vivo.
@@ -159,7 +159,7 @@ Perguntas em cada parada: a memória foi perguntada antes? as ferramentas tentar
 | 7 o Groq responde; sem certeza → o Claude pela rota que aprende; a amostra auditada | escada.soma / rota / sobe | ✓ a escada inteligente (plano → créditos) |
 | 8 o cérebro CHAMA um olho para um fato (uma sessão no PC, sem mudar nada) | pede_stella → rp['chama'] → chama_olho / pedido | ? gasta uma sessão do plano por decisão do motor, e a escada não anota se precisava (não aprende) |
 | 9 as mãos: tocar no aparelho dele (mesa) · a trava da ordem | vigia.toque_pedido / executa | ✓ sem motor; no chat diz a verdade ("daqui não tenho as mãos") |
-| 10 a junção, a fala final, o caso e a memória da conversa | leitor.junta · fala_final · aprende.caso · conversa.lembra | ✓ |
+| 10 a junção, a fala final, o caso e a memória da conversa | entende.junta · fala_final · aprende.caso · conversa.lembra | ✓ |
 | 11 a voz: o estúdio na placa do PC | ponte.banco_fala → fala.py | ✓ grátis (a placa); um gerador só (13/12) |
 | 12 o motor do Argus no PC (quando vai): plano → créditos; o modelo pela escada que aprende | trabalho.conta · escada.modelo_sessao | ✓ — mas o "ir ou não ir" é a parada 4 |
 
@@ -184,7 +184,7 @@ As ideias do dono: (1) a escada experimenta DESCER um nível — se não deu con
 VERBO é remendo puro: pelo contexto (a memória) a Stella deduz a ferramenta; sem ferramenta, aí sim o Argus no PC — vale para TODOS os robôs
 ("peço ao Semp para tirar foto: é só apertar o botão… ir direto pro Claude Code não faz sentido").
 O caminho de uma frase, para qualquer robô (só com o que já existe):
-1. ENTENDER: o leitor liga a frase a uma SITUAÇÃO da memória (a colheita, o leitor treinado) — sai a lista de verbos de ordem (regua._ORDEM / escada.decide).
+1. ENTENDER: o entende liga a frase a uma SITUAÇÃO da memória (a colheita, o entende treinado) — sai a lista de verbos de ordem (regua._ORDEM / escada.decide).
 2. A MEMÓRIA diz como aquilo já foi resolvido: o caso (aprende.caso) já grava degrau, toque e caminho — devolve, além da resposta pronta, o JEITO que resolveu.
 3. A FERRAMENTA, escolhida pelo cérebro (pede_stella já escolhe acao/vai/consulta/chama): a ordem não é mais desviada antes; o TRABALHO NO PC vira a
    ÚLTIMA ferramenta da lista; as ferramentas de cada robô vêm da ficha dele (Semp: a câmera; Titan: o câmbio…).
@@ -193,7 +193,7 @@ O caminho de uma frase, para qualquer robô (só com o que já existe):
 5. A escada anota o uso do trabalho no PC: terminou sem mudar nada (só leu) = "este tipo não precisava".
 Fica como está: o "APP, …" do dono vai direto à sessão; as travas duras (a loja oficial, publicar, toque sem ordem) nunca descem; a hierarquia plano → créditos → reserva.
 A ordem de fazer, em partes: (1) tirar a porta pelo verbo e pôr o trabalho no PC como a última ferramenta (conserta o remendo de 13/12 na mesa e no chat) ·
-(2) a memória devolve o jeito que resolveu · (3) a descida da escada · (4) as ferramentas na ficha de cada robô · (5) o leitor treinado no lugar da régua das palavras.
+(2) a memória devolve o jeito que resolveu · (3) a descida da escada · (4) as ferramentas na ficha de cada robô · (5) o entende treinado no lugar da régua das palavras.
 A prova de cada parte: o raciocínio no PC antes × depois (13/12: 17 de 21) e a mesa com frases novas, inclusive pequenas ("confere a tela" nunca mais abre trabalho no PC).
 FEITO · o mapa vivo (14/12, dono 00:51 "resolver na raiz"): (3) o ciclo pede UM mapa por versão, pela lista de pedidos do PC (sai a lembrança só
 na memória, que zerava a cada religada da ponte — 00:02 e 00:37 no Opus); (2) o mapa vivo mora na gaveta SABE, pela guarda
@@ -203,7 +203,7 @@ velho (as instruções já deixavam o push sem forçar): corrigido. FALTA: publi
 FEITO · 14/12 01:1x–01:4x: o caso de queda fica DITO (degrau 'ninguém', aprende.NINGUEM; corrige_quedas.py no PC: 20 casos e 19 itens de
 lixo da fila) · o Argus no PC usa a mesma decisão de motor de cada parte (trabalho.modelo_argus → modelo/peso; o pedido de 01:20 rodou no Haiku)
 · gavetas 2: O PLACAR COM UMA PORTA SÓ (placar.anota com várias linhas numa gravação; guarda.acrescenta aceita várias; o grava só traduz a
-prova; o estudo deixou de gravar uma por vez). Achados para depois: o veredito pela lista de palavras (BOM/RUIM → o leitor, parte C); a tarefa
+prova; o estudo deixou de gravar uma por vez). Achados para depois: o veredito pela lista de palavras (BOM/RUIM → o entende, parte C); a tarefa
 simples acorda a sessão inteira do Argus (parte D); as provas com a nuvem de mentira gravam a cópia no endereço real da caixa.
 DECIDIDO · os PLANOS (dono 14/12 01:48: "vamos deixar para quando o Argus realmente estiver completo"): ficam no git por enquanto — é a porta
 que todos alcançam (as sessões não têm o crachá da casa). O passo 4 das gavetas sai da lista. PARA QUANDO O ARGUS ESTIVER COMPLETO: os planos
@@ -215,26 +215,26 @@ DESCE_CADA (10, pela conta da frase — escada.desce_agora, não sorte) experime
 · rota: na vez de descer, começa um degrau abaixo do menor gasto. · modelo_sessao (os olhos): desce com experiência firme (10+ vezes, 90%+ —
 a experiência VIVIDA, escada._vividas, que trocou o _conferidas) ou na vez de descer. Travas: prova_escada_inteligente 23/23.
 Fica para depois: a tarefa simples acorda a sessão inteira do Argus (a leitura toda) · o _fecha anotar "terminou sem mudar nada" (sem quem use ainda).
-FEITO · C (14/12 04:1x–07:0x): o leitor treinado na conversa (entende.gaveta, no processador; a régua da dúvida; o "para quem"; a memória
+FEITO · C (14/12 04:1x–07:0x): o entende treinado na conversa (entende.gaveta, no processador; a régua da dúvida; o "para quem"; a memória
 pergunta a ele primeiro) e a COLHEITA NA MEMÓRIA VIVA (9.277 fichas, 96.618 lições). Testado na mesa: "boa noite, já vou deitar" → da memória em 1 s.
 FEITO · G1 (14/12 07:44 "Sim"): O PEDIDO DE TRABALHO VAI À FERRAMENTA — a lição colhida da categoria "trabalho" não responde (aprende._so_faz:
-a do dono continua); o que o LEITOR entendeu da frase inteira vai ao cérebro ("O QUE A FRASE PEDE"), que escolhe a ferramenta; SAIU a
+a do dono continua); o que o ENTENDE entendeu da frase inteira vai ao cérebro ("O QUE A FRASE PEDE"), que escolhe a ferramenta; SAIU a
 pré-consulta por palavras (regua.PRE_CONSULTAS, ferramentas.antecipa); o caso guarda as consultas que a resposta usou e o aprender com o uso
 não guarda resposta de consulta (no lugar de adivinhar pelas palavras). Provas: aprende 139, ferramentas 20, argus_chama_olho 26,
 varios_passos 13 + as do cérebro iguais. FALTA testar na mesa. A SEGUIR (o dono decide): G2 (a escola com um método só) · G3 (uma lição ensina todas).
-FEITO · C, o fim (14/12 08:11 "Sim"): A MEMÓRIA DEVOLVE O JEITO QUE RESOLVEU — o caso guarda a gaveta que o leitor leu (e as consultas, G1);
+FEITO · C, o fim (14/12 08:11 "Sim"): A MEMÓRIA DEVOLVE O JEITO QUE RESOLVEU — o caso guarda a gaveta que o entende leu (e as consultas, G1);
 o veredito do DONO ("Exatamente!") ensina à ficha "resolve com: <ferramenta>"; a bronca com ela a faz esquecer; a conversa diz ao cérebro
 "A MEMÓRIA SABE COMO SE RESOLVE" e ele pede a ferramenta direto (sem tentar texto, sem subir ao Haiku). Só o veredito ensina. O veredito ainda
-é lido por palavras (aprende.BOM/RUIM): trocar pelo leitor fica anotado. Provas: aprende 142, ferramentas 23, as do cérebro iguais.
+é lido por palavras (aprende.BOM/RUIM): trocar pelo entende fica anotado. Provas: aprende 142, ferramentas 23, as do cérebro iguais.
 ANOTADO · para o F e a escola (dono 14/12 08:45–08:46: "EXCELENTE idéia de estudo pro leitor, sinonimos e antonimos" · "Sim"): (1) uma matéria
 OS NOMES DA CASA — cada tela/botão/robô com os jeitos de chamá-lo ("configurações" = Ajustes), como as situações da colheita; (2) os
-ANTÔNIMOS ("liga" × "desliga", "aprovado" × "recusado") nas aulas "o que parece mas não é" (o ponto fraco do leitor); (3) o que o dono
+ANTÔNIMOS ("liga" × "desliga", "aprovado" × "recusado") nas aulas "o que parece mas não é" (o ponto fraco do entende); (3) o que o dono
 esclarece na conversa ("Sim, é a Ajustes") vira MATERIAL dessa matéria (o caminho de volta). A mesa de 08:42 mostrou: ele não achou
 "configurações", não inventou e perguntou "se for a Ajustes…" — o teste do dono é ver se ele aprende com a resposta.
 ANOTADO · o escritório (dono 14/12 09:02, a foto: "Argus · Em repouso · 8 olhos livres" enquanto ele conferia pela conversa): a conferência
 da conversa (ferramentas.confere_tela) não acende o ao vivo da Sala (robos/argus/motor/aovivo.py — só nas rodadas do plantão). Ligar ao que já existe.
 FEITO · F1 (14/12 09:03 "Sim"): A CONVERSA VIRA JEITO — o caso respondido pela memória também guarda a gaveta (vigia); o veredito BOM com
-gaveta põe a frase do dono (sem o nome do robô) nos nomes da ficha (o caminho do ensina_pronta); o treino do leitor lê esses jeitos novos da
+gaveta põe a frase do dono (sem o nome do robô) nos nomes da ficha (o caminho do ensina_pronta); o treino do entende lê esses jeitos novos da
 memória viva (treina._da_conversa: só os que a colheita não tem, nem na prova — a prova continua justa). Provas: aprende 148; o resto igual.
 FEITO · F2 (14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" VIRA "NÃO É ESTA GAVETA" — 27 situações de bronca marcadas erro='entendeu' (entendeu
 errado, interpretou literal, confundiu, fugiu do assunto, não entende gíria/sotaque…); o veredito ruim com essa bronca põe a frase em
@@ -244,17 +244,17 @@ FEITO · A SUA TELA AO VIVO, do jeito aprovado (14/12 tarde; esboço 13/12 15:25
 (MediaProjection, H.264 30 q/s, anel de 20 s; app v715 — precisa do APK novo: só quando o dono pedir), quadro 1/s para a câmera, faixa verde
 "<QUEM> VENDO A SUA TELA · PARAR", 10 min por pedido; a ordem 'video' (dono-video.mp4, regras do teste) → aparelho 've_video' → olho_tela
 (piscou/travou/apagou) → só as fotos dos momentos ao cérebro; a régua VIDEO_DONO ("olha isso", "piscou", "travou").
-FEITO · F4 pontuação (material): escola/leitor/pontuacao.jsonl (28 pares pt/es), para a destilação no final.
+FEITO · F4 pontuação (material): escola/entende/pontuacao.jsonl (28 pares pt/es), para a destilação no final.
 FEITO · G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"): o veredito do dono (aprende.veredito, um lugar só) agora ensina também
 a ESCADA — o caso guarda o tipo que o motor disse; bom/ruim vira a linha conferida 'por: dono' no caderno dela (escada.anota_dono: Groq →
-auditoria; Claude → a subida conferida) — além do leitor (F1/F2) e da ficha (resolve). A VOZ: o ensina do banco de erros anota a nota no
+auditoria; Claude → a subida conferida) — além do entende (F1/F2) e da ficha (resolve). A VOZ: o ensina do banco de erros anota a nota no
 MESMO placar da escola ('voz'). FALTA para a voz ouvir o veredito da conversa: uma situação "reclama da voz" (erro='voz') na colheita — o
-leitor novo a aprende no treino; aí o veredito manda a fala ao banco. Provas: aprende 157/161 (as 4 de antes), cerebro 35, plantao 139.
+entende novo a aprende no treino; aí o veredito manda a fala ao banco. Provas: aprende 157/161 (as 4 de antes), cerebro 35, plantao 139.
 DECIDIDO · OS NOMES DO CIRCUITO (dono 14/12 16:14–16:18, "Excelente concordo"): cada peça pelo que faz, uma só para tudo —
 OUVIDO (só escuta: a voz do dono e a dos robôs; um só) · VISÃO (vê: a tela, a câmera, as fotos) · ENTENDE (entende o que o ouvido e a
 visão trazem — texto, voz com o tom, imagem — e também julga se a voz soa robótica: um Entende só, uma lição ensina tudo, G3) · MEMÓRIA
 (guarda) · ESCADA (escolhe o motor) · FONTE (acha: consultas e ferramentas) · VOZ e MÃOS (falam e tocam) · ESCOLA (ensina todas).
-Hoje: o leitor → Entende; a régua/ouvido da voz → o julgar vai ao Entende e o escutar ao Ouvido; o microfone do celular continua dando o
+Hoje: o entende → Entende; a régua/ouvido da voz → o julgar vai ao Entende e o escutar ao Ouvido; o microfone do celular continua dando o
 texto na hora (o Ouvido do PC acrescenta o tom). APROVADO (16:20): "olhos" ficam só os 8 olhos do Argus (as ferramentas
 dele, desenho de 13/12 13:01: um Argus, uma sessão do plano); a peça que vê se chama VISÃO. Entra junto com "o código numa casa só" (as pastas do circuito), no fim do plano.
 FEITO · OS 3 DEFEITOS DO PRINT DE 15:14 (dono 16:24 "Sim"): (1) o "vem" — o gesto que vale num lugar só (pede_stella.gesto: toca · vai · vem ·

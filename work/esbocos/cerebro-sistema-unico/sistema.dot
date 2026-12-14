@@ -11,7 +11,7 @@ digraph G {
   {argus semp titan elia lul laul novo} -> porta;
 
   subgraph cluster_p { label="UM SISTEMA · CINCO FUNÇÕES (cada uma com UMA tarefa · o número não cresce)"; color="#d4a843"; fontcolor="#d4a843"; style="rounded";
-    p1 [label="1 · O LEITOR\nlê a frase", color="#d4a843"];
+    p1 [label="1 · O ENTENDE\nlê a frase", color="#d4a843"];
     p2 [label="2 · A MEMÓRIA\nguarda", color="#c76bff"];
     p3 [label="3 · A ESCADA\nescolhe o motor", color="#d4a843"];
     p4 [label="4 · CONSULTA · CONFERÊNCIA\nacha a fonte", color="#d4a843"];

@@ -33,8 +33,8 @@ São quatro coisas, cada uma num lugar só:
 - **os endereços** (`casa.py`): já é assim; fica onde está.
 - **a porta da nuvem** (`memoria/guarda.py`): sai da memória e vai para a base, porque a memória, a escada e a escola gravam por ela.
 - **as palavras:**
-  - o que hoje é o começo do `leitor/porta.py` (`lista`, `palavras`, `chave`, `perto`, `semelhanca`, `lingua`) desce para a base;
-  - o leitor passa a usar a base;
+  - o que hoje é o começo do `entende/porta.py` (`lista`, `palavras`, `chave`, `perto`, `semelhanca`, `lingua`) desce para a base;
+  - o entende passa a usar a base;
   - as outras cópias passam a usar a mesma: `confere.palavras`, `ferramentas._palavras` e `caminhos._n`;
   - a do índice tem o corte de 6 letras para a busca; ele vira uma opção da mesma função, e não uma função à parte.
 - **a hierarquia:**
@@ -42,9 +42,9 @@ São quatro coisas, cada uma num lugar só:
   - uma regra só: 1º plano → 2º créditos → reserva em emergência;
   - para todos (o dono, os clientes, os robôs e os olhos).
 
-## Parte 2 · LÊ (o leitor, a única porta de ler a frase)
+## Parte 2 · LÊ (o entende, a única porta de ler a frase)
 
-**As réguas espalhadas viram UMA ficha da frase:** `leitor.ficha(frase) → {tipo, peso, destino, quem é chamado, língua}`.
+**As réguas espalhadas viram UMA ficha da frase:** `entende.ficha(frase) → {tipo, peso, destino, quem é chamado, língua}`.
 - **tipo:** conversa · pergunta · ordem de fazer · gesto.
 - **destino:** a tela, pelo mapa.
 - **quem é chamado:** o robô ou a sessão.
@@ -99,7 +99,7 @@ Os três vão para um lugar só, o funcionamento.
 **Juntam-se na escola, cada um como uma matéria:**
 - `escola/estudo.py`;
 - o placar das habilidades (`cerebro/placar.py`);
-- a escola do leitor (`leitor/medir.py`);
+- a escola do entende (`entende/medir.py`);
 - o exercício do bug (`robos/argus/estudo/exercicio.py`);
 - a escola da escada (a parte 4 da escada).
 
@@ -109,14 +109,14 @@ Os três vão para um lugar só, o funcionamento.
 - o morto do caderno.
 
 **FEITA 13/12 (commit da parte 5):**
-- a escola é UMA pasta, `work/stella/escola/`: o estudo, o placar, o exercício do bug (vinha de robos/argus/estudo/) e a medida do leitor (vinha de cerebro/leitor/medir.py);
+- a escola é UMA pasta, `work/stella/escola/`: o estudo, o placar, o exercício do bug (vinha de robos/argus/estudo/) e a medida do entende (vinha de cerebro/entende/medir.py);
 - UM placar (`escola/placar.py`, stellaAprendizado/placar) com o campo 'de': prova · exercicio · escada. O que era o roteador da escada e o exercicios.jsonl (que só existia no PC, sem documento na nuvem) entra nele; a escada lê e anota por ele, com a mesma conta de antes;
 - o placar morto do caderno já tinha saído na parte 3;
 - a escola da escada (a régua do peso aprendendo) ainda não existe para juntar: quando for feita, nasce aqui dentro.
 
 ## Parte 6 · O ARGUS TERMINADO, EM CIMA DISSO
 
-- **A ordem de fazer:** vai pela ficha do leitor e pela escada até a sessão do Argus. FEITA 13/12: a escada lê só a ficha (`leitor.ficha`), nunca as listas por dentro. (Correção minha: a "parte 3 da escada" é o NENHUM MOTOR — as regras de cada robô quando todos os motores estão fora, que o dono disse que vai elaborar —, não "um pedido novo no meio do trabalho"; fica para quando ele escrever essas regras.)
+- **A ordem de fazer:** vai pela ficha do entende e pela escada até a sessão do Argus. FEITA 13/12: a escada lê só a ficha (`entende.ficha`), nunca as listas por dentro. (Correção minha: a "parte 3 da escada" é o NENHUM MOTOR — as regras de cada robô quando todos os motores estão fora, que o dono disse que vai elaborar —, não "um pedido novo no meio do trabalho"; fica para quando ele escrever essas regras.)
 - **As mãos:** andam pelo mapa vivo, na sua tela (v704) e no cômodo dele (v705).
 - **As câmeras ao vivo:** v705.
 - **A sua tela ao vivo (aprovada 15:25/16:16):**

@@ -376,7 +376,7 @@ def faz_frase(item, pensa=None):
 
 def junta_colheita(pasta):
     """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
-    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/leitor/colheita — já
+    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/entende/colheita — já
     conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
     import glob
     N = []
@@ -398,7 +398,7 @@ JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TU
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 
 
-sys.path.insert(0, casa.cerebro()); from leitor import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do LEITOR (12/12; antes aqui)
+sys.path.insert(0, casa.cerebro()); from entende import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do ENTENDE (12/12; antes aqui)
 
 
 def parecida(L, area, texto, minimo=MESMA):

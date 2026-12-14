@@ -1,4 +1,4 @@
-# A ESCOLA · O TREINO DO LEITOR NA BASE JÁ TREINADA (saiu do esboço para a escola: dono 13/12, a escola forma as ferramentas — o método
+# A ESCOLA · O TREINO DO ENTENDE NA BASE JÁ TREINADA (saiu do esboço para a escola: dono 13/12, a escola forma as ferramentas — o método
 # comum: base treinada → aulas com contexto → gabarito → prova em quem nunca viu → travas → o dono por último) (dono 12/12 noite: a metodologia do ouvido — "assim ele tem a mesma capacidade inicial";
 # "no ouvido ele dava o contexto também"; "palavra solta tem um significado, mas uma frase completa tem outro").
 # A BASE: intfloat/multilingual-e5-base (MIT), que já entende frases em pt e es. AS AULAS: a colheita (as frases de cada gaveta + o contexto:
@@ -6,18 +6,18 @@
 # uma ensinam "parece, mas não é" — o "repete" × "não repete"). A PROVA: as mesmas frases guardadas (20% pelo crc, nunca vistas no treino),
 # vale qualquer gaveta certa. AS TRAVAS (as do ouvido): o exame antes e depois na mesma prova; piorou = fica a base; a base nunca é apagada;
 # o juiz final é o dono. Fora do projeto: os treinos COMPLETOS (~1,1 GB cada, precisão cheia) moram na ESCOLA do PC — o material de onde o
-# próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'));
-# na nuvem, STELLA_LEITOR=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\leitor
+# próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\entende (casa.pc_escola(materia='entende'));
+# na nuvem, STELLA_ENTENDE=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\entende
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o leitor de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
-sys.path[:0] = [casa.cerebro(), casa.escola()]; import leitor, medir
+sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
 COLHEITA, GUARDA = medir.COLHEITA, medir.GUARDA   # o material e os 20% guardados: os da medida (um lugar só)
-BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um leitor só)
-SAIDA = os.environ.get('STELLA_LEITOR') or casa.pc_escola(materia='leitor')
+BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um entende só)
+SAIDA = os.environ.get('STELLA_ENTENDE') or casa.pc_escola(materia='entende')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
-cl, notas = leitor.cl, leitor.notas   # como a base lê uma frase e a nota de cada gaveta: do leitor (cerebro/leitor/entende.py), um lugar só
+cl, notas = entende.cl, entende.notas   # como a base lê uma frase e a nota de cada gaveta: do entende (cerebro/entende/modelo.py), um lugar só
 
 
 def material(lingua='pt'):
@@ -83,7 +83,7 @@ def _enc(modelo, T): return modelo.encode(T, batch_size=64, normalize_embeddings
 
 
 def gavetas(modelo, tr):
-    """AS GAVETAS LIDAS PELO LEITOR, num lugar só (o exame mede com elas; a entrega as grava no cérebro — 14/12, a parte C1: antes a conta
+    """AS GAVETAS LIDAS PELO ENTENDE, num lugar só (o exame mede com elas; a entrega as grava no cérebro — 14/12, a parte C1: antes a conta
     morava só dentro do exame e a entrega não gravava as gavetas) → {'nomes', 'oficio', 'para', 'centro', 'contexto'}: de cada gaveta, o centro
     das frases do treino e o contexto (a descrição + as respostas), já normalizados."""
     import numpy as np
@@ -111,13 +111,13 @@ ERRO_MAXIMO = 0.05   # a régua da dúvida: errar no máximo 5% das frases (o me
 
 
 def duvida(pasta=None, linguas=None, log=print):
-    """A RÉGUA DA DÚVIDA DO LEITOR DO CÉREBRO (14/12, a parte C2): o leitor que a Stella usa (a meia + as gavetas gravadas na entrega) lê as
+    """A RÉGUA DA DÚVIDA DO ENTENDE DO CÉREBRO (14/12, a parte C2): o entende que a Stella usa (a meia + as gavetas gravadas na entrega) lê as
     frases nunca vistas; responde só se a melhor gaveta tem nota ≥ MÍNIMO e ganha da segunda por ≥ MARGEM — senão diz DÚVIDA (vai pensar).
     A régua é escolhida numa METADE das frases nunca vistas (a de escolher) e medida na OUTRA (a de medir): nenhuma frase escolhe e mede.
-    Grava regua.json ao lado das gavetas (a conversa lê dali: cerebro/leitor/entende.py).
+    Grava regua.json ao lado das gavetas (a conversa lê dali: cerebro/entende/modelo.py).
     → {língua: {'minimo', 'margem', 'certo', 'errado', 'duvida', 'sempre'}} (em %)."""
     import numpy as np
-    pasta, m = leitor.carrega(pasta); R = {}
+    pasta, m = entende.carrega(pasta); R = {}
     for lg in linguas or sorted(x[len('gavetas-'):-len('.npz')] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
         z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         nomes = list(V['nomes']); _, G, prova = material(lg)
@@ -140,7 +140,7 @@ def duvida(pasta=None, linguas=None, log=print):
         log('%s · %d frases nunca vistas (escolhe %d · mede %d) · régua: nota mínima %.3f, margem %.3f → CERTO %.1f%% · ERRADO %.1f%% · DÚVIDA %.1f%%'
             '  (sem a régua: certo %.1f%% · errado %.1f%%)' % (lg, len(L), len(A), len(B), mn, mg, c, e, d, sc, se))
     t = os.path.join(pasta, 'regua.json.novo'); json.dump(R, open(t, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    os.replace(t, os.path.join(pasta, 'regua.json'))   # A RÉGUA VAI COM O LEITOR (C2): a conversa só usa o leitor com a régua medida
+    os.replace(t, os.path.join(pasta, 'regua.json'))   # A RÉGUA VAI COM O ENTENDE (C2): a conversa só usa o entende com a régua medida
     return R
 
 
@@ -175,14 +175,14 @@ def treina(modo='piloto', lingua='pt', log=print, entregar=True):
 
 
 def tudo(log=print):
-    """O TREINO INTEIRO NUM PEDIDO (F4 parte 1, dono 14/12 11:06): o português, o espanhol continuando dele (um leitor só) e A PROVA CONTRA
-    O LEITOR DE HOJE — o novo só vai ao cérebro se, nas duas línguas, acerta pelo menos o que o de hoje acerta nas mesmas frases nunca
-    vistas (o leitor nunca piora: não esquece o que já sabia); depois a régua da dúvida. Uso: treina.py tudo (o pedido "estuda" do PC)."""
+    """O TREINO INTEIRO NUM PEDIDO (F4 parte 1, dono 14/12 11:06): o português, o espanhol continuando dele (um entende só) e A PROVA CONTRA
+    O ENTENDE DE HOJE — o novo só vai ao cérebro se, nas duas línguas, acerta pelo menos o que o de hoje acerta nas mesmas frases nunca
+    vistas (o entende nunca piora: não esquece o que já sabia); depois a régua da dúvida. Uso: treina.py tudo (o pedido "estuda" do PC)."""
     global BASE
     _, _, m = treina('completo', 'pt', log, entregar=False)
     if m is None: log('o português não melhorou sobre a base: nada muda no cérebro'); return None
     BASE = m; _, _, m2 = treina('completo', 'es', log, entregar=False); novo = m2 or m
-    _, hoje = leitor.carrega()
+    _, hoje = entende.carrega()
     for lg in ('pt', 'es'):
         tr, G, prova = material(lg)
         a = exame(hoje, tr, G, prova, log=lambda t: log('HOJE (%s) %s' % (lg, t))); b = exame(novo, tr, G, prova, log=lambda t: log('NOVO (%s) %s' % (lg, t)))
@@ -192,11 +192,11 @@ def tudo(log=print):
 
 def ensaio(log=print, passos=50, lote=64):
     """OS DOIS TESTES DE ~5 MINUTOS (dono 14/12 11:29–11:30: "por que não damos uma base para o leitor?" · "podemos testar dois testes de 5
-    minutos cada?"): os dois partem do LEITOR DE HOJE (o do cérebro), em português, com o mesmo tamanho de treino (passos × lote aulas):
+    minutos cada?"): os dois partem do ENTENDE DE HOJE (o do cérebro), em português, com o mesmo tamanho de treino (passos × lote aulas):
       1) SÓ O NOVO — as aulas das situações que continuam a conversa (a marca 'continua'), repetidas até encher;
       2) O NOVO + REVISÃO — as mesmas aulas do novo + uma amostra do que ele já sabe (10% das aulas, até completar o mesmo tamanho).
-    Mede cada um contra o leitor de hoje: a NOTA NOVA (as frases de continuação nunca vistas) e a PROVA ANTIGA inteira (4.000 nunca vistas).
-    Nada vai ao cérebro: é só a medida. Uso: treina.py ensaio (o pedido "estuda" do PC, matéria leitor)."""
+    Mede cada um contra o entende de hoje: a NOTA NOVA (as frases de continuação nunca vistas) e a PROVA ANTIGA inteira (4.000 nunca vistas).
+    Nada vai ao cérebro: é só a medida. Uso: treina.py ensaio (o pedido "estuda" do PC, matéria entende)."""
     from sentence_transformers import losses
     from sentence_transformers.trainer import SentenceTransformerTrainer
     from sentence_transformers.training_args import SentenceTransformerTrainingArguments
@@ -207,7 +207,7 @@ def ensaio(log=print, passos=50, lote=64):
     def mede(m, nome):
         a = exame(m, tr, G, prova, log=lambda t: None); b = exame(m, tr, G, pn, n=len(pn), log=lambda t: None)
         log('%-22s prova antiga %.1f%% · continuação %.1f%%' % (nome, a, b)); return a, b
-    _, hoje = leitor.carrega(); hoje.float(); R = {'hoje': mede(hoje, 'o leitor de hoje')}
+    _, hoje = entende.carrega(); hoje.float(); R = {'hoje': mede(hoje, 'o entende de hoje')}
     An = aulas({g: tr[g] for g in novo}, G); Av = aulas({g: v for g, v in tr.items() if g not in novo}, G, semente=11)
     total = passos * lote; rnd = random.Random(5)
     so_novo = (An * (total // max(1, len(An)) + 1))[:total]
@@ -215,7 +215,7 @@ def ensaio(log=print, passos=50, lote=64):
     rnd.shuffle(so_novo); rnd.shuffle(com_rev)
     sn = set(An)
     for nome, aul in (('1) só o novo', so_novo), ('2) novo + revisão', com_rev)):
-        _, m = leitor.carrega(); m.float(); m.max_seq_length = 64
+        _, m = entende.carrega(); m.float(); m.max_seq_length = 64
         for p_ in m[0].auto_model.embeddings.parameters(): p_.requires_grad = False
         ds = Dataset.from_dict({'anchor': [a for a, _, _ in aul], 'positive': [p for _, p, _ in aul], 'negative': [r for _, _, r in aul]})
         args = SentenceTransformerTrainingArguments(output_dir=os.path.join(SAIDA, 'ensaio'), num_train_epochs=1, per_device_train_batch_size=lote, dataloader_pin_memory=False,
@@ -228,13 +228,13 @@ def ensaio(log=print, passos=50, lote=64):
 
 
 def todas_gavetas(modelo):
-    """as gavetas de TODAS as línguas da colheita, lidas por este leitor → {língua: gavetas}"""
+    """as gavetas de TODAS as línguas da colheita, lidas por este entende → {língua: gavetas}"""
     S, _ = medir.separa(COLHEITA, GUARDA)
     return {lg: gavetas(modelo, material(lg)[0]) for lg in sorted({x.get('lingua') for x, _, _ in S if x.get('lingua')})}
 
 
 def grava_gavetas(pasta, G):
-    """grava gavetas-<língua>.npz (em meia) na pasta do leitor; cada arquivo troca o anterior de uma vez (quem lê nunca pega um pela metade)."""
+    """grava gavetas-<língua>.npz (em meia) na pasta do entende; cada arquivo troca o anterior de uma vez (quem lê nunca pega um pela metade)."""
     import numpy as np
     for lg, V in G.items():
         f = os.path.join(pasta, 'gavetas-%s.npz' % lg); t = f + '.novo.npz'
@@ -244,19 +244,19 @@ def grava_gavetas(pasta, G):
 
 
 def refaz_gavetas(pasta=None, log=print):
-    """REFAZ AS GAVETAS do leitor do cérebro, sem treinar (14/12): quando a colheita muda (gavetas novas, o "para quem") o leitor é o mesmo,
+    """REFAZ AS GAVETAS do entende do cérebro, sem treinar (14/12): quando a colheita muda (gavetas novas, o "para quem") o entende é o mesmo,
     só as gavetas são lidas de novo. → {língua: quantas gavetas}"""
-    pasta, m = leitor.carrega(pasta); G = todas_gavetas(m); grava_gavetas(pasta, G)
+    pasta, m = entende.carrega(pasta); G = todas_gavetas(m); grava_gavetas(pasta, G)
     R = {lg: len(V['nomes']) for lg, V in G.items()}; log('gavetas refeitas em %s: %s' % (pasta, R)); return R
 
 
 def entrega(modelo, destino=None):
     """O TREINO QUE MELHOROU VAI AO CÉREBRO (dono 14/12 02:26): em MEIA precisão (a mesma nota, metade do tamanho), no lugar do cérebro
-    (casa.pc_cerebro('leitor')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
-    um leitor pela metade). A completa fica na escola. Junto vão AS GAVETAS de TODAS as línguas (gavetas-<língua>.npz, em meia), lidas
-    pelo leitor novo — as de um leitor antigo não servem a um novo (o treino do espanhol muda a leitura do português também). → o endereço."""
+    (casa.pc_cerebro('entende')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
+    um entende pela metade). A completa fica na escola. Junto vão AS GAVETAS de TODAS as línguas (gavetas-<língua>.npz, em meia), lidas
+    pelo entende novo — as de um entende antigo não servem a um novo (o treino do espanhol muda a leitura do português também). → o endereço."""
     import shutil
-    destino = destino or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
+    destino = destino or os.environ.get('STELLA_CEREBRO_ENTENDE') or casa.pc_cerebro('entende')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
     G = todas_gavetas(modelo)   # lidas ANTES da meia (a meia no processador não lê)
     modelo.half(); modelo.save(novo); grava_gavetas(novo, G)

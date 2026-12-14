@@ -180,7 +180,7 @@ _ABRE = globals().get('_ABRE') or __import__('threading').Lock()
 
 def _sessao(modelo):
     """o Claude Code do plano SEMPRE ABERTO para este modelo (--input-format stream-json: recebe uma pergunta atrás da outra). Abre na 1ª
-    vez ou quando morreu; um leitor ao lado põe cada linha da saída numa fila. Volta a sessão ({'p', 'trava', 'linhas'})."""
+    vez ou quando morreu; um entende ao lado põe cada linha da saída numa fila. Volta a sessão ({'p', 'trava', 'linhas'})."""
     import subprocess, threading, queue
     with _ABRE:   # duas conversas ao mesmo tempo (sem fila) nunca abrem duas sessões do mesmo modelo
         return _abre(modelo, subprocess, threading, queue)
@@ -518,7 +518,7 @@ def _audita(texto, j, rasc, aceita, prazo, compara, cima):
     _anota({'tipo': j.get('tipo') or 'outro', 'ok': bool(ok)})
 
 
-from leitor import peso, ficha   # A FICHA DA FRASE vem do leitor (cerebro/leitor/regua.py, 13/12): a escada só lê a ficha, nunca as listas por dentro
+from entende import peso, ficha   # A FICHA DA FRASE vem do entende (cerebro/entende/regua.py, 13/12): a escada só lê a ficha, nunca as listas por dentro
 
 
 # A ESCADA INTELIGENTE (dono 08/12: "ele decide exatamente o que precisa"; "quanto mais sobe, aproveita os níveis anteriores como suporte,

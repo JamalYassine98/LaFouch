@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# O SISTEMA DE COMUNICAÇÃO — A SAÍDA (dono 12/12, fala 326: "o sistema de comunicação é um só"; fala 344: a junção mora com o leitor): o
-# leitor (porta.py) entende a frase na entrada; a junção monta a resposta na saída. Os dois aprendem na mesma escola.
+# O SISTEMA DE COMUNICAÇÃO — A SAÍDA (dono 12/12, fala 326: "o sistema de comunicação é um só"; fala 344: a junção mora com o entende): o
+# entende (porta.py) entende a frase na entrada; a junção monta a resposta na saída. Os dois aprendem na mesma escola.
 import re
 from .porta import lingua
 

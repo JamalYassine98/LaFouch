@@ -5,7 +5,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
 # na casa da Stella, para os seis robôs (cada ficha diz quais usa). O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
 import os, re, json, glob, subprocess
-sys.path.insert(0, casa.cerebro())   # o leitor e a escada, ao lado
+sys.path.insert(0, casa.cerebro())   # o entende e a escada, ao lado
 MAX_CONSULTAS = 2
 TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta)
 R = casa.raiz()
