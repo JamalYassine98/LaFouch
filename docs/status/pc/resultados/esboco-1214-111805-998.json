@@ -1,0 +1,22 @@
+{
+ "id": "esboco-1214-111805-998",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "bd92e9d24cb99827195ca62ebbae119b8787a17d",
+ "ramo": "pc/esboco/esboco-1214-111805-998",
+ "pedido_em": "2026-12-14 11:18:06",
+ "comeco": "2026-12-14 11:18:28",
+ "onde": "pc",
+ "argus": [
+  "esboco-1214-111805-998"
+ ],
+ "continua": "6b133af1-da28-4c5b-ac38-2271ac08469a",
+ "sessao": "continua (2 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "esboco-1214-111805-998": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
