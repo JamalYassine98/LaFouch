@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "F3: o misto vai ao estudo",
+ "arquivos": [
+  "work/stella/memoria/estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1797250544.3795779,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | F3: o misto vai ao estudo | work/stella/memoria/estudo.py |
 
 ## Fila
 
