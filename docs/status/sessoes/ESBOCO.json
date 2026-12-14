@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "aperfeiçoar o leitor treinado (estudo em rascunho)",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797222656.081492,
+   "r": "o modelo do Argus no PC respeita quem pede (Haiku); a queda dita no caso; gavetas 2: o placar com uma porta só"
+  },
   {
    "t": 1797220864.140816,
    "r": "gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras"
@@ -40,10 +42,6 @@
   {
    "t": 1797122698.6353014,
    "r": "esboço das cenas e do rosto (esperando o dono)"
-  },
-  {
-   "t": 1797122086.1765907,
-   "r": "ajustes aprovados e guardados"
   }
  ],
  "leu": 1797218972.336403,
