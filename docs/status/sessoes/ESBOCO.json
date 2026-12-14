@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "mapa vivo: o ciclo pergunta à verdade (sem bilhete na memória); o mapa na gaveta SABE; a regra obsoleta do main",
- "arquivos": [
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797220864.140816,
+   "r": "gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras"
+  },
   {
    "t": 1797217341.0764349,
    "r": "parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas"
@@ -41,10 +42,6 @@
   {
    "t": 1797122086.1765907,
    "r": "ajustes aprovados e guardados"
-  },
-  {
-   "t": 1797121554.7901225,
-   "r": "vídeo do globo maior"
   }
  ],
  "leu": 1797218972.336403,
