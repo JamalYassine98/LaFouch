@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | E(a): as ferramentas de cada robô num lugar só (o caderno da Stella); o quais ligado | work/stella/memoria/caderno.py, work/stella/memoria/caderno/BASE.md, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 

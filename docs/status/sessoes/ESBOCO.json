@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "E(a): as ferramentas de cada robô num lugar só (o caderno da Stella); o quais ligado",
+ "arquivos": [
+  "work/stella/memoria/caderno.py",
+  "work/stella/memoria/caderno/BASE.md",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797226098.4851987,
