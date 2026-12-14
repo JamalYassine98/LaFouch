@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | medir os ~40 s do Argus (cronômetro por etapa no registro) | work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
