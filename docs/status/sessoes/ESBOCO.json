@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797267210.308576,
+   "r": "0b: mensagens seguidas (ponte + app v712) — falta o teste do dono"
+  },
+  {
    "t": 1797266733.1374524,
    "r": "0b: sem fila (cada conversa na sua linha) — falta o teste do dono; próximo: as mensagens seguidas num pensamento só"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797255541.286452,
    "r": "câmeras do escritório em vídeo + o olho do conferente (v707/v708) + o toque mandado no chat vai à tela do dono + aovivo com o crachá da ponte"
-  },
-  {
-   "t": 1797251718.8439648,
-   "r": "F3 feito: misto ao estudo + a conversa de antes (em_aberto)"
   }
  ],
  "leu": 1797264902.727544,
