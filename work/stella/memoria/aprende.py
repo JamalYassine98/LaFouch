@@ -135,6 +135,9 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
 
 
+NINGUEM = 'ninguém'   # o 'degrau' do caso em que o cérebro não respondeu (estava fora): dito no caso, nunca deduzido (14/12)
+
+
 def casos(robo=None):
     """os casos (os de um robô, ou os de todos os que conversam — casa.CORPOS), na ordem: {id, robo, em, pedido, resposta, tela, acao, resultado, veredito…}"""
     return sorted((c for r in ([robo] if robo else casa.CORPOS) for c in _conversa().casos(r)), key=lambda c: c.get('em') or '')
