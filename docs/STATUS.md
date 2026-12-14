@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | F4 parte 1: a conversa de antes pelo leitor (continua) | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola/leitor/colheita |
 
 ## Fila
 

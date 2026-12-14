@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "F4 parte 1: a conversa de antes pelo leitor (continua)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/escola/leitor/colheita"
+ ],
  "ultimas": [
   {
    "t": 1797256978.7727003,
