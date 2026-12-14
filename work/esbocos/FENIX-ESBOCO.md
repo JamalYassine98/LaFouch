@@ -70,7 +70,11 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
     só o novo). NO FINAL: o treino do leitor (teste 2, professor, método novo) e depois tirar a ponte do F3. Testes do dono só no final.
     · FEITO (0c): 1 uma atualização só (8915dc7) · 2 o Argus olho pela sala, vem/sai pela vez; sai o atalho (app v713) · 3 o corpo (cômodo
       com a sala; o aparelho dele no PC sem ela — aparelho.do_argus) + a limpeza da mesa velha (camera.py, SinalSala, regras videoPede,
-      sala.liga_aparelho). FALTA no app: tirar o __lfMesa/tvSessaoEntra (só o navegador da mesa velha usava) junto com o item 4.
+      sala.liga_aparelho, as regras aqui/videoPede). · 4 olhar a tela do dono (ordem 'olhar', dono-tela.jpg, leitor.VE_DONO; app v714, regras
+      publicadas 14:46) · 5 F4 material (escola/leitor/nomes-da-casa.jsonl — o caminho já usa; antonimos.jsonl) · 6 D (trabalho.mudou_no_projeto
+      → escada.anota_pc) · 7 G2 (o 'estuda' de uma matéria: casa.MATERIAS). PERGUNTADO AO DONO (não inventar): G3 "uma lição ensina todos"
+      (o que falta, se a lição já tem 'toca'?) · a "pontuação" do F4 (o que foi combinado?) · o caminho de volta ("Sim, é a Ajustes" vira
+      jeito) fica com o leitor novo · H (a escola pelo motivo + só o novo) é do treino → vai com ele, no final.
     · A ELABORAR DEPOIS (dono 12:49): de onde sai o pensamento quando quem fala é CLIENTE — o dono quer o plano (12:45 "o plano dura muito mais
       que a api"; 12:47 "o cérebro é um só… reaproveitando o mesmo plano para atender clientes"); a sessão avisou que os Termos de Consumidor
       (Pro/Max) não cobrem atender clientes pelo plano e propôs, no mesmo circuito, o "para quem" escolher o bolso (cliente → memória, Groq,
