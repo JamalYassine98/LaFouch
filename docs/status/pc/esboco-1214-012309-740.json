@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-012309-740",
+ "papel": "ESBOCO",
+ "tarefa": "A sua pasta já está no código certo (não confira commit). Rode UMA vez, da raiz do projeto: python3 work/esbocos/cerebro-sistema-unico/corrige_quedas.py — ele marca os casos antigos de queda como 'ninguém' e tira da fila do estudo os itens de queda. NÃO mude nenhum arquivo, não apague nada e não rode mais nada. Termine o resumo com as duas linhas que o script imprimiu, exatamente como saíram.",
+ "commit": "90367f33b65bccf889d42d13714700a4352b908c",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 01:23:09",
+ "modelo": "haiku"
+}
