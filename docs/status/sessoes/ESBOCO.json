@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "parte A: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC vira a última ferramenta do cérebro",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/cerebro/leitor/regua.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797217341.0764349,
+   "r": "parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas"
+  },
   {
    "t": 1797215932.840801,
    "r": "teste depois da arrumação da escola: medir.py no lugar novo = notas iguais (30,2 · 8,7 · 17,6); treina.py piloto no lugar novo = igual (54,1 → 59,6). Itens 2–4 esperando o dono"
@@ -43,10 +42,6 @@
   {
    "t": 1797121554.7901225,
    "r": "vídeo do globo maior"
-  },
-  {
-   "t": 1797121373.855407,
-   "r": "vídeo da mesa da Stella"
   }
  ],
  "leu": 1797217191.1981716,
