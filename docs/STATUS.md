@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | estudo: as 4 capacidades do Argus (corpo, vir à tela do dono, atualização, contexto) | — |
 
 ## Fila
 
