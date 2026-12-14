@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "F3: só o trabalho NÃO terminado fica aberto (mesa 10:58 WoW)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797256864.278361,
+   "r": "F3 só o trabalho não terminado"
+  },
   {
    "t": 1797255541.286452,
    "r": "câmeras do escritório em vídeo + o olho do conferente (v707/v708) + o toque mandado no chat vai à tela do dono + aovivo com o crachá da ponte"
@@ -42,10 +42,6 @@
   {
    "t": 1797232989.096134,
    "r": "C2 no código: o leitor treinado na memória (aprende._achados) com a régua; falta no PC: refazer gavetas + régua e instalar o torch de processador na conversa"
-  },
-  {
-   "t": 1797229067.754466,
-   "r": "C1 feita: treina.gavetas (uma função para o exame e a entrega); a entrega grava as gavetas de todas as línguas"
   }
  ],
  "leu": 1797251207.4716408,
