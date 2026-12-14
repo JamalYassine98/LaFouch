@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797215932.840801,
+   "r": "teste depois da arrumação da escola: medir.py no lugar novo = notas iguais (30,2 · 8,7 · 17,6); treina.py piloto no lugar novo = igual (54,1 → 59,6). Itens 2–4 esperando o dono"
+  },
+  {
    "t": 1797206756.4008143,
    "r": "leitor treinado pt+es (nuvem): pt 67,3%, es 65,7% (leitor de hoje ~41%); modelo fora do projeto, não ligado; o sistema da escola escrito para a arrumação"
   },
@@ -38,31 +42,27 @@
   {
    "t": 1797121373.855407,
    "r": "vídeo da mesa da Stella"
-  },
-  {
-   "t": 1797121157.48231,
-   "r": "esboço da cena da Stella refeito"
   }
  ],
- "leu": 1797206744.3885274,
+ "leu": 1797211142.6492627,
  "bateria": {
-  "C": 458273,
+  "C": 484746,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 4446403,
-  "E": 16190,
-  "N": 23.7,
+  "G": 5460391,
+  "E": 17513,
+  "N": 21.9,
   "F": 29,
-  "passos": 530,
+  "passos": 590,
   "renascer": true,
-  "motivo": "os ~29 passos que faltam custam aqui 469k a mais; nascer custa 383k",
+  "motivo": "os ~29 passos que faltam custam aqui 507k a mais; nascer custa 383k",
   "tarefas": [
    54,
    7,
    24,
    31
   ],
-  "em": 1797206756.4554083
+  "em": 1797215932.908825
  }
 }
