@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a troca dos nomes do circuito (dono 16:30–16:38)",
+ "arquivos": [
+  "work/stella"
+ ],
  "ultimas": [
   {
    "t": 1797271702.3973098,
@@ -51,6 +53,6 @@
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797255355.1626263
+  "em": 1797277149.6626055
  }
 }

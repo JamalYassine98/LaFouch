@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a troca dos nomes do circuito (dono 16:30–16:38) | work/stella |
 
 ## Fila
 
