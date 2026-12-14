@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "trabalho.PODE: os Pythons da casa e os comandos de ler/organizar (dono 07:39 'Sim')",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797232989.096134,
@@ -46,24 +48,11 @@
  ],
  "leu": 1797228872.8876204,
  "bateria": {
-  "C": 559948,
-  "B": 100728,
-  "P": 134481,
-  "R": 383620,
-  "G": 7141061,
-  "E": 21273,
-  "N": 18.0,
-  "F": 36,
-  "passos": 678,
+  "C": 0,
+  "N": null,
   "renascer": true,
-  "motivo": "os ~36 passos que faltam custam aqui 765k a mais; nascer custa 383k",
-  "tarefas": [
-   54,
-   7,
-   24,
-   31,
-   63
-  ],
-  "em": 1797227136.8512764
+  "sem_medida": true,
+  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
+  "em": 1797244797.164724
  }
 }

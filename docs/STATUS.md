@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | trabalho.PODE: os Pythons da casa e os comandos de ler/organizar (dono 07:39 'Sim') | work/stella/central/trabalho.py |
 
 ## Fila
 
