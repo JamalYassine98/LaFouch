@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-101039-406",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar no TESTE, nesta ordem, esperando cada um terminar com sucesso: (1) as REGRAS da nuvem do teste (o main 960622b13 tem stellaVideoPede/stellaVideoResp, as câmeras em vídeo) com EXATAMENTE este comando: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main — acompanhe com gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/runs até a execução nova terminar com success. (2) SÓ se (1) deu success: o app v707 do ramo app/atualiza-ao-vivo (commit 8194016ad no origin): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo — acompanhe com gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs até success. Não mexa em nenhum arquivo. No fim diga o número e o resultado de cada execução; se (1) falhar, NÃO faça (2).",
+ "commit": "960622b139759d1fcd6d9e508948d36656210378",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 10:10:39",
+ "modelo": "sonnet"
+}
