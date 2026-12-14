@@ -79,7 +79,7 @@ def aulas(tr, G, n=None, semente=7):
     return A[:n] if n else A
 
 
-MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretacao', 'contexto')   # o material do Entende além da colheita (escola/entende)
+MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretacao', 'contexto', 'ouvido')   # o material do Entende além da colheita (escola/entende)
 
 
 def _le_material(nome):
@@ -108,6 +108,9 @@ def materiais(tr, lingua, semente=7):
     for x in C:   # a frase curta com a conversa de antes: o que ela quer dizer AQUI × o que a mesma frase quer dizer noutra conversa
         outro = rnd.choice([y for y in C if y is not x] or [x])
         A.append((cl(conversa_e_frase(x['conversa'], x['ultima'])), cl(x['quer_dizer']), cl(outro['quer_dizer'])))
+    O = [x for x in _le_material('ouvido') if x.get('lingua') == lingua and x.get('ouvido')]
+    for x in O:   # O ENTENDE E O OUVIDO JUNTOS (dono 16:33; escola/entende/ouvir.py): o que o Ouvido ouviu quer dizer o que estava escrito
+        outro = rnd.choice([y for y in O if y is not x] or [x]); A.append((cl(x['ouvido']), cl(x['escrito']), cl(outro['escrito'])))
     ANT = [x[lingua] for x in _le_material('antonimos') if x.get(lingua)]; POR_PAR = 200   # cada par de antônimos ensina até 200 frases (um par comum não engole o treino)
     conta = collections.Counter(); G_ = list(tr.items()); rnd.shuffle(G_)
     for g, (reg, J) in G_:   # os antônimos: a mesma frase da gaveta com a palavra trocada pelo contrário parece, mas não é
