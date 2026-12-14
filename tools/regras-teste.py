@@ -83,6 +83,23 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
         && (request.resource.data.get('selo', null) == null || request.resource.data.selo is map)
         && request.resource.data.quando == request.time;
     }
+    // AS CÂMERAS DO ESCRITÓRIO EM VÍDEO (dono 14/12 09:52 "Concordo"; o Transmissor aprovado 06/12, work/esbocos/mesa-video): só a
+    // APRESENTAÇÃO WebRTC, sem a mesa — o vídeo não passa aqui. stellaVideoPede/<OLHO>: o celular do dono (quem olha a câmera) deixa a
+    // OFERTA (oferta vazia com o mesmo id = saiu); stellaVideoResp/<OLHO>: o crachá do Argus (o PC que filma) responde. OLHO = os 8 do escritório.
+    match /stellaVideoPede/{s} {
+      allow create, update: if dono() && s in ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']
+        && request.resource.data.keys().hasOnly(['id', 'oferta', 'em']) && request.resource.data.keys().hasAll(['id', 'oferta', 'em'])
+        && request.resource.data.id is string && request.resource.data.id.size() <= 40
+        && request.resource.data.oferta is string && request.resource.data.oferta.size() <= 20000 && request.resource.data.em is number;
+      allow get: if dono() || (cracha() && request.auth.token.robo == 'argus');
+    }
+    match /stellaVideoResp/{s} {
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && s in ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']
+        && request.resource.data.keys().hasOnly(['id', 'resposta', 'em']) && request.resource.data.keys().hasAll(['id', 'resposta', 'em'])
+        && request.resource.data.id is string && request.resource.data.id.size() <= 40
+        && request.resource.data.resposta is string && request.resource.data.resposta.size() <= 20000 && request.resource.data.em is number;
+      allow get: if dono();
+    }
 """
 
 # SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/esbocos/teste-ao-vivo/): o app de teste

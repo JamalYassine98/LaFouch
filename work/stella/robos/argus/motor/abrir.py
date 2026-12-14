@@ -6,7 +6,7 @@ import os, sys, json, datetime
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 sys.path.insert(0, os.path.join(R, 'work', 'kit')); sys.path.insert(0, os.path.join(A, 'motor'))
 _argv = sys.argv[:]; import kit; sys.argv[:] = _argv      # kit lê sys.argv ao importar
-import sim, aparelhos, loja, mundo
+import sim, aparelhos, loja, mundo, aovivo
 from js import js
 def _t0(data): return str(int(datetime.datetime.fromisoformat(data).timestamp() * 1000))
 def relogio(data=loja.DATA): return js('relogio').replace('__T0__', _t0(data))
@@ -17,8 +17,10 @@ PASSO_MS = 100   # o tempo de mentira anda em passos de 0,1 s
 def anda(pg, ms):
     """FOTO: faz o tempo de mentira andar ms, em passos de 0,1 s; entre um passo e outro espera de verdade o que está chegando pela
     rede (a loja, as letras) — senão a ordem 'chegou × passou o tempo' muda de máquina para máquina. Sem tempo de mentira = espera de verdade."""
+    aovivo.vive()   # a câmera de uma conferência ao vivo responde a quem olha enquanto o tempo anda (aovivo.camera; sem câmera, nada)
     if not pg.evaluate("()=>!!window.__argusTempo"): pg.wait_for_timeout(ms); return
     for _ in range(max(1, int(ms // PASSO_MS))):
+        aovivo.vive()
         pg.evaluate("(ms)=>window.__argusTempo.avanca(ms)", PASSO_MS)
         for _ in range(150):   # até 3 s de verdade esperando a rede
             if getattr(pg, '_argus_rede', 0) <= 0: break

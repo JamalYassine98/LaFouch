@@ -8,7 +8,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Liga sozinho nas rodadas de verdade (ARGUS_PLANTAO=1, posto pela montagem no PC e na nuvem); provas e testes não escrevem nada.
 # ARGUS_AOVIVO=0 desliga. No emulador do Firebase (FIRESTORE_EMULATOR_HOST + FIREBASE_STORAGE_EMULATOR_HOST) não pede crachá.
 # Uma queda da nuvem NUNCA derruba a conferência: o ao vivo só fala; se não consegue, cala e tenta de novo no próximo sinal.
-import os, re, io, json, glob, time, base64, threading, subprocess, urllib.request, urllib.parse
+import os, re, io, json, glob, time, base64, shutil, tempfile, threading, contextlib, subprocess, urllib.request, urllib.error, urllib.parse
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 PROJETO, BUCKET = 'lafouch-teste', 'lafouch-teste.firebasestorage.app'   # só existe no teste (a loja nunca recebe)
 PORTA = 'https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse'
@@ -96,6 +96,23 @@ def escreve(que, doc):
           cab={'Authorization': 'Bearer ' + t})
 
 
+def le(caminho):
+    """Lê um documento da nuvem do teste com o crachá do Argus → {campo: valor} (só textos e números), ou None se não existe."""
+    q = urllib.request.Request(_base_fs() + '/' + caminho, headers={'Authorization': 'Bearer ' + login()})
+    try:
+        with urllib.request.urlopen(q, timeout=20) as r: f = json.loads(r.read() or b'{}').get('fields') or {}
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None
+        raise
+    return {k: next(iter(v.values())) for k, v in f.items()}
+
+
+def grava(caminho, campos):
+    """Substitui um documento da nuvem do teste com o crachá do Argus (o formato do Firestore REST, como escreve)."""
+    nome = 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho)
+    _post(_base_fs() + ':commit', {'writes': [{'update': {'name': nome, 'fields': {k: _v(v) for k, v in campos.items()}}}]}, cab={'Authorization': 'Bearer ' + login()})
+
+
 def foto(que, n, tipo, jpg):
     """Sobe a foto stellaArgus/{que}/{n}-{tipo}.jpg (sempre o mesmo nome: não acumula)."""
     h = os.environ.get('FIREBASE_STORAGE_EMULATOR_HOST')
@@ -124,8 +141,9 @@ def jpeg(png_ou_arquivo, largura=FOTO_W):
 # ── o olho: a foto da tela que ele está conferindo (chamado de retrato._abre_tela, o único lugar onde uma tela é aberta) ────────────
 def olho_viu(pg, tela):
     """Grava, na pasta da rodada, a foto da tela que este olho acabou de abrir (a tela inteira, no enquadramento do retrato)."""
+    for T in _CAM: T.segue(pg)   # a câmera de uma conferência fora da rodada (camera): o vídeo passa para esta tela
     d = os.environ.get('ARGUS_OLHO_DIR')
-    if not d or not ligado(): return
+    if not d or not (ligado() or _CAM): return
     try:
         arq = os.path.join(d, '%d.jpg' % os.getpid())
         if os.path.exists(arq) and time.time() - os.path.getmtime(arq) < SINAL_S: return
@@ -159,8 +177,8 @@ def _achado(r):
 
 class Sinal:
     """O ao vivo de UMA fila (fila.roda): lê o que a fila já grava na pasta da rodada (progresso, olhos, itens) e escreve na nuvem."""
-    def __init__(self, que, rodada, pasta, chaves):
-        self.que, self.rodada, self.d, self.chaves = que, str(rodada)[:40], pasta, chaves
+    def __init__(self, que, rodada, pasta, chaves, n0=1):
+        self.que, self.rodada, self.d, self.chaves, self.n0 = que, str(rodada)[:40], pasta, chaves, n0   # n0 = a câmera do 1º olho (a rodada: 1)
         self.t0 = time.time(); self.para = threading.Event(); self.ult = None; self.fotos = {}; self.aviso = None; self.erro = None
         self.th = threading.Thread(target=self._laco, daemon=True)
 
@@ -174,7 +192,7 @@ class Sinal:
 
     def _olhos(self):
         L = []
-        for i, f in enumerate(sorted(glob.glob(os.path.join(self.d, 'olhos', '*.json')), key=lambda f: int(os.path.basename(f).split('.')[0])), 1):
+        for i, f in enumerate(sorted(glob.glob(os.path.join(self.d, 'olhos', '*.json')), key=lambda f: int(os.path.basename(f).split('.')[0])), self.n0):
             try: o = json.load(open(f))
             except Exception: continue
             pid = os.path.basename(f).split('.')[0]; ch = o.get('item')
@@ -236,3 +254,50 @@ def selo(que, rodada, res):
         escreve(que, {'rodada': str(rodada)[:40], 'feitas': u['feitas'], 'total': u['total'], 'toques': u['toques'], 'avisos': u['avisos'], 'aviso': u['aviso'],
                       'seg': int(60 * res.get('minutos', 0)), 'olhos': [], 'selo': {'dado': bool(res.get('selo')), 'commit': str(res.get('commit', ''))[:12], 'resumo': str(res.get('resumo', ''))[:120]}})
     except Exception: pass
+
+
+# ── A CÂMERA DE UMA CONFERÊNCIA FORA DA RODADA (dono 14/12 09:45–09:52: "por que eu não posso ver ele conferir a tela? Na câmera") ───────
+# A conferência que o Argus faz pelo chat (cerebro/fonte/ferramentas: confere_tela) aparece no escritório como a da rodada: o MESMO Sinal
+# (o olho conferindo aquela tela, a foto, o aviso no fim) e o vídeo de verdade do Transmissor (central/video.py), apresentado pelo
+# escritório (SinalEscritorio) — não pela mesa, que não existe mais. Só filma com alguém olhando. Uma câmera por vez.
+_CAM = []     # o Transmissor da conferência que está rodando (olho_viu o aponta para cada tela aberta; vive o mantém respondendo)
+_VIVE = {}    # a última volta do Transmissor (no máximo uma por segundo)
+OLHOS = ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']   # as câmeras do escritório, na ordem do app (SA_NOMES)
+
+
+def vive():
+    """Chamado enquanto o tempo da conferência anda (abrir.anda): a câmera responde a quem pede o vídeo e liga/desliga a filmagem."""
+    if not _CAM or time.time() - _VIVE.get('t', 0) < 1: return
+    _VIVE['t'] = time.time()
+    try: _CAM[0].volta()
+    except Exception as e:
+        if str(e)[:80] != _VIVE.get('erro'): _VIVE['erro'] = str(e)[:80]; print('câmera da conferência: %s' % str(e)[:160], flush=True)
+
+
+@contextlib.contextmanager
+def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
+    """A conferência de UMA tela (o retrato) fora da rodada, ao vivo no escritório: o olho (o conferente, RETRATOS) aparece conferindo
+    aquela tela e o vídeo dele anda. Devolve fim(diferenças) — o resultado vira o aviso, como na rodada. Desligado (ARGUS_AOVIVO=0) ou sem a
+    nuvem: a conferência segue igual, só não aparece."""
+    if os.environ.get('ARGUS_AOVIVO', '1') == '0' or _CAM: yield (lambda D: None); return
+    d = tempfile.mkdtemp(prefix='argus-confere-'); chave = ['tela', retrato['id']]; pid = os.getpid(); t0 = time.time()
+    os.makedirs(os.path.join(d, 'olhos')); os.makedirs(os.path.join(d, 'itens'))
+    json.dump({'item': chave}, open(os.path.join(d, 'olhos', '%d.json' % pid), 'w'))
+    antes = os.environ.get('ARGUS_OLHO_DIR'); os.environ['ARGUS_OLHO_DIR'] = os.path.join(d, 'olhos')
+    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=OLHOS.index(olho) + 1).comeca(); T = None
+    try:
+        sys.path.insert(0, casa.central()); import video, aparelhos
+        W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
+        T = video.Transmissor(navegador.new_context(), None, video.SinalEscritorio(olho), W, H, 2, log); _CAM.append(T)
+    except Exception as e: log('câmera da conferência: o vídeo não ligou (%s); fica a foto' % str(e)[:160])
+    def fim(D):
+        json.dump({'chave': chave, 'ok': True, 'resultado': [[str(x) for x in (p[:2] if isinstance(p, (list, tuple)) else [p])] for p in (D or [])],
+                   'olho': pid, 'segundos': time.time() - t0}, open(os.path.join(d, 'itens', '1.json'), 'w'), ensure_ascii=False)
+    try: yield fim
+    finally:
+        if T in _CAM: _CAM.remove(T)
+        if T: T.fecha()
+        S.fim()
+        if antes is None: os.environ.pop('ARGUS_OLHO_DIR', None)
+        else: os.environ['ARGUS_OLHO_DIR'] = antes
+        shutil.rmtree(d, ignore_errors=True)

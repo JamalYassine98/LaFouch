@@ -5,7 +5,8 @@
 # Quem COMEÇA é quem olha (o celular, com a Reunião ou a visita aberta): ele deixa a OFERTA em salas/{c}/videoPede/{QUEM}; o
 # Transmissor responde em salas/{c}/videoResp/{QUEM} (o mesmo id). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
 # no PC nem nos outros robôs). O vídeo não passa pela nuvem — só a apresentação (a oferta e a resposta, uma vez).
-import base64, glob, json, os, time
+import base64, glob, json, os, sys, time
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import casa
 
 STUN = [{'urls': 'stun:stun.l.google.com:19302'}]
 QPS = 15             # quadros por segundo do vídeo
@@ -57,15 +58,38 @@ class SinalSala:
         self.S._pede('PATCH', self.S._doc('/videoResp/%s' % self.quem), {'fields': campos})
 
 
+class SinalEscritorio:
+    """A apresentação pelo ESCRITÓRIO do Argus, sem a mesa (dono 14/12 09:49: "não existe mais mesa aberta"): o crachá do Argus lê a oferta
+    que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> — o mesmo formato da SinalSala."""
+    def __init__(self, quem): self.quem = quem
+    def pedido(self):
+        sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+        f = aovivo.le('stellaVideoPede/' + self.quem)
+        return {'id': f['id'], 'oferta': f['oferta']} if f and 'id' in f and 'oferta' in f else None
+    def responde(self, id_, resposta):
+        sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+        aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
+
+
 class Transmissor:
-    """Para UM aparelho (a aba pg do app, no contexto ctx). volta() a cada ~1 s: responde pedido novo; liga/desliga a filmagem."""
+    """Para UM aparelho (a aba pg do app, no contexto ctx). volta() a cada ~1 s: responde pedido novo; liga/desliga a filmagem.
+    pg None = ainda sem tela: segue(pg) aponta a câmera para a aba que o olho acabou de abrir (a conferência abre uma aba por vez)."""
     def __init__(self, ctx, pg, sinal, w, h, dpr=2, log=print, olho=None, agora=time.time):
         self.pg, self.sinal, self.log, self.visto, self.filmando = pg, sinal, log, None, False
         self.olho, self.agora, self.gravando = olho, agora, False
         if olho: os.makedirs(olho, exist_ok=True)
         self.w, self.h, self.dpr, self.quadros = w, h, dpr, 0
         self.tx = ctx.new_page(); self.tx.evaluate(JS); self.tx.evaluate('([w,h,q,s])=>vsIni(w,h,q,s)', [w * dpr, h * dpr, QPS, STUN])
-        self.cdp = ctx.new_cdp_session(pg); self.cdp.on('Page.screencastFrame', self._quadro)
+        self.cdp = None
+        if pg is not None: self.segue(pg)
+
+    def segue(self, pg):
+        """a câmera passa a filmar esta aba (a anterior fechou ou foi trocada); filmando, continua filmando — o vídeo do celular segue o mesmo"""
+        if self.cdp is not None:
+            try: self.cdp.detach()
+            except Exception: pass
+        self.pg = pg; self.cdp = pg.context.new_cdp_session(pg); self.cdp.on('Page.screencastFrame', self._quadro)
+        if self.filmando: self.filmando = False; self._filma(True)
 
     def _quadro(self, e):
         try:
@@ -86,7 +110,7 @@ class Transmissor:
         except (OSError, TypeError): return False
 
     def _filma(self, sim):
-        if sim == self.filmando: return
+        if sim == self.filmando or self.cdp is None: return
         if sim: self.cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 75, 'maxWidth': self.w * self.dpr, 'maxHeight': self.h * self.dpr, 'everyNthFrame': 1})
         else: self.cdp.send('Page.stopScreencast')
         self.filmando = sim; self.log('vídeo: %s' % ('alguém está olhando — filmando' if sim else 'ninguém olhando — câmera desligada'))

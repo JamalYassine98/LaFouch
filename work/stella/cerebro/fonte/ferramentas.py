@@ -104,10 +104,12 @@ def _confere_tela(busca, robo):
     R = retratos(busca)
     if not R: return ''
     pl = R[0]; sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
-    import aparelho, esboco, compara
+    import aparelho, esboco, compara, abrir, aparelhos, aovivo
     from playwright.sync_api import sync_playwright
     www, v = aparelho.baixa(); porta = esboco.serve(www, aparelho.PORTA + 21)
-    with sync_playwright() as pw: D = compara.confere(pw, pl, porta, temas=['escuro']).get('escuro') or []
+    with sync_playwright() as pw:   # AO VIVO NO ESCRITÓRIO (dono 14/12 09:52): o RETRATOS aparece conferindo esta tela, em vídeo (aovivo.camera)
+        nav = abrir.navegador_de(pw, 'android' if aparelhos.FAIXA[aparelhos.DONO][3] else None)
+        with aovivo.camera(nav, pl) as fim: D = compara.confere(pw, pl, porta, temas=['escuro'], navegador=nav).get('escuro') or []; fim(D)
     feito = 'a tela "%s" do app de hoje (versão %s) × o retrato aprovado (%s)' % (pl['tela'], v.get('v') or v.get('versao') or '?', (pl.get('aprovacao') or '?')[:16])
     if not D: return feito + ': IGUAL, nenhuma diferença.'
     return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D[:8])
