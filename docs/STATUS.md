@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | as câmeras do escritório em vídeo (regras + Transmissor + app) | tools/regras-teste.py, work/stella/central/video.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/aovivo.py, work/stella/robos/argus/motor/compara.py |
+| ESBOCO | o toque pedido no chat vai à tela do dono (sem a Reunião) | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 

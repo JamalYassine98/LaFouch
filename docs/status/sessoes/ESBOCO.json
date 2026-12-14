@@ -1,12 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "as câmeras do escritório em vídeo (regras + Transmissor + app)",
+ "agora": "o toque pedido no chat vai à tela do dono (sem a Reunião)",
  "arquivos": [
-  "tools/regras-teste.py",
-  "work/stella/central/video.py",
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/robos/argus/motor/aovivo.py",
-  "work/stella/robos/argus/motor/compara.py"
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py"
  ],
  "ultimas": [
   {
@@ -57,6 +54,6 @@
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797244797.164724
+  "em": 1797255355.1626263
  }
 }
