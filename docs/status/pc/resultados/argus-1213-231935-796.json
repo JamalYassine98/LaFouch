@@ -17,6 +17,9 @@
  "motores": {
   "argus-1213-231935-796": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 705 não foi feito. O computador ainda barra os comandos necessários, e neste modo ninguém pode aprovar. Ele só vai rodar depois que essas permissões forem liberadas no PC. — TÉCNICO: O `git fetch origin app/atualiza-ao-vivo` passou. O `git worktree add /tmp/mapa-vivo-705` continua pedindo aprovação, igual ao argus-1213-230124-029. Desta vez até `git -C … log` pediu aprovação. Sem a pasta, não subi o `http.server` nem rodei `explorador.py mapa-vivo`. O `mapa_vivo_app.json` não mudou, nada foi enviado a main e nenhuma pasta temporária ficou. Desta vez não chamei o olho RETRATOS de novo: na vez anterior ele foi barrado ainda mais cedo. Não contornei a trava por outro caminho. O `confere.py parte` deu \"passou: false\" (a resposta não se apoia num arquivo), mas ficou gravado. Precisa do dono: liberar nas permissões do Argus no PC estes comandos:",
+ "fim": "2026-12-13 23:21:29",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py)"
 }
