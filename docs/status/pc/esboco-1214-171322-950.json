@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-171322-950",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA (o item 7 do plano, dono 14/12 16:38 'faz tudo'): pôr na memória viva da Stella a marca da_voz nas fichas da voz (commit ab6b41735 no main). Rodar UMA vez, na raiz do projeto, com o python da casa que tem o crachá da memória (o do plantão), e mostrar a saída: python3 -c \"import sys,json,glob; sys.path[:0]=['work/stella','work/stella/memoria']; import casa, aprende; aprende.PASTA=casa.pc_central('aprendizado'); I=[{'area':x['oficio'],'lingua':x.get('lingua'),'para':x.get('para'),'situacao':x['situacao'],'categoria':x.get('categoria'),'grupo':x.get('grupo'),'da_voz':x['da_voz'],'colhido':{'jeitos':x['jeitos'],'respostas':x['respostas']}} for p in glob.glob('work/stella/escola/entende/colheita/*/*.jsonl') for x in map(json.loads, open(p,encoding='utf-8')) if x.get('da_voz')]; print(len(I), aprende.colhe(I))\" — esperado: 11 situações e fichas: 0 (elas já existem; só ganham a marca). Não mudar nenhum arquivo do projeto.",
+ "commit": "ab6b4173550c454eadc6f07fcccb06d637b5ba45",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 17:13:22",
+ "modelo": "haiku"
+}
