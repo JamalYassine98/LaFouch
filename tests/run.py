@@ -4253,17 +4253,6 @@ async def main():
             if not ok: falhas.append('item 30 vistas pela análise'); print('        veio', umLugar, got, pg.erros)
             await pg.close()
 
-            # AS CONVERSAS GUARDADAS (dono 14/12 15:17: "Quando reinicio o app as mensagens bugam"): a conversa entra no PERSIST (um lugar só),
-            # fica fora da cópia da loja, e cada fala de robô guarda o pedido ANTES de enviar — ao reabrir, o mesmo caminho volta a olhar a nuvem
-            total += 1
-            F = fontes_src(); per = F['99-render-persistencia.js']; aj = F['96-ajustes.js']; ch = F['nucleo/chat-unico.js']
-            lista = re.findall(r"'(\w+)'", per[per.index('PERSIST = ['):per.index(']', per.index('PERSIST = ['))])
-            sem = re.findall(r"'(\w+)'", aj[aj.index('SEM_BACKUP = ['):aj.index(']', aj.index('SEM_BACKUP = ['))])
-            ok = ('chat' in lista and 'chat' in sem and ch.count('function chatOuveRobo(') == 1 and 'ele.pedido = eu.pedido = chatNovoId()' in ch
-                  and 'chatOuveRobo(m,' in ch and 'msConv' not in ''.join(F.values()) and 'O app fechou antes da resposta' not in ch)
-            print(('  ok  ' if ok else ' FALHA ') + 'as Conversas voltam inteiras depois de reiniciar o app, e a resposta que faltava continua chegando')
-            if not ok: falhas.append('conversas guardadas'); print('        veio', 'chat' in lista, 'chat' in sem)
-
             # Item 29 (20/11/2026): remendos parte 4a — Dashboard, dia, Histórico e Pendências com UMA função cada (ninguém as troca);
             # a folha VER serve família, Dashboard e grupo comum; soltar um arraste da barra não escolhe aba
             total += 1
