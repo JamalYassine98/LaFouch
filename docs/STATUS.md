@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | 0b: a sessão quente do Claude pelo plano (escada._pelo_plano) | work/stella/cerebro/escada.py |
 
 ## Fila
 

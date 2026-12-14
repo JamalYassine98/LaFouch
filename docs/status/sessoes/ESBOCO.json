@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "0b: a sessão quente do Claude pelo plano (escada._pelo_plano)",
+ "arquivos": [
+  "work/stella/cerebro/escada.py"
+ ],
  "ultimas": [
   {
    "t": 1797262281.2125804,
@@ -44,7 +46,7 @@
    "r": "F1: a conversa aprovada vira jeito da gaveta e material do leitor"
   }
  ],
- "leu": 1797251207.4716408,
+ "leu": 1797264902.727544,
  "bateria": {
   "C": 0,
   "N": null,
