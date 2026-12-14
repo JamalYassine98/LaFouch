@@ -1,4 +1,5 @@
-# ESBOÇO · O TREINO DO LEITOR NA BASE JÁ TREINADA (dono 12/12 noite: a metodologia do ouvido — "assim ele tem a mesma capacidade inicial";
+# A ESCOLA · O TREINO DO LEITOR NA BASE JÁ TREINADA (saiu do esboço para a escola: dono 13/12, a escola forma as ferramentas — o método
+# comum: base treinada → aulas com contexto → gabarito → prova em quem nunca viu → travas → o dono por último) (dono 12/12 noite: a metodologia do ouvido — "assim ele tem a mesma capacidade inicial";
 # "no ouvido ele dava o contexto também"; "palavra solta tem um significado, mas uma frase completa tem outro").
 # A BASE: intfloat/multilingual-e5-base (MIT), que já entende frases em pt e es. AS AULAS: a colheita (as frases de cada gaveta + o contexto:
 # a descrição e as respostas) e o gabarito das gavetas certas (_gabarito-1.jsonl: as certas ensinam "dizem o mesmo"; as ERRADAS lidas uma a
@@ -6,11 +7,11 @@
 # vale qualquer gaveta certa. AS TRAVAS (as do ouvido): o exame antes e depois na mesma prova; piorou = fica a base; a base nunca é apagada;
 # o juiz final é o dono. Fora do projeto: os modelos TREINADOS (~1 GB cada) moram na ESCOLA do PC (a base aberta, em D:\huggingface, com os da voz),
 # D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'); dono 13/12: a escola num lugar só) — na nuvem, STELLA_LEITOR=/a/pasta.
-# Uso: python3 treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
-import sys, os, json, glob, zlib, random, collections, time, pathlib
-R = next(str(p) for p in pathlib.Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file())
-sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); sys.path.insert(0, os.path.join(R, 'work/stella')); import leitor, casa
-COLHEITA = os.path.join(R, 'work/esbocos/stella-estudo/colheita/juntado')
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+import os, json, glob, zlib, random, collections, time
+sys.path.insert(0, casa.cerebro()); import leitor
+COLHEITA = os.path.join(casa.raiz(), 'work/esbocos/stella-estudo/colheita/juntado')   # o material (as aulas e o gabarito; o conteúdo não muda)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um leitor só)
 SAIDA = os.environ.get('STELLA_LEITOR') or casa.pc_escola(materia='leitor')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)

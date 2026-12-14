@@ -98,7 +98,7 @@ chama "escola" no código (`escola/estudo.py`) é, pela definição dele, estudo
    - o MATERIAL: a colheita `work/esbocos/stella-estudo/colheita/juntado/<ofício>/<categoria>.jsonl` (`juntar.py`; `juntar.py repetidas`
      junta as repetidas) + o GABARITO das gavetas certas `_gabarito-1.jsonl` (cada situação: certas, erradas e o porquê; pt lido um a um,
      es espelhado do pt + as só-es lidas). A colheita NÃO entrou na memória da nuvem (espera o dono);
-   - o TREINO (a metodologia do ouvido: uma base já treinada + as nossas aulas): `work/esbocos/stella-estudo/leitor-treino/treina.py`
+   - o TREINO (a metodologia do ouvido: uma base já treinada + as nossas aulas): `work/stella/escola/treina.py`
      (ainda ESBOÇO, fora de `cerebro/`); base aberta intfloat/multilingual-e5-base (MIT). Medidas: leitor de hoje ~41% · base 53% · treinado
      em pt 66,2% · o treinado em pt já acerta 62,7% em es; o treino do es rodando 13/12;
    - onde moram os modelos treinados: na nuvem, a pasta de rascunho da sessão (some em até 30 dias); no PC: `casa.pc_escola(materia='leitor')`

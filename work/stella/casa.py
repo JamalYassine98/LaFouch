@@ -127,7 +127,7 @@ def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-
 def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\Stella\escola\<matéria>
     # · voz (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias, o cache do Whisper — a pasta de
     #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola\voz (até 13/12: D:\Stella\escola-voz).
-    # · leitor (13/12): a base já treinada, o cache dela e os modelos treinados (work/esbocos/stella-estudo/leitor-treino/treina.py).
+    # · leitor (13/12): a base já treinada, o cache dela e os modelos treinados (work/stella/escola/treina.py).
     # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_LEITOR (leitor).
     return os.path.join((os.environ.get('ESTUDO_DADOS') if materia == 'voz' else None) or _pc('escola', materia), *m)
 PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em ferramentas/voz/porta.py)

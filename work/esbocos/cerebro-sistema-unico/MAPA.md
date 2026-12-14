@@ -92,7 +92,7 @@ work/stella/
 | as palavras | 8 cópias: leitor/porta (palavras), regua (_palavras), fonte/confere (palavras), fonte/ferramentas (_palavras), caderno (_palavras), indice (palavras), aprende (_pal), pede_stella (_palavras) | ✗ uma só, na base; cada cópia é estudada antes (umas tiram acento, outras não; umas cortam "não", outras não — juntar sem estudar muda respostas) |
 | os ouvidos (Whisper, wav2vec2) | ferramentas/voz/regua/sons.py | → base/ |
 | a verdade de cada sentido | voz/verdade, os retratos aprovados, a colheita | → base/ (a da voz); as outras ficam onde estão, com o endereço na casa.py |
-| o entender comum | ainda não existe (a outra sessão está treinando: work/esbocos/stella-estudo/leitor-treino) | a fazer, quando o treino terminar |
+| o entender comum | ainda não existe (o treino: work/stella/escola/treina.py) | a fazer, quando o treino terminar |
 
 ## O QUE NÃO É DO CÉREBRO (fica, com o nome do circuito)
 

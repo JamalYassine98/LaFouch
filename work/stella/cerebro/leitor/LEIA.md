@@ -48,7 +48,7 @@ colheita/juntado/_gabarito-1.jsonl — as 3.493 situações em português com ga
 (critério do dono: certa = as respostas dela servem para aquelas frases; na dúvida, errada): 1.448 têm outra certa, 2.487 certas, 250 dúvidas.
 Medida (português, 13.005 frases nunca vistas, amostra fora do medir.py): uma certa só 36,6% → qualquer certa 40,9%; pegando tantas quantas
 são as certas, pegou 35% delas e 12.826 erradas. O espanhol ainda não tem gabarito; o medir.py ainda não usa o gabarito.
-**A BASE TREINADA (a metodologia do ouvido, 13/12; esboço em work/esbocos/stella-estudo/leitor-treino/treina.py):** a base aberta
+**A BASE TREINADA (a metodologia do ouvido, 13/12; na escola: work/stella/escola/treina.py):** a base aberta
 multilingual-e5-base treinada com as aulas da colheita (frase · o contexto · o que parece mas não é) — português, 4.000 frases nunca vistas:
 a base sozinha 52,9% → treinada 66,2% (o leitor de hoje: ~41%). Ainda NÃO está ligada no leitor.
 Espanhol (13/12, o treino continuou o do português — um leitor só): o treinado só em pt já acertava 62,7% em es → treinado em es 65,7%;
