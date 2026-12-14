@@ -201,3 +201,8 @@ FEITO · C, o fim (14/12 08:11 "Sim"): A MEMÓRIA DEVOLVE O JEITO QUE RESOLVEU �
 o veredito do DONO ("Exatamente!") ensina à ficha "resolve com: <ferramenta>"; a bronca com ela a faz esquecer; a conversa diz ao cérebro
 "A MEMÓRIA SABE COMO SE RESOLVE" e ele pede a ferramenta direto (sem tentar texto, sem subir ao Haiku). Só o veredito ensina. O veredito ainda
 é lido por palavras (aprende.BOM/RUIM): trocar pelo leitor fica anotado. Provas: aprende 142, ferramentas 23, as do cérebro iguais.
+ANOTADO · para o F e a escola (dono 14/12 08:45–08:46: "EXCELENTE idéia de estudo pro leitor, sinonimos e antonimos" · "Sim"): (1) uma matéria
+OS NOMES DA CASA — cada tela/botão/robô com os jeitos de chamá-lo ("configurações" = Ajustes), como as situações da colheita; (2) os
+ANTÔNIMOS ("liga" × "desliga", "aprovado" × "recusado") nas aulas "o que parece mas não é" (o ponto fraco do leitor); (3) o que o dono
+esclarece na conversa ("Sim, é a Ajustes") vira MATERIAL dessa matéria (o caminho de volta). A mesa de 08:42 mostrou: ele não achou
+"configurações", não inventou e perguntou "se for a Ajustes…" — o teste do dono é ver se ele aprende com a resposta.
