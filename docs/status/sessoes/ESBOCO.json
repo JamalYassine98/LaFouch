@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "G1: o pedido de trabalho vai à ferramenta (sem texto pronto; o leitor diz ao cérebro o que a frase pede; sai a pré-consulta por palavras)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/cerebro/leitor/regua.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797245238.0285316,
+   "r": "G1 feita: trabalho → ferramenta; saiu a pré-consulta por palavras"
+  },
   {
    "t": 1797244867.3649657,
    "r": "trabalho.PODE: os Pythons da casa + ler/organizar (o Argus do PC não trava mais pedindo aprovação)"
@@ -44,10 +42,6 @@
   {
    "t": 1797217341.0764349,
    "r": "parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas"
-  },
-  {
-   "t": 1797215932.840801,
-   "r": "teste depois da arrumação da escola: medir.py no lugar novo = notas iguais (30,2 · 8,7 · 17,6); treina.py piloto no lugar novo = igual (54,1 → 59,6). Itens 2–4 esperando o dono"
   }
  ],
  "leu": 1797228872.8876204,
