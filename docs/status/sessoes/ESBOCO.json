@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o modelo do Argus no PC: respeitar o que quem pediu escolheu (o Opus de 00:38 numa tarefa de uma linha)",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797220864.140816,

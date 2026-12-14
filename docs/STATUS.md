@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o modelo do Argus no PC: respeitar o que quem pediu escolheu (o Opus de 00:38 numa tarefa de uma linha) | work/stella/central/trabalho.py |
 
 ## Fila
 
