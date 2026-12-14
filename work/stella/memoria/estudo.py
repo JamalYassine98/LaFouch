@@ -193,7 +193,9 @@ def lista(fila, casos=None):
         it = poe(fila, c.get('robo') or 'argus', pergunta, dif, pri, de)
         if it: it['busca'] = (busca or c.get('pedido') or '')[:300]; novos += 1; ja.add(de)   # o que procurar: a frase do caso
     for i, c in enumerate(C):
-        pedido, resp = c.get('pedido', ''), c.get('resposta', '')
+        # a RESPOSTA que se estuda é a do CÉREBRO (o caso diz quem respondeu, 'degrau'): sem ele, o cérebro estava fora e o que o robô disse foi o aviso
+        # da queda ("não consegui pensar agora") — uma queda não é o que ela não sabe (14/12: o caso passou a morar na conversa, com a fala inteira)
+        pedido, resp = c.get('pedido', ''), (c.get('resposta', '') if c.get('degrau') else '')
         if c.get('veredito') == 'ruim':
             entra(c, 'ruim', 'O dono pediu "%s" e eu respondi "%s"; ele disse: "%s". O que ele queria e como eu devia ter respondido?'
                   % (pedido[:160], resp[:160], c.get('porque', '')[:120]), 'dificil', 1)
