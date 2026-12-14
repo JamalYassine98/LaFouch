@@ -17,6 +17,9 @@
  "motores": {
   "argus-1214-104309-455": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 708 não foi feito, pela sétima vez. O computador barra o passo de buscar a versão no GitHub, e neste modo ninguém pode aprovar. Mandar de novo não muda nada até as permissões serem liberadas no PC. — TÉCNICO: Tentei `git fetch origin app/atualiza-ao-vivo` como um comando só, e foi barrado por pedir aprovação. Por isso não criei a pasta da v708, não subi o servidor e não rodei o `explorador.py mapa-vivo … 708`. Não há mudança no projeto, nada foi enviado e não ficou pasta temporária. Não chamei um olho de novo, porque o bloqueio é de permissão e não de capacidade. A conferência ficou gravada como \"passou: false\", e o `confere.py` pediu para subir de degrau; não subi, porque repetir a mesma tentativa em outro olho daria o mesmo bloqueio. Precisa do dono: liberar no PC `git fetch`, `git worktree add/remove/prune`, o acesso a /tmp e o `python3 -m http.server` rodando atrás. Ou rodar o mapa vivo à mão no PC.",
+ "fim": "2026-12-14 10:45:09",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py); número sem fonte (708): confirme no degrau de cima e rode de novo com --compara"
 }
