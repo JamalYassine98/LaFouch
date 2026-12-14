@@ -1425,3 +1425,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > (relatório da reestruturação 14/12 02:3x colado pelo dono — parte B: a COMPLETA vai para D:\Stella\escola\leitor; a MEIA + as gavetas para D:\Stella\cerebro\leitor; nada no GitHub (repositório PÚBLICO); a nuvem fica para depois; enviar pela ponte do app (device_commit_files, até 400 MB por arquivo), em partes, conferindo sha256; não ligar o leitor no cérebro (parte C é da outra sessão))
 > (print do app: "Adicionar pasta" desabilitado — "Esta sessão não está vinculada a este computador. Inicie uma nova sessão para usar arquivos e apps do seu computador.")
 > vamos de opção 1
+> (print do app enviado sem querer: o Argus respondendo "confere a tela de ajustes")
+> Eita sem querer
