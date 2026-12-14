@@ -290,6 +290,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
+    t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
+    def marca(n): TT.append('%s %.1f' % (n, time.time() - t0))
     if ONDE_ORDEM.match(texto or ''): diz(quem_sou()); return rp
     mn = NUVEM_ORDEM.match(texto or '')
     if mn: diz(vai_para_a_nuvem(CX, int(mn.group(1)) if mn.group(1) else None)); return rp
@@ -305,6 +307,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
                 ensinou = ap.comando(QUEM.lower(), texto) or ap.decide(QUEM.lower(), texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
+        marca('veredito e comandos')
         if EXERCICIO.match(texto):   # B6 (dono 07/12 00:00): o exercício precisa das mãos e da câmera — só na Reunião
             if S is None: diz('O exercício é na Reunião, senhor: lá eu tenho as minhas mãos e a câmera. Abra a mesa e diga "Argus, exercício".'); return rp
             diz('Começando o exercício, senhor: abro uma cópia do app com um defeito escondido e procuro tela por tela. Uns 2 minutos.')
@@ -323,11 +326,13 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar'],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto')}   # a gaveta que respondeu (F1: o veredito ensina a ela)
+        marca('resposta pronta')
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         sys.path.insert(0, casa.cerebro()); import leitor; dito = leitor.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
         try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12)
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
+        marca('a conversa lida + o cérebro')
         rp.update(r or {})
         # O CAMINHO VAI AO REGISTRO EM TODA CONVERSA (dono 09/12: a falha diz o motivo; 11/12: "talvez a cota do groq acabou, temos que
         # verificar" — um "bom dia" saía pelo Haiku e o registro só dizia QUEM respondeu, não por quê): quem foi pulado, quem subiu, quem resolveu
@@ -378,6 +383,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     finally:
         try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
         except Exception as e: log('memória: %s' % str(e)[:160])
+        marca('guardou'); log('tempos (s, somados desde a chegada): ' + ' · '.join(TT))
 
 
 ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '

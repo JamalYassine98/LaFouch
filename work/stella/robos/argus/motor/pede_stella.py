@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada.py); aqui mora só
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
-import os, json, re
+import os, json, re, time
 sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno
 from fonte import confere   # as palavras da conferência: a regra única da fonte (13/12: aqui havia um atalho para ela)   # o cérebro e o caderno da Stella (um só para os seis)
 
@@ -253,12 +253,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
             p += (' A MEMÓRIA SABE COMO SE RESOLVE: com a consulta "%s" (o dono aprovou em %s) — peça-a já, com a busca tirada da mensagem.'
                   % (jeito, ficha_['resolve'].get('em') or '?'))
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
-        r = pensa_(p); caminho += r['caminho']
+        t_ = time.time(); r = pensa_(p); caminho += r['caminho'] + ['⏱ %.1f s' % (time.time() - t_)]   # o cronômetro de cada motor
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
-        n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde')))
+        n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
         if ferramentas.consulta.achou: feito[0] = True   # a consulta TROUXE o que se pediu (o dado dela, não a frase): o trabalho terminou
         achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
