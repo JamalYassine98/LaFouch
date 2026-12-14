@@ -667,6 +667,12 @@ def modelo_sessao(pedido, olho=None):
     return D[i].lower(), p
 
 
+def anota_pc(peso_, modelo, mudou):
+    """O TRABALHO NO PC MUDOU ALGO? (D, o MAPA item 5: "terminou sem mudar nada (só leu) = este tipo não precisava") — no mesmo caderno
+    da escada ('pc:<peso>'), para a escolha da ferramenta aprender quando o PC sobrava (quem lê: a escolha do trabalho, quando houver)."""
+    _anota({'tipo': 'pc:%s' % (peso_ or 'normal'), 'degrau': str(modelo or '').capitalize(), 'mudou': int(mudou or 0)})
+
+
 def anota_olho(olho, peso_, modelo, passou):
     """a CONFERÊNCIA do trabalho de um olho volta à escada: passou = o degrau resolveu; não passou = precisou subir. O mesmo caderno e a
     mesma conta da conversa (_anota_subida → chance)."""

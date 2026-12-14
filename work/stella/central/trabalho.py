@@ -570,9 +570,19 @@ def _fecha(pid, estado=None, motivo=None):
         try:   # o Argus no motor dele deu conta de conferir todas as partes? → a escada aprende o degrau do Argus (como o de cada olho)
             sys.path.insert(0, casa.cerebro()); import escada
             escada.anota_olho('ARGUS', info.get('peso') or 'normal', info.get('modelo'), not any('não conferiu' in str(v.get('motivo')) for v in por.values()))
+            info['mudou'] = mudou_no_projeto(e['pasta'], e['p'].get('commit'))   # D (o MAPA, item 5): só leu? = este tipo não precisava do PC
+            escada.anota_pc(info.get('peso') or 'normal', info.get('modelo'), info['mudou'])
         except Exception: pass
     if resto: _conta(e['pasta'], resto, info, saida, por)
     return info['estado']
+
+
+def mudou_no_projeto(pasta, base):
+    """quantos arquivos do PROJETO o trabalho mudou (o que foi gravado no ramo desde o commit de partida + o que ficou sem gravar) — fora a
+    pasta do andamento (PASTA), que todo trabalho escreve. 0 = terminou sem mudar nada (só leu)."""
+    feitos = set(_g(pasta, 'diff', '--name-only', '%s..HEAD' % base).stdout.split()) if base else set()
+    feitos |= {l[3:].strip() for l in _g(pasta, 'status', '--porcelain').stdout.splitlines() if len(l) > 3}
+    return len([f for f in feitos if f and not f.startswith(PASTA + '/')])
 
 
 def resumos(texto):
