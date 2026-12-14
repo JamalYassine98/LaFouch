@@ -21,14 +21,12 @@ const st = fs.readFileSync(path.join(RAIZ, 'storage.teste.rules'), 'utf8');
 const stRel = st.slice(st.indexOf('match /relatorios/'), st.indexOf('match /salas/'));
 ok(/allow create:/.test(stRel) && !/allow (read|get|list|update|delete|write)/.test(stRel) && /400 \* 1024/.test(stRel) && /image\/jpeg/.test(stRel), 'foto do relatório: só criar, até 400 KB, só JPEG');
 const stArg = st.slice(st.indexOf('match /stellaArgus/'));
-const stSala = st.slice(st.indexOf('match /salas/'), st.indexOf('// MESA parte 3'));
-const stCam = st.slice(st.indexOf('match /salas/{c}/aqui/'), st.indexOf('match /stellaArgus/'));
-ok((stCam.match(/allow /g) || []).length === 2 && /arq == request\.auth\.token\.get\('sessao', ''\) \+ '\.jpg'/.test(stCam) && /200 \* 1024/.test(stCam) && /image\/jpeg/.test(stCam), 'câmera da Reunião: só a própria sessão grava a sua foto (até 200 KB, JPEG); leem o dono da sala e a equipe');
-ok((stSala.match(/allow /g) || []).length === 2 && /allow create:/.test(stSala) && /allow read:/.test(stSala) && /sign_in_provider == 'anonymous'/.test(stSala)
-  && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG), só a sessão da marca lê; ninguém apaga nem lista outra sala');
+const stSala = st.slice(st.indexOf('match /salas/'), st.indexOf('match /stellaArgus/'));
+ok((stSala.match(/allow /g) || []).length === 3 && /allow create:/.test(stSala) && /allow read:/.test(stSala) && /allow update: if arq == 'dono-tela\.jpg'/.test(stSala) && /sign_in_provider == 'anonymous'/.test(stSala)
+  && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG; por cima, só a TELA dele — dono-tela.jpg, 14/12), só a sessão da marca lê; ninguém apaga nem lista outra sala');
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
   && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
-  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 12, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 2 + câmera 2 + Argus 2 + vozes 3 + fotos do chat 2)');
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 11, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 3 + Argus 2 + vozes 3 + fotos do chat 2; a câmera da Reunião saiu em 14/12)');
 const stFt = st.slice(st.indexOf('match /stellaFotos/'));
 ok(st.indexOf('match /stellaFotos/') > 0 && (stFt.slice(0, stFt.indexOf('\n    }')).match(/allow /g) || []).length === 2 && /allow create: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'/.test(stFt)
   && /\^conv\[0-9\]\{10,24\}\[\.\]jpg\$/.test(stFt) && /1600 \* 1024/.test(stFt) && /image\/jpeg/.test(stFt) && /token\.get\('robo', ''\) == 'argus'/.test(stFt) && !/allow (write|update|delete)/.test(stFt.slice(0, stFt.indexOf('\n    }'))),
