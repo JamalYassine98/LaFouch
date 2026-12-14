@@ -26,6 +26,9 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
 ## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O LEITOR "O QUANTO ANTES" (dono 14/12)
+FEITO 14/12 03:1x · O LEITOR NO PC (decisão do dono 02:10–02:26; parte B): enviado pela conversa e posto pelo dono, sha256 conferido no PC:
+D:\Stella\escola\leitor = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\Stella\cerebro\leitor = a MEIA (f1ab652fc848df53…,
+556.109.672 bytes) + gavetas-pt.npz e gavetas-es.npz. NÃO está ligado (parte C é da sessão da reestruturação). Nada foi ao GitHub (público).
 A outra sessão arrumou a escola (13/12): o material em work/stella/escola/leitor/colheita, o treino em work/stella/escola/treina.py, a
 prova em work/stella/escola/medir.py (medir.separa = a separação única). CONFERIDO no lugar novo (14/12): medir.py = 30,2 · 8,7 · 17,6
 (igual) e treina.py piloto = 54,1 → 59,6 (igual). O modelo bom: a pasta de rascunho da nuvem (treino-es-20261213-1957) — se sumiu, refazer:
