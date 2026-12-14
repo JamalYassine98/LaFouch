@@ -108,6 +108,31 @@ work/stella/
 | robos/argus/motor/olho_tela.py | a sua tela ao vivo (parte 6) | ✓ |
 | robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ✓ FEITO 13/12: os 21 geradores de esboço do Semp (a função quadro repetida 16×, pastas que não existem) em work/obsoletos/semp-esbocos-20-11; as imagens ficam |
 
+## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)
+
+1. **Trocar todos os nomes de uma vez** (dono 16:30–16:33: "faça com calma e troca tudo"; Plantas → Retratos levou mais de um mês aos
+   pedaços): Ouvido · Visão · Entende · Memória · Escada · Fonte · Voz e Mãos · Escola — o código, os documentos, os comentários e os
+   endereços de fora (a pasta do leitor treinado no PC, os nomes na nuvem). Backup num ramo antes; levantar TODAS as formas de cada nome
+   velho; trocar; RELER procurando de novo e repetir até não sobrar nenhum, sem quebrar nada (as provas antes × depois). Junto: as pastas
+   do circuito (o item 1 da lista antiga).
+2. **O material do Entende** (dono 16:33): interpretação de texto · acentos ("é" × "e", "está" × "esta", o dono sem acento) · pontuação e
+   vírgula (além dos 28 pares) · o contexto da frase inteira e do conjunto de mensagens da conversa. Ao lado dos nomes da casa e dos
+   antônimos (escola/leitor → escola/entende).
+3. **O áudio: o Entende e o Ouvido aprendem juntos** (dono 16:33): a mesma lição em texto e falada — o Ouvido aprende a escutar com o que
+   o Entende sabe; o Entende aprende a entender o áudio com o que o Ouvido escuta. Material de som: as vozes do estúdio falando a colheita
+   (pt/es) para começar; a voz do dono quando o app guardar o áudio do microfone (hoje só o texto).
+4. **O treino** (na placa do PC, grátis): a escolha do professor (bge-m3 · e5-large) → a destilação (o Entende de hoje ensina o novo, o
+   Claude nos erros) com todo o material (1–3).
+5. **Sair os remendos do leitor fraco**: a ponte do F3 (aprende.em_aberto · o caso 'feito' · consulta.achou) — o Entende novo percebe a
+   continuação da conversa sozinho. O "Sim, é a Ajustes" NÃO vira regra (dono 16:35: é remendo): entra só como lição comum da escola.
+6. **H**: a escola pelo motivo (não pelo relógio) · guardar só o novo · o Entende também na nuvem.
+7. **A voz ouve o veredito**: a situação "reclama da voz" no material → o "errado" do dono chega à voz.
+8. **A prova do Argus para as Conversas** (aprovada 16:04): ele mesmo manda, fecha e reabre o app e confere; sai a leitura do run.py.
+9. **Os testes do dono no celular**, no final.
+Depois dos planos: a Lulinet com corpo + o motor do atendimento (Groq · OpenRouter) · o Argus eficiente (a ordem de fazer no Claude
+completo, com o ciclo tentar → conferir → corrigir; a decidir) · a conferência inteligente do Argus · a prova do toque · o retrato de
+Ajustes · o GitHub privado · o .git de 3,4 GB.
+
 ## A ordem de fazer (uma parte de cada vez, cada uma com backup, prova antes × depois e o Argus na mesa)
 
 1. **As pastas** (só os endereços, nada por dentro): `cerebro/{comunica, guarda, escada, escola, base}`, com a casa.py dizendo onde mora cada uma.

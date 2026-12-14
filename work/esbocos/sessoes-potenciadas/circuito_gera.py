@@ -249,7 +249,7 @@ trilha(f'M{cx(3) + 110} {YG + 56} V{YI + 28} H{cx(2) + CW}', ROXO)              
 trilha(f'M{cx(2)} {YI + 28} H{cx(1) + CW}', ROXO)                                       # os casos → a escola
 trilha(f'M{cx(0) + CW} {YI + 28} H{cx(1)}', OURO)                                       # o dono julga → a escola
 trilha(f'M{cx(1) + 60} {YI} V{YI - 14} H{cx(1) - 12} V{YB + 40} H{cx(1)}', ROXO, tracejado=True)   # a escola ensina o leitor (o treinado: a ligar)
-trilha(f'M{cx(1) + 110} {YI + 56} V{YI + 74} H{cx(0) - 26} V{YA - 16} H{cx(1) + 110} V{YA}', ROXO)   # a escola ensina o ouvido (existe)
+trilha(f'M{cx(1) + 110} {YI + 56} V{YI + 74} H{cx(0) - 26} V{YA - 16} H{cx(1) + 110} V{YA}', ROXO, tracejado=True)   # a escola ensina o ouvido JUNTO com o entende (a mesma lição, texto e áudio — dono 14/12 16:33; a fazer)
 trilha(f'M{cx(1) + 170} {YI + 56} V{YI + 84} H{cx(5) + 110} V{YH + 56}', ROXO, tracejado=True)   # e quem fala: a voz (hoje o banco de erros é dela; a juntar)
 chip(cx(0), YA, CW, 56, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
 chip(cx(1), YA, CW, 56, ROXO, 'OUVIDO · escuta', ('a fazer · hoje: o celular ouve',), 13, tracejado=True)
@@ -274,7 +274,7 @@ chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=Fals
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('fazem · pelo mapa vivo · sem IA',), 13)
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · fala', ('gera · o ENTENDE julga a voz',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
-chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · todas as peças',), 13)
+chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · texto e áudio',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('cada frase vivida · colheita',), 13)
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
 silk(cx(3) + CW - 4, YB + 34, 'A ENTRADA · ouvido · visão · entende', 'end')
@@ -285,9 +285,8 @@ silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
                         'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'só o entende entende', 'só a memória guarda', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
-                        'A ESCADA', 'parte 2 · decide antes: feita', 'parte 3 · sem motor: a fazer', 'parte 4 · a escola da escada,', 'dentro da escola única', '',
-                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
-                        'OS NOMES (14/12)', 'leitor → entende', 'régua da voz → entende', 'um ouvido só · visão', '5 ensinamentos → 1')):
+                        'O QUE FALTA (14/12)', '1 trocar todos os nomes', '2 material do Entende:', 'interpretação · acentos ·', 'pontuação · vírgula · contexto', '3 o áudio: Entende + Ouvido', '4 o treino · 5 sai o F3', '6 H · 7 a voz e o veredito', '8 a prova das Conversas', '9 os testes do dono', ''
+                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
     a(f'<text x="54" y="{1364 + i_ * 22}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
 a(f'<rect x="20" y="2252" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
