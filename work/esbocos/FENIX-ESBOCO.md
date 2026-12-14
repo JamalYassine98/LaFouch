@@ -25,6 +25,20 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
+## ONDE PARAMOS — 14/12/2026 madrugada (a 4ª fênix): O LEITOR TREINADO (a metodologia do ouvido)
+FEITO (12–14/12, falas 345+ de PROPOSTAS-DO-DONO-11-12.md): a prova justa (medir.py só conta frases nunca vistas) · o GABARITO das gavetas
+certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em colheita/juntado/_gabarito-1.jsonl (pt lido um a
+um, es espelhado + as só-es lidas) · a METODOLOGIA DO OUVIDO (dono: "a mesma capacidade inicial"; "no ouvido ele dava o contexto"): base
+aberta multilingual-e5-base + aulas (frase · contexto · o que parece mas não é) em work/esbocos/stella-estudo/leitor-treino/treina.py (ESBOÇO).
+Medidas (frases nunca vistas, qualquer certa vale): leitor de hoje ~41% · base 53% · treinado pt 66,2% → depois do es: pt 67,3%, es 65,7%.
+O modelo final está na pasta de rascunho da sessão da nuvem (treino-es-20261213-1957; some em até 30 dias) — NÃO ligado no leitor.
+O dono definiu (13/12): a ESCOLA forma as ferramentas; a MEMÓRIA guarda o que a Stella sabe. Ele vai reestruturar o cérebro inteiro (outra
+sessão): o sistema da escola está escrito em stella-ferramentas/ESBOCO.md ("A ESCOLA HOJE, PEÇA POR PEÇA"); avisar se algo quebrar.
+A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'leitor') = D:\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
+D:\Stella\escola-voz AINDA NÃO FOI MOVIDA (o olho do PC sem acesso aos discos; o dono está consertando): pedido pc-1213-161252-637 — reenviar.
+ABERTO (o dono decide): um lugar fixo para o modelo treinado · ligar o modelo no leitor · a colheita na memória da nuvem.
+ATENÇÃO: nesta máquina da nuvem, o que roda em segundo plano morre quando a conversa para — acompanhar o treino sem encerrar a vez.
+
 ## ONDE PARAMOS — 12/12/2026 tarde (a 3ª fênix): O LEITOR DA FRASE NA ESCOLA
 O plano DECIDIDO pelo dono (falas 343–344 de PROPOSTAS-DO-DONO-11-12.md): o leitor aprende na ESCOLA — os dicionários e a colheita são o
 MATERIAL ESCOLAR, como os áudios treinaram o ouvido; ele aprende as formas, as gírias, os sentidos, o contexto (o sentido de cada palavra na
