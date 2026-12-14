@@ -7,7 +7,7 @@ O projeto vem do próprio Firebase (GCLOUD_PROJECT): lafouch-2f6bd = oficial, la
 O que vai para o ar:
   - o app inteiro (www/: index.html, version.json, app.js, style.css, sw.js, loja/ ...);
   - apk/LaFouch-<N>.apk (oficial) ou apk/LaFouch-Teste-<N>.apk (teste): SÓ o mais novo daquele canal,
-    tirado da pasta dos APKs montados no PC (LF_APKS; padrão ~/LaFouch-apks, fora do projeto);
+    tirado da pasta dos APKs montados no PC (LF_APKS; padrão D:\\LaFouch\\LaFouch-apks — casa.pc_lafouch —, fora do projeto);
   - apk/ultimo.json: {"n", "arquivo", "tam", "sha256"} — o app lê este para saber se há APK novo;
   - o pacote do canal (www-<v>.zip + version.json com zip e soma; no teste também sessoes.json e os esboços):
     quem faz é o `node tools/canal.js hosting <canal> .hosting` da APP (um lugar só); sem o canal.js, vai o www puro.
@@ -30,6 +30,7 @@ import sys
 import urllib.request
 
 RAIZ = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()))
+sys.path.insert(0, os.path.join(RAIZ, 'work', 'stella')); import casa  # as pastas do dono no PC (casa.pc_lafouch)
 APP = os.path.abspath(os.environ.get('LF_APP') or RAIZ)
 ORIGEM = os.path.join(APP, 'www')
 DESTINO = os.path.join(RAIZ, '.hosting')
@@ -45,7 +46,7 @@ def para(msg):
 
 
 def apk_mais_novo(rx):
-    pasta = os.environ.get('LF_APKS') or os.path.join(os.path.expanduser('~'), 'LaFouch-apks')
+    pasta = os.environ.get('LF_APKS') or casa.pc_lafouch('LaFouch-apks')
     if not os.path.isdir(pasta):
         return None
     achados = []

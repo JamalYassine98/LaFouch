@@ -17,7 +17,7 @@ e nenhuma frase aparece no registro.
 3. **Dono:** roda o robô uma vez (Actions › "salvar a chave do APK" › Run workflow).
    Ou eu rodo, se o gh for instalado (não está neste PC).
 4. **Dono:** baixa o `chave-nova.enc` (a caixa "chave-nova" no fim da execução) e guarda em
-   `C:\Users\jamal\LaFouch-chaves\`, FORA do projeto (regra 22).
+   `D:\LaFouch\LaFouch-chaves\`, FORA do projeto (regra 22).
 5. **Eu, para conferir sem ver a chave:** abro o arquivo neste PC numa pasta temporária. O openssl pede a frase e
    VOCÊ digita, sem ela ir para nenhum comando. Comparo a impressão digital (SHA-1) com a que o robô mostrou e
    com a cadastrada no Firebase, e apago a cópia aberta.

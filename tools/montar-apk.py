@@ -7,15 +7,15 @@ Uso (o dono roda num terminal, porque o openssl pede a frase da chave):
   python3 tools/montar-apk.py --canal teste      (só depois que a APP entregar o tools/canal.js)
 
 Só montar quando o dono pedir (regra 21 do CLAUDE.md).
-A chave fica sempre trancada em C:\\Users\\jamal\\LaFouch-chaves\\chave-nova.enc; ela é aberta numa pasta temporária só durante
+A chave fica sempre trancada em D:\\LaFouch\\LaFouch-chaves\\chave-nova.enc (casa.pc_lafouch; até 14/12 em C:\\Users\\jamal); ela é aberta numa pasta temporária só durante
 a montagem e apagada no fim, mesmo se der erro. Nenhuma senha ou chave fica no projeto (regra 22)."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import argparse, glob, json, os, re, shutil, subprocess, sys, tempfile
 
 RAIZ = casa.raiz()
-CASA = os.path.expanduser('~')
-CHAVE_ENC = os.path.join(CASA, 'LaFouch-chaves', 'chave-nova.enc')
-SAIDA = os.path.join(CASA, 'LaFouch-apks')
+CASA = os.path.expanduser('~')   # a pasta do usuário (o SDK do Android, o npm, o .android)
+CHAVE_ENC = casa.pc_lafouch('LaFouch-chaves', 'chave-nova.enc')   # as pastas do dono no PC: um lugar só (casa.pc_lafouch)
+SAIDA = casa.pc_lafouch('LaFouch-apks')
 SHA1_CERTO = 'D4:73:0F:A7:53:0E:71:19:AF:15:86:A5:90:50:B0:AD:DE:23:62:E9'  # conferido pelo dono em 01/12 (registro do robô)
 SENHA_DEBUG = 'android'  # senha padrão da chave de depuração (igual ao build-apk.yml); quem protege a chave é a frase
 APELIDO = 'androiddebugkey'
