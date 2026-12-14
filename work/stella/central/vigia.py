@@ -217,7 +217,8 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
     (14/12, a parte A: o trabalho no PC é a última delas, rp['chama'] com a sessão ARGUS — pedido_do_olho)."""
     sys.path.insert(0, casa.cerebro()); import escada
     via, pes = escada.decide(m)
-    log('a escada decidiu (depois da memória): %s (peso %s) — "%s"' % (via, pes, str(m)[:60]))
+    import leitor
+    log('a escada decidiu (depois da memória; o leitor: %s): %s (peso %s) — "%s"' % (leitor.ultima(), via, pes, str(m)[:60]))
     if pensa: return pensa(m, h)
     return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via)
 

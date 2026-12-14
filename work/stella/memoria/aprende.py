@@ -406,7 +406,8 @@ def _do_leitor(pergunta, robo, quem, M):
     except Exception: return None
     if not g: return None
     f = M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']})))
-    return f if f and _de_quem(f, robo) and _para(f, quem) else None
+    if f and _de_quem(f, robo) and _para(f, quem): return f
+    leitor.entende._VIVO['ultima'] = leitor.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
 
 
 def do_assunto(pergunta, robo=None):

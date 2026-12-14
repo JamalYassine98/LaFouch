@@ -122,13 +122,22 @@ def _le(frase, robo, quem, marca):
     V, R = (L['gavetas'].get(lg), L['regua'].get(lg)) if L else (None, None)
     if V is None or not R: return None
     s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem); i = np.argsort(-s)[:2]
-    if s[i[0]] < R['minimo'] or s[i[0]] - s[i[1]] < R['margem']: return None   # A RÉGUA DA DÚVIDA: sem certeza, não diz
     sit, of, lgg = str(V['nomes'][i[0]]).split('|')
-    return {'situacao': sit, 'oficio': of, 'lingua': lgg, 'para': str(V['para'][i[0]]) or None, 'nota': round(float(s[i[0]]), 3)}
+    g = {'situacao': sit, 'oficio': of, 'lingua': lgg, 'para': str(V['para'][i[0]]) or None, 'nota': round(float(s[i[0]]), 3), 'margem': round(float(s[i[0]] - s[i[1]]), 3)}
+    return g, s[i[0]] >= R['minimo'] and s[i[0]] - s[i[1]] >= R['margem']   # A RÉGUA DA DÚVIDA: sem certeza, não diz
 
 
 def gaveta(frase, robo, quem='dono'):
     """DE QUE GAVETA É A FRASE (a conversa: memoria/aprende._achados) → {'situacao', 'oficio', 'lingua', 'para', 'nota'} quando o leitor
     tem certeza (a régua da dúvida, medida na escola: errar ≤ 5%), ou None (dúvida, ou sem o leitor: vale a reserva das palavras)."""
-    if not ligado(): return None
-    return _le(frase or '', robo, quem, _VIVO.get('marca'))
+    if not ligado(): _VIVO['ultima'] = 'desligado' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else ''); return None
+    r = _le(frase or '', robo, quem, _VIVO.get('marca'))
+    if not r: _VIVO['ultima'] = 'sem gaveta nesta língua'; return None
+    g, certo = r
+    _VIVO['ultima'] = '%s %s (nota %.3f, margem %.3f)' % ('leu' if certo else 'DÚVIDA, o mais perto:', g['situacao'], g['nota'], g['margem'])
+    return g if certo else None
+
+
+def ultima():
+    """o que o leitor fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
+    return _VIVO.get('ultima') or 'não leu'
