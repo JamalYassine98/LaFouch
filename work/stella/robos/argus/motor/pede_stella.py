@@ -173,7 +173,8 @@ def _o_que_pede(mensagem):
     try:
         sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
         return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
-    except Exception: return None, False
+    except Exception as e:
+        _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)
 
 
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
@@ -236,7 +237,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
-    lido, trabalho = _o_que_pede(mensagem)
+    _o_que_pede.erro = None; lido, trabalho = _o_que_pede(mensagem)
+    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o leitor não teve certeza'))
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o leitor leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho
         p += ('\n\nO QUE A FRASE PEDE (o leitor entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
