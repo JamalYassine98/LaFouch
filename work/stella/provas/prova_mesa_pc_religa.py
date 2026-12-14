@@ -1,6 +1,6 @@
 # PROVA: a mesa sobrevive ao PC religar (dono 06/12 22:52 — a Stella religou e o Argus sumiu da mesa aberta)
 import json, os, sys, tempfile, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'central'), os.path.join(R, 'robos/argus/setor_app')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'central'), os.path.join(R, 'robos/argus/setor_app')]
 import ponte_stella as P
 ok = 0; tot = 0
 def v(c, n):

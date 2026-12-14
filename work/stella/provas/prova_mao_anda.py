@@ -1,6 +1,6 @@
 # PROVA: a mão do Argus ANDA até o botão e só então toca (dono 06/12 23:42: "o mouse dele pula diretamente para o botão")
 import os, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'robos/argus/maos')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'robos/argus/maos')]
 import maos
 from playwright.sync_api import sync_playwright
 ok = 0; tot = 0

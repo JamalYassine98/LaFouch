@@ -1,7 +1,7 @@
 # PROVA: O OLHO DAS SESSÕES (dono 06/12 23:07) — o mesmo filme do vídeo vai, quadro a quadro, para a pasta do PC só enquanto uma
 # sessão olha ("quer" renovado); cada mudança da tela vira um quadro; sem renovar, para; só os últimos ficam.
 import os, sys, tempfile, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'central')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'central')]
 import video
 from playwright.sync_api import sync_playwright
 ok = 0; tot = 0

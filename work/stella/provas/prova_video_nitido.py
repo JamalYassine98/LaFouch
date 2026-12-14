@@ -1,6 +1,6 @@
 # PROVA: o vídeo das câmeras do PC fica NÍTIDO com a tela parada (dono 07/12 00:40: "moles e com quadradinhos")
 import os, sys, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'central')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'central')]
 import video
 from playwright.sync_api import sync_playwright
 class Si:

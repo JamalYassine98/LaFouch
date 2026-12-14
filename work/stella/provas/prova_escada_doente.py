@@ -2,7 +2,7 @@ import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_
 """PROVA (teste da v655, 06/12 18:41 — a mesa lenta): o degrau que falha 3× seguidas fica pulado 10 min e volta sozinho; um acerto
 zera a conta. E o conhecimento do mapa aprovado chega ao Argus pela pergunta (caderno.base)."""
 import os, sys, time, json
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'cerebro'))
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path.insert(0, os.path.join(R, 'cerebro'))
 import escada, caderno
 T = []
 def ok(n, c, d=''): T.append(bool(c)); print(('ok    ' if c else 'FALHA ') + n + (' · ' + d if d else ''), flush=True)

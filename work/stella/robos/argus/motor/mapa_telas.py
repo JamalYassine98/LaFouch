@@ -1,4 +1,4 @@
-# ARGUS · CONFERÊNCIA INTELIGENTE · PARTE 1 — O MAPA (aprovada pelo dono 06/12 20:22; work/argus/esbocos/conferencia-inteligente).
+# ARGUS · CONFERÊNCIA INTELIGENTE · PARTE 1 — O MAPA (aprovada pelo dono 06/12 20:22; hoje: work/stella/robos/argus — o esboço de 06/12 foi implementado).
 # Na completa, para cada tela de retrato aprovado, o Chrome diz LINHA por LINHA o código de src/ que rodou ao abrir a tela (pelos passos
 # do retrato) e as linhas do style.css cujas regras ela usa. O mapa só é GRAVADO (dados/mapa_telas_app.json, com o commit): não muda
 # selo nem conferência nenhuma — quem usa é a parte 2 (o pedido diz as telas; o mapa confere se o commit mexeu além delas).

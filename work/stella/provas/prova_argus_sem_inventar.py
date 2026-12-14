@@ -1,6 +1,6 @@
 # PROVA: o Argus não copia resultado de exemplo como se fosse fato (dono 06/12 23:04: "Conferi o app. 2 avisos, 0 erros…" sem conferência)
 import os, re, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'robos/argus/motor')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'robos/argus/motor')]
 import pede_stella as P
 f = P._ficha() if hasattr(P, '_ficha') else open(os.path.join(R, 'robos/argus/identidade/PERSONALIDADE-ARGUS.md'), encoding='utf-8').read()
 f = f if isinstance(f, str) else str(f)

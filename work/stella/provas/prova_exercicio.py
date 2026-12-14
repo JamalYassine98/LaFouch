@@ -1,6 +1,6 @@
 # PROVA: o exercício do bug (B6, dono 07/12 00:00) — a cópia com o defeito, a busca tela a tela, a conferência com o gabarito e o placar
 import json, os, sys, tempfile
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'escola'), os.path.join(R, 'base')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'escola'), os.path.join(R, 'base')]
 import exercicio as E, placar
 placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl')   # o placar da escola numa pasta de mentira
 ok = 0; tot = 0

@@ -1,6 +1,6 @@
 # PROVA: o limite do MINUTO do Groq não fecha o DIA (PC 06/12 23:10: uma recusa de 1 minuto deixou o Argus o dia inteiro só com o PC)
 import io, os, sys, urllib.error
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'cerebro')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'cerebro')]
 import escada as E
 ok = 0; tot = 0
 def v(c, n):

@@ -4,5 +4,5 @@ a porta para as sessões e os ajudantes, com os mesmos comandos de sempre."""
 import sys, pathlib, runpy
 _C = next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella/central'
 sys.path.insert(0, str(_C))
-from sala import *   # noqa: F401,F403  (quem faz "import mesa" acha as mesmas funções)
+import sala; globals().update({k: v for k, v in vars(sala).items() if not k.startswith('__')})   # quem faz "import mesa" acha as mesmas funções
 if __name__ == '__main__': runpy.run_path(str(_C / 'sala.py'), run_name='__main__')

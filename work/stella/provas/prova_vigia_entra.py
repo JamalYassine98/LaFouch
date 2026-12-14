@@ -1,7 +1,7 @@
 """PROVA (teste da v655, 06/12 18:16): o vigia ENTRA antes de ler a conversa (sem crachá a leitura dá 403 e a linha morria calada),
 e todo erro da linha fica escrito no vigia.log. Sala de mentira que recusa ler sem ter entrado, como a nuvem."""
 import os, sys, tempfile, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'central'))
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path.insert(0, os.path.join(R, 'central'))
 import vigia
 T = []
 def ok(n, c, d=''): T.append(c); print(('ok    ' if c else 'FALHA ') + n + (' · ' + d if d else ''), flush=True)

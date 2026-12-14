@@ -29,7 +29,7 @@ import subprocess
 import sys
 import urllib.request
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAIZ = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()))
 APP = os.path.abspath(os.environ.get('LF_APP') or RAIZ)
 ORIGEM = os.path.join(APP, 'www')
 DESTINO = os.path.join(RAIZ, '.hosting')

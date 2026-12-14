@@ -1,6 +1,6 @@
 # PROVA: na mesa sem prazo, o crachá de cada um se renova sozinho (o login do Firebase vence em 1 h; a mesa não — 07/12 00:52)
 import json, os, sys, tempfile, time
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'robos/argus/setor_app')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'robos/argus/setor_app')]
 os.environ['MESA_PORTAS'] = tempfile.mkdtemp()
 import ao_vivo as A
 A.PORTAS = os.environ['MESA_PORTAS']

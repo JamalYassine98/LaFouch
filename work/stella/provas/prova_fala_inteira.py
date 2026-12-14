@@ -1,6 +1,6 @@
 # PROVA: texto longo na mesa vai INTEIRO (dono 06/12 23:12: o PC teve o texto cortado na letra 500)
 import os, sys
-R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(R, 'robos/argus/setor_app')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'robos/argus/setor_app')]
 import ao_vivo as A
 ok = 0; tot = 0
 def v(c, n):
