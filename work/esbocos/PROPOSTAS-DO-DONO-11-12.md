@@ -1417,3 +1417,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > vou reestruturar algumas coisas, isso vai te atrapalhar no seu trabalho?
 > o leitor também aprende a entender o contexto das frases? (Só responde)
 > me responda de forma resumida - quando esse leitor estiver totalmente completo, ele entenderia com perfeição o contexto das palavras? Assim como a régua de voz aprendeu perfeitamente o que é a voz de um ser humano? só RESPONDE
+> ta mas eu acho que da pra sim chegar na perfeição, sabe por que estou te perguntando isso? Eu quero usar esse leitor para que a minha propia conversa entenda o contexto para decidir a escada de forma intelingente, o que acha? só responde
