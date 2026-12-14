@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-110740-806": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: As frases novas com que o dono esclarece o que pediu já estão escritas, em português e em espanhol, e já foram para a memória do robô. O treino na placa NÃO foi pedido, porque ninguém conseguiu checar se o Python das vozes tem os pacotes necessários — preciso que você libere essa checagem.",
+ "fim": "2026-12-14 11:12:24",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/escola/leitor/colheita/todos/ordem-geral.jsonl); o opus confirmou os números (30, 421, 9275)"
 }
