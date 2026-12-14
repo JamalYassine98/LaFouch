@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | revisão do que fiz hoje + o toque no aparelho do olho | work/stella/robos/argus/motor/aovivo.py, work/stella/central/vigia.py |
 
 ## Fila
 

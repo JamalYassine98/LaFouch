@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "revisão do que fiz hoje + o toque no aparelho do olho",
+ "arquivos": [
+  "work/stella/robos/argus/motor/aovivo.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797255541.286452,
