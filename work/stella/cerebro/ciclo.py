@@ -62,19 +62,27 @@ def _versao_teste(agora=None):
     return str(json.load(urllib.request.urlopen(TESTE, timeout=15))['v'])
 
 
-def _mapa_vivo(agora=None, pede=None):
+MAPA_PEDIDO = 'MAPA VIVO da versão %s do Teste'   # o começo do pedido: é por ele que se sabe se a versão já foi pedida
+
+
+def _mapa_vivo(agora=None, pede=None, pedidos=None):
     """O MAPA VIVO na versão do app (dono 13/12 14:56: refeito a cada publicação do Teste, por motivo e não por tempo): se o mapa guardado
-    é de outra versão, um pedido ao Argus no PC refaz o passeio (motor/explorador.py mapa-vivo; longo, por isso o PC)."""
+    é de outra versão, um pedido ao Argus no PC refaz o passeio (motor/explorador.py mapa-vivo; longo, por isso o PC).
+    UM PEDIDO POR VERSÃO, PELA VERDADE (dono 14/12 00:51: "resolver na raiz"): a lembrança de "já pedi" ficava só na memória do programa
+    (motivos._VISTO) e sumia a cada vez que a ponte religava — o mapa que nunca chegava era pedido de novo a cada código novo (14/12 00:02
+    e 00:37, no Opus). Agora quem diz é a LISTA DE PEDIDOS do PC (trabalho.locais): pedido desta versão, em qualquer estado, não se repete."""
     import json
     v = _versao_teste()
     try: feito = str(json.load(open(caminhos.VIVO, encoding='utf-8')).get('versao'))
     except (OSError, ValueError): feito = None
     if feito == v: return None
-    if pede is None: sys.path.insert(0, casa.central()); import trabalho; pede = trabalho.pede_local
-    pid = pede('ARGUS', 'MAPA VIVO da versão %s do Teste: sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e '
+    if pede is None or pedidos is None: sys.path.insert(0, casa.central()); import trabalho
+    if any(str(p.get('tarefa') or '').startswith(MAPA_PEDIDO % v) for p in (pedidos or trabalho.locais)()): return None   # já pedido: não pede de novo
+    pede = pede or trabalho.pede_local
+    pid = pede('ARGUS', MAPA_PEDIDO % v + ': sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e '
                '`git worktree add /tmp/mapa-vivo-%s origin/app/atualiza-ao-vivo` (o www/ desse ramo é o app publicado), sirva esse www/ numa '
                'porta livre (python3 -m http.server --directory) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s`; faça commit só de '
-               '%s em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v, v, os.path.relpath(caminhos.VIVO, casa.raiz())), 'mapa', modelo='haiku')
+               '%s em main e push (sem forçar). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v, os.path.relpath(caminhos.VIVO, casa.raiz())), 'mapa', modelo='haiku')
     return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
 
 
