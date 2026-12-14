@@ -50,15 +50,25 @@ def _mudou_hoje(busca, robo):
     return (st + ('\nO que foi enviado hoje:\n' + '\n'.join('- ' + l[:160] for l in g.splitlines()) if g else '')).strip()
 
 
-def _tela(busca, robo):
+def retratos(busca):
+    """os RETRATOS APROVADOS das telas do app cujo nome tem a busca ("ajustes" → Ajustes, Ajustes do catálogo…), o nome exato primeiro —
+    um lugar só para achar o retrato pela tela (a consulta "tela" e a "confere_tela" usam este)."""
     b = (busca or '').lower().strip(); out = []
+    if not b: return out
     for f in sorted(glob.glob(os.path.join(casa.robo('argus', 'retratos', 'app'), '*.json'))):
         try: x = json.load(open(f, encoding='utf-8'))
         except Exception: continue
-        if b and b in (x.get('tela') or '').lower():
-            lig = x.get('ligacoes') or []
-            out.append('- a tela "%s" (aprovada %s): %s%s' % (x['tela'], x.get('aprovacao') or '?', x.get('lugar_mapa') or x.get('titulo') or '',
-                       ('; os botões e linhas: ' + ', '.join(('%s (%s)' % (l.get('nome'), l.get('faz')) if isinstance(l, dict) else str(l))[:70] for l in lig[:12])) if lig else ''))
+        n = (x.get('tela') or '').lower().strip()
+        if n and (b in n or re.search(r'\b%s\b' % re.escape(n), b)): out.append(x)   # "ajustes" acha Ajustes; "a tela de Ajustes" também (o nome dentro do pedido)
+    return sorted(out, key=lambda x: ((x.get('tela') or '').lower() != b, -len(x.get('tela') or '')))   # o nome exato, depois o mais comprido ("Ajustes do catálogo" antes de "Ajustes")
+
+
+def _tela(busca, robo):
+    out = []
+    for x in retratos(busca):
+        lig = x.get('ligacoes') or []
+        out.append('- a tela "%s" (aprovada %s): %s%s' % (x['tela'], x.get('aprovacao') or '?', x.get('lugar_mapa') or x.get('titulo') or '',
+                   ('; os botões e linhas: ' + ', '.join(('%s (%s)' % (l.get('nome'), l.get('faz')) if isinstance(l, dict) else str(l))[:70] for l in lig[:12])) if lig else ''))
     return '\n'.join(out[:3])
 
 
@@ -86,6 +96,23 @@ def _botao(busca, robo):
     return '\n'.join(t for s, t in sorted(achou, key=lambda x: -x[0])[:6])
 
 
+def _confere_tela(busca, robo):
+    """CONFERIR UMA TELA DE VERDADE (dono 14/12: "conferir a tela de Ajustes" — ele respondia de memória, sem olhar): o app de HOJE (o
+    pacote publicado do Teste, o mesmo que o celular do dono recebe — maos/aparelho.baixa) servido nesta máquina e comparado com o
+    RETRATO APROVADO pelo comparador do selo (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone). Nada novo: só junta o
+    que existe. Só o escuro (o app é só escuro, dono 02/12). Só olha: não toca nem muda nada. Demora uns 20 s."""
+    R = retratos(busca)
+    if not R: return ''
+    pl = R[0]; sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
+    import aparelho, esboco, compara
+    from playwright.sync_api import sync_playwright
+    www, v = aparelho.baixa(); porta = esboco.serve(www, aparelho.PORTA + 21)
+    with sync_playwright() as pw: D = compara.confere(pw, pl, porta, temas=['escuro']).get('escuro') or []
+    feito = 'a tela "%s" do app de hoje (versão %s) × o retrato aprovado (%s)' % (pl['tela'], v.get('v') or v.get('versao') or '?', (pl.get('aprovacao') or '?')[:16])
+    if not D: return feito + ': IGUAL, nenhuma diferença.'
+    return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D[:8])
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -97,6 +124,7 @@ FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase 
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela),
     'botao': ('o que um botão do app faz', _botao),
+    'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela),
 }
 
 
