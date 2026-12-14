@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-144625-366",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar (autorizado pelo dono; a execução de publicar-nuvem de 14:36 FALHOU num teste que acabei de corrigir — esta é uma execução NOVA, necessária; e o app v714 ainda não foi publicado). Rode EXATAMENTE, um depois do outro: 1) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main  2) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . O gh api de dispatch não devolve nada quando dá certo (HTTP 204, saída vazia) — isso é o sucesso. Não mexa em nenhum arquivo.",
+ "commit": "30d04b5c5c3d7dfa32fcee061d05903bf88c2053",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 14:46:25",
+ "modelo": "haiku"
+}
