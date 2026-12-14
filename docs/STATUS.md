@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | G1: o pedido de trabalho vai à ferramenta (sem texto pronto; o leitor diz ao cérebro o que a frase pede; sai a pré-consulta por palavras) | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/leitor/regua.py, work/stella/central/vigia.py |
 
 ## Fila
 
