@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-003741-722",
+ "olho": "ESBOCO",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (307, 620, 636): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
