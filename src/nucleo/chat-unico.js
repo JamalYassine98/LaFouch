@@ -223,9 +223,6 @@
             // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
             if (r.junto) { if (tic) clearInterval(tic); var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); delete eu.indo; saveSoon(); chatDesenha(); return; }
             fim(r.texto || '…', false, r.falas, r.lingua);
-            // o Argus na tela do dono (aprovado 13/12 14:38): o caminho do mapa → o cursor dele anda; o que aconteceu volta ao chat
-            if (para === 'argus' && Array.isArray(r.maos) && r.maos.length && typeof argusNaTela === 'function')
-              argusNaTela(r.maos).then(function (diz) { (S.chat = S.chat || []).push({ de: 'argus', texto: diz, em: new Date().toISOString() }); saveSoon(); chatDesenha(); });
             return;
           }
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);

@@ -1,7 +1,7 @@
 {
- "nome": "5.86.16",
+ "nome": "5.86.17",
  "notas": [
-  "Mandou várias mensagens seguidas ao Argus? Ele junta todas e responde uma vez só, falando de tudo; e duas conversas não esperam mais uma pela outra."
+  "O Argus vem à sua tela como as sessões vêm: pede a vez (você toca em Pode, um olho por vez), faz os passos e sai. Sem pedir, ele mexe só na tela dele."
  ],
- "build": 712
+ "build": 713
 }
