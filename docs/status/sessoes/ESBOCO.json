@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a troca dos nomes do circuito (dono 16:30–16:38)",
- "arquivos": [
-  "work/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797292366.8260612,
+   "r": "a noite: os nomes do circuito no código e no PC; o material do Entende; o Entende e o Ouvido juntos (160 frases); o treino pelo método aprovado (barrado pela trava); a voz e o veredito; a prova do Argus das Conversas"
+  },
   {
    "t": 1797271702.3973098,
    "r": "tela ao vivo v715 + regras do vídeo publicadas; F4 pontuação; G3 (veredito ensina a escada; voz no placar único)"
@@ -40,10 +42,6 @@
   {
    "t": 1797262281.2125804,
    "r": "ponte: não religa no meio da conversa + liga quente"
-  },
-  {
-   "t": 1797260303.1048222,
-   "r": "anotado tudo o que falta (até H)"
   }
  ],
  "leu": 1797264902.727544,
