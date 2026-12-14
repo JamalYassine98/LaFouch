@@ -172,7 +172,10 @@ def _o_que_pede(mensagem):
     """o que o leitor leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o leitor (a nuvem)"""
     try:
         sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
-        _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus'); _o_que_pede.ficha = f   # F3: a dúvida continua o trabalho de antes
+        sg = aprende.segue('argus', f)   # o leitor leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
+        if sg: f = sg; _o_que_pede.herdou = True
+        else: _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus')   # F3 (a ponte, sai com o leitor novo): a dúvida continua o trabalho não terminado
+        _o_que_pede.ficha = f
         return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
     except Exception as e:
         _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)

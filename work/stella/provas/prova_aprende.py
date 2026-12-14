@@ -366,5 +366,10 @@ A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta=
 v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
 A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em='2026-12-14T12:13:00.000Z')
 v(A.em_aberto('argus') is None, 'o trabalho TERMINADO (a consulta trouxe o resultado) não fica aberto (mesa 10:58: o WoW virou conferência)')
+# F4 parte 1 (dono 14/12 11:04): a frase que o LEITOR leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
+_F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
+A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em='2026-12-14T12:14:00.000Z')
+v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
+v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo leitor')
 leitor.ligado = _lig; A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

@@ -438,13 +438,23 @@ def _do_leitor(pergunta, robo, quem, M):
     leitor.entende._VIVO['ultima'] = leitor.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
 
 
+def segue(robo, f, quem='dono'):
+    """A CONVERSA DE ANTES PELO LEITOR (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase que o leitor leu COM CERTEZA
+    como continuação (a ficha da colheita marcada 'continua': "sim", "quis dizer X", "é a Y", "não, espera, falei errado") segue o ASSUNTO do
+    caso anterior, qualquer que seja (trabalho ou conversa) → a ficha dele, ou None. Quem decide é o leitor, não a dúvida."""
+    if not (f and f.get('continua')): return None
+    C = casos(robo); c = C[-1] if C else {}
+    g = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
+    return g if g and _de_quem(g, robo) and _para(g, quem) else None
+
+
 def em_aberto(robo, quem='dono'):
     """A CONVERSA DE ANTES (F3, dono 14/12 09:34 "Sim"): a ficha do TRABALHO que a última conversa deixou aberto — o leitor ficou em dúvida na
     resposta do dono ("Sim, é a tela de ajustes" depois de "se for a Ajustes, posso conferi-la") e ela continua aquele trabalho. Só com o
     leitor LIGADO (a dúvida dele, não a falta dele) e só trabalho: uma conversa (um "bom dia") não prende a seguinte. Só o trabalho que NÃO
     TERMINOU (mesa 14/12 10:58: "Sí, se trata de World of Warcraft" virou uma conferência da tela Início, terminada às 10:24 — e a pergunta do
     WoW tinha herdado aquele trabalho também): terminou = alguma consulta trouxe o que se pediu (caso 'feito'). Ponte até o F4 — quando o
-    leitor aprender a ler a frase junto com a conversa de antes, isto sai."""
+    leitor aprender a ler a frase junto com a conversa de antes, isto sai (o caminho novo é segue: o leitor diz que a frase continua)."""
     try:
         import leitor
         if not leitor.ligado(): return None
@@ -688,7 +698,7 @@ def colhe(itens):
         if not f:
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro') if x.get(c)}); f['de'] = 'colheita'
+        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua') if x.get(c)}); f['de'] = 'colheita'
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))
