@@ -14,7 +14,7 @@ class NuvemMentira:
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
 guarda.NUVEM = NuvemMentira(); import casa; sys.path.insert(0, casa.escola()); import placar; placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl'); guarda._VISTO.clear()
-_T = tempfile.mkdtemp(); cotas.saude_arq = lambda: os.path.join(_T, 'saude.jsonl')
+_T = tempfile.mkdtemp(); escada.saude_arq = lambda: os.path.join(_T, 'saude.jsonl')
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 1, 10)
 os.environ['GROQ_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_API_KEY'] = 'mentira'
 escada.SORTE = lambda: 1.0   # sem a amostra da auditoria (o teste fica certo)
@@ -28,7 +28,7 @@ escada._pergunta_degrau = falso
 mesma = lambda a, b: a.get('resposta') == b.get('resposta')
 serve = lambda j: isinstance(j.get('consulta'), dict) or float(j.get('certeza', 1)) >= 0.7
 def roda(**r):
-    RESP.clear(); RESP.update(r); CH.clear(); PERG.clear(); cotas.SAUDE.clear()
+    RESP.clear(); RESP.update(r); CH.clear(); PERG.clear(); escada.SAUDE.clear()
 # 1 · a triagem dá o peso (grátis, pelo código)
 P = [escada.peso(m) for m in ('Argus, falta muito?', 'Argus, por que o Salvar some na tela Ajustes?', 'Argus, escreve a função em python', 'Argus, o que faz o botão +?')]
 caso('o peso: simples · pesado · muito · normal', P == ['simples', 'pesado', 'muito', 'normal'], P)
@@ -65,7 +65,7 @@ def sem_groq(d, texto, imagens, prazo=None, _de_novo=False, **k):
     CH.append(d['nome'])
     if d['tipo'] == 'openai': raise escada.Pula('o Groq pediu 12 s de pausa')
     return json.dumps({'resposta': 'ok, senhor.', 'certeza': 0.9}), ((10, 10) if d.get('usd_mtok') else None)
-escada._pergunta_degrau = sem_groq; CH.clear(); cotas.SAUDE.clear()
+escada._pergunta_degrau = sem_groq; CH.clear(); escada.SAUDE.clear()
 r = escada.soma('pergunta', aceita=serve, compara=mesma, peso='normal')
 caso('caiu o Groq → o Haiku responde; nenhuma chamada ao PC', r['degrau'] == 'Haiku' and CH == ['Groq', 'Haiku'], (r.get('degrau'), CH))
 # 8 · o Haiku também erra: a amostra do Sonnet confere; errou com certeza = falha na chance dele → o tipo passa a começar no Sonnet

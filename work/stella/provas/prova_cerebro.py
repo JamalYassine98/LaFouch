@@ -32,7 +32,7 @@ class S(http.server.BaseHTTPRequestHandler):
 srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), S); U = 'http://127.0.0.1:%d' % srv.server_address[1]
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 import escada, pede_stella, cotas
-cotas.saude_arq = lambda: os.path.join(CASA, 'saude.jsonl')   # a saúde dos degraus numa pasta de mentira
+escada.saude_arq = lambda: os.path.join(CASA, 'saude.jsonl')   # a saúde dos degraus numa pasta de mentira
 escada.SORTE = lambda: 0.99   # a auditoria por amostra fica de fora destas provas (ela tem a prova dela: prova_roteador)
 CAD = cotas.CadernoMemoria(); cotas.usar(CAD)   # o caderno único das cotas (na nuvem de verdade; aqui em memória)
 cotas.poe_plano('max', 1, 20)   # o plano do mês (08/12): o Max traz os créditos do mês; reserva com teto de US$ 20
@@ -126,7 +126,7 @@ def _conv_duvida(self):
         q = 'pc' if self.path == '/api/generate' else 'groq'; txt = json.dumps({'resposta': 'Acho que falta pouco.', 'certeza': 0.3})
         out = {'response': txt} if q == 'pc' else {'choices': [{'message': {'content': txt}}]}
     CHAMADAS.append(q); b = json.dumps(out).encode(); self.send_response(200); self.send_header('content-type', 'application/json'); self.end_headers(); self.wfile.write(b)
-cotas.SAUDE.clear(); S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
+escada.SAUDE.clear(); S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
 r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
 ok('o Groq sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + o rascunho e decide (o PC não entra)', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and CHAMADAS == ['groq', 'claude:claude-haiku-5-5'] and 'RASCUNHOS DOS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
 ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])

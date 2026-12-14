@@ -15,7 +15,7 @@ class NuvemMentira:
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
 guarda.NUVEM = NuvemMentira(); import casa; sys.path.insert(0, casa.escola()); import placar; placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl'); guarda._VISTO.clear()
-_T = tempfile.mkdtemp(); cotas.saude_arq = lambda: os.path.join(_T, 'saude.jsonl')
+_T = tempfile.mkdtemp(); escada.saude_arq = lambda: os.path.join(_T, 'saude.jsonl')
 C = cotas.CadernoMemoria(); cotas.usar(C)            # SEM plano: os degraus do Claude ficam fechados
 escada.SORTE = lambda: 0.99                          # fora da amostra (ela tem a prova dela: prova_roteador)
 GROQ = {'resposta': 'A tela de Câmbio não existe aqui, senhor.', 'certeza': 0.6}
@@ -34,7 +34,7 @@ escada._pergunta_degrau = falso
 os.environ['GROQ_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_API_KEY'] = 'mentira'
 serve = lambda j: float(j.get('certeza', 1)) >= 0.7
 def roda(groq, **k):
-    DIZ['Groq'] = groq; CH.clear(); cotas.SAUDE.clear(); return escada.soma('x', aceita=serve, **k)
+    DIZ['Groq'] = groq; CH.clear(); escada.SAUDE.clear(); return escada.soma('x', aceita=serve, **k)
 caso('o modelo do PC não está entre os que pensam a conversa', escada.PENSAR == ('Groq',) and all('PC' not in m for m in escada.USO.values()), escada.USO)
 # 1 · sem o plano (o Claude fechado)
 r = roda(BOA)
