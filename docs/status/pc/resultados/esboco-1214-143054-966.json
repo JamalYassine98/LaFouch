@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-143054-966": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Mandei de novo a publicação do app no Teste (ramo app/atualiza-ao-vivo). O sistema não devolveu o código de resposta, então não confirmo que foi aceita. Confira na aba Actions do GitHub se apareceu uma execução de publicar-app para esse ramo. Esta é a terceira vez que disparo essa publicação nesta conversa (pedidos 133631-410, 134728-450 e agora 143054-966), então pode haver mais de uma execução. — TÉCNICO: O olho esboco (haiku) primeiro tentou listar as execuções recentes com `gh run list`, mas o comando foi barrado por aprovação, e o olho parou sem disparar. Na segunda vez, rodou só o disparo, com a ordem exata. O retorno ficou vazio, sem código HTTP. A conferência por código reprovou (\"não apoiada na fonte\"), porque a resposta do GitHub não está em arquivo. Nenhum arquivo foi mudado. Falta ver no Actions quantas execuções de publicar-app apareceram para o ramo app/atualiza-ao-vivo e o estado de cada uma. Se quiser, libero a leitura (`gh run list`) para o olho conferir antes de qualquer novo disparo.",
+ "fim": "2026-12-14 14:32:10",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py)"
 }
