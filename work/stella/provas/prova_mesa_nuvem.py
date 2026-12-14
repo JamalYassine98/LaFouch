@@ -10,7 +10,8 @@ import vigia, lugar, ao_vivo
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + ('' if c or not d else ' · ' + str(d)))
-vigia.pensa_argus = lambda msg, tela, tx, hist: {'texto': 'Conferido: ' + msg, 'degrau': 'groq', 'caminho': []}   # o cérebro de mentira
+vigia.pensa_argus = lambda msg, tela, tx, hist, **k: {'texto': 'Conferido: ' + msg, 'degrau': 'groq', 'caminho': []}
+import escada; escada.decide = lambda *a, **k: ('conversa', 'normal')   # a prova é da TROCA PC↔nuvem: a escada fica fixa na conversa (a ordem de fazer tem a prova dela)   # o cérebro de mentira
 
 class Sala:
     def __init__(s): s.msgs, s.codigo, s.falas, s.chegou_usado, s.estado = [], '123456', [], 0, 'ligada'

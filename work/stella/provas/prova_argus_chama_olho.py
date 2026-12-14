@@ -70,7 +70,14 @@ V.atende('Argus, avisa a Esboço que acabou a luz', '2026-12-09T04:44:00', [], F
 caso('na mesa: o recado sai com o NOME da sessão no começo (a escuta dela acorda)', any(f.startswith('ESBOCO, recado do senhor: acabou a luz') for f in FALAS), FALAS)
 sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
 caso('"ESBOCO, recado do senhor: …" chama a ESBOCO pela regra única de para quem é', 'ESBOCO' in quem.chamados('ESBOCO, recado do senhor: acabou a luz'))
-caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(" in open(os.path.join(L, 'tools', 'mesa.py'), encoding='utf-8').read())
+caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(" in open(os.path.join(L, 'work', 'stella', 'central', 'sala.py'), encoding='utf-8').read())
+# UM ARGUS SÓ NAS CAPACIDADES (dono 13/12 23:15): a ORDEM DE FAZER na MESA vai à sessão do Argus no PC, como no chat (o mesmo passo: vigia.pela_escada)
+_dec, _ch = escada.decide, V.chama_olho; PEDIU = []
+escada.decide = lambda *a, **k: ('argus', 'pesado'); V.chama_olho = lambda ch, pergunta, fala, log=print, **k: PEDIU.append(ch)
+_Th = V.threading.Thread; FALAS.clear(); V.threading.Thread = lambda target, args=(), daemon=None: type('F', (), {'start': lambda self: target(*args)})()
+V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-13T23:20:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao', S=object())
+caso('na MESA a ordem de fazer vai à sessão do Argus (como no chat) e ele avisa que recebeu', PEDIU and PEDIU[0]['sessao'] == 'ARGUS' and 'ORDEM DE FAZER' in PEDIU[0]['pedido'] and 'na mesa' in PEDIU[0]['pedido'] and any(f.startswith('Recebido') for f in FALAS), (PEDIU, FALAS))
+escada.decide, V.chama_olho, V.threading.Thread = _dec, _ch, _Th
 # 5 · O CADERNO NÃO DESMENTE (mesa 09/12 09:05: o BASE.md ainda dizia "Ainda NÃO faz: chamar ou acordar sessões" e o Haiku obedecia ao
 # caderno — "ainda não chamo as sessões" — em vez da instrução de chamar)
 import re

@@ -28,11 +28,12 @@ _ORDEM = re.compile(r'^\W*(?:argus\W+)?(?:(?:por favor|pf|porfa)\W+)?(?:me\s+)?(
 
 # ── do vigia (central/vigia.py, AS MÃOS SÓ COM ORDEM, dono 06/12 20:00) ──
 TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'clique', 'clicar', 'abre', 'abra', 'abrir', 'entra', 'entre',
-         'entrar', 'vai', 'vá', 'ir', 'volta', 'volte', 'voltar', 'mostra', 'mostre', 'toque', 'pulsa', 'pulse', 'abrí', 'tocá')
+         'entrar', 'vai', 'vá', 'ir', 'volta', 'volte', 'voltar', 'mostra', 'mostre', 'toque', 'pulsa', 'pulse', 'abrí', 'tocá',
+         'leva', 'leve', 'levar', 'levá')   # "me leva para Clientes" (13/12, teste na mesa: sem o verbo, a ordem caía na conversa e ele dizia "Conferido")
 
 
 ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|clicar|entrar|voltar|mostrar|ir)|tocando|toquei|aperta?ndo|apertei|'
-                     r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando)\b', re.I)
+                     r'clicando|cliquei|entrando|entrei|indo (at[ée]|para|pra)|fui (at[ée]|para|pra)|voltando|mostrando|levando|te levo|levei)\b', re.I)
 
 
 def _palavras(t):

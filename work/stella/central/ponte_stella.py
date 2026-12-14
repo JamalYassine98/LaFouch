@@ -555,25 +555,11 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     # sabe chega a p4, e ali A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à
     # sessão do Argus no PC (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta
     # difícil vai direto ao Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.
-    sys.path.insert(0, casa.cerebro()); import escada
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
-    ida = {}
-    def p4(m, tl, tx, h):
-        via, pes = escada.decide(m, 'argus', 'dono')
-        log('a escada decidiu (depois da memória): %s (peso %s) — "%s"' % (via, pes, texto[:60]))
-        if via == 'argus':
-            junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
-            ida['argus'] = trabalho.pede_local('ARGUS', 'O dono escreveu ao Argus no chat do app LaFouch: "%s".%s É uma ORDEM DE FAZER: faça (repartindo '
-                                               'entre os olhos), confira e responda curto ao dono (até 4 frases, em português, sem código).' % (texto, junto), 'chat')
-            return {'texto': 'Recebido, senhor. A ordem foi à sessão do Argus: ele faz, confere e responde aqui.', 'degrau': 'Argus',
-                    'caminho': ['a escada decidiu: ordem de fazer → a sessão do Argus (%s)' % ida['argus']]}
-        if pensa: return pensa(m, h)
-        return vigia.pensa_argus(m, tl, tx, h, lugar=lugar, imagens=[para_o_cerebro(foto)] if foto else (), caminho_=via)
+    junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
+    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else (), junto=junto)
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto))
-    if ida.get('argus'):
-        _pendente(CX, doc, [{'sessao': 'ARGUS', 'id': ida['argus']}], argus=True); log('conversa → a sessão do Argus: %s' % ida['argus'])
-        return None   # a conversa fica "recebido" (o app mostra o Argus trabalhando) até ele terminar
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
@@ -581,7 +567,7 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     rc, ch = r.get('recado'), r.get('chama')
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
-            ([(ch['sessao'], vigia.OLHO_TAREFA % (texto[:300], ch['tarefa']))] if ch else [])
+            ([(ch['sessao'], ch.get('pedido') or vigia.OLHO_TAREFA % (texto[:300], ch['tarefa']))] if ch else [])   # a ORDEM DE FAZER (o Argus) já vem pronta: ch['pedido']
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]

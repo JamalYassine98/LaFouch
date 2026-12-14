@@ -210,6 +210,27 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
 
 
+ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
+                'responda curto ao dono (até 4 frases, em português, sem código).')
+
+
+def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), junto=''):
+    """A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando ela
+    não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas ao
+    robô e não à mesa"; até 13/12 só o chat fazia isto, na ponte): a ORDEM DE FAZER vai à sessão do Argus no PC — rp['chama'] com o pedido
+    pronto, que cada lugar entrega do seu jeito (a mesa: chama_olho, que fala quando termina; o chat: o pedido pendente); a pergunta
+    difícil vai direto ao Claude; a conversa simples, ao Groq."""
+    sys.path.insert(0, casa.cerebro()); import escada
+    via, pes = escada.decide(m, 'argus', 'dono')
+    log('a escada decidiu (depois da memória): %s (peso %s) — "%s"' % (via, pes, str(m)[:60]))
+    if via == 'argus':
+        return {'texto': 'Recebido, senhor. A ordem foi à minha sessão no PC: ela faz, confere e eu respondo aqui.', 'degrau': 'Argus',
+                'chama': {'sessao': 'ARGUS', 'tarefa': 'a ordem do dono', 'pedido': ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', m, junto)},
+                'caminho': ['a escada decidiu: ordem de fazer → a sessão do Argus']}
+    if pensa: return pensa(m, h)
+    return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via)
+
+
 def maos_na_mesa(S, log, para, teste=None, pedidos=None):
     """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
@@ -307,7 +328,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         sys.path.insert(0, casa.cerebro()); import leitor; dito = leitor.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
-        try: r = (pensa or pensa_argus)(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])
+        try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12)
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         rp.update(r or {})
         # O CAMINHO VAI AO REGISTRO EM TODA CONVERSA (dono 09/12: a falha diz o motivo; 11/12: "talvez a cota do groq acabou, temos que
@@ -377,7 +398,7 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
     roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
     import trabalho as T
     s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)
-    try: pid = (pede or T.pede_local)(s, OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa']), 'ARGUS')
+    try: pid = (pede or T.pede_local)(s, ch.get('pedido') or OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa']), 'ARGUS')   # a ORDEM DE FAZER já vem pronta (pela_escada)
     except Exception as e: fala('Senhor, não consegui chamar a %s agora (%s).' % (s, str(e)[:120])); return None
     log('o Argus chamou o olho %s: %s' % (s, pid))
     fim = time.time() + prazo
