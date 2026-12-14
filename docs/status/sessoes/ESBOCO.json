@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "E(a): as ferramentas de cada robô num lugar só (o caderno da Stella); o quais ligado",
- "arquivos": [
-  "work/stella/memoria/caderno.py",
-  "work/stella/memoria/caderno/BASE.md",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797227136.7783496,
+   "r": "parte B: o pacote do leitor pronto na nuvem (completa 3 partes, meia 2 partes + gavetas pt/es 15 MB, sha256 conferido ao juntar); falta a ponte do app (esta sessão não tem as ferramentas do PC)"
+  },
   {
    "t": 1797226098.4851987,
    "r": "o leitor: a completa na escola, a meia no cérebro (casa.pc_cerebro; treina.entrega)"
@@ -42,31 +42,28 @@
   {
    "t": 1797133391.1644018,
    "r": "v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC"
-  },
-  {
-   "t": 1797129256.4544272,
-   "r": "v695 (mesa alinhada + escritório do Argus) publicado no Teste; cotas uma por assunto na nuvem; falta o teste no celular na mesa"
   }
  ],
  "leu": 1797224885.2115242,
  "bateria": {
-  "C": 498284,
+  "C": 559948,
   "B": 100728,
   "P": 134481,
   "R": 383620,
-  "G": 5908696,
-  "E": 18190,
-  "N": 21.1,
-  "F": 29,
-  "passos": 615,
+  "G": 7141061,
+  "E": 21273,
+  "N": 18.0,
+  "F": 36,
+  "passos": 678,
   "renascer": true,
-  "motivo": "os ~29 passos que faltam custam aqui 527k a mais; nascer custa 383k",
+  "motivo": "os ~36 passos que faltam custam aqui 765k a mais; nascer custa 383k",
   "tarefas": [
    54,
    7,
    24,
-   31
+   31,
+   63
   ],
-  "em": 1797222309.070406
+  "em": 1797227136.8512764
  }
 }
