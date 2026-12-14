@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-095450-688",
+ "olho": "ESBOCO",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "o opus NÃO confirmou os números (383, 49291260696, 49291494907, 59)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}

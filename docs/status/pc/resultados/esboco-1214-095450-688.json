@@ -8,15 +8,20 @@
  "comeco": "2026-12-14 09:55:54",
  "onde": "pc",
  "argus": [
-  "esboco-1214-095450-688"
+  "esboco-1214-095450-688",
+  "argus-1214-100012-697"
  ],
  "continua": "fa0a06f2-d22a-44e0-9c4e-39c16ee6a082",
  "sessao": "continua (13 vezes nesta conversa)",
  "modelo": "sonnet",
  "peso": "muito",
  "motores": {
-  "esboco-1214-095450-688": "sonnet"
+  "esboco-1214-095450-688": "sonnet",
+  "argus-1214-100012-697": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O olho disparou as duas publicações no Teste, as regras da nuvem e depois o app v706, e disse que as duas terminaram bem. Eu não consegui confirmar isso por conta própria, então vale olhar o app no celular. — TÉCNICO: O olho ESBOCO (sonnet) usou o comando exato do pedido e depois o do robô do Teste, só no Teste. Segundo ele, a primeira foi a execução nº 59 (id 49291260696), com success às 12:57:29Z. A segunda foi a nº 383 (id 49291494907), com success às 13:00:29Z, e só disparou depois da primeira. O `confere.py` pediu para subir de degrau. O opus tentou ler as duas listas de execuções com `gh api`, mas foi barrado por pedir aprovação, e eu também fui barrado ao tentar. Por isso os números 59, 383 e os dois ids não foram confirmados por outra fonte, e a conferência fechou como \"passou: false\". O que ficou confirmado: o ramo `app/atualiza-ao-vivo` está na v706 (`www/sw.js` com `lafouch-v706`, commit 108874d8d). Isso não prova que a execução 383 publicou esse commit. Não houve arquivo mudado nem commit, e o oficial não foi tocado. Precisa do dono: liberar `gh api` de leitura (GET) das execuções, ou olhar as duas execuções direto no GitHub Actions. Também falta o teste no celular com a mesa aberta, que ainda não foi feito.",
+ "fim": "2026-12-14 10:02:04",
+ "conferencia": "o opus NÃO confirmou os números (383, 49291260696, 49291494907, 59)"
 }
