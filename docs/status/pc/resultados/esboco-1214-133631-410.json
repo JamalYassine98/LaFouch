@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-133631-410": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A publicação do app no Teste foi enviada (ramo app/atualiza-ao-vivo). O GitHub não deu erro, mas não consegui confirmar a resposta. Vou conferir no Actions se a execução apareceu. — TÉCNICO: Olho esboco (haiku) rodou `gh api -X POST … publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo`. Não saiu nada, o que o `gh` mostra quando o disparo é aceito (HTTP 204). Na primeira tentativa o Bash barrou um `echo \"EXIT=$?\"` por aprovação, e a segunda rodou sem esse trecho, então o código de saída não foi capturado. Não repeti, para não publicar duas vezes. A conferência por código reprovou (\"não apoiada na fonte\" e \"número sem fonte: 204\"), porque a resposta do GitHub não está em arquivo. Falta ver no Actions se a execução de publicar-app apareceu para o ramo app/atualiza-ao-vivo. Nenhum arquivo foi mudado.",
+ "fim": "2026-12-14 13:38:02",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py); número sem fonte (204): confirme no degrau de cima e rode de novo com --compara"
 }

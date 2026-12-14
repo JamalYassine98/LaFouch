@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-133631-410",
+ "olho": "esboco",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py); número sem fonte (204): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
