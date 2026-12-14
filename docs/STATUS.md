@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o PC publica as regras do TESTE (dono 09:52 autorizou) | work/stella/central/trabalho.py |
+| ESBOCO | as câmeras do escritório em vídeo (regras + Transmissor + app) | tools/regras-teste.py, work/stella/central/video.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/aovivo.py, work/stella/robos/argus/motor/compara.py |
 
 ## Fila
 
