@@ -385,7 +385,7 @@ def junta_colheita(pasta):
             if x.get('oficio') not in AREAS or not x.get('respostas'): continue
             N.append({'id': 'colheita-%d' % (zlib.crc32(('%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('situacao'))).encode()) % 10 ** 9),
                       'area': x['oficio'], 'pergunta': x.get('assunto') or x.get('situacao'), 'assunto': x.get('assunto') or '', 'situacao': x.get('situacao'),
-                      'categoria': x.get('categoria'), 'grupo': x.get('grupo'), 'lingua': x.get('lingua'), 'para': x.get('para'),
+                      'categoria': x.get('categoria'), 'grupo': x.get('grupo'), 'lingua': x.get('lingua'), 'para': x.get('para'), 'veredito': x.get('veredito'),
                       'colhido': {'jeitos': x.get('jeitos') or [], 'respostas': x['respostas']}, 'de': 'colheita', 'de_onde': x.get('de_onde'),
                       'julgado': False, 'ao_dono': x.get('ao_dono'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
     return junta_colhido(N)

@@ -150,8 +150,14 @@ RUIM = ('não fez', 'nao fez', 'não é isso', 'nao e isso', 'errado', 'errou', 
         'não entendeu', 'nao entendeu', 'não entendi o que', 'burrinho')   # 08/12: "Você não entendeu, Argus" (o caso da mãe) não virava veredito
 
 
-def julga(texto):
-    """o veredito na fala do dono: 'ruim' ganha de 'bom' (uma bronca com elogio no meio é bronca); nenhum dos dois = None."""
+def julga(texto, robo=None):
+    """O VEREDITO NA FALA DO DONO → 'bom' · 'ruim' · 'misto' · None. PELO LEITOR primeiro (dono 14/12 08:32–08:37: a lista de palavras é
+    remendo): ele lê a frase inteira e a ficha que ele leu diz o veredito (as situações de elogio e reclamação da colheita, marcadas bom /
+    ruim / misto; a reclamação do JEITO — "falou demais" — não é veredito: vai ao jeito de falar). 'misto' ("obrigado, mas ainda não
+    resolveu") não ensina nada — é a ponte: ele pergunta o que falta e o caso fica para estudo. O leitor leu uma ficha sem veredito (um "bom
+    dia") = None. Sem o leitor (a nuvem) ou na dúvida dele: a reserva, as palavras (BOM/RUIM): 'ruim' ganha de 'bom'."""
+    f = lida(texto, robo) if robo else None
+    if f: return f.get('veredito')
     t = ' %s ' % (texto or '').lower()
     if any(r in t for r in RUIM): return 'ruim'
     if any(re.search(r'\b%s\b' % re.escape(b), t) for b in BOM): return 'bom'
@@ -160,7 +166,7 @@ def julga(texto):
 
 def veredito(robo, texto_do_dono):
     """a mensagem do dono logo depois de um caso dá o veredito do ÚLTIMO caso dele ainda sem veredito (uma vez só)."""
-    v = julga(texto_do_dono)
+    v = julga(texto_do_dono, robo)
     if not v: return None
     for c in reversed(casos(robo)):
         if c.get('veredito') is not None: return None
@@ -169,7 +175,7 @@ def veredito(robo, texto_do_dono):
         if c.get('gaveta') and c.get('consultas'):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
             if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)
-            elif f and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece
+            elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
     return None
 
@@ -650,7 +656,7 @@ def colhe(itens):
         if not f:
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao') if x.get(c)}); f['de'] = 'colheita'
+        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito') if x.get(c)}); f['de'] = 'colheita'
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))

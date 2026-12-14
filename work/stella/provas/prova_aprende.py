@@ -311,4 +311,16 @@ v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'errou com ela: a ficha e
 A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Memória')
 A.veredito('argus', 'perfeito')
 v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'caso sem gaveta nem consulta não mexe em ficha nenhuma')
+# O VEREDITO PELO LEITOR (dono 14/12 08:32–08:37): a ficha que o leitor leu diz bom/ruim/misto; ficha sem veredito = nenhum; sem leitor = as palavras
+_lida = A.lida
+A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'bom'}
+v(A.julga('nossa, você não errou nada dessa vez', 'argus') == 'bom', 'pelo leitor: "não errou nada" é elogio (a palavra "errou" não engana)')
+A.lida = lambda t, robo, quem='dono': {'assunto': 'dono-diz-bom-dia'}
+v(A.julga('certo, bom dia', 'argus') is None, 'o leitor leu uma ficha sem veredito: nenhum (a palavra "certo" não vira aprovação)')
+A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'misto'}
+A.caso('argus', 'resume os avisos', 'Início', 'Resumi.', degrau='Haiku', consultas=['mudou_hoje'], gaveta=nome)
+v(A.veredito('argus', 'obrigado, mas ainda não resolveu') == 'misto' and A.casos('argus')[-1].get('veredito') == 'misto', 'o misto fica no caso (para estudo) e não ensina nada')
+A.lida = lambda t, robo, quem='dono': None
+v(A.julga('errado, não é isso', 'argus') == 'ruim' and A.julga('perfeito', 'argus') == 'bom', 'sem o leitor (ou na dúvida dele): a reserva, as palavras')
+A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
