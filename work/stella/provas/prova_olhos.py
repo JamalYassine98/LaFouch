@@ -1,5 +1,5 @@
 # PROVA (regra 12e) — OS OLHOS E A OBRA (Fila 145, aprovada 08/12 noite: work/esbocos/camera-construindo v2 + v3.1; docs/APP-MAPA.md
-# §1 'olhos-e-ponteiro'), no montável da reunião nova (work/esbocos/reuniao-nova: base + mudanca.patch), no celular do dono simulado
+# §1 'olhos-e-ponteiro'), no APP DE TESTE de hoje (a reunião nova já entrou; até 13/12 era o montável work/esbocos/reuniao-nova; --patch <mudança> = um esboço por cima), no celular do dono simulado
 # (aparelhos.DONO, só escuro, letra 1×). O simulador é só o filtro; a prova de verdade é no celular dele (18b).
 #   1. o olho: ao LER (a coleta) é o olho, na cor dos olhos do aro do Argus, a íris anda e ele pisca; nada do ponteiro redondo (.tvRato)
 #   2. ao TOCAR vira a SETA, faz a onda antes do toque, e no instante do toque a PONTA está no centro do alvo; depois volta a ser olho
@@ -15,9 +15,9 @@ R = casa.raiz()
 sys.path.insert(0, R + '/work/stella/robos/argus/motor'); sys.path.insert(0, R + '/work/kit')
 import esboco, loja, aparelhos, sim
 from playwright.sync_api import sync_playwright
-PATCH = sys.argv[sys.argv.index('--patch') + 1] if '--patch' in sys.argv else R + '/work/esbocos/reuniao-nova/mudanca.patch'
-BASE = open(R + '/work/esbocos/reuniao-nova/base.txt').read().strip()
-WWW = esboco._monta('/tmp/prova_olhos', BASE, os.path.abspath(PATCH)); PORTA = 8898
+PATCH = sys.argv[sys.argv.index('--patch') + 1] if '--patch' in sys.argv else None   # a reunião nova JÁ ESTÁ no app (13/12): a prova é no app de hoje
+import subprocess; BASE = subprocess.check_output(['git', '-C', R, 'rev-parse', 'origin/app/atualiza-ao-vivo'], text=True).strip()   # o app de TESTE de hoje
+WWW = esboco._monta('/tmp/prova_olhos', BASE, os.path.abspath(PATCH) if PATCH else None); PORTA = 8898
 esboco.serve(WWW, PORTA)
 W, Hh, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]
 OK = []
