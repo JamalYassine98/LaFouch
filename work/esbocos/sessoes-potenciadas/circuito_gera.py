@@ -118,6 +118,9 @@ via(1140, 260, OURO); via(1140, 340, OURO); rotulo(1010, 393, 'a escada', '#e9dc
 trilha('M1372 190 H1352 V445 H1012', VERDE); rotulo(1250, 438, 'a batida: PC presente', '#b9f3c6', 'middle', 11.5)
 # o plantão e a ponte ↔ a central (os pedidos)
 trilha('M1372 290 H1358 V610 H1012', ROSA); rotulo(1250, 603, 'os pedidos da central', '#f6c6d6', 'middle', 11.5)
+# o ciclo por motivo (dono 13/12 20:06: "sim" — cerebro/ciclo.py fica no cérebro, a porta dos motivos): o plantão chama o cérebro quando
+# o motivo acontece (uma conversa guardada, a fila do estudo, o dono livre) — não por relógio
+trilha('M1372 318 H1344 V522 H1012', ROXO); rotulo(1242, 515, 'o ciclo, pelo motivo', '#e2c3ff', 'middle', 11.5)
 # o corpo dos robôs no PC ↔ o barramento
 trilha('M1372 400 H1364 V770 H1112 V792', ROSA, seta=False); rotulo(1240, 764, 'o corpo no PC', '#f6c6d6', 'middle', 11.5)
 # a placa → a voz de cada robô
