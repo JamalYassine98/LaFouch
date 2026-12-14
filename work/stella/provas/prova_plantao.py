@@ -395,6 +395,11 @@ if S:
     ra = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, aprende: no escritório também sou o mesmo Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto']
     caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
     caso('21 um Argus só: "Argus, exercício" no escritório não finge (o exercício é na Reunião)', json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('O exercício é na Reunião'))
+    _TOCA = lambda msg, hist: {'texto': 'Tocando em Impressora, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acao': {'faz': 'toca', 'texto': 'Impressora'}}
+    rt = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Excelente agora toca na impressora por favor', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
+    caso('21 o toque MANDADO no chat vai à tela do dono (mesa 14/12 10:34: não mais "as mãos ficam na Reunião")', rt.get('maos') == [['toca', 'Impressora']] and 'Reunião' not in rt['texto'] and rt['texto'].startswith('Indo à sua tela'))
+    rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'O que tem na impressora?', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
+    caso('21 sem ordem de mexer, nada vai à tela do dono', not rn.get('maos'))
     _t = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))
     caso('21 um Argus só: pediu para tocar no chat → vai à TELA DO DONO pelo mapa (v704, dono 13/12 14:38), sem motor', _t['texto'].startswith('Indo à sua tela') and bool(_t.get('maos')))
     r4 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora'))))
