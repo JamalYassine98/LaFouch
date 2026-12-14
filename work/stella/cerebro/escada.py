@@ -172,10 +172,51 @@ def claude_pode():   # há Claude para conferir/decidir agora sem a reserva? (o 
 PENSA_PASTA = os.path.join(os.path.expanduser('~'), '.stella', 'pensa')   # uma pasta neutra: o pensamento não lê o projeto (nem o CLAUDE.md)
 
 
+_QUENTE = globals().get("_QUENTE") or {}   # (o recarregar da ponte não perde as sessões abertas) a SESSÃO QUENTE de cada modelo (dono 14/12 12:44, 0b): um Claude Code sempre aberto — sem a partida de ~6 s a cada pergunta
+
+
+def _sessao(modelo):
+    """o Claude Code do plano SEMPRE ABERTO para este modelo (--input-format stream-json: recebe uma pergunta atrás da outra). Abre na 1ª
+    vez ou quando morreu; um leitor ao lado põe cada linha da saída numa fila. Volta a sessão ({'p', 'trava', 'linhas'})."""
+    import subprocess, threading, queue
+    s = _QUENTE.get(modelo)
+    if s and s['p'].poll() is None: return s
+    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}
+    p = subprocess.Popen([claude_bin(), '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', modelo,
+                          '--max-turns', '6', '--allowedTools', 'Read'], cwd=PENSA_PASTA, env=env, text=True, bufsize=1,
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    linhas = queue.Queue()
+    def le():
+        for l in p.stdout: linhas.put(l)
+        linhas.put(None)   # a sessão fechou
+    threading.Thread(target=le, daemon=True).start()
+    s = _QUENTE[modelo] = {'p': p, 'trava': (s or {}).get('trava') or threading.Lock(), 'linhas': linhas}
+    return s
+
+
+def _manda(s, texto, prazo):
+    """uma mensagem à sessão quente; volta a saída daquela vez (as linhas até o 'result'). Sem resposta no prazo ou a sessão fechou =
+    a sessão morre (a próxima pergunta abre outra) e levanta Pula."""
+    import queue
+    s['p'].stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); s['p'].stdin.flush()
+    saida, fim = [], time.time() + prazo
+    while True:
+        try: l = s['linhas'].get(timeout=max(0.1, fim - time.time()))
+        except queue.Empty: l = False
+        if not l:
+            try: s['p'].kill(); s['p'].wait(5)
+            except Exception: pass
+            raise Pula('o plano não respondeu em %d s' % prazo if l is False else 'a sessão quente do plano fechou')
+        saida.append(l)
+        if '"type":"result"' in l.replace(' ', ''): return ''.join(saida)
+
+
 def _pelo_plano(d, texto, imagens, prazo=None):
-    """o degrau do Claude pelo PLANO DA SEMANA: o Claude Code sem janela (`claude -p`), no modelo do degrau, com o login do plano (as
-    chaves saem do ambiente: nunca gasta os créditos). A foto vai como arquivo, que ele lê. Volta o texto; o plano no limite ou qualquer
-    falha levanta Pula — e o MESMO degrau segue pelos créditos (pensa)."""
+    """o degrau do Claude pelo PLANO DA SEMANA: o Claude Code sem janela, no modelo do degrau, com o login do plano (as chaves saem do
+    ambiente: nunca gasta os créditos). A foto vai como arquivo, que ele lê. QUENTE (0b, dono 14/12): a pergunta vai à sessão sempre aberta
+    do modelo e, depois da resposta, um /clear apaga a conversa (uma pergunta nunca vê a outra); sessão ocupada com outra conversa, ou que
+    não abre = o `claude -p` de uma vez, como antes. Volta o texto; o plano no limite ou qualquer falha levanta Pula — e o MESMO degrau
+    segue pelos créditos (pensa)."""
     import subprocess
     os.makedirs(PENSA_PASTA, exist_ok=True)
     fotos = []
@@ -183,25 +224,38 @@ def _pelo_plano(d, texto, imagens, prazo=None):
         f = os.path.join(PENSA_PASTA, 'foto-%d-%d.%s' % (os.getpid(), k, 'jpg' if _tipo(i) == 'image/jpeg' else 'png'))
         open(f, 'wb').write(_bytes(i)); fotos.append(f)
     pedido = texto + (('\n\n(As fotos estão nestes arquivos — abra cada uma com a ferramenta Read antes de responder: %s)' % ', '.join(fotos)) if fotos else '')
-    env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}
+    modelo, erro = d['nome'].lower(), ''
     try:
-        r = subprocess.run([claude_bin(), '-p', pedido, '--model', d['nome'].lower(), '--output-format', 'stream-json', '--verbose',
-                            '--max-turns', str(2 + len(fotos))] + (['--allowedTools', 'Read'] if fotos else []),   # sem janela: o que não está liberado é recusado
-                           cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=prazo or 90, stdin=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
-    except OSError as e: raise Pula('o Claude Code não abriu (%s)' % e)
+        s = None
+        try: s = _sessao(modelo)
+        except OSError: pass
+        if s and s['trava'].acquire(blocking=False):
+            try:
+                saida = _manda(s, pedido, prazo or 90)
+                try: _manda(s, '/clear', 15)
+                except Pula: pass   # morreu no /clear: a próxima pergunta abre outra (nunca herda esta conversa)
+            finally: s['trava'].release()
+        else:
+            env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}
+            try:
+                r = subprocess.run([claude_bin(), '-p', pedido, '--model', modelo, '--output-format', 'stream-json', '--verbose',
+                                    '--max-turns', str(2 + len(fotos))] + (['--allowedTools', 'Read'] if fotos else []),   # sem janela: o que não está liberado é recusado
+                                   cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=prazo or 90, stdin=subprocess.DEVNULL)
+            except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
+            except OSError as e: raise Pula('o Claude Code não abriu (%s)' % e)
+            saida, erro = r.stdout, (r.stderr or r.stdout[-200:]) if r.returncode else ''
     finally:
         for f in fotos:
             try: os.remove(f)
             except OSError: pass
     j = {}
-    for l in r.stdout.splitlines():
+    for l in saida.splitlines():
         try: x = json.loads(l)
         except ValueError: continue
         if isinstance(x, dict) and x.get('type') == 'result': j = x
-    anota_plano(r.stdout, j)   # o retrato do plano (o uso da semana): o próximo pensamento sabe se o plano está cheio
+    anota_plano(saida, j)   # o retrato do plano (o uso da semana): o próximo pensamento sabe se o plano está cheio
     if plano_cheio(): raise Pula('o plano da semana está no limite')
-    if r.returncode or j.get('is_error') or not j.get('result'): raise Pula('o plano falhou (%s)' % str(j.get('result') or r.stderr or r.stdout[-200:])[:120])
+    if erro or j.get('is_error') or not j.get('result'): raise Pula('o plano falhou (%s)' % str(j.get('result') or erro or saida[-200:])[:120])
     return j['result']
 
 

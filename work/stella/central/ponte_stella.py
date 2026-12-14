@@ -694,13 +694,15 @@ def laco(CX, ff, log=print):
 
 def aquece(CX, log=print):
     """A PONTE LIGA QUENTE (mesa 14/12 12:18–12:29: a 1ª mensagem depois de religar levava 14–16 s antes de pensar — o leitor ligando e o
-    mapa das fichas sendo lido do zero): ao ligar, o leitor, o mapa das fichas e os casos do Argus já ficam prontos, ao lado."""
+    mapa das fichas sendo lido do zero): ao ligar, o leitor, o mapa das fichas, os casos do Argus e a sessão quente do Haiku já ficam prontos, ao lado."""
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
         sys.path.insert(0, casa.cerebro()); import leitor; leitor.ligado()
         if ap: ap._mapa_fichas(); ap.casos('argus')
-        log('a ponte está quente (o leitor e a memória prontos) em %.1f s' % (time.time() - t))
+        import escada
+        if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
+        log('a ponte está quente (o leitor, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 
