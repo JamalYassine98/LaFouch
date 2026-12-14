@@ -1,7 +1,7 @@
 # A PROVA DO ARGUS NA ESCOLA DA VOZ (dono 07/12): as falas que o PC gerou com a voz dele (argus-prova/, frases.json, utmos.json) passam
 # pelas matérias que já passaram na prova com nativos — cada uma com o MESMO ouvido e o MESMO corte de lá:
 #   SOTAQUE ("sh" nos ll/y: o paraguaio não diz "sh") · IDENTIDADE (o timbre × a voz aprovada dele e entre tomadas) · SOM LIMPO (corte,
-#   estouro; chiado e estalo com os cortes dos LIVROS LIMPOS do PC; metal pelo ouvido aprendido) · SOAR HUMANO (UTMOS, medido no PC) ·
+#   estouro; chiado e estalo com os cortes dos LIVROS LIMPOS do PC; metal pelo julgar aprendido do Entende) · SOAR HUMANO (UTMOS, medido no PC) ·
 #   ENTONAÇÃO (o par "Buenos días." × "¿Buenos días?" × "¡Buenos días!": a subida depois da sílaba forte e a força).
 #   python3 argus_prova.py
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)

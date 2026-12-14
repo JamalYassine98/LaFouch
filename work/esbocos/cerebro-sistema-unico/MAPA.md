@@ -13,21 +13,28 @@ recebe um de quatro estados:
 - Só pelo inventário (o cabeçalho e as funções de cada arquivo): o resto.
 - Regra deste mapa: antes de mexer numa parte, os arquivos dela são lidos por inteiro. O mapa pode mudar com essa leitura, e o dono vê a mudança.
 
-## As pastas como deveriam ser (espelho do circuito)
+## As pastas como ficaram (os nomes do circuito, feito 14/12 16:4x–17:0x; dono 16:30: "troca tudo")
 
 ```
 work/stella/
-  casa.py                 a agenda de endereços (✓ fica: é a base de tudo)
-  cerebro/                O CÉREBRO, UM SISTEMA
-    comunica/             1 · percebe · entende · monta · expressa · confere
-    guarda/               2 · a memória
-    escada/               3 · escolhe o motor (+ o funcionamento e a hierarquia)
-    fonte/                4 · acha a fonte (✓ já está)
-    escola/               5 · ensina (uma lição vale para todas)
-    base/                 a base comum: a porta da nuvem, as cotas, as palavras, os ouvidos, a verdade, o entender comum
-  central/                A CENTRAL + O PLANTÃO E A PONTE + o corpo dos robôs (PC e nuvem)
-  robos/                  os robôs (o ofício de cada um) — o Argus e os olhos
+  casa.py                 a agenda de endereços (casa.LUGAR: um lugar só para cada pasta)
+  cerebro/
+    entende/              ENTENDE: lê a frase (porta, regua da frase, modelo = o treinado, juncao) · entende/voz/ JULGA a voz (confere, aprende, aprendido…)
+    ouvido/               OUVIDO: escuta (sons = Whisper + wav2vec2 · fortes)
+    visao.py              VISÃO: vê a tela (marca piscou/travou/apagou)
+    voz/                  VOZ: fala (geracao, verdade, porta, motor quente)
+    escada.py             ESCADA: escolhe o motor
+    fonte/                FONTE: acha (ferramentas, caminhos, confere)
+  memoria/                MEMÓRIA: guarda (o nome já era o do circuito: não mudou de lugar)
+  escola/                 ESCOLA: ensina (escola/entende = o material do Entende; escola/voz)
+  base/                   a base comum (guarda = a porta da nuvem, cotas)
+  central/                a central, o plantão, a ponte, o corpo dos robôs
+  robos/                  os robôs; robos/argus/maos = as MÃOS do Argus
+  ferramentas/gesto/      o gesto (a expressão do rosto) — a decidir com o dono onde mora
 ```
+No PC: D:\Stella\cerebro\entende (o Entende que vale) · D:\Stella\escola\entende (os treinos) · D:\Stella\ferramentas\entende (o python dele) ·
+D:\Stella\ferramentas\voz\aprendizado\aprendido_es.npz (era ouvido_es.npz). Os registros de antes (esboços antigos, falas do dono, status)
+ficam com os nomes da época: são o histórico do que aconteceu.
 
 ## 1 · COMUNICA (hoje espalhado em 3 lugares)
 
@@ -261,3 +268,10 @@ FEITO · OS 3 DEFEITOS DO PRINT DE 15:14 (dono 16:24 "Sim"): (1) o "vem" — o g
 sai; antes duas cópias e só toca/vai passavam) e as mãos esperam o "Pode" (vigia.maos_espera; eram 20 s); (2) a tela que não veio chega ao
 cérebro com o motivo (ponte: foto_de 'sem_tela:<motivo>' → "precisa do app novo"); (3) tocar num nome de TELA que não está à vista = ir até
 ela (aparelho._e_tela, nas duas mãos) e um gesto só diz "Feito" só quando deu (vigia.deu; antes "Feito: não achei"). Travas: prova_varios_passos 22/22.
+FEITO · OS NOMES DO CIRCUITO NO CÓDIGO (dono 16:30–16:38 "troca tudo", com calma, relendo): backup-2026-12-14-antes-nomes-do-circuito.
+Parte 1 o leitor → ENTENDE (cerebro/entende, escola/entende, entende/modelo.py; as 3 pastas do PC) · parte 2 olho_tela → VISÃO (cerebro/visao.py)
+· parte 3 ferramentas/voz → VOZ (cerebro/voz), a régua → o ENTENDE julga a voz (cerebro/entende/voz; ouvido.py → aprendido.py), sons +
+regua_forte → o OUVIDO (cerebro/ouvido/sons, fortes); o motor quente conta as três pastas. Conferido no PC: a ponte quente com o Entende
+(16:58, 15,5 s) e uma fala nova gerada e julgada ("Teste dos nomes novos, senhor." → FALA PRONTA, nota 1,0). Achado no caminho: sala.py
+chamava para_quem/chamados/NOMES sem importar de quem.py desde 13/12 (a escuta da mesa caía) — corrigido. As falas do dono citadas no
+código ficam como ele disse. Provas iguais a antes (aprende 157/161 e casa 15/19 já eram assim).

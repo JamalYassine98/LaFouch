@@ -1,5 +1,5 @@
-"""O OUVIDO QUE APRENDE O QUE OUVIR (dono 04/12 00:28–00:29): em vez de um número pensado por alguém, a ferramenta aprende DIRETO
-dos exemplos do banco de erros. Cada palavra vira a "impressão digital" do som (a camada de dentro do mesmo ouvido fonético do Entende,
+"""O ENTENDE APRENDE A JULGAR A VOZ (dono 04/12 00:28–00:29; até 14/12 "o ouvido aprendido", ouvido.py — os nomes do circuito): em vez de um número pensado por alguém, a ferramenta aprende DIRETO
+dos exemplos do banco de erros. Cada palavra vira a "impressão digital" do som (a camada de dentro do mesmo Ouvido fonético,
 wav2vec2 — sons.ouvidos —, a média dos quadros da palavra pelo alinhamento forçado). Com as palavras que o dono marcou "ruim" e as das
 falas que ele aprovou, um separador simples (regressão logística, numpy) aprende o padrão que o ouvido dele ouve — mesmo o que ninguém
 soube descrever em número.
@@ -62,7 +62,7 @@ def treina(lingua='es'):
 
 
 def julga(arq, texto, lingua):
-    """as palavras que o ouvido aprendido acha robóticas (vazio se ele ainda dorme)"""
+    """as palavras que o Entende aprendeu a achar robóticas (vazio se ele ainda dorme)"""
     f = os.path.join(lugares.BANCO_PC, 'aprendido_%s.npz' % lingua)
     if not os.path.exists(f): return []
     m = np.load(f)
