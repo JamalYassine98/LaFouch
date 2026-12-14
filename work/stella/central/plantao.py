@@ -302,12 +302,8 @@ PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
 TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
 QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
-CHATTER_WIN = casa.pc_ferramenta('voz', 'chatterbox-mtl')
-# Chatterbox multilíngue (MIT): fala no jeito de um modelo (dono 06/12 15:00). Dois passos: o pkuseg (dele, para o chinês) só se monta
-# no Windows com o numpy e o Cython já instalados e sem isolamento (06/12: 'No module named numpy' ao montar o pkuseg)
-CHATTER_REQ = [['numpy<1.26', 'Cython', 'setuptools', 'wheel'], ['--no-build-isolation', 'chatterbox-tts==0.1.4', 'soundfile']]
 # Uma tabela só: a chave do pedido de voz → (nome do motor quente, pasta do venv no PC, o que instalar além do torch)
-VENVS = {'desenho': ('qwen', QWEN_WIN, QWEN_REQ), 'chatterbox': ('chatterbox', CHATTER_WIN, CHATTER_REQ)}
+VENVS = {'desenho': ('qwen', QWEN_WIN, QWEN_REQ)}   # (o venv do Chatterbox saiu em 13/12: nunca se instalou; o estúdio, fala.py, gera no venv das vozes)
 
 
 def venv_python(pasta, req, log):

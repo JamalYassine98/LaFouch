@@ -12,7 +12,9 @@ espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12
 Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ouvidos à
 régua (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
 Pedido: {"setor": "voz", "id": "...", "fala": {"frase": "…", "lingua": "es", "robo": "argus", "tentativas": 3, "semente": 1}}
-  ("modelo": "x.wav" na pasta do pedido troca o áudio-modelo; "exagero" e "cfg" como no chatterbox_fala)
+  ("modelo": "x.wav" na pasta do pedido troca o áudio-modelo; "exagero" e "cfg" = os do Chatterbox. O ESTÚDIO É O ÚNICO GERADOR no jeito de
+  um modelo (13/12: o chatterbox_fala, de venv próprio que nunca se instalou, e o estudo gera_no_jeito, o atalho, foram para work/obsoletos;
+  falas ilimitadas = um pedido "fala" por frase))
 Sai: fala.wav + resultado.json {escolhida, falas: [{arquivo, ok, nota_texto, ouviu, sobra_cortada_s, segundos}], segundos, estado}."""
 import os, sys, json, time, shutil
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import cache, lugares   # o modelo na RAM (motor quente)

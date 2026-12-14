@@ -42,7 +42,7 @@ Nenhum é usado pelo código vivo (ferramentas/voz só cita o ouvir_placa num co
 - as provas vivas: argus_prova · identidade_passo1 (aprovada) · sheismo (passou no controle) · ouvido_gente (o ouvido de gente, pedido
   'estuda') · ouvir_placa (o dono ainda decide 1 som em ~1.500)
 - o material: baixa_cv22 · extrai_melodia · monta_gabarito_tatoeba
-**JUNTAR (2):** gera_no_jeito = a mesma peça de geracao/chatterbox_fala.py (o dono decide qual fica) · robotico = as medidas do robótico
+**JUNTAR (2):** gera_no_jeito — FEITO 13/12: o estúdio (geracao/fala.py) ficou o único gerador; gera_no_jeito e chatterbox_fala em work/obsoletos · robotico = as medidas do robótico
   que o inventário mandava juntar em regua/medidas.py (ainda não juntadas; lê /tmp/nat)
 **OBSOLETOS — o estudo acabou (31 + os 2 .json), cada um com o resultado no ESBOCO.md:**
 - de 06/12, presos a /tmp de uma máquina que não existe mais: medir · analisa · ouvido (nome igual ao regua/ouvido.py) · fonemas ·

@@ -38,8 +38,6 @@ def roda(pedido, saida):
         import desenho; return desenho.roda(p, saida, base)
     if p.get('fala'):   # O ESTÚDIO (dono 10/12 14:11): gera no jeito da voz nova do robô, corta a sobra, a régua confere as palavras → UMA fala (fala.py)
         import fala; return fala.roda(p, saida, base)
-    if p.get('chatterbox'):   # fala pelo Chatterbox multilíngue no jeito de um modelo (dono 06/12 15:00; chatterbox_fala.py)
-        import chatterbox_fala; return chatterbox_fala.roda(p, saida, base)
     if p.get('fonemas'):   # teste dos FONEMAS (dono 03/12 15:43): gera a frase dos dois jeitos e mede (fonemas.py)
         import fonemas; return fonemas.roda(p, saida)
     os.makedirs(saida, exist_ok=True); t = time.time()
