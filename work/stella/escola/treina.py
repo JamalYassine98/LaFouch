@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'));
 # na nuvem, STELLA_LEITOR=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\leitor
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import leitor, medir
@@ -74,16 +74,62 @@ def gavetas(modelo, tr):
             'centro': cen, 'contexto': _enc(modelo, [contexto(tr[g][0]) for g in nomes])}
 
 
+def notas(V, q, robo):
+    """A NOTA DE CADA GAVETA para uma frase lida (q), num lugar só (o exame, a régua da dúvida e, depois, o cérebro): 0,7 · o centro + 0,3 ·
+    o contexto; só as gavetas do robô que vai responder e as de todos."""
+    import numpy as np
+    s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
+    return s if robo == 'todos' else np.where((V['oficio'] == robo) | (V['oficio'] == 'todos'), s, -9)
+
+
 def exame(modelo, tr, G, prova, n=4000, log=print):
     """a mesma prova: frases nunca vistas; vale qualquer gaveta certa; a nota = as gavetas (centro + contexto)"""
     import numpy as np
     rnd = random.Random(7); P = rnd.sample(prova, min(n, len(prova)))
-    V = gavetas(modelo, tr); nomes, of = list(V['nomes']), V['oficio']; certo = 0
+    V = gavetas(modelo, tr); nomes = list(V['nomes']); certo = 0
     for q, (g, robo, j) in zip(_enc(modelo, [cl(j) for _, _, j in P]), P):
-        s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
-        if robo != 'todos': s = np.where((of == robo) | (of == 'todos'), s, -9)
-        certo += nomes[int(np.argmax(s))] in {g, *(G.get(g) or {}).get('certas', [])}
+        certo += nomes[int(np.argmax(notas(V, q, robo)))] in {g, *(G.get(g) or {}).get('certas', [])}
     nota = 100 * certo / len(P); log('exame: %.1f%% (%d frases nunca vistas)' % (nota, len(P))); return nota
+
+
+ERRO_MAXIMO = 0.05   # a régua da dúvida: errar no máximo 5% das frases (o mesmo alvo da medida de 12/12, medir.py)
+
+
+def duvida(pasta=None, linguas=None, log=print):
+    """A RÉGUA DA DÚVIDA DO LEITOR DO CÉREBRO (14/12, a parte C2): o leitor que a Stella usa (a meia + as gavetas gravadas na entrega) lê as
+    frases nunca vistas; responde só se a melhor gaveta tem nota ≥ MÍNIMO e ganha da segunda por ≥ MARGEM — senão diz DÚVIDA (vai pensar).
+    A régua é escolhida numa METADE das frases nunca vistas (a de escolher) e medida na OUTRA (a de medir): nenhuma frase escolhe e mede.
+    → {língua: {'minimo', 'margem', 'certo', 'errado', 'duvida', 'sempre'}} (em %)."""
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+    pasta = pasta or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
+    try: import torch; dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    except Exception: dev = 'cpu'
+    m = SentenceTransformer(pasta, device=dev)
+    if dev == 'cpu': m.float()   # a meia no processador não lê
+    R = {}
+    for lg in linguas or sorted(x[9:-4] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
+        z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
+        nomes = list(V['nomes']); _, G, prova = material(lg)
+        Q = _enc(m, [cl(j) for _, _, j in prova]); L = []
+        for q, (g, robo, j) in zip(Q, prova):
+            s = notas(V, q, robo); i = np.argsort(-s)[:2]
+            L.append((float(s[i[0]]), float(s[i[0]] - s[i[1]]), nomes[i[0]] in {g, *(G.get(g) or {}).get('certas', [])}, zlib.crc32(j.encode()) % 2))
+        A = np.array([(a, b, c) for a, b, c, h in L if h == 0]); B = np.array([(a, b, c) for a, b, c, h in L if h == 1])
+        def julga(X, mn, mg):
+            r = (X[:, 0] >= mn) & (X[:, 1] >= mg); t = len(X) or 1
+            return 100 * (r & (X[:, 2] == 1)).sum() / t, 100 * (r & (X[:, 2] == 0)).sum() / t, 100 * (~r).sum() / t
+        melhor = None
+        for mn in np.quantile(A[:, 0], np.linspace(0, 0.95, 40)):
+            for mg in (0, .002, .005, .01, .015, .02, .03, .05, .08):
+                c, e, _ = julga(A, mn, mg)
+                if e <= 100 * ERRO_MAXIMO and (not melhor or c > melhor[0]): melhor = (c, float(mn), mg)
+        mn, mg = (melhor[1], melhor[2]) if melhor else (1.0, 1.0)
+        c, e, d = julga(B, mn, mg); sc, se, _ = julga(B, -9, -9)
+        R[lg] = {'minimo': round(mn, 4), 'margem': mg, 'certo': round(float(c), 1), 'errado': round(float(e), 1), 'duvida': round(float(d), 1), 'sempre': round(float(sc), 1)}
+        log('%s · %d frases nunca vistas (escolhe %d · mede %d) · régua: nota mínima %.3f, margem %.3f → CERTO %.1f%% · ERRADO %.1f%% · DÚVIDA %.1f%%'
+            '  (sem a régua: certo %.1f%% · errado %.1f%%)' % (lg, len(L), len(A), len(B), mn, mg, c, e, d, sc, se))
+    return R
 
 
 def treina(modo='piloto', lingua='pt', log=print):
@@ -135,4 +181,6 @@ def entrega(modelo, destino=None):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
+    a = sys.argv[1:]
+    if a[:1] == ['duvida']: print(json.dumps(duvida(), ensure_ascii=False)); sys.exit()
+    treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
