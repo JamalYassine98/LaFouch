@@ -108,7 +108,7 @@ def duvida(pasta=None, linguas=None, log=print):
     m = SentenceTransformer(pasta, device=dev)
     if dev == 'cpu': m.float()   # a meia no processador não lê
     R = {}
-    for lg in linguas or sorted(x[9:-4] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
+    for lg in linguas or sorted(x[len('gavetas-'):-len('.npz')] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
         z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         nomes = list(V['nomes']); _, G, prova = material(lg)
         Q = _enc(m, [cl(j) for _, _, j in prova]); L = []
