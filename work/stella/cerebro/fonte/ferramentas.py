@@ -112,7 +112,7 @@ def _confere_tela(busca, robo):
         with aovivo.camera(nav, pl) as fim: D = compara.confere(pw, pl, porta, temas=['escuro'], navegador=nav).get('escuro') or []; fim(D)
     feito = 'a tela "%s" do app de hoje (versão %s) × o retrato aprovado (%s)' % (pl['tela'], v.get('v') or v.get('versao') or '?', (pl.get('aprovacao') or '?')[:16])
     if not D: return feito + ': IGUAL, nenhuma diferença.'
-    return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D[:8])
+    return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D)   # TODAS (mesa 14/12 10:21: "disse 9 diferenças, mas listou 8")
 
 
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
