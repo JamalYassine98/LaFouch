@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte A: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC vira a última ferramenta do cérebro",
+ "arquivos": [
+  "work/stella/cerebro/escada.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/cerebro/leitor/regua.py"
+ ],
  "ultimas": [
   {
    "t": 1797215932.840801,
@@ -44,7 +49,7 @@
    "r": "vídeo da mesa da Stella"
   }
  ],
- "leu": 1797211142.6492627,
+ "leu": 1797217191.1981716,
  "bateria": {
   "C": 484746,
   "B": 100728,
