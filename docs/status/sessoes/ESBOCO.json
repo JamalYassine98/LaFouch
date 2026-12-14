@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "F2: o 'você entendeu errado' vira 'não é esta gaveta' (aula do leitor)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/treina.py",
+  "work/stella/escola/leitor/colheita"
+ ],
  "ultimas": [
   {
    "t": 1797249906.4077997,

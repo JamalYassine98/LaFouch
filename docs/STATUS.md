@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | F2: o 'você entendeu errado' vira 'não é esta gaveta' (aula do leitor) | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/escola/treina.py, work/stella/escola/leitor/colheita |
 
 ## Fila
 
