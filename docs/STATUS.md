@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | C-fim: a memória guarda a ferramenta que resolveu (o veredito do dono) | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 

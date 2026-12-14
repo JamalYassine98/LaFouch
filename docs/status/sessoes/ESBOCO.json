@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "C-fim: a memória guarda a ferramenta que resolveu (o veredito do dono)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797245238.0285316,
