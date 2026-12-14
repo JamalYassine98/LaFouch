@@ -1405,3 +1405,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > E posso saber por que existem 3? Ou para que existem três? Só responde
 > Então o terceiro metodo é o que esta funcionando? Posso ver um exemplo de como hipoteticamente esse leitor escolheria uma resposta para uma pergunta ou uma frase? Só responde
 > Por que a demora?
+> Você disse que na stella levaria menos de um segundo, até agora não vi o exemplo, só responde
+> Não não precisa, quero te consultar algo
