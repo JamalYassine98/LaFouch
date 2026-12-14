@@ -74,6 +74,8 @@ caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publ
 caso('o OFICIAL continua fechado: push forçado, promover-app, publicar-nuvem, APK, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'publicar-nuvem.yml', 'build-apk.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))
 caso('a NUVEM ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
 caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P for x in ('promover-app', 'publicar-nuvem', 'firebase', 'gcloud', 'build-apk')))
+caso('os Pythons da casa sem pedir (14/12 07:39): o do plantão e os comandos de ler/organizar (cd, mkdir, cp, wc)', ('Bash(%s:*)' % sys.executable) in _P and all(('Bash(%s:*)' % c) in _P for c in ('cd', 'mkdir', 'cp', 'wc')))
+caso('…e apagar continua fora: nem rm nem find (o -delete) na lista; rm -rf em NUNCA', 'Bash(rm' not in _P and 'Bash(find' not in _P and 'Bash(rm -rf:*)' in _N)
 g(RAIZ, 'fetch', '-q', 'origin')
 caso('o trabalho do olho está no ramo (o arquivo e o commit dele)', 'feito.txt' in g(RAIZ, 'ls-tree', '--name-only', 'origin/' + T.ramo(p)).stdout)
 caso('o main NÃO foi tocado pelo olho', 'feito.txt' not in g(RAIZ, 'ls-tree', '--name-only', 'origin/main').stdout)

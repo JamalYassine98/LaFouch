@@ -29,6 +29,9 @@ PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task
         'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)',
         'Bash(git fetch:*)', 'Bash(git pull:*)', 'Bash(git merge:*)', 'Bash(git rebase:*)', 'Bash(git switch:*)', 'Bash(git checkout:*)',
         'Bash(git branch:*)', 'Bash(git push:*)',
+        # LER E ORGANIZAR (dono 14/12 07:39 "Sim": três pedidos de 14/12 pararam pedindo aprovação por um `cd … &&`, um `mkdir`/`cp` de backup,
+        # um `wc`): só o que lê ou junta — o `cp` não faz nada que o Write já não faça; apagar (rm) e o `find` (que apaga com -delete) ficam de fora
+        'Bash(cd:*)', 'Bash(wc:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(tail:*)', 'Bash(grep:*)', 'Bash(mkdir:*)', 'Bash(cp:*)',
         'Bash(gh api repos/JamalYassine98/LaFouch/actions/runs:*)', 'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs:*)',
         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches:*)',
         # e a NUVEM ajusta a PONTE do projeto de TESTE pelo robô dela (dono 08/12 noite, por escrito: "Autorizo a NUVEM no PC ajustar a
@@ -44,6 +47,21 @@ NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origi
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-windows.yml:*)',
          'Bash(gh api -X DELETE:*)', 'Bash(gh api -X PUT:*)', 'Bash(gh api -X PATCH:*)',
          'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
+
+
+def pythons():
+    """OS PYTHONS DA CASA (dono 14/12 07:39 "Sim": a lista só tinha o `python3` do sistema, e o Argus do PC parava pedindo aprovação para o
+    do plantão — o que tem o crachá da memória — e para o do leitor): o que roda ESTE plantão e o de cada ferramenta com venv próprio no PC
+    (casa.pc_ferramenta: <ferramenta>/venv ou <ferramenta>/<parte>/venv, Windows ou Linux) — pelos endereços da casa, nunca escritos à mão."""
+    P = {sys.executable}
+    for m in (('*', 'venv'), ('*', '*', 'venv')):
+        for b in (('Scripts', 'python.exe'), ('bin', 'python')): P.update(glob.glob(casa.pc_ferramenta(*m, *b)))
+    return sorted(P)
+
+
+def pode(): return PODE + ['Bash(%s:*)' % x for x in pythons()]   # o que o Argus do PC roda sem pedir: a lista fixa + os Pythons da casa
+
+
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 _ID = re.compile(r'^[a-z0-9][a-z0-9-]{3,60}$')
 # OS CRÉDITOS: A MESMA REGRA DA ESCADA (a hierarquia única, dono 13/12 20:39 "Concordo"): o caderno das cotas diz se o bolso do mês tem
@@ -340,7 +358,7 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
              'no meio; o que já foi feito está nesta pasta — confira com git status/git diff e continue de onde parou.)')
     pr = subprocess.Popen([claude, '-p'] + (['--input-format', 'stream-json'] if aberto else [tarefa]) + (['--resume', info['continua']] if info.get('continua') else []) +
                           ['--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
-                           '--allowedTools', ' '.join(PODE), '--disallowedTools', ' '.join(NUNCA)],
+                           '--allowedTools', ' '.join(pode()), '--disallowedTools', ' '.join(NUNCA)],
                           cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.PIPE if aberto else subprocess.DEVNULL, text=True)
     ant = _RODANDO.get(p['id'], {})
     e = _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': ant.get('t') or time.time(), 'ultimo': time.time(), 'log': log, 'p': p, 'P': P,
