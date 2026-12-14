@@ -3,7 +3,7 @@
 # num navegador do Argus, dentro da cerca (maos.cerca: só o teste). Entra na mesa pela MESMA porta das sessões
 # (window.__lfMesa.entra(código, 'ARGUS'), o código vem no pedido sala_entra que o Argus já recebe) e pede a sincronização: quem
 # aprova é o DONO, no celular. As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
-import hashlib, io, json, os, re, sys, urllib.request, zipfile
+import glob, hashlib, io, json, os, re, sys, urllib.request, zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', '..', 'kit'))
@@ -20,7 +20,12 @@ def _pega(url):
 
 def baixa():
     """o pacote publicado do Teste, conferido pela soma; guarda um por versão e devolve a pasta www pronta para servir"""
-    v = json.loads(_pega(TESTE + 'version.json'))
+    try: v = json.loads(_pega(TESTE + 'version.json'))
+    except (OSError, ValueError) as e:   # A INTERNET FALHOU NA HORA (mesa 14/12 08:46–08:55: o version.json veio vazio no PC e a conferência quebrava):
+        # o último pacote já baixado e conferido pela soma serve — e diz que é ele (a versão de antes, não a confirmada agora)
+        P = sorted((w for d in glob.glob(os.path.join(PASTA, '*')) for w in (d, os.path.join(d, 'www')) if os.path.exists(os.path.join(w, 'index.html'))), key=os.path.getmtime)
+        if not P: raise
+        return P[-1], {'v': '(a última baixada — o Teste não respondeu agora: %s)' % type(e).__name__}
     z, soma = str(v.get('zip', '')), str(v.get('soma', ''))
     if not z.startswith(TESTE) or not re.fullmatch(r'[0-9a-f]{64}', soma):   # a mesma conferência do app (src/97-atualiza.js)
         raise SystemExit('pacote do Teste sem endereço ou soma')
