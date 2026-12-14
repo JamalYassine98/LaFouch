@@ -140,7 +140,12 @@ Perguntas em cada parada: a memória foi perguntada antes? as ferramentas tentar
 
 **O que diverge:** a parada 4 (a porta do trabalho no PC pelo verbo — a raiz do "confere a tela" gastando); a 5 e a 8 são o mesmo jeito (gasto decidido sem a escada aprender), para o dono decidir.
 
-## O PACOTE DO CONSERTO (dono 13/12 23:39–23:43: "exatamente, você entendeu direitinho" · "não esquece desse pacote") — ELABORADO, ainda NÃO feito
+## O PACOTE DO CONSERTO (dono 13/12 23:39–23:43: "exatamente, você entendeu direitinho" · "não esquece desse pacote") — ELABORADO; a ordem A–H em cima da estrutura de hoje aprovada (dono 14/12 00:0x: "excelente, pode começar")
+FEITO · A (14/12): saiu a porta pelo verbo — escada.decide só escolhe o motor de pensar (o ramo "argus" saiu), a régua não tem mais a lista de verbos de
+ordem (_ORDEM, a "ordem" da ficha); vigia.pela_escada só pensa; o trabalho no PC é a ÚLTIMA ferramenta do cérebro (pede_stella: o "chama" com a sessão
+ARGUS); o pedido ao PC sai de UM lugar na mesa e no chat (vigia.pedido_do_olho: a ordem de fazer ou o fato do olho). Saiu a trava da prova_mesa_nuvem
+(escada.decide fixo, o alerta escondido de 13/12). Provas: argus_chama_olho 26/26 ("confere a tela" nunca vai ao PC), mesa_nuvem 19/19, chat_pc 28/28,
+cerebro 35/35, argus_obedece 28/28, uma_stella 13/13. Backup: backup-2026-12-14-antes-parte-a. FALTA: a mesa com frases novas (o dono).
 As ideias do dono: (1) a escada experimenta DESCER um nível — se não deu conta, aprende ("isso também é informação valiosa"); (2) a porta pelo
 VERBO é remendo puro: pelo contexto (a memória) a Stella deduz a ferramenta; sem ferramenta, aí sim o Argus no PC — vale para TODOS os robôs
 ("peço ao Semp para tirar foto: é só apertar o botão… ir direto pro Claude Code não faz sentido").

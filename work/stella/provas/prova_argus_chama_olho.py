@@ -71,13 +71,28 @@ caso('na mesa: o recado sai com o NOME da sessão no começo (a escuta dela acor
 sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
 caso('"ESBOCO, recado do senhor: …" chama a ESBOCO pela regra única de para quem é', 'ESBOCO' in quem.chamados('ESBOCO, recado do senhor: acabou a luz'))
 caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(" in open(os.path.join(L, 'work', 'stella', 'central', 'sala.py'), encoding='utf-8').read())
-# UM ARGUS SÓ NAS CAPACIDADES (dono 13/12 23:15): a ORDEM DE FAZER na MESA vai à sessão do Argus no PC, como no chat (o mesmo passo: vigia.pela_escada)
-_dec, _ch = escada.decide, V.chama_olho; PEDIU = []
-escada.decide = lambda *a, **k: ('argus', 'pesado'); V.chama_olho = lambda ch, pergunta, fala, log=print, **k: PEDIU.append(ch)
-_Th = V.threading.Thread; FALAS.clear(); V.threading.Thread = lambda target, args=(), daemon=None: type('F', (), {'start': lambda self: target(*args)})()
-V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-13T23:20:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao', S=object())
-caso('na MESA a ordem de fazer vai à sessão do Argus (como no chat) e ele avisa que recebeu', PEDIU and PEDIU[0]['sessao'] == 'ARGUS' and 'ORDEM DE FAZER' in PEDIU[0]['pedido'] and 'na mesa' in PEDIU[0]['pedido'] and any(f.startswith('Recebido') for f in FALAS), (PEDIU, FALAS))
-escada.decide, V.chama_olho, V.threading.Thread = _dec, _ch, _Th
+# A ORDEM DE FAZER É A ÚLTIMA FERRAMENTA DO CÉREBRO (dono 14/12, a parte A do conserto: "a porta ser pelo verbo nada mais é do que remendo
+# puro"): o verbo não manda nada ao PC — "confere a tela" nunca abre um trabalho pago; só o cérebro, pela ferramenta, chama a sessão ARGUS,
+# e o pedido dela (a ordem de fazer) sai do mesmo lugar na mesa e no chat (vigia.pedido_do_olho).
+for frase in ('Argus, confere a tela', 'confere a tela de Peças', 'Argus, corrige o alinhamento da tela de Peças', 'me leva para Clientes'):
+    caso('a escada nunca manda ao PC pelo verbo: "%s" → só o motor de pensar' % frase, escada.decide(frase)[0] in ('conversa', 'claude'), escada.decide(frase))
+LOGS = []; FALAS.clear(); PEDIU = []; _ch = V.chama_olho; V.chama_olho = lambda ch, pergunta, fala, log=print, **k: PEDIU.append(ch)
+_Th = V.threading.Thread; V.threading.Thread = lambda target, args=(), daemon=None: type('F', (), {'start': lambda self: target(*args)})()
+_pa = V.pensa_argus; V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'A tela de Peças está aberta, senhor.', 'degrau': 'Groq', 'caminho': []}
+V.atende('Argus, confere a tela', '2026-12-14T00:10:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object())
+caso('"confere a tela" na mesa: o cérebro responde e nada vai ao PC', PEDIU == [] and FALAS == ['A tela de Peças está aberta, senhor.'], (PEDIU, FALAS))
+V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.', 'degrau': 'Groq', 'caminho': [],
+                                          'chama': {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento da tela de Peças'}}
+FALAS.clear(); V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-14T00:11:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object())
+pm = V.pedido_do_olho(PEDIU[0], 'Argus, corrige o alinhamento da tela de Peças', 'mesa') if PEDIU else ''
+caso('o cérebro escolheu a última ferramenta: a sessão ARGUS recebe a ordem de fazer, na mesa', PEDIU and PEDIU[0]['sessao'] == 'ARGUS' and 'ORDEM DE FAZER' in pm and 'na mesa' in pm, (PEDIU, pm))
+pc = V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'x'}, 'corrige isso', 'chat', ' FOTO: f.jpg.')
+caso('no chat, o mesmo pedido (com a foto junto); um olho continua recebendo o pedido do FATO', 'no chat' in pc and 'FOTO: f.jpg' in pc
+     and 'NÃO mude nada' in V.pedido_do_olho({'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'quantas telas?', 'chat'), pc)
+r = com_resposta({'resposta': 'Recebido, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'argus', 'tarefa': 'corrigir o alinhamento'}})
+escada.soma = _soma
+caso('a conversa aceita a sessão ARGUS no "chama" (a última ferramenta)', r['chama'] == {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento'}, r)
+V.chama_olho, V.threading.Thread, V.pensa_argus = _ch, _Th, _pa
 # 5 · O CADERNO NÃO DESMENTE (mesa 09/12 09:05: o BASE.md ainda dizia "Ainda NÃO faz: chamar ou acordar sessões" e o Haiku obedecia ao
 # caderno — "ainda não chamo as sessões" — em vez da instrução de chamar)
 import re

@@ -535,9 +535,9 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     CONVERSANDO[0] = time.time() + 120
     import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho
+    junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''   # a foto, para a sessão que trabalha no PC
     ses = trabalho.chamadas(texto)
     if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao Argus no PC de cada sessão; a resposta vai quando terminarem
-        junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de responder.' % foto) if foto else ''
         ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
                                       'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat') for s in ses]
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
@@ -552,12 +552,11 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
         return json.dumps(o, ensure_ascii=False)
     # A MEMÓRIA ANTES DA ESCADA (o circuito 13/12: comunica → 2 guarda → 3 escada; dono: "a memória é onde está guardado os dados"):
     # o atendimento (vigia.atende) dá a vez primeiro à memória — os comandos de aprender, o veredito, a resposta pronta; só o que ela não
-    # sabe chega a p4, e ali A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16): a ORDEM DE FAZER vai direto à
-    # sessão do Argus no PC (o Claude Code com os olhos: faz, confere e a resposta chega quando terminar — fecha_pendentes); a pergunta
-    # difícil vai direto ao Claude; a conversa simples, ao Groq. Nenhum motor é gasto antes de a escada escolher.
+    # sabe chega a p4, e ali A ESCADA ESCOLHE O MOTOR antes de gastar (parte 2; o fluxograma confirmado 13/12 14:16): a pergunta difícil
+    # vai direto ao Claude; a conversa simples, ao Groq. O que FAZER o cérebro escolhe pelas ferramentas; a última é a sessão do Argus no PC
+    # (o "chama" ARGUS, 14/12: faz, confere e a resposta chega quando terminar — fecha_pendentes).
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
-    junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''
-    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else (), junto=junto)
+    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else ())
     falas = []
     r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto))
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
@@ -567,7 +566,7 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     rc, ch = r.get('recado'), r.get('chama')
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
-            ([(ch['sessao'], ch.get('pedido') or vigia.OLHO_TAREFA % (texto[:300], ch['tarefa']))] if ch else [])   # a ORDEM DE FAZER (o Argus) já vem pronta: ch['pedido']
+            ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto))] if ch else [])
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]

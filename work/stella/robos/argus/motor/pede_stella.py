@@ -183,8 +183,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
          'diferente. O QUE VOCÊ JÁ FAZ: ler a tela do SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera — nunca o '
          'celular dele), conversar, TOCAR quando o dono MANDAR ("acao": {"faz": "toca", "texto": "<o texto do botão>"}, e diga '
-         'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE NÃO FAZ AQUI NA CONVERSA: mudar o app de verdade (a ORDEM DE '
-         'FAZER vai à sua sessão no PC, com os olhos — a escada manda antes) e ensinar — diga isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
+         'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE NÃO FAZ AQUI NA CONVERSA: mudar o app de verdade (isso é da '
+         'sua sessão no PC — a ÚLTIMA ferramenta, abaixo) e ensinar — diga isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '
          '%s'
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
@@ -198,6 +198,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'certa — ESBOCO (esboços, mapa, aprovados) · APP (o código do app) · SITE · NUVEM (functions, regras) · PC (o computador, Android) · '
          'RETRATOS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
          'à <SESSÃO>, senhor; respondo assim que ela conferir.", "certeza": 0.9}. Só para FATO do projeto, nunca para conversa. '
+         'A SUA SESSÃO NO PC É A ÚLTIMA FERRAMENTA (dono 14/12: "se a Stella souber o contexto pela memória, ela deduz quais ferramentas '
+         'usar; se não tiver ferramenta, aí vai o Argus no PC"): quando o dono MANDA FAZER algo que nada acima resolve — mudar o app, '
+         'consertar, rodar um trabalho no projeto —, ponha {"chama": {"sessao": "ARGUS", "tarefa": "<a ordem, numa frase>"}, "resposta": '
+         '"Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.", "certeza": 0.9}. Ela custa o plano: nunca para o que '
+         'a tela, a memória, uma consulta, um toque ou um olho já resolvem (conferir a tela = olhar a tela, não chamar a sessão). '
          'Responda SÓ com JSON e SEMPRE com "certeza" (0 a 1: o quanto você tem certeza de que a resposta está certa; na dúvida, baixa — e '
          'com a certeza baixa, DIGA isso na resposta: "não tenho certeza, senhor") e "tipo" (pessoas · conta · tela · toque · regra · '
          'andamento · outro) e "lingua" ("pt" ou "es": a língua em que você escreveu a resposta). PENSE ANTES (dono 07/12): ponha também "fatos", a lista do que você afirma, cada um com a FONTE de onde '
@@ -248,7 +253,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
     ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
-          and casa.olho(ch['sessao']) in OLHOS and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
+          and casa.olho(ch['sessao']) in OLHOS + ('ARGUS',) and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
     rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
           and casa.olho(rc['sessao']) in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None

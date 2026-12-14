@@ -1,10 +1,12 @@
 # A RÉGUA DA FRASE (o circuito, 13/12 16:1x — a parte 2 da arrumação: work/esbocos/cerebro-sistema-unico/PROPOSTA.md): o que cada frase
-# É — o peso, a ordem de fazer, o verbo de mexer, o anúncio de um gesto, a pergunta que pede uma consulta. Antes morava em CINCO lugares
+# É — o peso, o verbo de mexer, o anúncio de um gesto, a pergunta que pede uma consulta. Antes morava em CINCO lugares
 # (a escada, o vigia, as consultas…); agora mora no LEITOR, a única porta de ler a frase. As réguas vieram PALAVRA POR PALAVRA, sem mudar o
 # que decidem (o teste do Argus antes × depois: work/esbocos/cerebro-sistema-unico/TESTE-ANTES.md); melhorar é com a escola, depois.
 import re, unicodedata
 
-# ── da escada (cerebro/escada.py, A ESCADA INTELIGENTE de 08/12 e a parte 2 de 13/12) ──
+# ── da escada (cerebro/escada.py, A ESCADA INTELIGENTE de 08/12) ──
+# (a lista de VERBOS DE ORDEM saiu em 14/12, a parte A do conserto: o verbo não escolhe o caminho — o cérebro escolhe a ferramenta,
+#  e o trabalho no PC é a última delas: robos/argus/motor/pede_stella.py)
 _MUITO = re.compile(r'(c[oó]digo|programa[rç]|programaci|\bfun[cç][aã]o\b|\bfunci[oó]n\b|algoritmo|l[oó]gica|refator|\bscript\b|python|javascript|\bdebug)', re.I)
 _PESADO = re.compile(r'(\bpor ?qu[eé]\b|\bcausa\b|\bmotivo\b|\bcompar|\bdiferen[cç]a|\bexplica|\banalis|\bpasso a passo\b|\bplaneja)', re.I)
 _SIMPLES = re.compile(r'^\W*(\w+[,!]?\s+)?(oi|ol[aá]|bom dia|boa (tarde|noite)|buen[oa]s|hola|obrigad|gracias|valeu|ok\b|sil[eê]ncio|falta muito|tudo bem|muito prazer)', re.I)
@@ -19,11 +21,6 @@ def peso(mensagem):
 
 _LEVE = re.compile(r'^\W*(conta|conte|lista|liste|resume|resuma|l[eê]|leia|busca|busque|procura|procure|confere a lista|copia|copie|mostra|mostre)\b', re.I)   # o imperativo e o presente (PC 08/12: "Leia…" ia ao sonnet)
 _MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[zç]|edit|commit|publi[cq])', re.I)   # a raiz do verbo: "Implemente…" também (PC 08/12)
-
-
-_ORDEM = re.compile(r'^\W*(?:argus\W+)?(?:(?:por favor|pf|porfa)\W+)?(?:me\s+)?(implement|consert|corri[gj]|mud[ae]\b|muda\b|troqu|troca\b|refa[zç]|arrum|'
-                    r'organiz|ajust|cri[ae]\b|fa[cç]a\b|faz\b|apag|tir[ae]\b|coloqu|coloca\b|p[oõ]e\b|adicion|acrescent|publi[cq]|instal|configur|'
-                    r'atualiz|limp[ae]\b|confer[ei]\b|test[ae]\b|rod[ae]\b|abr[ae]\b|ger[ae]\b|prepar|escrev|edit|commit)', re.I)
 
 
 # ── do vigia (central/vigia.py, AS MÃOS SÓ COM ORDEM, dono 06/12 20:00) ──
@@ -59,6 +56,6 @@ PRE_CONSULTAS = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\
 def ficha(frase):
     """A FICHA DA FRASE, num lugar só: o que a régua diz dela (quem usa cada parte: a escada, o vigia, as consultas)."""
     f = frase or ''
-    return {'peso': peso(f), 'ordem': bool(_ORDEM.search(f)), 'mexe_no_codigo': bool(_MEXE.search(f)), 'leve': bool(_LEVE.search(f)),
+    return {'peso': peso(f), 'mexe_no_codigo': bool(_MEXE.search(f)), 'leve': bool(_LEVE.search(f)),
             'mandou_mexer': mandou_mexer(f), 'anuncia_gesto': bool(ANUNCIA.search(f)),
             'consultas': [onde for rx, onde, _ in PRE_CONSULTAS if rx.search(f)]}

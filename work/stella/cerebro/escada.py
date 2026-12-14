@@ -548,17 +548,17 @@ def anota_olho(olho, peso_, modelo, passou):
 
 
 # A ESCADA DECIDE ANTES DE GASTAR (parte 2, aprovada 11/12; o fluxograma confirmado pelo dono 13/12 14:16 —
-# work/esbocos/escada-inteligente/fluxo-2-proposta.png): lê quem pede (o robô), para quem (o dono ou o cliente), o peso e o tipo, e dá
-# UM caminho, antes de qualquer motor:
-#   'argus'    a ORDEM DE FAZER (só o dono, só ao Argus): a sessão do Argus no PC — o Claude Code com os olhos — faz, confere e responde;
+# work/esbocos/escada-inteligente/fluxo-2-proposta.png): lê o peso e dá UM caminho de PENSAR, antes de qualquer motor:
 #   'claude'   a PERGUNTA DIFÍCIL (pesada, ou de programação): o Claude que pensa, direto (o Groq não gasta a cota dele à toa);
 #   'conversa' a conversa simples: o Groq (soma).
+# A ESCADA SÓ ESCOLHE O MOTOR (dono 14/12, a parte A do conserto: "a porta ser pelo verbo nada mais é do que remendo puro"): o caminho
+# 'argus' (a frase com verbo de ordem ia direto ao trabalho no PC, sem memória e sem ferramentas — "confere a tela" abria um trabalho
+# pago) saiu. O que FAZER é do cérebro: ele escolhe a ferramenta, e o trabalho no PC é a última (robos/argus/motor/pede_stella.py).
 # A régua é o peso (a lista de palavras): é o primeiro aluno da ESCOLA DA ESCADA (parte 4). Para o CLIENTE, o Claude fica no Haiku.
 CLIENTE_ATE = ('Haiku',)
-def decide(mensagem, robo='argus', para='dono'):
-    """→ (o caminho, o peso): 'argus' · 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
-    f = ficha(mensagem); p = f['peso']
-    if robo == 'argus' and para == 'dono' and f['ordem']: return 'argus', 'muito' if f['mexe_no_codigo'] else p
+def decide(mensagem):
+    """→ (o caminho, o peso): 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
+    p = ficha(mensagem)['peso']
     if p in ('pesado', 'muito'): return 'claude', p
     return 'conversa', p
 

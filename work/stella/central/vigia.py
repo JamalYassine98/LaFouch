@@ -210,23 +210,14 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
 
 
-ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
-                'responda curto ao dono (até 4 frases, em português, sem código).')
-
-
-def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), junto=''):
-    """A ESCADA DECIDE ANTES DE GASTAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando ela
-    não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas ao
-    robô e não à mesa"; até 13/12 só o chat fazia isto, na ponte): a ORDEM DE FAZER vai à sessão do Argus no PC — rp['chama'] com o pedido
-    pronto, que cada lugar entrega do seu jeito (a mesa: chama_olho, que fala quando termina; o chat: o pedido pendente); a pergunta
-    difícil vai direto ao Claude; a conversa simples, ao Groq."""
+def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
+    """A ESCADA ESCOLHE O MOTOR DE PENSAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando
+    ela não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas
+    ao robô e não à mesa"): a pergunta difícil vai direto ao Claude; a conversa, ao Groq. O que FAZER o cérebro decide pelas ferramentas
+    (14/12, a parte A: o trabalho no PC é a última delas, rp['chama'] com a sessão ARGUS — pedido_do_olho)."""
     sys.path.insert(0, casa.cerebro()); import escada
-    via, pes = escada.decide(m, 'argus', 'dono')
+    via, pes = escada.decide(m)
     log('a escada decidiu (depois da memória): %s (peso %s) — "%s"' % (via, pes, str(m)[:60]))
-    if via == 'argus':
-        return {'texto': 'Recebido, senhor. A ordem foi à minha sessão no PC: ela faz, confere e eu respondo aqui.', 'degrau': 'Argus',
-                'chama': {'sessao': 'ARGUS', 'tarefa': 'a ordem do dono', 'pedido': ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', m, junto)},
-                'caminho': ['a escada decidiu: ordem de fazer → a sessão do Argus']}
     if pensa: return pensa(m, h)
     return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via)
 
@@ -378,9 +369,19 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         except Exception as e: log('memória: %s' % str(e)[:160])
 
 
+ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
+                'responda curto ao dono (até 4 frases, em português, sem código).')
 OLHO_TAREFA = ('O Argus está na mesa com o dono e precisa de um FATO do projeto para responder. O dono perguntou: "%s". O que achar: %s. '
                'Leia o que precisar (CLAUDE.md, docs/, work/esbocos/…) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: '
                '"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>".')
+
+
+def pedido_do_olho(ch, pergunta, lugar, junto=''):
+    """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), num lugar só — a mesa (chama_olho) e o chat (a ponte):
+    a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = o FATO que ele acha.
+    junto = a foto do chat (o caminho do arquivo), que a sessão lê."""
+    if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', pergunta, junto)
+    return OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa'])
 
 
 def fala_do_olho(s, r):
@@ -398,7 +399,7 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
     roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
     import trabalho as T
     s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)
-    try: pid = (pede or T.pede_local)(s, ch.get('pedido') or OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa']), 'ARGUS')   # a ORDEM DE FAZER já vem pronta (pela_escada)
+    try: pid = (pede or T.pede_local)(s, pedido_do_olho(ch, pergunta, 'mesa'), 'ARGUS')
     except Exception as e: fala('Senhor, não consegui chamar a %s agora (%s).' % (s, str(e)[:120])); return None
     log('o Argus chamou o olho %s: %s' % (s, pid))
     fim = time.time() + prazo
