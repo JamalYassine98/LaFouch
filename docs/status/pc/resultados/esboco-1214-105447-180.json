@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-105447-180": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O app foi publicado no Teste e o robô terminou com sucesso, nesta vez até o fim. Não consegui confirmar que o número da versão é mesmo 709, e o app ainda não foi visto no celular. — TÉCNICO: O olho ESBOCO (sonnet) disparou `publicar-app.yml` no ramo `app/atualiza-ao-vivo`, só no Teste. Resultado: execução nº 386, id 49302517378, success, no commit f7b4bbe342a00a9399df46287753f9021e4e0797, de 13:55:22Z a 13:58:06Z (cerca de 2m44s). A anterior era a nº 385, success, commit 641178e84 (a v708). O opus confirmou número, id, ramo, commit e horários lendo a lista do GitHub. O registro mostra \"passou: false\" só porque a resposta do olho não se apoia num arquivo do projeto, mas os números foram confirmados. Não conferido: se o `www/sw.js` desse commit tem `lafouch-v709`. O `git show` foi barrado por pedir aprovação, e o commit pode nem estar na cópia local. Também não houve teste de verdade no celular (regra 18b), que precisa da mesa aberta. Não houve arquivo mudado nem commit, e o oficial não foi tocado. Fica com a sessão: conferir v709 no commit f7b4bbe e fazer o teste na mesa.",
+ "fim": "2026-12-14 10:59:32",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md); o opus confirmou os números (385, 386, 49299615586, 49302517378)"
 }
