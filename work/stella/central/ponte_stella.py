@@ -563,6 +563,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
     mv = None if ab else vigia.maos_vivas()
     if mv is not None: tl_ = lambda: vigia._olhos(mv)
+    elif ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)
+        try:
+            sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+            ab = aparelho.do_argus(log)
+            if ab: tl_ = lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))
+        except Exception as e: log('o aparelho do Argus (segue sem mãos): %s' % str(e)[:160])
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
     ult = [0.0]

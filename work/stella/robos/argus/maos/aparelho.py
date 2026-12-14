@@ -1,8 +1,7 @@
 # ARGUS · O APARELHO DELE (Mesa parte 3, parte 2; ESBOCO-MAOS.md). O LaFouch Teste PUBLICADO (o mesmo pacote que o celular do dono
 # recebe: /teste/version.json → www-<v>.zip + soma sha256) baixado, conferido, servido no próprio PC com o nome lafouch-teste e aberto
-# num navegador do Argus, dentro da cerca (maos.cerca: só o teste). Entra na mesa pela MESMA porta das sessões
-# (window.__lfMesa.entra(código, 'ARGUS'), o código vem no pedido sala_entra que o Argus já recebe) e pede a sincronização: quem
-# aprova é o DONO, no celular. As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
+# num navegador do Argus, dentro da cerca (maos.cerca: só o teste) — o aparelho do escritório (no_escritorio) e do exercício.
+# As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
 import glob, hashlib, io, json, os, re, sys, urllib.request, zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
@@ -76,7 +75,7 @@ def letras_do_celular(ctx):
 
 
 class Aparelho:
-    """abre(www) → o app rodando; entra(código, quem) → na mesa como quem (ARGUS ou a sessão) e pede a sincronização. self.maos = as mãos."""
+    """abre(www) → o app rodando. self.maos = as mãos."""
     def __init__(self, pw, perfil=None):
         import sim, aparelhos
         self.pw, self.barrados = pw, []
@@ -105,12 +104,6 @@ class Aparelho:
         # o canal mora dentro do app (src/nucleo/canal.js): quem diz "sou o teste" é o endereço lafouch-teste, e a faixa TESTE no topo
         faixa = self.pg.evaluate("()=>{const f=document.getElementById('canalFaixa');return location.hostname+'|'+(f?f.textContent:'')}")
         if not faixa.startswith('lafouch-teste|TESTE'): raise SystemExit('o aparelho do Argus abriu um app que não é o Teste (%s)' % faixa)
-
-    def entra(self, codigo, quem='ARGUS'):
-        if not re.fullmatch(r'[0-9]{6}', str(codigo)): raise SystemExit('código da sala estranho')
-        r = self.pg.evaluate("a=>window.__lfMesa.entra(a[0],a[1]).then(()=>'ok',e=>'erro: '+e.message)", [str(codigo), quem])
-        if r != 'ok': return r
-        return self.pg.evaluate("()=>Promise.resolve(window.__lfMesa.sincroniza()).then(()=>'pediu',e=>'erro: '+(e&&e.message))")
 
     def fecha(self):
         (self.b or self.ctx).close()
@@ -182,6 +175,7 @@ def faz(A, o):
     """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
     ponteiro que a câmera mostra), nunca por um clique solto na página."""
     if (o or {}).get('faz') == 'olha': return olha(A)
+    if (o or {}).get('faz') in ('vem', 'sai'): return 'não fui à sua tela: para isso o laboratório precisa estar aberto (é por ele que eu chego ao seu celular)'
     if (o or {}).get('faz') == 'vai': return vai(A, o.get('tela'))
     alvo = str((o or {}).get('texto') or '').strip()
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
@@ -262,9 +256,24 @@ def no_escritorio(quem, tela, log=print):
     threading.Thread(target=_escritorio, args=(quem, tela, e, log), daemon=True).start()
 
 
-def escritorio_aberto():
-    """o aparelho de olho aberto agora (o dono olhando a câmera dele) → {'pedidos', 'tela'} ou None"""
-    return next(iter(_ESCRITORIO.values()), None)
+def escritorio_aberto(quem=None):
+    """o aparelho de OLHO aberto agora (o dono olhando a câmera dele) → {'pedidos', 'tela'} ou None; quem = o de um só. O do próprio
+    Argus (do_argus) não conta aqui: as mãos dele seguem a ordem dele — a sala primeiro, o PC sem ela (ponte_stella)."""
+    return _ESCRITORIO.get(quem) if quem else next((e for q, e in _ESCRITORIO.items() if q != 'ARGUS'), None)
+
+
+def do_argus(log=print, prazo=40):
+    """O CORPO DO ARGUS SEM O LABORATÓRIO (14/12; a regra do dono 13/12: "o navegador do PC fica para quando o app do dono não está com a
+    mesa"): o aparelho DELE no escritório — o mesmo no_escritorio dos olhos, filmado pela câmera dele — aberto quando ele precisa das
+    mãos e ainda não está (fecha sozinho SOBRA s sem ninguém). Volta {'pedidos', 'tela'} quando ele já está vendo a tela, ou None."""
+    import time
+    no_escritorio('ARGUS', None, log); t0 = time.time()
+    while time.time() - t0 < prazo:
+        e = _ESCRITORIO.get('ARGUS')
+        if e is None: return None   # não abriu (o log diz por quê)
+        if e['tela']: return e
+        time.sleep(0.5)
+    return None
 
 
 def _escritorio(quem, tela, e, log):
@@ -290,81 +299,34 @@ def _escritorio(quem, tela, e, log):
     finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s no escritório: fechou (ninguém olhando)' % quem)
 
 
-_ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
+_ATIVOS, _VIVOS = {}, {}   # quem → o 'para' das mãos mais novas · quem → o 'para' de quem ainda está de pé
 
 
-def na_mesa(S, log, para, quem='ARGUS', teste=None, pedidos=None):
-    """O APARELHO DE QUEM ESTÁ NA MESA (o Argus: Mesa parte 3 · as sessões: Reunião parte 2, "as câmeras de verdade", aprovada 05/12
-    17:26): o LaFouch Teste publicado, aberto no navegador dele, entra na mesa com o MESMO crachá da sala (S.porta — uma geração só: a
-    regra da NUVEM recusa login velho) e a câmera manda a tela para a Reunião quando ela muda (no máximo 1 por segundo; um quadro a cada
-    15 s parada). Roda até a sala acabar ou para.is_set(); acabou o turno da sessão = a câmera fica na última foto ("parado = mais
-    apagado", 04/12 01:43). teste = {'pasta': www já baixado, 'rotas': função(contexto)} (as provas)."""
-    import time, camera, threading
-    from playwright.sync_api import sync_playwright
-    # UM APARELHO SÓ POR QUEM (dono 06/12 22:21: as câmeras 'sem imagem' — o aparelho da mesa anterior seguia aberto e prendia o perfil
-    # do navegador): o novo manda o velho parar e espera ele soltar o perfil antes de abrir
-    velho = _ATIVOS.get(quem)
+def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
+    """AS MÃOS DO ARGUS NA SALA (o laboratório aberto): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
+    no CÔMODO dele dentro do app do dono — a tela DELE, que a câmera dele mostra ao vivo; com a vez (vem/sai), na tela do dono (no_comodo).
+    Roda até a sala acabar ou para.is_set(). (14/12, a limpeza da mesa velha: o navegador de cada sessão no PC com a câmera da Reunião saiu —
+    a Reunião não existe mais e o app não pede mais esse vídeo; o navegador do PC do Argus é o do escritório: no_escritorio.)"""
+    import time
+    velho = _ATIVOS.get(quem)   # UMA mão só por quem (06/12 22:21): a sala nova manda a velha parar
     if velho and velho is not para:
         velho.set(); t0 = time.time()
         while _VIVOS.get(quem) is velho and time.time() - t0 < 15: time.sleep(0.5)
     _ATIVOS[quem] = para; _VIVOS[quem] = para
-    if quem == 'ARGUS' and not teste:   # o Argus na mesa = o cômodo dele no app do dono (acima): sem navegador no PC
-        try:
-            log('mãos: o Argus está na mesa pelo cômodo dele (o app do dono)')
-            viva_em = 0
-            while not para.is_set():
-                if time.time() - viva_em > 20:   # quem diz que a mesa acabou é a sala (a cada 20 s, como o aparelho)
-                    viva_em = time.time()
-                    try: viva = (S.sala() or {}).get('estado') in ('ligada', 'esperando')
-                    except SystemExit: viva = False
-                    if not viva: log('mãos: a mesa acabou (a sala disse)'); break
-                while pedidos is not None and not pedidos.empty():
-                    o, volta = pedidos.get()
-                    try: volta.put(no_comodo(S, o))
-                    except Exception as e: volta.put('o toque falhou (%s)' % str(e)[:120])
-                para.wait(1)
-        finally:
-            if _VIVOS.get(quem) is para: _VIVOS[quem] = None
-        log('mãos: o Argus saiu da mesa'); return
     try:
-        www = (teste or {}).get('pasta') or baixa()[0]
-        with sync_playwright() as pw:
-            A = Aparelho(pw, perfil=None if teste else os.path.join(PASTA, 'perfil' if quem == 'ARGUS' else 'perfil-' + quem.lower()))
-            A.ctx.route('**/salaEntra', lambda r: r.fulfill(json=S.porta))   # a mesma porta da sala (nada de 2ª geração)
-            if teste and teste.get('rotas'): teste['rotas'](A.ctx)
-            A.abre(www); r = A.entra(S.codigo, quem); log('mãos: o aparelho de %s entrou na mesa (%s)' % (quem, r))
-            C = camera.Camera(A.maos); ultimo, t_ult = None, 0
-            T = None   # O VÍDEO DE VERDADE (aprovado 06/12 21:13): o Transmissor filma esta aba só com alguém olhando; a foto fica de reserva
-            if not teste:
-                try:
-                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), 'central')); import video, aparelhos, casa
-                    W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
-                    T = video.Transmissor(A.ctx, A.pg, video.SinalSala(S, quem), W, H, DPR, log, olho=casa.pc_central('sala', 'olho', quem.lower()))
-                except Exception as e: log('vídeo: não ligou (%s); sigo com a foto' % str(e)[:160])
-            viva_em = time.time()
-            while not para.is_set():
-                if time.time() - viva_em > 20:   # a mesa NÃO tem prazo (dono 06/12 23:40): quem diz que acabou é a sala
-                    viva_em = time.time()
-                    try: viva = (S.sala() or {}).get('estado') == 'ligada'
-                    except SystemExit: viva = False
-                    if not viva: log('mãos: a mesa acabou (a sala disse)'); break
-                while pedidos is not None and not pedidos.empty():   # AS MÃOS (dono 06/12 18:28: "combinamos dar braços a ele")
-                    o, volta = pedidos.get(); volta.put(faz(A, o))
-                    if (o or {}).get('faz') != 'olha': C.mostra(forca=True)
-                agora = A.pg.evaluate("()=>[__LF.S.view, scrollY, document.querySelectorAll('.view:not([hidden]) *').length]")
-                if agora != ultimo or time.time() - t_ult > 15:
-                    if C.mostra(forca=True): ultimo, t_ult = agora, time.time()
-                if T:
-                    try: T.volta()
-                    except Exception as e: log('vídeo: %s' % str(e)[:160])
-                if C.erros:   # a câmera nunca falha calada (06/12 19:10: a foto não chegava e ninguém sabia por quê)
-                    e = C.erros.pop()
-                    if e != C.ultimo_erro: log('câmera: %s' % e[:200]); C.ultimo_erro = e
-                    C.erros.clear()
-                para.wait(1)
-            if T: T.fecha()
-            A.fecha()
-    except Exception as e: log('mãos: %s: %s' % (type(e).__name__, str(e)[:200]))
+        log('mãos: o %s está na sala pelo cômodo dele (o app do dono)' % quem)
+        viva_em = 0
+        while not para.is_set():
+            if time.time() - viva_em > 20:   # quem diz que a sala acabou é ela (a cada 20 s)
+                viva_em = time.time()
+                try: viva = (S.sala() or {}).get('estado') in ('ligada', 'esperando')
+                except SystemExit: viva = False
+                if not viva: log('mãos: a sala acabou (ela disse)'); break
+            while pedidos is not None and not pedidos.empty():
+                o, volta = pedidos.get()
+                try: volta.put(no_comodo(S, o))
+                except Exception as e: volta.put('o toque falhou (%s)' % str(e)[:120])
+            para.wait(1)
     finally:
-        if _VIVOS.get(quem) is para: _VIVOS[quem] = None   # soltou o perfil
-    log('mãos: o aparelho de %s saiu da mesa' % quem)
+        if _VIVOS.get(quem) is para: _VIVOS[quem] = None
+    log('mãos: o %s saiu da sala' % quem)

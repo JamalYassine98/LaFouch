@@ -396,7 +396,9 @@ if S:
     caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
     caso('21 um Argus só: "Argus, exercício" no escritório não finge (o exercício é na Reunião)', json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('O exercício é na Reunião'))
     _TOCA = lambda msg, hist: {'texto': 'Tocando em Impressora, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acao': {'faz': 'toca', 'texto': 'Impressora'}}
-    rt = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Excelente agora toca na impressora por favor', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
+    sys.path.insert(0, PS.casa.robo('argus', 'maos')); import aparelho as _apr; _do = _apr.do_argus; _apr.do_argus = lambda log=None, prazo=0: None   # sem o laboratório e sem o PC (a prova)
+    try: rt = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Excelente agora toca na impressora por favor', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
+    finally: _apr.do_argus = _do
     caso('21 o toque MANDADO com o laboratório fechado (sem as mãos): ele diz a verdade, sem atalho (14/12: um olho como as sessões)', 'maos' not in rt and rt['texto'].startswith('Não toquei, senhor: estou sem as minhas mãos'))
     # COM O LABORATÓRIO (o vigia na sala): as mãos do chat são as DELE — o cômodo; "vem na minha tela" = pede a vez, faz e sai (14/12)
     import queue as _q, threading as _th

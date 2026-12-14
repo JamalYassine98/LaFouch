@@ -1,9 +1,9 @@
-# MESA · VÍDEO DE VERDADE · O TRANSMISSOR (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video/ESBOCO.md). UM sistema só para
-# todo aparelho que mora no PC — o do Argus na mesa (V1), os olhos do Argus no escritório (V2), o de cada sessão (V3).
+# VÍDEO DE VERDADE · O TRANSMISSOR (aprovado pelo dono 06/12 21:13; work/esbocos/mesa-video/ESBOCO.md). UM sistema só para todo
+# aparelho que mora no PC — hoje, os olhos do Argus no escritório (a conferência e o aparelho dele; a mesa velha saiu em 14/12).
 # O Chrome do aparelho FILMA a própria aba (CDP Page.startScreencast: os quadros já prontos) → uma aba "transmissora" no mesmo
 # navegador desenha cada quadro num canvas → canvas.captureStream() → WebRTC → o celular do dono recebe num <video>.
-# Quem COMEÇA é quem olha (o celular, com a Reunião ou a visita aberta): ele deixa a OFERTA em salas/{c}/videoPede/{QUEM}; o
-# Transmissor responde em salas/{c}/videoResp/{QUEM} (o mesmo id). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
+# Quem COMEÇA é quem olha (o celular, com o escritório ou a câmera ampliada aberta): ele deixa a OFERTA em stellaVideoPede/<OLHO>; o
+# Transmissor responde em stellaVideoResp/<OLHO> (SinalEscritorio). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
 # no PC nem nos outros robôs). O vídeo não passa pela nuvem — só a apresentação (a oferta e a resposta, uma vez).
 import base64, glob, json, os, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import casa
@@ -45,22 +45,9 @@ window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(
 """
 
 
-class SinalSala:
-    """A apresentação pela sala de teste (o crachá da sessão — SalaNuvem do ao_vivo): lê o pedido do celular, grava a resposta."""
-    def __init__(self, S, quem): self.S, self.quem = S, quem
-    def pedido(self):
-        try: j = self.S._pede('GET', self.S._doc('/videoPede/%s' % self.quem))
-        except SystemExit: return None
-        f = (j or {}).get('fields') or {}
-        return {'id': f['id']['stringValue'], 'oferta': f['oferta']['stringValue']} if 'id' in f and 'oferta' in f else None
-    def responde(self, id_, resposta):
-        campos = {'id': {'stringValue': id_}, 'resposta': {'stringValue': resposta}, 'em': {'integerValue': str(int(time.time() * 1000))}}
-        self.S._pede('PATCH', self.S._doc('/videoResp/%s' % self.quem), {'fields': campos})
-
-
 class SinalEscritorio:
     """A apresentação pelo ESCRITÓRIO do Argus, sem a mesa (dono 14/12 09:49: "não existe mais mesa aberta"): o crachá do Argus lê a oferta
-    que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> — o mesmo formato da SinalSala.
+    que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> (a oferta e a resposta, uma vez).
     A REDE NUNCA SEGURA A CONFERÊNCIA (mesa 14/12 10:18: a conferência ficou parada): a leitura e a resposta correm ao lado (uma linha de
     trabalho só); pedido() devolve o que já chegou. A rede falhou (o crachá não veio): a câmera desiste nesta conferência, fica a foto."""
     def __init__(self, quem): self.quem, self.ultimo, self.ocupado, self.desistiu = quem, None, False, False

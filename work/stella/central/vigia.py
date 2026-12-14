@@ -227,11 +227,11 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
     return pensa_argus(m, tl, tx, h, lugar=lugar, imagens=imagens, caminho_=via)
 
 
-def maos_na_mesa(S, log, para, teste=None, pedidos=None):
-    """O APARELHO DO ARGUS NA MESA (Mesa parte 3): o mesmo aparelho.na_mesa das sessões, como ARGUS e com o crachá do vigia."""
+def maos_na_mesa(S, log, para, pedidos=None):
+    """AS MÃOS DO ARGUS NA SALA: o cômodo dele no app do dono, com o crachá do vigia (aparelho.na_mesa)."""
     sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho
-    aparelho.na_mesa(S, log, para, 'ARGUS', teste, pedidos)
+    aparelho.na_mesa(S, log, para, 'ARGUS', pedidos)
 
 
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
@@ -462,7 +462,7 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     threading.Thread(target=pulsa, daemon=True).start()
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
-        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
+        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, pedidos), daemon=True).start()
         MAOS[getattr(S, 'codigo', '')] = pedidos   # O CORPO DELE (14/12): as mesmas mãos servem a conversa do chat (ponte_stella) — minha tela / a sua pela vez
     n = 0; ultimas, fechou = [], False
     while True:

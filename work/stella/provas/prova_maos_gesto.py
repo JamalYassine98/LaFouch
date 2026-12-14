@@ -1,8 +1,8 @@
-# PROVA (06/12 19:15): o gesto pedido pelo cérebro passa pelas MÃOS (com as travas e o ponteiro) e a câmera não falha calada.
+# PROVA (06/12 19:15): o gesto pedido pelo cérebro passa pelas MÃOS (com as travas e o ponteiro) (a câmera da mesa velha saiu em 14/12).
 import os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, '..', 'robos', 'argus', 'maos'))
-import aparelho, maos, camera
+import aparelho, maos
 
 ok = tot = 0
 def confere(nome, cond):
@@ -32,12 +32,8 @@ confere('diz de onde para onde foi: %r' % r, 'fui de inicio para ajustes' in r)
 a = A('"Apagar": botão de perigo'); r = aparelho.faz(a, {'faz': 'toca', 'texto': 'apagar'})
 confere('a trava das mãos vale para o gesto do cérebro: %r' % r, 'perigo' in r and not a.maos.tocou)
 confere('gesto estranho: recusa', aparelho.faz(A(), {'faz': 'apaga', 'texto': 'x'}) == 'não entendi o gesto pedido')
-C = camera.Camera(Maos(Pg()))
-confere('a câmera guarda o último erro (para o vigia.log)', hasattr(C, 'ultimo_erro') and C.erros == [])
-src = open(aparelho.__file__, encoding='utf-8').read()
-confere('o laço da mesa escreve o erro da câmera no log', "log('câmera: %s'" in src)
 r = aparelho.faz(A(), {'faz': 'olha'})
 confere('os OLHOS dele: a própria tela, com o título e tudo que dá para tocar (a barra de baixo também): %r' % r, r == {'tela': 'inicio', 'textos': ['Reunião', 'Início', 'Ajustes']})
-src_c = open(camera.__file__, encoding='utf-8').read(); src_a = open(aparelho.__file__, encoding='utf-8').read()
-confere('a foto nítida: aparelho em 2× e foto do tamanho do aparelho', aparelho.DPR == 2 and "scale='device'" in src_c and 'device_scale_factor=DPR' in src_a)
+src_a = open(aparelho.__file__, encoding='utf-8').read()
+confere('o aparelho em 2× (a câmera nítida)', aparelho.DPR == 2 and 'device_scale_factor=DPR' in src_a)
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(0 if ok == tot else 1)
