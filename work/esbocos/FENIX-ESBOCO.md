@@ -289,3 +289,4 @@ NÃO está ligado. Perguntar ao dono se essa diferença é aceitável ANTES de l
 - `work/stella/escola/voz/estudos/ouvido_gente.py` repete a conta da língua quatro vezes e carrega o modelo por conta própria.
 - O estúdio ficou um pouco mais lento com a conferência da língua (uma passada a mais no processador) — não medido.
 - A faixa de estudo do PC ainda usa o modelo de pensar do PC? (pergunta sem resposta).
+    · FEITO (14/12 tarde, "Excelente faça tudo"): 1 a tela ao vivo do jeito aprovado (app v715 + regras do vídeo publicados; o APK novo só quando o dono pedir) · 2 F4 pontuação (pontuacao.jsonl) · 3 G3 (o veredito ensina a escada; a voz no placar único; falta a situação 'reclama da voz' para o treino). A SEGUIR: o treino do leitor (teste 2, professor, destilação com nomes/antônimos/pontuação) → tirar a ponte do F3 → os testes do dono.
