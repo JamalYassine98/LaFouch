@@ -314,3 +314,10 @@
 
 ## a sua tela ao vivo para o Argus (parte d)
 - [aprovada] decisão (13/12 15:25 e 16:16 · chat ESBOCO) “Aprovado mas tem um detalhe MUITO importante / Não ta vendo que esse circuito era o detalhe importante???” · fonte: work/esbocos/tela-ao-vivo/ESBOCO.md; o circuito work/esbocos/sessoes-potenciadas/circuito.png
+
+## o leitor da frase na escola (a metodologia do ouvido)
+- [decidida] decisão (13–14/12 · sessão ESBOCO (fênix)) “Dono 13/12: "ele teria que pegar todas as frases corretas; o erro seria ele pegar uma frase incorreta" — a prova aceita todas as gavetas certas (o gabarito _gabarito-1.jsonl).”
+- [decidida] decisão (13–14/12 · sessão ESBOCO (fênix)) “Dono 13/12: "assim ele tem a mesma capacidade inicial" / "no ouvido ele dava o contexto também" / "palavra solta tem um significado, mas uma frase completa tem outro" — base já treinada + aulas com o contexto (escola/treina.py). Medido: pt 67,3%, es 65,7% (hoje a Stella ~18%).”
+- [decidida] decisão (13–14/12 · sessão ESBOCO (fênix)) “Dono 13/12: "a escola é o que forma as ferramentas; a memória guarda o que a Stella sabe" (confirmou "Perfeito é isso mesmo").”
+- [espera] proposta (13–14/12 · sessão ESBOCO (fênix)) “Dono 14/12: "eu quero usar esse leitor para que a minha própria conversa entenda o contexto para decidir a escada de forma inteligente" — o gabarito: o caderno da escada (qual motor resolveu cada pedido); hoje a escada usa a lista de palavras de leitor/regua.py.”
+- [espera] proposta (13–14/12 · sessão ESBOCO (fênix)) “Dono 14/12: "continue os estudos do leitor, precisamos aperfeiçoar ele o quanto antes" — próximos: (1) a conversa de antes (contexto das frases curtas); (2) a escada pelo leitor; (3) lugar fixo do modelo e ligar na Stella (só com o sim dele).”

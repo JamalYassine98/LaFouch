@@ -25,6 +25,20 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
+## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O LEITOR "O QUANTO ANTES" (dono 14/12)
+A outra sessão arrumou a escola (13/12): o material em work/stella/escola/leitor/colheita, o treino em work/stella/escola/treina.py, a
+prova em work/stella/escola/medir.py (medir.separa = a separação única). CONFERIDO no lugar novo (14/12): medir.py = 30,2 · 8,7 · 17,6
+(igual) e treina.py piloto = 54,1 → 59,6 (igual). O modelo bom: a pasta de rascunho da nuvem (treino-es-20261213-1957) — se sumiu, refazer:
+treina.py completo (pt, ~3h30) e depois STELLA_BASE=<o pt> treina.py completo lingua=es (~3h30); STELLA_LOTE=8 na nuvem.
+O PRÓXIMO (dono 14/12: "continue os estudos do leitor, precisamos aperfeiçoar ele o quanto antes"; e "eu quero usar esse leitor para que a
+minha própria conversa entenda o contexto para decidir a escada de forma inteligente"; ele acha que dá para chegar à perfeição):
+ 1. o que já dá sem treino novo: a nota (centro das frases × contexto × vizinho mais perto) afinada na VALIDAÇÃO, nunca na prova;
+ 2. mais aulas: 2ª volta (época) com pt+es juntos; as frases difíceis (as erradas do gabarito) mais vezes;
+ 3. a CONVERSA DE ANTES (as frases curtas: "e o preto?"): falta material com conversa — colher com o Claude só com o sim e o teto do dono;
+ 4. a ESCADA pelo leitor: o gabarito é o caderno da escada (qual motor resolveu cada pedido); hoje: leitor/regua.py (lista de palavras).
+Ligar na Stella, o lugar fixo do modelo e a colheita na memória: só com o sim do dono (texto pronto ao dono em PROPOSTAS, 14/12).
+NA NUVEM, o que roda em segundo plano morre quando a vez acaba: acompanhar sem encerrar (sleep ≤ 595 s por chamada).
+
 ## ONDE PARAMOS — 14/12/2026 madrugada (a 4ª fênix): O LEITOR TREINADO (a metodologia do ouvido)
 FEITO (12–14/12, falas 345+ de PROPOSTAS-DO-DONO-11-12.md): a prova justa (medir.py só conta frases nunca vistas) · o GABARITO das gavetas
 certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em escola/leitor/colheita/_gabarito-1.jsonl (pt lido um a
