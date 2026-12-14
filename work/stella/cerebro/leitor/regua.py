@@ -42,20 +42,8 @@ def mandou_mexer(mensagem):
     return bool(set(_palavras(mensagem)) & set(TOQUE))
 
 
-# ── das consultas (cerebro/fonte/ferramentas.py) ──
-# A PRÉ-CONSULTA (PC 08/12: "o que mudou hoje?" e "quantas telas tem o mapa?" saíram inventadas — o modelo pequeno não pedia a consulta):
-# as perguntas comuns já chegam com o fato que precisam, pelo código (grátis, antes de pensar). Cada uma conta como UMA consulta.
-PRE_CONSULTAS = ((re.compile(r'(mudou|novidade|aconteceu|fizeram|enviad).{0,20}\bhoje\b|\bhoje\b.{0,20}(mudou|fizeram|aconteceu)|\bandamento\b', re.I), 'mudou_hoje', None),
-          # o "botao" é O QUE UM BOTÃO FAZ ("para que serve", "o que faz"): pré-consultar a cada "botão" trazia o histórico das versões
-          # a "por que o botão Salvar sumiu?" e o cérebro tirava dali uma CAUSA inventada ("foi removido nas versões recentes" — prova
-          # 09/12, causa-inventada). Pergunta de causa não tem pré-consulta: sem fonte da causa, a regra é "Não sei a causa, senhor."
-          (re.compile(r'(?=.*\b(bot[aã]o|bot[oõ]es)\b)(?=.*(para\s+que\s+serve|pra\s+que\s+serve|serve\s+para|serve\s+pra|o\s+que\s+(ele\s+|o\s+bot[aã]o\s+)?faz|para\s+que\s+é|pra\s+que\s+é|como\s+funciona))', re.I), 'botao', re.compile(r'bot[aã]o\s+(?:de\s+|do\s+|da\s+)?["“]?([^"”?,.]{1,40})', re.I)),
-          (re.compile(r'\b(telas?|mapa|aprovad[oa]s?|esbo[cç]os?|decid|aprovou|recusou)\b', re.I), 'memoria', None))
-
-
 def ficha(frase):
     """A FICHA DA FRASE, num lugar só: o que a régua diz dela (quem usa cada parte: a escada, o vigia, as consultas)."""
     f = frase or ''
     return {'peso': peso(f), 'mexe_no_codigo': bool(_MEXE.search(f)), 'leve': bool(_LEVE.search(f)),
-            'mandou_mexer': mandou_mexer(f), 'anuncia_gesto': bool(ANUNCIA.search(f)),
-            'consultas': [onde for rx, onde, _ in PRE_CONSULTAS if rx.search(f)]}
+            'mandou_mexer': mandou_mexer(f), 'anuncia_gesto': bool(ANUNCIA.search(f))}

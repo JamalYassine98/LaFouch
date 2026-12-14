@@ -122,14 +122,15 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao'):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
     agora = time.time(); c = {'id': '%s-%d' % (robo, int(agora * 1000)), 'tela': tela, 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
     if estranhos: c['estudar'] = list(estranhos)[:6]
     if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq · Haiku…): o aprender com o uso só conta o que foi PENSADO
-    if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
+    if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]
+    if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
 
@@ -467,6 +468,16 @@ _ENCHE = palavras('agora então entao hein mesmo viu favor pfv aqui cara mano am
 _ULTIMA = {}   # (robô, assunto) → a lição que respondeu da última vez (a VARIAÇÃO não a repete; quem reclama desfaz ESTA)
 
 
+TRABALHO = 'trabalho'   # a categoria da colheita que é PEDIDO DE TRABALHO (olhar uma tela, abrir o Teste, o preço): pede FAZER, não falar
+
+
+def _so_faz(f, l):
+    """O PEDIDO DE TRABALHO NÃO SE RESPONDE COM TEXTO PRONTO (G1, dono 14/12 07:44 "Sim"; "Argus, resume tudo que você avisou hoje" →
+    "Certo, senhor. Desde onde?"): a ficha colhida da categoria trabalho só confirma — quem resolve é a ferramenta, que o cérebro escolhe.
+    O que o DONO ensinou nessa ficha continua valendo (a lição dele não é colhida)."""
+    return f.get('categoria') == TRABALHO and l.get('de') == 'colheita'
+
+
 def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
@@ -482,7 +493,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
     for _, F, p, k in _pedacos(achados):
         boas = []
-        for l, P in (x for f in F for x in R.get(_chave(f['assunto']), ())):
+        for l, P in (x for f in F for x in R.get(_chave(f['assunto']), ()) if not _so_faz(f, x[0])):
             nota, w = max(((len(q & w) / len(w), w) for w in P), key=lambda x: x[0]) if P else (minimo, frozenset())   # sem perguntas: a resposta geral do assunto
             if nota >= minimo: boas.append((nota, l, w))
         if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
@@ -690,7 +701,7 @@ def aprende_do_uso(robo, pedido):
     cru = ''.join(x for x in unicodedata.normalize('NFD', r.lower()) if unicodedata.category(x) != 'Mn')
     if any(n in cru for n in _NAO_SOUBE): return None
     from fonte import ferramentas, confere
-    if ferramentas.antecipa(pedido): return None   # a resposta depende de uma consulta (muda com o dia, com a tela)
+    if any(c.get('consultas') for c in U): return None   # a resposta veio de uma CONSULTA (muda com o dia, com a tela): o caso diz (G1; antes, as palavras)
     limpo = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (pedido or '').strip(), flags=re.I).strip(' ?!.') or pedido
     if not confere.palavras(_sem_numero(r)): return None
     if cortesia(r, pedido): resposta = r   # cortesia: nada além do que foi dito

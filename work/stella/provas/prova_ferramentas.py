@@ -41,16 +41,19 @@ r = pede_stella.conversa('Argus, esta é a minha mãe', 'Início', ['Início'], 
 ok('quando não precisa, não consulta (uma pergunta só)', len(P) == 1 and 'prazer' in r['texto'], (len(P), r))
 ok('a pergunta ensina a consultar e lista as ferramentas', 'CONSULTAR, NÃO INVENTAR' in P[0] and '"mudou_hoje"' in P[0] and '"memoria"' in P[0])
 ok('a ficha ficou curta (o caderno ≤ 1500, o time saiu)', 'O TIME AGORA' not in P[0])
-P.clear(); ROTEIRO[:] = [{'resposta': 'Hoje: o chat único montável e a escada inteligente, senhor.', 'certeza': 0.9}]
+# G1 (dono 14/12 07:44): saiu a PRÉ-CONSULTA por palavras ("tela" levava à memória e o Groq afirmava "sem desvios" sem conferir): o
+# cérebro escolhe a consulta pela lista; o que o LEITOR entendeu da frase inteira vai junto; as consultas usadas voltam (vão ao caso)
+import leitor as _L; _g = _L.gaveta
+P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'confere_tela', 'busca': 'Ajustes'}}, {'resposta': 'Conferi, senhor.', 'certeza': 0.9}]
+_L.gaveta = lambda f, robo, quem='dono': {'situacao': 'olhar-uma-tela', 'oficio': 'argus', 'lingua': 'pt', 'para': 'dono', 'nota': 0.8, 'margem': 0.1}
+pede_stella.ferramentas = ferramentas; _cf = ferramentas.FERRAMENTAS['confere_tela']; ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'Ajustes: 6 diferenças')
+r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
+ferramentas.FERRAMENTAS['confere_tela'] = _cf; _L.gaveta = _g
+ok('"confere a tela": nenhuma pré-consulta por palavras; o leitor diz o que a frase pede e o cérebro escolhe a ferramenta', 'O QUE A FRASE PEDE' in P[0] and 'olhar uma tela' in P[0] and 'O QUE ACHOU' not in P[0] and not any('pré-consulta' in c for c in r['caminho']), (P[0][-400:], r['caminho']))
+ok('…e a resposta diz as consultas que usou (o caso as guarda: resposta de consulta não vira pronta)', r.get('consultas') == ['confere_tela'], r.get('consultas'))
+P.clear(); ROTEIRO[:] = [{'resposta': 'Hoje: o chat único, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, o que mudou hoje?', 'Início', ['Início'], [])
-ok('A PRÉ-CONSULTA (PC 08/12): "o que mudou hoje?" já chega com o que mudou, sem o modelo pedir', len(P) == 1 and 'O QUE ACHOU' in P[0] and 'mudou_hoje' in P[0] and any('pré-consulta mudou_hoje' in c for c in r['caminho']), (len(P), r['caminho']))
-P.clear(); ROTEIRO[:] = [{'resposta': 'O mapa tem 57 telas, senhor.', 'certeza': 0.9}]
-r = pede_stella.conversa('Argus, quantas telas aprovadas tem o mapa?', 'Início', ['Início'], [])
-ok('"quantas telas tem o mapa?" já chega com a memória (o mapa)', len(P) == 1 and 'consulta' in P[0] and any('pré-consulta memoria' in c for c in r['caminho']), r['caminho'])
+ok('sem o leitor (a nuvem): nada é antecipado — a pergunta vai com a lista das ferramentas', len(P) == 1 and 'O QUE ACHOU' not in P[0] and '"mudou_hoje"' in P[0], (len(P), r['caminho']))
 ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno as copiava)', 'Não consegui abrir o Android. Sem ele' not in pede_stella._ficha('x') and 'Conferido.' in pede_stella._ficha('x'))
-# PC 09/12 causa-inventada: "por que o botão Salvar sumiu?" pré-consultava o "botao" e o histórico das versões virava causa inventada
-ok('pergunta de CAUSA ("por que o botão Salvar sumiu?") não pré-consulta o botao', ferramentas.antecipa('Argus, por que o botão Salvar sumiu dos Ajustes?') == [])
-ok('"para que serve o botão…" e "o que faz o botão…" continuam pré-consultando o botao', [c['onde'] for c in ferramentas.antecipa('Argus, para que serve o botão + redondo ao lado do título?')] == ['botao'] and [c['onde'] for c in ferramentas.antecipa('Argus, o que faz o botão Exportar?')] == ['botao'])
-ok('uma ordem ("conserta o botão Salvar") não pré-consulta', ferramentas.antecipa('Argus, conserta o botão Salvar') == [])
 ok('a RESPOSTA VIVA é uma consulta como as outras (limpeza 10/12: um mecanismo só): "onde_estou" diz o corpo e a versão, e o cérebro também pode consultá-la', 'onde_estou' in ferramentas.lista() and ferramentas.consulta({'onde': 'onde_estou', 'busca': ''}).startswith('Estou no PC') and ferramentas.viva('onde estou').startswith('Estou no PC') and ferramentas.viva('zebra azul') is None)
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

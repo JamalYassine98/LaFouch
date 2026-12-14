@@ -168,6 +168,14 @@ PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
+def _o_que_pede(mensagem):
+    """a situação que o leitor leu na frase (com certeza, pela régua) — ou None (dúvida, sem o leitor: a nuvem)"""
+    try:
+        sys.path.insert(0, casa.cerebro()); import leitor; g = leitor.gaveta(mensagem, 'argus')
+        return g and g['situacao'].replace('-', ' ')
+    except Exception: return None
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
@@ -225,17 +233,18 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # FATOS + o rascunho dele e DECIDE, começando no degrau que a rota escolhe (11/12: o modelo de pensar do PC saiu da conversa)
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
-    for c in [c for c in ferramentas.antecipa(mensagem) if not quais or c['onde'] in quais]:   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)
-        n_cons[0] += 1; res = ferramentas.consulta(c, 'argus', quais); achou.append(res); caminho.append('pré-consulta %s "%s"' % (c['onde'], c['busca'][:40]))
-        p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c['onde'], c['busca'][:60], res)
-              + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda com isto, ou peça mais UMA consulta se ainda faltar.'))
+    usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
+    lido = _o_que_pede(mensagem)
+    if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o leitor leu a frase inteira — no lugar da pré-consulta por palavras soltas
+        p += ('\n\nO QUE A FRASE PEDE (o leitor entendeu a frase inteira; é a situação da colheita): "%s". Se é um TRABALHO (conferir, '
+              'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % lido)
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         r = pensa_(p); caminho += r['caminho']
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
-        n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais)
+        n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde')))
         achou.append(res); caminho.append('consultou %s "%s"' % (c.get('onde'), str(c.get('busca') or '')[:40]))
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))
@@ -263,6 +272,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto,
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou,
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

@@ -140,17 +140,6 @@ def viva(nome, robo='argus'):
     except Exception: return None
 
 
-def antecipa(mensagem):
-    """as consultas que a pergunta comum já pede → [{'onde', 'busca'}] (no máximo MAX_CONSULTAS)."""
-    m = str(mensagem or ''); out = []
-    sys.path.insert(0, casa.cerebro()); from leitor import PRE_CONSULTAS   # A RÉGUA DA FRASE mora no leitor (13/12)
-    for rx, onde, alvo in PRE_CONSULTAS:
-        if not rx.search(m): continue
-        b = (alvo.search(m).group(1).strip() if alvo and alvo.search(m) else re.sub(r'^\W*\w+[,:]\s*', '', m))[:120]
-        out.append({'onde': onde, 'busca': b})
-    return out[:MAX_CONSULTAS]
-
-
 def lista(quais=None):
     """a frase das ferramentas para a pergunta (só as que o robô usa)."""
     return '; '.join('"%s" = %s' % (n, FERRAMENTAS[n][0]) for n in (quais or FERRAMENTAS) if n in FERRAMENTAS)

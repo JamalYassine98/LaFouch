@@ -190,3 +190,10 @@ DESCE_CADA (10, pela conta da frase — escada.desce_agora, não sorte) experime
 · rota: na vez de descer, começa um degrau abaixo do menor gasto. · modelo_sessao (os olhos): desce com experiência firme (10+ vezes, 90%+ —
 a experiência VIVIDA, escada._vividas, que trocou o _conferidas) ou na vez de descer. Travas: prova_escada_inteligente 23/23.
 Fica para depois: a tarefa simples acorda a sessão inteira do Argus (a leitura toda) · o _fecha anotar "terminou sem mudar nada" (sem quem use ainda).
+FEITO · C (14/12 04:1x–07:0x): o leitor treinado na conversa (entende.gaveta, no processador; a régua da dúvida; o "para quem"; a memória
+pergunta a ele primeiro) e a COLHEITA NA MEMÓRIA VIVA (9.277 fichas, 96.618 lições). Testado na mesa: "boa noite, já vou deitar" → da memória em 1 s.
+FEITO · G1 (14/12 07:44 "Sim"): O PEDIDO DE TRABALHO VAI À FERRAMENTA — a lição colhida da categoria "trabalho" não responde (aprende._so_faz:
+a do dono continua); o que o LEITOR entendeu da frase inteira vai ao cérebro ("O QUE A FRASE PEDE"), que escolhe a ferramenta; SAIU a
+pré-consulta por palavras (regua.PRE_CONSULTAS, ferramentas.antecipa); o caso guarda as consultas que a resposta usou e o aprender com o uso
+não guarda resposta de consulta (no lugar de adivinhar pelas palavras). Provas: aprende 139, ferramentas 20, argus_chama_olho 26,
+varios_passos 13 + as do cérebro iguais. FALTA testar na mesa. A SEGUIR (o dono decide): G2 (a escola com um método só) · G3 (uma lição ensina todas).

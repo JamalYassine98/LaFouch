@@ -295,4 +295,9 @@ v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and su
 r = A.pronta('argus', 'Bom dia Argus')['resposta']; A.desaprende('argus', 'Bom dia Argus')
 fora = [l for l in A._le('licoes.jsonl') if l.get('estado') == 'aposentada']
 v((r == 'Bom dia, senhor.' and not fora) or [l['resposta'] for l in fora] == [r], 'a reclamação aposenta a colhida que saiu; a do dono ninguém tira (%s · %s)' % (r, [l['resposta'] for l in fora]))
+# G1 (dono 14/12 07:44): o PEDIDO DE TRABALHO não se responde com texto colhido ("resume os avisos de hoje" → "Certo, senhor. Desde onde?")
+A.colhe([{'area': 'argus', 'lingua': 'pt', 'para': 'dono', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho', 'colhido': {'jeitos': ['confere essa tela'], 'respostas': ['Vou olhar, senhor.']}}])
+v(A.pronta('argus', 'confere essa tela', conta=False) is None, 'a ficha colhida de TRABALHO não responde com texto pronto: vai ao cérebro (a ferramenta)')
+A.ensina_pronta('argus', 'confere essa tela', 'Abrindo a conferência, senhor.') if hasattr(A, 'ensina_pronta') else None
+v(not hasattr(A, 'ensina_pronta') or (A.pronta('argus', 'confere essa tela', conta=False) or {}).get('resposta') == 'Abrindo a conferência, senhor.', 'o que o DONO ensinou nessa ficha continua valendo')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
