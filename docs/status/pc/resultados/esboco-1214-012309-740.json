@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-012309-740": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A limpeza dos casos de queda rodou uma vez. Os 20 casos de queda ficaram marcados como \"ninguém\" e saíram da fila de estudo. Ela tinha 233 itens depois da limpeza. Não consegui confirmar de onde veio o número 252 de antes. — TÉCNICO: O olho ESBOCO (haiku) rodou `corrige_quedas.py` uma única vez, sem mudar nenhum arquivo. O script imprimiu:",
+ "fim": "2026-12-14 01:25:38",
+ "conferencia": "o sonnet NÃO confirmou os números (19, 20, 233, 252)"
 }
