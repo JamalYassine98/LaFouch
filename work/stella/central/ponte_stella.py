@@ -523,7 +523,17 @@ def fora(CX):
     except Exception: return False
 
 
-def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
+EM_CURSO = globals().get('EM_CURSO') or {'n': 0}   # as conversas sendo atendidas AGORA (o plantão não recomeça no meio de uma — mesa 14/12 12:06)
+
+
+def conversa(CX, doc, robo, pensa=None, log=print, tok=None):
+    """(a conversa em curso fica contada em EM_CURSO enquanto é atendida: o plantão espera ela acabar para recomeçar)"""
+    EM_CURSO['n'] += 1
+    try: return _conversa(CX, doc, robo, pensa, log, tok)
+    finally: EM_CURSO['n'] -= 1
+
+
+def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
     """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
     (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
     d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
@@ -673,12 +683,25 @@ def laco(CX, ff, log=print):
             open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         except Exception: pass
     log('ponte da Stella ligada')
+    threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o leitor e a memória
     while True:
         try:   # a ponte se atualiza sozinha (o plantão traz o Argus novo a cada 5 min): cada volta usa o código de agora
             import importlib, ponte_stella as P; guarda = P._TOK; importlib.reload(P); P._TOK.update(guarda)   # o crachá continua (não pede um novo a cada volta)
             if P.ciclo is not ciclo: P.ciclo(CX, ff, log); time.sleep(P.espera()); continue
         except Exception as e: log('ponte (recarregar): %s' % str(e)[:200])
         ciclo(CX, ff, log); time.sleep(espera())
+
+
+def aquece(CX, log=print):
+    """A PONTE LIGA QUENTE (mesa 14/12 12:18–12:29: a 1ª mensagem depois de religar levava 14–16 s antes de pensar — o leitor ligando e o
+    mapa das fichas sendo lido do zero): ao ligar, o leitor, o mapa das fichas e os casos do Argus já ficam prontos, ao lado."""
+    t = time.time()
+    try:
+        import vigia; ap = vigia._aprende(CX)
+        sys.path.insert(0, casa.cerebro()); import leitor; leitor.ligado()
+        if ap: ap._mapa_fichas(); ap.casos('argus')
+        log('a ponte está quente (o leitor e a memória prontos) em %.1f s' % (time.time() - t))
+    except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 
 def ciclo(CX, ff, log):

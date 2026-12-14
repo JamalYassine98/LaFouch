@@ -139,8 +139,9 @@ def atualiza_argus():
     # NUNCA no meio de um trabalho do Argus no PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
     # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
     mudou = [_conteudo(f) for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
-    atualiza_argus.pendente = recomeco(mudou, T._RODANDO) == 'espera'
-    if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho em curso terminar', flush=True); return
+    ps_ = sys.modules.get('ponte_stella'); conversando = bool(ps_ and (getattr(ps_, 'EM_CURSO', None) or {}).get('n'))   # NEM no meio de uma CONVERSA (mesa 14/12 12:06: o recomeço matou a dos óculos redondos)
+    atualiza_argus.pendente = recomeco(mudou, T._RODANDO or conversando) == 'espera'
+    if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho%s em curso terminar' % (' e a conversa' if conversando else ''), flush=True); return
     if mudou and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
         os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])

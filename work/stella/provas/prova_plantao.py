@@ -400,6 +400,10 @@ if S:
     caso('21 o toque MANDADO no chat vai à tela do dono (mesa 14/12 10:34: não mais "as mãos ficam na Reunião")', rt.get('maos') == [['toca', 'Impressora']] and 'Reunião' not in rt['texto'] and rt['texto'].startswith('Indo à sua tela'))
     rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'O que tem na impressora?', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
     caso('21 sem ordem de mexer, nada vai à tela do dono', not rn.get('maos'))
+    _VIU = []
+    def _OLHA(msg, hist): _VIU.append(PS.EM_CURSO['n']); return {'texto': 'Certo, senhor.', 'degrau': 'Groq', 'caminho': []}
+    PS.conversa(CX8, {'dados': {'texto': 'Argus, contando?', 'lugar': 'sala'}}, 'argus', pensa=_OLHA)
+    caso('21 a conversa em curso fica CONTADA (o plantão não recomeça no meio dela — mesa 14/12 12:06) e sai ao terminar', _VIU == [1] and PS.EM_CURSO['n'] == 0)
     # o aparelho do olho ABERTO (o dono olhando a câmera dele no escritório, dono 14/12 10:50): o toque vai às mãos dele, não à tela do dono
     import types, queue, threading
     _fila = queue.Queue(); _ap = types.ModuleType('aparelho'); _ap.escritorio_aberto = lambda: {'pedidos': _fila, 'tela': {'tela': 'ajustes', 'textos': ['Ajustes', 'Impressora Nenhuma']}}
