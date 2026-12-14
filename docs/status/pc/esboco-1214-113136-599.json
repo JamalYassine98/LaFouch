@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-113136-599",
+ "papel": "ESBOCO",
+ "tarefa": "Dois passos, sem rodar git pull nem mexer em arquivos: (1) PARAR o estudo longo que está rodando (estudo-1797258295872, o treino 'tudo' — o dono pediu para parar): python3 -c \"import sys; sys.path[:0]=['work/stella/central','work/stella']; import estuda, casa; print(estuda.pede_parar(casa.pc_central(), 'ESBOCO (dono 11:30)'))\" — espere uns 20 s e confira em /mnt/d/Stella/central/resultados/estudo-1797258295872.json que o estado virou parado. (2) Pedir o ENSAIO na placa, com o commit do main escrito aqui: python3 -c \"import sys; sys.path[:0]=['work/stella/central','work/stella']; import estuda, casa; print(estuda.pede(casa.pc_central(), {'commit': 'e5d4d77ee9f77beb2d6f51aaeddb2a38206e2040', 'script': 'work/stella/escola/treina.py', 'args': ['ensaio'], 'materia': 'leitor', 'quem': 'ESBOCO', 'porque': 'os dois testes de 5 min do dono: o leitor de hoje como base'}))\" — diga o id e o estado do estudo parado.",
+ "commit": "e5d4d77ee9f77beb2d6f51aaeddb2a38206e2040",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 11:31:36",
+ "modelo": "sonnet"
+}
