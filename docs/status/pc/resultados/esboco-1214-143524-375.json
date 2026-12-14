@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-143524-375": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Mandei a publicação das regras da nuvem no Teste. O sistema não devolveu o código de resposta, então não confirmo que foi aceita. Confira na aba Actions do GitHub se apareceu uma execução de publicar-nuvem. — TÉCNICO: O olho esboco (haiku) disparou `gh api -X POST … publicar-nuvem.yml/dispatches` com o_que regras, onde teste e ramo main. Saiu vazio, sem erro e sem bloqueio, o que indica aceite (204), mas o código HTTP não foi visto. A conferência reprovou por \"não apoiada na fonte\" e \"número sem fonte: 204\", porque a resposta do GitHub não está em arquivo. Nenhum arquivo foi mudado. Não repeti o disparo.",
+ "fim": "2026-12-14 14:37:19",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py); número sem fonte (204): confirme no degrau de cima e rode de novo com --compara"
 }
