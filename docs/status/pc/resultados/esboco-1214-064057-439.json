@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-064057-439": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O leitor não foi instalado na conversa. O computador barrou o primeiro passo da instalação, e neste modo ninguém pode aprovar. Nada foi mudado. — TÉCNICO: O olho ESBOCO (sonnet) achou o python do plantão, `/home/jamal/.argus/venv/bin/python`, pelo processo `plantao.py`. A memória antes da instalação era 31Gi no total e 25Gi livres, com swap zerada. O `pip install torch` pelo índice só de processador foi barrado por pedir aprovação, e não contornei. Não rodei o `pip install sentence-transformers`, o `pip show`, a conferência do `leitor.gaveta` nem a memória depois. Não mudei nenhum arquivo, não religuei o plantão e não houve commit. O `confere.py` deu \"passou: false\", porque a resposta não se apoia num arquivo. Precisa do dono: liberar `pip install` nesse venv para o modo sem janela. Ou rodar à mão no PC, nesta ordem, com o python `/home/jamal/.argus/venv/bin/python`: `-m pip install torch --index-url https://download.pytorch.org/whl/cpu` e depois `-m pip install sentence-transformers`. Depois, é só pedir a conferência.",
+ "fim": "2026-12-14 06:42:26",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md)"
 }
