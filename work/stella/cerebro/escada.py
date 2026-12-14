@@ -461,7 +461,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
                     return {'resposta': r, 'degrau': d['nome'], 'caminho': caminho + [d['nome'] + ': resolveu'], 'gasto': g}
                 caminho.append('%s: não resolveu (%s) — sobe' % (d['nome'], str(r)[:80]))
             except Pula as e: caminho.append('%s: pulado (%s)' % (d['nome'], e)); culpa(d['nome'], e)
-            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler — sobe' % d['nome']); falhou(d['nome'])
+            except (ValueError, KeyError): caminho.append('%s: resposta que não deu para ler (%r) — sobe' % (d['nome'], (locals().get('txt') or '')[:160])); falhou(d['nome'])   # o que veio, para achar a causa (14/12 13:34)
         if ate and d['nome'] == ate and not ordem: break
     return {'resposta': None, 'degrau': None, 'caminho': caminho, 'ultima': ultima, 'gasto': g}   # ultima = (a última resposta que deu para ler, o degrau): sem certeza
 
