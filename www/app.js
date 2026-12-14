@@ -1284,7 +1284,6 @@
   function tvResumo() { // o resumo da linha em Ajustes
     if (TV.estado === 'esperando') return 'Código';
     if (TV.estado === 'testando') return 'Testando · ' + TV.passo + ' de ' + TV.total;
-    if (TV.estado === 'sessao') return TV.quem + ' na mesa';
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
@@ -1307,27 +1306,10 @@
       (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
       '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
   }
-  // A PORTA DA SESSÃO (Mesa; dono 05/12 18:41: "ferramenta interna"): SEM TELA. O aparelho de uma sessão (ou do Argus no PC) entra
-  // chamando window.__lfMesa.entra(código, quem) — só no LaFouch Teste. A porta é a salaEntra (o crachá da sala, 1 h, uma geração por
-  // sessão — regra já no ar); o app troca o crachá pelo login (signInWithCustomToken) e guarda só a chave curta, nunca senha. Depois,
-  // o mesmo pedido de entrada na sincronização de sempre: chega no celular do dono e ELE aprova.
   var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} };   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
+  var TV_OLHAR = { ate: 0, quem: '', marca: '', ultimo: 0, indo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
   var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
   function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function tvSessaoEntra(cod, quem) {
-    if (!/^[0-9]{6}$/.test(String(cod)) || TV_SESSOES.indexOf(quem) < 0) return Promise.reject(new Error('código ou sessão inválidos'));
-    var fn = 'https://southamerica-east1-' + CANAL.nuvem.p + '.cloudfunctions.net/salaEntra';
-    return fetch(fn, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: String(cod), sessao: quem }) })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.motivo) || 'porta'); return j; }); })
-      .then(function (j) {
-        return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + CANAL.nuvem.k, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: j.token, returnSecureToken: true }) })
-          .then(function (r) { return r.json(); }).then(function (t) {
-            S.nuvem.rt = t.refreshToken; S.nuvem.email = ''; S.nuvem.equipe = quem; nvGuardaTok(t.idToken); saveSoon();   // a conta da sessão: sem e-mail, só o crachá
-            tvPara(); tvMuda({ estado: 'sessao', codigo: String(cod), quem: quem, vence: +j.vence || Date.now() + TV_HORA });
-            return { ok: true, quem: quem, ate: tvHora(TV.vence) };
-          });
-      });
-  }
   var tvJn = null;
   function tvJanela() {
     if (tvJn) { tvJn.corpo.innerHTML = tvCorpo(); return; }
@@ -1341,8 +1323,8 @@
       return;
     }
     var b = 'TESTE · v' + APP_BUILD;
-    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : TV.estado === 'sessao' ? b + ' · ' + TV.quem + ' NA MESA' : b;
-    f.classList.toggle('tvSesOn', TV.estado === 'sessao');
+    var olha = TV_OLHAR.laco && !TV_VEZ.de ? ' · ' + (TV_OLHAR.quem || 'CLAUDE') + ' OLHANDO A SUA TELA' : '';   // 'olhar' (14/12): o dono sempre sabe
+    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : olha || ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
@@ -1352,7 +1334,7 @@
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
   // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
   function tvGuarda() {
-    var viva = (TV.estado === 'esperando' || TV.estado === 'testando' || TV.estado === 'sessao') && TV.codigo;
+    var viva = (TV.estado === 'esperando' || TV.estado === 'testando') && TV.codigo;
     var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '' } : null;
     if (JSON.stringify(S.tvMesa || null) !== JSON.stringify(novo)) { S.tvMesa = novo; saveSoon(); }
   }
@@ -1360,7 +1342,7 @@
     var m = S.tvMesa;
     if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
-    if (m.estado !== 'sessao') tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
+    tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
   function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') { tvOlhoSai(); TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} }; } cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
@@ -1507,6 +1489,17 @@
       e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
     }).then(function () { e.blur(); return tvOlhoJeito(''); });   // escreveu, solta o campo: com o cursor lá o teclado do dono subia a cada fala que chegava (09/12)
   }
+  // SOBE UMA FOTO DA SALA (a ordem 'foto' e o quadro do 'olhar'): do jeito do próprio Firebase (multipart: os dados da foto + a foto) —
+  // só o cabeçalho não leva o tipo, e a regra pede image/jpeg (o mesmo jeito do Argus no PC, motor/aovivo.py, já provado na nuvem de teste)
+  function tvSobeFoto(cam, jpg) {
+    var bin = atob(jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
+      '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
+    return relConta().then(function (c) {
+      return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
+        method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
+    }).then(relResposta);
+  }
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
@@ -1549,18 +1542,13 @@
     foto: function (o) {
       var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto, p = tvSozinha(o.sessao) ? cmdFoto(o.sessao) : F && F.tela ? F.tela() : cmdRetrata();
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
-      return p.then(function (r) {
-        var bin = atob(r.jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-        // do jeito do próprio Firebase (multipart: os dados da foto + a foto) — só o cabeçalho não leva o tipo, e a regra pede image/jpeg
-        // (o mesmo jeito do Argus no PC, work/stella/robos/argus/motor/aovivo.py, já provado na nuvem de teste)
-        var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
-          '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
-        return relConta().then(function (c) {
-          return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
-            method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
-        }).then(relResposta).then(function () { return { foto: cam }; });
-      });
+      return p.then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; });
     },
+    // OLHAR A TELA DO DONO (dono 14/12 13:42: "assim você vê o que eu vejo e o Argus também" — um só para todos os robôs): quem manda
+    // 'olhar' passa a receber a TELA DELE como ela está (a mesma foto da ordem 'foto' com a vez: o PixelCopy do LfFoto; sem ele, o motor
+    // da WebView) — um quadro novo a cada mudança da tela (no máximo 1 a cada 1,5 s), sempre no mesmo lugar (salas/<c>/fotos/dono-tela.jpg),
+    // por 30 s; quem quer continuar olhando manda 'olhar' de novo. Sem pedido, nada é tirado. Não toca nada e não precisa da vez.
+    olhar: function (o) { TV_OLHAR.ate = Date.now() + 30000; TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa(); return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' }; },
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
@@ -1600,6 +1588,21 @@
   // dele e a faixa diz "<SESSÃO> NA SUA TELA" — até 'solta', o dono tirar (a janela Mesa: "Tirar da minha tela"), ela sair da mesa ou
   // ficar 2 min sem ordem com alguém esperando. O sim vale para UMA vez. TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
   var TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
+  // o quadro da tela do dono (TV_FAZ.olhar): a cada 1 s confere se a tela mudou; mudou (ou ainda não foi nenhum) e já passou 1,5 s do
+  // último = tira e sobe por cima do anterior. Acabou o prazo, para sozinho (e a faixa volta).
+  function tvOlharAnda() {
+    if (TV_OLHAR.laco) return;
+    TV_OLHAR.laco = setInterval(function () {
+      if (Date.now() > TV_OLHAR.ate || !TV.codigo) { clearInterval(TV_OLHAR.laco); TV_OLHAR.laco = null; TV_OLHAR.marca = ''; tvFaixa(); return; }
+      var m = (S.view || '') + '|' + scrollY + '|' + document.querySelectorAll('*').length + '|' + ((document.activeElement || {}).value || '').length;
+      if (TV_OLHAR.indo || (m === TV_OLHAR.marca) || Date.now() - TV_OLHAR.ultimo < 1500) return;
+      TV_OLHAR.indo = true; TV_OLHAR.marca = m;
+      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+      (F && F.tela ? F.tela() : cmdRetrata()).then(function (r) { return tvSobeFoto('salas/' + TV.codigo + '/fotos/dono-tela.jpg', r.jpg); })
+        .then(function () { TV_OLHAR.ultimo = Date.now(); }, function () { TV_OLHAR.marca = ''; })
+        .then(function () { TV_OLHAR.indo = false; });
+    }, 1000);
+  }
   function tvSozinha(ses) { return cmdLiga() && TV_VEZ.de !== ses; }   // a sessão trabalha no cômodo dela (o dono fica onde está)
   // quem tinha a vez sai da tela do dono (o olho dele também; o "sim" do dono valia para aquela vez só) e entra o primeiro da fila a
   // quem o dono JÁ DEU a vez — sem o "Pode ›" dele ninguém entra (dono 09/12 19:51: a vez não pode depender só da palavra na mesa)
@@ -1731,12 +1734,9 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
-    ACT.tvTeste = function () { if (TV.estado !== 'sessao' && (TV.estado === 'desligado' || TV.estado === 'terminado')) tvNovaSala(); tvJanela(); };
+    ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado') tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
-    // a ferramenta interna da sessão (sem tela): entrar, entrar na sincronização e sair
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
-    window.__lfMesa = { entra: tvSessaoEntra, sincroniza: function () { return ACT.syncentra(); },
-      sai: function () { S.nuvem.rt = ''; S.nuvem.equipe = ''; saveSoon(); tvMuda({ estado: 'desligado', quem: '', erro: '' }); } };
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
     ACT.tvCopia = function () {
@@ -2974,9 +2974,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 713;
+  var APP_BUILD = 714;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.17'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.18'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

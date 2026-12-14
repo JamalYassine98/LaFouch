@@ -3248,7 +3248,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
 .tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
 .tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* ação em texto, sem caixa (ex.: "Fechar mesa") */
-#canalFaixa.tvSesOn{background:var(--ok);color:var(--bg)}
+
 .tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
 .tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* O OLHO de cada sessão (Fila 145, aprovada 08/12 noite; work/esbocos/camera-construindo v2 + v3.1) — só no LaFouch Teste, só com a
