@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-090634-930": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A marca de \"erro\" das broncas de entender entrou na memória viva: 27 fichas ficaram marcadas, e nenhuma ficha ou lição nova foi criada. Tudo conferido. — TÉCNICO: O olho ESBOCO (sonnet) rodou `estudo.junta_colheita` uma vez, sem mudar código e sem commit. As duas linhas saíram assim: `0 0` e `fichas com erro: 27`. O `confere.py` pediu para subir de degrau, e o opus conferiu só lendo:",
+ "fim": "2026-12-14 09:09:05",
+ "conferencia": "o opus confirmou os números (27)"
 }
