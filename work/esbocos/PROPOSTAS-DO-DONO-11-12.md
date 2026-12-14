@@ -1439,3 +1439,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > me passa o passo a passo pq voce passou errado
 > me passa o passo a passo pq voce passou errado pro cerébro
 > (print: D:\Stella\cerebro\leitor não existe — "O sistema não pode encontrar o caminho especificado")
+> (print: dir de D:\Stella\cerebro — os arquivos da meia soltos ali, model.safetensors 556.109.672 bytes, sem as partes)
