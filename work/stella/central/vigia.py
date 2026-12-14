@@ -215,6 +215,24 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
 
 
+def no_jeito(ap, robo, texto, pr, log=print):
+    """A FICHA ÚNICA (0b, dono 14/12 14:00): a memória achou uma resposta COLHIDA PARA TODOS que este robô ainda não disse no jeito dele —
+    o motor a reescreve UMA vez com a ficha de personalidade dele (casa.personalidade) e ela vira lição dele (aprende.no_jeito): daí em
+    diante sai da memória, sem motor. Sem motor agora = None (a pergunta segue o caminho de sempre: o cérebro pensa)."""
+    sys.path.insert(0, casa.cerebro()); import escada
+    q = ('QUEM VOCÊ É (a sua ficha de personalidade):\n%s\n\nA memória tem esta resposta, escrita para TODOS os robôs: "%s". Diga a MESMA '
+         'ideia no SEU jeito, para quem fala com você (até 2 frases curtas, na mesma língua dela). Responda SÓ com JSON: {"resposta": "…"}.'
+         '\n\nA frase a que ela responde: "%s"' % (casa.personalidade(robo), pr['texto_cru'], texto[:300]))
+    try:
+        r = escada.soma(q, aceita=lambda j: isinstance(j.get('resposta'), str) and j['resposta'].strip(), prazo=30)
+        j = r.get('resposta') or {}
+        if not j.get('resposta'): return None
+        ap.no_jeito(robo, pr['crua'], j['resposta'])
+        log('a ficha única: a resposta colhida "%s" agora é do %s no jeito dele (%s)' % (pr['texto_cru'][:60], robo, r.get('degrau')))
+        return {'resposta': j['resposta'].strip(), 'licao': pr['crua']}
+    except Exception as e: log('a ficha única (segue para o cérebro): %s' % str(e)[:160]); return None
+
+
 def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=()):
     """A ESCADA ESCOLHE O MOTOR DE PENSAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando
     ela não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas
@@ -325,6 +343,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto)
             except Exception as e: pr = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
+            if pr and pr.get('crua'): pr = no_jeito(ap, QUEM.lower(), texto, pr, log)   # a ficha única: a colhida de todos sai no jeito dele (uma vez)
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar'],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto')}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')
@@ -351,7 +370,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
-        else: diz('Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.')
+        else: diz(casa.sem_motor(QUEM.lower())); rp['espera_motor'] = True   # A FICHA ÚNICA (14/12): sem motor, ele diz o da ficha; no chat a pergunta espera um motor (ponte_stella)
         if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
             diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))   # no CHAT, quem entrega é a ponte (ponte_stella.responde)
         if rp.get('chama') and S is not None:   # na MESA: o Argus chamou o olho certo e a resposta chega na mesa quando a sessão conferir

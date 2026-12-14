@@ -93,8 +93,9 @@ def _mapa_licoes(robo):
         if l.get('assunto'):
             k = _chave(l['assunto']); assunto.setdefault(k, []).append(i)
             if l.get('resposta'): resp.setdefault(k, []).append((l, [w for w in (_pal(x) for x in l.get('perguntas') or []) if w]))
+    no_jeito = {l['de_colhida'] for l in V if l.get('de_colhida')}   # as colhidas que este robô já disse no JEITO DELE (no_jeito): a dele vale, a crua sai
     for l in L:   # A COLHIDA (a colheita, 12/12) vale SÓ como resposta pronta: fora do texto que o motor lê, da busca e das listas
-        if l.get('estado') == 'colhida' and l.get('resposta') and l.get('assunto') and _de_quem(l, robo): resp.setdefault(_chave(l['assunto']), []).append((l, []))
+        if l.get('estado') == 'colhida' and l.get('resposta') and l.get('assunto') and _de_quem(l, robo) and l.get('texto') not in no_jeito: resp.setdefault(_chave(l['assunto']), []).append((l, []))
     M = {'V': V, 'pal': pal, 'por': por, 'assunto': assunto, 'resp': resp, 'dono': [i for i, l in enumerate(V) if l.get('de') == 'dono']}
     _MAPA[('licoes', robo)] = (v, M)
     if len(_PAL) > 4 * (sum(len(x[1].get('V', ())) + len(x[1].get('A', ())) for x in _MAPA.values()) + 1000): _PAL.clear()   # não cresce sem fim
@@ -570,6 +571,11 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
         return str(v or '')
     pedacos = [re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas]
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
+    # A FICHA ÚNICA (0b, dono 14/12 14:00): a resposta COLHIDA para todos que este robô ainda não disse no jeito dele não sai crua — volta
+    # como 'crua' (quem chama a passa pela ficha uma vez e guarda: no_jeito); juntada com outros pedaços, a memória não responde (vai pensar)
+    crua = [l for l in usadas if l.get('estado') == 'colhida' and l.get('robo') != robo and casa.personalidade(robo)]
+    if crua and len(usadas) > 1: return None
+    if crua: return {'resposta': None, 'crua': crua[0], 'texto_cru': pedacos[0], 'licao': crua[0]}
     texto = junta(pedacos, {'lingua': _lingua(pergunta)})
     if not texto: return None   # os pedaços são de línguas diferentes: a memória não mistura — vai pensar
     if conta:
@@ -590,6 +596,19 @@ from leitor import junta, lingua as _lingua
 _USOS = {}      # (ofício, texto) → vezes ainda não gravadas
 _DESDE = [0]    # quando a primeira dessas contagens chegou
 JUNTA, ESPERA = 20, 600
+
+
+def no_jeito(robo, colhida, resposta):
+    """A COLHIDA NO JEITO DO ROBÔ (a ficha única, 0b, dono 14/12 14:00: "o novo que deu certo vira memória"): a resposta colhida para
+    todos, que o motor reescreveu UMA vez com a ficha de personalidade deste robô, vira lição DELE no mesmo assunto (de='ficha'; a crua
+    sai do caminho dele: _mapa_licoes). Daí em diante a memória responde no jeito dele, sem motor."""
+    resposta = (resposta or '').strip()[:400]
+    if not resposta: return None
+    L = _le('licoes.jsonl')
+    if any(l.get('robo') == robo and l.get('de_colhida') == colhida.get('texto') for l in L): return None   # já está no jeito dele
+    l = {'robo': robo, 'texto': resposta, 'de': 'ficha', 'estado': 'provada', 'assunto': colhida['assunto'], 'perguntas': [], 'resposta': resposta,
+         'de_colhida': colhida.get('texto'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    L.append(l); _grava('licoes.jsonl', L); return l
 
 
 def _usou(L):
@@ -749,7 +768,7 @@ def aprende_do_uso(robo, pedido):
     if not k: return None
     C = casos(robo)
     if any(c.get('veredito') == 'ruim' and _pedido(c.get('pedido')) == k for c in C): return None
-    vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') != 'Memória']
+    vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') not in ('Memória', NINGUEM)]   # (sem motor = não pensou: nunca vira resposta)
     U = vezes[-APRENDE_EM:]
     if len(U) < APRENDE_EM: return None
     r = (U[-1].get('resposta') or '').strip()
@@ -784,13 +803,16 @@ def desaprende(robo, pedido):
     try: P = _pedacos(_achados(pedido, robo))
     except Exception: P = None
     alvo = _ULTIMA.get((robo, P[0][3])) if P else None
-    if not alvo or alvo.get('de') not in ('uso', 'colheita'): return None
-    L = _le('licoes.jsonl')
+    if not alvo or alvo.get('de') not in ('uso', 'colheita', 'ficha'): return None   # ficha = a colhida dita no jeito dele (no_jeito)
+    L = _le('licoes.jsonl'); achou = None; quando = time.strftime('%Y-%m-%dT%H:%M:%S')
     for l in L:
-        if l.get('de') == alvo.get('de') and l.get('resposta') == alvo.get('resposta') and l.get('assunto') == alvo.get('assunto') and l.get('estado') != 'aposentada':
-            l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'o dono reclamou da resposta'
-            _grava('licoes.jsonl', L); return l
-    return None
+        mesma = l.get('de') == alvo.get('de') and l.get('resposta') == alvo.get('resposta') and l.get('assunto') == alvo.get('assunto')
+        mae = alvo.get('de') == 'ficha' and l.get('estado') == 'colhida' and l.get('texto') == alvo.get('de_colhida')   # a ideia foi recusada: a colhida de onde veio sai junto (não volta crua)
+        if (mesma or mae) and l.get('estado') != 'aposentada':
+            l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', quando, 'o dono reclamou da resposta'
+            achou = achou or (l if mesma else None)
+    if achou: _grava('licoes.jsonl', L)
+    return achou
 
 
 APRENDEU = re.compile(r'^\s*(?:argus[\s,:]+)?o\s+que\s+(?:voc[eê]|vc|tu|c[eê])\s+(?:j[aá]\s+)?aprendeu\b', re.I)

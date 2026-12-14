@@ -73,11 +73,7 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
 # e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
 def _ficha(pergunta=''):
-    try: t = open(casa.robo('argus', 'identidade', 'PERSONALIDADE-ARGUS.md'), encoding='utf-8').read().split('## Exemplos de fala')[0].split('## Voz')[0][:3500]   # os exemplos são do JEITO de falar: o modelo pequeno os repetia como fato (06/12 20:36)
-    except OSError: t = 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'
-    # as FRASES de exemplo (entre aspas, compridas) eram copiadas como resposta pelo modelo pequeno (PC 08/12: "quantas telas tem o mapa?"
-    # → "Não consegui abrir o Android. Sem ele, não dou o selo."): na pergunta fica só o jeito; as expressões curtas ("Conferido.") ficam
-    t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t)
+    t = casa.personalidade('argus') or 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'   # A FICHA ÚNICA (casa.personalidade, 14/12)
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
     try:
         sys.path.insert(0, casa.memoria()); import caderno

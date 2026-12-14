@@ -103,6 +103,27 @@ def robos(): return list(ROBOS)
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
+def personalidade(nome):
+    """A FICHA DE PERSONALIDADE do robô (identidade/PERSONALIDADE-<NOME>.md — aprovada pelo dono), UMA para tudo o que ele diz: o motor,
+    a memória e a fala sem motor (a ficha única, 0b, dono 14/12 14:00). Volta o JEITO: até os "Exemplos de fala" (o modelo pequeno
+    repetia os exemplos como fato, 06/12 20:36), sem a voz, e as frases compridas entre aspas trocadas por "(um exemplo do jeito de falar)"
+    (PC 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha."""
+    import re
+    try: t = open(robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()), encoding='utf-8').read()
+    except (OSError, KeyError): return ''
+    return re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])
+
+
+def sem_motor(nome):
+    """o que o robô diz quando nenhum motor pode pensar agora — a linha da seção "Sem motor" da ficha dele (a pergunta espera e é
+    respondida quando um motor voltar: ponte_stella.fecha_pendentes)."""
+    import re
+    try: t = open(robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()), encoding='utf-8').read()
+    except (OSError, KeyError): t = ''
+    m = re.search(r'^## Sem motor.*?\n+- "?([^"\n]+)"?', t, re.M | re.S)
+    return m.group(1).strip() if m else 'Vou confirmar e já respondo.'
+
+
 def robo_voz(nome, *m): return robo(nome, 'voz', *m)      # o timbre aprovado DELE (a ferramenta sabe fazer, o robô sabe quem é)
 def robo_gesto(nome, *m): return robo(nome, 'gesto', *m)
 

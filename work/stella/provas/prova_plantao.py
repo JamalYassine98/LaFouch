@@ -417,8 +417,10 @@ if S:
     caso('21 com o aparelho do olho aberto, o toque mandado vai às MÃOS dele e a resposta conta o que aconteceu', not ra2.get('maos') and 'toquei em "Impressora' in ra2['texto'])
     _t = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))
     caso('21 um Argus só: pediu para tocar no chat → vai à TELA DO DONO pelo mapa (v704, dono 13/12 14:38), sem motor', _t['texto'].startswith('Indo à sua tela') and bool(_t.get('maos')))
-    r4 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora'))))
-    caso('21 a Stella fora do ar: ele responde mesmo assim (nunca fica mudo)', r4['texto'].startswith('Senhor, não consegui pensar agora') and r4['degrau'] is None)
+    r4 = PS.conversa(CX8, {'_id': 'conv-semmotor', 'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora')))
+    _pd = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8'))
+    caso('21 a Stella fora do ar: a conversa ESPERA um motor (a ficha única, 14/12) — fica "recebido" com a mensagem guardada para pensar de novo',
+         r4 is None and any(c.get('motor') and c['doc'].get('_id') == 'conv-semmotor' and c['doc']['dados']['texto'] == 'oi' for c in _pd) and PS.casa.sem_motor('argus') == 'Vou confirmar e já respondo, senhor.')
     try: PS.conversa(CX8, {'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
     except ValueError: vazio = True
     caso('21 conversa sem texto é recusada', vazio)

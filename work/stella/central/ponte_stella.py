@@ -610,6 +610,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
     # ela terminar (fecha_pendentes). No PC quem roda o olho é o plantão; na nuvem, o próprio corpo (lugar.volta).
+    if r.get('espera_motor'):   # SEM MOTOR (a ficha única, 14/12 14:00): a conversa fica "recebido" com a fala da ficha; responde quando um motor voltar (fecha_pendentes)
+        _pendente(CX, doc, [], argus=True, motor=True)
+        try: andamento(doc, casa.sem_motor(robo), tok or cracha(robo))
+        except Exception as e: log('andamento (segue): %s' % str(e)[:120])
+        log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
@@ -622,7 +627,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui chamar a %s agora (%s).' % (pedir[0][0], str(e)[:120]))
-    o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
+    o = {'texto': ' '.join(falas) or casa.sem_motor(robo), 'degrau': r.get('degrau')}
     if r.get('maos'): o['maos'] = r['maos']   # o toque mandado no chat: o app anda com o olho do Argus na tela do dono (vigia.na_tela_do_dono)
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
@@ -662,15 +667,24 @@ def para_o_cerebro(arq, lado=1024):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
-def _pendente(CX, doc, trabalhos, argus=False):
+def _pendente(CX, doc, trabalhos, argus=False, motor=False):
     """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
-    'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão)."""
+    'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
+    espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id') if k in doc}, 'trabalhos': trabalhos, 'em': time.time(), 'argus': argus})
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {})})   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
-def fecha_pendentes(CX, tok, log=print, raiz=None):
+def motor_livre():
+    """algum motor pode pensar agora? (o Groq com cota, o plano da semana ou os créditos do mês — a hierarquia, sem a reserva)"""
+    try:
+        sys.path.insert(0, casa.cerebro()); import escada
+        return escada.claude_pode() or escada.cotas.pode('groq')
+    except Exception: return False
+
+
+def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
     """a conversa que virou pedido ao PC: quando TODOS os olhos dela terminaram, a resposta vai ao app — a fala de cada sessão (o resumo
     dela) e, se mexeu em arquivos, "esperando a <SESSÃO> conferir" (o código só entra no projeto quando a sessão confere, regra 1b)."""
     import trabalho
@@ -679,6 +693,16 @@ def fecha_pendentes(CX, tok, log=print, raiz=None):
     L = json.load(open(f, encoding='utf-8')); fica, n = [], 0
     raiz = raiz or casa.raiz()
     for c in L:
+        if c.get('motor'):   # ESPERANDO UM MOTOR (a ficha única, 14/12): voltou um motor = pensa de novo (na linha dela); passou do prazo = diz que não conseguiu
+            if time.time() - c['em'] > trabalho.TEMPO_MAX + 600:
+                try: responde(c['doc'], 'feito', json.dumps({'texto': 'Não consegui confirmar a tempo, senhor. Pergunte de novo, por favor.'}, ensure_ascii=False), tok); n += 1
+                except Exception as e: log('conversa esperando motor (responder, segue): %s' % str(e)[:160])
+            elif motor_livre():
+                log('um motor voltou: penso de novo %s' % c['doc'].get('_id')); n += 1
+                with _EM_CURSO_TRAVA: EM_CURSO['n'] += 1
+                threading.Thread(target=atende_pedido, args=(CX, dict(c['doc'], acao='conversa', _desde=c['em']), 'argus', ff, log, True), daemon=True).start()
+            else: fica.append(c)
+            continue
         R = []
         for t in c['trabalhos']:
             p = {'id': t['id'], 'papel': t['sessao']}; r = trabalho.resultado(raiz, p) or {}
@@ -756,7 +780,7 @@ def ciclo(CX, ff, log):
         try: presenca(log, passe(robo), robo)
         except Exception as e:
             if str(e) != _pres(robo)['erro']: _pres(robo)['erro'] = str(e); log('presença %s (segue): %s' % (robo, str(e)[:200]))
-    try: fecha_pendentes(CX, cracha('argus'), log)   # as conversas que viraram pedido ao PC (o chat único, P4)
+    try: fecha_pendentes(CX, cracha('argus'), log, ff=ff)   # as conversas que viraram pedido ao PC (o chat único, P4)
     except Exception as e: log('conversas do PC (segue): %s' % str(e)[:200])
     if True:
         for robo in ROBOS_DA_PONTE:

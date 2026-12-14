@@ -285,8 +285,12 @@ A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear()
 A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.')
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia', 'bom dia, {robo}'], 'respostas': ['Bom dia! Às ordens, senhor.']}},
          {'area': 'lulinet', 'lingua': 'es', 'para': 'cliente', 'situacao': 'cliente-saluda', 'colhido': {'jeitos': ['hola'], 'respostas': ['¡Hola! ¿En qué le ayudo?']}}])
+saiu = {(lambda r: r['resposta'] or 'CRUA:' + r['texto_cru'])(A.pronta('argus', 'Bom dia Argus')) for _ in range(30)}
+v(saiu == {'Bom dia, senhor.', 'CRUA:Bom dia! Às ordens, senhor.'}, 'a do dono e a colhida da mesma fala num sorteio só, uma resposta por vez — a colhida de todos volta CRUA (a ficha única, 14/12) (%s)' % saiu)
+cr = next(r['crua'] for r in (A.pronta('argus', 'Bom dia Argus') for _ in range(60)) if r.get('crua'))
+A.no_jeito('argus', cr, 'Bom dia, senhor. Às ordens.')
 saiu = {A.pronta('argus', 'Bom dia Argus')['resposta'] for _ in range(30)}
-v(saiu == {'Bom dia, senhor.', 'Bom dia! Às ordens, senhor.'}, 'a do dono e a colhida da mesma fala num sorteio só, uma resposta por vez (%s)' % saiu)
+v(saiu == {'Bom dia, senhor.', 'Bom dia, senhor. Às ordens.'} and A.no_jeito('argus', cr, 'outra') is None, 'a ficha única: a colhida dita no jeito dele vira dele, a crua sai do caminho, e uma vez só (%s)' % saiu)
 v(A.pronta('argus', 'Hola Argus', conta=False) is None and A.do_assunto('hola', 'argus') == [], 'a ficha da Lulinet não é achada para o Argus (o filtro do ofício nas fichas)')
 v((A.pronta('lulinet', 'hola', conta=False, quem='cliente') or {}).get('resposta') == '¡Hola! ¿En qué le ayudo?', 'a Lulinet com o cliente acha a dela')
 v(A.pronta('lulinet', 'bom dia', conta=False, quem='cliente') is None, 'o cliente não recebe o que é só para o dono')
@@ -294,7 +298,7 @@ A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
 r = A.pronta('argus', 'Bom dia Argus')['resposta']; A.desaprende('argus', 'Bom dia Argus')
 fora = [l for l in A._le('licoes.jsonl') if l.get('estado') == 'aposentada']
-v((r == 'Bom dia, senhor.' and not fora) or [l['resposta'] for l in fora] == [r], 'a reclamação aposenta a colhida que saiu; a do dono ninguém tira (%s · %s)' % (r, [l['resposta'] for l in fora]))
+v((r == 'Bom dia, senhor.' and not fora) or sorted(l['resposta'] for l in fora) == sorted([r, 'Bom dia! Às ordens, senhor.']), 'a reclamação aposenta a que saiu (a dita no jeito dele leva junto a colhida de onde veio); a do dono ninguém tira (%s · %s)' % (r, [l['resposta'] for l in fora]))
 # G1 (dono 14/12 07:44): o PEDIDO DE TRABALHO não se responde com texto colhido ("resume os avisos de hoje" → "Certo, senhor. Desde onde?")
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'para': 'dono', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho', 'colhido': {'jeitos': ['confere essa tela'], 'respostas': ['Vou olhar, senhor.']}}])
 v(A.pronta('argus', 'confere essa tela', conta=False) is None, 'a ficha colhida de TRABALHO não responde com texto pronto: vai ao cérebro (a ferramenta)')
