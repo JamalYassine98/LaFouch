@@ -30,11 +30,29 @@ Destinos: FICA · MUDA (para outro lugar) · JUNTA (com quem faz o mesmo) · OBS
 | verdade/vozes/mistura-py-3.wav | mistura de paraguaios (03/12) | não achei uso | CONFERIR — a ESBOCO descobre o que é e explica em uma linha (dono 15:48: "não sei o que é") |
 | provas/*.wav | casos bom/ruim das provas | provas | FICA |
 
-## 2. Estudos de 06/12 (work/esbocos/voz-qualidade/medir — 13 scripts)
-medir.py, analisa.py (números Claude × Argus) · ouvido.py (VoxLingua/Whisper/ECAPA — MESMO NOME do regua/ouvido.py: confunde) · fonemas*.py,
-calibra_pt.py, sotaque_ouvido.py (marcas livres: NÃO valeram) · robotico.py (medidas do robô) · brpt_juiz*.py, calibra_regras.py (BR×PT; só tʃ valeu) ·
-baixa_commonvoice.py (acervo). Destino: o que provou valer entra na ferramenta (robotico → regua/medidas; NISQA como porteiro de referência →
-verdade; baixa_commonvoice → verdade); o resto fica só como registro do estudo e vai para OBSOLETO junto com a entrada.
+## 2. Os estudos do ouvido (medir/ — 56 arquivos, todos lidos por dentro pela ESBOCO em 13/12; PROPOSTA, esperando o dono)
+Nenhum é usado pelo código vivo (ferramentas/voz só cita o ouvir_placa num comentário). Leem o material AO LADO (../gabarito_entonacao.json,
+../argus-prova, ../cartilha, ../limpos): o que fica vai JUNTO com ele para a escola (work/stella/escola/voz/), com backup e contagem.
+**FICAM — a escola da voz (21):**
+- a base comum (os outros importam): entonacao (o ouvido da melodia) · sheismo_exame (palavras, sons, o alinhamento) · entonacao_lugar ·
+  entonacao_escola (só o tipo/melodia que os outros usam; o estudo dele reprovou) · cartilha_escola_base · estudo_ouvidos_base (o Whisper) ·
+  prova_extra (a prova de sempre) · limpo_passo1 (as pistas e os estragos) · limpo_metal (o ouvido do metal)
+- as matérias em curso: estuda_gabarito (entonação: 76% pt) · exercicio_entonacao (a regra do professor, regra_pergunta.npy) ·
+  bons_professores · pronuncia (a próxima matéria; a pista do "s" ainda não separou)
+- as provas vivas: argus_prova · identidade_passo1 (aprovada) · sheismo (passou no controle) · ouvido_gente (o ouvido de gente, pedido
+  'estuda') · ouvir_placa (o dono ainda decide 1 som em ~1.500)
+- o material: baixa_cv22 · extrai_melodia · monta_gabarito_tatoeba
+**JUNTAR (2):** gera_no_jeito = a mesma peça de geracao/chatterbox_fala.py (o dono decide qual fica) · robotico = as medidas do robótico
+  que o inventário mandava juntar em regua/medidas.py (ainda não juntadas; lê /tmp/nat)
+**OBSOLETOS — o estudo acabou (33), cada um com o resultado no ESBOCO.md:**
+- de 06/12, presos a /tmp de uma máquina que não existe mais: medir · analisa · ouvido (nome igual ao regua/ouvido.py) · fonemas ·
+  fonemas_es · calibra_pt · sotaque_ouvido · brpt_juiz · brpt_juiz2 · calibra_regras (só o tʃ valeu) · exame_ouvido · juiz_wik ·
+  baixa_wikcionario · baixa_commonvoice (o v17; o cv22 o substituiu) · sotaque_frase (+ sotaque_frase.json)
+- reprovados ou superados: entonacao_passo1 · entonacao_passo2 (→ entonacao_lugar) · cartilha_escola (3 de 9) · palavras_nativos ·
+  palavras_exame (controle 2 reprovado) · pronuncia_passo1 (não separou) · exercicio_pedaco (não passou) · estudo_ouvidos ·
+  estudo_dois_ouvidos · prova_dificil · estudo_livro · estudo_professores (o lote ElevenLabs) · sotaque_ouvidos · sotaque_lote2 ·
+  sotaque_seguro (o BR×PT não chegou aos 99%)
+- placa_disputa: media o Ollama na placa — o motor do PC saiu de vez em 11/12
 
 ## 3. Esboços de voz (work/esbocos) — 5 pastas para UMA
 voz-argus (V4, 6 itens) · voz-fala (25 itens, .bat de instalar vozes dos robôs) · voz-fonemas (DESENHO aprovado 03/12 + estudos) ·
