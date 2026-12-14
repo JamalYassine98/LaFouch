@@ -25,6 +25,23 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
+## ONDE PARAMOS — 14/12/2026 manhã (a sessão da REESTRUTURAÇÃO, ESBOCO): O LEITOR LIGADO NA CONVERSA (parte C)
+Plano: work/esbocos/cerebro-sistema-unico/MAPA.md (partes A…H; o método: para cada passo, estudar o arquivo e a gaveta, procurar o que já
+existe, mostrar ao dono, backup, testar na mesa com frases novas). FEITO hoje: A (a escada sem o ramo argus) · gavetas 1–2 (o caso na
+conversa; placar.anota) · D (a descida pela escada) · E(a)(b) (as ferramentas no caderno; confere_tela) · pastas: D:\Stella = arquivo ·
+central · cerebro · escola (voz, leitor) · ferramentas · robos; D:\LaFouch = projeto · apks · chaves · pacotes · backups (casa.pc_lafouch).
+PARTE C (aprovada 04:11) FEITA E TESTADA NA MESA: o leitor treinado (meia + gavetas + regua.json em D:\Stella\cerebro\leitor) roda no
+PROCESSADOR dentro da conversa (o torch-cpu e o sentence-transformers no /home/jamal/.argus/venv); a memória pergunta a ele primeiro
+(aprende._do_leitor); a régua da dúvida (pt 38,4 certo · 4,8 errado · 56,8 dúvida); o "para quem" nas gavetas (casa.VE_O_CLIENTE); o
+registro diz o que o leitor fez (leitor.ultima()); a COLHEITA ENTROU NA MEMÓRIA VIVA (07:02, pelo dono à mão: 9.285 fichas, 96.676 lições;
+backup aprendizado/copias/antes-colheita-2026-12-14). Mesa: "Argus, boa noite, já vou deitar" → "Pode dormir tranquilo, senhor." em 1 s,
+da memória, sem pensar. O Argus do PC não trava mais pedindo aprovação (trabalho.pode: os Pythons da casa + ler/organizar; 07:39 "Sim").
+ABERTO (o dono decide): (1) a G ampliada — um método só de ensino para todas as matérias (o venv de cada matéria na escola; o pedido
+"estuda" sem campo por ferramenta) e A GAVETA DE AÇÃO leva à ferramenta, não a texto pronto ("resume os avisos de hoje" → "Certo, senhor.
+Desde onde?"; "confere essa tela" é a gaveta olhar-uma-tela) — ESTUDAR e propor; (2) o "confere a tela" pela pré-consulta de palavras
+(leitor/regua PRE_CONSULTAS) — sai quando a G der o caminho; (3) F, H; (4) os 3,4 GB do .git do projeto, D:\Dev (2 cópias quebradas) e
+C:\Users\jamal\LaFouch-status — analisar; (5) o retrato de Ajustes desatualizado.
+
 ## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O LEITOR "O QUANTO ANTES" (dono 14/12)
 FEITO 14/12 03:1x · O LEITOR NO PC (decisão do dono 02:10–02:26; parte B): enviado pela conversa e posto pelo dono, sha256 conferido no PC:
 D:\Stella\escola\leitor = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\Stella\cerebro\leitor = a MEIA (f1ab652fc848df53…,
