@@ -59,3 +59,6 @@ Para rodar (meia): ~0,9 GB de memória com o torch · carregar ~2 s (+ ~4 s para
 As gavetas lidas uma vez e guardadas (o centro das frases + o contexto de cada uma): 14 MB por língua em meia — ninguém relê as gavetas
 ao ligar. Sem a régua da dúvida medida ainda. O dos 30,5% "nunca julgados" (14/12): lidos 1.200 de 1.774 pares, ~1 em 5 estava certa —
 a nota de verdade é ~73%, não "bem mais".
+**AS GAVETAS NA ENTREGA (14/12, a parte C1):** a conta das gavetas (o centro das frases + o contexto, 0,7 × 0,3) mora num lugar só,
+`escola/treina.py: gavetas` — o exame mede com ela e a `entrega` grava no cérebro, junto com a meia, `gavetas-<língua>.npz` de TODAS as
+línguas (nomes · oficio · centro · contexto, em meia), lidas pelo leitor novo ANTES de virar meia. Conferido: o exame dá a mesma nota antes × depois.

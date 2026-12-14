@@ -54,20 +54,33 @@ def aulas(tr, G, n=None, semente=7):
     return A[:n] if n else A
 
 
-def exame(modelo, tr, G, prova, n=4000, log=print):
-    """a mesma prova: frases nunca vistas; vale qualquer gaveta certa; a nota = frases + contexto (o melhor jeito do teste de 12/12)"""
+PESO_CENTRO = 0.7   # a nota de uma gaveta = 0,7 · o centro das frases dela + 0,3 · o contexto dela (o melhor jeito do teste de 12/12)
+
+
+def _enc(modelo, T): return modelo.encode(T, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
+
+
+def gavetas(modelo, tr):
+    """AS GAVETAS LIDAS PELO LEITOR, num lugar só (o exame mede com elas; a entrega as grava no cérebro — 14/12, a parte C1: antes a conta
+    morava só dentro do exame e a entrega não gravava as gavetas) → {'nomes', 'oficio', 'centro', 'contexto'}: de cada gaveta, o centro
+    das frases do treino e o contexto (a descrição + as respostas), já normalizados."""
     import numpy as np
-    rnd = random.Random(7); P = rnd.sample(prova, min(n, len(prova)))
-    nomes = list(tr); ix = {g: i for i, g in enumerate(nomes)}
-    enc = lambda T: modelo.encode(T, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
-    F, dono = [], []
+    nomes = list(tr); ix = {g: i for i, g in enumerate(nomes)}; F, dono = [], []
     for g in nomes:
         for j in tr[g][1]: F.append(cl(j)); dono.append(ix[g])
-    eF, eC, eQ = enc(F), enc([contexto(tr[g][0]) for g in nomes]), enc([cl(j) for _, _, j in P]); dono = np.array(dono)
-    cen = np.zeros((len(nomes), eF.shape[1])); np.add.at(cen, dono, eF); cen /= np.linalg.norm(cen, axis=1, keepdims=True) + 1e-9
-    of = np.array([tr[g][0]['oficio'] for g in nomes]); certo = 0
-    for q, (g, robo, j) in zip(eQ, P):
-        s = 0.7 * (cen @ q) + 0.3 * (eC @ q)
+    eF = _enc(modelo, F); cen = np.zeros((len(nomes), eF.shape[1]), dtype=np.float32); np.add.at(cen, np.array(dono), eF)
+    cen /= np.linalg.norm(cen, axis=1, keepdims=True) + 1e-9
+    return {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]),
+            'centro': cen, 'contexto': _enc(modelo, [contexto(tr[g][0]) for g in nomes])}
+
+
+def exame(modelo, tr, G, prova, n=4000, log=print):
+    """a mesma prova: frases nunca vistas; vale qualquer gaveta certa; a nota = as gavetas (centro + contexto)"""
+    import numpy as np
+    rnd = random.Random(7); P = rnd.sample(prova, min(n, len(prova)))
+    V = gavetas(modelo, tr); nomes, of = list(V['nomes']), V['oficio']; certo = 0
+    for q, (g, robo, j) in zip(_enc(modelo, [cl(j) for _, _, j in P]), P):
+        s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
         if robo != 'todos': s = np.where((of == robo) | (of == 'todos'), s, -9)
         certo += nomes[int(np.argmax(s))] in {g, *(G.get(g) or {}).get('certas', [])}
     nota = 100 * certo / len(P); log('exame: %.1f%% (%d frases nunca vistas)' % (nota, len(P))); return nota
@@ -104,11 +117,17 @@ def treina(modo='piloto', lingua='pt', log=print):
 def entrega(modelo, destino=None):
     """O TREINO QUE MELHOROU VAI AO CÉREBRO (dono 14/12 02:26): em MEIA precisão (a mesma nota, metade do tamanho), no lugar do cérebro
     (casa.pc_cerebro('leitor')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
-    um leitor pela metade). A completa fica na escola. → o endereço."""
-    import shutil
+    um leitor pela metade). A completa fica na escola. Junto vão AS GAVETAS de TODAS as línguas (gavetas-<língua>.npz, em meia), lidas
+    pelo leitor novo — as de um leitor antigo não servem a um novo (o treino do espanhol muda a leitura do português também). → o endereço."""
+    import shutil, numpy as np
     destino = destino or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
+    S, _ = medir.separa(COLHEITA, GUARDA)
+    G = {lg: gavetas(modelo, material(lg)[0]) for lg in sorted({x.get('lingua') for x, _, _ in S if x.get('lingua')})}   # lidas ANTES da meia (a meia no processador não lê)
     modelo.half(); modelo.save(novo)
+    for lg, V in G.items():
+        np.savez(os.path.join(novo, 'gavetas-%s.npz' % lg), nomes=V['nomes'], oficio=V['oficio'],
+                 centro=V['centro'].astype(np.float16), contexto=np.asarray(V['contexto']).astype(np.float16))
     velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
     if os.path.isdir(destino): os.replace(destino, velho)
     os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)
