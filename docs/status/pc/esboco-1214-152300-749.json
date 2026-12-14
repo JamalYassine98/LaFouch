@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-152300-749",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA e necessária (v716, commit 1475b3499 no ramo app/atualiza-ao-vivo: as Conversas guardadas — o dono achou agora que reiniciar o app apaga a conversa). Rodar uma vez (volta VAZIO quando dá certo, HTTP 204): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo",
+ "commit": "dc878d2d6ece1ad7bdc70f718a36e8bc37b431f3",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:23:00",
+ "modelo": "haiku"
+}
