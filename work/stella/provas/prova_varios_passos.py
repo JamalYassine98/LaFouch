@@ -51,6 +51,16 @@ ok('a conversa devolve os passos válidos em ordem (o gesto fora do vocabulário
 r = conv({'resposta': 'Abrindo Despesas.', 'certeza': 0.9, 'acoes': [{'faz': 'vai', 'tela': 'Despesas'}]})
 ok('um passo só na lista = o "acao" de sempre', r['acao'] == {'faz': 'vai', 'tela': 'Despesas'} and r['acoes'] is None, r)
 ok('a pergunta ensina o "acoes" (até 4, em ordem)', '"acoes"' in open(PS.__file__, encoding='utf-8').read())
+# 14/12 (o print do dono 15:14): "vem a minha tela" — o {"faz": "vem"} que o pedido ensina era jogado fora (só toca e vai passavam)
+r = conv({'resposta': 'Peço a vez, senhor.', 'certeza': 0.9, 'acao': {'faz': 'vem', 'x': 1}}, 'Argus, vem a minha tela')
+ok('o "vem" do cérebro chega às mãos (limpo: só o gesto)', r['acao'] == {'faz': 'vem'}, r)
+r = conv({'resposta': 'Indo.', 'certeza': 0.9, 'acoes': [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'sai'}]}, 'Argus, vem a minha tela e abre Despesas')
+ok('vem → vai → sai: os três passos passam, em ordem', r['acoes'] == [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'sai'}], r)
+ok('as mãos esperam o "Pode" do dono no "vem" (não só 20 s)', vigia.maos_espera({'faz': 'vem'}) > 60 >= 20, vigia.maos_espera({'faz': 'vem'}))
+ok('"não fui à sua tela" não conta como feito', not vigia.deu('não fui à sua tela: o senhor não tocou em "Pode"'))
+PQ = []; escada.soma = lambda q, **k: (PQ.append(q), {'resposta': {'resposta': 'Precisa do app novo, senhor.', 'certeza': 0.9}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}})[1]
+PS.conversa('Argus, consegue ver a minha tela?', 'Início', APP['Início'], [], lugar='chat', foto_de='sem_tela:precisa do app novo')
+ok('a tela do dono que não veio: o cérebro sabe o motivo ("precisa do app novo") e não descreve tela nenhuma', PQ and 'precisa do app novo' in PQ[-1] and 'NÃO VEIO' in PQ[-1])
 escada.soma = _s
 def mesa(texto, acoes):
     faz_, E = mentira(); PED = queue.Queue(); FALAS = []
@@ -70,4 +80,27 @@ rp, FALAS, E = mesa('Argus, abre Câmbio e toca em Nova despesa', [{'faz': 'vai'
 ok('na mesa: o 2º passo não deu → "Não consegui", diz onde parou (nunca "Feito")', FALAS[-1].startswith('Não consegui') and 'Feito' not in FALAS[-1], FALAS)
 rp, FALAS, E = mesa('Argus, o que tem em Despesas?', [{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}])
 ok('sem ORDEM do dono (só uma pergunta): nenhum passo é feito', E['tela'] == 'Início' and not rp.get('passos'), (FALAS, E))
+# 14/12 (o mesmo print, 15:15): UM gesto que não deu dizia "Feito: não achei…" — o "Feito" só quando deu, como nos vários passos
+def um_gesto(volta_txt, texto='Argus, toca em Ajustes'):
+    PED = queue.Queue(); FALAS = []
+    def maos():
+        g, volta = PED.get(); volta.put(volta_txt)
+    threading.Thread(target=maos, daemon=True).start()
+    vigia.atende(texto, '2026-12-14T15:15:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao', pedidos=PED,
+                 tela=lambda: ('Início', APP['Início']), pensa=lambda *a: {'texto': 'Tocando em Ajustes.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}, 'degrau': 'Groq', 'caminho': []})
+    return FALAS
+F_ = um_gesto('não achei "Ajustes" (inicio)')
+ok('um gesto que não deu: "Não deu", nunca "Feito: não achei"', F_[-1].startswith('Não deu') and 'Feito' not in F_[-1], F_)
+F_ = um_gesto('toquei em "Ajustes": fui de inicio para ajustes')
+ok('um gesto que deu: "Feito"', F_[-1].startswith('Feito'), F_)
+# 14/12: tocar num NOME DE TELA que não está à vista = ir até ela (aparelho._e_tela, as duas mãos)
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'maos')); import aparelho
+ok('"Ajustes" é uma tela que o mapa conhece; "Salvar" não', aparelho._e_tela('Ajustes') and not aparelho._e_tela('Salvar'))
+class SalaM:
+    _n = 0; inicio = 0
+    def __init__(s): s.R = {}; s.vistas = []
+    def manda(s, n, o): s.vistas.append(o); s.R[n] = {'ok': False, 'erro': 'não achei'} if o.get('faz') == 'toca' and o.get('nome') == 'Ajustes' and len(s.vistas) == 1 else {'ok': True, 'tela': 'ajustes'}
+    def resposta(s, n): return s.R.get(n)
+S_ = SalaM(); t_ = aparelho.no_comodo(S_, {'faz': 'toca', 'texto': 'Ajustes'}, 3)
+ok('no cômodo: o toque em "Ajustes" fora da vista anda o caminho até a tela', t_.startswith('cheguei em') and len(S_.vistas) > 1, (t_, S_.vistas))
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

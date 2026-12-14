@@ -161,6 +161,12 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     return nao_toquei(mensagem, quis, textos)
 
 
+def maos_espera(g):
+    """quanto esperar as mãos num gesto (dono 14/12): o "vem" espera o "Pode" do dono (aparelho.VEM_ESPERA); andar até uma tela tem vários
+    toques (e o toque num nome de tela anda até ela). Até 14/12 eram 20 s para tudo: o "vem" sempre "não respondeu a tempo"."""
+    return 70 if (g or {}).get('faz') == 'vem' else 60
+
+
 def nao_toquei(mensagem, acao, textos):
     """o cérebro quis mexer e a trava não deixou: ele diz a verdade (e por quê), em vez do "Abrindo X" que não aconteceu."""
     if not mandou_mexer(mensagem): return 'Não toquei, senhor: o senhor não mandou mexer.'
@@ -174,7 +180,7 @@ def nao_toquei(mensagem, acao, textos):
 # o aparelho faz UM de cada vez e o CÓDIGO confere cada um (o "vai" só vale se chegou; o toque, se não falhou): no primeiro que não deu,
 # PARA e conta onde parou. O "Feito" só sai quando TUDO deu — antes saía "Feito: parei…" mesmo quando o caminho não chegava.
 MAX_PASSOS = 4
-NAO_DEU = re.compile(r'^(parei|n[ãa]o conhe[çc]o|n[ãa]o entendi|o toque em|achei .* mas o toque falhou|fiz o caminho de .* mas a tela diz)|recus|n[ãa]o achei', re.I)
+NAO_DEU = re.compile(r'^(parei|n[ãa]o conhe[çc]o|n[ãa]o entendi|n[ãa]o fui|n[ãa]o sa[íi]|o toque em|achei .* mas o toque falhou|fiz o caminho de .* mas a tela diz)|recus|n[ãa]o achei', re.I)
 def deu(resultado):
     """um passo DEU? (o texto que o aparelho devolveu: aparelho.faz/vai) — o "vai" só quando chegou; o toque, quando não falhou."""
     r = str(resultado or '').strip()
@@ -357,14 +363,14 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             import queue
             def um(g):
                 volta = queue.Queue(); pedidos.put((g, volta))
-                try: return volta.get(timeout=20)
+                try: return volta.get(timeout=maos_espera(g))
                 except queue.Empty: return 'não achei: as minhas mãos não responderam a tempo'
             rp['resultado'], _, rp['passos'] = executa(acoes, um); rp['acao'] = acoes
             if any((a or {}).get('faz') == 'vem' for a in acoes): um({'faz': 'sai'})   # foi à tela do dono para estes passos: terminou, devolve a vez
             diz(rp['resultado'])
         elif rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
             import queue; volta = queue.Queue(); pedidos.put((rp['acao'], volta))
-            try: rp['resultado'] = 'Feito: %s.' % volta.get(timeout=20)
+            try: res_ = volta.get(timeout=maos_espera(rp['acao'])); rp['resultado'] = ('Feito: %s.' if deu(res_) else 'Não deu, senhor: %s.') % res_   # o "Feito" só quando deu (o mesmo deu dos vários passos)
             except queue.Empty: rp['resultado'] = 'Tentei, senhor, mas as minhas mãos não responderam a tempo.'
             diz(rp['resultado'])
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado

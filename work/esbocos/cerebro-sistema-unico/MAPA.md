@@ -232,3 +232,7 @@ visão trazem — texto, voz com o tom, imagem — e também julga se a voz soa 
 Hoje: o leitor → Entende; a régua/ouvido da voz → o julgar vai ao Entende e o escutar ao Ouvido; o microfone do celular continua dando o
 texto na hora (o Ouvido do PC acrescenta o tom). APROVADO (16:20): "olhos" ficam só os 8 olhos do Argus (as ferramentas
 dele, desenho de 13/12 13:01: um Argus, uma sessão do plano); a peça que vê se chama VISÃO. Entra junto com "o código numa casa só" (as pastas do circuito), no fim do plano.
+FEITO · OS 3 DEFEITOS DO PRINT DE 15:14 (dono 16:24 "Sim"): (1) o "vem" — o gesto que vale num lugar só (pede_stella.gesto: toca · vai · vem ·
+sai; antes duas cópias e só toca/vai passavam) e as mãos esperam o "Pode" (vigia.maos_espera; eram 20 s); (2) a tela que não veio chega ao
+cérebro com o motivo (ponte: foto_de 'sem_tela:<motivo>' → "precisa do app novo"); (3) tocar num nome de TELA que não está à vista = ir até
+ela (aparelho._e_tela, nas duas mãos) e um gesto só diz "Feito" só quando deu (vigia.deu; antes "Feito: não achei"). Travas: prova_varios_passos 22/22.

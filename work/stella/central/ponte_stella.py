@@ -578,7 +578,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         elif q.get('ultimo') or q.get('jpg'):
             arq = os.path.join(pasta, 'tela-%s.jpg' % marca_); open(arq, 'wb').write(q.get('jpg') or q['ultimo']); img['arqs'] = [arq]
             img['de'] = 'video:o olho não achou nada piscando, travando nem apagando nos últimos %s s' % q.get('segundos', 20) if video else 'tela'
-        log('conversa: a tela do dono → %s' % (img['de'] if img['arqs'] else 'não veio (%s)' % q.get('erro')))
+        if not img['arqs']: img['de'] = 'sem_tela:%s' % str(q.get('erro') or 'o celular não respondeu')[:120]   # não veio: o cérebro sabe POR QUÊ (dono 14/12: "precisa do app novo" não chegava a ele)
+        log('conversa: a tela do dono → %s' % img['de'])
     if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)
         try:
             sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho

@@ -232,6 +232,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): o olho do PC marcou: %s. As '
                                                         'fotos anexadas são desses momentos (antes · o momento · depois), ou a tela de agora. Olhe-as para '
                                                         'responder (fonte "foto"); não invente o que não dá para ver.' % foto_de[6:])
+    elif foto_de.startswith('sem_tela:'): p += ('\n\nO DONO PEDIU QUE VOCÊ VISSE A TELA DELE, MAS ELA NÃO VEIO: %s. Diga isso a ele numa frase, com o motivo '
+                                                 '(ex.: "precisa do app novo"), e não descreva uma tela que você não viu.' % foto_de[9:])
     elif imagens and foto_de == 'tela': p += ('\n\nA TELA DO DONO AGORA (14/12): anexada aqui está a tela do celular DELE como ele a vê neste instante '
                                          '(não é a sua tela). Olhe-a para responder (o que você vê nela é fonte "foto"); não invente o que não dá para ver.')
     elif imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
@@ -276,13 +278,15 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     if j and isinstance(j.get('consulta'), dict) and not (isinstance(j.get('resposta'), str) and j['resposta'].strip()):
         j = dict(j, resposta='Não achei isso na minha memória, senhor.')   # pediu consulta além do limite: nunca inventa, diz que não achou
     t = j.get('resposta') if j and isinstance(j.get('resposta'), str) else None
-    a = j.get('acao') if j else None
-    a = a if isinstance(a, dict) and ((a.get('faz') == 'toca' and isinstance(a.get('texto'), str) and a['texto'].strip())
-                                      or (a.get('faz') == 'vai' and isinstance(a.get('tela'), str) and a['tela'].strip())) else None
-    # B2 (ligado 09/12, a nota do cérebro 19/19 no PC): VÁRIOS PASSOS num pedido — a lista em ordem, cada gesto na mesma forma do "acao"
+    # O GESTO QUE VALE — um lugar só para o "acao" e os passos (dono 14/12: "vem a minha tela" respondia "peço a vez" e o {"faz": "vem"}
+    # que o pedido ensina era jogado fora aqui: só toca e vai passavam). tocar (o texto) · ir (a tela) · vir à tela do dono · sair dela
     gesto = lambda x: isinstance(x, dict) and ((x.get('faz') == 'toca' and isinstance(x.get('texto'), str) and x['texto'].strip())
-                                               or (x.get('faz') == 'vai' and isinstance(x.get('tela'), str) and x['tela'].strip()))
-    acoes = [x for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
+                                               or (x.get('faz') == 'vai' and isinstance(x.get('tela'), str) and x['tela'].strip())
+                                               or x.get('faz') in ('vem', 'sai'))
+    a = j.get('acao') if j else None
+    a = {'faz': a['faz']} if gesto(a) and a['faz'] in ('vem', 'sai') else a if gesto(a) else None
+    # B2 (ligado 09/12, a nota do cérebro 19/19 no PC): VÁRIOS PASSOS num pedido — a lista em ordem, cada gesto na mesma forma do "acao"
+    acoes = [({'faz': x['faz']} if x['faz'] in ('vem', 'sai') else x) for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
     if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
     ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
     ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)

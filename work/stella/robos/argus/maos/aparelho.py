@@ -171,6 +171,14 @@ def exercicio(pasta, log=print):
                 except Exception: pass
 
 
+def _e_tela(alvo):
+    """TOCAR NUM NOME DE TELA QUE NÃO ESTÁ À VISTA = IR ATÉ ELA (dono 14/12 15:15, o print: "Na sua tela toque em ajustes" → "não achei"):
+    o botão não está nesta tela, mas o nome é de uma tela que o mapa conhece — as mãos andam o caminho, como uma pessoa faria. Um lugar só
+    para as duas mãos (o aparelho no PC: faz · o cômodo na sala: no_comodo)."""
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
+    return bool(caminhos.plano(alvo or ''))
+
+
 def faz(A, o):
     """um gesto pedido pelo cérebro (acao {"faz":"toca","texto":…}) — pelas MÃOS (maos.toca: só no aparelho dele, com as travas e o
     ponteiro que a câmera mostra), nunca por um clique solto na página."""
@@ -181,7 +189,7 @@ def faz(A, o):
     if (o or {}).get('faz') != 'toca' or not alvo: return 'não entendi o gesto pedido'
     antes = A.pg.evaluate("()=>__LF.S.view")
     try: nome = A.maos.toca(alvo)
-    except maos.Recusa as e: return '%s (%s)' % (e, antes)
+    except maos.Recusa as e: return vai(A, alvo) if str(e).startswith('não achei') and _e_tela(alvo) else '%s (%s)' % (e, antes)
     except Exception as e: return 'achei "%s", mas o toque falhou (%s)' % (alvo, type(e).__name__)
     A.pg.wait_for_timeout(700); depois = A.pg.evaluate("()=>__LF.S.view")
     return 'toquei em "%s": %s' % (nome, ('fui de %s para %s' % (antes, depois)) if depois != antes else 'fiquei em %s' % antes)
@@ -255,6 +263,7 @@ def no_comodo(S, o, espera=25):
     alvo = str((o or {}).get('texto') or '').strip()
     if faz_ != 'toca' or not alvo: return 'não entendi o gesto pedido'
     r = ordem({'faz': 'toca', 'nome': alvo})
+    if not r.get('ok') and _e_tela(alvo): return no_comodo(S, {'faz': 'vai', 'tela': alvo}, espera)   # o nome é de uma tela: anda até ela (_e_tela)
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
