@@ -1438,3 +1438,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > (print da pasta da escola, sem as partes) quais eu posso excluir?
 > me passa o passo a passo pq voce passou errado
 > me passa o passo a passo pq voce passou errado pro cerébro
+> (print: D:\Stella\cerebro\leitor não existe — "O sistema não pode encontrar o caminho especificado")
