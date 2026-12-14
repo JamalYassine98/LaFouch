@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o leitor: a completa na escola, a meia no cérebro (endereços na casa)",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797226098.4851987,
+   "r": "o leitor: a completa na escola, a meia no cérebro (casa.pc_cerebro; treina.entrega)"
+  },
   {
    "t": 1797224255.7358663,
    "r": "parte D: a escada aprende a descer (decide, rota, modelo_sessao), pela experiência vivida e uma frase em cada 10; prova 23/23"
@@ -41,10 +42,6 @@
   {
    "t": 1797129256.4544272,
    "r": "v695 (mesa alinhada + escritório do Argus) publicado no Teste; cotas uma por assunto na nuvem; falta o teste no celular na mesa"
-  },
-  {
-   "t": 1797123171.2947006,
-   "r": "esboço refeito: abrir a mesa e o rosto do Argus"
   }
  ],
  "leu": 1797224885.2115242,
