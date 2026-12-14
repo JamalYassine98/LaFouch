@@ -1,0 +1,22 @@
+{
+ "id": "argus-1213-220452-878",
+ "papel": "ARGUS",
+ "quem": "mapa",
+ "commit": "f9948cd3b5026faae67169cfcbae47b29a532238",
+ "ramo": "pc/argus/argus-1213-220452-878",
+ "pedido_em": "2026-12-13 22:04:52",
+ "comeco": "2026-12-13 22:05:51",
+ "onde": "pc",
+ "argus": [
+  "argus-1213-220452-878"
+ ],
+ "continua": "dcbdaba9-0f6c-433c-af7e-e4cc97c2e068",
+ "sessao": "continua (12 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "argus-1213-220452-878": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
