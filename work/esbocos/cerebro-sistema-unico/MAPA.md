@@ -139,3 +139,20 @@ Perguntas em cada parada: a memória foi perguntada antes? as ferramentas tentar
 | 12 o motor do Argus no PC (quando vai): plano → créditos; o modelo pela escada que aprende | trabalho.conta · escada.modelo_sessao | ✓ — mas o "ir ou não ir" é a parada 4 |
 
 **O que diverge:** a parada 4 (a porta do trabalho no PC pelo verbo — a raiz do "confere a tela" gastando); a 5 e a 8 são o mesmo jeito (gasto decidido sem a escada aprender), para o dono decidir.
+
+## O PACOTE DO CONSERTO (dono 13/12 23:39–23:43: "exatamente, você entendeu direitinho" · "não esquece desse pacote") — ELABORADO, ainda NÃO feito
+As ideias do dono: (1) a escada experimenta DESCER um nível — se não deu conta, aprende ("isso também é informação valiosa"); (2) a porta pelo
+VERBO é remendo puro: pelo contexto (a memória) a Stella deduz a ferramenta; sem ferramenta, aí sim o Argus no PC — vale para TODOS os robôs
+("peço ao Semp para tirar foto: é só apertar o botão… ir direto pro Claude Code não faz sentido").
+O caminho de uma frase, para qualquer robô (só com o que já existe):
+1. ENTENDER: o leitor liga a frase a uma SITUAÇÃO da memória (a colheita, o leitor treinado) — sai a lista de verbos de ordem (regua._ORDEM / escada.decide).
+2. A MEMÓRIA diz como aquilo já foi resolvido: o caso (aprende.caso) já grava degrau, toque e caminho — devolve, além da resposta pronta, o JEITO que resolveu.
+3. A FERRAMENTA, escolhida pelo cérebro (pede_stella já escolhe acao/vai/consulta/chama): a ordem não é mais desviada antes; o TRABALHO NO PC vira a
+   ÚLTIMA ferramenta da lista; as ferramentas de cada robô vêm da ficha dele (Semp: a câmera; Titan: o câmbio…).
+4. A ESCADA APRENDE NOS DOIS SENTIDOS: a subida que já existe (rota, chance, placar 'escada') + a DESCIDA — de vez em quando um nível abaixo (Groq×Claude,
+   Haiku×Sonnet×Opus, o modelo do trabalho no PC); deu conta = anota e começa mais baixo; não deu = sobe na hora e anota (o "serve" e a conferência julgam).
+5. A escada anota o uso do trabalho no PC: terminou sem mudar nada (só leu) = "este tipo não precisava".
+Fica como está: o "APP, …" do dono vai direto à sessão; as travas duras (a loja oficial, publicar, toque sem ordem) nunca descem; a hierarquia plano → créditos → reserva.
+A ordem de fazer, em partes: (1) tirar a porta pelo verbo e pôr o trabalho no PC como a última ferramenta (conserta o remendo de 13/12 na mesa e no chat) ·
+(2) a memória devolve o jeito que resolveu · (3) a descida da escada · (4) as ferramentas na ficha de cada robô · (5) o leitor treinado no lugar da régua das palavras.
+A prova de cada parte: o raciocínio no PC antes × depois (13/12: 17 de 21) e a mesa com frases novas, inclusive pequenas ("confere a tela" nunca mais abre trabalho no PC).
