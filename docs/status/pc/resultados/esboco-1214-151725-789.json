@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-151725-789": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O build do APK do Teste (tela ao vivo, versão 715) foi disparado e o GitHub aceitou. Falta ver no Actions se o build terminou e gerou o arquivo. — TÉCNICO: Antes do disparo conferi que o commit 99958104b já está no histórico atual, e que o comando de APK do Teste está na lista de permitidos (`work/stella/central/trabalho.py`, APK_TESTE). O olho esboco (haiku) rodou o `gh api` de build-apk no ramo app/atualiza-ao-vivo. A saída veio vazia, sem erro e sem bloqueio, o que indica aceite (HTTP 204). A conferência passou. Nenhum arquivo foi mudado e nada foi commitado. Não confirmei o término do build: isso só aparece na aba Actions.",
+ "fim": "2026-12-14 15:18:32",
+ "conferencia": "nada a conferir além da fonte"
 }
