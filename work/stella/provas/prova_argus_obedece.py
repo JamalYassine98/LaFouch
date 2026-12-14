@@ -57,7 +57,7 @@ tela, tx = vigia._tela(S(), 1, falas=H)
 ok('a fala do dono não entra como texto da tela: %r' % tx, tx == ['Reunião', 'Fechar mesa'])
 sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'motor')); import pede_stella, inspect
 src = inspect.getsource(pede_stella.conversa)
-ok('a ficha manda dizer "Não sei a causa, senhor." em vez de inventar', 'Não sei a causa, senhor.' in src and 'A conversa NÃO é a tela' in src)
+ok('o princípio (dono 09/12: "pense como uma pessoa lógica"): o que não leu não afirma — diz "não sei"; a conversa não é a tela', '"não sei"' in src and 'sem inventar motivo' in src and 'A conversa não é a tela' in src)
 # A INTERNET PISCA E ELE FICA (20:05: 'The read operation timed out' derrubou o vigia)
 import time as _t
 class Sala:

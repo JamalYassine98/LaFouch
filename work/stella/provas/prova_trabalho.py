@@ -5,6 +5,7 @@
 import os, sys, json, time, tempfile, subprocess, stat
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/central'); import trabalho as T
+sys.path.insert(0, L + '/work/stella/cerebro'); import escada as _E; _E._linhas = lambda: []   # o caderno da escada VAZIO: a prova mede o palpite, não o caderno real
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
@@ -21,20 +22,28 @@ def pede(pid, papel='ESBOCO', tarefa='conta quantas telas tem o mapa', **extra):
 FALSO = os.path.join(B, 'claude'); ESPIA = os.path.join(B, 'espia.json')
 open(FALSO, 'w').write('''#!/usr/bin/env python3
 import os, sys, json, subprocess, time
-a = sys.argv[1:]; json.dump({'args': a, 'chave': 'ANTHROPIC_API_KEY' in os.environ, 'reserva': 'ANTHROPIC_RESERVA_API_KEY' in os.environ,
+a = sys.argv[1:]
+_l = sys.stdin.readline() if '--input-format' in a else ''   # o pedido chega pela ENTRADA em stream-json (12/12, um Argus só), não no argv
+try: _m = json.loads(_l); TX = ' '.join(c.get('text', '') for c in (_m.get('message') or {}).get('content') or [] if isinstance(c, dict)) or _l
+except ValueError: TX = _l
+TX = TX or (a[1] if len(a) > 1 else '')
+json.dump({'args': a, 'texto': TX, 'chave': 'ANTHROPIC_API_KEY' in os.environ, 'reserva': 'ANTHROPIC_RESERVA_API_KEY' in os.environ,
                              'lf_git': os.environ.get('LF_GIT'), 'cwd': os.getcwd()}, open(%r, 'w'))
-if 'DEMORA' in a[1]: time.sleep(30)
-if 'LIMITE' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano da semana no limite (só o login; com a chave, segue)
+if 'DEMORA' in TX: time.sleep(30)
+if 'LIMITE' in TX and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano da semana no limite (só o login; com a chave, segue)
     open('meio.txt', 'w').write('metade feita pelo plano\\n')
     print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'none'}))
     print(json.dumps({'type': 'result', 'is_error': True, 'result': 'Claude AI usage limit reached|1765300000', 'num_turns': 2, 'total_cost_usd': 0.02})); sys.exit(1)
 RL = lambda st, w=0.87: print(json.dumps({'type': 'rate_limit_event', 'rate_limit_info': {'status': st, 'resetsAt': 1797051600, 'rateLimitType': 'seven_day',   # o formato REAL (PC 08/12 15:56)
     'utilization': w, 'unifiedWindows': {'five_hour': {'utilization': 0.45, 'resetsAt': 1796756400, 'status': 'allowed'}, 'seven_day': {'utilization': w, 'resetsAt': 1797051600, 'status': st}}}}))
-if 'REJEITA' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano no limite dito SÓ pelo rate_limit_event (sem frase nenhuma)
+if 'REJEITA' in TX and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano no limite dito SÓ pelo rate_limit_event (sem frase nenhuma)
     RL('rejected', 1.0); print(json.dumps({'type': 'result', 'is_error': True, 'result': 'xyz', 'num_turns': 1})); sys.exit(1)
-if 'QUEBRA' in a[1] and 'ANTHROPIC_API_KEY' not in os.environ: sys.exit(7)   # o plano caiu por outro motivo, sem dizer nada
+if 'QUEBRA' in TX and 'ANTHROPIC_API_KEY' not in os.environ: sys.exit(7)   # o plano caiu por outro motivo, sem dizer nada
 if 'ANTHROPIC_API_KEY' not in os.environ: RL('allowed_warning')
-if 'LIMITE CONTINUA' in a[1] and not os.path.exists('meio.txt'): sys.exit(3)   # a continuação tem de achar o que o plano já fez
+if 'LIMITE CONTINUA' in TX and not os.path.exists('meio.txt'): sys.exit(3)   # a continuação tem de achar o que o plano já fez
+import re as _re   # o Argus CONFERE cada parte (dono 12/12: obrigatório) — o falso grava a conferência de cada PEDIDO, como o confere.py parte
+for _pid in set(_re.findall(r'PEDIDO ([a-z0-9-]+)', TX)):
+    os.makedirs('docs/status/pc/resultados', exist_ok=True); json.dump({'passou': True, 'motivo': 'conferido'}, open('docs/status/pc/resultados/%%s.conferencia.json' %% _pid, 'w'))
 open('feito.txt', 'w').write('o olho fez\\n'); subprocess.run(['git', 'add', '-A']); subprocess.run(['git', '-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-qm', 'feito'])
 print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'ANTHROPIC_API_KEY' if 'ANTHROPIC_API_KEY' in os.environ else 'none'}))
 print(json.dumps({'type': 'result', 'is_error': False, 'result': 'Contei 12 telas. Prova: nenhuma.', 'num_turns': 3, 'total_cost_usd': 0.01}))
@@ -58,7 +67,7 @@ E = json.load(open(ESPIA))
 caso('o modelo veio do peso (contar = haiku: o simples não gasta o Opus)', E['args'][E['args'].index('--model') + 1] == 'haiku', E['args'])
 caso('as chaves da API NÃO foram ao claude (usa o login do plano, nunca os créditos)', not E['chave'] and not E['reserva'], E)
 caso('o status.py dentro do olho roda sem git (LF_GIT=0: nunca escreve no main)', E['lf_git'] == '0')
-caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma sessão, só o lugar muda', 'FENIX-ESBOCO.md' in E['args'][1] and 'MESMA sessão' in E['args'][1])
+caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma sessão, só o lugar muda', 'FENIX-ESBOCO.md' in E['texto'] and 'memória viva' in E['texto'])
 caso('o Argus trabalhou na pasta dele (uma só: é por ela que a conversa continua — 13/12, parte 2)', E['cwd'].endswith(os.path.join('sessoes', 'argus')), E['cwd'])
 _P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
 caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
@@ -72,7 +81,7 @@ os.remove(ESPIA); olha(); time.sleep(0.5); olha()
 caso('o mesmo pedido não roda duas vezes', not os.path.exists(ESPIA))
 # 2 · o modelo escrito pela sessão vale; implementar = opus
 pede('app-1208-100100', papel='APP', tarefa='implementa o item 141', modelo='sonnet'); espera('app-1208-100100')
-E = json.load(open(ESPIA)); caso('o modelo escrito pela sessão vale (sonnet)', E['args'][E['args'].index('--model') + 1] == 'sonnet')
+E = json.load(open(ESPIA)); caso('o modelo escrito pela sessão vale (sonnet) para a PARTE do olho (um Argus só, 13/12: o --model é o do Argus; o da parte vai no pedido)', 'MOTOR que a escada escolheu para esta parte: sonnet' in E['texto'], E['texto'][:300])
 # 3 · o "para" para na hora
 pede('site-1208-100200', papel='SITE', tarefa='DEMORA: implementa a faixa'); olha(); time.sleep(0.5)
 caso('começou (rodando no ramo)', 'site-1208-100200' in T._RODANDO)
@@ -108,7 +117,7 @@ caso('com créditos sobrando, o olho começa pelo LOGIN DO PLANO (a chave não v
 caso('pelo plano, nada é anotado como gasto dos créditos', C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) == 0)
 E, r = roda('nuvem-1208-100550', 'NUVEM', 'LIMITE CONTINUA: conta as regras')
 caso('o plano bateu no limite NO MEIO: o MESMO trabalho segue pelos CRÉDITOS, na mesma pasta (achou o que o plano fez)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r.get('do_plano'), r)
-caso('a continuação sabe que é continuação (o pedido diz para conferir o que já foi feito)', 'CONTINUAÇÃO' in E['args'][1])
+caso('a continuação sabe que é continuação (o pedido diz para conferir o que já foi feito)', 'CONTINUAÇÃO' in E['texto'])
 caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (os créditos)', r and r.get('fonte_chave') == 'ANTHROPIC_API_KEY', r and r.get('fonte_chave'))
 caso('o custo dos créditos é anotado no caderno das cotas (o único)', abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, C.le(cotas.periodo('claude_mes_usd')))
 E, r = roda('site-1208-100600', 'SITE', 'conta as telas')

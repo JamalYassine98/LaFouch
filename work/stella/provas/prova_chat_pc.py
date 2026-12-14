@@ -3,6 +3,7 @@
 import os, sys, json, tempfile, types
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, L + '/work/stella/central'); import trabalho as T, ponte_stella as P
+sys.path.insert(0, L + '/work/stella/cerebro'); import escada; escada._linhas = lambda: []   # o caderno da escada VAZIO: a prova mede o palpite, não o que o caderno real (a nuvem) já aprendeu
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
@@ -42,16 +43,16 @@ caso('o olho falhou: a fala diz o motivo', 'não está instalado' in RESP[-1][2]
 # 5 · conversa sem sessão: o Argus responde como sempre
 PED.clear()
 P.vigia = None
-import vigia; vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Bom dia, senhor.'), {'degrau': 'Groq'})[1]
+import vigia; vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None, **k: (fala('Bom dia, senhor.'), {'degrau': 'Groq'})[1]
 r = P.conversa(CX, dict(doc, dados={'texto': 'Argus, bom dia', 'lugar': 'sala'}), 'argus')
 caso('"Argus, bom dia": responde na hora, sem pedido ao PC', r and json.loads(r)['texto'] == 'Bom dia, senhor.' and not PED, r)
 # 5b · O RECADO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o recado ficava dentro da resposta e ninguém o recebia): vira pedido ao olho–PC
 PED.clear(); CX2 = tempfile.mkdtemp()
-vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None: (fala('Avisei a ESBOCO, senhor.'), {'degrau': 'Groq', 'recado': {'sessao': 'ESBOCO', 'texto': 'ligue o esboço'}})[1]
+vigia.atende = lambda texto, em, h, fala, CX, log, lugar=None, pensa=None, **k: (fala('Avisei a ESBOCO, senhor.'), {'degrau': 'Groq', 'recado': {'sessao': 'ESBOCO', 'texto': 'ligue o esboço'}})[1]
 r = P.conversa(CX2, dict(doc, dados={'texto': 'Argus, liga o Esboço para mim', 'lugar': 'sala'}), 'argus')
 pend = json.load(open(os.path.join(CX2, P.PENDENTES)))
 caso('o recado vira pedido ao olho–PC da sessão (com o recado e a mensagem do dono) e espera a resposta dela no chat', PED and PED[0][0] == 'ESBOCO' and 'ligue o esboço' in PED[0][1] and 'liga o Esboço' in PED[0][1] and pend and pend[0]['trabalhos'][0]['sessao'] == 'ESBOCO', (PED, pend))
-caso('a resposta do Argus é só a dele (o recado não vai colado dentro dela)', json.loads(r)['texto'] == 'Avisei a ESBOCO, senhor.', r)
+caso('a conversa fica "recebido" até a sessão responder (11/12 22:18: o "Avisei" na hora fazia a resposta da sessão bater em feito → feito)', r is None, r)
 # 6 · os olhos vêm sozinhos à mesa (dono 08/12): a mesa chamou sessões → um pedido ao olho–PC de cada uma (sem o Argus, sem robôs)
 import threading as TH
 class _Fio:

@@ -65,7 +65,7 @@ CHAMADAS.clear(); r = pede_stella.olha('x', PNG, PNG, ate=None)
 ok('depois de acabar: nem tenta os pagos (até recarregar)', all(not x.startswith('claude') for x in CHAMADAS), str(CHAMADAS))
 av = escada.avisos()
 ok('aviso: a chave do Claude vence em 10 dias', any('vence em 10 dia' in a for a in av), str(av))
-ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só)', any(k.startswith('cota-claude_mes_usd-') and k.endswith('-100') and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
+ok('acabou o crédito: vira PENDÊNCIA urgente na Central (uma só: o id é a COTA — dono 12/12 22:16, substitui, não empilha)', any(k == 'cota-claude_mes_usd' and v.get('nivel') == 100 and v['grave'] for k, v in CAD.pend.items()), str(CAD.pend))
 cotas.recarregou()   # o dono recarregou e autorizou: o degrau abre de novo
 fonte = open(casa.cerebro('escada.py')).read() + open(casa.robo('argus', 'motor', 'pede_stella.py')).read()
 ok('a IA nunca dá nem tira o selo (a escada não fala com o selo)', 'import selo' not in fonte and 'selo.grava' not in fonte)
