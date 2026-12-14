@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-121217-802",
+ "olho": "esboco",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "o sonnet NÃO confirmou os números (1474933, 1550192, 2005218, 2147802, 8896)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "sonnet"
+}

@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-121217-802": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Vi os programas que estão rodando agora. O que trava a conversa não apareceu nesta lista, então não consigo dizer a causa só com isto. Nada foi mexido. — TÉCNICO: Olho esboco (haiku, subiu para sonnet). `ps` mostrou, vivos: `plantao.py` (pid 1474933), o `claude -p` desta sessão (pid 2147802, com `--resume` e `--model haiku`), `python3 -m http.server 8896` (pid 2005218) e a voz do Windows (pid 1550192). Também vivos: `presenca.mjs` (pid 2136103), `wsl-pro-service` e processos de sistema do WSL. Há cerca de 30 processos `<defunct>` (python, python3, node e um claude, pid 2135605), que já morreram mas não foram recolhidos pelo pai. Pode ser um sinal, mas não confirmado. Não matei nada e não mexi em arquivos. A conferência por código ficou com \"usar a resposta do degrau de cima\" (sonnet). Ela não valida saída de `ps` contra um arquivo, então os pids e tempos valem só como relato do olho, e os tempos variam de uma leitura para outra. Para saber a causa do travamento às 12:06, falta o log dessa sessão ou a memória dos processos naquele horário.",
+ "fim": "2026-12-14 12:13:50",
+ "conferencia": "o sonnet NÃO confirmou os números (1474933, 1550192, 2005218, 2147802, 8896)"
 }
