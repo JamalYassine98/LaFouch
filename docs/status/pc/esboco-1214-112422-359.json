@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-112422-359",
+ "papel": "ESBOCO",
+ "tarefa": "Peça de novo o estudo na placa, com o commit do MAIN escrito aqui (o pedido anterior usou um merge local e foi recusado: 'o commit não está no main'): python3 -c \"import sys; sys.path[:0]=['work/stella/central','work/stella']; import estuda, casa; print(estuda.pede(casa.pc_central(), {'commit': 'bfcec98d54f91d7ea66944cd145befa1b37cba05', 'script': 'work/stella/escola/treina.py', 'args': ['tudo'], 'materia': 'leitor', 'quem': 'ESBOCO', 'porque': 'F4 parte 1: o leitor aprende as frases que continuam a conversa'}))\" — diga o id. Não rode git pull nem mexa em nenhum arquivo.",
+ "commit": "bfcec98d54f91d7ea66944cd145befa1b37cba05",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 11:24:22",
+ "modelo": "sonnet"
+}
