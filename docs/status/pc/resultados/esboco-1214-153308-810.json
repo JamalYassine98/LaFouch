@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-153308-810": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A versão 717 do app foi enviada para o Teste. O GitHub aceitou o pedido, mas ainda não vi se a publicação terminou. Para confirmar que a 717 chegou ao Teste, vale conferir no celular ou na aba Actions. — TÉCNICO: Conferi antes que o commit bef474ff7 já está em origin/app/atualiza-ao-vivo. O olho esboco (haiku) disparou o `gh api` de publicar-app com ref app/atualiza-ao-vivo. A saída veio vazia, sem erro e sem bloqueio, o que indica aceite (HTTP 204). A conferência passou. Nenhum arquivo foi mudado e nada foi commitado. Não confirmei o término do workflow.",
+ "fim": "2026-12-14 15:34:53",
+ "conferencia": "nada a conferir além da fonte"
 }
