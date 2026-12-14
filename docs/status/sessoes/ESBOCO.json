@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a consulta diz se achou (dado, não frase)",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797256978.7727003,
+   "r": "consulta.achou"
+  },
   {
    "t": 1797256864.278361,
    "r": "F3 só o trabalho não terminado"
@@ -41,10 +42,6 @@
   {
    "t": 1797244867.3649657,
    "r": "trabalho.PODE: os Pythons da casa + ler/organizar (o Argus do PC não trava mais pedindo aprovação)"
-  },
-  {
-   "t": 1797232989.096134,
-   "r": "C2 no código: o leitor treinado na memória (aprende._achados) com a régua; falta no PC: refazer gavetas + régua e instalar o torch de processador na conversa"
   }
  ],
  "leu": 1797251207.4716408,
