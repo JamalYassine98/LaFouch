@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | arrumação pelo circuito: juntar o que é repetido (1ª rodada: as palavras da frase) | work/stella |
 
 ## Fila
 
@@ -357,6 +356,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 00:05 — ESBOCO: leitor treinado pt+es (nuvem): pt 67,3%, es 65,7% (leitor de hoje ~41%); modelo fora do projeto, não ligado; o sistema da escola escrito para a arrumação
 - 13/12 06:33 — ESBOCO: treino completo do leitor (nuvem): 52,9% → 66,2% em português; modelo fora do projeto, ainda não ligado
 - 13/12 03:43 — ESBOCO: v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC
 - 13/12 02:34 — ESBOCO: v695 (mesa alinhada + escritório do Argus) publicado no Teste; cotas uma por assunto na nuvem; falta o teste no celular na mesa
@@ -366,7 +366,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 13/12 00:25 — ESBOCO: vídeo do globo maior
 - 13/12 00:22 — ESBOCO: vídeo da mesa da Stella
 - 13/12 00:19 — ESBOCO: esboço da cena da Stella refeito
-- 13/12 00:15 — ESBOCO: esboço dos ajustes do chat (esperando o dono)
 - 12/12 21:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 16:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 14:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

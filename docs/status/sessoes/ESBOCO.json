@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "arrumação pelo circuito: juntar o que é repetido (1ª rodada: as palavras da frase)",
- "arquivos": [
-  "work/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797206756.4008143,
+   "r": "leitor treinado pt+es (nuvem): pt 67,3%, es 65,7% (leitor de hoje ~41%); modelo fora do projeto, não ligado; o sistema da escola escrito para a arrumação"
+  },
   {
    "t": 1797143613.6624794,
    "r": "treino completo do leitor (nuvem): 52,9% → 66,2% em português; modelo fora do projeto, ainda não ligado"
@@ -40,19 +42,27 @@
   {
    "t": 1797121157.48231,
    "r": "esboço da cena da Stella refeito"
-  },
-  {
-   "t": 1797120945.154533,
-   "r": "esboço dos ajustes do chat (esperando o dono)"
   }
  ],
  "leu": 1797206744.3885274,
  "bateria": {
-  "C": 0,
-  "N": null,
+  "C": 458273,
+  "B": 100728,
+  "P": 134481,
+  "R": 383620,
+  "G": 4446403,
+  "E": 16190,
+  "N": 23.7,
+  "F": 29,
+  "passos": 530,
   "renascer": true,
-  "sem_medida": true,
-  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797204431.3514786
+  "motivo": "os ~29 passos que faltam custam aqui 469k a mais; nascer custa 383k",
+  "tarefas": [
+   54,
+   7,
+   24,
+   31
+  ],
+  "em": 1797206756.4554083
  }
 }
