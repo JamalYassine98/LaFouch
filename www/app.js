@@ -233,7 +233,22 @@
     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
     var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
     cena(para, 'pensando', ['ouvindo']);
+    // ESCREVENDO RAPIDÃO (dono 14/12 13:35: "não faz do jeito que você e outras ias fazem de escrever rapidão"): o pedaço novo chega da
+    // nuvem aos saltos (a cada ~0,5 s); aqui ele é DIGITADO letra a letra até alcançar o que já chegou — só o texto do balão muda (.cvEscr)
+    var alvo = '', mostra = 0, tic = null;
+    var digita = function () {
+      if (mostra >= alvo.length) { clearInterval(tic); tic = null; return; }
+      mostra = Math.min(alvo.length, mostra + Math.max(2, Math.ceil((alvo.length - mostra) / 10))); ele.escrevendo = alvo.slice(0, mostra);
+      var E = document.querySelectorAll('.cvEscr'), el = E[E.length - 1];
+      if (el) el.textContent = ele.escrevendo; else chatDesenha();
+    };
+    var chega = function (es) {   // o que a nuvem diz que ele escreveu até aqui (recomeçou = a escada subiu: digita de novo do começo)
+      if (es.indexOf(alvo.slice(0, mostra)) !== 0) mostra = 0;
+      alvo = es; if (!ele.escrevendo) { ele.escrevendo = es.slice(0, 1); chatDesenha(); }
+      if (!tic) tic = setInterval(digita, 40);
+    };
     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
+      if (tic) { clearInterval(tic); tic = null; }
       cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
       delete eu.indo; delete ele.pensando; delete ele.passo; delete ele.escrevendo; ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
       if (Array.isArray(falas) && falas.length) ele.falas = falas;
@@ -259,9 +274,9 @@
           if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
           var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
           if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
-          // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — o balão se enche e o app olha mais vezes (0,7 s) até acabar
+          // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — o app olha mais vezes (0,7 s) e digita o que chegou (chega)
           var es = (f.escrevendo || {}).stringValue || '';
-          if (es !== (ele.escrevendo || '')) { ele.escrevendo = es; chatDesenha(); }
+          if (es && es !== alvo) chega(es);
           // B14 (dono 12/12 17:00): a espera acaba pelo ESTADO do pedido (feito/falhou), não por 1 minuto — a máquina da nuvem leva mais que isso
           // para acordar, e o olho que o Argus chama leva minutos (o pedido fica "recebido"). O teto é o mesmo das sessões (CHAT_PC_PRAZO).
           if (Date.now() - t0 > CHAT_PC_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
@@ -728,7 +743,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? cvTexto(m.escrevendo) + ' ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -748,7 +763,7 @@
         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
       }
       api.nAnt = api.msgs.length;
-      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), et = tr ? (o.quem ? o.quem(tr) : '') + ' está digitando…' : '';
+      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), et = tr ? (o.quem ? o.quem(tr) : '') + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : '';   // o título segue o balão (dono 14/12 13:34)
       if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
@@ -2985,9 +3000,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 710;
+  var APP_BUILD = 711;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.14'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.15'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

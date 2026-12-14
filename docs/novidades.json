@@ -1,7 +1,7 @@
 {
- "nome": "5.86.14",
+ "nome": "5.86.15",
  "notas": [
-  "No chat, a resposta do Argus aparece enquanto ele escreve: o balão vai se enchendo, em vez de chegar tudo de uma vez."
+  "No chat, a resposta do Argus é digitada rapidinho, letra a letra, enquanto ele escreve; e o título diz \"pensando…\" até o texto começar a aparecer."
  ],
- "build": 710
+ "build": 711
 }
