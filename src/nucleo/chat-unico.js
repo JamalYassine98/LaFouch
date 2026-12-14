@@ -62,6 +62,10 @@
       envia: rep ? function () {} : chatEnvia });
     if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
     if (!rep) (S.chat || []).forEach(function (m) { if (m.pc) chatAcompanha(m.pc); });   // as falas que esperavam o PC (o app fechou no meio)
+    if (!rep && S.chat && !chatConversa.f) {   // o app reiniciou com um robô ainda pensando: quem esperava a resposta era o app fechado — o balão não fica girando
+      chatConversa.f = 1;
+      S.chat.forEach(function (m) { if (m.pensando && !m.pc) { delete m.pensando; delete m.escrevendo; m.erro = 1; m.em = m.em || new Date().toISOString(); m.texto = 'O app fechou antes da resposta, senhor. Pergunte de novo.'; } if (m.indo) { delete m.indo; m.erro = 1; } });
+    }
     chatDesenha();
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
