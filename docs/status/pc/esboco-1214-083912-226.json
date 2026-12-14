@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-083912-226",
+ "papel": "ESBOCO",
+ "tarefa": "Depois do pedido esboco-1214-083546-285 terminar (não rode junto): pôr o VEREDITO das situações na memória viva (dono 14/12 08:37 'Sim'; a função já existe: estudo.junta_colheita — ela só completa as fichas que já estão lá, a mesma situação não entra duas vezes). No Ubuntu, na raiz do main atualizado:  cd work/stella && /home/jamal/.argus/venv/bin/python -c \"import sys; sys.path[:0]=['memoria','base','cerebro','escola']; import casa, estudo, aprende; print(estudo.junta_colheita(casa.escola('leitor','colheita'))); A=aprende.fichas(); print('fichas com veredito:', sum(1 for a in A if a.get('veredito')))\"  — esperado: fichas 0 (nenhuma nova), e 'fichas com veredito' perto de 265. Não mude código, não faça commit. Erro = devolva inteiro, não conserte. No resumo: as duas linhas exatamente como saíram.",
+ "commit": "976cc6d9c80a37ce4778f2a9e5214a6332872742",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 08:39:12",
+ "modelo": "sonnet"
+}
