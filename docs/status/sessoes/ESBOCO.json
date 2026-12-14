@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "E(b): a consulta confere_tela (o comparador do selo, no app publicado de hoje)",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1797227136.7783496,
