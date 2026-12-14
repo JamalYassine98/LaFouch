@@ -1421,3 +1421,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > continue os estudos do leitor, precisamos aperfeiçoar ele o quanto antes
 > continue
 (Contexto: o dono recusou criar a tarefa da fênix; continuar nesta sessão — passo 1: afinar a nota do leitor treinado na validação.)
+> (relatório da sessão da reestruturação, 14/12 01:5x, colado pelo dono: as gavetas CONVERSAS·ESTUDA·SABE·PLANOS; o caso mora na conversa; o placar com uma porta; pede à Fênix: (a) o tamanho real do leitor, cheio e meia precisão; (b) levar o leitor para D:\Stella\escola\leitor e como enviar do rascunho ao PC; (c) números de memória e tempo da 1ª resposta para o dono decidir nuvem × versão leve; parte C: o leitor substitui as listas de palavras — regua.py, aprende.julga, pronta)

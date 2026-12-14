@@ -53,3 +53,9 @@ multilingual-e5-base treinada com as aulas da colheita (frase · o contexto · o
 a base sozinha 52,9% → treinada 66,2% (o leitor de hoje: ~41%). Ainda NÃO está ligada no leitor.
 Espanhol (13/12, o treino continuou o do português — um leitor só): o treinado só em pt já acertava 62,7% em es → treinado em es 65,7%;
 e o português, depois do espanhol, 67,3% (não esqueceu). O modelo final: a pasta de rascunho da nuvem (treino-es-20261213-1957).
+**O PESO DO LEITOR TREINADO (14/12, medido na nuvem, 2 processadores, sem placa):** só o modelo (sem pontos de treino nem otimizador):
+CHEIO 1,1 GB (1.112.197.096 bytes) · MEIA PRECISÃO 547 MB (556.109.672 bytes), a MESMA nota (2.000 frases nunca vistas: 66,8% × 66,8%).
+Para rodar (meia): ~0,9 GB de memória com o torch · carregar ~2 s (+ ~4 s para importar) · 1ª frase ~1 s · cada frase depois ~0,02–0,07 s.
+As gavetas lidas uma vez e guardadas (o centro das frases + o contexto de cada uma): 14 MB por língua em meia — ninguém relê as gavetas
+ao ligar. Sem a régua da dúvida medida ainda. O dos 30,5% "nunca julgados" (14/12): lidos 1.200 de 1.774 pares, ~1 em 5 estava certa —
+a nota de verdade é ~73%, não "bem mais".
