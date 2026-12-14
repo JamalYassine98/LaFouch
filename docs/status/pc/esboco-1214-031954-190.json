@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-031954-190",
+ "papel": "ESBOCO",
+ "tarefa": "Medir a régua da dúvida do leitor do cérebro (parte C2). Puxe o main e, na raiz do projeto, rode com o python do venv do leitor (já instalado, torch com CUDA e sentence-transformers):  D:\\Stella\\ferramentas\\leitor\\venv\\Scripts\\python.exe work\\stella\\escola\\treina.py duvida   — ele lê D:\\Stella\\cerebro\\leitor (a meia + gavetas-pt.npz e gavetas-es.npz) e imprime uma linha por língua e um JSON no fim. Não mude nenhum arquivo, não instale nada, não faça commit. Se der erro, NÃO conserte: devolva o erro inteiro. No resumo, copie as duas linhas (pt e es) e o JSON exatamente como saíram.",
+ "commit": "f8c020175d7217f695dfeaa876707abb4bccab87",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 03:19:54",
+ "modelo": "sonnet"
+}
