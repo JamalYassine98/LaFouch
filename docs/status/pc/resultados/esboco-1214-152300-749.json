@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-152300-749": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A versão 716 do app (com as conversas guardadas) foi enviada para o Teste. O GitHub aceitou o pedido, mas ainda falta ver no Actions se a publicação terminou. — TÉCNICO: Antes do disparo conferi que o commit 1475b3499 já está no ramo app/atualiza-ao-vivo. O olho esboco (haiku) rodou o `gh api` de publicar-app com ref app/atualiza-ao-vivo. A saída veio vazia, sem erro e sem bloqueio, o que indica aceite (HTTP 204). A conferência passou. Nenhum arquivo foi mudado e nada foi commitado. O aceite é o que se viu; o término da execução só aparece na aba Actions.",
+ "fim": "2026-12-14 15:24:42",
+ "conferencia": "nada a conferir além da fonte"
 }
