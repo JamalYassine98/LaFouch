@@ -221,13 +221,14 @@ def modelo(p):
 
 
 def modelo_argus(P):
-    """o motor e o peso do ARGUS que acorda com o grupo P: a escada pesa o trabalho dele pelo PEDIDO MAIS PESADO do grupo (dono 12/12
-    14:32: a frase fixa "coordenar e conferir…" caía sempre no peso normal → Sonnet até para contar fichas). A experiência do Argus
-    fica no caderno dele, por peso (escada.tipo_olho 'olho:argus:<peso>'), anotada pela trava do _fecha."""
+    """o motor e o peso do ARGUS que acorda com o grupo P: o da PARTE MAIS PESADA do grupo (dono 12/12 14:32: a frase fixa "coordenar e
+    conferir…" caía sempre no peso normal → Sonnet até para contar fichas), pela MESMA decisão de cada parte (modelo e peso, acima: o que
+    quem pediu escolheu; senão a escada). Até 14/12 o Argus fazia uma conta própria pelas palavras de cada tarefa e ignorava a escolha de
+    quem pediu — a parte ia ao Haiku e o Argus que coordenava, ao Opus (00:38: "rode este script uma vez" → Opus, por "python"). A
+    experiência do Argus fica no caderno dele, por peso (escada.tipo_olho 'olho:argus:<peso>'), anotada pela trava do _fecha."""
     P = P if isinstance(P, list) else [P]
-    sys.path.insert(0, casa.cerebro()); import escada
     D = ['haiku', 'sonnet', 'opus']
-    return max((escada.modelo_sessao(p['tarefa'], 'ARGUS') for p in P), key=lambda m: D.index(m[0]))
+    return max(((modelo(p), peso(p)) for p in P), key=lambda m: D.index(m[0]))
 
 
 def _pedidos_txt(P):
