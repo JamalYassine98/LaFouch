@@ -172,7 +172,7 @@ def confere(item, base):
     if item.get('texto'):
         try:
             import aprendido
-            for w, p in aprendido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o ouvido aprendido com o dono (%.2f)' % (w, p))
+            for w, p in aprendido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o Entende aprendeu com o dono (%.2f)' % (w, p))
         except Exception as e: r['problemas'].append('o julgar aprendido não julgou: %s' % type(e).__name__)
     r['ok'] = not r['problemas']
     return r
