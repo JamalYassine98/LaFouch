@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-064057-439",
+ "papel": "ESBOCO",
+ "tarefa": "Instalar o leitor na CONVERSA (parte C2, aprovada pelo dono 14/12 04:11). No Ubuntu do PC: (1) descubra qual python roda o plantão/a ponte da Stella (ps -eo pid,args | grep -E 'plantao|ponte' ) e use ESSE interpretador; (2) instale nele, só no processador: <python> -m pip install torch --index-url https://download.pytorch.org/whl/cpu  e depois  <python> -m pip install sentence-transformers  (se o pip pedir --break-system-packages, use; NÃO instale o torch com CUDA, NÃO mexa em outro venv); (3) confira, na raiz do main atualizado:  <python> -c \"import sys,time; sys.path.insert(0,'work/stella/cerebro'); import leitor; t=time.time(); print(leitor.gaveta('Argus, bom dia!','argus','cliente'), round(time.time()-t,1)); t=time.time(); print(leitor.gaveta('Lulinet, quanto custa esse óculos?','lulinet','cliente'), round(time.time()-t,2)); print(leitor.entende._VIVO.get('erro'))\"  — o leitor mora em /mnt/d/Stella/cerebro/leitor; (4) diga a memória livre (free -h) antes e depois. Não religue o plantão, não faça commit. Se algo falhar, NÃO conserte: devolva o erro inteiro. No resumo: o python usado, as versões instaladas, as 3 linhas da conferência e a memória.",
+ "commit": "2eb66ec75ad2fb233b9839869e81b680b13c42d8",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 06:40:57",
+ "modelo": "sonnet"
+}
