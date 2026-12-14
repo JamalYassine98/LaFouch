@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "F1: a conversa aprovada vira jeito da gaveta (ficha.nomes) e o treino do leitor lê",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797249906.4077997,
+   "r": "F1: a conversa aprovada vira jeito da gaveta e material do leitor"
+  },
   {
    "t": 1797246737.4456363,
    "r": "C-fim: a memória guarda a ferramenta que resolveu (pelo veredito do dono)"
@@ -42,10 +42,6 @@
   {
    "t": 1797222656.081492,
    "r": "o modelo do Argus no PC respeita quem pede (Haiku); a queda dita no caso; gavetas 2: o placar com uma porta só"
-  },
-  {
-   "t": 1797220864.140816,
-   "r": "gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras"
   }
  ],
  "leu": 1797228872.8876204,
