@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-150426-686": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A publicação das regras da nuvem no Teste foi enviada de novo, agora com a correção do erro de parêntese. O GitHub não deu erro, mas ainda não vi se a execução terminou sem falha. — TÉCNICO: O olho esboco (haiku) disparou `publicar-nuvem` (regras, teste, ramo main). A saída foi vazia e sem bloqueio, o que indica aceite (HTTP 204). A conferência por código reprovou (\"não apoiada na fonte\"), porque a resposta do GitHub não está em arquivo. Nenhum arquivo foi mudado e nada foi commitado. Falta conferir no Actions se a execução entrou na fila e terminou sem falha.",
+ "fim": "2026-12-14 15:05:54",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py)"
 }
