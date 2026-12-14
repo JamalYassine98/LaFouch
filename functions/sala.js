@@ -1,5 +1,5 @@
 // SALA do teste ao vivo no celular (Fila 123, aprovada pelo dono 03/12 17:39) — fatia 1 da NUVEM, SÓ no projeto de TESTE.
-// Como fazer: work/argus/esbocos/teste-ao-vivo/COMO-FAZER.md (parte NUVEM). O app de teste cria salas/<código> (6 números; vive enquanto alguém mexe e fecha depois de 1 h parada);
+// Como fazer: work/esbocos/teste-ao-vivo/COMO-FAZER.md (parte NUVEM). O app de teste cria salas/<código> (6 números; vive enquanto alguém mexe e fecha depois de 1 h parada);
 // a sessão do Claude troca o código por um login curto com a marca sala=<código> (porta salaEntra), sem chave guardada (regra 22).
 // A sala vira "ligada" na 1ª entrada. Fila 125 (dono 04/12 01:14): TODAS as sessões entram na mesma sala, cada uma com o
 // próprio login (marca sessao=<nome>); a mesma sessão pode entrar de novo e o login novo troca o velho (a 'geração' sobe). 5 códigos errados em 10 min = bloqueio de 10 min (o código não se adivinha por tentativa).

@@ -85,7 +85,7 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
     }
 """
 
-# SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/argus/esbocos/teste-ao-vivo/): o app de teste
+# SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/esbocos/teste-ao-vivo/): o app de teste
 # (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
 # com a marca sala=<código> e ate=vence. O aparelho só a sala dele; a sessão só a da marca; ninguém lista; nada depois de vence.
 # MESA (aprovada pelo dono 05/12 17:26 e 18:48; work/esbocos/mesa-compartilhada): o CRACHÁ DA EQUIPE na sincronização é o login da sala

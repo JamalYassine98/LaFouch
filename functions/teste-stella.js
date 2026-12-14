@@ -1,5 +1,5 @@
 // Teste da central da STELLA (fatia 1): a tabela do functions/stella.js é a MESMA das regras do banco (firestore.rules).
-// As regras em si (quem lê e quem escreve) são provadas no emulador pelo Argus (work/argus/setor_nuvem/regras.mjs).
+// As regras em si (quem lê e quem escreve) são provadas no emulador pelo Argus (work/stella/robos/argus/setor_nuvem/regras.mjs).
 const fs = require('fs');
 const path = require('path');
 const S = require('./stella');
