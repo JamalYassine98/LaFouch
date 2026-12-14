@@ -71,11 +71,12 @@ caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma s
 caso('o Argus trabalhou na pasta dele (uma só: é por ela que a conversa continua — 13/12, parte 2)', E['cwd'].endswith(os.path.join('sessoes', 'argus')), E['cwd'])
 _P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
 caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
-caso('o OFICIAL continua fechado: push forçado, promover-app, APK, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'build-apk.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))
+caso('o OFICIAL continua fechado: push forçado, promover-app, Windows, firebase e gcloud em NUNCA', all(x in _N for x in ('git push --force', 'git push -f', 'promover-app.yml', 'build-windows.yml', 'Bash(firebase:*)', 'Bash(gcloud:*)')))
+caso('o APK do TESTE pelo comando exato (dono 14/12 15:14): só o ramo do Teste, sem curinga', ('Bash(%s)' % T.APK_TESTE) in _P and T.APK_TESTE.endswith('-f ref=app/atualiza-ao-vivo') and 'build-apk.yml:*' not in _P and 'build-apk.yml/dispatches:*' not in _P)
 caso('as REGRAS do TESTE pelo comando exato (dono 14/12 09:52): só regras, só teste, só main — sem curinga no robô da nuvem',
      ('Bash(%s)' % T.PUBLICA_REGRAS_TESTE) in _P and 'inputs[onde]=teste' in T.PUBLICA_REGRAS_TESTE and 'publicar-nuvem.yml/dispatches:*' not in _P and 'publicar-nuvem.yml:*' not in _P)
 caso('a NUVEM ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
-caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P.replace('Bash(%s)' % T.PUBLICA_REGRAS_TESTE, '') for x in ('promover-app', 'publicar-nuvem.yml/dispatches', 'firebase', 'gcloud', 'build-apk')))
+caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P.replace('Bash(%s)' % T.PUBLICA_REGRAS_TESTE, '').replace('Bash(%s)' % T.APK_TESTE, '') for x in ('promover-app', 'publicar-nuvem.yml/dispatches', 'firebase', 'gcloud', 'build-apk')))
 caso('os Pythons da casa sem pedir (14/12 07:39): o do plantão e os comandos de ler/organizar (cd, mkdir, cp, wc)', ('Bash(%s:*)' % sys.executable) in _P and all(('Bash(%s:*)' % c) in _P for c in ('cd', 'mkdir', 'cp', 'wc')))
 caso('…e apagar continua fora: nem rm nem find (o -delete) na lista; rm -rf em NUNCA', 'Bash(rm' not in _P and 'Bash(find' not in _P and 'Bash(rm -rf:*)' in _N)
 g(RAIZ, 'fetch', '-q', 'origin')

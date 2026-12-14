@@ -22,10 +22,11 @@ OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20,
 # O OLHO–PC É A SESSÃO e PUBLICA NO TESTE (dono 08/12 noite, por escrito: "Autorizo mudar a lista do ajudante do PC: as sessões no PC
 # podem publicar no Teste (git push sem forçar e o robô publicar-app); o oficial continua fechado."). A lista antiga proibia todo push e
 # todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o
-# da nuvem (publicar-nuvem.yml, que publica também a loja real), o APK, o firebase/gcloud direto (o login do dono) e o push forçado ou
+# da nuvem (publicar-nuvem.yml, que publica também a loja real), o firebase/gcloud direto (o login do dono) e o push forçado ou
 # de apagar ficam em NUNCA — que vale mais que PODE.
 PUBLICA_REGRAS_TESTE = ('gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main '
                         '-f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main')
+APK_TESTE = 'gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo'   # o APK do Teste, só quando o dono pede (dono 14/12 15:14)
 PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task = os OLHOS como ferramentas do Argus (dono 11/12; o nome muda conforme a versão do Claude Code)
         'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
         'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)',
@@ -43,12 +44,14 @@ PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task
         # AS REGRAS DO TESTE (dono 14/12 09:52, por escrito: "Você devia publicar a regra, te dou autorização"): o robô da nuvem SÓ com este
         # comando exato — regras, no TESTE, do main (sem curinga: nenhum outro o_que, onde ou ramo passa; a loja continua só com o dono)
         'Bash(%s)' % PUBLICA_REGRAS_TESTE,
+        # O APK DO TESTE (dono 14/12 15:14, "Ta sim": o PC constrói o APK, mas SÓ quando o dono pede no chat — a regra 21 continua): só este
+        # comando exato, do ramo do Teste (sem curinga: outro ramo, o Windows ou o promover continuam fora)
+        'Bash(%s)' % APK_TESTE,
         'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/runs:*)']
 NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origin --force:*)', 'Bash(git push origin -f:*)',
          'Bash(git push --force-with-lease:*)', 'Bash(git push origin --force-with-lease:*)',
          'Bash(git push origin +:*)', 'Bash(git push --delete:*)', 'Bash(git push origin --delete:*)', 'Bash(git push origin :*)',
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/promover-app.yml:*)',
-         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml:*)',
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-windows.yml:*)',
          'Bash(gh api -X DELETE:*)', 'Bash(gh api -X PUT:*)', 'Bash(gh api -X PATCH:*)',
          'Bash(firebase:*)', 'Bash(gcloud:*)', 'Bash(curl:*)', 'Bash(wget:*)', 'Bash(rm -rf:*)', 'WebFetch']
