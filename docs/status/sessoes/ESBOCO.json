@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797267390.7341423,
+   "r": "Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)"
+  },
+  {
    "t": 1797267210.308576,
    "r": "0b: mensagens seguidas (ponte + app v712) — falta o teste do dono"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797256864.278361,
    "r": "F3 só o trabalho não terminado"
-  },
-  {
-   "t": 1797255541.286452,
-   "r": "câmeras do escritório em vídeo + o olho do conferente (v707/v708) + o toque mandado no chat vai à tela do dono + aovivo com o crachá da ponte"
   }
  ],
  "leu": 1797264902.727544,
