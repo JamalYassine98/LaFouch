@@ -1437,3 +1437,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > (print: certutil na escola = 762d967591248c5b2bbc3e3a05fd645ab952636168ec0ddde2b9f2613b3c6a5a — confere)
 > (print da pasta da escola, sem as partes) quais eu posso excluir?
 > me passa o passo a passo pq voce passou errado
+> me passa o passo a passo pq voce passou errado pro cerébro
