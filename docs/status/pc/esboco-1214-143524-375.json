@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-143524-375",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar (autorizado pelo dono): rode EXATAMENTE: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main . Não mexa em nenhum arquivo. Responda só se o comando foi aceito.",
+ "commit": "07c6b4faeec6cd2d625fdb376dcfbbb5400887ae",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 14:35:24",
+ "modelo": "haiku"
+}
