@@ -330,4 +330,15 @@ v('bota o olho na tela de configurações' in (A._ficha(A.fichas(), nome) or {})
 A.caso('argus', 'Argus, me faz um café', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome)
 A.veredito('argus', 'errado, não é isso')
 v('me faz um café' not in (A._ficha(A.fichas(), nome) or {}).get('nomes', []), 'reprovou: a frase não entra como jeito')
+# F2 (dono 14/12 09:05): "você entendeu errado" (a ficha da bronca: erro='entendeu') = a frase NÃO É desta gaveta; "você inventou" não mexe
+_lida = A.lida
+A.caso('argus', 'Argus, olha o caixa de hoje', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome)
+A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'ruim', 'erro': 'entendeu'}
+A.veredito('argus', 'não foi isso que eu pedi, você entendeu errado')
+v('olha o caixa de hoje' in (A._ficha(A.fichas(), nome) or {}).get('nao_e', []), 'entendeu errado: a frase vai para o "não é" da gaveta')
+A.caso('argus', 'Argus, confere de novo essa tela', 'Início', 'Tem 9 sobras.', degrau='Groq', gaveta=nome)
+A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'ruim'}
+A.veredito('argus', 'você inventou isso')
+v('confere de novo essa tela' not in (A._ficha(A.fichas(), nome) or {}).get('nao_e', []), 'inventou (a resposta errou, a gaveta não): nada vai para o "não é"')
+A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

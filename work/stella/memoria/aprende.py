@@ -176,6 +176,13 @@ def veredito(robo, texto_do_dono):
             # a frase que o dono disse, entendida e aprovada, é mais um jeito de dizer aquela gaveta (o mesmo caminho do ensina_pronta: o nome da ficha);
             # o próximo treino do leitor lê (escola/treina.material)
             ficha(c['gaveta'], nomes=[re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')])
+        if v == 'ruim' and c.get('gaveta') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
+            # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do leitor. Só quando a
+            # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
+            A = fichas(); f = _ficha(A, c['gaveta'])
+            if f:
+                fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')[:120]
+                if fr and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; _grava('assuntos.jsonl', A)
         if c.get('gaveta') and c.get('consultas'):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
             if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)
@@ -660,7 +667,7 @@ def colhe(itens):
         if not f:
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito') if x.get(c)}); f['de'] = 'colheita'
+        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro') if x.get(c)}); f['de'] = 'colheita'
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))

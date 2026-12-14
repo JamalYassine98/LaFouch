@@ -26,31 +26,34 @@ def material(lingua='pt'):
     S, _ = medir.separa(COLHEITA, GUARDA, lingua)
     nome = lambda x: '%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])
     tr = {nome(x): (x, J) for x, J, _ in S}
-    for g, J in _da_conversa(S).items(): tr[g][1].extend(J)   # F1: os jeitos que o dono aprovou na conversa (a memória viva)
+    sim, nao = _da_conversa(S)
+    for g, J in sim.items(): tr[g][1].extend(J)   # F1: os jeitos que o dono aprovou na conversa (a memória viva)
     G = {}
     for p in sorted(glob.glob(os.path.join(COLHEITA, '_gabarito-*.jsonl'))):
         for l in open(p, encoding='utf-8'):
             g = json.loads(l); G[g['situacao']] = g
+    for g, N in nao.items(): G.setdefault(g, {'situacao': g, 'certas': [], 'erradas': []})['nao_e'] = N   # F2: as frases que o dono disse que NÃO são desta gaveta
     prova = [(nome(x), x['oficio'], j) for x, _, f in S for j in f]
     return tr, G, prova
 
 
 def _da_conversa(S):
     """F1 (dono 14/12 09:03): OS JEITOS DA CONVERSA — a frase do dono entendida e aprovada vira nome da ficha (aprende.veredito); o treino lê
-    os nomes das fichas da colheita que a colheita não tem (nem no treino nem na prova: a prova continua justa). Sem a memória (sem o
-    crachá, a máquina sem cópia): nada. → {gaveta: [frases novas]}"""
+    os nomes das fichas da colheita que a colheita não tem (nem no treino nem na prova: a prova continua justa). F2: e as frases que o dono
+    disse que NÃO são daquela gaveta (ficha.nao_e: "você entendeu errado"). Sem a memória: nada. → ({gaveta: [jeitos novos]}, {gaveta: [não é]})"""
     try:
         sys.path.insert(0, casa.memoria()); import aprende
         F = {aprende._chave(f['assunto']): f for f in aprende.fichas() if f.get('de') == 'colheita' and f.get('situacao')}
-    except Exception: return {}
-    out = {}
+    except Exception: return {}, {}
+    out, nao = {}, {}
     for x, J, fora in S:
         f = F.get(aprende._chave(aprende._nome_colhido({'situacao': x['situacao'], 'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para')})))
         if not f: continue
+        if f.get('nao_e'): nao['%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])] = list(f['nao_e'])
         tem = {aprende._chave(j.replace('{robo}', '')) for j in list(J) + list(fora)}
         novos = [n for n in f.get('nomes') or [] if len(n) < 60 and aprende._chave(n) not in tem]   # 60 = o corte do nome (o cortado não ensina)
         if novos: out['%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])] = novos
-    return out
+    return out, nao
 
 
 def contexto(x):
@@ -69,6 +72,9 @@ def aulas(tr, G, n=None, semente=7):
             pos = rnd.choice([contexto(x)] + [cl(k) for k in J if k != j] + [cl(k) for c in certas for k in tr[c][1][:3]])
             ruim = rnd.choice(erradas) if erradas else rnd.choice(nomes)
             A.append((cl(j), pos, cl(rnd.choice(tr[ruim][1] or [ruim]))))
+        for fr in (G.get(g) or {}).get('nao_e', []):   # F2: a frase que o dono disse que NÃO é desta gaveta afasta-se dela (o "parece mas não é" vindo da conversa)
+            if len(J) > 1: a, b = rnd.sample(J, 2); A.append((cl(a), cl(b), cl(fr)))
+            elif J: A.append((cl(J[0]), contexto(x), cl(fr)))
     rnd.shuffle(A)
     return A[:n] if n else A
 

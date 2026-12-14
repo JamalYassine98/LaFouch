@@ -211,3 +211,7 @@ da conversa (ferramentas.confere_tela) não acende o ao vivo da Sala (robos/argu
 FEITO · F1 (14/12 09:03 "Sim"): A CONVERSA VIRA JEITO — o caso respondido pela memória também guarda a gaveta (vigia); o veredito BOM com
 gaveta põe a frase do dono (sem o nome do robô) nos nomes da ficha (o caminho do ensina_pronta); o treino do leitor lê esses jeitos novos da
 memória viva (treina._da_conversa: só os que a colheita não tem, nem na prova — a prova continua justa). Provas: aprende 148; o resto igual.
+FEITO · F2 (14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" VIRA "NÃO É ESTA GAVETA" — 27 situações de bronca marcadas erro='entendeu' (entendeu
+errado, interpretou literal, confundiu, fugiu do assunto, não entende gíria/sotaque…); o veredito ruim com essa bronca põe a frase em
+ficha.nao_e (até 30); "você inventou"/"errou a conta" (a resposta errou, não a gaveta) não mexe; o treino usa como "parece mas não é"
+(treina.aulas: um jeito da gaveta × outro jeito × a frase que não é). Provas: aprende 150, estudo 65.
