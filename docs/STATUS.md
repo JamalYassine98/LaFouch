@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | parte D: a escada aprende a descer (o nível anterior de vez em quando; o direto ao Claude vira aprendizado) | work/stella/cerebro/escada.py |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 01:57 — ESBOCO: parte D: a escada aprende a descer (decide, rota, modelo_sessao), pela experiência vivida e uma frase em cada 10; prova 23/23
 - 14/12 01:30 — ESBOCO: o modelo do Argus no PC respeita quem pede (Haiku); a queda dita no caso; gavetas 2: o placar com uma porta só
 - 14/12 01:01 — ESBOCO: gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras
 - 14/12 00:02 — ESBOCO: parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 13/12 00:43 — ESBOCO: v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC
 - 12/12 23:34 — ESBOCO: v695 (mesa alinhada + escritório do Argus) publicado no Teste; cotas uma por assunto na nuvem; falta o teste no celular na mesa
 - 12/12 21:52 — ESBOCO: esboço refeito: abrir a mesa e o rosto do Argus
-- 12/12 21:44 — ESBOCO: esboço das cenas e do rosto (esperando o dono)
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

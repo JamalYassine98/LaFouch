@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "parte D: a escada aprende a descer (o nível anterior de vez em quando; o direto ao Claude vira aprendizado)",
- "arquivos": [
-  "work/stella/cerebro/escada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797224255.7358663,
+   "r": "parte D: a escada aprende a descer (decide, rota, modelo_sessao), pela experiência vivida e uma frase em cada 10; prova 23/23"
+  },
   {
    "t": 1797222656.081492,
    "r": "o modelo do Argus no PC respeita quem pede (Haiku); a queda dita no caso; gavetas 2: o placar com uma porta só"
@@ -40,10 +42,6 @@
   {
    "t": 1797123171.2947006,
    "r": "esboço refeito: abrir a mesa e o rosto do Argus"
-  },
-  {
-   "t": 1797122698.6353014,
-   "r": "esboço das cenas e do rosto (esperando o dono)"
   }
  ],
  "leu": 1797218972.336403,
