@@ -1431,3 +1431,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > ta me da o passo a passo
 > ta me da o passo a passo, voce me deu 7 arquivos
 > pronto fiz o que me pediu
+> não, ele abriu o cmd e fechou instantaneament
