@@ -63,7 +63,15 @@ def retratos(busca):
     return sorted(out, key=lambda x: ((x.get('tela') or '').lower() != b, -len(x.get('tela') or '')))   # o nome exato, depois o mais comprido ("Ajustes do catálogo" antes de "Ajustes")
 
 
+def sem_tela(busca):
+    """O NOME QUE NÃO É DE TELA (dono 14/12 08:42: "olha a tela de configurações" → "não encontrei retrato" — a tela se chama Ajustes): a
+    consulta devolve os nomes das telas que têm retrato, e o cérebro pede de novo com o nome certo (ele entende que configurações = Ajustes)."""
+    N = sorted({(json.load(open(f, encoding='utf-8')).get('tela') or '') for f in glob.glob(os.path.join(casa.robo('argus', 'retratos', 'app'), '*.json'))} - {''})
+    return 'nenhuma tela se chama "%s". As telas do app com retrato aprovado: %s. Peça de novo com o nome certo da tela.' % (busca, ', '.join(N))
+
+
 def _tela(busca, robo):
+    if not retratos(busca): return sem_tela(busca)
     out = []
     for x in retratos(busca):
         lig = x.get('ligacoes') or []
@@ -102,7 +110,7 @@ def _confere_tela(busca, robo):
     RETRATO APROVADO pelo comparador do selo (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone). Nada novo: só junta o
     que existe. Só o escuro (o app é só escuro, dono 02/12). Só olha: não toca nem muda nada. Demora uns 20 s."""
     R = retratos(busca)
-    if not R: return ''
+    if not R: return sem_tela(busca)
     pl = R[0]; sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho, esboco, compara
     from playwright.sync_api import sync_playwright
