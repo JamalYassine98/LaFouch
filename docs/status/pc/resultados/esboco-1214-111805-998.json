@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-111805-998": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O treino do leitor na placa de vídeo foi pedido, e a placa está disponível para ele. O número do pedido é estudo-1797257942119. — TÉCNICO: O olho esboco (sonnet) rodou o Python do venv do leitor. `sentence_transformers`, `datasets` e `torch` importaram sem erro, e `torch.cuda.is_available()` deu `True`. Depois `estuda.pede` devolveu `estudo-1797257942119` (script `work/stella/escola/treina.py`, args `tudo`, matéria `leitor`, commit HEAD). Nenhum arquivo foi alterado. O `git pull` precisou do `--no-rebase` e trouxe só um arquivo de status. A conferência por código (`confere.py`) ficou **reprovada**: \"resposta não apoiada na fonte\" (`treina.py`). Ela não valida saída de comando, e eu não tenho outra fonte para dar. O id e o `True` vêm só do relato do olho. Não confirmei se o estudo começou a rodar; dá para ver com `status.py pc` ou pela central.",
+ "fim": "2026-12-14 11:19:27",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/escola/treina.py)"
 }
