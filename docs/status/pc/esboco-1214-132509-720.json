@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-132509-720",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar (autorizado pelo dono): 1) git pull; 2) rode EXATAMENTE: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main ; 3) rode EXATAMENTE: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . Não mexa em nenhum arquivo. Responda só se os dois comandos foram aceitos.",
+ "commit": "00ad2bdaa4a02d441d6906ef89713546627f5f8f",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 13:25:09",
+ "modelo": "haiku"
+}
