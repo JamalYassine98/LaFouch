@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-090634-930",
+ "papel": "ESBOCO",
+ "tarefa": "Pôr na memória viva a marca 'erro' das broncas de entender (dono 14/12 09:05 'Sim'; a função já existe: estudo.junta_colheita, só completa as fichas). No Ubuntu, no main atualizado:  cd work/stella && /home/jamal/.argus/venv/bin/python -c \"import sys; sys.path[:0]=['memoria','base','cerebro','escola']; import casa, estudo, aprende; r=estudo.junta_colheita(casa.escola('leitor','colheita')); print(r['fichas'], r['licoes']); print('fichas com erro:', sum(1 for a in aprende.fichas() if a.get('erro')))\"  — esperado: '0 0' e 'fichas com erro:' perto de 27. Não mude código, não faça commit. Erro = devolva inteiro. No resumo: as duas linhas.",
+ "commit": "4ffc463f919cf19396afb0066c10356a141d4cf2",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 09:06:34",
+ "modelo": "sonnet"
+}
