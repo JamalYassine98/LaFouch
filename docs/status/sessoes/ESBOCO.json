@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "0b: a sessão quente do Claude pelo plano (escada._pelo_plano)",
- "arquivos": [
-  "work/stella/cerebro/escada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797265000.5762055,
+   "r": "0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular"
+  },
   {
    "t": 1797262281.2125804,
    "r": "ponte: não religa no meio da conversa + liga quente"
@@ -40,10 +42,6 @@
   {
    "t": 1797249997.7459483,
    "r": "F2: entendeu errado → não é esta gaveta"
-  },
-  {
-   "t": 1797249906.4077997,
-   "r": "F1: a conversa aprovada vira jeito da gaveta e material do leitor"
   }
  ],
  "leu": 1797264902.727544,
