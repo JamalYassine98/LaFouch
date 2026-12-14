@@ -1,7 +1,7 @@
 {
- "nome": "5.86.12",
+ "nome": "5.86.13",
  "notas": [
-  "Na câmera do escritório, o olho que confere a tela aparece andando: lê a tela e para em cada diferença que achou. A câmera do conferente agora se chama Retratos."
+  "Com a câmera de um olho aberta no escritório, o aparelho dele continua na tela que ele conferiu: peça no chat para tocar num botão e você vê o olho tocar ali, ao vivo."
  ],
- "build": 708
+ "build": 709
 }

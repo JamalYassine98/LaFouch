@@ -1462,7 +1462,7 @@
   }
   // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
   // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
-  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha) depois de coletar.
+  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha: __tvOlho.confere) depois de coletar.
   function argusOlhoConfere(quem, caixas) {
     var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
     var vai = tvOlhoLe();
@@ -1755,7 +1755,7 @@
     };
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); } }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });
   // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
   // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
@@ -2982,9 +2982,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 708;
+  var APP_BUILD = 709;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.12'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.13'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24321,9 +24321,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
     }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
   }
-  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora; a resposta do PC chega; quem parou fecha
+  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
+  // depois de conferir, o aparelho dele fica aberto enquanto o dono olha, e as mãos tocam ali); a resposta do PC chega; quem parou fecha
   function saVsGarante(r) {
     var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
+    var amp = S.view === 'argcam' && (SA_NOMES[(S.saVez || 1) - 1] || [])[0]; if (amp && quem.indexOf(amp) < 0) quem.push(amp);
     Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
     quem.forEach(function (id) {
       var v = SA_VS[id];
@@ -55559,7 +55561,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       ofertaFim: ofertaFim, siteMaisVendidas: function () { MV_CACHE.ts = 0; return siteMaisVendidas(); }, compLeTexto: compLeTexto, fichaLinhas: fichaLinhas, impBytes: impBytes,
       loadMsg: loadMsg, animGraficos: animGraficos, progAnim: progAnim, obturadorVoa: obturadorVoa, leitorVisor: leitorVisor, siteFx: siteFx, saidaSiteAtiva: saidaSiteAtiva, siteCupMax: siteCupMax, cupSimula: cupSimula, cupCaixaAplica: cupCaixaAplica, cupValeuHtml: cupValeuHtml, dstFraca: dstFraca, nvDestaque: nvDestaque, lfToast: lfToast, brTotais: brTotais, linhaDe: linhaDe, atdDesceu: atdDesceu, cartLeve2: cartLeve2, paPlano: paPlano, paRevisa: paRevisa, paDesfaz: paDesfaz, paFraca: paFraca, paParado: paParado, atdViu: atdViu, atdFim: atdFim, parecidas: parecidas, lmLer: lmLer, lmAvisaParada: lmAvisaParada, metaCardHtml: metaCardHtml, metaMes: metaMes, metaCalc: metaCalc, objPlano: objPlano, objExtra: objExtra, melhPecaAuto: melhPecaAuto, fxVeredito: fxVeredito, fxSerie: fxSerie, fxAbaHtml: fxAbaHtml, fxRepo: fxRepo, siteOfRevisa: siteOfRevisa, siteOfPct: siteOfPct, sitePrecoOferta: sitePrecoOferta, encalhadas: encalhadas, lmUsdLoja: lmUsdLoja, siteFxConfere: siteFxConfere, fxDaCasa: fxDaCasa, siteQueda: siteQueda, lmGrava: lmGrava, gsDeUsd: gsDeUsd, fpProcessa: fpProcessa, camOpen: camOpen, fpResultado: fpResultado, fpChaves: fpChaves, lcLista: lcLista, estProcessa: estProcessa, estFila: estFila, estResultado: estResultado, estAbre: estAbre, estDepoisFoto: estDepoisFoto, estDestino: estDestino, estTutorial: estTutorial, mkLegenda: mkLegenda, mkFatos: mkFatos, mkPlano: mkPlano, mkDatas: mkDatas, mkPascoa: mkPascoa,
       nvPack: nvPack, nvUnpack: nvUnpack, nvToken: nvToken, fotoPend: fotoPend, fotoPendModelos: fotoPendModelos, fotosFila: fotosFila, fmSigDe: fmSigDe, fmScore: fmScore, fmRank: fmRank, cpMenu: cpMenu, cpNota: cpNota, cpCria: cpCria, cpEntrada: cpEntrada, fmAnalisa: fmAnalisa, fmPecas: fmPecas, fmParecido: fmParecido, fmNaoAchei: fmNaoAchei, fmLeEtiqueta: fmLeEtiqueta,
-      S: S, argusNaTela: argusNaTela, argusOlhoConfere: argusOlhoConfere, vitDocBody: vitDocBody, giroSiteFila: giroSiteFila, lucroUnico: lucroUnico, lucroDesceAte: lucroDesceAte, ataMargem: ataMargem, ataConta: ataConta, deHonesto: deHonesto, deInfo: deInfo, ofertaJanela: ofertaJanela, titanEstado: titanEstado, lucroCustoGs: lucroCustoGs, lrVenda: lrVenda, lucroPecaHtml: lucroPecaHtml, cntPrecoHtml: cntPrecoHtml, estGiro: estGiro, estGiroAuto: estGiroAuto, giroGv: giroGv, giroGn: giroGn, giroPrepara: giroPrepara, giroComprime: giroComprime, resSolta: resSolta, resOrfas: resOrfas, resFlush: resFlush, resBusca: resBusca, resOrfasNuvem: resOrfasNuvem, resFlushH: resFlushH, resOtZera: function () { RES_OT = 0; }, resEstSet: function (o) { RES_EST = o; }, vistasNaoVendidas: vistasNaoVendidas, mcInicio: mcInicio, mcSair: mcSair, mcAplica: mcAplica, cfSelos: cfSelos, renderDeNovo: renderDeNovo, setFoto: setFoto, lcPedResumoHtml: lcPedResumoHtml, lcForn: lcForn, arqRoda: arqRoda, arqVolta: arqVolta, arqCorte: arqCorte, arqCopia: arqCopia, salvarAgora: salvarAgora, siteFxConfere: siteFxConfere, sitePreco: sitePreco, precoTab: precoTab, tabSugestao: tabSugestao, tabAplicaCarrinho: tabAplicaCarrinho, tabMensagem: tabMensagem, pedCliente: pedCliente, cliAchar: cliAchar, fxMargemInfo: fxMargemInfo, fxLoja: fxLoja, identSync: identSync, nomeAuto: nomeAuto, numOf: numOf, attrOf: attrOf, setAttr: setAttr, pubNome: pubNome, identTxt: identTxt, calcSale: calcSale, colchao: colchao, reservas: reservas, conv: conv, ratePyg: ratePyg,
+      S: S, argusNaTela: argusNaTela, vitDocBody: vitDocBody, giroSiteFila: giroSiteFila, lucroUnico: lucroUnico, lucroDesceAte: lucroDesceAte, ataMargem: ataMargem, ataConta: ataConta, deHonesto: deHonesto, deInfo: deInfo, ofertaJanela: ofertaJanela, titanEstado: titanEstado, lucroCustoGs: lucroCustoGs, lrVenda: lrVenda, lucroPecaHtml: lucroPecaHtml, cntPrecoHtml: cntPrecoHtml, estGiro: estGiro, estGiroAuto: estGiroAuto, giroGv: giroGv, giroGn: giroGn, giroPrepara: giroPrepara, giroComprime: giroComprime, resSolta: resSolta, resOrfas: resOrfas, resFlush: resFlush, resBusca: resBusca, resOrfasNuvem: resOrfasNuvem, resFlushH: resFlushH, resOtZera: function () { RES_OT = 0; }, resEstSet: function (o) { RES_EST = o; }, vistasNaoVendidas: vistasNaoVendidas, mcInicio: mcInicio, mcSair: mcSair, mcAplica: mcAplica, cfSelos: cfSelos, renderDeNovo: renderDeNovo, setFoto: setFoto, lcPedResumoHtml: lcPedResumoHtml, lcForn: lcForn, arqRoda: arqRoda, arqVolta: arqVolta, arqCorte: arqCorte, arqCopia: arqCopia, salvarAgora: salvarAgora, siteFxConfere: siteFxConfere, sitePreco: sitePreco, precoTab: precoTab, tabSugestao: tabSugestao, tabAplicaCarrinho: tabAplicaCarrinho, tabMensagem: tabMensagem, pedCliente: pedCliente, cliAchar: cliAchar, fxMargemInfo: fxMargemInfo, fxLoja: fxLoja, identSync: identSync, nomeAuto: nomeAuto, numOf: numOf, attrOf: attrOf, setAttr: setAttr, pubNome: pubNome, identTxt: identTxt, calcSale: calcSale, colchao: colchao, reservas: reservas, conv: conv, ratePyg: ratePyg,
       walletGs: walletGs, parseDec: parseDec, gUnit: gUnit, gOwn: gOwn, gTot: gTot, grpDet: grpDet,
       grpTot: grpTot, grpFalta: grpFalta, effCusto: effCusto, parseLote: parseLote, parsePedido: parsePedido, parseHaste: parseHaste,
       parseVote: parseVote, flatParse: flatParse, numAmt: numAmt, hKey: hKey, lev: lev, normRef: normRef,

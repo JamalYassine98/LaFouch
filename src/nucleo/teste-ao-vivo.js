@@ -210,7 +210,7 @@
   }
   // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
   // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
-  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha) depois de coletar.
+  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha: __tvOlho.confere) depois de coletar.
   function argusOlhoConfere(quem, caixas) {
     var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
     var vai = tvOlhoLe();
@@ -503,5 +503,5 @@
     };
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
-    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); } }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
+    if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });

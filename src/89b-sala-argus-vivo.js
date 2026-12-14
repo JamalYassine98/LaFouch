@@ -97,9 +97,11 @@
       return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
     }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
   }
-  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora; a resposta do PC chega; quem parou fecha
+  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
+  // depois de conferir, o aparelho dele fica aberto enquanto o dono olha, e as mãos tocam ali); a resposta do PC chega; quem parou fecha
   function saVsGarante(r) {
     var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
+    var amp = S.view === 'argcam' && (SA_NOMES[(S.saVez || 1) - 1] || [])[0]; if (amp && quem.indexOf(amp) < 0) quem.push(amp);
     Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
     quem.forEach(function (id) {
       var v = SA_VS[id];
