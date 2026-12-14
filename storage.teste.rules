@@ -27,15 +27,6 @@ service firebase.storage {
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
         && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-[0-9]{10,16}[.]jpg$')) && daSalaS(c);   // a foto do dono: toda sessão da sala lê
     }
-    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
-    match /salas/{c}/aqui/{arq} {
-      allow write: if request.auth != null && request.auth.token.get('sala', '') == c
-        && arq == request.auth.token.get('sessao', '') + '.jpg' && daSalaS(c)
-        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
-      allow read: if request.auth != null && (
-        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
-        || (request.auth.token.get('sala', '') == c && daSalaS(c)));
-    }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';
       allow write: if request.auth != null && request.auth.token.get('robo', '') == 'argus'

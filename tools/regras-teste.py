@@ -190,18 +190,6 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
           && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
           && request.resource.data.em is string && request.resource.data.em.size() <= 40;
       }
-      // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — o que a sessão vê e onde toca; só a própria sessão escreve
-      match /aqui/{s} {
-        allow create, update: if daSala(c) && viva(c) && s == request.auth.token.sessao && request.resource.data.sessao == s
-          && request.resource.data.keys().hasOnly(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
-          && request.resource.data.keys().hasAll(['sessao', 'tela', 'faz', 'x', 'y', 'foto', 'em'])
-          && request.resource.data.tela is string && request.resource.data.tela.size() <= 80
-          && request.resource.data.faz is string && request.resource.data.faz.size() <= 80
-          && request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 100
-          && request.resource.data.y is number && request.resource.data.y >= 0 && request.resource.data.y <= 100
-          && request.resource.data.foto in ['', 'salas/' + c + '/aqui/' + s + '.jpg'] && request.resource.data.em is number;
-        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
-      }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/
       match /respostas/{n} {
@@ -244,15 +232,6 @@ service firebase.storage {
         && request.resource.contentType == 'image/jpeg';
       allow read: if request.auth != null && request.auth.token.get('sala', '') == c
         && (arq.split('-')[0] == request.auth.token.get('sessao', '') || arq.matches('^dono-[0-9]{10,16}[.]jpg$')) && daSalaS(c);   // a foto do dono: toda sessão da sala lê
-    }
-    // MESA parte 3 (05/12, CAMERA.md): a câmera de cada um na Reunião — salas/<c>/aqui/<SESSÃO>.jpg; a própria sessão grava, o dono da sala e a equipe leem
-    match /salas/{c}/aqui/{arq} {
-      allow write: if request.auth != null && request.auth.token.get('sala', '') == c
-        && arq == request.auth.token.get('sessao', '') + '.jpg' && daSalaS(c)
-        && request.resource != null && request.resource.size <= 200 * 1024 && request.resource.contentType == 'image/jpeg';
-      allow read: if request.auth != null && (
-        (request.auth.token.firebase.sign_in_provider == 'anonymous' && firestore.get(/databases/(default)/documents/salas/$(c)).data.uid == request.auth.uid)
-        || (request.auth.token.get('sala', '') == c && daSalaS(c)));
     }
     match /stellaArgus/{que}/{arq} {
       allow read: if request.auth != null && request.auth.uid == '""" + UID_TESTE + """';
