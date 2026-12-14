@@ -175,10 +175,18 @@ PENSA_PASTA = os.path.join(os.path.expanduser('~'), '.stella', 'pensa')   # uma 
 _QUENTE = globals().get("_QUENTE") or {}   # (o recarregar da ponte não perde as sessões abertas) a SESSÃO QUENTE de cada modelo (dono 14/12 12:44, 0b): um Claude Code sempre aberto — sem a partida de ~6 s a cada pergunta
 
 
+_ABRE = globals().get('_ABRE') or __import__('threading').Lock()
+
+
 def _sessao(modelo):
     """o Claude Code do plano SEMPRE ABERTO para este modelo (--input-format stream-json: recebe uma pergunta atrás da outra). Abre na 1ª
     vez ou quando morreu; um leitor ao lado põe cada linha da saída numa fila. Volta a sessão ({'p', 'trava', 'linhas'})."""
     import subprocess, threading, queue
+    with _ABRE:   # duas conversas ao mesmo tempo (sem fila) nunca abrem duas sessões do mesmo modelo
+        return _abre(modelo, subprocess, threading, queue)
+
+
+def _abre(modelo, subprocess, threading, queue):
     s = _QUENTE.get(modelo)
     if s and s['p'].poll() is None: return s
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}

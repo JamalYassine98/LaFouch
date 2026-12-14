@@ -526,11 +526,17 @@ def fora(CX):
 EM_CURSO = globals().get('EM_CURSO') or {'n': 0}   # as conversas sendo atendidas AGORA (o plantão não recomeça no meio de uma — mesa 14/12 12:06)
 
 
-def conversa(CX, doc, robo, pensa=None, log=print, tok=None):
-    """(a conversa em curso fica contada em EM_CURSO enquanto é atendida: o plantão espera ela acabar para recomeçar)"""
-    EM_CURSO['n'] += 1
+_EM_CURSO_TRAVA = globals().get('_EM_CURSO_TRAVA') or threading.Lock()   # várias conversas ao mesmo tempo contam sem se atropelar
+
+
+def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
+    """(a conversa em curso fica contada em EM_CURSO enquanto é atendida: o plantão espera ela acabar para recomeçar; contada = a ponte
+    já contou ao abrir a linha dela)"""
+    if not contada:
+        with _EM_CURSO_TRAVA: EM_CURSO['n'] += 1
     try: return _conversa(CX, doc, robo, pensa, log, tok)
-    finally: EM_CURSO['n'] -= 1
+    finally:
+        with _EM_CURSO_TRAVA: EM_CURSO['n'] -= 1
 
 
 def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
@@ -574,11 +580,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
-    tk, ult = tok or cracha(robo), [0.0]
-    def ouve(degrau, t):
+    ult = [0.0]
+    def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
         if time.time() - ult[0] < 0.5: return
         ult[0] = time.time()
-        try: andamento(doc, t, tk, 'escrevendo')
+        try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
@@ -745,10 +751,21 @@ def ciclo(CX, ff, log):
                     if doc['acao'] in ACOES_CONVERSA and fora(CX): continue   # o PC está fora da conversa: não pega — fica para a nuvem
                     if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
                     log('ponte: %s %s' % (doc['acao'], doc['_id']))
-                    try:
-                        res = atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log)
-                        if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
-                        if res is not None and doc['acao'] in ACOES_CONVERSA: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
-                    except Exception as e:
-                        responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo)); log('ponte falhou: %s' % e)
+                    if doc['acao'] in ACOES_CONVERSA:   # SEM FILA (0b, dono 14/12 12:52): cada conversa no seu atendente, ao mesmo tempo
+                        _EM_CURSO_TRAVA.acquire(); EM_CURSO['n'] += 1; _EM_CURSO_TRAVA.release()   # conta já: o plantão não recomeça antes de ela começar
+                        threading.Thread(target=atende_pedido, args=(CX, doc, robo, ff, log, True), daemon=True).start()
+                    else: atende_pedido(CX, doc, robo, ff, log)
             except Exception as e: log('ponte (segue): %s' % str(e)[:200])
+
+
+def atende_pedido(CX, doc, robo, ff, log=print, contada=False):
+    """um pedido pego pela ponte, do começo ao fim: a resposta (ou a falha) volta ao pedido; a conversa, depois, ganha a voz (por trás).
+    contada = a conversa já entrou em EM_CURSO (a ponte contou ao abrir a linha dela)."""
+    try:
+        res = atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log, contada=contada)
+        if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
+        if res is not None and doc['acao'] in ACOES_CONVERSA: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
+    except Exception as e:
+        try: responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo))
+        except Exception as e2: log('ponte (responder a falha, segue): %s' % str(e2)[:160])
+        log('ponte falhou: %s' % e)
