@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-125313-360",
+ "papel": "ESBOCO",
+ "tarefa": "Só medida (nada muda no Argus): git pull; rode python3 work/esbocos/sessao-quente/sonda.py (uns 2 minutos) e devolva a saída INTEIRA, linha por linha. Não mexa em nenhum arquivo.",
+ "commit": "228284376e2ca8d3403eed23c84081cb13d474dc",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 12:53:13",
+ "modelo": "haiku"
+}
