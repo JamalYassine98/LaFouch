@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-114326-738",
+ "papel": "ESBOCO",
+ "tarefa": "Pare o estudo que está rodando (o ensaio estudo-1797258759775 — o dono pediu para parar o teste 2): python3 -c \"import sys; sys.path[:0]=['work/stella/central','work/stella']; import estuda, casa; print(estuda.pede_parar(casa.pc_central(), 'ESBOCO (dono 11:43)'))\" — espere 20 s e diga o estado em /mnt/d/Stella/central/resultados/estudo-1797258759775.json. Não rode git pull nem mexa em arquivos.",
+ "commit": "0c386d5ed2adfac1f787aeb03ab890dd7864992e",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 11:43:26",
+ "modelo": "haiku"
+}
