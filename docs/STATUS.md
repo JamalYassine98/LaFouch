@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | revisão do que fiz hoje + o toque no aparelho do olho | work/stella/robos/argus/motor/aovivo.py, work/stella/central/vigia.py |
+| ESBOCO | F3: só o trabalho NÃO terminado fica aberto (mesa 10:58 WoW) | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
