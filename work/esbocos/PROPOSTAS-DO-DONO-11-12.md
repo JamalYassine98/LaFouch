@@ -1409,3 +1409,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Não não precisa, quero te consultar algo
 > Posso reestruturar toda a escola? Para já deixar organizado ou isso vai atrapalhar seu trabalho agora? Só responde
 > Ta pode me passar todos os detalhes para eu passar a outra sessão? Assim nossa reestruturação não vai afetar o que foi contruido
+> Posso consultar mais uma coisa? Você ta considerando assuntos de óculos também? Só responde
