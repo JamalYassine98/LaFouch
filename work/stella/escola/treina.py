@@ -10,34 +10,25 @@
 # Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
-sys.path.insert(0, casa.cerebro()); import leitor
-COLHEITA = os.path.join(casa.raiz(), 'work/esbocos/stella-estudo/colheita/juntado')   # o material (as aulas e o gabarito; o conteúdo não muda)
+sys.path[:0] = [casa.cerebro(), casa.escola()]; import leitor, medir
+COLHEITA, GUARDA = medir.COLHEITA, medir.GUARDA   # o material e os 20% guardados: os da medida (um lugar só)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um leitor só)
 SAIDA = os.environ.get('STELLA_LEITOR') or casa.pc_escola(materia='leitor')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
-GUARDA = 20   # os mesmos 20% guardados do medir.py
 cl = lambda t: 'query: ' + (t or '').replace('{robo}', '').strip(' ,')
 
 
 def material(lingua='pt'):
-    """→ tr {gaveta: (registro, frases do treino)}, G {gaveta: {'certas', 'erradas'}}, prova [(registro, frase nunca vista)]"""
-    S = []
-    for p in sorted(glob.glob(os.path.join(COLHEITA, '*', '*.jsonl'))):
-        if os.path.basename(os.path.dirname(p)) == 'estudo': continue
-        for l in open(p, encoding='utf-8'):
-            x = json.loads(l)
-            if x.get('ao_dono') or x['categoria'] == 'sem-etiqueta' or x.get('lingua') != lingua: continue
-            J = x['jeitos']; f = [j for j in J if zlib.crc32(j.encode()) % 100 < GUARDA]
-            if len(f) == len(J): f = f[1:]
-            S.append((x, [j for j in J if j not in f], f))
+    """→ tr {gaveta: (registro, frases do treino)}, G {gaveta: {'certas', 'erradas'}}, prova [(registro, frase nunca vista)] — a separação é a
+    da medida (medir.separa: os mesmos 20% guardados, a mesma prova justa)"""
+    S, _ = medir.separa(COLHEITA, GUARDA, lingua)
     nome = lambda x: '%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])
     tr = {nome(x): (x, J) for x, J, _ in S}
     G = {}
     for p in sorted(glob.glob(os.path.join(COLHEITA, '_gabarito-*.jsonl'))):
         for l in open(p, encoding='utf-8'):
             g = json.loads(l); G[g['situacao']] = g
-    vistas = {leitor.chave(j) for x, J, _ in S for j in J}
-    prova = [(nome(x), x['oficio'], j) for x, _, f in S for j in f if leitor.chave(j) not in vistas]
+    prova = [(nome(x), x['oficio'], j) for x, _, f in S for j in f]
     return tr, G, prova
 
 

@@ -10,13 +10,20 @@ sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]
 import aprende, guarda
 
 
-def mede(pasta, guarda_pct=20, log=print):
+COLHEITA = os.path.join(casa.raiz(), 'work/esbocos/stella-estudo/colheita/juntado')   # o material da escola do leitor (o conteúdo não muda)
+GUARDA = 20   # % dos jeitos de cada situação que ficam GUARDADOS para a prova (o leitor nunca os vê)
+
+
+def separa(pasta=COLHEITA, guarda_pct=GUARDA, lingua=None):
+    """A SEPARAÇÃO DA PROVA, num lugar só (a medida e o treino usam esta; até 13/12 cada um tinha a sua cópia): cada situação da colheita →
+    (registro, os jeitos do treino, os guardados que o leitor NUNCA viu). lingua=None = todas. Volta também quantos guardados já vistos saíram."""
     S = []
     for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
         if os.path.basename(os.path.dirname(p)) == 'estudo': continue
         for l in open(p, encoding='utf-8'):
             x = json.loads(l)
             if x.get('ao_dono') or x.get('categoria') == 'sem-etiqueta' or not x.get('respostas'): continue
+            if lingua and x.get('lingua') != lingua: continue
             J = x.get('jeitos') or []
             fora = [j for j in J if zlib.crc32(j.encode()) % 100 < guarda_pct]
             if len(fora) == len(J): fora = fora[1:]
@@ -27,7 +34,11 @@ def mede(pasta, guarda_pct=20, log=print):
     vistas = {(x.get('lingua'), chave(j)) for x, J, _ in S for j in J}
     tirou = sum(len(f) for _, _, f in S)
     S = [(x, J, [j for j in f if (x.get('lingua'), chave(j)) not in vistas]) for x, J, f in S]
-    tirou -= sum(len(f) for _, _, f in S)
+    return S, tirou - sum(len(f) for _, _, f in S)
+
+
+def mede(pasta=COLHEITA, guarda_pct=GUARDA, log=print):
+    S, tirou = separa(pasta, guarda_pct)
     log('a prova justa: %d frases guardadas já vistas no treino não contam' % tirou)
     aprende.PASTA = tempfile.mkdtemp(prefix='leitor_medir_'); guarda._VISTO.clear()
     aprende.colhe([{'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao'), 'categoria': x.get('categoria'),
@@ -87,4 +98,4 @@ def mede(pasta, guarda_pct=20, log=print):
 
 
 if __name__ == '__main__':
-    mede(sys.argv[1] if len(sys.argv) > 1 else os.path.join(casa.raiz(), 'work/esbocos/stella-estudo/colheita/juntado'))
+    mede(sys.argv[1] if len(sys.argv) > 1 else COLHEITA)
