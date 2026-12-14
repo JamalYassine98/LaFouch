@@ -1,0 +1,29 @@
+{"_sobre": "F4 (dono 14/12: 'contexto com pontos, vírgulas'): pares em que só a pontuação (ou ela e uma palavra) muda o sentido. Material da destilação do leitor no final; 'mesmo' marca o par em que a pontuação NÃO muda nada (o leitor não deve separar)."}
+{"lingua": "pt", "a": "Não, faz.", "b": "Não faz.", "sentido_a": "recusa o anterior e manda fazer", "sentido_b": "proíbe fazer", "mesmo": false}
+{"lingua": "pt", "a": "Não, abre.", "b": "Não abre.", "sentido_a": "manda abrir", "sentido_b": "diz que não abre (defeito) / não abrir", "mesmo": false}
+{"lingua": "pt", "a": "Ajustes?", "b": "Ajustes.", "sentido_a": "pergunta se é a Ajustes (confirmar)", "sentido_b": "afirma: é a Ajustes", "mesmo": false}
+{"lingua": "pt", "a": "Pode.", "b": "Pode?", "sentido_a": "dá a licença", "sentido_b": "pede licença", "mesmo": false}
+{"lingua": "pt", "a": "Fecha, não.", "b": "Fecha não.", "sentido_a": "manda não fechar", "sentido_b": "diz que não fecha (defeito)", "mesmo": false}
+{"lingua": "pt", "a": "Argus, abre o estoque.", "b": "Argus abre o estoque?", "sentido_a": "ordem ao Argus", "sentido_b": "pergunta se o Argus sabe/consegue", "mesmo": false}
+{"lingua": "pt", "a": "Espera, apaga.", "b": "Espera apagar.", "sentido_a": "manda apagar (depois de esperar)", "sentido_b": "manda esperar a coisa apagar", "mesmo": false}
+{"lingua": "pt", "a": "Sim, é a Ajustes.", "b": "Sim é a Ajustes?", "sentido_a": "confirma", "sentido_b": "pergunta", "mesmo": false}
+{"lingua": "pt", "a": "Olha, isso pisca.", "b": "Olha isso, pisca?", "sentido_a": "avisa que pisca", "sentido_b": "pede para olhar e pergunta", "mesmo": false}
+{"lingua": "pt", "a": "Vem, Argus.", "b": "Vem Argus?", "sentido_a": "chama o Argus para a tela", "sentido_b": "pergunta se o Argus vem", "mesmo": false}
+{"lingua": "pt", "a": "Liga, desliga.", "b": "Liga, desliga?", "sentido_a": "manda ligar e desligar (reiniciar)", "sentido_b": "pergunta qual dos dois", "mesmo": false}
+{"lingua": "pt", "a": "Errado.", "b": "Errado?", "sentido_a": "diz que está errado", "sentido_b": "pergunta se está errado", "mesmo": false}
+{"lingua": "pt", "a": "Faz agora, não depois.", "b": "Faz agora não, depois.", "sentido_a": "fazer agora", "sentido_b": "fazer depois", "mesmo": false}
+{"lingua": "pt", "a": "Abre o caixa, fecha o estoque.", "b": "Abre o caixa? Fecha o estoque.", "sentido_a": "duas ordens", "sentido_b": "pergunta + ordem", "mesmo": false}
+{"lingua": "pt", "a": "Não, senhor, está certo.", "b": "Não senhor, está certo?", "sentido_a": "confirma que está certo", "sentido_b": "pergunta se está certo", "mesmo": false}
+{"lingua": "pt", "a": "Para!", "b": "Para?", "sentido_a": "manda parar agora", "sentido_b": "pergunta se é para parar", "mesmo": false}
+{"lingua": "pt", "a": "Muda a cor, só.", "b": "Muda só a cor.", "sentido_a": "manda mudar a cor e nada mais (encerra)", "sentido_b": "mudar apenas a cor (o resto fica)", "mesmo": false}
+{"lingua": "pt", "a": "Tira, a foto.", "b": "Tira a foto.", "sentido_a": "manda tirar (a coisa = a foto) — vírgula sem sentido, igual", "sentido_b": "manda fotografar", "mesmo": true}
+{"lingua": "es", "a": "No, hazlo.", "b": "No lo hagas.", "sentido_a": "rechaza lo anterior y manda hacer", "sentido_b": "prohíbe hacer", "mesmo": false}
+{"lingua": "es", "a": "¿Ajustes?", "b": "Ajustes.", "sentido_a": "pregunta si es Ajustes", "sentido_b": "afirma: es Ajustes", "mesmo": false}
+{"lingua": "es", "a": "Puedes.", "b": "¿Puedes?", "sentido_a": "da permiso", "sentido_b": "pide permiso / pregunta si puede", "mesmo": false}
+{"lingua": "es", "a": "Argus, abre el stock.", "b": "¿Argus abre el stock?", "sentido_a": "orden al Argus", "sentido_b": "pregunta si el Argus puede", "mesmo": false}
+{"lingua": "es", "a": "Para, ya.", "b": "¿Para ya?", "sentido_a": "manda parar ahora", "sentido_b": "pregunta si ya es para parar", "mesmo": false}
+{"lingua": "es", "a": "Sí, es Ajustes.", "b": "¿Sí es Ajustes?", "sentido_a": "confirma", "sentido_b": "pregunta", "mesmo": false}
+{"lingua": "es", "a": "Mira, eso parpadea.", "b": "¿Mira eso, parpadea?", "sentido_a": "avisa que parpadea", "sentido_b": "pide mirar y pregunta", "mesmo": false}
+{"lingua": "es", "a": "Ven, Argus.", "b": "¿Viene Argus?", "sentido_a": "llama al Argus a la pantalla", "sentido_b": "pregunta si el Argus viene", "mesmo": false}
+{"lingua": "es", "a": "Mal.", "b": "¿Mal?", "sentido_a": "dice que está mal", "sentido_b": "pregunta si está mal", "mesmo": false}
+{"lingua": "es", "a": "Hazlo ahora, no después.", "b": "Ahora no, después.", "sentido_a": "hacer ahora", "sentido_b": "hacer después", "mesmo": false}
