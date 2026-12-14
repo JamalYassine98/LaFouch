@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-151725-789",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA: o dono autorizou às 15:14 ('Ta sim ele tem autorização') e o comando agora está na lista PODE (commit 99958104b, APK_TESTE). Antes, confira que o plantão já está no commit 99958104b ou mais novo. Rodar uma vez (o dispatch volta VAZIO quando dá certo, HTTP 204): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo",
+ "commit": "99958104bf801e98e73bcc6cbb19b781243b4519",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:17:25",
+ "modelo": "haiku"
+}
