@@ -206,3 +206,5 @@ OS NOMES DA CASA — cada tela/botão/robô com os jeitos de chamá-lo ("configu
 ANTÔNIMOS ("liga" × "desliga", "aprovado" × "recusado") nas aulas "o que parece mas não é" (o ponto fraco do leitor); (3) o que o dono
 esclarece na conversa ("Sim, é a Ajustes") vira MATERIAL dessa matéria (o caminho de volta). A mesa de 08:42 mostrou: ele não achou
 "configurações", não inventou e perguntou "se for a Ajustes…" — o teste do dono é ver se ele aprende com a resposta.
+ANOTADO · o escritório (dono 14/12 09:02, a foto: "Argus · Em repouso · 8 olhos livres" enquanto ele conferia pela conversa): a conferência
+da conversa (ferramentas.confere_tela) não acende o ao vivo da Sala (robos/argus/motor/aovivo.py — só nas rodadas do plantão). Ligar ao que já existe.
