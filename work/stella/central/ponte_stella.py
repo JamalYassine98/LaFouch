@@ -577,7 +577,7 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
         except Exception as e:
             falas.append('Senhor, não consegui chamar a %s agora (%s).' % (pedir[0][0], str(e)[:120]))
     o = {'texto': ' '.join(falas) or 'Senhor, não consegui pensar agora. Tento de novo na próxima mensagem.', 'degrau': r.get('degrau')}
-    if r.get('maos'): o['maos'] = r['maos']   # o toque mandado no chat: o app anda com o olho do Argus na tela do dono (vigia.maos_na_tela)
+    if r.get('maos'): o['maos'] = r['maos']   # o toque mandado no chat: o app anda com o olho do Argus na tela do dono (vigia.na_tela_do_dono)
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
     o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)

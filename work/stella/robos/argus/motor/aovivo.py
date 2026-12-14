@@ -71,11 +71,7 @@ def _base_fs():
 
 def escreve(que, doc):
     """Substitui stellaArgus/{que} pelo doc (o 'quando' é a hora do servidor; o 'onde' é o do crachá)."""
-    t = login(); doc = dict(doc, que=que, onde=_LOGIN.get('onde', 'pc'))
-    nome = 'projects/%s/databases/(default)/documents/stellaArgus/%s' % (PROJETO, que)
-    _post(_base_fs() + ':commit', {'writes': [{'update': {'name': nome, 'fields': {k: _v(v) for k, v in doc.items()}},
-                                               'updateTransforms': [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]}]},
-          cab={'Authorization': 'Bearer ' + t})
+    login(); grava('stellaArgus/' + que, dict(doc, que=que, onde=_LOGIN.get('onde', 'pc')), quando=True)
 
 
 def le(caminho):
@@ -89,10 +85,12 @@ def le(caminho):
     return {k: next(iter(v.values())) for k, v in f.items()}
 
 
-def grava(caminho, campos):
-    """Substitui um documento da nuvem do teste com o crachá do Argus (o formato do Firestore REST, como escreve)."""
-    nome = 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho)
-    _post(_base_fs() + ':commit', {'writes': [{'update': {'name': nome, 'fields': {k: _v(v) for k, v in campos.items()}}}]}, cab={'Authorization': 'Bearer ' + login()})
+def grava(caminho, campos, quando=False):
+    """Substitui um documento da nuvem do teste com o crachá do Argus (o formato do Firestore REST); quando = o campo 'quando' com a
+    hora do servidor (o ao vivo da rodada)."""
+    w = {'update': {'name': 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho), 'fields': {k: _v(v) for k, v in campos.items()}}}
+    if quando: w['updateTransforms'] = [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]
+    _post(_base_fs() + ':commit', {'writes': [w]}, cab={'Authorization': 'Bearer ' + login()})
 
 
 def foto(que, n, tipo, jpg):
@@ -244,7 +242,6 @@ def selo(que, rodada, res):
 # escritório (SinalEscritorio) — não pela mesa, que não existe mais. Só filma com alguém olhando. Uma câmera por vez.
 _CAM = []     # o Transmissor da conferência que está rodando (olho_viu o aponta para cada tela aberta; vive o mantém respondendo)
 _VIVE = {}    # a última volta do Transmissor (no máximo uma por segundo)
-OLHOS = ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']   # as câmeras do escritório, na ordem do app (SA_NOMES)
 
 
 def vive():
@@ -279,7 +276,7 @@ def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
     os.makedirs(os.path.join(d, 'olhos')); os.makedirs(os.path.join(d, 'itens'))
     json.dump({'item': chave}, open(os.path.join(d, 'olhos', '%d.json' % pid), 'w'))
     antes = os.environ.get('ARGUS_OLHO_DIR'); os.environ['ARGUS_OLHO_DIR'] = os.path.join(d, 'olhos')
-    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=OLHOS.index(olho) + 1).comeca(); T = None
+    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=casa.OLHOS.index(olho) + 1).comeca(); T = None
     try:
         sys.path.insert(0, casa.central()); import video, aparelhos
         W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
