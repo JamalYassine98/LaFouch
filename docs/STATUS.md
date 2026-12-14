@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | medir os ~40 s do Argus (cronômetro por etapa no registro) | work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
+| ESBOCO | a ponte não religa no meio da conversa + liga quente | work/stella/central/ponte_stella.py, work/stella/central/plantao.py |
 
 ## Fila
 

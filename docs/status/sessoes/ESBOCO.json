@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "medir os ~40 s do Argus (cronômetro por etapa no registro)",
+ "agora": "a ponte não religa no meio da conversa + liga quente",
  "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/plantao.py"
  ],
  "ultimas": [
   {
