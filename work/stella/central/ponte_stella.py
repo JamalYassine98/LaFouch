@@ -11,32 +11,6 @@ FS = casa.firestore(PROJ)
 BALDE = PROJ + '.firebasestorage.app'
 ROBOS_DA_PONTE = ('argus',)   # os robôs que a ponte atende (13/12: saiu o caminho de voz antigo — voz_gera/voz_ensina, o Qwen da voz de 03/12; a voz é o estúdio)
 _TOK = {}
-_MT = globals().get('_MT') or {}   # a hora de cada arquivo da Stella já carregado (o reload da ponte mantém o dicionário)
-_INICIO = globals().get('_INICIO') or time.time()   # quando a ponte ligou: arquivo mais novo que isso e ainda não visto = carregar o novo
-_MT[__name__] = time.time()   # a ponte se carrega de novo a cada volta (laco): esta é a hora do código dela em uso (vigia.quem_sou lê)
-
-
-def recarrega(log=print, raiz=None):
-    """O CÓDIGO NOVO SEM RELIGAR (dono 06/12 20:06: "não tem um jeito de não precisar religar a Stella toda hora?"): antes de cada
-    volta, todo módulo da Stella já carregado (vigia, as mãos, a câmera, o cérebro do Argus, a escada…) cujo arquivo mudou no disco — o
-    plantão traz o main a cada 5 min — é recarregado. A mesa NOVA já nasce com o código de agora; a que está aberta termina com o dela.
-    Devolve os nomes recarregados."""
-    import importlib
-    raiz = os.path.abspath(raiz or os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    feitos = []
-    for nome, m in list(sys.modules.items()):
-        f = getattr(m, '__file__', None)
-        if not f or nome in ('__main__', __name__) or not os.path.abspath(f).startswith(raiz + os.sep): continue
-        try: t = os.path.getmtime(f)
-        except OSError: continue
-        if _MT.setdefault(nome, _INICIO) < t:
-            try: importlib.reload(m); feitos.append(nome)
-            except Exception as e: log('código novo (%s): %s' % (nome, str(e)[:160]))
-            _MT[nome] = t
-    if feitos: log('código novo carregado sem religar: %s' % ', '.join(sorted(feitos)))
-    return feitos
-
-
 def _http(metodo, url, corpo=None, tok=None, cab=None, cru=None):
     h = {'Content-Type': 'application/json'}; h.update(cab or {})
     if tok: h['Authorization'] = 'Bearer ' + tok
@@ -741,11 +715,9 @@ def laco(CX, ff, log=print):
         except Exception: pass
     log('ponte da Stella ligada')
     threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o leitor e a memória
+    # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
+    # trabalhando nem conversando (plantao.atualiza_argus) — o recarregar no meio da volta saiu (14:13: quebrou uma conversa em curso)
     while True:
-        try:   # a ponte se atualiza sozinha (o plantão traz o Argus novo a cada 5 min): cada volta usa o código de agora
-            import importlib, ponte_stella as P; guarda = P._TOK; importlib.reload(P); P._TOK.update(guarda)   # o crachá continua (não pede um novo a cada volta)
-            if P.ciclo is not ciclo: P.ciclo(CX, ff, log); time.sleep(P.espera()); continue
-        except Exception as e: log('ponte (recarregar): %s' % str(e)[:200])
         ciclo(CX, ff, log); time.sleep(espera())
 
 
@@ -764,8 +736,6 @@ def aquece(CX, log=print):
 
 
 def ciclo(CX, ff, log):
-    try: recarrega(log)   # o código novo da Stella vale já na próxima mesa (nada de religar)
-    except Exception as e: log('código novo (segue): %s' % str(e)[:200])
     try: retoma(CX, log)
     except (Exception, SystemExit) as e: log('mesa (retomar, segue): %s' % str(e)[:200])
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)

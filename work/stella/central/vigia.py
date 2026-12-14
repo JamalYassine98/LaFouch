@@ -204,14 +204,7 @@ def executa(acoes, faz_um):
 
 
 def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=(), caminho_='conversa'):   # a Stella pensa no jeito do Argus (um cérebro só); a prova troca por uma de mentira
-    sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella, importlib
-    # o código novo do cérebro vale na PRÓXIMA resposta, sem religar (09/12: o conserto "menos rígido" chegou ao disco do PC, mas o Argus
-    # seguia respondendo com o módulo de antes — "não sei a causa" à luz que caiu): mudou o arquivo, recarrega
-    try:
-        m = os.path.getmtime(pede_stella.__file__)
-        if getattr(pensa_argus, 'mtime', m) != m: pede_stella = importlib.reload(pede_stella)
-        pensa_argus.mtime = m
-    except OSError: pass
+    sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella   # (o código novo chega pelo plantão religando — uma atualização só, 14/12)
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_)
 
 
@@ -290,13 +283,12 @@ def quem_sou():
     except OSError:
         try: versao = subprocess.run(['git', '-C', stella, 'rev-parse', '--short', casa.ref(stella)], capture_output=True, text=True, timeout=10).stdout.strip()
         except Exception: versao = ''
-    ponte = sys.modules.get('ponte_stella'); visto = getattr(ponte, '_MT', {}); inicio = getattr(ponte, '_INICIO', _NASCI)
-    velhos = []
+    velhos = []   # o arquivo mudou depois que este corpo nasceu: o plantão religa assim que ninguém estiver trabalhando nem conversando
     for nome, m in list(sys.modules.items()):
         f = getattr(m, '__file__', None)
         if not f or not os.path.abspath(f).startswith(stella + os.sep): continue
         try:
-            if os.path.getmtime(f) > visto.get(nome, inicio) + 1: velhos.append(nome)
+            if os.path.getmtime(f) > _NASCI + 1: velhos.append(nome)
         except OSError: pass
     return ('Estou %s, senhor: versão %s, de pé desde %s. ' % ('na nuvem' if nuvem else 'no PC (%s)' % platform.node(), versao or 'desconhecida',
                                                                time.strftime('%d/%m %H:%M', time.localtime(_NASCI)))
