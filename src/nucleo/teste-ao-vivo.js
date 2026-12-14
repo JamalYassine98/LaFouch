@@ -208,6 +208,21 @@
     L.forEach(function (e) { vai = vai.then(function () { var q = e.getBoundingClientRect(); return tvOlhoVai(q.left + Math.min(q.width / 2, 120), q.top + q.height / 2, null, 380); }); });
     return vai.then(function () { return tvOlhoPisca(); });
   }
+  // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
+  // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
+  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha) depois de coletar.
+  function argusOlhoConfere(quem, caixas) {
+    var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
+    var vai = tvOlhoLe();
+    (caixas || []).slice(0, 6).forEach(function (c) {
+      vai = vai.then(function () {
+        if (c[1] < scrollY || c[1] + c[3] > scrollY + innerHeight) scrollTo(0, Math.max(0, c[1] - innerHeight / 2));   // a diferença fora da vista: rola até ela
+        return tvOlhoVai(c[0] - scrollX + Math.min(c[2] / 2, 120), c[1] - scrollY + c[3] / 2, null, 460);
+      }).then(function () { return tvOlhoPisca(); });
+    });
+    var fim = function () { TV_QUEM = era; };
+    return vai.then(fim, fim);
+  }
   // ESCREVER: a barrinha I no campo, firme (o dono: não pisca), andando com as letras — cada letra entra como o dedo a escreveria
   function tvOlhoEscreve(e, txt) {
     var q = e.getBoundingClientRect(), cs = getComputedStyle(e), pl = parseFloat(cs.paddingLeft) || 0, y = q.top + q.height / 2;

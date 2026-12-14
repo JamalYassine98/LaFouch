@@ -101,7 +101,7 @@
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
         return u && u.lingua === 'es' ? 'es-US' : 'pt-BR';
       },
-      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Plantas', 'Ideias', 'Claude']); },
+      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Esboço', 'APP', 'Site', 'Nuvem', 'PC', 'Retratos', 'Ideias', 'Claude']); },
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       responde: !rep, foto: !rep,   // arrastar a fala de alguém = responder a ele (07/12 04:16); o ícone da foto na caixa (proposta 13/12)   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
       envia: rep ? function () {} : chatEnvia });
@@ -1459,6 +1459,21 @@
     var vai = Promise.resolve();
     L.forEach(function (e) { vai = vai.then(function () { var q = e.getBoundingClientRect(); return tvOlhoVai(q.left + Math.min(q.width / 2, 120), q.top + q.height / 2, null, 380); }); });
     return vai.then(function () { return tvOlhoPisca(); });
+  }
+  // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
+  // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
+  // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha) depois de coletar.
+  function argusOlhoConfere(quem, caixas) {
+    var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
+    var vai = tvOlhoLe();
+    (caixas || []).slice(0, 6).forEach(function (c) {
+      vai = vai.then(function () {
+        if (c[1] < scrollY || c[1] + c[3] > scrollY + innerHeight) scrollTo(0, Math.max(0, c[1] - innerHeight / 2));   // a diferença fora da vista: rola até ela
+        return tvOlhoVai(c[0] - scrollX + Math.min(c[2] / 2, 120), c[1] - scrollY + c[3] / 2, null, 460);
+      }).then(function () { return tvOlhoPisca(); });
+    });
+    var fim = function () { TV_QUEM = era; };
+    return vai.then(fim, fim);
   }
   // ESCREVER: a barrinha I no campo, firme (o dono: não pisca), andando com as letras — cada letra entra como o dedo a escreveria
   function tvOlhoEscreve(e, txt) {
@@ -2967,9 +2982,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 707;
+  var APP_BUILD = 708;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.11'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.12'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24051,7 +24066,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
   // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
   // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
-  var SA_NOMES = [['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias'], ['AJUDANTE', 'Ajudante']];
+  var SA_NOMES = [['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Retratos']   /* PLANTAS não existe mais: o nome é RETRATOS (dono 11/12; 14/12 10:34) */, ['IDEIAS', 'Ideias'], ['AJUDANTE', 'Ajudante']];
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -43112,7 +43127,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // a visita (o cômodo dela na tela inteira).
   // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
-  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Plantas'], ['IDEIAS', 'Ideias']];
+  var REU_CADEIRAS = [['ARGUS', 'Argus'], ['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Retratos'], ['IDEIAS', 'Ideias']];
   var REU = { sala: null, lista: null, aberto: null };
   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
@@ -55544,7 +55559,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       ofertaFim: ofertaFim, siteMaisVendidas: function () { MV_CACHE.ts = 0; return siteMaisVendidas(); }, compLeTexto: compLeTexto, fichaLinhas: fichaLinhas, impBytes: impBytes,
       loadMsg: loadMsg, animGraficos: animGraficos, progAnim: progAnim, obturadorVoa: obturadorVoa, leitorVisor: leitorVisor, siteFx: siteFx, saidaSiteAtiva: saidaSiteAtiva, siteCupMax: siteCupMax, cupSimula: cupSimula, cupCaixaAplica: cupCaixaAplica, cupValeuHtml: cupValeuHtml, dstFraca: dstFraca, nvDestaque: nvDestaque, lfToast: lfToast, brTotais: brTotais, linhaDe: linhaDe, atdDesceu: atdDesceu, cartLeve2: cartLeve2, paPlano: paPlano, paRevisa: paRevisa, paDesfaz: paDesfaz, paFraca: paFraca, paParado: paParado, atdViu: atdViu, atdFim: atdFim, parecidas: parecidas, lmLer: lmLer, lmAvisaParada: lmAvisaParada, metaCardHtml: metaCardHtml, metaMes: metaMes, metaCalc: metaCalc, objPlano: objPlano, objExtra: objExtra, melhPecaAuto: melhPecaAuto, fxVeredito: fxVeredito, fxSerie: fxSerie, fxAbaHtml: fxAbaHtml, fxRepo: fxRepo, siteOfRevisa: siteOfRevisa, siteOfPct: siteOfPct, sitePrecoOferta: sitePrecoOferta, encalhadas: encalhadas, lmUsdLoja: lmUsdLoja, siteFxConfere: siteFxConfere, fxDaCasa: fxDaCasa, siteQueda: siteQueda, lmGrava: lmGrava, gsDeUsd: gsDeUsd, fpProcessa: fpProcessa, camOpen: camOpen, fpResultado: fpResultado, fpChaves: fpChaves, lcLista: lcLista, estProcessa: estProcessa, estFila: estFila, estResultado: estResultado, estAbre: estAbre, estDepoisFoto: estDepoisFoto, estDestino: estDestino, estTutorial: estTutorial, mkLegenda: mkLegenda, mkFatos: mkFatos, mkPlano: mkPlano, mkDatas: mkDatas, mkPascoa: mkPascoa,
       nvPack: nvPack, nvUnpack: nvUnpack, nvToken: nvToken, fotoPend: fotoPend, fotoPendModelos: fotoPendModelos, fotosFila: fotosFila, fmSigDe: fmSigDe, fmScore: fmScore, fmRank: fmRank, cpMenu: cpMenu, cpNota: cpNota, cpCria: cpCria, cpEntrada: cpEntrada, fmAnalisa: fmAnalisa, fmPecas: fmPecas, fmParecido: fmParecido, fmNaoAchei: fmNaoAchei, fmLeEtiqueta: fmLeEtiqueta,
-      S: S, argusNaTela: argusNaTela, vitDocBody: vitDocBody, giroSiteFila: giroSiteFila, lucroUnico: lucroUnico, lucroDesceAte: lucroDesceAte, ataMargem: ataMargem, ataConta: ataConta, deHonesto: deHonesto, deInfo: deInfo, ofertaJanela: ofertaJanela, titanEstado: titanEstado, lucroCustoGs: lucroCustoGs, lrVenda: lrVenda, lucroPecaHtml: lucroPecaHtml, cntPrecoHtml: cntPrecoHtml, estGiro: estGiro, estGiroAuto: estGiroAuto, giroGv: giroGv, giroGn: giroGn, giroPrepara: giroPrepara, giroComprime: giroComprime, resSolta: resSolta, resOrfas: resOrfas, resFlush: resFlush, resBusca: resBusca, resOrfasNuvem: resOrfasNuvem, resFlushH: resFlushH, resOtZera: function () { RES_OT = 0; }, resEstSet: function (o) { RES_EST = o; }, vistasNaoVendidas: vistasNaoVendidas, mcInicio: mcInicio, mcSair: mcSair, mcAplica: mcAplica, cfSelos: cfSelos, renderDeNovo: renderDeNovo, setFoto: setFoto, lcPedResumoHtml: lcPedResumoHtml, lcForn: lcForn, arqRoda: arqRoda, arqVolta: arqVolta, arqCorte: arqCorte, arqCopia: arqCopia, salvarAgora: salvarAgora, siteFxConfere: siteFxConfere, sitePreco: sitePreco, precoTab: precoTab, tabSugestao: tabSugestao, tabAplicaCarrinho: tabAplicaCarrinho, tabMensagem: tabMensagem, pedCliente: pedCliente, cliAchar: cliAchar, fxMargemInfo: fxMargemInfo, fxLoja: fxLoja, identSync: identSync, nomeAuto: nomeAuto, numOf: numOf, attrOf: attrOf, setAttr: setAttr, pubNome: pubNome, identTxt: identTxt, calcSale: calcSale, colchao: colchao, reservas: reservas, conv: conv, ratePyg: ratePyg,
+      S: S, argusNaTela: argusNaTela, argusOlhoConfere: argusOlhoConfere, vitDocBody: vitDocBody, giroSiteFila: giroSiteFila, lucroUnico: lucroUnico, lucroDesceAte: lucroDesceAte, ataMargem: ataMargem, ataConta: ataConta, deHonesto: deHonesto, deInfo: deInfo, ofertaJanela: ofertaJanela, titanEstado: titanEstado, lucroCustoGs: lucroCustoGs, lrVenda: lrVenda, lucroPecaHtml: lucroPecaHtml, cntPrecoHtml: cntPrecoHtml, estGiro: estGiro, estGiroAuto: estGiroAuto, giroGv: giroGv, giroGn: giroGn, giroPrepara: giroPrepara, giroComprime: giroComprime, resSolta: resSolta, resOrfas: resOrfas, resFlush: resFlush, resBusca: resBusca, resOrfasNuvem: resOrfasNuvem, resFlushH: resFlushH, resOtZera: function () { RES_OT = 0; }, resEstSet: function (o) { RES_EST = o; }, vistasNaoVendidas: vistasNaoVendidas, mcInicio: mcInicio, mcSair: mcSair, mcAplica: mcAplica, cfSelos: cfSelos, renderDeNovo: renderDeNovo, setFoto: setFoto, lcPedResumoHtml: lcPedResumoHtml, lcForn: lcForn, arqRoda: arqRoda, arqVolta: arqVolta, arqCorte: arqCorte, arqCopia: arqCopia, salvarAgora: salvarAgora, siteFxConfere: siteFxConfere, sitePreco: sitePreco, precoTab: precoTab, tabSugestao: tabSugestao, tabAplicaCarrinho: tabAplicaCarrinho, tabMensagem: tabMensagem, pedCliente: pedCliente, cliAchar: cliAchar, fxMargemInfo: fxMargemInfo, fxLoja: fxLoja, identSync: identSync, nomeAuto: nomeAuto, numOf: numOf, attrOf: attrOf, setAttr: setAttr, pubNome: pubNome, identTxt: identTxt, calcSale: calcSale, colchao: colchao, reservas: reservas, conv: conv, ratePyg: ratePyg,
       walletGs: walletGs, parseDec: parseDec, gUnit: gUnit, gOwn: gOwn, gTot: gTot, grpDet: grpDet,
       grpTot: grpTot, grpFalta: grpFalta, effCusto: effCusto, parseLote: parseLote, parsePedido: parsePedido, parseHaste: parseHaste,
       parseVote: parseVote, flatParse: flatParse, numAmt: numAmt, hKey: hKey, lev: lev, normRef: normRef,
