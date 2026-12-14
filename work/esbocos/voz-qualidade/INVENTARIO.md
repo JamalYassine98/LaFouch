@@ -30,7 +30,7 @@ Destinos: FICA · MUDA (para outro lugar) · JUNTA (com quem faz o mesmo) · OBS
 | verdade/vozes/mistura-py-3.wav | mistura de paraguaios (03/12) | não achei uso | CONFERIR — a ESBOCO descobre o que é e explica em uma linha (dono 15:48: "não sei o que é") |
 | provas/*.wav | casos bom/ruim das provas | provas | FICA |
 
-## 2. Os estudos do ouvido (medir/ — 56 arquivos, todos lidos por dentro pela ESBOCO em 13/12; PROPOSTA, esperando o dono)
+## 2. Os estudos do ouvido (medir/ — 56 arquivos: 54 .py + 2 .json, todos lidos por dentro pela ESBOCO em 13/12; PROPOSTA, esperando o dono)
 Nenhum é usado pelo código vivo (ferramentas/voz só cita o ouvir_placa num comentário). Leem o material AO LADO (../gabarito_entonacao.json,
 ../argus-prova, ../cartilha, ../limpos): o que fica vai JUNTO com ele para a escola (work/stella/escola/voz/), com backup e contagem.
 **FICAM — a escola da voz (21):**
@@ -44,13 +44,13 @@ Nenhum é usado pelo código vivo (ferramentas/voz só cita o ouvir_placa num co
 - o material: baixa_cv22 · extrai_melodia · monta_gabarito_tatoeba
 **JUNTAR (2):** gera_no_jeito = a mesma peça de geracao/chatterbox_fala.py (o dono decide qual fica) · robotico = as medidas do robótico
   que o inventário mandava juntar em regua/medidas.py (ainda não juntadas; lê /tmp/nat)
-**OBSOLETOS — o estudo acabou (33), cada um com o resultado no ESBOCO.md:**
+**OBSOLETOS — o estudo acabou (31 + os 2 .json), cada um com o resultado no ESBOCO.md:**
 - de 06/12, presos a /tmp de uma máquina que não existe mais: medir · analisa · ouvido (nome igual ao regua/ouvido.py) · fonemas ·
   fonemas_es · calibra_pt · sotaque_ouvido · brpt_juiz · brpt_juiz2 · calibra_regras (só o tʃ valeu) · exame_ouvido · juiz_wik ·
   baixa_wikcionario · baixa_commonvoice (o v17; o cv22 o substituiu) · sotaque_frase (+ sotaque_frase.json)
 - reprovados ou superados: entonacao_passo1 · entonacao_passo2 (→ entonacao_lugar) · cartilha_escola (3 de 9) · palavras_nativos ·
   palavras_exame (controle 2 reprovado) · pronuncia_passo1 (não separou) · exercicio_pedaco (não passou) · estudo_ouvidos ·
-  estudo_dois_ouvidos · prova_dificil · estudo_livro · estudo_professores (o lote ElevenLabs) · sotaque_ouvidos · sotaque_lote2 ·
+  estudo_dois_ouvidos · prova_dificil · estudo_livro · estudo_professores (o lote ElevenLabs) · sotaque_ouvidos (+ sotaque_ouvidos.json) · sotaque_lote2 ·
   sotaque_seguro (o BR×PT não chegou aos 99%)
 - placa_disputa: media o Ollama na placa — o motor do PC saiu de vez em 11/12
 
