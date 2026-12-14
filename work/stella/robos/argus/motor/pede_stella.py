@@ -229,7 +229,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)', ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
-    if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): o olho do PC marcou: %s. As '
+    if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): a Visão do PC marcou: %s. As '
                                                         'fotos anexadas são desses momentos (antes · o momento · depois), ou a tela de agora. Olhe-as para '
                                                         'responder (fonte "foto"); não invente o que não dá para ver.' % foto_de[6:])
     elif foto_de.startswith('sem_tela:'): p += ('\n\nO DONO PEDIU QUE VOCÊ VISSE A TELA DELE, MAS ELA NÃO VEIO: %s. Diga isso a ele numa frase, com o motivo '

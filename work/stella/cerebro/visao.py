@@ -1,11 +1,11 @@
-# ARGUS · O OLHO QUE ACHA O QUE DEU ERRADO NA TELA (a sua tela ao vivo, parte (d), aprovada pelo dono 13/12 15:25/16:16;
+# A VISÃO DA STELLA · ACHA O QUE DEU ERRADO NA TELA (a peça Visão do circuito, dono 14/12 16:20; até 14/12 "o olho da tela" do Argus) (a sua tela ao vivo, parte (d), aprovada pelo dono 13/12 15:25/16:16;
 # esboço work/esbocos/tela-ao-vivo/ESBOCO.md). Lê o VÍDEO da tela (os 20 s do anel do LfTelaPlugin, ou um vídeo que o dono gravou à mão)
 # e marca, SEM IA, os momentos que importam:
 #   piscou  uma mudança grande que VOLTA em menos de 0,3 s (o bug que dura 1–2 quadros e passa entre duas fotos);
 #   travou  a tela parada mais de 3 s depois de um toque (só quando se sabe onde houve toque: --toques);
 #   apagou  um quadro todo preto ou todo branco.
 # Só esses pedaços vão à IA para olhar, com o momento exato (as fotos de antes, do momento e de depois) — o resto não gasta nada.
-# Uso: python3 work/stella/robos/argus/motor/olho_tela.py <video.mp4> [--toques 1.2,5.0] [--saida <pasta das fotos>]
+# Uso: python3 work/stella/cerebro/visao.py <video.mp4> [--toques 1.2,5.0] [--saida <pasta das fotos>]
 import json, os, sys
 import cv2
 
@@ -77,7 +77,7 @@ def fotos(Q, M, pasta):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not a: print(__doc__ or 'uso: olho_tela.py <video.mp4> [--toques 1.2,5.0] [--saida <pasta>]'); sys.exit(1)
+    if not a: print(__doc__ or 'uso: visao.py <video.mp4> [--toques 1.2,5.0] [--saida <pasta>]'); sys.exit(1)
     toques = [float(x) for x in a[a.index('--toques') + 1].split(',')] if '--toques' in a else []
     Q = quadros(a[0]); M = olha(Q, toques)
     if '--saida' in a: fotos(Q, M, a[a.index('--saida') + 1])

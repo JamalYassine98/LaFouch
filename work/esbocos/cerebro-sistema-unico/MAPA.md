@@ -105,7 +105,7 @@ work/stella/
 | central/trabalho.py (fora a hierarquia) | os olhos (as sessões no PC e na nuvem) | ✓ |
 | cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ✓ fica no cérebro, a porta dos motivos (dono 13/12 20:06: sim); a linha plantão → cérebro ✓ desenhada 13/12 |
 | robos/argus/* | o Argus e os olhos (o ofício dele: conferir o app e o site) | ✓ |
-| robos/argus/motor/olho_tela.py | a sua tela ao vivo (parte 6) | ✓ |
+| cerebro/visao.py (era robos/argus/motor/olho_tela.py) | a VISÃO: a sua tela ao vivo (parte 6) | ✓ |
 | robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ✓ FEITO 13/12: os 21 geradores de esboço do Semp (a função quadro repetida 16×, pastas que não existem) em work/obsoletos/semp-esbocos-20-11; as imagens ficam |
 
 ## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)

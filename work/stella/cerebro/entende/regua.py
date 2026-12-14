@@ -35,7 +35,7 @@ VE_DONO = re.compile(r'\b(minha tela|meu celular|na minha frente|o que (eu )?(ve
                      r'v[eê] (a |na )?minha|mi pantalla|mi celular)\b', re.I)
 
 
-# OS 20 S EM VÍDEO (a sua tela ao vivo, aprovada 13/12): "olha isso", "piscou", "travou" — o vídeo vai ao olho que marca os momentos
+# OS 20 S EM VÍDEO (a sua tela ao vivo, aprovada 13/12): "olha isso", "piscou", "travou" — o vídeo vai à Visão, que marca os momentos
 VIDEO_DONO = re.compile(r'\b(olha isso|olhe isso|viu isso|v[eê] isso|pisc(ou|a|ando)|trav(ou|a|ando)|apag(ou|a)|mira esto|parpade[oó])\b', re.I)
 
 

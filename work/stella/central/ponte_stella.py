@@ -572,12 +572,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except _q.Empty: q = {}
         q = q if isinstance(q, dict) else {'erro': str(q)}
         pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); marca_ = doc.get('_id') or int(time.time())
-        if q.get('momentos'):   # o olho achou: só as fotos desses momentos (antes · o momento · depois), no máximo 2 momentos
+        if q.get('momentos'):   # a Visão achou: só as fotos desses momentos (antes · o momento · depois), no máximo 2 momentos
             img['arqs'] = [f for m in q['momentos'][:2] for f in m.get('fotos', [])]
             img['de'] = 'video:' + '; '.join('%s aos %.1f s' % (m['o'], m['em']) for m in q['momentos'][:4])
         elif q.get('ultimo') or q.get('jpg'):
             arq = os.path.join(pasta, 'tela-%s.jpg' % marca_); open(arq, 'wb').write(q.get('jpg') or q['ultimo']); img['arqs'] = [arq]
-            img['de'] = 'video:o olho não achou nada piscando, travando nem apagando nos últimos %s s' % q.get('segundos', 20) if video else 'tela'
+            img['de'] = 'video:a Visão não achou nada piscando, travando nem apagando nos últimos %s s' % q.get('segundos', 20) if video else 'tela'
         if not img['arqs']: img['de'] = 'sem_tela:%s' % str(q.get('erro') or 'o celular não respondeu')[:120]   # não veio: o cérebro sabe POR QUÊ (dono 14/12: "precisa do app novo" não chegava a ele)
         log('conversa: a tela do dono → %s' % img['de'])
     if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)

@@ -238,17 +238,17 @@ def no_comodo(S, o, espera=25):
             if b: return {'jpg': b}
             time.sleep(0.5)
         b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela ainda não chegou'}
-    if faz_ == 've_video':   # os últimos 20 s em vídeo → o olho que marca (piscou/travou/apagou, sem IA) → só as fotos desses momentos
+    if faz_ == 've_video':   # os últimos 20 s em vídeo → a Visão marca (piscou/travou/apagou, sem IA) → só as fotos desses momentos
         r = ordem({'faz': 'olhar'}, 75)
         if r.get('ok'): r = ordem({'faz': 'video'}, 60)
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não mandou o vídeo'}
         b = S.baixa(r['foto'])
         if not b: return {'erro': 'o vídeo não chegou'}
-        import tempfile, olho_tela
+        import tempfile; sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import visao   # a VISÃO (cerebro/visao.py): marca piscou/travou/apagou, sem IA
         d = tempfile.mkdtemp(prefix='lf-tela-'); arq = os.path.join(d, 'tela.mp4'); open(arq, 'wb').write(b)
-        Q = olho_tela.quadros(arq); M = olho_tela.fotos(Q, olho_tela.olha(Q), os.path.join(d, 'momentos'))
+        Q = visao.quadros(arq); M = visao.fotos(Q, visao.olha(Q), os.path.join(d, 'momentos'))
         return {'momentos': [{k: v for k, v in m.items() if k != 'i'} for m in M], 'segundos': round(Q[-1][0], 1) if Q else 0,
-                'ultimo': olho_tela.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
+                'ultimo': visao.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
     if faz_ == 'vai':
         sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')
