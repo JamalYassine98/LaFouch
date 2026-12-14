@@ -238,6 +238,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
+    feito = [False]   # alguma consulta trouxe o que se pediu (F3: o trabalho terminou — a próxima frase não o continua)
     _o_que_pede.erro = _o_que_pede.ficha = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
     caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o leitor não teve certeza'))
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o leitor leu a frase inteira — no lugar da pré-consulta por palavras soltas
@@ -255,6 +256,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
         n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde')))
+        if not (res.startswith('não achei nada') or 'FALHOU' in res or 'não existe para você' in res): feito[0] = True   # a consulta TROUXE algo: o trabalho andou
         achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))
@@ -282,6 +284,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'herdou': _o_que_pede.herdou,
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'herdou': _o_que_pede.herdou, 'feito': feito[0],
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

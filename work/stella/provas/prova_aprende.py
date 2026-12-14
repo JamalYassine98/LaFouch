@@ -364,5 +364,7 @@ A.veredito('argus', 'muito bem')
 v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o leitor leu)')
 A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em='2026-12-14T12:12:00.000Z')
 v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
+A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em='2026-12-14T12:13:00.000Z')
+v(A.em_aberto('argus') is None, 'o trabalho TERMINADO (a consulta trouxe o resultado) não fica aberto (mesa 10:58: o WoW virou conferência)')
 leitor.ligado = _lig; A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
