@@ -53,7 +53,7 @@ work/stella/
 | Arquivo | Estado |
 |---|---|
 | memoria/conversa.py, planos.py, indice.py, camadas.py, caderno.py, ata.py, conhecimentos/gera.py | → cerebro/guarda/ (só o endereço) |
-| memoria/tira_licao.py | → obsoletos (dono 13/12 20:06: sim; o jeito normal hoje é "Argus, esquece: …") |
+| memoria/tira_licao.py | → obsoletos ✓ FEITO 13/12 (work/obsoletos/tira-licao-13-12/) |
 | memoria/aprende.py (720 linhas) | ✗ metade é guardar (as lições, as fichas, a resposta pronta) e metade é APRENDER (o caso, o veredito do dono, o rascunho da lição): a parte de aprender vai à escola |
 | base/guarda.py | ✓ fica (a porta da nuvem, na base) |
 
