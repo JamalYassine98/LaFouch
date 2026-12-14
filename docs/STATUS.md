@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | 0b: a resposta do Argus aparecendo enquanto escreve (o texto aos pedaços) | cerebro/escada.py, central/ponte_stella.py |
 
 ## Fila
 

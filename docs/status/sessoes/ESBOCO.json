@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "0b: a resposta do Argus aparecendo enquanto escreve (o texto aos pedaços)",
+ "arquivos": [
+  "cerebro/escada.py",
+  "central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797265000.5762055,
