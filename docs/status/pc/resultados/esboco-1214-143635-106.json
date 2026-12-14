@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-143635-106": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não repeti a publicação das regras da nuvem no Teste. Ela já foi disparada há pouco (pedido 143524-375), e uma segunda execução idêntica só duplicaria o trabalho. Confira na aba Actions do GitHub se a execução de publicar-nuvem apareceu. Se quiser mesmo disparar de novo, diga \"dispara de novo\". — TÉCNICO: Não chamei o olho esboco e não rodei o `gh api`. O mesmo disparo (o_que regras, onde teste, ramo main) foi feito há poucos minutos no pedido 143524-375, e o retorno ficou vazio, sem código HTTP, então a execução não foi confirmada. Dispará-lo de novo sem confirmar a primeira criaria uma segunda execução idêntica. Nenhum arquivo foi mudado.",
+ "fim": "2026-12-14 14:39:24",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
