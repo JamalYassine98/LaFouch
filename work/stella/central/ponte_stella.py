@@ -527,6 +527,7 @@ EM_CURSO = globals().get('EM_CURSO') or {'n': 0}   # as conversas sendo atendida
 
 
 _EM_CURSO_TRAVA = globals().get('_EM_CURSO_TRAVA') or threading.Lock()   # várias conversas ao mesmo tempo contam sem se atropelar
+_ABERTAS = globals().get('_ABERTAS') or {}   # (robô, lugar) → a conversa que está pensando agora (as mensagens seguidas juntam nela)
 
 
 def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
@@ -534,15 +535,29 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
     já contou ao abrir a linha dela)"""
     if not contada:
         with _EM_CURSO_TRAVA: EM_CURSO['n'] += 1
-    try: return _conversa(CX, doc, robo, pensa, log, tok)
+    # AS MENSAGENS SEGUIDAS (0b, aprovado pelo dono 14/12 13:46): chegou outra mensagem enquanto a anterior ainda pensa = esta JUNTA as
+    # duas e pensa uma vez só com tudo; a anterior para de escrever e responde só {"junto": <esta>} (o app tira o balão dela). Pela lógica.
+    d = doc.get('dados') or {}; chave = (robo, d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala')
+    with _EM_CURSO_TRAVA:
+        ant = _ABERTAS.get(chave)
+        textos = (ant['textos'] if ant and not ant['trocada'] else []) + [str(d.get('texto') or '')[:500]]
+        if ant and not ant['trocada']: ant['trocada'] = doc.get('_id') or 'outra'
+        minha = _ABERTAS[chave] = {'textos': textos, 'trocada': None}
+    if len(textos) > 1: log('mensagens seguidas: %d juntas numa conversa só' % len(textos))
+    doc = dict(doc, dados=dict(d, texto='\n'.join(t for t in textos if t.strip())), _junta=minha)
+    try:
+        r = _conversa(CX, doc, robo, pensa, log, tok)
+        return json.dumps({'texto': '', 'junto': minha['trocada']}) if minha['trocada'] and r is not None else r   # (virou pedido a um olho = segue o dela)
     finally:
-        with _EM_CURSO_TRAVA: EM_CURSO['n'] -= 1
+        with _EM_CURSO_TRAVA:
+            EM_CURSO['n'] -= 1
+            if _ABERTAS.get(chave) is minha: del _ABERTAS[chave]
 
 
 def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
     """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
     (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
-    d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
+    d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:1500];   # (até 3 mensagens seguidas juntas) lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
     foto = baixa_foto(CX, d.get('foto'), robo, log, tok)   # A FOTO DO CHAT (aprovado 13/12 01:42): o arquivo no PC (ou None)
     if foto and not texto.strip(): texto = '(o dono mandou só uma foto)'
     if not texto.strip(): raise ValueError('conversa sem texto')
@@ -582,7 +597,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
     ult = [0.0]
     def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
-        if time.time() - ult[0] < 0.5: return
+        if time.time() - ult[0] < 0.5 or (doc.get('_junta') or {}).get('trocada'): return   # juntada numa mensagem nova: para de escrever
         ult[0] = time.time()
         try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
@@ -764,7 +779,7 @@ def atende_pedido(CX, doc, robo, ff, log=print, contada=False):
     try:
         res = atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log, contada=contada)
         if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
-        if res is not None and doc['acao'] in ACOES_CONVERSA: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
+        if res is not None and doc['acao'] in ACOES_CONVERSA and '"junto"' not in res: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
     except Exception as e:
         try: responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo))
         except Exception as e2: log('ponte (responder a falha, segue): %s' % str(e2)[:160])
