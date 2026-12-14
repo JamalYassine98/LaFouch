@@ -17,6 +17,9 @@
  "motores": {
   "argus-1214-132853-353": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O mapa vivo da versão 710 não foi feito. O sistema pediu aprovação para criar a cópia temporária do app, e neste modo ninguém consegue aprovar. Preciso que alguém libere esse comando ou rode o pedido com essa permissão. — TÉCNICO: O olho retratos (sonnet) rodou só o `git fetch origin app/atualiza-ao-vivo`, que deu certo. `git worktree add /tmp/mapa-vivo-710 origin/app/atualiza-ao-vivo` foi bloqueado com \"This command requires approval\", e uma tentativa anterior juntando comandos foi barrada por operadores de shell. Não subi servidor, não rodei o explorador e não gravei mapa. Nenhum arquivo do projeto foi mudado, e a worktree não existe, então não há o que remover. A conferência por código reprovou: a resposta não está apoiada no arquivo do explorador. Esse é o mesmo bloqueio do pedido de mapa vivo da versão 709, então a causa é a permissão do `git worktree add`, não o pedido.",
+ "fim": "2026-12-14 13:30:27",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py)"
 }
