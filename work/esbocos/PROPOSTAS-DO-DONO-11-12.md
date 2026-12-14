@@ -1427,3 +1427,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > vamos de opção 1
 > (print do app enviado sem querer: o Argus respondendo "confere a tela de ajustes")
 > Eita sem querer
+> espera um minuto por que o leitor ta no cerébro e na escola ao mesmo tempo? só responde
