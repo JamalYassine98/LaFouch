@@ -3,7 +3,7 @@
 # quando muda. Sem rede: registro e Stella de mentira.
 import os, sys
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path[:0] = [L + '/work/stella/robos/argus/motor', L + '/work/stella/cerebro']
+sys.path[:0] = [L + '/work/stella/robos/argus/motor', L + '/work/stella/cerebro', L + '/work/stella/base']
 import casos, cotas
 ok = 0; res = []
 def caso(n, c, d=''):

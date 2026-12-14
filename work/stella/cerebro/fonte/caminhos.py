@@ -6,7 +6,7 @@ import os, re, json, glob
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 
 ABAS = ['Início', 'Vender', 'Peças', 'Dinheiro', 'Ajustes']
-RETRATOS = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'retratos', 'app')
+RETRATOS = casa.robo('argus', 'retratos', 'app')
 
 
 def _n(t): return re.sub(r'\s+', ' ', casa.sem_acento((t or '').lower()).encode('ascii', 'ignore').decode()).strip()   # o sem-acento da casa; e só letras simples (sem ›, ·)
@@ -38,7 +38,7 @@ def mapa(pasta=None):
     return M
 
 
-VIVO = os.path.join(casa.raiz(), 'work', 'stella', 'robos', 'argus', 'dados', 'mapa_vivo_app.json')   # o ÚNICO endereço do mapa vivo (quem grava: motor/explorador; quem vê a versão: cerebro/ciclo)
+VIVO = casa.robo('argus', 'dados', 'mapa_vivo_app.json')   # o ÚNICO endereço do mapa vivo (quem grava: motor/explorador; quem vê a versão: cerebro/ciclo)
 
 
 def vivo(arq=None):
