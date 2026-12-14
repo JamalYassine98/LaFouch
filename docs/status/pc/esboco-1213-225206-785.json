@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1213-225206-785",
+ "papel": "ESBOCO",
+ "tarefa": "Só RODAR e contar (não mudar nada, não gravar): no PC, com as chaves de pensar, rode  python3 work/stella/provas/prova_raciocinio.py argus  (SEM --grava, SEM --falso). É a prova de raciocínio da Stella depois da reorganização de 13/12 (a memória antes da escada, a hierarquia única). Devolva no resumo: a NOTA (x de 21), cada caso que falhou com o que a Stella respondeu, e por qual degrau cada resposta saiu (Groq/Haiku/…). Se faltar chave, diga qual.",
+ "commit": "d59b52517e9e11c621287e58513ecb902f2bdee1",
+ "quem": "ESBOCO",
+ "em": "2026-12-13 22:52:06",
+ "modelo": "haiku"
+}
