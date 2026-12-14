@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-144114-732": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não publiquei de novo nem as regras da nuvem nem o app no Teste. Esses dois já foram disparados várias vezes nesta conversa (o app três vezes, as regras duas), e nenhuma das execuções foi confirmada no GitHub. Confira na aba Actions quantas execuções de publicar-nuvem e de publicar-app apareceram para o ramo app/atualiza-ao-vivo e para o main. Se você quiser que eu dispare de novo, diga \"dispara de novo\" e eu faço. — TÉCNICO: Não chamei o olho esboco e não rodei os dois `gh api`. Os disparos anteriores (publicar-app em 133631-410, 134728-450 e 143054-966; publicar-nuvem em 132509-720 e 143524-375) voltaram vazios, sem código HTTP, e a conferência por código reprovou todos por falta de fonte. Repetir os dois agora criaria mais execuções idênticas sem saber o estado das anteriores. A consulta de execuções (`gh run list`) é barrada por aprovação neste ambiente, então não consigo verificar daqui. Nenhum arquivo foi mudado.",
+ "fim": "2026-12-14 14:42:43",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
