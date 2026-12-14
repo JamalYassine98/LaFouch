@@ -28,7 +28,7 @@ const casos = [
   ['sem login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   ['alguém com login', 'TRAVA: lê o cérebro', false, null, (c) => getDoc(doc(c.firestore(), 'stellaMemoria', 'argus'))],
   // o placar da prova, o roteador e a saúde dos degraus (08/12): o crachá grava e lê; login comum e sem login não; nome fora da lista não
-  ...['placar', 'roteador', 'saude', 'assuntos'].flatMap((d) => [   // + as fichas dos assuntos (10/12)
+  ...['placar', 'saude', 'assuntos', 'mapa'].flatMap((d) => [   // + as fichas dos assuntos (10/12) e o mapa vivo (14/12; o 'roteador' saiu: virou o placar)
     ['argus no PC', 'grava ' + d, true, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
     ['argus na nuvem', 'lê ' + d, true, (e) => e.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))), (c) => getDoc(doc(c.firestore(), 'stellaAprendizado', d))],
     ['alguém com login', 'TRAVA: login comum grava ' + d, false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), cer('argus'))],
@@ -38,6 +38,7 @@ const casos = [
     ['argus no PC', 'TRAVA: ' + d + ' com campo a mais', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', d), Object.assign(cer('argus'), { x: 1 }))],
   ]),
   ['argus no PC', 'TRAVA: documento do cérebro fora da lista (exercicios)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'exercicios'), cer('argus'))],
+  ['argus no PC', 'TRAVA: o caderno roteador saiu (virou o placar, 13/12)', false, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'roteador'), cer('argus'))],
   // o caderno em páginas (10/12): <caderno>-pN vale como o caderno; fora disso, trava
   ['argus no PC', 'grava a página 2 das lições', true, null, (c) => setDoc(doc(c.firestore(), 'stellaAprendizado', 'licoes-p2'), cer('argus'))],
   ['argus na nuvem', 'grava a página 12 da memória', true, null, (c) => setDoc(doc(c.firestore(), 'stellaMemoria', 'argus-p12'), cer('argus'))],

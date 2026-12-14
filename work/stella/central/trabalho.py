@@ -8,7 +8,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # OS CUIDADOS (esboço §Os cuidados): sem janela ninguém aprova um comando — o que ele pode fazer é uma lista (PODE); o resto (push, gh,
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
-# o Argus no PC nunca escreve no main. UM ARGUS SÓ (13/12, parte 2): os pedidos que esperam vão JUNTOS a ele (até 8), numa sessão que continua;
+# o STATUS é da sessão da nuvem; o TRABALHO o Argus entrega como qualquer sessão (push sem forçar, também no main — dono 14/12 00:56: "nunca
+# escreve no main" era de quando ele só conferia). UM ARGUS SÓ (13/12, parte 2): os pedidos que esperam vão JUNTOS a ele (até 8), numa sessão que continua;
 # o olho na mesa fica à parte (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess

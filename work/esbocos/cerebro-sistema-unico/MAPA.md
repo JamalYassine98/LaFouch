@@ -170,3 +170,8 @@ Fica como está: o "APP, …" do dono vai direto à sessão; as travas duras (a 
 A ordem de fazer, em partes: (1) tirar a porta pelo verbo e pôr o trabalho no PC como a última ferramenta (conserta o remendo de 13/12 na mesa e no chat) ·
 (2) a memória devolve o jeito que resolveu · (3) a descida da escada · (4) as ferramentas na ficha de cada robô · (5) o leitor treinado no lugar da régua das palavras.
 A prova de cada parte: o raciocínio no PC antes × depois (13/12: 17 de 21) e a mesa com frases novas, inclusive pequenas ("confere a tela" nunca mais abre trabalho no PC).
+FEITO · o mapa vivo (14/12, dono 00:51 "resolver na raiz"): (3) o ciclo pede UM mapa por versão, pela lista de pedidos do PC (sai a lembrança só
+na memória, que zerava a cada religada da ponte — 00:02 e 00:37 no Opus); (2) o mapa vivo mora na gaveta SABE, pela guarda
+(stellaAprendizado/mapa; caminhos.VIVO/versao_viva/grava_vivo; o explorador grava sozinho, sem commit) — a regra da casa ganhou 'mapa' e
+perdeu 'roteador' (firestore.stella.rules e as cópias; casa_vivo.mjs com a trava). (1) "o Argus nunca escreve no main" era só um comentário
+velho (as instruções já deixavam o push sem forçar): corrigido. FALTA: publicar a regra na casa (lafouch-stella) e o modelo pelas palavras (parte D).

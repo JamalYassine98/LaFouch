@@ -38,16 +38,42 @@ def mapa(pasta=None):
     return M
 
 
-VIVO = casa.robo('argus', 'dados', 'mapa_vivo_app.json')   # o ÚNICO endereço do mapa vivo (quem grava: motor/explorador; quem vê a versão: cerebro/ciclo)
+# O ÚNICO ENDEREÇO DO MAPA VIVO (quem grava: motor/explorador; quem vê a versão: cerebro/ciclo; quem anda por ele: plano). O mapa vivo é o
+# que a Stella SABE do app (a gaveta SABE, dono 14/12): mora na casa dela, pela porta de guardar (base/guarda.py — a nuvem e a cópia da
+# máquina), e o PC e o corpo da nuvem leem o mesmo. Até 14/12 era um arquivo do projeto (robos/argus/dados/mapa_vivo_app.json) que o
+# Argus no PC tinha de pôr no main — e nunca chegava. Uma linha por lugar: a 1ª diz a versão; as outras, {nome, passos, tocaveis}.
+VIVO = ('stellaAprendizado', 'mapa')
 
 
-def vivo(arq=None):
+def _vivo_arq(): return os.path.join(os.environ.get('STELLA_TRABALHO') or casa.pc_central(), 'aprendizado', 'mapa.jsonl')   # a cópia desta máquina
+
+
+def _vivo_linhas():
+    import guarda   # a base comum entra com a casa
+    return [x for x in guarda.le(*VIVO, _vivo_arq()) if isinstance(x, dict)]
+
+
+def versao_viva(linhas=None):
+    """a versão do app em que o mapa vivo foi feito (None = ainda não há mapa)."""
+    L = _vivo_linhas() if linhas is None else linhas
+    return str(L[0]['versao']) if L and L[0].get('versao') else None
+
+
+def grava_vivo(versao, lugares, feito=''):
+    """o mapa vivo de uma versão vai à casa da Stella: {nome do lugar: {passos, tocaveis}} → uma linha por lugar."""
+    import guarda
+    guarda.grava(*VIVO, _vivo_arq(), [{'versao': str(versao), 'feito': feito}] + [{'nome': n, 'passos': v['passos'], 'tocaveis': v.get('tocaveis') or []} for n, v in lugares.items()])
+
+
+def vivo(linhas=None):
     """O MAPA VIVO (13/12): o que o próprio app mostrou no passeio da versão (motor/explorador.grava_mapa) → o mesmo formato do mapa
     dos retratos. É ele que vale primeiro: está sempre na versão do app; os retratos ficam de reserva."""
-    try: M = json.load(open(arq or VIVO, encoding='utf-8'))
-    except (OSError, ValueError): return {}
+    try: L = _vivo_linhas() if linhas is None else linhas
+    except Exception: return {}
     out = {}
-    for nome, v in (M.get('lugares') or {}).items():
+    for v in L[1:]:
+        nome = v.get('nome') or ''
+        if not nome: continue
         ps = [('aba', ABAS[p[1]]) if p[0] == 'aba' and isinstance(p[1], int) and p[1] < len(ABAS) else ('toca', p[1]) for p in v.get('passos') or []]
         tela = re.split(r'[›\]|]', nome.split(' | janela:')[0])[-1].strip() or nome
         out.setdefault(_n(tela), {'tela': tela, 'passos': ps, 'tocaveis': v.get('tocaveis') or []})

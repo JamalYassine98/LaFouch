@@ -196,7 +196,7 @@ service cloud.firestore {
     }
     // o que o robô aprendeu na conversa com o dono (D3): cada robô escreve e lê só o próprio; o dono lê tudo e pode apagar
     // O CÉREBRO DA STELLA (dono 07/12 04:47: "a Stella é a colmeia, mora na nuvem; o PC potencializa"): UM cérebro só para os seis
-    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos, /licoes, /estudo, /placar, /roteador, /saude) e o que lembra (stellaMemoria/<robô>).
+    // robôs, em qualquer máquina (PC ou nuvem) — o que ela aprende (stellaAprendizado/casos, /licoes, /estudo, /placar, /saude, /mapa) e o que lembra (stellaMemoria/<robô>).
     // Cada documento: {robo (quem gravou por último), linhas (uma linha JSON por linha)}; qualquer crachá da Stella lê e grava; o dono lê e apaga.
     // O caderno não tem teto (dono 10/12; cerebro/guarda.py): quando enche, segue em páginas — <caderno>-p2, <caderno>-p3… —, com as mesmas regras.
     function caderno(n) { return n.replace('-p[1-9][0-9]*$', ''); }
@@ -207,8 +207,8 @@ service cloud.firestore {
     }
     match /stellaAprendizado/{d} {
       allow read: if dono() || cracha();
-      // assuntos = as fichas dos assuntos (os três andares do conhecimento, dono 10/12); estudo = a fila do estudo; placar, roteador e saude = o placar da prova, o roteador que aprende e a saúde dos degraus (08/12)
-      allow create, update: if cracha() && caderno(d) in ['casos', 'licoes', 'assuntos', 'estudo', 'placar', 'roteador', 'saude'] && cerebro();
+      // assuntos = as fichas dos assuntos (os três andares do conhecimento, dono 10/12); estudo = a fila do estudo; placar e saude = o placar da escola (13/12: o roteador entrou nele) e a saúde dos degraus (08/12); mapa = o mapa vivo do app (14/12)
+      allow create, update: if cracha() && caderno(d) in ['casos', 'licoes', 'assuntos', 'estudo', 'placar', 'saude', 'mapa'] && cerebro();
       allow delete: if dono();
     }
     match /stellaMemoria/{r} {

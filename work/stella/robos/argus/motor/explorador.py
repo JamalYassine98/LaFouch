@@ -60,14 +60,13 @@ def explora(pw, profundidade=2, porta=None, max_toques=400, cobertura=True):
 sys.path.insert(0, os.path.join(A, '..', '..', 'cerebro')); from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
 
 
-def grava_mapa(X, versao, arq=None):
+def grava_mapa(X, versao):
     """O MAPA VIVO DO APP (dono 13/12 14:48: "uma melhoria do mapa (ele sempre é atualizado) e permite vocês saberem a navegação
     perfeita da minha tela e do simulador"): o passeio do explorador numa versão → {versao, lugares: {nome: {passos, tocaveis}}}. Um mapa
     só para a tela do dono e a réplica (o mesmo app); quem anda por ele é o código (cerebro/fonte/caminhos.py), não a IA."""
     M = {'versao': versao, 'feito': __import__('time').strftime('%Y-%m-%d %H:%M'),
          'lugares': {n: {'passos': v['passos'], 'tocaveis': v.get('tocaveis') or []} for n, v in X['lugares'].items() if v.get('passos')}}
-    arq = arq or caminhos.VIVO; os.makedirs(os.path.dirname(arq), exist_ok=True)
-    json.dump(M, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    caminhos.grava_vivo(versao, M['lugares'], M['feito'])   # na casa da Stella, pela guarda (14/12): o PC e a nuvem leem o mesmo
     return M
 
 
@@ -87,4 +86,4 @@ if __name__ == '__main__':   # python3 explorador.py mapa-vivo <porta> <versão>
     if sys.argv[1:2] == ['mapa-vivo']:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as pw: X = explora(pw, profundidade=2, max_toques=400, porta=int(sys.argv[2]), cobertura=False)
-        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s' % (len(M['lugares']), sys.argv[3], caminhos.VIVO))
+        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s/%s' % ((len(M['lugares']), sys.argv[3]) + caminhos.VIVO))
