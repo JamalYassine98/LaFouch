@@ -148,11 +148,13 @@ def lista(quais=None):
 
 
 def consulta(pedido, robo='argus', quais=None):
-    """faz UMA consulta pedida pelo cérebro → o texto do que achou (≤ TAM), ou a frase de "não achei". Nunca levanta erro."""
+    """faz UMA consulta pedida pelo cérebro → o texto do que achou (≤ TAM), ou a frase de "não achei". Nunca levanta erro.
+    consulta.achou = se ESTA consulta trouxe o que se pediu (um dado, não a frase: o F3 sabe por ele se o trabalho terminou — dono 14/12 11:02)."""
+    consulta.achou = False
     if not isinstance(pedido, dict): return 'consulta inválida (não achei nada).'
     onde = str(pedido.get('onde') or '').strip().lower(); busca = str(pedido.get('busca') or '')[:200]
     if onde not in FERRAMENTAS or (quais and onde not in quais): return 'a ferramenta "%s" não existe para você (não achei nada).' % onde
-    try: t = (FERRAMENTAS[onde][1](busca, robo) or '').strip()
+    try: t = (FERRAMENTAS[onde][1](busca, robo) or '').strip(); consulta.achou = bool(t)
     except Exception as e:   # A FERRAMENTA QUEBROU ≠ NÃO ACHOU (mesa 14/12 08:49: a confere_tela falhou e o Argus disse "não achei retrato da
         # Ajustes" — o erro era engolido e virava "não achei"): diz que falhou e o porquê, para ele não afirmar o que não é
         return ('a consulta "%s" FALHOU agora (não é que não exista): %s: %s' % (onde, type(e).__name__, str(e)[:160]))[:TAM]
