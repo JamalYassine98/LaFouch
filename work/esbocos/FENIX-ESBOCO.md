@@ -55,6 +55,11 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
       com tudo antes de mandar) — pela lógica, sem relógio;
     · a FICHA ÚNICA de personalidade de cada atendente (o mesmo jeito venha a resposta da memória, do Groq ou do Claude); o novo que deu certo
       vira memória; sem motor = "vou confirmar e já te respondo" + Pendências;
+    · FEITO 13:13–13:38: a sessão quente (escada._sessao/_manda + a ponte abre a do Haiku) · ESCREVENDO (stellaPedidos.escrevendo, app
+      v710) · DIGITANDO rapidão + o título segue o balão (v711). O dono 13:41: "ainda não ta funcionando 100%" (perguntar o quê).
+    · NOVO (dono 13:42, "Eu concordo… assim você vê o que eu vejo e o Argus também"): O VÍDEO DA TELA DO DONO — o caminho de volta das
+      câmeras (video.py/aovivo): o celular dele filma a própria tela e manda ao PC; eu e o Argus olhamos quadros tirados do vídeo na hora
+      (no lugar de pedir foto por foto à sala). Melhorar o que existe (o vídeo das câmeras; o SinalSala da mesa velha está na limpeza).
     · A ELABORAR DEPOIS (dono 12:49): de onde sai o pensamento quando quem fala é CLIENTE — o dono quer o plano (12:45 "o plano dura muito mais
       que a api"; 12:47 "o cérebro é um só… reaproveitando o mesmo plano para atender clientes"); a sessão avisou que os Termos de Consumidor
       (Pro/Max) não cobrem atender clientes pelo plano e propôs, no mesmo circuito, o "para quem" escolher o bolso (cliente → memória, Groq,
