@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-012045-052": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui marcar os casos antigos de queda. A checagem do projeto foi barrada pelo computador, e neste modo ninguém pode aprová-la. Nada foi mudado. Precisa liberar essa checagem no PC ou rodar à mão. — TÉCNICO: O olho ESBOCO (haiku) tentou duas vezes a checagem `git merge-base --is-ancestor 6b49a3e8d HEAD`, e as duas foram barradas por pedir aprovação. Por isso não rodou `corrige_quedas.py`, e o script não imprimiu as duas linhas. Não houve mudança no projeto, nada apagado e nada enviado. O `confere.py` deu \"passou: false\", porque a resposta não se apoia num arquivo. Pedido de volta ao dono: liberar `git merge-base` para esta sessão, ou confirmar que a pasta já tem o commit 6b49a3e8d. Com isso, o script roda uma vez.",
+ "fim": "2026-12-14 01:22:32",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md)"
 }
