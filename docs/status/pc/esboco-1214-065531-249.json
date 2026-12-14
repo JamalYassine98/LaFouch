@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-065531-249",
+ "papel": "ESBOCO",
+ "tarefa": "Colocar a colheita na memória viva (dono 14/12 06:54: 'pode colocar'; a função já existe, aprovada 12/12: estudo.junta_colheita). No Ubuntu, com o python do plantão (/home/jamal/.argus/venv/bin/python), no main atualizado: (1) BACKUP primeiro: copie a pasta da memória da central (aprende.PASTA, a central/aprendizado) — os arquivos assuntos.jsonl, licoes.jsonl, estudo.jsonl e os .horas deles — para <a mesma pasta>/copias/antes-colheita-2026-12-14/ e mostre a contagem de linhas de cada um; (2) rode:  cd work/stella && /home/jamal/.argus/venv/bin/python -c \"import sys; sys.path[:0]=['memoria','base','cerebro','escola']; import casa, estudo; print(estudo.junta_colheita(casa.escola('leitor','colheita')))\"  — esperado aqui na nuvem com memória vazia: fichas 9277, licoes 96618, duvidas 3777, estudo 4108; (3) conte de novo as linhas dos três arquivos e confira que não sobrou nenhum .por-mandar (se sobrar, rode de novo só a leitura: aprende.fichas() e aprende._le('licoes.jsonl') para mandar à nuvem e diga o que aconteceu). Não apague nada, não mude código, não faça commit. Se der erro, NÃO conserte: devolva o erro inteiro. No resumo: as contagens antes/depois, o resultado do junta_colheita e os .por-mandar.",
+ "commit": "fab4876badca6e0cc821443a8cfc8c737f401288",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 06:55:31",
+ "modelo": "sonnet"
+}
