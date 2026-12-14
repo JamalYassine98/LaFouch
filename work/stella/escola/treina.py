@@ -5,8 +5,10 @@
 # a descrição e as respostas) e o gabarito das gavetas certas (_gabarito-1.jsonl: as certas ensinam "dizem o mesmo"; as ERRADAS lidas uma a
 # uma ensinam "parece, mas não é" — o "repete" × "não repete"). A PROVA: as mesmas frases guardadas (20% pelo crc, nunca vistas no treino),
 # vale qualquer gaveta certa. AS TRAVAS (as do ouvido): o exame antes e depois na mesma prova; piorou = fica a base; a base nunca é apagada;
-# o juiz final é o dono. Fora do projeto: os modelos TREINADOS (~1 GB cada) moram na ESCOLA do PC (a base aberta, em D:\huggingface, com os da voz),
-# D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'); dono 13/12: a escola num lugar só) — na nuvem, STELLA_LEITOR=/a/pasta.
+# o juiz final é o dono. Fora do projeto: os treinos COMPLETOS (~1,1 GB cada, precisão cheia) moram na ESCOLA do PC — o material de onde o
+# próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'));
+# na nuvem, STELLA_LEITOR=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\leitor
+# (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
 # Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
@@ -92,9 +94,25 @@ def treina(modo='piloto', lingua='pt', log=print):
                                                 learning_rate=2e-5, warmup_ratio=0.1, logging_steps=50, save_strategy='no', report_to=[])
     SentenceTransformerTrainer(model=base, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(base)).train()
     depois = exame(base, tr, G, prova, n=1500 if modo == 'piloto' else 4000, log=lambda t: log('DEPOIS ' + t))
-    if depois > antes: base.save(out); log('melhorou: guardado em %s (a base fica como estava)' % out)
+    if depois > antes:
+        base.save(out); log('melhorou: a completa guardada na escola, em %s (a base fica como estava)' % out)
+        log('entregue ao cérebro: %s' % entrega(base))
     else: log('não melhorou: nada guardado (a trava do ouvido)')
     return antes, depois
+
+
+def entrega(modelo, destino=None):
+    """O TREINO QUE MELHOROU VAI AO CÉREBRO (dono 14/12 02:26): em MEIA precisão (a mesma nota, metade do tamanho), no lugar do cérebro
+    (casa.pc_cerebro('leitor')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
+    um leitor pela metade). A completa fica na escola. → o endereço."""
+    import shutil
+    destino = destino or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
+    novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
+    modelo.half(); modelo.save(novo)
+    velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
+    if os.path.isdir(destino): os.replace(destino, velho)
+    os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)
+    return destino
 
 
 if __name__ == '__main__':

@@ -127,9 +127,15 @@ def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-
 def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\Stella\escola\<matéria>
     # · voz (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias, o cache do Whisper — a pasta de
     #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola\voz (até 13/12: D:\Stella\escola-voz).
-    # · leitor (13/12): a base já treinada, o cache dela e os modelos treinados (work/stella/escola/treina.py).
+    # · leitor (13/12): os treinos COMPLETOS (precisão cheia) — o material de onde o próximo treino parte (work/stella/escola/treina.py).
+    #   O leitor que a Stella USA não mora aqui: é do cérebro (pc_cerebro, abaixo; dono 14/12 02:10: "o leitor é NO CÉREBRO… a escola é o
+    #   material de estudo").
     # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_LEITOR (leitor).
     return os.path.join((os.environ.get('ESTUDO_DADOS') if materia == 'voz' else None) or _pc('escola', materia), *m)
+def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Stella USA para pensar e é grande demais para o projeto — o leitor
+    # (D:\Stella\cerebro\leitor: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
+    # aqui cada treino que melhorou; só a última versão vale. Na nuvem, por enquanto, não há (dono: "depois vemos onde a gente coloca na nuvem").
+    return _pc('cerebro', *m)
 PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em ferramentas/voz/porta.py)
 ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a PC 08/12, sem admin: msiexec /a)
 def pc_espeak():   # as variáveis que o phonemizer lê no python das vozes (o ouvido de sons wav2vec2-espeak): a biblioteca e os dados
