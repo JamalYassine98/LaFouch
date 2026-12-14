@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-083912-226": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O veredito das situações entrou na memória viva. Nenhuma ficha nova foi criada, e 263 fichas agora têm veredito (150 ruins, 95 boas, 18 mistas). Faltam 2 em relação às 265 esperadas. — TÉCNICO: O olho ESBOCO (sonnet) rodou `estudo.junta_colheita` uma única vez, depois do pedido 083546-285, sem mudar código e sem commit. Resultado: `fichas 0`, `licoes 0`, `duvidas` com 3762 itens e `estudo` com 15 itens (a saída inteira tem 831 KB). A segunda linha, exata, foi `fichas com veredito: 263`.",
+ "fim": "2026-12-14 08:43:16",
+ "conferencia": "o opus confirmou os números (263, 3762)"
 }
