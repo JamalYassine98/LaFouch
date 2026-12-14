@@ -285,3 +285,11 @@ da Voz; a marca nas fichas da memória pedida ao PC) · 8 FEITO a prova do Argus
 PERGUNTAS AO DONO: (a) o gesto (ferramentas/gesto) — fica onde? é da Voz e Mãos; (b) a junção ficou no Entende (cerebro/entende/juncao.py)
 — no circuito ela é "Voz · monta a fala": mover para cerebro/voz mistura os caminhos da voz (que põe porta.py, motor.py no caminho) com os do
 cérebro; recomendação: fica no Entende e o circuito passa a mostrá-la lá, ou ganha um lugar próprio.
+O RESULTADO DA NOITE (14/12 ~20:40): 3 FEITO — as 160 frases faladas e ouvidas (25 com o Ouvido errando: "abrenstock", "sierva la caja"),
+ouvido.jsonl no treino. 4 FEITO E BARRADO PELA TRAVA — o professor: o Entende de hoje pt 66,0% · es 65,8%; bge-m3 55,5% · 55,6%; e5-large
+58,4% · 59,5% (os maiores, SEM treino, acertam menos que o nosso treinado); a destilação com o e5-large (40.000 aulas, 126 min na placa):
+pt 67,0 → 65,2 · es 65,0 → 63,0 — PIOROU, o cérebro ficou com o de hoje (a completa guardada em D:\Stella\escola\entende\destila-20261214-1826).
+Leitura: o professor só ensina onde acerta (70% das aulas, contra 82,7% do de hoje) e puxa a régua para a dele. 5 ESPERA (o Entende novo não
+passou). 7 a marca da_voz está nas 11 fichas da memória (conferido no assuntos.jsonl do PC; as 10 "dúvidas" que o PC viu já existiam: elogios
+iguais em fichas de cliente e de dono). PARA O DONO DECIDIR: o próximo método — (a) treinar o próprio motor maior (e5-large) com as aulas, em
+vez de destilar; (b) o "Claude nos erros" (aulas só do que o Entende erra); (c) os dois.
