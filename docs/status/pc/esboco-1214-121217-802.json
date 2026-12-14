@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-121217-802",
+ "papel": "ESBOCO",
+ "tarefa": "Só leitura, diagnóstico (a conversa do Argus travou às 12:06): rode python3 -c \"import subprocess; print(subprocess.run(['ps','-eo','pid,etime,pcpu,args'],capture_output=True,text=True).stdout)\" e devolva SÓ as linhas que têm claude ou python (com o tempo de vida de cada uma, etime). Não mate nada, não mexa em arquivos.",
+ "commit": "2f42b92a5fa0688eea1280d434a0a5efafc0a0b9",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 12:12:17",
+ "modelo": "haiku"
+}
