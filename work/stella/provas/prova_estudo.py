@@ -4,7 +4,7 @@
 import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
 import os, sys, time, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/escola']; import cotas, estudo, guarda, escada, placar
+sys.path[:0] = [L + '/work/stella/cerebro', L + '/work/stella/memoria', L + '/work/stella/escola']; import cotas, estudo, guarda, escada, placar
 placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl')   # o placar da escola numa pasta de mentira
 ok = 0; casos = []
 def caso(n, c, d=''):

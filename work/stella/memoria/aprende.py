@@ -178,7 +178,7 @@ MUDOU = re.compile(r'^\s*(?:argus[\s,:]+)?mudou\s*[:\-–]\s*(.+)$', re.I | re.S
 def _mudou(o_que):
     """'Argus, mudou: o descubra seu formato virou provador virtual' (dono 10/12): todo ASSUNTO estudado cujo nome está inteiro na
     frase cai e volta ao estudo (estudo.mudou) — de todos os robôs, a memória é uma só. Sempre diz o que caiu."""
-    sys.path.insert(0, casa.escola()); import estudo   # o estudo mora em escola/ (12/12)
+    sys.path.insert(0, casa.memoria()); import estudo   # o estudo da memória, ao lado (13/12)
     q = palavras(o_que); A = [a for a in estudo.assuntos() if palavras(a) and palavras(a) <= q]
     if not A: return 'Não tenho nada estudado com esse nome, senhor. Os assuntos que estudei: %s.' % (', '.join(estudo.assuntos()[:20]) or 'nenhum ainda')
     R = [(a, estudo.mudou(a, o_que)) for a in A]
@@ -556,7 +556,7 @@ def ensina_pronta(robo, pergunta, resposta, oficio=None, de='dono', prova=None):
 
 
 # A COLHEITA NA MEMÓRIA (dono 12/12: "colocar a colheita na memória devidamente organizado"; "você não vai criar função duplicada"): a
-# entrada ÚNICA do material colhido — a colheita juntada e o estudo de frases (escola/estudo.junta_colhido chama esta) — no MESMO caderno
+# entrada ÚNICA do material colhido — a colheita juntada e o estudo de frases (memoria/estudo.junta_colhido chama esta) — no MESMO caderno
 # de sempre, sem caderno à parte: a SITUAÇÃO vira a FICHA (os jeitos de dizer = os nomes dela; as etiquetas ofício · língua · para quem ·
 # categoria · grupo) e cada RESPOSTA uma lição COLHIDA, que vale só como resposta pronta (_mapa_licoes). Em lote: lê e grava uma vez.
 # O jeito que está em DUAS situações que o mesmo robô vê (a dele e a de todos, na mesma língua — medido na entrada de 12/12: sem isso,

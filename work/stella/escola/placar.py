@@ -59,7 +59,7 @@ def placar(robo, rodadas=1):
 
 def exercicios(fila, robo):
     """as habilidades abaixo do mínimo viram EXERCÍCIO no estudo: os casos que falharam na última prova (o mesmo caso não entra duas vezes)."""
-    sys.path.insert(0, casa.escola()); import estudo   # o estudo mora ao lado, na escola
+    sys.path.insert(0, casa.memoria()); import estudo   # o estudo da memória (memoria/, 13/12)
     L = [x for x in linhas('prova') if x.get('robo') == robo]
     if not L: return 0
     ult = max(x['em'] for x in L); P = placar(robo); n = 0

@@ -10,7 +10,7 @@ o cérebro (`por_extenso`), o erro de uma letra (`perto`), "dizem a mesma coisa"
 cumprimento, a mesma língua, frases inteiras; tira as frases de conferência) — antes em memoria/aprende.py (dono 12/12, fala 344: "atualmente
 não é uma única ferramenta?" — o sistema de comunicação é um só, fala 326).
 **Quem usa:** a memória (`memoria/aprende.py`: achar a ficha, a resposta pronta, a junção dos pedaços), o caderno, a escola
-(`escola/estudo.py`: "as 3 dizem a mesma coisa"), o vigia (a frase por extenso; a junção da fala do motor), a ponte (a língua da fala).
+(`memoria/estudo.py`: "as 3 dizem a mesma coisa"), o vigia (a frase por extenso; a junção da fala do motor), a ponte (a língua da fala).
 
 **O que muda o sentido não é cortado:** não/nunca/nem, "para", "você", o "no" do espanhol. Saem só as ligações vazias, as ordens de tela
 de antes e os nomes de chamar os robôs (a lista do `central/quem.py`).

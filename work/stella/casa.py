@@ -29,7 +29,7 @@ LUGAR = {
     'stella':    ('work', 'stella'),
     'central':   ('work', 'stella', 'central'),
     'memoria':   ('work', 'stella', 'memoria'),
-    'escola':    ('work', 'stella', 'escola'),     # a escola da Stella: o estudo (12/12, a casa arrumada pelo fluxograma)
+    'escola':    ('work', 'stella', 'escola'),     # a escola da Stella: forma as ferramentas (o placar, os exercícios, a medida; dono 13/12)
     'provas':    ('work', 'stella', 'provas'),
     'ferramentas': ('work', 'stella', 'ferramentas'),
     'robos':     ('work', 'stella', 'robos'),
