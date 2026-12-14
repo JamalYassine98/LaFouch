@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | 0b: sem fila (cada conversa em paralelo) + as mensagens seguidas num pensamento só | central/ponte_stella.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "0b: sem fila (cada conversa em paralelo) + as mensagens seguidas num pensamento só",
+ "arquivos": [
+  "central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797265838.1300223,
