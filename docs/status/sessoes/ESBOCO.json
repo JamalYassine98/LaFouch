@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "trabalho.PODE: os Pythons da casa e os comandos de ler/organizar (dono 07:39 'Sim')",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797244867.3649657,
+   "r": "trabalho.PODE: os Pythons da casa + ler/organizar (o Argus do PC não trava mais pedindo aprovação)"
+  },
   {
    "t": 1797232989.096134,
    "r": "C2 no código: o leitor treinado na memória (aprende._achados) com a régua; falta no PC: refazer gavetas + régua e instalar o torch de processador na conversa"
@@ -40,10 +42,6 @@
   {
    "t": 1797215932.840801,
    "r": "teste depois da arrumação da escola: medir.py no lugar novo = notas iguais (30,2 · 8,7 · 17,6); treina.py piloto no lugar novo = igual (54,1 → 59,6). Itens 2–4 esperando o dono"
-  },
-  {
-   "t": 1797206756.4008143,
-   "r": "leitor treinado pt+es (nuvem): pt 67,3%, es 65,7% (leitor de hoje ~41%); modelo fora do projeto, não ligado; o sistema da escola escrito para a arrumação"
   }
  ],
  "leu": 1797228872.8876204,

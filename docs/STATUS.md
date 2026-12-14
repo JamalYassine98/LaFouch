@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | trabalho.PODE: os Pythons da casa e os comandos de ler/organizar (dono 07:39 'Sim') | work/stella/central/trabalho.py |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 07:41 — ESBOCO: trabalho.PODE: os Pythons da casa + ler/organizar (o Argus do PC não trava mais pedindo aprovação)
 - 14/12 04:23 — ESBOCO: C2 no código: o leitor treinado na memória (aprende._achados) com a régua; falta no PC: refazer gavetas + régua e instalar o torch de processador na conversa
 - 14/12 03:17 — ESBOCO: C1 feita: treina.gavetas (uma função para o exame e a entrega); a entrega grava as gavetas de todas as línguas
 - 14/12 02:45 — ESBOCO: parte B: o pacote do leitor pronto na nuvem (completa 3 partes, meia 2 partes + gavetas pt/es 15 MB, sha256 conferido ao juntar); falta a ponte do app (esta sessão não tem as ferramentas do PC)
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 01:01 — ESBOCO: gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras
 - 14/12 00:02 — ESBOCO: parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas
 - 13/12 23:38 — ESBOCO: teste depois da arrumação da escola: medir.py no lugar novo = notas iguais (30,2 · 8,7 · 17,6); treina.py piloto no lugar novo = igual (54,1 → 59,6). Itens 2–4 esperando o dono
-- 13/12 21:05 — ESBOCO: leitor treinado pt+es (nuvem): pt 67,3%, es 65,7% (leitor de hoje ~41%); modelo fora do projeto, não ligado; o sistema da escola escrito para a arrumação
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
