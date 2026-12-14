@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "C-fim: a memória guarda a ferramenta que resolveu (o veredito do dono)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797246737.4456363,
+   "r": "C-fim: a memória guarda a ferramenta que resolveu (pelo veredito do dono)"
+  },
   {
    "t": 1797245238.0285316,
    "r": "G1 feita: trabalho → ferramenta; saiu a pré-consulta por palavras"
@@ -42,10 +42,6 @@
   {
    "t": 1797220864.140816,
    "r": "gavetas 1 (o caso na conversa, 307 casos juntados no PC) + o mapa vivo: um pedido por versão e na gaveta SABE; falta publicar a regra da casa e o modelo pelas palavras"
-  },
-  {
-   "t": 1797217341.0764349,
-   "r": "parte A do conserto feita: a ordem deixa de ir ao PC pelo verbo; o trabalho no PC é a última ferramenta do cérebro; provas 26/26·19/19·28/28·35/35·28/28·13/13; falta a mesa com frases novas"
   }
  ],
  "leu": 1797228872.8876204,
