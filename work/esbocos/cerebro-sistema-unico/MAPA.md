@@ -226,9 +226,9 @@ auditoria; Claude → a subida conferida) — além do leitor (F1/F2) e da ficha
 MESMO placar da escola ('voz'). FALTA para a voz ouvir o veredito da conversa: uma situação "reclama da voz" (erro='voz') na colheita — o
 leitor novo a aprende no treino; aí o veredito manda a fala ao banco. Provas: aprende 157/161 (as 4 de antes), cerebro 35, plantao 139.
 DECIDIDO · OS NOMES DO CIRCUITO (dono 14/12 16:14–16:18, "Excelente concordo"): cada peça pelo que faz, uma só para tudo —
-OUVIDO (só escuta: a voz do dono e a dos robôs; um só) · OLHOS (veem: a tela, a câmera, as fotos) · ENTENDE (entende o que o ouvido e os
-olhos trazem — texto, voz com o tom, imagem — e também julga se a voz soa robótica: um Entende só, uma lição ensina tudo, G3) · MEMÓRIA
+OUVIDO (só escuta: a voz do dono e a dos robôs; um só) · VISÃO (vê: a tela, a câmera, as fotos) · ENTENDE (entende o que o ouvido e a
+visão trazem — texto, voz com o tom, imagem — e também julga se a voz soa robótica: um Entende só, uma lição ensina tudo, G3) · MEMÓRIA
 (guarda) · ESCADA (escolhe o motor) · FONTE (acha: consultas e ferramentas) · VOZ e MÃOS (falam e tocam) · ESCOLA (ensina todas).
 Hoje: o leitor → Entende; a régua/ouvido da voz → o julgar vai ao Entende e o escutar ao Ouvido; o microfone do celular continua dando o
-texto na hora (o Ouvido do PC acrescenta o tom). PENDENTE (o dono decide): "olhos" já são as 8 sessões do Argus — um dos dois ganha outro
-nome. Entra junto com "o código numa casa só" (as pastas do circuito), no fim do plano.
+texto na hora (o Ouvido do PC acrescenta o tom). APROVADO (16:20): "olhos" ficam só os 8 olhos do Argus (as ferramentas
+dele, desenho de 13/12 13:01: um Argus, uma sessão do plano); a peça que vê se chama VISÃO. Entra junto com "o código numa casa só" (as pastas do circuito), no fim do plano.
