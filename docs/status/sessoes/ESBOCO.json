@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "0b: sem fila (cada conversa em paralelo) + as mensagens seguidas num pensamento só",
- "arquivos": [
-  "central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797266733.1374524,
+   "r": "0b: sem fila (cada conversa na sua linha) — falta o teste do dono; próximo: as mensagens seguidas num pensamento só"
+  },
   {
    "t": 1797265838.1300223,
    "r": "0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797251718.8439648,
    "r": "F3 feito: misto ao estudo + a conversa de antes (em_aberto)"
-  },
-  {
-   "t": 1797250544.3795779,
-   "r": "A citação no veredito: regras (main b6b241ce6) + Stella + app v706 no ramo app/atualiza-ao-vivo; falta o dono rodar publicar-nuvem regras e app no teste"
   }
  ],
  "leu": 1797264902.727544,
