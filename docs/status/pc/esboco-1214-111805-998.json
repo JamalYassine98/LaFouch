@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-111805-998",
+ "papel": "ESBOCO",
+ "tarefa": "Só o passo (3) do pedido anterior (os passos 1 e 2 já foram feitos): git pull; confira que o venv do leitor tem os pacotes do treino rodando EXATAMENTE: /mnt/d/Stella/ferramentas/leitor/venv/Scripts/python.exe -c \"import sentence_transformers, datasets, torch; print(torch.cuda.is_available())\" — se der erro, pare e diga o erro. Se der certo, peça o estudo na placa: python3 -c \"import sys; sys.path[:0]=['work/stella/central','work/stella']; import estuda, casa, subprocess; c=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(); print(estuda.pede(casa.pc_central(), {'commit': c, 'script': 'work/stella/escola/treina.py', 'args': ['tudo'], 'materia': 'leitor', 'quem': 'ESBOCO', 'porque': 'F4 parte 1: o leitor aprende as frases que continuam a conversa'}))\" — e diga o id e o que saiu do torch.cuda.is_available(). Não mexa em nenhum arquivo.",
+ "commit": "bd92e9d24cb99827195ca62ebbae119b8787a17d",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 11:18:06",
+ "modelo": "sonnet"
+}
