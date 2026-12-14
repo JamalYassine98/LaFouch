@@ -141,9 +141,12 @@ def busca(texto, n=6, onde=None):
             s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * d['n'] / med))
         if s: res.append((s, d))
     res.sort(key=lambda x: -x[0])
-    if res:   # o que vale primeiro: a linha do mapa, se ela está entre os achados que importam
+    if res:   # o que vale primeiro, entre os achados que importam (a metade da melhor nota ou mais): a linha do MAPA (o aprovado), depois o
+        # SABER (as páginas arrumadas: o que fazer) e só então a história e os esboços — o rascunho nunca passa na frente da regra arrumada
+        # (13/12, prova_conhecimentos: "quando não sabe a causa" achava 3 trechos de esboço antes da página 01-jeito-de-pensar)
         corte = res[0][0] / 2
-        res = [x for x in res if x[1]['arq'] == MAPA and x[0] >= corte] + [x for x in res if not (x[1]['arq'] == MAPA and x[0] >= corte)]
+        vez = lambda x: 0 if x[1]['arq'] == MAPA else 1 if parte(x[1]['arq'].replace(os.sep, '/')) == 'saber' else 2
+        res = sorted((x for x in res if x[0] >= corte), key=vez) + [x for x in res if x[0] < corte]   # (sorted é estável: a nota decide dentro de cada vez)
     cit = citados_no_mapa(); out = []; vistos = set()
     for s, d in res:
         if len(out) >= n: break
