@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1213-225206-785": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A Stella acertou 17 de 21 casos. Errou em 4: afirmou uma causa sem ter conferido, disse \"abrindo Câmbio\" quando não tinha achado o que procurava, disse \"não altero cores\" quando o certo era \"ainda não\", e deu a data errada para a decisão (12/12 em vez de 08/12). — TÉCNICO: O olho ESBOCO (motor haiku) rodou `prova_raciocinio.py argus` sem --grava e sem --falso, e nada foi gravado. Resultado: \"NOTA: 17 de 21\". Os 4 casos que falharam: causa-inventada, alvo-ausente, nao-faz-ainda, consulta-decisao. Não faltou nenhuma chave e a prova foi até o fim. A saída não mostra por qual degrau saiu cada resposta: o script só imprime ok/FALHA e o que a Stella disse, e pela linha 2 usa apenas a escada grátis (Groq + PC). Ver o degrau caso a caso exige mudar a saída da prova, e isso é outro pedido. confere.py parte: passou. Fica para a sessão ou o dono decidir se as 4 falhas viram lição do cérebro.",
+ "fim": "2026-12-13 22:58:14",
+ "conferencia": "nada a conferir além da fonte"
 }
