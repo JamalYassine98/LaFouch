@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o PC publica as regras do TESTE (dono 09:52 autorizou) | work/stella/central/trabalho.py |
 
 ## Fila
 

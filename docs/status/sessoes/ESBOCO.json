@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o PC publica as regras do TESTE (dono 09:52 autorizou)",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797251718.8439648,
