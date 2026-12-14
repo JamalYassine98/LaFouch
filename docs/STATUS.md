@@ -321,6 +321,7 @@
 - para **APP**: DONO 11/12 20:02–20:18 (falas 282–292, work/esbocos/PROPOSTAS-DO-DONO-11-12.md; planos.py cartao argus): o Argus é UM só, os olhos são ferramentas DELE (não nas
 - para **APP**: Achado pela prova work/stella/provas/prova_busca_pisca.py (13/12, o dono pediu corrigir): nas telas Peças e Vender, os cartões que JÁ estavam na lista reanimam 
 - para **ESBOCO**: Para a ESBOCO da reestruturação (parte B feita pelo dono, 14/12): o leitor foi enviado pela conversa e o dono pôs no PC com o juntar.bat (sha256 conferido pelo 
+- para **ESBOCO**: Para a ESBOCO da reestruturação: parte B FEITA — as duas somas sha256 conferidas no PC pelo dono (14/12 03:1x): D:\Stella\escola\leitor (completa 762d967591248c
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
 - para **NUVEM**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
