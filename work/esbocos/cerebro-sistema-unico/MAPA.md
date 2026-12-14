@@ -119,3 +119,23 @@ work/stella/
 7. **As pontas soltas**: as fases da voz ✓ ficam · o tira_licao ✓ obsoleto · o ciclo ✓ fica · os esboços do Semp ✓ obsoletos · so_chamou e toques._passa (código morto) ✓ saíram.
 8. **O entender comum**, quando o treino da outra sessão terminar.
 9. **O Argus terminado** (a parte 6): a sua tela ao vivo.
+
+## A CONFERÊNCIA CONTRA O CIRCUITO FINAL (13/12 23:3x, dono: "pode conferir tudo") — uma frase do dono seguida do começo ao fim
+Perguntas em cada parada: a memória foi perguntada antes? as ferramentas tentaram antes de gastar? aqui gasta, precisava? a escada aprende?
+
+| Parada (chat · mesa) | Onde | Bate com o circuito? |
+|---|---|---|
+| 1 a frase chega (texto, foto; "APP, …" com o nome da sessão) | ponte.conversa · vigia | ✓ o dono chamou a sessão pelo nome: vai a ela (é escolha dele) |
+| 2 "me leva / abre <tela>" → o mapa vivo, sem motor | vigia.na_tela_do_dono (só no chat) | ✓ "tocar na tela: as mãos, sem motor" (o verbo levar entrou 13/12) |
+| 3 a memória: comandos, o veredito, a resposta pronta | vigia.atende → aprende | ✓ antes de tudo (13/12) — mas só acha a resposta IGUAL; não diz "isto eu consigo sem gastar" |
+| 4 a escada decide pelo VERBO: ordem → o Argus trabalhando no PC | vigia.pela_escada → escada.decide | ✗ DIVERGE: pula a memória, as consultas, a conferência inteligente e as mãos; não aprende; desde 13/12 22:xx também na mesa (o remendo da junção) |
+| 5 a escada decide pelo PESO: "pesado" → o Claude direto, sem o Groq | escada.decide → soma(direto) | ? lista de palavras fixa: aprende QUAL Claude (a rota), mas nunca se o Groq dava conta — o dono decide se fica |
+| 6 a pré-consulta e o laço das consultas (a fonte antes de responder) | pede_stella.conversa → fonte/ferramentas | ✓ "consulta antes" — o Claude não paga a consulta |
+| 7 o Groq responde; sem certeza → o Claude pela rota que aprende; a amostra auditada | escada.soma / rota / sobe | ✓ a escada inteligente (plano → créditos) |
+| 8 o cérebro CHAMA um olho para um fato (uma sessão no PC, sem mudar nada) | pede_stella → rp['chama'] → chama_olho / pedido | ? gasta uma sessão do plano por decisão do motor, e a escada não anota se precisava (não aprende) |
+| 9 as mãos: tocar no aparelho dele (mesa) · a trava da ordem | vigia.toque_pedido / executa | ✓ sem motor; no chat diz a verdade ("daqui não tenho as mãos") |
+| 10 a junção, a fala final, o caso e a memória da conversa | leitor.junta · fala_final · aprende.caso · conversa.lembra | ✓ |
+| 11 a voz: o estúdio na placa do PC | ponte.banco_fala → fala.py | ✓ grátis (a placa); um gerador só (13/12) |
+| 12 o motor do Argus no PC (quando vai): plano → créditos; o modelo pela escada que aprende | trabalho.conta · escada.modelo_sessao | ✓ — mas o "ir ou não ir" é a parada 4 |
+
+**O que diverge:** a parada 4 (a porta do trabalho no PC pelo verbo — a raiz do "confere a tela" gastando); a 5 e a 8 são o mesmo jeito (gasto decidido sem a escada aprender), para o dono decidir.
