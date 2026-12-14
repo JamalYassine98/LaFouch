@@ -32,19 +32,18 @@ def linhas(de=None):
     return L if de is None else [x for x in L if x.get('de', 'prova') == de]
 
 
-def anota(de, robo, linha):
-    """uma nota no placar: a linha do resultado + de onde veio + o robô + a hora."""
+def anota(de, robo, *linhas):
+    """A PORTA ÚNICA DO PLACAR (a gaveta SABE, 14/12): uma ou várias notas, numa gravação só — cada linha + de onde veio + o robô + a hora.
+    (Até 14/12 havia três jeitos: este, o grava que relia e regravava tudo, e o estudo que anotava uma linha por vez.)"""
     import guarda
-    guarda.acrescenta('stellaAprendizado', 'placar', _a(), dict(linha, de=de, robo=robo, em=linha.get('em') or time.strftime('%Y-%m-%dT%H:%M:%S')))
+    agora = time.strftime('%Y-%m-%dT%H:%M:%S')
+    if linhas: guarda.acrescenta('stellaAprendizado', 'placar', _a(), *[dict(l, de=de, robo=robo, em=l.get('em') or agora) for l in linhas])
 
 
 def grava(robo, resultados):
-    """resultados = [(id do caso, habilidade, passou?, o que disse)] de UMA prova: vira uma rodada do placar."""
-    import guarda
+    """resultados = [(id do caso, habilidade, passou?, o que disse)] de UMA prova: vira uma rodada do placar (a mesma hora), pela porta única."""
     em = time.strftime('%Y-%m-%dT%H:%M:%S')
-    L = guarda.le('stellaAprendizado', 'placar', _a())
-    guarda.grava('stellaAprendizado', 'placar', _a(), L + [{'de': 'prova', 'em': em, 'robo': robo, 'caso': c, 'habilidade': h, 'ok': bool(ok), 'disse': (d or '')[:200]}
-                                                          for c, h, ok, d in resultados])
+    anota('prova', robo, *[{'em': em, 'caso': c, 'habilidade': h, 'ok': bool(ok), 'disse': (d or '')[:200]} for c, h, ok, d in resultados])
 
 
 def placar(robo, rodadas=1):

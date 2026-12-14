@@ -175,3 +175,8 @@ na memória, que zerava a cada religada da ponte — 00:02 e 00:37 no Opus); (2)
 (stellaAprendizado/mapa; caminhos.VIVO/versao_viva/grava_vivo; o explorador grava sozinho, sem commit) — a regra da casa ganhou 'mapa' e
 perdeu 'roteador' (firestore.stella.rules e as cópias; casa_vivo.mjs com a trava). (1) "o Argus nunca escreve no main" era só um comentário
 velho (as instruções já deixavam o push sem forçar): corrigido. FALTA: publicar a regra na casa (lafouch-stella) e o modelo pelas palavras (parte D).
+FEITO · 14/12 01:1x–01:4x: o caso de queda fica DITO (degrau 'ninguém', aprende.NINGUEM; corrige_quedas.py no PC: 20 casos e 19 itens de
+lixo da fila) · o Argus no PC usa a mesma decisão de motor de cada parte (trabalho.modelo_argus → modelo/peso; o pedido de 01:20 rodou no Haiku)
+· gavetas 2: O PLACAR COM UMA PORTA SÓ (placar.anota com várias linhas numa gravação; guarda.acrescenta aceita várias; o grava só traduz a
+prova; o estudo deixou de gravar uma por vez). Achados para depois: o veredito pela lista de palavras (BOM/RUIM → o leitor, parte C); a tarefa
+simples acorda a sessão inteira do Argus (parte D); as provas com a nuvem de mentira gravam a cópia no endereço real da caixa.

@@ -268,6 +268,7 @@ def grava(col, doc, arq, linhas):
         else: _visto((col, doc, arq), linhas, _marca(arq))
 
 
-def acrescenta(col, doc, arq, linha):
-    """põe UMA linha no fim, lendo e gravando sob a mesma trava (ler, somar e gravar em dois passos perdia a linha do outro)."""
-    with _TRAVA: grava(col, doc, arq, le(col, doc, arq) + [linha])
+def acrescenta(col, doc, arq, *linhas):
+    """põe linhas no fim (uma ou várias, numa gravação só), lendo e gravando sob a mesma trava (ler, somar e gravar em dois passos perdia a
+    linha do outro)."""
+    with _TRAVA: grava(col, doc, arq, le(col, doc, arq) + list(linhas))

@@ -36,7 +36,7 @@ def le():
     fila = [x for x in L if 'pergunta' in x]; outros = [x for x in L if 'pergunta' not in x]
     if outros:
         sys.path.insert(0, casa.escola()); import placar
-        for x in outros: placar.anota('exercicio', 'argus', x)
+        placar.anota('exercicio', 'argus', *outros)   # numa gravação só
         grava(fila)
     return fila
 
