@@ -1,9 +1,9 @@
 # A COLHEITA → um lugar só (passo 4, preparação): todo o colhido, com a conferência aplicada, por ofício e categoria. Colhido, NÃO julgado.
 # O GABARITO DAS GAVETAS CERTAS (dono 12/12 noite: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta"): _gabarito-N.jsonl = cada situação com as gavetas certas e as erradas lidas uma a uma (parte 1: 100 situações em português, conferir com o dono antes do resto)
-# Uso: python3 work/esbocos/stella-estudo/colheita/juntado/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
+# Uso: python3 work/stella/escola/leitor/colheita/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
 # O último passo (dono 12/12, a ordem da escola do leitor): AS REPETIDAS VIRAM UMA — `juntar.py repetidas` refaz só ele, no que já está aqui.
 import subprocess, json, os, re, collections, sys
-R = next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file()); SAI = os.path.join(R, 'work/esbocos/stella-estudo/colheita/juntado')
+R = next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file()); SAI = os.path.join(R, 'work/stella/escola/leitor/colheita')   # na escola desde 13/12 (antes: work/esbocos/stella-estudo/colheita/juntado)
 PARECIDAS = 0.8   # a mesma situação com nomes diferentes: os jeitos dizem o mesmo (as formas e os sentidos do leitor, nesta medida ou mais)
 
 
@@ -104,7 +104,7 @@ I1 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspa
 I2 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-2.txt')).read().split('\n') if l]
 I3 = [l.split(': ')[-1] for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-3.txt')).read().split('\n') if l]
 I4, I5 = ([l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_pedidos-%d.txt' % k)).read().split('\n') if l.strip()] for k in (4, 5))   # a volta 6 e a conferência dela
-C = 'work/esbocos/stella-estudo/colheita/'
+C = 'work/esbocos/stella-estudo/colheita/'   # o caminho DENTRO dos ramos antigos pc/esboco/* (histórico: não muda)
 SEP = 'pc/esboco/esboco-1211-170617'
 ROB = ['argus', 'titan', 'semp', 'lulinet', 'laulinet']
 # etiquetas (o passo 1): (arq, linha) -> etiqueta

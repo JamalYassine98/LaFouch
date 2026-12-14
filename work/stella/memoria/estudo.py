@@ -372,7 +372,7 @@ def faz_frase(item, pensa=None):
 
 def junta_colheita(pasta):
     """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
-    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/esbocos/stella-estudo/colheita/juntado — já
+    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/leitor/colheita — já
     conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
     import glob
     N = []

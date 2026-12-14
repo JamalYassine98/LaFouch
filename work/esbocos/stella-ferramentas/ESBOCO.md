@@ -95,7 +95,7 @@ chama "escola" no código (`escola/estudo.py`) é, pela definição dele, estudo
 4. A ESCOLA DO LEITOR DA FRASE (formar o leitor; 12–13/12):
    - o leitor: `cerebro/leitor/` (porta.py a entrada · juncao.py a saída · entende.py matéria 1 formas e sentidos + matéria 2 expressões ·
      medir.py a prova oficial, só frases nunca vistas) — LEIA.md tem as medidas;
-   - o MATERIAL: a colheita `work/esbocos/stella-estudo/colheita/juntado/<ofício>/<categoria>.jsonl` (`juntar.py`; `juntar.py repetidas`
+   - o MATERIAL: a colheita `work/stella/escola/leitor/colheita/<ofício>/<categoria>.jsonl` (`juntar.py`; `juntar.py repetidas`
      junta as repetidas) + o GABARITO das gavetas certas `_gabarito-1.jsonl` (cada situação: certas, erradas e o porquê; pt lido um a um,
      es espelhado do pt + as só-es lidas). A colheita NÃO entrou na memória da nuvem (espera o dono);
    - o TREINO (a metodologia do ouvido: uma base já treinada + as nossas aulas): `work/stella/escola/treina.py`

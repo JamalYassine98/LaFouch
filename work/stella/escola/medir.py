@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # A ESCOLA DO LEITOR · a medida no gabarito (dono 12/12: medir antes de a colheita entrar na memória de verdade). O gabarito é a COLHEITA
-# (work/esbocos/stella-estudo/colheita/juntado: cada situação com os seus jeitos de dizer). 20% dos jeitos de cada situação ficam GUARDADOS
+# (work/stella/escola/leitor/colheita — na escola desde 13/12: cada situação com os seus jeitos de dizer). 20% dos jeitos de cada situação ficam GUARDADOS
 # (o leitor nunca os vê); os outros 80% entram numa memória de MENTIRA (uma pasta à parte: nada vai à nuvem) pela entrada única
 # (aprende.colhe); cada jeito guardado é perguntado ao robô da situação e conta: CERTO (a resposta veio da situação dele) · ERRADO (de outra)
 # · NÃO RESPONDEU (a memória não soube: vai ao motor). Uso: python3 work/stella/escola/medir.py [pasta do juntado]
@@ -10,7 +10,7 @@ sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]
 import aprende, guarda
 
 
-COLHEITA = os.path.join(casa.raiz(), 'work/esbocos/stella-estudo/colheita/juntado')   # o material da escola do leitor (o conteúdo não muda)
+COLHEITA = casa.escola('leitor', 'colheita')   # o material da escola do leitor (o conteúdo não muda)
 GUARDA = 20   # % dos jeitos de cada situação que ficam GUARDADOS para a prova (o leitor nunca os vê)
 
 

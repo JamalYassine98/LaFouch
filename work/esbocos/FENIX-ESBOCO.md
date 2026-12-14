@@ -27,7 +27,7 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 
 ## ONDE PARAMOS — 14/12/2026 madrugada (a 4ª fênix): O LEITOR TREINADO (a metodologia do ouvido)
 FEITO (12–14/12, falas 345+ de PROPOSTAS-DO-DONO-11-12.md): a prova justa (medir.py só conta frases nunca vistas) · o GABARITO das gavetas
-certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em colheita/juntado/_gabarito-1.jsonl (pt lido um a
+certas (dono: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta") em escola/leitor/colheita/_gabarito-1.jsonl (pt lido um a
 um, es espelhado + as só-es lidas) · a METODOLOGIA DO OUVIDO (dono: "a mesma capacidade inicial"; "no ouvido ele dava o contexto"): base
 aberta multilingual-e5-base + aulas (frase · contexto · o que parece mas não é) em work/stella/escola/treina.py (na escola desde 13/12).
 Medidas (frases nunca vistas, qualquer certa vale): leitor de hoje ~41% · base 53% · treinado pt 66,2% → depois do es: pt 67,3%, es 65,7%.
