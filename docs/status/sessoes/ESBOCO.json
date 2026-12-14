@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o veredito pelo leitor (bom/ruim/misto nas situações de elogio e reclamação)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/escola/leitor/colheita"
+ ],
  "ultimas": [
   {
    "t": 1797246737.4456363,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o veredito pelo leitor (bom/ruim/misto nas situações de elogio e reclamação) | work/stella/memoria/aprende.py, work/stella/escola/leitor/colheita |
 
 ## Fila
 
