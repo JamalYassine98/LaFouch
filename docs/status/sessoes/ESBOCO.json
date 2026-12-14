@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "0b: a resposta do Argus aparecendo enquanto escreve (o texto aos pedaços)",
- "arquivos": [
-  "cerebro/escada.py",
-  "central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797265838.1300223,
+   "r": "0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono"
+  },
   {
    "t": 1797265000.5762055,
    "r": "0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular"
@@ -41,10 +42,6 @@
   {
    "t": 1797250544.3795779,
    "r": "A citação no veredito: regras (main b6b241ce6) + Stella + app v706 no ramo app/atualiza-ao-vivo; falta o dono rodar publicar-nuvem regras e app no teste"
-  },
-  {
-   "t": 1797249997.7459483,
-   "r": "F2: entendeu errado → não é esta gaveta"
   }
  ],
  "leu": 1797264902.727544,

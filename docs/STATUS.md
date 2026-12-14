@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | 0b: a resposta do Argus aparecendo enquanto escreve (o texto aos pedaços) | cerebro/escada.py, central/ponte_stella.py |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 13:30 — ESBOCO: 0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono
 - 14/12 13:16 — ESBOCO: 0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular
 - 14/12 12:31 — ESBOCO: ponte: não religa no meio da conversa + liga quente
 - 14/12 11:58 — ESBOCO: anotado tudo o que falta (até H)
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 10:39 — ESBOCO: câmeras do escritório em vídeo + o olho do conferente (v707/v708) + o toque mandado no chat vai à tela do dono + aovivo com o crachá da ponte
 - 14/12 09:35 — ESBOCO: F3 feito: misto ao estudo + a conversa de antes (em_aberto)
 - 14/12 09:15 — ESBOCO: A citação no veredito: regras (main b6b241ce6) + Stella + app v706 no ramo app/atualiza-ao-vivo; falta o dono rodar publicar-nuvem regras e app no teste
-- 14/12 09:06 — ESBOCO: F2: entendeu errado → não é esta gaveta
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
