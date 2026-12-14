@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-134728-450": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Mandei de novo a publicação do app no Teste (ramo app/atualiza-ao-vivo). O sistema não devolveu nenhuma resposta, então não dá para confirmar se foi aceita. Confira na aba Actions do GitHub se apareceu uma execução de publicar-app. Atenção: é a segunda vez que disparo a mesma publicação (a primeira foi a do pedido 133631-410), então pode haver duas execuções. — TÉCNICO: Olho esboco (haiku) rodou `gh api -X POST … publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo` sem nada depois na linha. A saída ficou vazia, sem código HTTP, então a aceitação não foi vista. A conferência por código reprovou (\"não apoiada na fonte\"). Não repeti o disparo, para não publicar uma terceira vez. Nenhum arquivo foi mudado. Falta confirmar no Actions se as execuções apareceram e quantas.",
+ "fim": "2026-12-14 13:48:54",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py)"
 }
