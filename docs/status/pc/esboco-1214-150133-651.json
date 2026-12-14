@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-150133-651",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA e necessária (a tela ao vivo, v715, commit e9c19dee6 no ramo app/atualiza-ao-vivo; e as regras do vídeo, commit 9fcc426f8 no main) — não é repetição das anteriores. Rodar estes dois disparos, um depois do outro (cada gh api de dispatch volta VAZIO quando dá certo, HTTP 204): 1) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo   2) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main . Só o TESTE; nada no oficial.",
+ "commit": "9fcc426f8c081a6929a60e8eb2c868b4f4b87653",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:01:33",
+ "modelo": "haiku"
+}
