@@ -183,7 +183,8 @@ def _sessao(modelo):
     if s and s['p'].poll() is None: return s
     env = {k: v for k, v in os.environ.items() if k not in SEM_CHAVES}
     p = subprocess.Popen([claude_bin(), '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--model', modelo,
-                          '--max-turns', '6', '--allowedTools', 'Read'], cwd=PENSA_PASTA, env=env, text=True, bufsize=1,
+                          '--max-turns', '6', '--allowedTools', 'Read', '--include-partial-messages'],   # os pedaços enquanto escreve (o "escrevendo" do chat)
+                         cwd=PENSA_PASTA, env=env, text=True, bufsize=1,
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     linhas = queue.Queue()
     def le():
@@ -194,12 +195,45 @@ def _sessao(modelo):
     return s
 
 
-def _manda(s, texto, prazo):
+import threading as _th
+_OUVE = globals().get('_OUVE') or _th.local()   # quem quer ver a resposta enquanto o motor escreve (a conversa do chat), por conversa
+
+
+def escrevendo(ouve):
+    """a conversa diz quem recebe a resposta ENQUANTO o motor escreve (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de
+    uma vez"): ouve(degrau, texto_até_aqui); None = ninguém. Vale para a conversa desta linha de execução."""
+    _OUVE.f = ouve
+
+
+def _parcial(t):
+    """o valor de "resposta" no JSON que o motor ainda está escrevendo (o pedaço até aqui, já sem as barras de escape). '' = ainda não chegou."""
+    i = t.find('"resposta"')
+    if i < 0: return ''
+    i = t.find('"', t.find(':', i) + 1)
+    if i < 0: return ''
+    o, k = [], i + 1
+    while k < len(t):
+        c = t[k]
+        if c == '"': break
+        if c == '\\':
+            if k + 1 >= len(t): break
+            n = t[k + 1]
+            if n == 'u':
+                if k + 6 > len(t): break
+                try: o.append(chr(int(t[k + 2:k + 6], 16)))
+                except ValueError: pass
+                k += 6; continue
+            o.append({'n': '\n', 't': ' ', 'r': ''}.get(n, n)); k += 2; continue
+        o.append(c); k += 1
+    return ''.join(o)
+
+
+def _manda(s, texto, prazo, degrau=None):
     """uma mensagem à sessão quente; volta a saída daquela vez (as linhas até o 'result'). Sem resposta no prazo ou a sessão fechou =
-    a sessão morre (a próxima pergunta abre outra) e levanta Pula."""
+    a sessão morre (a próxima pergunta abre outra) e levanta Pula. degrau = conta a resposta enquanto ele escreve (escrevendo)."""
     import queue
     s['p'].stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); s['p'].stdin.flush()
-    saida, fim = [], time.time() + prazo
+    saida, fim, ouve, escrito, contou = [], time.time() + prazo, getattr(_OUVE, 'f', None) if degrau else None, [], ''
     while True:
         try: l = s['linhas'].get(timeout=max(0.1, fim - time.time()))
         except queue.Empty: l = False
@@ -207,6 +241,15 @@ def _manda(s, texto, prazo):
             try: s['p'].kill(); s['p'].wait(5)
             except Exception: pass
             raise Pula('o plano não respondeu em %d s' % prazo if l is False else 'a sessão quente do plano fechou')
+        if '"stream_event"' in l:   # um pedaço do que ele está escrevendo (não entra na saída: só o resultado inteiro conta)
+            if ouve:
+                try:
+                    ev = json.loads(l).get('event') or {}
+                    if (ev.get('delta') or {}).get('type') == 'text_delta': escrito.append(ev['delta'].get('text') or '')
+                    r = _parcial(''.join(escrito))
+                    if r and r != contou: contou = r; ouve(degrau, r)
+                except Exception: pass   # quem ouve nunca derruba o pensamento
+            continue
         saida.append(l)
         if '"type":"result"' in l.replace(' ', ''): return ''.join(saida)
 
@@ -231,7 +274,7 @@ def _pelo_plano(d, texto, imagens, prazo=None):
         except OSError: pass
         if s and s['trava'].acquire(blocking=False):
             try:
-                saida = _manda(s, pedido, prazo or 90)
+                saida = _manda(s, pedido, prazo or 90, d['nome'])
                 try: _manda(s, '/clear', 15)
                 except Pula: pass   # morreu no /clear: a próxima pergunta abre outra (nunca herda esta conversa)
             finally: s['trava'].release()

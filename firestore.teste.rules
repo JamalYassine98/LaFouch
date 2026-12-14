@@ -189,6 +189,10 @@ service cloud.firestore {
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['andamento'])
           && texto(request.resource.data.andamento, 200))
+        // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve, aos pedaços — também só enquanto "recebido"
+        || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escrevendo'])
+          && texto(request.resource.data.escrevendo, 2000))
         || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
           && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
     }
