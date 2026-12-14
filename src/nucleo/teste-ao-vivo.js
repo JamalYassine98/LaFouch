@@ -54,8 +54,11 @@
       return;
     }
     var b = 'TESTE · v' + APP_BUILD;
-    var olha = TV_OLHAR.laco && !TV_VEZ.de ? ' · ' + (TV_OLHAR.quem || 'CLAUDE') + ' OLHANDO A SUA TELA' : '';   // 'olhar' (14/12): o dono sempre sabe
-    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : olha || ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
+    if (TV_OLHAR.laco) {   // A SUA TELA AO VIVO: a faixa de sempre fica verde e para na hora (o mesmo verde da mesa ligada — regra 17)
+      f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn'); f.classList.remove('tvFim');
+      f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvParaVer'); cmdFaixa(); return;
+    }
+    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
@@ -222,10 +225,11 @@
   }
   // SOBE UMA FOTO DA SALA (a ordem 'foto' e o quadro do 'olhar'): do jeito do próprio Firebase (multipart: os dados da foto + a foto) —
   // só o cabeçalho não leva o tipo, e a regra pede image/jpeg (o mesmo jeito do Argus no PC, motor/aovivo.py, já provado na nuvem de teste)
-  function tvSobeFoto(cam, jpg) {
-    var bin = atob(jpg), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
-      '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
+  function tvSobeFoto(cam, b64, tipo) {   // tipo: image/jpeg (sem dizer) · video/mp4 (os 20 s da tela)
+    tipo = tipo || 'image/jpeg';
+    var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: tipo }) +
+      '\r\n--' + f + '\r\nContent-Type: ' + tipo + '\r\n\r\n', u, '\r\n--' + f + '--']);
     return relConta().then(function (c) {
       return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
         method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
@@ -275,11 +279,25 @@
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return p.then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; });
     },
-    // OLHAR A TELA DO DONO (dono 14/12 13:42: "assim você vê o que eu vejo e o Argus também" — um só para todos os robôs): quem manda
-    // 'olhar' passa a receber a TELA DELE como ela está (a mesma foto da ordem 'foto' com a vez: o PixelCopy do LfFoto; sem ele, o motor
-    // da WebView) — um quadro novo a cada mudança da tela (no máximo 1 a cada 1,5 s), sempre no mesmo lugar (salas/<c>/fotos/dono-tela.jpg),
-    // por 30 s; quem quer continuar olhando manda 'olhar' de novo. Sem pedido, nada é tirado. Não toca nada e não precisa da vez.
-    olhar: function (o) { TV_OLHAR.ate = Date.now() + 30000; TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa(); return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' }; },
+    // A SUA TELA AO VIVO (esboço aprovado pelo dono 13/12 15:25/16:16, work/esbocos/tela-ao-vivo): o dono pede no chat ("Argus, olha a
+    // minha tela") e o pedido já é o "Pode"; o Argus manda 'olhar' e o ANDROID pede a permissão dele (a janela do sistema, a cada vez).
+    // Enquanto vê: o vídeo da tela grava no celular (LfTela: só os últimos 20 s, num anel), um quadro sobe a cada mudança (no máximo 1/s,
+    // sempre dono-tela.jpg) para a câmera ao vivo, e a faixa fica verde: "<QUEM> VENDO A SUA TELA · PARAR". Para sozinho: PARAR, o app
+    // fechado, ou 10 min sem o pedido de novo. Sem o app novo (o APK com o LfTela) nada muda: o dono vê "precisa do app novo".
+    olhar: function (o) {
+      var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela;
+      if (!T || !T.comeca) { lfToast('Para o ' + tvOlhoNome(o.sessao || 'ARGUS') + ' ver a sua tela, precisa do app novo', 'atencao'); throw new Error('precisa do app novo'); }
+      return T.comeca().then(function () {
+        TV_OLHAR.ate = Date.now() + 600000; TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa();
+        return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' };
+      });
+    },
+    // os últimos 20 s em vídeo (o bug que pisca entre duas fotos): só enquanto a tela está sendo vista
+    video: function () {
+      var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela, cam = 'salas/' + TV.codigo + '/fotos/dono-video.mp4';
+      if (!T || !T.video || !TV_OLHAR.laco) throw new Error('a tela não está sendo vista');
+      return T.video().then(function (r) { return tvSobeFoto(cam, r.mp4, 'video/mp4'); }).then(function () { return { foto: cam }; });
+    },
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
@@ -319,14 +337,20 @@
   // dele e a faixa diz "<SESSÃO> NA SUA TELA" — até 'solta', o dono tirar (a janela Mesa: "Tirar da minha tela"), ela sair da mesa ou
   // ficar 2 min sem ordem com alguém esperando. O sim vale para UMA vez. TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
   var TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
-  // o quadro da tela do dono (TV_FAZ.olhar): a cada 1 s confere se a tela mudou; mudou (ou ainda não foi nenhum) e já passou 1,5 s do
-  // último = tira e sobe por cima do anterior. Acabou o prazo, para sozinho (e a faixa volta).
+  // o quadro da câmera ao vivo (TV_FAZ.olhar): a cada 1 s confere se a tela mudou; mudou (ou ainda não foi nenhum) = tira e sobe por cima
+  // do anterior. Acabou o prazo, para sozinho (e a faixa volta).
+  function tvOlharPara() {   // PARAR (a faixa), os 10 min sem pedido ou a sala acabou: o vídeo para no celular e a faixa volta
+    if (TV_OLHAR.laco) clearInterval(TV_OLHAR.laco);
+    TV_OLHAR.laco = null; TV_OLHAR.marca = ''; TV_OLHAR.ate = 0;
+    var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela; if (T && T.para) T.para().catch(function () {});
+    tvFaixa();
+  }
   function tvOlharAnda() {
     if (TV_OLHAR.laco) return;
     TV_OLHAR.laco = setInterval(function () {
-      if (Date.now() > TV_OLHAR.ate || !TV.codigo) { clearInterval(TV_OLHAR.laco); TV_OLHAR.laco = null; TV_OLHAR.marca = ''; tvFaixa(); return; }
+      if (Date.now() > TV_OLHAR.ate || !TV.codigo) return tvOlharPara();
       var m = (S.view || '') + '|' + scrollY + '|' + document.querySelectorAll('*').length + '|' + ((document.activeElement || {}).value || '').length;
-      if (TV_OLHAR.indo || (m === TV_OLHAR.marca) || Date.now() - TV_OLHAR.ultimo < 1500) return;
+      if (TV_OLHAR.indo || (m === TV_OLHAR.marca) || Date.now() - TV_OLHAR.ultimo < 1000) return;
       TV_OLHAR.indo = true; TV_OLHAR.marca = m;
       var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
       (F && F.tela ? F.tela() : cmdRetrata()).then(function (r) { return tvSobeFoto('salas/' + TV.codigo + '/fotos/dono-tela.jpg', r.jpg); })
@@ -465,6 +489,7 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
+    ACT.tvParaVer = function () { tvOlharPara(); lfToast('Pronto: ninguém vê mais a sua tela', 'ok'); };
     ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado') tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
