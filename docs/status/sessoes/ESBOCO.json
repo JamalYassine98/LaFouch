@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o toque pedido no chat vai à tela do dono (sem a Reunião)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797255541.286452,
+   "r": "câmeras do escritório em vídeo + o olho do conferente (v707/v708) + o toque mandado no chat vai à tela do dono + aovivo com o crachá da ponte"
+  },
   {
    "t": 1797251718.8439648,
    "r": "F3 feito: misto ao estudo + a conversa de antes (em_aberto)"
@@ -41,10 +42,6 @@
   {
    "t": 1797229067.754466,
    "r": "C1 feita: treina.gavetas (uma função para o exame e a entrega); a entrega grava as gavetas de todas as línguas"
-  },
-  {
-   "t": 1797227136.7783496,
-   "r": "parte B: o pacote do leitor pronto na nuvem (completa 3 partes, meia 2 partes + gavetas pt/es 15 MB, sha256 conferido ao juntar); falta a ponte do app (esta sessão não tem as ferramentas do PC)"
   }
  ],
  "leu": 1797251207.4716408,
