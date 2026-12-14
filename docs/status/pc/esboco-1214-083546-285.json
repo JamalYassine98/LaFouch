@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-083546-285",
+ "papel": "ESBOCO",
+ "tarefa": "Duas coisas, nesta ordem, no main atualizado (dono 14/12 08:34 'Sim'). (1) Tirar da memória viva as 6 situações do dono desrespeitando o robô: no Ubuntu, na raiz do projeto, rode  /home/jamal/.argus/venv/bin/python work/esbocos/cerebro-sistema-unico/tira_situacoes.py  — ele faz o backup sozinho e imprime 'fichas A → B · lições C → D'. Esperado: as fichas caem 12 e as lições caem algumas dezenas. (2) Refazer as gavetas do leitor do cérebro (a colheita mudou): /mnt/d/Stella/ferramentas/leitor/venv/Scripts/python.exe work/stella/escola/treina.py gavetas  — deve terminar com 'gavetas refeitas em … {es: …, pt: 4615}'. Não mude código, não faça commit. Se der erro, NÃO conserte: devolva o erro inteiro. No resumo: as duas saídas, exatamente como saíram.",
+ "commit": "3db3992f2eef702449831c4e21237d5824bfb45f",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 08:35:46",
+ "modelo": "sonnet"
+}
