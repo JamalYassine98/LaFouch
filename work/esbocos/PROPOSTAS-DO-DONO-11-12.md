@@ -1408,3 +1408,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > Você disse que na stella levaria menos de um segundo, até agora não vi o exemplo, só responde
 > Não não precisa, quero te consultar algo
 > Posso reestruturar toda a escola? Para já deixar organizado ou isso vai atrapalhar seu trabalho agora? Só responde
+> Ta pode me passar todos os detalhes para eu passar a outra sessão? Assim nossa reestruturação não vai afetar o que foi contruido
