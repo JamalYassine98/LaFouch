@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-031954-190": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui medir a régua da dúvida. O computador barrou o programa da leitura e, neste modo, ninguém pode aprovar. Não há números de português nem de espanhol. — TÉCNICO: O olho ESBOCO (sonnet) tentou `/mnt/d/Stella/ferramentas/leitor/venv/Scripts/python.exe work/stella/escola/treina.py duvida`. Foi barrado por pedir aprovação, com o `ls` junto e depois sozinho. Tentei também daqui, e o resultado foi o mesmo. O python do venv nunca rodou, então não há erro do `treina.py`, nem as linhas pt/es, nem o JSON. Nada foi mudado. A conferência ficou gravada com \"passou: false\", porque a resposta não se apoia num arquivo. Precisa do dono: liberar essa execução no PC, ou rodar o comando à mão no PC e mandar a saída.",
+ "fim": "2026-12-14 03:21:41",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/escola/treina.py)"
 }
