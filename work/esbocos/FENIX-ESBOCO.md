@@ -60,6 +60,14 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
     · NOVO (dono 13:42, "Eu concordo… assim você vê o que eu vejo e o Argus também"): O VÍDEO DA TELA DO DONO — o caminho de volta das
       câmeras (video.py/aovivo): o celular dele filma a própria tela e manda ao PC; eu e o Argus olhamos quadros tirados do vídeo na hora
       (no lugar de pedir foto por foto à sala). Melhorar o que existe (o vídeo das câmeras; o SinalSala da mesa velha está na limpeza).
+    · FEITO 13:44–14:10: sem fila · mensagens seguidas (v712) · a pergunta por último no pedido · a FICHA ÚNICA (casa.personalidade/
+      sem_motor; a colhida de todos crua → no jeito dele; sem motor espera um motor).
+ 0c. A ORDEM APROVADA 14:23–14:25 (dono: "fazer isso tudo e todos os planos originais… a gente só testa no final"; "Sem treino do leitor,
+    isso fica pro final"; "Um olho por vez"): 1 UMA atualização só (sai o ponte_stella.recarrega; fica o plantão que religa sem ninguém
+    rodando) · 2 o ARGUS COMO OLHO na tela do dono (sai o atalho argusNaTela/vigia.na_tela_do_dono; a sala, as ordens, a fila e o "Pode",
+    um olho por vez; tudo pelo atendimento — grava) · 3 o CORPO do Argus (o aparelho dele sempre ligado com a ponte, filmado; minha tela ×
+    sua tela) + a limpeza da mesa velha com backup · 4 o vídeo da tela do dono · 5 F4 completo (material) · 6 D · 7 G2/G3 · 8 H (motivo +
+    só o novo). NO FINAL: o treino do leitor (teste 2, professor, método novo) e depois tirar a ponte do F3. Testes do dono só no final.
     · A ELABORAR DEPOIS (dono 12:49): de onde sai o pensamento quando quem fala é CLIENTE — o dono quer o plano (12:45 "o plano dura muito mais
       que a api"; 12:47 "o cérebro é um só… reaproveitando o mesmo plano para atender clientes"); a sessão avisou que os Termos de Consumidor
       (Pro/Max) não cobrem atender clientes pelo plano e propôs, no mesmo circuito, o "para quem" escolher o bolso (cliente → memória, Groq,
