@@ -55,6 +55,12 @@ ok('…e a resposta diz as consultas que usou (o caso as guarda: resposta de con
 P.clear(); ROTEIRO[:] = [{'resposta': 'Conferindo a tela Ajustes, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, dá uma olhada na tela de ajustes', 'Início', ['Início'], [])
 ok('pedido de trabalho respondido só com texto: NÃO serve (a escada sobe; a mentira aqui não aceita)', len(P) == 1 and 'PEDIDO DE TRABALHO' in P[0] and r['degrau'] == 'Groq' and r.get('consultas') == [], (len(P), r.get('texto')))
+_A.lida = lambda f, robo, quem='dono': {'assunto': 'olhar-uma-tela (argus · português · para dono)', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho', 'resolve': {'ferramenta': 'confere_tela', 'em': '2026-12-14'}}
+P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'confere_tela', 'busca': 'Ajustes'}}, {'resposta': 'Conferi, senhor.', 'certeza': 0.9}]
+_cf = ferramentas.FERRAMENTAS['confere_tela']; ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'Ajustes: 6 diferenças')
+r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
+ferramentas.FERRAMENTAS['confere_tela'] = _cf
+ok('a memória sabe o JEITO que resolveu (aprovado): a pergunta já diz a consulta; a resposta leva a gaveta (vai ao caso)', 'A MEMÓRIA SABE COMO SE RESOLVE' in P[0] and '"confere_tela"' in P[0] and r.get('gaveta', '').startswith('olhar-uma-tela'), (P[0][-300:], r.get('gaveta')))
 _A.lida = lambda f, robo, quem='dono': {'assunto': 'dono-diz-bom-dia', 'situacao': 'dono-diz-bom-dia', 'categoria': 'cumprimento'}
 P.clear(); ROTEIRO[:] = [{'resposta': 'Bom dia, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, bom dia', 'Início', ['Início'], [])

@@ -300,4 +300,15 @@ A.colhe([{'area': 'argus', 'lingua': 'pt', 'para': 'dono', 'situacao': 'olhar-um
 v(A.pronta('argus', 'confere essa tela', conta=False) is None, 'a ficha colhida de TRABALHO não responde com texto pronto: vai ao cérebro (a ferramenta)')
 A.ensina_pronta('argus', 'confere essa tela', 'Abrindo a conferência, senhor.') if hasattr(A, 'ensina_pronta') else None
 v(not hasattr(A, 'ensina_pronta') or (A.pronta('argus', 'confere essa tela', conta=False) or {}).get('resposta') == 'Abrindo a conferência, senhor.', 'o que o DONO ensinou nessa ficha continua valendo')
+# C, o fim (dono 14/12 08:11): o veredito do dono ensina à ficha o JEITO QUE RESOLVEU (a ferramenta); a bronca a faz esquecer
+nome = A.fichas()[-1]['assunto']   # a ficha de trabalho colhida acima (olhar-uma-tela)
+A.caso('argus', 'confere essa tela', 'Início', 'Ajustes: 6 diferenças.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome)
+A.veredito('argus', 'Exatamente, Argus!')
+v((A._ficha(A.fichas(), nome) or {}).get('resolve', {}).get('ferramenta') == 'confere_tela', 'aprovou: a ficha guarda "resolve com confere_tela"')
+A.caso('argus', 'olha essa tela', 'Início', 'Ajustes: igual.', degrau='Groq', consultas=['confere_tela'], gaveta=nome)
+A.veredito('argus', 'errado, não é isso')
+v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'errou com ela: a ficha esquece a ferramenta')
+A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Memória')
+A.veredito('argus', 'perfeito')
+v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'caso sem gaveta nem consulta não mexe em ficha nenhuma')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

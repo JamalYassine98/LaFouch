@@ -197,3 +197,7 @@ a do dono continua); o que o LEITOR entendeu da frase inteira vai ao cérebro ("
 pré-consulta por palavras (regua.PRE_CONSULTAS, ferramentas.antecipa); o caso guarda as consultas que a resposta usou e o aprender com o uso
 não guarda resposta de consulta (no lugar de adivinhar pelas palavras). Provas: aprende 139, ferramentas 20, argus_chama_olho 26,
 varios_passos 13 + as do cérebro iguais. FALTA testar na mesa. A SEGUIR (o dono decide): G2 (a escola com um método só) · G3 (uma lição ensina todas).
+FEITO · C, o fim (14/12 08:11 "Sim"): A MEMÓRIA DEVOLVE O JEITO QUE RESOLVEU — o caso guarda a gaveta que o leitor leu (e as consultas, G1);
+o veredito do DONO ("Exatamente!") ensina à ficha "resolve com: <ferramenta>"; a bronca com ela a faz esquecer; a conversa diz ao cérebro
+"A MEMÓRIA SABE COMO SE RESOLVE" e ele pede a ferramenta direto (sem tentar texto, sem subir ao Haiku). Só o veredito ensina. O veredito ainda
+é lido por palavras (aprende.BOM/RUIM): trocar pelo leitor fica anotado. Provas: aprende 142, ferramentas 23, as do cérebro iguais.
