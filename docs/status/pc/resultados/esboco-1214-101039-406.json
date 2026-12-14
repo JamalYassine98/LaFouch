@@ -8,15 +8,20 @@
  "comeco": "2026-12-14 10:11:12",
  "onde": "pc",
  "argus": [
-  "esboco-1214-101039-406"
+  "esboco-1214-101039-406",
+  "argus-1214-101548-350"
  ],
  "continua": "fa0a06f2-d22a-44e0-9c4e-39c16ee6a082",
  "sessao": "continua (14 vezes nesta conversa)",
  "modelo": "sonnet",
  "peso": "muito",
  "motores": {
-  "esboco-1214-101039-406": "sonnet"
+  "esboco-1214-101039-406": "sonnet",
+  "argus-1214-101548-350": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: As regras da nuvem do Teste e o app v707 foram publicados no Teste, e os dois terminaram com sucesso. O oficial não foi tocado. Falta olhar o app no celular. — TÉCNICO: O olho ESBOCO (sonnet) rodou na ordem pedida, e a segunda só disparou depois da primeira.",
+ "fim": "2026-12-14 10:17:17",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md); o opus confirmou os números (384, 49294132619, 49294476082, 60)"
 }

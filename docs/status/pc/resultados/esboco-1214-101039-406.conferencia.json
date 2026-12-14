@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-101039-406",
+ "olho": "ESBOCO",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (CLAUDE.md); o opus confirmou os números (384, 49294132619, 49294476082, 60)",
+ "fazer": "",
+ "modelo_cima": "opus"
+}
