@@ -297,7 +297,7 @@ def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
     finally:
         if T in _CAM: _CAM.remove(T)
         if T: T.fecha()
-        S.fim()
         if antes is None: os.environ.pop('ARGUS_OLHO_DIR', None)
         else: os.environ['ARGUS_OLHO_DIR'] = antes
-        shutil.rmtree(d, ignore_errors=True)
+        def acaba(): S.fim(); shutil.rmtree(d, ignore_errors=True)   # o último estado (o aviso) vai ao lado: a resposta ao dono não espera a nuvem
+        threading.Thread(target=acaba, daemon=True).start()

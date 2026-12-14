@@ -5,7 +5,7 @@
 # Quem COMEÇA é quem olha (o celular, com a Reunião ou a visita aberta): ele deixa a OFERTA em salas/{c}/videoPede/{QUEM}; o
 # Transmissor responde em salas/{c}/videoResp/{QUEM} (o mesmo id). Sem ninguém olhando, a câmera do Chrome fica DESLIGADA (não pesa
 # no PC nem nos outros robôs). O vídeo não passa pela nuvem — só a apresentação (a oferta e a resposta, uma vez).
-import base64, glob, json, os, sys, time
+import base64, glob, json, os, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import casa
 
 STUN = [{'urls': 'stun:stun.l.google.com:19302'}]
@@ -60,15 +60,29 @@ class SinalSala:
 
 class SinalEscritorio:
     """A apresentação pelo ESCRITÓRIO do Argus, sem a mesa (dono 14/12 09:49: "não existe mais mesa aberta"): o crachá do Argus lê a oferta
-    que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> — o mesmo formato da SinalSala."""
-    def __init__(self, quem): self.quem = quem
+    que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> — o mesmo formato da SinalSala.
+    A REDE NUNCA SEGURA A CONFERÊNCIA (mesa 14/12 10:18: a conferência ficou parada): a leitura e a resposta correm ao lado (uma linha de
+    trabalho só); pedido() devolve o que já chegou. A rede falhou (o crachá não veio): a câmera desiste nesta conferência, fica a foto."""
+    def __init__(self, quem): self.quem, self.ultimo, self.ocupado, self.desistiu = quem, None, False, False
+    def _ao_lado(self, f):
+        if self.ocupado or self.desistiu: return
+        self.ocupado = True
+        def faz():
+            try: f()
+            except Exception: self.desistiu = True
+            finally: self.ocupado = False
+        threading.Thread(target=faz, daemon=True).start()
     def pedido(self):
-        sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
-        f = aovivo.le('stellaVideoPede/' + self.quem)
-        return {'id': f['id'], 'oferta': f['oferta']} if f and 'id' in f and 'oferta' in f else None
+        def le():
+            sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+            f = aovivo.le('stellaVideoPede/' + self.quem)
+            self.ultimo = {'id': f['id'], 'oferta': f['oferta']} if f and 'id' in f and 'oferta' in f else None
+        self._ao_lado(le); return self.ultimo
     def responde(self, id_, resposta):
-        sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
-        aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
+        def grava():
+            sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
+            aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
+        threading.Thread(target=grava, daemon=True).start()   # a resposta sempre sai (não espera a leitura)
 
 
 class Transmissor:
