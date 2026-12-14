@@ -17,6 +17,27 @@
  "motores": {
   "esboco-1214-114326-738": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "sessao_id": "6b133af1-da28-4c5b-ac38-2271ac08469a",
+ "plano": {
+  "semana": 0.28,
+  "cinco_horas": 0.09,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-14 11:45:05",
+ "minutos": 0.8,
+ "resumo": "PARA O DONO: O ensaio de teste 2 foi parado. Ele rodou cerca de 12 minutos e agora está parado. — TÉCNICO: Feito pelo olho esboco (haiku, escada). `pede_parar` devolveu `para-estudos-1797259461733`. Vinte segundos depois o olho leu o arquivo `estudo-1797258759775` ainda como \"rodando\". Ao reler, o arquivo está com `\"estado\": \"parado\"`, `\"motivo\": \"o dono mandou parar\"`, `\"fim\": \"2026-12-14 11:44:25\"` e `\"minutos\": 11.6`, saída 1. A conferência passou depois da releitura (`passou: true`). A primeira conferência reprovou, porque a leitura de \"rodando\" estava desatualizada. Nenhum arquivo do projeto foi alterado, e não houve git pull.",
+ "voltas": 5,
+ "custo_usd": 1.9735949799999997,
+ "tokens": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 120662,
+  "cache_read_input_tokens": 440946,
+  "output_tokens": 37,
+  "falas": 7
+ },
+ "motivo": "o dono mandou parar"
 }
