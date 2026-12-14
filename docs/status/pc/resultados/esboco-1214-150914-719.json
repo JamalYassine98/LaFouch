@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-150914-719": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O APK novo da tela ao vivo (v715) não foi gerado. O sistema pediu aprovação para disparar o build, e neste modo ninguém aprova. Libere o comando `gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo` e eu disparo de novo. — TÉCNICO: O olho esboco (haiku) tentou o `gh api` de build-apk no ramo app/atualiza-ao-vivo. Foi bloqueado com \"This command requires approval\", e o olho parou sem contornar. Nada foi disparado e nenhum arquivo foi mudado. A conferência reprovou: a resposta não está apoiada no arquivo de selo. Mesmo bloqueio de aprovação dos pedidos de mapa vivo e de publicação.",
+ "fim": "2026-12-14 15:10:42",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py)"
 }
