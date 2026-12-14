@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte D: a escada aprende a descer (o nível anterior de vez em quando; o direto ao Claude vira aprendizado)",
+ "arquivos": [
+  "work/stella/cerebro/escada.py"
+ ],
  "ultimas": [
   {
    "t": 1797222656.081492,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | parte D: a escada aprende a descer (o nível anterior de vez em quando; o direto ao Claude vira aprendizado) | work/stella/cerebro/escada.py |
 
 ## Fila
 
