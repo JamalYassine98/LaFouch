@@ -9,7 +9,7 @@ APK só quando o dono pedir (regra 21).
 - **A variante vem da APP:** o oficial × o LaFouch Teste é decidido pelo `tools/canal.js` que a APP está fazendo
   (work/ideias/COMO-FAZER-CANAL-DE-TESTE.md, Fases 2+3). O roteiro só chama `--canal oficial|teste` e não repete a regra.
   Antes de a APP terminar, só existe o oficial.
-- **A chave nunca fica aberta no disco:** o roteiro abre o `D:\LaFouch\LaFouch-chaves\chave-nova.enc` numa pasta temporária,
+- **A chave nunca fica aberta no disco:** o roteiro abre o `D:\LaFouch\chaves\chave-nova.enc` numa pasta temporária,
   pedindo a frase ao dono (ou ao gerenciador de senhas), assina e apaga a cópia aberta no fim, mesmo se der erro.
 
 ## O que o roteiro faz (`python3 tools/montar-apk.py --canal oficial`)
@@ -24,7 +24,7 @@ APK só quando o dono pedir (regra 21).
    cor da janela (`tools/patch-android-tema.py`), ícone das notificações e ícone do app (para se faltar algum).
 6. `npx cap sync android` → `gradlew assembleDebug`, assinado com a chave aberta na hora.
 7. Confere a assinatura do APK: o SHA1 tem de ser D4:73:0F:…:23:62:E9. Se for outro, apaga o APK e avisa.
-8. Entrega em `D:\LaFouch\LaFouch-apks\LaFouch-<N>.apk` (ou `LaFouch-Teste-<N>.apk`), fora do projeto.
+8. Entrega em `D:\LaFouch\apks\LaFouch-<N>.apk` (ou `LaFouch-Teste-<N>.apk`), fora do projeto.
 
 ## O que precisa decidir antes (não é da PC)
 - **De onde o app baixa o APK novo:** hoje o app instalado acha o `LaFouch-<N>.apk` na release "apk" do GitHub.

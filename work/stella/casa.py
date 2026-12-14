@@ -122,7 +122,7 @@ def pc_raiz():
     return PC_WIN if os.name == 'nt' else PC_WSL
 def _pc(*m): return os.path.join(pc_raiz(), *m)
 LAFOUCH_WIN, LAFOUCH_WSL = 'D:\\LaFouch', '/mnt/d/LaFouch'   # AS PASTAS DO DONO NO PC, num lugar só (dono 14/12 03:29: "D:\LaFouch <- é nesta pasta
-#   que eu colei todas aquelas outras"; antes soltas em C:\Users\jamal): o projeto (LaFouch), LaFouch-apks, LaFouch-chaves, LaFouch-pacotes, LaFouch-backups
+#   que eu colei todas aquelas outras"; antes soltas em C:\Users\jamal; nomes curtos 14/12 03:45): projeto · apks · chaves · pacotes · backups
 def pc_lafouch(*m):
     if os.environ.get('LF_PC'): return os.path.join(os.environ['LF_PC'], *m)
     return os.path.join(LAFOUCH_WIN if os.name == 'nt' else LAFOUCH_WSL, *m)

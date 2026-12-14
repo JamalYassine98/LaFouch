@@ -69,7 +69,7 @@ Código novo também entra sozinho em ~5 min ("código novo carregado sem religa
 6. Voz (régua partes 5 e 6): esperam o código do teste cego do dono. Voz parada pelo dono 05/12.
 
 ## Para a PC nova se ligar
-1. `cd D:\LaFouch\LaFouch && git pull --rebase` e `LF_RAIZ=D:/LaFouch/LaFouch python tools/status.py ler PC` (Git Bash).
+1. `cd D:\LaFouch\projeto && git pull --rebase` e `LF_RAIZ=D:/LaFouch/projeto python tools/status.py ler PC` (Git Bash).
 2. Recrie os scripts acima no seu scratchpad; rode o `entra.sh` (entra na mesa aberta com a chave da variável do Windows).
 3. Ligue a escuta em segundo plano e diga na mesa só: "PC renascida, na mesa."
 4. Não há Cofre do PC para trocar (a chave é a variável do Windows). A tarefa "Fênix — PC" é de uma vez só e se desliga sozinha.
