@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a consulta diz se achou (dado, não frase)",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797256864.278361,

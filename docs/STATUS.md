@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a consulta diz se achou (dado, não frase) | work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
