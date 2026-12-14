@@ -1,0 +1,24 @@
+{
+ "id": "argus-1214-100012-697",
+ "papel": "ARGUS",
+ "quem": "mapa",
+ "commit": "59b1a330482fff0c82b0ecca17475f23ebee92c6",
+ "ramo": "pc/argus/argus-1214-100012-697",
+ "pedido_em": "2026-12-14 10:00:12",
+ "comeco": "2026-12-14 10:01:03",
+ "onde": "pc",
+ "argus": [
+  "esboco-1214-095450-688",
+  "argus-1214-100012-697"
+ ],
+ "continua": "fa0a06f2-d22a-44e0-9c4e-39c16ee6a082",
+ "sessao": "continua (13 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "esboco-1214-095450-688": "sonnet",
+  "argus-1214-100012-697": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
