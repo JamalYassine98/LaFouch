@@ -51,3 +51,5 @@ são as certas, pegou 35% delas e 12.826 erradas. O espanhol ainda não tem gaba
 **A BASE TREINADA (a metodologia do ouvido, 13/12; esboço em work/esbocos/stella-estudo/leitor-treino/treina.py):** a base aberta
 multilingual-e5-base treinada com as aulas da colheita (frase · o contexto · o que parece mas não é) — português, 4.000 frases nunca vistas:
 a base sozinha 52,9% → treinada 66,2% (o leitor de hoje: ~41%). Ainda NÃO está ligada no leitor.
+Espanhol (13/12, o treino continuou o do português — um leitor só): o treinado só em pt já acertava 62,7% em es → treinado em es 65,7%;
+e o português, depois do espanhol, 67,3% (não esqueceu). O modelo final: a pasta de rascunho da nuvem (treino-es-20261213-1957).
