@@ -5,7 +5,7 @@
  "commit": "c0f20fdcdf192db402b8da377c76a04c70b0e42b",
  "ramo": "pc/argus/argus-1214-003813-423",
  "pedido_em": "2026-12-14 00:38:13",
- "comeco": "2026-12-14 00:38:57",
+ "comeco": "2026-12-14 00:37:57",
  "onde": "pc",
  "argus": [
   "esboco-1214-003741-722",
@@ -19,6 +19,9 @@
   "esboco-1214-003741-722": "haiku",
   "argus-1214-003813-423": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Pela quarta vez, o mapa vivo da versão 705 não foi feito. O PC ainda barra os passos de que ele precisa, e mandar o pedido de novo não vai mudar isso até alguém liberar essas permissões no PC ou rodar à mão. — TÉCNICO: Não chamei o olho nem tentei de novo. É o mesmo bloqueio de três tentativas seguidas (argus-1213-230124-029, argus-1213-231935-796, argus-1214-000243-243): `git worktree add` e /tmp pedem aprovação neste modo sem janela. O `mapa_vivo_app.json` ficou igual e nada foi enviado. Também não gravei a conferência deste pedido: o confere.py não rodou, porque não houve trabalho. Precisa do dono: liberar nas permissões do Argus no PC `git worktree add/remove/prune`, o acesso a /tmp, `python3 -m http.server` rodando atrás e `git commit`/`git push` para main. A outra saída é rodar o mapa vivo à mão no PC.",
+ "fim": "2026-12-14 00:39:59",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
