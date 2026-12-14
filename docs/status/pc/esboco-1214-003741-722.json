@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-003741-722",
+ "papel": "ESBOCO",
+ "tarefa": "Rode UMA vez, a partir da raiz do projeto atualizado (main, commit c0f20fdcd ou mais novo): python3 work/esbocos/cerebro-sistema-unico/junta_casos.py — ele faz o backup em D:\\Stella\\central\\backup-2026-12-14-casos, junta os casos antigos de stellaAprendizado/casos na conversa (stellaMemoria/argus) e confere a contagem. NÃO mude nenhum arquivo do projeto, não apague nada e não rode mais nada. Termine o resumo com as linhas que o script imprimiu (BACKUP…, argus: …, OK/PAROU) exatamente como saíram.",
+ "commit": "c0f20fdcdf192db402b8da377c76a04c70b0e42b",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 00:37:41",
+ "modelo": "haiku"
+}
