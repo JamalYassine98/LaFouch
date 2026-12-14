@@ -1,9 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "gavetas passo 1: os casos vão para CONVERSAS (estudo antes)",
+ "agora": "mapa vivo: o ciclo pergunta à verdade (sem bilhete na memória); o mapa na gaveta SABE; a regra obsoleta do main",
  "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/conversa.py"
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/central/trabalho.py"
  ],
  "ultimas": [
   {

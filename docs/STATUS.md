@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | gavetas passo 1: os casos vão para CONVERSAS (estudo antes) | work/stella/memoria/aprende.py, work/stella/memoria/conversa.py |
+| ESBOCO | mapa vivo: o ciclo pergunta à verdade (sem bilhete na memória); o mapa na gaveta SABE; a regra obsoleta do main | work/stella/cerebro/ciclo.py, work/stella/central/trabalho.py |
 
 ## Fila
 
