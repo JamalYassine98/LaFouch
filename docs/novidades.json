@@ -1,7 +1,7 @@
 {
- "nome": "5.86.20",
+ "nome": "5.86.21",
  "notas": [
-  "As Conversas não somem mais quando o app reinicia: a conversa com os robôs volta inteira."
+  "As Conversas não somem mais quando o app reinicia, e a resposta que o robô ainda estava pensando continua chegando."
  ],
- "build": 716
+ "build": 717
 }
