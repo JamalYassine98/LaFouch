@@ -275,3 +275,13 @@ regua_forte → o OUVIDO (cerebro/ouvido/sons, fortes); o motor quente conta as 
 (16:58, 15,5 s) e uma fala nova gerada e julgada ("Teste dos nomes novos, senhor." → FALA PRONTA, nota 1,0). Achado no caminho: sala.py
 chamava para_quem/chamados/NOMES sem importar de quem.py desde 13/12 (a escuta da mesa caía) — corrigido. As falas do dono citadas no
 código ficam como ele disse. Provas iguais a antes (aprende 157/161 e casa 15/19 já eram assim).
+A NOITE DE 14/12 (dono 16:38 "pode fazer tudo", dormindo): 1 FEITO os nomes (acima) · 2 FEITO o material do Entende (escola/entende:
+acentos, pontuação e vírgula, interpretação, contexto; treina.materiais lê tudo com a colheita) · 3 EM CURSO o Entende e o Ouvido juntos
+(escola/entende/ouvir.py: 160 frases do material faladas pela Voz e escutadas pelo Ouvido na placa → ouvido.jsonl → aulas) · 4 NA FILA o treino
+pelo método aprovado (treina.py professor → destila; a trava: não piora em nenhuma língua) · 5 ESPERA: a ponte do F3 só sai quando o Entende
+novo ler a conversa de antes (conversa_e_frase na leitura de verdade) e provar a continuação — depende do 4 · 6 H ESPERA O DONO: guardar só o
+novo apaga versões (só com o sim dele) e o Entende na nuvem muda a máquina da nuvem · 7 FEITO a voz ouve o veredito (da_voz → o banco de erros
+da Voz; a marca nas fichas da memória pedida ao PC) · 8 FEITO a prova do Argus para as Conversas (4/4 na v717, 0/4 na v715).
+PERGUNTAS AO DONO: (a) o gesto (ferramentas/gesto) — fica onde? é da Voz e Mãos; (b) a junção ficou no Entende (cerebro/entende/juncao.py)
+— no circuito ela é "Voz · monta a fala": mover para cerebro/voz mistura os caminhos da voz (que põe porta.py, motor.py no caminho) com os do
+cérebro; recomendação: fica no Entende e o circuito passa a mostrá-la lá, ou ganha um lugar próprio.
