@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-150914-719",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA e necessária, pedida pelo dono agora (15:08, 'Sim' ao APK novo da tela ao vivo, v715). Rodar uma vez (o gh api de dispatch volta VAZIO quando dá certo, HTTP 204): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo . É o mesmo ramo dos APKs de 10/12; o workflow desse ramo só gera o APK (não publica o site).",
+ "commit": "cded042799636f6669d2373b2e312c0d1fae494c",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:09:14",
+ "modelo": "haiku"
+}
