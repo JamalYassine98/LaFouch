@@ -281,7 +281,7 @@ def quem_sou():
                else 'Todo o meu código em uso é o do disco.'))
 
 
-def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False):
+def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None):
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
@@ -296,7 +296,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         ruim = False
         if ap:
             try:
-                ruim = ap.veredito(QUEM.lower(), texto) == 'ruim'
+                ruim = ap.veredito(QUEM.lower(), texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
                 ensinou = ap.comando(QUEM.lower(), texto) or ap.decide(QUEM.lower(), texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp

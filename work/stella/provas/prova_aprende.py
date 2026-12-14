@@ -341,4 +341,12 @@ A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'ruim'}
 A.veredito('argus', 'você inventou isso')
 v('confere de novo essa tela' not in (A._ficha(A.fichas(), nome) or {}).get('nao_e', []), 'inventou (a resposta errou, a gaveta não): nada vai para o "não é"')
 A.lida = _lida
+# A CITAÇÃO (dono 14/12 09:12): o veredito vai à fala CITADA, não à última
+_lida = A.lida; A.lida = lambda t, robo, quem='dono': None
+A.caso('argus', 'pedido um', 'Início', 'resposta um', degrau='Groq', em='2026-12-14T12:00:00.000Z')
+A.caso('argus', 'pedido dois', 'Início', 'resposta dois', degrau='Groq', em='2026-12-14T12:05:00.000Z')
+A.veredito('argus', 'perfeito', cita='2026-12-14T12:00:10.000Z')
+_C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
+v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
+A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

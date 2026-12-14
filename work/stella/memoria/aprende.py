@@ -164,11 +164,14 @@ def julga(texto, robo=None):
     return None
 
 
-def veredito(robo, texto_do_dono):
-    """a mensagem do dono logo depois de um caso dá o veredito do ÚLTIMO caso dele ainda sem veredito (uma vez só)."""
+def veredito(robo, texto_do_dono, cita=None):
+    """a mensagem do dono logo depois de um caso dá o veredito do ÚLTIMO caso dele ainda sem veredito (uma vez só). cita = a hora da fala que
+    o dono CITOU (arrastou para responder, como no WhatsApp — dono 14/12 09:12): o veredito vai ao caso daquela fala (o último até aquela hora)."""
     v = julga(texto_do_dono, robo)
     if not v: return None
-    for c in reversed(casos(robo)):
+    C = casos(robo)
+    if cita: C = [c for c in C if (c.get('em') or '') <= cita][-1:]   # a fala citada: o caso mais novo até a hora dela
+    for c in reversed(C):
         if c.get('veredito') is not None: return None
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
