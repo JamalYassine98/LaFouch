@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o leitor: a completa na escola, a meia no cérebro (endereços na casa) | work/stella/casa.py, work/stella/escola/treina.py |
 
 ## Fila
 
