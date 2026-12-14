@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'));
 # na nuvem, STELLA_LEITOR=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\leitor
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o leitor de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import leitor, medir
@@ -144,13 +144,14 @@ def duvida(pasta=None, linguas=None, log=print):
     return R
 
 
-def treina(modo='piloto', lingua='pt', log=print):
+def treina(modo='piloto', lingua='pt', log=print, entregar=True):
+    """→ (a nota antes, a nota depois, o modelo treinado se melhorou — senão None). entregar=False: o tudo() decide a entrega."""
     from sentence_transformers import SentenceTransformer, losses
     from sentence_transformers.trainer import SentenceTransformerTrainer
     from sentence_transformers.training_args import SentenceTransformerTrainingArguments
     from datasets import Dataset
     tr, G, prova = material(lingua)
-    base = SentenceTransformer(BASE, device=None); base.max_seq_length = 64
+    base = SentenceTransformer(BASE, device=None) if isinstance(BASE, str) else BASE; base.max_seq_length = 64   # BASE = o nome, a pasta ou o modelo do passo anterior (tudo)
     # o dicionário de palavras da base (192 dos 278 milhões de números) fica PARADO: as aulas ensinam a ler a frase, não palavras novas — e o
     # treino cabe numa máquina pequena (na nuvem, com ele solto, a memória estourou duas vezes)
     for p_ in base[0].auto_model.embeddings.parameters(): p_.requires_grad = False
@@ -167,9 +168,26 @@ def treina(modo='piloto', lingua='pt', log=print):
     depois = exame(base, tr, G, prova, n=1500 if modo == 'piloto' else 4000, log=lambda t: log('DEPOIS ' + t))
     if depois > antes:
         base.save(out); log('melhorou: a completa guardada na escola, em %s (a base fica como estava)' % out)
-        log('entregue ao cérebro: %s' % entrega(base))
-    else: log('não melhorou: nada guardado (a trava do ouvido)')
-    return antes, depois
+        if entregar: log('entregue ao cérebro: %s' % entrega(base))
+        return antes, depois, base
+    log('não melhorou: nada guardado (a trava do ouvido)')
+    return antes, depois, None
+
+
+def tudo(log=print):
+    """O TREINO INTEIRO NUM PEDIDO (F4 parte 1, dono 14/12 11:06): o português, o espanhol continuando dele (um leitor só) e A PROVA CONTRA
+    O LEITOR DE HOJE — o novo só vai ao cérebro se, nas duas línguas, acerta pelo menos o que o de hoje acerta nas mesmas frases nunca
+    vistas (o leitor nunca piora: não esquece o que já sabia); depois a régua da dúvida. Uso: treina.py tudo (o pedido "estuda" do PC)."""
+    global BASE
+    _, _, m = treina('completo', 'pt', log, entregar=False)
+    if m is None: log('o português não melhorou sobre a base: nada muda no cérebro'); return None
+    BASE = m; _, _, m2 = treina('completo', 'es', log, entregar=False); novo = m2 or m
+    _, hoje = leitor.carrega()
+    for lg in ('pt', 'es'):
+        tr, G, prova = material(lg)
+        a = exame(hoje, tr, G, prova, log=lambda t: log('HOJE (%s) %s' % (lg, t))); b = exame(novo, tr, G, prova, log=lambda t: log('NOVO (%s) %s' % (lg, t)))
+        if b < a: log('o novo piorou em %s (%.1f < %.1f): o cérebro fica com o de hoje' % (lg, b, a)); return None
+    log('entregue ao cérebro: %s' % entrega(novo)); return duvida(log=log)
 
 
 def todas_gavetas(modelo):
@@ -215,4 +233,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['duvida']: print(json.dumps(duvida(), ensure_ascii=False)); sys.exit()
     if a[:1] == ['gavetas']: refaz_gavetas(); sys.exit()
+    if a[:1] == ['tudo']: tudo(); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
