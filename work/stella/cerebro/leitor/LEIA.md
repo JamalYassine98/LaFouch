@@ -62,3 +62,7 @@ a nota de verdade é ~73%, não "bem mais".
 **AS GAVETAS NA ENTREGA (14/12, a parte C1):** a conta das gavetas (o centro das frases + o contexto, 0,7 × 0,3) mora num lugar só,
 `escola/treina.py: gavetas` — o exame mede com ela e a `entrega` grava no cérebro, junto com a meia, `gavetas-<língua>.npz` de TODAS as
 línguas (nomes · oficio · centro · contexto, em meia), lidas pelo leitor novo ANTES de virar meia. Conferido: o exame dá a mesma nota antes × depois.
+**A RÉGUA DA DÚVIDA MEDIDA (14/12 04:03, no PC do dono, `treina.py duvida`: a meia + as gavetas do cérebro, frases nunca vistas, a régua
+escolhida numa metade e medida na outra, alvo errar ≤ 5%):** pt — nota mínima 0,731, margem 0,05 → CERTO 38,3% · ERRADO 4,8% · DÚVIDA 56,9%
+(sem a régua: 67,0% × 33,0%) · es — mínimo 0,726, margem 0,05 → CERTO 37,5% · ERRADO 4,5% · DÚVIDA 58,0% (sem a régua: 65,7% × 34,3%).
+O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados está certa). As palavras iguais de hoje (a memória): ~17% certo.
