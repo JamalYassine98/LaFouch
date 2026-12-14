@@ -349,4 +349,20 @@ A.veredito('argus', 'perfeito', cita='2026-12-14T12:00:10.000Z')
 _C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
 v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
 A.lida = _lida
+# F3 (dono 14/12 09:34): a CONVERSA DE ANTES — o leitor em dúvida, a resposta continua o TRABALHO da última conversa
+A.lida = lambda t, robo, quem='dono': None   # a dúvida do leitor (o veredito pelas palavras)
+_F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}},
+                        {'assunto': 'cumprimentar-f3', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
+_lig = leitor.ligado; leitor.ligado = lambda: True
+A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em='2026-12-14T12:10:00.000Z')
+v((A.em_aberto('argus') or {}).get('assunto') == 'conferir-uma-tela-f3', 'a resposta depois de um trabalho continua aquele trabalho')
+leitor.ligado = lambda: False
+v(A.em_aberto('argus') is None, 'sem o leitor (a falta dele, não a dúvida) nada é herdado')
+leitor.ligado = lambda: True
+A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em='2026-12-14T12:11:00.000Z')
+A.veredito('argus', 'muito bem')
+v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o leitor leu)')
+A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em='2026-12-14T12:12:00.000Z')
+v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
+leitor.ligado = _lig; A.lida = _lida
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

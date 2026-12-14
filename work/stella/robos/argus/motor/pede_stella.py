@@ -171,7 +171,8 @@ OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista �
 def _o_que_pede(mensagem):
     """o que o leitor leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o leitor (a nuvem)"""
     try:
-        sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus'); _o_que_pede.ficha = f
+        sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
+        _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus'); _o_que_pede.ficha = f   # F3: a dúvida continua o trabalho de antes
         return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
     except Exception as e:
         _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)
@@ -237,8 +238,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
-    _o_que_pede.erro = _o_que_pede.ficha = None; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
-    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o leitor não teve certeza'))
+    _o_que_pede.erro = _o_que_pede.ficha = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
+    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o leitor não teve certeza'))
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o leitor leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho
         p += ('\n\nO QUE A FRASE PEDE (o leitor entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
@@ -281,6 +282,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'),
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'herdou': _o_que_pede.herdou,
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

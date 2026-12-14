@@ -122,7 +122,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -131,6 +131,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq · Haiku…): o aprender com o uso só conta o que foi PENSADO
     if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
+    if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o leitor leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
@@ -175,11 +176,11 @@ def veredito(robo, texto_do_dono, cita=None):
         if c.get('veredito') is not None: return None
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
-        if v == 'bom' and c.get('gaveta') and c.get('pedido') and _ficha(fichas(), c['gaveta']):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO —
+        if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and _ficha(fichas(), c['gaveta']):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO —
             # a frase que o dono disse, entendida e aprovada, é mais um jeito de dizer aquela gaveta (o mesmo caminho do ensina_pronta: o nome da ficha);
             # o próximo treino do leitor lê (escola/treina.material)
             ficha(c['gaveta'], nomes=[re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')])
-        if v == 'ruim' and c.get('gaveta') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
+        if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do leitor. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
             A = fichas(); f = _ficha(A, c['gaveta'])
@@ -434,6 +435,20 @@ def _do_leitor(pergunta, robo, quem, M):
     f = M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']})))
     if f and _de_quem(f, robo) and _para(f, quem): return f
     leitor.entende._VIVO['ultima'] = leitor.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
+
+
+def em_aberto(robo, quem='dono'):
+    """A CONVERSA DE ANTES (F3, dono 14/12 09:34 "Sim"): a ficha do TRABALHO que a última conversa deixou aberto — o leitor ficou em dúvida na
+    resposta do dono ("Sim, é a tela de ajustes" depois de "se for a Ajustes, posso conferi-la") e ela continua aquele trabalho. Só com o
+    leitor LIGADO (a dúvida dele, não a falta dele) e só trabalho: uma conversa (um "bom dia") não prende a seguinte. Ponte até o F4 — quando
+    o leitor aprender a ler a frase junto com a conversa de antes, isto sai."""
+    try:
+        import leitor
+        if not leitor.ligado(): return None
+    except Exception: return None
+    C = casos(robo); c = C[-1] if C else {}
+    f = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
+    return f if f and f.get('categoria') == TRABALHO and _de_quem(f, robo) and _para(f, quem) else None
 
 
 def lida(pergunta, robo, quem='dono'):
