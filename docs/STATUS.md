@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | 0b: a ficha única de personalidade (estudo) | — |
 
 ## Fila
 
