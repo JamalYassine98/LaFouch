@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "C1: a entrega do leitor grava as gavetas (uma função só com o exame)",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797229067.754466,
+   "r": "C1 feita: treina.gavetas (uma função para o exame e a entrega); a entrega grava as gavetas de todas as línguas"
+  },
   {
    "t": 1797227136.7783496,
    "r": "parte B: o pacote do leitor pronto na nuvem (completa 3 partes, meia 2 partes + gavetas pt/es 15 MB, sha256 conferido ao juntar); falta a ponte do app (esta sessão não tem as ferramentas do PC)"
@@ -40,10 +42,6 @@
   {
    "t": 1797143613.6624794,
    "r": "treino completo do leitor (nuvem): 52,9% → 66,2% em português; modelo fora do projeto, ainda não ligado"
-  },
-  {
-   "t": 1797133391.1644018,
-   "r": "v696 publicado no Teste (opção A, piscada, teclado, 1 e 0); o rosto vivo do Argus no PC"
   }
  ],
  "leu": 1797228872.8876204,
