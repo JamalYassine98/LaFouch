@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-112422-359": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O treino do leitor na placa foi pedido de novo, desta vez com a versão oficial do código, e o pedido foi aceito. O número é estudo-1797258295872. — TÉCNICO: O olho esboco (sonnet) rodou `estuda.pede` com o commit `bfcec98d54f91d7ea66944cd145befa1b37cba05` (o do main), script `work/stella/escola/treina.py tudo`, matéria `leitor`. A saída foi o id `estudo-1797258295872`, sem erro nem recusa, e nenhum arquivo foi alterado. Não confirmei se o estudo começou a rodar na placa. A conferência por código (`confere.py`) ficou reprovada: \"resposta não apoiada na fonte\" (`estuda.py`). Ela não valida o id devolvido por um comando, então o id vem só do relato do olho. Dá para ver o andamento pela central ou pelo plantão.",
+ "fim": "2026-12-14 11:25:34",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/central/estuda.py)"
 }
