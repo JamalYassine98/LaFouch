@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-143054-966",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar (autorizado pelo dono): rode EXATAMENTE: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . Não mexa em nenhum arquivo. Responda só se o comando foi aceito.",
+ "commit": "9b296044ef5d0409d2e49e14e09d6c6e0daaf4ec",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 14:30:54",
+ "modelo": "haiku"
+}
