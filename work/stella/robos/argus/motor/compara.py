@@ -18,9 +18,18 @@ def borda_igual(a, b):
     A, B = _borda(a), _borda(b)
     return len(A) == len(B) and all(ca == cb and abs(la - lb) < BORDA_PONTOS for (la, ca), (lb, cb) in zip(A, B))
 CAMPOS = ('cor', 'fundo', 'borda', 'raio', 'letra')
-def _nome(p):
-    if p['tipo'] == 'icone': return 'ícone'
-    return '“%s”' % (p['texto'][:40] or p['tipo'])
+def _nome(p, junto=()):
+    """O NOME DA PEÇA como o dono a reconhece: o texto dela; a peça SEM texto (ícone, caixa) leva o texto mais perto na mesma tela — "ícone
+    perto de “Notificações”", "caixa em volta de “Chame pelo nome…”" (dono 14/12 08:16 "Sim": o Argus dizia "caixa sobrando, ícone sobrando")."""
+    if p['tipo'] != 'icone' and p['texto']: return '“%s”' % p['texto'][:40]
+    base = 'ícone' if p['tipo'] == 'icone' else p['tipo']
+    x, y, l, a = p['caixa']; cx, cy = x + l / 2, y + a / 2
+    T = [q for q in junto if q is not p and q['tipo'] != 'icone' and q.get('texto')]
+    if not T: return base
+    centro = lambda q: (q['caixa'][0] + q['caixa'][2] / 2, q['caixa'][1] + q['caixa'][3] / 2)
+    q = min(T, key=lambda q: (centro(q)[0] - cx) ** 2 + (centro(q)[1] - cy) ** 2); qx, qy = centro(q)
+    dentro = x <= qx <= x + l and y <= qy <= y + a
+    return '%s %s “%s”' % (base, 'em volta de' if dentro else 'perto de', q['texto'][:40])
 def _par(pl, ap):
     """Junta cada peça do retrato com a peça do app que é a MESMA coisa: mesmo tipo e mesmo texto (ícone: mesmo desenho), a mais perto."""
     livres = list(range(len(ap))); pares = []; faltam = []
@@ -38,21 +47,21 @@ def compara(pl_pecas, app_pecas, ruido=()):
     no app (no retrato, se ela falta no app): o relatório marca ali."""
     D = []; pares, faltam, sobram = _par(pl_pecas, app_pecas)
     rz = set(ruido)
-    for p in faltam: D.append((_nome(p), 'falta (está no retrato, não está no app)', p['caixa'], None, p['caixa']))
-    for q in sobram: D.append((_nome(q), 'sobra (está no app, não está no retrato)', None, q['caixa'], q['caixa']))
+    for p in faltam: D.append((_nome(p, pl_pecas), 'falta (está no retrato, não está no app)', p['caixa'], None, p['caixa']))
+    for q in sobram: D.append((_nome(q, app_pecas), 'sobra (está no app, não está no retrato)', None, q['caixa'], q['caixa']))
     desl = []
     for p, q in pares:
-        if (p['tipo'], p['texto'], tuple(p['caixa'])) in rz: D.append((_nome(p), 'não conferido (muda sozinho no app)', None, None, q['caixa'])); continue
+        if (p['tipo'], p['texto'], tuple(p['caixa'])) in rz: D.append((_nome(p, pl_pecas), 'não conferido (muda sozinho no app)', None, None, q['caixa'])); continue
         dx, dy = q['caixa'][0] - p['caixa'][0], q['caixa'][1] - p['caixa'][1]
         dw, dh = q['caixa'][2] - p['caixa'][2], q['caixa'][3] - p['caixa'][3]
-        if abs(dw) > TOL or abs(dh) > TOL: D.append((_nome(p), 'tamanho', p['caixa'][2:], q['caixa'][2:], q['caixa']))
-        if abs(dx) > TOL or abs(dy) > TOL: desl.append((p['caixa'][1], _nome(p), round(dx, 1), round(dy, 1), q['caixa']))
+        if abs(dw) > TOL or abs(dh) > TOL: D.append((_nome(p, pl_pecas), 'tamanho', p['caixa'][2:], q['caixa'][2:], q['caixa']))
+        if abs(dx) > TOL or abs(dy) > TOL: desl.append((p['caixa'][1], _nome(p, pl_pecas), round(dx, 1), round(dy, 1), q['caixa']))
         for c in CAMPOS:
             if c == 'borda' and borda_igual(p.get(c), q.get(c)): continue
-            if p.get(c) != q.get(c): D.append((_nome(p), c, p.get(c), q.get(c), q['caixa']))
+            if p.get(c) != q.get(c): D.append((_nome(p, pl_pecas), c, p.get(c), q.get(c), q['caixa']))
         if p['tipo'] == 'icone':
-            if p['icone']['geo'] != q['icone']['geo']: D.append((_nome(p), 'desenho do ícone diferente', None, None, q['caixa']))
-            if p['icone']['traco'] != q['icone']['traco'] or p['icone']['cor'] != q['icone']['cor']: D.append((_nome(p), 'traço/cor do ícone', (p['icone']['traco'], p['icone']['cor']), (q['icone']['traco'], q['icone']['cor']), q['caixa']))
+            if p['icone']['geo'] != q['icone']['geo']: D.append((_nome(p, pl_pecas), 'desenho do ícone diferente', None, None, q['caixa']))
+            if p['icone']['traco'] != q['icone']['traco'] or p['icone']['cor'] != q['icone']['cor']: D.append((_nome(p, pl_pecas), 'traço/cor do ícone', (p['icone']['traco'], p['icone']['cor']), (q['icone']['traco'], q['icone']['cor']), q['caixa']))
     # cascata: peças em ordem de cima para baixo; um mesmo (dx,dy) que continua até o fim vira UMA diferença
     desl.sort(); k = 0
     while k < len(desl):

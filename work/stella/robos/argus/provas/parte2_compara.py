@@ -54,5 +54,11 @@ with sync_playwright() as pw:
     D = compara.compara(e['temas']['escuro']['pecas'], app)
     tem = lambda t, o: any(x[0] == '“%s”' % t and o in x[1] for x in D)
     ok('esboço × app de hoje: mostra o que falta implementar', tem('IVA', 'falta') and tem('10%', 'falta') and tem('IVA · 10%', 'sobra'), '; '.join(x[0] + ' ' + x[1] for x in D[:4]))
+# a peça SEM texto leva o texto mais perto (dono 14/12 08:16: o Argus dizia "caixa sobrando, ícone sobrando")
+_t = lambda tx, cx: {'tipo': 'texto', 'texto': tx, 'caixa': cx}
+_A = [_t('Notificações', [20, 100, 120, 20]), _t('Chame pelo nome…', [40, 600, 200, 20]),
+      {'tipo': 'icone', 'texto': '', 'caixa': [10, 600, 20, 20], 'icone': {'geo': 'g', 'traco': 1, 'cor': 'c'}}, {'tipo': 'caixa', 'texto': '', 'caixa': [0, 590, 300, 40]}]
+_D = {x[0] for x in compara.compara(_A[:1], _A)}
+ok('peça sem texto: "ícone perto de …" e "caixa em volta de …" (o texto mais perto na mesma tela)', {'“Chame pelo nome…”', 'ícone perto de “Chame pelo nome…”', 'caixa em volta de “Chame pelo nome…”'} <= _D, str(_D))
 json.dump(R, open('/tmp/argus_p2.json', 'w'), ensure_ascii=False, indent=1)
 print('\n%d de %d ok' % (sum(1 for x in R if x[1]), len(R)))
