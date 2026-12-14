@@ -17,6 +17,9 @@
  "motores": {
   "argus-1213-230124-029": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa vivo da versão 705. Neste modo sem janela, o computador barrou os comandos necessários e ninguém pôde aprovar. Confirmei só que a versão publicada no Teste é mesmo a 705; nada foi gerado nem enviado. — TÉCNICO: A escada deu opus/muito para o olho RETRATOS. O olho parou no passo 1, porque até `git worktree list` pedia aprovação. Tentei daqui:",
+ "fim": "2026-12-13 23:04:43",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md)"
 }
