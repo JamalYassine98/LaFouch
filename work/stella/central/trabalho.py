@@ -24,6 +24,8 @@ OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20,
 # todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o
 # da nuvem (publicar-nuvem.yml, que publica também a loja real), o APK, o firebase/gcloud direto (o login do dono) e o push forçado ou
 # de apagar ficam em NUNCA — que vale mais que PODE.
+PUBLICA_REGRAS_TESTE = ('gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main '
+                        '-f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main')
 PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task = os OLHOS como ferramentas do Argus (dono 11/12; o nome muda conforme a versão do Claude Code)
         'Bash(python3:*)', 'Bash(node:*)', 'Bash(git status:*)', 'Bash(git diff:*)',
         'Bash(git log:*)', 'Bash(git show:*)', 'Bash(git add:*)', 'Bash(git commit:*)', 'Bash(ls:*)',
@@ -37,12 +39,15 @@ PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task',   # Agent/Task
         # e a NUVEM ajusta a PONTE do projeto de TESTE pelo robô dela (dono 08/12 noite, por escrito: "Autorizo a NUVEM no PC ajustar a
         # ponte do projeto de teste para aceitar o ramo app/atualiza-ao-vivo e disparar o robô configurar-teste; o oficial continua fechado")
         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/dispatches:*)',
-        'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs:*)']
+        'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs:*)',
+        # AS REGRAS DO TESTE (dono 14/12 09:52, por escrito: "Você devia publicar a regra, te dou autorização"): o robô da nuvem SÓ com este
+        # comando exato — regras, no TESTE, do main (sem curinga: nenhum outro o_que, onde ou ramo passa; a loja continua só com o dono)
+        'Bash(%s)' % PUBLICA_REGRAS_TESTE,
+        'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/runs:*)']
 NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origin --force:*)', 'Bash(git push origin -f:*)',
          'Bash(git push --force-with-lease:*)', 'Bash(git push origin --force-with-lease:*)',
          'Bash(git push origin +:*)', 'Bash(git push --delete:*)', 'Bash(git push origin --delete:*)', 'Bash(git push origin :*)',
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/promover-app.yml:*)',
-         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml:*)',
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml:*)',
          'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-windows.yml:*)',
          'Bash(gh api -X DELETE:*)', 'Bash(gh api -X PUT:*)', 'Bash(gh api -X PATCH:*)',
@@ -296,7 +301,7 @@ def instrucao(P, continua_=False, aberto=True):
             'NESTE MODO (sem janela, ninguém aprova comandos): trabalhe nesta pasta; o seu andamento vai no ramo %s (o plantão o envia). Você e os '
             'seus olhos fazem o trabalho inteiro de cada pedido, inclusive PUBLICAR NO TESTE quando o papel e o pedido mandam (git push SEM forçar do '
             'ramo do papel ou do main, e o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/'
-            'dispatches -f ref=<ramo>). NUNCA o OFICIAL (promover-app, publicar-nuvem, Hosting oficial, APK), push forçado, chaves, firebase '
+            'dispatches -f ref=<ramo>); as REGRAS da nuvem do teste só com o comando exato: %s. NUNCA o OFICIAL (promover-app, publicar-nuvem da loja, Hosting oficial, APK), push forçado, chaves, firebase '
             'nem gcloud direto — o que precisar disso, pare e diga "precisa do dono: <o quê>". Não rode '
             'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
@@ -305,7 +310,7 @@ def instrucao(P, continua_=False, aberto=True):
             'esperar os outros), escreva a linha dele, assim: ' if aberto else 'No fim, escreva UMA linha por pedido, assim: ') + (
             '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, até 2 frases, em português simples, sem caminhos de arquivo, git nem termos '
             'técnicos> — TÉCNICO: <o que fez, o que mudou (arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — é ela que '
-            'volta a quem pediu (o dono lê a parte dele).')) % (pedidos, ramo(P[0])))
+            'volta a quem pediu (o dono lê a parte dele).')) % (pedidos, ramo(P[0]), PUBLICA_REGRAS_TESTE))
 
 
 def _conta(pasta, P, info, log='', por=None):
