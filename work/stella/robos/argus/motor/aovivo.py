@@ -8,11 +8,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Liga sozinho nas rodadas de verdade (ARGUS_PLANTAO=1, posto pela montagem no PC e na nuvem); provas e testes não escrevem nada.
 # ARGUS_AOVIVO=0 desliga. No emulador do Firebase (FIRESTORE_EMULATOR_HOST + FIREBASE_STORAGE_EMULATOR_HOST) não pede crachá.
 # Uma queda da nuvem NUNCA derruba a conferência: o ao vivo só fala; se não consegue, cala e tenta de novo no próximo sinal.
-import os, re, io, json, glob, time, base64, shutil, tempfile, threading, contextlib, subprocess, urllib.request, urllib.error, urllib.parse
+import os, io, json, glob, time, base64, shutil, tempfile, threading, contextlib, urllib.request, urllib.error, urllib.parse
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
 PROJETO, BUCKET = 'lafouch-teste', 'lafouch-teste.firebasestorage.app'   # só existe no teste (a loja nunca recebe)
-PORTA = 'https://southamerica-east1-lafouch-teste.cloudfunctions.net/stellaPasse'
-CONTA = 'stella-pc@lafouch-teste.iam.gserviceaccount.com'
 SINAL_S = 2.0          # no máximo 1 escrita a cada 2 s (junta os passos)
 FOTO_W = 610           # metade do retrato (1221 = 407 × 3): cabe folgado nos 400 KB do Storage
 _ULT = {}              # o último estado escrito de cada frente (o selo sai com os números da última fila)
@@ -36,39 +34,23 @@ def _post(url, corpo, cab=None, dados=None, metodo='POST', tempo=20):
     with urllib.request.urlopen(q, timeout=tempo) as r: return json.loads(r.read() or b'{}')
 
 
-def _chave_publica():
-    """A chave pública do app de teste (a mesma que o app usa para entrar): lida do próprio app, um lugar só."""
-    m = re.search(r"NUVEM_TESTE\s*=\s*\{\s*p:\s*'lafouch-teste',\s*k:\s*'([^']+)'", open(os.path.join(R, 'src', 'nucleo', 'canal.js'), encoding='utf-8').read())
-    if not m: raise RuntimeError('não achei a chave pública do teste em src/nucleo/canal.js')
-    return m.group(1)
-
-
-def _identidade():
-    """O token de identidade do Google para a conta stella-pc (o gcloud do PC já tem o login do dono; do Ubuntu, pela ponte do Windows)."""
-    a = ['auth', 'print-identity-token', '--impersonate-service-account=' + CONTA, '--audiences=' + PORTA, '--include-email']
-    cmd = (['cmd.exe', '/c', 'gcloud'] if os.path.exists('/mnt/c/Windows') else ['gcloud']) + a
-    # bytes: o cmd.exe do Windows fala na página de código dele (os avisos do gcloud em português quebravam o utf-8); o token é ASCII
-    t = subprocess.run(cmd, capture_output=True, timeout=60, cwd='/tmp' if os.path.isdir('/tmp') else None).stdout.decode('ascii', 'ignore').strip()
-    if not t: raise RuntimeError('o gcloud não deu o token de identidade')
-    return t
-
-
 def _fingido(claims):   # só no emulador: o emulador aceita um login sem assinatura (nunca vale na nuvem de verdade)
     b = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip('=')
     return b({'alg': 'none', 'typ': 'JWT'}) + '.' + b(dict(claims, sub=claims['user_id'], iat=int(time.time()), exp=int(time.time()) + 3600, aud=PROJETO, iss='https://securetoken.google.com/' + PROJETO)) + '.'
 
 
 def login():
-    """O login do Argus (o crachá trocado por login do Firebase), guardado só na memória e renovado antes de vencer."""
+    """O login do Argus: o MESMO crachá da ponte (central/ponte_stella.cracha — a conta do PC mora na casa da Stella desde 12/12; a conta
+    antiga deste arquivo não existia mais e o ao vivo não escrevia: mesa 14/12 10:26, "câmera não funciona"). Guardado só na memória."""
     if _LOGIN.get('ate', 0) > time.time() + 120: return _LOGIN['id']
     if emulador():
         _LOGIN.update(id=_fingido({'user_id': 'robo-argus-pc', 'robo': 'argus', 'onde': 'pc', 'ate': int(time.time() * 1000) + 6 * 3600e3}), onde='pc', ate=time.time() + 3000)
         return _LOGIN['id']
-    c = _post(PORTA, {'robo': 'argus', 'token': _identidade()})
-    if not c.get('ok'): raise RuntimeError('a porta do crachá recusou: %s' % c.get('motivo'))
-    s = _post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + _chave_publica(), {'token': c['token'], 'returnSecureToken': True})
-    _LOGIN.update(id=s['idToken'], onde=c['onde'], ate=time.time() + int(s.get('expiresIn', 3600)))
-    return _LOGIN['id']
+    sys.path.insert(0, casa.central()); import ponte_stella
+    t = ponte_stella.cracha('argus')
+    c = json.loads(base64.urlsafe_b64decode(t.split('.')[1] + '=' * (-len(t.split('.')[1]) % 4)))   # o que o crachá diz (onde: pc ou nuvem)
+    _LOGIN.update(id=t, onde=c.get('onde', 'pc'), ate=min(time.time() + 3000, c.get('exp', time.time() + 3000)))
+    return t
 
 
 # ── a escrita (o formato do Firestore REST) ──────────────────────────────────────────────────────────────────────────────────────
