@@ -26,10 +26,24 @@ def base(robo, pergunta='', teto=None):
     m = do_mapa(pergunta); mapa = ['\nO QUE O DONO APROVOU SOBRE ISSO (o mapa):\n' + m] if m else []
     if teto:   # escolhe pela importância, mostra na ordem de sempre
         cabe, n = set(), 0
-        for b in perto + fr + mapa + fg:   # a lição da pergunta → quem o robô é → o mapa → o de sempre de todos
+        for b in fr[:1] + perto + fr[1:] + mapa + fg:   # QUEM O ROBÔ É e o que ele sabe fazer (o texto fixo da seção) nunca fica de fora (14/12) → a lição da pergunta → o resto dele → o mapa → o de sempre de todos
             if n + len(b) + 1 <= teto: cabe.add(b); n += len(b) + 1
         fixo, perto, mapa = [b for b in fixo if b in cabe], [b for b in perto if b in cabe], [b for b in mapa if b in cabe]
     return ('\n'.join(fixo + perto).strip() + ('\n' + mapa[0] if mapa else '')).strip()
+
+
+FERRAMENTAS = re.compile(r'(?m)^- Ferramentas:\s*(.+)$')
+
+
+def ferramentas(robo):
+    """AS FERRAMENTAS DO ROBÔ, num lugar só (dono 14/12 02:37: "aprovado" — antes em quatro lugares: a lista das consultas inteira para
+    todos, o caderno desatualizado e o texto fixo da pergunta): a linha "- Ferramentas:" da seção dele na BASE.md → os nomes, na ordem.
+    As consultas são as de cerebro/fonte/ferramentas.py (o `quais`); os gestos valem só para quem tem corpo (casa.CORPOS)."""
+    try: t = open(pasta('BASE.md'), encoding='utf-8').read()
+    except OSError: return []
+    sec = next((p.split('\n', 1)[1] for p in re.split(r'(?m)^## +', t)[1:] if p.split('\n', 1)[0].strip().lower() == robo and '\n' in p), '')
+    m = FERRAMENTAS.search(sec.split('\n###', 1)[0])
+    return [w for w in re.findall(r'[a-z_]+', m.group(1).split('(')[0].lower()) if w != 'gestos'] if m else []
 
 
 def _blocos(secao, pergunta, n=5):

@@ -171,6 +171,7 @@ OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista �
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
+    quais = [n for n in caderno.ferramentas('argus') if n in ferramentas.FERRAMENTAS] or None   # AS DA FICHA DELE (o caderno, 14/12): só elas
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     p = ('%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono: "%s".\nResponda como o Argus, na língua da mensagem (português ou '
@@ -181,15 +182,14 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, chame a sessão, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
-         'diferente. O QUE VOCÊ JÁ FAZ: ler a tela do SEU aparelho (o LaFouch Teste do Argus, que o dono vê pela tua câmera — nunca o '
-         'celular dele), conversar, TOCAR quando o dono MANDAR ("acao": {"faz": "toca", "texto": "<o texto do botão>"}, e diga '
-         'em "resposta" o que vai tocar), avisar e chamar as sessões (abaixo). O QUE NÃO FAZ AQUI NA CONVERSA: mudar o app de verdade (isso é da '
-         'sua sessão no PC — a ÚLTIMA ferramenta, abaixo) e ensinar — diga isso numa frase, sem inventar motivo. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
+         'diferente. O QUE VOCÊ SABE FAZER é a linha "Ferramentas" do caderno, acima (a sua ficha: o que não está lá, você não faz — diga '
+         'isso numa frase, sem inventar motivo); abaixo, o jeito de pedir cada uma. TOCAR só quando o dono MANDAR ("acao": {"faz": "toca", '
+         '"texto": "<o texto do botão>"}, e diga em "resposta" o que vai tocar), na tela do SEU aparelho (nunca o celular dele). A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '
          '%s'
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
-         'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
+         'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista(quais) + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
          '(nunca chute). AVISAR UMA SESSÃO (um recado do dono: "avisa a Esboço que…"): ponha {"recado": {"sessao": '
          '"<SESSÃO>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei a <SESSÃO>, senhor.", "certeza": 0.9} — o recado vai na '
@@ -225,8 +225,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # FATOS + o rascunho dele e DECIDE, começando no degrau que a rota escolhe (11/12: o modelo de pensar do PC saiu da conversa)
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
-    for c in ferramentas.antecipa(mensagem):   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)
-        n_cons[0] += 1; res = ferramentas.consulta(c, 'argus'); achou.append(res); caminho.append('pré-consulta %s "%s"' % (c['onde'], c['busca'][:40]))
+    for c in [c for c in ferramentas.antecipa(mensagem) if not quais or c['onde'] in quais]:   # a PRÉ-CONSULTA: a pergunta comum já chega com o fato (cada uma conta como uma consulta)
+        n_cons[0] += 1; res = ferramentas.consulta(c, 'argus', quais); achou.append(res); caminho.append('pré-consulta %s "%s"' % (c['onde'], c['busca'][:40]))
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c['onde'], c['busca'][:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda com isto, ou peça mais UMA consulta se ainda faltar.'))
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
@@ -235,7 +235,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
-        n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus')
+        n_cons[0] += 1; c = j['consulta']; res = ferramentas.consulta(c, 'argus', quais)
         achou.append(res); caminho.append('consultou %s "%s"' % (c.get('onde'), str(c.get('busca') or '')[:40]))
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))
