@@ -180,3 +180,7 @@ lixo da fila) · o Argus no PC usa a mesma decisão de motor de cada parte (trab
 · gavetas 2: O PLACAR COM UMA PORTA SÓ (placar.anota com várias linhas numa gravação; guarda.acrescenta aceita várias; o grava só traduz a
 prova; o estudo deixou de gravar uma por vez). Achados para depois: o veredito pela lista de palavras (BOM/RUIM → o leitor, parte C); a tarefa
 simples acorda a sessão inteira do Argus (parte D); as provas com a nuvem de mentira gravam a cópia no endereço real da caixa.
+DECIDIDO · os PLANOS (dono 14/12 01:48: "vamos deixar para quando o Argus realmente estiver completo"): ficam no git por enquanto — é a porta
+que todos alcançam (as sessões não têm o crachá da casa). O passo 4 das gavetas sai da lista. PARA QUANDO O ARGUS ESTIVER COMPLETO: os planos
+atrás da porta blindada (a guarda) + o HISTÓRICO no porteiro (o livro de registro: só as linhas que mudaram, com data e robô, no PC) + o corpo
+da nuvem puxando o main ao acordar (hoje lê os planos da imagem, talvez atrasados).
