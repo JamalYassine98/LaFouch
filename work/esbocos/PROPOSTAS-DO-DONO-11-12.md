@@ -1413,3 +1413,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > "Fênix, a ESBOCO arrumou a escola em 13/12: o material do leitor foi para work/stella/escola/leitor/colheita, o treina.py para work/stella/escola, e os 21 estudos do ouvido e o material deles para work/stella/escola/voz/estudos. Os caminhos estão atualizados no seu cartão. Pode testar: (1) medir.py e treina.py piloto, com as notas iguais às de antes; (2) um estudo da voz pelo PC no lugar novo; (3) o gabarito do robô para a prova do robotico; (4) um lugar fixo para o leitor treinado."
 > posso te consultar algo importante?
 > os estudos novos, agora alimentam TUDO da STELLA? ou só o "leitor", só responde
+> me passa esses detalhes para eu elaborar com a outra sessão por favor
