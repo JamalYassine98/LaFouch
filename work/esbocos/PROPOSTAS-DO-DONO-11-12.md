@@ -1435,3 +1435,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > (print: D:\Stella\escola\leitor com a pasta escola-leitor-pequenos e as 3 partes) isso é correto ne?
 > ainda fecha intanstaneo
 > (print: certutil na escola = 762d967591248c5b2bbc3e3a05fd645ab952636168ec0ddde2b9f2613b3c6a5a — confere)
+> (print da pasta da escola, sem as partes) quais eu posso excluir?
