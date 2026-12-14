@@ -100,7 +100,7 @@ def motivos(agora=None, quais=None):
 
 
 def conversa_guardada(pasta=None):
-    """QUEM ATENDEU ANOTA (dono 10/12 12:26): uma conversa acabou de ser guardada nos casos → a lista do que ela não sabe e os exercícios,
+    """QUEM ATENDEU ANOTA (dono 10/12 12:26): uma conversa acabou de ser guardada (com o caso, na conversa — 14/12) → a lista do que ela não sabe e os exercícios,
     na hora, no corpo que atendeu (PC ou nuvem). pasta = a caixa do aprendizado de quem atendeu (a mesma dos casos)."""
     with _TRAVA_LISTA:
         if pasta and estudo.PASTA != pasta: estudo.PASTA = pasta

@@ -32,9 +32,9 @@ ES = {'resposta': 'Señor, veo el Inicio.', 'fatos': [{'diz': 'respondo en espa�
 escada.pensa, V = falsa(ES); r = P.conversa('Argus, ¿qué ves en la pantalla?', 'inicio', ['Início'], [])
 caso('a resposta em espanhol chega como veio', r['texto'] == 'Señor, veo el Inicio.', r)
 caso('a pergunta pede a fonte de cada fato e proíbe inventar botão, número e causa', 'PENSE ANTES' in V[0] and 'Não invente' in V[0])
-aprende.PASTA = tempfile.mkdtemp()
+aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
 import guarda; guarda.NUVEM = guarda.SoCopia()
 aprende.caso('argus', MSG, 'ajustes', 'É a atualização 5.2, senhor.', estranhos=[{'diz': 'a atualização 5.2 tirou a permissão', 'fonte': 'tela'}])
-c = aprende._le('casos.jsonl')[-1]
+c = aprende.casos('argus')[-1]
 caso('o caso estranho fica marcado PARA ESTUDO no aprendizado', c.get('estudar') == [{'diz': 'a atualização 5.2 tirou a permissão', 'fonte': 'tela'}], c)
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

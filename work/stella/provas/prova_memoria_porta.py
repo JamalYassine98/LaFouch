@@ -14,7 +14,7 @@ class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); aprende.PASTA = tempfile.mkdtemp(); guarda._VISTO.clear()
+guarda.NUVEM = NuvemMentira(); aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); guarda._VISTO.clear()
 T = tempfile.mkdtemp(); indice.ONDE = T; indice.ARQ = os.path.join(T, 'indice.json'); indice.CASA_MD = os.path.join(T, 'casa-licoes.md'); indice._I = None
 guarda.NUVEM.grava('stellaAprendizado', 'licoes', [
     {'robo': 'titan', 'toca': ['conferencia'], 'texto': 'O câmbio do dia vem da Lamoneda às 9h; antes disso vale o de ontem (zorbatex).', 'de': 'dono', 'estado': 'aprovada', 'fonte': 'dono 08/12'},

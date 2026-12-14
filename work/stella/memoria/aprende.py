@@ -5,7 +5,8 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 # a máquina onde ela está (PC ou nuvem) guarda a cópia em <central>/aprendizado.
 #   PARTE 1 · O DIÁRIO DE CASOS: cada pedido do dono vira um caso (o pedido, a tela, o que ele respondeu, o que a mão fez, o resultado)
 #             e a mensagem seguinte do dono dá o VEREDITO (bom / ruim). Ao responder, ele relê os casos parecidos que deram certo
-#             (e os que deram errado, para não repetir).
+#             (e os que deram errado, para não repetir). O caso MORA NA CONVERSA (a gaveta CONVERSAS, dono 14/12: memoria/conversa.py —
+#             a fala do robô leva o caso); até 14/12 era o caderno stellaAprendizado/casos, que repetia o pedido e a resposta.
 #   PARTE 2 · "Argus, aprende: …" / "Argus, esquece: …" — o dono ensina e desensina direto (a lição dele já nasce aprovada).
 #   PARTE 3 · a lição DELE: um caso que deu errado vira um rascunho de lição escrito pelo próprio Argus (a Stella pensa), que fica
 #             PENDENTE — não vale nada até o dono dizer "Argus, aprova" (ou "recusa"). O que o dono aprova passa a valer sempre.
@@ -114,15 +115,29 @@ def _entende(pergunta): return set(_entende_lista(pergunta))
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None):
-    """um pedido do dono e o que aconteceu. resultado = o que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app.
-    estranhos = o que a conferência não achou na fonte (pensar e conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
-    c = {'id': '%s-%d' % (robo, int(time.time() * 1000)), 'robo': robo, 'em': em or time.strftime('%Y-%m-%dT%H:%M:%S'), 'pedido': (pedido or '')[:300],
-         'tela': tela, 'resposta': (resposta or '')[:300], 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
+def _conversa():
+    """a gaveta CONVERSAS (memoria/conversa.py), ao lado — NA MESMA CAIXA: a caixa de quem chamou é <caixa>/aprendizado, a conversa é
+    <caixa>/memoria (a prova que passa uma caixa de mentira nunca lê nem escreve a conversa de verdade)."""
+    import conversa
+    if PASTA: conversa.PASTA = os.path.join(os.path.dirname(PASTA), 'memoria')
+    return conversa
+
+
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao'):
+    """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
+    que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
+    conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
+    agora = time.time(); c = {'id': '%s-%d' % (robo, int(agora * 1000)), 'tela': tela, 'acao': acao, 'resultado': (resultado or '')[:200], 'veredito': None}
     if estranhos: c['estudar'] = list(estranhos)[:6]
     if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq · Haiku…): o aprender com o uso só conta o que foi PENSADO
     if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
-    _soma('casos.jsonl', c); return c['id']
+    em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
+    _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
+
+
+def casos(robo=None):
+    """os casos (os de um robô, ou os de todos os que conversam — casa.CORPOS), na ordem: {id, robo, em, pedido, resposta, tela, acao, resultado, veredito…}"""
+    return sorted((c for r in ([robo] if robo else casa.CORPOS) for c in _conversa().casos(r)), key=lambda c: c.get('em') or '')
 
 
 BOM = ('exatamente', 'excelente', 'perfeito', 'muito bem', 'isso mesmo', 'isso aí', 'certo', 'ótimo', 'otimo', 'parabéns', 'gostei', 'maravilha')
@@ -143,11 +158,9 @@ def veredito(robo, texto_do_dono):
     """a mensagem do dono logo depois de um caso dá o veredito do ÚLTIMO caso dele ainda sem veredito (uma vez só)."""
     v = julga(texto_do_dono)
     if not v: return None
-    C = _le('casos.jsonl')
-    for c in reversed(C):
-        if c.get('robo') != robo: continue
+    for c in reversed(casos(robo)):
         if c.get('veredito') is not None: return None
-        c['veredito'], c['porque'] = v, (texto_do_dono or '')[:200]; _grava('casos.jsonl', C)
+        _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
         return v
     return None
@@ -157,7 +170,7 @@ def exemplos(robo, pergunta, n=3):
     """os casos PARECIDOS (palavras do pedido em comum) com veredito: os bons como exemplo a seguir, os ruins como erro a não repetir."""
     q = palavras(pergunta)
     if not q: return ''
-    C = [c for c in _le('casos.jsonl') if c.get('robo') == robo and c.get('veredito') in ('bom', 'ruim')]
+    C = [c for c in casos(robo) if c.get('veredito') in ('bom', 'ruim')]
     nota = lambda c: len(q & palavras(c.get('pedido')))
     melhores = [c for c in sorted(C, key=nota, reverse=True)[:n] if nota(c) > 0]
     linhas = []
@@ -288,7 +301,7 @@ def comando(robo, texto):
 
 # ── parte 3 · a lição dele, pendente até o dono aprovar ──────────────────────────────────────────────────────────────────────
 def ultimo_ruim(robo):
-    C = [c for c in _le('casos.jsonl') if c.get('robo') == robo and c.get('veredito') == 'ruim']
+    C = [c for c in casos(robo) if c.get('veredito') == 'ruim']
     return C[-1] if C else None
 
 
@@ -318,7 +331,7 @@ def decide(robo, texto):
     L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
     sim = None
     if not m and pend and pend[-1].get('de') == 'uso' and SIM_NAO.match(texto or ''):   # o "guardo?" que ACABEI de fazer: "sim"/"não" bastam
-        C = [c for c in _le('casos.jsonl') if c.get('robo') == robo]
+        C = casos(robo)
         if C and C[-1].get('id') == pend[-1].get('caso'): sim = not SIM_NAO.match(texto).group(1).lower().startswith('n')
     if not m and sim is None: return None
     if not pend: return 'Não há lição minha esperando o senhor.'
@@ -647,7 +660,7 @@ def aprende_do_uso(robo, pedido):
     """chamada depois de cada caso → a lição nova (dict) se ESTA pergunta acabou de virar resposta da memória; None se ainda não."""
     k = _pedido(pedido)
     if not k: return None
-    C = [c for c in _le('casos.jsonl') if c.get('robo') == robo]
+    C = casos(robo)
     if any(c.get('veredito') == 'ruim' and _pedido(c.get('pedido')) == k for c in C): return None
     vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') != 'Memória']
     U = vezes[-APRENDE_EM:]

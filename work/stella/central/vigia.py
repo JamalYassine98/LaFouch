@@ -356,7 +356,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(QUEM.lower(), texto, tl, rp.get('texto'), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau'), juntou=rp.get('juntou'))
+                ap.caso(QUEM.lower(), texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau'), juntou=rp.get('juntou'), lugar=lugar)   # o caso vai à CONVERSA (14/12), com o que ele disse
                 nova = ap.aprende_do_uso(QUEM.lower(), texto)   # respondi igual em 3 ocasiões e o dono não reclamou: da próxima vez sai da memória
                 if nova and nova.get('estado') == 'pendente':   # um fato que repeti: não guardo sozinho, pergunto (o silêncio não é aprovação)
                     diz('Senhor, a "%s" já respondi %d vezes "%s". Guardo essa resposta na memória? (sim ou não)' % (nova['pergunta'][:80], ap.APRENDE_EM, nova['resposta'][:200]))
@@ -365,7 +365,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
-        try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))
+        try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
         except Exception as e: log('memória: %s' % str(e)[:160])
 
 

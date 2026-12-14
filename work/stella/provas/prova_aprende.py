@@ -3,7 +3,7 @@ import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_
 import os, re, sys, tempfile
 R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'cerebro'), os.path.join(R, 'central')]
 import aprende as A
-A.PASTA = tempfile.mkdtemp()
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
 ok = 0; tot = 0
 def v(c, n):
     global ok, tot; tot += 1; ok += bool(c); print(('ok  ' if c else 'FALHA ') + n)
@@ -141,7 +141,7 @@ ponte_stella.CONVERSANDO[0] = time.time() + 100; importlib.reload(ponte_stella)
 v(ponte_stella.espera() == 3, 'a ponte que se carrega de novo a cada volta NÃO esquece que está conversando (a espera fica 3 s, não 15)')
 v('ponte_stella' not in vigia.quem_sou().split('disco')[-1] or 'Todo o meu código' in vigia.quem_sou(), 'a ponte recarregada não é mais denunciada como velha')
 # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59): o dono ensina a resposta pronta; a conversa pergunta à memória antes de pensar
-A.PASTA = tempfile.mkdtemp(); CXm = os.path.dirname(A.PASTA) if False else tempfile.mkdtemp(); A2 = vigia._aprende(CXm)
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); CXm = os.path.dirname(A.PASTA) if False else tempfile.mkdtemp(); A2 = vigia._aprende(CXm)
 r = A2.comando('argus', 'Argus, resposta: bom dia = Bom dia, senhor.')
 v(r.startswith('Aprendi') and A2.pronta('argus', 'Bom dia Argus')['resposta'] == 'Bom dia, senhor.', '"Argus, resposta: bom dia = Bom dia, senhor." — o dono ensina a resposta pronta')
 A2.comando('argus', 'resposta: bom diaa = Bom dia, senhor.'); A2.comando('argus', 'resposta: buen dia = Bom dia, senhor.')
@@ -180,10 +180,11 @@ v(A.por_extenso('Kd você?') == 'cade você?' and A.por_extenso('Vc ta no pc ou 
 viu = []; F = []; vigia.atende('Argus, kd vc hj?', '2026-12-10T14:20:00Z', [], F.append, tempfile.mkdtemp(), lambda t: None, pensa=lambda m, *a: (viu.append(m), {'texto': 'ok', 'degrau': 'Groq'})[1])
 v(viu == ['Argus, cade voce hoje?'], 'o cérebro recebe "cade voce hoje?" quando o dono escreve "kd vc hj?"')
 # APRENDER COM O USO (dono 10/12 11:30: "verificar por que ele não está 'aprendendo' e usando a própria memória")
-A.PASTA = tempfile.mkdtemp(); CXu = tempfile.mkdtemp(); vigia._APRENDE = None if hasattr(vigia, '_APRENDE') else None
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); CXu = tempfile.mkdtemp(); vigia._APRENDE = None if hasattr(vigia, '_APRENDE') else None
 pensou = []
-def conv(t, resp, deg='Groq', em='2026-12-11T09:00:00Z'):
-    F = []; R = vigia.atende(t, em, [], F.append, CXu, lambda x: None, pensa=lambda *a: (pensou.append(t), {'texto': resp, 'degrau': deg})[1]); return ' '.join(F), R.get('degrau')
+import itertools; _MOMENTO = itertools.count(1)   # cada mensagem tem o seu momento (como no app): o caso é guardado pelo momento (14/12)
+def conv(t, resp, deg='Groq', em=None):
+    em = em or '2026-12-11T09:%02d:%02d.000Z' % divmod(next(_MOMENTO), 60); F = []; R = vigia.atende(t, em, [], F.append, CXu, lambda x: None, pensa=lambda *a: (pensou.append(t), {'texto': resp, 'degrau': deg})[1]); return ' '.join(F), R.get('degrau')
 ap = vigia._aprende(CXu); A3 = ap
 v(conv('Argus, boa noite', 'Boa noite, senhor.')[1] == 'Groq' and conv('Argus, abre as peças', 'Não achei.')[1] and conv('boa noite argus', 'Boa noite, senhor.')[1] == 'Groq', 'duas vezes: ainda pensa')
 v(not A3.aprendidas('argus'), 'com duas vezes nada foi aprendido')
@@ -221,7 +222,7 @@ for i, ver in enumerate(('aaa111', 'bbb222', 'ccc333')):
 U = [l for l in A3.aprendidas('argus') if '{' in l['resposta']]
 v(len(U) == 1 and U[0]['resposta'] == '{onde estou}', '"kd tu?" respondido três vezes com o fato do corpo (versões diferentes) é aprendido como resposta VIVA {onde estou}, não como texto parado: %s' % [l['resposta'] for l in U])
 r5 = conv('Argus, cade tu', '(pensou)'); v(r5[1] == 'Memória' and r5[0] == Fm.viva('onde estou', 'argus'), 'e a próxima sai da memória com o fato DESTE instante')
-v(all(c.get('degrau') for c in A3._le('casos.jsonl')[-3:]), 'o caso guarda quem respondeu (Memória · Groq…)')
+v(all(c.get('degrau') for c in A3.casos('argus')[-3:]), 'o caso guarda quem respondeu (Memória · Groq…)')
 # O PROFESSOR (dono 10/12 11:58): a sessão ensina pelo MESMO caminho do dono, marcada de='professor', com a fonte
 A3.ficha('apresentação', 'argus', nomes=['apresentar', 'apresento'])
 lp = A3.ensina('argus', 'Quando o dono apresenta alguém, é conversa: cumprimente a pessoa e diga quem você é em uma frase.', de='professor', assunto='apresentação', fonte='caso: "Quero lhe apresentar a minha mãe"')
@@ -231,7 +232,7 @@ A3.ensina('argus', 'Quando o dono apresenta alguém, é conversa: cumprimente a 
 v(sum(1 for l in A3._le('licoes.jsonl') if l.get('de') == 'professor') == 1, 'ensinada de novo: troca, não duplica')
 v(A3.comando('argus', 'Argus, esquece: quando o dono apresenta alguém').startswith('Esqueci'), 'o dono tira a lição do professor com o "esquece" de sempre')
 # OS LIVROS PASSAM PARA A MEMÓRIA (dono 10/12 12:15: as páginas eram "um manual na gaveta")
-A.PASTA = tempfile.mkdtemp(); LV = tempfile.mkdtemp()
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); LV = tempfile.mkdtemp()
 open(os.path.join(LV, '01-gente.md'), 'w', encoding='utf-8').write('# O JEITO COM GENTE (de todos)\n_Um conhecimento._\n_Ofício: todos — livro._\n\n- Com PESSOAS (a mãe do dono, um cliente): educado e caloroso, sem pedir dados.  _(fonte: caso mae)_\n- Quem reclama quer ser ouvido antes de ser corrigido.  _(fonte: professor)_\n')
 open(os.path.join(LV, '02-caminhos.md'), 'w', encoding='utf-8').write('# OS CAMINHOS\n_Um conhecimento._\n\n- O caminho da tela de Despesas é pelo menu.  _(fonte: código)_\n')
 r1 = A.le_livros(LV); Lv = A._le('licoes.jsonl')
@@ -248,7 +249,7 @@ r3 = A.le_livros(LV); Lv = A._le('licoes.jsonl')
 v(r3['novas'] == 1 and r3['sairam'] == 1 and any(l['texto'].endswith('caloroso e breve.') and l['estado'] == 'aprovada' for l in Lv) and any('sem pedir dados' in l['texto'] and l['estado'] == 'aposentada' for l in Lv), 'a linha MUDOU no livro: entra a nova e a velha sai de uso (guardada como aposentada)')
 # A VARIAÇÃO E O PESO (dono 12/12 05:48 "Concordo", a colheita valendo — parte 1): várias respostas que servem → sorteia, nunca a mesma da
 # última vez; conferir não conta uso; a reclamação desfaz a que SAIU de verdade; e o mapa da memória só se refaz quando o caderno muda
-A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear()
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear()
 for r in ('Boa tarde, senhor.', 'Boa tarde! Às ordens.', 'Boa tarde, senhor. Pode falar.'): A.ensina_pronta('argus', 'boa tarde', r, de='uso')
 saiu = [A.pronta('argus', 'Boa tarde Argus')['resposta'] for _ in range(40)]
 v(all(a != b for a, b in zip(saiu, saiu[1:])), 'a memória nunca repete a resposta da última vez')
@@ -270,17 +271,17 @@ v(J(['Olá, senhor.', 'Bom dia, senhor.'], {}) == 'Olá, senhor.', 'pedaço que 
 v(J(['Hola, señor.', 'Estou no PC, senhor.'], {}) is None and J(['Bom dia, senhor.'], {'lingua': 'es'}) is None, 'línguas misturadas: a memória não responde (vai pensar)')
 v(J(['¡Hola, señor!', 'aquí estoy, señor'], {'lingua': 'es'}) == '¡Hola, señor! Aquí estoy.', 'em espanhol também; cada pedaço uma frase inteira')
 v(J(['Pois não, senhor, estou aqui.', 'Senhor, o pedido saiu.'], {}) == 'Pois não, senhor, estou aqui. O pedido saiu.' and J('O senhor quer o relatório?') == 'O senhor quer o relatório?', 'só o "senhor" que CHAMA sai; o "o senhor" da frase fica')
-A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear(); A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.'); A.ensina_pronta('argus', 'tudo bem', 'Tudo bem, senhor. E o senhor?')
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear(); A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.'); A.ensina_pronta('argus', 'tudo bem', 'Tudo bem, senhor. E o senhor?')
 r = A.pronta('argus', 'Bom dia, tudo bem?')
 v(r and r['resposta'] == 'Bom dia, senhor. Tudo bem. E o senhor?' and r['juntou'] == ['Bom dia, senhor.', 'Tudo bem, senhor. E o senhor?'], 'a memória responde juntando (%s)' % (r or {}).get('resposta'))
 v(A.pronta('argus', 'Hola, tudo bem?') is None, 'pergunta em espanhol não leva resposta pronta em português')
 A.caso('argus', 'Bom dia, tudo bem?', 'inicio', r['resposta'], degrau='Memória', juntou=r['juntou'])
-v(A._le('casos.jsonl')[-1].get('juntou') == r['juntou'], 'o caso guarda os pedaços juntados (o veredito do dono vira o gabarito da junção)')
+v(A.casos('argus')[-1].get('juntou') == r['juntou'], 'o caso guarda os pedaços juntados (o veredito do dono vira o gabarito da junção)')
 F = []; vigia.atende('Argus, tudo certo?', '2026-12-12T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Pode contar comigo, senhor.', 'degrau': 'Groq'})
 v(F == ['Tudo certo, senhor. Pode contar comigo.'], 'a fala do MOTOR também passa pela junção (%s)' % F)
 # A COLHEITA NA MEMÓRIA (dono 12/12): o filtro "de quem é" (o ofício, aprovado 10/12) agora também nas FICHAS; o "para quem"; e duas fichas que
 # casam as MESMAS palavras são um pedaço só — a resposta do dono entra no sorteio com as colhidas (fala 330), nunca duas respostas coladas
-A.PASTA = tempfile.mkdtemp(); A._ULTIMA.clear()
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear()
 A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.')
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia', 'bom dia, {robo}'], 'respostas': ['Bom dia! Às ordens, senhor.']}},
          {'area': 'lulinet', 'lingua': 'es', 'para': 'cliente', 'situacao': 'cliente-saluda', 'colhido': {'jeitos': ['hola'], 'respostas': ['¡Hola! ¿En qué le ayudo?']}}])

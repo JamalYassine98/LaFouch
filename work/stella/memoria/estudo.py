@@ -184,7 +184,7 @@ NAO_SEI = ('não sei', 'nao sei', 'não possuo', 'nao possuo', 'não tenho dados
 def lista(fila, casos=None):
     """põe na fila o que os casos mostram que ela não sabe; volta quantos itens novos entraram."""
     import aprende
-    C = casos if casos is not None else aprende._le('casos.jsonl')
+    C = casos if casos is not None else aprende.casos()   # os casos moram na conversa (14/12)
     ja = {x.get('de') for x in fila}; novos = 0
     def entra(c, sinal, pergunta, dif, pri, busca=''):
         nonlocal novos

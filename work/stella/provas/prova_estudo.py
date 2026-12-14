@@ -83,7 +83,7 @@ caso('o ruim e a repetição são difíceis e prioridade 1 (vão para o Claude)'
 caso('a pergunta do estudo traz o pedido, a resposta e o que o dono disse', any('apresentar você para a minha mãe' in x['pergunta'] and 'Você não entendeu' in x['pergunta'] for x in F))
 caso('rodar a lista de novo não duplica', estudo.lista(F, MAE) == 0 and len(F) == 4)
 # P3 · estudar UM item: 3 respostas iguais, o trecho existe nas fontes, o exame da área não piora
-import aprende; aprende.PASTA = tempfile.mkdtemp(prefix='aprende_')
+import aprende; aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_'), 'aprendizado')
 IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o que fazer?', 'dificuldade': 'dificil'}
 FON = lambda it: ['Ficha do Argus: quando o dono apresenta alguém da família, cumprimente com educação e calor; não peça tela nem dados.']
 BOA = {'licao': 'Quando o dono apresentar alguém da família, cumprimente com calor, sem pedir tela nem dados.', 'trecho': 'quando o dono apresenta alguém da família, cumprimente com educação e calor', 'certeza': 0.9}
@@ -111,7 +111,7 @@ caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, 
 r = estudo.faz(dict(IT, id='argus-v'), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
 caso('o motor não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
 # (c) A LIÇÃO NOVA APRIMORA A VELHA · a do DONO manda · as ÁREAS não se misturam (08/12)
-aprende.PASTA = tempfile.mkdtemp(prefix='aprende2_')
+aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende2_'), 'aprendizado')
 aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, responda com cortesia e diga o prazo de entrega.', 'de': 'stella', 'estado': 'provada', 'fonte': 'ficha da Lulinet'}])
 FON2 = lambda it: ['Ficha da Lulinet: ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.']
 NOVA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e a transportadora.', 'trecho': 'diga o prazo de entrega e o nome da transportadora', 'certeza': 0.9}
@@ -150,7 +150,7 @@ FE = []; CE = [{'id': 'argus-9', 'robo': 'argus', 'pedido': 'onde você está?',
 n1 = estudo.lista(FE, CE); n2 = estudo.lista(FE, CE)
 caso('o caso com fato estranho vira item do estudo (sem estourar) e não entra duas vezes', n1 == 1 and n2 == 0 and 'De onde veio isso' in FE[0]['pergunta'], (n1, n2, FE))
 # O ASSUNTO MUDOU (dono 10/12: "se mudar esse estudo, ela reaprende somente esse assunto"): só as lições dele caem e só ele volta à fila
-aprende.PASTA = tempfile.mkdtemp(prefix='aprende_mudou_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_mudou_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
+aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_mudou_'), 'aprendizado'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_mudou_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
 FM = []
 i1 = estudo.poe(FM, 'lulinet', 'como funciona a tela descubra seu formato?', 'medio', 2, assunto='descubra seu formato')
 i2 = estudo.poe(FM, 'lulinet', 'qual armação combina com rosto redondo?', 'medio', 2, assunto='formato de rosto')
@@ -190,7 +190,7 @@ _fila = []; estudo.lista(_fila, [{'id': 'c1', 'robo': 'argus', 'pedido': 'Argus,
 caso('o item novo já nasce com o que procurar (a frase do caso)', bool(_fila) and _fila[0].get('busca') == 'Argus, qual o prazo?')
 # O MOLDE 1c–1d (dono 12/12 05:32 "Sim") + A COLHEITA NA MEMÓRIA (12/12): o item 'frase' → a situação vira FICHA e as respostas lições COLHIDAS,
 # a trava do fato tira o número e o que afirma; a colhida só vale como resposta pronta; o que a memória não decide vai ao Estuda
-aprende.PASTA = tempfile.mkdtemp(prefix='aprende_frase_'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_frase_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
+aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_frase_'), 'aprendizado'); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_frase_'); guarda._VISTO.clear(); guarda.NUVEM = NuvemMentira()
 _fr = estudo.poe([], 'todos', 'cumprimentar de manhã', tipo='frase', assunto='bom dia'); _fr['lingua'] = 'es'; _fr['para'] = 'dono'; _fr['situacao'] = 'bom-dia'
 _J = {'jeitos': ['buenos días', 'buen día {robo}'], 'respostas': ['Buenos días, señor.', 'Buen día, señor, a sus órdenes.', 'Son las 8, señor.', 'El pedido ya salió, señor.']}
 r = estudo.faz(_fr, pensa=lambda t: {'resposta': _J})

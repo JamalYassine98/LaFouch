@@ -11,10 +11,10 @@ class NuvemMentira:
     def __init__(s): s.d = {}
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
-guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = tempfile.mkdtemp()
+guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
 sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = tempfile.mkdtemp()   # a camada do dia vai para uma pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
-aprende._grava('casos.jsonl', [{'id': 'argus-2', 'robo': 'argus', 'pedido': 'Quero lhe apresentar a minha mãe', 'resposta': 'Não possuo dados sobre sua mãe.', 'veredito': 'ruim', 'porque': 'Você não entendeu'}])
+_c = aprende.caso('argus', 'Quero lhe apresentar a minha mãe', None, 'Não possuo dados sobre sua mãe.'); aprende._conversa().julgou('argus', _c, 'ruim', 'Você não entendeu')   # o caso mora na conversa (14/12)
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
 FEZ = []; SIM = lambda: ('sim', None, 0)   # o dono liberou a sobra (sem o sim dele a sessão de estudo não roda: é do Claude)
 fazer = lambda it: FEZ.append((it['area'], estudo.uso(it))) or {'estado': 'feito'}

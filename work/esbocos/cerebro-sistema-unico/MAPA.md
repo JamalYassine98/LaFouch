@@ -145,7 +145,16 @@ FEITO · A (14/12): saiu a porta pelo verbo — escada.decide só escolhe o moto
 ordem (_ORDEM, a "ordem" da ficha); vigia.pela_escada só pensa; o trabalho no PC é a ÚLTIMA ferramenta do cérebro (pede_stella: o "chama" com a sessão
 ARGUS); o pedido ao PC sai de UM lugar na mesa e no chat (vigia.pedido_do_olho: a ordem de fazer ou o fato do olho). Saiu a trava da prova_mesa_nuvem
 (escada.decide fixo, o alerta escondido de 13/12). Provas: argus_chama_olho 26/26 ("confere a tela" nunca vai ao PC), mesa_nuvem 19/19, chat_pc 28/28,
-cerebro 35/35, argus_obedece 28/28, uma_stella 13/13. Backup: backup-2026-12-14-antes-parte-a. FALTA: a mesa com frases novas (o dono).
+cerebro 35/35, argus_obedece 28/28, uma_stella 13/13. Backup: backup-2026-12-14-antes-parte-a. Testada na mesa (14/12 00:03): "Confere a tela de ajustes" → conversa, nada ao PC.
+AS GAVETAS PRIMEIRO (dono 14/12 00:17–00:29: "o aprendizado NEM TA ORGANIZADO" · "precisamos DE NOVO organizar" · para cada passo: estudar o
+arquivo e a gaveta, fazer, testar no laboratório). As gavetas (a divisão do dono de 11/12): CONVERSAS · ESTUDA · SABE · PLANOS (o que o dono
+planeja com cada robô), todas divididas pelos OFÍCIOS (o trabalho de cada robô). A ordem: 1 os casos em CONVERSAS · 2 o placar (SABE) com uma
+porta só · 3 a ficha da escola no SABE · 4 os PLANOS pela guarda (se as sessões alcançarem a casa) · 5 só no fim o código numa casa só.
+FEITO · gavetas 1 (14/12): O CASO MORA NA CONVERSA — a fala do robô leva o caso (conversa.lembra caso=, conversa.casos, conversa.julgou;
+aprende.caso/casos lêem e gravam ali); saiu a gravação dupla (o pedido e a resposta iam também a stellaAprendizado/casos). Sem mudar a regra da
+nuvem (stellaMemoria/<robô> já era permitido). A caixa da conversa segue a do aprendizado (aprende._conversa); o momento do caso em milésimos.
+Os 307 casos antigos: junta_casos.py (uma vez, no PC, backup em D:\Stella\central\backup-2026-12-14-casos); o caderno velho FICA até o dono
+conferir. Achados para a NUVEM: firestore.stella.rules ainda aceita 'roteador' (virou placar em 13/12) e, depois da conferência, 'casos'.
 As ideias do dono: (1) a escada experimenta DESCER um nível — se não deu conta, aprende ("isso também é informação valiosa"); (2) a porta pelo
 VERBO é remendo puro: pelo contexto (a memória) a Stella deduz a ferramenta; sem ferramenta, aí sim o Argus no PC — vale para TODOS os robôs
 ("peço ao Semp para tirar foto: é só apertar o botão… ir direto pro Claude Code não faz sentido").
