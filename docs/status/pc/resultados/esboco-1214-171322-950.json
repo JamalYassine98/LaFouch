@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-171322-950": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A marca da voz não foi posta nas fichas. Ao rodar, o sistema não gravou nada: as 11 situações de voz ficaram com 0 fichas e 0 lições, e apareceram 10 dúvidas. Todas são elogios à voz (como \"gostei da sua voz\") que caem em duas fichas ao mesmo tempo. Preciso que você decida qual ficha vale para cada elogio: a de cliente, a de dono, ou a do robô. — TÉCNICO: O olho esboco (haiku) rodou a linha pedida, uma vez, sem mexer em arquivos. A saída foi `11 {'fichas': 0, 'licoes': 0, 'duvidas': [...10 itens...]}`. O resultado difere do esperado (0 fichas está certo, mas as 10 dúvidas não estavam previstas). Não houve alteração no projeto e nada foi commitado. A conferência reprovou: o número de dúvidas e os totais não estão apoiados na pasta de colheita. Não subi para o degrau de cima, porque o próprio resultado é a dúvida, e rodar de novo só repetiria a mesma saída.",
+ "fim": "2026-12-14 17:50:22",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/escola/entende/colheita); número sem fonte (0, 10, 11): confirme no degrau de cima e rode de novo com --compara"
 }

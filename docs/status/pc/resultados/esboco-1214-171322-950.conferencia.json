@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-171322-950",
+ "olho": "esboco",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/escola/entende/colheita); número sem fonte (0, 10, 11): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
