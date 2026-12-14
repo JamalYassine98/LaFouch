@@ -1403,3 +1403,5 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > eu quero demais fazer a reestruturação do cerébro inteiro da stella para ficar mais limpo e organizado, mas eu não sei como é o sistema de escola atualmente, o problema é que a outra sessão não sabe de todos os detalhes
 > Calma como assim leitor de hoje?
 > E posso saber por que existem 3? Ou para que existem três? Só responde
+> Então o terceiro metodo é o que esta funcionando? Posso ver um exemplo de como hipoteticamente esse leitor escolheria uma resposta para uma pergunta ou uma frase? Só responde
+> Por que a demora?
