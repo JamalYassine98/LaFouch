@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-125313-360": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A medida da sessão quente saiu. Uma conversa aberta respondeu em cerca de 6 segundos no total, e a conversa que ficou aberta não lembrou a palavra guardada. A conferência por código não conseguiu confirmar os números, então vale como relato, não como prova. — TÉCNICO: Olho esboco (haiku). O `git pull` pedido falhou porque o ramo não tem upstream. O olho usou `git pull --no-rebase origin main`, que criou um commit de merge local, ainda não publicado (ele não mexeu em arquivos). Depois rodou `sonda.py` sem erro. Saída inteira:",
+ "fim": "2026-12-14 12:55:08",
+ "motivo": "a conferência não passou: número sem fonte (0.2, 1.1, 1.4, 1.9, 2.0, 2.9, 6.2): confirme no degrau de cima e rode de novo com --compara"
 }
