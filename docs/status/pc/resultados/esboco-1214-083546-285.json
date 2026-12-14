@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-083546-285": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: As 6 situações em que você desrespeitava o robô saíram da memória viva, e as gavetas do leitor foram refeitas com a colheita nova. Tudo conferido, e há cópia de segurança. — TÉCNICO: O olho ESBOCO (sonnet) rodou os dois passos, sem mudar código e sem commit.",
+ "fim": "2026-12-14 08:40:01",
+ "conferencia": "o opus confirmou os números (9273, 9285, 96562, 96676)"
 }
