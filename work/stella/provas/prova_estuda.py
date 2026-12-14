@@ -32,7 +32,7 @@ PY = sys.executable
 
 def pede(pid, script, args=(), commit=C1):
     a = os.path.join(CX, 'pedidos', pid + '.json')
-    json.dump({'id': pid, 'acao': 'estuda', 'dados': {'commit': commit, 'script': script, 'args': list(args), 'dados_de': '/dados', 'quem': 'PROVA'}}, open(a, 'w'))
+    json.dump({'id': pid, 'acao': 'estuda', 'dados': {'commit': commit, 'materia': 'voz', 'script': script, 'args': list(args), 'dados_de': '/dados', 'quem': 'PROVA'}}, open(a, 'w'))
     return a
 
 
@@ -84,4 +84,7 @@ E.arruma(CX, COP); ok('plantão religado: o estudo órfão conta por quê', esta
 
 for d in glob.glob(os.path.join(COP, '*')): g('-C', PROJ, 'worktree', 'remove', '--force', d)
 shutil.rmtree(T, ignore_errors=True)
+try: E.valida({'dados': {'commit': 'abcdef1', 'script': 'work/x.py'}}); sem = False
+except ValueError as e: sem = 'matéria' in str(e)
+ok('G2: estudo sem matéria é recusado (um método só: a matéria diz o python e a pasta)', sem)
 print('%d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

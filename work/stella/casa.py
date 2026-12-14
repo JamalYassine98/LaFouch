@@ -152,6 +152,7 @@ def pc_lafouch(*m):
 def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
 def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
+MATERIAS = ('leitor', 'voz')   # as matérias da escola (G2, 14/12): cada uma com a pasta dela (pc_escola) e o python dela (pc_ferramenta)
 def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\Stella\escola\<matéria>
     # · voz (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias, o cache do Whisper — a pasta de
     #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola\voz (até 13/12: D:\Stella\escola-voz).

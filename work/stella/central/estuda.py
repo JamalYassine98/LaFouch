@@ -2,8 +2,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O PEDIDO "ESTUDA" (work/esbocos/pedido-estudar/ESBOCO.md, dono 08/12: "como vocês vão ser parte da Stella, é natural que possam usar
 # a placa de vídeo de forma LIVRE"): qualquer sessão põe na caixa do PC (D:\Stella\central\pedidos\<id>.json, pela ponte do app, ou
 # stellaPedidos acao 'estuda' pela nuvem)
-#   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "script": "work/.../x.py", "args": [...],
-#                                             "dados_de": "<opcional; sem ele, casa.pc_escola()>", "quem": "ESBOCO", "porque": "..."}}
+#   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "materia": "leitor|voz", "script": "work/.../x.py", "args": [...],
+#                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "ESBOCO", "porque": "..."}}
+# A ESCOLA COM UM MÉTODO SÓ (G2, dono 14/12): todo estudo é de uma MATÉRIA (casa.MATERIAS) — ela escolhe o python (o venv dela) e a pasta.
 # e o plantão roda o script Python do projeto (só debaixo de work/, nunca src/ www/ functions/), no commit pedido do main, numa cópia
 # só dos estudos (~/.stella/estudos/<commit>), com o python das vozes do PC (o que já usa a placa: torch com CUDA). Sem shell solto:
 # só [python, script, *args].
@@ -40,7 +41,9 @@ def valida(p):
     if not (script.startswith('work/') and script.endswith('.py')) or '..' in partes or '' in partes:
         raise ValueError('o script precisa ser um .py do projeto debaixo de work/')
     if not (isinstance(args, list) and all(isinstance(a, (str, int, float)) for a in args)): raise ValueError('args precisa ser uma lista de textos')
-    dados_de = str(d.get('dados_de') or casa.pc_escola())   # a pasta dos dados: a escola da casa, se o pedido não disser outra
+    mt = str(d.get('materia') or '').strip()   # G2 (a escola com um método só, dono 14/12): TODO estudo é de uma MATÉRIA — ela diz o python e a pasta
+    if mt not in casa.MATERIAS: raise ValueError('falta a matéria do estudo (%s)' % ' · '.join(casa.MATERIAS))
+    dados_de = str(d.get('dados_de') or casa.pc_escola(materia=mt))   # a pasta dos dados: a da matéria na escola da casa, se o pedido não disser outra
     if re.match(r'^[A-Za-z]:[\\/]', dados_de) and os.path.exists('/usr/bin/wslpath'):   # D:\... vindo da ponte, visto do Ubuntu
         dados_de = subprocess.run(['wslpath', '-u', dados_de], capture_output=True, text=True).stdout.strip() or dados_de
     return commit, script, [str(a) for a in args], dados_de
@@ -136,9 +139,8 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     except Exception as e:
         info.update({'estado': 'erro', 'motivo': str(e)[:400], 'fim': _agora()}); _grava(CX, pid, info)
         shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); return 'erro'
-    mt = str(d.get('materia') or '')   # G2 (um método só para todas as matérias, dono 14/12): o estudo de uma MATÉRIA roda no python DELA — o venv da
-    px = casa.pc_ferramenta(mt, 'venv', 'Scripts', 'python.exe') if re.fullmatch(r'[a-z]+', mt) else ''   # ferramenta (D:\Stella\ferramentas\<matéria>\venv: o leitor tem
-    if px and os.path.exists(px): python = px                                                       # o sentence-transformers; a voz, o Whisper); sem matéria, o das vozes
+    px = casa.pc_ferramenta(str(d.get('materia')), 'venv', 'Scripts', 'python.exe')   # G2: o estudo roda no python da MATÉRIA (D:\Stella\ferramentas\<matéria>\venv:
+    if os.path.exists(px): python = px                                                 # o leitor tem o sentence-transformers; a voz, o Whisper); sem venv próprio, o das vozes
     win = _no_windows(python); cam = _win if win else (lambda x: x)
     env = dict(os.environ, ESTUDO_ID=pid, ESTUDO_DADOS=dados_de, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
     esp = casa.pc_espeak() if (win or os.name == 'nt') else {}   # o eSpeak NG do PC para o python das vozes (o phonemizer não o acha sozinho)
