@@ -49,7 +49,7 @@ O modelo final está na pasta de rascunho da sessão da nuvem (treino-es-2026121
 O dono definiu (13/12): a ESCOLA forma as ferramentas; a MEMÓRIA guarda o que a Stella sabe. Ele vai reestruturar o cérebro inteiro (outra
 sessão): o sistema da escola está escrito em stella-ferramentas/ESBOCO.md ("A ESCOLA HOJE, PEÇA POR PEÇA"); avisar se algo quebrar.
 A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'leitor') = D:\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
-D:\Stella\escola-voz AINDA NÃO FOI MOVIDA (o olho do PC sem acesso aos discos; o dono está consertando): pedido pc-1213-161252-637 — reenviar.
+D:\Stella\escola-voz MOVIDA para D:\Stella\escola\voz (14/12 02:58, ESBOCO pela ponte do dono: só troca de nome no mesmo disco, 15 itens e 25 subitens iguais antes/depois); D:\Stella\cerebro criada (vazia, espera o leitor).
 ABERTO (o dono decide): um lugar fixo para o modelo treinado · ligar o modelo no leitor · a colheita na memória da nuvem.
 ATENÇÃO: nesta máquina da nuvem, o que roda em segundo plano morre quando a conversa para — acompanhar o treino sem encerrar a vez.
 
