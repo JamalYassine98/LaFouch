@@ -39,7 +39,7 @@ work/stella/
 | cerebro/leitor/juncao.py | monta | → comunica/ |
 | central/quem.py | entende (para quem é a frase) | → comunica/ (as sessões e a mesa usam: precisa do sim do dono — já era assim na parte 2) |
 | ferramentas/voz/geracao/fala.py (o estúdio) | expressa (a voz) | → comunica/ |
-| ferramentas/voz/geracao/{chatterbox_fala, desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes e o material da escola (corrigido 20:06: fonemas e prosodia.acabamento estão em uso pela régua e pelo estúdio; o desenho e a troca fizeram o timbre e o áudio-modelo — servem aos robôs que vão nascer) | → comunica/ (ficam todas) |
+| ferramentas/voz/geracao/{desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes (fonemas e prosodia.acabamento em uso) | ✓ ficam (dono 13/12 20:06) · o chatterbox_fala ✓ FEITO 13/12: saiu (o estúdio é o único gerador) |
 | ferramentas/voz/regua/{confere, sons, ritmo, medidas, natural, regua_forte, estudo} | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
 | ferramentas/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
 | ferramentas/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
@@ -54,7 +54,7 @@ work/stella/
 |---|---|
 | memoria/conversa.py, planos.py, indice.py, camadas.py, caderno.py, ata.py, conhecimentos/gera.py | → cerebro/guarda/ (só o endereço) |
 | memoria/tira_licao.py | → obsoletos ✓ FEITO 13/12 (work/obsoletos/tira-licao-13-12/) |
-| memoria/aprende.py (720 linhas) | ✗ metade é guardar (as lições, as fichas, a resposta pronta) e metade é APRENDER (o caso, o veredito do dono, o rascunho da lição): a parte de aprender vai à escola |
+| memoria/aprende.py | ✓ FICA TODO NA MEMÓRIA (dono 13/12: "a memória guarda o que a Stella sabe e aprende com o uso e com o que a escola manda") — corrigido: não se divide |
 | base/guarda.py | ✓ fica (a porta da nuvem, na base) |
 
 ## 3 · ESCOLHE O MOTOR
@@ -62,25 +62,25 @@ work/stella/
 | Arquivo | Estado |
 |---|---|
 | cerebro/escada.py | → cerebro/escada/ |
-| base/cotas.py: a saúde dos degraus | → escada/ (o circuito põe o funcionamento DENTRO da escada; eu tinha posto na base na parte 4) |
+| base/cotas.py: a saúde dos degraus | ✓ FEITO 13/12: voltou à escada (ebd1132a4) |
 | base/cotas.py: as cotas | ✓ ficam na base (o Cloud Run, o Test Lab e as imagens também contam nelas, não só a escada) |
-| central/trabalho.py: plano_livre, plano, plano_cheio, le_plano, bateu_limite, creditos, teto_hoje | ✗ a HIERARQUIA está em três lugares: o 1º bolso (o plano) no trabalho.py, o 2º e o 3º (créditos e reserva) nas cotas, e a ordem no escada.bolso. O circuito diz "uma hierarquia": um lugar só, na escada |
-| central/ponte_stella.py: conversa() | ✗ a ORDEM: hoje decide a escada antes da memória, e a ordem de fazer pula a memória. Circuito: comunica → memória → escada |
+| central/trabalho.py: plano_livre, plano, plano_cheio, le_plano, bateu_limite, creditos, teto_hoje | ✓ FEITO 13/12: o plano mora na escada, os créditos pela regra das cotas, saíram a regra vencida, o diário repetido e o teto da nuvem (e5ef5d5bb, d823709f7, 657ef57fb) |
+| central/ponte_stella.py: conversa() | ✓ FEITO 13/12: a memória antes da escada (fe3093457) |
 
 ## 4 · ACHA A FONTE
 
 | Arquivo | Estado |
 |---|---|
 | cerebro/fonte/{ferramentas, caminhos, confere} | ✓ ficam (feito na parte 4) |
-| robos/argus/motor/pede_stella.py: _palavras | ✗ chama a conferência por outro nome: usa direto |
+| robos/argus/motor/pede_stella.py: _palavras | ✓ FEITO 13/12 (e352c1f74) |
 
 ## 5 · ENSINA
 
 | Arquivo | Estado |
 |---|---|
-| escola/{estudo, placar, exercicio, medir} | → cerebro/escola/ (só o endereço) |
+| escola/{placar, exercicio, medir, treina} · escola/voz/ (21 estudos + o material) | ✓ FEITO 13/12: o estudo da memória foi para memoria/estudo.py; o treino do leitor entrou (treina.py); a separação da prova num lugar só (medir.separa); os estudos do ouvido entraram, os 31 que acabaram em obsoletos |
 | ferramentas/voz/regua/aprende.py (o banco de erros) e ouvido.py (o ouvido aprendido) | ✗ dois jeitos de aprender só da voz → matérias da escola, no mesmo placar, o veredito do dono num lugar só |
-| memoria/aprende.py: caso, veredito, rascunha, ultimo_ruim | ✗ o veredito do dono na conversa → a escola |
+| memoria/aprende.py: caso, veredito, rascunha, ultimo_ruim | ✓ ficam na memória (corrigido 13/12, a definição do dono) |
 | central/estuda.py (o pedido "estuda" na placa) | ✓ fica na central (é o pedido ao corpo); quem decide o que estudar é a escola |
 
 ## A BASE COMUM
@@ -89,7 +89,7 @@ work/stella/
 |---|---|---|
 | a porta da nuvem | base/guarda.py | ✓ |
 | as cotas | base/cotas.py | ✓ |
-| as palavras | 8 cópias: leitor/porta (palavras), regua (_palavras), fonte/confere (palavras), fonte/ferramentas (_palavras), caderno (_palavras), indice (palavras), aprende (_pal), pede_stella (_palavras) | ✗ uma só, na base; cada cópia é estudada antes (umas tiram acento, outras não; umas cortam "não", outras não — juntar sem estudar muda respostas) |
+| as palavras | 6 cópias (caderno e pede_stella já juntadas 13/12): leitor/porta, regua, fonte/confere, fonte/ferramentas, indice, aprende (_pal = o cache do leitor, fica) | ✗ somem quando ficar UM leitor (o treinado — decisão (e) do dono) |
 | os ouvidos (Whisper, wav2vec2) | ferramentas/voz/regua/sons.py | → base/ |
 | a verdade de cada sentido | voz/verdade, os retratos aprovados, a colheita | → base/ (a da voz); as outras ficam onde estão, com o endereço na casa.py |
 | o entender comum | ainda não existe (o treino: work/stella/escola/treina.py) | a fazer, quando o treino terminar |
@@ -111,11 +111,11 @@ work/stella/
 ## A ordem de fazer (uma parte de cada vez, cada uma com backup, prova antes × depois e o Argus na mesa)
 
 1. **As pastas** (só os endereços, nada por dentro): `cerebro/{comunica, guarda, escada, escola, base}`, com a casa.py dizendo onde mora cada uma.
-2. **A ordem do caminho**: comunica → memória → escada; a ordem de fazer leva o que a memória sabe.
-3. **A hierarquia num lugar só** e a saúde dos degraus de volta à escada.
-4. **As palavras numa só**, na base (depois do estudo de cada cópia).
+2. **A ordem do caminho**: comunica → memória → escada. ✓ FEITO 13/12.
+3. **A hierarquia num lugar só** e a saúde dos degraus de volta à escada. ✓ FEITO 13/12.
+4. **As palavras numa só**: 2 juntadas; as 6 que leem de jeitos diferentes somem com o leitor único (decisão (e) do dono).
 5. **O comunica**: a voz e o gesto entram como passos dele, com os ouvidos e a verdade na base.
-6. **Um ensinar só**: o banco de erros, o ouvido aprendido e o veredito da conversa viram matérias da escola.
-7. **As pontas soltas**: o que o dono decidir (as fases antigas da voz, os esboços do Semp, o tira_licao, o ciclo).
+6. **Um ensinar só**: o banco de erros e o ouvido aprendido da voz viram matérias da escola (o veredito da conversa fica na memória: definição do dono 13/12). A escola já reuniu o treino do leitor e os estudos do ouvido.
+7. **As pontas soltas**: as fases da voz ✓ ficam · o tira_licao ✓ obsoleto · o ciclo ✓ fica · os esboços do Semp: o dono decide.
 8. **O entender comum**, quando o treino da outra sessão terminar.
 9. **O Argus terminado** (a parte 6): a sua tela ao vivo.
