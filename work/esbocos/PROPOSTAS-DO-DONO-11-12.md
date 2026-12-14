@@ -1415,3 +1415,4 @@ Na mesa do app · 12:14 (lido pela sessão lá)
 > os estudos novos, agora alimentam TUDO da STELLA? ou só o "leitor", só responde
 > me passa esses detalhes para eu elaborar com a outra sessão por favor
 > vou reestruturar algumas coisas, isso vai te atrapalhar no seu trabalho?
+> o leitor também aprende a entender o contexto das frases? (Só responde)
