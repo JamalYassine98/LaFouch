@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | anotar tudo o que falta nos planos (dono 11:57) | work/esbocos/FENIX-ESBOCO.md, work/stella/memoria/planos/argus.md |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 11:58 — ESBOCO: anotado tudo o que falta (até H)
 - 14/12 11:28 — ESBOCO: F4 parte 1: colheita marcada (continua) + esclarecer-o-que-pedi pt/es + memória + treino 'tudo' na placa (estudo-1797258295872, rodando)
 - 14/12 11:02 — ESBOCO: consulta.achou
 - 14/12 11:01 — ESBOCO: F3 só o trabalho não terminado
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 09:06 — ESBOCO: F2: entendeu errado → não é esta gaveta
 - 14/12 09:05 — ESBOCO: F1: a conversa aprovada vira jeito da gaveta e material do leitor
 - 14/12 08:12 — ESBOCO: C-fim: a memória guarda a ferramenta que resolveu (pelo veredito do dono)
-- 14/12 07:47 — ESBOCO: G1 feita: trabalho → ferramenta; saiu a pré-consulta por palavras
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

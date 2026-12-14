@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "anotar tudo o que falta nos planos (dono 11:57)",
- "arquivos": [
-  "work/esbocos/FENIX-ESBOCO.md",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797260303.1048222,
+   "r": "anotado tudo o que falta (até H)"
+  },
   {
    "t": 1797258506.0736804,
    "r": "F4 parte 1: colheita marcada (continua) + esclarecer-o-que-pedi pt/es + memória + treino 'tudo' na placa (estudo-1797258295872, rodando)"
@@ -41,10 +42,6 @@
   {
    "t": 1797246737.4456363,
    "r": "C-fim: a memória guarda a ferramenta que resolveu (pelo veredito do dono)"
-  },
-  {
-   "t": 1797245238.0285316,
-   "r": "G1 feita: trabalho → ferramenta; saiu a pré-consulta por palavras"
   }
  ],
  "leu": 1797251207.4716408,
