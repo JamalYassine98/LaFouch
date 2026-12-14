@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-132509-720": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Pedi as duas publicações no Teste, e o GitHub aceitou os dois pedidos: as regras da nuvem e o app (ramo app/atualiza-ao-vivo). Ainda não vi se as execuções terminaram bem. — TÉCNICO: Olho esboco (haiku). `git pull --no-rebase origin main` fez merge limpo e trouxe só `docs/status/pc/esboco-1214-132509-720.json`. Disparos: `publicar-nuvem` (o_que regras, onde teste, ramo main) e `publicar-app` (ref app/atualiza-ao-vivo), ambos aceitos, sem erro e sem bloqueio de aprovação. O retorno foi HTTP 204, que é a resposta padrão do GitHub para disparo aceito, mas a conferência por código reprovou (\"não apoiada na fonte\" e \"número sem fonte: 204\"), porque a resposta do GitHub não está em arquivo. Não rodei de novo para não publicar duas vezes. Falta conferir no Actions se as duas execuções terminaram sem erro.",
+ "fim": "2026-12-14 13:26:41",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/robos/argus/motor/selo.py); número sem fonte (204): confirme no degrau de cima e rode de novo com --compara"
 }
