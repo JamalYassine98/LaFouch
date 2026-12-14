@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | dois testes de 5 min: o leitor de hoje como base (só o novo × o novo + revisão) | work/stella/escola/treina.py |
 
 ## Fila
 
