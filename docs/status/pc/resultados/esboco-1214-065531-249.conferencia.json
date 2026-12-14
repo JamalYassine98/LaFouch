@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-065531-249",
+ "olho": "ESBOCO",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/memoria/aprende.py); contado pelo código (aprende.py: 1 itens)",
+ "fazer": "",
+ "modelo_cima": null
+}

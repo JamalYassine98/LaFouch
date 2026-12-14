@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-065531-249": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A colheita não entrou na memória viva. O computador barrou o programa que faz a junção, e neste modo ninguém pode aprovar. Nada foi copiado nem mudado, nem o backup. — TÉCNICO: O olho ESBOCO (sonnet) parou no passo 1. O `/home/jamal/.argus/venv/bin/python -c …`, que acharia a pasta da memória, foi barrado por pedir aprovação, primeiro com `cd &&` e depois sozinho. Sem o backup, não rodei o `estudo.junta_colheita`. Não há contagens antes ou depois nem `.por-mandar`. Pelo `aprende.py`, a pasta vem de `casa.pc_central('aprendizado')`, mas o valor real não foi confirmado. Não mudei arquivo, não apaguei nada, não houve commit. O `confere.py` deu \"passou: false\", porque a resposta não se apoia no arquivo, mas ficou gravado. Precisa do dono: liberar para o modo sem janela o `python -c` do `/home/jamal/.argus/venv/bin/python`, e `cp`, `mkdir` e `wc` na pasta da memória da central. Ou rodar à mão no PC o backup e o `junta_colheita`, e depois pedir a conferência.",
+ "fim": "2026-12-14 06:57:22",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/memoria/aprende.py); contado pelo código (aprende.py: 1 itens)"
 }
