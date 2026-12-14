@@ -197,6 +197,9 @@ def faz(A, o):
 # mesa aberta, as mãos dele mexem no CÔMODO dele dentro do app do dono — as MESMAS ordens das sessões (ARGUS-nnnn pela sala, cumpridas
 # pelo tvCumpre no cômodo; o cursor é o olho dele) — e a câmera dele é esse cômodo, ao vivo, como a de todos. O navegador do PC (e o
 # vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
+VEM_ESPERA = 60   # s: quanto o Argus espera o "Pode" do dono para ir à tela dele
+
+
 def no_comodo(S, o, espera=25):
     """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê)."""
     import time
@@ -215,6 +218,16 @@ def no_comodo(S, o, espera=25):
         return {'tela': r.get('tela', ''), 'textos': ([c['titulo']] if c.get('titulo') else []) + nomes[:30]}
     faz_ = (o or {}).get('faz')
     if faz_ == 'olha': return olha_()
+    # A TELA DO DONO (14/12, aprovado: "um olho por vez"): o Argus vai como as sessões vão — PEDE a vez ('puxa'; o dono vê "Posso ir até a
+    # sua tela? · Pode ›") e, com o sim dele e a tela livre, as ordens seguintes (as mesmas) são cumpridas NA TELA DELE; 'sai' devolve
+    if faz_ == 'vem':
+        t0 = time.time()
+        while time.time() - t0 < VEM_ESPERA:
+            r = ordem({'faz': 'puxa'})
+            if r.get('ok'): return 'cheguei na sua tela (%s)' % r.get('tela', '')
+            time.sleep(2)
+        return 'não fui à sua tela: o senhor não tocou em "Pode" (ou outro olho está nela)'
+    if faz_ == 'sai': r = ordem({'faz': 'solta'}); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
     if faz_ == 'vai':
         sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')

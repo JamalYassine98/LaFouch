@@ -26,7 +26,8 @@ _MEXE = re.compile(r'(implement|consert|corri[gj]|mud[ae]|escrev|cri[ae]\b|refa[
 # ── do vigia (central/vigia.py, AS MÃOS SÓ COM ORDEM, dono 06/12 20:00) ──
 TOQUE = ('toca', 'toque', 'tocar', 'aperta', 'aperte', 'apertar', 'clica', 'clique', 'clicar', 'abre', 'abra', 'abrir', 'entra', 'entre',
          'entrar', 'vai', 'vá', 'ir', 'volta', 'volte', 'voltar', 'mostra', 'mostre', 'toque', 'pulsa', 'pulse', 'abrí', 'tocá',
-         'leva', 'leve', 'levar', 'levá')   # "me leva para Clientes" (13/12, teste na mesa: sem o verbo, a ordem caía na conversa e ele dizia "Conferido")
+         'leva', 'leve', 'levar', 'levá',
+         'vem', 'venha', 'vir', 'ven', 'vení')   # "vem na minha tela" (14/12: o Argus vem à tela do dono pela fila, como as sessões)   # "me leva para Clientes" (13/12, teste na mesa: sem o verbo, a ordem caía na conversa e ele dizia "Conferido")
 
 
 ANUNCIA = re.compile(r'\b(abr[io]ndo|abr[io]|abrirei|vou (abrir|tocar|apertar|clicar|entrar|voltar|mostrar|ir)|tocando|toquei|aperta?ndo|apertei|'

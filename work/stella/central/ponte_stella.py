@@ -548,13 +548,6 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
         return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
     import vigia, datetime
-    nt = vigia.na_tela_do_dono(texto) if not foto else None
-    if nt:   # O ARGUS NA TELA DO DONO (aprovado 13/12 14:38): o caminho é do mapa (código, sem motor); o app anda com o cursor dele
-        log('conversa → na tela do dono: %s (%s)' % (nt['tela'], ' → '.join(a for _, a in nt['passos'])))
-        o = {'texto': 'Indo à sua tela, senhor: %s.' % nt['tela'], 'maos': nt['passos'], 'lingua': 'pt'}
-        E = etiquetas(robo, o['texto'], 'pt')
-        if E: o['falas'] = E
-        return json.dumps(o, ensure_ascii=False)
     # A MEMÓRIA ANTES DA ESCADA (o circuito 13/12: comunica → 2 guarda → 3 escada; dono: "a memória é onde está guardado os dados"):
     # o atendimento (vigia.atende) dá a vez primeiro à memória — os comandos de aprender, o veredito, a resposta pronta; só o que ela não
     # sabe chega a p4, e ali A ESCADA ESCOLHE O MOTOR antes de gastar (parte 2; o fluxograma confirmado 13/12 14:16): a pergunta difícil
@@ -565,8 +558,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
     ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # só existe se uma conferência o abriu (aovivo.camera)
-    # O APARELHO DO OLHO ABERTO (o dono olhando a câmera dele no escritório): a tela e as mãos são as dele — o mesmo caminho das mãos da mesa
+    # AS MÃOS NA CONVERSA (14/12, um corpo só): o dono olhando a câmera de um olho no escritório = as mãos daquele aparelho (10:47); senão,
+    # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
+    mv = None if ab else vigia.maos_vivas()
+    if mv is not None: tl_ = lambda: vigia._olhos(mv)
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
     ult = [0.0]
@@ -577,7 +573,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto), cita=cita, tela=tl_, pedidos=ab['pedidos'] if ab else None)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto), cita=cita, tela=tl_, pedidos=ab['pedidos'] if ab else mv)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
@@ -602,7 +598,6 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e:
             falas.append('Senhor, não consegui chamar a %s agora (%s).' % (pedir[0][0], str(e)[:120]))
     o = {'texto': ' '.join(falas) or casa.sem_motor(robo), 'degrau': r.get('degrau')}
-    if r.get('maos'): o['maos'] = r['maos']   # o toque mandado no chat: o app anda com o olho do Argus na tela do dono (vigia.na_tela_do_dono)
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
     o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)

@@ -397,9 +397,23 @@ if S:
     caso('21 um Argus só: "Argus, exercício" no escritório não finge (o exercício é na Reunião)', json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('O exercício é na Reunião'))
     _TOCA = lambda msg, hist: {'texto': 'Tocando em Impressora, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acao': {'faz': 'toca', 'texto': 'Impressora'}}
     rt = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Excelente agora toca na impressora por favor', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
-    caso('21 o toque MANDADO no chat vai à tela do dono (mesa 14/12 10:34: não mais "as mãos ficam na Reunião")', rt.get('maos') == [['toca', 'Impressora']] and 'Reunião' not in rt['texto'] and rt['texto'].startswith('Indo à sua tela'))
+    caso('21 o toque MANDADO com o laboratório fechado (sem as mãos): ele diz a verdade, sem atalho (14/12: um olho como as sessões)', 'maos' not in rt and rt['texto'].startswith('Não toquei, senhor: estou sem as minhas mãos'))
+    # COM O LABORATÓRIO (o vigia na sala): as mãos do chat são as DELE — o cômodo; "vem na minha tela" = pede a vez, faz e sai (14/12)
+    import queue as _q, threading as _th
+    _f2 = _q.Queue(); _pedidos = []
+    def _maos2():
+        while True:
+            o, v = _f2.get(); _pedidos.append(o.get('faz'))
+            v.put({'tela': 'inicio', 'textos': ['Início', 'Ajustes']} if o.get('faz') == 'olha' else 'cheguei na sua tela (inicio)' if o.get('faz') == 'vem' else 'saí da sua tela' if o.get('faz') == 'sai' else 'cheguei em ajustes: Ajustes')
+    _th.Thread(target=_maos2, daemon=True).start()
+    import vigia as _vg; _vg_mv = _vg.maos_vivas; _vg.maos_vivas = lambda: _f2
+    try:
+        _VEM = lambda m, h: {'texto': 'Vou à sua tela, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acoes': [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Ajustes'}]}
+        rv = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, vem na minha tela e abre Ajustes', 'lugar': 'sala'}}, 'argus', pensa=_VEM))
+    finally: _vg.maos_vivas = _vg_mv
+    caso('21 "vem na minha tela": pede a vez, faz os passos e sai (as mesmas mãos do cômodo, pela sala)', [x for x in _pedidos if x != 'olha'] == ['vem', 'vai', 'sai'] and 'cheguei na sua tela' in rv['texto'])
     rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'O que tem na impressora?', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
-    caso('21 sem ordem de mexer, nada vai à tela do dono', not rn.get('maos'))
+    caso('21 sem ordem de mexer, nada é tocado', 'maos' not in rn and 'Toquei' not in rn['texto'])
     _VIU = []
     def _OLHA(msg, hist): _VIU.append(PS.EM_CURSO['n']); return {'texto': 'Certo, senhor.', 'degrau': 'Groq', 'caminho': []}
     PS.conversa(CX8, {'dados': {'texto': 'Argus, contando?', 'lugar': 'sala'}}, 'argus', pensa=_OLHA)
@@ -415,8 +429,6 @@ if S:
         if _antes is None: sys.modules.pop('aparelho', None)
         else: sys.modules['aparelho'] = _antes
     caso('21 com o aparelho do olho aberto, o toque mandado vai às MÃOS dele e a resposta conta o que aconteceu', not ra2.get('maos') and 'toquei em "Impressora' in ra2['texto'])
-    _t = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))
-    caso('21 um Argus só: pediu para tocar no chat → vai à TELA DO DONO pelo mapa (v704, dono 13/12 14:38), sem motor', _t['texto'].startswith('Indo à sua tela') and bool(_t.get('maos')))
     r4 = PS.conversa(CX8, {'_id': 'conv-semmotor', 'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora')))
     _pd = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8'))
     caso('21 a Stella fora do ar: a conversa ESPERA um motor (a ficha única, 14/12) — fica "recebido" com a mensagem guardada para pensar de novo',

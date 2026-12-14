@@ -10,6 +10,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, re, time, threading
 sys.path.append(casa.robo('argus', 'setor_app'))
 QUEM = 'ARGUS'
+MAOS = globals().get('MAOS', {})   # código da sala → a fila das mãos do Argus nela (o cômodo dele; com a vez, a tela do dono)
+def maos_vivas():   # as mãos do Argus agora (a sala mais nova com o vigia vivo) ou None — o chat usa as MESMAS (um corpo só)
+    return next((m for c, m in reversed(list(MAOS.items())) if vivo(c)), None)
 ATIVO = globals().get('ATIVO', {})   # código → a linha do vigia que roda nesta ponte (sobrevive ao 'código novo sem religar': o reload não pode esquecer quem está na mesa)
 
 
@@ -96,6 +99,7 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     (um verbo de toque) e o alvo está na tela dele — nunca o texto de uma fala da conversa (ele tentou tocar na própria mensagem)."""
     if not acao: return None
     if not mandou_mexer(mensagem): return None
+    if acao.get('faz') in ('vem', 'sai'): return {'faz': acao['faz']}   # ir à tela do DONO / sair dela (a vez é dele: o "Pode" — aparelho.no_comodo)
     if acao.get('faz') == 'vai':   # B2: ir até uma tela — o caminho é do código (cerebro/fonte/caminhos.py), nunca inventado
         sys.path.insert(0, casa.cerebro()); from fonte import caminhos
         return acao if isinstance(acao.get('tela'), str) and caminhos.plano(acao['tela']) else None
@@ -107,22 +111,6 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
     if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
     return acao
-
-
-def na_tela_do_dono(mensagem, acoes=None):
-    """O ARGUS NA TELA DO DONO (esboço aprovado 13/12 14:38, work/esbocos/argus-na-tela): no chat do app, a ordem de mexer ("Argus, vem
-    na minha tela e abre Despesas") com um destino que o MAPA conhece = o caminho calculado pelo código (cerebro/fonte/caminhos.py, o mapa vivo
-    primeiro), sem IA. O pedido do dono já é o "Pode": o app anda com o cursor do Argus na tela dele. None = não é isso (segue a escada).
-    acoes = os gestos que o CÉREBRO pediu (mesa 14/12 10:34: "toca na impressora" respondia "as mãos ficam na Reunião", que não existe mais):
-    toca/vai viram os mesmos passos — o app acha o botão pelo nome na tela dele; outro gesto = None."""
-    if not mandou_mexer(mensagem): return None   # as mãos só com ordem (a mesma trava de sempre)
-    if acoes is not None:
-        P = [['toca', str(a['texto'])[:60]] if (a or {}).get('faz') == 'toca' and a.get('texto') else ['aba', str(a['tela'])[:60]] if (a or {}).get('faz') == 'vai' and a.get('tela') else None for a in acoes[:6]]
-        return {'tela': '', 'passos': P} if P and all(P) else None
-    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
-    p = caminhos.plano(mensagem or '')
-    if not p or not p.get('passos'): return None
-    return {'tela': p['tela'], 'passos': [[t, a] for t, a in p['passos']]}
 
 
 def _aprende(CX=None):   # o aprendizado da Stella (memoria/aprende.py), na caixa do PC (CX/aprendizado); sem ele, o Argus segue como antes
@@ -169,7 +157,7 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     if not quis or acao: return texto
     mandou = mandou_mexer(mensagem)
     if not mandou and not ANUNCIA.search(texto or ''): return texto
-    if sem_maos: return 'Não toquei, senhor: não entendi onde tocar.'   # (a Reunião não existe mais: o toque mandado vai à tela do dono — na_tela_do_dono)
+    if sem_maos: return 'Não toquei, senhor: estou sem as minhas mãos agora (o laboratório está fechado).'   # as mãos dele são o cômodo pela sala (vigia) ou o aparelho do olho na câmera
     return nao_toquei(mensagem, quis, textos)
 
 
@@ -351,13 +339,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         log('cérebro %s a "%s": %s' % ('respondeu (%s)' % rp.get('degrau') if rp.get('texto') else 'sem resposta', str(texto)[:60],
                                        ' | '.join(str(x)[:160] for x in (rp.get('caminho') or ['(a escada não disse o caminho)']))[:1200]))
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
-        quis = rp.get('acao') or (acoes[0] if acoes else None); pediu = acoes or ([quis] if quis else [])
+        quis = rp.get('acao') or (acoes[0] if acoes else None)
         rp['acao'] = toque_pedido(texto, quis, tx, hist) if pedidos is not None else None   # as mãos só com ordem do dono, e só onde ele as tem
         if not rp['acao']: acoes = []
-        sem_maos = pedidos is None and S is None
-        rp['maos'] = (na_tela_do_dono(texto, pediu) or {}).get('passos') if sem_maos and quis else None   # o chat: o toque mandado vai à tela do dono (o app toca)
-        if rp['maos']: rp['texto'] = 'Indo à sua tela, senhor: %s.' % ' → '.join(p[1] for p in rp['maos'])
-        else: rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=sem_maos)   # nunca dizer que fez o que não fez
+        rp['texto'] = fala_final(texto, rp.get('texto'), quis, rp['acao'], tx, sem_maos=pedidos is None)   # nunca dizer que fez o que não fez
         if rp['texto'] and rp.get('degrau') != 'Memória': rp['texto'] = leitor.junta(rp['texto'])   # A JUNÇÃO (12/12): a fala do motor também passa por ela (a da memória já veio juntada)
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
@@ -375,6 +360,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
                 try: return volta.get(timeout=20)
                 except queue.Empty: return 'não achei: as minhas mãos não responderam a tempo'
             rp['resultado'], _, rp['passos'] = executa(acoes, um); rp['acao'] = acoes
+            if any((a or {}).get('faz') == 'vem' for a in acoes): um({'faz': 'sai'})   # foi à tela do dono para estes passos: terminou, devolve a vez
             diz(rp['resultado'])
         elif rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
             import queue; volta = queue.Queue(); pedidos.put((rp['acao'], volta))
@@ -477,6 +463,7 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
         pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, None, pedidos), daemon=True).start()
+        MAOS[getattr(S, 'codigo', '')] = pedidos   # O CORPO DELE (14/12): as mesmas mãos servem a conversa do chat (ponte_stella) — minha tela / a sua pela vez
     n = 0; ultimas, fechou = [], False
     while True:
         try:
@@ -502,7 +489,7 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
         except (TimeoutError, ConnectionError, OSError) as e:   # a internet piscou (20:05: um 'read timed out' derrubou o Argus da mesa):
             log('vigia: a internet falhou (%s: %s); sigo na mesa' % (type(e).__name__, str(e)[:120])); dorme(3); continue   # tenta de novo
         dorme(1)
-    para.set(); log('vigia: saiu da sala')
+    para.set(); MAOS.pop(getattr(S, 'codigo', ''), None); log('vigia: saiu da sala')
     if fechou:   # A ATA (ponto 3, aprovado pelo dono 07/12): a mesa fechou → a Stella escreve o que foi decidido, o que ficou e quem fez
         try:
             sys.path.insert(0, casa.memoria()); import ata
