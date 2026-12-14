@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o veredito pelo leitor (bom/ruim/misto nas situações de elogio e reclamação) | work/stella/memoria/aprende.py, work/stella/escola/leitor/colheita |
+| ESBOCO | F1: a conversa aprovada vira jeito da gaveta (ficha.nomes) e o treino do leitor lê | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/escola/treina.py |
 
 ## Fila
 
