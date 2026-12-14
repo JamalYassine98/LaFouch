@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "gavetas passo 1: os casos vão para CONVERSAS (estudo antes)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/conversa.py"
+ ],
  "ultimas": [
   {
    "t": 1797217341.0764349,
@@ -44,7 +47,7 @@
    "r": "vídeo do globo maior"
   }
  ],
- "leu": 1797217191.1981716,
+ "leu": 1797218972.336403,
  "bateria": {
   "C": 484746,
   "B": 100728,

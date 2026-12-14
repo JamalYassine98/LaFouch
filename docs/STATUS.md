@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | gavetas passo 1: os casos vão para CONVERSAS (estudo antes) | work/stella/memoria/aprende.py, work/stella/memoria/conversa.py |
 
 ## Fila
 
