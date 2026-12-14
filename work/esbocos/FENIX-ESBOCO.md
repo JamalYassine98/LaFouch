@@ -25,6 +25,47 @@ cima de casa desarrumada — o erro de 12/12: carimbo, mapa e junção feitos no
 6. Dizer sempre o que foi visto rodando e o que NÃO foi. Não afirmar o que não leu.
 7. Renascer quando a BATERIA mandar (dono 11/12 19:41: "a bateria nova — o que diz que o momento de renascer chegou — e o Argus ativa o sistema fênix"), nunca no meio de um passo, avisando-o numa linha; nesta sessão da nuvem a bateria não mede (não há o registro da conversa) e só a pausa fala.
 
+## ONDE PARAMOS — 14/12/2026 meio-dia (ESBOCO): TUDO O QUE FALTA, EM ORDEM (dono 11:56–11:57: "como vamos organizar tudo isso? Em ordem?" ·
+## "deixar anotado até o H e o resto do D, basicamente tudo que falta nos planos, assim a gente não se perde")
+FEITO 14/12 (manhã → meio-dia): F1 (o jeito aprovado vira nome da ficha) · F2 (o "não é" da bronca de entender) · a CITAÇÃO no veredito (app v706,
+regras do teste) · F3 (o misto vai ao estudo; a conversa de antes como PONTE: aprende.em_aberto + o caso 'feito' + ferramentas.consulta.achou)
+· as CÂMERAS do escritório em vídeo na conferência do chat (aovivo.camera, video.SinalEscritorio, app v707) · o OLHO do conferente na câmera
+(__tvOlho.confere, v708; "Plantas" → "Retratos") · o toque mandado no chat vai à tela do dono (na_tela_do_dono com acoes) · o APARELHO DO OLHO no
+escritório: com a câmera aberta, o toque do chat vai às mãos dele (aparelho.no_escritorio, v709) · o ao vivo usa o crachá da ponte (a conta velha
+não existia) · o PC publica as REGRAS DO TESTE pelo comando exato (trabalho.PUBLICA_REGRAS_TESTE; dono 09:52) · o estudo de uma matéria roda no
+python DELA (estuda: dados.materia — começo do G2) · treina.py tudo/ensaio · F4 parte 1 (material): a colheita marca 'continua' (19 linhas) +
+esclarecer-o-que-pedi (pt/es, 30 jeitos cada) + a marca nas fichas + aprende.segue (a frase que o leitor lê como continuação segue o assunto do
+caso anterior).
+OS TESTES DE 5 MIN (11:32, o leitor de hoje como base): hoje = prova antiga 67,0% · continuação 47,5% (40 frases nunca vistas) · 1) só o novo
+(1,6 min) = 63,0% · 70,0% — aprendeu o novo e PERDEU o velho; 2) novo + revisão: conferir o resultado em resultados/estudo-1797258759775.log.
+O DIAGNÓSTICO DO DONO (11:47): "Não é que ele esta esquecendo, e sim nossa metodologia faz ele esquecer". REPROVADO (11:50): as âncoras e o treino
+só na camada de cima. APROVADO (11:50–11:51, "Concordo"): o leitor ABSORVE um motor pronto maior (destilação: o motor é o professor; o leitor de
+hoje também ensina o velho, para não esquecer; e o Claude é professor dos ERROS — aulas só do ponto fraco, os casos difíceis).
+A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
+ 1. MEDIR os ~40 s do Argus (cada etapa: o leitor, a escada, a partida do Haiku pelo plano — carrega o CLAUDE.md/ferramentas a cada pergunta? —,
+    o pensamento, a conferência do Sonnet depois do Haiku, a fila do plantão, a voz) e corrigir a CAUSA (ex.: a sessão do Haiku sempre ligada).
+ 2. Fechar os testes de 5 min (o 2: novo + revisão).
+ 3. Escolher o PROFESSOR: teste curto medido no PC (bge-m3 · multilingual-e5-large) na mesma prova.
+ 4. O MÉTODO NOVO do leitor: destilação (as leituras do professor guardadas uma vez; meia precisão; frases curtas) + o leitor de hoje ensinando o
+    velho + o Claude nos erros; dentro dele, o treino da CONVERSA DE ANTES (F4 parte 1) — o treino "tudo" de 11:25 foi PARADO (do jeito velho).
+ 5. Tirar a PONTE do F3 (aprende.em_aberto, o caso 'feito', ferramentas.consulta.achou) quando o leitor novo entrar no cérebro.
+ 6. F4 completo: os nomes da casa (sinônimos: configurações = Ajustes), os antônimos nas aulas "parece mas não é", a pontuação.
+ 7. O RESTO DOS PLANOS A–H (cerebro-sistema-unico/MAPA.md):
+    · D-resto: o _fecha anota "terminou sem mudar nada";
+    · F-resto: F5 a regra "aprender com os clientes pela soma" (um cliente = indício; vários/a compra = prova; o dono é o juiz, nas Pendências) e
+      a LULINET anotando as reclamações dos clientes (ligadas à conta do cliente, na loja; no estudo só a frase, sem dado pessoal; aviso de
+      privacidade no site) — os dois quando a Lulinet ganhar corpo; e o DONO ASSUMIR o atendimento da Lulinet no meio (ideia, para depois);
+    · G2: a escola com um método só (o venv de cada matéria — começou: estuda dados.materia; o pedido "estuda" só com a matéria); G3: uma lição
+      ensina todos;
+    · H: a escola anda pelo MOTIVO (não por relógio) + a ideia do dono: guardar só o novo (a prova, 5–10% de amostra contra o esquecimento,
+      uma versão só de cada modelo; apagar com o sim dele) + o leitor (meia, 556 MB) na nuvem.
+ 8. Depois: a PROVA DO TOQUE (o olho toca e confere contra as ligações do retrato — toques.py; dono 10:49: "é aqui que os retratos valem a
+    pena") · a conferência da conversa acender o escritório quando não há câmera aberta · revisar as respostas prontas estranhas ("a equipe toda
+    trabalha bem", "Senhor, pode contar.") · o retrato de Ajustes desatualizado (as sobras são a barra do chat — decisão do dono) · a LIMPEZA
+    do código da MESA (a mesa não existe mais: aparelho.na_mesa, video.SinalSala, as regras salas/videoPede — estudar e só com o sim) · o
+    GITHUB PRIVADO (o dono: "decidir entre ficar protegido e testar"; o meio-termo: o código privado + só o app montado num repositório público
+    pequeno; as provas pesadas no PC) · os 3,4 GB do .git, D:\Dev e C:\Users\jamal\LaFouch-status.
+
 ## ONDE PARAMOS — 14/12/2026 manhã (a sessão da REESTRUTURAÇÃO, ESBOCO): O LEITOR LIGADO NA CONVERSA (parte C)
 Plano: work/esbocos/cerebro-sistema-unico/MAPA.md (partes A…H; o método: para cada passo, estudar o arquivo e a gaveta, procurar o que já
 existe, mostrar ao dono, backup, testar na mesa com frases novas). FEITO hoje: A (a escada sem o ramo argus) · gavetas 1–2 (o caso na

@@ -321,3 +321,9 @@
 - [decidida] decisão (13–14/12 · sessão ESBOCO (fênix)) “Dono 13/12: "a escola é o que forma as ferramentas; a memória guarda o que a Stella sabe" (confirmou "Perfeito é isso mesmo").”
 - [espera] proposta (13–14/12 · sessão ESBOCO (fênix)) “Dono 14/12: "eu quero usar esse leitor para que a minha própria conversa entenda o contexto para decidir a escada de forma inteligente" — o gabarito: o caderno da escada (qual motor resolveu cada pedido); hoje a escada usa a lista de palavras de leitor/regua.py.”
 - [espera] proposta (13–14/12 · sessão ESBOCO (fênix)) “Dono 14/12: "continue os estudos do leitor, precisamos aperfeiçoar ele o quanto antes" — próximos: (1) a conversa de antes (contexto das frases curtas); (2) a escada pelo leitor; (3) lugar fixo do modelo e ligar na Stella (só com o sim dele).”
+- [vale] princípio (14/12 11:47 · dono (ESBOCO)) “Não é que ele esta esquecendo, e sim nossa metodologia faz ele esquecer” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia)
+- [decidida] decisão (14/12 11:50–11:51 · dono (ESBOCO)) “Ponto 1. Reprovado (as âncoras e o treino só na camada de cima) · Ponto 2: e se ele nosso leitor absorver esse motor? → Concordo (a destilação: o motor pronto é o professor; o leitor de hoje ensina o velho)” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia)
+- [ideia] proposta (14/12 11:56 · dono (ESBOCO)) “você junto com o novo motor podia justamente ser um professor pro leitor, isso não aceleraria as coisas?” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia)
+
+## a ordem do que falta (14/12)
+- [vale] decisão (14/12 11:57 · dono (ESBOCO)) “deixar anotado até o H e o resto do D, basicamente tudo que falta nos planos, assim a gente não se perde” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia)
