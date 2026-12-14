@@ -136,6 +136,9 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     except Exception as e:
         info.update({'estado': 'erro', 'motivo': str(e)[:400], 'fim': _agora()}); _grava(CX, pid, info)
         shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); return 'erro'
+    mt = str(d.get('materia') or '')   # G2 (um método só para todas as matérias, dono 14/12): o estudo de uma MATÉRIA roda no python DELA — o venv da
+    px = casa.pc_ferramenta(mt, 'venv', 'Scripts', 'python.exe') if re.fullmatch(r'[a-z]+', mt) else ''   # ferramenta (D:\Stella\ferramentas\<matéria>\venv: o leitor tem
+    if px and os.path.exists(px): python = px                                                       # o sentence-transformers; a voz, o Whisper); sem matéria, o das vozes
     win = _no_windows(python); cam = _win if win else (lambda x: x)
     env = dict(os.environ, ESTUDO_ID=pid, ESTUDO_DADOS=dados_de, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
     esp = casa.pc_espeak() if (win or os.name == 'nt') else {}   # o eSpeak NG do PC para o python das vozes (o phonemizer não o acha sozinho)
