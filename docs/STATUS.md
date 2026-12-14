@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | F3: o misto vai ao estudo | work/stella/memoria/estudo.py |
+| ESBOCO | F3 parte 2: a resposta continua o trabalho de antes | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
