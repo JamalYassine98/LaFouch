@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-113136-599": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Parei o treino longo e pedi o ensaio de 5 minutos na placa. O treino parou depois de 7 minutos, e o ensaio já está rodando. — TÉCNICO: Conferência aprovada (sonnet subiu para opus, que leu os arquivos de resultado).",
+ "fim": "2026-12-14 11:33:54",
+ "conferencia": "nada a conferir além da fonte"
 }
