@@ -5,5 +5,6 @@
  "commit": "0c386d5ed2adfac1f787aeb03ab890dd7864992e",
  "quem": "ESBOCO",
  "em": "2026-12-14 11:43:26",
- "modelo": "haiku"
+ "modelo": "haiku",
+ "para": true
 }
