@@ -1,4 +1,4 @@
-"""A RÉGUA INTEIRA da voz (era o miolo da porta.py até 03/12 22:3x): sons, ritmo, melodia, acabamento, semelhança, naturalidade.
+"""O ENTENDE INTEIRA da voz (era o miolo da porta.py até 03/12 22:3x): sons, ritmo, melodia, acabamento, semelhança, naturalidade.
 Só mede. As constantes e os espelhos ficam aqui; os arquivos de verdade em verdade/ (lugares.py)."""
 import os, sys, json, re, unicodedata, difflib, time
 import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
@@ -7,14 +7,14 @@ ESP = json.load(open(os.path.join(AQUI, 'espelho.json'), encoding='utf-8'))
 # um espelho por LÍNGUA (dono 03/12 19:15: "ajustar a régua para os tempos, fonemas e sotaque"): o português = locutor nativo (Rádio Câmara);
 # o espanhol latino = as 187 falas da Mochi ES aprovadas pelo dono (espelho_fala.py, com a MELODIA de pergunta e de afirmação)
 ESPELHOS = {'pt': ESP}
-# o espanhol = os HOMENS PARAGUAIOS (dono 03/12 21:06–21:33: "a régua baseada nos paraguaios"); a Mochi ES sai da régua
+# o espanhol = os HOMENS PARAGUAIOS (dono 03/12 21:06–21:33: "a régua baseada nos paraguaios"); a Mochi ES sai do Entende
 for _f in ('espelho_es_py.json', 'espelho_es.json'):
     if os.path.exists(os.path.join(AQUI, _f)): ESPELHOS['es'] = json.load(open(os.path.join(AQUI, _f), encoding='utf-8')); break
 # O ACABAMENTO e a VOZ (dono 03/12 21:33): o perfil de qualidade (o mesmo jeito da Mochi, docs/MOCHI-VOZ.md §3)
 ACAB = {'silencio_comeco_ms': (0, 60), 'silencio_fim_ms': (30, 250), 'pico': (0.30, 0.60), 'lufs': (-20.5, -17.5)}
 # as vozes: cada .wav de verdade/vozes/ (o Argus = o Guardião, dono 03/12 16:57; paraguaio-b0be = um paraguaio REAL do Common Voice (CC0),
 # o teste do dono 03/12 23:15: o robótico é da geração ou do timbre desenhado?)
-# CADA ROBÔ TEM A SUA VOZ (dono 07/12: "aprovado" — a voz mora na identidade do robô, casa.robo_voz; a régua é da Stella e só lê):
+# CADA ROBÔ TEM A SUA VOZ (dono 07/12: "aprovado" — a voz mora na identidade do robô, casa.robo_voz; o Entende é da Stella e só lê):
 # as vozes de referência ficam em verdade/vozes; a de cada robô (e a origem dela) na pasta voz/ dele
 VOZES = {f[:-4]: os.path.join(AQUI, 'vozes', f) for f in sorted(os.listdir(os.path.join(AQUI, 'vozes'))) if f.endswith('.wav')}
 import casa
@@ -35,7 +35,7 @@ def semelhanca(arq, voz):
     a = e.embeds_from_wavs([librosa.load(arq, sr=sr)[0]], sr, as_spk=True); b = e.embeds_from_wavs([librosa.load(VOZES[voz], sr=sr)[0]], sr, as_spk=True)
     return round(float(e.voice_similarity(a, b)), 3)
 def faixa(lingua='pt'):
-    """A FAIXA: o que a fala de referência faz (10%–90% do espelho), com folga onde a régua ainda é jovem."""
+    """A FAIXA: o que a fala de referência faz (10%–90% do espelho), com folga onde o Entende ainda é jovem."""
     E = ESPELHOS.get(lingua, ESP)
     return {'silabas_por_s': (E['silabas_por_s'][0], E['silabas_por_s'][2] + 0.1),
             'pausa_longa_ms': (E['pausa_longa_ms'][0] - 30, E['pausa_longa_ms'][2] + 40),
@@ -46,8 +46,8 @@ FAIXA = faixa('pt')
 NATURAL_MIN = 4.0   # SOA HUMANO? (UTMOS, natural.py) — o dono 03/12 21:32: "o UTMOS tá certo, chiado não conta, tem que ser gravação
                     # limpa mesmo". Calibrado pelo ouvido dele: es-6 (a evolução) 4,04 · es-5 3,94 · es-8 (robótico) 3,85.
 NATURAL_PEDACO_MIN = None   # o PIOR PEDAÇO (natural.pedacos, dono 03/12 22:03): sai das vozes humanas limpas (pedido natural-pedacos-1);
-                            # enquanto None, a régua só MOSTRA o pior pedaço e não reprova por ele
-NOTA_SOM = 0.75      # por palavra (a mesma da régua de 30/11)
+                            # enquanto None, o Entende só MOSTRA o pior pedaço e não reprova por ele
+NOTA_SOM = 0.75      # por palavra (a mesma do Entende de 30/11)
 NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
 
@@ -64,7 +64,7 @@ def texto_ok(pedido, ouvido):
 
 
 def marcas(rel):
-    """As marcas do sotaque brasileiro neutro que a régua de 03/12 mostrou (A0 aprovado × v2 recusado):
+    """As marcas do sotaque brasileiro neutro que o Entende de 03/12 mostrou (A0 aprovado × v2 recusado):
     o 'u'/'i' átono do fim da palavra não some ('conferidU'), 'é' aberto não fecha ('tÉlas'), 'r' leve fica leve ('feRido')."""
     out = []
     for w in rel:
@@ -171,8 +171,8 @@ def confere(item, base):
     # 7. O OUVIDO APRENDIDO (ouvido.py, dono 04/12 00:29): o padrão que o dono ensinou pelo banco de erros (só depois de acordar)
     if item.get('texto'):
         try:
-            import ouvido
-            for w, p in ouvido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o ouvido aprendido com o dono (%.2f)' % (w, p))
+            import aprendido
+            for w, p in aprendido.julga(arq, item['texto'], item.get('lingua', 'pt')): r['problemas'].append('robótico em "%s": o ouvido aprendido com o dono (%.2f)' % (w, p))
         except Exception as e: r['problemas'].append('ouvido aprendido não ouviu: %s' % type(e).__name__)
     r['ok'] = not r['problemas']
     return r

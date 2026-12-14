@@ -1,7 +1,7 @@
 # O OUVIDO QUE ENTENDE GENTE — a 1ª medida (dono 10/12 19:55–20:00: "a laulinet e a lulinet vão ser expostas constantemente a pessoas que
-# falam diferentes idiomas" · "dois ouvidos de uma pessoa normal, gostei"). Hoje o ouvido da régua (Whisper small, na CPU) só ouve na
+# falam diferentes idiomas" · "dois ouvidos de uma pessoa normal, gostei"). Hoje o ouvido do Entende (Whisper small, na CPU) só ouve na
 # língua que lhe DIZEM. Pergunta: a MESMA peça, sem ninguém dizer a língua, acerta a língua de uma frase CURTA e escreve as palavras?
-# Quanto tempo leva? Só LÊ os áudios dos professores (frase e língua conhecidas) e mede — não grava nada, não muda a régua.
+# Quanto tempo leva? Só LÊ os áudios dos professores (frase e língua conhecidas) e mede — não grava nada, não muda o Entende.
 #   pedido 'estuda' → script work/stella/escola/voz/estudos/ouvido_gente.py   (args: quantos por língua, padrão 60)
 # A 2ª MEDIDA, DE PRECAUÇÃO (dono 11/12: "o que acha de fazermos mais uma medida extra de precaução?"): args ['falas'] = em vez dos
 # professores, ela escuta AS FALAS QUE O ARGUS GEROU (a caixa do PC, resultados/fala-*/fala.wav, com a frase e a língua PEDIDA ao
@@ -174,7 +174,7 @@ for x in escolhe('es') + escolhe('pt'):
     y, _ = librosa.load(os.path.join(PASTA, x['arquivo']), sr=16000); A.append((x, y))
 print('áudios: %d · segundos de fala: mediana %.1f, maior %.1f' % (len(A), sorted(len(y) / 16000 for _, y in A)[len(A) // 2], max(len(y) / 16000 for _, y in A)))
 m = WhisperForConditionalGeneration.from_pretrained('openai/whisper-small').eval()
-roda('a peça de hoje (Whisper small) na CPU com 2 fios, como a régua usa', m, 'cpu', A, fios=2)
+roda('a peça de hoje (Whisper small) na CPU com 2 fios, como o Entende usa', m, 'cpu', A, fios=2)
 roda('a mesma, na CPU com todos os fios (%d)' % (os.cpu_count() or 2), m, 'cpu', A[::4], fios=os.cpu_count() or 2)
 if torch.cuda.is_available():
     livre0 = torch.cuda.mem_get_info()[0] / 2**30; mg = m.half().to('cuda')

@@ -64,7 +64,7 @@ def pistas(a):
 
 
 # O CORTE DE CADA PISTA vem dos LIVROS (metade das falas limpas, os nativos): o pior que um nativo limpo faz. A PROVA é na outra metade
-# e nos estragos dela (quem a régua nunca viu). Sem comparar com a original: na voz gerada não existe original.
+# e nos estragos dela (quem o Entende nunca viu). Sem comparar com a original: na voz gerada não existe original.
 ESTRAGOS = ['ruído', 'estalo', 'corte', 'estouro', 'metal']
 PIOR = {'ruído': min, 'metal': min, 'estalo': max, 'corte': max, 'estouro': max}   # para que lado é sujo
 def carrega(lg, r):

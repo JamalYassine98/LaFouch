@@ -1,4 +1,4 @@
-"""MELODIA (dono 03/12 19:21): a voz com os fonemas travados fala a pergunta certinha, mas termina CAINDO como afirmação (a régua: cai
+"""MELODIA (dono 03/12 19:21): a voz com os fonemas travados fala a pergunta certinha, mas termina CAINDO como afirmação (o Entende: cai
 22 semitons no fim; a Mochi ES, aprovada, cai uns 3). A voz não aceita "suba aqui" junto com os fonemas, então a melodia é uma etapa
 própria, DEPOIS dos fonemas e ANTES da troca de timbre (a troca guarda o contorno): mede o tom da fala e leva o fim da pergunta ao
 desenho do ESPELHO da língua (espelho_es.json: quanto sobe e quanto cai na pergunta). Só o tom muda: fonemas, ritmo e timbre ficam.
@@ -13,7 +13,7 @@ INICIO, PICO = 0.60, 0.86     # onde começa a subida e onde fica o pico (fraç�
 
 def _parselmouth():
     try: import parselmouth
-    except ImportError:   # o que a régua precisa e não vem no python das vozes: instala uma vez (como o ffmpeg do plantão)
+    except ImportError:   # o que o Entende precisa e não vem no python das vozes: instala uma vez (como o ffmpeg do plantão)
         subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--disable-pip-version-check', 'praat-parselmouth'], check=True)
         import parselmouth
     return parselmouth

@@ -1,6 +1,6 @@
 """ESTUDO DE UMA FRASE (dono 03/12 19:59: "primeiro estuda TODA a frase como a Mochi fala"): tudo o que dá para medir numa fala, para
-virar o perfil que a régua cobra — o mesmo jeito que a voz da Mochi foi quantificada, agora palavra por palavra e som por som.
-Mede, com os mesmos ouvidos da régua (sons.py: Whisper com o tempo de cada palavra + wav2vec2 fonético com o tempo de cada som) e o
+virar o perfil que o Entende cobra — o mesmo jeito que a voz da Mochi foi quantificada, agora palavra por palavra e som por som.
+Mede, com os mesmos ouvidos do Entende (sons.py: Whisper com o tempo de cada palavra + wav2vec2 fonético com o tempo de cada som) e o
 Praat (tom e volume a cada 10 ms):
   · a fala inteira: duração, silêncio no começo e no fim, pausas, sílabas por segundo, tom mediano e faixa, volume (LUFS) e pico;
   · cada PALAVRA: começo, fim, duração, os sons ouvidos com a duração de cada um, o tom (médio, mínimo, máximo, do começo ao fim, em
@@ -73,7 +73,7 @@ def estuda(arq, texto, lingua):
 
 
 def alinha(y16, texto, lingua):
-    """ALINHAMENTO FORÇADO (dono 03/12 20:05): o começo e o fim exatos de CADA som esperado da frase — o mesmo ouvido fonético da régua
+    """ALINHAMENTO FORÇADO (dono 03/12 20:05): o começo e o fim exatos de CADA som esperado da frase — o mesmo ouvido fonético do Entende
     (wav2vec2, sons.py), mas obrigado a seguir os sons que a frase TEM (CTC forçado do torchaudio), em vez de adivinhar onde cada
     palavra começa. Os sons esperados vêm do dicionário da língua (fonemas.py: o eSpeak da língua + as correções do dono)."""
     import torch, torchaudio, sons, fonemas, re as _re

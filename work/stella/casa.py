@@ -165,7 +165,7 @@ def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Ste
     # (D:\Stella\cerebro\entende: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
     # aqui cada treino que melhorou; só a última versão vale. Na nuvem, por enquanto, não há (dono: "depois vemos onde a gente coloca na nuvem").
     return _pc('cerebro', *m)
-PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em ferramentas/voz/porta.py)
+PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em cerebro/voz/porta.py)
 ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a PC 08/12, sem admin: msiexec /a)
 def pc_espeak():   # as variáveis que o phonemizer lê no python das vozes (o ouvido de sons wav2vec2-espeak): a biblioteca e os dados
     return {'PHONEMIZER_ESPEAK_LIBRARY': ESPEAK_WIN + r'\libespeak-ng.dll', 'PHONEMIZER_ESPEAK_DATA_PATH': ESPEAK_WIN + r'\espeak-ng-data'}

@@ -166,13 +166,13 @@ def voz_python():
 
 
 FALA_PRAZO = 180   # segundos: o teto de UMA frase do chat no motor de voz (o normal medido é 10–48 s); além disso = travou
-MOTORES = {}   # nome -> processo do motor quente (ferramentas/voz/motor.py) que ESTE plantão ligou
+MOTORES = {}   # nome -> processo do motor quente (cerebro/voz/motor.py) que ESTE plantão ligou
 
 
-def _motor_codigo():   # a identidade do código do motor: um lugar só (ferramentas/voz/motor_codigo.py), o mesmo que o motor usa
+def _motor_codigo():   # a identidade do código do motor: um lugar só (cerebro/voz/motor_codigo.py), o mesmo que o motor usa
     import importlib.util as U
-    s = U.spec_from_file_location('motor_codigo', os.path.join(casa.ferramenta('voz'), 'motor_codigo.py')); m = U.module_from_spec(s); s.loader.exec_module(m)
-    return m.codigo(casa.ferramenta('voz'))
+    s = U.spec_from_file_location('motor_codigo', os.path.join(casa.cerebro('voz'), 'motor_codigo.py')); m = U.module_from_spec(s); s.loader.exec_module(m)
+    return m.codigo(casa.cerebro('voz'))
 
 
 def mata(pid, win):   # o plantão desliga o motor que não sai sozinho (um motor velho, de antes do conserto de 05/12)
@@ -237,7 +237,7 @@ def motor(nome, py, cam, log):
         try: pr.wait(15)
         except subprocess.TimeoutExpired: pr.kill(); pr.wait(5)
     if pr is None or pr.poll() is not None:
-        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.ferramenta('voz'), 'motor.py')), cam(pasta), hoje],
+        MOTORES[nome] = subprocess.Popen([py, cam(os.path.join(casa.cerebro('voz'), 'motor.py')), cam(pasta), hoje],
                                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)   # o registro é do motor (motor.registro): ele não depende de o plantão continuar vivo
         log.write('motor %s ligado (código %s)\n' % (nome, hoje)); log.flush()
     t = time.time()
@@ -254,7 +254,7 @@ def faz_voz(p, pid, saida):
     Roda no motor quente do venv certo; se ele não ligar, roda a porta.py uma vez só (o pedido nunca se perde)."""
     base = os.path.join(CX, 'voz', pid); os.makedirs(base, exist_ok=True)
     ped = os.path.join(base, 'pedido.json'); json.dump(p, open(ped, 'w', encoding='utf-8'), ensure_ascii=False)
-    porta = os.path.join(casa.ferramenta('voz'), 'porta.py'); t = time.time()
+    porta = os.path.join(casa.cerebro('voz'), 'porta.py'); t = time.time()
     with open(os.path.join(saida, 'rodada.log'), 'w') as log:
         qual = next((k for k in VENVS if p.get(k)), None)   # a ferramenta que tem venv próprio (tabela VENVS); senão, o das vozes
         if qual:

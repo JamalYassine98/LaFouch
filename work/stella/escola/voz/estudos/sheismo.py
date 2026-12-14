@@ -1,4 +1,4 @@
-# A PISTA DO "SH" (régua parte 4, dono 07/12: "é o exercício PERFEITO para a régua"). O Common Voice junta Paraguai, Argentina e Uruguai
+# A PISTA DO "SH" (o julgar da voz, parte 4; dono 07/12: "é o exercício PERFEITO para a régua"). O Common Voice junta Paraguai, Argentina e Uruguai
 # num rótulo só ("Rioplatense"). O porteño/uruguaio diz o "ll" e o "y" como "sh/zh" (ʃ/ʒ: "pollo" = "posho"); o paraguaio não (ʝ/ʎ).
 # Um ouvido de FONEMAS (wav2vec2 xlsr-53 espeak, que escreve o som e não a palavra) conta, em cada fala, quantos ll/y da frase saíram
 # como ʃ/ʒ. Retomável: guarda cada fala em <saida>.jsonl e pula as já feitas.

@@ -1,7 +1,7 @@
-"""SEPARAR O PARAGUAI DENTRO DO RIOPLATENSE (dono 03/12 20:34: "a régua da Argentina é EXTREMAMENTE fácil de identificar, que é a única
+"""SEPARAR O PARAGUAI DENTRO DO RIOPLATENSE (dono 03/12 20:34: "o Entende da Argentina é EXTREMAMENTE fácil de identificar, que é a única
 que não queremos"). O Common Voice junta "Argentina, Uruguay, este de Bolivia, Paraguay" num sotaque só. A marca que separa: no rio da
 Prata o "ll" e o "y" (antes de vogal) viram [ʃ]/[ʒ] ("ʃo" por "yo", "ʃave" por "llave"); no Paraguai NÃO (ll = [ʎ], y = [ʝ]/[ɟʝ]).
-Para cada pessoa: até N falas que tenham "ll"/"y"; o ouvido fonético da régua (sons.ouvir, wav2vec2) escreve os sons de cada fala; conta
+Para cada pessoa: até N falas que tenham "ll"/"y"; o ouvido fonético do Entende (sons.ouvir, wav2vec2) escreve os sons de cada fala; conta
 quantos [ʃ]/[ʒ] SOBRAM além dos que a frase já tem (o "ch" = [tʃ] não conta) contra quantos "ll"/"y" a frase tem.
   parte_sh ≈ 1 → rio da Prata (sai) · ≈ 0 → Paraguai ou leste da Bolívia (fica)
 Pedido: {"setor": "voz", "id": "...", "sotaque": {"pasta": "<caminho do acervo>", "genero": "male_masculine", "falas_por_pessoa": 4}}"""
@@ -24,7 +24,7 @@ def pessoas(pasta, genero):
 
 
 def ouvidos_fon(y):
-    """só o ouvido fonético da régua (wav2vec2 de sons.py), sem o Whisper: os sons em ordem"""
+    """só o Ouvido fonético (wav2vec2 de sons.py), sem o Whisper: os sons em ordem"""
     import torch, itertools, sons
     o = sons.ouvidos()
     with torch.no_grad():

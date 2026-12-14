@@ -1,10 +1,10 @@
 """O OUVIDO QUE APRENDE O QUE OUVIR (dono 04/12 00:28–00:29): em vez de um número pensado por alguém, a ferramenta aprende DIRETO
-dos exemplos do banco de erros. Cada palavra vira a "impressão digital" do som (a camada de dentro do mesmo ouvido fonético da régua,
+dos exemplos do banco de erros. Cada palavra vira a "impressão digital" do som (a camada de dentro do mesmo ouvido fonético do Entende,
 wav2vec2 — sons.ouvidos —, a média dos quadros da palavra pelo alinhamento forçado). Com as palavras que o dono marcou "ruim" e as das
 falas que ele aprovou, um separador simples (regressão logística, numpy) aprende o padrão que o ouvido dele ouve — mesmo o que ninguém
 soube descrever em número.
 DORME até ter exemplos: só passa a reprovar com pelo menos MIN_RUINS palavras ruins e MIN_BOAS boas, e o corte é o que NÃO reprova
-nenhuma palavra que o dono aprovou (a régua nunca reprova o que ele aprovou). Guardado em <banco do PC>/ouvido_<lingua>.npz."""
+nenhuma palavra que o dono aprovou (o Entende nunca reprova o que ele aprovou). Guardado em <banco do PC>/aprendido_<lingua>.npz."""
 import os, json
 import numpy as np
 import lugares
@@ -31,7 +31,7 @@ def treina(lingua='es'):
     """monta o exemplo de cada palavra do banco (cache por arquivo) e treina; devolve o resumo"""
     import aprende
     os.makedirs(lugares.BANCO_PC, exist_ok=True)
-    cf = os.path.join(lugares.BANCO_PC, 'ouvido_cache_%s.npz' % lingua)
+    cf = os.path.join(lugares.BANCO_PC, 'aprendido_cache_%s.npz' % lingua)
     cache = dict(np.load(cf, allow_pickle=True)['c'].item()) if os.path.exists(cf) else {}
     X, Y, quem = [], [], []
     for pasta, c in aprende.bancos():
@@ -57,13 +57,13 @@ def treina(lingua='es'):
     acertos = int((p[Y == 1] > corte).sum())
     res.update({'corte': round(corte, 4), 'acertos': acertos, 'ativo': nr >= MIN_RUINS and nb >= MIN_BOAS and acertos > 0})
     if not res['ativo']: res['motivo'] = 'dormindo: precisa de %d palavras ruins e %d boas (tem %d e %d)' % (MIN_RUINS, MIN_BOAS, nr, nb)
-    np.savez(os.path.join(lugares.BANCO_PC, 'ouvido_%s.npz' % lingua), w=w, b=b, mu=mu, sd=sd, corte=corte, ativo=res['ativo'])
+    np.savez(os.path.join(lugares.BANCO_PC, 'aprendido_%s.npz' % lingua), w=w, b=b, mu=mu, sd=sd, corte=corte, ativo=res['ativo'])
     return res
 
 
 def julga(arq, texto, lingua):
     """as palavras que o ouvido aprendido acha robóticas (vazio se ele ainda dorme)"""
-    f = os.path.join(lugares.BANCO_PC, 'ouvido_%s.npz' % lingua)
+    f = os.path.join(lugares.BANCO_PC, 'aprendido_%s.npz' % lingua)
     if not os.path.exists(f): return []
     m = np.load(f)
     if not bool(m['ativo']): return []

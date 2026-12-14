@@ -1,4 +1,4 @@
-# O EXAME DA PISTA DO "SH" (régua parte 4). O "sh" só conta ONDE A FRASE TEM ll/y (dono 07/12: "testarmos a melhoria antes de prosseguir"):
+# O EXAME DA PISTA DO "SH" (o julgar da voz, parte 4). O "sh" só conta ONDE A FRASE TEM ll/y (dono 07/12: "testarmos a melhoria antes de prosseguir"):
 # a frase vira os sons esperados (letra → som do espanhol, ll/y = "Y"), o que o ouvido escreveu é ALINHADO com eles, e cada "Y" diz o que
 # saiu ali: "sh/zh" (ʃ/ʒ = porteño/uruguaio) · "y/lh/dj" (ʝ j ʎ dʒ = não sheísta, o paraguaio) · nada (sumiu). Um "sh" fora de um ll/y
 # (o "s" colado de "mí, sin") não conta mais. Compara a pilha "Rioplatense" com o controle (Espanha, México) e o gabarito escondido.

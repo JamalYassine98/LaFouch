@@ -1,6 +1,6 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # PROVA · o espanhol do Paraguai no dicionário (dono 03/12 19:35): sem yeísmo — "ll" = ʎ, "y" = ɟʝ, nos dois jeitos que o eSpeak escreve.
-import sys, os; sys.path.insert(0, casa.ferramenta('voz')); import lugares  # as divisões (03/12)
+import sys, os; sys.path.insert(0, casa.cerebro('voz')); import lugares  # as divisões (03/12)
 import fonemas as F
 C = [('llave', 'ʝˈaβe', 'ʎˈaβe'), ('calló', 'kajjˈo', 'kaʎˈo'), ('cayó', 'kaʝˈo', 'kaɟʝˈo'), ('ayer', 'aʝˈeɾ', 'aɟʝˈeɾ'), ('hoy', 'ˈoɪ', 'ˈoɪ'),
      ('pantalla', 'pantˈajja', 'pantˈaʎa'), ('frente', 'fɾˈɛnte', 'fɾˈɛnte')]

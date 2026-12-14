@@ -1,6 +1,6 @@
 # A CARTILHA 2 NO GABARITO (dono 07/12 noite: "Tudo é estudo, é LITERALMENTE uma escola para ela estudar" — inclusive as gravações
 # "sem obra derivada": decisão do dono). O PC baixou do Tatoeba (cartilha 29–233) a MESMA pessoa dizendo a MESMA frase de 2–3 jeitos
-# (espanhol: arh; português: Lemmy, Ricardo14). O PC NÃO ouviu: cada áudio passa antes pelo OUVIDO DE LÍNGUA (o VoxLingua da régua) —
+# (espanhol: arh; português: Lemmy, Ricardo14). O PC NÃO ouviu: cada áudio passa antes pelo OUVIDO DE LÍNGUA (o VoxLingua do Entende) —
 # o que não soar a língua dele fica fora (o dono: as aulas podem ter inglês no meio).
 #   python3 monta_gabarito_tatoeba.py [--grava]
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a escola: casa.pc_escola)

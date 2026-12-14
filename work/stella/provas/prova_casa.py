@@ -40,7 +40,7 @@ if C:
     caso('1 responde ferramentas e robôs', all(callable(getattr(C, n, None)) for n in ('ferramenta', 'robo', 'robo_voz', 'robo_gesto', 'robos')))
     caso('1 responde os endereços do PC', all(callable(getattr(C, n, None)) for n in ('pc_raiz', 'pc_central', 'pc_aprendizado_voz', 'pc_robo')))
     try:
-        ends = [getattr(C, n)() for n in nomes] + [C.ferramenta('voz'), C.ferramenta('gesto')] + [C.robo(r) for r in C.robos()]
+        ends = [getattr(C, n)() for n in nomes] + [C.cerebro('voz'), C.ferramenta('gesto')] + [C.robo(r) for r in C.robos()]
         caso('2 todo endereço existe', all(os.path.isdir(x) for x in ends) and os.path.samefile(C.raiz(), RAIZ))
         caso('2 os seis robôs', sorted(C.robos()) == sorted(['argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet']))
     except Exception as e: caso('2 endereços (%s: %s)' % (type(e).__name__, e), False)

@@ -1,4 +1,4 @@
-"""O ESPELHO de uma fala aprovada (dono 03/12 19:15: "ajustar a régua para os tempos, fonemas e sotaque"): o mesmo ritmo.medir da régua,
+"""O ESPELHO de uma fala aprovada (dono 03/12 19:15: "ajustar a régua para os tempos, fonemas e sotaque"): o mesmo ritmo.medir do Entende,
 agora por LÍNGUA e por VOZ, a partir de falas que o dono já aprovou de ouvido — espanhol latino = as falas da Mochi ES (aprovadas 11/11);
 o Guardião = as falas dele que o dono aprovar. Guarda p10/p50/p90 (como o espelho.json do português) + a MELODIA:
   pergunta = quanto a voz sobe na última sílaba forte e quanto cai no fim (em semitons, igual para voz de homem e de mulher).

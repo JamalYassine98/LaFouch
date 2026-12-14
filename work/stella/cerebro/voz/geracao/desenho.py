@@ -4,7 +4,7 @@ depois o timbre escolhido recebe a fala travada em fonemas do Kokoro (fonemas.py
 Pedido: {"setor": "voz", "id": "...", "desenho": {"frase": "...", "lingua": "Portuguese",
          "vozes": {"nome": "descrição", ...}, "semente": 7}}
 TOMADAS (dono 03/12 16:57, "o Guardião está bom"): a voz escolhida fica FIXA — o áudio dela vira a referência do modelo Base
-(desenhar → clonar, o caminho do próprio Qwen3-TTS) — e a frase é gravada em várias tomadas, mesma voz, para a régua escolher a
+(desenhar → clonar, o caminho do próprio Qwen3-TTS) — e a frase é gravada em várias tomadas, mesma voz, para o Entende escolher a
 melhor. Pedido: {"desenho": {"frase": "...", "voz_fixa": {"audio": "voz-1-guardiao.wav", "texto": "frase do áudio"},
          "tomadas": 8, "semente": 1}}  (o áudio fica na pasta do pedido)"""
 import os, sys, json, time

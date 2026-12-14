@@ -38,11 +38,11 @@ work/stella/
 | cerebro/entende/regua.py | entende (a ficha) | → comunica/ |
 | cerebro/entende/juncao.py | monta | → comunica/ |
 | central/quem.py | entende (para quem é a frase) | → comunica/ (as sessões e a mesa usam: precisa do sim do dono — já era assim na parte 2) |
-| ferramentas/voz/geracao/fala.py (o estúdio) | expressa (a voz) | → comunica/ |
-| ferramentas/voz/geracao/{desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes (fonemas e prosodia.acabamento em uso) | ✓ ficam (dono 13/12 20:06) · o chatterbox_fala ✓ FEITO 13/12: saiu (o estúdio é o único gerador) |
-| ferramentas/voz/regua/{confere, sons, ritmo, medidas, natural, regua_forte, estudo} | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
-| ferramentas/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
-| ferramentas/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
+| cerebro/voz/geracao/fala.py (o estúdio) | expressa (a voz) | → comunica/ |
+| cerebro/voz/geracao/{desenho, troca, fonemas, prosodia, melodia} | expressa: a fábrica de vozes (fonemas e prosodia.acabamento em uso) | ✓ ficam (dono 13/12 20:06) · o chatterbox_fala ✓ FEITO 13/12: saiu (o estúdio é o único gerador) |
+| cerebro/entende/voz/{confere, ritmo, medidas, natural, estudo} · cerebro/ouvido/{sons, fortes} (eram cerebro/entende/voz) | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
+| cerebro/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
+| cerebro/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
 | o caminho da voz de 03/12 (VOZ.py/VOZ.bat, escolha.py, ponte gera/ensina/acabamento) | ✓ FEITO 13/12 (dono 22:15 "pode deletar"): em work/obsoletos/voz-antiga-13-12; a NUVEM tira voz_gera/voz_ensina da lista de ações |
 | ferramentas/gesto/{porta, detalhe} | expressa (o gesto) | → comunica/ |
 | ferramentas/gesto/regua.py | confere (o gesto) | → comunica/ |
@@ -79,7 +79,7 @@ work/stella/
 | Arquivo | Estado |
 |---|---|
 | escola/{placar, exercicio, medir, treina} · escola/voz/ (21 estudos + o material) | ✓ FEITO 13/12: o estudo da memória foi para memoria/estudo.py; o treino do entende entrou (treina.py); a separação da prova num lugar só (medir.separa); os estudos do ouvido entraram, os 31 que acabaram em obsoletos |
-| ferramentas/voz/regua/aprende.py (o banco de erros) e ouvido.py (o ouvido aprendido) | ✗ dois jeitos de aprender só da voz → matérias da escola, no mesmo placar, o veredito do dono num lugar só |
+| cerebro/entende/voz/aprende.py (o banco de erros) e aprendido.py (o ouvido aprendido; era ouvido.py) | ✗ dois jeitos de aprender só da voz → matérias da escola, no mesmo placar, o veredito do dono num lugar só |
 | memoria/aprende.py: caso, veredito, rascunha, ultimo_ruim | ✓ ficam na memória (corrigido 13/12, a definição do dono) |
 | central/estuda.py (o pedido "estuda" na placa) | ✓ fica na central (é o pedido ao corpo); quem decide o que estudar é a escola |
 
@@ -90,7 +90,7 @@ work/stella/
 | a porta da nuvem | base/guarda.py | ✓ |
 | as cotas | base/cotas.py | ✓ |
 | as palavras | 6 cópias (caderno e pede_stella já juntadas 13/12): entende/porta, regua, fonte/confere, fonte/ferramentas, indice, aprende (_pal = o cache do entende, fica) | ✗ somem quando ficar UM entende (o treinado — decisão (e) do dono) |
-| os ouvidos (Whisper, wav2vec2) | ferramentas/voz/regua/sons.py | → base/ |
+| os ouvidos (Whisper, wav2vec2) | cerebro/ouvido/sons.py | → base/ |
 | a verdade de cada sentido | voz/verdade, os retratos aprovados, a colheita | → base/ (a da voz); as outras ficam onde estão, com o endereço na casa.py |
 | o entender comum | ainda não existe (o treino: work/stella/escola/treina.py) | a fazer, quando o treino terminar |
 

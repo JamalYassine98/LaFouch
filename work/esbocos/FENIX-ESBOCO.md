@@ -257,10 +257,10 @@ A parte 1 da "escada nova" foi implementada errado e REVERTIDA (commit de volta 
 Backups de 11/12: ramos `backup-2026-12-11-antes-*` (correcao-escada-parte1, reversao-parte1, tirar-o-pc, excluir-segundo-ouvido).
 
 ## A DECISÃO DOS OUVIDOS (a última, vale esta)
-UM OUVIDO SÓ: o original (`work/stella/ferramentas/voz/regua`), MELHORADO para também entender gente. Não existe "segundo ouvido".
+UM OUVIDO SÓ: o original (`work/stella/cerebro/entende/voz`), MELHORADO para também entender gente. Não existe "segundo ouvido".
 - O que falta para entender gente (dono: "é só isso"): entender as palavras apesar do sotaque ("Sho creo va shover" = "Yo creo que va
   llover") e o SENTIMENTO da pessoa. "Ele já tem a lista dos sotaques."
-- O medo dele, que é regra: não poluir o sotaque neutro. O alvo mora em `ferramentas/voz/verdade/` e no áudio-modelo de cada robô —
+- O medo dele, que é regra: não poluir o sotaque neutro. O alvo mora em `cerebro/voz/verdade/` e no áudio-modelo de cada robô —
   ouvir gente NUNCA escreve ali.
 - A régua do gerador "está pronta e não deve ser alterada ou poluída"; a voz está "quase perfeita, só falta terminar os estudos".
 - A entonação (melodia, pergunta) e o sotaque (marcas, "sh") JÁ estão na régua/verdade. Ler `regua/confere.py` e `verdade/` antes de falar deles.

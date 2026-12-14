@@ -1,13 +1,13 @@
-# Setor VOZ do Argus (dono 30/11 01:22 · integrado 03/12 06:10)
-A porta de qualidade de toda fala dos robôs. A MESMA régua no PC do dono (plantão, placa de vídeo) e na nuvem (Fase B).
+# A VOZ da Stella (dono 30/11 01:22 · integrado 03/12 06:10 · os nomes do circuito 14/12 16:20: era ferramentas/voz)
+A fala dos robôs. Quem JULGA cada fala é o ENTENDE (cerebro/entende/voz) e quem ESCUTA é o OUVIDO (cerebro/ouvido) — o mesmo no PC do dono (plantão, placa de vídeo) e na nuvem (Fase B).
 DIVISÕES (desenho aprovado 03/12 22:30 · parte 1 em 03/12 22:4x; lugares.py diz onde fica cada uma):
 - `porta.py` só despacha · `verdade/` como humanos falam (espelhos, dicionários, vozes/guardiao.wav, sotaque.py, espelho_fala.py)
-  · `geracao/` texto → voz (fonemas, troca, desenho, prosodia+acabamento, melodia) · `regua/` só mede (confere.py = a régua inteira;
-  sons, regua_forte, ritmo, natural, estudo) · `escolha.py` · `provas/`.
-A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); quem garante que é a mesma é esta régua.
+  · `geracao/` texto → voz (fonemas, troca, desenho, prosodia+acabamento, melodia) · o julgar mora no Entende (`cerebro/entende/voz/`:
+  confere.py, ritmo, natural, estudo, medidas, aprende, aprendido) e o escutar no Ouvido (`cerebro/ouvido/`: sons, fortes) · `provas/`.
+A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); quem garante que é a mesma é o Entende, que julga cada fala.
 
-- `porta.py pedido.json saida/` — despacha; a régua (regua/confere.py) confere cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
-- `sons.py` (era esbocos/voz-fala/regua.py) + `regua_forte.py` — Whisper (palavras) + wav2vec2 fonético (sons).
+- `porta.py pedido.json saida/` — despacha; o Entende (cerebro/entende/voz/confere.py) julga cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
+- o OUVIDO: `cerebro/ouvido/sons.py` + `fortes.py` (eram regua/sons.py e regua_forte.py) — Whisper (palavras) + wav2vec2 fonético (sons).
 - `ritmo.py` (era esbocos/voz-argus/medidas.py) — pausas, velocidade e o 's', na mesma medida do espelho.
 - `espelho.json` — o locutor nativo (Rádio Câmara, CC BY; 72 janelas de voz masculina sem música): 10% · 50% · 90%.
 - Regras (fixas): letras ouvidas × texto ≥ 0,80 · cada palavra ≥ 0,75 · MARCAS do sotaque neutro (o 'u'/'i' átono do
@@ -17,6 +17,6 @@ A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); que
 - No plantão: pedido {"setor": "voz", "id": "...", "audios": [{"arquivo", "texto", "esperado", "lingua"}]} em
   caixa/pedidos/, os áudios em caixa/voz/<id>/. O plantão usa o python das vozes do PC (D:\Backup LaFouch Voices\
   LaFouch-voz\venv-voz) pelo próprio Windows; na nuvem, o python da máquina.
-- Falta: a régua na nuvem (imagem do stella-argus com Whisper e wav2vec2) — junto com a Fase B.
+- Falta: o julgar da voz na nuvem (imagem do stella-argus com Whisper e wav2vec2) — junto com a Fase B.
 - O ESTÚDIO (10/12): pedido {"fala": {"frase", "lingua", "robo"}} → UMA fala pronta na voz nova do robô (`geracao/fala.py`: o Chatterbox no jeito de
-  robos/<robô>/voz/<robô>-novo.wav → corta a sobra depois da última palavra → a régua confere as palavras → fala.wav). A voz antiga (argus.wav) não foi apagada.
+  robos/<robô>/voz/<robô>-novo.wav → corta a sobra depois da última palavra → o Entende confere as palavras → fala.wav). A voz antiga (argus.wav) não foi apagada.

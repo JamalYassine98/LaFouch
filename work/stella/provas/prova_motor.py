@@ -7,11 +7,13 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, time, shutil, tempfile, subprocess, importlib.util as U, types
 
 T = tempfile.mkdtemp(prefix='prova_motor_'); os.environ['ARGUS_CAIXA'] = os.path.join(T, 'caixa'); os.makedirs(os.environ['ARGUS_CAIXA'])
-VOZ = casa.ferramenta('voz')
-CASA_T = os.path.join(T, os.path.relpath(casa.stella(), casa.raiz())); os.makedirs(os.path.join(CASA_T, 'ferramentas')); os.symlink(casa.stella('casa.py'), os.path.join(CASA_T, 'casa.py'))   # a cópia mora numa casa (o código da voz acha a casa pelos pais)
-COPIA = os.path.join(CASA_T, 'ferramentas', 'voz'); shutil.copytree(VOZ, COPIA, ignore=shutil.ignore_patterns('__pycache__', '*.wav', '*.mp3', '*.npz'))
+VOZ = casa.cerebro('voz')
+CASA_T = os.path.join(T, os.path.relpath(casa.stella(), casa.raiz())); os.makedirs(os.path.join(CASA_T, 'cerebro')); os.symlink(casa.stella('casa.py'), os.path.join(CASA_T, 'casa.py'))   # a cópia mora numa casa (o código da voz acha a casa pelos pais)
+COPIA = os.path.join(CASA_T, 'cerebro', 'voz'); IGN = shutil.ignore_patterns('__pycache__', '*.wav', '*.mp3', '*.npz')
+shutil.copytree(VOZ, COPIA, ignore=IGN)
+for v in (('entende', 'voz'), ('ouvido',)): shutil.copytree(casa.cerebro(*v), os.path.join(CASA_T, 'cerebro', *v), ignore=IGN)   # as vizinhas que o motor usa (motor_codigo.VIZINHAS)
 s = U.spec_from_file_location('plantao_central', os.path.join(casa.central(), 'plantao.py')); P = U.module_from_spec(s); s.loader.exec_module(P)
-P.casa = types.SimpleNamespace(**{k: getattr(casa, k) for k in dir(casa) if not k.startswith('_')}); P.casa.ferramenta = lambda n: COPIA
+P.casa = types.SimpleNamespace(**{k: getattr(casa, k) for k in dir(casa) if not k.startswith('_')}); P.casa.cerebro = lambda *m: COPIA if m == ('voz',) else casa.cerebro(*m)
 sm = U.spec_from_file_location('motor_codigo', os.path.join(VOZ, 'motor_codigo.py')); MC = U.module_from_spec(sm); sm.loader.exec_module(MC)
 
 R = []; PROCS = []
@@ -32,6 +34,8 @@ def espera(f, s):
 LOG = open(os.path.join(T, 'log.txt'), 'w+')
 try:
     caso('1 a identidade do código é a mesma dos dois lados e muda com o código', MC.codigo(COPIA) == MC.codigo(VOZ) and MC.codigo(os.path.join(T, 'nada')) == '')
+    c0 = MC.codigo(COPIA); a_ = os.path.join(CASA_T, 'cerebro', 'entende', 'voz', 'confere.py'); open(a_, 'a').write('\n# muda\n')
+    caso('1b mudar o Entende que julga a voz também muda o motor (14/12: o motor usa as três pastas)', MC.codigo(COPIA) != c0); open(a_, 'w').write(open(casa.cerebro('entende', 'voz', 'confere.py')).read())
 
     pasta = P.motor('voz', sys.executable, lambda x: x, LOG); v1 = vivo(pasta or '')
     caso('2 o plantão liga o motor com o código de hoje', pasta and v1.get('codigo') == MC.codigo(COPIA) and anda(v1.get('pid', 0)))
