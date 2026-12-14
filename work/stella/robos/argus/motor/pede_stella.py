@@ -169,11 +169,11 @@ OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista �
 
 
 def _o_que_pede(mensagem):
-    """a situação que o leitor leu na frase (com certeza, pela régua) — ou None (dúvida, sem o leitor: a nuvem)"""
+    """o que o leitor leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o leitor (a nuvem)"""
     try:
-        sys.path.insert(0, casa.cerebro()); import leitor; g = leitor.gaveta(mensagem, 'argus')
-        return g and g['situacao'].replace('-', ' ')
-    except Exception: return None
+        sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
+        return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
+    except Exception: return None, False
 
 
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa'):
@@ -223,10 +223,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
               h or '(começo da conversa)', (mensagem or '')[:500], ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
     if imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
                       '(o que você vê nela é fonte "foto"). Não invente o que não dá para ver.' % ('uma foto' if len(imagens) == 1 else '%d fotos' % len(imagens)))
-    minimo = escada.cfg()['certeza_minima']; n_cons = [0]   # B3: quantas consultas nesta mensagem
+    minimo = escada.cfg()['certeza_minima']; n_cons = [0]; trabalho_ = [False]   # B3: quantas consultas nesta mensagem
     def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau
         if isinstance(j.get('consulta'), dict) and n_cons[0] < ferramentas.MAX_CONSULTAS: return True   # B3: pedir uma consulta também serve
         if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
+        if trabalho_[0] and not n_cons[0] and not any(j.get(k) for k in ('acao', 'acoes', 'chama', 'recado')):
+            return False   # O PEDIDO DE TRABALHO SE FAZ (G1, dono 14/12 07:55 "Sim": "Conferindo a tela Ajustes, senhor." sem conferir): só falar não serve — sobe
         try: return j.get('certeza') is None or float(j['certeza']) >= minimo
         except (TypeError, ValueError): return True
     # 08/12: os degraus por pergunta. O Groq responde; com certeza = vale; sem certeza ou fora = o Claude (pelo plano do mês) recebe os
@@ -234,10 +236,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
-    lido = _o_que_pede(mensagem)
+    lido, trabalho = _o_que_pede(mensagem)
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o leitor leu a frase inteira — no lugar da pré-consulta por palavras soltas
-        p += ('\n\nO QUE A FRASE PEDE (o leitor entendeu a frase inteira; é a situação da colheita): "%s". Se é um TRABALHO (conferir, '
-              'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % lido)
+        trabalho_[0] = trabalho
+        p += ('\n\nO QUE A FRASE PEDE (o leitor entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
+              'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho else ''))
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         r = pensa_(p); caminho += r['caminho']
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)

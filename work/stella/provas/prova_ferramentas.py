@@ -43,14 +43,23 @@ ok('a pergunta ensina a consultar e lista as ferramentas', 'CONSULTAR, NÃO INVE
 ok('a ficha ficou curta (o caderno ≤ 1500, o time saiu)', 'O TIME AGORA' not in P[0])
 # G1 (dono 14/12 07:44): saiu a PRÉ-CONSULTA por palavras ("tela" levava à memória e o Groq afirmava "sem desvios" sem conferir): o
 # cérebro escolhe a consulta pela lista; o que o LEITOR entendeu da frase inteira vai junto; as consultas usadas voltam (vão ao caso)
-import leitor as _L; _g = _L.gaveta
+sys.path.insert(0, os.path.join(R, 'memoria')); import aprende as _A; _lida = _A.lida
 P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'confere_tela', 'busca': 'Ajustes'}}, {'resposta': 'Conferi, senhor.', 'certeza': 0.9}]
-_L.gaveta = lambda f, robo, quem='dono': {'situacao': 'olhar-uma-tela', 'oficio': 'argus', 'lingua': 'pt', 'para': 'dono', 'nota': 0.8, 'margem': 0.1}
+_A.lida = lambda f, robo, quem='dono': {'assunto': 'olhar-uma-tela (argus · português · para dono)', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho'}
 pede_stella.ferramentas = ferramentas; _cf = ferramentas.FERRAMENTAS['confere_tela']; ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'Ajustes: 6 diferenças')
 r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
-ferramentas.FERRAMENTAS['confere_tela'] = _cf; _L.gaveta = _g
+ferramentas.FERRAMENTAS['confere_tela'] = _cf
 ok('"confere a tela": nenhuma pré-consulta por palavras; o leitor diz o que a frase pede e o cérebro escolhe a ferramenta', 'O QUE A FRASE PEDE' in P[0] and 'olhar uma tela' in P[0] and 'O QUE ACHOU' not in P[0] and not any('pré-consulta' in c for c in r['caminho']), (P[0][-400:], r['caminho']))
 ok('…e a resposta diz as consultas que usou (o caso as guarda: resposta de consulta não vira pronta)', r.get('consultas') == ['confere_tela'], r.get('consultas'))
+# G1 (dono 14/12 07:55, na mesa: "Conferindo a tela Ajustes, senhor." sem conferir): no pedido de TRABALHO, só falar não serve — sobe
+P.clear(); ROTEIRO[:] = [{'resposta': 'Conferindo a tela Ajustes, senhor.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, dá uma olhada na tela de ajustes', 'Início', ['Início'], [])
+ok('pedido de trabalho respondido só com texto: NÃO serve (a escada sobe; a mentira aqui não aceita)', len(P) == 1 and 'PEDIDO DE TRABALHO' in P[0] and r['degrau'] == 'Groq' and r.get('consultas') == [], (len(P), r.get('texto')))
+_A.lida = lambda f, robo, quem='dono': {'assunto': 'dono-diz-bom-dia', 'situacao': 'dono-diz-bom-dia', 'categoria': 'cumprimento'}
+P.clear(); ROTEIRO[:] = [{'resposta': 'Bom dia, senhor.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, bom dia', 'Início', ['Início'], [])
+ok('conversa (não é trabalho): falar serve', r['texto'] == 'Bom dia, senhor.' and 'PEDIDO DE TRABALHO' not in P[0], r['texto'])
+_A.lida = _lida
 P.clear(); ROTEIRO[:] = [{'resposta': 'Hoje: o chat único, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, o que mudou hoje?', 'Início', ['Início'], [])
 ok('sem o leitor (a nuvem): nada é antecipado — a pergunta vai com a lista das ferramentas', len(P) == 1 and 'O QUE ACHOU' not in P[0] and '"mudou_hoje"' in P[0], (len(P), r['caminho']))

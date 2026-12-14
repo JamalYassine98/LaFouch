@@ -411,6 +411,11 @@ def _do_leitor(pergunta, robo, quem, M):
     leitor.entende._VIVO['ultima'] = leitor.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
 
 
+def lida(pergunta, robo, quem='dono'):
+    """a ficha que o LEITOR leu na frase (com certeza) e que a memória tem — ou None. A conversa usa para saber o que a frase pede (G1)."""
+    return _do_leitor(pergunta, robo, quem, _mapa_fichas())
+
+
 def do_assunto(pergunta, robo=None):
     """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
     vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação'). robo: só os dele e de todos."""
