@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | 0b: a ficha única de personalidade (estudo) | — |
+| ESBOCO | 0b: a ficha única de personalidade (aprovado 14:00) | memoria/aprende.py, robos/argus/motor/pede_stella.py, central/vigia.py |
 
 ## Fila
 

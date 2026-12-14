@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "0b: a ficha única de personalidade (estudo)",
- "arquivos": [],
+ "agora": "0b: a ficha única de personalidade (aprovado 14:00)",
+ "arquivos": [
+  "memoria/aprende.py",
+  "robos/argus/motor/pede_stella.py",
+  "central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797267390.7341423,
