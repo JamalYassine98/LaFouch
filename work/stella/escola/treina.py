@@ -190,6 +190,43 @@ def tudo(log=print):
     log('entregue ao cérebro: %s' % entrega(novo)); return duvida(log=log)
 
 
+def ensaio(log=print, passos=50, lote=64):
+    """OS DOIS TESTES DE ~5 MINUTOS (dono 14/12 11:29–11:30: "por que não damos uma base para o leitor?" · "podemos testar dois testes de 5
+    minutos cada?"): os dois partem do LEITOR DE HOJE (o do cérebro), em português, com o mesmo tamanho de treino (passos × lote aulas):
+      1) SÓ O NOVO — as aulas das situações que continuam a conversa (a marca 'continua'), repetidas até encher;
+      2) O NOVO + REVISÃO — as mesmas aulas do novo + uma amostra do que ele já sabe (10% das aulas, até completar o mesmo tamanho).
+    Mede cada um contra o leitor de hoje: a NOTA NOVA (as frases de continuação nunca vistas) e a PROVA ANTIGA inteira (4.000 nunca vistas).
+    Nada vai ao cérebro: é só a medida. Uso: treina.py ensaio (o pedido "estuda" do PC, matéria leitor)."""
+    from sentence_transformers import losses
+    from sentence_transformers.trainer import SentenceTransformerTrainer
+    from sentence_transformers.training_args import SentenceTransformerTrainingArguments
+    from datasets import Dataset
+    tr, G, prova = material('pt'); novo = {g for g, (x, _) in tr.items() if x.get('continua')}
+    pn = [p for p in prova if p[0] in novo]
+    log('as situações que continuam: %d · frases de continuação nunca vistas: %d' % (len(novo), len(pn)))
+    def mede(m, nome):
+        a = exame(m, tr, G, prova, log=lambda t: None); b = exame(m, tr, G, pn, n=len(pn), log=lambda t: None)
+        log('%-22s prova antiga %.1f%% · continuação %.1f%%' % (nome, a, b)); return a, b
+    _, hoje = leitor.carrega(); hoje.float(); R = {'hoje': mede(hoje, 'o leitor de hoje')}
+    An = aulas({g: tr[g] for g in novo}, G); Av = aulas({g: v for g, v in tr.items() if g not in novo}, G, semente=11)
+    total = passos * lote; rnd = random.Random(5)
+    so_novo = (An * (total // max(1, len(An)) + 1))[:total]
+    rev = Av[:max(1, len(Av) // 10)][:max(0, total - len(An))]; com_rev = (An + rev) if len(An) + len(rev) >= total else ((An * (1 + (total - len(rev)) // max(1, len(An))))[:total - len(rev)] + rev)
+    rnd.shuffle(so_novo); rnd.shuffle(com_rev)
+    sn = set(An)
+    for nome, aul in (('1) só o novo', so_novo), ('2) novo + revisão', com_rev)):
+        _, m = leitor.carrega(); m.float(); m.max_seq_length = 64
+        for p_ in m[0].auto_model.embeddings.parameters(): p_.requires_grad = False
+        ds = Dataset.from_dict({'anchor': [a for a, _, _ in aul], 'positive': [p for _, p, _ in aul], 'negative': [r for _, _, r in aul]})
+        args = SentenceTransformerTrainingArguments(output_dir=os.path.join(SAIDA, 'ensaio'), num_train_epochs=1, per_device_train_batch_size=lote, dataloader_pin_memory=False,
+                                                    learning_rate=1e-5, warmup_ratio=0.1, logging_steps=10, save_strategy='no', report_to=[])
+        t0 = time.time(); SentenceTransformerTrainer(model=m, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(m)).train()
+        log('%s: %d aulas (%d do novo), %.1f min de treino' % (nome, len(aul), sum(1 for x in aul if x in sn), (time.time() - t0) / 60))
+        R[nome] = mede(m, nome); del m
+    log('RESUMO (prova antiga · continuação): ' + ' | '.join('%s %.1f · %.1f' % (k, a, b) for k, (a, b) in R.items()))
+    return R
+
+
 def todas_gavetas(modelo):
     """as gavetas de TODAS as línguas da colheita, lidas por este leitor → {língua: gavetas}"""
     S, _ = medir.separa(COLHEITA, GUARDA)
@@ -234,4 +271,5 @@ if __name__ == '__main__':
     if a[:1] == ['duvida']: print(json.dumps(duvida(), ensure_ascii=False)); sys.exit()
     if a[:1] == ['gavetas']: refaz_gavetas(); sys.exit()
     if a[:1] == ['tudo']: tudo(); sys.exit()
+    if a[:1] == ['ensaio']: ensaio(); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
