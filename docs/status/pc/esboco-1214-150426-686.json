@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-150426-686",
+ "papel": "ESBOCO",
+ "tarefa": "Execução NOVA e necessária: a publicação das regras das 18:02 falhou por um erro de parêntese, já corrigido no commit 582624782 do main. Rodar uma vez (o gh api de dispatch volta VAZIO quando dá certo, HTTP 204): gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main . Só o TESTE.",
+ "commit": "5826247825008e5482a62496fc83bbc4240c3b65",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 15:04:26",
+ "modelo": "haiku"
+}
