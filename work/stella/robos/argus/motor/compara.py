@@ -81,14 +81,19 @@ def mesma_versao(pecas, de, para):
     precisa ser regravada a cada publicação; uma versão errada na tela continua aparecendo como diferença)."""
     if not de or not para or de == para: return pecas
     return [dict(p, texto=p['texto'].replace(de, para)) if p.get('texto') and de in p['texto'] else p for p in pecas]
-def confere(pw, pl, porta=None, temas=None, navegador=None):
+def confere(pw, pl, porta=None, temas=None, navegador=None, olha=None):
     """Abre o app (2× por tema, para achar ruído) e compara com o retrato. Devolve {tema: [diferenças]}. navegador = um já aberto (a
-    conferência filmada: aovivo.camera) — cada abertura vira uma aba nele."""
+    conferência filmada: aovivo.camera) — cada abertura vira uma aba nele. olha(pg, D) = depois de comparar, na 2ª aba (já coletada:
+    nada do que ela mostra entra na comparação), o olho percorre a tela e para em cada diferença (aovivo.olha — a câmera filma)."""
     out = {}
     for tema in (temas or list(pl['temas'])):
         tela = retrato.tela_de(pl)
         L = []
         for vez in (1, 2):
-            b, pg = retrato._abre_tela(pw, tela, tema, porta, navegador=navegador, foto=True); import abrir; abrir.pronta_para_foto(pg); L.append(pg.evaluate(retrato.COLETA)); v = pg.evaluate(retrato.VERSAO); b.close()   # FOTO: tempo de mentira (dono 30/11 08:30)
+            b, pg = retrato._abre_tela(pw, tela, tema, porta, navegador=navegador, foto=True); import abrir; abrir.pronta_para_foto(pg); L.append(pg.evaluate(retrato.COLETA)); v = pg.evaluate(retrato.VERSAO)   # FOTO: tempo de mentira (dono 30/11 08:30)
+            if vez == 1 or not olha: b.close()
         out[tema] = compara(mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), v), L[0], ruido(L[0], L[1]))
+        if olha:
+            try: olha(pg, out[tema])
+            finally: b.close()
     return out

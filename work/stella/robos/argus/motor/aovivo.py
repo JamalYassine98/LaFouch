@@ -256,6 +256,19 @@ def vive():
         if str(e)[:80] != _VIVE.get('erro'): _VIVE['erro'] = str(e)[:80]; print('câmera da conferência: %s' % str(e)[:160], flush=True)
 
 
+def olha(pg, D, olho='RETRATOS'):
+    """O OLHO NA CÂMERA (dono 14/12 10:34: "agora só falta o ponteiro dele"): com alguém olhando a câmera, o olho aprovado (o ponteiro dos
+    olhos, 08/12 — src/nucleo/teste-ao-vivo.js argusOlhoConfere) lê a tela e para em cada diferença. A aba está no tempo de mentira da foto:
+    o tempo anda aqui em passos curtos de verdade (sem o "parar" das fotos), para o olho andar como anda no celular. Sem ninguém olhando, nada."""
+    if not _CAM or not _CAM[0].filmando: return
+    cx = [list(d[4]) for d in (D or []) if len(d) > 4 and isinstance(d[4], (list, tuple)) and len(d[4]) == 4][:6]
+    if not pg.evaluate("([q,c])=>{if(!(window.__LF&&__LF.argusOlhoConfere))return 0;window.__argusOlhou=0;__LF.argusOlhoConfere(q,c).then(()=>{window.__argusOlhou=1});return 1}", [olho, cx]): return
+    for _ in range(300):   # no máximo ~15 s
+        if pg.evaluate("()=>{if(window.__argusTempo)__argusTempo.avanca(50);return window.__argusOlhou}"): break
+        vive(); pg.wait_for_timeout(50)
+    pg.wait_for_timeout(600)   # o último pisco aparece no vídeo
+
+
 @contextlib.contextmanager
 def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
     """A conferência de UMA tela (o retrato) fora da rodada, ao vivo no escritório: o olho (o conferente, RETRATOS) aparece conferindo
@@ -273,7 +286,7 @@ def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
         T = video.Transmissor(navegador.new_context(), None, video.SinalEscritorio(olho), W, H, 2, log); _CAM.append(T)
     except Exception as e: log('câmera da conferência: o vídeo não ligou (%s); fica a foto' % str(e)[:160])
     def fim(D):
-        json.dump({'chave': chave, 'ok': True, 'resultado': [[str(x) for x in (p[:2] if isinstance(p, (list, tuple)) else [p])] for p in (D or [])],
+        json.dump({'chave': chave, 'ok': True, 'resultado': [[str(p[0]), str(p[1]), None, None, list(p[4]) if len(p) > 4 and p[4] else None] for p in (D or [])],   # a caixa = a zona do aviso
                    'olho': pid, 'segundos': time.time() - t0}, open(os.path.join(d, 'itens', '1.json'), 'w'), ensure_ascii=False)
     try: yield fim
     finally:
