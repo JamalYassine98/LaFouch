@@ -170,7 +170,14 @@ def julga(texto, robo=None):
 
 def veredito(robo, texto_do_dono, cita=None):
     """a mensagem do dono logo depois de um caso dá o veredito do ÚLTIMO caso dele ainda sem veredito (uma vez só). cita = a hora da fala que
-    o dono CITOU (arrastou para responder, como no WhatsApp — dono 14/12 09:12): o veredito vai ao caso daquela fala (o último até aquela hora)."""
+    o dono CITOU (arrastou para responder, como no WhatsApp — dono 14/12 09:12): o veredito vai ao caso daquela fala (o último até aquela hora).
+    A VOZ (o item 7, dono 14/12 16:3x): a reclamação ou o elogio da VOZ ("sua voz tá robótica", "gostei da sua voz" — as situações marcadas
+    da_voz na colheita) não é veredito do que ele disse: vai ao banco de erros da Voz (fala_julgada) e o caso fica sem veredito."""
+    f_ = lida(texto_do_dono, robo) if robo else None
+    if f_ and f_.get('da_voz'):
+        C = casos(robo)
+        if cita: C = [c for c in C if (c.get('em') or '') <= cita][-1:]
+        return fala_julgada(robo, C[-1] if C else None, f_['da_voz'], texto_do_dono)
     v = julga(texto_do_dono, robo)
     if not v: return None
     C = casos(robo)
@@ -199,6 +206,24 @@ def veredito(robo, texto_do_dono, cita=None):
             if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)
             elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
+    return None
+
+
+def fala_julgada(robo, caso_, v, texto_do_dono):
+    """O DONO JULGOU A VOZ de uma resposta (bom · ruim): cada frase dela que está no banco de falas (caixa/voz/banco-falas.json) vai ao
+    BANCO DE ERROS da Voz como um pedido 'ensina' na caixa (o setor voz: cerebro/entende/voz/aprende.ensina → a escola: o Entende reaprende
+    a julgar a voz com o ouvido do dono). Volta None (não é veredito do que ele disse); sem a caixa (a nuvem, as provas): nada."""
+    if not caso_ or v not in ('bom', 'ruim') or not PASTA: return None
+    CX = os.path.dirname(PASTA); resp = caso_.get('resposta') or ''
+    try: B = json.load(open(os.path.join(CX, 'voz', 'banco-falas.json'), encoding='utf-8'))
+    except (OSError, ValueError): return None
+    os.makedirs(os.path.join(CX, 'pedidos'), exist_ok=True)
+    for et, e in B.items():
+        w = os.path.join(CX, 'resultados', str(e.get('pedido') or ''), 'fala.wav')
+        if e.get('robo') == robo and e.get('frase') and e['frase'] in resp and os.path.isfile(w):
+            i = 'voz-ensina-%s-%d' % (et[:12], int(time.time() * 1000))
+            json.dump({'id': i, 'setor': 'voz', 'ensina': {'arquivo': w, 'texto': e['frase'], 'lingua': e.get('lingua') or 'pt', 'fala': v,
+                       'motivo': (texto_do_dono or '')[:200], 'robo': robo}}, open(os.path.join(CX, 'pedidos', i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return None
 
 
@@ -722,7 +747,7 @@ def colhe(itens):
         if not f:
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua') if x.get(c)}); f['de'] = 'colheita'
+        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz') if x.get(c)}); f['de'] = 'colheita'
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))

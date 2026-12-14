@@ -1,6 +1,6 @@
 # PROVA: O APRENDIZADO (B5, dono 06/12 23:55) — o diário de casos com o veredito do dono e o "Argus, aprende/esquece"
 import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
-import os, re, sys, tempfile
+import os, re, sys, tempfile, json
 R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'cerebro'), os.path.join(R, 'central')]
 import aprende as A
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
@@ -386,4 +386,15 @@ v(any(x.get('degrau') == 'Haiku' and x.get('tipo') == 'conta' and x.get('subiu')
 idm = A.caso('argus', 'bom dia argus', 'inicio', 'Bom dia, senhor.', degrau='Memória')
 A.veredito('argus', 'perfeito, obrigado')
 v(len(placar.linhas('escada')) == _n0 + len(L), 'G3: a resposta da memória não ensina a escada (não pensou)')
+# O ITEM 7 (dono 14/12): a reclamação da VOZ vai ao banco de erros da Voz (um pedido 'ensina' por frase do banco), e não é veredito do que ele disse
+CXv = os.path.dirname(A.PASTA); os.makedirs(os.path.join(CXv, 'voz'), exist_ok=True); os.makedirs(os.path.join(CXv, 'resultados', 'fala-x1'), exist_ok=True)
+open(os.path.join(CXv, 'resultados', 'fala-x1', 'fala.wav'), 'wb').write(b'RIFF')
+json.dump({'etx1': {'robo': 'argus', 'frase': 'Fechei o caixa, senhor.', 'lingua': 'pt', 'pedido': 'fala-x1'}}, open(os.path.join(CXv, 'voz', 'banco-falas.json'), 'w'))
+idv = A.caso('argus', 'fecha o caixa', 'caixa', 'Fechei o caixa, senhor.', degrau='Haiku', tipo='conta')
+_lida = A.lida; A.lida = lambda t, r, quem='dono': {'da_voz': 'ruim'} if 'voz' in t else None
+rv = A.veredito('argus', 'sua voz tá robótica'); A.lida = _lida
+PV = [json.load(open(os.path.join(CXv, 'pedidos', f))) for f in os.listdir(os.path.join(CXv, 'pedidos')) if f.startswith('voz-ensina-')] if os.path.isdir(os.path.join(CXv, 'pedidos')) else []
+v(rv is None and len(PV) == 1 and PV[0]['ensina']['fala'] == 'ruim' and PV[0]['ensina']['texto'] == 'Fechei o caixa, senhor.' and PV[0]['setor'] == 'voz', 'item 7: "sua voz tá robótica" vira um pedido ensina da Voz (ruim), não veredito do que ele disse')
+v(next(c for c in A.casos('argus') if c['id'] == idv).get('veredito') is None, 'item 7: o caso fica sem veredito (a voz não é o conteúdo)')
+
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)
