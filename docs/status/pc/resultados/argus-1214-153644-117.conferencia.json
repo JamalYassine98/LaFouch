@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1214-153644-117",
+ "olho": "retratos",
+ "modelo": "sonnet",
+ "peso": "normal",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/robos/argus/motor/explorador.py); número sem fonte (8717, 8719): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
