@@ -559,7 +559,10 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach�
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else ())
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto), cita=cita)
+    ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # só existe se uma conferência o abriu (aovivo.camera)
+    # O APARELHO DO OLHO ABERTO (o dono olhando a câmera dele no escritório): a tela e as mãos são as dele — o mesmo caminho das mãos da mesa
+    tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
+    r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(foto), cita=cita, tela=tl_, pedidos=ab['pedidos'] if ab else None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando

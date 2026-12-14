@@ -400,6 +400,17 @@ if S:
     caso('21 o toque MANDADO no chat vai à tela do dono (mesa 14/12 10:34: não mais "as mãos ficam na Reunião")', rt.get('maos') == [['toca', 'Impressora']] and 'Reunião' not in rt['texto'] and rt['texto'].startswith('Indo à sua tela'))
     rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'O que tem na impressora?', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
     caso('21 sem ordem de mexer, nada vai à tela do dono', not rn.get('maos'))
+    # o aparelho do olho ABERTO (o dono olhando a câmera dele no escritório, dono 14/12 10:50): o toque vai às mãos dele, não à tela do dono
+    import types, queue, threading
+    _fila = queue.Queue(); _ap = types.ModuleType('aparelho'); _ap.escritorio_aberto = lambda: {'pedidos': _fila, 'tela': {'tela': 'ajustes', 'textos': ['Ajustes', 'Impressora Nenhuma']}}
+    def _maos():
+        o, v = _fila.get(timeout=30); v.put('toquei em "Impressora Nenhuma": fiquei em ajustes')
+    threading.Thread(target=_maos, daemon=True).start(); _antes = sys.modules.get('aparelho'); sys.modules['aparelho'] = _ap
+    try: ra2 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Toque no botão impressora', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
+    finally:
+        if _antes is None: sys.modules.pop('aparelho', None)
+        else: sys.modules['aparelho'] = _antes
+    caso('21 com o aparelho do olho aberto, o toque mandado vai às MÃOS dele e a resposta conta o que aconteceu', not ra2.get('maos') and 'toquei em "Impressora' in ra2['texto'])
     _t = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, toca em Ajustes', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: {'texto': 'Abrindo Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}))
     caso('21 um Argus só: pediu para tocar no chat → vai à TELA DO DONO pelo mapa (v704, dono 13/12 14:38), sem motor', _t['texto'].startswith('Indo à sua tela') and bool(_t.get('maos')))
     r4 = json.loads(PS.conversa(CX8, {'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora'))))

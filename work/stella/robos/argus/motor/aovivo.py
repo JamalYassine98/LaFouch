@@ -255,11 +255,11 @@ def vive():
 
 def olha(pg, D, olho='RETRATOS'):
     """O OLHO NA CÂMERA (dono 14/12 10:34: "agora só falta o ponteiro dele"): com alguém olhando a câmera, o olho aprovado (o ponteiro dos
-    olhos, 08/12 — src/nucleo/teste-ao-vivo.js argusOlhoConfere) lê a tela e para em cada diferença. A aba está no tempo de mentira da foto:
+    olhos, 08/12 — src/nucleo/teste-ao-vivo.js, __tvOlho.confere) lê a tela e para em cada diferença. A aba está no tempo de mentira da foto:
     o tempo anda aqui em passos curtos de verdade (sem o "parar" das fotos), para o olho andar como anda no celular. Sem ninguém olhando, nada."""
     if not _CAM or not _CAM[0].filmando: return
     cx = [list(d[4]) for d in (D or []) if len(d) > 4 and isinstance(d[4], (list, tuple)) and len(d[4]) == 4][:6]
-    if not pg.evaluate("([q,c])=>{if(!(window.__LF&&__LF.argusOlhoConfere))return 0;window.__argusOlhou=0;__LF.argusOlhoConfere(q,c).then(()=>{window.__argusOlhou=1});return 1}", [olho, cx]): return
+    if not pg.evaluate("([q,c])=>{if(!(window.__tvOlho&&__tvOlho.confere))return 0;window.__argusOlhou=0;__tvOlho.confere(q,c).then(()=>{window.__argusOlhou=1});return 1}", [olho, cx]): return
     for _ in range(300):   # no máximo ~15 s
         if pg.evaluate("()=>{if(window.__argusTempo)__argusTempo.avanca(50);return window.__argusOlhou}"): break
         vive(); pg.wait_for_timeout(50)
@@ -288,6 +288,9 @@ def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
     try: yield fim
     finally:
         if T in _CAM: _CAM.remove(T)
+        if T and T.filmando:   # O DONO ESTÁ OLHANDO (dono 14/12 10:47–10:50): o aparelho do olho fica aberto naquela tela e as mãos dele recebem os toques
+            try: sys.path.insert(0, casa.robo('argus', 'maos')); import aparelho; aparelho.no_escritorio(olho, retrato.get('tela'), log)
+            except Exception as e: log('o aparelho do olho não abriu (%s)' % str(e)[:160])
         if T: T.fecha()
         if antes is None: os.environ.pop('ARGUS_OLHO_DIR', None)
         else: os.environ['ARGUS_OLHO_DIR'] = antes

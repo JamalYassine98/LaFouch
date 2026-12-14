@@ -232,6 +232,51 @@ def no_comodo(S, o, espera=25):
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
+# O APARELHO DO OLHO NO ESCRITÓRIO (dono 14/12 10:47–10:50: "toque no botão impressora" olhando a câmera — "você não vai criar nada né?
+# técnicamente ele tem ferramentas que fazem isso"): a conferência do chat terminou com o dono olhando a câmera → o aparelho do olho (o MESMO
+# Aparelho, o vai pelo mapa, as MÃOS e o faz da mesa, o Transmissor apresentado pelo escritório) abre na tela conferida e fica enquanto alguém
+# olha (SOBRA s sem ninguém = fecha). A conversa (ponte_stella) passa a tela e a fila de pedidos dele ao atendimento: o toque mandado vai às
+# mãos dele, com o olho, e a resposta conta o que aconteceu (o "Feito: toquei em …" de sempre).
+_ESCRITORIO = {}   # quem → {'pedidos', 'para', 'tela'}
+SOBRA = 60
+
+
+def no_escritorio(quem, tela, log=print):
+    """abre o aparelho do olho numa linha de trabalho própria (o Playwright é dela); um por olho"""
+    import threading, queue
+    if quem in _ESCRITORIO: return
+    e = _ESCRITORIO[quem] = {'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None}
+    threading.Thread(target=_escritorio, args=(quem, tela, e, log), daemon=True).start()
+
+
+def escritorio_aberto():
+    """o aparelho de olho aberto agora (o dono olhando a câmera dele) → {'pedidos', 'tela'} ou None"""
+    return next(iter(_ESCRITORIO.values()), None)
+
+
+def _escritorio(quem, tela, e, log):
+    import time
+    from playwright.sync_api import sync_playwright
+    try:
+        www = baixa()[0]
+        with sync_playwright() as pw:
+            A = Aparelho(pw); A.abre(www, PORTA + 31)
+            log('aparelho de %s no escritório: %s' % (quem, vai(A, tela) if tela else 'no Início'))
+            sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'central')); import video, aparelhos
+            W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
+            T = video.Transmissor(A.ctx, A.pg, video.SinalEscritorio(quem), W, H, DPR, log); visto = time.time()
+            try:
+                while not e['para'].is_set() and time.time() - visto < SOBRA:
+                    T.volta(); e['tela'] = olha(A)
+                    if T.filmando: visto = time.time()
+                    while not e['pedidos'].empty():
+                        o, volta = e['pedidos'].get(); volta.put(faz(A, o)); visto = time.time()
+                    e['para'].wait(1)
+            finally: T.fecha(); A.fecha()
+    except Exception as x: log('aparelho de %s no escritório: %s: %s' % (quem, type(x).__name__, str(x)[:160]))
+    finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s no escritório: fechou (ninguém olhando)' % quem)
+
+
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' do aparelho mais novo · quem → o 'para' de quem ainda segura o perfil
 
 
