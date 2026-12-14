@@ -293,7 +293,7 @@ _OUVIDOS = globals().get('_OUVIDOS') or {}   # sessão -> o fio (thread) que esc
 
 
 def _mesa():
-    sys.path.insert(0, os.path.join(casa.raiz(), 'tools')); import mesa; return mesa
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sala; return sala   # a mesa mora na casa (central/sala.py, 13/12)
 
 
 def modelo_da_mesa(M, olho=None):
