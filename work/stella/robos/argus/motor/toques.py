@@ -8,8 +8,6 @@ import retrato, sim, aparelhos, dedo
 ALT = "(i)=>window.__argus.altura(i)"; JANELA = "()=>window.__argus.janelaInfo()"; SAIR_SEM = "()=>window.__argus.sairSemSalvar()"
 from js import js
 VOLTA = js('voltar')
-def _passa(pg, passos):
-    for js in passos: pg.evaluate(js); pg.wait_for_timeout(1000)
 def _abre(pw, nav, tela, porta, extra=()):
     b, pg = retrato._abre_tela(pw, tela, retrato.setor(tela)['tema_base'], porta, navegador=nav)
     for i in extra:

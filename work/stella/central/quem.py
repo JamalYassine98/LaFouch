@@ -33,14 +33,6 @@ def chamados(texto):
     return set()
 
 
-def so_chamou(texto):
-    """a frase é SÓ o chamado — só os nomes ("Argus", "Luna e Titan")? É o "acordar" (dono 11/12: "chamar o
-    robô para ele começar a me escutar"): quem ouve acorda o robô e NÃO manda a frase como pergunta a um motor."""
-    dono = {x for v in list(NOMES.values()) + list(OUTROS.values()) for x in v}
-    pal = re.findall(r'[a-z]+', casa.sem_acento(texto).lower())
-    return bool(pal) and any(w in dono for w in pal) and all(w in dono or w in ('e', 'y') for w in pal)   # "Bom dia, Argus" é um cumprimento: merece resposta
-
-
 def para_quem(m, todas):
     """A CONVERSA DE GRUPO (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo — "é tipo uma conversa de grupo do WhatsApp"):
     a quem vai esta mensagem do dono, nesta ordem: (1) ela RESPONDE a outra (arrastou o balão) → a sessão daquela mensagem;

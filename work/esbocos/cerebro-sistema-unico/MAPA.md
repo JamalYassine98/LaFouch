@@ -43,7 +43,7 @@ work/stella/
 | ferramentas/voz/regua/{confere, sons, ritmo, medidas, natural, regua_forte, estudo} | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
 | ferramentas/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
 | ferramentas/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
-| ferramentas/voz/pc/VOZ.py + VOZ.bat, ferramentas/voz/escolha.py, central/ponte_stella.py gera/ensina/acabamento + ROBOS_COM_VOZ (as ações voz_gera/voz_ensina) | o caminho da voz de 03/12 (o Qwen clonando a voz ANTIGA, a régua escolhe, o acabamento copiado 2× fora da ferramenta) — lidos 13/12: o app não manda mais voz_gera/voz_ensina (nenhuma tela as envia; só a lista de ações permitidas da nuvem) e o ESTÚDIO (fala.py, voz nova) já faz tudo | ? o dono decide: sai tudo para os obsoletos (e a NUVEM tira as duas ações da lista)? |
+| o caminho da voz de 03/12 (VOZ.py/VOZ.bat, escolha.py, ponte gera/ensina/acabamento) | ✓ FEITO 13/12 (dono 22:15 "pode deletar"): em work/obsoletos/voz-antiga-13-12; a NUVEM tira voz_gera/voz_ensina da lista de ações |
 | ferramentas/gesto/{porta, detalhe} | expressa (o gesto) | → comunica/ |
 | ferramentas/gesto/regua.py | confere (o gesto) | → comunica/ |
 | central/ponte_stella.py: frases, etiquetas, banco_fala, banco_le, lingua_da | expressa no app (o banco de falas) | ✓ conferido 13/12: lingua_da já só chama o leitor (uma porta só) e põe o empate em português — fica |
@@ -106,7 +106,7 @@ work/stella/
 | cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ✓ fica no cérebro, a porta dos motivos (dono 13/12 20:06: sim); a linha plantão → cérebro ✓ desenhada 13/12 |
 | robos/argus/* | o Argus e os olhos (o ofício dele: conferir o app e o site) | ✓ |
 | robos/argus/motor/olho_tela.py | a sua tela ao vivo (parte 6) | ✓ |
-| robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ? os .py do Semp são esboços de telas de 20/11 (fazem quadros, não trabalham): são do robô ou obsoletos? |
+| robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ✓ FEITO 13/12: os 21 geradores de esboço do Semp (a função quadro repetida 16×, pastas que não existem) em work/obsoletos/semp-esbocos-20-11; as imagens ficam |
 
 ## A ordem de fazer (uma parte de cada vez, cada uma com backup, prova antes × depois e o Argus na mesa)
 
@@ -116,6 +116,6 @@ work/stella/
 4. **As palavras numa só**: 2 juntadas; as 6 que leem de jeitos diferentes somem com o leitor único (decisão (e) do dono).
 5. **O comunica**: a voz e o gesto entram como passos dele, com os ouvidos e a verdade na base.
 6. **Um ensinar só**: o banco de erros e o ouvido aprendido da voz viram matérias da escola (o veredito da conversa fica na memória: definição do dono 13/12). A escola já reuniu o treino do leitor e os estudos do ouvido.
-7. **As pontas soltas**: as fases da voz ✓ ficam · o tira_licao ✓ obsoleto · o ciclo ✓ fica · os esboços do Semp: o dono decide.
+7. **As pontas soltas**: as fases da voz ✓ ficam · o tira_licao ✓ obsoleto · o ciclo ✓ fica · os esboços do Semp ✓ obsoletos · so_chamou e toques._passa (código morto) ✓ saíram.
 8. **O entender comum**, quando o treino da outra sessão terminar.
 9. **O Argus terminado** (a parte 6): a sua tela ao vivo.

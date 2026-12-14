@@ -1,15 +1,15 @@
 # PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39; Central fatia 2, 05/12): conta à Central o estado do PC (stellaMaquinas/pc) e
-# atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho). E o celular pede VOZES pela Central (stellaPedidos, acao voz_gera / voz_ensina);
-# esta ponte, dentro do plantão do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da NUVEM 04/12 00:35,
-# sem chave guardada: a prova de quem é vem do login do dono no gcloud do Windows), põe cada um na CAIXA LOCAL (o mesmo caminho do
-# VOZ.bat: o Qwen grava 8 tomadas com a voz do robô → a régua mede → fica a melhor; ensinar = regua/aprende.py), espera o resultado
-# e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000) — o áudio vai para o Storage de teste stellaVozes/{robo}/{pedido}.mp3.
+# atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho) e a CONVERSA. Esta ponte, dentro do plantão
+# do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da NUVEM 04/12 00:35, sem chave guardada: a prova de
+# quem é vem do login do dono no gcloud do Windows) e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000); a VOZ de cada
+# resposta sai do estúdio (o banco de falas, stellaVozes/{robo}/…mp3). (Até 13/12 o celular também pedia vozes — voz_gera/voz_ensina, o
+# caminho do VOZ.bat com o Qwen e a voz antiga — saiu, dono 13/12 22:15: "pode deletar"; está em work/obsoletos/voz-antiga-13-12.)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, re, json, time, glob, shutil, hashlib, subprocess, threading, urllib.request, urllib.error, urllib.parse
 PROJ = casa.ESCRITORIO   # a conversa com o app (pedidos, máquinas, vozes); o cérebro mora na casa (casa.CASA_NUVEM)
 FS = casa.firestore(PROJ)
 BALDE = PROJ + '.firebasestorage.app'
-ROBOS_COM_VOZ = {'argus': ('qwen-argus-1/argus.wav', '¿Podés leer la frase acá frente a mí, sin esfuerzo?')}   # a voz aprovada e o que ela diz
+ROBOS_DA_PONTE = ('argus',)   # os robôs que a ponte atende (13/12: saiu o caminho de voz antigo — voz_gera/voz_ensina, o Qwen da voz de 03/12; a voz é o estúdio)
 _TOK = {}
 _MT = globals().get('_MT') or {}   # a hora de cada arquivo da Stella já carregado (o reload da ponte mantém o dicionário)
 _INICIO = globals().get('_INICIO') or time.time()   # quando a ponte ligou: arquivo mais novo que isso e ainda não visto = carregar o novo
@@ -202,7 +202,7 @@ ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o
 # diz o id; o andamento fica em resultados/<id>.json e .log
 ACOES_MAQUINA += ('estuda', 'para_estudos')
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
-ACOES_DA_PONTE = ('voz_gera', 'voz_ensina') + ACOES_MAQUINA + ACOES_CONVERSA
+ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
 
 # B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da NUVEM): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
@@ -500,54 +500,6 @@ def banco_tira(CX, robo, ets, log=print):
     return {'estado': 'FALAS TIRADAS' if tiradas and not falhou else 'não tirou tudo' if tiradas else 'não tirou', 'tiradas': tiradas, 'falhou': falhou}
 
 
-def acabamento(ff, ent, sai):
-    """o acabamento da ferramenta (geracao/prosodia.py) só com o ffmpeg: −19 LUFS e pico 0,5, sem o 'auto level' do limitador"""
-    g = 0.0
-    for _ in range(4):
-        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', ent, '-af', 'acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume=%.2fdB,alimiter=limit=0.50:level=0' % g, sai], check=True)
-        m = subprocess.run([ff, '-i', sai, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True).stderr.decode('utf-8', 'replace')
-        L = float(m.rsplit('I:', 1)[1].split('LUFS')[0])
-        if abs(L + 19) < 0.3: break
-        g += -19 - L
-
-
-def gera(CX, doc, tok, robo, ff):
-    d = doc.get('dados') or {}; frase = (d.get('frase') or '').strip()[:300]
-    if robo not in ROBOS_COM_VOZ: raise RuntimeError('a voz de %s ainda não foi escolhida' % robo)
-    ref, txt = ROBOS_COM_VOZ[robo]; pid = 'stella-' + doc['_id']
-    os.makedirs(os.path.join(CX, 'voz', pid), exist_ok=True); shutil.copy(os.path.join(CX, 'voz', ref), os.path.join(CX, 'voz', pid, 'voz.wav'))
-    g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'desenho': {'frase': frase, 'lingua': 'Spanish', 'voz_fixa': {'audio': 'voz.wav', 'texto': txt}, 'tomadas': 8, 'semente': int(time.time()) % 1000}})
-    tom = [f['arquivo'] for f in g.get('falas', []) if f.get('ok')]
-    if not tom: raise RuntimeError('o Qwen não gravou')
-    rid = pid + '-regua'; os.makedirs(os.path.join(CX, 'voz', rid), exist_ok=True)
-    for a in tom: shutil.copy(os.path.join(CX, 'resultados', pid, a), os.path.join(CX, 'voz', rid, a))
-    r = caixa_local(CX, {'id': rid, 'setor': 'voz', 'audios': [{'arquivo': a, 'texto': frase, 'lingua': 'es', 'voz': robo} for a in tom]})
-    fs = r.get('falas', [])
-    for f in fs: f['p'] = [x for x in f.get('problemas', []) if not x.startswith('acabamento')]
-    fs.sort(key=lambda f: (len(f['p']), -(f.get('natural') or 0))); m = fs[0]
-    wav = os.path.join(CX, 'resultados', pid, m['arquivo']); mp3 = os.path.join(CX, 'resultados', pid, 'ESCOLHIDA.mp3')
-    # o acabamento da ferramenta (−19 LUFS, pico 0,5) e o mp3 para o celular
-    fin = os.path.join(CX, 'resultados', pid, 'ESCOLHIDA.wav'); acabamento(ff, wav, fin)
-    subprocess.run([ff, '-loglevel', 'error', '-y', '-i', fin, '-b:a', '128k', mp3], check=True)
-    cam = 'stellaVozes/%s/%s.mp3' % (robo, doc['_id'])
-    _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')),
-          tok=tok, cab={'Content-Type': 'audio/mpeg'}, cru=open(mp3, 'rb').read())
-    json.dump({'robo': robo, 'frase': frase, 'wav': fin}, open(os.path.join(CX, 'resultados', pid, 'ponte.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    import re
-    pals = [w for w in re.findall(r"[\wáéíóúñü]+", frase, re.I)]
-    return json.dumps({'audio': cam, 'natural': m.get('natural'), 'semelhanca': m.get('semelhanca'), 'problemas': m['p'][:6], 'palavras': pals[:40], 'estudo': doc['_id'], 'frase': frase}, ensure_ascii=False)
-
-
-def ensina(CX, doc):
-    d = doc.get('dados') or {}; j = os.path.join(CX, 'resultados', 'stella-' + str(d.get('estudo', '')), 'ponte.json')
-    if not os.path.exists(j): raise RuntimeError('não achei a voz %s' % d.get('estudo'))
-    pj = json.load(open(j, encoding='utf-8'))
-    r = caixa_local(CX, {'id': 'ensina-stella-' + doc['_id'], 'setor': 'voz', 'ensina': {'arquivo': pj['wav'], 'texto': pj['frase'], 'lingua': 'es',
-        'fala': 'bom' if d.get('fala') in ('boa', 'bom') else 'ruim', 'palavras': {p: 'ruim' for p in (d.get('palavras') or [])}, 'motivo': d.get('motivo', '')}})
-    a = r.get('aprendeu') or {}; o = a.get('ouvido') or {}
-    return json.dumps({'aprendeu': list((a.get('escolha') or {}).keys()), 'ouvido': 'ligado' if o.get('ativo') else 'dormindo', 'ruins': o.get('palavras_ruins'), 'boas': o.get('palavras_boas')}, ensure_ascii=False)
-
-
 # A CONVERSA sem código (dono 05/12 15:41: "prepare tudo para eu interagir com ele na mesa de reunião e no escritório dele"): o app
 # cria stellaPedidos {para: <robô>, acao: 'conversa', dados: {texto ≤ 500, lugar: 'sala' | 'mesa'}}; a ponte responde pela STELLA no
 # jeito do robô (a ficha dele, onde está, a conversa recente de cada lugar guardada na caixa) e devolve {texto, degrau}. Com conversa
@@ -759,7 +711,7 @@ def ciclo(CX, ff, log):
     try: fecha_pendentes(CX, cracha('argus'), log)   # as conversas que viraram pedido ao PC (o chat único, P4)
     except Exception as e: log('conversas do PC (segue): %s' % str(e)[:200])
     if True:
-        for robo in ROBOS_COM_VOZ:
+        for robo in ROBOS_DA_PONTE:
             try:
                 tok = cracha(robo)
                 for doc in novos(robo, tok):
@@ -767,9 +719,7 @@ def ciclo(CX, ff, log):
                     if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
                     log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     try:
-                        res = (atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log) if doc['acao'] in ACOES_CONVERSA else   # com o registro: "cérebro sem resposta … <o caminho>" fica no ponte.log (10/12: ia só para a janela do plantão)
-                              
-                               gera(CX, doc, cracha(robo), robo, ff) if doc['acao'] == 'voz_gera' else ensina(CX, doc))
+                        res = atende(CX, doc) if doc['acao'] in ACOES_MAQUINA else conversa(CX, doc, robo, log=log)
                         if res is not None: responde(doc, 'feito', res, cracha(robo))   # None = virou pedido ao PC (fecha_pendentes responde)
                         if res is not None and doc['acao'] in ACOES_CONVERSA: banco_fala(CX, robo, res, ff, log)   # o texto já foi: agora a voz
                     except Exception as e:

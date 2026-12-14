@@ -1,0 +1,2 @@
+# O caminho da voz antiga (03/12) — saiu (dono 13/12 22:15: "pode deletar")
+VOZ.bat/VOZ.py (o atalho do PC: o Qwen clonando a voz antiga, a régua escolhendo, um acabamento copiado), escolha.py (a escolha pelo Guardião) e, na ponte, gera/ensina/acabamento (as ações voz_gera/voz_ensina, que o app não manda mais). A voz é o estúdio (ferramentas/voz/geracao/fala.py). Backup: ramo backup-2026-12-14-antes-limpar-voz-antiga-semp.
