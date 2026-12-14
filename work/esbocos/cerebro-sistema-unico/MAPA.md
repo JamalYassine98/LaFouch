@@ -103,7 +103,7 @@ work/stella/
 | central/vigia.py | o corpo dos robôs (atende a conversa na mesa) | ✓ fica; a ordem dentro do atende segue o circuito (ver 3) |
 | central/lugar.py, casa_nuvem.py, nuvem/mesa.py, video.py | o corpo no PC e na nuvem, as câmeras | ✓ |
 | central/trabalho.py (fora a hierarquia) | os olhos (as sessões no PC e na nuvem) | ✓ |
-| cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ✓ fica no cérebro, a porta dos motivos (dono 13/12 20:06: sim); o circuito ganha a linha plantão → cérebro |
+| cerebro/ciclo.py | o ciclo por motivo (o plantão chama) | ✓ fica no cérebro, a porta dos motivos (dono 13/12 20:06: sim); a linha plantão → cérebro ✓ desenhada 13/12 |
 | robos/argus/* | o Argus e os olhos (o ofício dele: conferir o app e o site) | ✓ |
 | robos/argus/motor/olho_tela.py | a sua tela ao vivo (parte 6) | ✓ |
 | robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ? os .py do Semp são esboços de telas de 20/11 (fazem quadros, não trabalham): são do robô ou obsoletos? |
