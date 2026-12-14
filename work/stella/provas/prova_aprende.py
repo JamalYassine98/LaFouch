@@ -323,4 +323,11 @@ v(A.veredito('argus', 'obrigado, mas ainda não resolveu') == 'misto' and A.caso
 A.lida = lambda t, robo, quem='dono': None
 v(A.julga('errado, não é isso', 'argus') == 'ruim' and A.julga('perfeito', 'argus') == 'bom', 'sem o leitor (ou na dúvida dele): a reserva, as palavras')
 A.lida = _lida
+# F1 (dono 14/12 09:03): a frase entendida e APROVADA vira mais um jeito da gaveta; a reprovada não
+A.caso('argus', 'Argus, bota o olho na tela de configurações', 'Início', 'Ajustes: 6 sobras.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome)
+A.veredito('argus', 'perfeito')
+v('bota o olho na tela de configurações' in (A._ficha(A.fichas(), nome) or {}).get('nomes', []), 'aprovou: a frase do dono (sem o nome do robô) virou jeito da gaveta')
+A.caso('argus', 'Argus, me faz um café', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome)
+A.veredito('argus', 'errado, não é isso')
+v('me faz um café' not in (A._ficha(A.fichas(), nome) or {}).get('nomes', []), 'reprovou: a frase não entra como jeito')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

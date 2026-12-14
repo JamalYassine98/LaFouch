@@ -208,3 +208,6 @@ esclarece na conversa ("Sim, é a Ajustes") vira MATERIAL dessa matéria (o cami
 "configurações", não inventou e perguntou "se for a Ajustes…" — o teste do dono é ver se ele aprende com a resposta.
 ANOTADO · o escritório (dono 14/12 09:02, a foto: "Argus · Em repouso · 8 olhos livres" enquanto ele conferia pela conversa): a conferência
 da conversa (ferramentas.confere_tela) não acende o ao vivo da Sala (robos/argus/motor/aovivo.py — só nas rodadas do plantão). Ligar ao que já existe.
+FEITO · F1 (14/12 09:03 "Sim"): A CONVERSA VIRA JEITO — o caso respondido pela memória também guarda a gaveta (vigia); o veredito BOM com
+gaveta põe a frase do dono (sem o nome do robô) nos nomes da ficha (o caminho do ensina_pronta); o treino do leitor lê esses jeitos novos da
+memória viva (treina._da_conversa: só os que a colheita não tem, nem na prova — a prova continua justa). Provas: aprende 148; o resto igual.

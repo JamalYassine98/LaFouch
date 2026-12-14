@@ -26,12 +26,31 @@ def material(lingua='pt'):
     S, _ = medir.separa(COLHEITA, GUARDA, lingua)
     nome = lambda x: '%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])
     tr = {nome(x): (x, J) for x, J, _ in S}
+    for g, J in _da_conversa(S).items(): tr[g][1].extend(J)   # F1: os jeitos que o dono aprovou na conversa (a memória viva)
     G = {}
     for p in sorted(glob.glob(os.path.join(COLHEITA, '_gabarito-*.jsonl'))):
         for l in open(p, encoding='utf-8'):
             g = json.loads(l); G[g['situacao']] = g
     prova = [(nome(x), x['oficio'], j) for x, _, f in S for j in f]
     return tr, G, prova
+
+
+def _da_conversa(S):
+    """F1 (dono 14/12 09:03): OS JEITOS DA CONVERSA — a frase do dono entendida e aprovada vira nome da ficha (aprende.veredito); o treino lê
+    os nomes das fichas da colheita que a colheita não tem (nem no treino nem na prova: a prova continua justa). Sem a memória (sem o
+    crachá, a máquina sem cópia): nada. → {gaveta: [frases novas]}"""
+    try:
+        sys.path.insert(0, casa.memoria()); import aprende
+        F = {aprende._chave(f['assunto']): f for f in aprende.fichas() if f.get('de') == 'colheita' and f.get('situacao')}
+    except Exception: return {}
+    out = {}
+    for x, J, fora in S:
+        f = F.get(aprende._chave(aprende._nome_colhido({'situacao': x['situacao'], 'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para')})))
+        if not f: continue
+        tem = {aprende._chave(j.replace('{robo}', '')) for j in list(J) + list(fora)}
+        novos = [n for n in f.get('nomes') or [] if len(n) < 60 and aprende._chave(n) not in tem]   # 60 = o corte do nome (o cortado não ensina)
+        if novos: out['%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])] = novos
+    return out
 
 
 def contexto(x):

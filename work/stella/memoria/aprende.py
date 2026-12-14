@@ -172,6 +172,10 @@ def veredito(robo, texto_do_dono):
         if c.get('veredito') is not None: return None
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
+        if v == 'bom' and c.get('gaveta') and c.get('pedido') and _ficha(fichas(), c['gaveta']):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO —
+            # a frase que o dono disse, entendida e aprovada, é mais um jeito de dizer aquela gaveta (o mesmo caminho do ensina_pronta: o nome da ficha);
+            # o próximo treino do leitor lê (escola/treina.material)
+            ficha(c['gaveta'], nomes=[re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')])
         if c.get('gaveta') and c.get('consultas'):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
             if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)
