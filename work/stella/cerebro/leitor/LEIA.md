@@ -66,3 +66,6 @@ línguas (nomes · oficio · centro · contexto, em meia), lidas pelo leitor nov
 escolhida numa metade e medida na outra, alvo errar ≤ 5%):** pt — nota mínima 0,731, margem 0,05 → CERTO 38,3% · ERRADO 4,8% · DÚVIDA 56,9%
 (sem a régua: 67,0% × 33,0%) · es — mínimo 0,726, margem 0,05 → CERTO 37,5% · ERRADO 4,5% · DÚVIDA 58,0% (sem a régua: 65,7% × 34,3%).
 O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados está certa). As palavras iguais de hoje (a memória): ~17% certo.
+**PARA QUEM NAS GAVETAS (14/12):** cada gaveta leva o `para` (dono · cliente · todos; sem = dono) e `treina.notas(V, q, robo, quem)` filtra pelos
+dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
+cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).

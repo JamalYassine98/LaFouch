@@ -70,6 +70,8 @@ def fuso(z=None):
 CORPOS = {'argus': 'vigia'}   # QUEM TEM CORPO (12/12: estava em dois lugares — lugar.CORPOS e ponte_stella.CORPO): robô → o módulo do corpo
                               # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem; os outros robôs entram aqui quando nascerem
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
+VE_O_CLIENTE = ('cliente', TODOS)   # PARA QUEM, num lugar só (dono 12/12, falas 329 e visita): o dono vê tudo; o cliente (o site, o modo visita) só o
+                                    # que é para o cliente ou para os dois — sem 'para' = do dono. Usam: a memória (aprende._para) e o leitor (escola/treina.notas)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
     return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)

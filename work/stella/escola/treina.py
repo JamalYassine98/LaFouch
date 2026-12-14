@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\leitor (casa.pc_escola(materia='leitor'));
 # na nuvem, STELLA_LEITOR=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\leitor
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py duvida (a régua da dúvida do leitor do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import leitor, medir
@@ -62,7 +62,7 @@ def _enc(modelo, T): return modelo.encode(T, batch_size=64, normalize_embeddings
 
 def gavetas(modelo, tr):
     """AS GAVETAS LIDAS PELO LEITOR, num lugar só (o exame mede com elas; a entrega as grava no cérebro — 14/12, a parte C1: antes a conta
-    morava só dentro do exame e a entrega não gravava as gavetas) → {'nomes', 'oficio', 'centro', 'contexto'}: de cada gaveta, o centro
+    morava só dentro do exame e a entrega não gravava as gavetas) → {'nomes', 'oficio', 'para', 'centro', 'contexto'}: de cada gaveta, o centro
     das frases do treino e o contexto (a descrição + as respostas), já normalizados."""
     import numpy as np
     nomes = list(tr); ix = {g: i for i, g in enumerate(nomes)}; F, dono = [], []
@@ -71,15 +71,19 @@ def gavetas(modelo, tr):
     eF = _enc(modelo, F); cen = np.zeros((len(nomes), eF.shape[1]), dtype=np.float32); np.add.at(cen, np.array(dono), eF)
     cen /= np.linalg.norm(cen, axis=1, keepdims=True) + 1e-9
     return {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]),
+            'para': np.array([tr[g][0].get('para') or 'dono' for g in nomes]),   # PARA QUEM (14/12): sem 'para' = do dono
             'centro': cen, 'contexto': _enc(modelo, [contexto(tr[g][0]) for g in nomes])}
 
 
-def notas(V, q, robo):
+def notas(V, q, robo, quem='dono'):
     """A NOTA DE CADA GAVETA para uma frase lida (q), num lugar só (o exame, a régua da dúvida e, depois, o cérebro): 0,7 · o centro + 0,3 ·
-    o contexto; só as gavetas do robô que vai responder e as de todos."""
+    o contexto; só as gavetas DE QUEM vai responder (o ofício dele e o de todos) e PARA QUEM fala (casa.VE_O_CLIENTE: o cliente só vê
+    o que é para ele ou para os dois; o dono vê tudo)."""
     import numpy as np
     s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
-    return s if robo == 'todos' else np.where((V['oficio'] == robo) | (V['oficio'] == 'todos'), s, -9)
+    if robo != casa.TODOS: s = np.where((V['oficio'] == robo) | (V['oficio'] == casa.TODOS), s, -9)
+    if quem != 'dono': s = np.where(np.isin(V['para'], casa.VE_O_CLIENTE), s, -9)
+    return s
 
 
 def exame(modelo, tr, G, prova, n=4000, log=print):
@@ -101,13 +105,7 @@ def duvida(pasta=None, linguas=None, log=print):
     A régua é escolhida numa METADE das frases nunca vistas (a de escolher) e medida na OUTRA (a de medir): nenhuma frase escolhe e mede.
     → {língua: {'minimo', 'margem', 'certo', 'errado', 'duvida', 'sempre'}} (em %)."""
     import numpy as np
-    from sentence_transformers import SentenceTransformer
-    pasta = pasta or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
-    try: import torch; dev = 'cuda' if torch.cuda.is_available() else 'cpu'
-    except Exception: dev = 'cpu'
-    m = SentenceTransformer(pasta, device=dev)
-    if dev == 'cpu': m.float()   # a meia no processador não lê
-    R = {}
+    pasta, m = leitor_do_cerebro(pasta); R = {}
     for lg in linguas or sorted(x[len('gavetas-'):-len('.npz')] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
         z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         nomes = list(V['nomes']); _, G, prova = material(lg)
@@ -160,20 +158,50 @@ def treina(modo='piloto', lingua='pt', log=print):
     return antes, depois
 
 
+def leitor_do_cerebro(pasta=None):
+    """o leitor que a Stella USA (a meia, no cérebro) → (a pasta, o modelo): na placa se houver; no processador, em precisão cheia."""
+    from sentence_transformers import SentenceTransformer
+    pasta = pasta or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
+    try: import torch; dev = 'cuda' if torch.cuda.is_available() else 'cpu'
+    except Exception: dev = 'cpu'
+    m = SentenceTransformer(pasta, device=dev)
+    if dev == 'cpu': m.float()   # a meia no processador não lê
+    return pasta, m
+
+
+def todas_gavetas(modelo):
+    """as gavetas de TODAS as línguas da colheita, lidas por este leitor → {língua: gavetas}"""
+    S, _ = medir.separa(COLHEITA, GUARDA)
+    return {lg: gavetas(modelo, material(lg)[0]) for lg in sorted({x.get('lingua') for x, _, _ in S if x.get('lingua')})}
+
+
+def grava_gavetas(pasta, G):
+    """grava gavetas-<língua>.npz (em meia) na pasta do leitor; cada arquivo troca o anterior de uma vez (quem lê nunca pega um pela metade)."""
+    import numpy as np
+    for lg, V in G.items():
+        f = os.path.join(pasta, 'gavetas-%s.npz' % lg); t = f + '.novo.npz'
+        np.savez(t, nomes=V['nomes'], oficio=V['oficio'], para=V['para'],
+                 centro=V['centro'].astype(np.float16), contexto=np.asarray(V['contexto']).astype(np.float16))
+        os.replace(t, f)
+
+
+def refaz_gavetas(pasta=None, log=print):
+    """REFAZ AS GAVETAS do leitor do cérebro, sem treinar (14/12): quando a colheita muda (gavetas novas, o "para quem") o leitor é o mesmo,
+    só as gavetas são lidas de novo. → {língua: quantas gavetas}"""
+    pasta, m = leitor_do_cerebro(pasta); G = todas_gavetas(m); grava_gavetas(pasta, G)
+    R = {lg: len(V['nomes']) for lg, V in G.items()}; log('gavetas refeitas em %s: %s' % (pasta, R)); return R
+
+
 def entrega(modelo, destino=None):
     """O TREINO QUE MELHOROU VAI AO CÉREBRO (dono 14/12 02:26): em MEIA precisão (a mesma nota, metade do tamanho), no lugar do cérebro
     (casa.pc_cerebro('leitor')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
     um leitor pela metade). A completa fica na escola. Junto vão AS GAVETAS de TODAS as línguas (gavetas-<língua>.npz, em meia), lidas
     pelo leitor novo — as de um leitor antigo não servem a um novo (o treino do espanhol muda a leitura do português também). → o endereço."""
-    import shutil, numpy as np
+    import shutil
     destino = destino or os.environ.get('STELLA_CEREBRO_LEITOR') or casa.pc_cerebro('leitor')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
-    S, _ = medir.separa(COLHEITA, GUARDA)
-    G = {lg: gavetas(modelo, material(lg)[0]) for lg in sorted({x.get('lingua') for x, _, _ in S if x.get('lingua')})}   # lidas ANTES da meia (a meia no processador não lê)
-    modelo.half(); modelo.save(novo)
-    for lg, V in G.items():
-        np.savez(os.path.join(novo, 'gavetas-%s.npz' % lg), nomes=V['nomes'], oficio=V['oficio'],
-                 centro=V['centro'].astype(np.float16), contexto=np.asarray(V['contexto']).astype(np.float16))
+    G = todas_gavetas(modelo)   # lidas ANTES da meia (a meia no processador não lê)
+    modelo.half(); modelo.save(novo); grava_gavetas(novo, G)
     velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
     if os.path.isdir(destino): os.replace(destino, velho)
     os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)
@@ -183,4 +211,5 @@ def entrega(modelo, destino=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['duvida']: print(json.dumps(duvida(), ensure_ascii=False)); sys.exit()
+    if a[:1] == ['gavetas']: refaz_gavetas(); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
