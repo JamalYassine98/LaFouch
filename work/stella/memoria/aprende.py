@@ -123,7 +123,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, feito=False):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, feito=False, tipo=None):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -131,6 +131,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if estranhos: c['estudar'] = list(estranhos)[:6]
     if degrau: c['degrau'] = str(degrau)[:40]   # quem respondeu (Memória · Groq · Haiku…): o aprender com o uso só conta o que foi PENSADO
     if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]
+    if tipo: c['tipo'] = str(tipo)[:20]   # o tipo que o motor disse (pessoas · conta · tela…): o veredito ensina a escada neste tipo (G3)
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
     if feito: c['feito'] = True   # F3: a consulta trouxe o que se pediu — o trabalho terminou (não fica aberto)
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
@@ -189,6 +190,10 @@ def veredito(robo, texto_do_dono, cita=None):
             if f:
                 fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')[:120]
                 if fr and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; _grava('assuntos.jsonl', A)
+        if v in ('bom', 'ruim') and c.get('degrau') not in (None, 'Memória', NINGUEM):   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
+            # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
+            try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
+            except Exception: pass   # sem o caderno: o resto do veredito vale (nunca para a conversa)
         if c.get('gaveta') and c.get('consultas'):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
             if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)

@@ -297,5 +297,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
     return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'herdou': _o_que_pede.herdou, 'feito': feito[0],
+            'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

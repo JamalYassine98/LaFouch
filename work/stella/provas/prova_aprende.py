@@ -4,6 +4,7 @@ import os, re, sys, tempfile
 R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'cerebro'), os.path.join(R, 'central')]
 import aprende as A
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
+import casa; sys.path.insert(0, casa.escola()); import placar; placar.ARQ = os.path.join(tempfile.mkdtemp(), 'placar.jsonl')   # o placar da escola (o veredito ensina a escada, G3) numa pasta de mentira
 ok = 0; tot = 0
 def v(c, n):
     global ok, tot; tot += 1; ok += bool(c); print(('ok  ' if c else 'FALHA ') + n)
@@ -376,4 +377,13 @@ A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wo
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
 v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo leitor')
 leitor.ligado = _lig; A.lida = _lida
+# G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
+_n0 = len(placar.linhas('escada'))
+idg = A.caso('argus', 'quanto vendeu hoje o caixa', 'inicio', 'Vendeu G$ 100.000.', degrau='Haiku', tipo='conta')
+A.veredito('argus', 'errado, não foi isso')
+L = placar.linhas('escada')[_n0:]
+v(any(x.get('degrau') == 'Haiku' and x.get('tipo') == 'conta' and x.get('subiu') and x.get('por') == 'dono' for x in L), 'G3: a bronca do dono ensina a escada (o Haiku errou no tipo conta)')
+idm = A.caso('argus', 'bom dia argus', 'inicio', 'Bom dia, senhor.', degrau='Memória')
+A.veredito('argus', 'perfeito, obrigado')
+v(len(placar.linhas('escada')) == _n0 + len(L), 'G3: a resposta da memória não ensina a escada (não pensou)')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

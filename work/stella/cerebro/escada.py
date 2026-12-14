@@ -673,6 +673,14 @@ def anota_pc(peso_, modelo, mudou):
     _anota({'tipo': 'pc:%s' % (peso_ or 'normal'), 'degrau': str(modelo or '').capitalize(), 'mudou': int(mudou or 0)})
 
 
+def anota_dono(degrau, tipo, bom):
+    """G3 · O VEREDITO DO DONO ENSINA A ESCADA (dono 14/12: "uma lição da ESCOLA ensina toda a stella"): o dono é o conferente de cima.
+    O Groq: a linha da auditoria (placar → arriscado); o Claude: a linha conferida da subida (chance). O mesmo caderno, a mesma conta."""
+    t = tipo or 'outro'
+    if degrau == GRATIS: _anota({'tipo': t, 'ok': bool(bom), 'por': 'dono'})
+    elif degrau in ('Haiku', 'Sonnet', 'Opus'): _anota({'tipo': t, 'degrau': degrau, 'subiu': not bom, 'auditado': True, 'por': 'dono'})
+
+
 def anota_olho(olho, peso_, modelo, passou):
     """a CONFERÊNCIA do trabalho de um olho volta à escada: passou = o degrau resolveu; não passou = precisou subir. O mesmo caderno e a
     mesma conta da conversa (_anota_subida → chance)."""

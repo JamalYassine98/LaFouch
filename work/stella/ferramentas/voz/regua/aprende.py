@@ -6,9 +6,10 @@
            D:\\Stella\\ferramentas\\voz\\aprendizado\\limites_humanos_<lingua>.json — a régua (confere.py) usa esse arquivo quando ele existe.
 Pedidos: {"setor": "voz", "id": "...", "ensina": {"arquivo": "D:\\...\\ESCOLHIDA.wav", "texto": "...", "lingua": "es",
           "fala": "ruim", "palavras": {"esfuerzo": "ruim"}, "motivo": "soa robótico"}}   ·   {"setor": "voz", "id": "...", "aprende": {"lingua": "es"}}"""
-import os, json, time, shutil
+import os, sys, json, time, shutil
 import numpy as np
 import lugares
+casa = lugares.casa
 
 NUMEROS = ['s_centro_hz', 'hnr', 'micro_melodia', 'jitter', 'shimmer', 'h1h2', 'inclinacao', 'agudos_lisura', 'sopro_tom', 'troca_max']
 CORTES = [(1, 99), (2, 98), (3, 97), (5, 95)]
@@ -38,6 +39,11 @@ def ensina(d):
     C['casos'].append({'arquivo': nome, 'texto': d['texto'], 'lingua': d.get('lingua', 'es'), 'fala': d['fala'], 'palavras': d.get('palavras', {}),
                        'dono': d.get('motivo', ''), 'quando': time.strftime('%d/%m %H:%M')})
     json.dump(C, open(j, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    try:   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"; MAPA 5 · ENSINA: a voz no MESMO placar): o veredito do dono sobre a fala
+        sys.path.insert(0, casa.escola()); import placar   # vai também ao placar único da escola (a nota que a escola lê), além do banco
+        placar.anota('voz', d.get('robo') or 'stella', {'fala': d['fala'], 'lingua': d.get('lingua', 'es'), 'arquivo': nome,
+                                                        'ruins': sorted(p for p, x in (d.get('palavras') or {}).items() if x == 'ruim')[:20]})
+    except Exception: pass   # sem o placar: o banco já guardou (o ouvido aprende igual)
     return nome
 
 

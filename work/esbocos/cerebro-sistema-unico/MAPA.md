@@ -215,3 +215,13 @@ FEITO · F2 (14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" VIRA "NÃO É ESTA GAVE
 errado, interpretou literal, confundiu, fugiu do assunto, não entende gíria/sotaque…); o veredito ruim com essa bronca põe a frase em
 ficha.nao_e (até 30); "você inventou"/"errou a conta" (a resposta errou, não a gaveta) não mexe; o treino usa como "parece mas não é"
 (treina.aulas: um jeito da gaveta × outro jeito × a frase que não é). Provas: aprende 150, estudo 65.
+FEITO · A SUA TELA AO VIVO, do jeito aprovado (14/12 tarde; esboço 13/12 15:25/16:16 — substitui o 'olhar' de fotos): LfTela nativo
+(MediaProjection, H.264 30 q/s, anel de 20 s; app v715 — precisa do APK novo: só quando o dono pedir), quadro 1/s para a câmera, faixa verde
+"<QUEM> VENDO A SUA TELA · PARAR", 10 min por pedido; a ordem 'video' (dono-video.mp4, regras do teste) → aparelho 've_video' → olho_tela
+(piscou/travou/apagou) → só as fotos dos momentos ao cérebro; a régua VIDEO_DONO ("olha isso", "piscou", "travou").
+FEITO · F4 pontuação (material): escola/leitor/pontuacao.jsonl (28 pares pt/es), para a destilação no final.
+FEITO · G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"): o veredito do dono (aprende.veredito, um lugar só) agora ensina também
+a ESCADA — o caso guarda o tipo que o motor disse; bom/ruim vira a linha conferida 'por: dono' no caderno dela (escada.anota_dono: Groq →
+auditoria; Claude → a subida conferida) — além do leitor (F1/F2) e da ficha (resolve). A VOZ: o ensina do banco de erros anota a nota no
+MESMO placar da escola ('voz'). FALTA para a voz ouvir o veredito da conversa: uma situação "reclama da voz" (erro='voz') na colheita — o
+leitor novo a aprende no treino; aí o veredito manda a fala ao banco. Provas: aprende 157/161 (as 4 de antes), cerebro 35, plantao 139.
