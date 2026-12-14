@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | E(b): a consulta confere_tela (o comparador do selo, no app publicado de hoje) | work/stella/cerebro/fonte/ferramentas.py |
+| ESBOCO | C1: a entrega do leitor grava as gavetas (uma função só com o exame) | work/stella/escola/treina.py |
 
 ## Fila
 
