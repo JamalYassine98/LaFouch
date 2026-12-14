@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | 0b: a ficha única de personalidade (aprovado 14:00) | memoria/aprende.py, robos/argus/motor/pede_stella.py, central/vigia.py |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 14:13 — ESBOCO: 0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono
 - 14/12 13:56 — ESBOCO: Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)
 - 14/12 13:53 — ESBOCO: 0b: mensagens seguidas (ponte + app v712) — falta o teste do dono
 - 14/12 13:45 — ESBOCO: 0b: sem fila (cada conversa na sua linha) — falta o teste do dono; próximo: as mensagens seguidas num pensamento só
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 11:58 — ESBOCO: anotado tudo o que falta (até H)
 - 14/12 11:28 — ESBOCO: F4 parte 1: colheita marcada (continua) + esclarecer-o-que-pedi pt/es + memória + treino 'tudo' na placa (estudo-1797258295872, rodando)
 - 14/12 11:02 — ESBOCO: consulta.achou
-- 14/12 11:01 — ESBOCO: F3 só o trabalho não terminado
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

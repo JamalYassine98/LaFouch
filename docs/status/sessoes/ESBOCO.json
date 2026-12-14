@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "0b: a ficha única de personalidade (aprovado 14:00)",
- "arquivos": [
-  "memoria/aprende.py",
-  "robos/argus/motor/pede_stella.py",
-  "central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797268420.7923496,
+   "r": "0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono"
+  },
   {
    "t": 1797267390.7341423,
    "r": "Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)"
@@ -42,10 +42,6 @@
   {
    "t": 1797256978.7727003,
    "r": "consulta.achou"
-  },
-  {
-   "t": 1797256864.278361,
-   "r": "F3 só o trabalho não terminado"
   }
  ],
  "leu": 1797264902.727544,
