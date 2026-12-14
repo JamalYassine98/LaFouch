@@ -42,6 +42,23 @@ O DIAGNÓSTICO DO DONO (11:47): "Não é que ele esta esquecendo, e sim nossa me
 só na camada de cima. APROVADO (11:50–11:51, "Concordo"): o leitor ABSORVE um motor pronto maior (destilação: o motor é o professor; o leitor de
 hoje também ensina o velho, para não esquecer; e o Claude é professor dos ERROS — aulas só do ponto fraco, os casos difíceis).
 A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
+ 0. FEITO 12:00–12:42 (o item 1): o CRONÔMETRO no registro (vigia: 'tempos'; ⏱ por motor e consulta) · a VARIÁVEL achada: a 1ª mensagem depois
+    de a ponte RELIGAR (o leitor e o mapa das fichas frios: 14–16 s) e o RECOMEÇO no meio de uma conversa (12:06: a dos óculos redondos morreu) →
+    a ponte LIGA QUENTE (aquece, 16,6 s ao ligar) e o plantão NÃO recomeça com conversa em curso (ponte_stella.EM_CURSO). Medido 12:42: o leitor
+    0,0 · memória 0,9 · o Haiku pelo plano 8,8 s (a partida do `claude -p` a cada pergunta) · total 12,7 s.
+ 0b. NOVOS (dono 12:44–12:52, "Vamos fazer tudo isso que estamos planejando também"), PRIMEIRO no Argus e depois as gêmeas herdam (uma estrutura só):
+    · a SESSÃO QUENTE do Claude pelo plano (um Claude Code sempre aberto recebendo as perguntas — sem a partida de ~6 s) e, para muita gente,
+      uma "equipe" de sessões quentes;
+    · SEM FILA: cada conversa no seu atendente, em paralelo (hoje a ponte atende uma por vez); na nuvem, o corpo abre mais cópias sozinho;
+      o lento (a voz, o aprendizado) fica por trás;
+    · as MENSAGENS SEGUIDAS juntas: espera o "digitando" acabar, junta e responde tudo numa só (chegou outra enquanto pensava = pensa de novo
+      com tudo antes de mandar) — pela lógica, sem relógio;
+    · a FICHA ÚNICA de personalidade de cada atendente (o mesmo jeito venha a resposta da memória, do Groq ou do Claude); o novo que deu certo
+      vira memória; sem motor = "vou confirmar e já te respondo" + Pendências;
+    · A ELABORAR DEPOIS (dono 12:49): de onde sai o pensamento quando quem fala é CLIENTE — o dono quer o plano (12:45 "o plano dura muito mais
+      que a api"; 12:47 "o cérebro é um só… reaproveitando o mesmo plano para atender clientes"); a sessão avisou que os Termos de Consumidor
+      (Pro/Max) não cobrem atender clientes pelo plano e propôs, no mesmo circuito, o "para quem" escolher o bolso (cliente → memória, Groq,
+      API). E conferir na documentação o boato do `claude -p` ir para um saldo de créditos separado da cota da assinatura.
  1. MEDIR os ~40 s do Argus (cada etapa: o leitor, a escada, a partida do Haiku pelo plano — carrega o CLAUDE.md/ferramentas a cada pergunta? —,
     o pensamento, a conferência do Sonnet depois do Haiku, a fila do plantão, a voz) e corrigir a CAUSA (ex.: a sessão do Haiku sempre ligada).
  2. Fechar os testes de 5 min (o 2: novo + revisão).

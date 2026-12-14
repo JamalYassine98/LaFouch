@@ -327,3 +327,6 @@
 
 ## a ordem do que falta (14/12)
 - [vale] decisão (14/12 11:57 · dono (ESBOCO)) “deixar anotado até o H e o resto do D, basicamente tudo que falta nos planos, assim a gente não se perde” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia)
+- [decidida] decisão (14/12 12:52 · dono (ESBOCO)) “Vamos fazer tudo isso que estamos planejando também (a sessão quente, sem fila, as mensagens seguidas juntas, a ficha única)” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia, 0b)
+- [espera] proposta (14/12 12:45–12:49 · dono (ESBOCO) · toca: lulinet, laulinet) “o plano dura muito mais que a api · como o cérebro é um só… eu vou usar o claude pra mim, manutenção do programa, só estou reaproveitando o mesmo plano para atender clientes ao mesmo tempo · Vamos elaborar depois” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia, 0b)
+- [decidida] proposta (14/12 12:51 · dono (ESBOCO) · toca: lulinet, laulinet) “e se o cliente manda varias mensagens seguidas? Ele pega todas de uma vez e responde elas?” · fonte: work/esbocos/FENIX-ESBOCO.md (ONDE PARAMOS 14/12 meio-dia, 0b)
