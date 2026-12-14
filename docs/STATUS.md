@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | C2: o leitor treinado na memória (aprende._achados) com a régua da dúvida | work/stella/cerebro/leitor/entende.py, work/stella/memoria/aprende.py, work/stella/escola/treina.py, work/stella/escola/medir.py |
 
 ## Fila
 
