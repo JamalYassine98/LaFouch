@@ -557,7 +557,7 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
 def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
     """UM ARGUS SÓ (dono 07/12 04:21): a conversa do escritório (e da Mesa da Stella) passa pelo MESMO atendimento da Reunião
     (vigia.atende): os comandos de aprender, a lição, o caso gravado e a memória única entre os lugares. pensa(m, historico) = a prova."""
-    d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:1500];   # (até 3 mensagens seguidas juntas) lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'
+    d = doc.get('dados') or {}; texto = str(d.get('texto') or '')[:1500]; lugar = d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala'   # (1500: as mensagens seguidas juntas)
     foto = baixa_foto(CX, d.get('foto'), robo, log, tok)   # A FOTO DO CHAT (aprovado 13/12 01:42): o arquivo no PC (ou None)
     if foto and not texto.strip(): texto = '(o dono mandou só uma foto)'
     if not texto.strip(): raise ValueError('conversa sem texto')
