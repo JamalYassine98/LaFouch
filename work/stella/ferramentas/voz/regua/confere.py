@@ -52,7 +52,7 @@ NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
 
 def _norm(t):
-    t = unicodedata.normalize('NFD', t.lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
+    t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
     return [w for w in re.findall(r"[a-z0-9]+", t)]
 
 

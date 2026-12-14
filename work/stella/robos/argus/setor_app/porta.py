@@ -24,11 +24,6 @@ def _passeio_fim(p, out, js):
     p.wait()
     if not os.path.exists(js): raise SystemExit('o passeio não terminou: ' + open(out).read()[-300:])
     X = json.load(open(js)); X['cobertura'] = {tuple(k): v for k, v in X['cobertura']}; X['erros'] = [tuple(e) for e in X['erros']]; return X
-def retratos_validos():
-    P = []
-    for f in sorted(os.listdir(retrato.P_APP)) if os.path.isdir(retrato.P_APP) else []:
-        if f.endswith('.json'): x = json.load(open(os.path.join(retrato.P_APP, f))); P.append((x, retrato.valida(x)))
-    return P
 def modos_quer(completa):
     """Os modos do app que a rodada TEM de passar (o que não rodou vira "não conferido")."""
     return {(a, t, f) for a in (APARELHOS if completa else [aparelhos.DONO]) for t in modos.TEMAS for f in (modos.LETRAS if completa else [1.0])} | {'reduzir movimento', 'sem internet', 'bloqueio', 'biometria', 'erro ao salvar'}
@@ -86,7 +81,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                 jp = '/tmp/argus/fundo_app_passeio.json'
                 if os.path.exists(jp): os.remove(jp)
                 FUNDO['passeio'] = _fundo('passeio', [sys.executable, '-c', PASSEIO % (os.path.join(A, 'motor'), os.path.join(A, 'setor_app')), str(abrir.porta_hoje()), jp]) + (jp,)
-                if pasta and any(v == 'aprovada' for _, v in retratos_validos()):
+                if pasta and any(v == 'aprovada' for _, v in retrato.validos(retrato.P_APP)):
                     try: ref, c = emulador.sobe_versao(); FUNDO['android'] = emulador.dispara(pasta, ref)
                     except SystemExit as e: FUNDO['android_erro'] = str(e)
             # 1b a versão montada: um número nos 4 lugares e o build em dia (D00, 29/11) — rápida e completa
@@ -100,7 +95,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
             # 1d palavras aposentadas (dono 30/11 09:16): a palavra velha não volta no que é vivo — Retrato e Projeto
             pa = limpeza.palavras_aposentadas(); RD.etapa('palavras aposentadas (Retrato e Projeto, dono 30/11)', 'FALHA' if pa else 'ok', ['%s:%d "%s" — %s' % x for x in pa[:30]])
             # 2 retratos
-            P = retratos_validos(); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]
+            P = retrato.validos(retrato.P_APP); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]
             apr = [x for x, v in P if v == 'aprovada' and (not so_telas or x['tela'] in so_telas)]
             RD.etapa('retratos válidos (aprovação na lista viva)', 'FALHA' if inval else 'ok', ['%s: %s' % (x['id'], v) for x, v in P])
             if not apr: RD.etapa('retratos aprovados para conferir', 'FALHA', ['nenhuma retrato aprovado ainda (Parte 6)'])

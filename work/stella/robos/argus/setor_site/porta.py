@@ -12,11 +12,6 @@ for p in ('motor', 'setor_site', 'setor_nuvem'): sys.path.insert(0, os.path.join
 import rodada, pede_stella, anota, relatorio, retrato, compara, toques, familia, autoprova, tempo, selo, aparelhos, sim, lfsite, etapas, estragos, seguranca
 APARELHOS = [aparelhos.DONO, 'celular 320', 'celular 430', 'tablet 768', 'PC 1440']
 M = aparelhos.MODOS['site']
-def retratos_validos():
-    P = []
-    for f in sorted(os.listdir(retrato.P_SITE)) if os.path.isdir(retrato.P_SITE) else []:
-        if f.endswith('.json'): x = json.load(open(os.path.join(retrato.P_SITE, f))); P.append((x, retrato.valida(x)))
-    return P
 def modos_quer(completa):
     """Os modos do site que a rodada TEM de passar. Cada valor de cada modo roda (não o produto de todos, que daria 270 aberturas
     por tela): no celular do dono, todas as temáticas (letra 1×, PT); em cada aparelho, as 3 letras (sem temática, PT) e o espanhol
@@ -53,7 +48,7 @@ def roda(modo='rapida'):
             ruins = ['%s · %s%s' % (x[1], x[0], (' · ' + x[2]) if x[2] else '') for v in res.values() for x in v if x[1] != etapas.OK]
             RD.etapa('conferências do site (%d)' % sum(len(v) for v in res.values()), 'FALHA' if ruins else 'ok', ruins)
             # 2 retratos
-            P = retratos_validos(); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]; apr = [x for x, v in P if v == 'aprovada']
+            P = retrato.validos(retrato.P_SITE); inval = [x['id'] for x, v in P if v.startswith('INVÁLIDA')]; apr = [x for x, v in P if v == 'aprovada']
             RD.etapa('retratos do site válidos (aprovação na lista viva)', 'FALHA' if inval else 'ok', ['%s: %s' % (x['id'], v) for x, v in P])
             if not apr: RD.etapa('retratos do site aprovados para conferir', 'FALHA', ['nenhum retrato do site aprovado ainda (lotes do site)'])
             iguais, difs = set(), set()

@@ -104,6 +104,15 @@ def substitui(pl):
     for f in os.listdir(pasta(pl)):
         if f == id_ + '.json' or f.startswith(id_ + '_'): shutil.move(os.path.join(pasta(pl), f), os.path.join(d, f))
     return d
+def validos(pasta):
+    """[(retrato, 'aprovada' | 'pendente' | 'INVÁLIDA…')] de uma pasta de retratos (P_APP ou P_SITE) — um lugar só (13/12: o site e o app
+    tinham cada um a sua cópia)."""
+    P = []
+    for f in sorted(os.listdir(pasta)) if os.path.isdir(pasta) else []:
+        if f.endswith('.json'): x = json.load(open(os.path.join(pasta, f))); P.append((x, valida(x)))
+    return P
+
+
 def valida(pl):
     """'aprovada' só com o trecho da aprovação achado na lista viva; sem aprovação = 'pendente' (não trava nem libera nada)."""
     if not pl.get('aprovacao'): return 'pendente'

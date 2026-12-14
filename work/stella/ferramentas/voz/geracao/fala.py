@@ -27,16 +27,11 @@ def _modelo():
     return ChatterboxMultilingualTTS.from_pretrained(device='cuda' if torch.cuda.is_available() else 'cpu')
 
 
-def _norm(t):
-    import re, unicodedata
-    t = unicodedata.normalize('NFD', (t or '').lower()); return re.findall(r'[a-z0-9]+', ''.join(c for c in t if unicodedata.category(c) != 'Mn'))
-
-
 def ultima_palavra(frase, ts):
     """a hora em que COMEÇA a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
     a sobra como palavras a mais: conta só as do texto (ele às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
     if not ts: return None
-    n = len(_norm(frase)); return float(ts[min(n, len(ts)) - 1][1])
+    n = len(lugares.regua()._norm(frase)); return float(ts[min(n, len(ts)) - 1][1])   # as palavras como a régua as conta (um lugar só)
 
 
 def fim_da_fala(y, sr, comeco_ultima):
@@ -83,7 +78,7 @@ def roda(pedido, saida, base='.'):
                 w = m.generate(frase, language_id=lg, audio_prompt_path=modelo, exaggeration=float(d.get('exagero', 0.5)), cfg_weight=float(d.get('cfg', 0.5)))
                 ta.save(cam, w.cpu() if hasattr(w, 'cpu') else w, m.sr); f['gerar_s'] = round(time.time() - t, 1)
                 _, ouviu, _ = sons.ouvir(cam, lg); ts = list(sons._cache.get('ts') or [])
-                n = len(_norm(frase)); so_texto = ' '.join(w_ for w_, _, _ in ts[:n]) if ts else ouviu   # sem as "palavras" da sobra
+                n = len(R._norm(frase)); so_texto = ' '.join(w_ for w_, _, _ in ts[:n]) if ts else ouviu   # sem as "palavras" da sobra
                 f['ouviu'] = ouviu; f['nota_texto'] = round(max(R.texto_ok(frase, ouviu), R.texto_ok(frase, so_texto)), 2)
                 f['sobra_cortada_s'] = corta_sobra(cam, frase, ts)
                 prosodia.acabamento(cam)   # as pontas, o volume e o pico do perfil

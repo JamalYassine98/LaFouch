@@ -43,7 +43,7 @@ work/stella/
 | ferramentas/voz/regua/{confere, sons, ritmo, medidas, natural, regua_forte, estudo} | confere (a régua da voz) | → comunica/ · os ouvidos (sons) → base/ · a conta não muda nada (a régua "está pronta") |
 | ferramentas/voz/verdade/ | a verdade da voz | → base/ (a verdade de cada sentido) |
 | ferramentas/voz/{porta, lugares, motor, motor_codigo, cache, escolha} | o corpo da voz na placa (o motor quente) | → comunica/ (o corpo dele) · a escolha é teste antigo: ? |
-| ferramentas/voz/pc/VOZ.py + VOZ.bat, ferramentas/voz/escolha.py | o caminho da voz de 03/12 (o Qwen clonando a voz antiga; a escolha pelo Guardião) — lidos 13/12: o ESTÚDIO (geracao/fala.py, voz nova de 10/12) já faz gerar + a régua conferir + o acabamento; o VOZ.py ainda tem uma cópia do acabamento | ? o dono decide: o atalho VOZ.bat no PC dele ainda é usado? se não → obsoletos |
+| ferramentas/voz/pc/VOZ.py + VOZ.bat, ferramentas/voz/escolha.py, central/ponte_stella.py gera/ensina/acabamento + ROBOS_COM_VOZ (as ações voz_gera/voz_ensina) | o caminho da voz de 03/12 (o Qwen clonando a voz ANTIGA, a régua escolhe, o acabamento copiado 2× fora da ferramenta) — lidos 13/12: o app não manda mais voz_gera/voz_ensina (nenhuma tela as envia; só a lista de ações permitidas da nuvem) e o ESTÚDIO (fala.py, voz nova) já faz tudo | ? o dono decide: sai tudo para os obsoletos (e a NUVEM tira as duas ações da lista)? |
 | ferramentas/gesto/{porta, detalhe} | expressa (o gesto) | → comunica/ |
 | ferramentas/gesto/regua.py | confere (o gesto) | → comunica/ |
 | central/ponte_stella.py: frases, etiquetas, banco_fala, banco_le, lingua_da | expressa no app (o banco de falas) | ✓ conferido 13/12: lingua_da já só chama o leitor (uma porta só) e põe o empate em português — fica |
