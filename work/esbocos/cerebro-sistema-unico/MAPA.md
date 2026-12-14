@@ -184,3 +184,9 @@ DECIDIDO · os PLANOS (dono 14/12 01:48: "vamos deixar para quando o Argus realm
 que todos alcançam (as sessões não têm o crachá da casa). O passo 4 das gavetas sai da lista. PARA QUANDO O ARGUS ESTIVER COMPLETO: os planos
 atrás da porta blindada (a guarda) + o HISTÓRICO no porteiro (o livro de registro: só as linhas que mudaram, com data e robô, no PC) + o corpo
 da nuvem puxando o main ao acordar (hoje lê os planos da imagem, talvez atrasados).
+FEITO · D, A ESCADA NOS DOIS SENTIDOS (14/12 ~02:0x; dono 13/12: "testar o nível anterior… isso também é informação valiosa"): uma frase em cada
+DESCE_CADA (10, pela conta da frase — escada.desce_agora, não sorte) experimenta o nível anterior; o resultado vai ao mesmo caderno ('escada').
+· decide: a pergunta pesada só vai direto ao Claude enquanto o Groq não mostrou que dá conta (chance no tipo peso:<p>; o soma anota).
+· rota: na vez de descer, começa um degrau abaixo do menor gasto. · modelo_sessao (os olhos): desce com experiência firme (10+ vezes, 90%+ —
+a experiência VIVIDA, escada._vividas, que trocou o _conferidas) ou na vez de descer. Travas: prova_escada_inteligente 23/23.
+Fica para depois: a tarefa simples acorda a sessão inteira do Argus (a leitura toda) · o _fecha anotar "terminou sem mudar nada" (sem quem use ainda).

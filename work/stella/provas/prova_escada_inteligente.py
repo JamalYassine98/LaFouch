@@ -85,4 +85,21 @@ M = [escada.modelo_sessao(t)[0] for t in ('conta quantas telas tem o mapa', 'com
 caso('a sessão: contar = haiku · comparar = sonnet · implementar = opus · investigar a causa = sonnet', M == ['haiku', 'sonnet', 'opus', 'sonnet'], M)
 M2 = [escada.modelo_sessao(t)[0] for t in ('Implemente o item 141', 'Leia docs/APP-MAPA.md e responda quantas telas', 'Corrija o botão', 'Liste os recados')]
 caso('o imperativo também (achado do PC): Implemente = opus · Leia = haiku · Corrija = opus · Liste = haiku', M2 == ['opus', 'haiku', 'opus', 'haiku'], M2)
+# A PARTE D · A ESCADA APRENDE PARA BAIXO (dono 13/12: "testar o nível anterior, e ver se dá conta, isso também é informação valiosa"; 14/12)
+_L = []; _li, _an = escada._linhas, escada._anota; escada._linhas = lambda: _L; escada._anota = lambda l: _L.append(l)
+_m = 'por que o botão Salvar sumiu dos Ajustes?'
+_a = escada.decide(_m)[0]
+for i in range(12): escada._anota_subida(escada.tipo_peso('pesado'), 'Groq', False)
+_b = escada.decide(_m)[0]; _L.clear()
+for i in range(12): escada._anota_subida(escada.tipo_peso('pesado'), 'Groq', True)
+caso('a pergunta pesada vai direto ao Claude; o Groq deu conta 12 vezes → ela começa no Groq; falhou 12 → volta ao direto', (_a, _b, escada.decide(_m)[0]) == ('claude', 'conversa', 'claude'), (_a, _b))
+_L.clear(); _t = 'compara o retrato da tela Início com a foto de hoje e diz o que mudou'; _p = escada.modelo_sessao(_t, 'RETRATOS')[1]
+for i in range(10): escada.anota_olho('RETRATOS', _p, 'haiku', True)
+_c = escada.modelo_sessao(_t, 'RETRATOS')[0]
+for i in range(3): escada.anota_olho('RETRATOS', _p, 'haiku', False)
+caso('o olho: o Haiku deu conta 10 de 10 → o trabalho começa no Haiku; caiu para 10 de 13 → volta ao Sonnet', (_c, escada.modelo_sessao(_t, 'RETRATOS')[0]) == ('haiku', 'sonnet'), _c)
+_L.clear(); _f = next('x' * 4000 + str(i) for i in range(1000) if escada.desce_agora('x' * 4000 + str(i)))
+caso('a vez de descer (uma frase em cada %d, pela conta da frase): a rota experimenta o nível anterior' % escada.DESCE_CADA,
+     escada.rota(_f, peso_='muito')[0] == 'Sonnet' and escada.rota(_f, peso_='muito')[0] == escada.rota(_f, peso_='muito')[0] and 80 <= sum(escada.desce_agora('f%d' % i) for i in range(1000)) <= 120)
+escada._linhas, escada._anota = _li, _an
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

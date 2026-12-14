@@ -428,10 +428,23 @@ from leitor import peso, ficha   # A FICHA DA FRASE vem do leitor (cerebro/leito
 
 # a chance de cada degrau RESOLVER (sem precisar subir), por peso, antes de haver experiência; a experiência do tipo corrige (CONFIA = quantas
 # vezes valem o mesmo que o palpite). PISO: abaixo disso o degrau nem é tentado como começo (os mesmos resultados vêm antes do menor gasto).
-CHANCE = {'simples': {'Haiku': 0.95, 'Sonnet': 0.98, 'Opus': 1.0}, 'normal': {'Haiku': 0.85, 'Sonnet': 0.95, 'Opus': 1.0},
-          'pesado': {'Haiku': 0.55, 'Sonnet': 0.9, 'Opus': 1.0}, 'muito': {'Haiku': 0.2, 'Sonnet': 0.45, 'Opus': 1.0}}
+CHANCE = {'simples': {'Groq': 0.9, 'Haiku': 0.95, 'Sonnet': 0.98, 'Opus': 1.0}, 'normal': {'Groq': 0.75, 'Haiku': 0.85, 'Sonnet': 0.95, 'Opus': 1.0},
+          'pesado': {'Groq': 0.3, 'Haiku': 0.55, 'Sonnet': 0.9, 'Opus': 1.0}, 'muito': {'Groq': 0.1, 'Haiku': 0.2, 'Sonnet': 0.45, 'Opus': 1.0}}
 CONFIA, PISO, SAIDA_PREVISTA = 5, 0.5, 300
+# A ESCADA APRENDE PARA BAIXO TAMBÉM (a parte D, dono 13/12 23:4x: "proponho que justamente ela experimente descer o nível, então em caso de que
+# não funcione, a stella aprende, ou seja não apenas ir direto ao ponto, e sim testar o nível anterior, e ver se dá conta, isso também é
+# informação valiosa"). Uma frase em cada DESCE_CADA experimenta o nível ANTERIOR ao que a escada escolheu — pela conta da frase, não por
+# sorte (a mesma frase decide sempre igual; as provas controlam a sorte da auditoria, não esta). O resultado vai ao mesmo caderno (o
+# placar 'escada'): deu conta = a chance do de baixo sobe e, com experiência firme (CONFIA_DESCE em MINIMO_AUDITADAS vezes), ele passa a
+# ser o começo; não deu = ele sobe na hora, como sempre. As travas duras (a loja oficial, publicar, o toque sem ordem) não são motor: não descem.
+DESCE_CADA, CONFIA_DESCE = 10, 0.9
 CERTO_PALPITE = 1.0   # antes da primeira conferência, o que o degrau aceita conta como certo (a amostra corrige)
+
+
+def desce_agora(texto):
+    """esta frase é a vez de experimentar o nível anterior? (uma em cada DESCE_CADA, pela conta da frase)"""
+    import zlib
+    return zlib.crc32(str(texto or '').encode()) % DESCE_CADA == 0
 
 
 def pedacos(texto):
@@ -462,7 +475,9 @@ def rota(texto, cima=('Haiku', 'Sonnet', 'Opus'), peso_='normal', tipo=None):
     for n in reversed(cima):
         C[n] = custo(D[n], (e, SAIDA_PREVISTA)) + (1 - chance(n, peso_, tipo)) * seguinte; seguinte = C[n]
     pode = [n for n in cima if chance(n, peso_, tipo) >= PISO or n == cima[-1]]
-    return min(pode, key=lambda n: C[n]), C
+    comeca = min(pode, key=lambda n: C[n]); i = cima.index(comeca)
+    if i and desce_agora(texto): comeca = cima[i - 1]   # a vez de descer: o nível anterior experimenta (o sobe anota se deu conta)
+    return comeca, C
 
 
 def _resumo(j):   # o rascunho que sobe: só o que decide (o JSON inteiro dobrava a pergunta)
@@ -480,8 +495,11 @@ def _anota_subida(tipo, nome, subiu):
 AUDITA_NOVO = 0.30
 
 
-def _conferidas(tipo, nome):
-    return sum(1 for x in _linhas() if x.get('auditado') and x.get('tipo') == tipo and x.get('degrau') == nome)
+def _vividas(tipo, nome, auditado=False):
+    """a EXPERIÊNCIA do degrau neste tipo, no caderno: (quantas vezes viveu, quantas deu conta) — só as conferidas pelo de cima, com
+    auditado=True. É a experiência pura (sem o palpite da tabela): é com ela que a escada decide descer."""
+    V = [x for x in _linhas() if 'subiu' in x and x.get('tipo') == tipo and x.get('degrau') == nome and (x.get('auditado') or not auditado)]
+    return len(V), sum(1 for x in V if not x['subiu'])
 
 
 def _confere_degrau(texto, rasc, j, nome, de_cima, aceita, prazo, compara, tipo):
@@ -503,7 +521,7 @@ def sobe(texto, rasc, aceita=None, prazo=None, cima=('Haiku', 'Sonnet', 'Opus'),
         if r['resposta']:
             if primeiro: _anota_subida(tipo, primeiro, primeiro != nome)
             k = cima.index(nome)
-            if k + 1 < len(cima) and SORTE() < (AUDITA_NOVO if _conferidas(tipo, nome) < MINIMO_AUDITADAS else AUDITA):   # a amostra do degrau pago
+            if k + 1 < len(cima) and SORTE() < (AUDITA_NOVO if _vividas(tipo, nome, auditado=True)[0] < MINIMO_AUDITADAS else AUDITA):   # a amostra do degrau pago
                 import threading; threading.Thread(target=_confere_degrau, args=(texto, rasc, r['resposta'], nome, cima[k + 1], aceita, prazo, compara, tipo), daemon=True).start()
                 caminho.append('o %s confere esta resposta do %s em segundo plano (amostra)' % (cima[k + 1], nome))
             return dict(r, caminho=caminho, gasto=g)
@@ -534,9 +552,12 @@ def modelo_sessao(pedido, olho=None):
     if p == 'normal' and f['leve']: p = 'simples'
     # o palpite é o da dificuldade (a tabela); a CHANCE (a mesma conta da conversa, pelo caderno) só o faz SUBIR — num olho, errar custa
     # um trabalho inteiro, não uma frase: a conta de preço da rota da conversa (começar barato e subir) não vale aqui
-    D = ['Haiku', 'Sonnet', 'Opus']; i = D.index(MODELO_SESSAO[p].capitalize())
+    D = ['Haiku', 'Sonnet', 'Opus']; i = j = D.index(MODELO_SESSAO[p].capitalize()); t = tipo_olho(olho, p)
     try:
-        while i < len(D) - 1 and chance(D[i], p, tipo_olho(olho, p)) < PISO: i += 1
+        while i < len(D) - 1 and chance(D[i], p, t) < PISO: i += 1
+        # A DESCIDA (parte D): o de baixo começa se já mostrou que dá conta (experiência firme) — ou experimenta, na vez de descer
+        n, ok = _vividas(t, D[i - 1]) if i == j and i else (0, 0)
+        if i == j and i and ((n >= MINIMO_AUDITADAS and ok / n >= CONFIA_DESCE) or desce_agora(pedido)): i -= 1
     except Exception: pass   # o caderno fora do ar: fica o palpite (nunca para o trabalho)
     return D[i].lower(), p
 
@@ -556,10 +577,14 @@ def anota_olho(olho, peso_, modelo, passou):
 # pago) saiu. O que FAZER é do cérebro: ele escolhe a ferramenta, e o trabalho no PC é a última (robos/argus/motor/pede_stella.py).
 # A régua é o peso (a lista de palavras): é o primeiro aluno da ESCOLA DA ESCADA (parte 4). Para o CLIENTE, o Claude fica no Haiku.
 CLIENTE_ATE = ('Haiku',)
+def tipo_peso(peso_): return 'peso:%s' % peso_   # o tipo, no caderno da escada, do "o Groq dá conta desta pergunta pesada?"
+
+
 def decide(mensagem):
-    """→ (o caminho, o peso): 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45)."""
+    """→ (o caminho, o peso): 'claude' · 'conversa'. Só a escada escolhe o motor (dono 11/12 13:45). A pergunta pesada vai direto ao
+    Claude só enquanto o Groq não mostrou que dá conta dela (a chance dele no tipo do peso, que o soma anota); na vez de descer, ele tenta."""
     p = ficha(mensagem)['peso']
-    if p in ('pesado', 'muito'): return 'claude', p
+    if p in ('pesado', 'muito') and chance(GRATIS, p, tipo_peso(p)) < PISO and not desce_agora(mensagem): return 'claude', p
     return 'conversa', p
 
 
@@ -579,6 +604,7 @@ def soma(texto, aceita=None, prazo=None, compara=None, cima=('Haiku', 'Sonnet', 
     if direto and r0['resposta']: return dict(r0, caminho=caminho, gasto=zero)
     j = r0['resposta'] or (r0.get('ultima') or (None,))[0]; j = j if isinstance(j, dict) else None   # o que o Groq disse (None = fora)
     serviu = bool(r0['resposta']); tipo = j.get('tipo') if j else None
+    if peso in ('pesado', 'muito'): _anota_subida(tipo_peso(peso), nome, not serviu)   # a descida (parte D): o Groq deu conta da pergunta pesada?
     if serviu and isinstance(j.get('consulta'), dict):   # peça 2: a consulta que o Groq pede é feita sem o Claude
         return {'resposta': j, 'degrau': nome, 'caminho': caminho + ['%s pediu uma consulta (o Claude não paga por isso)' % nome], 'gasto': zero}
     rasc = ['- %s: %s' % (nome, _resumo(j))] if j else []
