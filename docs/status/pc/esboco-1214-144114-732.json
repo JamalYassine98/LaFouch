@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1214-144114-732",
+ "papel": "ESBOCO",
+ "tarefa": "Publicar (autorizado pelo dono), dois comandos EXATOS, um depois do outro: 1) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main  2) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . Não mexa em nenhum arquivo. Responda só se os dois foram aceitos.",
+ "commit": "a75e83d7c950bea5cccb4f3e53da2840f755a29c",
+ "quem": "ESBOCO",
+ "em": "2026-12-14 14:41:14",
+ "modelo": "haiku"
+}
