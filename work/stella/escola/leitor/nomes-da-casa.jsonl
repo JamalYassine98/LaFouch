@@ -1,0 +1,28 @@
+{"nome": "Ajustes", "tipo": "tela", "jeitos": {"pt": ["configurações", "configuração", "config", "preferências", "opções", "definições", "ajuste", "a engrenagem"], "es": ["ajustes", "configuración", "configuraciones", "preferencias", "opciones"]}}
+{"nome": "Ajustes do catálogo", "tipo": "tela", "jeitos": {"pt": ["configurações do catálogo", "ajuste do catálogo", "opções do catálogo"], "es": ["ajustes del catálogo", "configuración del catálogo"]}}
+{"nome": "Atacado", "tipo": "tela", "jeitos": {"pt": ["venda no atacado", "vendas por atacado", "revenda", "lojistas", "clientes do atacado"], "es": ["mayorista", "venta mayorista", "por mayor", "revendedores"]}}
+{"nome": "Catálogo", "tipo": "tela", "jeitos": {"pt": ["lista de produtos", "produtos do site", "vitrine", "catálogo do site"], "es": ["catálogo", "lista de productos", "vitrina"]}}
+{"nome": "Clientes", "tipo": "tela", "jeitos": {"pt": ["cliente", "cadastro de clientes", "lista de clientes", "compradores", "fregueses"], "es": ["clientes", "lista de clientes", "compradores"]}}
+{"nome": "Câmbio", "tipo": "tela", "jeitos": {"pt": ["cotação", "dólar", "cotação do dólar", "câmbio do dia", "taxa de câmbio", "moedas", "conversão"], "es": ["cambio", "cotización", "dólar", "tipo de cambio", "monedas"]}}
+{"nome": "Dashboard", "tipo": "tela", "jeitos": {"pt": ["painel", "resumo", "números", "visão geral", "painel de números"], "es": ["panel", "resumen", "números", "tablero"]}}
+{"nome": "Despesas", "tipo": "tela", "jeitos": {"pt": ["gastos", "contas", "custos", "pagamentos", "saídas de dinheiro"], "es": ["gastos", "egresos", "cuentas", "pagos"]}}
+{"nome": "Dinheiro", "tipo": "tela", "jeitos": {"pt": ["caixa", "finanças", "financeiro", "a aba do dinheiro", "grana"], "es": ["dinero", "caja", "finanzas", "plata"]}}
+{"nome": "Grupo", "tipo": "tela", "jeitos": {"pt": ["grupos", "agrupar", "grupo de peças"], "es": ["grupo", "grupos"]}}
+{"nome": "Inventário", "tipo": "tela", "jeitos": {"pt": ["estoque", "contagem", "contagem de estoque", "inventário das peças"], "es": ["inventario", "stock", "conteo", "existencias"]}}
+{"nome": "Início", "tipo": "tela", "jeitos": {"pt": ["tela inicial", "começo", "home", "página inicial", "a primeira tela"], "es": ["inicio", "pantalla de inicio", "home"]}}
+{"nome": "Ler haste", "tipo": "tela", "jeitos": {"pt": ["ler a haste", "leitor da haste", "código da haste", "ler o código da armação"], "es": ["leer la patilla", "lector de patilla", "leer el código del armazón"]}}
+{"nome": "Marketing", "tipo": "tela", "jeitos": {"pt": ["divulgação", "propaganda", "publicidade", "postagens", "anúncios"], "es": ["marketing", "publicidad", "anuncios", "promoción"]}}
+{"nome": "Notificações", "tipo": "tela", "jeitos": {"pt": ["avisos", "alertas", "notificação", "mensagens do sistema"], "es": ["notificaciones", "avisos", "alertas"]}}
+{"nome": "Peças", "tipo": "tela", "jeitos": {"pt": ["produtos", "armações", "óculos", "mercadoria", "itens", "a aba das peças"], "es": ["piezas", "productos", "armazones", "anteojos", "mercadería"]}}
+{"nome": "Preços", "tipo": "tela", "jeitos": {"pt": ["preço", "tabela de preços", "valores", "preço das peças"], "es": ["precios", "lista de precios", "valores"]}}
+{"nome": "Reservas", "tipo": "tela", "jeitos": {"pt": ["reserva", "separados", "peças reservadas", "encomendas"], "es": ["reservas", "apartados", "separados", "encargos"]}}
+{"nome": "Resultados", "tipo": "tela", "jeitos": {"pt": ["lucro", "relatório", "desempenho", "resultado do mês", "balanço"], "es": ["resultados", "ganancias", "informe", "balance", "rendimiento"]}}
+{"nome": "Site", "tipo": "tela", "jeitos": {"pt": ["loja online", "página", "o site da loja", "lafouch.com", "a loja na internet"], "es": ["sitio", "tienda online", "página web", "la web"]}}
+{"nome": "Vendas", "tipo": "tela", "jeitos": {"pt": ["venda", "vender", "caixa de vendas", "histórico de vendas", "o que vendi"], "es": ["ventas", "vender", "historial de ventas"]}}
+{"nome": "Argus", "tipo": "robo", "jeitos": {"pt": ["o fiscal", "o conferente", "o segurança"], "es": ["el fiscal", "el guardia"]}}
+{"nome": "Semp", "tipo": "robo", "jeitos": {"pt": ["o do marketing", "o fotógrafo"], "es": ["el de marketing"]}}
+{"nome": "Titan", "tipo": "robo", "jeitos": {"pt": ["o contador", "o do câmbio"], "es": ["el contador"]}}
+{"nome": "Elia", "tipo": "robo", "jeitos": {"pt": ["a professora da Bíblia"], "es": ["la maestra de la Biblia"]}}
+{"nome": "Lulinet", "tipo": "robo", "jeitos": {"pt": ["Luna", "a vendedora do site"], "es": ["Luna", "la vendedora"]}}
+{"nome": "Laulinet", "tipo": "robo", "jeitos": {"pt": ["Lana", "a da consulta de leitura"], "es": ["Lana"]}}
+{"nome": "Stella", "tipo": "robo", "jeitos": {"pt": ["a colmeia", "o cérebro"], "es": ["la colmena", "el cerebro"]}}

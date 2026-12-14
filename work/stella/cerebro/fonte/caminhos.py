@@ -80,13 +80,32 @@ def vivo(linhas=None):
     return out
 
 
+NOMES = casa.escola('leitor', 'nomes-da-casa.jsonl')   # OS NOMES DA CASA (F4, dono 14/12 08:45: "configurações" = Ajustes): os jeitos de chamar cada tela
+
+
+def jeitos(arq=None):
+    """{jeito normalizado: o nome da tela} — a matéria dos nomes da casa (a mesma que a escola do leitor usa)."""
+    out = {}
+    try:
+        for l in open(arq or NOMES, encoding='utf-8'):
+            x = json.loads(l)
+            if x.get('tipo') != 'tela': continue
+            for lg in (x.get('jeitos') or {}).values():
+                for j in lg: out.setdefault(_n(j), x['nome'])
+    except (OSError, ValueError): pass
+    return out
+
+
 def plano(destino, pasta=None):
     """o caminho até a tela pedida ("despesas", "a aba de câmbio") → {'tela', 'passos'} ou None. Primeiro o nome inteiro; depois a
-    tela cujo nome aparece no pedido (o mais comprido ganha: "Ajustes do catálogo" antes de "Ajustes")."""
+    tela cujo nome aparece no pedido (o mais comprido ganha: "Ajustes do catálogo" antes de "Ajustes"); por último, um JEITO de chamá-la
+    (os nomes da casa: "configurações" → Ajustes; o jeito mais comprido ganha)."""
     M = dict(mapa(pasta), **vivo()) if pasta is None else mapa(pasta); d = _n(destino)   # o mapa vivo vale por cima dos retratos
     if d in M: return M[d]
     achados = [k for k in M if re.search(r'\b%s\b' % re.escape(k), d)]
-    return M[max(achados, key=len)] if achados else None
+    if achados: return M[max(achados, key=len)]
+    J = jeitos(); ach = [j for j in J if j and re.search(r'\b%s\b' % re.escape(j), d) and _n(J[j]) in M]
+    return M[_n(J[max(ach, key=len)])] if ach else None
 
 
 def telas(pasta=None): return sorted(v['tela'] for v in (dict(mapa(pasta), **vivo()) if pasta is None else mapa(pasta)).values())
