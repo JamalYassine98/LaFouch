@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | F4 parte 1: a conversa de antes pelo leitor (continua) | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola/leitor/colheita |
+| ESBOCO | o estudo de uma matéria roda no python dela (G2) | work/stella/central/estuda.py |
 
 ## Fila
 
