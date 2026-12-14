@@ -40,6 +40,7 @@
       var r = saEscolhe(), antes = JSON.stringify(S.argusRodada || null);
       S.argusRodada = r;
       if (JSON.stringify(r) !== antes) { saFotos(r); if (saAberta()) render(); }
+      saVsGarante(r);
     }, function () { SA_VIVO.erro = 'sem-nuvem'; });
   }
   // as fotos vêm com o login do dono (Storage do teste); cada caminho é baixado uma vez por versão da rodada (feitas + avisos)
@@ -65,11 +66,65 @@
     (r.olhos || []).forEach(function (o) { if (o.tela) saFoto('stellaArgus/' + r.que + '/' + o.n + '-agora.jpg', v); });
     if (r.aviso && r.aviso.fotos) { saFoto(r.aviso.fotos.agora, v); saFoto(r.aviso.fotos.aprovado, v); }
   }
+  // AS CÂMERAS EM VÍDEO DE VERDADE (dono 14/12 09:52 "Concordo"; o Transmissor aprovado 06/12, work/esbocos/mesa-video — o mesmo jeito
+  // da mesa, agora sem ela): o olho que CONFERE uma tela (a rodada ou a conferência do chat) é filmado pelo PC; quem começa é quem olha
+  // (este celular, com o escritório ou a câmera ampliada abertos): a OFERTA vai para stellaVideoPede/<OLHO>, o crachá do Argus responde em
+  // stellaVideoResp/<OLHO> com o mesmo id e o vídeo vai direto PC → celular (não passa pela nuvem). Saiu do escritório ou o olho parou:
+  // fecha (a oferta vazia avisa o PC, que para de filmar). Sem vídeo (rede, PC desligado, o Argus na nuvem), a FOTO segue de reserva.
+  var SA_VS = {}, SA_VS_STUN = [{ urls: 'stun:stun.l.google.com:19302' }];   // por olho: { pc, id, stream, desde }
+  function saVsTem(id) { var v = SA_VS[id]; return !!(v && v.stream && v.pc.connectionState === 'connected'); }
+  function saVsFecha(id) {
+    Object.keys(SA_VS).forEach(function (s) {
+      if (id && s !== id) return;
+      var v = SA_VS[s]; delete SA_VS[s];
+      try { v.pc.close(); } catch (e) {}
+      nvApi('PATCH', 'stellaVideoPede/' + s, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: '', em: Date.now() }) })).catch(function () {});
+    });
+  }
+  function saVsNova(id) {
+    var pc = new RTCPeerConnection({ iceServers: SA_VS_STUN }), v = { pc: pc, id: id + '-' + Date.now(), stream: null, desde: Date.now() };
+    SA_VS[id] = v;
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
+    pc.onconnectionstatechange = function () {
+      if (pc.connectionState === 'connected' && saAberta()) render();
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
+    };
+    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+      return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
+    }).then(function () {
+      if (SA_VS[id] !== v) return;
+      return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
+    }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
+  }
+  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora; a resposta do PC chega; quem parou fecha
+  function saVsGarante(r) {
+    var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
+    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
+    quem.forEach(function (id) {
+      var v = SA_VS[id];
+      if (!v) return saVsNova(id);
+      if (v.pc.currentRemoteDescription) return;
+      if (Date.now() - v.desde > 30000) return saVsFecha(id);   // o PC não respondeu em 30 s: tenta de novo na próxima leitura
+      nvApi('GET', 'stellaVideoResp/' + id).then(function (d) {
+        var o = fsMapa(d && d.fields);
+        if (SA_VS[id] !== v || o.id !== v.id || v.pc.currentRemoteDescription) return;
+        return v.pc.setRemoteDescription(JSON.parse(o.resposta));
+      }).catch(function () {});
+    });
+  }
+  // o <video> do olho n (só com o vídeo chegando); depois de desenhar, saVsLiga dá a cada <video> o vídeo dele
+  function saVideo(n) { var id = (SA_NOMES[n - 1] || [])[0]; return id && saVsTem(id) ? '<video data-vs="' + id + '" autoplay muted playsinline></video>' : ''; }
+  function saVsLiga(el) {
+    [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
+      var v = SA_VS[x.dataset.vs]; if (v && v.stream && x.srcObject !== v.stream) { x.srcObject = v.stream; var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
   function saFotoOlho(n) { var r = saRodada(); return r ? saUrl('stellaArgus/' + r.que + '/' + n + '-agora.jpg') : ''; }
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
-  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
+  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {

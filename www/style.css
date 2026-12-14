@@ -3227,7 +3227,7 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 
 .saCam{position:relative;margin:0 auto;width:262px;height:536px;border-radius:22px;border:1px solid var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 30%,transparent);overflow:hidden;background:#0d1117}.saCam.at{border-color:var(--warn)}
 .saLst{margin-top:16px}.saLst div{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute)}.saLst .ok span:last-child{color:var(--ok)}.saLst .ag{color:var(--fg)}.saLst .ag span:last-child{color:var(--accent)}.saLst .mau span:last-child{color:var(--warn)}
-.saTela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera de um olho na conferência: a foto (na mesa, a câmera é o cômodo: .cmdVaga) */
+.saTela img,.saTela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}   /* a câmera de um olho na conferência: a foto (na mesa, a câmera é o cômodo: .cmdVaga) */
 .saZona{position:absolute;border:2px dashed var(--warn);border-radius:6px;background:color-mix(in srgb,var(--warn) 10%,transparent)}
 .saAv{margin-top:16px;border:1px solid color-mix(in srgb,var(--warn) 40%,var(--line));border-radius:16px;padding:8px 16px 16px;background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
 .saAv small{display:block;color:var(--warn);font-size:12px;font-weight:600}.saAv p{font-size:15px;line-height:20px;color:var(--fg);margin:4px 0 8px}
@@ -3481,7 +3481,7 @@ html.visita .nvVs{position:fixed;left:16px;top:calc(env(safe-area-inset-top,0px)
 .vsBal small{display:block;margin-bottom:4px;opacity:.7;font-size:12px}
 /* no escritório do Argus, o aviso dele é a fala dele: vira o mesmo balão; a lista da rodada fica na Sala (não tampa a visita) */
 html.visita #v-argcam .saAv{position:fixed;left:16px;right:16px;bottom:calc(var(--cxAlt) + var(--chao,0px) + 8px);z-index:60;margin:0;padding:8px 16px}
-html.visita .saCam .saTela img{object-fit:contain;object-position:top}
+html.visita .saCam .saTela img,html.visita .saCam .saTela video{object-fit:contain;object-position:top}
 html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
 /* ===== OS CÔMODOS (a reunião nova, Fila 144; src/nucleo/comodos.js): UMA camada fixa com o app de cada sessão da mesa; cada um vai, pelo
    transform, até a vaga dele — a câmera (miniatura ao vivo, o toque passa para o cartão) ou a visita (a tela inteira, o dedo entra) ===== */

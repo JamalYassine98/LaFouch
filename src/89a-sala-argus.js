@@ -48,7 +48,7 @@
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
       : c.e === 'pc' ? '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'
-      : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';
+      : n && saVideo(n) ? saVideo(n) : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';   // o vídeo de verdade; a foto de reserva
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
       : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
@@ -109,7 +109,7 @@
     // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
     if (el._h === h && el.firstChild) return;
     var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
-    el.innerHTML = h; el._h = h;
+    el.innerHTML = h; el._h = h; saVsLiga(el);
     var nv = el.querySelector('.saRostoV'); if (v && nv && v.dataset.k === nv.dataset.k) nv.replaceWith(v); else v = null;   // a mesma cena segue tocando; cena nova = vídeo novo
     if (nv && !SA_LACO[nv.dataset.k]) nv.onended = function () { S.saCena = (S.saCenaFila || []).shift() || ''; if (S.view === 'argus') renderSalaArgus(); };
     var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
@@ -135,7 +135,7 @@
     if (!el || S.view !== 'argcam') return;
     var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
     var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
-      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
+      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saVideo(o.n) ? saVideo(o.n) : saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
     if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
     if (av) {} else if (feitos.length || fila.length) {
@@ -143,7 +143,8 @@
         (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +
         fila.map(function (t) { return '<div><span>' + esc(t) + '</span><span>na fila</span></div>'; }).join('') + '</section>';
     } else h += '<div class="note n-ok">' + (r ? 'nada para este olho nesta rodada' : saSemRodada()) + '</div>';
-    el.innerHTML = h;
+    if (el._h === h && el.firstChild) return;   // igual = nada muda (o vídeo que já toca não nasce de novo — o mesmo do cartão vivo)
+    el.innerHTML = h; el._h = h; saVsLiga(el);
   }
   // a zona tracejada do aviso, no lugar exato, por cima da foto (as medidas vêm em % da foto: t, h, l, r)
   function saZona(n) {

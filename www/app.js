@@ -2967,9 +2967,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 706;
+  var APP_BUILD = 707;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.10'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.11'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24085,7 +24085,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
       : c.e === 'pc' ? '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'
-      : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';
+      : n && saVideo(n) ? saVideo(n) : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';   // o vídeo de verdade; a foto de reserva
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
       : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
@@ -24146,7 +24146,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // Igual = nada muda; diferente = troca, mas o rosto que já toca e o ponto da fila onde o dono deixou passam para o cartão novo.
     if (el._h === h && el.firstChild) return;
     var v = el.querySelector('.saRostoV'), x = (el.querySelector('.saFila') || {}).scrollLeft || 0;
-    el.innerHTML = h; el._h = h;
+    el.innerHTML = h; el._h = h; saVsLiga(el);
     var nv = el.querySelector('.saRostoV'); if (v && nv && v.dataset.k === nv.dataset.k) nv.replaceWith(v); else v = null;   // a mesma cena segue tocando; cena nova = vídeo novo
     if (nv && !SA_LACO[nv.dataset.k]) nv.onended = function () { S.saCena = (S.saCenaFila || []).shift() || ''; if (S.view === 'argus') renderSalaArgus(); };
     var f = el.querySelector('.saFila'); if (f && x) f.scrollLeft = x;
@@ -24172,7 +24172,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (!el || S.view !== 'argcam') return;
     var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
     var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
-      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
+      '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saVideo(o.n) ? saVideo(o.n) : saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
     if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
     if (av) {} else if (feitos.length || fila.length) {
@@ -24180,7 +24180,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         (o.tela ? '<div class="ag"><span>' + esc(o.tela) + '</span><span>conferindo</span></div>' : '') +
         fila.map(function (t) { return '<div><span>' + esc(t) + '</span><span>na fila</span></div>'; }).join('') + '</section>';
     } else h += '<div class="note n-ok">' + (r ? 'nada para este olho nesta rodada' : saSemRodada()) + '</div>';
-    el.innerHTML = h;
+    if (el._h === h && el.firstChild) return;   // igual = nada muda (o vídeo que já toca não nasce de novo — o mesmo do cartão vivo)
+    el.innerHTML = h; el._h = h; saVsLiga(el);
   }
   // a zona tracejada do aviso, no lugar exato, por cima da foto (as medidas vêm em % da foto: t, h, l, r)
   function saZona(n) {
@@ -24248,6 +24249,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       var r = saEscolhe(), antes = JSON.stringify(S.argusRodada || null);
       S.argusRodada = r;
       if (JSON.stringify(r) !== antes) { saFotos(r); if (saAberta()) render(); }
+      saVsGarante(r);
     }, function () { SA_VIVO.erro = 'sem-nuvem'; });
   }
   // as fotos vêm com o login do dono (Storage do teste); cada caminho é baixado uma vez por versão da rodada (feitas + avisos)
@@ -24273,11 +24275,65 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     (r.olhos || []).forEach(function (o) { if (o.tela) saFoto('stellaArgus/' + r.que + '/' + o.n + '-agora.jpg', v); });
     if (r.aviso && r.aviso.fotos) { saFoto(r.aviso.fotos.agora, v); saFoto(r.aviso.fotos.aprovado, v); }
   }
+  // AS CÂMERAS EM VÍDEO DE VERDADE (dono 14/12 09:52 "Concordo"; o Transmissor aprovado 06/12, work/esbocos/mesa-video — o mesmo jeito
+  // da mesa, agora sem ela): o olho que CONFERE uma tela (a rodada ou a conferência do chat) é filmado pelo PC; quem começa é quem olha
+  // (este celular, com o escritório ou a câmera ampliada abertos): a OFERTA vai para stellaVideoPede/<OLHO>, o crachá do Argus responde em
+  // stellaVideoResp/<OLHO> com o mesmo id e o vídeo vai direto PC → celular (não passa pela nuvem). Saiu do escritório ou o olho parou:
+  // fecha (a oferta vazia avisa o PC, que para de filmar). Sem vídeo (rede, PC desligado, o Argus na nuvem), a FOTO segue de reserva.
+  var SA_VS = {}, SA_VS_STUN = [{ urls: 'stun:stun.l.google.com:19302' }];   // por olho: { pc, id, stream, desde }
+  function saVsTem(id) { var v = SA_VS[id]; return !!(v && v.stream && v.pc.connectionState === 'connected'); }
+  function saVsFecha(id) {
+    Object.keys(SA_VS).forEach(function (s) {
+      if (id && s !== id) return;
+      var v = SA_VS[s]; delete SA_VS[s];
+      try { v.pc.close(); } catch (e) {}
+      nvApi('PATCH', 'stellaVideoPede/' + s, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: '', em: Date.now() }) })).catch(function () {});
+    });
+  }
+  function saVsNova(id) {
+    var pc = new RTCPeerConnection({ iceServers: SA_VS_STUN }), v = { pc: pc, id: id + '-' + Date.now(), stream: null, desde: Date.now() };
+    SA_VS[id] = v;
+    pc.addTransceiver('video', { direction: 'recvonly' });
+    pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
+    pc.onconnectionstatechange = function () {
+      if (pc.connectionState === 'connected' && saAberta()) render();
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
+    };
+    pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+      return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
+    }).then(function () {
+      if (SA_VS[id] !== v) return;
+      return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
+    }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
+  }
+  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora; a resposta do PC chega; quem parou fecha
+  function saVsGarante(r) {
+    var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
+    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
+    quem.forEach(function (id) {
+      var v = SA_VS[id];
+      if (!v) return saVsNova(id);
+      if (v.pc.currentRemoteDescription) return;
+      if (Date.now() - v.desde > 30000) return saVsFecha(id);   // o PC não respondeu em 30 s: tenta de novo na próxima leitura
+      nvApi('GET', 'stellaVideoResp/' + id).then(function (d) {
+        var o = fsMapa(d && d.fields);
+        if (SA_VS[id] !== v || o.id !== v.id || v.pc.currentRemoteDescription) return;
+        return v.pc.setRemoteDescription(JSON.parse(o.resposta));
+      }).catch(function () {});
+    });
+  }
+  // o <video> do olho n (só com o vídeo chegando); depois de desenhar, saVsLiga dá a cada <video> o vídeo dele
+  function saVideo(n) { var id = (SA_NOMES[n - 1] || [])[0]; return id && saVsTem(id) ? '<video data-vs="' + id + '" autoplay muted playsinline></video>' : ''; }
+  function saVsLiga(el) {
+    [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
+      var v = SA_VS[x.dataset.vs]; if (v && v.stream && x.srcObject !== v.stream) { x.srcObject = v.stream; var p = x.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
   function saFotoOlho(n) { var r = saRodada(); return r ? saUrl('stellaArgus/' + r.que + '/' + n + '-agora.jpg') : ''; }
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
-  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; } }
+  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {
