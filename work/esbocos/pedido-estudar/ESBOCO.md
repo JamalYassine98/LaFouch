@@ -10,7 +10,7 @@ placa) já atende uma lista FECHADA de pedidos (voz_gera e voz_ensina na placa; 
 ## O pedido novo: `estuda`
 1. QUEM PEDE: qualquer sessão (é parte da Stella) — escreve o pedido na CAIXA do PC pela ponte (D:\Stella\central\pedidos\<id>.json) ou
    pela nuvem (o mesmo caminho dos outros pedidos da ponte).
-   {"acao": "estuda", "dados": {"commit": "<o commit do main>", "script": "work/esbocos/voz-qualidade/medir/estudo_dois_ouvidos.py",
+   {"acao": "estuda", "dados": {"commit": "<o commit do main>", "script": "work/obsoletos/voz-estudos-13-12/estudo_dois_ouvidos.py",
     "args": ["..."], "dados_de" (opcional, padrão casa.pc_escola()): "D:\\Stella\\escola\\voz", "quem": "ESBOCO", "porque": "a prova dos dois ouvidos"}}
 2. LIVRE, MAS DENTRO DO PROJETO: roda QUALQUER script Python do projeto (só debaixo de work/), no COMMIT pedido do main (código que já
    está no GitHub — nada escrito na hora, nenhum comando de shell solto). Nunca toca o oficial, src/, www/, functions/ (são estudos).

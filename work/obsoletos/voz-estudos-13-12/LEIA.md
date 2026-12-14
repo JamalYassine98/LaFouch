@@ -1,0 +1,2 @@
+# Os estudos do ouvido que acabaram (dono 13/12 21:53: "Sim")
+Lidos por dentro pela ESBOCO em 13/12. Cada um com o motivo de ter saído em work/esbocos/voz-qualidade/INVENTARIO.md §2; os resultados de cada estudo estão no work/esbocos/voz-qualidade/ESBOCO.md. Os que ficaram moram em work/stella/escola/voz/estudos, com o material (argus-prova, cartilha, limpos, gabarito_entonacao.json). Backup: ramo backup-2026-12-14-antes-escola-da-voz.

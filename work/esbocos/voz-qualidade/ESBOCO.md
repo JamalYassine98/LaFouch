@@ -358,7 +358,7 @@ a regra tirada do professor (a subida DENTRO da última palavra: +10,5 st).
   AFIRMAÇÕES da 1, 2 e 3 também deram "pergunta no fim" (alarme falso em 3 de 4) e a 4 ("¿vivirías?", uma palavra só) não tem com o
   que comparar. Ainda NÃO passou: ela acha a pergunta onde ela está, mas também acha onde não está.
 - O Argus: D 2,21 · E 0,78 · F 0,63 · C 0,42 — o E (que o dono ouviu como afirmação) passou do meio: mais um alarme falso.
-ELA ESTUDA O GABARITO (07/12 noite; o gabarito é DADO e se ajusta: work/esbocos/voz-qualidade/gabarito_entonacao.json — por pedaço;
+ELA ESTUDA O GABARITO (07/12 noite; o gabarito é DADO e se ajusta: work/stella/escola/voz/gabarito_entonacao.json — por pedaço;
 medir/estuda_gabarito.py). Pequeno, como o dono pediu: 24 frases, 28 pedaços (o professor, as 4 pessoas, as 4 falas que o dono julgou,
 o E do Argus). PROVA (cada frase tirada do estudo): 23 de 28 (82%). Acertou o que antes errava: "vosotros no hubierais" = afirma e
 "partido" = pergunta (o pedaço, como o dono ouviu); as afirmações das pessoas sem alarme falso (só 1). Errou: "¿Eres Javier?", 1 afirmação

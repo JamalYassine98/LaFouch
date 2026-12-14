@@ -20,7 +20,7 @@ INTEGRAR as melhorias (a categoria na memória, a barreira de spam, a régua das
   em três lugares (os 11 livros de `conhecimentos/`, a base do Caderno, as lições).
 - A ESCOLA mora em quatro lugares: `cerebro/estudo.py` (a lista e as travas) · `central/estuda.py` (roda o estudo no PC) ·
   `ferramentas/voz/regua/estudo.py` + `aprende.py` (o banco de erros da voz) · e 54 estudos do ouvido FORA da casa
-  (`work/esbocos/voz-qualidade/medir/`, 2.998 linhas, cada um carregando os modelos por conta própria).
+  (`work/stella/escola/voz/estudos/ (e work/obsoletos/voz-estudos-13-12/)`, 2.998 linhas, cada um carregando os modelos por conta própria).
 - O MESMO NOME DE ARQUIVO EM DOIS LUGARES (o risco: `import aprende` pega o que estiver primeiro no caminho): aprende.py (cérebro ×
   régua da voz) · estudo.py (cérebro × régua da voz) · confere.py (cérebro × régua da voz) · escolha.py · plantao.py · porta.py (4).
 - A MESMA DIVISÃO COM QUATRO NOMES: `robo` (lições) · `oficio` (fichas, planos) · `area` (estudo) · escritório (a tela).
@@ -88,7 +88,7 @@ chama "escola" no código (`escola/estudo.py`) é, pela definição dele, estudo
    `junta_colhido()` (a colheita entra na memória pela entrada única `memoria/aprende.colhe`). A fila mora em `D:\Stella\central\aprendizado`.
 2. O RODAR NO PC — `central/estuda.py`: o pedido "estuda" (roda um estudo longo na placa com ESTUDO_DADOS = `casa.pc_escola()`).
 3. A ESCOLA DO OUVIDO (formar a voz): `ferramentas/voz/regua/` (`estudo.py` e `aprende.py` = o banco de erros da voz, `sons.py`,
-   `ritmo.py`, `ouvido.py`…) + `ferramentas/voz/verdade/` (o gabarito) + 56 estudos FORA da casa em `work/esbocos/voz-qualidade/medir/`
+   `ritmo.py`, `ouvido.py`…) + `ferramentas/voz/verdade/` (o gabarito) + 56 estudos FORA da casa em `work/stella/escola/voz/estudos/ (e work/obsoletos/voz-estudos-13-12/)`
    (cada um carrega os modelos por conta própria). Dados no PC: `casa.pc_escola()` = `D:\Stella\escola\voz` (até 13/12 `escola-voz`;
    a pasta AINDA NÃO FOI MOVIDA no PC: o olho não tinha acesso ao disco — pedido pc-1213-161252-637). Modelos abertos: `D:\huggingface`
    (`casa.PC_MODELOS`; a voz lê em `ferramentas/voz/porta.py`).

@@ -3,7 +3,7 @@
 # a hora de cada palavra e os sons) roda hoje no processador. Pergunta: com os MESMOS modelos na placa (sons.na_placa), a resposta é a
 # MESMA — palavras, horas, sons — e quanto tempo leva de cada jeito? Só LÊ as falas que o Argus já gerou (a caixa do PC,
 # resultados/fala-*/fala.wav, com a frase e a língua pedidas) e compara; não grava nada, não muda a régua nem o estúdio.
-#   pedido 'estuda' → script work/esbocos/voz-qualidade/medir/ouvir_placa.py   (args: quantas falas no máximo, padrão 30)
+#   pedido 'estuda' → script work/stella/escola/voz/estudos/ouvir_placa.py   (args: quantas falas no máximo, padrão 30)
 import sys, pathlib; RAIZ = next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file())
 sys.path.insert(0, str(RAIZ / 'work/stella')); import casa
 sys.path.insert(0, str(RAIZ / 'work/stella/ferramentas/voz')); import lugares, cache, sons

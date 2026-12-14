@@ -9,7 +9,7 @@ resultado na própria ficha (seção MEDIDAS) e termina.
    algo realmente novo"). Os estudos que já existem estão em `../medir/`; procure lá antes de escrever qualquer coisa.
 2. Só o ouvido. Não mexer no app, na régua em uso (`work/stella/ferramentas/voz/regua`), no banco de falas, na escada nem na conversa.
 3. O ESTUDO RODA NA PLACA DO PC pelo pedido "estuda": um arquivo `D:\Stella\central\pedidos\<id>.json` (no Ubuntu: /mnt/d/Stella/central/pedidos)
-   com `{"id": "...", "acao": "estuda", "dados": {"commit": "<commit do main>", "script": "work/esbocos/voz-qualidade/medir/<x>.py",
+   com `{"id": "...", "acao": "estuda", "dados": {"commit": "<commit do main>", "script": "work/stella/escola/voz/estudos/ (e work/obsoletos/voz-estudos-13-12/)<x>.py",
    "args": [...], "quem": "ESBOCO", "porque": "..."}}`. A saída fica em `resultados/<id>.log` e `<id>.json`. Um estudo por vez na placa: deixe
    o pedido na fila e NÃO fique esperando em laço — confira uma vez; se não terminou, escreva na ficha o id que está na fila e termine.
 4. TESTES: não rodar o conjunto de provas da Stella (8 minutos, e é só simulação). Conferência rápida = o arquivo compila.

@@ -35,7 +35,7 @@ def ouvidos():
 def na_placa():
     """os dois ouvidos (palavras e sons) NA PLACA enquanto ouvem, de volta à RAM ao sair — o mesmo motor quente dos outros modelos
     (cache.py). São os MESMOS modelos e as MESMAS contas: só o lugar muda (dono 11/12: melhorar o ouvir original para ser mais rápido,
-    em vez de um segundo ouvir ao lado). Sem placa, não muda nada. A prova antes × depois: esbocos/voz-qualidade/medir/ouvir_placa.py."""
+    em vez de um segundo ouvir ao lado). Sem placa, não muda nada. A prova antes × depois: escola/voz/estudos/ouvir_placa.py."""
     import cache
     o = ouvidos()
     with cache.modelo('ouvido-palavras', lambda: o["asr"]), cache.modelo('ouvido-sons', lambda: o["m"]): yield o

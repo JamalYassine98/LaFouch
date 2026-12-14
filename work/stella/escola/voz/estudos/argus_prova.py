@@ -10,7 +10,7 @@ import numpy as np, librosa, torch
 import sheismo_exame as sx, entonacao as en, limpo_passo1 as lp
 AQUI = os.path.dirname(os.path.abspath(__file__)); BASE = os.path.join(AQUI, '..')
 PROVA = os.path.join(BASE, 'argus-prova'); LIMPOS = os.path.join(BASE, 'limpos')
-VOZ = os.path.abspath(os.path.join(AQUI, '..', '..', '..', 'stella', 'robos', 'argus', 'voz'))
+VOZ = casa.robo_voz('argus')   # a voz aprovada do Argus (a casa sabe onde mora; a pasta mudou para a escola em 13/12)
 F = json.load(open(os.path.join(PROVA, 'frases.json'), encoding='utf-8')); U = json.load(open(os.path.join(PROVA, 'utmos.json')))
 ALTO, BAIXO = 0.51, 0.16   # os cortes da identidade, escolhidos nos nativos (identidade_passo1.py)
 torch.set_num_threads(2)

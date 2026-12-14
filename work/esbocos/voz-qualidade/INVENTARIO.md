@@ -30,7 +30,7 @@ Destinos: FICA · MUDA (para outro lugar) · JUNTA (com quem faz o mesmo) · OBS
 | verdade/vozes/mistura-py-3.wav | mistura de paraguaios (03/12) | não achei uso | CONFERIR — a ESBOCO descobre o que é e explica em uma linha (dono 15:48: "não sei o que é") |
 | provas/*.wav | casos bom/ruim das provas | provas | FICA |
 
-## 2. Os estudos do ouvido (medir/ — 56 arquivos: 54 .py + 2 .json, todos lidos por dentro pela ESBOCO em 13/12; PROPOSTA, esperando o dono)
+## 2. Os estudos do ouvido (56 arquivos: 54 .py + 2 .json, lidos por dentro pela ESBOCO em 13/12) — FEITO (dono 13/12 21:53 "Sim"): os 21 + o material em work/stella/escola/voz/, os 31 + 2 .json em work/obsoletos/voz-estudos-13-12/; os 2 de juntar continuam em medir/ até o dono escolher
 Nenhum é usado pelo código vivo (ferramentas/voz só cita o ouvir_placa num comentário). Leem o material AO LADO (../gabarito_entonacao.json,
 ../argus-prova, ../cartilha, ../limpos): o que fica vai JUNTO com ele para a escola (work/stella/escola/voz/), com backup e contagem.
 **FICAM — a escola da voz (21):**

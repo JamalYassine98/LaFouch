@@ -174,6 +174,6 @@ NÃO está ligado. Perguntar ao dono se essa diferença é aceitável ANTES de l
 ## PONTAS SOLTAS (para dizer ao dono quando ele perguntar)
 - O estudo da matéria C (quem fala) falhou no PC por erro de biblioteca (speechbrain × huggingface_hub: `use_auth_token`).
 - No acervo espanhol há 6 frases em inglês contadas como erro da língua: tirar do gabarito? (só com a palavra dele).
-- `work/esbocos/voz-qualidade/medir/ouvido_gente.py` repete a conta da língua quatro vezes e carrega o modelo por conta própria.
+- `work/stella/escola/voz/estudos/ouvido_gente.py` repete a conta da língua quatro vezes e carrega o modelo por conta própria.
 - O estúdio ficou um pouco mais lento com a conferência da língua (uma passada a mais no processador) — não medido.
 - A faixa de estudo do PC ainda usa o modelo de pensar do PC? (pergunta sem resposta).

@@ -2,7 +2,7 @@
 # falam diferentes idiomas" · "dois ouvidos de uma pessoa normal, gostei"). Hoje o ouvido da régua (Whisper small, na CPU) só ouve na
 # língua que lhe DIZEM. Pergunta: a MESMA peça, sem ninguém dizer a língua, acerta a língua de uma frase CURTA e escreve as palavras?
 # Quanto tempo leva? Só LÊ os áudios dos professores (frase e língua conhecidas) e mede — não grava nada, não muda a régua.
-#   pedido 'estuda' → script work/esbocos/voz-qualidade/medir/ouvido_gente.py   (args: quantos por língua, padrão 60)
+#   pedido 'estuda' → script work/stella/escola/voz/estudos/ouvido_gente.py   (args: quantos por língua, padrão 60)
 # A 2ª MEDIDA, DE PRECAUÇÃO (dono 11/12: "o que acha de fazermos mais uma medida extra de precaução?"): args ['falas'] = em vez dos
 # professores, ela escuta AS FALAS QUE O ARGUS GEROU (a caixa do PC, resultados/fala-*/fala.wav, com a frase e a língua PEDIDA ao
 # estúdio). Pergunta: sem ninguém dizer a língua, ela ouve espanhol nas falas boas em espanhol, português nas boas em português — e o
