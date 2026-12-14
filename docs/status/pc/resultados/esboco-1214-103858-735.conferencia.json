@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1214-103858-735",
+ "olho": "ESBOCO",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (CLAUDE.md); número sem fonte (384, 385, 49299615586): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}

@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1214-103858-735": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O app v708 foi enviado ao Teste, mas o robô ainda estava trabalhando quando parei de esperar. Ainda não sei se terminou bem, então não conte com ele pronto e não teste no celular antes de confirmar. — TÉCNICO: O olho ESBOCO (sonnet) disparou o robô do Teste (`publicar-app.yml`, ramo `app/atualiza-ao-vivo`) às 13:40:24Z. Nasceu a execução nº 385, id 49299615586, no commit certo, 641178e84613ae6b2e88a578181228bb0d41cf0c. Ela estava `in_progress` às 13:42:24Z, e a anterior (nº 384) levou cerca de 2m40s. Neste modo não dá para esperar: `sleep`, `until`, `gh run watch` e a consulta de uma execução só foram barrados por pedir aprovação, e dois olhos conferiram sem mudança. Por isso o resultado final não foi visto. O `confere.py` pediu para subir de degrau, mas não subi: não há resultado para confirmar, e o opus só repetiria a mesma consulta. A conferência ficou gravada como \"passou: false\", e o pedido está incompleto. Não houve arquivo mudado nem commit, e o oficial não foi tocado. Fica com a sessão: ver a execução 385 do `publicar-app.yml` na lista do GitHub Actions e confirmar `success`. Só depois vale o teste de verdade no celular, com a mesa aberta.",
+ "fim": "2026-12-14 10:43:04",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (CLAUDE.md); número sem fonte (384, 385, 49299615586): confirme no degrau de cima e rode de novo com --compara"
 }
