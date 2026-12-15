@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-021758-312": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Toquei no botão de atualização em Ajustes e nada aconteceu na tela, o que é esperado do jeito que o toque é feito pelo olho. Esse botão só abre um cartão com \"Buscar atualização\" quando é tocado por um dedo de verdade, então ainda falta tocar nesse cartão. — TÉCNICO: A conferência gravada mandou usar a resposta do opus. A do sonnet não passou, porque a versão 5.86.22 veio da tela ao vivo e não de um arquivo.",
+ "fim": "2026-12-15 02:21:23",
+ "conferencia": "o opus NÃO confirmou os números (5.86)"
 }

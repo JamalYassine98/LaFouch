@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1215-021758-312",
+ "olho": "APP",
+ "modelo": "sonnet",
+ "peso": "normal",
+ "passou": false,
+ "motivo": "o opus NÃO confirmou os números (5.86)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}
