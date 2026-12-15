@@ -36,3 +36,19 @@ O 4º: as ordens da sala (`{'faz': 'toca', 'nome': …}`), cumpridas pelo própr
 - Juntar é possível em UMA direção sem perder nada: a regra de "tocável, visível, nome" fica num lugar só (o base.js, que já se declara o lugar único) e as mãos passam a usá-la; o apertar fica um só (o toque de verdade, com o olho do app andando antes quando ele existe); a trava do perigo fica num lugar só, valendo para os três.
 - Isso MUDA como a conferência e as mãos tocam: os retratos e os toques gravados dependem da lista e do nome de hoje. Não se faz sem rodar a conferência completa antes e depois (a prova de que nenhum retrato mudou) e sem o teste do dono.
 - Depende do item não verificado: se o app publicado não tem o base.js, as mãos não têm como usar a regra única sem que ele entre no aparelho.
+
+---
+
+## CONFERIDO EM 15/12 14:1x (o dono: "Sim") — o que faltava verificar, aberto no código do app de teste
+Onde: o ramo `origin/app/atualiza-ao-vivo`, commit `f8d030029c` (v723, 15/12 04:04) — o código do app de teste NÃO está no `main`. Lidos: `build.js` linhas 32–35 e `src/nucleo/teste-ao-vivo.js` linhas 132–135, 244–275, 330–340 e 515 (o resto do arquivo não foi lido).
+
+1. **O app de teste TEM a base da conferência dentro.** O `build.js` embute `motor/js/base.js` e `retrato.js` no pacote; o app os carrega quando precisa (`tvArgus()`).
+2. **O 4º jeito de tocar (o do próprio app) JÁ usa a regra única.** `tvAchaNome(nome, k)` diz: "ACHAR UM BOTÃO PELO NOME (um lugar só: a ordem 'toca' das sessões e do Argus)" — usa `__argus.tocaveis`, `nome` e `chaveNome` do base.js (o nome igual → sem os números → o que começa com ele) e aperta com o olho (`tvOlhoToca`).
+3. **O app tem o vocabulário inteiro das mãos, uma vez só: `TV_FAZ`** — aba · view · toca · rola · digita · espera · coleta · foto (e a vez: puxa, solta). É o que as sessões usam na sala (`ao_vivo.py`) e o que o Argus usa no cômodo (`aparelho.no_comodo`).
+4. **No modo `#test` — o modo em que o aparelho de cada olho abre o app — o app expõe `window.__tvFaz = TV_FAZ`.** Ou seja: no aparelho do olho as mesmas ordens estão ao alcance, sem a sala.
+5. **O `TV_FAZ` não tem trava de perigo** (busquei "perig", "proib", "nunca toca" no arquivo: nada). A trava (`perigo.py` + os botões da mesa) só existe nas mãos do Python (`maos.trava`).
+
+## O que isso muda no estudo
+- As mãos de verdade já existem UMA vez, dentro do app (`TV_FAZ`). Em volta delas há três refeitas no Python: `maos.Maos` (ir, voltar, tocar, aba, rolar, digitar — com a própria lista do que é tocável), a tradução do `aparelho.no_comodo`, e o `dedo.py` (este é da conferência e mede o toque: fica).
+- O caminho único para as mãos dos robôs e dos olhos: todo gesto é uma ORDEM DO APP (`TV_FAZ`) — pela sala quando o laboratório está aberto, e direto por `__tvFaz` no aparelho do olho —, com a trava do perigo aplicada antes, num lugar só. Assim a lista "tocável/visível/nome" das mãos (a cópia) sai, e o Argus passa a ter as MESMAS ordens que as sessões têm (rolar, digitar, foto…), porque são as mesmas.
+- NÃO verificado ainda: o que cada ordem do `TV_FAZ` devolve (para o "o que o toque fez"), e se `__tvFaz` responde igual no aparelho do olho (nunca foi chamado de lá: `maos.py` usa só `__tvOlho.toca`).
