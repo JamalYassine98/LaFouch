@@ -1,0 +1,22 @@
+{
+ "id": "app-1215-175245-302",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "a2b82b6acc051891b3c0364342a1dddb0252e932",
+ "ramo": "pc/app/app-1215-175245-302",
+ "pedido_em": "2026-12-15 17:52:45",
+ "comeco": "2026-12-15 17:53:41",
+ "onde": "pc",
+ "argus": [
+  "app-1215-175245-302"
+ ],
+ "continua": "c54e9c72-6709-4df1-851b-2ed2bd953fb4",
+ "sessao": "continua (15 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "normal",
+ "motores": {
+  "app-1215-175245-302": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
