@@ -1,7 +1,15 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Claudinho: a sessão do Claude com cadeira e nome próprios na mesa",
+ "arquivos": [
+  "functions/sala.js",
+  "functions/mesa.js",
+  "firestore.teste.rules",
+  "storage.teste.rules",
+  "tools/regras-teste.py",
+  "work/stella/central/sala.py",
+  "work/stella/central/quem.py"
+ ],
  "ultimas": [
   {
    "t": 1797318028.8100898,
@@ -44,7 +52,7 @@
    "r": "Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22."
   }
  ],
- "leu": 1797317978.2320468,
+ "leu": 1797318163.1055422,
  "bateria": {
   "C": 0,
   "N": null,

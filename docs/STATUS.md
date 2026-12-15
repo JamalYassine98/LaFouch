@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o Claudinho: a sessão do Claude com cadeira e nome próprios na mesa | functions/sala.js, functions/mesa.js, firestore.teste.rules, storage.teste.rules, tools/regras-teste.py, work/stella/central/sala.py, work/stella/central/quem.py |
 
 ## Fila
 
