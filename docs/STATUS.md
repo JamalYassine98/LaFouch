@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: refazer a aula 2 (o artigo) com a definição simples, um conceito só | — |
 
 ## Fila
 
