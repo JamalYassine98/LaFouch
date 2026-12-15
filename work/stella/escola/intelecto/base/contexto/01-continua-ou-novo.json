@@ -855,5 +855,3207 @@
     "assunto": "*"
    }
   }
+ ],
+ "paralela400": [
+  {
+   "frase": "CONVERSA:\ncliente: posso mudar o jeito de receber?\nrobô: Vamos ajustar. Qual é o novo jeito de receber?\ncliente: Escapou, repete",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-a-forma-de-entrega · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, é seguro pedir por aqui?\nrobô: Faz bem em perguntar. Posso esclarecer cada passo antes de você decidir qualquer coisa.\ncliente: Ei exemplo da rua tipo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-confiar · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a função da lente?\nrobô: Vou explicar de modo simples. Armação é o suporte, lente é o que corrige ou protege a visão.\ncliente: Lulinet dá pra trocar só a cor?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-armacao-ou-lente · última=novo:trocar-a-cor-do-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, reserva até depois do pagamento\nrobô: Entendi. Vou conferir e já respondo.\ncliente: Tem como ser mais simples ainda",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-ate-o-fim-da-semana · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, atendimento só com agenda, prós e contras\nrobô: A decisão é sua, senhor. Eu levanto os efeitos prováveis sem mudar nada antes do seu sim.\ndono: Pode explicar com calma e mais devagar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=atender-so-com-hora-marcada · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho receio de mandar meus dados\nrobô: Vamos com cuidado. Qual é o seu assunto, para eu dizer o que é realmente necessário?\ncliente: Ei mais simples ainda por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-dados-estao-seguros · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ndono: bora transformar a ideia em post, Semp\nrobô: Entendi, senhor. Quer que o post convide o público a interagir ou apenas informe? Ajusto o final do texto.\ndono: Oi, ficou comprido demais pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=transformar-ideia-em-post · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero dar um óculos de presente\nrobô: Presentear é um prazer. A pessoa já usa óculos ou seria o primeiro par?\ncliente: Tem como dizer mais simples?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-presente-para-alguem · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: no sé cuál elegir, Lulinet\nrobô: Estou aqui para ajudar. Comece me dizendo qual é o seu favorito, mesmo sem certeza.\ncliente: reserva antes que acabe",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-nao-sei-escolher-entre-opcoes · última=novo:reservar-antes-que-acabe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, como eu peço uma peça?\nrobô: Com prazer. Primeiro você escolhe a peça que gostou, depois segue as etapas até finalizar. Quer que eu guie você?\ncliente: me mostra os marrons?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-fazer-o-pedido · última=novo:procura-uma-cor-especifica"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um estojo rígido\nrobô: Claro. Quer que eu pense num conjunto, com estojo e limpeza?\ncliente: De novo a mesma coisa, eu já falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-estojo-ou-flanela · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Esse modelo ainda tem?\nrobô: Claro! Me diga o modelo exato e verifico.\ncliente: Lulinet, meus olhos cansam na tela",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-estoque · última=novo:procura-para-tela-do-computador"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria ver os pretos\nrobô: Posso sugerir alguns estilos. Qual é o seu preferido?\ncliente: Lulinet combina com cabelo curto?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-preta · última=novo:duvida-se-combina-com-roupa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha lente é pesada demais\nrobô: Vamos lá. Me diga mais sobre o que você sente.\ncliente: Como assim exatamente?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-mais-fina · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, não guarda nada pra você\nrobô: Certo, senhor. Nada será escondido do senhor.\ndono: Diz de outra forma",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-pede-para-nao-esconder-nada · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, meu pedido já saiu?\nrobô: Vou verificar agora. Pode me passar o nome ou o número do pedido?\ncliente: polarizado com grau, tem?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=saber-do-pedido · última=novo:procura-lente-polarizada"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Dá vontade de levar tudo\nrobô: Obrigada! Quer conhecer as peças com calma?\ncliente: tô indeciso, me dá uma luz",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=elogiar-a-loja · última=novo:duvida-nao-sei-escolher-entre-opcoes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Me arrependi, posso devolver?\nrobô: Prefiro confirmar as regras antes de prometer algo. Um momento?\ncliente: oi, gostei muito do meu, tem parecido?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-ou-devolver · última=novo:procura-parecido-com-o-que-tem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro um modelo robusto no rosto\nrobô: Certo. Já usou armação assim antes?\ncliente: Não ficou claro, explica de novo.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-com-armacao-grossa · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual armação fica bem em rosto redondo\nrobô: Claro. Em geral, formas mais angulares ajudam a equilibrar. Quer que eu mostre algumas?\ncliente: Tenho rosto fino, qual escolho?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-rosto-redondo · última=novo:escolher-pelo-formato-do-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, como organizo os preços por linha de produto?\nrobô: Entendido. Preciso das linhas atuais e do que o senhor pensa mudar.\ndono: Titan, quanto vale investir na vitrine?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=faixa-de-preco-por-linha · última=novo:trocar-a-vitrine-agora"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho dúvida se é seguro\nrobô: Faz bem em perguntar. Posso esclarecer cada passo antes de você decidir qualquer coisa.\ncliente: quero um que seja leve pro meu avô",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-confiar · última=novo:procura-para-pessoa-idosa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não consigo ler cardápio, ajuda?\nrobô: Com prazer. Antes de escolher, preciso entender a sua rotina de leitura.\ncliente: Veio diferente do que eu pedi",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-leitura-do-celular · última=novo:reclamar-de-produto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso passar meu endereço, é seguro?\nrobô: Boa pergunta. Me conte o que quer resolver e eu digo só o essencial.\ncliente: algo ousado, com personalidade",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-dados-estao-seguros · última=novo:procura-com-armacao-grossa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp campanha com rostos de clientes, vale?\nrobô: Com prazer. Escrevo um convite gentil e respeitoso, deixando claro que a participação é opcional.\ndono: Semp, post sobre formato de rosto",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-com-clientes-modelos · última=novo:post-formato-de-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vi um modelo na rua, como acho igual?\nrobô: Vamos tentar achar algo parecido. Lembra da cor da armação?\ncliente: Resume pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-modelo-que-viu-em-alguem · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, me avisa quando terminar\nrobô: Entendido. O senhor saberá assim que acabar.\ndono: Corrigindo o que eu falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-quando-terminar · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que significa cada parte?\nrobô: Certo. Conforme o seu interesse, falo da armação, da lente ou das duas. O que prefere?\ncliente: Explica direitinho moça",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-armacao-ou-lente · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que você pode me ajudar a fazer?\nrobô: Pergunte com tranquilidade. Eu respondo no que puder e aviso quando não puder.\ncliente: Quero entender melhor, explica.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-pedir-qualquer-coisa · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, campanha de óculos de sol pra viagem\nrobô: Claro. Cuido para não prometer proteção ou qualidade que a loja não tenha confirmado.\ndono: Pode explicar de um jeito bem fácil?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-de-oculos-de-sol-para-viagem · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, quem é o responsável?\nrobô: Cuido de você nesta conversa e, quando for necessário, levo o seu caso a quem decide.\ncliente: Tem como simplificar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-quem-vai-atender · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me explica como pedir?\nrobô: Vamos juntos. Para começar, já sabe qual peça quer levar?\ncliente: cara comprida, o que usa?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-fazer-o-pedido · última=novo:procura-oculos-para-rosto-comprido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: um modelo atemporal, se possível\nrobô: Excelente gosto, o clássico nunca decepciona. Prefere tons mais escuros ou algo suave?\ncliente: tenho medo de errar o tamanho",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-classico · última=novo:duvida-como-escolher-o-tamanho"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, a armação é boa, as lentes não\nrobô: Compreendo. Pode me contar o que não ficou bom na lente?\ncliente: Continuo sem entender",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-so-as-lentes · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan la decisión salió mal\nrobô: Registrar o que aprendemos ajuda a não repetir, senhor. Quer que eu comece essa anotação?\ndono: Gostaria de um texto para finalizar o carrossel, Semp.",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=decisao-deu-errado · última=novo:texto-da-ultima-pagina-do-carrossel"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso só olhar armações sem receita?\nrobô: Entendi a dúvida. Para o grau, quem orienta é o oculista. Já consultou um recentemente?\ncliente: Outro exemplo, desta vez diferente.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-preciso-de-receita · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, o banco me ofereceu crédito\nrobô: Dívida boa existe, senhor. É a que se paga sozinha e não tira o sono.\ndono: Dá um exemplo do dia a dia",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pegar-emprestimo · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, não me chama até acabar a subida\nrobô: Pode deixar. Quando terminar, eu lhe conto.\ndono: Oi, explique de um jeito bem simples, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=esperar-o-teste-subir · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, quero trocar pelo tamanho certo\nrobô: Claro, vamos acertar o tamanho. Qual é o pedido e como a armação ficou em você?\ncliente: Boa tarde, falou muita coisa, perdi o fio",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-tamanho · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho mais dúvidas, posso perguntar depois?\nrobô: Com certeza. Dúvidas não têm hora para surgir, e eu fico feliz em ajudar.\ncliente: Meu rosto é comprido, e agora?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-posso-voltar-depois-para-perguntar · última=novo:escolher-pelo-formato-do-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: paguei sem querer, cancela por favor\nrobô: Claro, vamos ver o que fazer. Me diga o nome usado na compra.\ncliente: Parabéns pela loja, Lulinet",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-depois-de-pagar · última=novo:elogiar-a-loja"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria só um óculos\nrobô: Com gosto. Me conte o que você mais faz no dia a dia.\ncliente: Na vdd é o contrário",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-multifocal · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria ousar um pouco, Lulinet\nrobô: Vamos sair do comum. Para usar em que ocasiões?\ncliente: posso contar com garantia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-colorido · última=novo:duvida-garantia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Preciso de óculos escuros para o verão\nrobô: Com todo prazer. Posso sugerir alguns formatos para experimentar?\ncliente: reserva pra levar na bolsa",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-sol · última=novo:procura-oculos-reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, outra ótica tem mais barato\nrobô: Faz muito bem em pesquisar. Estou aqui para ajudar na sua decisão.\ncliente: Explica com mais detalhe",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=comparar-com-outra-loja · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de algo pra sol no meu óculos\nrobô: Claro. Vou verificar o que há. Qual é o formato da sua armação?\ncliente: Mais simples, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-clipe-de-sol · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver melhor ao volante\nrobô: Boa pergunta. Antes de escolher, preciso entender como é o seu uso.\ncliente: Não era bem isso que eu queria dizer",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-dirigir · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: prefiro óculos fino e discreto\nrobô: Vamos com calma. Descreva o seu jeito de se vestir e eu oriento.\ncliente: E o que mais?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-discreto · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: anota um novo email\nrobô: Sem problema. Diga o e-mail certo, devagar, por favor.\ncliente: não sei como fazer um pedido",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-email-do-pedido · última=novo:duvida-como-fazer-o-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação que não aperte\nrobô: Perfeito. Já teve algum óculos que machucou? Isso ajuda a evitar o problema.\ncliente: Diz de outro modo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-confortavel · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp inventa um desafio pro pessoal participar\nrobô: Boa ideia, senhor. Um desafio traz participação e alegria. Qual espírito o senhor quer, mais divertido ou mais elegante?\ndono: Oi, eu já te disse isso, lembra",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-desafio-nos-stories · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet quero lente que não brilhe\nrobô: Boa pergunta. Me diga se é mais em videochamadas, à noite ou em fotografias.\ncliente: Não ficou claro",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-anti-reflexo · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual dos dois dura mais?\nrobô: Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?\ncliente: quero trocar o contato",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-dois-iguais-qual-escolher · última=novo:trocar-o-telefone-de-contato"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero pagar de outro modo\nrobô: Pode deixar. Vou consultar as opções. Qual pedido seria?\ncliente: Explique de um jeito bem simples, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-pagamento-do-pedido · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: gosto de óculos mais retos\nrobô: Com prazer. Quer algo discreto ou de bastante presença?\ncliente: Não gosto de pôr cartão na internet",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-quadrados · última=novo:desconfiado-de-comprar-online"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: corrige pra mim, falei errado\nrobô: Fique tranquilo. Qual é a correção?\ncliente: armação que um jovem goste",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-corrigir-o-que-escreveu · última=novo:procura-oculos-para-adolescente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: terminei, o que vem a seguir?\nrobô: Entendi. Me diga o que já fez e eu mostro o que vem em seguida.\ncliente: Quero saber mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-fazer-agora · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ndono: só um modelo em promoção, Titan, como organizamos?\nrobô: Perfeito, senhor. Desconto isolado exige olhar a margem daquele item. Qual é ele?\ndono: Na vdd é o contrário",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=desconto-so-para-um-produto · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso por pra ver como fica?\nrobô: Claro! Quer que eu separe outros parecidos para comparar?\ncliente: Fala de novo, não ouvi direito.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pode-experimentar · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: sou meio colorido, vai bem?\nrobô: Posso orientar de forma geral. Prefere um estilo discreto que combine com tudo?\ncliente: queria uma lente diferente",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-combina-com-roupa · última=novo:trocar-so-as-lentes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei o que cada coisa quer dizer\nrobô: Pode contar comigo. Me diga o que você vê aí.\ncliente: modelos dourados por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-ler-a-receita · última=novo:procura-armacao-dourada"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, não olha nada antes da subida acabar\nrobô: Aguardo o fim da subida e só então começo.\ndono: Semp, carta aos clientes",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=esperar-a-subida-antes-de-conferir · última=novo:agradecer-clientes-no-fim-do-ano"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan ofrecer el ajuste gratis, qué opinas\nrobô: Cortesia bem comunicada vale mais, senhor. Se o senhor quiser, preparo uma frase elegante para isso.\ndono: Me fala de novo o que acabou de dizer.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oferecer-ajuste-gratis · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um daqueles de artista\nrobô: Boa descrição. Era grande ou pequeno em relação ao rosto?\ncliente: Não sei qual é meu tipo de rosto",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-sem-saber-o-nome · última=novo:escolher-pelo-formato-do-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero reservar pra minha amiga\nrobô: Claro. Me conte o nome completo da pessoa.\ncliente: Usa palavras mais simples",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-em-nome-de-outra-pessoa · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um só óculos pra tudo, que escureça no sol\nrobô: Entendi a vontade. Prefere uma lente discreta ou que escureça bastante?\ncliente: como ativar a garantia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-que-escurece-no-sol · última=novo:duvida-garantia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo pra home office\nrobô: Compreendo. Para esse uso, o conforto é essencial. Quer algo discreto?\ncliente: Veio diferente do que eu pedi",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-tela-do-computador · última=novo:reclamar-de-produto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o óculos fica pesado, tem solução\nrobô: Com gosto. Me conte qual é o seu tipo de armação.\ncliente: quero cancelar a minha reserva",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-mais-fina · última=novo:cancelar-a-reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, quero trocar o nome no pedido\nrobô: Com prazer. Antes de qualquer coisa, me confirme como o nome deve ficar.\ncliente: Não captei, pode explicar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-nome-no-pedido · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: é pra minha namorada\nrobô: Vamos acertar juntos. Como a pessoa costuma se vestir?\ncliente: Lulinet algo para usar sempre",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=escolher-para-outra-pessoa · última=novo:procura-para-o-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: se eu errar, tem como arrumar?\nrobô: Vou ajudar. Me diga o que você pode querer mudar.\ncliente: Quero entender o porquê",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-mudar-depois · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, queria estilo cat eye\nrobô: Charmoso, o estilo gatinho dá um toque especial ao olhar. Prefere algo sutil ou bem marcante?\ncliente: Tô precisando trocar meus óculos de grau",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-estilo-gatinho · última=novo:procura-oculos-de-grau"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet preciso de óculos resistentes\nrobô: Certo. Me diga se você faz muita atividade para eu acertar na indicação.\ncliente: Tem espelho pra eu ver?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-resistente · última=novo:pode-experimentar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: onde mudo a língua\nrobô: Claro. Enquanto isso, atendo você na que escolher.\ncliente: Aprofunda um pouco.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-mudar-o-idioma · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, o que é hipermetropia\nrobô: Com prazer. Vou explicar de forma simples. Você tem a receita em mãos?\ncliente: modelos aviador por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-miopia-ou-hipermetropia · última=novo:procura-oculos-aviador"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso usar receita antiga?\nrobô: Boa dúvida. Vou verificar e já conto.\ncliente: Deixa eu reformular",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-receita-antiga · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um polarizado bonito\nrobô: Claro. Me conte se é para sol forte frequente.\ncliente: Dá mais um exemplo.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-polarizada · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, tem como experimentar sem se comprometer?\nrobô: Nada muda sem o seu sim. Por ora, só desenho o teste.\ndono: Falou muita coisa, perdi o fio",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=testar-horario-novo-de-atendimento · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso colocar o óculos na cabeça?\nrobô: Posso orientar de forma geral. Prefere cuidados do dia a dia ou para guardar por muito tempo?\ncliente: Pode explicar de um jeito bem fácil?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-guardar-e-cuidar · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, me propuseram uma parceria, o que faço?\nrobô: Calma, senhor. Parceria boa aguenta uma conversa cuidadosa; se tiver pressa demais, vale desconfiar.\ndono: Argus, confere a tela de endereço de entrega",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=aceitar-pedido-de-parceria · última=novo:conferir-a-tela-de-endereco"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: precisa de estojo mesmo?\nrobô: Fico feliz que queira cuidar. Quer que eu explique o passo a passo da limpeza também?\ncliente: trabalho de terno, o que combina",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-guardar-e-cuidar · última=novo:procura-oculos-para-trabalho-formal"
+  },
+  {
+   "frase": "CONVERSA:\ndono: o que eu faço quando fico em dúvida? Titan\nrobô: Estou aqui para ajudar a pensar, e a decisão final é sempre sua. Isso não muda, senhor.\ndono: Argus, revisa el botón comprar por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-hesita-em-decidir · última=novo:conferir-o-botao-de-comprar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não quero mais um deles\nrobô: Claro. O pedido já foi pago? Isso ajuda a ver o caminho.\ncliente: quero um só óculos pra tudo, que escureça no sol",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-so-um-item · última=novo:procura-lente-que-escurece-no-sol"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, pra quem é a campanha?\nrobô: Certo, senhor. Quem o senhor imagina lendo esta campanha? A resposta guia o tom e as imagens.\ndono: Titan, compara o preço antigo com o novo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=definir-o-publico-da-campanha · última=novo:comparar-preco-antes-e-depois"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso do exame, vocês fazem?\nrobô: Boa dúvida. Confirmo para você as condições.\ncliente: não gosto de óculos chamativos",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-fazem-exame-de-vista · última=novo:procura-algo-discreto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, preço novo, mais baixo\nrobô: Certo, senhor. Deixe-me calcular com calma.\ndono: Oi, e o resto",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=baixar-um-preco · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo elegante para trabalhar\nrobô: Claro. Armações sóbrias e clássicas costumam funcionar bem. Quer ver algumas?\ncliente: O quê? não escutei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-trabalho-formal · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp me avisa quando acabar, vou resolver umas coisas\nrobô: Fique tranquilo, senhor. Eu aviso quando concluir; a publicação fica sempre por sua conta.\ndono: Semp, como falo com casais?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-que-o-post-esta-pronto · última=novo:publico-de-casais"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um modelo na linha do meu antigo\nrobô: Certo. Também ajuda saber o que não agradou no seu, para melhorar a escolha.\ncliente: Oi, como seria na vida real",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-parecido-com-o-que-tem · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Outra loja me atendeu diferente\nrobô: Compreendo. Me conte o que mais importa para você numa compra.\ncliente: como finalizar e pagar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=comparar-com-outra-loja · última=novo:duvida-como-pagar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, dá para mudar o tamanho?\nrobô: Pode deixar. Vou ver como encaminhar a troca. Qual era o modelo?\ncliente: posso usar receita antiga?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-tamanho · última=novo:duvida-receita-antiga"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um que combine com tudo\nrobô: Boa ideia ter um modelo versátil. Você prefere tons neutros ou algo com um toque de cor?\ncliente: trocar só a cor, por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-o-dia-a-dia · última=novo:trocar-a-cor-do-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha receita é velha, serve?\nrobô: Compreendo. Sobre a receita, o melhor é confirmar com um profissional. Posso ajudar com o resto da escolha.\ncliente: vc tem óculos redondos?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-preciso-de-receita · última=novo:procura-oculos-redondos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero óculos pro dia a dia\nrobô: Pode deixar. Me conte como é a sua rotina para eu acertar na sugestão.\ncliente: tem opção de cor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-o-dia-a-dia · última=novo:duvida-cor-da-lente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de um extra\nrobô: Claro. Posso ajudar a escolher. Você tem a receita em mãos?\ncliente: Lulinet, tá lenta hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-reserva · última=novo:duvida-por-que-demora-a-responder"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como faço pra guardar um óculos\nrobô: Boa pergunta. A reserva ajuda quem quer pensar com calma. Os detalhes eu confirmo para você.\ncliente: Ficou comprido demais pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-funciona-a-reserva · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: já te contei isso, lembra?\nrobô: Vou fazer o meu melhor. Me recorde o assunto, e retomamos de onde pararam.\ncliente: mudar o modo de entrega",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-lembra-da-conversa · última=novo:trocar-a-forma-de-entrega"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: leio de longe e piora a vista\nrobô: Posso orientar com o que sei, mas o ideal é ter a receita de um profissional da visão. Já tem?\ncliente: Me explica com outras palavras.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-leitura-do-celular · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre esses dois?\nrobô: Claro. Para comparar bem, me conte para que uso você pensa e qual é o seu estilo.\ncliente: Ei como seria na vida real",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-diferenca-entre-dois-modelos · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, como falo com quem compra online?\nrobô: Com prazer. Preciso saber se o senhor quer levá-los ao site ou até a loja física.\ndono: Semp, vamos adiar a campanha",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=publico-que-compra-online · última=novo:adiar-a-campanha"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero algo fácil de usar pra ela\nrobô: Fico feliz em ajudar. O conforto vem primeiro, então me conte como é a pessoa.\ncliente: Posso provar sem compromisso?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-pessoa-idosa · última=novo:pode-experimentar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, posso trocar a língua\nrobô: Claro. Posso ajudar. Em geral, há uma opção de idioma no site. Quer que eu guie você?\ncliente: quem vai buscar é meu pai",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-mudar-o-idioma · última=novo:reservar-em-nome-de-outra-pessoa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me equivoqué al escribir, Lulinet\nrobô: Claro, me conte a versão certa que eu sigo com ela.\ncliente: a criança perde tudo, preciso de ajuda",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-corrigir-o-que-escreveu · última=novo:procura-para-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como ativar a garantia\nrobô: Com gosto. Me diga a peça e eu cuido disso.\ncliente: Oi, e o resto",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-garantia · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, preciso fazer uma troca\nrobô: Claro, vamos ver isso. Pode me contar o que aconteceu?\ncliente: Me explica com calma",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-ou-devolver · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: garantia cobre o quê\nrobô: Boa dúvida. Vou verificar agora.\ncliente: o produto não ficou bom",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-garantia · última=novo:reclamar-de-produto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra ver uma simulação no rosto?\nrobô: Entendi o receio. Me diga qual é o seu estilo e ajudo a acertar mais.\ncliente: parecido com o do meu chefe",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-provar-antes · última=novo:procura-modelo-que-viu-em-alguem"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quero argumentos pra negociar\nrobô: Argumento forte, senhor, é ser pontual e cuidar bem do imóvel.\ndono: Explica melhor isso.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=renegociar-aluguel · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: barba por fazer, o que combina\nrobô: Claro. Alguma cor que você prefira?\ncliente: Explica melhor isso.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-quem-usa-barba · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, não conheço essa palavra\nrobô: Entendi. Vou explicar com calma, sem termos complicados. Qual foi a palavra?\ncliente: Olá, preciso de uma explicação bem básica",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-palavra-tecnica · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: duas cores, uma só escolha\nrobô: Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?\ncliente: Quero entender a fundo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-dois-iguais-qual-escolher · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos natural, tipo bambu\nrobô: Com prazer. Prefere o efeito madeira ou o material natural?\ncliente: onde vejo meu carrinho?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-de-madeira · última=novo:duvida-como-ver-o-carrinho"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero outro tipo de envio\nrobô: Claro. Me diga como prefere receber e eu verifico o que é possível.\ncliente: Preciso pra semana que vem, dá?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-a-forma-de-entrega · última=novo:perguntar-o-prazo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra trocar por um diferente?\nrobô: Certo. Me diga o que aconteceu e qual seria a nova escolha.\ncliente: o óculos fica pesado, tem solução",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-por-outro-modelo · última=novo:procura-lente-mais-fina"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tô esperando faz um tempão\nrobô: Perdão pela espera. Estou atenta, me diga o que precisa.\ncliente: Com uma situação de verdade, pode?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-demora-a-responder · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: separar dois pra decidir\nrobô: Claro. Me passe o nome ou como são os dois modelos.\ncliente: Não era isso que eu quis dizer",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-duas-pecas-para-comparar · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meço com fita ou com régua?\nrobô: Certo. Me diga se algum óculos já ficou apertado ou folgado, e a partir daí orientamos.\ncliente: trocar entrega por retirada",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-medir-o-rosto · última=novo:trocar-a-forma-de-entrega"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de uma armação prática\nrobô: Entendido. Prefere algo mais discreto ou com um pouco de personalidade?\ncliente: Fala de novo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-o-dia-a-dia · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o presente era pra minha irmã, não pra ela\nrobô: Entendi, vamos resolver. Me diga para quem é o presente certo.\ncliente: Lulinet, óculos escuros, por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-presente-destinatario-errado · última=novo:procura-oculos-de-sol"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, ideia pra público que trabalha muito\nrobô: Boa ideia. Esse público valoriza qualidade e discrição. Preparo algumas direções.\ndono: Mais um exemplo pfv!",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=publico-profissional · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, me explica com calma, tô nervoso\nrobô: Calma, senhor. Vou lhe explicar com tranquilidade.\ndono: oi Argus, checa se nada pula ao abrir uma tela",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-assustado-com-aviso · última=novo:conferir-a-animacao-de-abrir-telas"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação leve, por favor\nrobô: Com prazer. Me conte um pouco do seu uso para eu acertar na indicação.\ncliente: queria cancelar o que ficou separado",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-leve · última=novo:cancelar-a-reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: a cor não era o que eu pensava, devolver\nrobô: Compreendo bem. Prefere trocar por outro modelo ou apenas devolver?\ncliente: Me conta mais sobre isso.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=quer-devolver-o-produto · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: que não incomode a lateral do rosto\nrobô: Vou procurar com carinho. Que cores você prefere?\ncliente: Bem simples, bem fácil de entender.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-ler-na-cama · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: recuérdame cuando venza una cuenta, Titan\nrobô: Combinado. Começo pelas contas mais importantes e, se o senhor quiser, estendo às demais.\ndono: como a loja chega até clientes bilíngues, Semp?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=programar-lembrete-de-vencimento · última=novo:publico-bilingue"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: proteção pro sol na praia\nrobô: Boa ideia. Vou verificar o que temos. Prefere algo leve e despojado?\ncliente: Me fala de novo o que acabou de dizer.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-praia · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: os óculos têm garantia?\nrobô: Entendo a preocupação. Vou verificar os detalhes.\ncliente: não sei qual formato me cai bem",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-garantia · última=novo:escolher-pelo-formato-do-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vi na TV um óculos lindo\nrobô: Boa ideia. Me conte as cores e o tamanho que você lembra.\ncliente: E sobre o outro?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-parecido-com-de-famoso · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como troco um produto?\nrobô: Com prazer. Me conte o que você gostaria de trocar.\ncliente: Não, espera, eu quis dizer outra coisa",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-funciona-a-troca · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, como sei minha distância pupilar\nrobô: Claro. Se não tiver, existem formas de medir. Posso explicar.\ncliente: quero óculos de gatinho",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-distancia-pupilar · última=novo:procura-estilo-gatinho"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, frase no vidro\nrobô: Pensando, senhor. Elegante, sem parecer anúncio.\ndono: Semp, poderia me ajudar com a ideia de live de perguntas, por favor?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=frase-para-a-porta · última=novo:ideia-de-live-de-perguntas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, qualquer anormalidade, me diz\nrobô: Entendido. Informo o que eu vir.\ndono: Semp, me conta em poucas palavras como tá a campanha",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-se-algo-estranho · última=novo:pedir-resumo-da-campanha"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar o contato\nrobô: Claro. Só preciso que você me diga o contato certo.\ncliente: tem que medir a cabeça?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-telefone-de-contato · última=novo:duvida-como-medir-o-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso refazer a mensagem?\nrobô: Claro, me conte a versão certa que eu sigo com ela.\ncliente: Troca o que eu disse",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-corrigir-o-que-escreveu · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho o rosto pequeno, o que combina?\nrobô: Entendo bem. Me conte se prefere algo bem discreto ou com um pouco de presença.\ncliente: Não ficou claro, explica direito.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-rosto-pequeno · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ndono: quando o post ficar pronto me chama Semp\nrobô: Fique tranquilo, senhor. Eu aviso quando concluir; a publicação fica sempre por sua conta.\ndono: Outro exemplo, desta vez diferente.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-que-o-post-esta-pronto · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso afastar o celular pra ler\nrobô: Posso orientar com o que sei, mas o ideal é ter a receita de um profissional da visão. Já tem?\ncliente: Quero óculos pra dirigir",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-leitura-do-celular · última=novo:oculos-para-dirigir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Dá vontade de levar tudo\nrobô: Obrigada! É um prazer receber você aqui.\ncliente: Fala como pra uma criança que eu entendo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=elogiar-a-loja · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como sei se vai servir?\nrobô: Boa pergunta. O mais seguro é comparar com um óculos seu que já serve. Você tem um em mãos?\ncliente: vi no filme e quero um parecido",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-escolher-o-tamanho · última=novo:procura-modelo-que-viu-em-alguem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: em vez de um, quero dois\nrobô: Vamos corrigir. Me conte como deve ficar.\ncliente: Tem mais coisa?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-a-quantidade · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o exame é obrigatório pra comprar?\nrobô: Claro. Me conte um pouco sobre o seu exame.\ncliente: nada chamativo, por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-exame-recente · última=novo:procura-algo-discreto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, vê se o app bate com o esboço aprovado\nrobô: Ponho os dois lado a lado, senhor.\ndono: Explica facinho aí!",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=comparar-com-o-esboco-aprovado · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, separa um pra mim?\nrobô: Combinado. Me diga o seu nome e o modelo que deseja.\ncliente: Não entendo esses termos, simplifica.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-para-retirar-depois · última=cont:cliente-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Tem algo pra reflexo no para-brisa?\nrobô: Entendo. Você já usa grau ou procura só óculos de sol?\ncliente: Mais fácil, por favor, não entendi",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-dirigir · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual é melhor para mim, esse ou aquele?\nrobô: Claro. Se quiser, me diga qual deles você imaginou usando primeiro.\ncliente: Lulinet, queria algo com madeira",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-diferenca-entre-dois-modelos · última=novo:procura-armacao-de-madeira"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Esse modelo ainda tem?\nrobô: Com todo prazer, vou consultar a disponibilidade.\ncliente: Mais detalhe por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-estoque · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp preciso de texto pra foto do detalhe da haste\nrobô: Anotado, senhor. Prefere um tom mais técnico ou mais sensorial? Escrevo conforme a sua escolha.\ndono: Preciso de um norte para o preço de um produto novo, Titan.",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=legenda-para-foto-de-detalhe-da-armacao · última=novo:pensar-o-preco-de-peca-nova"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho que ter login\nrobô: Pode perguntar. Explico com calma.\ncliente: tratamento nas lentes, o que existe?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-precisa-criar-conta · última=novo:procura-lente-anti-reflexo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: mudaram meus planos, quero cancelar\nrobô: Sem problema. Me diga qual pedido e eu vejo o caminho.\ncliente: Meu neto precisa de óculos",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-por-mudanca-de-planos · última=novo:oculos-para-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Isso tem que ser resolvido\nrobô: Peço perdão. Quero entender bem para encaminhar do jeito certo.\ncliente: Compara com algo que eu conheça",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reclamar-de-produto · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, vamos responder a campanha deles\nrobô: Entendo, senhor. Mas melhor fazer diferente do que fazer igual.\ndono: quando vale trocar a embalagem, Titan",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=copiar-o-concorrente · última=novo:trocar-embalagem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como concluo a compra\nrobô: Claro. Eu explico o passo a passo. Você já escolheu a peça?\ncliente: queria provar antes de comprar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-pagar · última=novo:reservar-para-provar-na-loja"
+  },
+  {
+   "frase": "CONVERSA:\ndono: eu queria baixar mas vc discorda, por quê Titan?\nrobô: Minha razão é proteger a loja. Um preço que cai fica difícil de subir de novo sem o cliente estranhar.\ndono: Semp, por que viralizou?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=explicar-por-que-nao-baixar-o-preco · última=novo:por-que-um-post-deu-certo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me explica o passo a passo da reserva\nrobô: Posso explicar sim. O que você gostaria de entender melhor?\ncliente: Lulinet, um segundo óculos pra emergência",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-funciona-a-reserva · última=novo:procura-oculos-reserva"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, desconto com prazo, como funciona?\nrobô: Sim, senhor. Mas antes quero confirmar a data de término e o que entra na promoção.\ndono: Titan, analisa a proposta comigo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=desconto-com-data-para-acabar · última=novo:aceitar-pedido-de-parceria"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: no sé explicar mi problema de vista\nrobô: Obrigada por confiar. Pode falar como falaria a um amigo. O que acontece com a visão?\ncliente: Explica facinho aí!",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-contar-o-problema-de-vista · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: oye Argus, vê se nada fica perdido num aparelho maior\nrobô: Claro. Vejo se nada fica esticado demais.\ndono: vale a pena pegar dinheiro emprestado, Titan?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-o-app-no-celular-grande · última=novo:pensar-em-pedir-emprestimo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero algo sofisticado pra festa\nrobô: Vamos escolher algo elegante. Prefere discreto ou marcante?\ncliente: não compro sem experimentar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-casamento · última=novo:duvida-se-pode-provar-antes"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quero uma campanha barata\nrobô: Entendo, senhor. Posso pensar em ações que usem o que a loja já tem, sem gasto novo.\ndono: Argus, confere os atalhos da tela inicial",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-de-baixo-custo · última=novo:conferir-os-atalhos-do-inicio"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que muda de um pra outro?\nrobô: Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?\ncliente: algo descolado pra menino",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-dois-iguais-qual-escolher · última=novo:procura-oculos-para-adolescente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, esse óculos vai bem com tudo?\nrobô: Entendi. Descreva o seu estilo e eu sugiro o que costuma funcionar.\ncliente: Dá pra explicar direito?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-combina-com-roupa · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ndono: o que entra na tua conferência, Argus?\nrobô: Procuro o que quebrou e o que não deveria estar ali.\ndono: Semp, ideia pra público que trabalha muito",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=o-que-a-conferencia-olha · última=novo:publico-profissional"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um visual natural\nrobô: Boa ideia, tem um charme único. Vou verificar o que temos disponível.\ncliente: segura enquanto eu decido",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-de-madeira · última=novo:reservar-antes-que-acabe"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, existem decisões aguardando o meu parecer?\nrobô: Vou olhar, senhor, e lhe digo o que espera a sua decisão.\ndono: Quero entender melhor, explica.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-que-falta-decidir · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Mudei de ideia sobre a lente\nrobô: Mudar de ideia é normal. Qual seria a nova escolha?\ncliente: E o restante, o que tem?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-detalhe-do-pedido · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preferiria buscar a esperar a entrega\nrobô: Compreendo. Para mudar o modo de recebimento, preciso confirmar o pedido. Qual é?\ncliente: vc tem algo clássico?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=retirar-em-vez-de-receber · última=novo:procura-algo-classico"
+  },
+  {
+   "frase": "CONVERSA:\ndono: o que vc acha da ideia de evento na loja, Semp?\nrobô: Posso esboçar isso, senhor, mas só publico depois do seu sim. O evento teria convidados especiais?\ndono: Titan, peça com detalhe de fábrica, como faço?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-evento-na-loja · última=novo:desconto-em-peca-com-defeito-pequeno"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me ajuda a entender por que sobrou tão pouco, Titan\nrobô: Nada mudo na loja por conta disso sem o seu sim. Primeiro entendemos.\ndono: Compara com algo que eu conheça",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=lucro-do-mes-parece-pequeno · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos para leitura, por favor\nrobô: Entendi, vamos pensar no seu conforto para ler. Você já tem receita atualizada?\ncliente: Explica como se eu fosse criança.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-leitura · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: astigmatismo muda a lente?\nrobô: Em poucas palavras, é uma diferença na curvatura do olho.\ncliente: Lulinet procuro um que aguente brincadeira",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-significa-astigmatismo · última=novo:procura-para-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Já caí em golpe antes\nrobô: Pode perguntar à vontade. Só sigo quando você estiver seguro.\ncliente: Repete aí, por favor.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=desconfiado-de-comprar-online · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: gosto de armação transparente\nrobô: Deixe-me verificar. É para grau ou para sol?\ncliente: Estou pesquisando em várias lojas",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-transparente · última=novo:comparar-com-outra-loja"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem alguma regra pra conversar?\nrobô: Não precisa de comandos. Diga o que quer, que eu cuido do resto.\ncliente: De novo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-falar-com-voce · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: é obrigatório me cadastrar\nrobô: Com gosto. Quer que eu explique os passos?\ncliente: Mais simples, que eu me perco.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-precisa-criar-conta · última=cont:cliente-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, não vou mais pagar, cancela\nrobô: Compreendo. Pode me contar o motivo, se quiser, e me passar os dados do pedido?\ncliente: se não servir, troco?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-antes-de-pagar · última=novo:duvida-como-funciona-a-troca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não aguento mais embaçar\nrobô: Com prazer. Existem tratamentos e cuidados que ajudam. Quer saber mais?\ncliente: Explica parte por parte",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-que-nao-embacam · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro um modelo redondinho\nrobô: Vou ajudar. Já usou esse formato antes ou seria novidade?\ncliente: Corrigindo, não é isso",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-redondos · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria reservar e pagar quando chegar\nrobô: Compreendo. Para registrar o pedido de reserva, preciso saber qual modelo é.\ncliente: é obrigatório me cadastrar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-para-retirar-depois · última=novo:duvida-se-precisa-criar-conta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: filtro de luz azul vale a pena?\nrobô: Vou checar para você. Já tem a receita em mãos?\ncliente: dá pra comprar sem passar tudo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-filtro-luz-azul · última=novo:duvida-se-dados-estao-seguros"
+  },
+  {
+   "frase": "CONVERSA:\ndono: los padres son el público de hoy, qué hacemos Semp?\nrobô: Sem pressa, senhor. Diga-me que dúvida dos pais o senhor mais escuta, e eu construo a mensagem a partir dela.\ndono: Semp, texto pra foto do cliente usando",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=publico-de-pais · última=novo:legenda-para-foto-de-cliente-usando"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos de sol, o que você sugere?\nrobô: Certo. Pensa em usar para dirigir, passear ou os dois?\ncliente: Oi, me perdi na explicação",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-escuros-para-o-verao · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: elegante e fino, tem ideia?\nrobô: Vamos buscar algo delicado. Já tem alguma cor em mente?\ncliente: Oi, não entendi assim, tem outra forma de dizer?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-com-aro-fino · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, me conta de novo\nrobô: Sim, senhor. Não se preocupe, repito quantas vezes precisar.\ndono: Argus, posso compartilhar o Teste?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=repetir-o-aviso · última=novo:dono-quer-mandar-o-teste-a-um-amigo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Meu pai é teimoso com óculos\nrobô: Cuidar dos nossos mais velhos é lindo. Em que posso ajudar?\ncliente: me ajuda a achar confortável pra rosto grande?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-idoso · última=novo:procura-para-rosto-largo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação que não irrita\nrobô: Vamos achar algo gentil com a pele. Quer ver opções?\ncliente: Repete aí, não ouvi.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-nariz-sensivel · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: onde pego meu recibo?\nrobô: Com prazer. Pode me passar os dados da compra?\ncliente: E o outro lado?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pede-comprovante · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Luna, qual o prazo?\nrobô: Vou confirmar o prazo certinho para não prometer errado.\ncliente: dicas para rosto comprido",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-prazo · última=novo:procura-oculos-para-rosto-comprido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: a senha não funciona\nrobô: Vamos ver juntos. Aparece algum aviso?\ncliente: é pra minha avó, ela tem dificuldade de enxergar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-nao-entra-na-conta · última=novo:procura-para-pessoa-idosa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Idea para historia, Semp\nrobô: Com prazer, senhor. Prefere com música, com voz ou só imagem?\ndono: Argus, quero saber de tudo que mudar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-story-ou-video · última=novo:avisar-de-qualquer-mudanca"
+  },
+  {
+   "frase": "CONVERSA:\ndono: oi Argus, espera eu liberar\nrobô: Combinado, senhor. Só avanço quando liberarem.\ndono: Argus, abre a dobra da Impressora",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-para-esperar-o-ok · última=novo:tocar-um-botao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho medo de acabar\nrobô: Sem problema. Vou verificar e já conto.\ncliente: Esqueci o que você falou",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-antes-que-acabe · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: mudei de ideia sobre a reserva\nrobô: Entendi. Vou conferir como proceder. Pode me dizer a peça reservada?\ncliente: Me dá mais detalhe nessa resposta",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-a-reserva · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Tenho uma entrevista de emprego\nrobô: Que emoção! Quando é o evento, para eu organizar com calma?\ncliente: Opa, não foi isso que quis dizer",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-evento · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, meu rosto é redondo, o que fica bem?\nrobô: O espelho é o melhor conselheiro. Posso separar alguns formatos para testar?\ncliente: Lulinet lente transparente, sem brilho",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=escolher-pelo-formato-do-rosto · última=novo:procura-lente-anti-reflexo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como volto pro carrinho\nrobô: Posso orientar. Você chegou a adicionar alguma peça?\ncliente: Oi? repete",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-ver-o-carrinho · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, recomeça do zero\nrobô: Claro, senhor. Às vezes o melhor caminho é começar de novo.\ndono: Titan, preciso separar o dinheiro da loja do meu",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=recomecar-do-zero · última=novo:separar-gasto-da-loja-do-pessoal"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação com pontinha em cima\nrobô: Claro. Me diga o seu gosto de cor, e começo por aí.\ncliente: Muda as palavras q n entendi",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-estilo-gatinho · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho medo de me arrepender\nrobô: Boa pergunta. Uma boa escolha é a que combina com o seu uso e o seu gosto. Isso se confirma no seu caso?\ncliente: Lulinet, barba grande, qual armação",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-escolheu-bem · última=novo:procura-oculos-para-quem-usa-barba"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: pra que essa pergunta?\nrobô: Peço desculpas pelo excesso. Posso seguir só com o mais importante, se quiser.\ncliente: Fala mais simples, por favor.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-pergunta-tanto · última=cont:cliente-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem que medir a cabeça?\nrobô: Certo. Me diga se algum óculos já ficou apertado ou folgado, e a partir daí orientamos.\ncliente: Explica de outro jeito",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-medir-o-rosto · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp um post que ensine algo sobre armação\nrobô: Sem problema. Preparo o rascunho e o senhor aprova o conteúdo antes de seguir.\ndono: Não entendi assim, tem outra forma de dizer?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=post-de-curiosidade-sobre-armacoes · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, esse aviso é grave?\nrobô: Certo. Explico o que vi e por que avisei.\ndono: Semp, quero juntar duas campanhas numa só",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=explicar-um-aviso · última=novo:juntar-duas-campanhas"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que é esse número da receita\nrobô: Boa pergunta. O grau mostra o quanto cada olho precisa de ajuda.\ncliente: E como fica na prática?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-e-grau · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como fico sabendo do andamento\nrobô: Explico sim. Quer que eu confira agora?\ncliente: E o resto?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-acompanhar-o-pedido · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso escrever mais tarde?\nrobô: Claro, pode voltar quando quiser. Será um prazer continuar.\ncliente: Pode repetir a última resposta?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-posso-voltar-depois-para-perguntar · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, errei meu nome\nrobô: Pode deixar. Me informe como o nome deve ser escrito, para eu consultar.\ncliente: posso escolher a cor da lente?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-nome-no-pedido · última=novo:duvida-cor-da-lente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: acetato tem cores bonitas?\nrobô: Posso mostrar alguns modelos. Quer algo leve ou marcante?\ncliente: Quero a versão completa",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-acetato · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá mais um tempo\nrobô: Claro. Me diga qual peça e eu confirmo as condições.\ncliente: quero ver armação de grau",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=prolongar-a-reserva · última=novo:procura-oculos-de-grau"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Queria ver os modelos de sol\nrobô: Claro. Me conte um pouco do seu estilo e eu ajudo a encontrar.\ncliente: Não entendi, detalha um pouco.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-sol · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Tô precisando trocar meus óculos de grau\nrobô: Com todo prazer! Prefere um estilo mais discreto ou algo que chame atenção?\ncliente: quero cancelar antes de pagar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-grau · última=novo:cancelar-antes-de-pagar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar a minha reserva\nrobô: Entendi. Vou conferir como proceder. Pode me dizer a peça reservada?\ncliente: abrir o carrinho como",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-a-reserva · última=novo:duvida-como-ver-o-carrinho"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: sou motorista e preciso de óculos novos\nrobô: Boa pergunta. Antes de escolher, preciso entender como é o seu uso.\ncliente: preciso devolver a compra",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-dirigir · última=novo:quer-devolver-o-produto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, preciso tirar dinheiro do caixa, como registro?\nrobô: Para o excesso, a ideia é separar e guardar em lugar seguro, anotando que saiu do caixa e para onde foi.\ndono: Me ajuda a planejar a oferta do aniversário, Titan",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=tirar-dinheiro-do-caixa · última=novo:desconto-por-aniversario-da-loja"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, trabalham com lente de contato?\nrobô: Que bom. Já usa lentes ou seria a primeira vez?\ncliente: Fala bem simples, bem fácil mesmo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lentes-de-contato · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quero fazer um mini tutorial pros clientes\nrobô: Muito bem, senhor. Posso sugerir uma abertura que prenda a atenção logo no início. Nada sai sem sua aprovação.\ndono: Titan, restringe o cupom a umas peças específicas",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-mini-tutorial · última=novo:cupom-para-pecas-especificas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, monta um calendário de posts\nrobô: Com prazer, senhor. Começo pelas datas importantes para o senhor.\ndono: Usa palavras mais simples",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=calendario-de-posts · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: trocar o item antes do pagamento\nrobô: Claro, sem problema. Me diga qual modelo você prefere agora.\ncliente: Não entendi, explica mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-modelo-antes-de-pagar · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan quero resolver o preço num golpe só\nrobô: Faz sentido considerar. Me conte o que o senhor teme e o que espera, e eu estruturo a análise.\ndono: Como assim exatamente?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reajuste-grande-uma-vez · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me aprietan los lentes detrás de la oreja\nrobô: Sinto muito pelo desconforto. O óculos foi comprado há pouco ou já é antigo?\ncliente: Corrigindo o que eu falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-ajuste-aperta-ou-folga · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp monta uma pergunta pra eu mandar pros clientes\nrobô: Sem pressa, senhor. Posso sugerir algumas formas de perguntar, e o senhor escolhe a que combina mais com a loja.\ndono: Já disse isso antes, presta atenção",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-aos-clientes-o-que-querem · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, não consigo logar\nrobô: Com prazer. Vou orientar você na recuperação, se quiser.\ncliente: leitura noturna, o que usar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-nao-entra-na-conta · última=novo:procura-oculos-para-ler-na-cama"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Consegue melhorar o valor?\nrobô: Boa pergunta. Deixe-me conferir com cuidado.\ncliente: Não, não foi isso que eu quis dizer",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-desconto · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, um estudante pediu desconto, devo criar uma regra?\nrobô: Entendi o objetivo. Me diga que linhas o senhor aceitaria incluir e eu monto o estudo.\ndono: Argus, confere se o app responde rápido ao toque",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=desconto-para-estudante · última=novo:conferir-o-tempo-de-resposta-dos-toques"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: É para minha sócia\nrobô: Vamos acertar juntos. Como a pessoa costuma se vestir?\ncliente: Quero mais detalhes.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=escolher-para-outra-pessoa · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Gostaria da sua opinião sobre frete gratuito, Titan.\nrobô: O cliente valoriza a clareza. Seja qual for a escolha, o importante é ele saber desde o começo o que vai pagar.\ndono: E o restante, o que tem?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=frete-gratis-ou-nao · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, estou em reunião, não me interrompe\nrobô: Pode deixar. Respeito o momento.\ndono: Tem como simplificar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=nao-avisar-durante-a-reuniao · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quero mudar o nome da campanha\nrobô: Posso sim. Só me confirme a campanha e o tom desejado.\ndono: Ei isso eu já falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-o-nome-da-campanha · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet é pra atividade física\nrobô: Perfeito. Quer algo discreto ou que chame a atenção durante o treino?\ncliente: Corrige, nao era isso",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-esporte · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ndono: post de back to school, Semp, vc faz?\nrobô: Boa lembrança. Volta às aulas é um bom gancho para falar de enxergar bem. Vou escrever uma proposta.\ndono: Tem como ser mais simples ainda",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=post-volta-as-aulas · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Chega antes do fim de semana?\nrobô: Claro. Me diga para quando precisa e verifico se conseguimos.\ncliente: Como é que foi? Repete.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-prazo · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ndono: obrigadão, Argus, ainda bem que avisou\nrobô: De nada, senhor. Se precisar, é só chamar.\ndono: Argus, deu certo a subida?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-agradece-o-aviso · última=novo:perguntar-se-deu-certo-a-subida"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem pra minha armação?\nrobô: Com prazer. O clipe depende do tamanho do seu óculos. Quer me contar como é?\ncliente: como o astigmatismo afeta",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-clipe-de-sol · última=novo:duvida-o-que-significa-astigmatismo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, adapta pro público paraguaio\nrobô: Será um gosto, senhor. Me diga as expressões que o senhor mais ouve na loja.\ndono: Mais fácil, por favor, não entendi",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=adaptar-ao-publico-paraguaio · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: lente que não embace com café\nrobô: Boa pergunta. Vou ver as opções com você.\ncliente: Lulinet, dá pra trocar o modelo do pedido?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-que-nao-embacam · última=novo:mudar-detalhe-do-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: onde acho a DP\nrobô: Entendi. Vou ajudar a encontrar esse dado.\ncliente: Explica melhor essa ideia",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-distancia-pupilar · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, barba grande, qual armação\nrobô: Claro. Armações com um pouco mais de presença costumam equilibrar. Quer ver algumas?\ncliente: preciso entrar e não vai",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-quem-usa-barba · última=novo:duvida-por-que-nao-entra-na-conta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: que não escorregue no suor, tem?\nrobô: Boa escolha pensar nisso. Me conte qual esporte pratica, para eu entender o que precisa.\ncliente: progressiva é difícil de usar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-esporte · última=novo:duvida-o-que-e-lente-progressiva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, algo moderno pra jovem\nrobô: Claro. O melhor é a própria pessoa gostar. Me conte o estilo dele ou dela.\ncliente: preciso de exame atualizado",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-adolescente · última=novo:duvida-exame-recente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: rosto alongado, o que combina\nrobô: Vamos achar algo que valorize você. Qual é o seu estilo?\ncliente: Qual o prazo de entrega?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-rosto-comprido · última=novo:perguntar-o-prazo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria ver as transparentes\nrobô: Vou procurar para você. Prefere formato redondo ou mais reto?\ncliente: Hã? n entendi nd",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-transparente · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Un video conmigo, Semp\nrobô: Claro, senhor. Não precisa ser perfeito, precisa ser verdadeiro.\ndono: De novo a mesma coisa, eu já falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=video-com-o-dono · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: acetato tem cores bonitas?\nrobô: Com prazer, vou verificar o que temos. Prefere cores sóbrias ou mais vivas?\ncliente: Lulinet posso retirar na loja?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-acetato · última=novo:retirar-em-vez-de-receber"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, confere a página de termos e privacidade\nrobô: Começo pelo título.\ndono: Desculpa, pode falar de novo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-a-pagina-de-termos · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, e uma semana temática na loja?\nrobô: Claro, senhor. Posso esboçar o fio da semana e a ideia de cada dia, tudo para a sua aprovação.\ndono: Não ficou claro",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-semana-tematica · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, e uma semana temática na loja?\nrobô: Vou cuidar disso, senhor. Primeiro o tema, depois o plano dos dias. Nada será publicado sem sua palavra.\ndono: reserva de caixa é coisa de loja grande ou de todas? Titan",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-semana-tematica · última=novo:reserva-para-imprevistos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, como eu meço?\nrobô: Pode deixar. Quanto mais você me contar do seu rosto e dos óculos que já usou, melhor acerto.\ncliente: Olha, e o outro lado",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-escolher-o-tamanho · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo descolado pra menino\nrobô: Vamos achar algo que ela ou ele queira usar. Quais cores agradam?\ncliente: Oi me expressei mal",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-adolescente · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: leitura noturna, o que usar\nrobô: Com gosto. Me conte como é a sua rotina de leitura.\ncliente: coloca no nome do meu irmão",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-ler-na-cama · última=novo:reservar-em-nome-de-outra-pessoa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos que escurecem sozinhos, existe?\nrobô: Certo, vou ajudar com a explicação. Antes, diga se dirige muito de dia.\ncliente: Quero a explicação completa",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-que-escurece-no-sol · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não consigo entrar na minha conta\nrobô: Com prazer. Vou orientar você na recuperação, se quiser.\ncliente: Dá um exemplo do dia a dia",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-nao-entra-na-conta · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, dá pra trocar o modelo do pedido?\nrobô: Mudar de ideia é normal. Qual seria a nova escolha?\ncliente: grau alto, o que sugere",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-detalhe-do-pedido · última=novo:procura-lente-mais-fina"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Troca o endereço de entrega\nrobô: Entendo. O que exatamente quer mudar?\ncliente: Lulinet óculos pra pessoa de idade",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mudar-detalhe-do-pedido · última=novo:procura-para-pessoa-idosa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Separa esse pra mim?\nrobô: Claro. Posso confirmar o modelo antes de anotar?\ncliente: Eu repeti três vezes essa",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-uma-peca · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: segurar dois enquanto penso\nrobô: Tudo bem. Vou conferir como é a reserva.\ncliente: procuro um pra dirigir de dia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-duas-pecas-para-comparar · última=novo:procura-oculos-escuros-para-o-verao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me explica como acompanhar\nrobô: Sem problema. Me conte como você fez o pedido.\ncliente: óculos de sol pra viajar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-acompanhar-o-pedido · última=novo:procura-oculos-para-viagem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como concluo a compra\nrobô: Explico com calma. Você já tem um pedido aberto?\ncliente: Não ouvi direito, fala de novo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-pagar · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet fica disponível pra eu perguntar?\nrobô: Combinado. Fico à disposição para qualquer pergunta que surja.\ncliente: quero algo discreto, que ninguém note",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-posso-voltar-depois-para-perguntar · última=novo:procura-algo-discreto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Busco lentes para mi hijo\nrobô: Que bonito cuidar da visão dos pequenos. Em que posso ajudar?\ncliente: Perdi o que você disse",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-crianca · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, troca meu telefone\nrobô: Entendi. Me passe o número e eu confirmo com você.\ncliente: Lulinet qual a melhor forma de limpar as lentes?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-telefone-de-contato · última=novo:duvida-como-limpar-os-oculos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu menino é muito agitado\nrobô: Entendi a necessidade. Prefere algo que seja bem firme?\ncliente: Criança pequena pode usar óculos?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-crianca · última=novo:oculos-para-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra reservar sem pagar?\nrobô: Pode deixar. Para eu verificar, me informe qual modelo e quando pretende voltar.\ncliente: Oi, dá um exemplo do dia a dia",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-sem-pagar-agora · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan justifica o preço que sugeriu\nrobô: Claro. Vou revisitar a conta e expor cada passo com clareza, sem pular nenhuma etapa.\ndono: Oi, e o que mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-justificativa-do-preco-sugerido · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, qual é a sua função?\nrobô: Em poucas palavras, oriento você do começo ao fim do atendimento. O que gostaria de fazer?\ncliente: Ainda não entendi, pode explicar melhor?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-voce-faz · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos de sol pra viajar\nrobô: Com gosto. Me conte um pouco mais da viagem.\ncliente: Pode explicar de forma diferente?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-viagem · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quais cores de lente\nrobô: Vamos ver juntos. Que tom você prefere?\ncliente: Lulinet, troca meu telefone",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-cor-da-lente · última=novo:trocar-o-telefone-de-contato"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, me avisa quando o Teste estiver pronto\nrobô: Pois não. Não deixo o senhor esperando sem notícia.\ndono: Argus vê se o aviso aparece no celular",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-quando-o-teste-estiver-pronto · última=novo:conferir-as-notificacoes-do-app"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, queria um sem aro\nrobô: Vou verificar agora. Me diga mais sobre o uso.\ncliente: receita é só pra lente de grau, certo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-sem-aro · última=novo:duvida-preciso-de-receita"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, a gente falhou com um cliente\nrobô: Com cuidado, senhor. Desculpa sincera é curta, clara e sem desculpas esfarrapadas.\ndono: Titan, quanto separo pra cada coisa?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=desculpas-publicas-da-loja · última=novo:orcamento-do-mes"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, avisa por voz que eu tô ocupado\nrobô: Combinado, senhor. Direi de forma curta e calma.\ndono: Semp cria um final pro carrossel",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=avisar-com-voz · última=novo:texto-da-ultima-pagina-do-carrossel"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet cheguei a pensar que tinha caído\nrobô: Perdão pela espera. Estou atenta, me diga o que precisa.\ncliente: queria ler sem forçar a vista",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-demora-a-responder · última=novo:procura-oculos-para-leitura-do-celular"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: é só escrever normal, né?\nrobô: Fique tranquilo, não há palavras mágicas. Escreva como falaria com uma pessoa.\ncliente: preciso de um reserva",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-falar-com-voce · última=novo:procura-segundo-par"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: fala em português simples, por favor\nrobô: Boa dúvida. Diga a palavra e eu descrevo como se fosse uma conversa entre amigos.\ncliente: quero presentear alguém especial",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-palavra-tecnica · última=novo:quer-comprar-presente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dói nas orelhas, preciso de algo maior\nrobô: Vamos achar algo confortável. Gosta de armação mais marcada ou discreta?\ncliente: Pode explicar com outras palavras?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-rosto-largo · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, o óculos cai do nariz\nrobô: Entendo, é chato mesmo. Vou verificar opções com melhor ajuste.\ncliente: Pode me mostrar um caso diferente?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-que-nao-escorregam · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: campanha de pré-venda pra ontem, Semp\nrobô: Com prazer, senhor. Para a campanha de pré-venda, qual é o objetivo principal e que público o senhor quer alcançar?\ndono: Semp, que tom usar no pós-venda",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-de-pre-venda · última=novo:ideia-de-pos-venda"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: que no me deje marca en la nariz\nrobô: Ótimo. Para acertar, me diga como é o seu dia: muito tempo no computador, na rua, em casa?\ncliente: Lulinet, que formato me favorece?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-confortavel · última=novo:escolher-pelo-formato-do-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: e se eu errar, como corrijo\nrobô: Fique à vontade para perguntar. Explico o que é possível em cada etapa.\ncliente: Lulinet me arrependi, posso devolver?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-mudar-depois · última=novo:quer-devolver-o-produto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: a armação ficou grande, quero trocar\nrobô: Com prazer. Me passe o pedido e eu vejo as possibilidades de troca.\ncliente: tenho alergia a metal",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-tamanho · última=novo:procura-oculos-para-nariz-sensivel"
+  },
+  {
+   "frase": "CONVERSA:\ndono: kd a explicação desse número, Titan? tá confuso\nrobô: Sem pressa, senhor. Posso usar exemplos da própria loja para ficar claro.\ndono: Repete aí, não ouvi.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-explicacao-simples-de-um-numero · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: há quanto tempo tem que ser o exame\nrobô: Boa dúvida. Vou verificar as regras da loja.\ncliente: Fala outra vez, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-exame-recente · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero que fique elegante, de aro fino\nrobô: Boa escolha. Costuma usar por muitas horas?\ncliente: Lulinet, qual o prazo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-com-aro-fino · última=novo:perguntar-o-prazo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que é lente progressiva?\nrobô: Posso explicar. Você sente dificuldade de perto, de longe ou dos dois?\ncliente: Como se eu fosse leigo, explica",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-e-lente-progressiva · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: O que você confere, Argus?\nrobô: Confiro o que mudou contra o que o senhor aprovou.\ndono: Fala bem simples, bem fácil mesmo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=o-que-a-conferencia-olha · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo que lembre madeira\nrobô: Posso verificar as opções. Prefere formato redondo ou reto?\ncliente: Pera, falei bobagem",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-de-madeira · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, quero escolher outro no lugar\nrobô: Compreendo. Vou verificar como encaminhar. Qual peça você quer trocar?\ncliente: Explica de forma mais fácil.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-por-outro-modelo · última=cont:cliente-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Bom dia, Semp. Gostaria de uma versão mais jovem do texto, por favor.\nrobô: Combinado, senhor. Me diga que público o senhor tem em mente.\ndono: Argus, quando eu acordar, me conta o que houve",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=texto-mais-jovem · última=novo:avisar-de-manha-cedo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Consegue guardar até eu voltar?\nrobô: Com todo prazer. Vou verificar como funciona a reserva e confirmo.\ncliente: qual formato fica bom com barba",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-uma-peca · última=novo:procura-oculos-para-quem-usa-barba"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: um preto que combine com tudo\nrobô: Com prazer. O preto é versátil. Prefere fino ou mais grosso?\ncliente: Detalha pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-preta · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: polarizado vale a pena?\nrobô: Com gosto. Já tem uma armação em mente?\ncliente: errei na forma de pagar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-polarizada · última=novo:mudar-pagamento-do-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet ainda não paguei, posso cancelar?\nrobô: Claro. Só para ter certeza, é o pedido mais recente que você quer cancelar?\ncliente: Oi, ainda não entendi, tenta de outro jeito",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-antes-de-pagar · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, pode ver o coração de favorito?\nrobô: Anotado, senhor. Percorro o coração de favoritar com calma.\ndono: Eu já te disse isso, lembra?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-a-animacao-do-coracao · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Me ajuda a escolher um presente?\nrobô: Que ótimo, presentear é sempre especial. Qual é o estilo dessa pessoa?\ncliente: Oi, mais fácil, por favor, não entendi",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=quer-comprar-presente · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, faz um post de boas-vindas aos novos seguidores\nrobô: Com prazer, senhor. Uma recepção calorosa e elegante. Quer que eu apresente a loja brevemente?\ndono: Deixa eu reformular",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=post-de-boas-vindas-a-novos-seguidores · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: atualiza meu contato por email\nrobô: Tudo bem. Pode me falar o novo e-mail.\ncliente: Oi, de novo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-email-do-pedido · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho dúvida se vai ficar bom\nrobô: Entendo a dúvida. Se você me contar o formato do seu rosto, posso orientar quais linhas costumam combinar.\ncliente: Mais um exemplo pfv!",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-serve-no-rosto · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp monta posts de ano novo\nrobô: Vamos lá. Evito frases batidas de virada e busco algo mais original.\ndono: Me explica como se eu fosse criança",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-de-ano-novo · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra pular essa pergunta?\nrobô: Tem razão, vou ser mais direta. Qual é o ponto principal para resolvermos?\ncliente: Lulinet, quero lente progressiva",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-por-que-pergunta-tanto · última=novo:procura-lente-multifocal"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo mais delicado pro meu rosto\nrobô: Entendido. Me conte como são os seus óculos de hoje, e partimos daí.\ncliente: não consigo entrar na minha conta",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-rosto-pequeno · última=novo:duvida-por-que-nao-entra-na-conta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero que meu filho goste de usar\nrobô: Claro, vou ajudar. A criança já usou óculos antes?\ncliente: Ei isso eu já falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-crianca · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: anteojos para una boda\nrobô: Que ocasião bonita. Me diga o estilo da roupa e eu sugiro algo que combine.\ncliente: Exemplo da rua, tipo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-casamento · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me equivoqué de color\nrobô: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora?\ncliente: Abre isso pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-a-cor-do-pedido · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tratamento nas lentes, o que existe?\nrobô: Com prazer. Me conte como é o seu dia, e vou explicando.\ncliente: como vejo o que escolhi",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-anti-reflexo · última=novo:duvida-como-ver-o-carrinho"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Pode desfazer a compra?\nrobô: Entendido. Deixe-me verificar com cuidado.\ncliente: Explica com mais palavras",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-o-pedido · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp pensa numa forma de cuidar de quem já é nosso\nrobô: Certo. Manter quem já confia vale muito; trago algumas linhas de abordagem.\ndono: Não ficou claro, explica direito.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=publico-fiel · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, cupom de aniversário?\nrobô: Senhor, cupom sem regra vira prejuízo. Cuido disso.\ndono: campanha de lentes com filtro pra ontem, Semp",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=criar-um-cupom · última=novo:campanha-de-lentes-com-filtro"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso mudar para quem vai\nrobô: Entendi. Me conte o que foi trocado e eu verifico.\ncliente: Tenho tempo, pode explicar",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-presente-destinatario-errado · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet gosto de cor forte\nrobô: Vamos sair do comum. Para usar em que ocasiões?\ncliente: Fala mais, quero saber melhor.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-colorido · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar só as lentes\nrobô: Entendi. Tem a receita nova à mão?\ncliente: Quero óculos de sol",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-so-as-lentes · última=novo:procura-oculos-de-sol"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preferiria buscar a esperar a entrega\nrobô: Sem problema, vamos tratar. Me informe o pedido, por favor.\ncliente: Explica direito",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=retirar-em-vez-de-receber · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, segura esse modelo pra mim\nrobô: Deixe-me conferir as condições de reserva antes de confirmar.\ncliente: Lulinet, a letra do celular é pequena pra mim",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-uma-peca · última=novo:procura-oculos-para-leitura-do-celular"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, vê se o app bate com o esboço aprovado\nrobô: Entendido. Vejo se cada diferença tem um motivo.\ndono: Semp um par pra cada ocasião, faz uma campanha",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=comparar-com-o-esboco-aprovado · última=novo:campanha-de-segundo-par"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vai ficar bonito no meu rosto?\nrobô: Vamos descobrir juntos. Me diga como você descreveria o seu rosto: mais redondo, alongado, quadrado?\ncliente: igual ao do jogador",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-serve-no-rosto · última=novo:procura-oculos-parecido-com-de-famoso"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso ler e dirigir com o mesmo\nrobô: Boa ideia para praticidade. Já tem uma armação em mente?\ncliente: posso fazer exame com vocês",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-lente-multifocal · última=novo:duvida-se-fazem-exame-de-vista"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tenho que ser prateado, sabe?\nrobô: Boa escolha de cor. O óculos será para dia a dia ou para algo especial?\ncliente: Repete o que você disse.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-uma-cor-especifica · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, some com aquele post\nrobô: Pode ser, senhor. Arquivar às vezes é melhor que apagar, porque dá para voltar atrás.\ndono: Fala mais, quero saber melhor.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=apagar-post-antigo · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Status do pedido, por favor\nrobô: Claro! Me dê um detalhe do pedido para eu localizar.\ncliente: Conta mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=saber-do-pedido · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro um presente pra minha namorada\nrobô: Muito bem. Qual é a ocasião do presente?\ncliente: Lulinet, o que significa astigmatismo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-presente-para-alguem · última=novo:duvida-o-que-significa-astigmatismo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não compro sem experimentar\nrobô: Boa ideia pensar nisso. Me conte qual modelo gostou, e partimos daí.\ncliente: Mais uma vez",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-pode-provar-antes · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, qual a diferença entre as duas?\nrobô: Sim, senhor. Aponto onde as duas se afastam.\ndono: Onde é que eu estava mesmo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=comparar-duas-telas-lado-a-lado · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ndono: e num celular pequeno, fica bom? testa, Argus\nrobô: Claro. Vejo se os toques seguem fáceis.\ndono: oi Argus, me avisa ao fim de cada conferência",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-o-app-no-celular-pequeno · última=novo:dono-pede-aviso-de-cada-conferencia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei o que cada coisa quer dizer\nrobô: Posso ajudar. Qual termo você quer entender primeiro?\ncliente: Fala de outro jeito, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-ler-a-receita · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me ajuda a escolher a moeda do pagamento, Titan\nrobô: Primeiro vejamos em que moeda a conta foi fechada. Pagar na mesma moeda costuma evitar surpresa.\ndono: Continuo sem entender",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pagar-em-guaranis-ou-dolares · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, os clientes acham caro?\nrobô: Senhor, não concluo sem ver. Vou conferir.\ndono: Semp, chegou peça nova",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=medo-de-perder-clientes-pelo-preco · última=novo:lancamento-de-peca-nova"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos de metal, tem?\nrobô: Entendi. Vou olhar e já conto.\ncliente: Lulinet, que chato, veio com falha",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-de-metal · última=novo:trocar-por-defeito"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: cancelar só um item\nrobô: Entendi. Vou checar o estado do pedido antes. Qual é o item?\ncliente: preciso de um kit de limpeza",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-so-um-item · última=novo:procura-estojo-ou-flanela"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de óculos pra ler\nrobô: Certo. Ler com conforto faz diferença. Tem receita em mãos?\ncliente: Óculos pra combinar com vestido",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-leitura · última=novo:oculos-para-evento"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, posso colocar esse?\nrobô: Pode provar, sim. Estou aqui se precisar de ajuda.\ncliente: não posso pagar agora, dá pra guardar?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pode-experimentar · última=novo:reservar-sem-pagar-agora"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Fico muito tempo no celular, preciso de algo\nrobô: Olhos ardendo merecem atenção. Se persistir, vale também um exame.\ncliente: a nota do pedido, como peço?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-computador · última=novo:pede-comprovante"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria ver as transparentes\nrobô: Claro. Me diga se quer algo mais clássico ou moderno.\ncliente: separa um modelo pra mim",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-transparente · última=novo:reservar-para-provar-na-loja"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que preciso pra trocar\nrobô: Claro. Eu explico o passo a passo e verifico as condições para o seu caso.\ncliente: gosto de visual rústico",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-funciona-a-troca · última=novo:procura-armacao-de-madeira"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei o nome, mas é assim e assado\nrobô: Entendi a ideia. Se tiver uma foto, pode me mostrar, se não, conte o que lembra.\ncliente: posso deixar na bolsa solto?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-modelo-que-viu-em-alguem · última=novo:duvida-como-guardar-e-cuidar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não é pra mim, é pra minha mãe\nrobô: Que delicadeza escolher por alguém. Vamos com calma.\ncliente: Chega antes do fim de semana?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=escolher-para-outra-pessoa · última=novo:perguntar-o-prazo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como decido entre dois que amei?\nrobô: Perfeito. Me diga o que gostou em cada um e eu ajudo a comparar.\ncliente: Conta direito",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-nao-sei-escolher-entre-opcoes · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus dá uma olhada nas imagens\nrobô: Entendido. Confiro se cada foto aparece inteira.\ndono: Pode repetir a última resposta?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-as-fotos-do-app · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, o mês foi bom, o que faço com a sobra?\nrobô: Posso listar caminhos: reserva, quitar contas, melhorar a loja ou retirada. O senhor escolhe a ordem.\ndono: Fala mais fácil, por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mes-forte-o-que-fazer-com-a-sobra · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, me pediram patrocínio pra um evento\nrobô: Senhor, a decisão é sua. Eu trago o custo e os riscos.\ndono: Titan, onde anoto o gasto com a manutenção do site?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=patrocinar-evento · última=novo:gasto-com-manutencao-do-site"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero uma armação grossa e marcante\nrobô: Gosto do estilo. Prefere formato quadrado, redondo ou algo diferente?\ncliente: segura pra mim até sábado",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-com-armacao-grossa · última=novo:reservar-ate-o-fim-da-semana"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, o cliente disse que achou mais barato\nrobô: Defender o preço é explicar o valor, senhor, com elegância.\ndono: Semp, guia de formatos",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cliente-achou-mais-barato · última=novo:post-formato-de-rosto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o nariz fica marcado\nrobô: Boa pergunta. Vou verificar o que há com apoio mais macio.\ncliente: Lulinet é você que cuida do meu caso?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-nariz-sensivel · última=novo:duvida-quem-vai-atender"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp traduz a legenda pra espanhol e tira o português\nrobô: Sem problema. Os nomes e termos da loja eu deixo exatamente como o senhor usa.\ndono: E o outro lado?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=legenda-so-em-espanhol · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: aviador pra rosto quadrado\nrobô: Claro, vou verificar agora. Já tem alguma cor em mente?\ncliente: Me explica como se eu fosse criança",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-aviador · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, é cliente bom, posso confiar?\nrobô: Senhor, confiança é bonita, mas papel assinado é mais.\ndono: Titan opina: fiado só pra quem conhecemos",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cliente-quer-pagar-depois · última=novo:vender-fiado-ou-nao"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, sai do óbvio\nrobô: Certo, senhor. Mais atitude, sem cair no exagero.\ndono: Não, espera, falei errado",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=mais-ousado · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, prós e contras, mas sem enrolar\nrobô: Sem enrolar, prometo. Respostas diretas e honestas, inclusive quando a conclusão não for a que o senhor esperava.\ndono: Semp, preciso de uma campanha de armação leve",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-pros-e-contras · última=novo:campanha-de-armacao-leve"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: reserva pra levar na bolsa\nrobô: Vamos ver. Já tem uma cor em mente?\ncliente: Usa palavras fáceis.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-reserva · última=cont:cliente-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos leve pro avião\nrobô: Com prazer. Vai ser para sol ou para grau?\ncliente: Lulinet, preciso fazer uma troca",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-viagem · última=novo:trocar-ou-devolver"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, como abordar uma influencer?\nrobô: Gosto da ideia, senhor. O importante é alguém com o mesmo ar da LaFouch.\ndono: quanto devo gastar com divulgação? Titan",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=parceria-com-influenciadora · última=novo:gasto-com-anuncio-vale-a-pena"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: entendi nada na receita, astigmatismo\nrobô: Claro. É quando a imagem fica um pouco distorcida por causa do formato do olho. A lente ajuda a corrigir.\ncliente: Eu me perdi no meio do que você falou",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-significa-astigmatismo · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos sem aro, tem?\nrobô: Vou verificar agora. Me diga mais sobre o uso.\ncliente: Correção: não é pra mim, é pra minha filha",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-sem-aro · última=cont:corrigir-o-que-disse"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, troca meu telefone\nrobô: Claro. Me informe o número correto e eu ajusto no pedido.\ncliente: Pode detalhar um pouco?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-o-telefone-de-contato · última=cont:explica-melhor"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar o que veio com problema\nrobô: Lamento o ocorrido. Pode me descrever o defeito, por favor?\ncliente: Pode detalhar mais?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-por-defeito · última=cont:cliente-mais-detalhes"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: fico muitas horas no celular, me ajuda?\nrobô: Boa pergunta. Para isso, o melhor é conhecer o seu dia. Me conte como é.\ncliente: Não escutei direito",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-tela-do-computador · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: já paguei, mas quero cancelar\nrobô: Compreendo a preocupação. Me passe os dados e eu encaminho com calma.\ncliente: Oi, ficou comprido demais pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-depois-de-pagar · última=cont:se-perdeu-na-explicacao-longa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: mi madre mayor necesita algo cómodo\nrobô: Boa observação. Facilidade de colocar e tirar também importa, vamos considerar isso.\ncliente: Como seria na vida real?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-pessoa-idosa · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ajuda a comparar duas armações\nrobô: Fique tranquilo. Quais são os dois? Vou ver com atenção as diferenças.\ncliente: meu óculos veio com defeito, Lulinet",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-diferenca-entre-dois-modelos · última=novo:trocar-por-defeito"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero mudar a quantidade\nrobô: Vamos acertar. Me confirme o número que você quer.\ncliente: quem vai me atender?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-a-quantidade · última=novo:duvida-quem-vai-atender"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, revisa la caja de hoy\nrobô: Senhor, fechamento bem feito é tranquilidade amanhã.\ndono: Ei mais simples ainda por favor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-o-caixa · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: nada exagerado, algo clássico\nrobô: Certo. O clássico combina com muitos rostos. Me diga o seu estilo.\ncliente: Oi, estou confusa com essa explicação.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-classico · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero presentear meu pai\nrobô: Que gesto bonito. Me conte para quem é, e como é essa pessoa, que vou ajudando.\ncliente: mudar de retirada pra entrega",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-presente-para-alguem · última=novo:trocar-a-forma-de-entrega"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso descobrir meu grau\nrobô: Com gosto. Vou ver o que existe e já falo.\ncliente: Simplifica mais, não peguei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-fazem-exame-de-vista · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, eu vou sair, ao voltar me atualiza\nrobô: Pode deixar. Quando chegar, é só chamar.\ndono: Semp, duas campanhas, qual segue?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-quer-aviso-quando-voltar · última=novo:comparar-duas-campanhas"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: onde mudo a língua\nrobô: Claro. Enquanto isso, atendo você na que escolher.\ncliente: Pode dizer de uma forma mais fácil?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-mudar-o-idioma · última=cont:nao-entendeu-a-explicacao"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, me mostra as armações?\nrobô: Com todo prazer! Prefere um estilo mais discreto ou algo que chame atenção?\ncliente: Oi, e o que mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-de-grau · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o mais claro possível\nrobô: Vamos ver o que combina com a sua preferência de cor. Pretende usar em que ocasiões?\ncliente: Lulinet para que você serve?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-uma-cor-especifica · última=novo:duvida-o-que-voce-faz"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Dá um desconto pra mim, vai\nrobô: Se tiver um cupom, posso verificar se é válido.\ncliente: o que é polarizado",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pedir-desconto · última=novo:procura-lente-polarizada"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, pode ver a tela que conta da loja?\nrobô: Sim, senhor. Sobre a tela que fala da loja, relato só fatos.\ndono: Fala como pra uma criança que eu entendo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-a-tela-sobre-nos · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, como eu peço uma peça?\nrobô: Perfeito. Comece me dizendo o que você quer comprar, e eu conduzo daí.\ncliente: Pode explicar com calma e mais devagar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-como-fazer-o-pedido · última=cont:explicacao-mais-completa"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: a reserva vai vencer, dá pra esticar?\nrobô: Tudo bem. Vamos ver o que dá para fazer.\ncliente: Diz de outra forma",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=prolongar-a-reserva · última=cont:pedir-explicacao-mais-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Estou insatisfeito com o pedido\nrobô: Entendo sua chateação. Vamos ver juntos o que pode ser feito.\ncliente: combina com vestido longo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reclamar-de-produto · última=novo:procura-oculos-para-casamento"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: travei, qual é o caminho?\nrobô: Entendi. Me diga o que já fez e eu mostro o que vem em seguida.\ncliente: enviei pra pessoa errada",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-fazer-agora · última=novo:cancelar-presente-destinatario-errado"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: reserva pra eu ir ver\nrobô: Claro, provar ajuda muito. Vou conferir.\ncliente: Por que comprar aqui?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=reservar-para-provar-na-loja · última=novo:comparar-com-outra-loja"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, preciso de um texto para o destaque do perfil\nrobô: Fico à disposição, senhor. Me diga o que o cliente deve entender ao tocar nele. Depois lhe mostro uma proposta.\ndono: Ainda não entendi, outro exemplo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=legenda-para-destaque-do-perfil · última=cont:mais-um-exemplo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: oye Argus, revisa a rolagem do app, por favor\nrobô: Sim, senhor. Rolo rápido e devagar para ver a diferença.\ndono: oi Argus, se eu subir, apaga alguma coisa",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-a-rolagem-das-telas · última=novo:dono-pergunta-se-subir-apaga-algo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Não é assim que eu faria, Titan\nrobô: Obrigado por dizer. Uma discordância ajuda a enxergar o que eu deixei passar. O que o senhor faria?\ndono: Titan, como garantir que o cupom não seja abusado",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=dono-discorda-do-robo · última=novo:cupom-so-uma-vez-por-cliente"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, vê se os botões não estão pequenos demais\nrobô: Certo, senhor. Meço o tamanho de cada botão que se toca.\ndono: Como é que foi? Repete.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=conferir-botao-pequeno-demais · última=cont:repete-a-ultima-resposta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Qué tienda tan linda\nrobô: Que bom que se sentiu à vontade. Fique o tempo que quiser.\ncliente: Quero óculos pra usar no computador",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=elogiar-a-loja · última=novo:oculos-para-computador"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: em que você pode me ajudar?\nrobô: Recebo os clientes, oriento na escolha e esclareço dúvidas sobre pedidos. O que você precisa?\ncliente: queria um modelo na linha do meu antigo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-o-que-voce-faz · última=novo:procura-parecido-com-o-que-tem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, recebi com defeito, me ajuda?\nrobô: Entendi, vamos tratar disso. Qual é o modelo e o que apresentou de errado?\ncliente: Lulinet, como eu peço uma peça?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=trocar-por-defeito · última=novo:duvida-como-fazer-o-pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso usar receita antiga?\nrobô: Posso ajudar a entender as opções. Me diga mais.\ncliente: Que capricho de loja",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-receita-antiga · última=novo:elogiar-a-loja"
+  },
+  {
+   "frase": "CONVERSA:\ndono: não acho mais a nota de uma compra, Titan\nrobô: Entendido. O melhor é procurar quem vendeu e pedir uma cópia. Posso ajudar a preparar o pedido.\ndono: Argus, o Teste ficou diferente do que eu esperava",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=nota-fiscal-perdida · última=novo:o-teste-ficou-diferente-do-esperado"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação redonda, por favor\nrobô: Com prazer. Você já sabe se quer algo discreto ou de bastante presença?\ncliente: como faço o pagamento?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-redondos · última=novo:duvida-como-pagar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, não deveria ter pago, ajuda\nrobô: Entendo. Vamos tratar com cuidado. Qual é o número do pedido?\ncliente: Lulinet lente transparente, sem brilho",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-depois-de-pagar · última=novo:procura-lente-anti-reflexo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: manter um e cancelar o outro\nrobô: Sem problema. Diga qual peça fica e qual sai.\ncliente: Me dá mais detalhe",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-so-um-item · última=cont:pedir-mais-detalhe"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tô entre o preto e o marrom\nrobô: Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?\ncliente: algo simples e acessível",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-dois-iguais-qual-escolher · última=novo:procura-algo-barato-ou-em-conta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: algo que esteja em alta\nrobô: Perfeito. Pensa em formato mais geométrico ou arredondado?\ncliente: Olha, com uma situação de verdade, pode",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-algo-moderno · última=cont:explica-com-exemplo-do-dia-a-dia"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vou querer mais um par\nrobô: Perfeito. Me diga como são os que usa agora e seguimos a partir deles.\ncliente: Preciso de uma explicação bem básica",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-segundo-par · última=cont:pede-para-explicar-como-crianca"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Demora para fazer as lentes?\nrobô: Vou confirmar o prazo certinho para não prometer errado.\ncliente: lente escura ou clara",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=perguntar-o-prazo · última=novo:duvida-cor-da-lente"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria ver os dourados\nrobô: Perfeito, vou ver agora. Quer algo discreto ou com presença?\ncliente: Oi, eu já te disse isso, lembra",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-dourada · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: você tem memória do que eu disse?\nrobô: Entendi a sua preocupação. Quer me resumir o que falamos, para eu acompanhar?\ncliente: Ei! tem como simplificar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-lembra-da-conversa · última=cont:pede-outras-palavras"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: perdi o comprovante, pode reenviar?\nrobô: Certo. Para o nome certo no documento, me confirme como deve constar.\ncliente: É seguro comprar por aqui?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=pede-comprovante · última=novo:desconfiado-de-comprar-online"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, fiz a escolha certa?\nrobô: Entendo a insegurança, é natural. O que mais o preocupa na escolha?\ncliente: Oi, de novo a mesma coisa, eu já falei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=duvida-se-escolheu-bem · última=cont:isso-ja-falei"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Algo pra luz da tela\nrobô: Que bom que pensou nisso. Me conte como é sua rotina com a tela.\ncliente: Não escutei, repete",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=oculos-para-computador · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: cancela por favor, ni pagué\nrobô: Tudo bem. Vou ver como encaminhar o cancelamento. Qual é o pedido?\ncliente: óculos pra caminhada de manhã",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-antes-de-pagar · última=novo:procura-oculos-para-esporte"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um modelo reto e sério\nrobô: Com prazer. Quer algo discreto ou de bastante presença?\ncliente: Diz de novo, querida",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-quadrados · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: mudaram meus planos, quero cancelar\nrobô: Sem problema. Vamos cuidar disso com calma.\ncliente: Oi, simplifica mais, não peguei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=cancelar-por-mudanca-de-planos · última=cont:fala-mais-simples-ainda"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp lembra os clientes de passarem aqui antes do feriado\nrobô: Combinado, senhor. Como a data pede agilidade, organizo tudo para o senhor aprovar sem demora.\ndono: E o que mais?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=campanha-de-fim-de-semana-prolongado · última=cont:e-o-resto"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, tive uma ideia de noite de lançamento\nrobô: Vamos desenhar juntos, senhor. O que seria lançado nessa noite?\ndono: Escapou, repete",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=ideia-de-noite-de-lancamento · última=cont:pedir-para-repetir"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu rosto é miúdo, me ajuda?\nrobô: Certo. Já tem um modelo de que gosta, mas que ficou grande?\ncliente: pede distância entre pupilas",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-para-rosto-pequeno · última=novo:duvida-distancia-pupilar"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: óculos de metal, tem?\nrobô: Deixe-me checar. É para grau ou para sol?\ncliente: Fala bem devagar e simples, por favor.",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-armacao-de-metal · última=cont:explicar-bem-simples"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet sou corredor, o que indica?\nrobô: Posso ajudar a escolher. Me diga se prefere algo bem seguro no rosto.\ncliente: Lulinet, depois posso alterar?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "colheita: abertura=procura-oculos-para-esporte · última=novo:duvida-se-pode-mudar-depois"
+  }
  ]
 }
