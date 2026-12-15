@@ -230,6 +230,248 @@
     ],
     "duvida": ""
    }
+  },
+  {
+   "frase": "o Titan mandou o relatório",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "Titan",
+     "relatório"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a cliente gostou da armação vermelha",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "cliente",
+     "armação"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vendemos três óculos hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "óculos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele chegou tarde",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a loja abre amanhã",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "loja"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o preço da lente subiu",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "preço",
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet, mostra a vitrine",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "vitrine"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quero ver o estoque",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "estoque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela comprou uma lente azul",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a venda foi boa",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "venda"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso do telefone do fornecedor",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "telefone",
+     "fornecedor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "está muito caro",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan mandó el informe",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "Titan",
+     "informe"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta eligió el armazón rojo",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "clienta",
+     "armazón"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vendimos tres anteojos hoy",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "anteojos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "él llegó tarde",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la tienda abre mañana",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "tienda"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el precio del lente subió",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "precio",
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet, mostrá la vidriera",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "vidriera"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero ver el stock",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "stock"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella compró un lente azul",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la venta fue buena",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "venta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito el teléfono del proveedor",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "teléfono",
+     "proveedor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "está muy caro",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
   }
  ],
  "respondido": [
