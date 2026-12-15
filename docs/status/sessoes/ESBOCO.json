@@ -1,10 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "JUNTAR O ARGUS parte 1: a memória diz o que resolve; a escada segue",
+ "agora": "pacote: juntar o Argus + os olhos vivos (o corpo de cada olho, o olho aponta o erro)",
  "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/escola/intelecto/colheita"
+  "work/stella/robos/argus/maos/aparelho.py",
+  "work/stella/robos/argus/maos/olho.py",
+  "work/stella/robos/argus/motor/aovivo.py"
  ],
  "ultimas": [
   {
@@ -48,7 +48,7 @@
    "r": "0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono"
   }
  ],
- "leu": 1797300591.5500655,
+ "leu": 1797309438.185702,
  "bateria": {
   "C": 0,
   "N": null,

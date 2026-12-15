@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | JUNTAR O ARGUS parte 1: a memória diz o que resolve; a escada segue | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola/intelecto/colheita |
+| ESBOCO | pacote: juntar o Argus + os olhos vivos (o corpo de cada olho, o olho aponta o erro) | work/stella/robos/argus/maos/aparelho.py, work/stella/robos/argus/maos/olho.py, work/stella/robos/argus/motor/aovivo.py |
 
 ## Fila
 
