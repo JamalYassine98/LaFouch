@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "pacote: juntar o Argus + os olhos vivos (o corpo de cada olho, o olho aponta o erro)",
- "arquivos": [
-  "work/stella/robos/argus/maos/aparelho.py",
-  "work/stella/robos/argus/maos/olho.py",
-  "work/stella/robos/argus/motor/aovivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797310060.053639,
+   "r": "pacote os olhos vivos: o corpo de cada olho (aparelho filmado + olho-cursor), conferência no aparelho com o olho parado no defeito, zona de cada foto, olho.py para a sessão do Argus; montável do app à APP"
+  },
   {
    "t": 1797307093.2155316,
    "r": "Saiu a ponte F3 (o herdar sozinho o trabalho aberto na dúvida): a dúvida do Intelecto vai à escada, que decide. Provas rápidas passaram."
@@ -42,10 +42,6 @@
   {
    "t": 1797270551.2069035,
    "r": "0c: 1 atualização única · 2 Argus olho pela sala · 3 corpo + limpeza da mesa velha · 4 olhar a tela do dono (v714) · 5 F4 material · 6 D · 7 G2 — testes do dono no final"
-  },
-  {
-   "t": 1797268420.7923496,
-   "r": "0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono"
   }
  ],
  "leu": 1797309438.185702,
