@@ -337,7 +337,10 @@ def gerar_montar(n, colheita, provas=(), semente=1):
              'comparar': ('compar', 'duvida-como-escolher', 'indecis'), 'despedida': ('desped', 'tchau', 'agrad', 'elogi'), 'tchau': ('desped', 'tchau', 'agrad', 'elogi')}
     def pecas(slug, quer):   # 3 falas da situação: quer 'p' (pelo menos uma pergunta) ou 'r' (pelo menos uma sem pergunta)
         L = [x for x in rows[slug]['respostas'] if 'senhor' not in x.lower()]; q = [x for x in L if x.strip().endswith('?')]; nq = [x for x in L if _limpas(x)]   # resposta: a fala tem pelo menos uma FRASE que não pede nada
-        base = (q if quer == 'p' else nq)
+        if quer == 'r':   # resposta: a memória só tem FRASES que não pedem nada (as de pedir já saíram)
+            fr = [' '.join(_limpas(x)) for x in nq]
+            return R.sample(fr, k=min(3, len(fr))) if fr else None
+        base = q
         if not base: return None
         a = R.choice(base); resto = [x for x in L if x != a]; R.shuffle(resto); return R.sample([a] + resto[:2], k=min(3, 1 + len(resto[:2])))
     def memoria(slugs, quer):
