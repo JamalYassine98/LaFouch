@@ -232,9 +232,10 @@ rotulo(cx(2) - 18, YC + 120, 'sabe: sem motor', '#e2c3ff', 'end', 11); via(cx(4)
 trilha(f'M{cx(1) + 110} {YC + 56} V{YC + 80} H{cx(3) + 40} V{YD}', ROXO); rotulo(cx(1) + 122, YC + 74, 'não sabe', '#e2c3ff', 'start', 11)
 a(f'<rect x="{cx(2)}" y="{YD - 26}" width="{cx(5) + CW - cx(2)}" height="{YF + 146 - YD + 26}" rx="12" fill="none" stroke="{OURO}" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8"/>')
 silk(cx(5) + CW - 14, YD - 8, 'ESCADA · escolhe o motor · por dentro (o fluxograma)', 'end')
-for c_ in (2, 3, 4, 5): trilha(f'M{cx(c_) + 110} {YD + 56} V{YE}', {2: OURO, 3: OURO, 4: ROXO, 5: CIANO}[c_])   # a escada segue a memória → a conversa · a ferramenta · o novo · o Argus
+for c_ in (2, 3): trilha(f'M{cx(c_) + 110} {YD + 56} V{YE}', OURO)   # a escada segue a memória → a conversa · a ferramenta
+trilha(f'M{(cx(4) + cx(5) + CW) // 2} {YD + 56} V{YE}', CIANO)   # … · o novo → um Argus só
 trilha(f'M{cx(3) + 110} {YE + 76} V{YG - 30} H{cx(3) + 110} V{YG}', OURO, tracejado=True)   # a ferramenta → a Fonte, pelo código (juntar o Argus)
-trilha(f'M{cx(4) + 110} {YE + 76} V{YF}', OURO); trilha(f'M{cx(5) + 110} {YE + 76} V{YF}', OURO)   # o Claude e o Argus pagam pela hierarquia
+trilha(f'M{(cx(4) + cx(5) + CW) // 2} {YE + 76} V{YF}', OURO)   # o Argus paga pela hierarquia (o plano, os créditos)
 trilha(f'M{cx(3) + CW} {YF + 28} H{cx(4)}', CINZA)                                      # o funcionamento ↔ a hierarquia (o plano livre? o degrau doente?)
 trilha(f'M{cx(5) + 110} {YF + 56} V{YF + 84}', CINZA, tracejado=True)                   # motor fora → o seguinte · todos fora
 trilha(f'M{cx(2) + 110} {YE + 76} V{YG}', OURO)                                         # a conversa → o Groq
@@ -261,8 +262,7 @@ chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · guarda', ('UM caderno · tem a respos
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA', ('→ a Fonte, pelo código', 'sem motor · sem gastar'), 13, tracejado=True)
-chip(cx(4), YE, CW, 76, ROXO, 'O NOVO', ('→ a sessão do Argus (o plano)', 'a escada escolhe o motor'), 13, tracejado=True)
-chip(cx(5), YE, CW, 76, CIANO, 'UM ARGUS SÓ', ('a cabeça: a sessão + os olhos', 'o corpo: mãos · cursor · sua tela'), 12, fundo='url(#argus)', tracejado=True)
+chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'O NOVO → UM ARGUS SÓ (o plano primeiro)', ('a cabeça: a sessão + os olhos · a escada escolhe o motor de cada parte', 'o corpo: as mãos · o cursor · a sua tela'), 13, fundo='url(#argus)', tracejado=True)
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
