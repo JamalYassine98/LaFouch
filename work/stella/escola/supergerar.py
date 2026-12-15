@@ -314,6 +314,10 @@ _SIT = {   # pedido → (slug da situação certa, família de distratores a evi
 _CUMP = ['Bom dia']
 _CUMP_SIT = {'Bom dia': 'cumprimentar-de-manha', 'Boa tarde': 'cumprimentar-de-tarde', 'Boa noite': 'cumprimentar-de-noite'}
 
+_PEDE = re.compile(r'\b(me (diga|informe|conte|passe|mostre|fale|envie)|conte-me|qual|quais|quando|quanto|pode me|poderia|você (tem|quer|prefere|gostaria|usa)|prefere)\b|\?', re.I)
+def _limpas(fala):
+    return [t for t in re.split(r'(?<=[.!?])\s+', fala.strip()) if t and not _PEDE.search(t) and len(t) > 12]
+
 def _carrega(colheita):
     import glob, json, os
     rows = {}
@@ -332,7 +336,7 @@ def gerar_montar(n, colheita, provas=(), semente=1):
     _RAIZ = {'troca': ('troc', 'devol', 'modelo'), 'cancelar': ('cancel', 'reserv', 'desfaz'), 'sol': ('sol', 'procura-oculos', 'procura-lente', 'clipe'), 'provar': ('prov', 'experiment', 'reserv'),
              'comparar': ('compar', 'duvida-como-escolher', 'indecis'), 'despedida': ('desped', 'tchau', 'agrad', 'elogi'), 'tchau': ('desped', 'tchau', 'agrad', 'elogi')}
     def pecas(slug, quer):   # 3 falas da situação: quer 'p' (pelo menos uma pergunta) ou 'r' (pelo menos uma sem pergunta)
-        L = [x for x in rows[slug]['respostas'] if 'senhor' not in x.lower()]; q = [x for x in L if x.strip().endswith('?')]; nq = [x for x in L if not x.strip().endswith('?')]
+        L = [x for x in rows[slug]['respostas'] if 'senhor' not in x.lower()]; q = [x for x in L if x.strip().endswith('?')]; nq = [x for x in L if _limpas(x)]   # resposta: a fala tem pelo menos uma FRASE que não pede nada
         base = (q if quer == 'p' else nq)
         if not base: return None
         a = R.choice(base); resto = [x for x in L if x != a]; R.shuffle(resto); return R.sample([a] + resto[:2], k=min(3, 1 + len(resto[:2])))
