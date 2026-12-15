@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "juntar as ferramentas do Argus numa lista só, todas sempre com ele (dono 15/12 12:47–12:54)",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/memoria/caderno.py",
-  "work/stella/memoria/caderno/BASE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797350231.9679754,
+   "r": "as ferramentas do Argus numa lista só (ferramentas.FERRAMENTAS), todas na conversa; saiu a 2ª lista, a cópia do caderno e o filtro; falta o teste do dono"
+  },
   {
    "t": 1797349618.3987727,
    "r": "Intelecto menor desligado na conversa (modelo.LIGADO = False), no main"
@@ -43,10 +42,6 @@
   {
    "t": 1797344422.2213852,
    "r": "Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)"
-  },
-  {
-   "t": 1797343801.9569316,
-   "r": "passagem do Intelecto maior escrita (work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md); respostas às 5 dúvidas das aulas 04/06/07 no main; 8 provas esperando o PC voltar"
   }
  ],
  "leu": 1797349593.0066276,
