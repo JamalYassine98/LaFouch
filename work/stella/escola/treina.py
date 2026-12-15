@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\LaFouch\Stella\escola\intelecto (casa.pc_escola(materia='intelecto'));
 # na nuvem, STELLA_INTELECTO=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\LaFouch\Stella\cerebro\intelecto
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py gerador (a medida do gerador pequeno, o candidato a Intelecto maior: só mede)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import intelecto, medir
@@ -329,6 +329,92 @@ def professor(log=print, n=2000):
     log('o professor: %s' % melhor); return R
 
 
+GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o candidato: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
+SENTIMENTOS, PESOS = ('neutro', 'contente', 'irritado', 'preocupado', 'triste', 'com pressa'), ('simples', 'normal', 'pesado', 'muito')
+
+
+def gerador(log=print, por_categoria=4, porta=8137):
+    """A MEDIDA DO GERADOR PEQUENO (dono 15/12 05:35 "vamos de gerador pequeno"; 06:05 "Sim"): o candidato a Intelecto maior — um modelo que LÊ
+    e INTERPRETA em vez de decorar — lê frases NUNCA VISTAS da colheita (as mesmas guardadas do exame) e preenche a FICHA da frase (o plano de
+    12/12: os pedaços, a categoria de cada um, sobre o quê, o sentimento, o peso), com a saída TRAVADA no formulário: ele só anota, nunca
+    escreve resposta. Conta: a categoria certa (o gabarito é a da colheita) e o TEMPO de cada frase na placa. O Intelecto de hoje lê as
+    MESMAS frases (a categoria da gaveta mais perto, com e sem a régua da dúvida), para comparar. Só mede: nada vai ao cérebro.
+    O programa que roda o arquivo é o llama.cpp (casa.pc_ferramenta('intelecto', 'llama-cpp'): uma pasta, sem instalar). Uso: treina.py gerador"""
+    import subprocess, urllib.request, numpy as np
+    tr, G, prova = material('pt'); rnd = random.Random(7); por = collections.defaultdict(list)
+    for g, of, j in prova: por[tr[g][0].get('categoria')].append((g, of, j))
+    CAT = sorted(c for c in por if c)
+    P = [x for c in CAT for x in rnd.sample(por[c], min(por_categoria, len(por[c])))]
+    usadas = {g for g, _, _ in P}
+    exemplos = {c: [tr[g][0].get('assunto') or tr[g][0]['situacao'].replace('-', ' ') for g in rnd.sample([g for g in tr if tr[g][0].get('categoria') == c and g not in usadas], 3)] for c in CAT}   # (nunca a situação de uma frase da prova)
+    sistema = ('Você é o Intelecto da Stella: você LÊ a frase de quem fala com um robô de uma loja de óculos e preenche a ficha dela. Você NÃO responde à pessoa. '
+               'Corte a frase nos pedaços que ela tem (um cumprimento e um pedido são dois pedaços) e diga, de cada um, a categoria e sobre o que é '
+               '(as palavras da própria frase; vazio se não há). As categorias (com exemplos de situações de cada uma):\n'
+               + '\n'.join('- %s: %s' % (c, ' · '.join(exemplos[c])) for c in CAT))
+    forma = {'type': 'object', 'required': ['pedacos', 'sentimento', 'peso'], 'additionalProperties': False, 'properties': {
+        'pedacos': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'object', 'required': ['texto', 'categoria', 'sobre'], 'additionalProperties': False,
+                    'properties': {'texto': {'type': 'string'}, 'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string'}}}},
+        'sentimento': {'type': 'string', 'enum': list(SENTIMENTOS)}, 'peso': {'type': 'string', 'enum': list(PESOS)}}}
+    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
+    def placa():
+        try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception: return '?'
+    antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
+    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '4096', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
+                           stdout=saida, stderr=subprocess.STDOUT)
+    def pede(caminho, corpo=None, prazo=120):
+        r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
+        return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
+    def le(frase, robo, quem, forma_=forma):
+        t0 = time.time()
+        r = pede('/v1/chat/completions', {'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': 'Quem fala: %s. O robô: %s. A frase: "%s"' % (quem, robo, frase)}],
+                                          'response_format': {'type': 'json_schema', 'schema': forma_}, 'temperature': 0, 'max_tokens': 300, 'cache_prompt': True})
+        txt = r['choices'][0]['message'].get('content') or ''
+        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+        except ValueError: f = {'ilegivel': txt[:200]}
+        return f, round(time.time() - t0, 3), (r.get('usage') or {}).get('completion_tokens'), r.get('timings') or {}
+    R = []
+    try:
+        fim = time.time() + 240
+        while True:   # o modelo carregando na placa
+            try:
+                if pede('/health', prazo=5).get('status') == 'ok': break
+            except Exception: pass
+            if srv.poll() is not None or time.time() > fim: raise RuntimeError('o llama-server não ligou (ver %s)' % saida.name)
+            time.sleep(2)
+        log('o gerador ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
+        L = intelecto.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
+        le('bom dia', 'argus', 'dono')   # a 1ª leitura esquenta (a instrução fixa fica lida: cache_prompt)
+        reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
+        for g, of, j, *q in [(g, of, j) for g, of, j in P] + reais:
+            x = tr[g][0] if g else {}; robo = casa.ROBOS[0] if of == casa.TODOS else of; quem = q[0] if q else ('cliente' if x.get('para') == 'cliente' else 'dono')
+            frase = j.replace('{robo}', robo.capitalize()).strip(' ,')
+            f, seg, n, tm = le(frase, robo, quem)
+            linha = {'frase': frase, 'robo': robo, 'quem': quem, 'categoria': x.get('categoria'), 'situacao': x.get('situacao'), 'ficha': f, 's': seg, 'pedacos_escritos': n,
+                     'ms_ler': tm.get('prompt_ms'), 'ms_escrever': tm.get('predicted_ms')}
+            if g and V is not None:   # o Intelecto de hoje na MESMA frase: a categoria da gaveta mais perto, e se a régua deixava dizer
+                s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], of); i = np.argsort(-s)[:2]
+                hoje = tr.get(str(V['nomes'][i[0]]), ({},))[0].get('categoria')
+                linha.update(hoje=hoje, hoje_certeza=bool(s[i[0]] >= Rg['minimo'] and s[i[0]] - s[i[1]] >= Rg['margem']))
+            R.append(linha); log('%.2f s · %s · %s → %s' % (seg, frase[:60], x.get('categoria') or '—', json.dumps(f, ensure_ascii=False)[:200]))
+    finally:
+        srv.terminate()
+        try: srv.wait(20)
+        except Exception: srv.kill()
+        saida.close()
+    M = [r for r in R if r['categoria']]; n = len(M) or 1; T = sorted(r['s'] for r in R)
+    cats = lambda r: [p.get('categoria') for p in (r['ficha'].get('pedacos') or []) if isinstance(p, dict)]
+    res = {'candidato': GERADOR[1], 'frases': len(M), 'gerador_categoria_certa_%': round(100 * sum(r['categoria'] in cats(r) for r in M) / n, 1),
+           'gerador_1o_pedaco_certo_%': round(100 * sum(cats(r)[:1] == [r['categoria']] for r in M) / n, 1), 'gerador_ilegiveis': sum('ilegivel' in r['ficha'] for r in R),
+           'hoje_categoria_certa_%': round(100 * sum(r.get('hoje') == r['categoria'] for r in M) / n, 1),
+           'hoje_com_a_regua_%': {'certo': round(100 * sum(r.get('hoje_certeza') and r.get('hoje') == r['categoria'] for r in M) / n, 1),
+                                  'errado': round(100 * sum(bool(r.get('hoje_certeza')) and r.get('hoje') != r['categoria'] for r in M) / n, 1),
+                                  'duvida': round(100 * sum(not r.get('hoje_certeza') for r in M) / n, 1)},
+           'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None, 'melhor': T[0] if T else None}, 'linhas': R}
+    json.dump(res, open(os.path.join(pasta, 'medida-%s.json' % time.strftime('%Y%m%d-%H%M')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('A MEDIDA DO GERADOR (%d frases nunca vistas): ' % len(M) + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
+
+
 def destila(log=print, maximo=40000, professor_=None):
     """O MÉTODO NOVO (aprovado 14/12 11:50–11:51): o intelecto de hoje ABSORVE o professor sem esquecer o que sabe.
     As aulas são as de sempre (a colheita) + todo o material do Intelecto (materiais: os nomes da casa, os antônimos, a pontuação e a vírgula,
@@ -494,6 +580,7 @@ if __name__ == '__main__':
     if a[:1] == ['tudo']: tudo(); sys.exit()
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
     if a[:1] == ['professor']: professor(); sys.exit()
+    if a[:1] == ['gerador']: gerador(); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
     if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()
