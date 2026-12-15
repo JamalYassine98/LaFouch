@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | estudo dos toques: conferido no app de teste (v723) o que faltava verificar | work/esbocos/cerebro-sistema-unico/ESTUDO-OS-TOQUES.md |
 
 ## Fila
 

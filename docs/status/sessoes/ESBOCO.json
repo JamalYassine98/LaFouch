@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo dos toques: conferido no app de teste (v723) o que faltava verificar",
+ "arquivos": [
+  "work/esbocos/cerebro-sistema-unico/ESTUDO-OS-TOQUES.md"
+ ],
  "ultimas": [
   {
    "t": 1797354389.4269722,
