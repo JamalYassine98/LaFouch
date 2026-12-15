@@ -37,7 +37,7 @@
     if (o && o.tela) return { e: 'conf', o: o, diz: o.tela, at: o.estado === 'at' || o.estado === 'al' };
     return { e: 'livre', diz: 'livre' };
   }
-  function olhoNome(id) { var n = saN(id); return n ? saNomeOlho(n) : id === 'ARGUS' ? 'Argus' : id; }
+  function olhoNome(id) { var n = saN(id); return n ? saNomeOlho(n) : id === 'ARGUS' ? 'Argus' : id === 'CLAUDINHO' ? 'Claudinho' : id; }   // as duas cadeiras que não são olho: o Argus e a sessão do Claude
   // o que a obra diz (um lugar só: a câmera, a visita): "construindo Ajustes · passo 2 de 5" → "testando"
   function olhoObraDiz(o) { return o.estado === 'construindo' ? 'construindo ' + o.nome + ' · passo ' + o.passo + ' de ' + o.de : 'testando'; }
   // a linha do andamento da obra (o passo de verdade), no pé da câmera e da visita

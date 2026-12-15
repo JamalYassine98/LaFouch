@@ -39,7 +39,7 @@
   }
   var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} };   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
   var TV_OLHAR = { ate: 0, quem: '', marca: '', ultimo: 0, indo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
-  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
+  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
   function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   var tvJn = null;
   function tvJanela() {

@@ -11,12 +11,12 @@
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
   // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
-  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira) e "Ideias", o apelido antigo
+  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela) e "Ideias", o apelido antigo
   // do Traço (o mesmo da casa da Stella: casa.APELIDOS). Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
   var CHAT_SESSAO = null;
   function chatSessoes() {
     if (!CHAT_SESSAO) {
-      CHAT_SESSAO = { claude: '', ideias: 'ESBOCO' };
+      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO', ideias: 'ESBOCO' };
       SA_NOMES.forEach(function (x) { var d = chatSemAcento(x[0]); if (!Object.prototype.hasOwnProperty.call(CHAT_SESSAO, d)) CHAT_SESSAO[d] = x[0]; CHAT_SESSAO[chatSemAcento(x[1])] = x[0]; });
     }
     return CHAT_SESSAO;

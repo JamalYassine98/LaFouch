@@ -9,7 +9,9 @@
   // a visita (o cômodo dela na tela inteira).
   // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
-  var REU_CADEIRAS = ['ARGUS', 'ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS'].map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
+  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como ESBOCO e
+  // ocupava a do olho Traço ("tecnicamente traço é o Argus, você não é ele")
+  var REU_CADEIRAS = ['ARGUS', 'ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'CLAUDINHO'].map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
   var REU = { sala: null, lista: null, aberto: null };
   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
