@@ -330,13 +330,13 @@ def professor(log=print, n=2000):
 
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o candidato: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
-SENTIMENTOS, PESOS = ('neutro', 'contente', 'irritado', 'preocupado', 'triste', 'com pressa'), ('simples', 'normal', 'pesado', 'muito')
+PESOS = ('simples', 'normal', 'pesado', 'muito')   # os pesos da régua da frase (cerebro/intelecto/regua.py). O SENTIMENTO da ficha ainda não tem lista: o dono define (15/12)
 
 
 def gerador(log=print, por_categoria=4, porta=8137):
     """A MEDIDA DO GERADOR PEQUENO (dono 15/12 05:35 "vamos de gerador pequeno"; 06:05 "Sim"): o candidato a Intelecto maior — um modelo que LÊ
     e INTERPRETA em vez de decorar — lê frases NUNCA VISTAS da colheita (as mesmas guardadas do exame) e preenche a FICHA da frase (o plano de
-    12/12: os pedaços, a categoria de cada um, sobre o quê, o sentimento, o peso), com a saída TRAVADA no formulário: ele só anota, nunca
+    12/12: os pedaços, a categoria de cada um, sobre o quê e o peso — o sentimento espera a lista do dono), com a saída TRAVADA no formulário: ele só anota, nunca
     escreve resposta. Conta: a categoria certa (o gabarito é a da colheita) e o TEMPO de cada frase na placa. O Intelecto de hoje lê as
     MESMAS frases (a categoria da gaveta mais perto, com e sem a régua da dúvida), para comparar. Só mede: nada vai ao cérebro.
     O programa que roda o arquivo é o llama.cpp (casa.pc_ferramenta('intelecto', 'llama-cpp'): uma pasta, sem instalar). Uso: treina.py gerador"""
@@ -348,13 +348,15 @@ def gerador(log=print, por_categoria=4, porta=8137):
     usadas = {g for g, _, _ in P}
     exemplos = {c: [tr[g][0].get('assunto') or tr[g][0]['situacao'].replace('-', ' ') for g in rnd.sample([g for g in tr if tr[g][0].get('categoria') == c and g not in usadas], 3)] for c in CAT}   # (nunca a situação de uma frase da prova)
     sistema = ('Você é o Intelecto da Stella: você LÊ a frase de quem fala com um robô de uma loja de óculos e preenche a ficha dela. Você NÃO responde à pessoa. '
-               'Corte a frase nos pedaços que ela tem (um cumprimento e um pedido são dois pedaços) e diga, de cada um, a categoria e sobre o que é '
-               '(as palavras da própria frase; vazio se não há). As categorias (com exemplos de situações de cada uma):\n'
-               + '\n'.join('- %s: %s' % (c, ' · '.join(exemplos[c])) for c in CAT))
-    forma = {'type': 'object', 'required': ['pedacos', 'sentimento', 'peso'], 'additionalProperties': False, 'properties': {
-        'pedacos': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'object', 'required': ['texto', 'categoria', 'sobre'], 'additionalProperties': False,
-                    'properties': {'texto': {'type': 'string'}, 'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string'}}}},
-        'sentimento': {'type': 'string', 'enum': list(SENTIMENTOS)}, 'peso': {'type': 'string', 'enum': list(PESOS)}}}
+               'Corte a frase nos pedaços que ela tem (um cumprimento e um pedido são dois pedaços) e diga, de cada um, a categoria e sobre o que é: '
+               'em "sobre", COPIE as palavras da própria frase que dizem a coisa de que ela fala (um botão, uma tela, um produto, uma pessoa); se a frase '
+               'não fala de coisa nenhuma, deixe "". Nunca escreva em "sobre" palavras que não estão na frase. As categorias — entre parênteses, só para '
+               'você entender cada uma, exemplos de situações (não copie os exemplos):\n'
+               + '\n'.join('- %s (%s)' % (c, ' · '.join(exemplos[c])) for c in CAT))
+    forma = {'type': 'object', 'required': ['pedacos', 'peso'], 'additionalProperties': False, 'properties': {   # CURTA: cada pedaço escrito custa tempo (a 1ª medida: ~54 por segundo)
+        'pedacos': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'object', 'required': ['categoria', 'sobre'], 'additionalProperties': False,
+                    'properties': {'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string', 'maxLength': 60}}}},
+        'peso': {'type': 'string', 'enum': list(PESOS)}}}
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     def placa():
         try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
@@ -365,13 +367,20 @@ def gerador(log=print, por_categoria=4, porta=8137):
     def pede(caminho, corpo=None, prazo=120):
         r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
         return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
-    def le(frase, robo, quem, forma_=forma):
-        t0 = time.time()
-        r = pede('/v1/chat/completions', {'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': 'Quem fala: %s. O robô: %s. A frase: "%s"' % (quem, robo, frase)}],
-                                          'response_format': {'type': 'json_schema', 'schema': forma_}, 'temperature': 0, 'max_tokens': 300, 'cache_prompt': True})
-        txt = r['choices'][0]['message'].get('content') or ''
-        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-        except ValueError: f = {'ilegivel': txt[:200]}
+    def le(frase, robo, quem):
+        """→ (a ficha, os segundos, os pedaços escritos, os tempos do servidor). 1º com a saída TRAVADA no formulário; veio vazio (a 1ª medida: 28 de
+        50, sempre no teto de pedaços) → o que veio fica anotado ('vazio': por que parou, o que ele pensou) e ele tenta UMA vez só pela instrução"""
+        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': 'Quem fala: %s. O robô: %s. A frase: "%s"' % (quem, robo, frase)}]
+        def uma(corpo):
+            r = pede('/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': 160, 'cache_prompt': True}, **corpo)); c = r['choices'][0]; m = c['message']
+            txt = m.get('content') or ''
+            try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+            except ValueError: f = {'ilegivel': txt[:200], 'vazio': {'parou': c.get('finish_reason'), 'pensou': str(m.get('reasoning_content') or '')[:200], 'chaves': sorted(m)}}
+            return f, r
+        f, r = uma({'response_format': {'type': 'json_schema', 'schema': forma}, 'chat_template_kwargs': {'enable_thinking': False}})
+        if 'ilegivel' in f:
+            M[0] = {'role': 'system', 'content': sistema + '\nResponda SÓ com o JSON, numa linha, neste formato: {"pedacos": [{"categoria": "…", "sobre": "…"}], "peso": "simples|normal|pesado|muito"}'}
+            f2, r = uma({}); f2['sem_trava'] = True; f2['vazio_1a'] = f.get('vazio'); f = f2
         return f, round(time.time() - t0, 3), (r.get('usage') or {}).get('completion_tokens'), r.get('timings') or {}
     R = []
     try:
@@ -403,9 +412,11 @@ def gerador(log=print, por_categoria=4, porta=8137):
         except Exception: srv.kill()
         saida.close()
     M = [r for r in R if r['categoria']]; n = len(M) or 1; T = sorted(r['s'] for r in R)
-    cats = lambda r: [p.get('categoria') for p in (r['ficha'].get('pedacos') or []) if isinstance(p, dict)]
+    peds = lambda r: [p for p in (r['ficha'].get('pedacos') or []) if isinstance(p, dict)]; cats = lambda r: [p.get('categoria') for p in peds(r)]
+    S = [(casa.sem_acento(str(p.get('sobre') or '').lower()), casa.sem_acento(r['frase'].lower())) for r in R for p in peds(r) if str(p.get('sobre') or '').strip()]
     res = {'candidato': GERADOR[1], 'frases': len(M), 'gerador_categoria_certa_%': round(100 * sum(r['categoria'] in cats(r) for r in M) / n, 1),
            'gerador_1o_pedaco_certo_%': round(100 * sum(cats(r)[:1] == [r['categoria']] for r in M) / n, 1), 'gerador_ilegiveis': sum('ilegivel' in r['ficha'] for r in R),
+           'gerador_sem_a_trava': sum(bool(r['ficha'].get('sem_trava')) for r in R), 'sobre_escritos': len(S), 'sobre_inventados': sum(s not in f for s, f in S),   # inventado = palavras que não estão na frase
            'hoje_categoria_certa_%': round(100 * sum(r.get('hoje') == r['categoria'] for r in M) / n, 1),
            'hoje_com_a_regua_%': {'certo': round(100 * sum(r.get('hoje_certeza') and r.get('hoje') == r['categoria'] for r in M) / n, 1),
                                   'errado': round(100 * sum(bool(r.get('hoje_certeza')) and r.get('hoje') != r['categoria'] for r in M) / n, 1),
