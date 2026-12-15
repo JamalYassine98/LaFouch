@@ -14,6 +14,14 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Quem escuta: o app do dono (`src/nucleo/chat-unico.js`), que só lê o pedido quando o sinal chega — sem relógio.
 - Publicar a regra: `publicar-nuvem.yml` com `o_que=regras`, `onde=teste` (o PC pode). Nenhuma função nova.
 
+## O Argus avisado dos pedidos novos — parte 1 (15/12/2026, dono 18:08 "Sim")
+- No PC, o Node da presença (`work/stella/central/presenca.mjs`, o mesmo crachá) ESCUTA a caixa de pedidos do robô (`stellaPedidos`:
+  para = robô, estado = novo — a mesma busca que a ponte fazia a cada 3 s / 15 s) e diz `{"ouvindo": true, "pedidos": n}` a cada mudança.
+- A ponte (`ponte_stella.ciclo`) só faz a busca quando há aviso (`_pres(robo)['ha']`); o aviso também acorda a volta na hora (`ACORDA`),
+  então a mensagem é pega em instantes, não na volta seguinte. Sem a escuta (caiu, crachá vencido, PC fora da conversa) = pergunta por
+  tempo como antes, até o próximo crachá religar a escuta. Nenhuma regra nem função nova: é a mesma leitura, escutada.
+- Falta (parte 2): a mesa aberta — o vigia ainda lê a sala a cada 1 s; e o corpo da nuvem busca a cada 3 s enquanto está de pé.
+
 ## Hosting do app (oficial e teste, 08/12)
 - `firebase.json` (só ele tem `hosting`): alvo `app` = lafouch-2f6bd.web.app (oficial) e lafouch-teste.web.app (teste). O `predeploy` roda
   `tools/hosting-montar.py`, que monta `.hosting/` com o `www/` + o APK mais novo do canal + `apk/ultimo.json`; oficial só com `LF_HOSTING_OFICIAL=sim`.

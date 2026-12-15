@@ -213,10 +213,13 @@ ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 CORPO = tuple(casa.CORPOS)   # os robôs que têm corpo — a lista da casa, uma só (o mesmo corpo no PC e na nuvem)
 
 
+ACORDA = globals().get('ACORDA') or threading.Event()   # a escuta avisou: a volta da ponte começa agora (laco)
+
+
 def _pres(robo='argus'):
     T = _TOK.setdefault('_presenca', {})
     if 'proc' in T: T = _TOK['_presenca'] = {'argus': T}   # o estado de antes do molde (um só, do Argus) passa a ser o dele: nunca dois Node
-    return T.setdefault(robo, {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None})
+    return T.setdefault(robo, {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None, 'ouvindo': False, 'ha': False})
 
 
 def _ouve(p, P, log):
@@ -227,8 +230,12 @@ def _ouve(p, P, log):
         if 'presente' in o:
             if o['presente'] != P['presente']: log('presença: ' + ('o PC está presente' if o['presente'] else 'o PC saiu'))
             P['presente'] = o['presente'] is True
+        if 'ouvindo' in o:   # OS PEDIDOS NOVOS, AVISADOS (15/12): a escuta ao vivo da caixa de pedidos (presenca.mjs) — ligou/caiu dito uma vez
+            if (o['ouvindo'] is True) != bool(P.get('ouvindo')): log('pedidos: ' + ('a escuta ao vivo ligou — o PC só busca quando ela avisa' if o['ouvindo'] is True else 'a escuta ao vivo caiu — o PC volta a perguntar'))
+            P['ouvindo'] = o['ouvindo'] is True
+            if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
         if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
-    P['presente'] = P['nuvem'] = False
+    P['presente'] = P['nuvem'] = P['ouvindo'] = False
 
 
 def presenca(log, passe_atual, robo='argus', inicia=None):
@@ -786,7 +793,7 @@ def laco(CX, ff, log=print):
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
     # trabalhando nem conversando (plantao.atualiza_argus) — o recarregar no meio da volta saiu (14:13: quebrou uma conversa em curso)
     while True:
-        ciclo(CX, ff, log); time.sleep(espera())
+        ciclo(CX, ff, log); ACORDA.wait(espera()); ACORDA.clear()   # a volta seguinte: no prazo de sempre (os afazeres do PC) ou JÁ, se a escuta avisou
 
 
 def olhos_atende(log=print):
@@ -831,6 +838,9 @@ def ciclo(CX, ff, log):
     except Exception as e: log('conversas do PC (segue): %s' % str(e)[:200])
     if True:
         for robo in ROBOS_DA_PONTE:
+            P_ = _pres(robo)
+            if P_.get('ouvindo') and not P_.get('ha'): continue   # AVISADO (15/12): com a escuta viva e sem aviso, não há o que buscar (nenhuma leitura)
+            P_['ha'] = False   # (o aviso que chegar durante a busca marca de novo)
             try:
                 tok = cracha(robo)
                 for doc in novos(robo, tok):
@@ -841,7 +851,7 @@ def ciclo(CX, ff, log):
                         _EM_CURSO_TRAVA.acquire(); EM_CURSO['n'] += 1; _EM_CURSO_TRAVA.release()   # conta já: o plantão não recomeça antes de ela começar
                         threading.Thread(target=atende_pedido, args=(CX, doc, robo, ff, log, True), daemon=True).start()
                     else: atende_pedido(CX, doc, robo, ff, log)
-            except Exception as e: log('ponte (segue): %s' % str(e)[:200])
+            except Exception as e: P_['ha'] = True; log('ponte (segue): %s' % str(e)[:200])   # a busca falhou: o aviso continua valendo na próxima volta
 
 
 def atende_pedido(CX, doc, robo, ff, log=print, contada=False):

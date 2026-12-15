@@ -537,3 +537,6 @@
 
 ## o chat avisado pela nuvem (sem relógio)
 - [aprovada] proposta (2026-12-15 18:02 · ESBOCO) “Dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 18:02: "Pode fazer" — à proposta: a nuvem avisa o app quando a resposta do Argus chega, em vez de o app perguntar por tempo (1,5 s / 20 s).”
+
+## o Argus avisado (sem perguntar por tempo)
+- [aprovada] proposta (2026-12-15 18:08 · ESBOCO) “Dono 15/12 18:08: "Ah você fez aquele negócio do Argus não gastar mais?" · "Sim" — à proposta: o Argus ser avisado pelo canal ao vivo quando chega mensagem, em vez de perguntar à nuvem a cada 3 s / 15 s (e a sala a cada 1 s).”

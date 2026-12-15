@@ -5,6 +5,10 @@
 // Entra por stdin, uma linha JSON por vez: {"token": "<custom token do stellaPasse>"} (o crachá; a ponte manda um novo a cada renovação)
 // ou {"sai": true} (marca on:false e termina). Sai por stdout, uma linha JSON por vez: {"presente": true|false} · {"nuvem": true|false}
 // (o mesmo robô trabalhando na nuvem — a troca da mesa, B8) · {"erro": "..."}. stdin fechado (a ponte morreu) = termina; o servidor marca.
+// OS PEDIDOS NOVOS, AVISADOS (dono 15/12 18:08: o Argus não pergunta mais por tempo): no PC, este Node ESCUTA a caixa de pedidos do robô
+// (stellaPedidos: para = robô, estado = novo — a MESMA busca que a ponte fazia a cada 3 s / 15 s) e diz {"ouvindo": true, "pedidos": n}
+// a cada mudança; a ponte só busca quando n > 0. A escuta caiu (regra, crachá vencido) = {"ouvindo": false}: a ponte volta a perguntar
+// até o próximo crachá religar a escuta.
 import { createRequire } from 'node:module';
 import readline from 'node:readline';
 
@@ -13,6 +17,7 @@ const req = createRequire(String(MODS || '.').replace(/\/?$/, '/') + 'presenca.c
 const { initializeApp } = req('firebase/app');
 const { getAuth, signInWithCustomToken, connectAuthEmulator } = req('firebase/auth');
 const { getDatabase, ref, set, onDisconnect, onValue, serverTimestamp, connectDatabaseEmulator, goOffline } = req('firebase/database');
+const { getFirestore, collection, query, where, onSnapshot, connectFirestoreEmulator } = req('firebase/firestore');
 
 const diz = (o) => process.stdout.write(JSON.stringify(o) + '\n');
 const app = initializeApp({
@@ -20,8 +25,9 @@ const app = initializeApp({
   authDomain: 'lafouch-teste.firebaseapp.com', projectId: 'lafouch-teste',
   databaseURL: process.env.ARGUS_RTDB || 'https://lafouch-teste-default-rtdb.firebaseio.com',
 });
-const auth = getAuth(app), db = getDatabase(app);
+const auth = getAuth(app), db = getDatabase(app), fs = getFirestore(app);
 if (process.env.FIREBASE_AUTH_EMULATOR_HOST) connectAuthEmulator(auth, 'http://' + process.env.FIREBASE_AUTH_EMULATOR_HOST, { disableWarnings: true });
+if (process.env.FIRESTORE_EMULATOR_HOST) { const [h, p] = process.env.FIRESTORE_EMULATOR_HOST.split(':'); connectFirestoreEmulator(fs, h, Number(p)); }
 if (process.env.FIREBASE_DATABASE_EMULATOR_HOST) { const [h, p] = process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(':'); connectDatabaseEmulator(db, h, Number(p)); }
 
 const meu = ref(db, `presenca/${ROBO}/${ONDE}`);
@@ -43,8 +49,17 @@ async function marca() {
 }
 onValue(ref(db, '.info/connected'), (s) => { conectado = s.val() === true; if (conectado) marca(); else if (ultimo !== false) { ultimo = false; diz({ presente: false }); } });
 
+// a escuta dos pedidos novos (só o PC: o corpo da nuvem vive pouco e busca enquanto está de pé)
+let escuta = null;
+function ouve() {
+  if (escuta || ONDE !== 'pc') return;
+  escuta = onSnapshot(query(collection(fs, 'stellaPedidos'), where('para', '==', ROBO), where('estado', '==', 'novo')),
+    (s) => diz({ ouvindo: true, pedidos: s.size }),
+    (e) => { escuta = null; diz({ ouvindo: false, erro: 'pedidos: ' + e.message }); });   // religa no próximo crachá (entra)
+}
+
 async function entra(token) {
-  try { await signInWithCustomToken(auth, token); logado = true; await marca(); }
+  try { await signInWithCustomToken(auth, token); logado = true; ouve(); await marca(); }
   catch (e) { diz({ erro: 'crachá: ' + e.message }); }
 }
 async function sai() {
