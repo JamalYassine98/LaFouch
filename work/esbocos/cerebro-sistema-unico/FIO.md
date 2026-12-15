@@ -130,5 +130,107 @@ Eles estão escritos na própria Memória, e ela os entrega em toda conversa:
 
 ---
 
-## 4. CÉREBRO — a fazer
-## 5. ESCADA — a fazer
+## 4. CÉREBRO (`work/stella/cerebro`, sem a escada) — lido e analisado em 15/12
+
+33 arquivos · 3.036 linhas. Lidos por inteiro: `intelecto/` (porta, modelo, juncao, regua, o LEIA), `fonte/` (ferramentas, confere, caminhos), `ciclo.py`, `visao.py`. **Só os cabeçalhos** (o dono pausou a voz em 15/12): `voz/`, `ouvido/`, `intelecto/voz/` — cerca de 1.860 linhas que eu NÃO li por dentro.
+
+### O que cada peça é e para onde o fio vai
+- **`intelecto/porta.py`** — corta a frase em palavras, por extenso, a língua. Usam: a Memória (aprende, caderno, estudo), o vigia, a ponte.
+- **`intelecto/modelo.py`** — o Intelecto PEQUENO treinado (`gaveta`): diz de que situação é a frase, ou fica em dúvida. Usam: `aprende._do_intelecto` e `hesitou`, a escola.
+- **`intelecto/regua.py`** — LISTAS DE PALAVRAS que decidem: o peso da frase (simples · normal · pesado · muito), se "mexe no código", se o dono "mandou mexer", se a fala "anuncia um gesto", se é para olhar a tela dele. Usam: a Escada (o motor), o vigia (as mãos), a ponte (a tela do dono).
+- **`intelecto/juncao.py`** — monta a fala (um tratamento, um cumprimento, tira o "Conferido" à toa). Usam: `aprende.pronta` e o vigia.
+- **`fonte/ferramentas.py`** — as 8 ferramentas da conversa (onde_estou, memoria, casos, mudou_hoje, tela, botao, maos, confere_tela) e, à parte, a lista `OLHOS_FERRAMENTA` (os comandos para a sessão). O fio vai para a Memória (índice, aprende), o corpo (aparelho) e — para cima — `central/vigia.quem_sou`.
+- **`fonte/confere.py`** — "o que se afirma tem de estar na fonte" (a conversa, a ata) e a conferência da parte de cada olho (grava o resultado e ensina a Escada).
+- **`fonte/caminhos.py`** — o caminho até cada tela: o mapa vivo (na guarda) e, de reserva, os retratos.
+- **`ciclo.py`** — o que roda por motivo: os livros, a colheita, o resumo do dia, o Titan, o mapa vivo (pede um trabalho ao Argus no PC) e o estudo.
+- **`visao.py`** — acha, sem IA, onde a tela piscou, travou ou apagou num vídeo. Usa: o aparelho.
+
+### O que está repetido dentro do Cérebro (o que tem de virar UM)
+1. **Quem lê a frase — são 3 leitores decidindo ao mesmo tempo, e um 4º fora:**
+   - o treinado (`modelo.gaveta`): diz a situação;
+   - as listas do peso (`regua.peso`, `ficha`): dizem a força do motor;
+   - as listas dos gestos (`regua.TOQUE`, `ANUNCIA`, `VE_DONO`, `VIDEO_DONO`) e as da língua (`porta.lingua`): dizem se as mãos podem agir e em que língua falar;
+   - o Intelecto MAIOR (o gerador, na escola): ainda não ligado a nada.
+   A linha C dos planos (confirmada pelo dono): "o peso e o tipo têm de vir da leitura do Intelecto". Hoje vêm de lista de palavras.
+2. **Cortar a frase em palavras — 5 funções:** `intelecto.porta.palavras` · `fonte/confere.palavras` · `fonte/ferramentas._palavras` · `fonte/caminhos._n` · `memoria/indice.palavras`. O LEIA do Intelecto já marca: "a fazer: absorver as outras cópias".
+3. **As ferramentas do Argus — 2 listas para 2 Claudes:** `FERRAMENTAS` (o Claude da conversa: 8, quase todas só de ler) e `OLHOS_FERRAMENTA` (a sessão: 9 linhas de comando). O que um tem, o outro não tem.
+4. **Ferramentas que não existem em nenhuma das duas listas:** entregar um arquivo ou um desenho no chat do dono; ligar ou mostrar uma câmera. Por isso "me passe o circuito" e "ligue a câmera" não têm como ser feitos por ninguém.
+5. **Nomes iguais para coisas diferentes:** `confere.py` (a fonte × a voz), `aprende.py` (a memória × a voz), `estudo.py` (a memória × a voz), `porta.py` (5 arquivos).
+
+### Os fios que sobem (o cérebro chamando quem devia chamá-lo)
+- `fonte/ferramentas._onde_estou` → `central/vigia.quem_sou`.
+- `ciclo._mapa_vivo` → `central/trabalho.pede_local` (abre uma sessão no PC).
+- `intelecto/porta._nomes` → `central/quem`.
+- A Memória chama o Intelecto por dentro (ver a estrutura 3).
+
+### Juntar — o que deu e o que não deu
+- **Certo e já único:** a junção (uma), os caminhos (o mapa vivo), a conferência "tem fonte", a Visão.
+- **Para juntar:** os leitores da frase num Intelecto só (o que hoje é lista passa a ser leitura); as 5 funções de palavras; as 2 listas de ferramentas em uma, para um Argus só — com as que faltam (entregar no chat, a câmera).
+- **Nenhum código foi mexido.**
+
+---
+
+## 5. ESCADA (`work/stella/cerebro/escada.py`) — lida e analisada em 15/12
+
+1 arquivo · 744 linhas · 61 funções. Lido por inteiro.
+
+### O que há dentro e para onde o fio vai
+- **Os degraus e os preços** (`PADRAO`, `custo`): Groq, Haiku, Sonnet, Opus.
+- **O bolso** (`bolso`, `plano_livre`, `plano_cheio`, `anota_plano`): o plano da semana → os créditos do mês → a reserva só em emergência. Usa as cotas. **Certo e único** (o `trabalho.py` pergunta aqui).
+- **O 1º Claude mora AQUI:** `_sessao`, `_abre`, `_manda`, `_pelo_plano`. Abre o Claude Code na pasta vazia `~/.stella/pensa`, só com a ferramenta de ler, 6 voltas, e apaga a conversa depois de cada pergunta.
+- **Falar com um degrau** (`_pergunta_degrau`): o Groq, o Claude pela chave, ou o Claude pelo plano.
+- **A saúde dos degraus** (`doente`, `falhou`, `acertou`): 3 falhas = 10 min fora, guardado na nuvem.
+- **A porta dos usos** (`USO`, `pensa`): conversa = Groq · dentro = Haiku e depois Groq · estudo = Haiku, Sonnet, Opus.
+- **A conversa** (`decide`, `soma`, `rota`, `sobe`): o Groq responde; sem certeza, sobe ao Claude no degrau de menor gasto esperado; quem sobe recebe o rascunho de baixo.
+- **O motor da sessão** (`modelo_sessao`): simples = Haiku · normal e pesado = Sonnet · mexe em código = Opus. Usa: `trabalho.py`, a ponte (o olho na mesa).
+- **O que ela aprende** (`placar`, `chance`, `anota_olho`, `anota_dono`, `anota_pc`, as amostras): guarda no placar da escola.
+- O fio de ENTRADA: `pede_stella.conversa`, o vigia, o trabalho, o estudo, a ata, o ciclo, a conferência das partes. O fio de SAÍDA: as cotas, a guarda, o placar da escola, a régua do Intelecto.
+
+### Onde ela foge do conceito do dono
+O conceito (15/12 11:00–11:03): "Se a ferramenta é suficiente, usa a ferramenta. Se é algo que o Groq dá conta, usa Groq. Se não tem Groq, usa Haiku. Se for mais difícil, Sonnet → Opus." E: "Não é que não resolve" — é escolher certo de primeira.
+
+1. **A escada não conhece as ferramentas.** Quem decide "ferramenta, conversa ou sessão" é `pede_stella._segue_a_memoria` (estrutura Argus), pela marca da Memória. A decisão está partida em 4 lugares: a marca na ficha (`aprende.resolve_de`) · `_segue_a_memoria` · `escada.decide`/`soma` · e o próprio motor amarrado, que pode escrever "chama a sessão".
+2. **Ela foi feita para tentar e subir**, não para escolher certo: o motor diz a própria "certeza" (mínimo 0,7); sem certeza, sobe; uma em cada 10 frases experimenta o degrau de baixo; 10% do que o Groq resolve e 10 a 30% do que um degrau pago resolve vão ao degrau de cima conferir, por trás. Isso gasta sem o dono ter pedido.
+3. **Há 2 escolhedores de motor** com lógicas diferentes: `rota` (a conversa: pelo menor gasto esperado) e `modelo_sessao` (a sessão: por uma tabela que só sobe). O comentário diz "UMA ESCADA SÓ".
+4. **O peso da frase vem de lista de palavras** (`regua.peso`): "código", "por que", "explica", "compara"…
+5. **O cabeçalho está velho:** ainda diz "pagos, conta da LOJA"; hoje o plano é da conta pessoal e a loja é a reserva.
+
+### O que está repetido (o que tem de virar UM)
+- **Os dois jeitos de abrir o Claude:** `escada._pelo_plano` (o amarrado) e `trabalho._lanca` (o inteiro). É um Argus só: um jeito de abrir, que nasce leve e consulta a memória.
+- **Os dois escolhedores** (`rota` e `modelo_sessao`) → um.
+- **A decisão do que resolve** (4 lugares) → um lugar, na Escada, com a ordem do dono: ferramenta → Groq → Haiku → Sonnet → Opus.
+
+### Juntar — o que deu e o que não deu
+- **Certo e já único:** o bolso (plano → créditos → reserva), a saúde dos degraus, o placar.
+- **Nenhum código foi mexido.**
+
+---
+
+## O QUE AS CINCO ANÁLISES MOSTRAM JUNTAS
+
+**Onde nasce cada reclamação do dono (com o endereço):**
+| O que ele vê | Onde está escrito |
+|---|---|
+| "Isso não é comigo, senhor" | `memoria/caderno/BASE.md` (seção argus) e o texto de `pede_stella.conversa` |
+| "Não está nas minhas ferramentas" | `pede_stella.conversa`: "o que não está lá, você não faz" |
+| "Pergunte de novo que eu chamo" | `pede_stella.conversa`, a frase fixa posta quando ele promete e não chama |
+| "A ESBOCO conferiu, senhor" (o nome antigo) | `central/vigia.fala_do_olho` + as páginas 07 e 09 de `memoria/conhecimentos` |
+| Chama a sessão e não entrega nada | `central/vigia.OLHO_TAREFA`: "ache um fato, não mude nada, 2 frases" |
+| Não manda o desenho, não liga a câmera | não existe ferramenta para isso em lugar nenhum |
+| Dois Claudes | `escada._pelo_plano` (o amarrado) e `central/trabalho._lanca` (o inteiro) |
+| Demora e gasta | o inteiro nasce com "LEIA UMA VEZ, para tudo" (`trabalho.instrucao`) e a conferência obrigatória |
+
+**O que já é um só e está certo (não mexer):** a casa (os endereços e as listas) · a guarda · as cotas · o bolso do plano · o atendimento (`vigia.atende`) · a conversa com o caso dentro · os planos · o corpo (`aparelho.fila`/`pede`) · o conferente do Argus · a junção.
+
+**O que tem de virar um (a lista inteira, sem ordem decidida — a ordem é do dono):**
+1. Os 2 Claudes → um Argus, que nasce leve e consulta a memória.
+2. Os 6 textos que mandam numa sessão + o texto da conversa → um.
+3. "Quem o Argus é e o que pode" (5 lugares) → um.
+4. As 2 listas de ferramentas → uma, com as que faltam.
+5. A decisão do que resolve (4 lugares) e os 2 escolhedores de motor → a Escada.
+6. Os leitores da frase (o treinado, as listas, o maior) → o Intelecto, na frente da Memória.
+7. Os conceitos antigos nas páginas da Memória (BASE.md, 01, 07, 09) → saem.
+8. "Onde fica cada tela" (3) · cortar em palavras (5) · chamar a sessão (2) · a sessão na nuvem (3) · as caixas de pedidos (4).
+
+**O que eu NÃO li por dentro:** a voz e o ouvido (~1.860 linhas), o motor do conferente (li os nomes e os fios, não cada função), `presenca.mjs`, o escudinho e a maior parte do `treina.py`.
+**Nada foi mexido no código, nada foi testado.** A memória não foi tocada.
