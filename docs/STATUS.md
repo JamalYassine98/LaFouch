@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | tirar a ponte F3 (em_aberto) | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
