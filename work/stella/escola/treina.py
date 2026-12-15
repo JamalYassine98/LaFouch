@@ -398,7 +398,8 @@ def cresce(modelo, largura=256):
     camadas = nn.ModuleList()
     for c in modelo[0].auto_model.encoder.layer:
         c.output = Camada(c.output); camadas.append(c.output)
-    for nome, p_ in camadas.named_parameters(): p_.requires_grad = not nome.startswith('saida.')
+    for c in camadas:   # só as camadas novas aprendem (a saída antiga de cada camada continua parada)
+        for p_ in (*c.desce.parameters(), *c.sobe.parameters()): p_.requires_grad = True
     return camadas
 
 
