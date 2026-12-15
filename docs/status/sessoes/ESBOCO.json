@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a dúvida do Intelecto resolvida na mesma chamada da escada",
- "arquivos": [
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/memoria"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797306799.3996863,
+   "r": "A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram."
+  },
   {
    "t": 1797306237.6673188,
    "r": "A Stella mora em D:\\LaFouch\\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\\Stella apagada com o sim do dono (00:43). A pasta C:\\Users\\jamal\\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono."
@@ -41,10 +42,6 @@
   {
    "t": 1797267390.7341423,
    "r": "Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)"
-  },
-  {
-   "t": 1797267210.308576,
-   "r": "0b: mensagens seguidas (ponte + app v712) — falta o teste do dono"
   }
  ],
  "leu": 1797300591.5500655,

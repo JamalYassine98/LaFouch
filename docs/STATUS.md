@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a dúvida do Intelecto resolvida na mesma chamada da escada | work/stella/robos/argus/motor/pede_stella.py, work/stella/memoria |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 00:53 — ESBOCO: A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram.
 - 15/12 00:43 — ESBOCO: A Stella mora em D:\LaFouch\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\Stella apagada com o sim do dono (00:43). A pasta C:\Users\jamal\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono.
 - 15/12 00:23 — ESBOCO: Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22).
 - 15/12 00:06 — ESBOCO: Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22.
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 14:49 — ESBOCO: 0c: 1 atualização única · 2 Argus olho pela sala · 3 corpo + limpeza da mesa velha · 4 olhar a tela do dono (v714) · 5 F4 material · 6 D · 7 G2 — testes do dono no final
 - 14/12 14:13 — ESBOCO: 0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono
 - 14/12 13:56 — ESBOCO: Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)
-- 14/12 13:53 — ESBOCO: 0b: mensagens seguidas (ponte + app v712) — falta o teste do dono
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
