@@ -1,7 +1,7 @@
 {
- "nome": "5.86.30",
+ "nome": "5.86.31",
  "notas": [
-  "A mesa lê só o que é novo: as ordens e as mensagens deixam de ser relidas inteiras a cada 2 segundos (menos gasto na nuvem)."
+  "A mesa em segundo plano: com o app novo instalado (APK), o teste segue com o LaFouch Teste fora da frente ou a tela apagada, até você tocar em Parar o teste."
  ],
- "build": 726
+ "build": 727
 }

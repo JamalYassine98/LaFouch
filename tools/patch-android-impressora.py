@@ -12,7 +12,7 @@ os.makedirs(pkg, exist_ok=True)
 shutil.copy('android-extra/LfPrinterPlugin.java', os.path.join(pkg, 'LfPrinterPlugin.java'))
 shutil.copy('android-extra/LfSharePlugin.java', os.path.join(pkg, 'LfSharePlugin.java'))  # v427: compartilhar direto no app
 shutil.copy('android-extra/LfInstallPlugin.java', os.path.join(pkg, 'LfInstallPlugin.java'))  # S334: instalar o APK novo de dentro do app
-for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfOuvePlugin.java', 'LfTelaPlugin.java', 'LfTelaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo · 14/12: a sua tela ao vivo (LfTela)
+for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfOuvePlugin.java', 'LfTelaPlugin.java', 'LfTelaServico.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo · 14/12: a sua tela ao vivo (LfTela)
     shutil.copy('android-extra/' + f, os.path.join(pkg, f))
 
 # MainActivity: registerPlugin antes do super.onCreate
@@ -50,6 +50,10 @@ if 'LfTelaPlugin' not in s:  # 14/12 (aprovado 13/12 15:25/16:16): a sua tela ao
     s = s.replace('registerPlugin(LfOuvePlugin.class);', 'registerPlugin(LfOuvePlugin.class);\n        registerPlugin(LfTelaPlugin.class);', 1)
     open(ma, 'w').write(s)
 assert 'registerPlugin(LfTelaPlugin.class)' in s, 'MainActivity sem o LfTela'
+if 'LfMesaPlugin' not in s:  # 15/12 (dono 15:15 e 17:14): a mesa aberta em segundo plano — o serviço que mantém o app acordado, só o LaFouch Teste chama
+    s = s.replace('registerPlugin(LfTelaPlugin.class);', 'registerPlugin(LfTelaPlugin.class);\n        registerPlugin(LfMesaPlugin.class);', 1)
+    open(ma, 'w').write(s)
+assert 'registerPlugin(LfMesaPlugin.class)' in s, 'MainActivity sem o LfMesa'
 
 # Permissões
 mf = os.path.join(andr, 'app/src/main/AndroidManifest.xml')
@@ -68,6 +72,8 @@ perms = [
     '<uses-feature android:name="android.hardware.microphone" android:required="false" />',
     '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',  # 14/12: a sua tela ao vivo (o serviço que grava, LfTelaServico)
     '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />',  # o Android 14 exige o tipo do serviço
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />',  # 15/12: a mesa aberta em segundo plano (LfMesaServico)
+    '<uses-permission android:name="android.permission.WAKE_LOCK" />',  # o processador acordado enquanto a mesa vive (a tela pode apagar)
 ]
 add = [p for p in perms if re.search(r'android:name="([^"]+)"', p).group(1) not in m]
 if add:
@@ -78,6 +84,13 @@ if 'LfTelaServico' not in m:
     m = m.replace('</application>', '    <service android:name=".LfTelaServico" android:exported="false" android:foregroundServiceType="mediaProjection" />\n    </application>', 1)
     open(mf, 'w').write(m)
 assert 'LfTelaServico' in m, 'manifesto sem o serviço da tela'
+# 15/12: o serviço da mesa aberta em segundo plano (tipo "uso especial": o Android 14 pede o tipo e a frase do para quê)
+if 'LfMesaServico' not in m:
+    m = m.replace('</application>', '    <service android:name=".LfMesaServico" android:exported="false" android:foregroundServiceType="specialUse">\n'
+                  '            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="mesa de teste do laboratorio: o app segue cumprindo as ordens do teste com a tela em segundo plano" />\n'
+                  '        </service>\n    </application>', 1)
+    open(mf, 'w').write(m)
+assert 'LfMesaServico' in m, 'manifesto sem o serviço da mesa'
 # v427: o app pode ver se WhatsApp Business, WhatsApp e Instagram estão instalados (Android 11+)
 if '<queries>' not in m:
     q = '<queries>\n        <package android:name="com.whatsapp.w4b" />\n        <package android:name="com.whatsapp" />\n        <package android:name="com.instagram.android" />\n        <intent>\n            <action android:name="android.speech.RecognitionService" />\n        </intent>\n    </queries>\n    '

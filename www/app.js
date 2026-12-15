@@ -1377,8 +1377,18 @@
   // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
   // a mesa aberta fica guardada (S.tvMesa: o código, até quando vale e o estado) a cada mudança; ao abrir de novo, o app volta para ela
   // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
+  // A MESA EM SEGUNDO PLANO (dono 15/12 15:15 e 17:14): enquanto a mesa vive, o serviço "Mesa aberta" do Android (LfMesa, android-extra)
+  // mantém o app acordado — fora da frente ou com a tela apagada a ronda segue lendo as ordens; acabou a mesa (Parar o teste, fechada,
+  // terminada), o serviço sai. Um lugar só: quem diz se a mesa vive é o tvGuarda. APK sem o LfMesa (o de antes): não faz nada.
+  var tvServ = null;
+  function tvServico(liga) {
+    if (tvServ === liga) return; tvServ = liga;
+    var C = window.Capacitor, M = C && C.Plugins && C.Plugins.LfMesa;
+    if (M && M.liga) (liga ? M.liga() : M.desliga()).catch(function () {});
+  }
   function tvGuarda() {
     var viva = (TV.estado === 'esperando' || TV.estado === 'testando') && TV.codigo;
+    tvServico(!!viva);
     // as ordens JÁ CUMPRIDAS fazem parte da mesa que sobrevive (15/12, achado na mesa ao atualizar para a v724: o "lido" morava só na
     // memória — o app reiniciava e REFAZIA todas as ordens da sala, uma a uma, inclusive na tela do dono)
     var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '', lidas: Object.keys(tvLido || {}) } : null;
@@ -1389,7 +1399,7 @@
     if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
     // volta sabendo o que já cumpriu; mesa guardada por uma versão de antes (sem a lista) = não sabe: nada do que já está na sala é refeito
     if (m.lidas) { tvLido = {}; m.lidas.forEach(function (k) { tvLido[k] = 1; }); } else tvLido = null;
-    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
+    Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvServico(true); tvFaixa(); chatDesenha();
     tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
   function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn) tvJn.fecha(true); if (TV.estado !== 'testando') { tvOlhoSai(); TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} }; } cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
@@ -3081,9 +3091,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 726;
+  var APP_BUILD = 727;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.30'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.31'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
