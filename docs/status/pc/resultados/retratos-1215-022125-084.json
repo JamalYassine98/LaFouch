@@ -1,0 +1,22 @@
+{
+ "id": "retratos-1215-022125-084",
+ "papel": "RETRATOS",
+ "quem": "chat",
+ "commit": "ed05e4dbde28f870bc345e26f788c801e3eeeae4",
+ "ramo": "pc/retratos/retratos-1215-022125-084",
+ "pedido_em": "2026-12-15 02:21:25",
+ "comeco": "2026-12-15 02:22:27",
+ "onde": "pc",
+ "argus": [
+  "retratos-1215-022125-084"
+ ],
+ "continua": "ab0813c5-a429-487c-822c-775cd93816e3",
+ "sessao": "continua (4 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "retratos-1215-022125-084": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
