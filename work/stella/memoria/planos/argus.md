@@ -457,6 +457,7 @@
 - [decidida] princípio (15/12 13:35 · dono) “O circuito tem que ser a referência de como o código vai ficar organizado pq agora o código é uma bagunça” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
 - [decidida] correção (15/12 13:58 · dono) “Do que adianta eu aprovar se você é quem vai usar? Você é o cara que ta espalhando tudo e depois nunca encontra onde ficam as coisas” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
 - [esboço] como-fazer (15/12 14:0x · sessão ESBOCO) “work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md (o sistema inteiro pelo circuito: cada arquivo na sua caixa, o que está no lugar e o que está fora — a referência antes de criar ou mover qualquer arquivo)”
+- [vale] correção (15/12 14:13 · dono) “Menos textos, mais organização por favor” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
 
 ## os problemas do Argus vistos no celular em 15/12
 - [ideia] correção (15/12 01:34 · dono) “Olha como retratos é uma imagem estática e bugada  [o print: a câmera ampliada do Retratos mostrando uma foto parada; a caixa amarela tracejada fora do lugar da barra "Chame pelo nome…"; o cartão "Retratos achou: caixa em volta de "Chame pelo nome…" sobra (está no app, não está no retrato)" por cima]” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)

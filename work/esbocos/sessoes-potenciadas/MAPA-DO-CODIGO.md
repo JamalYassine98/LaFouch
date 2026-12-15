@@ -7,6 +7,8 @@
 
 **Como usar (toda sessão, antes de criar ou mexer em qualquer arquivo de work/stella):** ache aqui a CAIXA do circuito a que a coisa pertence; ela mora na pasta dessa caixa e em nenhum outro lugar. Não há caixa = perguntar ao dono, nunca criar pasta nova. Organizar = tirar as linhas "FORA DO LUGAR", uma por vez (o método: work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md).
 
+**O MÉTODO DE CADA ARRUMAÇÃO (dono 15/12 14:18, as palavras dele):** "Para cada arrumação que você fizer: Você estuda o código - estuda para onde ele vai - o que ele aponta - o que ele é e faz - junta as pontas soltas - tira código morto quando tiver certeza - e testa cada mudança que fizer no laboratório"
+
 **O que é organizado (definição confirmada pelo dono, 13:04 "Exato"):** 1 cada coisa existe uma vez só · 2 o lugar diz o que a coisa é · 3 um caminho só para cada pedido · 4 nada sobra · 5 dá para dizer onde fica sem procurar.
 
 **Medido por programa em 15/12 13:36:** 153 arquivos de código · 19.337 linhas · 1.373 funções · 104 provas, em work/stella.
