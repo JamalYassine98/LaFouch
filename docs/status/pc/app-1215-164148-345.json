@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-164148-345",
+ "papel": "APP",
+ "tarefa": "PUBLICAR NO TESTE a v726 do app. NÃO mexa em código: já está no ramo app/atualiza-ao-vivo (enviado). Faça só: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . Responda só 'disparo enviado' ou o erro do comando. Não escreva número de versão na resposta. NUNCA o oficial.",
+ "commit": "9b86c03c961fabe4b57512774368b598f871968d",
+ "quem": "APP",
+ "em": "2026-12-15 16:41:48",
+ "modelo": "haiku"
+}
