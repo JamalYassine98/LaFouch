@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o Intelecto maior: medir o gerador pequeno (Gemma 4 E4B) no PC, com frases da escola — só medida, nada no projeto | — |
 
 ## Fila
 
