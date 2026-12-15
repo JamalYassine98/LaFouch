@@ -533,3 +533,4 @@
 
 ## publicação na loja por engano 15/12
 - [espera] proposta (2026-12-15 17:32 · ESBOCO) “Dono 15/12 17:29: "Eu sem querer publiquei no main em vez de teste" · 17:32: "Ficou verde e depois eu exclui o workflow". A rodada publicar-nuvem (functions) foi para a LOJA REAL com o functions/ do main, que traz o pacote do cupom (em pausa desde 27/11), o destaque das avaliações e as portas da Stella/mesa. Conferido no código pela ESBOCO: o app oficial emite o cartão Próxima compra sem "venda" (a nuvem nova recusa); telefones guardados no formato antigo não foram convertidos. Voltar ou ficar: decisão do dono.”
+- [decidida] proposta (2026-12-15 17:38 · ESBOCO) “Dono 15/12 17:38: "Sinceramente não não esquenta, pq o app esta incompleto, por isso estamos no laboratório de testes" — a loja fica com as funções do main; não voltar ao estado de 28/11.”
