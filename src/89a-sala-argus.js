@@ -47,10 +47,10 @@
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
-      : c.e === 'pc' ? '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'
+      : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no aparelho dele = o vídeo; sem ele, a frase
       : n && saVideo(n) ? saVideo(n) : n && saFotoOlho(n) ? '<img alt="" src="' + saFotoOlho(n) + '">' : '<span class="saLivre">' + ICO_OLHO + '</span>';   // o vídeo de verdade; a foto de reserva
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
-      : c.e === 'pc' ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
+      : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
       : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
     return '<button type="button" class="' + k + '" ' + act + '><span class="saTela">' + tela + '</span>' + et + '</button>';
   }
@@ -134,7 +134,8 @@
     var el = $('v-argcam');
     if (!el || S.view !== 'argcam') return;
     var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
-    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : 'livre') + '</span></div>' +
+    var pc = !o.tela && olhoEstado(SA_NOMES[o.n - 1][0]);   // fora da rodada: o que o olho faz no aparelho dele (o vídeo mostra)
+    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (o.tela ? ((o.estado === 'at' || o.estado === 'al') ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : pc && pc.e === 'pc' ? esc(pc.faz || pc.diz) : 'livre') + '</span></div>' +
       '<div class="saCam' + (o.estado === 'at' || o.estado === 'al' ? ' at' : '') + '"><span class="saTela">' + (saVideo(o.n) ? saVideo(o.n) : saFotoOlho(o.n) ? '<img alt="" src="' + saFotoOlho(o.n) + '">' + saZona(o.n) : o.tela ? '' : '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
     if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
@@ -157,12 +158,14 @@
     if (!el || S.view !== 'argfotos') return;
     var r = saRodada(), av = r && r.aviso, k = S.saFt === 'cmp' ? 'cmp' : 'um', i = S.saFi ? 1 : 0;
     if (!av) { el.innerHTML = '<div class="top"><div><h1>Fotos do aviso</h1></div></div><div class="note n-ok">o aviso já foi resolvido</div>'; return; }
-    var A = saUrl(av.fotos.agora), B = saUrl(av.fotos.aprovado), z = av.zona ? '<span class="saZona" style="top:' + av.zona.t + '%;height:' + av.zona.h + '%;left:' + av.zona.l + '%;right:' + av.zona.r + '%"></span>' : '';
+    // a zona no lugar exato DE CADA FOTO (dono 15/12 01:34: a caixa fora do lugar — uma zona só, medida no retrato, desenhada na de agora):
+    // o PC manda a da foto de agora (zona) e a do retrato (zona_aprovado); cada foto leva a dela
+    var A = saUrl(av.fotos.agora), B = saUrl(av.fotos.aprovado), zz = function (q) { return q ? '<span class="saZona" style="top:' + q.t + '%;height:' + q.h + '%;left:' + q.l + '%;right:' + q.r + '%"></span>' : ''; }, z = zz(av.zona), zb = zz(av.zona_aprovado);
     var h = '<div class="top"><div><h1>Fotos do aviso</h1></div></div><div class="ctLados" role="tablist">' + [['um', 'Uma de cada vez'], ['cmp', 'Comparar arrastando']].map(function (x) {
       return '<button type="button" class="seg' + (k === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (k === x[0]) + '" data-act="saFt" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
-    if (k === 'um') h += '<div class="saVf" data-act="saFi" data-id="' + (1 - i) + '"><span class="saIn"><img alt="" src="' + (i ? B : A) + '">' + z + '</span><span class="saEt2' + (i ? ' ok' : '') + '">' + (i ? 'Aprovado' : 'Agora') + '</span></div>' +
+    if (k === 'um') h += '<div class="saVf" data-act="saFi" data-id="' + (1 - i) + '"><span class="saIn"><img alt="" src="' + (i ? B : A) + '">' + (i ? zb : z) + '</span><span class="saEt2' + (i ? ' ok' : '') + '">' + (i ? 'Aprovado' : 'Agora') + '</span></div>' +
       '<div class="saPts"><i class="' + (i ? '' : 'on') + '"></i><i class="' + (i ? 'on' : '') + '"></i></div>';
-    else h += '<div class="saVf saCmp" style="--x:' + (S.saFx || 60) + '%"><span class="saIn"><img alt="" src="' + A + '"><span class="saCima"><img alt="" src="' + B + '"></span>' + z + '</span><span class="saDv"><b>‹ ›</b></span><span class="saEt2">Agora | Aprovado</span></div>';
+    else h += '<div class="saVf saCmp" style="--x:' + (S.saFx || 60) + '%"><span class="saIn"><img alt="" src="' + A + '">' + z + '<span class="saCima"><img alt="" src="' + B + '">' + zb + '</span></span><span class="saDv"><b>‹ ›</b></span><span class="saEt2">Agora | Aprovado</span></div>';
     el.innerHTML = h;
     var c = el.querySelector('.saCmp');
     if (c) c.onpointerdown = function (e) {   // arrastar a linha: à esquerda a foto de agora, à direita o retrato aprovado

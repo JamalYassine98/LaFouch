@@ -1,7 +1,7 @@
 {
- "nome": "5.86.21",
+ "nome": "5.86.22",
  "notas": [
-  "As Conversas não somem mais quando o app reinicia, e a resposta que o robô ainda estava pensando continua chegando."
+  "As câmeras dos olhos mostram o trabalho ao vivo; a zona amarela no lugar certo de cada foto."
  ],
- "build": 717
+ "build": 718
 }

@@ -102,6 +102,9 @@
   function saVsGarante(r) {
     var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
     var amp = S.view === 'argcam' && (SA_NOMES[(S.saVez || 1) - 1] || [])[0]; if (amp && quem.indexOf(amp) < 0) quem.push(amp);
+    // OS OLHOS COM CORPO (dono 15/12 01:37: "os olhos funcionando"): o olho que trabalha no APARELHO dele no PC (stellaMaquinas/pc, olhos)
+    // também é filmado — a câmera dele mostra o trabalho ao vivo, não só a frase; sem o aparelho aberto o PC não responde e fica a frase
+    Object.keys(S.olhosPC || {}).forEach(function (id) { if (saN(id) && quem.indexOf(id) < 0) quem.push(id); });
     Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
     quem.forEach(function (id) {
       var v = SA_VS[id];
