@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-015439-423",
+ "papel": "APP",
+ "tarefa": "Publicar no TESTE o pacote 'os olhos vivos' (o dono quer testar agora). git apply e cp para fora da pasta pedem aprovação: faça assim, na SUA pasta deste pedido: 1) LEIA work/esbocos/olhos-vivos/mudanca.patch e ESBOCO.md (Read) e guarde o conteúdo  2) git fetch origin app/atualiza-ao-vivo  3) git checkout -B olhos-vivos origin/app/atualiza-ao-vivo (90fd48d20, v717)  4) faça as MESMAS mudanças do patch com a ferramenta Edit em src/89a-sala-argus.js e src/89b-sala-argus-vivo.js (são 6 trocas pequenas; nada a mais)  5) node --check nos 2  6) lafouch-v718 no www/sw.js + a linha em docs/novidades.json ('as câmeras dos olhos mostram o trabalho ao vivo; a zona amarela no lugar certo de cada foto')  7) commit  8) git push origin HEAD:app/atualiza-ao-vivo (sem forçar)  9) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo e acompanhar até terminar. Não esqueça a conferência confere.py parte. No fim: a versão publicada.",
+ "commit": "654773653f2413d56776207bfef4c88262d3143f",
+ "quem": "APP",
+ "em": "2026-12-15 01:54:39",
+ "modelo": "sonnet"
+}
