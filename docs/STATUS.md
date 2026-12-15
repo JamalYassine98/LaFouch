@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Argus: o 'Conferido, senhor.' sem conferência vira ordem à sessão (o print do dono 12:41) | work/stella/cerebro/intelecto/juncao.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 

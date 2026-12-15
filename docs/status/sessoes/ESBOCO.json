@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus: o 'Conferido, senhor.' sem conferência vira ordem à sessão (o print do dono 12:41)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/juncao.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797348965.3498828,
