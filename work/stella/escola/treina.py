@@ -423,6 +423,30 @@ def aula(nome='', log=print):
     log('A PROVA DA AULA "%s": ' % a.get('aula') + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
 
 
+def sondagem(log=print):
+    """A SONDAGEM DO NÍVEL (dono 15/12 08:26, "como sabemos o nível de escolaridade de uma criança?"): LIVRO FECHADO — o gerador recebe SÓ o pedido
+    de cada tarefa, nenhuma aula, nenhuma dúvida respondida. Cinco degraus (escola/intelecto/sondagem.json): 1 ler · 2 entender o enunciado (a mesma
+    tarefa de 3 jeitos) · 3 palavras sem definição · 4 a frase · 5 o sentido. Só MEDE. O boletim: por língua e por degrau, a nota e a resposta de cada
+    frase; o nível dele é o último degrau em que acerta tudo. Uso: treina.py sondagem"""
+    S = json.load(open(casa.escola('intelecto', 'sondagem.json'), encoding='utf-8'))
+    limpa = lambda x: casa.sem_acento(str(x if x is not None else '').lower()).strip(' .,!?¿¡"')
+    certo = lambda r, g: (r == g) if isinstance(g, int) else (limpa(g) in limpa(r).split() if len(limpa(g).split()) == 1 and not isinstance(r, int) and limpa(g) not in ('pergunta', 'ordem', 'afirmacao') else limpa(r) == limpa(g))
+    R = []
+    with _gerador_ligado(log) as anota:
+        for t in S['tarefas']:
+            for q in sorted(t['itens'], key=lambda q: q['lingua']):
+                f, seg, n, tm = anota(t['pedido'][q['lingua']], q['frase'], t['formulario'], 60)
+                ok = certo(f.get('resposta'), q['gabarito'])
+                R.append({'degrau': t['degrau'], 'tarefa': t['tarefa'], 'lingua': q['lingua'], 'frase': q['frase'], 'gabarito': q['gabarito'], 'resposta': f, 'certo': ok, 's': seg})
+                log('%s degrau %d · %s · %s → %s (esperado: %s)' % ('CERTO ' if ok else 'ERRADO', t['degrau'], t['tarefa'], q['frase'], json.dumps(f, ensure_ascii=False)[:120], q['gabarito']))
+    boletim = {lg: {d: '%d/%d' % (sum(r['certo'] for r in R if r['lingua'] == lg and r['degrau'] == d), sum(r['lingua'] == lg and r['degrau'] == d for r in R)) for d in sorted({r['degrau'] for r in R})} for lg in ('pt', 'es')}
+    por_tarefa = {'%s · %s' % (r['degrau'], r['tarefa']): '' for r in R}
+    for k in por_tarefa: por_tarefa[k] = {lg: '%d/%d' % (sum(r['certo'] for r in R if '%s · %s' % (r['degrau'], r['tarefa']) == k and r['lingua'] == lg), sum('%s · %s' % (r['degrau'], r['tarefa']) == k and r['lingua'] == lg for r in R)) for lg in ('pt', 'es')}
+    res = {'boletim_por_degrau': boletim, 'por_tarefa': por_tarefa, 'linhas': R}
+    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'sondagem-%s.json' % time.strftime('%Y%m%d-%H%M'), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('A SONDAGEM: ' + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
+
+
 def gerador(log=print, por_categoria=4, porta=8137):
     """A MEDIDA DO GERADOR PEQUENO (dono 15/12 05:35 "vamos de gerador pequeno"; 06:05 "Sim"): o candidato a Intelecto maior — um modelo que LÊ
     e INTERPRETA em vez de decorar — lê frases NUNCA VISTAS da colheita (as mesmas guardadas do exame) e preenche a FICHA da frase (o plano de
@@ -639,6 +663,7 @@ if __name__ == '__main__':
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['gerador']: gerador(); sys.exit()
     if a[:1] == ['aula']: aula(a[1] if len(a) > 1 else ''); sys.exit()
+    if a[:1] == ['sondagem']: sondagem(); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
     if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()

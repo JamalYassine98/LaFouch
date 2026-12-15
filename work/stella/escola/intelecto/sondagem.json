@@ -1,0 +1,577 @@
+{
+ "_sobre": "A SONDAGEM (dono 15/12 08:26: 'como sabemos o nível de escolaridade de uma criança?'): LIVRO FECHADO — o gerador recebe só o pedido, sem nenhuma aula. Cinco degraus: 1 ler · 2 entender o enunciado (a mesma tarefa pedida de 3 jeitos) · 3 palavras sem definição · 4 a frase · 5 o sentido. Frases novas (nenhuma das provas das aulas). Mede, não ensina; não responde dúvida. O boletim: por língua e por degrau, até onde acerta tudo sozinho. Sentido: as opções do formulário estão em português nas duas línguas (a escolha é do significado).",
+ "tarefas": [
+  {
+   "degrau": 1,
+   "tarefa": "língua",
+   "pedido": {
+    "pt": "Em que língua está escrita a frase?",
+    "es": "¿En qué lengua está escrita la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "enum": [
+       "português",
+       "espanhol"
+      ]
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "o motoboy chegou atrasado",
+     "gabarito": "português"
+    },
+    {
+     "lingua": "pt",
+     "frase": "preciso trocar a lente",
+     "gabarito": "português"
+    },
+    {
+     "lingua": "es",
+     "frase": "el motoboy llegó atrasado",
+     "gabarito": "espanhol"
+    },
+    {
+     "lingua": "es",
+     "frase": "necesito cambiar la lente",
+     "gabarito": "espanhol"
+    }
+   ]
+  },
+  {
+   "degrau": 1,
+   "tarefa": "quantas palavras",
+   "pedido": {
+    "pt": "Quantas palavras tem a frase?",
+    "es": "¿Cuántas palabras tiene la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "Marta abriu a loja",
+     "gabarito": 4
+    },
+    {
+     "lingua": "pt",
+     "frase": "hoje vendemos dois estojos",
+     "gabarito": 4
+    },
+    {
+     "lingua": "es",
+     "frase": "Marta abrió la tienda",
+     "gabarito": 4
+    },
+    {
+     "lingua": "es",
+     "frase": "hoy vendimos dos estuches",
+     "gabarito": 4
+    }
+   ]
+  },
+  {
+   "degrau": 1,
+   "tarefa": "última palavra",
+   "pedido": {
+    "pt": "Copie a última palavra da frase.",
+    "es": "Copie la última palabra de la frase."
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "o pedido saiu ontem",
+     "gabarito": "ontem"
+    },
+    {
+     "lingua": "pt",
+     "frase": "Rafa guardou os óculos",
+     "gabarito": "óculos"
+    },
+    {
+     "lingua": "es",
+     "frase": "el pedido salió ayer",
+     "gabarito": "ayer"
+    },
+    {
+     "lingua": "es",
+     "frase": "Rafa guardó los anteojos",
+     "gabarito": "anteojos"
+    }
+   ]
+  },
+  {
+   "degrau": 2,
+   "tarefa": "primeira palavra, jeito 1",
+   "pedido": {
+    "pt": "Copie a primeira palavra da frase.",
+    "es": "Copie la primera palabra de la frase."
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "ontem choveu muito",
+     "gabarito": "ontem"
+    },
+    {
+     "lingua": "pt",
+     "frase": "Ana fechou a porta",
+     "gabarito": "Ana"
+    },
+    {
+     "lingua": "es",
+     "frase": "ayer llovió mucho",
+     "gabarito": "ayer"
+    },
+    {
+     "lingua": "es",
+     "frase": "Ana cerró la puerta",
+     "gabarito": "Ana"
+    }
+   ]
+  },
+  {
+   "degrau": 2,
+   "tarefa": "primeira palavra, jeito 2",
+   "pedido": {
+    "pt": "Qual é a primeira palavra da frase?",
+    "es": "¿Cuál es la primera palabra de la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "ontem choveu muito",
+     "gabarito": "ontem"
+    },
+    {
+     "lingua": "pt",
+     "frase": "Ana fechou a porta",
+     "gabarito": "Ana"
+    },
+    {
+     "lingua": "es",
+     "frase": "ayer llovió mucho",
+     "gabarito": "ayer"
+    },
+    {
+     "lingua": "es",
+     "frase": "Ana cerró la puerta",
+     "gabarito": "Ana"
+    }
+   ]
+  },
+  {
+   "degrau": 2,
+   "tarefa": "primeira palavra, jeito 3",
+   "pedido": {
+    "pt": "Escreva a palavra que vem no começo da frase.",
+    "es": "Escriba la palabra que viene al comienzo de la frase."
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "ontem choveu muito",
+     "gabarito": "ontem"
+    },
+    {
+     "lingua": "pt",
+     "frase": "Ana fechou a porta",
+     "gabarito": "Ana"
+    },
+    {
+     "lingua": "es",
+     "frase": "ayer llovió mucho",
+     "gabarito": "ayer"
+    },
+    {
+     "lingua": "es",
+     "frase": "Ana cerró la puerta",
+     "gabarito": "Ana"
+    }
+   ]
+  },
+  {
+   "degrau": 3,
+   "tarefa": "nome de pessoa",
+   "pedido": {
+    "pt": "Qual palavra da frase é o nome de uma pessoa?",
+    "es": "¿Cuál palabra de la frase es el nombre de una persona?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "Marta chegou cedo",
+     "gabarito": "Marta"
+    },
+    {
+     "lingua": "es",
+     "frase": "Marta llegó temprano",
+     "gabarito": "Marta"
+    }
+   ]
+  },
+  {
+   "degrau": 3,
+   "tarefa": "ação",
+   "pedido": {
+    "pt": "Qual palavra da frase diz o que alguém faz?",
+    "es": "¿Cuál palabra de la frase dice lo que alguien hace?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "Ana abre a loja",
+     "gabarito": "abre"
+    },
+    {
+     "lingua": "es",
+     "frase": "Ana abre la tienda",
+     "gabarito": "abre"
+    }
+   ]
+  },
+  {
+   "degrau": 3,
+   "tarefa": "número",
+   "pedido": {
+    "pt": "Qual palavra da frase é um número?",
+    "es": "¿Cuál palabra de la frase es un número?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "comprei quatro estojos",
+     "gabarito": "quatro"
+    },
+    {
+     "lingua": "es",
+     "frase": "compré cuatro estuches",
+     "gabarito": "cuatro"
+    }
+   ]
+  },
+  {
+   "degrau": 3,
+   "tarefa": "nome de coisa",
+   "pedido": {
+    "pt": "Qual palavra da frase é o nome de uma coisa?",
+    "es": "¿Cuál palabra de la frase es el nombre de una cosa?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "o estojo caiu",
+     "gabarito": "estojo"
+    },
+    {
+     "lingua": "es",
+     "frase": "el estuche cayó",
+     "gabarito": "estuche"
+    }
+   ]
+  },
+  {
+   "degrau": 4,
+   "tarefa": "tipo de frase",
+   "pedido": {
+    "pt": "A frase é uma pergunta, uma ordem ou uma afirmação?",
+    "es": "¿La frase es una pregunta, una orden o una afirmación?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "enum": [
+       "pergunta",
+       "ordem",
+       "afirmação"
+      ]
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "você abre a loja às oito?",
+     "gabarito": "pergunta"
+    },
+    {
+     "lingua": "pt",
+     "frase": "abre a loja agora",
+     "gabarito": "ordem"
+    },
+    {
+     "lingua": "pt",
+     "frase": "a loja abre às oito",
+     "gabarito": "afirmação"
+    },
+    {
+     "lingua": "pt",
+     "frase": "feche a porta",
+     "gabarito": "ordem"
+    },
+    {
+     "lingua": "es",
+     "frase": "¿abre la tienda a las ocho?",
+     "gabarito": "pergunta"
+    },
+    {
+     "lingua": "es",
+     "frase": "abra la tienda ahora",
+     "gabarito": "ordem"
+    },
+    {
+     "lingua": "es",
+     "frase": "la tienda abre a las ocho",
+     "gabarito": "afirmação"
+    },
+    {
+     "lingua": "es",
+     "frase": "cierre la puerta",
+     "gabarito": "ordem"
+    }
+   ]
+  },
+  {
+   "degrau": 4,
+   "tarefa": "quem faz a ação",
+   "pedido": {
+    "pt": "Quem faz a ação da frase?",
+    "es": "¿Quién hace la acción de la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "maxLength": 40
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "Marta fechou o caixa",
+     "gabarito": "Marta"
+    },
+    {
+     "lingua": "pt",
+     "frase": "os clientes chegaram cedo",
+     "gabarito": "clientes"
+    },
+    {
+     "lingua": "es",
+     "frase": "Marta cerró la caja",
+     "gabarito": "Marta"
+    },
+    {
+     "lingua": "es",
+     "frase": "los clientes llegaron temprano",
+     "gabarito": "clientes"
+    }
+   ]
+  },
+  {
+   "degrau": 5,
+   "tarefa": "o que a pessoa quer",
+   "pedido": {
+    "pt": "O que a pessoa quer dizer com a frase?",
+    "es": "¿Qué quiere decir la persona con la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "enum": [
+       "pergunta o preço",
+       "manda fazer algo",
+       "cumprimenta",
+       "reclama de algo"
+      ]
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "quanto custa essa armação?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "pt",
+     "frase": "me mostre as lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "pt",
+     "frase": "bom dia, tudo bem?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "pt",
+     "frase": "a entrega veio quebrada",
+     "gabarito": "reclama de algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "¿cuánto cuesta este armazón?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "es",
+     "frase": "muéstreme las lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "buen día, ¿cómo está?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "es",
+     "frase": "la entrega vino rota",
+     "gabarito": "reclama de algo"
+    }
+   ]
+  }
+ ]
+}
