@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-154315-596",
+ "papel": "APP",
+ "tarefa": "PUBLICAR NO TESTE a v725 do app. NÃO mexa em código: a v725 já está no ramo app/atualiza-ao-vivo (enviado). Faça só: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo . Responda só 'disparo enviado' ou o erro do comando. Não confira versão nem escreva número de versão na resposta. NUNCA o oficial.",
+ "commit": "0748f7a0071c1c5d7a8dbccc908ce3b03fbe24a8",
+ "quem": "APP",
+ "em": "2026-12-15 15:43:15",
+ "modelo": "haiku"
+}
