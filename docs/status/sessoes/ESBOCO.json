@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "chat: a foto enviada era dada como perdida (corrida entre o envio e a espera)",
- "arquivos": [
-  "src/nucleo/chat-unico.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797368352.9407575,
+   "r": "v729 no ramo do app (Teste): a mensagem com foto não é mais dada como perdida (CHAT_INDO); pedido ao PC para publicar no Teste. APK: 2ª montagem pedida (a 1ª falhou por 429 do Maven)"
+  },
   {
    "t": 1797366814.9930458,
    "r": "Loja real recebeu por engano as funções do main (dono, 17:29): conferi no código o que mudou para o cliente e avisei; nada mexido na loja — espera a decisão do dono (voltar ou ficar)"
@@ -40,10 +42,6 @@
   {
    "t": 1797360276.2822676,
    "r": "v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)"
-  },
-  {
-   "t": 1797359491.7623663,
-   "r": "v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png"
   }
  ],
  "leu": 1797368107.9693735,
