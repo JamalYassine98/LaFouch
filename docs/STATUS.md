@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o mapa do código pelo circuito: o sistema inteiro, cada arquivo na sua caixa (dono 15/12 13:33–13:58) | work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md |
 
 ## Fila
 
