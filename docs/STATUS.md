@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Argus partes 4 e 5: uma identidade (o conceito de 15/12) e os conceitos antigos fora da Memória | work/stella/robos/argus/identidade/PERSONALIDADE-ARGUS.md, work/stella/memoria/caderno/BASE.md, work/stella/memoria/conhecimentos/gera.py |
 
 ## Fila
 

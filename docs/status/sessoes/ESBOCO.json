@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus partes 4 e 5: uma identidade (o conceito de 15/12) e os conceitos antigos fora da Memória",
+ "arquivos": [
+  "work/stella/robos/argus/identidade/PERSONALIDADE-ARGUS.md",
+  "work/stella/memoria/caderno/BASE.md",
+  "work/stella/memoria/conhecimentos/gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797348569.6220636,
@@ -44,7 +48,7 @@
    "r": "o novo Intelecto: provas PARALELAS (frases novas) — artigo 23/24 (95,8%: aprendeu o conceito, não decorou); substantivo 20/24 (83,3%: perde o nome de pessoa 'Rafa' e 'ajuda/ayuda'); receita de aula aprovada pelo dono"
   }
  ],
- "leu": 1797348442.473801,
+ "leu": 1797348605.6521719,
  "bateria": {
   "C": 0,
   "N": null,
