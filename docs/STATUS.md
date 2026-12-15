@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: receita aprovada — prova PARALELA do substantivo e do artigo (frases novas), depois refazer as aulas pela receita | work/stella/escola/treina.py, work/stella/escola/intelecto/base |
 
 ## Fila
 

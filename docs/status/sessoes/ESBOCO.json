@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: receita aprovada — prova PARALELA do substantivo e do artigo (frases novas), depois refazer as aulas pela receita",
+ "arquivos": [
+  "work/stella/escola/treina.py",
+  "work/stella/escola/intelecto/base"
+ ],
  "ultimas": [
   {
    "t": 1797334612.063714,
