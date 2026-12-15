@@ -1,0 +1,267 @@
+{
+ "_sobre": "A BASE LINGUÍSTICA do Intelecto, PELA RAIZ, aula 2 (dono 15/12 07:56 \"Pode continuar pro próximo\"): o artigo, pelos três lados (o sentido, a forma, a função) e a contração. Apoia-se na aula 1 (o substantivo). FONTES: a Nomenclatura Gramatical Brasileira e as gramáticas brasileiras de referência; para o espanhol, o Glosario de términos gramaticales (RAE e ASALE: o artigo dentro dos determinantes) e a Nueva gramática básica, cap. 9. As respostas do professor entram À PARTE, em \"respondido\".",
+ "aula": "o artigo",
+ "livro": "O ARTIGO (português do Brasil)\nArtigo é a classe de palavras que vem antes do substantivo para dizer se ele nomeia um ser já conhecido e determinado ou um ser qualquer da espécie.\n- SENTIDO: o artigo DEFINIDO (o, a, os, as) indica um ser determinado, que quem fala e quem ouve sabem qual é: \"a loja\", \"os modelos\". O artigo INDEFINIDO (um, uma, uns, umas) indica um ser qualquer da espécie, ainda não determinado: \"uma armação\", \"um relatório\".\n- FORMA: o artigo varia em gênero e número e concorda com o substantivo que acompanha: o cliente, a cliente, os clientes, as clientes.\n- FUNÇÃO: o artigo só existe junto de um substantivo e vem ANTES dele; entre os dois pode haver um adjetivo ou um numeral (\"os dois modelos\", \"a nova tela\"). Palavra igual que não vem antes de um substantivo não é artigo.\n- A CONTRAÇÃO: o artigo pode vir unido a uma preposição numa palavra só: do, da, dos, das (de + artigo); no, na, nos, nas (em + artigo); ao, aos, à, às (a + artigo); pelo, pela, pelos, pelas (por + artigo); num, numa (em + um, uma). A contração tem um artigo dentro. As preposições sozinhas (de, em, a, por, para, com) não são artigos.\n\nEL ARTÍCULO (español de América Latina)\nEl artículo es la clase de palabras que va delante del sustantivo para decir si este nombra un ser ya conocido y determinado o un ser cualquiera de la especie.\n- SENTIDO: el artículo DETERMINADO (el, la, los, las) indica un ser determinado: \"la tienda\", \"los modelos\". El artículo INDETERMINADO (un, una, unos, unas) indica un ser cualquiera de la especie: \"un armazón\", \"una pantalla\".\n- FORMA: el artículo varía en género y número y concuerda con el sustantivo: el cliente, la clienta, los clientes, las clientas.\n- FUNCIÓN: el artículo solo existe junto a un sustantivo y va DELANTE de él; entre los dos puede haber un adjetivo o un numeral (\"los dos modelos\", \"la nueva pantalla\"). Una palabra igual que no va delante de un sustantivo no es artículo: \"él\" con tilde es pronombre, no artículo.\n- LA CONTRACCIÓN: el artículo \"el\" se une a una preposición en una sola palabra: del (de + el) y al (a + el). La contracción tiene un artículo dentro. Las preposiciones solas (de, en, a, por, para, con) no son artículos.",
+ "pedido": "Aplique a definição de artigo à frase. Em \"artigos\": copie, na ordem em que aparecem, todas as palavras da frase que são artigos e todas as contrações que têm um artigo dentro, uma palavra por item, como estão escritas; se a frase não tem nenhum, deixe a lista vazia. Em \"duvida\": se a definição decide, deixe \"\"; se não decide sobre alguma palavra, escreva qual palavra e o que faltou saber.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "artigos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "artigos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 12
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Argus, toque em Ajustes",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a entrega atrasou",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o cliente comprou uma armação",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "o",
+     "uma"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abre a tela de estoque",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o preço da lente subiu",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "o",
+     "da"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me mostra os modelos de sol",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "os"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "chegou cedo hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso do telefone do fornecedor",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "do",
+     "do"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vendemos três óculos hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "as lentes chegaram na loja",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "as",
+     "na"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele mandou um relatório ao Titan",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "um",
+     "ao"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quero óculos polarizado",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, abrí la pantalla de ajustes",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido llegó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta compró un armazón",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la",
+     "un"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el precio del lente subió",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el",
+     "del"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostrame los modelos de sol",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "los"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llegó temprano hoy",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito el teléfono del proveedor",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el",
+     "del"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vendimos tres anteojos hoy",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "las lentes llegaron a la tienda",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "las",
+     "la"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "él mandó un informe al cliente",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "un",
+     "al"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero anteojos polarizados",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan mandó el informe",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": []
+}
