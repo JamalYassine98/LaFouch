@@ -33,14 +33,14 @@
 - A FAZER: o Intelecto MAIOR (na escola; ainda não ligado a nada)
 ### MEMÓRIA · guarda e sabe o que resolve → `work/stella/memoria/`
 - NO LUGAR: aprende.py [L] · conversa.py [L] · estudo.py [L] · indice.py [L] · planos.py [L] · camadas.py [L] · ata.py [L] · caderno.py + caderno/BASE.md [L] · conhecimentos/gera.py + as 10 páginas [L]
-- FORA DO LUGAR: `robos/argus/motor/casos.py` (a leitura dos erros do gravador de bordo) [C] — a conferir se é memória
+- FORA DO LUGAR: `robos/argus/motor/casos.py` (a leitura dos erros do gravador de bordo) [L 15/12] — NÃO é memória: junta os erros repetidos do app num caso, pede a causa à escada e entrega como Pendência; quem chama é central/lugar.py. É trabalho do Argus (conferir), fica com a conferência
 ### ESCADA · escolhe o motor → `cerebro/escada.py`
 - NO LUGAR: escada.py [L] (espera as instruções do dono, com o Intelecto pronto)
 ### FONTE · acha: consulta antes, confere depois → `cerebro/fonte/`
 - NO LUGAR: ferramentas.py (A LISTA ÚNICA das ferramentas do Argus, 15/12) [L] · confere.py [L] · caminhos.py [L]
 ### VOZ · fala → `cerebro/voz/`
 - NO LUGAR: 13 arquivos (porta, motor, cache, lugares, geracao/, verdade/) [C]
-- FORA DO LUGAR: `work/stella/ferramentas/gesto/` (3 arquivos: o gesto dos robôs — o rosto que se move) [C] — uma pasta "ferramentas" solta, fora do cérebro
+- FORA DO LUGAR: `work/stella/ferramentas/gesto/` (3 arquivos: o gesto dos robôs — o rosto que se move) [L 15/12] — porta.py roda o LivePortrait na placa do PC (quem chama: central/plantao.py, pedido setor 'gesto'), detalhe.py devolve o detalhe do retrato, regua.py mede o vídeo (ninguém chama: só à mão). É ferramenta da PLACA, irmã da voz; uma pasta "ferramentas" solta, fora do cérebro
 ### MÃOS · tocam (o corpo: de todos os robôs, cada um no que é do seu trabalho — dono 15/12 13:27) → `cerebro/maos/`
 - NO LUGAR (movidas em 15/12 14:2x, backup `backup-2026-12-15-antes-mover-as-maos`; o endereço é `casa.maos()`; 50 funções antes e depois; as travas das mãos iguais a antes): maos.py [L] · aparelho.py [L] · olho.py [L]
 - FORA DO LUGAR: `robos/argus/setor_app/ao_vivo.py` [P] — a porta do laboratório (as ordens na tela do dono), dentro da conferência do app
@@ -60,7 +60,7 @@
 - `identidade/` — NO LUGAR [L]
 - A CONFERÊNCIA (o motor) — NO LUGAR: abrir · loja · mundo · js · dedo [L] · e, só pelo cabeçalho [C]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
 - OS SETORES — NO LUGAR [C]: setor_app (porta, itens, modos, versao, emulador, no_emulador/coleta, defeitos_conhecidos) · setor_site (8) · setor_nuvem (2) · nuvem/entrada.py · retratos/lotes (6)
-- NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · a base das mãos (perigo.py e dois pedaços) · bateria.py (o peso da sessão: é da Central) [C] · casos.py [C]
+- NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · a base das mãos (perigo.py e dois pedaços) · bateria.py (o peso da sessão: é da Central — só central/trabalho.py a usa; lê o registro da conversa do Claude Code) [L 15/12] · casos.py [L 15/12]
 ### SEMP · TITAN · ELIA · LULINET · LAULINET
 - só a identidade (a nascer)
 
