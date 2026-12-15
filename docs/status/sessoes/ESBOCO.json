@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a mesa sem a hora parada (dono 15/12 15:17 e 15:18: autorização de nuvem)",
+ "arquivos": [
+  "functions/sala.js",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797360276.2822676,

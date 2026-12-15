@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a mesa sem a hora parada (dono 15/12 15:17 e 15:18: autorização de nuvem) | functions/sala.js, tools/regras-teste.py |
 
 ## Fila
 
