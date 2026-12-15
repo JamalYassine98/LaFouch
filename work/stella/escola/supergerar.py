@@ -379,3 +379,30 @@ def gerar_montar(n, colheita, provas=(), semente=1):
         if k in visto or k in usadas: falhas += 1; continue
         visto.add(k); saida.append({'frase': c, 'lingua': 'pt', 'gabarito': {'tipo': tipo}, 'pedido': tipo})
     return saida
+
+
+# ---------- O SUPER TESTE "QUAL É A SITUAÇÃO" (matéria situacao; ENTENDER nomeia a situação do pedido; dono 15/12) ----------
+# A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
+# (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
+def gerar_situacao(n, colheita, provas=(), semente=1):
+    import glob, json, os
+    R = random.Random(semente); rows = []
+    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('lingua') == 'pt' and r.get('para') == 'cliente' and r.get('jeitos') and r.get('assunto') and 'senhor' not in ' '.join(r.get('respostas') or []).lower(): rows.append(r)
+    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    while len(saida) < n and falhas < 5000:
+        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip()
+        outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria']]
+        ach = R.random() < 2 / 3
+        cands = R.sample(outras, 5 if ach else 6)
+        if ach: cands.insert(R.randrange(6), r)
+        corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, c['situacao'], c['assunto']) for i, c in enumerate(cands))
+        k = norm(corpo)
+        if k in visto or k in usadas: falhas += 1; continue
+        visto.add(k)
+        num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
+        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma'})
+    return saida

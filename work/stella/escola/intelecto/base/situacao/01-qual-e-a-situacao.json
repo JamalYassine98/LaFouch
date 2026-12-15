@@ -1,0 +1,72 @@
+{
+ "_sobre": "MATÉRIA NOVA (15/12, depois da série perfeita do montar-frase): o ENTENDER aprende a NOMEAR a situação do pedido entre as candidatas da memória (ou dizer 0 = nenhuma → sobe). Frases = jeitos REAIS da colheita da Lulinet (cliente, pt); o gabarito é certo por construção; a nota é a LEITURA do professor. Parte do desenho proposto pelo professor (a situação ausente sobe por regra de programa), ainda não aprovado pelo dono.",
+ "aula": "qual é a situação",
+ "livro": "QUAL É A SITUAÇÃO? (o ENTENDER nomeia o assunto do pedido)\nVocê recebe a fala do cliente e uma lista de SITUAÇÕES CANDIDATAS que o programa tirou da memória da Stella. Cada uma tem um número, um nome e o assunto em palavras. Seu trabalho: dizer QUAL situação é a do que o cliente disse, ou \"0\" (nenhuma).\n\nREGRAS\n1. Entenda primeiro o que o cliente QUER (o assunto), com as palavras dele, e só depois olhe a lista.\n2. Escolha a situação cujo ASSUNTO é o mesmo do cliente — o mesmo problema, o mesmo pedido, o mesmo sentimento. Não basta ter uma palavra parecida (óculos, pedido, cliente aparecem em quase todas).\n3. Se duas parecem servir, fica a que descreve o que o cliente disse mais de perto; a mais genérica só serve se nenhuma específica serve.\n4. Se NENHUMA situação da lista tem o assunto do cliente, a resposta é 0. Melhor dizer 0 (a escada gera a frase e a memória aprende) do que forçar uma situação de outro assunto.\n5. O jeito de falar muda (curto, abreviado, sem pontuação, com gíria, em espanhol misturado); o assunto é o que conta.\n6. Responda só o número da situação (de 1 a 6) ou 0.",
+ "pedido": "Preencha NESTA ordem:\n1. \"interpretacao\": o que o cliente quer dizer.\n2. \"assunto_do_pedido\": o assunto em poucas palavras.\n3. \"numero\": o número da situação candidata que tem esse assunto, ou \"0\" se nenhuma tem.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "interpretacao",
+   "assunto_do_pedido",
+   "numero"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "interpretacao": {
+    "type": "string",
+    "maxLength": 140
+   },
+   "assunto_do_pedido": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "numero": {
+    "type": "string",
+    "enum": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: preciso brilhar no casamento\n\nSITUAÇÕES CANDIDATAS:\n[1] cliente-procura-óculos-para-jogar-videogame — cliente procura óculos para jogar videogame\n[2] procura-oculos-para-casamento — procura óculos para ir a um casamento\n[3] cliente-procura-óculos-para-esporte — cliente procura óculos para esporte\n[4] cliente-quer-surpreender-o-parceiro-com-um-presente — cliente quer surpreender o parceiro com um presente\n[5] cliente-tem-o-rosto-largo — cliente tem o rosto largo\n[6] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "2"
+   },
+   "pedido": "achou"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Cansei do básico\n\nSITUAÇÕES CANDIDATAS:\n[1] quer-algo-ousado — quer algo ousado\n[2] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam\n[3] cliente-chama-de-atendente — cliente chama de atendente\n[4] cliente-procura-óculos-para-estudar — cliente procura óculos para estudar\n[5] cliente-já-comprou-na-loja-e-gostou — cliente já comprou na loja e gostou\n[6] cliente-comenta-que-está-frio — cliente comenta que está frio",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "1"
+   },
+   "pedido": "achou"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quería dejarlo apartado y pagar más tarde\n\nSITUAÇÕES CANDIDATAS:\n[1] cumprimentar-e-ja-perguntar — cliente cumprimenta e já pergunta\n[2] cliente-toma-café-enquanto-conversa — cliente toma café enquanto conversa\n[3] cliente-pergunta-o-que-ela-faz — cliente pergunta o que ela faz\n[4] cliente-procura-óculos-para-esporte — cliente procura óculos para esporte\n[5] cliente-descreve-a-cor-que-quer — cliente descreve a cor que quer\n[6] cliente-pergunta-como-funciona-o-atendimento — pergunta como funciona o atendimento aqui",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "0"
+   },
+   "pedido": "nenhuma"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: segura pra mim até sábado\n\nSITUAÇÕES CANDIDATAS:\n[1] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam\n[2] cliente-diz-que-vai-almoçar — cliente diz que vai almoçar\n[3] reservar-ate-o-fim-da-semana — quer reservar até o fim da semana\n[4] cliente-toma-café-enquanto-conversa — cliente toma café enquanto conversa\n[5] duvida-se-entende-audio — pergunta se entende áudio e voz\n[6] cliente-procura-óculos-para-jogar-videogame — cliente procura óculos para jogar videogame",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "3"
+   },
+   "pedido": "achou"
+  }
+ ],
+ "respondido": []
+}

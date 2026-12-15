@@ -407,6 +407,10 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
         prova = [dict(q, gabarito=dict(q['gabarito'], precisa='*', ja_disse='*')) for q in supergerar.gerar_contexto(super_n, livro, provas, semente=int(time.time()) % 100000)]; log('o super teste (contexto): %d conversas' % len(prova))
+    elif super_n and materia == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da colheita da Lulinet; gabarito (número da situação, 0 = nenhuma) certo por construção
+        import supergerar
+        provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
+        prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(time.time()) % 100000)]; log('o super teste (situação): %d frases' % len(prova))
     elif super_n and materia == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
@@ -421,7 +425,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         for q in prova:
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia != "montar-frase" else 300)
+            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia not in ("montar-frase",) else 300)
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not f.get('pecas')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
@@ -433,7 +437,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
            'duvidas': [{'frase': r['frase'], 'duvida': r['resposta'].get('duvida')} for r in R if str(r['resposta'].get('duvida') or '').strip()],
            **({'por_molde_%': {m: '%s/%d' % (sum(all(r['certo'].values()) for r in R if r.get('molde', r.get('pedido', '-')) == m), sum(r.get('molde', r.get('pedido', '-')) == m for r in R)) for m in sorted({r.get('molde', r.get('pedido', '-')) for r in R})},
                'por_classe_%': {c: '%s/%d' % (sum(all(r['certo'].values()) for r in R if c in r.get('classes', [])), sum(c in r.get('classes', []) for r in R)) for c in sorted({c for r in R for c in r.get('classes', [])})},
-               'palavra_no_livro': {} if materia in ('contexto', 'montar-frase') else {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
+               'palavra_no_livro': {} if materia in ('contexto', 'montar-frase', 'situacao') else {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
            'pensou_em': sum(bool(r['resposta'].get('pensou')) for r in R), 'pelo_chat': sum(bool(r['resposta'].get('pelo_chat')) for r in R),
            'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None}, 'linhas': R}
     json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-super%d' % super_n if super_n else '-' + (paralela if isinstance(paralela, str) else 'paralela') if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
