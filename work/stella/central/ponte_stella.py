@@ -86,7 +86,7 @@ def sinal(doc, tok, log=print):
             _SINAL['erro'] = None
         except Exception as e:
             m = '%s: %s' % (type(e).__name__, str(e)[:120])
-            if m != _SINAL['erro']: _SINAL['erro'] = m; log('o sinal da conversa não foi (o app só vê a resposta ao voltar à frente): ' + m)
+            if m != _SINAL['erro']: _SINAL['erro'] = m; (_SINAL.get('log') or log)('o sinal da conversa não foi (o app só vê a resposta ao voltar à frente): ' + m)
     threading.Thread(target=vai, daemon=True).start()
 
 
@@ -787,7 +787,7 @@ def laco(CX, ff, log=print):
             f = os.path.join(CX, 'ponte.log'); L = (open(f, encoding='utf-8').read().splitlines()[-199:] if os.path.exists(f) else []) + [time.strftime('%d/%m %H:%M:%S ') + t]
             open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         except Exception: pass
-    log('ponte da Stella ligada')
+    log('ponte da Stella ligada'); _SINAL['log'] = log   # o erro do sinal da conversa também vai ao ponte.log
     threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o intelecto e a memória
     threading.Thread(target=olhos_atende, args=(log,), daemon=True).start()   # O CORPO DOS OLHOS (15/12): os gestos da sessão do Argus no PC (olho.py)
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
