@@ -289,6 +289,8 @@ def no_comodo(S, o, espera=25):
 # conferência, e só se o dono já estivesse olhando — a câmera ficava na foto parada —, e o do_argus, que era o mesmo corpo com outro nome.)
 QUEM = ('ARGUS',) + casa.OLHOS + ('IDEIAS', 'AJUDANTE')   # a cadeira fixa e os 8 olhos (a ordem da sala do app, SA_NOMES): a porta de cada um
 _ESCRITORIO = {}   # quem → {'pedidos', 'para', 'tela', 'faz', 'filmando', 'visto'}
+_LOG = [print]     # o registro dos aparelhos: o da ponte (atende_pasta o liga) — quem pede sem dizer o registro escreve nele (15/12 02:14:
+                   # a conferência pela ferramenta escrevia no print, e o registro do PC não mostrava se o aparelho abriu nem se o vídeo ligou)
 SOBRA = 300   # s sem trabalho e sem ninguém olhando = fecha (o dono lê o aviso e abre a câmera: o aparelho ainda está lá)
 
 
@@ -297,9 +299,10 @@ def _porta(quem, conferencia=False):
     return PORTA + (41 if conferencia else 31) + i   # cada olho na porta dele: dois olhos trabalhando ao mesmo tempo não se derrubam
 
 
-def abre(quem, tela=None, log=print, prazo=60):
+def abre(quem, tela=None, log=None, prazo=60):
     """o aparelho do olho aberto (abre, se não está) → {'pedidos', 'tela', …} quando ele já vê a tela, ou None (o log diz por quê)."""
     import threading, queue, time
+    log = log or _LOG[0]
     e = _ESCRITORIO.get(quem)
     if e is None:
         e = _ESCRITORIO[quem] = {'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None, 'faz': None, 'filmando': False, 'visto': time.time()}
@@ -312,7 +315,7 @@ def abre(quem, tela=None, log=print, prazo=60):
     return None
 
 
-def pede(quem, gesto, log=print, prazo=240):
+def pede(quem, gesto, log=None, prazo=240):
     """UM gesto no aparelho do olho → o que aconteceu (o texto do faz; o dict do olha). O caminho único de todas as mãos: aqui, se este
     processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só."""
     import queue
@@ -411,7 +414,7 @@ def ponte_viva(pasta=None):
 def atende_pasta(log=print, pasta=None, para=None):
     """roda na ponte, numa linha de trabalho própria: cada pedido da pasta vira um pede() (cada um na sua linha: os 8 ao mesmo tempo)."""
     import threading, time, glob as G
-    pasta = pasta or OLHOS_PEDIDOS; os.makedirs(pasta, exist_ok=True); vistos = set(); _SERVINDO.append(1)
+    pasta = pasta or OLHOS_PEDIDOS; os.makedirs(pasta, exist_ok=True); vistos = set(); _SERVINDO.append(1); _LOG[0] = log
     def um(arq):
         try: p = json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return
