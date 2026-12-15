@@ -1,14 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o chat avisado pela nuvem (sem relógio): regras do canal ao vivo, ponte e app",
- "arquivos": [
-  "tools/regras-teste.py",
-  "database.teste.rules.json",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/casa.py",
-  "src/nucleo/chat-unico.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797368855.9378905,
+   "r": "O sinal da conversa: regra do teste gerada e disparada pelo PC, ponte no main (sinal num lugar só), app v730 no ramo (NÃO publicado: espera a prova de que o sinal sai do PC). APK: canal ainda no 715"
+  },
   {
    "t": 1797368352.9407575,
    "r": "v729 no ramo do app (Teste): a mensagem com foto não é mais dada como perdida (CHAT_INDO); pedido ao PC para publicar no Teste. APK: 2ª montagem pedida (a 1ª falhou por 429 do Maven)"
@@ -44,10 +42,6 @@
   {
    "t": 1797360435.9183915,
    "r": "a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)"
-  },
-  {
-   "t": 1797360276.2822676,
-   "r": "v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)"
   }
  ],
  "leu": 1797368548.3899446,
