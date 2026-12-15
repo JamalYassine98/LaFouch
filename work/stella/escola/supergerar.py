@@ -385,7 +385,7 @@ def gerar_montar(n, colheita, provas=(), semente=1):
 # A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
 # (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
 _VAZIAS = {'cliente','clientes','quer','diz','pede','pergunta','procura','duvida','dúvida','para','como','sobre','chega','está','esta','óculos','oculos','pedido','loja','algo','pelo','pela','antes','depois','mais'}
-def gerar_situacao(n, colheita, provas=(), semente=1):
+def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
     import glob, json, os
     R = random.Random(semente); rows = []
     for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')):
@@ -398,7 +398,10 @@ def gerar_situacao(n, colheita, provas=(), semente=1):
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
         if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3: falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
         pal = lambda x: {w for w in re.findall(r'\w{4,}', (x['situacao'].replace('-', ' ') + ' ' + x['assunto']).lower())} - _VAZIAS
-        outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]   # candidata de outro assunto de verdade: sem palavra de assunto em comum
+        if livro and norm(re.sub(r'\{robo\}', '', jeito)).strip() in norm(livro): falhas += 1; continue   # frase que está no livro nunca cai na prova
+        if dificil and R.random() < .6: outras = [x for x in rows if x['situacao'] != r['situacao'] and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
+        else: outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
+        if len(outras) < 6: falhas += 1; continue   # candidata de outro assunto de verdade: sem palavra de assunto em comum
         ach = R.random() < 2 / 3
         cands = R.sample(outras, 5 if ach else 6)
         if ach: cands.insert(R.randrange(6), r)
