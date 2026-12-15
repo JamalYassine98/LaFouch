@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "v728: ordem de quem não está na mesa responde na hora (a fila travava 20 s por ordem)",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797366507.649537,
+   "r": "v728 no ramo (ordem de quem não está na mesa responde na hora), disparo do Teste pedido ao PC; APK do Teste em montagem; falta o dono conferir a publicação das funções do teste"
+  },
   {
    "t": 1797365828.4962406,
    "r": "a mesa em segundo plano: v727 + serviço Android LfMesa no ramo app/atualiza-ao-vivo (de48aa8a5); falta o dono dizer para gerar o APK do Teste e instalar"
@@ -40,10 +42,6 @@
   {
    "t": 1797357621.7518952,
    "r": "mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje"
-  },
-  {
-   "t": 1797354998.2503834,
-   "r": "as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app"
   }
  ],
  "leu": 1797366472.3189476,

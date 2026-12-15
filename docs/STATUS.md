@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | v728: ordem de quem não está na mesa responde na hora (a fila travava 20 s por ordem) | src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 17:28 — ESBOCO: v728 no ramo (ordem de quem não está na mesa responde na hora), disparo do Teste pedido ao PC; APK do Teste em montagem; falta o dono conferir a publicação das funções do teste
 - 15/12 17:17 — ESBOCO: a mesa em segundo plano: v727 + serviço Android LfMesa no ramo app/atualiza-ao-vivo (de48aa8a5); falta o dono dizer para gerar o APK do Teste e instalar
 - 15/12 17:03 — ESBOCO: Escola do Intelecto: contexto 03 três rodadas perfeitas; montar-frase em 94/100 (ainda não perfeito)
 - 15/12 16:47 — ESBOCO: ler só o que é novo: Argus/sessões no main (testado na mesa de verdade) e app v726 no ramo (conferido no simulador, disparo do Teste pedido ao PC); o celular do dono não responde agora (ele dirige) — falta atualizar e provar a 726 nele
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 15:44 — ESBOCO: v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)
 - 15/12 15:31 — ESBOCO: v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png
 - 15/12 15:00 — ESBOCO: mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje
-- 15/12 14:16 — ESBOCO: as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
