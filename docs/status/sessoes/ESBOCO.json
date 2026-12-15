@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus: o 'Conferido, senhor.' sem conferência vira ordem à sessão (o print do dono 12:41)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/juncao.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797349384.2179768,
+   "r": "o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele"
+  },
   {
    "t": 1797348965.3498828,
    "r": "Argus partes 1, 3, 4 e 5 no main (amarras, nasce leve, a ficha com o conceito de 15/12, os nomes dos olhos); a parte 2 (um Claude só na conversa) NÃO foi feita: espera a decisão do dono sobre a Escada; falta o teste dele no chat do laboratório"
@@ -41,10 +42,6 @@
   {
    "t": 1797339096.3767567,
    "r": "Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular."
-  },
-  {
-   "t": 1797335135.8043842,
-   "r": "o novo Intelecto: AULA 1 REFEITA pela receita (fontes RAE + gramáticas brasileiras): prova 48/48; prova paralela 20/24 — nome de pessoa resolvido; ficam 'ajuda' (ação como coisa) e palavras de 'como/quando' em frase curta (amanhã, baixo); esperando o dono"
   }
  ],
  "leu": 1797348605.6521719,
