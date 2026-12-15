@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "organizar: as mãos saem da pasta do Argus para cerebro/maos (o mapa do código)",
- "arquivos": [
-  "work/stella/robos/argus/maos/maos.py",
-  "work/stella/robos/argus/maos/aparelho.py",
-  "work/stella/robos/argus/maos/olho.py",
-  "work/stella/casa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797354998.2503834,
+   "r": "as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app"
+  },
   {
    "t": 1797354736.3393307,
    "r": "estudo dos toques completado com o que foi conferido no app de teste; nenhum código mexido"
@@ -43,10 +42,6 @@
   {
    "t": 1797349384.2179768,
    "r": "o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele"
-  },
-  {
-   "t": 1797348965.3498828,
-   "r": "Argus partes 1, 3, 4 e 5 no main (amarras, nasce leve, a ficha com o conceito de 15/12, os nomes dos olhos); a parte 2 (um Claude só na conversa) NÃO foi feita: espera a decisão do dono sobre a Escada; falta o teste dele no chat do laboratório"
   }
  ],
  "leu": 1797352139.2954588,
