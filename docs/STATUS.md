@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | JUNTAR O ARGUS (um Argus só: a cabeça da sessão + o corpo como ferramenta) | work/esbocos/cerebro-sistema-unico/MAPA.md |
+| ESBOCO | JUNTAR O ARGUS parte 1: a memória diz o que resolve; a escada segue | work/stella/memoria/aprende.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola/intelecto/colheita |
 
 ## Fila
 
