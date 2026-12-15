@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-152313-532",
+ "papel": "APP",
+ "tarefa": "PUBLICAR NO TESTE a v724 do app (dono 15/12 15:21: 'Aprovado pode implemetar'). NÃO mexa em código: a v724 já está no ramo app/atualiza-ao-vivo (commit 5a6dcabc7, enviado). Faça só isto: 1) dispare o robô do Teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo ; 2) espere a rodada terminar (gh run list --workflow=publicar-app.yml --limit 1 e gh run watch, em primeiro plano); 3) confira que o canal de teste está na 724 (o version.json do Hosting do teste / do Pages /teste/) e diga o número que leu. Se a rodada falhar, diga a etapa e a última linha do erro. NUNCA o oficial (promover-app).",
+ "commit": "03d1edc4e3df0fd32f3ad8f626692fb07e61cb3e",
+ "quem": "APP",
+ "em": "2026-12-15 15:23:13",
+ "modelo": "haiku"
+}
