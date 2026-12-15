@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o circuito da Stella com os nomes novos (os 8 olhos, o Claudinho) e o Intelecto único (menor e maior)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/stella/casa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797320395.4499032,
+   "r": "o circuito atualizado (os 8 olhos com o nome que se vê, o Claudinho, UM Intelecto com o menor e o maior — o maior tracejado: ideia) e a lista dos 8 nomes num lugar só da casa"
+  },
   {
    "t": 1797319438.8834608,
    "r": "a conferência da parte não reprova mais o resumo nas palavras do olho (confere os números); só compilado — o teste é o pedido de leitura ao PC"
@@ -41,10 +42,6 @@
   {
    "t": 1797306799.3996863,
    "r": "A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram."
-  },
-  {
-   "t": 1797306237.6673188,
-   "r": "A Stella mora em D:\\LaFouch\\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\\Stella apagada com o sim do dono (00:43). A pasta C:\\Users\\jamal\\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono."
   }
  ],
  "leu": 1797320241.7150123,
