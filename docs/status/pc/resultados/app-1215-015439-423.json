@@ -1,0 +1,25 @@
+{
+ "id": "app-1215-015439-423",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "654773653f2413d56776207bfef4c88262d3143f",
+ "ramo": "pc/app/app-1215-015439-423",
+ "pedido_em": "2026-12-15 01:54:39",
+ "comeco": "2026-12-15 01:55:06",
+ "onde": "pc",
+ "argus": [
+  "app-1215-015439-423"
+ ],
+ "continua": "ab0813c5-a429-487c-822c-775cd93816e3",
+ "sessao": "continua (1 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "app-1215-015439-423": "sonnet"
+ },
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A versão 718 com \"os olhos vivos\" foi enviada ao Teste e o robô de publicação foi disparado. Eu não consegui ver se o robô terminou, então abra o LaFouch Teste e confira se aparece a v718. — TÉCNICO:",
+ "fim": "2026-12-15 01:57:03",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/esbocos/olhos-vivos/mudanca.patch, work/esbocos/olhos-vivos/ESBOCO.md)"
+}
