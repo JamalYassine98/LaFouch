@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "organizar: as mãos saem da pasta do Argus para cerebro/maos (o mapa do código)",
+ "arquivos": [
+  "work/stella/robos/argus/maos/maos.py",
+  "work/stella/robos/argus/maos/aparelho.py",
+  "work/stella/robos/argus/maos/olho.py",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1797354736.3393307,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | organizar: as mãos saem da pasta do Argus para cerebro/maos (o mapa do código) | work/stella/robos/argus/maos/maos.py, work/stella/robos/argus/maos/aparelho.py, work/stella/robos/argus/maos/olho.py, work/stella/casa.py |
 
 ## Fila
 
