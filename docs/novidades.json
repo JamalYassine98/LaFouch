@@ -1,7 +1,7 @@
 {
-  "nome": "5.86.33",
-  "notas": [
-    "A mensagem com foto não é mais dada como perdida enquanto a foto ainda sobe."
-  ],
-  "build": 729
+ "nome": "5.86.34",
+ "notas": [
+  "A resposta do Argus aparece quando chega: o app é avisado pela nuvem, sem ficar perguntando por tempo."
+ ],
+ "build": 730
 }

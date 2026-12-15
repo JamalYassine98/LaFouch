@@ -264,12 +264,34 @@
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu);
     });
   }
-  // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app: a resposta que a ponte do PC grava no pedido (o app olha a
-  // cada 1,5 s — 0,7 s enquanto ele escreve —, depois a cada 20 s, até o teto das sessões). erro = acabou antes de começar (o texto do aviso).
+  // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app: a resposta que quem atende grava no pedido.
+  // SEM RELÓGIO (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?"): o app lê o pedido UMA vez ao começar
+  // e depois SÓ quando algo acontece — o SINAL DA CONVERSA chegou (chatVivo: quem atende marca conversas/<robô> no canal ao vivo a cada
+  // mudança do pedido — pegou, o passo, escrevendo, respondeu), o app voltou à frente ou a internet voltou. O único prazo é o teto das
+  // sessões (uma vez, para dizer "está fora agora"). erro = acabou antes de começar (o texto do aviso).
+  var CHAT_VIVO = { es: null };
+  function chatEsperam() { return Object.keys(CHAT_OLHANDO).map(function (k) { return CHAT_OLHANDO[k]; }).filter(function (f) { return typeof f === 'function'; }); }
+  function chatTodos() { chatEsperam().forEach(function (f) { f(); }); }
+  // o canal ao vivo (o mesmo jeito da presença, 89-notificacoes.js): aberto enquanto algum balão espera um robô; ninguém espera, fecha
+  function chatVivo() {
+    if (!chatEsperam().length) { if (CHAT_VIVO.es && CHAT_VIVO.es.close) CHAT_VIVO.es.close(); CHAT_VIVO.es = null; return; }
+    if (CHAT_VIVO.es || typeof EventSource !== 'function' || typeof nvToken !== 'function') return;
+    CHAT_VIVO.es = 1;
+    nvToken().then(function (t) {
+      if (!chatEsperam().length) { CHAT_VIVO.es = null; return; }
+      var es = CHAT_VIVO.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/conversas.json?auth=' + encodeURIComponent(t));
+      var solta = function () { es.close(); if (CHAT_VIVO.es === es) CHAT_VIVO.es = null; };
+      es.addEventListener('put', chatTodos); es.addEventListener('patch', chatTodos);
+      es.addEventListener('auth_revoked', function () { solta(); chatVivo(); });   // o login venceu (1 h): abre de novo com o novo
+      es.onerror = function () { if (es.readyState === 2) solta(); };   // recusado de vez (não religa sozinho): a próxima volta à frente abre de novo
+    }, function () { CHAT_VIVO.es = null; });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { chatVivo(); chatTodos(); } });
+  window.addEventListener('online', function () { chatVivo(); chatTodos(); });
   function chatOuveRobo(ele, eu, erro) {
     var para = ele.de, id = ele.pedido;
     if (!erro && CHAT_INDO[id]) return;   // ainda enviando: quem envia (chatRobo) começa a espera quando o envio acabar
-    if (!erro && CHAT_OLHANDO[id]) return; if (!erro) CHAT_OLHANDO[id] = 1;
+    if (!erro && CHAT_OLHANDO[id]) return;
     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
     var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
     cena(para, 'pensando', ['ouvindo']);
@@ -289,7 +311,7 @@
     };
     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
       if (tic) { clearInterval(tic); tic = null; }
-      delete CHAT_OLHANDO[id];
+      clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo();
       cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
       delete eu.indo; delete ele.pensando; delete ele.passo; delete ele.escrevendo; delete ele.pedido; delete ele.desde; delete eu.pedido;
       ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
@@ -298,32 +320,40 @@
       saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
     };
     if (erro) return fim(erro, true);
-    var t0 = Date.parse(ele.desde) || Date.now();
-    (function olha() {
+    var t0 = Date.parse(ele.desde) || Date.now(), teto = 0, lendo = false, denovo = false;
+    var olha = function () {   // UMA leitura do pedido; chegou outro sinal no meio = mais uma ao terminar (nunca duas ao mesmo tempo)
+      if (CHAT_OLHANDO[id] !== olha) return;
+      if (lendo) { denovo = true; return; }
+      lendo = true;
       nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+        lendo = false;
         var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
         delete eu.indo;   // o pedido existe na nuvem: a mensagem foi (o app que fechou no meio do envio fica sabendo aqui)
         if (est === 'feito') {
           var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
           // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
-          if (r.junto) { if (tic) clearInterval(tic); delete CHAT_OLHANDO[id]; delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
+          if (r.junto) { if (tic) clearInterval(tic); clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo(); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
           return fim(r.texto || '…', false, r.falas, r.lingua);
         }
         if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
         var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
         if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
-        // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — o app olha mais vezes (0,7 s) e digita o que chegou (chega)
+        // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
         var es = (f.escrevendo || {}).stringValue || '';
         if (es && es !== alvo) chega(es);
         // B14 (dono 12/12 17:00): a espera acaba pelo ESTADO do pedido (feito/falhou), não por 1 minuto — a máquina da nuvem leva mais que isso
         // para acordar, e o olho que o Argus chama leva minutos (o pedido fica "recebido"). O teto é o mesmo das sessões (CHAT_PC_PRAZO).
         if (Date.now() - t0 > CHAT_PC_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
-        setTimeout(olha, es ? 700 : Date.now() - t0 < 60000 ? 1500 : 20000);
+        if (denovo) { denovo = false; olha(); }
       }, function (e) {
+        lendo = false; denovo = false;
         if (e && e.status === 404) { eu.erro = 1; return fim('A mensagem não chegou à nuvem (o app fechou enquanto enviava). Mande de novo, senhor.', true); }
-        if (Date.now() - t0 > CHAT_PC_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true); else setTimeout(olha, Date.now() - t0 < 60000 ? 3000 : 20000);
+        if (Date.now() - t0 > CHAT_PC_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true);   // sem internet: a leitura volta quando ela voltar ('online')
       });
-    })();
+    };
+    CHAT_OLHANDO[id] = olha;
+    teto = setTimeout(olha, Math.max(0, t0 + CHAT_PC_PRAZO - Date.now()) + 1000);   // o teto, uma vez: quem não respondeu até lá "está fora agora"
+    olha(); chatVivo();
   }
   // a miniatura que mora na conversa (localStorage é pequeno): a foto reduzida a 480 px; a grande vai só à nuvem
   function chatMini(f) {
@@ -3101,9 +3131,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 729;
+  var APP_BUILD = 730;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.33'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.34'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
