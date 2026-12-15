@@ -1,7 +1,7 @@
 {
- "nome": "5.86.24",
+ "nome": "5.86.25",
  "notas": [
-  "A mensagem para um olho fora da mesa vai ao PC."
+  "O aviso do chat diz o passo de verdade (sai o \"Recebi pelo PC\" de sempre)."
  ],
- "build": 720
+ "build": 721
 }

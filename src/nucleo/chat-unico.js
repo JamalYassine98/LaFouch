@@ -181,7 +181,11 @@
           saveSoon(); return chatDesenha();
         }
         if (est === 'falhou') { delete CHAT_OLHANDO[id]; return diz(quem + ' não conseguiu agora, senhor.', true, true); }
-        if (est === 'recebido') diz('Recebi pelo PC, senhor: estou trabalhando nisso. Respondo aqui quando terminar.');   // a fala de cada uma, na voz dela
+        // O AVISO DIZ O QUE ESTÁ ACONTECENDO (dono 15/12 03:13: "Recebi pelo PC… estou trabalhando nisso" saía sempre que o pedido era pego,
+        // mesmo quando a memória ou uma ferramenta resolviam sem sessão): o passo de verdade é o que a ponte escreve no pedido (andamento,
+        // só quando virou trabalho de uma sessão); sem ele, quem foi chamado continua "pensando…"
+        var pa = (f.andamento || {}).stringValue || '';
+        if (est === 'recebido' && pa) diz(pa);
         else if (passou > 120000) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
         de_novo();
       }, de_novo);
