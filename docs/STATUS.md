@@ -360,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 14:06 — ESBOCO: Anotou no PASSAGEM-INTELECTO-MAIOR a capacidade de recomendar óculos; estudou o v94 e fez o vídeo da conversa modelo
 - 15/12 14:04 — ESBOCO: estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido
 - 15/12 14:01 — ESBOCO: mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido
 - 15/12 13:59 — ESBOCO: o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido
@@ -369,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 12:43 — ESBOCO: o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele
 - 15/12 12:36 — ESBOCO: Argus partes 1, 3, 4 e 5 no main (amarras, nasce leve, a ficha com o conceito de 15/12, os nomes dos olhos); a parte 2 (um Claude só na conversa) NÃO foi feita: espera a decisão do dono sobre a Escada; falta o teste dele no chat do laboratório
 - 15/12 12:29 — ESBOCO: Argus parte 1 (soltar as amarras) no main: 4 arquivos, 1656 → 1654 linhas; backup backup-2026-12-15-antes-soltar-amarras; falta o teste do dono no chat do laboratório
-- 15/12 12:19 — ESBOCO: circuito atualizado: um Intelecto só, o maior (a versão das 07:28)
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
