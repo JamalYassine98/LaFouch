@@ -29,6 +29,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #     anota (conversa_guardada, chamada pelo atendimento, central/vigia.atende: vale igual no PC e na nuvem);
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
+#   · O ESTUDO DO ENTENDE: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_entende);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
 # do dia e da semana, "o dono parou" (olhado de minuto em minuto pelo plantão) e a pergunta da SOBRA (a regra dela conta horas).
@@ -85,10 +86,40 @@ def _mapa_vivo(agora=None, pede=None, pedidos=None):
     return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
 
 
+AULAS_PARA_ESTUDAR = 30   # o Entende estuda quando junta estas aulas da conversa (o veredito do dono e as dúvidas respondidas)
+APRENDE = 'entende-aprende-'   # o começo do id do estudo por motivo (um por vez)
+
+
+def _aulas(agora=None):
+    """o motivo do estudo do Entende: cada AULAS_PARA_ESTUDAR aulas novas da conversa mudam a marca"""
+    import aprende; return aprende.aulas_pendentes() // AULAS_PARA_ESTUDAR
+
+
+def _estuda_entende(agora=None, CX=None):
+    """O ENTENDE ESTUDA POR MOTIVO (dono 15/12 00:01; "como a stella vai aprender se ninguém ensina ela?"): juntou aulas da conversa →
+    o pedido 'estuda' na caixa do PC (escola/treina.py aprende: cresce por dentro, estuda, e só vai ao cérebro se a prova de sempre não
+    cair), no main de agora. Um por vez: com um já pedido ou rodando, espera ele terminar."""
+    import aprende, glob, json, subprocess
+    if aprende.aulas_pendentes() < AULAS_PARA_ESTUDAR: return None
+    CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
+    if glob.glob(os.path.join(CX, 'pedidos', APRENDE + '*.json')): return None
+    for a in glob.glob(os.path.join(CX, 'resultados', APRENDE + '*.json')):
+        try:
+            if json.load(open(a, encoding='utf-8')).get('estado') not in estuda.ESTADOS_FIM: return None
+        except (OSError, ValueError): pass
+    g = lambda *a: subprocess.run(['git', '-C', casa.raiz()] + list(a), capture_output=True, text=True)
+    g('fetch', '-q', 'origin'); commit = g('rev-parse', 'origin/main').stdout.strip()
+    if not commit: raise RuntimeError('sem o main de agora')
+    pid = estuda.pede(CX, {'commit': commit, 'materia': 'entende', 'script': 'work/stella/escola/treina.py', 'args': ['aprende'], 'quem': 'STELLA',
+                           'porque': '%d aulas da conversa para estudar' % aprende.aulas_pendentes()}, APRENDE + str(int(time.time())))
+    return 'o Entende vai estudar (%s)' % pid
+
+
 MOTIVOS = (('livros', _marca_livros, _livros),                                                             # qualquer corpo
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
-           ('mapa vivo', _versao_teste, _mapa_vivo))                                                       # a versão do Teste mudou
+           ('mapa vivo', _versao_teste, _mapa_vivo),                                                       # a versão do Teste mudou
+           ('entende', _aulas, _estuda_entende))                                                           # juntou aulas da conversa: o Entende estuda
 
 
 def motivos(agora=None, quais=None):

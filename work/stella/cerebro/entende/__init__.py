@@ -1,5 +1,5 @@
 from .porta import (VAZIAS, lista, palavras, chave, por_extenso, perto, MESMA, semelhanca, mesma_coisa, lingua_marcas, lingua)   # o entende da frase: a porta única (porta.py) — a ENTRADA do sistema de comunicação (os nomes, sem '*': 13/12)
 from .porta import _ABREV, _CURTAS   # as listas, para quem precisa ler o que o entende considera
 from .juncao import junta   # a SAÍDA: a junção monta a resposta (juncao.py)
-from .modelo import gaveta, ultima, ligado, notas, carrega, cl, PESO_CENTRO, unidades, forma, sentidos   # o entende ENTENDE: o treinado (gaveta) e as formas e os sentidos
+from .modelo import gaveta, ultima, hesitou, ligado, notas, carrega, cresce, guarda, cl, PESO_CENTRO, unidades, forma, sentidos   # o entende ENTENDE: o treinado (gaveta) e as formas e os sentidos
 from .regua import peso, ficha, mandou_mexer, TOQUE, ANUNCIA, VE_DONO, VIDEO_DONO   # A RÉGUA DA FRASE (13/12): o que a frase É

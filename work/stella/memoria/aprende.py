@@ -123,7 +123,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, feito=False, tipo=None):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, feito=False, tipo=None, hesitou=None):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -135,6 +135,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
     if feito: c['feito'] = True   # F3: a consulta trouxe o que se pediu — o trabalho terminou (não fica aberto)
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
+    if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as duas fichas entre as quais o entende hesitou: vira o estudo "é a X ou a Y?" (estudo.lista)
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o entende leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
@@ -186,17 +187,13 @@ def veredito(robo, texto_do_dono, cita=None):
         if c.get('veredito') is not None: return None
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
-        if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and _ficha(fichas(), c['gaveta']):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO —
-            # a frase que o dono disse, entendida e aprovada, é mais um jeito de dizer aquela gaveta (o mesmo caminho do ensina_pronta: o nome da ficha);
-            # o próximo treino do entende lê (escola/treina.material)
-            ficha(c['gaveta'], nomes=[re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')])
+        sem_nome = lambda t: re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (t or '').strip(), flags=re.I).strip(' ?!.')
+        if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido'):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO
+            ensina_gaveta(sem_nome(c['pedido']), c['gaveta'])
         if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do entende. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
-            A = fichas(); f = _ficha(A, c['gaveta'])
-            if f:
-                fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', c['pedido'].strip(), flags=re.I).strip(' ?!.')[:120]
-                if fr and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; _grava('assuntos.jsonl', A)
+            ensina_gaveta(sem_nome(c['pedido']), nao=[c['gaveta']])
         if v in ('bom', 'ruim') and c.get('degrau') not in (None, 'Memória', NINGUEM):   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
             try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
@@ -207,6 +204,48 @@ def veredito(robo, texto_do_dono, cita=None):
             elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
     return None
+
+
+def ensina_gaveta(frase, certa=None, nao=()):
+    """O CAMINHO ÚNICO QUE ENSINA AS GAVETAS DO ENTENDE (dono 14/12 23:58: "o meu próprio veredito seria um ensinamento, é tudo um só
+    sistema"): a frase É da ficha certa (mais um jeito de dizê-la — o nome da ficha, F1) e NÃO É das fichas em nao (o "parece mas não é",
+    F2). Quem ensina: o veredito do dono e a dúvida respondida no Estuda (estudo.faz_escolha). O próximo estudo do entende lê os dois
+    (escola/treina.material). Só fichas que existem; a frase vazia ou comprida demais (o corte do nome: 60) não ensina. → quantas mudaram"""
+    fr = (frase or '').strip()[:120]
+    if not fr: return 0
+    A = fichas(); n = 0
+    f = _ficha(A, certa) if certa else None
+    if f and len(fr) < 60 and _chave(fr) not in {_chave(x) for x in f['nomes']} and _chave(fr) != _chave(f['assunto']):
+        f['nomes'] = sorted({*f['nomes'], fr.lower()}); f['aulas'] = f.get('aulas', 0) + 1; n += 1
+    for g in nao:
+        f = _ficha(A, g)
+        if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; f['aulas'] = f.get('aulas', 0) + 1; n += 1
+    if n: _grava('assuntos.jsonl', A)
+    return n
+
+
+def aulas_pendentes():
+    """quantas aulas da conversa o entende ainda não estudou (o 'aulas' de cada ficha, contado por ensina_gaveta) — o motivo do estudo
+    dele (cerebro/ciclo.py)"""
+    return sum(f.get('aulas', 0) for f in fichas())
+
+
+def aulas_estudadas():
+    """o estudo do entende terminou (entregue ou barrado pela trava): a conta zera — o próximo estudo espera aulas novas"""
+    A = fichas(); mexeu = [f.pop('aulas') for f in A if f.get('aulas')]
+    if mexeu: _grava('assuntos.jsonl', A)
+
+
+def hesitou(robo, quem='dono'):
+    """AS DUAS FICHAS ENTRE AS QUAIS O ENTENDE HESITOU na última frase que ele leu (entende.hesitou → a ficha da colheita de cada
+    gaveta: _nome_colhido), ou None. A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?"."""
+    try: import entende; H = entende.hesitou()
+    except Exception: return None
+    if not H: return None
+    M = _mapa_fichas()
+    F = [M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']}))) for g in H]
+    F = [f['assunto'] for f in F if f and _de_quem(f, robo) and _para(f, quem)]
+    return F if len(F) == 2 and F[0] != F[1] else None
 
 
 def fala_julgada(robo, caso_, v, texto_do_dono):

@@ -211,6 +211,12 @@ def lista(fila, casos=None):
         for f in (c.get('estudar') or [])[:3]:   # PENSAR E CONFERIR = EXERCÍCIO (07/12): o fato que a conferência estranhou → o ESTUDO QUIETO
             entra(c, 'estranho-%d' % (zlib.crc32(str(f.get('diz')).encode()) % 997), 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
                   'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2, '%s %s' % (pedido, f.get('diz')))
+        H = c.get('hesitou') or []
+        fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(c.get('robo') or ''), '', pedido.strip(), flags=re.I).strip(' ?!.') if c.get('robo') else pedido.strip()
+        if len(H) == 2 and fr:   # A DÚVIDA DO ENTENDE (dono 14/12 23:56): "é a X ou a Y?" — a resposta volta a ele como aula (faz_escolha)
+            entra(c, 'hesitou', 'O dono disse "%s" e eu fiquei em dúvida entre "%s" e "%s". Qual das duas é?' % (fr[:160], H[0], H[1]), 'medio', 2, fr)
+            it = next((x for x in reversed(fila) if x.get('de') == 'caso:%s:hesitou' % c.get('id')), None)
+            if it: it.update(tipo='frase', jeito=fr[:120], fichas=list(H))
         if any(n in resp.lower() for n in NAO_SEI):
             entra(c, 'nao_sei', 'Não soube responder "%s". Onde está a resposta (a casa, o cérebro, os dados da área) — ou era uma conversa e não uma pergunta de dados?'
                   % pedido[:200], 'medio', 2)
@@ -266,7 +272,7 @@ def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 def faz(item, pensa=None, exame=None, fontes_=None):
     """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
     import escada, aprende
-    if item.get('tipo') == 'frase': return faz_frase(item, pensa)
+    if item.get('tipo') == 'frase': return faz_escolha(item, pensa) if item.get('jeito') and item.get('fichas') else faz_frase(item, pensa)
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
     pergunta = item['pergunta'] + (' (ATENÇÃO — isto MUDOU, o que valia antes não vale mais: %s)' % item['mudou'] if item.get('mudou') else '')
@@ -372,6 +378,35 @@ def faz_frase(item, pensa=None):
     if not respostas: return {'estado': 'caiu', 'onde_parou': 'nenhuma resposta passou na trava do fato'}
     r = junta_colhido([dict(item, colhido={'jeitos': jeitos, 'respostas': respostas}, de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
     return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(jeitos), r['licoes'])}
+
+
+ESCOLHA = ('Você é a Stella, o cérebro de seis robôs. Na conversa (ofício "%s") a pessoa disse: "%s"\nO seu entendedor ficou em dúvida entre estas '
+           'situações:\n%s\nQual delas é o que a frase quer dizer? Leia a frase inteira, o sentido e não palavras soltas. Se nenhuma for, responda 0.\n'
+           'Responda SÓ com JSON: {"certa": <o número>, "porque": "a diferença entre elas, em até 20 palavras"}')
+
+
+def faz_escolha(item, pensa=None):
+    """ESTUDA UMA DÚVIDA DO ENTENDE ("é a X ou a Y?" — dono 14/12 23:56–23:58: "quando ele diz dúvida, você atende as dúvidas dele?"; "é
+    tudo um só sistema"): o motor que a escada dá ao estudo responde 3 VEZES (a mesma trava do faz: só vale se as 3 escolherem a mesma);
+    a resposta volta ao entende como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
+    outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma das duas: nada ensina."""
+    import escada, aprende
+    A = aprende.fichas(); F = [aprende._ficha(A, n) for n in item['fichas']]
+    if not all(F): return {'estado': 'caiu', 'onde_parou': 'uma das fichas da dúvida não existe mais'}
+    opcoes = '\n'.join('%d) %s — como dizem: %s' % (k + 1, f['assunto'], '; '.join(f.get('nomes', [])[:4]) or '—') for k, f in enumerate(F))
+    texto = ESCOLHA % (item['area'], item['jeito'], opcoes)
+    pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: str(j.get('certa', '')).isdigit(), prazo=90))
+    R = []
+    for _ in range(VEZES):
+        r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
+        if not j or not str(j.get('certa', '')).isdigit(): return {'estado': 'pulou', 'onde_parou': 'o motor não respondeu'}
+        R.append(j)
+    k = int(R[0]['certa'])
+    if any(int(x['certa']) != k for x in R[1:]): return {'estado': 'dono', 'onde_parou': 'as 3 respostas não escolheram a mesma: o dono decide'}
+    if not 1 <= k <= len(F): return {'estado': 'feito', 'onde_parou': 'nenhuma das duas (%s)' % (R[0].get('porque') or '')[:120]}
+    certa = F[k - 1]['assunto']
+    n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa])
+    return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao entende' % (certa, (R[0].get('porque') or '')[:120], n)}
 
 
 def junta_colheita(pasta):

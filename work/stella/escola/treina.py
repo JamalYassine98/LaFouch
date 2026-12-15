@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\entende (casa.pc_escola(materia='entende'));
 # na nuvem, STELLA_ENTENDE=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\entende
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
@@ -61,11 +61,17 @@ def contexto(x):
     return cl('%s. %s' % (x.get('assunto') or x['situacao'].replace('-', ' '), ' '.join(x['respostas'][:2])))
 
 
-def aulas(tr, G, n=None, semente=7):
+def tocadas(lingua):
+    """as gavetas que a CONVERSA ensinou (o veredito do dono e as dúvidas respondidas: os jeitos novos e o "não é") → {gaveta}"""
+    S, _ = medir.separa(COLHEITA, GUARDA, lingua); sim, nao = _da_conversa(S); return set(sim) | set(nao)
+
+
+def aulas(tr, G, n=None, semente=7, so=None):
     """(frase, o que ela quer dizer, o que parece mas não é): o positivo é outra frase da mesma gaveta ou de uma CERTA, ou o contexto dela;
-    o negativo é uma frase de uma gaveta ERRADA do gabarito (lida por quem julgou) — sem errada, de uma gaveta qualquer."""
+    o negativo é uma frase de uma gaveta ERRADA do gabarito (lida por quem julgou) — sem errada, de uma gaveta qualquer. so = só as aulas destas gavetas."""
     rnd = random.Random(semente); nomes = list(tr); A = []
     for g, (x, J) in tr.items():
+        if so is not None and g not in so: continue   # so = só estas gavetas (as aulas da conversa)
         certas = [c for c in (G.get(g) or {}).get('certas', []) if c in tr]
         erradas = [e for e in (G.get(g) or {}).get('erradas', []) if e in tr and tr[e][1]]
         for j in J:
@@ -173,6 +179,7 @@ def exame(modelo, tr, G, prova, n=4000, log=print):
     nota = 100 * certo / len(P); log('exame: %.1f%% (%d frases nunca vistas)' % (nota, len(P))); return nota
 
 
+APRENDE_MINUTOS = 5   # o estudo por motivo: o tempo de placa de cada vez (as camadas novas estudam ~20 mil aulas em pouco mais de 1 min)
 ERRO_MAXIMO = 0.05   # a régua da dúvida: errar no máximo 5% das frases (o mesmo alvo da medida de 12/12, medir.py)
 
 
@@ -382,33 +389,14 @@ def prova_material(modelo, A):
     return 100.0 * float(np.mean([E[ix[a]] @ E[ix[p]] > E[ix[a]] @ E[ix[n]] for a, p, n in A]))
 
 
-def cresce(modelo, largura=256):
-    """O ENTENDE CRESCE POR DENTRO (dono 14/12 23:09, o jeito 2): uma camada nova ao lado de cada uma das 12 do Entende. O que ele já sabe
-    fica PARADO (não esquece); só as camadas novas aprendem. Elas nascem caladas (a saída zero: no começo o Entende é exatamente o de hoje).
-    → as camadas novas (para guardar: torch.save(camadas.state_dict()))"""
-    import torch
-    nn, F = torch.nn, torch.nn.functional
-    class Camada(nn.Module):
-        def __init__(s, saida):
-            super().__init__(); s.saida = saida; d = saida.dense.out_features
-            s.desce, s.sobe = nn.Linear(d, largura), nn.Linear(largura, d); nn.init.zeros_(s.sobe.weight); nn.init.zeros_(s.sobe.bias)
-        def forward(s, h, entrada):
-            h = s.saida.dropout(s.saida.dense(h)); return s.saida.LayerNorm(h + s.sobe(F.gelu(s.desce(h))) + entrada)
-    for p_ in modelo.parameters(): p_.requires_grad = False
-    camadas = nn.ModuleList()
-    for c in modelo[0].auto_model.encoder.layer:
-        c.output = Camada(c.output); camadas.append(c.output)
-    for c in camadas:   # só as camadas novas aprendem (a saída antiga de cada camada continua parada)
-        for p_ in (*c.desce.parameters(), *c.sobe.parameters()): p_.requires_grad = True
-    return camadas
-
-
-def teste_curto(minutos=3, log=print, crescer=False, so_claude=False):
+def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=False):
     """O TESTE CURTO (dono 14/12 22:22: "teste de 3 minutos, metodologia antiga, rodando o máximo que puder na minha placa"): o método
     que fez o Entende de hoje (as aulas frase · o que quer dizer · o que parece mas não é, cada uma contra as do lote inteiro) com o
     material novo — metade material, metade revisão da colheita —, o lote o maior que a placa aguenta, meia precisão, parando no tempo.
-    Mede ANTES e DEPOIS: a prova de sempre (frases nunca vistas, pt e es) e a prova do material (os 20% guardados). Só teste: o cérebro
-    não muda; o resultado fica na escola. Uso: treina.py teste [minutos]"""
+    Mede ANTES e DEPOIS: a prova de sempre (frases nunca vistas, pt e es) e a prova do material (os 20% guardados). O teste (entregar=False):
+    o cérebro não muda; o resultado fica na escola. O ESTUDO POR MOTIVO (entregar=True, dono 15/12 00:01 — juntou aulas: aprende): cresce
+    por dentro, estuda também as aulas da conversa (o veredito do dono e as dúvidas respondidas: as gavetas que elas tocaram) e só vai ao
+    cérebro se a prova de sempre NÃO CAIR nas duas línguas (a trava); depois, a régua da dúvida. Uso: treina.py teste [minutos] · aprende"""
     import torch
     from sentence_transformers import losses
     from sentence_transformers.trainer import SentenceTransformerTrainer
@@ -419,6 +407,7 @@ def teste_curto(minutos=3, log=print, crescer=False, so_claude=False):
     for lg in ('pt', 'es'):
         tr, G, prova = material(lg); C_ = do_claude(tr, lg, random.Random(7)); M_ = C_ if so_claude else materiais(tr, lg)
         N += so_parte(M_, 'treino'); P[lg] = (tr, G, prova, so_parte(M_, 'prova'), so_parte(C_, 'prova'))
+        if entregar: N += aulas(tr, G, so=tocadas(lg))   # as aulas da conversa: as gavetas que o dono e as dúvidas respondidas ensinaram
         C = aulas(tr, G); rnd.shuffle(C); R += C[:6000]
     rnd.shuffle(N); rnd.shuffle(R); A = []
     for k in range(max(len(N), 10000)): A += [N[k % len(N)], R[k % len(R)]]   # metade material, metade revisão, alternados (o material repete até o tempo acabar)
@@ -428,7 +417,7 @@ def teste_curto(minutos=3, log=print, crescer=False, so_claude=False):
     mede = lambda m: {lg: (round(exame(m, *P[lg][:3], log=lambda t: None), 1), round(prova_material(m, P[lg][3]), 1), round(prova_material(m, P[lg][4]), 1)) for lg in P}
     ANTES = mede(hoje); log('ANTES (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % ANTES)
     _, aluno = entende.carrega(); aluno.float(); aluno.max_seq_length = 64
-    camadas = cresce(aluno) if crescer else None
+    camadas = entende.cresce(aluno) if crescer else None
     if camadas is None:
         for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
     else: log('cresceu por dentro: %d números novos (o que ele já sabia fica parado)' % sum(p_.numel() for p_ in camadas.parameters() if p_.requires_grad))
@@ -447,11 +436,16 @@ def teste_curto(minutos=3, log=print, crescer=False, so_claude=False):
     tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
     t0 = time.time(); tr_.train(); passos = tr_.state.global_step
     log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
-    aluno.save(out)
-    if camadas is not None: torch.save(camadas.state_dict(), os.path.join(out, 'camadas.pt'))   # as camadas novas, à parte (o save do modelo não as conhece)
+    entende.guarda(aluno, out)   # o modelo + as camadas novas à parte
     log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
     DEPOIS = mede(aluno); log('DEPOIS (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % DEPOIS)
-    return {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
+    R_ = {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
+    if entregar:
+        caiu = [lg for lg in P if DEPOIS[lg][0] < ANTES[lg][0]]
+        if caiu: log('a prova de sempre caiu em %s: o cérebro fica com o de hoje (a trava)' % ', '.join(caiu))
+        else: log('entregue ao cérebro: %s' % entrega(aluno)); duvida(log=log); R_['entregue'] = True
+        sys.path.insert(0, casa.memoria()); import aprende; aprende.aulas_estudadas()   # entregue ou barrado: estas aulas já foram estudadas
+    return R_
 
 
 def todas_gavetas(modelo):
@@ -486,7 +480,7 @@ def entrega(modelo, destino=None):
     destino = destino or os.environ.get('STELLA_CEREBRO_ENTENDE') or casa.pc_cerebro('entende')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
     G = todas_gavetas(modelo)   # lidas ANTES da meia (a meia no processador não lê)
-    modelo.half(); modelo.save(novo); grava_gavetas(novo, G)
+    modelo.half(); entende.guarda(modelo, novo); grava_gavetas(novo, G)   # o modelo + as camadas novas, se ele cresceu
     velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
     if os.path.isdir(destino): os.replace(destino, velho)
     os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)
@@ -501,5 +495,7 @@ if __name__ == '__main__':
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
-    if a[:1] == ['teste']: teste_curto(next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), 3), crescer='cresce' in a, so_claude='claude' in a); sys.exit()
+    minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
+    if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()
+    if a[:1] == ['aprende']: estudo_curto(minutos or APRENDE_MINUTOS, crescer=True, entregar=True); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))

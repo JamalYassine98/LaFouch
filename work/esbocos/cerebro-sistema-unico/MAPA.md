@@ -115,6 +115,18 @@ ficam com os nomes da época: são o histórico do que aconteceu.
 | cerebro/visao.py (era robos/argus/motor/olho_tela.py) | a VISÃO: a sua tela ao vivo (parte 6) | ✓ |
 | robos/semp/*.py, robos/titan, elia, lulinet, laulinet | os outros robôs | ✓ FEITO 13/12: os 21 geradores de esboço do Semp (a função quadro repetida 16×, pastas que não existem) em work/obsoletos/semp-esbocos-20-11; as imagens ficam |
 
+## A ESCOLA DO ENTENDE É UM CICLO SÓ (dono 14/12 23:56 – 15/12 00:01: "como a stella vai aprender se ninguém ensina ela?" · "é tudo um só sistema" · "primeiro faça as melhorias")
+O ciclo: a DÚVIDA dele → a ESCADA responde (ou o dono, pelo veredito) → a resposta vira AULA → ele ESTUDA por motivo (cresce por dentro, sem
+esquecer) → a PROVA de sempre trava → o que ele ainda não sabe vira a próxima dúvida. Usar e aprender são uma coisa só. Ao lado, as AULAS
+PARTICULARES (o Claude professor: escola/entende/claude.jsonl) ensinam o que a conversa não traz.
+FEITO 15/12 00:xx (melhorando o que existia — o Estuda de 08/12, o F1/F2 do veredito, o pedido 'estuda'):
+- a dúvida fica guardada: cerebro/entende/modelo.hesitou (as duas gavetas) → aprende.hesitou (as duas fichas) → o caso (hesitou);
+- o Estuda: estudo.lista põe "é a X ou a Y?" na fila; estudo.faz_escolha → a escada responde 3 vezes (as 3 iguais, senão o dono decide);
+- um caminho só que ensina as gavetas: aprende.ensina_gaveta (o veredito do dono F1/F2 e a dúvida respondida) — conta as aulas na ficha;
+- crescer por dentro mora no Entende (modelo.cresce/guarda; o carrega lê camadas.pt); o estudo por motivo: cerebro/ciclo ('entende':
+  a cada 30 aulas, o pedido 'estuda' treina.py aprende → só vai ao cérebro se a prova de sempre não cair).
+- FALTA (o dono decide): as dúvidas da COLHEITA (estado 'duvida', o mesmo formato) ainda ficam fora da roda — soltá-las custa o Claude do estudo.
+
 ## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)
 
 1. **Trocar todos os nomes de uma vez** (dono 16:30–16:33: "faça com calma e troca tudo"; Plantas → Retratos levou mais de um mês aos

@@ -84,8 +84,49 @@ def carrega(pasta=None, dispositivo=None):
         try: import torch; dispositivo = 'cuda' if torch.cuda.is_available() else 'cpu'
         except Exception: dispositivo = 'cpu'
     m = SentenceTransformer(pasta, device=dispositivo)
+    if os.path.isfile(os.path.join(pasta, CAMADAS)):   # o que ele aprendeu nas camadas novas (cresce, abaixo) volta junto
+        import torch; cresce(m).load_state_dict(torch.load(os.path.join(pasta, CAMADAS), map_location=dispositivo), strict=False); m.to(dispositivo)   # strict=False: o arquivo só tem as camadas novas
     if dispositivo == 'cpu': m.float()
     return pasta, m
+
+
+CAMADAS, LARGURA = 'camadas.pt', 256   # o arquivo das camadas novas, ao lado do modelo · a largura de cada uma
+
+
+def cresce(modelo, largura=LARGURA):
+    """O ENTENDE CRESCE POR DENTRO (dono 14/12 23:09, o jeito 2): uma camada nova ao lado de cada uma das 12 do Entende. O que ele já sabe
+    fica PARADO (não esquece: o teste de 14/12 23:3x — a prova de sempre caiu só 0,2 a 1,2 ponto); só as camadas novas aprendem. Elas nascem
+    caladas (a saída zero: no começo o Entende é exatamente o de antes). Já crescido (as camadas voltaram com o carrega): são as mesmas, que
+    continuam aprendendo — nunca camada sobre camada. → as camadas novas (num ModuleList)"""
+    import torch
+    nn, F = torch.nn, torch.nn.functional
+    class Camada(nn.Module):
+        def __init__(s, saida):
+            super().__init__(); s.saida = saida; d = saida.dense.out_features
+            s.desce, s.sobe = nn.Linear(d, largura), nn.Linear(largura, d); nn.init.zeros_(s.sobe.weight); nn.init.zeros_(s.sobe.bias)
+        def forward(s, h, entrada):
+            h = s.saida.dropout(s.saida.dense(h)); return s.saida.LayerNorm(h + s.sobe(F.gelu(s.desce(h))) + entrada)
+    for p_ in modelo.parameters(): p_.requires_grad = False
+    camadas = nn.ModuleList()
+    for c in modelo[0].auto_model.encoder.layer:
+        if not hasattr(c.output, 'sobe'): c.output = Camada(c.output).to(next(c.output.parameters()).device)
+        camadas.append(c.output)
+    for c in camadas:   # só as camadas novas aprendem (a saída antiga de cada camada continua parada)
+        for p_ in (*c.desce.parameters(), *c.sobe.parameters()): p_.requires_grad = True
+    return camadas
+
+
+def guarda(modelo, pasta):
+    """guarda o Entende numa pasta: o modelo como sempre foi (quem o abre sem as camadas lê o de antes) + as camadas novas à parte
+    (CAMADAS) — o carrega junta os dois. Sem camadas: só o modelo."""
+    import torch
+    L = [c for c in modelo[0].auto_model.encoder.layer if hasattr(c.output, 'sobe')]
+    novas = torch.nn.ModuleList(c.output for c in L)
+    for c in L: c.output = c.output.saida   # o modelo volta ao desenho de origem só para ser gravado
+    try: modelo.save(pasta)
+    finally:
+        for c, n in zip(L, novas): c.output = n
+    if L: torch.save({k: v for k, v in novas.state_dict().items() if not k.split('.')[1] == 'saida'}, os.path.join(pasta, CAMADAS))
 
 
 _VIVO = globals().get('_VIVO') or {}   # o entende ligado na conversa (a ponte recarrega o código: o entende fica na memória)
@@ -93,7 +134,7 @@ _VIVO = globals().get('_VIVO') or {}   # o entende ligado na conversa (a ponte r
 
 def _marca(pasta):
     """o que diz se o entende do cérebro mudou: o modelo, as gavetas, a régua — e se o torch está instalado"""
-    try: arqs = tuple(sorted((f, os.path.getmtime(os.path.join(pasta, f))) for f in os.listdir(pasta) if f.endswith(('.safetensors', '.npz', '.json'))))
+    try: arqs = tuple(sorted((f, os.path.getmtime(os.path.join(pasta, f))) for f in os.listdir(pasta) if f.endswith(('.safetensors', '.npz', '.json', '.pt'))))
     except OSError: arqs = ()
     return arqs, importlib.util.find_spec('sentence_transformers') is not None
 
@@ -122,20 +163,29 @@ def _le(frase, robo, quem, marca):
     V, R = (L['gavetas'].get(lg), L['regua'].get(lg)) if L else (None, None)
     if V is None or not R: return None
     s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem); i = np.argsort(-s)[:2]
-    sit, of, lgg = str(V['nomes'][i[0]]).split('|')
-    g = {'situacao': sit, 'oficio': of, 'lingua': lgg, 'para': str(V['para'][i[0]]) or None, 'nota': round(float(s[i[0]]), 3), 'margem': round(float(s[i[0]] - s[i[1]]), 3)}
+    def qual(k): sit, of, lgg = str(V['nomes'][k]).split('|'); return {'situacao': sit, 'oficio': of, 'lingua': lgg, 'para': str(V['para'][k]) or None}
+    g = dict(qual(i[0]), nota=round(float(s[i[0]]), 3), margem=round(float(s[i[0]] - s[i[1]]), 3), segunda=qual(i[1]))   # a segunda: entre quais ele hesitou
     return g, s[i[0]] >= R['minimo'] and s[i[0]] - s[i[1]] >= R['margem']   # A RÉGUA DA DÚVIDA: sem certeza, não diz
 
 
 def gaveta(frase, robo, quem='dono'):
     """DE QUE GAVETA É A FRASE (a conversa: memoria/aprende._achados) → {'situacao', 'oficio', 'lingua', 'para', 'nota'} quando o entende
     tem certeza (a régua da dúvida, medida na escola: errar ≤ 5%), ou None (dúvida, ou sem o entende: vale a reserva das palavras)."""
+    _VIVO['hesitou'] = None
     if not ligado(): _VIVO['ultima'] = 'desligado' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else ''); return None
     r = _le(frase or '', robo, quem, _VIVO.get('marca'))
     if not r: _VIVO['ultima'] = 'sem gaveta nesta língua'; return None
     g, certo = r
     _VIVO['ultima'] = '%s %s (nota %.3f, margem %.3f)' % ('leu' if certo else 'DÚVIDA, o mais perto:', g['situacao'], g['nota'], g['margem'])
+    _VIVO['hesitou'] = None if certo else [g, g['segunda']]
     return g if certo else None
+
+
+def hesitou():
+    """A DÚVIDA DO ENTENDE VIRA ESTUDO (dono 14/12 23:56: "quando ele diz dúvida, você atende as dúvidas dele?"): as duas gavetas entre
+    as quais ele hesitou na última frase lida (a mais perto e a segunda), ou None (leu com certeza, ou não leu). A conversa guarda no caso;
+    o Estuda pergunta "é a X ou a Y?" e a resposta volta a ele como aula (memoria/estudo.lista e faz_escolha)."""
+    return _VIVO.get('hesitou')
 
 
 def ultima():

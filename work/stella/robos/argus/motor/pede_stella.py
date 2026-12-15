@@ -168,6 +168,7 @@ def _o_que_pede(mensagem):
     """o que o entende leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o entende (a nuvem)"""
     try:
         sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
+        _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do entende (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
         sg = aprende.segue('argus', f)   # o entende leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
         if sg: f = sg; _o_que_pede.herdou = True
         else: _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus')   # F3 (a ponte, sai com o entende novo): a dúvida continua o trabalho não terminado
@@ -253,7 +254,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
     feito = [False]   # alguma consulta trouxe o que se pediu (F3: o trabalho terminou — a próxima frase não o continua)
-    _o_que_pede.erro = _o_que_pede.ficha = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
+    _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
     caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o entende não teve certeza'))
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o entende leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho
@@ -300,7 +301,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'herdou': _o_que_pede.herdou, 'feito': feito[0],
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'hesitou': _o_que_pede.hesitou, 'herdou': _o_que_pede.herdou, 'feito': feito[0],
             'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}
