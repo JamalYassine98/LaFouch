@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Intelecto: separar as MATÉRIAS (português / espanhol) e rodar teste de 100 por matéria (dono 15/12 09:12) | work/stella/escola |
+| ESBOCO | o novo Intelecto: GRADE COMPLETA — várias aulas (uma por classe de palavra) + um teste grande que classifica cada palavra (dono 15/12 09:27) | work/stella/escola |
 
 ## Fila
 
