@@ -152,15 +152,20 @@
     var d = r ? (r.de === 'claude' ? { robos: [], sessoes: [r.sessao || ''] } : { robos: [CHAT_ROBOS.indexOf(r.de) >= 0 ? r.de : 'argus'], sessoes: [] }) : chatPara(t);
     var agora = new Date().toISOString(), eu = null, cit = r ? { de: r.de, sessao: r.sessao || '', em: r.em } : null;
     bfAbre();   // o toque de Enviar abre o tocador (o aparelho só toca som depois de um toque)
-    if (d.sessoes.length && chatMesa()) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
+    // A MESA SÓ PARA QUEM ESTÁ NELA (dono 15/12 02:43: "Retratos aperta ajustes…" com a mesa que o Traço abriu — o Retratos não estava na
+    // sala e ninguém recebeu): quem está na sala recebe ao vivo; quem não está recebe o pedido no PC, como com a mesa fechada
+    var naSala = chatMesa() && typeof reuNaMesa === 'function' ? reuNaMesa().filter(function (x) { return !x.vem; }).map(function (x) { return x.id; }) : [];
+    var aMesa = chatMesa() ? d.sessoes.filter(function (x) { return !x || naSala.indexOf(x) >= 0; }) : [], fora = d.sessoes.filter(function (x) { return aMesa.indexOf(x) < 0; });
+    if (aMesa.length) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
       var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }, dd = { de: 'dono', texto: t, em: m.em }; TV_MSG.push(m);
       if (cit && cit.de === 'claude' && cit.sessao) m.responde = dd.responde = { sessao: cit.sessao, em: cit.em };
       var cam = foto ? 'salas/' + TV.codigo + '/fotos/dono-' + Date.now() + '.jpg' : '';   // a foto sobe antes; a mensagem leva o endereço
       (foto ? relConta().then(function (k) { return chatSobe(cam, foto.url, k.tok); }).then(function () { dd.foto = cam; }) : Promise.resolve())
         .then(function () { return tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(dd) }); })
         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
-    } else if (d.sessoes.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = chatPedeTela(d.sessoes, t);   // "Esboço, vem na minha tela"
-    else if (d.sessoes.length) eu = chatSessaoPC(d.sessoes, t, foto);   // a mesa fechada: o pedido ao olho–PC de cada sessão (P4)
+    }
+    if (fora.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = eu || chatPedeTela(fora, t);   // "Esboço, vem na minha tela"
+    else if (fora.length) eu = eu || chatSessaoPC(fora, t, foto);   // fora da sala: o pedido ao olho–PC de cada sessão (P4)
     if (cit && eu && eu !== true && !eu.responde) eu.responde = cit;
     // A FOTO (esboço 13/12): na conversa, a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
     if (foto) { var alvo = eu && eu !== true ? eu : null; if (alvo) alvo.foto = chatMini(foto); }
@@ -3027,9 +3032,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 719;
+  var APP_BUILD = 720;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.23'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.24'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
