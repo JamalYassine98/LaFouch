@@ -113,6 +113,7 @@ class Aparelho:
             try: self._extra.close()
             except Exception: pass
         self._extra, self.pg = fecha_, pg; self.maos = maos.Maos(pg, casas=(maos.CASA, 'localhost'))
+        pg.evaluate("()=>window.__argusTempo&&__argusTempo.solta&&__argusTempo.solta()")   # deixa de ser foto: o tempo anda de verdade (js/tempo_mentira.js)
 
     def fecha(self):
         if getattr(self, '_extra', None):

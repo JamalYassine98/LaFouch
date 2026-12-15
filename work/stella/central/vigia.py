@@ -154,7 +154,9 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da NUVEM na prova de raciocínio 10/12): a trava das mãos só
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
     MANDOU mexer e não deu. Sem ordem e sem anúncio, o toque é descartado calado e a resposta certa do cérebro vai inteira."""
-    if not quis or acao: return texto
+    if acao: return None if ANUNCIA.search(texto or '') else texto   # o gesto VAI acontecer: quem conta é o resultado das mãos, depois dele (02:16: "Toquei,
+    # senhor. Tentei, senhor, mas as minhas mãos não responderam" — o anúncio saía antes e o resultado o desmentia)
+    if not quis: return texto
     mandou = mandou_mexer(mensagem)
     if not mandou and not ANUNCIA.search(texto or ''): return texto
     if sem_maos: return 'Não toquei, senhor: o meu aparelho não abriu agora.'   # as mãos: o cômodo pela sala, o aparelho do olho na câmera ou o DELE (aparelho.abre); sem nenhum, só se o aparelho falhou
@@ -352,6 +354,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp['texto'] and rp.get('degrau') != 'Memória': rp['texto'] = intelecto.junta(rp['texto'])   # A JUNÇÃO (12/12): a fala do motor também passa por ela (a da memória já veio juntada)
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
+        elif rp.get('acao'): pass   # o anúncio do gesto saiu: o resultado das mãos é a fala (abaixo)
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
         else: diz(casa.sem_motor(QUEM.lower())); rp['espera_motor'] = True   # A FICHA ÚNICA (14/12): sem motor, ele diz o da ficha; no chat a pergunta espera um motor (ponte_stella)
         if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
