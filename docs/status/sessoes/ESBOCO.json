@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "ler só o que é novo na mesa (dono 15/12 16:38 'Concordo') — as sessões e o Argus",
- "arquivos": [
-  "work/stella/robos/argus/setor_app/ao_vivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797364037.1105392,
+   "r": "ler só o que é novo: Argus/sessões no main (testado na mesa de verdade) e app v726 no ramo (conferido no simulador, disparo do Teste pedido ao PC); o celular do dono não responde agora (ele dirige) — falta atualizar e provar a 726 nele"
+  },
   {
    "t": 1797363187.7052498,
    "r": "organização 1: a bateria na casa do Argus (fora do motor da conferência), provas iguais antes e depois; o Claudinho com a impressão da chave do cofre dele (falta o dono publicar as funções do teste)"
@@ -40,10 +42,6 @@
   {
    "t": 1797354389.4269722,
    "r": "Anotou no PASSAGEM-INTELECTO-MAIOR a capacidade de recomendar óculos; estudou o v94 e fez o vídeo da conversa modelo"
-  },
-  {
-   "t": 1797354244.1911163,
-   "r": "estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido"
   }
  ],
  "leu": 1797363511.4018915,
