@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | fluxograma do código como é hoje (nasce do código) | work/esbocos/sessoes-potenciadas/hoje_gera.py |
 
 ## Fila
 
