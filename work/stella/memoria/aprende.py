@@ -141,6 +141,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
 
 
 NINGUEM = 'ninguém'   # o 'degrau' do caso em que o cérebro não respondeu (estava fora): dito no caso, nunca deduzido (14/12)
+SEM_MOTOR = ('Memória', NINGUEM, 'Escada', 'Ferramenta')   # quem respondeu SEM pensar (a memória, ninguém, a escada que mandou à sessão, o código de uma ferramenta): não ensina motor nem vira resposta pronta
 
 
 def casos(robo=None):
@@ -192,7 +193,7 @@ def veredito(robo, texto_do_dono, cita=None):
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do intelecto. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
             ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']])
-        if v in ('bom', 'ruim') and c.get('degrau') not in (None, 'Memória', NINGUEM):   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
+        if v in ('bom', 'ruim') and c.get('degrau') not in (None,) + SEM_MOTOR:   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
             try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
             except Exception: pass   # sem o caderno: o resto do veredito vale (nunca para a conversa)
@@ -202,6 +203,15 @@ def veredito(robo, texto_do_dono, cita=None):
             elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
     return None
+
+
+def resolve_de(f):
+    """O QUE RESOLVE A SITUAÇÃO (dono 15/12 01:07–01:14, juntar o Argus: "a memória sabe qual ferramenta resolve"; o circuito: a escada
+    segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · (None, None) sem marca. A marca do professor vem da
+    colheita (resolve.por); a do veredito do dono (o jeito que resolveu: resolve.ferramenta com o caso) é uma ferramenta e vale mais."""
+    r = (f or {}).get('resolve') or {}
+    if r.get('ferramenta'): return 'ferramenta', r['ferramenta']
+    return (r['por'], None) if r.get('por') in ('sessao', 'conversa') else (None, None)
 
 
 def sem_nome(robo, texto):
@@ -782,6 +792,7 @@ def colhe(itens):
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
         f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz') if x.get(c)}); f['de'] = 'colheita'
+        if x.get('resolve') and not (f.get('resolve') or {}).get('caso'): f['resolve'] = x['resolve']   # O QUE RESOLVE (a marca do professor); o que o veredito do dono ensinou (tem o caso) vale mais
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))
@@ -832,7 +843,7 @@ def aprende_do_uso(robo, pedido):
     if not k: return None
     C = casos(robo)
     if any(c.get('veredito') == 'ruim' and _pedido(c.get('pedido')) == k for c in C): return None
-    vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') not in ('Memória', NINGUEM)]   # (sem motor = não pensou: nunca vira resposta)
+    vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') not in SEM_MOTOR]   # (sem motor = não pensou: nunca vira resposta)
     U = vezes[-APRENDE_EM:]
     if len(U) < APRENDE_EM: return None
     r = (U[-1].get('resposta') or '').strip()

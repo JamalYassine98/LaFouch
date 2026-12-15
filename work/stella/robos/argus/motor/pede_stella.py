@@ -88,7 +88,7 @@ def _ficha(pergunta=''):
     # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
     # nuvem. Conferido." — lia a conversa antiga e chutava): onde ele está vai em TODA pergunta, numa linha, e vale mais que a conversa.
     try:
-        from fonte import ferramentas; v = ferramentas.viva('onde estou', 'argus')
+        v = ferramentas_().viva('onde estou', 'argus')
         if v: t += ('\n\nONDE VOCÊ ESTÁ AGORA (fato deste instante — vale mais que qualquer coisa dita antes na conversa; se perguntarem onde '
                     'você está, cadê você, se está no PC ou na nuvem ou qual a sua versão, responda SÓ com isto): ' + v)
     except Exception: pass
@@ -182,9 +182,42 @@ def _o_que_pede(mensagem):
         _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)
 
 
+SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e respondo aqui quando terminar.'
+
+
+def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None):
+    """A ESCADA SEGUE A MEMÓRIA (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
+    ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
+    que o intelecto leu diz o que a resolve (aprende.resolve_de). FERRAMENTA = o código faz (a Fonte), sem motor; não achou o que fazer (a
+    tela sem retrato) = a sessão. SESSÃO = o Argus de verdade (o Claude do plano, com os olhos), pelo "chama" de sempre. A DÚVIDA entre
+    situações de trabalho que não se falam = trabalho de qualquer jeito: a sessão decide. → o resultado da conversa, ou None (segue: a conversa)."""
+    ap = aprende_()
+    por, nome = ap.resolve_de(ficha_) if ficha_ else (None, None)
+    if not ficha_ and hesitou:
+        A = ap.fichas(); R = [ap.resolve_de(ap._ficha(A, n)) for n in hesitou]
+        if any(r[0] in ('ferramenta', 'sessao') for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações de trabalho: a sessão decide')
+    base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
+            'hesitou': hesitou if not ficha_ else None, 'herdou': _o_que_pede.herdou, 'tipo': None, 'lingua': None, 'estranhos': []}
+    if por == 'ferramenta' and nome in ferramentas_().FERRAMENTAS and (not quais or nome in quais):
+        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem}, 'argus', quais)
+        caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
+        if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
+            return dict(base, texto=('Feito, senhor: ' + res)[:480], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
+        caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
+    if por == 'sessao':
+        caminho.append('a memória: trabalho para a sessão do Argus (o plano primeiro)')
+        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': 'ARGUS', 'tarefa': (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
+    return None
+
+
+def ferramentas_():
+    """a Fonte (as ferramentas da casa), pelo endereço da casa"""
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas
+
+
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', foto_de='dono'):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # B3: as ferramentas de consulta (a casa da Stella)
+    ferramentas = ferramentas_()   # B3: as ferramentas de consulta (a casa da Stella)
     quais = [n for n in caderno.ferramentas('argus') if n in ferramentas.FERRAMENTAS] or None   # AS DA FICHA DELE (o caderno, 14/12): só elas
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     # A PERGUNTA NUNCA SE PERDE NA FICHA (14/12 13:55: o Haiku pelo plano respondeu "Recebi a ficha de personalidade do Argus, mas a
@@ -259,14 +292,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
     _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
     caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o intelecto não teve certeza'))
+    seguiu = _segue_a_memoria(mensagem, ficha_ if lido else None, _o_que_pede.hesitou, caminho, quais)
+    if seguiu: return seguiu   # a memória disse o que resolve: a ferramenta (o código) ou a sessão do Argus — nenhum motor adivinha
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o intelecto leu a frase inteira — no lugar da pré-consulta por palavras soltas
-        trabalho_[0] = trabalho
+        trabalho_[0] = trabalho and aprende_().resolve_de(ficha_)[0] is None   # o trabalho que a memória marcou como conversa se responde falando
         p += ('\n\nO QUE A FRASE PEDE (o intelecto entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
-              'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho else ''))
-        jeito = (ficha_.get('resolve') or {}).get('ferramenta')
-        if jeito and (not quais or jeito in quais):   # O JEITO QUE RESOLVEU (a memória, pelo veredito do dono): vai direto à ferramenta
-            p += (' A MEMÓRIA SABE COMO SE RESOLVE: com a consulta "%s" (o dono aprovou em %s) — peça-a já, com a busca tirada da mensagem.'
-                  % (jeito, ficha_['resolve'].get('em') or '?'))
+              'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho_[0] else ''))
     duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
     if duvida:   # A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não
         # aproveitar para atender a dúvida?"): quem responde ao dono diz também qual das duas situações a mensagem é — a aula sai na hora

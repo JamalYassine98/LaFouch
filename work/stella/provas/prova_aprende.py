@@ -372,6 +372,14 @@ v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {
 _t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
 v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo intelecto')
 intelecto.ligado = _lig; A.lida = _lida
+# JUNTAR O ARGUS, parte 1: a marca do professor (o que resolve a situação) chega à ficha pela colheita; o que o veredito do dono ensinou vale mais
+A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
+_fm = next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))
+v(A.resolve_de(_fm) == ('sessao', None), 'a marca do professor chega à ficha: a sessão resolve (%s)' % _fm.get('resolve'))
+_F = A.fichas(); next(f for f in _F if f['assunto'].startswith('publicar-marca-p1'))['resolve'] = {'ferramenta': 'confere_tela', 'em': '2026-12-15', 'caso': 'x'}; A._grava('assuntos.jsonl', _F)
+A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
+v(A.resolve_de(next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))) == ('ferramenta', 'confere_tela'), 'o que o veredito do dono ensinou (o caso) não é trocado pela colheita')
+v('Escada' in A.SEM_MOTOR and 'Ferramenta' in A.SEM_MOTOR, 'a escada que manda à sessão e o código de uma ferramenta não pensaram: não viram resposta pronta nem ensinam motor')
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
 _n0 = len(placar.linhas('escada'))
 idg = A.caso('argus', 'quanto vendeu hoje o caixa', 'inicio', 'Vendeu G$ 100.000.', degrau='Haiku', tipo='conta')

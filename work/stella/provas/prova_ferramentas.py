@@ -60,7 +60,7 @@ P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'confere_tela', 'busca': 'Ajustes
 _cf = ferramentas.FERRAMENTAS['confere_tela']; ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'Ajustes: 6 diferenças')
 r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
 ferramentas.FERRAMENTAS['confere_tela'] = _cf
-ok('a memória sabe o JEITO que resolveu (aprovado): a pergunta já diz a consulta; a resposta leva a gaveta (vai ao caso)', 'A MEMÓRIA SABE COMO SE RESOLVE' in P[0] and '"confere_tela"' in P[0] and r.get('gaveta', '').startswith('olhar-uma-tela'), (P[0][-300:], r.get('gaveta')))
+ok('a memória sabe o JEITO que resolveu (o veredito do dono): o CÓDIGO faz a consulta direto, sem motor; a resposta leva a gaveta (vai ao caso)', not P and r['degrau'] == 'Ferramenta' and 'Ajustes: 6 diferenças' in r['texto'] and r.get('gaveta', '').startswith('olhar-uma-tela'), (len(P), r.get('texto'), r.get('gaveta')))
 _A.lida = lambda f, robo, quem='dono': {'assunto': 'dono-diz-bom-dia', 'situacao': 'dono-diz-bom-dia', 'categoria': 'cumprimento'}
 P.clear(); ROTEIRO[:] = [{'resposta': 'Bom dia, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, bom dia', 'Início', ['Início'], [])
@@ -91,4 +91,29 @@ r = pede_stella.conversa('Argus, prefiro ler, manda em texto', 'Início', ['Iní
 _F = _A.fichas()
 ok('o Claude respondeu "qual": a aula entra NA HORA (jeito da certa, "não é" da outra) e o caso leva a gaveta', 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-por-escrito')['nomes'] and 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-com-voz').get('nao_e', []) and r['gaveta'] == 'avisar-por-escrito' and r['hesitou'] is None and any('na hora' in c for c in r['caminho']), (r.get('gaveta'), r['caminho'][-2:]))
 _A.lida, _A.hesitou, escada.soma = _lida, _hes, soma_mentira
+# JUNTAR O ARGUS, parte 1 (dono 15/12 01:07–01:14): A ESCADA SEGUE A MEMÓRIA — a situação diz o que a resolve: a ferramenta (o código, sem
+# motor), a sessão do Argus (o chama de sempre) ou a conversa (o motor); a dúvida entre situações de trabalho vai à sessão
+_A._grava('assuntos.jsonl', _A.fichas() + [
+    {'assunto': 'publicar-no-teste', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'sessao', 'de': 'professor'}},
+    {'assunto': 'conferir-so-uma-tela', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'confere_tela', 'de': 'professor'}},
+    {'assunto': 'avisar-por-escrito', 'oficio': 'argus', 'nomes': ['me avisa por escrito'], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'conversa', 'de': 'professor'}}])
+_le = lambda nome: (lambda f, robo, quem='dono': _A._ficha(_A.fichas(), nome))
+_cf = ferramentas.FERRAMENTAS['confere_tela']
+P.clear(); ROTEIRO[:] = []; _A.lida = _le('publicar-no-teste')
+r = pede_stella.conversa('Argus, sobe a tela de vendas pro Teste', 'Início', ['Início'], [])
+ok('a memória diz SESSÃO: vai ao Argus de verdade (o chama ARGUS), sem nenhum motor adivinhar', not P and r['chama'] == {'sessao': 'ARGUS', 'tarefa': 'Argus, sobe a tela de vendas pro Teste'} and r['texto'] == pede_stella.SESSAO_RECEBE and r['degrau'] == 'Escada', (len(P), r.get('chama'), r['caminho'][-2:]))
+_A.lida = _le('conferir-so-uma-tela'); ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'a tela "Ajustes": IGUAL, nenhuma diferença.')
+r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
+ok('a memória diz FERRAMENTA: o código faz (sem motor) e a resposta conta o resultado', not P and r['texto'].startswith('Feito, senhor: a tela "Ajustes"') and r['degrau'] == 'Ferramenta' and r['consultas'] == ['confere_tela'] and not r['chama'], (r['texto'], len(P)))
+ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': '')
+r = pede_stella.conversa('Argus, confere a tela da lua', 'Início', ['Início'], [])
+ok('a ferramenta não achou o que fazer (a tela sem retrato): vai à sessão, nunca inventa', not P and (r['chama'] or {}).get('sessao') == 'ARGUS', r['caminho'][-3:])
+ferramentas.FERRAMENTAS['confere_tela'] = _cf
+P.clear(); ROTEIRO[:] = [{'resposta': 'Combinado, senhor: só por escrito.', 'certeza': 0.9}]; _A.lida = _le('avisar-por-escrito')
+r = pede_stella.conversa('Argus, me avisa por escrito', 'Início', ['Início'], [])
+ok('a memória diz CONVERSA: o motor responde falando (o trabalho marcado como conversa não exige ação)', len(P) == 1 and r['texto'].startswith('Combinado') and 'PEDIDO DE TRABALHO' not in P[0], (len(P), r['texto']))
+P.clear(); _A.lida = lambda f, robo, quem='dono': None; _A.hesitou = lambda robo, quem='dono': ['publicar-no-teste', 'conferir-so-uma-tela']
+r = pede_stella.conversa('Argus, sobe só a tela de vendas', 'Início', ['Início'], [])
+ok('a dúvida entre situações de trabalho: é trabalho de qualquer jeito — a sessão decide', not P and (r['chama'] or {}).get('sessao') == 'ARGUS' and r['hesitou'] == ['publicar-no-teste', 'conferir-so-uma-tela'], r['caminho'][-2:])
+_A.lida, _A.hesitou = _lida, _hes
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

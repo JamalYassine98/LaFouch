@@ -145,7 +145,11 @@ a tela do dono: o CÓDIGO faz, sem motor) → (3) o GROQ (a conversa simples, qu
 créditos), só quando não há ferramenta: consertar, criar, decidir o novo. O que a sessão faz com maestria vira ferramenta ou lição. Os
 clientes (Lulinet e Laulinet) seguem com a escada de atendimento delas.
 AS PARTES (cada uma com backup, prova e o teste do dono na mesa):
- 1. a escada separa: memória → ferramenta → Groq (só conversa) → sessão; o Groq não decide mais se o Argus toca ou publica.
+ 1. FEITA 15/12 01:2x — a escada separa: memória → ferramenta → Groq (só conversa) → sessão. A marca do professor nas 362 situações de
+    trabalho (colheita, resolve.por: 261 sessão · 44 ferramenta confere_tela · 359 conversa, pt+es) → aprende.colhe a leva à ficha (o veredito
+    do dono vale mais) → aprende.resolve_de → robos/argus/motor/pede_stella._segue_a_memoria: a ferramenta o código faz; a sessão vai pelo
+    chama ARGUS; a dúvida entre situações de trabalho vai à sessão. aprende.SEM_MOTOR: a escada e a ferramenta não viram resposta pronta.
+    Saiu a dica "A MEMÓRIA SABE COMO SE RESOLVE" (o código faz no lugar). Provas: ferramentas 31, aprende 163, estudo 70, cérebro 35.
  2. o corpo vira ferramenta (o aparelho dele, o cursor, a tela do dono), igual em todo lugar; sai a lista de verbos das mãos.
  3. a sala do Argus sempre viva (aprovada 13/12): ele vem à tela do dono sem o laboratório.
  4. a resposta da sessão volta ao chat (o que ela fez e viu), como a de uma sessão.
