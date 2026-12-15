@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o fio das estruturas (Argus → Stella → Memória → Cérebro → Escada): ler, analisar e juntar",
+ "arquivos": [
+  "work/esbocos/cerebro-sistema-unico/FIO.md"
+ ],
  "ultimas": [
   {
    "t": 1797344422.2213852,

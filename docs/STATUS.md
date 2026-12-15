@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o fio das estruturas (Argus → Stella → Memória → Cérebro → Escada): ler, analisar e juntar | work/esbocos/cerebro-sistema-unico/FIO.md |
 
 ## Fila
 
