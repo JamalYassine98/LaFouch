@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "tirar a ponte F3 (em_aberto)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797307093.2155316,
+   "r": "Saiu a ponte F3 (o herdar sozinho o trabalho aberto na dúvida): a dúvida do Intelecto vai à escada, que decide. Provas rápidas passaram."
+  },
   {
    "t": 1797306799.3996863,
    "r": "A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram."
@@ -41,10 +42,6 @@
   {
    "t": 1797268420.7923496,
    "r": "0b: a ficha única de personalidade (memória crua → no jeito dele; sem motor espera) — falta o teste do dono"
-  },
-  {
-   "t": 1797267390.7341423,
-   "r": "Argus: a mensagem do dono vai por último no pedido (o Haiku lia a ficha como pedido)"
   }
  ],
  "leu": 1797300591.5500655,
