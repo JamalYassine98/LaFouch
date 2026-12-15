@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Intelecto maior: ler os resultados da rodada c (aulas 04-07), responder à parte as dúvidas declaradas (rodada b) e rodar de novo | work/stella/escola/intelecto/base/portugues/05-adverbio.json, work/stella/escola/intelecto/base/portugues/06-preposicao.json, work/stella/escola/intelecto/base/portugues/07-conjuncao.json |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 11:20 — ESBOCO: Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)
 - 15/12 11:10 — ESBOCO: passagem do Intelecto maior escrita (work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md); respostas às 5 dúvidas das aulas 04/06/07 no main; 8 provas esperando o PC voltar
 - 15/12 09:51 — ESBOCO: Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular.
 - 15/12 08:45 — ESBOCO: o novo Intelecto: AULA 1 REFEITA pela receita (fontes RAE + gramáticas brasileiras): prova 48/48; prova paralela 20/24 — nome de pessoa resolvido; ficam 'ajuda' (ação como coisa) e palavras de 'como/quando' em frase curta (amanhã, baixo); esperando o dono
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 08:30 — ESBOCO: o novo Intelecto: a SONDAGEM do nível montada (52 frases, 5 degraus, livro fechado) e rodada: degraus 1–3 certos, 4 quase, 5 só 1 de 4 nas duas línguas
 - 15/12 08:27 — ESBOCO: o novo Intelecto: a aula do artigo FECHOU 24 de 24 nas duas línguas (pedido preciso e simples + as 3 dúvidas respondidas à parte); o dono propôs a SONDAGEM do nível dele antes de seguir
 - 15/12 08:19 — ESBOCO: o novo Intelecto: a aula do artigo com o pedido preciso e simples — de 17 para 20 de 24, sem perder nenhum acerto; faltam 4 (lente azul nas duas línguas, 'três', e o 'la' que ele não viu)
-- 15/12 08:12 — ESBOCO: o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
