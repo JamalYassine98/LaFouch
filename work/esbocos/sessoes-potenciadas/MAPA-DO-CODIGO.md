@@ -42,7 +42,9 @@
 ### MÃOS · tocam (o corpo: de todos os robôs, cada um no que é do seu trabalho — dono 15/12 13:27) → `cerebro/maos/`
 - FORA DO LUGAR: `robos/argus/maos/maos.py` [L] · `robos/argus/maos/aparelho.py` [L] · `robos/argus/maos/olho.py` [L] — moram na pasta do Argus
 - FORA DO LUGAR: `robos/argus/setor_app/ao_vivo.py` [P] — a porta do laboratório (as ordens na tela do dono), dentro da conferência do app
-- FORA DO LUGAR, o CHÃO das mãos (usado também pela conferência): `robos/argus/motor/` perigo.py · aparelhos.py · dedo.py · abrir.py · esboco.py · loja.py · mundo.py · js.py [C]
+- FORA DO LUGAR, a BASE das mãos (lida por dentro em 15/12 14:0x — é bem menor do que o cabeçalho fazia parecer): `robos/argus/motor/perigo.py` [L] (5 linhas: os botões que nunca se tocam) · de `motor/aparelhos.py` [L] só FAIXA, DONO e FUSO (o tamanho e o fuso do celular; o resto do arquivo, MODOS, é da conferência) · de `motor/esboco.py` [L] só a função `serve` (servir uma pasta numa porta; o resto do arquivo é o esboço montável) · o simulador `work/kit/sim.py` (fora de work/stella, não lido)
+- CORREÇÃO (15/12 14:0x, depois de ler por dentro): abrir.py, loja.py, mundo.py, js.py e dedo.py [L] NÃO são base das mãos — são da CONFERÊNCIA do Argus (o mundo fixo, a loja de teste, o tempo de mentira) e estão NO LUGAR. As mãos só chegam a eles pela função `confere` que mora dentro do aparelho.
+- REPETIDO (achado ao ler): há DOIS jeitos de tocar — `maos.Maos.toca` (pelo nome do botão; a conversa e os olhos) e `motor/dedo.py` (`toque`, pelo número do botão, com eventos de toque de verdade; a conferência: toques, explorador). O dedo.py diz "todo toque do Argus passa aqui", e as mãos não passam.
 - DENTRO DA PEÇA ERRADA: a função `confere` em aparelho.py é conferência (o ofício do Argus), não é mão
 ### A CONVERSA (o caminho de uma frase: entende → memória → ferramenta → motor → fala) → `cerebro/`
 - FORA DO LUGAR: `robos/argus/motor/pede_stella.py` [L] — a conversa de todos os robôs, guardada na pasta do Argus · `central/vigia.atende` [L]
@@ -54,18 +56,18 @@
 ## OS ROBÔS → `work/stella/robos/<nome>/` (só o que é do OFÍCIO de cada um)
 ### ARGUS — o ofício: conferir o app e o site, e dar o selo
 - `identidade/` — NO LUGAR [L]
-- A CONFERÊNCIA (o motor) — NO LUGAR [C]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
+- A CONFERÊNCIA (o motor) — NO LUGAR: abrir · loja · mundo · js · dedo [L] · e, só pelo cabeçalho [C]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
 - OS SETORES — NO LUGAR [C]: setor_app (porta, itens, modos, versao, emulador, no_emulador/coleta, defeitos_conhecidos) · setor_site (8) · setor_nuvem (2) · nuvem/entrada.py · retratos/lotes (6)
-- NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · o chão (8) · bateria.py (o peso da sessão: é da Central) [C] · casos.py [C]
+- NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · a base das mãos (perigo.py e dois pedaços) · bateria.py (o peso da sessão: é da Central) [C] · casos.py [C]
 ### SEMP · TITAN · ELIA · LULINET · LAULINET
 - só a identidade (a nascer)
 
 ---
 
 ## A CONTA
-- NO LUGAR: 132 arquivos.
-- FORA DO LUGAR: 21 arquivos — as mãos (3) · o chão delas (8) · a porta do laboratório (1) · a conversa (1) · o gesto (3) · a câmera (1) · a bateria (1) · os casos (1) · e 2 de nome/peça errada (vigia.atende, a função confere dentro do aparelho).
-- LIDO SÓ PELO CABEÇALHO: cerca de 100 arquivos (a conferência do Argus, a voz, o ouvido, a escola). Nenhum deles se move antes de ser lido por dentro.
+- NO LUGAR: 139 arquivos (corrigido em 15/12 14:0x: eram 132 antes de ler a base das mãos por dentro).
+- FORA DO LUGAR: 14 arquivos — as mãos (3) · a base delas (1 arquivo inteiro e dois pedaços de outros dois) · a porta do laboratório (1) · a conversa (1) · o gesto (3) · a câmera (1) · a bateria (1) · os casos (1) · e 2 de nome/peça errada (vigia.atende, a função confere dentro do aparelho).
+- LIDO SÓ PELO CABEÇALHO: cerca de 92 arquivos (a conferência do Argus, a voz, o ouvido, a escola). Nenhum deles se move antes de ser lido por dentro.
 
 ## O QUE FALTA NESTE MAPA
 - O DESENHO do circuito (circuito_gera.py) ainda não mostra estas caixas por dentro: as 15 ferramentas, a conferência do Argus, a Central. O desenho passa a nascer deste mapa.
