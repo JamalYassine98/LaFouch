@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | circuito: um Intelecto só, o maior (a versão confirmada 15/12 07:28) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

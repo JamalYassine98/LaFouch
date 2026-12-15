@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito: um Intelecto só, o maior (a versão confirmada 15/12 07:28)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797347732.1112165,
@@ -44,7 +46,7 @@
    "r": "o novo Intelecto: sondagem, degrau 5 conferido — o erro era do PEDIDO (opções só no formulário, não no texto): com as opções escritas no pedido sobe de 1/4 para 3/4 nas duas línguas; a ordem das opções não era o problema"
   }
  ],
- "leu": 1797344122.0891955,
+ "leu": 1797347740.9434774,
  "bateria": {
   "C": 0,
   "N": null,
