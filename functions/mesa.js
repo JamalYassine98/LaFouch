@@ -16,6 +16,8 @@ const DIGITAIS = {
   SITE: 'ea157b37c1ab0dbcfc9b4626dfa36cf217ad1dc97c5a05e0002dea2f5fe0f7a1',
   PC: '5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca',
   APP: '5ce7ecb83a786f827fca97f575ed00374d65ae178b330a3e8741cccd81b5793e',
+  // o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora — a única com chave, na cadeira DELA (o Traço é um olho do Argus: "você não é ele")
+  CLAUDINHO: '7a34cdd74676c633bedc3034e028c357002ca7c6c9047c986e0381940fb6eb36',
 };
 
 const digital = (k) => crypto.createHash('sha256').update(String(k)).digest('hex');

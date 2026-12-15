@@ -7,7 +7,7 @@
 const { Falha } = require('./falha');
 
 const CODIGO = /^[0-9]{6}$/;
-const SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']; // os robôs da Stella também entram (o molde da Stella, 06/12: qualquer um dos seis pode ser chamado à mesa) // a mesma lista das regras (teste-sala.js confere)
+const SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']; // os robôs da Stella também entram (o molde da Stella, 06/12: qualquer um dos seis pode ser chamado à mesa) // a mesma lista das regras (teste-sala.js confere)
 const BLOQUEIO = { erros: 5, janelaMin: 10 };
 // MESA SEM PRAZO (dono 06/12 23:40): a sala não acaba pelo relógio; vive enquanto alguém mexe nela e fecha sozinha depois de
 // 1 h PARADA. 'ativa' = a última atividade, marcada só pela nuvem (salaAtiva no index.js, e cada entrada pela porta);

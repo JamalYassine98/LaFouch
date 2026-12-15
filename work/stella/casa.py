@@ -47,6 +47,9 @@ OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Arg
 APELIDOS = {'IDEIAS': 'ESBOCO',   # "Ideias" chama a ESBOCO (dono 11/12 18:07)
             'TRACO': 'ESBOCO', 'OBRA': 'APP', 'VITRINE': 'SITE', 'COFRE': 'NUVEM', 'OFICINA': 'PC', 'ATALHO': 'AJUDANTE',   # os nomes que se veem (dono 15/12 02:25): chamam o mesmo olho
             'ARAUTO': 'IDEIAS'}   # o 8º, o olho que conversa com o dono: por dentro é a vaga IDEIAS da sala (ainda sem ofício: não é sessão)
+SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
+# mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
+# é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata

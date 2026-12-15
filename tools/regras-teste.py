@@ -20,7 +20,7 @@ UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (proje
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 
 # Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
-SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']
+SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
 # os robôs da Stella (a mesma lista do functions/stella.js ROBOS; teste-regras-teste.js confere)
 ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']

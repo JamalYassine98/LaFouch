@@ -23,7 +23,7 @@ import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.r
 import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import para_quem, chamados, NOMES   # quem a mensagem chama (central/quem.py): faltava o import desde a mudança de 13/12 (a escuta caía)
 
-SESSOES = casa.OLHOS   # as sessões da mesa são os olhos do Argus — a lista da casa, uma só (12/12)
+SESSOES = casa.OLHOS + (casa.SESSAO,)   # quem entra na mesa por esta porta: os olhos do Argus e a sessão do Claude de fora (o Claudinho, 15/12) — as listas da casa
 
 
 def digital(chave):

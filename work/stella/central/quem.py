@@ -6,6 +6,7 @@ import re
 # AS LISTAS VÊM DA CASA (12/12, dono: "juntar tudo"): as sessões são casa.OLHOS com o apelido (casa.APELIDOS: "Ideias" = a ESBOCO) e os
 # robôs são casa.ROBOS — aqui só os nomes de chamar que a casa não tem (Luna, Lana, "Stella" e "Claude" = a sessão que estava falando).
 NOMES = {o: (o.lower(),) + tuple(a.lower() for a, v in casa.APELIDOS.items() if v == o) for o in casa.OLHOS}
+NOMES[casa.SESSAO] = (casa.SESSAO.lower(),)   # a sessão do Claude de fora tem a cadeira e o nome dela na mesa (o Claudinho, 15/12)
 OUTROS = dict({r.upper(): (r,) for r in casa.ROBOS}, STELLA=('stella',), CLAUDE=('claude',))
 OUTROS['LULINET'] += ('luna',); OUTROS['LAULINET'] += ('lana',)
 PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma',
