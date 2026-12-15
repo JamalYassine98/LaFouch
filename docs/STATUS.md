@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a SONDAGEM do nível dele, de livro fechado, por degraus e por língua (dono 15/12 08:26–08:27) | work/stella/escola/treina.py, work/stella/escola/intelecto/sondagem.json |
 
 ## Fila
 
