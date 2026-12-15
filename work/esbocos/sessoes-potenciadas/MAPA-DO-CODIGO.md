@@ -1,0 +1,72 @@
+# O MAPA DO CÓDIGO PELO CIRCUITO — a referência de onde cada coisa mora (ESBOCO, 15/12/2026)
+
+**Para que serve (as palavras do dono):**
+- 13:33 "Atualizar o circuito exatamente como é o sistema INTEIRO, e deixar tudo devidamente organizado o fluxograma que vai te permitir nunca mais errar"
+- 13:35 "O circuito tem que ser a referência de como o código vai ficar organizado pq agora o código é uma bagunça"
+- 13:58 "Do que adianta eu aprovar se você é quem vai usar? Você é o cara que ta espalhando tudo e depois nunca encontra onde ficam as coisas"
+
+**Como usar (toda sessão, antes de criar ou mexer em qualquer arquivo de work/stella):** ache aqui a CAIXA do circuito a que a coisa pertence; ela mora na pasta dessa caixa e em nenhum outro lugar. Não há caixa = perguntar ao dono, nunca criar pasta nova. Organizar = tirar as linhas "FORA DO LUGAR", uma por vez (o método: work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md).
+
+**O que é organizado (definição confirmada pelo dono, 13:04 "Exato"):** 1 cada coisa existe uma vez só · 2 o lugar diz o que a coisa é · 3 um caminho só para cada pedido · 4 nada sobra · 5 dá para dizer onde fica sem procurar.
+
+**Medido por programa em 15/12 13:36:** 153 arquivos de código · 19.337 linhas · 1.373 funções · 104 provas, em work/stella.
+**Honestidade da leitura:** [L] = lido por dentro, inteiro · [P] = lido em parte · [C] = só o cabeçalho (a caixa foi escolhida pelo que o próprio arquivo diz de si; conferir por dentro antes de mover).
+
+---
+
+## A CASA E A BASE (o endereço de tudo; a guarda; as cotas) → `work/stella/casa.py`, `work/stella/base/`
+- NO LUGAR: casa.py [L] · base/guarda.py [L] · base/cotas.py [L]
+
+## A CENTRAL (tudo passa por ela: os corpos, as portas, os pedidos) → `work/stella/central/`
+- NO LUGAR: plantao.py (o laço do PC) [L] · ponte_stella.py (o chat do app) [L] · lugar.py + nuvem/mesa.py (o corpo da nuvem) [L] · casa_nuvem.py (o olho da nuvem no GitHub) [L] · sala.py + quem.py (a mesa e "para quem é") [L] · dono.py [L] · saude.py [L] · estuda.py (o pedido de estudo na placa) [L] · trabalho.py (a SESSÃO do Argus: o Claude com as mãos) [L]
+- FORA DO LUGAR: vigia.py [L] — o nome diz "vigia da sala", mas guarda o ATENDIMENTO de toda mensagem (`atende`), que é o caminho de uma frase (o cérebro) · video.py [L] — a câmera ao vivo dos aparelhos (é do corpo: Visão/Mãos)
+
+## O CÉREBRO → `work/stella/cerebro/` (uma peça, uma tarefa; as mesmas para os seis robôs)
+### OUVIDO · escuta → `cerebro/ouvido/`
+- NO LUGAR: sons.py [C] · fortes.py [C]
+### VISÃO · vê → `cerebro/visao.py`
+- NO LUGAR: visao.py (piscou, travou, apagou) [L]
+### INTELECTO · entende → `cerebro/intelecto/`
+- NO LUGAR: porta.py (as palavras, a língua) [L] · juncao.py (monta a fala) [L] · regua.py (as LISTAS de palavras: peso, toque, anúncio) [L] · modelo.py (o menor — DESLIGADO pelo dono 15/12 12:46) [L] · voz/ (7 arquivos: o Intelecto julga a voz) [C]
+- A FAZER: o Intelecto MAIOR (na escola; ainda não ligado a nada)
+### MEMÓRIA · guarda e sabe o que resolve → `work/stella/memoria/`
+- NO LUGAR: aprende.py [L] · conversa.py [L] · estudo.py [L] · indice.py [L] · planos.py [L] · camadas.py [L] · ata.py [L] · caderno.py + caderno/BASE.md [L] · conhecimentos/gera.py + as 10 páginas [L]
+- FORA DO LUGAR: `robos/argus/motor/casos.py` (a leitura dos erros do gravador de bordo) [C] — a conferir se é memória
+### ESCADA · escolhe o motor → `cerebro/escada.py`
+- NO LUGAR: escada.py [L] (espera as instruções do dono, com o Intelecto pronto)
+### FONTE · acha: consulta antes, confere depois → `cerebro/fonte/`
+- NO LUGAR: ferramentas.py (A LISTA ÚNICA das ferramentas do Argus, 15/12) [L] · confere.py [L] · caminhos.py [L]
+### VOZ · fala → `cerebro/voz/`
+- NO LUGAR: 13 arquivos (porta, motor, cache, lugares, geracao/, verdade/) [C]
+- FORA DO LUGAR: `work/stella/ferramentas/gesto/` (3 arquivos: o gesto dos robôs — o rosto que se move) [C] — uma pasta "ferramentas" solta, fora do cérebro
+### MÃOS · tocam (o corpo: de todos os robôs, cada um no que é do seu trabalho — dono 15/12 13:27) → `cerebro/maos/`
+- FORA DO LUGAR: `robos/argus/maos/maos.py` [L] · `robos/argus/maos/aparelho.py` [L] · `robos/argus/maos/olho.py` [L] — moram na pasta do Argus
+- FORA DO LUGAR: `robos/argus/setor_app/ao_vivo.py` [P] — a porta do laboratório (as ordens na tela do dono), dentro da conferência do app
+- FORA DO LUGAR, o CHÃO das mãos (usado também pela conferência): `robos/argus/motor/` perigo.py · aparelhos.py · dedo.py · abrir.py · esboco.py · loja.py · mundo.py · js.py [C]
+- DENTRO DA PEÇA ERRADA: a função `confere` em aparelho.py é conferência (o ofício do Argus), não é mão
+### A CONVERSA (o caminho de uma frase: entende → memória → ferramenta → motor → fala) → `cerebro/`
+- FORA DO LUGAR: `robos/argus/motor/pede_stella.py` [L] — a conversa de todos os robôs, guardada na pasta do Argus · `central/vigia.atende` [L]
+### O CICLO (o que roda por motivo) → `cerebro/ciclo.py`
+- NO LUGAR: ciclo.py [L]
+### ESCOLA · ensina todas → `work/stella/escola/`
+- NO LUGAR: treina.py [P] · medir.py · micro.py · supergerar.py · placar.py · exercicio.py · intelecto/ (2) · voz/estudos/ (21) [C]
+
+## OS ROBÔS → `work/stella/robos/<nome>/` (só o que é do OFÍCIO de cada um)
+### ARGUS — o ofício: conferir o app e o site, e dar o selo
+- `identidade/` — NO LUGAR [L]
+- A CONFERÊNCIA (o motor) — NO LUGAR [C]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
+- OS SETORES — NO LUGAR [C]: setor_app (porta, itens, modos, versao, emulador, no_emulador/coleta, defeitos_conhecidos) · setor_site (8) · setor_nuvem (2) · nuvem/entrada.py · retratos/lotes (6)
+- NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · o chão (8) · bateria.py (o peso da sessão: é da Central) [C] · casos.py [C]
+### SEMP · TITAN · ELIA · LULINET · LAULINET
+- só a identidade (a nascer)
+
+---
+
+## A CONTA
+- NO LUGAR: 132 arquivos.
+- FORA DO LUGAR: 21 arquivos — as mãos (3) · o chão delas (8) · a porta do laboratório (1) · a conversa (1) · o gesto (3) · a câmera (1) · a bateria (1) · os casos (1) · e 2 de nome/peça errada (vigia.atende, a função confere dentro do aparelho).
+- LIDO SÓ PELO CABEÇALHO: cerca de 100 arquivos (a conferência do Argus, a voz, o ouvido, a escola). Nenhum deles se move antes de ser lido por dentro.
+
+## O QUE FALTA NESTE MAPA
+- O DESENHO do circuito (circuito_gera.py) ainda não mostra estas caixas por dentro: as 15 ferramentas, a conferência do Argus, a Central. O desenho passa a nascer deste mapa.
+- As provas (104) não estão distribuídas por caixa.
