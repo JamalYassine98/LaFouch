@@ -1,0 +1,9 @@
+{
+ "id": "pc-1215-041753-132",
+ "papel": "PC",
+ "tarefa": "SÓ LEITURA, não mude nada. Quero saber o que acontece de verdade quando o dono chama um OLHO à mesa (ex.: 'Esboço vem a minha tela', hoje 15/12 às 02:27 e de novo perto das 04:11, hora do Paraguai). Leia o registro da ponte na caixa do PC (o arquivo ponte.log em casa.pc_central() — ache o caminho com: python3 -c \"import sys; sys.path.insert(0,'work/stella'); import casa; print(casa.pc_central())\") e procure com grep as linhas com 'ouvido', 'olhos', 'sala_entra', 'não entrou' e 'mesa' das últimas horas; leia também o vigia.log da pasta sala da mesma caixa. Responda: (1) o ouvido da sessão ESBOCO entrou na mesa ou deu 'não entrou'? copie a linha exata; (2) algum olho chamado (ESBOCO, RETRATOS, APP) chegou a sentar na mesa hoje pelo PC? (3) a variável de usuário do Windows ARGUS_MESA_CHAVE existe? NÃO mostre o valor — diga só se existe e quantas letras tem. Termine com 'PARA O DONO: <a resposta em até 3 frases simples>'.",
+ "commit": "1d37c86b3614346792db5b0eeff2b13a95ee222c",
+ "quem": "PC",
+ "em": "2026-12-15 04:17:53",
+ "modelo": "haiku"
+}
