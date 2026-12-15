@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: a aula 2 da base linguística (o verbo e o complemento)",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797331110.9610574,
+   "r": "o novo Intelecto: a aula 2 (o verbo e o complemento) — rodada a: 19 de 20; a dúvida dele respondida no livro; rodada b: 21 de 25 (a dúvida sarou, mas 2 respostas do espanhol que estavam certas mudaram e 2 frases novas erraram); 0,39 s por frase; espera o dono"
+  },
   {
    "t": 1797330849.7129238,
    "r": "o novo Intelecto: a base linguística, aula 1 (tipos de frase e vocativo) e a rodada pequena (treina.py aula) — na placa do dono: 18 de 18 certas, 0,36 s por frase, sem pensar por escrito; espera o dono para a aula 2"
@@ -40,10 +42,6 @@
   {
    "t": 1797315412.1760232,
    "r": "15/12: guardadas as 107 falas do dono (planos argus) e o cartão FENIX-ESBOCO para a sessão nova; feito: o corpo dos olhos, v718–v720, as mãos como ferramenta"
-  },
-  {
-   "t": 1797310060.053639,
-   "r": "pacote os olhos vivos: o corpo de cada olho (aparelho filmado + olho-cursor), conferência no aparelho com o olho parado no defeito, zona de cada foto, olho.py para a sessão do Argus; montável do app à APP"
   }
  ],
  "leu": 1797330991.919905,
