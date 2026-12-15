@@ -345,14 +345,8 @@ def gerador(log=print, por_categoria=4, porta=8137):
     for g, of, j in prova: por[tr[g][0].get('categoria')].append((g, of, j))
     CAT = sorted(c for c in por if c)
     P = [x for c in CAT for x in rnd.sample(por[c], min(por_categoria, len(por[c])))]
-    usadas = {g for g, _, _ in P}
-    exemplos = {c: [tr[g][0].get('assunto') or tr[g][0]['situacao'].replace('-', ' ') for g in rnd.sample([g for g in tr if tr[g][0].get('categoria') == c and g not in usadas], 3)] for c in CAT}   # (nunca a situação de uma frase da prova)
-    sistema = ('Você é o Intelecto da Stella: você LÊ a frase de quem fala com um robô de uma loja de óculos e preenche a ficha dela. Você NÃO responde à pessoa. '
-               'Corte a frase nos pedaços que ela tem (um cumprimento e um pedido são dois pedaços) e diga, de cada um, a categoria e sobre o que é: '
-               'em "sobre", COPIE as palavras da própria frase que dizem a coisa de que ela fala (um botão, uma tela, um produto, uma pessoa); se a frase '
-               'não fala de coisa nenhuma, deixe "". Nunca escreva em "sobre" palavras que não estão na frase. As categorias — entre parênteses, só para '
-               'você entender cada uma, exemplos de situações (não copie os exemplos):\n'
-               + '\n'.join('- %s (%s)' % (c, ' · '.join(exemplos[c])) for c in CAT))
+    sistema = 'Leia e interprete a frase.'   # UMA REGRA SÓ (dono 15/12 07:03: "você tinha que dar uma única regra: ler e interpretar a frase apenas" — a 1ª instrução dava um
+    # papel, "você é o Intelecto da Stella", e ele gastava o limite pensando no papel: 22 de 50 respostas vazias). O que anotar é o formulário (a trava) que diz.
     forma = {'type': 'object', 'required': ['pedacos', 'peso'], 'additionalProperties': False, 'properties': {   # CURTA: cada pedaço escrito custa tempo (a 1ª medida: ~54 por segundo)
         'pedacos': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'object', 'required': ['categoria', 'sobre'], 'additionalProperties': False,
                     'properties': {'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string', 'maxLength': 60}}}},
@@ -367,20 +361,16 @@ def gerador(log=print, por_categoria=4, porta=8137):
     def pede(caminho, corpo=None, prazo=120):
         r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
         return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
-    def le(frase, robo, quem):
-        """→ (a ficha, os segundos, os pedaços escritos, os tempos do servidor). 1º com a saída TRAVADA no formulário; veio vazio (a 1ª medida: 28 de
-        50, sempre no teto de pedaços) → o que veio fica anotado ('vazio': por que parou, o que ele pensou) e ele tenta UMA vez só pela instrução"""
-        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': 'Quem fala: %s. O robô: %s. A frase: "%s"' % (quem, robo, frase)}]
-        def uma(corpo):
-            r = pede('/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': 160, 'cache_prompt': True}, **corpo)); c = r['choices'][0]; m = c['message']
-            txt = m.get('content') or ''
-            try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-            except ValueError: f = {'ilegivel': txt[:200], 'vazio': {'parou': c.get('finish_reason'), 'pensou': str(m.get('reasoning_content') or '')[:3000], 'chaves': sorted(m)}}
-            return f, r
-        f, r = uma({'response_format': {'type': 'json_schema', 'schema': forma}, 'chat_template_kwargs': {'enable_thinking': False}})
-        if 'ilegivel' in f:
-            M[0] = {'role': 'system', 'content': sistema + '\nResponda SÓ com o JSON, numa linha, neste formato: {"pedacos": [{"categoria": "…", "sobre": "…"}], "peso": "simples|normal|pesado|muito"}'}
-            f2, r = uma({}); f2['sem_trava'] = True; f2['vazio_1a'] = f.get('vazio'); f = f2
+    def le(frase):
+        """→ (a ficha, os segundos, os pedaços escritos, os tempos do servidor). A saída TRAVADA no formulário; o que ele PENSOU antes de anotar
+        (o modo de pensar do modelo, num canal à parte) fica na ficha ('pensou'): é tempo gasto, e a medida conta em quantas frases aconteceu"""
+        t0 = time.time()
+        r = pede('/v1/chat/completions', {'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}], 'temperature': 0, 'max_tokens': 600,
+                                          'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma}, 'chat_template_kwargs': {'enable_thinking': False}})
+        c = r['choices'][0]; m = c['message']; txt = m.get('content') or ''
+        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+        except ValueError: f = {'ilegivel': txt[:200], 'parou': c.get('finish_reason')}
+        if m.get('reasoning_content'): f['pensou'] = str(m['reasoning_content'])[:3000]
         return f, round(time.time() - t0, 3), (r.get('usage') or {}).get('completion_tokens'), r.get('timings') or {}
     R = []
     try:
@@ -393,12 +383,12 @@ def gerador(log=print, por_categoria=4, porta=8137):
             time.sleep(2)
         log('o gerador ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
         L = intelecto.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
-        le('bom dia', 'argus', 'dono')   # a 1ª leitura esquenta (a instrução fixa fica lida: cache_prompt)
+        le('bom dia')   # a 1ª leitura esquenta
         reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
         for g, of, j, *q in [(g, of, j) for g, of, j in P] + reais:
             x = tr[g][0] if g else {}; robo = casa.ROBOS[0] if of == casa.TODOS else of; quem = q[0] if q else ('cliente' if x.get('para') == 'cliente' else 'dono')
             frase = j.replace('{robo}', robo.capitalize()).strip(' ,')
-            f, seg, n, tm = le(frase, robo, quem)
+            f, seg, n, tm = le(frase)
             linha = {'frase': frase, 'robo': robo, 'quem': quem, 'categoria': x.get('categoria'), 'situacao': x.get('situacao'), 'ficha': f, 's': seg, 'pedacos_escritos': n,
                      'ms_ler': tm.get('prompt_ms'), 'ms_escrever': tm.get('predicted_ms')}
             if g and V is not None:   # o Intelecto de hoje na MESMA frase: a categoria da gaveta mais perto, e se a régua deixava dizer
@@ -416,7 +406,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
     S = [(casa.sem_acento(str(p.get('sobre') or '').lower()), casa.sem_acento(r['frase'].lower())) for r in R for p in peds(r) if str(p.get('sobre') or '').strip()]
     res = {'candidato': GERADOR[1], 'frases': len(M), 'gerador_categoria_certa_%': round(100 * sum(r['categoria'] in cats(r) for r in M) / n, 1),
            'gerador_1o_pedaco_certo_%': round(100 * sum(cats(r)[:1] == [r['categoria']] for r in M) / n, 1), 'gerador_ilegiveis': sum('ilegivel' in r['ficha'] for r in R),
-           'gerador_sem_a_trava': sum(bool(r['ficha'].get('sem_trava')) for r in R), 'sobre_escritos': len(S), 'sobre_inventados': sum(s not in f for s, f in S),   # inventado = palavras que não estão na frase
+           'gerador_pensou_em': sum(bool(r['ficha'].get('pensou')) for r in R), 'segundos_sem_pensar': (lambda Q: Q[len(Q) // 2] if Q else None)(sorted(r['s'] for r in R if not r['ficha'].get('pensou'))), 'sobre_escritos': len(S), 'sobre_inventados': sum(s not in f for s, f in S),   # inventado = palavras que não estão na frase
            'hoje_categoria_certa_%': round(100 * sum(r.get('hoje') == r['categoria'] for r in M) / n, 1),
            'hoje_com_a_regua_%': {'certo': round(100 * sum(r.get('hoje_certeza') and r.get('hoje') == r['categoria'] for r in M) / n, 1),
                                   'errado': round(100 * sum(bool(r.get('hoje_certeza')) and r.get('hoje') != r['categoria'] for r in M) / n, 1),
