@@ -17,6 +17,9 @@
  "motores": {
   "app-1215-152313-532": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O disparo da publicação da versão 724 no Teste foi enviado, mas não consegui ver se a rodada passou nem confirmar a versão no canal de teste, porque o sistema pede aprovação para consultar o andamento. Olhe a aba Actions do GitHub (workflow publicar-app) ou libere a consulta e eu confiro. Nada do oficial foi tocado. — TÉCNICO: o disparo `gh api -X POST …/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo` foi executado sem erro (204 esperado, sem saída). Não obtive o id da rodada: `gh run list --workflow=publicar-app.yml --limit 1` foi bloqueado por pedido de aprovação, duas vezes (o olho APP e eu, agora). Não fiz `gh run watch` nem li o version.json do canal de teste; a versão 724 no teste não está confirmada. Conferência: NÃO passou (confere.py, motor haiku: \"número sem fonte (724)\"), porque o resultado não foi conferido de verdade. Precisa do dono: liberar `gh run list` e `gh run watch` para esta sessão, ou dizer o resultado da rodada pela aba Actions.",
+ "fim": "2026-12-15 15:25:25",
+ "motivo": "a conferência não passou: número sem fonte (724): confirme no degrau de cima e rode de novo com --compara"
 }
