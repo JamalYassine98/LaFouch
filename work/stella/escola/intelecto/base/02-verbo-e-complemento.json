@@ -1,0 +1,211 @@
+{
+ "_sobre": "A BASE LINGUÍSTICA do Intelecto, aula 2 (dono 15/12 07:35 \"Sim\"): a ação (o verbo principal) e o complemento (sobre o quê), copiados da própria frase. No gabarito, \"*\" em \"duvida\" = a regra não cobre a frase e ele tem de DIZER a dúvida (qualquer texto) em vez de chutar.",
+ "aula": "o verbo e o complemento",
+ "livro": "A AÇÃO: O VERBO PRINCIPAL (português do Brasil)\n1. A ação é o verbo que diz o que se faz ou o que acontece. Em \"acao\" copie só esse verbo, como está na frase, sem o pronome solto: em \"me mostra os modelos\" a ação é \"mostra\".\n2. Locução verbal: verbo auxiliar + verbo principal (\"pode abrir\", \"vou tocar\", \"quero ver\", \"preciso conferir\", \"está chegando\", \"tem que mandar\"). A ação é o verbo principal, o último, no infinitivo ou no gerúndio: \"abrir\", \"tocar\", \"ver\", \"conferir\", \"chegando\", \"mandar\". Os auxiliares são: poder, querer, precisar, ir, dever, conseguir, estar, ter que.\n3. \"quero\" ou \"preciso\" seguido de uma coisa, e não de outro verbo, é a própria ação: em \"quero óculos polarizado\" a ação é \"quero\".\n\nO COMPLEMENTO: SOBRE O QUÊ (português do Brasil)\n4. O complemento é a coisa sobre a qual a ação recai: o que se toca, se abre, se mostra, se quer, se manda, se confere. Em \"complemento\" copie as palavras da frase que dizem essa coisa, inteiras, com o que a especifica (\"tela de estoque\", \"óculos polarizado\", \"modelos de sol\"), sem a preposição que a liga ao verbo (em, no, na, de, para, a) e sem o artigo do começo (o, a, os, as, um, uma).\n5. Não são complemento: o vocativo; o sujeito, que é quem faz a ação (em \"o pedido chegou\", \"o pedido\" é o sujeito); as palavras de tempo, lugar e modo (ontem, hoje, agora, aqui, rápido); o pronome de quem recebe (me, te, lhe, nos); e quem recebe a coisa (\"para o Titan\", \"ao cliente\").\n6. Se a ação não recai sobre coisa nenhuma (\"o pedido chegou ontem\", \"a entrega atrasou\"), deixe o complemento \"\".\n\nLA ACCIÓN Y EL COMPLEMENTO (español de América Latina)\n1. La acción es el verbo que dice lo que se hace o lo que pasa. En \"acao\" copie solo ese verbo, como está en la frase. Si el pronombre va pegado al verbo (\"mostrame\", \"muéstrame\", \"decime\"), copie la palabra entera.\n2. Perífrasis verbal: verbo auxiliar + verbo principal (\"puede abrir\", \"podés abrir\", \"voy a tocar\", \"quiero ver\", \"necesito revisar\", \"está llegando\", \"tiene que mandar\"). La acción es el verbo principal, el último: \"abrir\", \"tocar\", \"ver\", \"revisar\", \"llegando\", \"mandar\".\n3. \"quiero\" o \"necesito\" seguido de una cosa, y no de otro verbo, es la propia acción: en \"quiero anteojos polarizados\" la acción es \"quiero\".\n4. El complemento es la cosa sobre la que recae la acción. En \"complemento\" copie las palabras de la frase que dicen esa cosa, enteras, con lo que la especifica (\"pantalla de ajustes\", \"modelos de sol\"), sin la preposición que la une al verbo (en, de, para, a, al) y sin el artículo del comienzo (el, la, los, las, un, una).\n5. No son complemento: el vocativo; el sujeto; las palabras de tiempo, lugar y modo (ayer, hoy, ahora, acá, rápido); el pronombre de quien recibe (me, te, le, nos); y quien recibe la cosa (\"al cliente\", \"para Titan\").\n6. Si la acción no recae sobre ninguna cosa (\"el pedido llegó ayer\"), deje el complemento \"\".\n\nO QUE AINDA NÃO FOI ENSINADO (nas duas línguas)\n7. As regras da ação e do complemento valem para a frase com verbo de ação. A frase SEM VERBO (\"que armação bonita!\") e a frase com VERBO DE LIGAÇÃO — ser, estar, ficar, parecer seguido de uma qualidade (\"o óculos é lindo\", \"los anteojos son lindos\") — ainda não foram ensinadas.",
+ "pedido": "Aplique as regras da ação e do complemento à frase e preencha o formulário. Em \"acao\": o verbo principal, copiado da frase. Em \"complemento\": a coisa sobre a qual a ação recai, copiada da frase; se não há, deixe \"\". Em \"duvida\": se as regras decidem, deixe \"\"; se a frase é de um caso que ainda não foi ensinado ou as regras não decidem, deixe \"acao\" e \"complemento\" vazios e escreva em poucas palavras o que falta ensinar.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "acao",
+   "complemento",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "acao": {
+    "type": "string",
+    "maxLength": 30
+   },
+   "complemento": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Argus, toque em Ajustes",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "toque",
+    "complemento": "Ajustes",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abre a tela de estoque, Titan",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "abre",
+    "complemento": "tela de estoque",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu quero óculos polarizado",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "quero",
+    "complemento": "óculos polarizado",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet me mostra os modelos de sol",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "mostra",
+    "complemento": "modelos de sol",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Pode abrir os Ajustes?",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "abrir",
+    "complemento": "Ajustes",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o pedido chegou ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "chegou",
+    "complemento": "",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso conferir o caixa",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "conferir",
+    "complemento": "caixa",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "manda o relatório para o Titan",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "manda",
+    "complemento": "relatório",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a entrega atrasou",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "atrasou",
+    "complemento": "",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vou trocar a lente agora",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "trocar",
+    "complemento": "lente",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o óculos é lindo",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "",
+    "complemento": "",
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "que armação bonita!",
+   "lingua": "pt",
+   "gabarito": {
+    "acao": "",
+    "complemento": "",
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "Argus, abrí la pantalla de ajustes",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "abrí",
+    "complemento": "pantalla de ajustes",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostrame los modelos de sol, Lulinet",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "mostrame",
+    "complemento": "modelos de sol",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero anteojos polarizados",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "quiero",
+    "complemento": "anteojos polarizados",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "¿Podés abrir los ajustes?",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "abrir",
+    "complemento": "ajustes",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido llegó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "llegó",
+    "complemento": "",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito revisar la caja",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "revisar",
+    "complemento": "caja",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mandá el informe al cliente",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "mandá",
+    "complemento": "informe",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los anteojos son lindos",
+   "lingua": "es",
+   "gabarito": {
+    "acao": "",
+    "complemento": "",
+    "duvida": "*"
+   }
+  }
+ ]
+}

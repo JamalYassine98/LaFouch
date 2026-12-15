@@ -396,7 +396,8 @@ def aula(nome='', log=print):
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     livro = '\n\n'.join(x['livro'] for x in L) + '\n\n' + a['pedido']
-    igual = lambda x, y: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"') == casa.sem_acento(str(y or '').lower()).strip(' .,!?¿¡"')
+    limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
+    igual = lambda x, y: bool(limpa(x)) if y == '*' else limpa(x) == limpa(y)   # "*" no gabarito = ele tem de DIZER alguma coisa (a dúvida que a regra manda declarar)
     R = []
     with _gerador_ligado(log) as anota:
         anota(livro, 'bom dia', a['formulario'], 80)   # a 1ª leitura esquenta (o livro fica lido: cache_prompt)
