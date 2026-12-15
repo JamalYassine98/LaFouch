@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: mais provas do substantivo, em rodadas, até ele acertar tudo (dono 15/12 07:52) | — |
 
 ## Fila
 
