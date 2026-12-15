@@ -704,8 +704,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         if not all(r.get('estado') in trabalho.ESTADOS_FIM for _, r in R) and time.time() - c['em'] < trabalho.TEMPO_MAX + 600: fica.append(c); continue
         falas = []
         for t, r in R:
-            est = r.get('estado'); txt = (r.get('resumo') or '').strip()
+            est = r.get('estado'); txt = r.get('resumo') or ''
             if est == 'pronto':
+                import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...origin/%s' % (r.get('commit', ''), r.get('ramo', ''))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
                 txt = (txt[:560] or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')

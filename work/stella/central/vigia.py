@@ -408,12 +408,18 @@ def pedido_do_olho(ch, pergunta, lugar, junto=''):
     return OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa'])
 
 
+def para_o_dono(txt):
+    """a parte do resumo de uma sessão que é DO DONO: a linha "PARA O DONO: …" sem o "— TÉCNICO: …" (um lugar só: a fala do olho chamado pelo
+    Argus e a resposta da sessão chamada pelo nome no chat — 15/12 02:28: o "TÉCNICO" aparecia no chat). Sem a marca, o texto inteiro."""
+    txt = str(txt or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', txt, re.S)
+    return (m.group(1) if m else txt).strip().strip('"')
+
+
 def fala_do_olho(s, r):
     """o que o Argus diz quando o olho `s` termina (r = o resultado dele), num lugar só: na mesa (chama_olho) e no chat (as pendentes
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
-        txt = str(r.get('resumo') or ''); m = re.search(r'PARA O DONO:\s*(.+?)(?:\s+—\s+TÉCNICO:|$)', txt, re.M)
-        dito = (m.group(1) if m else txt).strip().strip('"')
+        dito = para_o_dono(r.get('resumo'))
         return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'A %s conferiu, senhor: %s' % (s, dito))[:500]   # ARGUS = a ordem que ele mesmo fez (13/12)
     return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, a ' + s + ' não conseguiu conferir: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
 
