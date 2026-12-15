@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o fio das estruturas (Argus → Stella → Memória → Cérebro → Escada): ler, analisar e juntar",
- "arquivos": [
-  "work/esbocos/cerebro-sistema-unico/FIO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797345176.9584827,
+   "r": "o fio das 5 estruturas (Argus, Stella, Memória, Cérebro, Escada) lido e analisado em work/esbocos/cerebro-sistema-unico/FIO.md; nenhum código mexido"
+  },
   {
    "t": 1797344422.2213852,
    "r": "Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)"
@@ -40,10 +42,6 @@
   {
    "t": 1797334055.3847244,
    "r": "o novo Intelecto: a aula do artigo FECHOU 24 de 24 nas duas línguas (pedido preciso e simples + as 3 dúvidas respondidas à parte); o dono propôs a SONDAGEM do nível dele antes de seguir"
-  },
-  {
-   "t": 1797333557.4527667,
-   "r": "o novo Intelecto: a aula do artigo com o pedido preciso e simples — de 17 para 20 de 24, sem perder nenhum acerto; faltam 4 (lente azul nas duas línguas, 'três', e o 'la' que ele não viu)"
   }
  ],
  "leu": 1797344122.0891955,
