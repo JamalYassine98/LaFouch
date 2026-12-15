@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1215-101603-187": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O desenho existe: é \"O Circuito da Stella\", atualizado hoje de madrugada. Ele mostra a ponte, a escada, a memória, o Argus com os 8 olhos e o PC, mas ainda falta uma linha só com o caminho da sua mensagem até a resposta no aparelho. Se você quiser, isso entra no mesmo desenho, sem criar um novo. — TÉCNICO: o olho ESBOÇO (opus) só leu e não mudou nada. Achou o desenho em work/esbocos/sessoes-potenciadas/circuito.png, com circuito.html ao lado e gerado por circuito_gera.py. A memória confirma que é este o desenho a atualizar: work/stella/memoria/planos/argus.md, linhas 132 (dono em 12/12: \"atualizar o circuito, em vez de desenhos novos\") e 381. Os desenhos ponte.png, ciclo.png e escada-inteligente/fluxo-2-proposta.png são mais velhos e já foram superados. Conferência: passou (confere.py, motor opus). O dono decide se o desenho ganha a faixa com o caminho da mensagem.",
+ "fim": "2026-12-15 10:18:14",
+ "conferencia": "contado pelo código (o entende da frase na escola (a metodolo: 8 itens)"
 }
