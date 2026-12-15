@@ -1,0 +1,22 @@
+{
+ "id": "esboco-1215-011733-679",
+ "papel": "ESBOCO",
+ "quem": "ESBOCO",
+ "commit": "b078c7a60acf100dfc0aa5cb44bf477fca064b87",
+ "ramo": "pc/esboco/esboco-1215-011733-679",
+ "pedido_em": "2026-12-15 01:17:33",
+ "comeco": "2026-12-15 01:17:58",
+ "onde": "pc",
+ "argus": [
+  "esboco-1215-011733-679"
+ ],
+ "continua": "6b133af1-da28-4c5b-ac38-2271ac08469a",
+ "sessao": "continua (31 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "esboco-1215-011733-679": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
