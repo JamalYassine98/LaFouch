@@ -1,0 +1,364 @@
+{
+ "arquivos": {
+  "CASA": 1,
+  "CENTRAL": 14,
+  "INTELECTO": 6,
+  "MÃOS": 4,
+  "VOZ e OUVIDO": 25,
+  "BASE": 2,
+  "ESCOLA": 28,
+  "MEMÓRIA": 10,
+  "A CONFERÊNCIA": 49,
+  "A CONVERSA": 1,
+  "OS CASOS": 1,
+  "ESCADA": 2,
+  "FONTE": 4
+ },
+ "linhas": {
+  "CASA": 194,
+  "CENTRAL": 4068,
+  "INTELECTO": 494,
+  "MÃOS": 778,
+  "VOZ e OUVIDO": 2085,
+  "BASE": 630,
+  "ESCOLA": 3046,
+  "MEMÓRIA": 2180,
+  "A CONFERÊNCIA": 4061,
+  "A CONVERSA": 380,
+  "OS CASOS": 146,
+  "ESCADA": 830,
+  "FONTE": 499
+ },
+ "ciclos": [
+  [
+   "ESCADA",
+   "MEMÓRIA",
+   [
+    "escada → placar"
+   ],
+   [
+    "aprende → escada",
+    "ata → escada",
+    "estudo → escada"
+   ]
+  ],
+  [
+   "FONTE",
+   "MEMÓRIA",
+   [
+    "ferramentas → aprende",
+    "ferramentas → indice"
+   ],
+   [
+    "aprende → confere",
+    "aprende → ferramentas",
+    "ata → confere",
+    "gera → caminhos"
+   ]
+  ],
+  [
+   "FONTE",
+   "MÃOS",
+   [
+    "confere → aparelho",
+    "ferramentas → aparelho"
+   ],
+   [
+    "aparelho → caminhos",
+    "aparelho → ferramentas"
+   ]
+  ]
+ ],
+ "sobem": [],
+ "na_conferencia": [
+  [
+   "MÃOS",
+   [
+    "aparelho → abrir",
+    "aparelho → aovivo",
+    "aparelho → aparelhos",
+    "aparelho → compara",
+    "aparelho → esboco",
+    "maos → perigo",
+    "video → aovivo"
+   ]
+  ],
+  [
+   "VOZ e OUVIDO",
+   [
+    "detalhe → mundo",
+    "prosodia → mundo"
+   ]
+  ]
+ ],
+ "repetidos": {
+  "plantao": [
+   "central/plantao.py",
+   "robos/argus/motor/plantao.py"
+  ],
+  "aprende": [
+   "memoria/aprende.py",
+   "cerebro/intelecto/voz/aprende.py"
+  ],
+  "estudo": [
+   "memoria/estudo.py",
+   "cerebro/intelecto/voz/estudo.py"
+  ],
+  "porta": [
+   "robos/argus/setor_site/porta.py",
+   "robos/argus/setor_app/porta.py",
+   "cerebro/voz/porta.py",
+   "cerebro/intelecto/porta.py"
+  ],
+  "confere": [
+   "cerebro/fonte/confere.py",
+   "cerebro/intelecto/voz/confere.py"
+  ]
+ },
+ "fios": {
+  "CENTRAL → CASA": [
+   "ao_vivo → casa",
+   "casa_nuvem → casa",
+   "ciclo → casa",
+   "dono → casa",
+   "estuda → casa",
+   "lugar → casa",
+   "plantao → casa",
+   "ponte_stella → casa",
+   "sala → casa",
+   "trabalho → casa",
+   "vigia → casa"
+  ],
+  "CENTRAL → BASE": [
+   "ciclo → cotas",
+   "lugar → cotas",
+   "plantao → cotas",
+   "trabalho → cotas"
+  ],
+  "CENTRAL → ESCADA": [
+   "ciclo → escada",
+   "ponte_stella → escada",
+   "trabalho → escada",
+   "vigia → escada"
+  ],
+  "CENTRAL → OS CASOS": [
+   "lugar → casos"
+  ],
+  "CENTRAL → INTELECTO": [
+   "ponte_stella → quem",
+   "sala → quem",
+   "vigia → quem"
+  ],
+  "INTELECTO → CASA": [
+   "juncao → casa",
+   "modelo → casa",
+   "porta → casa",
+   "quem → casa"
+  ],
+  "MÃOS → A CONFERÊNCIA": [
+   "aparelho → abrir",
+   "aparelho → aovivo",
+   "aparelho → aparelhos",
+   "aparelho → compara",
+   "aparelho → esboco",
+   "maos → perigo",
+   "video → aovivo"
+  ],
+  "MÃOS → CASA": [
+   "aparelho → casa",
+   "maos → casa",
+   "video → casa"
+  ],
+  "CENTRAL → MÃOS": [
+   "ponte_stella → aparelho",
+   "vigia → aparelho"
+  ],
+  "CENTRAL → MEMÓRIA": [
+   "ciclo → aprende",
+   "ciclo → camadas",
+   "ciclo → estudo",
+   "ciclo → placar",
+   "vigia → aprende",
+   "vigia → ata",
+   "vigia → conversa"
+  ],
+  "CENTRAL → FONTE": [
+   "ciclo → caminhos",
+   "vigia → caminhos"
+  ],
+  "CENTRAL → A CONVERSA": [
+   "ponte_stella → pede_stella",
+   "vigia → pede_stella"
+  ],
+  "CENTRAL → A CONFERÊNCIA": [
+   "plantao → montagem",
+   "plantao → mundo"
+  ],
+  "VOZ e OUVIDO → CASA": [
+   "confere → casa",
+   "detalhe → casa",
+   "lugares → casa",
+   "porta → casa"
+  ],
+  "VOZ e OUVIDO → A CONFERÊNCIA": [
+   "detalhe → mundo",
+   "prosodia → mundo"
+  ],
+  "BASE → CASA": [
+   "cotas → casa",
+   "guarda → casa"
+  ],
+  "ESCOLA → MEMÓRIA": [
+   "exercicio → placar",
+   "medir → aprende",
+   "treina → aprende"
+  ],
+  "ESCOLA → CASA": [
+   "argus_prova → casa",
+   "baixa_cv22 → casa",
+   "bons_professores → casa",
+   "entonacao_escola → casa",
+   "entonacao_lugar → casa",
+   "estuda_gabarito → casa",
+   "exercicio → casa",
+   "exercicio_entonacao → casa",
+   "extrai_melodia → casa",
+   "identidade_passo1 → casa",
+   "limpo_metal → casa",
+   "limpo_passo1 → casa",
+   "medir → casa",
+   "micro → casa",
+   "monta_gabarito_tatoeba → casa",
+   "ouvido_gente → casa",
+   "ouvir → casa",
+   "ouvir_placa → casa",
+   "sheismo → casa",
+   "sheismo_exame → casa",
+   "treina → casa"
+  ],
+  "ESCOLA → BASE": [
+   "medir → guarda"
+  ],
+  "MEMÓRIA → CASA": [
+   "aprende → casa",
+   "ata → casa",
+   "caderno → casa",
+   "camadas → casa",
+   "conversa → casa",
+   "estudo → casa",
+   "gera → casa",
+   "indice → casa",
+   "placar → casa",
+   "planos → casa"
+  ],
+  "MEMÓRIA → BASE": [
+   "aprende → guarda",
+   "ata → guarda",
+   "conversa → guarda",
+   "estudo → cotas",
+   "estudo → guarda",
+   "placar → guarda"
+  ],
+  "ESCOLA → VOZ e OUVIDO": [
+   "ouvir_placa → cache",
+   "ouvir_placa → lugares",
+   "ouvir_placa → sons"
+  ],
+  "MEMÓRIA → FONTE": [
+   "aprende → confere",
+   "aprende → ferramentas",
+   "ata → confere",
+   "gera → caminhos"
+  ],
+  "MEMÓRIA → ESCADA": [
+   "aprende → escada",
+   "ata → escada",
+   "estudo → escada"
+  ],
+  "A CONFERÊNCIA → CASA": [
+   "abrir → casa",
+   "anota → casa",
+   "aovivo → casa",
+   "autoprova → casa",
+   "entrada → casa",
+   "esboco → casa",
+   "escolha → casa",
+   "github → casa",
+   "limpeza → casa",
+   "mapa → casa",
+   "migracao → casa",
+   "modos → casa",
+   "montagem → casa",
+   "origem → casa",
+   "porta → casa",
+   "retrato → casa",
+   "selo → casa"
+  ],
+  "A CONVERSA → MEMÓRIA": [
+   "pede_stella → aprende",
+   "pede_stella → caderno"
+  ],
+  "A CONVERSA → FONTE": [
+   "pede_stella → caminhos",
+   "pede_stella → confere",
+   "pede_stella → ferramentas"
+  ],
+  "A CONVERSA → CASA": [
+   "pede_stella → casa"
+  ],
+  "A CONVERSA → ESCADA": [
+   "pede_stella → escada"
+  ],
+  "OS CASOS → ESCADA": [
+   "casos → escada"
+  ],
+  "A CONFERÊNCIA → FONTE": [
+   "explorador → caminhos"
+  ],
+  "ESCADA → CASA": [
+   "escada → casa"
+  ],
+  "ESCADA → BASE": [
+   "escada → cotas",
+   "escada → guarda"
+  ],
+  "ESCADA → MEMÓRIA": [
+   "escada → placar"
+  ],
+  "FONTE → MÃOS": [
+   "confere → aparelho",
+   "ferramentas → aparelho"
+  ],
+  "FONTE → MEMÓRIA": [
+   "ferramentas → aprende",
+   "ferramentas → indice"
+  ],
+  "FONTE → CASA": [
+   "caminhos → casa",
+   "confere → casa",
+   "ferramentas → casa"
+  ],
+  "FONTE → ESCADA": [
+   "confere → escada"
+  ],
+  "FONTE → BASE": [
+   "caminhos → guarda"
+  ],
+  "MÃOS → FONTE": [
+   "aparelho → caminhos",
+   "aparelho → ferramentas"
+  ],
+  "MÃOS → ESCOLA": [
+   "aparelho → exercicio"
+  ],
+  "MÃOS → ESCADA": [
+   "aparelho → visao"
+  ],
+  "INTELECTO → BASE": [
+   "__init__ → guarda"
+  ],
+  "VOZ e OUVIDO → MEMÓRIA": [
+   "aprende → placar"
+  ]
+ }
+}

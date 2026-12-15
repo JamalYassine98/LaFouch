@@ -29,6 +29,30 @@ def caixa(r):
     if r.startswith('robos/argus'): return 'A CONFERÊNCIA'
     return None
 
+# O PLANO (dono 15/12 14:59: "pega o circuito e use como referencia, dali ajuste o circuito de como deveria ser"): cada arquivo que muda
+# de CAIXA e o fio que isso conserta. Com --deve o MESMO código é contado de novo com estas mudanças: o desenho mostra o que sobra de fio
+# trocado — nada é prometido à mão. (arquivo de hoje → (caixa nova, o lugar novo, por quê))
+PLANO = {
+    'central/ciclo_':                       None,
+    'cerebro/ciclo.py':                     ('CENTRAL', 'central/ciclo.py', 'o ciclo manda estudar e pedir trabalho: é de quem recebe e reparte, não da escada'),
+    'central/video.py':                     ('MÃOS', 'cerebro/maos/video.py', 'é o vídeo do aparelho das mãos'),
+    'central/quem.py':                      ('INTELECTO', 'cerebro/intelecto/quem.py', 'ler a quem a frase fala é ler a frase'),
+    'robos/argus/motor/pede_stella.py':     ('A CONVERSA', 'cerebro/responde.py', 'responder a frase é do cérebro, não da conferência do Argus (conversa.py já existe na memória)'),
+    'robos/argus/setor_app/ao_vivo.py':     ('CENTRAL', 'central/laboratorio.py', 'a porta do laboratório é da mesa (central/sala.py)'),
+    'robos/argus/motor/bateria.py':         ('CENTRAL', 'central/bateria.py', 'só a sessão de trabalho a usa'),
+    'escola/placar.py':                     ('MEMÓRIA', 'memoria/placar.py', 'o placar é um caderno: a escola, a escada e a voz anotam nele'),
+    'ferramentas/gesto/porta.py':           ('VOZ e OUVIDO', 'cerebro/gesto/gesto.py', 'ferramenta da placa, irmã da voz'),
+    'ferramentas/gesto/detalhe.py':         ('VOZ e OUVIDO', 'cerebro/gesto/detalhe.py', 'idem'),
+    'ferramentas/gesto/regua.py':           ('VOZ e OUVIDO', 'cerebro/gesto/mede_video.py', 'idem (ninguém a chama: só à mão)'),
+}
+PLANO.pop('central/ciclo_')
+# peças que saem de um arquivo para outro (não mudam o arquivo inteiro): escritas aqui para o desenho dizer, e conferidas à mão no código
+PECAS = [('o crachá e o falar com a nuvem do teste', 'central/ponte_stella.py + 9 cópias', 'base/nuvem.py', 'hoje escrito em 10 arquivos; a base e a conferência sobem à central só por causa do crachá'),
+         ('olhar a foto (olha_foto, frase)', 'robos/argus/motor/pede_stella.py', 'cerebro/visao.py', 'a conferência chama a conversa só para isto'),
+         ('quem sou (quem_sou)', 'central/vigia.py', 'casa.py', 'a ferramenta "onde estou" sobe à central só para isto'),
+         ('as palavras da frase (palavras)', 'fonte/confere.py · memoria/indice.py · voz · escola', 'cerebro/intelecto/porta.py', 'a mesma função em 5 arquivos; a memória chama a fonte só para isto'),
+         ('o perigo (os botões que nunca se tocam)', 'robos/argus/motor/perigo.py', 'cerebro/maos/perigo.py', 'é a regra das mãos; a conferência a usa de lá')]
+DEVE = '--deve' in sys.argv
 ANDAR = {'CENTRAL': 0, 'A CONVERSA': 1, 'O LABORATÓRIO': 1, 'ESCADA': 2, 'FONTE': 2, 'INTELECTO': 2, 'MÃOS': 2, 'VOZ e OUVIDO': 2,
          'MEMÓRIA': 3, 'ESCOLA': 3, 'A CONFERÊNCIA': 4, 'GESTO': 4, 'A BATERIA': 4, 'OS CASOS': 4, 'BASE': 5, 'CASA': 6}
 O_QUE = {'CENTRAL': 'o plantão, a ponte, o vigia, a sala, a sessão de trabalho', 'A CONVERSA': 'um arquivo: pede_stella.py',
@@ -36,9 +60,13 @@ O_QUE = {'CENTRAL': 'o plantão, a ponte, o vigia, a sala, a sessão de trabalho
          'INTELECTO': 'lê a frase (o menor: desligado)', 'MÃOS': 'tocar · o aparelho · o olho', 'VOZ e OUVIDO': 'gerar a fala, julgar, escutar',
          'MEMÓRIA': 'aprende · estudo · planos · caderno', 'ESCOLA': 'treinar e medir', 'A CONFERÊNCIA': 'retrato, comparador, toques, porta, selo',
          'GESTO': 'o rosto que se move (placa)', 'A BATERIA': 'o peso da sessão', 'OS CASOS': 'os erros do app', 'BASE': 'cotas · guarda', 'CASA': 'o endereço de tudo'}
-MORA = {'A CONVERSA': 'mora em robos/argus/motor', 'O LABORATÓRIO': 'mora em robos/argus/setor_app', 'A BATERIA': 'mora em robos/argus/motor',
+MORA_HOJE = {'A CONVERSA': 'mora em robos/argus/motor', 'O LABORATÓRIO': 'mora em robos/argus/setor_app', 'A BATERIA': 'mora em robos/argus/motor',
         'OS CASOS': 'mora em robos/argus/motor', 'GESTO': 'mora em ferramentas/ (fora do cérebro)'}
 
+_caixa_hoje = caixa
+def caixa(r): return PLANO[r][0] if DEVE and r in PLANO else _caixa_hoje(r)
+MORA = {} if DEVE else MORA_HOJE
+if DEVE: ANDAR['A CONVERSA'] = 2; O_QUE['A CONVERSA'] = 'responde a frase: memória → escada → fonte'
 arqs = {}
 for d, ds, fs in os.walk(S):
     ds[:] = [x for x in ds if x != '__pycache__']
@@ -68,7 +96,16 @@ for r, t in arqs.items():
     for nome in sorted(nomes):
         b = resolve(r, nome)
         if b and caixa(b) != ca: fios[(ca, caixa(b))].append('%s → %s' % (os.path.basename(r)[:-3], nome))
-repetidos = {k: v for k, v in por_nome.items() if len(v) > 1 and k != '__init__'}
+if DEVE:   # os fios que as PEÇAS tiram (cada um aberto e lido em 15/12: guarda→cracha, aovivo→cracha, porta→olha_foto, ferramentas→quem_sou, aprende/ata→palavras)
+    SAEM = {('BASE', 'CENTRAL'): ('guarda →',), ('A CONFERÊNCIA', 'CENTRAL'): ('aovivo → ponte_stella',), ('A CONFERÊNCIA', 'A CONVERSA'): ('porta → pede_stella',),
+            ('FONTE', 'CENTRAL'): ('ferramentas → vigia',)}
+    for k, pref in SAEM.items():
+        if k in fios:
+            fios[k] = [x for x in fios[k] if not x.startswith(pref)]
+            if not fios[k]: del fios[k]
+_nomes = collections.defaultdict(list)   # o nome de cada arquivo (no --deve: o nome novo do plano)
+for r in arqs: _nomes[os.path.basename(PLANO[r][1] if DEVE and r in PLANO else r)[:-3]].append(os.path.dirname(PLANO[r][1]) + '/x' if DEVE and r in PLANO else r)
+repetidos = {k: v for k, v in _nomes.items() if len(v) > 1 and k != '__init__'}
 
 # três fatos, cada um contado no código (nenhum depende de opinião):
 ciclos = [(a, b, fios[(a, b)], fios[(b, a)]) for (a, b) in sorted(fios) if a < b and (b, a) in fios and 'CASA' not in (a, b)]   # um precisa do outro
@@ -85,10 +122,15 @@ andares = collections.defaultdict(list)
 for nome in ANDAR:
     if n_arq[nome]: andares[ANDAR[nome]].append(nome)
 ROT = {0: 'QUEM RECEBE O DONO', 1: 'FORA DO LUGAR, NO MEIO DO CAMINHO', 2: 'O CÉREBRO', 3: 'O QUE ELE SABE', 4: 'O OFÍCIO DO ARGUS e os soltos', 5: 'O CHÃO', 6: ''}
-corpo = ['<h1>O código da Stella como é HOJE</h1><p class="sub">tirado do próprio código em 15/12 · %d arquivos · %s linhas (sem as provas)</p>' %
+corpo = ['<h1>O código da Stella ' + ('como DEVE FICAR' if DEVE else 'como é HOJE') + '</h1><p class="sub">' + ('o mesmo código, contado com o plano de mudanças' if DEVE else 'tirado do próprio código') + ' em 15/12 · %d arquivos · %s linhas (sem as provas)</p>' %
          (sum(n_arq.values()), format(sum(linhas.values()), ',').replace(',', '.'))]
 for k in sorted(andares):
     corpo.append('<div class="and"><em>%s</em><div class="fila">%s</div></div>' % (ROT[k], ''.join(cx(n) for n in andares[k])))
+if DEVE:
+    corpo.append('<h2>O que muda de lugar <small>(%d arquivos e %d peças) — cada mudança conserta um fio</small></h2><ul class="mud">' % (len(PLANO), len(PECAS)))
+    for r, (cx_, novo, pq) in PLANO.items(): corpo.append('<li><b>%s</b> → <b>%s</b><span>%s</span></li>' % (e(r), e(novo), e(pq)))
+    for nome, de, para, pq in PECAS: corpo.append('<li><b>%s</b>: %s → <b>%s</b><span>%s</span></li>' % (e(nome), e(de), e(para), e(pq)))
+    corpo.append('</ul>')
 corpo.append('<h2>Um precisa do outro <small>(%d pares) — não dá para mexer num sem o outro</small></h2><ol>' % len(ciclos))
 for a, b, q1, q2 in ciclos:
     corpo.append('<li><b>%s</b> ⇄ <b>%s</b><span>%s</span><span>%s</span></li>' % (e(a), e(b), e(' · '.join(sorted(set(q1))[:5])), e(' · '.join(sorted(set(q2))[:5]))))
@@ -115,14 +157,14 @@ h2{font-size:30px;color:#d4a843;margin:40px 0 16px} h2 small{display:block;font-
 .cx b{display:block;font-size:26px;color:#fff} .cx i{display:block;font-style:normal;font-size:19px;color:#c9d3df;margin:4px 0}
 .cx s{display:block;text-decoration:none;font-size:18px;color:#8fa0b6} .cx u{display:block;text-decoration:none;font-size:18px;color:#f2c94c;margin-top:6px}
 .cx.solto{border:2px dashed #f2c94c}
-ol,ul{margin:0;padding-left:44px} li{font-size:23px;margin-bottom:14px;color:#ff8f8f} ul li{color:#f2c94c}
+ol,ul{margin:0;padding-left:44px} li{font-size:23px;margin-bottom:14px;color:#ff8f8f} ul li{color:#f2c94c} ul.mud li{color:#7fe0a8}
 li b{color:#fff} li span{display:block;font-size:18px;color:#8fa0b6;margin-top:2px}
 .pe{color:#8fa0b6;font-size:18px;margin-top:32px}
 </style></head><body><main>%s</main></body></html>''' % (W, '\n'.join(corpo))
-open(os.path.join(AQUI, 'hoje.html'), 'w', encoding='utf-8').write(PAGINA)
+open(os.path.join(AQUI, ('deve' if DEVE else 'hoje') + '.html'), 'w', encoding='utf-8').write(PAGINA)
 json.dump({'arquivos': dict(n_arq), 'linhas': dict(linhas), 'ciclos': [[a, b, sorted(set(q1)), sorted(set(q2))] for a, b, q1, q2 in ciclos], 'sobem': [[a, b, sorted(set(q))] for a, b, q in sobem], 'na_conferencia': [[a, sorted(set(q))] for a, q in na_conf], 'repetidos': repetidos,
-           'fios': {'%s → %s' % k: sorted(set(v)) for k, v in fios.items()}}, open(os.path.join(AQUI, 'hoje.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+           'fios': {'%s → %s' % k: sorted(set(v)) for k, v in fios.items()}}, open(os.path.join(AQUI, ('deve' if DEVE else 'hoje') + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 if '--png' in sys.argv:
     import subprocess
-    subprocess.run(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:%d,height:900},deviceScaleFactor:1});await p.goto('file://%s');await p.waitForTimeout(300);await p.screenshot({path:'%s',fullPage:true});await b.close();})()" % (W, os.path.join(AQUI, 'hoje.html'), os.path.join(AQUI, 'hoje.png'))], check=True)
+    subprocess.run(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:%d,height:900},deviceScaleFactor:1});await p.goto('file://%s');await p.waitForTimeout(300);await p.screenshot({path:'%s',fullPage:true});await b.close();})()" % (W, os.path.join(AQUI, ('deve' if DEVE else 'hoje') + '.html'), os.path.join(AQUI, ('deve' if DEVE else 'hoje') + '.png'))], check=True)
 print('ok: %d caixas · %d pares que precisam um do outro · %d que sobem · %d nomes repetidos' % (len([n for n in n_arq if n_arq[n]]), len(ciclos), len(sobem), len(repetidos)))
