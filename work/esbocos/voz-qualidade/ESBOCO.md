@@ -445,7 +445,7 @@ funcionando perfeitamente"), concordou em MELHORAR O ORIGINAL e deixá-lo mais e
    se eu chamar vários robôs ao mesmo tempo, eles me escutam… similar ao 'acordar' de vocês"). Sai a regra do app de só enviar a frase
    que começa com um nome. O julgamento "é comigo?" nasce de: quem fala (a voz) + o tom (a entonação) + a forma da frase + o fio da
    conversa; a correção do dono ("não era com você") vira caso de estudo. Só o nome dito sozinho acorda o robô e não é enviado.
-O CAMINHO (novo): o celular só CAPTA → o ouvido entende e entrega {texto, língua, quem falou, para qual robô, com certeza ou "dúvida"}
+O CAMINHO (novo): o celular só CAPTA → o ouvido intelecto e entrega {texto, língua, quem falou, para qual robô, com certeza ou "dúvida"}
 → a Memória / a escada → a voz. O áudio é jogado fora depois de entendido.
 O QUE JÁ EXISTE PARA APROVEITAR (só estudos, nada ligado ao app): a assinatura de voz (medir/identidade_passo1.py: mesma pessoa 0,62 ×
 pessoas diferentes 0,08 — nunca usada para reconhecer o dono); a classe de entonação (acima: 80% es, 78% pt; comparar versões 80–86%).

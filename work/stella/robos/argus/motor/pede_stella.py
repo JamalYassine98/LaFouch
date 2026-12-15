@@ -165,13 +165,13 @@ OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista �
 
 
 def _o_que_pede(mensagem):
-    """o que o entende leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o entende (a nuvem)"""
+    """o que o intelecto leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o intelecto (a nuvem)"""
     try:
         sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
-        _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do entende (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
-        sg = aprende.segue('argus', f)   # o entende leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
+        _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do intelecto (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
+        sg = aprende.segue('argus', f)   # o intelecto leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
         if sg: f = sg; _o_que_pede.herdou = True
-        else: _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus')   # F3 (a ponte, sai com o entende novo): a dúvida continua o trabalho não terminado
+        else: _o_que_pede.herdou = not f and bool(aprende.em_aberto('argus')); f = f or aprende.em_aberto('argus')   # F3 (a ponte, sai com o intelecto novo): a dúvida continua o trabalho não terminado
         _o_que_pede.ficha = f
         return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
     except Exception as e:
@@ -255,10 +255,10 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
     feito = [False]   # alguma consulta trouxe o que se pediu (F3: o trabalho terminou — a próxima frase não o continua)
     _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
-    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o entende não teve certeza'))
-    if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o entende leu a frase inteira — no lugar da pré-consulta por palavras soltas
+    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o intelecto não teve certeza'))
+    if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o intelecto leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho
-        p += ('\n\nO QUE A FRASE PEDE (o entende entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
+        p += ('\n\nO QUE A FRASE PEDE (o intelecto entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
               'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho else ''))
         jeito = (ficha_.get('resolve') or {}).get('ferramenta')
         if jeito and (not quais or jeito in quais):   # O JEITO QUE RESOLVEU (a memória, pelo veredito do dono): vai direto à ferramenta

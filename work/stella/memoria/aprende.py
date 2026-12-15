@@ -31,9 +31,9 @@ def _grava(nome, linhas):
 def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 
-# LER A FRASE é do ENTENDE (cerebro/entende — dono 12/12: "você pode fazer, esta livre"; as abreviações, o plural, o sem-acento, o erro de uma
-# letra e as palavras vazias moravam aqui até 12/12): a memória só GUARDA e acha a ficha com o que o entende leu.
-sys.path.insert(0, casa.cerebro()); from entende import lista as _lista, palavras, por_extenso, perto as _perto, chave as _chave
+# LER A FRASE é do INTELECTO (cerebro/intelecto — dono 12/12: "você pode fazer, esta livre"; as abreviações, o plural, o sem-acento, o erro de uma
+# letra e as palavras vazias moravam aqui até 12/12): a memória só GUARDA e acha a ficha com o que o intelecto leu.
+sys.path.insert(0, casa.cerebro()); from intelecto import lista as _lista, palavras, por_extenso, perto as _perto, chave as _chave
 
 
 # O MAPA DA MEMÓRIA (dono 12/12, a colheita valendo — parte 1, o peso: com a colheita, 10.909 fichas e ~100 mil lições, só LER a memória
@@ -102,7 +102,7 @@ def _mapa_licoes(robo):
     return M
 
 
-def _entende_lista(pergunta):
+def _intelecto_lista(pergunta):
     """as palavras da pergunta, na ordem, com o ERRO DE DIGITAÇÃO perdoado: a palavra de 5+ letras que não é de nenhuma ficha mas está a
     uma letra de um nome das fichas vale como ele. Só contra os nomes das fichas (do mapa, pelo tamanho: só as de uma letra a mais ou a
     menos) e nunca palavra curta."""
@@ -111,7 +111,7 @@ def _entende_lista(pergunta):
     return [perto(w) for w in _lista(pergunta)]
 
 
-def _entende(pergunta): return set(_entende_lista(pergunta))
+def _intelecto(pergunta): return set(_intelecto_lista(pergunta))
 
 
 # ── parte 1 · o diário de casos ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -135,8 +135,8 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
     if feito: c['feito'] = True   # F3: a consulta trouxe o que se pediu — o trabalho terminou (não fica aberto)
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
-    if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as duas fichas entre as quais o entende hesitou: vira o estudo "é a X ou a Y?" (estudo.lista)
-    if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o entende leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
+    if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as duas fichas entre as quais o intelecto hesitou: vira o estudo "é a X ou a Y?" (estudo.lista)
+    if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
 
@@ -156,11 +156,11 @@ RUIM = ('não fez', 'nao fez', 'não é isso', 'nao e isso', 'errado', 'errou', 
 
 
 def julga(texto, robo=None):
-    """O VEREDITO NA FALA DO DONO → 'bom' · 'ruim' · 'misto' · None. PELO ENTENDE primeiro (dono 14/12 08:32–08:37: a lista de palavras é
+    """O VEREDITO NA FALA DO DONO → 'bom' · 'ruim' · 'misto' · None. PELO INTELECTO primeiro (dono 14/12 08:32–08:37: a lista de palavras é
     remendo): ele lê a frase inteira e a ficha que ele leu diz o veredito (as situações de elogio e reclamação da colheita, marcadas bom /
     ruim / misto; a reclamação do JEITO — "falou demais" — não é veredito: vai ao jeito de falar). 'misto' ("obrigado, mas ainda não
-    resolveu") não ensina nada — é a ponte: ele pergunta o que falta e o caso fica para estudo. O entende leu uma ficha sem veredito (um "bom
-    dia") = None. Sem o entende (a nuvem) ou na dúvida dele: a reserva, as palavras (BOM/RUIM): 'ruim' ganha de 'bom'."""
+    resolveu") não ensina nada — é a ponte: ele pergunta o que falta e o caso fica para estudo. O intelecto leu uma ficha sem veredito (um "bom
+    dia") = None. Sem o intelecto (a nuvem) ou na dúvida dele: a reserva, as palavras (BOM/RUIM): 'ruim' ganha de 'bom'."""
     f = lida(texto, robo) if robo else None
     if f: return f.get('veredito')
     t = ' %s ' % (texto or '').lower()
@@ -191,7 +191,7 @@ def veredito(robo, texto_do_dono, cita=None):
         if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido'):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO
             ensina_gaveta(sem_nome(c['pedido']), c['gaveta'])
         if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
-            # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do entende. Só quando a
+            # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do intelecto. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
             ensina_gaveta(sem_nome(c['pedido']), nao=[c['gaveta']])
         if v in ('bom', 'ruim') and c.get('degrau') not in (None, 'Memória', NINGUEM):   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
@@ -207,9 +207,9 @@ def veredito(robo, texto_do_dono, cita=None):
 
 
 def ensina_gaveta(frase, certa=None, nao=()):
-    """O CAMINHO ÚNICO QUE ENSINA AS GAVETAS DO ENTENDE (dono 14/12 23:58: "o meu próprio veredito seria um ensinamento, é tudo um só
+    """O CAMINHO ÚNICO QUE ENSINA AS GAVETAS DO INTELECTO (dono 14/12 23:58: "o meu próprio veredito seria um ensinamento, é tudo um só
     sistema"): a frase É da ficha certa (mais um jeito de dizê-la — o nome da ficha, F1) e NÃO É das fichas em nao (o "parece mas não é",
-    F2). Quem ensina: o veredito do dono e a dúvida respondida no Estuda (estudo.faz_escolha). O próximo estudo do entende lê os dois
+    F2). Quem ensina: o veredito do dono e a dúvida respondida no Estuda (estudo.faz_escolha). O próximo estudo do intelecto lê os dois
     (escola/treina.material). Só fichas que existem; a frase vazia ou comprida demais (o corte do nome: 60) não ensina. → quantas mudaram"""
     fr = (frase or '').strip()[:120]
     if not fr: return 0
@@ -225,21 +225,21 @@ def ensina_gaveta(frase, certa=None, nao=()):
 
 
 def aulas_pendentes():
-    """quantas aulas da conversa o entende ainda não estudou (o 'aulas' de cada ficha, contado por ensina_gaveta) — o motivo do estudo
+    """quantas aulas da conversa o intelecto ainda não estudou (o 'aulas' de cada ficha, contado por ensina_gaveta) — o motivo do estudo
     dele (cerebro/ciclo.py)"""
     return sum(f.get('aulas', 0) for f in fichas())
 
 
 def aulas_estudadas():
-    """o estudo do entende terminou (entregue ou barrado pela trava): a conta zera — o próximo estudo espera aulas novas"""
+    """o estudo do intelecto terminou (entregue ou barrado pela trava): a conta zera — o próximo estudo espera aulas novas"""
     A = fichas(); mexeu = [f.pop('aulas') for f in A if f.get('aulas')]
     if mexeu: _grava('assuntos.jsonl', A)
 
 
 def hesitou(robo, quem='dono'):
-    """AS DUAS FICHAS ENTRE AS QUAIS O ENTENDE HESITOU na última frase que ele leu (entende.hesitou → a ficha da colheita de cada
+    """AS DUAS FICHAS ENTRE AS QUAIS O INTELECTO HESITOU na última frase que ele leu (intelecto.hesitou → a ficha da colheita de cada
     gaveta: _nome_colhido), ou None. A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?"."""
-    try: import entende; H = entende.hesitou()
+    try: import intelecto; H = intelecto.hesitou()
     except Exception: return None
     if not H: return None
     M = _mapa_fichas()
@@ -250,7 +250,7 @@ def hesitou(robo, quem='dono'):
 
 def fala_julgada(robo, caso_, v, texto_do_dono):
     """O DONO JULGOU A VOZ de uma resposta (bom · ruim): cada frase dela que está no banco de falas (caixa/voz/banco-falas.json) vai ao
-    BANCO DE ERROS da Voz como um pedido 'ensina' na caixa (o setor voz: cerebro/entende/voz/aprende.ensina → a escola: o Entende reaprende
+    BANCO DE ERROS da Voz como um pedido 'ensina' na caixa (o setor voz: cerebro/intelecto/voz/aprende.ensina → a escola: o Intelecto reaprende
     a julgar a voz com o ouvido do dono). Volta None (não é veredito do que ele disse); sem a caixa (a nuvem, as provas): nada."""
     if not caso_ or v not in ('bom', 'ruim') or not PASTA: return None
     CX = os.path.dirname(PASTA); resp = caso_.get('resposta') or ''
@@ -483,9 +483,9 @@ def _achados(pergunta, robo=None, quem='dono'):
     Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase. robo = quem vai responder: só as fichas dele e de
     todos (o filtro do ofício aprovado em 10/12, que só as lições tinham), na língua da frase; quem = quem fala (_para). robo None = todas
     (o dono ensinando)."""
-    L = _entende_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
-    f = _do_entende(pergunta, robo, quem, M) if robo else None
-    if f: return [(0, f, q)]   # O ENTENDE ENTENDEU A FRASE INTEIRA (C2): a gaveta dele cobre todas as palavras
+    L = _intelecto_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
+    f = _do_intelecto(pergunta, robo, quem, M) if robo else None
+    if f: return [(0, f, q)]   # O INTELECTO ENTENDEU A FRASE INTEIRA (C2): a gaveta dele cobre todas as palavras
     for i in sorted({i for w in q for i in M['por'].get(w, ())}):   # só as fichas que têm alguma palavra dita (pelo mapa)
         if robo and not (_de_quem(M['A'][i], robo) and _para(M['A'][i], quem)): continue
         if lg and M['A'][i].get('lingua') not in (None, lg): continue   # a língua da frase (quando ela diz; a ficha do dono não tem língua)
@@ -494,24 +494,24 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
-def _do_entende(pergunta, robo, quem, M):
-    """O ENTENDE TREINADO PRIMEIRO (14/12, a parte C2 aprovada pelo dono 04:11): ele lê a frase INTEIRA — o contexto, não palavras soltas —
+def _do_intelecto(pergunta, robo, quem, M):
+    """O INTELECTO TREINADO PRIMEIRO (14/12, a parte C2 aprovada pelo dono 04:11): ele lê a frase INTEIRA — o contexto, não palavras soltas —
     e diz a gaveta quando tem certeza (a régua da dúvida). A gaveta dele é a ficha da colheita com o mesmo nome (_nome_colhido: a situação,
-    o ofício, a língua, o para quem). Dúvida, sem entende (a nuvem, o PC sem o torch) ou ficha que não está aqui → None: vale a reserva,
+    o ofício, a língua, o para quem). Dúvida, sem o intelecto (a nuvem, o PC sem o torch) ou ficha que não está aqui → None: vale a reserva,
     as palavras (o resto de _achados — também a frase de vários pedaços, "bom dia, cadê você?")."""
     try:
-        import entende; g = entende.gaveta(pergunta, robo, quem)
+        import intelecto; g = intelecto.gaveta(pergunta, robo, quem)
     except Exception: return None
     if not g: return None
     f = M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']})))
     if f and _de_quem(f, robo) and _para(f, quem): return f
-    entende.modelo._VIVO['ultima'] = entende.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
+    intelecto.modelo._VIVO['ultima'] = intelecto.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
 
 
 def segue(robo, f, quem='dono'):
-    """A CONVERSA DE ANTES PELO ENTENDE (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase que o entende leu COM CERTEZA
+    """A CONVERSA DE ANTES PELO INTELECTO (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase que o intelecto leu COM CERTEZA
     como continuação (a ficha da colheita marcada 'continua': "sim", "quis dizer X", "é a Y", "não, espera, falei errado") segue o ASSUNTO do
-    caso anterior, qualquer que seja (trabalho ou conversa) → a ficha dele, ou None. Quem decide é o entende, não a dúvida."""
+    caso anterior, qualquer que seja (trabalho ou conversa) → a ficha dele, ou None. Quem decide é o intelecto, não a dúvida."""
     if not (f and f.get('continua')): return None
     C = casos(robo); c = C[-1] if C else {}
     g = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
@@ -519,15 +519,15 @@ def segue(robo, f, quem='dono'):
 
 
 def em_aberto(robo, quem='dono'):
-    """A CONVERSA DE ANTES (F3, dono 14/12 09:34 "Sim"): a ficha do TRABALHO que a última conversa deixou aberto — o entende ficou em dúvida na
+    """A CONVERSA DE ANTES (F3, dono 14/12 09:34 "Sim"): a ficha do TRABALHO que a última conversa deixou aberto — o intelecto ficou em dúvida na
     resposta do dono ("Sim, é a tela de ajustes" depois de "se for a Ajustes, posso conferi-la") e ela continua aquele trabalho. Só com o
-    entende LIGADO (a dúvida dele, não a falta dele) e só trabalho: uma conversa (um "bom dia") não prende a seguinte. Só o trabalho que NÃO
+    intelecto LIGADO (a dúvida dele, não a falta dele) e só trabalho: uma conversa (um "bom dia") não prende a seguinte. Só o trabalho que NÃO
     TERMINOU (mesa 14/12 10:58: "Sí, se trata de World of Warcraft" virou uma conferência da tela Início, terminada às 10:24 — e a pergunta do
     WoW tinha herdado aquele trabalho também): terminou = alguma consulta trouxe o que se pediu (caso 'feito'). Ponte até o F4 — quando o
-    entende aprender a ler a frase junto com a conversa de antes, isto sai (o caminho novo é segue: o entende diz que a frase continua)."""
+    intelecto aprender a ler a frase junto com a conversa de antes, isto sai (o caminho novo é segue: o intelecto diz que a frase continua)."""
     try:
-        import entende
-        if not entende.ligado(): return None
+        import intelecto
+        if not intelecto.ligado(): return None
     except Exception: return None
     C = casos(robo); c = C[-1] if C else {}
     f = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
@@ -535,8 +535,8 @@ def em_aberto(robo, quem='dono'):
 
 
 def lida(pergunta, robo, quem='dono'):
-    """a ficha que o ENTENDE leu na frase (com certeza) e que a memória tem — ou None. A conversa usa para saber o que a frase pede (G1)."""
-    return _do_entende(pergunta, robo, quem, _mapa_fichas())
+    """a ficha que o INTELECTO leu na frase (com certeza) e que a memória tem — ou None. A conversa usa para saber o que a frase pede (G1)."""
+    return _do_intelecto(pergunta, robo, quem, _mapa_fichas())
 
 
 def do_assunto(pergunta, robo=None):
@@ -617,7 +617,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta, robo, quem)
     if not achados: return None
-    q0 = _entende(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
+    q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
     R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
     for _, F, p, k in _pedacos(achados):
         boas = []
@@ -653,9 +653,9 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     return {'resposta': texto, 'licao': usadas[0], 'juntou': pedacos if len(pedacos) > 1 else None}
 
 
-# A JUNÇÃO e a LÍNGUA DA FRASE são do sistema de comunicação (cerebro/entende — dono 12/12, fala 344: "atualmente não é uma única ferramenta?";
-# a junção morou aqui de manhã até a tarde de 12/12): a memória só guarda; o entende lê a frase e a junção monta a resposta.
-from entende import junta, lingua as _lingua
+# A JUNÇÃO e a LÍNGUA DA FRASE são do sistema de comunicação (cerebro/intelecto — dono 12/12, fala 344: "atualmente não é uma única ferramenta?";
+# a junção morou aqui de manhã até a tarde de 12/12): a memória só guarda; o intelecto lê a frase e a junção monta a resposta.
+from intelecto import junta, lingua as _lingua
 
 
 # O CONTADOR DE USO (dono 10/12 08:10, com os três cuidados): cada lição sabe quantas vezes foi para uma resposta (`usos`) e quando

@@ -1,5 +1,5 @@
 """SETOR VOZ do Argus (aprovado 30/11 01:22 + dono 03/12 06:10): a porta de qualidade de toda fala dos robôs.
-Um Entende só, a mesma no PC do dono e na nuvem. Dois ouvidos (IA) e um veredito por regra fixa:
+Um Intelecto só, a mesma no PC do dono e na nuvem. Dois ouvidos (IA) e um veredito por regra fixa:
   1. SONS  (sons.py): Whisper ouve as palavras; o ouvido de fonemas (wav2vec2) ouve os sons de cada palavra
      e compara com a pronúncia esperada (português neutro do Brasil / espanhol paraguaio).
   2. RITMO (ritmo.py): pausas, velocidade e o som de 's', comparados com o ESPELHO NATIVO (espelho.json:
@@ -7,7 +7,7 @@ Um Entende só, a mesma no PC do dono e na nuvem. Dois ouvidos (IA) e um veredit
 Uso:  python porta.py pedido.json pasta_saida
   pedido = {"audios": [{"arquivo": "x.wav", "texto": "Conferido. Selo dado.", "esperado": "kõfeˈɾidu ˈselu ˈdadu", "lingua": "pt"}]}
   (arquivo relativo = relativo à pasta do pedido)
-DIVISÕES (desenho aprovado 03/12 22:30): a porta SÓ despacha; o Entende mora em regua/confere.py (lugares.py diz onde fica cada coisa).
+DIVISÕES (desenho aprovado 03/12 22:30): a porta SÓ despacha; o Intelecto mora em regua/confere.py (lugares.py diz onde fica cada coisa).
 Sai: pasta_saida/resultado.json  ·  selo = todas as falas passaram em tudo."""
 import os, sys, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lugares
@@ -34,7 +34,7 @@ def roda(pedido, saida):
         import troca; return troca.roda(p, saida, base)
     if p.get('desenho'):   # voz nova por descrição (dono 03/12 16:42): Qwen3-TTS VoiceDesign, no venv dele (desenho.py)
         import desenho; return desenho.roda(p, saida, base)
-    if p.get('fala'):   # O ESTÚDIO (dono 10/12 14:11): gera no jeito da voz nova do robô, corta a sobra, o Entende confere as palavras → UMA fala (fala.py)
+    if p.get('fala'):   # O ESTÚDIO (dono 10/12 14:11): gera no jeito da voz nova do robô, corta a sobra, o Intelecto confere as palavras → UMA fala (fala.py)
         import fala; return fala.roda(p, saida, base)
     if p.get('fonemas'):   # teste dos FONEMAS (dono 03/12 15:43): gera a frase dos dois jeitos e mede (fonemas.py)
         import fonemas; return fonemas.roda(p, saida)

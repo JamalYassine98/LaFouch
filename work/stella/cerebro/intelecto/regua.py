@@ -1,6 +1,6 @@
 # A RÉGUA DA FRASE (o circuito, 13/12 16:1x — a parte 2 da arrumação: work/esbocos/cerebro-sistema-unico/PROPOSTA.md): o que cada frase
 # É — o peso, o verbo de mexer, o anúncio de um gesto, a pergunta que pede uma consulta. Antes morava em CINCO lugares
-# (a escada, o vigia, as consultas…); agora mora no ENTENDE, a única porta de ler a frase. As réguas vieram PALAVRA POR PALAVRA, sem mudar o
+# (a escada, o vigia, as consultas…); agora mora no INTELECTO, a única porta de ler a frase. As réguas vieram PALAVRA POR PALAVRA, sem mudar o
 # que decidem (o teste do Argus antes × depois: work/esbocos/cerebro-sistema-unico/TESTE-ANTES.md); melhorar é com a escola, depois.
 import re, unicodedata
 

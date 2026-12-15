@@ -146,9 +146,9 @@ if S:
         return _rep(a, b)
     os.replace = _troca
     try:
-        caso('14b o entende segura 3 vezes: grava espera ele soltar e grava inteiro', _S.grava(_alvo, {'vivo': 1}) is True and json.load(open(_alvo)) == {'vivo': 1})
+        caso('14b o intelecto segura 3 vezes: grava espera ele soltar e grava inteiro', _S.grava(_alvo, {'vivo': 1}) is True and json.load(open(_alvo)) == {'vivo': 1})
         _falhas[0] = 999
-        caso('14b o entende nunca solta: não quebra, não deixa sobra e o arquivo anterior fica inteiro', _S.grava(_alvo, {'vivo': 2}, pausa=0.001) is False
+        caso('14b o intelecto nunca solta: não quebra, não deixa sobra e o arquivo anterior fica inteiro', _S.grava(_alvo, {'vivo': 2}, pausa=0.001) is False
              and json.load(open(_alvo)) == {'vivo': 1} and not [f for f in os.listdir(os.path.dirname(_alvo)) if f.endswith('.tmp')])
     finally: os.replace = _rep
     caso('14b o plantão e o escudinho gravam só pelo saude.grava', 'S.grava(' in open(os.path.join(PL, 'plantao.py'), encoding='utf-8').read()

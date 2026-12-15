@@ -71,7 +71,7 @@ CORPOS = {'argus': 'vigia'}   # QUEM TEM CORPO (12/12: estava em dois lugares �
                               # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem; os outros robôs entram aqui quando nascerem
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
 VE_O_CLIENTE = ('cliente', TODOS)   # PARA QUEM, num lugar só (dono 12/12, falas 329 e visita): o dono vê tudo; o cliente (o site, o modo visita) só o
-                                    # que é para o cliente ou para os dois — sem 'para' = do dono. Usam: a memória (aprende._para) e o entende (escola/treina.notas)
+                                    # que é para o cliente ou para os dois — sem 'para' = do dono. Usam: a memória (aprende._para) e o intelecto (escola/treina.notas)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
     return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
@@ -152,17 +152,17 @@ def pc_lafouch(*m):
 def pc_central(*m): return _pc('central', *m)                       # a caixa: pedidos, feitos, estado, sinal de vida
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
 def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
-MATERIAS = ('entende', 'voz')   # as matérias da escola (G2, 14/12): cada uma com a pasta dela (pc_escola) e o python dela (pc_ferramenta)
+MATERIAS = ('intelecto', 'voz')   # as matérias da escola (G2, 14/12): cada uma com a pasta dela (pc_escola) e o python dela (pc_ferramenta)
 def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\Stella\escola\<matéria>
     # · voz (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias, o cache do Whisper — a pasta de
     #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola\voz (até 13/12: D:\Stella\escola-voz).
-    # · entende (13/12): os treinos COMPLETOS (precisão cheia) — o material de onde o próximo treino parte (work/stella/escola/treina.py).
-    #   O entende que a Stella USA não mora aqui: é do cérebro (pc_cerebro, abaixo; dono 14/12 02:10: "o leitor é NO CÉREBRO… a escola é o
+    # · intelecto (13/12): os treinos COMPLETOS (precisão cheia) — o material de onde o próximo treino parte (work/stella/escola/treina.py).
+    #   O intelecto que a Stella USA não mora aqui: é do cérebro (pc_cerebro, abaixo; dono 14/12 02:10: "o leitor é NO CÉREBRO… a escola é o
     #   material de estudo").
-    # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_ENTENDE (entende).
+    # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_INTELECTO (intelecto).
     return os.path.join((os.environ.get('ESTUDO_DADOS') if materia == 'voz' else None) or _pc('escola', materia), *m)
-def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Stella USA para pensar e é grande demais para o projeto — o entende
-    # (D:\Stella\cerebro\entende: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
+def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Stella USA para pensar e é grande demais para o projeto — o intelecto
+    # (D:\Stella\cerebro\intelecto: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
     # aqui cada treino que melhorou; só a última versão vale. Na nuvem, por enquanto, não há (dono: "depois vemos onde a gente coloca na nuvem").
     return _pc('cerebro', *m)
 PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em cerebro/voz/porta.py)

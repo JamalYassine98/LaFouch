@@ -4,14 +4,14 @@ cada palavra tem os seus fonemas e a sílaba forte já estudados. Este passo, pa
      correções do dono em dicionario_fonemas.json (a correção dele sempre vence);
   2. gera a frase do jeito de hoje (a voz lê o texto sozinha) e do jeito novo (a voz recebe os fonemas do dicionário) — Kokoro,
      a mesma voz;
-  3. o ENTENDE (regua/confere.py: Whisper + wav2vec2 fonético) ouve cada uma e diz, palavra por palavra, esperado × ouvido.
+  3. o INTELECTO (regua/confere.py: Whisper + wav2vec2 fonético) ouve cada uma e diz, palavra por palavra, esperado × ouvido.
 Roda no python das vozes do PC (plantão, pedido de voz com "fonemas"). Pedido: {"setor": "voz", "id": "...",
 "fonemas": {"frase": "Você pode conferir o caixa agora?", "voz": "pm_santa", "velocidade": 1.0}}."""
 import os, json, re, time
 import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
 AQUI = lugares.VERDADE   # os dicionários moram na verdade/
 DIC = os.path.join(AQUI, 'dicionario_fonemas.json')          # português do Brasil
-LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a do eSpeak (o Entende)  — espanhol: dono 03/12 19:11
+LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a do eSpeak (o Intelecto)  — espanhol: dono 03/12 19:11
     'pt': {'dic': DIC, 'kokoro': 'p', 'espeak': 'pt-br', 'voz': 'pm_santa', 'base': 'voz'},
     # base = de onde vêm os fonemas da frase inteira: 'voz' = a leitura da própria voz (o Kokoro já lê pt-br); 'espeak' = o eSpeak da
     # língua certa (o Kokoro lê o espanhol da Espanha — "esfuerθo"; o latino é es-419, dono 03/12 19:15). O dicionário vence nos dois.
@@ -19,7 +19,7 @@ LINGUAS = {   # cada língua: o dicionário dela, a língua da voz (Kokoro) e a 
 }
 
 def regua():
-    """o Entende julga a voz (cerebro/entende/voz/confere.py) — lugares.julga()"""
+    """o Intelecto julga a voz (cerebro/intelecto/voz/confere.py) — lugares.julga()"""
     return lugares.julga()
 
 
@@ -37,7 +37,7 @@ VOGAIS = set('aeiouɐɛɔəæɪʊIWAOYãẽĩõũ')
 _ESP = {}
 def _espeak():
     """o eSpeak NG que vem no pacote espeakng_loader (o mesmo que a voz usa por dentro): ligado aqui, num lugar só, para o estudo e o
-    Entende também acharem o eSpeak sem a voz carregada"""
+    Intelecto também acharem o eSpeak sem a voz carregada"""
     try:
         import espeakng_loader
         from phonemizer.backend.espeak.wrapper import EspeakWrapper
@@ -54,7 +54,7 @@ def dialeto(palavra, ipa, lingua):
     if len(partes) - 1 != len(fontes): return ipa   # não deu para casar letra e som: fica como o eSpeak disse
     return partes[0] + ''.join(('ʎ' if f == 'll' else 'ɟʝ') + p for f, p in zip(fontes, partes[1:]))
 def fonemas_ipa(p, corr, lingua='pt'):
-    """o esperado do Entende (IPA): a correção do dicionário, senão o eSpeak NG da língua"""
+    """o esperado do Intelecto (IPA): a correção do dicionário, senão o eSpeak NG da língua"""
     if p.lower() in corr: return corr[p.lower()]
     from phonemizer.backend import EspeakBackend
     _espeak()

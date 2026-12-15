@@ -111,8 +111,8 @@ r = A.comando('argus', 'Argus, lições paradas')
 v('40 lição' in r and 'Não tirei nenhuma' in r and len(A._le('licoes.jsonl')) == antes and 'vitrine' in A.licoes('lulinet', 'a vitrine e as cores'), '"lições paradas": ele lista e NÃO tira nem apaga nenhuma')
 A._grava = C._g
 # ENTENDER O JEITO DE ESCREVER (dono 10/12 09:02–09:05: o "tá"): abreviações e erro de digitação, sem IA — a lista é atalho, nunca porta
-sys.path.insert(0, os.path.join(R, 'cerebro')); import entende
-v(entende.palavras('qnto sai pra hj?') == entende.palavras('quanto sai para hoje?') and 'whatsapp' in entende.palavras('me chama no zap'), 'as abreviações de quem escreve rápido viram a palavra inteira (qnto, pra, hj, zap)')
+sys.path.insert(0, os.path.join(R, 'cerebro')); import intelecto
+v(intelecto.palavras('qnto sai pra hj?') == intelecto.palavras('quanto sai para hoje?') and 'whatsapp' in intelecto.palavras('me chama no zap'), 'as abreviações de quem escreve rápido viram a palavra inteira (qnto, pra, hj, zap)')
 v(A.do_assunto('vcs fazem entrga pra assuncion?') == ['entrega'] and A.do_assunto('qual o przo de entrgea?') == ['entrega'], 'erro de digitação: "entrga" e "entrgea" acham o assunto "entrega"')
 v(A.do_assunto('tenho o rsto redondo') == [] and A.do_assunto('sem som no vídeo') == [], 'palavra curta nunca é "corrigida" (rsto, som): não inventa assunto')
 p = A.pronta('lulinet', 'qual o prazo de entrgea?')
@@ -316,17 +316,17 @@ v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'errou com ela: a ficha e
 A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Memória')
 A.veredito('argus', 'perfeito')
 v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'caso sem gaveta nem consulta não mexe em ficha nenhuma')
-# O VEREDITO PELO ENTENDE (dono 14/12 08:32–08:37): a ficha que o entende leu diz bom/ruim/misto; ficha sem veredito = nenhum; sem entende = as palavras
+# O VEREDITO PELO INTELECTO (dono 14/12 08:32–08:37): a ficha que o intelecto leu diz bom/ruim/misto; ficha sem veredito = nenhum; sem o intelecto = as palavras
 _lida = A.lida
 A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'bom'}
-v(A.julga('nossa, você não errou nada dessa vez', 'argus') == 'bom', 'pelo entende: "não errou nada" é elogio (a palavra "errou" não engana)')
+v(A.julga('nossa, você não errou nada dessa vez', 'argus') == 'bom', 'pelo intelecto: "não errou nada" é elogio (a palavra "errou" não engana)')
 A.lida = lambda t, robo, quem='dono': {'assunto': 'dono-diz-bom-dia'}
-v(A.julga('certo, bom dia', 'argus') is None, 'o entende leu uma ficha sem veredito: nenhum (a palavra "certo" não vira aprovação)')
+v(A.julga('certo, bom dia', 'argus') is None, 'o intelecto leu uma ficha sem veredito: nenhum (a palavra "certo" não vira aprovação)')
 A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'misto'}
 A.caso('argus', 'resume os avisos', 'Início', 'Resumi.', degrau='Haiku', consultas=['mudou_hoje'], gaveta=nome)
 v(A.veredito('argus', 'obrigado, mas ainda não resolveu') == 'misto' and A.casos('argus')[-1].get('veredito') == 'misto', 'o misto fica no caso (para estudo) e não ensina nada')
 A.lida = lambda t, robo, quem='dono': None
-v(A.julga('errado, não é isso', 'argus') == 'ruim' and A.julga('perfeito', 'argus') == 'bom', 'sem o entende (ou na dúvida dele): a reserva, as palavras')
+v(A.julga('errado, não é isso', 'argus') == 'ruim' and A.julga('perfeito', 'argus') == 'bom', 'sem o intelecto (ou na dúvida dele): a reserva, as palavras')
 A.lida = _lida
 # F1 (dono 14/12 09:03): a frase entendida e APROVADA vira mais um jeito da gaveta; a reprovada não
 A.caso('argus', 'Argus, bota o olho na tela de configurações', 'Início', 'Ajustes: 6 sobras.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome)
@@ -355,30 +355,30 @@ A.veredito('argus', 'perfeito', cita=_em(1))
 _C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
 v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
 A.lida = _lida
-# F3 (dono 14/12 09:34): a CONVERSA DE ANTES — o entende em dúvida, a resposta continua o TRABALHO da última conversa
-A.lida = lambda t, robo, quem='dono': None   # a dúvida do entende (o veredito pelas palavras)
+# F3 (dono 14/12 09:34): a CONVERSA DE ANTES — o intelecto em dúvida, a resposta continua o TRABALHO da última conversa
+A.lida = lambda t, robo, quem='dono': None   # a dúvida do intelecto (o veredito pelas palavras)
 _F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}},
                         {'assunto': 'cumprimentar-f3', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
-_lig = entende.ligado; entende.ligado = lambda: True
+_lig = intelecto.ligado; intelecto.ligado = lambda: True
 A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20))
 v((A.em_aberto('argus') or {}).get('assunto') == 'conferir-uma-tela-f3', 'a resposta depois de um trabalho continua aquele trabalho')
-entende.ligado = lambda: False
-v(A.em_aberto('argus') is None, 'sem o entende (a falta dele, não a dúvida) nada é herdado')
-entende.ligado = lambda: True
+intelecto.ligado = lambda: False
+v(A.em_aberto('argus') is None, 'sem o intelecto (a falta dele, não a dúvida) nada é herdado')
+intelecto.ligado = lambda: True
 A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22))
 A.veredito('argus', 'muito bem')
-v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o entende leu)')
+v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o intelecto leu)')
 A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em=_em(24))
 v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
 A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em=_em(26))
 v(A.em_aberto('argus') is None, 'o trabalho TERMINADO (a consulta trouxe o resultado) não fica aberto (mesa 10:58: o WoW virou conferência)')
-# F4 parte 1 (dono 14/12 11:04): a frase que o ENTENDE leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
+# F4 parte 1 (dono 14/12 11:04): a frase que o INTELECTO leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
 _F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
 A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28))
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
 _t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
-v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo entende')
-entende.ligado = _lig; A.lida = _lida
+v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo intelecto')
+intelecto.ligado = _lig; A.lida = _lida
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
 _n0 = len(placar.linhas('escada'))
 idg = A.caso('argus', 'quanto vendeu hoje o caixa', 'inicio', 'Vendeu G$ 100.000.', degrau='Haiku', tipo='conta')

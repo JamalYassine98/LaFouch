@@ -3,7 +3,7 @@
           (casa.pc_aprendizado_voz(): D:\\Stella\\ferramentas\\voz\\aprendizado\\ — casos.json + audios\\) — fora do repositório, para a atualização do plantão nunca apagar.
   aprende: mede todas as falas do banco (o do repositório + o do PC) e escolhe, para cada número do robótico, o corte nos humanos
            (paraguaios) que MAIS CONCORDA com o ouvido do dono: as "ruim" marcadas, as "bom" limpas. Grava o resultado em
-           D:\\Stella\\ferramentas\\voz\\aprendizado\\limites_humanos_<lingua>.json — o Entende (confere.py) usa esse arquivo quando ele existe.
+           D:\\Stella\\ferramentas\\voz\\aprendizado\\limites_humanos_<lingua>.json — o Intelecto (confere.py) usa esse arquivo quando ele existe.
 Pedidos: {"setor": "voz", "id": "...", "ensina": {"arquivo": "D:\\...\\ESCOLHIDA.wav", "texto": "...", "lingua": "es",
           "fala": "ruim", "palavras": {"esfuerzo": "ruim"}, "motivo": "soa robótico"}}   ·   {"setor": "voz", "id": "...", "aprende": {"lingua": "es"}}"""
 import os, sys, json, time, shutil
@@ -78,7 +78,7 @@ def aprende(lingua='es'):
                     acerto += bool(fora & ruins) if ruins else bool(fora)
                 limpas = fora - ruins
                 if c['fala'] == 'bom' and limpas: erro += 1
-            nota = acerto - 2 * erro   # marcar uma fala boa (falso alarme) pesa o dobro: o Entende não pode reprovar o que o dono aprovou
+            nota = acerto - 2 * erro   # marcar uma fala boa (falso alarme) pesa o dobro: o Intelecto não pode reprovar o que o dono aprovou
             if melhor is None or nota > melhor[0]: melhor = (nota, lo, hi, a, b, acerto, erro)
         if melhor and melhor[0] > 0:   # só entra o número que ACERTA mais do que erra
             LIM[k] = [round(melhor[3], 3), round(melhor[4], 3)]

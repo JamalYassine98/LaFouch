@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# O ENTENDE DA FRASE — a porta única de LER a frase de quem fala (aprovado 11/12, "o leitor da frase"; dono 12/12: "você pode fazer, esta
-# livre"; o lugar: o cérebro, plano da organização item 10, família 8). Leia: LEIA.md. Três regras do circuito: só o entende lê a frase · só
-# a escada chama motor · só a memória guarda — o entende NÃO guarda nada: os nomes das fichas, os jeitos e as respostas moram na memória.
+# O INTELECTO DA FRASE — a porta única de LER a frase de quem fala (aprovado 11/12, "o leitor da frase"; dono 12/12: "você pode fazer, esta
+# livre"; o lugar: o cérebro, plano da organização item 10, família 8). Leia: LEIA.md. Três regras do circuito: só o intelecto lê a frase · só
+# a escada chama motor · só a memória guarda — o intelecto NÃO guarda nada: os nomes das fichas, os jeitos e as respostas moram na memória.
 # PARTE 1 (12/12): as palavras da frase num lugar só (antes em memoria/aprende.py, e a medida de "é a mesma coisa" em escola/estudo.py),
 # SEM CORTAR O QUE MUDA O SENTIDO — o defeito achado ao simular a colheita na memória (12/12): a limpeza jogava fora "não" (não entendi =
 # entendi), "para" ("para tudo" virava só "tudo" e respondia a "tudo bem?") e "você"; e o "no" do espanhol (no entendí = entendí).
@@ -74,7 +74,7 @@ def semelhanca(a, b):
 def mesma_coisa(a, b, minimo=MESMA): return min(semelhanca(a, b), semelhanca(b, a)) >= minimo   # nos dois sentidos: uma não cabe só por ser maior
 
 
-# A LÍNGUA DA FRASE (a fazer no plano do entende; a conta das marcas morava em central/ponte_stella.py até 12/12): as palavras que só o espanhol
+# A LÍNGUA DA FRASE (a fazer no plano do intelecto; a conta das marcas morava em central/ponte_stella.py até 12/12): as palavras que só o espanhol
 # tem contra as que só o português tem, e a escrita própria de cada um (¿ ¡ ñ · ã õ ç). Frase sem marca nenhuma ("Pronto.") = None.
 _ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí quedo atento necesita necesite algo usted saludo respeto nombre conocer amiga amigo'.split())
 _PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())

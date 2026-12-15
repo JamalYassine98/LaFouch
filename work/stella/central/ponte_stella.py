@@ -408,11 +408,11 @@ def etiqueta(robo, frase, lingua='pt'):
 
 
 def lingua_da(frase):
-    """em que língua o estúdio fala esta frase — pelas PALAVRAS dela (10/12 16:19). A conta das marcas é do ENTENDE (cerebro/entende: lingua,
+    """em que língua o estúdio fala esta frase — pelas PALAVRAS dela (10/12 16:19). A conta das marcas é do INTELECTO (cerebro/intelecto: lingua,
     12/12); aqui só o empate: português (a língua em que o dono mais fala com os robôs)."""
     if casa.cerebro() not in sys.path: sys.path.insert(0, casa.cerebro())
-    import entende
-    return entende.lingua(frase) or 'pt'
+    import intelecto
+    return intelecto.lingua(frase) or 'pt'
 
 
 def banco_le(CX):
@@ -563,10 +563,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
     mv = None if ab else vigia.maos_vivas()
-    sys.path.insert(0, casa.cerebro()); import entende as entende_
+    sys.path.insert(0, casa.cerebro()); import intelecto as intelecto_
     if mv is not None: tl_ = lambda: vigia._olhos(mv)
-    video = entende_.VIDEO_DONO.search(texto)
-    if mv is not None and not foto and (video or entende_.VE_DONO.search(texto)) and not vigia.mandou_mexer(texto):   # A SUA TELA AO VIVO (aprovada 13/12): o que ele vê vai ao cérebro
+    video = intelecto_.VIDEO_DONO.search(texto)
+    if mv is not None and not foto and (video or intelecto_.VE_DONO.search(texto)) and not vigia.mandou_mexer(texto):   # A SUA TELA AO VIVO (aprovada 13/12): o que ele vê vai ao cérebro
         import queue as _q; volta = _q.Queue(); mv.put(({'faz': 've_video' if video else 've_dono'}, volta))
         try: q = volta.get(timeout=150 if video else 90)   # na 1ª vez o Android pergunta ao dono ("Começar a gravar?")
         except _q.Empty: q = {}
@@ -732,7 +732,7 @@ def laco(CX, ff, log=print):
             open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         except Exception: pass
     log('ponte da Stella ligada')
-    threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o entende e a memória
+    threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o intelecto e a memória
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
     # trabalhando nem conversando (plantao.atualiza_argus) — o recarregar no meio da volta saiu (14:13: quebrou uma conversa em curso)
     while True:
@@ -740,16 +740,16 @@ def laco(CX, ff, log=print):
 
 
 def aquece(CX, log=print):
-    """A PONTE LIGA QUENTE (mesa 14/12 12:18–12:29: a 1ª mensagem depois de religar levava 14–16 s antes de pensar — o entende ligando e o
-    mapa das fichas sendo lido do zero): ao ligar, o entende, o mapa das fichas, os casos do Argus e a sessão quente do Haiku já ficam prontos, ao lado."""
+    """A PONTE LIGA QUENTE (mesa 14/12 12:18–12:29: a 1ª mensagem depois de religar levava 14–16 s antes de pensar — o intelecto ligando e o
+    mapa das fichas sendo lido do zero): ao ligar, o intelecto, o mapa das fichas, os casos do Argus e a sessão quente do Haiku já ficam prontos, ao lado."""
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
-        sys.path.insert(0, casa.cerebro()); import entende; entende.ligado()
+        sys.path.insert(0, casa.cerebro()); import intelecto; intelecto.ligado()
         if ap: ap._mapa_fichas(); ap.casos('argus')
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
-        log('a ponte está quente (o entende, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))
+        log('a ponte está quente (o intelecto, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 

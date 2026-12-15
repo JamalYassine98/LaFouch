@@ -59,7 +59,7 @@ NUNCA = ['Bash(git push --force:*)', 'Bash(git push -f:*)', 'Bash(git push origi
 
 def pythons():
     """OS PYTHONS DA CASA (dono 14/12 07:39 "Sim": a lista só tinha o `python3` do sistema, e o Argus do PC parava pedindo aprovação para o
-    do plantão — o que tem o crachá da memória — e para o do entende): o que roda ESTE plantão e o de cada ferramenta com venv próprio no PC
+    do plantão — o que tem o crachá da memória — e para o do intelecto): o que roda ESTE plantão e o de cada ferramenta com venv próprio no PC
     (casa.pc_ferramenta: <ferramenta>/venv ou <ferramenta>/<parte>/venv, Windows ou Linux) — pelos endereços da casa, nunca escritos à mão."""
     P = {sys.executable}
     for m in (('*', 'venv'), ('*', '*', 'venv')):

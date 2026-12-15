@@ -40,7 +40,7 @@ def roteiro(_):   # cada volta do vigia é um passo do dono / do PC
 lugar.na_nuvem('argus', '123456', S=S, log=lambda t: None, dorme=roteiro, cada=0)
 caso('1ª fala: troca o "pensando…" (chegou) e avisa que o PC está desligado', S.chegou_usado == 1 and S.falas[0] == vigia.SEM_PC)
 caso('um Argus só: nada de "Entrei" nem de "Argus da nuvem"', not any('Entrei' in f or 'nuvem' in f.lower() for f in S.falas))
-import entende; J = lambda t: entende.junta('Conferido: ' + t)   # a fala do motor passa pela JUNÇÃO (12/12: o ponto final, as maiúsculas)
+import intelecto; J = lambda t: intelecto.junta('Conferido: ' + t)   # a fala do motor passa pela JUNÇÃO (12/12: o ponto final, as maiúsculas)
 caso('respondeu as perguntas de antes da troca', J('Argus, confere a tela') in S.falas and J('e o preço?') in S.falas, S.falas)
 caso('trabalhando na nuvem: marcou presenca/argus/nuvem e apagou ao sair', ACESO == [True] and RT.get('presenca/argus/nuvem', {}).get('on') is False)
 caso('o PC sabe até onde o Argus respondeu pela própria conversa (sem caminho a mais)', vigia.respondido_ate(S) == '2026-12-05T23:10:05')

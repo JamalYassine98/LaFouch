@@ -44,14 +44,14 @@ ok('quando não precisa, não consulta (uma pergunta só)', len(P) == 1 and 'pra
 ok('a pergunta ensina a consultar e lista as ferramentas', 'CONSULTAR, NÃO INVENTAR' in P[0] and '"mudou_hoje"' in P[0] and '"memoria"' in P[0])
 ok('a ficha ficou curta (o caderno ≤ 1500, o time saiu)', 'O TIME AGORA' not in P[0])
 # G1 (dono 14/12 07:44): saiu a PRÉ-CONSULTA por palavras ("tela" levava à memória e o Groq afirmava "sem desvios" sem conferir): o
-# cérebro escolhe a consulta pela lista; o que o ENTENDE entendeu da frase inteira vai junto; as consultas usadas voltam (vão ao caso)
+# cérebro escolhe a consulta pela lista; o que o INTELECTO entendeu da frase inteira vai junto; as consultas usadas voltam (vão ao caso)
 sys.path.insert(0, os.path.join(R, 'memoria')); import aprende as _A; _lida = _A.lida
 P.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'confere_tela', 'busca': 'Ajustes'}}, {'resposta': 'Conferi, senhor.', 'certeza': 0.9}]
 _A.lida = lambda f, robo, quem='dono': {'assunto': 'olhar-uma-tela (argus · português · para dono)', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho'}
 pede_stella.ferramentas = ferramentas; _cf = ferramentas.FERRAMENTAS['confere_tela']; ferramentas.FERRAMENTAS['confere_tela'] = (_cf[0], lambda b, robo='argus': 'Ajustes: 6 diferenças')
 r = pede_stella.conversa('Argus, confere a tela de ajustes', 'Início', ['Início'], [])
 ferramentas.FERRAMENTAS['confere_tela'] = _cf
-ok('"confere a tela": nenhuma pré-consulta por palavras; o entende diz o que a frase pede e o cérebro escolhe a ferramenta', 'O QUE A FRASE PEDE' in P[0] and 'olhar uma tela' in P[0] and 'O QUE ACHOU' not in P[0] and not any('pré-consulta' in c for c in r['caminho']), (P[0][-400:], r['caminho']))
+ok('"confere a tela": nenhuma pré-consulta por palavras; o intelecto diz o que a frase pede e o cérebro escolhe a ferramenta', 'O QUE A FRASE PEDE' in P[0] and 'olhar uma tela' in P[0] and 'O QUE ACHOU' not in P[0] and not any('pré-consulta' in c for c in r['caminho']), (P[0][-400:], r['caminho']))
 ok('…e a resposta diz as consultas que usou (o caso as guarda: resposta de consulta não vira pronta)', r.get('consultas') == ['confere_tela'], r.get('consultas'))
 # G1 (dono 14/12 07:55, na mesa: "Conferindo a tela Ajustes, senhor." sem conferir): no pedido de TRABALHO, só falar não serve — sobe
 P.clear(); ROTEIRO[:] = [{'resposta': 'Conferindo a tela Ajustes, senhor.', 'certeza': 0.9}]
@@ -70,7 +70,7 @@ ok('conversa (não é trabalho): falar serve', r['texto'] == 'Bom dia, senhor.' 
 _A.lida = _lida
 P.clear(); ROTEIRO[:] = [{'resposta': 'Hoje: o chat único, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, o que mudou hoje?', 'Início', ['Início'], [])
-ok('sem o entende (a nuvem): nada é antecipado — a pergunta vai com a lista das ferramentas', len(P) == 1 and 'O QUE ACHOU' not in P[0] and '"mudou_hoje"' in P[0], (len(P), r['caminho']))
+ok('sem o intelecto (a nuvem): nada é antecipado — a pergunta vai com a lista das ferramentas', len(P) == 1 and 'O QUE ACHOU' not in P[0] and '"mudou_hoje"' in P[0], (len(P), r['caminho']))
 ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno as copiava)', 'Não consegui abrir o Android. Sem ele' not in pede_stella._ficha('x') and 'Conferido.' in pede_stella._ficha('x'))
 ok('a RESPOSTA VIVA é uma consulta como as outras (limpeza 10/12: um mecanismo só): "onde_estou" diz o corpo e a versão, e o cérebro também pode consultá-la', 'onde_estou' in ferramentas.lista() and ferramentas.consulta({'onde': 'onde_estou', 'busca': ''}).startswith('Estou no PC') and ferramentas.viva('onde estou').startswith('Estou no PC') and ferramentas.viva('zebra azul') is None)
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

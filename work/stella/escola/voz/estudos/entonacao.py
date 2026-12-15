@@ -1,4 +1,4 @@
-# O OUVIDO DA MELODIA do Entende (parte 3, entonação) — as peças num lugar só, usadas pelos passos (entonacao_passo1/2.py):
+# O OUVIDO DA MELODIA do Intelecto (parte 3, entonação) — as peças num lugar só, usadas pelos passos (entonacao_passo1/2.py):
 #   limpa(f)            o tom que voz humana pode ter (o estalo de 400 Hz, dono 07/12)
 #   tom(a, sr)          o tom (praat) já limpo, de 10 em 10 ms
 #   silaba_forte(w)     qual vogal da palavra é a forte (regra fixa do espanhol)

@@ -1,13 +1,13 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# O ENTENDE ENTENDE (dono 12/12, falas 343–344; o entende TREINADO desde 14/12, a parte C2 aprovada pelo dono 04:11).
-# 1) O ENTENDE TREINADO (gaveta, abaixo): a base aberta multilingual-e5 treinada na escola (escola/treina.py) com a colheita lê a frase INTEIRA
-#    — o contexto, não palavras soltas — e diz de que GAVETA ela é. A versão que vale mora no cérebro do PC (casa.pc_cerebro('entende'): a
+# O INTELECTO ENTENDE (dono 12/12, falas 343–344; o intelecto TREINADO desde 14/12, a parte C2 aprovada pelo dono 04:11).
+# 1) O INTELECTO TREINADO (gaveta, abaixo): a base aberta multilingual-e5 treinada na escola (escola/treina.py) com a colheita lê a frase INTEIRA
+#    — o contexto, não palavras soltas — e diz de que GAVETA ela é. A versão que vale mora no cérebro do PC (casa.pc_cerebro('intelecto'): a
 #    meia precisão + as gavetas lidas + a régua da dúvida). Roda no PROCESSADOR, dentro da conversa (0,02–0,07 s por frase; não disputa a
 #    placa com a voz; o mesmo código no PC e na nuvem). Sem ele (a nuvem por enquanto, o PC sem o torch), quem acha a gaveta são as
 #    palavras (memoria/aprende._achados) — a reserva.
 # 2) AS FORMAS E OS SENTIDOS (unidades: a matéria 1 de 12/12, que a escola ainda usa para juntar as situações repetidas da colheita —
-#    escola/entende/colheita/juntar.py): cada palavra na forma base (simplemma, MIT) e os sentidos dela, os mesmos em pt e es (o Wordnet
-#    aberto). O PERFIL de cada situação (os Perfis) saiu em 14/12: work/obsoletos/entende-perfis-ate-14-12.py.
+#    escola/intelecto/colheita/juntar.py): cada palavra na forma base (simplemma, MIT) e os sentidos dela, os mesmos em pt e es (o Wordnet
+#    aberto). O PERFIL de cada situação (os Perfis) saiu em 14/12: work/obsoletos/intelecto-perfis-ate-14-12.py.
 import os, re, json, functools, collections, importlib.util
 from .porta import lista, lingua, _ABREV
 
@@ -45,7 +45,7 @@ def sentidos(w, lg):
 def unidades(frase, lg=None):
     """o que a frase diz, em unidades: a FORMA de cada palavra ('f:ir', sem acento) e os SENTIDOS dela ('s:01146732-a') — os da palavra
     como veio E os da forma ("agradecido" é adjetivo; a forma, "agradecer", é verbo: os dois contam). As palavras que contam são as do
-    entende (porta.lista: as abreviações por extenso, sem as vazias); o acento fica para o dicionário."""
+    intelecto (porta.lista: as abreviações por extenso, sem as vazias); o acento fica para o dicionário."""
     lg = lg or lingua(frase) or 'pt'; U = []; F = []
     ok = collections.Counter(lista(frase))
     for w0 in re.findall(r'[^\W\d_]+|\d+', (frase or '').lower()):
@@ -57,7 +57,7 @@ def unidades(frase, lg=None):
     return U
 
 
-# ── 1) O ENTENDE TREINADO ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+# ── 1) O INTELECTO TREINADO ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 PESO_CENTRO = 0.7   # a nota de uma gaveta = 0,7 · o centro das frases dela + 0,3 · o contexto dela (o melhor jeito do teste de 12/12)
 
 
@@ -76,10 +76,10 @@ def notas(V, q, robo, quem='dono'):
 
 
 def carrega(pasta=None, dispositivo=None):
-    """o entende do cérebro (a meia) → (a pasta, o modelo). dispositivo None = a placa se houver (a escola); 'cpu' = o processador (a
+    """o intelecto do cérebro (a meia) → (a pasta, o modelo). dispositivo None = a placa se houver (a escola); 'cpu' = o processador (a
     conversa). No processador, em precisão cheia (a meia no processador não lê)."""
     from sentence_transformers import SentenceTransformer
-    pasta = pasta or os.environ.get('STELLA_CEREBRO_ENTENDE') or casa.pc_cerebro('entende')
+    pasta = pasta or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
     if not dispositivo:
         try: import torch; dispositivo = 'cuda' if torch.cuda.is_available() else 'cpu'
         except Exception: dispositivo = 'cpu'
@@ -94,9 +94,9 @@ CAMADAS, LARGURA = 'camadas.pt', 256   # o arquivo das camadas novas, ao lado do
 
 
 def cresce(modelo, largura=LARGURA):
-    """O ENTENDE CRESCE POR DENTRO (dono 14/12 23:09, o jeito 2): uma camada nova ao lado de cada uma das 12 do Entende. O que ele já sabe
+    """O INTELECTO CRESCE POR DENTRO (dono 14/12 23:09, o jeito 2): uma camada nova ao lado de cada uma das 12 do Intelecto. O que ele já sabe
     fica PARADO (não esquece: o teste de 14/12 23:3x — a prova de sempre caiu só 0,2 a 1,2 ponto); só as camadas novas aprendem. Elas nascem
-    caladas (a saída zero: no começo o Entende é exatamente o de antes). Já crescido (as camadas voltaram com o carrega): são as mesmas, que
+    caladas (a saída zero: no começo o Intelecto é exatamente o de antes). Já crescido (as camadas voltaram com o carrega): são as mesmas, que
     continuam aprendendo — nunca camada sobre camada. → as camadas novas (num ModuleList)"""
     import torch
     nn, F = torch.nn, torch.nn.functional
@@ -117,7 +117,7 @@ def cresce(modelo, largura=LARGURA):
 
 
 def guarda(modelo, pasta):
-    """guarda o Entende numa pasta: o modelo como sempre foi (quem o abre sem as camadas lê o de antes) + as camadas novas à parte
+    """guarda o Intelecto numa pasta: o modelo como sempre foi (quem o abre sem as camadas lê o de antes) + as camadas novas à parte
     (CAMADAS) — o carrega junta os dois. Sem camadas: só o modelo."""
     import torch
     L = [c for c in modelo[0].auto_model.encoder.layer if hasattr(c.output, 'sobe')]
@@ -129,21 +129,21 @@ def guarda(modelo, pasta):
     if L: torch.save({k: v for k, v in novas.state_dict().items() if not k.split('.')[1] == 'saida'}, os.path.join(pasta, CAMADAS))
 
 
-_VIVO = globals().get('_VIVO') or {}   # o entende ligado na conversa (a ponte recarrega o código: o entende fica na memória)
+_VIVO = globals().get('_VIVO') or {}   # o intelecto ligado na conversa (a ponte recarrega o código: o intelecto fica na memória)
 
 
 def _marca(pasta):
-    """o que diz se o entende do cérebro mudou: o modelo, as gavetas, a régua — e se o torch está instalado"""
+    """o que diz se o intelecto do cérebro mudou: o modelo, as gavetas, a régua — e se o torch está instalado"""
     try: arqs = tuple(sorted((f, os.path.getmtime(os.path.join(pasta, f))) for f in os.listdir(pasta) if f.endswith(('.safetensors', '.npz', '.json', '.pt'))))
     except OSError: arqs = ()
     return arqs, importlib.util.find_spec('sentence_transformers') is not None
 
 
 def ligado():
-    """o entende do cérebro, pronto para ler (liga uma vez; liga de novo se o cérebro mudou) → {'m', 'gavetas': {língua: V}, 'regua'} ou
-    None (sem o entende, sem a régua medida, sem o torch: as palavras respondem)."""
-    pasta = os.environ.get('STELLA_CEREBRO_ENTENDE') or casa.pc_cerebro('entende'); mk = _marca(pasta)
-    if _VIVO.get('marca') == mk: return _VIVO.get('entende')
+    """o intelecto do cérebro, pronto para ler (liga uma vez; liga de novo se o cérebro mudou) → {'m', 'gavetas': {língua: V}, 'regua'} ou
+    None (sem o intelecto, sem a régua medida, sem o torch: as palavras respondem)."""
+    pasta = os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto'); mk = _marca(pasta)
+    if _VIVO.get('marca') == mk: return _VIVO.get('intelecto')
     _VIVO.clear(); _VIVO['marca'] = mk
     if not (mk[1] and os.path.isfile(os.path.join(pasta, 'regua.json'))): return None
     try:
@@ -151,9 +151,9 @@ def ligado():
         regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); _, m = carrega(pasta, 'cpu'); G = {}
         for lg in regua:
             z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); G[lg] = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
-        _VIVO['entende'] = {'m': m, 'gavetas': G, 'regua': regua}
+        _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua}
     except Exception as e: _VIVO['erro'] = '%s: %s' % (type(e).__name__, e); return None
-    return _VIVO['entende']
+    return _VIVO['intelecto']
 
 
 @functools.lru_cache(maxsize=256)
@@ -169,8 +169,8 @@ def _le(frase, robo, quem, marca):
 
 
 def gaveta(frase, robo, quem='dono'):
-    """DE QUE GAVETA É A FRASE (a conversa: memoria/aprende._achados) → {'situacao', 'oficio', 'lingua', 'para', 'nota'} quando o entende
-    tem certeza (a régua da dúvida, medida na escola: errar ≤ 5%), ou None (dúvida, ou sem o entende: vale a reserva das palavras)."""
+    """DE QUE GAVETA É A FRASE (a conversa: memoria/aprende._achados) → {'situacao', 'oficio', 'lingua', 'para', 'nota'} quando o intelecto
+    tem certeza (a régua da dúvida, medida na escola: errar ≤ 5%), ou None (dúvida, ou sem o intelecto: vale a reserva das palavras)."""
     _VIVO['hesitou'] = None
     if not ligado(): _VIVO['ultima'] = 'desligado' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else ''); return None
     r = _le(frase or '', robo, quem, _VIVO.get('marca'))
@@ -182,12 +182,12 @@ def gaveta(frase, robo, quem='dono'):
 
 
 def hesitou():
-    """A DÚVIDA DO ENTENDE VIRA ESTUDO (dono 14/12 23:56: "quando ele diz dúvida, você atende as dúvidas dele?"): as duas gavetas entre
+    """A DÚVIDA DO INTELECTO VIRA ESTUDO (dono 14/12 23:56: "quando ele diz dúvida, você atende as dúvidas dele?"): as duas gavetas entre
     as quais ele hesitou na última frase lida (a mais perto e a segunda), ou None (leu com certeza, ou não leu). A conversa guarda no caso;
     o Estuda pergunta "é a X ou a Y?" e a resposta volta a ele como aula (memoria/estudo.lista e faz_escolha)."""
     return _VIVO.get('hesitou')
 
 
 def ultima():
-    """o que o entende fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
+    """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
     return _VIVO.get('ultima') or 'não leu'

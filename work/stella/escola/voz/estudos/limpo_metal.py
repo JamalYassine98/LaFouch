@@ -1,4 +1,4 @@
-# ESCOLA DA VOZ · SOM LIMPO · o METAL se APRENDE (passo 1b, dono 07/12): a conta pensada (HNR) pegou só 3 de 30. Como no sotaque, o Entende
+# ESCOLA DA VOZ · SOM LIMPO · o METAL se APRENDE (passo 1b, dono 07/12): a conta pensada (HNR) pegou só 3 de 30. Como no sotaque, o Intelecto
 # estuda EXEMPLOS: a mesma fala limpa × refeita sem a fase (o som "de lata" de robô, Griffin-Lim) — de pessoas DIFERENTES na prova.
 # O ouvido: a camada do meio do XLS-R (o mesmo do sotaque), média da fala. Separador simples (regressão logística). A prova: falas e
 # pessoas que ela nunca viu, com "dúvida" no meio; e o controle: os outros estragos (ruído, estalo, corte, estouro) NÃO são metal.

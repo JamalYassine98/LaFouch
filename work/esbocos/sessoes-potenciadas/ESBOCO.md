@@ -128,7 +128,7 @@ que ele seria o próprio claude. Então os planos ficariam no app."
 2. **UM CAMINHO SÓ: "o Argus passa o trabalho ao olho".** As cinco entradas chamam a mesma função: um texto de tarefa só (com de onde
    veio e para onde a resposta volta) e uma volta só (a resposta chega ao dono pelo Argus, no chat único). Saem os quatro textos.
 3. **O ARGUS ESCOLHE O OLHO** pelo que o trabalho É (a linha de cada olho da parte 1), não só pelo nome no começo; o dono continua
-   podendo chamar pelo nome. Quando o entende da frase existir, a escolha vem da ficha dele.
+   podendo chamar pelo nome. Quando o intelecto da frase existir, a escolha vem da ficha dele.
 4. **AS MÃOS PARA OS OLHOS:** o olho pede ao Argus "abre esta tela, toca aqui, tira a foto" e recebe a foto de volta — o teste de
    verdade (regra 18b) pelo próprio Argus. Precisa que o app aceite as mãos do Argus sem a mesa aberta: é trabalho da sessão APP
    (src/), com esboço próprio. Só com esta parte pronta e provada a mesa pode sair — e só com a palavra do dono.
@@ -158,7 +158,7 @@ A proposta acima (17:5x) ficou VELHA: foi escrita antes das falas 233–272 (PRO
 - O repasse Argus → olho custa ~US$ 0,05 por tarefa (<1%); o que dobra o custo é a sessão que carrega a tarefa anterior (US$ 11–12,70 em vez de 6,00).
 - Limpar/renascer tem um ponto certo: quando o gasto de reler o que cresceu iguala o custo de nascer (≈ cada volta custando o dobro da primeira). Com nascer a US$ 1 (125 mil): ~75 voltas; folga larga (50–110 voltas = +4%; 30 voltas +23%; 300 voltas +57%). Depois de pausa maior que a guarda do serviço (1 h nos registros do PC): renascer sempre.
 - Nascer leve (regras fixas iguais em toda sessão, pelo preço de releitura — NÃO conferido nos nossos registros — + só o trecho do assunto): nascer ~US$ 0,05, ~US$ 0,011 por volta (≈5× menos), ponto ~17 voltas; preço: 6–35% mais lento.
-- Riscos para o acerto do nascer leve: a IA só acha o que procura; a busca pode falhar; perde o fio. Proteções propostas: regras inteiras no começo fixo; a ferramenta (entende) busca os planos do assunto; conferência no fim; a nota em cada resultado.
+- Riscos para o acerto do nascer leve: a IA só acha o que procura; a busca pode falhar; perde o fio. Proteções propostas: regras inteiras no começo fixo; a ferramenta (intelecto) busca os planos do assunto; conferência no fim; a nota em cada resultado.
 - Guardar curto (ficha) com o endereço da fala exata por trás; repassar a interpretação que o dono confirmou (fala 272).
 
 ## O ARGUS DE HOJE, PEÇA POR PEÇA (estudo ESBOCO 11/12 19:3x–19:5x) — só leitura · nada mudou
@@ -255,7 +255,7 @@ Lido por inteiro até agora: casa.py · CADERNO.md · robos/argus/LEIA.md · cer
 - B14 · AINDA ABERTOS: a voz às vezes "o estúdio não respondeu" e grava em 15–60 s (o laço da ponte espera a gravação); o app mostra "O Argus está fora agora" antes da resposta quando o PC demora — e (12/12 09:37–09:51, provado pelo diagnóstico da mesa, que agora lê as conversas) quando o escritório da nuvem leva ~2 min para nascer, a resposta fica gravada na nuvem como "feito" mas NÃO aparece no app (só o "fora agora"); com o corpo já de pé (09:45) aparece. É do app (APP), não do cérebro; "abre o Câmbio" no escritório não toca (é o ramo 202713, não revisado); a coleta não lê o painel das Conversas (para provar a resposta da sessão usei o ponte.log do PC).
 
 **12 · A ESCOLA ÚNICA — O ESTUDO POR DENTRO (dono 12/12 06:45 "Eu proponho ser uma única escola" → "Sim": ler antes de juntar)**
-LIDO POR INTEIRO: cerebro/estudo.py · central/estuda.py · cerebro/entende/voz/ (estudo, aprende, ouvido, confere, natural, regua_forte, medidas,
+LIDO POR INTEIRO: cerebro/estudo.py · central/estuda.py · cerebro/intelecto/voz/ (estudo, aprende, ouvido, confere, natural, regua_forte, medidas,
 ritmo, sons) · voz/lugares.py · esbocos/voz-qualidade/ESBOCO.md (a escola da voz, aprovada 07/12, e a melhoria do ouvido 10–11/12) ·
 esbocos/stella-estudo/ESBOCO.md (partes 1, 2 e as três faixas) · os 56 estudos de esbocos/voz-qualidade/medir/ (≈3.000 linhas; do
 ouvido_gente.py só até a medida do sotaque).
@@ -263,8 +263,8 @@ ouvido_gente.py só até a medida do sotaque).
   existir → a lição → o exame da área (só o Argus tem prova); e o item 'frase' (o colhido de 10.909, não julgado). (b) A ESCOLA DA VOZ
   (aprovada 07/12: "UMA escola; cada problema é uma MATÉRIA, a MESMA metodologia": nativos sem regra → pista medida → controle → prova em
   quem nunca ouviu, com "dúvida" → o ouvido do dono por último) — vive em 56 estudos avulsos (esbocos/.../medir), rodados no PC pelo pedido
-  'estuda'; o que passa vira peça da régua (regua/). (c) A régua das frases / o entende (a fazer). O MÉTODO de (b) é o que o dono aprovou
-  como "o jeito da escola" — e serve igual ao entende: a colheita = os livros, o gabarito com "dúvida", o dono julga.
+  'estuda'; o que passa vira peça da régua (regua/). (c) A régua das frases / o intelecto (a fazer). O MÉTODO de (b) é o que o dono aprovou
+  como "o jeito da escola" — e serve igual ao intelecto: a colheita = os livros, o gabarito com "dúvida", o dono julga.
 - S2 · O MÉTODO DA ESCOLA DA VOZ ESTÁ REESCRITO EM CADA ESTUDO: o separador (StandardScaler + LogisticRegression) em ≥10 arquivos; a prova
   "pessoas nunca vistas" (5 grupos por pessoa) e o corte da "dúvida" refeitos em cada um; regua/ouvido.py tem OUTRA regressão, à mão, em
   numpy; o rótulo Brasil×Portugal (`lado`, as mesmas regex) em 3 (sotaque_lote2, sotaque_ouvidos, sotaque_frase); o "ouvir sons"
@@ -309,11 +309,11 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
    ferramentas (as consultas), caminhos, placar, ciclo, consulta. Juntar: QUEM PAGA (cotas.bolso + trabalho.conta/teto_hoje/CREDITO_ATE +
    olho_nuvem.TETO_USD + estudo.orcamento_claude → um bolso; POR ÚLTIMO, dono 06:53) · o Groq sai do uso "dentro" · os comentários velhos
    (P1/P8: "30 em 30 min", "conta da LOJA", "só os degraus grátis", "8 olhos do aro").
-5. O ENTENDE DA FRASE (a fazer, no cérebro) — absorve as 7 cópias de "ler as palavras" (D4: aprende.palavras, confere.palavras,
+5. O INTELECTO DA FRASE (a fazer, no cérebro) — absorve as 7 cópias de "ler as palavras" (D4: aprende.palavras, confere.palavras,
    indice.palavras, ferramentas._palavras, vigia._palavras, pede_stella._palavras, caminhos._n) e as palavras soltas da escada (_MEXE,
    _LEVE, peso). Não se juntam antes dele: juntar e depois trocar = fazer duas vezes. COM A OUTRA ESBOCO.
 6. A ESCOLA ÚNICA — UM motor do método (livros → pista → controle → prova em quem nunca viu, com "dúvida" → o dono julga) e as matérias:
-   ouvido/voz (regua/aprende, ouvido), entende, junção, escada. Hoje: cerebro/estudo.py (texto) + a régua da voz + 56 estudos avulsos em
+   ouvido/voz (regua/aprende, ouvido), intelecto, junção, escada. Hoje: cerebro/estudo.py (texto) + a régua da voz + 56 estudos avulsos em
    esbocos/voz-qualidade/medir que reescrevem o separador, a prova e a dúvida em cada arquivo (S2). Fica: o motor num lugar só; os estudos
    avulsos ficam como histórico. O "onde estuda" (central/estuda.py: o script na placa) fica na central. Os 4 "estudo" (S4) ganham nomes
    que não se confundem. O dono julga por UM caminho (S5: hoje dois).
@@ -340,7 +340,7 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
 5. A memória: uma pasta, um caderno — com a outra ESBOCO.
 6. Os sentidos (a voz) — com o PC ligado.
 7. A escola única.
-8. O entende da frase (absorve D4) — com a outra ESBOCO.
+8. O intelecto da frase (absorve D4) — com a outra ESBOCO.
 9. Quem paga — por último (dono 06:53).
 
 **B2 · MUDAR DE LUGAR, DE UMA VEZ (dono 12/12 09:26: "Concordo, pode começar") — o andamento**
@@ -389,7 +389,7 @@ funciona melhor, com o que só a outra fazia → testar NO APP, na mesa → most
      a) mexeu no app/site → a porta do Argus (setor_app/porta.py rapida --telas …; o site: setor_site/porta.py);
      b) resposta/fato → a conferência da fonte (cerebro/confere.py), MELHORADA: o número afirmado tem de estar na fonte ou ser confirmado
         pelo degrau de cima (o _confere_degrau que a escada já tem); hoje ela deixa os números livres e o "26" passaria;
-     c) publicou no Teste → o GRAVADOR DE BORDO (aprovado 06/12 00:32; o entende tools/relatorios.py pacote e a ordem 'diagnostico' da mesa):
+     c) publicou no Teste → o GRAVADOR DE BORDO (aprovado 06/12 00:32; o intelecto tools/relatorios.py pacote e a ordem 'diagnostico' da mesa):
         apareceu erro ou travada que não havia antes da mudança = não passou.
   3. NÃO PASSOU → a escada sobe um degrau e a MESMA parte volta ao olho no motor maior; e anota no caderno (o _anota_subida que já existe):
      é assim que a escada aprende a pesar os olhos, como já aprende a conversa.
@@ -497,7 +497,7 @@ conversa do Argus pesar, o dono vê o aviso e a nova chegando.
 2. LER: antes de responder, o robô recebe o cartão do assunto em que está (`planos.cartao(<ofício>, <assunto>)`) junto das 12 falas —
    o começo da elaboração volta à vista, sem reler a conversa inteira.
 3. O ASSUNTO: hoje, o motor diz o assunto (a lista dos assuntos daquele ofício vai na ficha, para ele reusar o nome em vez de criar
-   outro). Quando o ENTENDE DA FRASE existir, é ele quem diz — a mesma troca de uma linha da colheita na memória.
+   outro). Quando o INTELECTO DA FRASE existir, é ele quem diz — a mesma troca de uma linha da colheita na memória.
 4. ONDE MORA (o ponto técnico): os planos hoje são um arquivo do projeto (as sessões leem pelo git); o robô que roda na nuvem não escreve
    no projeto. Proposta: os planos passam pela porta do cérebro (`guarda.py`, como as lições), e o arquivo do projeto vira a cópia que as
    sessões leem. Isso pede uma regra nova no firestore.rules (como o "colhido") — a ESBOCO só tem a autorização para a regra de teste do
@@ -536,7 +536,7 @@ linhas do conferidor; os .claude/agents/*.md.
 - PLANTAS/IDEIAS ainda aparecem em 8 arquivos (casa, quem, trabalho, regras-teste, limpeza, conhecimentos/gera, retratos/lotes/regrava, prova_chat_pc)
   — a conferir um por um (alguns são o apelido "Ideias → ESBOCO", que fica).
 - O ramo `pc/esboco/esboco-1211-202713` (o Argus vê e toca a tela do dono sem mesa: 13 arquivos, +445) está pronto e NÃO foi juntado nem conferido.
-- A escolha do modelo é por palavras soltas (`_MEXE`, `_LEVE`): é o que o ENTENDE DA FRASE vai fazer direito.
+- A escolha do modelo é por palavras soltas (`_MEXE`, `_LEVE`): é o que o INTELECTO DA FRASE vai fazer direito.
 ### O peso, de novo (corrigido)
 O olho do PC nasce com ~20 mil e cresce ~1.750 por volta (medido 11/12); o peso grande desta conversa (170 mil ao se ligar) é do app do
 Claude. Então a "opção 3" do Argus NÃO é 30× mais cara (a conta de antes estava errada). O que pesa no Argus: (a) cada olho paga o "se ligar"
@@ -566,7 +566,7 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
 - QUEM LÊ FILTRA PELA ETIQUETA: cada robô lê o do ofício dele e o de "todos" — "assim cada robô sabe exatamente qual é seu trabalho".
 - OS ROBÔS SE FALAM PELO SISTEMA DE COMUNICAÇÃO ÚNICO (fala 339: "o sistema de comunicação, que tem o fluxograma" — a faixa "O caminho de
   uma frase" do circuito, fala 326: "o sistema de comunicação é um só"): a mensagem de um robô a outro entra pelo MESMO caminho de uma
-  frase do dono (o entende → a memória → a escada → a junção → a resposta), com a etiqueta de quem fala e para quem; o dono vê tudo (o
+  frase do dono (o intelecto → a memória → a escada → a junção → a resposta), com a etiqueta de quem fala e para quem; o dono vê tudo (o
   "quem conversa com quem" do mapa, §3). Nada de ferramenta à parte.
 - O molde de 11/12 (Sabe · Estuda · Raciocínio · Conversas · Ofícios, falas 181–189) fica como os NOMES das partes do mesmo caderno, com os
   nomes que já existem no código; os "três grupos" eram uma forma de olhar, não lugares separados.
@@ -577,7 +577,7 @@ arquivos) — errado: a Stella é uma só (falas 336–339).
    no git para a nuvem: o plantão do PC ou um robô do GitHub (a decidir no estudo da parte).
 3. A ETIQUETA EM TUDO: ofício · assunto · tipo · estado nas lições (já têm), nos planos (já têm) e nas conversas (falta o assunto e o tipo).
 4. QUEM LÊ: os robôs, o Argus e as sessões leem pelo filtro da etiqueta (o cartão do assunto + as 12 falas + as lições do ofício).
-5. A CONVERSA ENTRE ROBÔS pelo caminho de uma frase, com a etiqueta de quem fala e para quem (depende do entende da frase).
+5. A CONVERSA ENTRE ROBÔS pelo caminho de uma frase, com a etiqueta de quem fala e para quem (depende do intelecto da frase).
 6. O QUE ELA SABE NUM LUGAR: os livros já viram lições; o Caderno FICA (dono 10/12); resumos do dia e cartões da Fênix = cópias geradas.
 ### O que o dono decide (uma de cada vez)
 1. A ordem das partes (1 → 6)?  2. Quem leva o git à nuvem (o plantão do PC ou o robô do GitHub)?
@@ -633,7 +633,7 @@ Limite que não muda: o Android emulado precisa de KVM, que o Cloud Run não tem
   c) ACORDAR ANTES: a máquina volta a ser leve (o Claude Code instalado só quando o 1º olho é chamado) e acorda POR MOTIVO mais cedo: quando o dono abre a Stella/as Conversas no app, não quando a mensagem chega.
 - PARTE 1 PROVADA NO CELULAR (12/12 17:26): com o PC desligado, o Argus da nuvem chamou a ESBOÇO na própria máquina, ela contou 11 telas, a conferência por código passou e a resposta chegou no chat. Feitos também: um Argus para a mesa e o chat (função no teste), o B14 (app v688), a fala do olho no chat (vigia.fala_do_olho), a resposta "PARA O DONO" curta, o Argus sem commit e a máquina leve (o programa dos olhos baixado no 1º olho — acordou rápido de novo às 17:43).
 - PARTES 2 e 3: ESPERAM (dono 12/12 18:23: "Recomendo esperar a parte 2 e 3, por que se quebrar eu não vou ter como chamar vocês, para consertar"). A parte 2 sem chave nova: o olho-nuvem fica só para os pedidos das sessões e sai o relógio de 15 min (com a chave de escrita no GitHub só quando o repositório ficar privado). A parte 3 (a conversa para o lafouch-stella) fica na gaveta até haver motivo de verdade.
-- PARA O ENTENDE (a outra sessão): a escada escolhe o motor por listas de palavras — "NÃO mude nada no projeto" foi lido como "mudar" e o olho foi ao Opus (12/12 17:26); e "usou a memória?" depois de um bom dia é sobre a resposta anterior. Quando o entende estiver pronto, a escada.peso pergunta a ele no lugar das listas (um lugar só).
+- PARA O INTELECTO (a outra sessão): a escada escolhe o motor por listas de palavras — "NÃO mude nada no projeto" foi lido como "mudar" e o olho foi ao Opus (12/12 17:26); e "usou a memória?" depois de um bom dia é sobre a resposta anterior. Quando o intelecto estiver pronto, a escada.peso pergunta a ele no lugar das listas (um lugar só).
 
 **13 · O ARGUS ATENDE SEM A REUNIÃO, E A MESA DENTRO DO ARGUS (dono 12/12 19:12–19:40: "se eu escrever ao Argus sem abrir a mesa de reunião ele fica pensando infinito" · "ela era para ser dentro do argus" · "Esboço disso por favor") · ESBOÇO, esperando o dono · nada mexido**
 

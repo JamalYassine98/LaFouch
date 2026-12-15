@@ -93,7 +93,7 @@ chama "escola" no código (`escola/estudo.py`) é, pela definição dele, estudo
    a pasta AINDA NÃO FOI MOVIDA no PC: o olho não tinha acesso ao disco — pedido pc-1213-161252-637). Modelos abertos: `D:\huggingface`
    (`casa.PC_MODELOS`; a voz lê em `ferramentas/voz/porta.py`).
 4. A ESCOLA DO LEITOR DA FRASE (formar o leitor; 12–13/12):
-   - o leitor: `cerebro/leitor/` (porta.py a entrada · juncao.py a saída · entende.py matéria 1 formas e sentidos + matéria 2 expressões ·
+   - o leitor: `cerebro/leitor/` (porta.py a entrada · juncao.py a saída · intelecto.py matéria 1 formas e sentidos + matéria 2 expressões ·
      medir.py a prova oficial, só frases nunca vistas) — LEIA.md tem as medidas;
    - o MATERIAL: a colheita `work/stella/escola/leitor/colheita/<ofício>/<categoria>.jsonl` (`juntar.py`; `juntar.py repetidas`
      junta as repetidas) + o GABARITO das gavetas certas `_gabarito-1.jsonl` (cada situação: certas, erradas e o porquê; pt lido um a um,

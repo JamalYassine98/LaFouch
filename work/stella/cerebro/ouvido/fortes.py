@@ -1,7 +1,7 @@
 """Sílaba forte, jeito 2 (30/11): o Whisper dá onde cada palavra começa e termina;
 dentro dela acho os 'picos' de voz (núcleos das sílabas) pelo volume. Se o número de
 picos = número de sílabas esperado, a sílaba mais forte (volume x duração) deve ser a
-esperada. Se não bater o número, o Entende NÃO julga (evita alarme falso)."""
+esperada. Se não bater o número, o Intelecto NÃO julga (evita alarme falso)."""
 import re, numpy as np, librosa, difflib, unicodedata
 from scipy.signal import find_peaks
 

@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O PEDIDO "ESTUDA" (work/esbocos/pedido-estudar/ESBOCO.md, dono 08/12: "como vocês vão ser parte da Stella, é natural que possam usar
 # a placa de vídeo de forma LIVRE"): qualquer sessão põe na caixa do PC (D:\Stella\central\pedidos\<id>.json, pela ponte do app, ou
 # stellaPedidos acao 'estuda' pela nuvem)
-#   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "materia": "entende|voz", "script": "work/.../x.py", "args": [...],
+#   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "materia": "intelecto|voz", "script": "work/.../x.py", "args": [...],
 #                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "ESBOCO", "porque": "..."}}
 # A ESCOLA COM UM MÉTODO SÓ (G2, dono 14/12): todo estudo é de uma MATÉRIA (casa.MATERIAS) — ela escolhe o python (o venv dela) e a pasta.
 # e o plantão roda o script Python do projeto (só debaixo de work/, nunca src/ www/ functions/), no commit pedido do main, numa cópia
@@ -140,7 +140,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
         info.update({'estado': 'erro', 'motivo': str(e)[:400], 'fim': _agora()}); _grava(CX, pid, info)
         shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); return 'erro'
     px = casa.pc_ferramenta(str(d.get('materia')), 'venv', 'Scripts', 'python.exe')   # G2: o estudo roda no python da MATÉRIA (D:\Stella\ferramentas\<matéria>\venv:
-    if os.path.exists(px): python = px                                                 # o entende tem o sentence-transformers; a voz, o Whisper); sem venv próprio, o das vozes
+    if os.path.exists(px): python = px                                                 # o intelecto tem o sentence-transformers; a voz, o Whisper); sem venv próprio, o das vozes
     win = _no_windows(python); cam = _win if win else (lambda x: x)
     env = dict(os.environ, ESTUDO_ID=pid, ESTUDO_DADOS=dados_de, PYTHONUNBUFFERED='1', PYTHONIOENCODING='utf-8')
     esp = casa.pc_espeak() if (win or os.name == 'nt') else {}   # o eSpeak NG do PC para o python das vozes (o phonemizer não o acha sozinho)

@@ -43,9 +43,9 @@ for x in D:
     if x['tipo'] == 1 and re.search(QW, fr.strip().lstrip('¿ ').lower()): continue   # só a pergunta de sim/não (a com palavra pode descer)
     P[x['cid']][x['tipo']].append((p, MEL(x['m'])))
 g = json.load(open(GAB, encoding='utf-8')); ja = {it['audio'] for it in g['itens']}; novos = []
-NOTAS = {}   # tipo → {pessoa: nota} — para quem estuda o livro inteiro (estudo_livro.py) usar a MESMO Entende do professor
+NOTAS = {}   # tipo → {pessoa: nota} — para quem estuda o livro inteiro (estudo_livro.py) usar a MESMO Intelecto do professor
 for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
-    # o Entende do professor: na pergunta, a das 4 aulas (exercicio_entonacao.py, a que o dono validou); na exclamação, o "Hace calor"
+    # o Intelecto do professor: na pergunta, a das 4 aulas (exercicio_entonacao.py, a que o dono validou); na exclamação, o "Hace calor"
     R = np.load(casa.pc_escola('regra_pergunta.npy')) if tipo == 1 and LG == 'es' else np.mean(prof[tipo], 0) - np.mean(prof[0], 0)
     nota = {c: float((np.mean([m for _, m in v[tipo]], 0) - np.mean([m for _, m in v[0]], 0)) @ R / (R @ R)) for c, v in P.items() if v[tipo] and v[0]}
     NOTAS[tipo] = nota
@@ -58,7 +58,7 @@ for tipo, nome in ((1, 'pergunta'), (2, 'exclama')):
         for audio, tp in ((pt, nome), (pa, 'afirma')):
             if ('cv:' if LG == 'es' else 'cvpt:') + audio in ja: continue
             frase = T[audio]; palavras = ' '.join(re.findall(LETRAS, frase.lower()))   # 10/12: sem ã õ ç ê â à, "você" virava "voc" e "não" "n o" — o pedaço ficava sem medida
-            novos.append({'fonte': 'bom professor do livro', 'lingua': LG, 'nota': 'nota %.2f (o Entende do professor; %s)' % (nota[c], 'o ' + nome + ' dela' if tp != 'afirma' else 'a afirmação dela'),
+            novos.append({'fonte': 'bom professor do livro', 'lingua': LG, 'nota': 'nota %.2f (o Intelecto do professor; %s)' % (nota[c], 'o ' + nome + ' dela' if tp != 'afirma' else 'a afirmação dela'),
                           'audio': ('cv:' if LG == 'es' else 'cvpt:') + audio, 'frase': frase, 'pedacos': [[palavras, tp]]})
 print('novos no gabarito: %d' % len(novos))
 if '--grava' in sys.argv:

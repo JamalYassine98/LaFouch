@@ -1,10 +1,10 @@
-"""Prova do SETOR VOZ (03/12): o Entende precisa REPROVAR os defeitos que o dono ouviu e APROVAR o que ele aprovou.
-Não carrega os ouvidos de IA (Whisper/fonemas): usa os sons que o Entende ouviu de verdade no PC em 03/12."""
+"""Prova do SETOR VOZ (03/12): o Intelecto precisa REPROVAR os defeitos que o dono ouviu e APROVAR o que ele aprovou.
+Não carrega os ouvidos de IA (Whisper/fonemas): usa os sons que o Intelecto ouviu de verdade no PC em 03/12."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, sys, types
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(casa.cerebro('voz')))
 sys.modules.setdefault('sons', types.ModuleType('sons'))
-import lugares; porta = lugares.julga()   # o julgar da voz mora em cerebro/entende/voz/confere.py (os nomes do circuito, 14/12)
+import lugares; porta = lugares.julga()   # o julgar da voz mora em cerebro/intelecto/voz/confere.py (os nomes do circuito, 14/12)
 ok = 0; tot = 0
 def prova(nome, cond):
     global ok, tot; tot += 1; ok += bool(cond); print(('✓ ' if cond else '✗ ') + nome)

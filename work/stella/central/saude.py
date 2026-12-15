@@ -12,7 +12,7 @@ VIVO_MAX = 60   # o coração bate a cada 10 s; 60 s sem batida = parado (o mesm
 def grava(caminho, dado, tentativas=20, pausa=0.05):
     """o jeito único de gravar um arquivo de estado que outro lê ao mesmo tempo (o plantão escreve, o escudinho lê):
     grava ao lado e troca de uma vez. No Windows a troca falha enquanto alguém está com o arquivo aberto para ler — caso de 05/12:
-    6 "Permission denied" no estado.json —, então a troca espera o entende soltar (até 1 s). Não deu = False (a próxima batida
+    6 "Permission denied" no estado.json —, então a troca espera o intelecto soltar (até 1 s). Não deu = False (a próxima batida
     grava); nunca derruba quem chamou e nunca deixa o arquivo pela metade."""
     os.makedirs(os.path.dirname(caminho) or '.', exist_ok=True)
     tmp = caminho + '.%d.tmp' % os.getpid()

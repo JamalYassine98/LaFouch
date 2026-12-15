@@ -213,7 +213,7 @@ def lista(fila, casos=None):
                   'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2, '%s %s' % (pedido, f.get('diz')))
         H = c.get('hesitou') or []
         fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(c.get('robo') or ''), '', pedido.strip(), flags=re.I).strip(' ?!.') if c.get('robo') else pedido.strip()
-        if len(H) == 2 and fr:   # A DÚVIDA DO ENTENDE (dono 14/12 23:56): "é a X ou a Y?" — a resposta volta a ele como aula (faz_escolha)
+        if len(H) == 2 and fr:   # A DÚVIDA DO INTELECTO (dono 14/12 23:56): "é a X ou a Y?" — a resposta volta a ele como aula (faz_escolha)
             entra(c, 'hesitou', 'O dono disse "%s" e eu fiquei em dúvida entre "%s" e "%s". Qual das duas é?' % (fr[:160], H[0], H[1]), 'medio', 2, fr)
             it = next((x for x in reversed(fila) if x.get('de') == 'caso:%s:hesitou' % c.get('id')), None)
             if it: it.update(tipo='frase', jeito=fr[:120], fichas=list(H))
@@ -386,9 +386,9 @@ ESCOLHA = ('Você é a Stella, o cérebro de seis robôs. Na conversa (ofício "
 
 
 def faz_escolha(item, pensa=None):
-    """ESTUDA UMA DÚVIDA DO ENTENDE ("é a X ou a Y?" — dono 14/12 23:56–23:58: "quando ele diz dúvida, você atende as dúvidas dele?"; "é
+    """ESTUDA UMA DÚVIDA DO INTELECTO ("é a X ou a Y?" — dono 14/12 23:56–23:58: "quando ele diz dúvida, você atende as dúvidas dele?"; "é
     tudo um só sistema"): o motor que a escada dá ao estudo responde 3 VEZES (a mesma trava do faz: só vale se as 3 escolherem a mesma);
-    a resposta volta ao entende como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
+    a resposta volta ao intelecto como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
     outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma das duas: nada ensina."""
     import escada, aprende
     A = aprende.fichas(); F = [aprende._ficha(A, n) for n in item['fichas']]
@@ -406,12 +406,12 @@ def faz_escolha(item, pensa=None):
     if not 1 <= k <= len(F): return {'estado': 'feito', 'onde_parou': 'nenhuma das duas (%s)' % (R[0].get('porque') or '')[:120]}
     certa = F[k - 1]['assunto']
     n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa])
-    return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao entende' % (certa, (R[0].get('porque') or '')[:120], n)}
+    return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao intelecto' % (certa, (R[0].get('porque') or '')[:120], n)}
 
 
 def junta_colheita(pasta):
     """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
-    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/entende/colheita — já
+    organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/intelecto/colheita — já
     conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
     import glob
     N = []
@@ -433,7 +433,7 @@ JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TU
          'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
 
 
-sys.path.insert(0, casa.cerebro()); from entende import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do ENTENDE (12/12; antes aqui)
+sys.path.insert(0, casa.cerebro()); from intelecto import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui)
 
 
 def parecida(L, area, texto, minimo=MESMA):

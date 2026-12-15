@@ -1,4 +1,4 @@
-# O ACERVO DE NATIVOS do Common Voice 22 (CC0) para o Entende da Stella (projeto voz, trava T1 — dono 07/12): o v17 tinha só 25
+# O ACERVO DE NATIVOS do Common Voice 22 (CC0) para o Intelecto da Stella (projeto voz, trava T1 — dono 07/12): o v17 tinha só 25
 # portugueses; o v22 tem ~73. Baixa os pacotes de áudio do português e guarda só as falas com o sotaque marcado (até 20 por pessoa),
 # no mesmo formato do acervo de antes (pt.tsv: client_id, path, sentence, up, down, age, gender, accent, variant).
 #   python3 baixa_cv22.py [saida=<escola>/acervo] [língua=pt] [--entonacao]   (es = o espanhol: Paraguai × rio da Prata × Espanha)

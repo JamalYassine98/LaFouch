@@ -5,12 +5,12 @@ espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12
      (robos/<robô>/voz/<robô>-novo.wav — a fala de um paraguaio com o timbre dele, geracao/troca.py; a voz antiga não é apagada).
   2. O EDITOR corta a SOBRA: este gerador termina a frase e não para (segue fazendo som sem palavra até ser forçado a encerrar — o dono
      ouviu "um barulho estranho" do segundo 2 ao 5; medido: 0,3 a 2,6 s em todas as tomadas, pior nas frases curtas). A fala acaba na
-     última palavra do TEXTO: depois de ela começar (a hora que o ouvido do Entende dá), a 1ª PAUSA DE VERDADE (0,20 s) é o fim; o que vem
+     última palavra do TEXTO: depois de ela começar (a hora que o ouvido do Intelecto dá), a 1ª PAUSA DE VERDADE (0,20 s) é o fim; o que vem
      depois não é fala. (O silêncio curto do "t"/"p"/"k" dentro da palavra não é pausa — 10/12 14:17, o dono: cortava "cuaren|ta".)
-  3. O DIRETOR confere as PALAVRAS (o Entende: sons.ouvir + confere.texto_ok, a mesma nota de sempre): trocou palavra → grava de novo.
+  3. O DIRETOR confere as PALAVRAS (o Intelecto: sons.ouvir + confere.texto_ok, a mesma nota de sempre): trocou palavra → grava de novo.
   4. Só a que passou vai ao ar: UMA fala (fala.wav), com o acabamento do perfil (pontas, volume, pico).
 Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ao
-Entende (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
+Intelecto (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
 Pedido: {"setor": "voz", "id": "...", "fala": {"frase": "…", "lingua": "es", "robo": "argus", "tentativas": 3, "semente": 1}}
   ("modelo": "x.wav" na pasta do pedido troca o áudio-modelo; "exagero" e "cfg" = os do Chatterbox. O ESTÚDIO É O ÚNICO GERADOR no jeito de
   um modelo (13/12: o chatterbox_fala, de venv próprio que nunca se instalou, e o estudo gera_no_jeito, o atalho, foram para work/obsoletos;
@@ -31,7 +31,7 @@ def ultima_palavra(frase, ts):
     """a hora em que COMEÇA a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
     a sobra como palavras a mais: conta só as do texto (ele às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
     if not ts: return None
-    n = len(lugares.julga()._norm(frase)); return float(ts[min(n, len(ts)) - 1][1])   # as palavras como o Entende as conta (um lugar só)
+    n = len(lugares.julga()._norm(frase)); return float(ts[min(n, len(ts)) - 1][1])   # as palavras como o Intelecto as conta (um lugar só)
 
 
 def fim_da_fala(y, sr, comeco_ultima):

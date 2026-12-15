@@ -80,11 +80,11 @@ def vivo(linhas=None):
     return out
 
 
-NOMES = casa.escola('entende', 'nomes-da-casa.jsonl')   # OS NOMES DA CASA (F4, dono 14/12 08:45: "configurações" = Ajustes): os jeitos de chamar cada tela
+NOMES = casa.escola('intelecto', 'nomes-da-casa.jsonl')   # OS NOMES DA CASA (F4, dono 14/12 08:45: "configurações" = Ajustes): os jeitos de chamar cada tela
 
 
 def jeitos(arq=None):
-    """{jeito normalizado: o nome da tela} — a matéria dos nomes da casa (a mesma que a escola do entende usa)."""
+    """{jeito normalizado: o nome da tela} — a matéria dos nomes da casa (a mesma que a escola do intelecto usa)."""
     out = {}
     try:
         for l in open(arq or NOMES, encoding='utf-8'):

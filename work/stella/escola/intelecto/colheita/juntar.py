@@ -1,20 +1,20 @@
 # A COLHEITA → um lugar só (passo 4, preparação): todo o colhido, com a conferência aplicada, por ofício e categoria. Colhido, NÃO julgado.
 # O GABARITO DAS GAVETAS CERTAS (dono 12/12 noite: "ele teria que pegar todas as corretas; o erro seria pegar uma incorreta"): _gabarito-N.jsonl = cada situação com as gavetas certas e as erradas lidas uma a uma (parte 1: 100 situações em português, conferir com o dono antes do resto)
-# Uso: python3 work/stella/escola/entende/colheita/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
-# O último passo (dono 12/12, a ordem da escola do entende): AS REPETIDAS VIRAM UMA — `juntar.py repetidas` refaz só ele, no que já está aqui.
+# Uso: python3 work/stella/escola/intelecto/colheita/juntar.py (lê os ramos pc/esboco/* dos pedidos em _pedidos-*.txt; precisa de git fetch deles)
+# O último passo (dono 12/12, a ordem da escola do intelecto): AS REPETIDAS VIRAM UMA — `juntar.py repetidas` refaz só ele, no que já está aqui.
 import subprocess, json, os, re, collections, sys
-R = next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file()); SAI = os.path.join(R, 'work/stella/escola/entende/colheita')   # na escola desde 13/12 (antes: work/esbocos/stella-estudo/colheita/juntado)
-PARECIDAS = 0.8   # a mesma situação com nomes diferentes: os jeitos dizem o mesmo (as formas e os sentidos do entende, nesta medida ou mais)
+R = next(str(p) for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'CLAUDE.md').is_file()); SAI = os.path.join(R, 'work/stella/escola/intelecto/colheita')   # na escola desde 13/12 (antes: work/esbocos/stella-estudo/colheita/juntado)
+PARECIDAS = 0.8   # a mesma situação com nomes diferentes: os jeitos dizem o mesmo (as formas e os sentidos do intelecto, nesta medida ou mais)
 
 
 def junta_repetidas(log=print):
-    """A MESMA SITUAÇÃO em vários ofícios, línguas e para quem, com nomes diferentes, vira UMA (dono 12/12): limpa o material, não o entende.
+    """A MESMA SITUAÇÃO em vários ofícios, línguas e para quem, com nomes diferentes, vira UMA (dono 12/12): limpa o material, não o intelecto.
     Junta (1) o mesmo nome de situação (a chave da separação, igual entre robôs e línguas) e (2) nomes diferentes cujos jeitos dizem o mesmo
-    na mesma língua — medido pelo que o entende entende (formas e sentidos), grupo contra grupo, nunca em corrente. Fica um registro por
+    na mesma língua — medido pelo que o intelecto entende (formas e sentidos), grupo contra grupo, nunca em corrente. Fica um registro por
     língua, com o nome mais usado; o que era de cada um vira ETIQUETA (ofícios, para quem, nomes, categorias, de onde), e cada resposta
     guarda de quem era (respostas_de: "ofício · para quem") para a junção escolher depois. O que espera o dono (ao_dono) não se mexe."""
     import glob, math
-    sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); from entende import unidades, chave
+    sys.path.insert(0, os.path.join(R, 'work/stella/cerebro')); from intelecto import unidades, chave
     X, fica = [], []
     for p in sorted(glob.glob(os.path.join(SAI, '*', '*.jsonl'))):
         if os.path.basename(os.path.dirname(p)) == 'estudo': continue

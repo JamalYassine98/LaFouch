@@ -218,13 +218,13 @@ e) A LISTA PARA DE SE ENCHER DE CUMPRIMENTO: caso que é só conversa (cortesia)
 - Com a nuvem é pior: `guarda.le` relê o caderno INTEIRO a cada 3 s (FRESCO), página por página — 34 MB = ~85 páginas, uma atrás da outra.
 ## As raízes (o PESO)
 a) guarda.le não sabe se o caderno mudou: para saber, baixa tudo.
-b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nomes de TODAS as fichas (`_entende_lista`, `_achados`)
+b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nomes de TODAS as fichas (`_intelecto_lista`, `_achados`)
    e de TODAS as lições (`pronta`, `_escolhe`) — 163 mil jeitos e 100 mil respostas relidos para cada "oi".
 ## A proposta (melhorar o que existe; nada novo ao lado)
 1. guarda.py — O CARIMBO: toda gravação põe um carimbo (a hora) na 1ª página do caderno. Quem lê pergunta SÓ o carimbo (um pedido
    pequeno); igual ao da cópia = usa a cópia, sem baixar nada. Mudou = baixa só as páginas que mudaram (já sabe mandar só elas).
 2. aprende.py — O MAPA DA MEMÓRIA, num lugar só: palavra → fichas que têm essa palavra num nome; ficha → as lições com resposta dela;
-   palavra → lições (para `_escolhe`). Feito UMA vez e refeito só quando o carimbo muda. `_entende_lista`, `_achados`, `pronta` e
+   palavra → lições (para `_escolhe`). Feito UMA vez e refeito só quando o carimbo muda. `_intelecto_lista`, `_achados`, `pronta` e
    `_escolhe` passam a perguntar ao mapa (olham só as fichas que têm as palavras ditas) — a conta de cada uma sai e fica a do mapa.
 ## A VARIAÇÃO
 3. `pronta()` hoje pega sempre a 1ª que empata. Passa a: juntar TODAS as respostas da ficha que servem (a nota mais alta) e sortear
@@ -243,7 +243,7 @@ b) aprende refaz as contas do zero a cada mensagem: as palavras de TODOS os nome
   batchGet); não precisou gravar nada novo nem mudar o firestore.rules. Só desce a página que mudou; o corpo que religa usa a cópia
   (`<arquivo>.horas`, com a conta de cada página). Se a nuvem não disser as horas, lê inteiro como antes (nunca pior que hoje).
   `guarda.versao()` = o sinal do caderno. Achado e consertado na mesma raiz: `_paginas` media a página inteira de novo a cada linha.
-- aprende.py: o mapa (`_mapa_fichas`, `_mapa_licoes`), refeito só quando o sinal muda; `_entende_lista`, `_achados`, `fatos`, `pronta`,
+- aprende.py: o mapa (`_mapa_fichas`, `_mapa_licoes`), refeito só quando o sinal muda; `_intelecto_lista`, `_achados`, `fatos`, `pronta`,
   `_escolhe` e `_valendo` perguntam a ele. A variação em `pronta()` (`_ULTIMA`); `conta=False` no aprender com o uso; `desaprende` usa a
   que saiu de verdade.
 - Medido com a colheita (10.909 fichas, 99.658 lições): ler a memória ~10 s → 0,005–0,02 s por mensagem. A 1ª vez monta o mapa (3 s);
@@ -379,7 +379,7 @@ colheita inteira, depois da entrada). O que vale: o senhor na mesa — é a prim
   todos ("ser-mais-direto" × "dono-pede-para-ser-direto"). O "não respondeu" é a leitura por palavras iguais: sem significado (sinônimo,
   outra forma de dizer) ela não acha. A colheita NÃO entrou na nuvem.
 
-## O LEITOR NA ESCOLA · MATÉRIA 1, AS FORMAS E OS SENTIDOS (12/12, dono "pode continuar") — cerebro/leitor/entende.py · a medida no LEIA.md
+## O LEITOR NA ESCOLA · MATÉRIA 1, AS FORMAS E OS SENTIDOS (12/12, dono "pode continuar") — cerebro/leitor/intelecto.py · a medida no LEIA.md
 - Material: simplemma (as formas, MIT) e o Wordnet aberto (os sentidos: pt 54 mil palavras CC BY-SA, es 37 mil CC BY), fora do projeto.
 - O que ele aprende da colheita: o PERFIL de cada situação (as formas e os sentidos típicos dela). Medido nos mesmos 20%: a situação exata
   31,8% (antes 22,6%), a CATEGORIA certa 59,9%, a certa entre as 5 primeiras 48,2%. Com a régua da dúvida para errar ≤ 5%, só 8,6% de certo.

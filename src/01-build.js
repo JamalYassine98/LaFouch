@@ -6,7 +6,7 @@
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
   //    (no celular do dono o tratamento do giro parava no meio: giro/mp4-muxer.js entrou no projeto depois do APK dele);
-  //  · elas usam escrita que aparelho antigo não entende; como texto, não impedem o app de abrir nesses aparelhos.
+  //  · elas usam escrita que aparelho antigo não intelecto; como texto, não impedem o app de abrir nesses aparelhos.
   var APP_LIBS = __APP_LIBS__,
     APP_LIB_PRONTA = {};
   function appLib(nome, exporta) {

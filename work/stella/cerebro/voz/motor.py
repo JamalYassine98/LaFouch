@@ -1,6 +1,6 @@
 """MOTOR QUENTE da voz (esboço voz-motor-quente, dono 04/12 02:23–02:26): um processo só, sempre ligado no PC, que roda a
 MESMA porta.py dentro dele — os modelos (Qwen, Whisper, UTMOS) carregam uma vez e ficam na RAM (cache.py); cada pedido
-leva segundos em vez de minutos. Um motor por venv (o Qwen e o do Entende têm venvs próprios), com este mesmo arquivo.
+leva segundos em vez de minutos. Um motor por venv (o Qwen e o do Intelecto têm venvs próprios), com este mesmo arquivo.
 Uso:  python motor.py <pasta_do_motor> [codigo]
   pasta/entra/<id>.json = {"pedido": "...pedido.json", "saida": "...pasta"}  →  pasta/sai/<id>.json = {"ok": true} ou {"erro": "..."}
   pasta/vivo = {em, pid, codigo}: a última batida, o processo e o código que ele roda (o plantão só aceita o código de hoje);
