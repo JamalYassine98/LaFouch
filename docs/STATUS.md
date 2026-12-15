@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | v728: ordem de quem não está na mesa responde na hora (a fila travava 20 s por ordem) | src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "v728: ordem de quem não está na mesa responde na hora (a fila travava 20 s por ordem)",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1797365828.4962406,
@@ -44,7 +46,7 @@
    "r": "as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app"
   }
  ],
- "leu": 1797365869.6254444,
+ "leu": 1797366472.3189476,
  "bateria": {
   "C": 0,
   "N": null,
