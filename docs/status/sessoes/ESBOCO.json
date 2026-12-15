@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "estudo próprio: os jeitos de tocar (mãos × dedo × tocaNome)",
- "arquivos": [
-  "work/esbocos/cerebro-sistema-unico/ESTUDO-OS-TOQUES.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797354244.1911163,
+   "r": "estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido"
+  },
   {
    "t": 1797354106.3446994,
    "r": "mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido"
@@ -40,10 +42,6 @@
   {
    "t": 1797347988.2202802,
    "r": "circuito atualizado: um Intelecto só, o maior (a versão das 07:28)"
-  },
-  {
-   "t": 1797347732.1112165,
-   "r": "contexto aula 2 (já disse e falta) em rascunho, esperando o dono"
   }
  ],
  "leu": 1797352139.2954588,
