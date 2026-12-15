@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | organização 1: a bateria sai do motor da conferência (é do Argus) | work/stella/robos/argus/motor/bateria.py |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 16:33 — ESBOCO: organização 1: a bateria na casa do Argus (fora do motor da conferência), provas iguais antes e depois; o Claudinho com a impressão da chave do cofre dele (falta o dono publicar as funções do teste)
 - 15/12 16:00 — ESBOCO: desenho de como o código deve ficar (deve.png, nasce do código + o plano): 11 → 3 pares; esperando o dono (dirigindo até ~17:50) para as funções do teste, a chave do Claudinho e o sim do plano
 - 15/12 15:47 — ESBOCO: a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)
 - 15/12 15:44 — ESBOCO: v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 14:12 — ESBOCO: estudo dos toques completado com o que foi conferido no app de teste; nenhum código mexido
 - 15/12 14:06 — ESBOCO: Anotou no PASSAGEM-INTELECTO-MAIOR a capacidade de recomendar óculos; estudou o v94 e fez o vídeo da conversa modelo
 - 15/12 14:04 — ESBOCO: estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido
-- 15/12 14:01 — ESBOCO: mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

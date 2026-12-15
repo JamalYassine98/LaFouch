@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "organização 1: a bateria sai do motor da conferência (é do Argus)",
- "arquivos": [
-  "work/stella/robos/argus/motor/bateria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797363187.7052498,
+   "r": "organização 1: a bateria na casa do Argus (fora do motor da conferência), provas iguais antes e depois; o Claudinho com a impressão da chave do cofre dele (falta o dono publicar as funções do teste)"
+  },
   {
    "t": 1797361245.7276092,
    "r": "desenho de como o código deve ficar (deve.png, nasce do código + o plano): 11 → 3 pares; esperando o dono (dirigindo até ~17:50) para as funções do teste, a chave do Claudinho e o sim do plano"
@@ -40,10 +42,6 @@
   {
    "t": 1797354244.1911163,
    "r": "estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido"
-  },
-  {
-   "t": 1797354106.3446994,
-   "r": "mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido"
   }
  ],
  "leu": 1797363063.5949197,
