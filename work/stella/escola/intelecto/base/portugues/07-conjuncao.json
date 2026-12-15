@@ -360,5 +360,18 @@
     "duvida": "não encontrei conjunção"
    }
   }
- ]
+ ],
+ "correcao_paralela2": {
+  "quem_corrigiu": "o professor (Claude), lendo cada resposta; o programa só filtrou",
+  "criterio_fixado_antes": "palavras escritas na frase e da classe, na ordem; sem a classe: lista vazia e \"não encontrei X\" em duvida (o pedido)",
+  "nota": "11/12",
+  "erros": [
+   {
+    "frase": "o vendedor mostrou estojos pretos",
+    "resposta": "conjuncoes: [] · duvida: \"\"",
+    "motivo": "lista certa; deixou \"duvida\" vazia, e o pedido manda escrever \"não encontrei conjunção\""
+   }
+  ],
+  "diagnostico": "todas as palavras achadas estão certas, menos \"sextos\" (erro do aluno). Os demais erros são um só: frase sem a classe, lista vazia certa, e \"duvida\" em branco em vez de \"não encontrei X\" — o pedido dá duas ordens que se contradizem aqui (\"não encontrei X\" quando não há a classe × \"duvida vazia se não tem dúvida\"): isso é falha do pedido do professor, não do conceito. Nenhuma dúvida foi DECLARADA pelo aluno nesta prova."
+ }
 }
