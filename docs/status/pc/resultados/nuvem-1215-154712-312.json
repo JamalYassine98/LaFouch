@@ -1,0 +1,24 @@
+{
+ "id": "nuvem-1215-154712-312",
+ "papel": "NUVEM",
+ "quem": "NUVEM",
+ "commit": "57d348424092b6cd410683c2d029cfb22c478ac8",
+ "ramo": "pc/nuvem/nuvem-1215-154712-312",
+ "pedido_em": "2026-12-15 15:47:12",
+ "comeco": "2026-12-15 15:48:04",
+ "onde": "pc",
+ "argus": [
+  "argus-1215-154720-258",
+  "nuvem-1215-154712-312"
+ ],
+ "continua": "c54e9c72-6709-4df1-851b-2ed2bd953fb4",
+ "sessao": "continua (7 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "argus-1215-154720-258": "haiku",
+  "nuvem-1215-154712-312": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
