@@ -419,7 +419,9 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     R = []
     with _gerador_ligado(log) as anota:
         for q in prova:
-            f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia != "montar-frase" else 300)
+            if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
+                f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
+            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia != "montar-frase" else 300)
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not f.get('pecas')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}

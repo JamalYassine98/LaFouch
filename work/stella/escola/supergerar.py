@@ -314,6 +314,7 @@ _SIT = {   # pedido → (slug da situação certa, família de distratores a evi
 _CUMP = ['Bom dia']
 _CUMP_SIT = {'Bom dia': 'cumprimentar-de-manha', 'Boa tarde': 'cumprimentar-de-tarde', 'Boa noite': 'cumprimentar-de-noite'}
 
+_VAZIA = '(nenhuma situação encontrada)'   # o ENTENDER nomeou a situação e ela não existe na memória: a escada decide por regra de programa, o montar nem é chamado
 _PEDE = re.compile(r'\b(me (diga|informe|conte|passe|mostre|fale|envie)|conte-me|qual|quais|quando|quanto|pode me|poderia|você (tem|quer|prefere|gostaria|usa)|prefere)\b|\?', re.I)
 def _limpas(fala):
     return [t for t in re.split(r'(?<=[.!?])\s+', fala.strip()) if t and not _PEDE.search(t) and len(t) > 12]
@@ -371,7 +372,7 @@ def gerar_montar(n, colheita, provas=(), semente=1):
             if cump and _CUMP_SIT[cump] in rows: slugs = [_CUMP_SIT[cump], slug]; quer = ['r', quer[0]]
             else: cump = None
         fala = (cump + '… ' if cump else '') + f
-        return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + memoria(slugs, quer), tipo
+        return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + (_VAZIA if tipo == 'subir' else memoria(slugs, quer)), tipo
     falhas = 0
     while len(saida) < n and falhas < 5000:
         c, tipo = um(); k = norm(c)
