@@ -21,3 +21,8 @@ Teste: na mesa, no celular do dono — "Argus, confere a tela de ajustes" → ab
 2. OS NOMES QUE SE VEEM (SA_NOMES, um lugar só): Traço (ESBOCO) · Obra (APP) · Vitrine (SITE) · Cofre (NUVEM) · Oficina (PC) · Retratos ·
    Arauto (o 7º, o olho que conversa) · Atalho (AJUDANTE). O cursor mostra só o nome (sai o "Claude ·"); a faixa diz "<NOME> TESTANDO";
    o chat chama pelos dois nomes; as cadeiras da reunião leem a mesma lista (saiu a lista repetida). O nome de dentro não muda.
+
+## PARTE 3 (15/12 02:43, o print: "Retratos aperta ajustes e depois en atualização" ficou sem resposta) — mudanca-3.patch, sobre a v719
+Com a mesa aberta (o Traço a abriu às 02:26 para ver a tela do dono), TODA mensagem com nome de sessão ia à mesa — e o Retratos não estava
+nela: ninguém recebia. Agora (chat-unico.js chatEnvia): quem está na sala recebe ao vivo; quem não está recebe o pedido no PC, como com a
+mesa fechada. Por dentro (work/stella, já no main): a resposta de uma sessão no chat leva só a parte "PARA O DONO" (vigia.para_o_dono).
