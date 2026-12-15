@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a mesa em segundo plano: o serviço Android 'Mesa aberta' (dono 15/12 16:30 item 4 e 17:14 'só a questão do segundo plano')",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797365828.4962406,
+   "r": "a mesa em segundo plano: v727 + serviço Android LfMesa no ramo app/atualiza-ao-vivo (de48aa8a5); falta o dono dizer para gerar o APK do Teste e instalar"
+  },
   {
    "t": 1797364985.6720364,
    "r": "Escola do Intelecto: contexto 03 três rodadas perfeitas; montar-frase em 94/100 (ainda não perfeito)"
@@ -40,10 +42,6 @@
   {
    "t": 1797354998.2503834,
    "r": "as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app"
-  },
-  {
-   "t": 1797354736.3393307,
-   "r": "estudo dos toques completado com o que foi conferido no app de teste; nenhum código mexido"
   }
  ],
  "leu": 1797365294.5240886,
