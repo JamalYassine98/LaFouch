@@ -1,0 +1,24 @@
+{
+ "id": "esboco-1215-100938-310",
+ "papel": "ESBOCO",
+ "quem": "chat",
+ "commit": "f812c123fc2c18759ae35fa7b492e53cf923f3d4",
+ "ramo": "pc/esboco/esboco-1215-100938-310",
+ "pedido_em": "2026-12-15 10:09:38",
+ "comeco": "2026-12-15 10:10:40",
+ "onde": "pc",
+ "argus": [
+  "esboco-1215-100744-290",
+  "esboco-1215-100938-310"
+ ],
+ "continua": "c54e9c72-6709-4df1-851b-2ed2bd953fb4",
+ "sessao": "continua (2 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "esboco-1215-100744-290": "opus",
+  "esboco-1215-100938-310": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
