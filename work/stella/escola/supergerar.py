@@ -394,7 +394,7 @@ def gerar_situacao(n, colheita, provas=(), semente=1):
             if r.get('lingua') == 'pt' and r.get('para') == 'cliente' and r.get('jeitos') and r.get('assunto') and 'senhor' not in ' '.join(r.get('respostas') or []).lower(): rows.append(r)
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
-        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip()
+        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
         outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria']]
         ach = R.random() < 2 / 3
         cands = R.sample(outras, 5 if ach else 6)
