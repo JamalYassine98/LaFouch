@@ -419,7 +419,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     R = []
     with _gerador_ligado(log) as anota:
         for q in prova:
-            f, seg, n, tm = anota(livro, q['frase'], a['formulario'], 80)
+            f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia != "montar-frase" else 300)
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
             log('%s %.2f s · %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260]))
