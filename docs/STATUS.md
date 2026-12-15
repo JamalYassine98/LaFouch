@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a RECEITA DE AULA (didática) — para o dono aprovar antes de refazer as aulas | work/stella/escola/intelecto/RECEITA-DE-AULA.md |
 
 ## Fila
 
