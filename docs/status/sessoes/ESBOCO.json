@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o Argus avisado dos pedidos novos (escuta ao vivo no PC, sem perguntar por tempo) — parte 1",
- "arquivos": [
-  "work/stella/central/presenca.mjs",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797369561.9224265,
+   "r": "Argus avisado, parte 1: no PC a escuta ao vivo dos pedidos ligou (ponte.log 18:12:17) e a ponte só busca com aviso. Chat sem relógio: v730 publicada no Teste (falta provar no celular do dono). APK: canal segue no 715 depois da 2ª montagem"
+  },
   {
    "t": 1797368855.9378905,
    "r": "O sinal da conversa: regra do teste gerada e disparada pelo PC, ponte no main (sinal num lugar só), app v730 no ramo (NÃO publicado: espera a prova de que o sinal sai do PC). APK: canal ainda no 715"
@@ -41,10 +42,6 @@
   {
    "t": 1797361245.7276092,
    "r": "desenho de como o código deve ficar (deve.png, nasce do código + o plano): 11 → 3 pares; esperando o dono (dirigindo até ~17:50) para as funções do teste, a chave do Claudinho e o sim do plano"
-  },
-  {
-   "t": 1797360435.9183915,
-   "r": "a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)"
   }
  ],
  "leu": 1797368933.320795,
