@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a aula 2 (o artigo) — se ele não encontra o artigo, diz a dúvida e o professor responde (dono 15/12 08:07) | — |
 
 ## Fila
 
