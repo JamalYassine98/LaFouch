@@ -236,3 +236,11 @@ A receita completa, com 13 passos, está em `intelecto/RECEITA-DE-AULA.md`. O es
 - Correção é lógica, nunca remendo. Mover ou apagar só com ramo de backup. Superado vai para `work/obsoletos/`.
 - Chaves nunca no projeto, no chat ou em arquivo. Sem gasto sem ele autorizar. Baixar algo no PC dele só com o "sim" dele.
 - A bateria desta sessão mandou renascer em 15/12 11:10 (conversa pesada): por isso esta passagem.
+
+### Montar a fala (aula montar-frase 01) — rodadas de 100 conversas novas (15/12, leitura do professor)
+Séries com o material mudando a cada rodada (nenhuma "perfeita"; o critério foi fixado antes: tipo = resposta/pergunta/subir, fala só com frases das peças, sem repetir o já dito, saudação respondida):
+- 64/100 (material antigo: a memória de "resposta" trazia falas que pedem dados) → corrigido o gerador (peça de resposta = só frases que não pedem);
+- 73/88 (rodada cortada) → 76/100 (livro: conferir a situação, tipo acompanha a fala) → 90/100 (formulário em ordem: serve → peças → fala → tipo) → 93/100 (teto de 300 tokens: as falas saíam CORTADAS com 2 peças) → 91/100 (livro: como ler o nome da situação) → 85/100 (tipo deduzido só por "?": erro MEU, as falas que pedem sem "?" voltaram a errar) → **94/100** (tipo deduzido de "?" ou "me diga/conte/passe…").
+- O que ainda erra (6/100): o modelo diz "serve = sim" e força uma peça de OUTRO assunto quando a situação certa não está na memória (devia SUBIR), e 1 caso de pedido sem dados que ele responde sem perguntar.
+- Leitura: escolher "serve" é trabalho do ENTENDER (a situação do pedido), não do montar. Recomendação: o montar recebe só a(s) situação(ões) que o entender nomeou e a memória decide "subir" quando essa situação não existe (regra de programa); ao modelo fica escolher pergunta/resposta e montar a fala. Não decidido pelo dono.
+- Testado só com conversas de molde (7 pedidos) e memória real da colheita; NÃO testado com clientes reais, nem no app.
