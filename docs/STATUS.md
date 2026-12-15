@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | troca de nome: Entende → Intelecto (de uma vez, relendo) | work/stella |
 
 ## Fila
 
