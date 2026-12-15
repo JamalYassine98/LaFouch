@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Argus avisado dos pedidos novos (escuta ao vivo no PC, sem perguntar por tempo) — parte 1",
+ "arquivos": [
+  "work/stella/central/presenca.mjs",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797368855.9378905,
@@ -44,7 +47,7 @@
    "r": "a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)"
   }
  ],
- "leu": 1797368548.3899446,
+ "leu": 1797368933.320795,
  "bateria": {
   "C": 0,
   "N": null,

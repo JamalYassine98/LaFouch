@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o Argus avisado dos pedidos novos (escuta ao vivo no PC, sem perguntar por tempo) — parte 1 | work/stella/central/presenca.mjs, work/stella/central/ponte_stella.py |
 
 ## Fila
 
