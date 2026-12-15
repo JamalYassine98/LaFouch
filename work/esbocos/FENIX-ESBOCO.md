@@ -2,6 +2,61 @@
 
 O cartão antigo (longo) está em `work/obsoletos/FENIX-ESBOCO-ate-11-12.md` — só consulta. ESTE é curto de propósito.
 
+## 15/12 03:15 — ONDE PAROU (o dono vai abrir uma sessão nova: "deixa assim… guarda todos os planos originais + o sistema de intelecto que eu propus + os problemas com o Argus, com todos os detalhes, SEM INTERPRETAÇÃO")
+AS PALAVRAS EXATAS do dono desta conversa (107 falas) estão na memória dos planos, ofício argus, em três assuntos — leia-as ANTES de tudo:
+  python3 work/stella/memoria/planos.py falas "a escola do Intelecto"
+  python3 work/stella/memoria/planos.py falas "juntar o Argus"
+  python3 work/stella/memoria/planos.py falas "os problemas do Argus"
+As falas de antes desta conversa (o Fênix, os olhos, a escada, a colheita…) estão nos outros assuntos: planos.py mapa argus.
+
+REGRAS DO DONO NESTA CONVERSA (palavras dele, nas falas acima): sem testes de simulação, só o teste real no celular (03:12) · estudar o
+código ANTES e só isso, depois responder (02:57) · nada de micro correções e vai e volta (02:51, 02:54) · não guardar ideia como código.
+
+O QUE FOI FEITO (fatos — os commits estão no main e no ramo app/atualiza-ao-vivo):
+- Troca de nome Entende → Intelecto (baa1482a5). A dúvida do Intelecto vai na mesma chamada da escada (o Claude responde "qual") e vira aula.
+- A ponte F3 saiu (dono 00:56). A escada segue a memória (aprende.resolve_de · pede_stella._segue_a_memoria).
+- O corpo de cada olho (de0900a6c): robos/argus/maos/aparelho.py abre/pede — um aparelho por olho (ARGUS + 8), filmado (central/video.py
+  Transmissor) com o olho-cursor do app; a conferência (aparelho.confere) roda nele e a aba fica como a tela do olho, com o olho parado na 1ª
+  diferença (aovivo.olha); a zona amarela medida em cada foto (aovivo.zona). maos/olho.py = o mesmo corpo para a sessão do Argus no PC (a pasta
+  ~/.stella/olhos, atendida pela ponte: aparelho.atende_pasta). Fichas .claude/agents/*.md e trabalho.instrucao falam do aparelho.
+- A tela da conferência anda no tempo de verdade (motor/js/tempo_mentira.js solta) — o toque travava 60 s (ed05e4dbd).
+- Com o gesto marcado, quem fala é o resultado das mãos (vigia.fala_final; sai o "Toquei" antes de tocar).
+- O app no Teste: v718 (a câmera do olho no aparelho mostra o vídeo; cada foto do aviso com a sua zona) · v719 (os nomes que se veem: Traço ·
+  Obra · Vitrine · Cofre · Oficina · Retratos · Arauto · Atalho, o de dentro não muda; o olho toca como dedo de verdade: pointerdown →
+  pointerup → clique — as dobras de Ajustes abrem ao soltar o dedo) · v720 (a mensagem com nome vai à mesa só para quem está nela). Montáveis:
+  work/esbocos/olhos-vivos/ (mudanca.patch, mudanca-2.patch, mudanca-3.patch, ESBOCO.md). APP-MAPA linha olhos-e-ponteiro com os nomes.
+- A resposta de uma sessão no chat leva só o "PARA O DONO" (vigia.para_o_dono).
+- O nome não pula o circuito (0715a65d1): "Retratos, …" passa pela escada; as mãos são as do aparelho do olho; a sessão dele só se não há
+  ferramenta. Visto no registro do PC às 03:13: o aparelho do Retratos abriu, o Groq decidiu em 4 s, 9 s no total, sem sessão.
+- As mãos são ferramenta (51c4d66d5): cerebro/fonte/ferramentas.py "maos" (o código acha o botão na tela e a tela no mapa, sem motor);
+  memoria/caderno/BASE.md lista "maos"; colheita argus/trabalho.jsonl ganhou tocar-um-botao e ir-para-uma-tela (resolve: ferramenta maos);
+  escola/intelecto/claude.jsonl ganhou 9 aulas (toque × conferir).
+
+O QUE NÃO ESTÁ FEITO (fatos):
+- A memória do PC ainda NÃO tem as situações novas (o pedido esboco-1215-030235-545 falhou: o `python3 -c` pediu aprovação). Falta rodar
+  estudo.junta_colheita no PC (aprende.PASTA = casa.pc_central()/aprendizado) e o estudo do Intelecto (escola/treina.py aprende).
+- O app ainda diz "Recebi pelo PC, senhor: estou trabalhando nisso" enquanto espera a mensagem com nome, mesmo quando não vai ao PC.
+- O vídeo filmado pelo próprio app (sem a permissão do Android) + o relé da Cloudflare: o dono disse "Sim" (02:35) ao esboço — não começado.
+- O Arauto (o olho que conversa) ainda é só um nome na sala (a vaga IDEIAS).
+- As fotos de referência (retratos) são de 26/11: a barra do chat e os ícones da barra de baixo aparecem como "sobra" (o dono: "não ainda não").
+- O conferidor da parte (cerebro/fonte/confere.py parte) reprova respostas boas tiradas da tela ("a resposta não está apoiada na fonte").
+- A mesa do laboratório (sala 963268) foi aberta às 02:26 pelo "Esboço vem a minha tela" e continua aberta.
+
+O ESTUDO DO CAMINHO DE UMA MENSAGEM (02:58, o código como está — onde cada coisa é decidida):
+1. o app — src/nucleo/chat-unico.js chatPara (o nome: robô ou olho) e chatEnvia (mesa aberta → a sala; chatQuerTela, palavras
+   "vem|venha|vir|entra|entre|tela|mesa" → chatPedeTela, que abre a mesa; senão chatSessaoPC → o PC).
+2. a ponte — central/ponte_stella._conversa: trabalho.chamadas (o nome lido de novo); as mãos: escritorio_aberto, vigia.maos_vivas (o
+   cômodo da mesa), intelecto.VE_DONO/VIDEO_DONO (a tela do dono), vigia.mandou_mexer → aparelho.abre.
+3. o atendimento — central/vigia.atende: ONDE_ORDEM, NUVEM_ORDEM, estuda.PARA_ORDEM, EXERCICIO; a memória (veredito, comando, pronta);
+   depois toque_pedido (mandou_mexer + o alvo nos textos), fala_final (ANUNCIA), executa/deu (NAO_DEU).
+4. a escada — robos/argus/motor/pede_stella.conversa: _o_que_pede (Intelecto: lida/hesitou/segue) → _segue_a_memoria (resolve_de) → o
+   motor (JSON: acao/acoes/chama/recado/consulta; PROMETE).
+5. o Intelecto — cerebro/intelecto (regua.TOQUE, ANUNCIA, VE_DONO, VIDEO_DONO e o modelo das gavetas).
+6. o PC — central/trabalho.py: a sessão do Argus escolhe o olho; confere.py parte obrigatória.
+Duplicados: o nome lido em 3 lugares (chatPara · trabalho.chamadas · central/quem.py para_quem); a lista de nomes em 3 (CHAT_SESSAO ·
+casa.OLHOS/APELIDOS · SA_NOMES); duas "sessões" (os Claude do chat na mesa com chave · o Argus no PC); as mãos em 3 corpos (o cômodo da mesa ·
+o aparelho do olho · a tela do dono pela mesa). O PC só troca de código quando fica parado (plantao.atualiza_argus).
+
 ## ANTES DE QUALQUER COISA — por que a sessão de 11/12 errou tanto (não repita)
 Ela trabalhou A PARTIR DO RESUMO e não das palavras do dono. Resultado: implementou errado, teve de reverter, criou coisa nova ao lado do
 que já existia (um "segundo ouvido" que foi excluído no mesmo dia) e afirmou coisas sem ler o código (disse que a entonação não estava na
