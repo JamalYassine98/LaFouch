@@ -348,9 +348,10 @@ v('confere de novo essa tela' not in (A._ficha(A.fichas(), nome) or {}).get('nao
 A.lida = _lida
 # A CITAÇÃO (dono 14/12 09:12): o veredito vai à fala CITADA, não à última
 _lida = A.lida; A.lida = lambda t, robo, quem='dono': None
-A.caso('argus', 'pedido um', 'Início', 'resposta um', degrau='Groq', em='2026-12-14T12:00:00.000Z')
-A.caso('argus', 'pedido dois', 'Início', 'resposta dois', degrau='Groq', em='2026-12-14T12:05:00.000Z')
-A.veredito('argus', 'perfeito', cita='2026-12-14T12:00:10.000Z')
+import time as _t; _B = _t.time(); _em = lambda ms: _t.strftime('%Y-%m-%dT%H:%M:%S', _t.localtime(_B + ms / 1000)) + '.%03d' % (int(_B * 1000 + ms) % 1000)   # os casos destas provas em milésimos a partir de AGORA: depois dos de antes, antes dos de depois (com hora fixa, a prova falhava quando o relógio passava dela)
+A.caso('argus', 'pedido um', 'Início', 'resposta um', degrau='Groq', em=_em(0))
+A.caso('argus', 'pedido dois', 'Início', 'resposta dois', degrau='Groq', em=_em(10))
+A.veredito('argus', 'perfeito', cita=_em(1))
 _C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
 v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
 A.lida = _lida
@@ -359,22 +360,23 @@ A.lida = lambda t, robo, quem='dono': None   # a dúvida do entende (o veredito 
 _F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}},
                         {'assunto': 'cumprimentar-f3', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
 _lig = entende.ligado; entende.ligado = lambda: True
-A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em='2026-12-14T12:10:00.000Z')
+A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20))
 v((A.em_aberto('argus') or {}).get('assunto') == 'conferir-uma-tela-f3', 'a resposta depois de um trabalho continua aquele trabalho')
 entende.ligado = lambda: False
 v(A.em_aberto('argus') is None, 'sem o entende (a falta dele, não a dúvida) nada é herdado')
 entende.ligado = lambda: True
-A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em='2026-12-14T12:11:00.000Z')
+A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22))
 A.veredito('argus', 'muito bem')
 v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o entende leu)')
-A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em='2026-12-14T12:12:00.000Z')
+A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em=_em(24))
 v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
-A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em='2026-12-14T12:13:00.000Z')
+A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em=_em(26))
 v(A.em_aberto('argus') is None, 'o trabalho TERMINADO (a consulta trouxe o resultado) não fica aberto (mesa 10:58: o WoW virou conferência)')
 # F4 parte 1 (dono 14/12 11:04): a frase que o ENTENDE leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
 _F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
-A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em='2026-12-14T12:14:00.000Z')
+A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28))
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
+_t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
 v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo entende')
 entende.ligado = _lig; A.lida = _lida
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
