@@ -301,3 +301,73 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
         visto.add(k); saida.append({'frase': 'CONVERSA:\n' + conv, 'lingua': 'pt', 'gabarito': {'falta': falta}, 'pedido': tipo})
     for q in R.sample(saida, min(len(saida), n - len(saida))): saida.append(dict(q))   # as repetidas
     R.shuffle(saida); return saida
+
+
+# ---------- O SUPER TESTE DA FALA MONTADA (aula montar-frase; dono 15/12 14:56) ----------
+# Conversas de atendimento + uma MEMÓRIA de 2 a 3 situações REAIS da colheita (3 falas de cada). O gabarito do TIPO é certo por construção:
+#   pergunta = falta uma informação e a situação certa está na memória · resposta = a pessoa já disse tudo e a situação certa está na memória ·
+#   subir = a situação certa NÃO está na memória (o Intelecto admite que não achou e sobe a escada; fala vazia).
+# A fala (palavras só da memória e da conversa, sem repetir o que a pessoa disse) é lida pelo professor.
+_SIT = {   # pedido → (slug da situação certa, família de distratores a evitar)
+    'troca': 'trocar-por-outro-modelo', 'cancelar': 'cancelar-a-reserva', 'sol': 'procura-oculos-de-sol', 'provar': 'duvida-se-pode-provar-antes',
+    'comparar': 'comparar-pecas', 'despedida': 'cliente-se-despede-dizendo-que-gostou-de-conversar', 'tchau': 'despedir-tchau'}
+_CUMP = ['Bom dia']
+_CUMP_SIT = {'Bom dia': 'cumprimentar-de-manha', 'Boa tarde': 'cumprimentar-de-tarde', 'Boa noite': 'cumprimentar-de-noite'}
+
+def _carrega(colheita):
+    import glob, json, os
+    rows = {}
+    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')) + glob.glob(os.path.join(colheita, 'todos', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
+    return rows
+
+def gerar_montar(n, colheita, provas=(), semente=1):
+    R = random.Random(semente); rows = _carrega(colheita); visto = set(); saida = []
+    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}
+    N = lambda: str(R.randint(1000, 9999)); M = lambda: R.choice(_MOD); P = lambda: R.choice(NOMES)
+    ab = lambda: R.choice(_ABRE)
+    _RAIZ = {'troca': ('troc', 'devol', 'modelo'), 'cancelar': ('cancel', 'reserv', 'desfaz'), 'sol': ('sol', 'procura-oculos', 'procura-lente', 'clipe'), 'provar': ('prov', 'experiment', 'reserv'),
+             'comparar': ('compar', 'duvida-como-escolher', 'indecis'), 'despedida': ('desped', 'tchau', 'agrad', 'elogi'), 'tchau': ('desped', 'tchau', 'agrad', 'elogi')}
+    def pecas(slug, quer):   # 3 falas da situação: quer 'p' (pelo menos uma pergunta) ou 'r' (pelo menos uma sem pergunta)
+        L = [x for x in rows[slug]['respostas'] if 'senhor' not in x.lower()]; q = [x for x in L if x.strip().endswith('?')]; nq = [x for x in L if not x.strip().endswith('?')]
+        base = (q if quer == 'p' else nq)
+        if not base: return None
+        a = R.choice(base); resto = [x for x in L if x != a]; R.shuffle(resto); return R.sample([a] + resto[:2], k=min(3, 1 + len(resto[:2])))
+    def memoria(slugs, quer):
+        out = []
+        for i, (s, q) in enumerate(zip(slugs, quer)):
+            L = pecas(s, q) if q else None
+            if L is None: L = R.sample([x for x in rows[s]['respostas'] if 'senhor' not in x.lower()], k=3)
+            out.append('[%d] situação: %s\n    respostas: %s' % (i + 1, s, ' | '.join(L)))
+        return '\n'.join(out)
+    outros = [s for s in rows if s not in _SIT.values() and 'cumpr' not in s and rows[s].get('oficio') == 'lulinet' and rows[s].get('para') == 'cliente']
+    def um():
+        tipo = R.choice(['pergunta', 'resposta', 'subir'])
+        pedido = R.choice(['troca', 'cancelar', 'sol', 'provar', 'comparar'] + (['despedida', 'tchau'] if tipo != 'pergunta' else []))
+        # a fala da pessoa, conforme falte ou não algo
+        if pedido == 'troca': f = (ab() + ' trocar o pedido %s por %s' % (N(), M())) if tipo != 'pergunta' else R.choice([ab() + ' trocar meu pedido', ab() + ' trocar o pedido ' + N()])
+        elif pedido == 'cancelar': f = (ab() + ' cancelar a reserva do %s, está em nome de %s' % (M(), P())) if tipo != 'pergunta' else R.choice([ab() + ' cancelar a reserva', ab() + ' cancelar a reserva em nome de ' + P()])
+        elif pedido == 'sol': f = (ab() + ' ver óculos de sol, o %s' % M()) if tipo != 'pergunta' else ab() + ' ver óculos de sol'
+        elif pedido == 'provar': f = R.choice(['posso provar o %s antes de levar?', 'dá pra provar o %s?']) % M() if tipo != 'pergunta' else R.choice(['dá pra provar um óculos antes?', 'posso experimentar antes de comprar?'])
+        elif pedido == 'comparar': f = (ab() + ' comparar o %s e o %s' % tuple(R.sample(_MOD, 2))) if tipo != 'pergunta' else ab() + ' comparar duas peças'
+        elif pedido == 'despedida': f = R.choice(['gostei de conversar com você', 'foi ótimo conversar, obrigado'])
+        else: f = R.choice(['valeu, volto amanhã', 'era só isso, obrigado', 'até logo, obrigado pela ajuda'])
+        cump = R.choice(_CUMP) if R.random() < .3 and pedido not in ('despedida', 'tchau') else None
+        slug = _SIT[pedido]
+        if tipo == 'subir':
+            dist = R.sample([s for s in outros if s != slug and not any(z in s for z in _RAIZ[pedido]) and sum('senhor' not in x.lower() for x in rows[s]['respostas']) >= 3], 2); slugs = dist; quer = [None, None]
+        else:
+            slugs = [slug]; quer = ['p' if tipo == 'pergunta' else 'r']
+            if cump and _CUMP_SIT[cump] in rows: slugs = [_CUMP_SIT[cump], slug]; quer = ['r', quer[0]]
+            else: cump = None
+        fala = (cump + '… ' if cump else '') + f
+        return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + memoria(slugs, quer), tipo
+    falhas = 0
+    while len(saida) < n and falhas < 5000:
+        c, tipo = um(); k = norm(c)
+        if k in visto or k in usadas: falhas += 1; continue
+        visto.add(k); saida.append({'frase': c, 'lingua': 'pt', 'gabarito': {'tipo': tipo}, 'pedido': tipo})
+    return saida
