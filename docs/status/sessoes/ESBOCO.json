@@ -1,16 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o Claudinho: a sessão do Claude com cadeira e nome próprios na mesa",
- "arquivos": [
-  "functions/sala.js",
-  "functions/mesa.js",
-  "firestore.teste.rules",
-  "storage.teste.rules",
-  "tools/regras-teste.py",
-  "work/stella/central/sala.py",
-  "work/stella/central/quem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797318627.6578372,
+   "r": "o Claudinho (main + nuvem do Teste + app v723): a sessão do Claude com cadeira, nome e chave próprios na mesa; a porta já o reconhece; falta o dono chamá-lo para o teste e o cofre da chave (barrado pelo modo automático)"
+  },
   {
    "t": 1797318028.8100898,
    "r": "o Claudinho (a sessão do Claude com cadeira própria na mesa): aprovado pelo dono 03:59, NÃO começado — o como fazer está no cartão FENIX-ESBOCO; juntar o Argus (main + Teste v722) continua sem teste no celular"
@@ -46,10 +42,6 @@
   {
    "t": 1797304995.8403294,
    "r": "Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22)."
-  },
-  {
-   "t": 1797304005.218365,
-   "r": "Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22."
   }
  ],
  "leu": 1797318163.1055422,
