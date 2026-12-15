@@ -432,7 +432,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not f.get('pecas')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
-            log('%s %.2f s · %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260]))
+            log('%s %.2f s · %s → %s%s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260], '' if all(certo.values()) else '  (esperado: %s)' % json.dumps(q['gabarito'], ensure_ascii=False)))
     n = len(R) or 1; T = sorted(r['s'] for r in R)[:-2] or [r['s'] for r in R]; campos = sorted({k for r in R for k in r['certo']})
     res = {'materia': materia, 'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
            'por_campo_%': {k: round(100 * sum(r['certo'].get(k, False) for r in R) / n, 1) for k in campos},
