@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | juntar o Argus: uma entrada, um corpo das mãos, a memória diz o que resolve, a sessão leve | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/central/trabalho.py, work/stella/central/quem.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/robos/argus/maos/aparelho.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/fonte/confere.py |
 
 ## Fila
 

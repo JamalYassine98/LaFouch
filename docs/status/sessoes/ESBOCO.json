@@ -1,7 +1,16 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar o Argus: uma entrada, um corpo das mãos, a memória diz o que resolve, a sessão leve",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/central/quem.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/robos/argus/maos/aparelho.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/cerebro/fonte/confere.py"
+ ],
  "ultimas": [
   {
    "t": 1797315412.1760232,
@@ -44,7 +53,7 @@
    "r": "tela ao vivo v715 + regras do vídeo publicadas; F4 pontuação; G3 (veredito ensina a escada; voz no placar único)"
   }
  ],
- "leu": 1797309438.185702,
+ "leu": 1797315913.0648243,
  "bateria": {
   "C": 0,
   "N": null,
