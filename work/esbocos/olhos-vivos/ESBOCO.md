@@ -13,3 +13,11 @@ O que muda no app (mudanca.patch, sobre a v717 90fd48d20; só src/89a-sala-argus
 4. renderArgFotos: cada foto com a SUA zona (agora × aprovado; no "comparar arrastando", a do retrato dentro da metade dele).
 Nada de desenho novo: são os aprovados de 01/12 (a zona no lugar exato), 08/12 (o olho e o ponteiro) e 14/12 (as câmeras em vídeo).
 Teste: na mesa, no celular do dono — "Argus, confere a tela de ajustes" → abrir a câmera do Retratos: vídeo, o olho parado na diferença.
+
+## PARTE 2 (dono 15/12 02:25–02:35, "Gostei de todos" · "Sim") — mudanca-2.patch, sobre a v718 (e4d6c3810)
+1. O DEDO DE VERDADE (tvDedo, teste-ao-vivo.js): o olho tocava só com o clique; o que abre ao SOLTAR o dedo (as dobras de Ajustes, que também
+   se arrastam) não sabia que foi tocado ("toquei no botão de atualização e nada aconteceu"). Agora: encostar → soltar → clique, no mesmo
+   ponto. Provado aqui com o aparelho de um olho na cópia montada: a dobra "Atualização" abre.
+2. OS NOMES QUE SE VEEM (SA_NOMES, um lugar só): Traço (ESBOCO) · Obra (APP) · Vitrine (SITE) · Cofre (NUVEM) · Oficina (PC) · Retratos ·
+   Arauto (o 7º, o olho que conversa) · Atalho (AJUDANTE). O cursor mostra só o nome (sai o "Claude ·"); a faixa diz "<NOME> TESTANDO";
+   o chat chama pelos dois nomes; as cadeiras da reunião leem a mesma lista (saiu a lista repetida). O nome de dentro não muda.
