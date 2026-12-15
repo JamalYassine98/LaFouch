@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1215-011733-679",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa curta, sem mudar código: no main atualizado (git pull), leve a colheita à memória da Stella (a marca nova 'resolve' de cada situação de trabalho): rode na raiz do projeto, com o python do plantão (o que tem o crachá da memória): python3 -c \"import sys; sys.path[:0]=['work/stella/memoria','work/stella']; import estudo; print(estudo.junta_colheita('work/stella/escola/intelecto/colheita'))\" e depois confira: python3 -c \"import sys; sys.path[:0]=['work/stella/memoria','work/stella']; import aprende, collections; print(collections.Counter(aprende.resolve_de(f)[0] for f in aprende.fichas()))\". Não mude nenhum arquivo, não faça commit. No resumo, as duas saídas exatamente como saíram.",
+ "commit": "b078c7a60acf100dfc0aa5cb44bf477fca064b87",
+ "quem": "ESBOCO",
+ "em": "2026-12-15 01:17:33",
+ "modelo": "haiku"
+}
