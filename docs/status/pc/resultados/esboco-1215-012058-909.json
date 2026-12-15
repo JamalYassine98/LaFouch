@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1215-012058-909": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A colheita foi levada de novo à memória, e não entrou nada novo: 0 fichas e 0 lições. A memória continua com 8.622 entradas sem categoria, 352 de conversa, 257 de sessão e 44 de ferramenta. — TÉCNICO: O olho esboco (haiku) fez `git pull --no-rebase origin main` (merge limpo, trouxe só `docs/status/pc/esboco-1215-012058-909.json`) e rodou uma vez `junta_colheita` e a contagem de `resolve_de`. Saída literal: `fichas novas 0 lições novas 0` e `Counter({None: 8622, 'conversa': 352, 'sessao': 257, 'ferramenta': 44})`. Nenhum arquivo do projeto foi mudado e nada foi commitado. A conferência reprovou porque os números não estão apoiados no arquivo `estudo.py`; eles vêm da memória, não do código. Não repeti a rodada, porque ela grava na memória. A dúvida das 10 falas de voz e a da colheita de intelecto (832 KB, 'Buenos días') continuam abertas, à espera da sua decisão.",
+ "fim": "2026-12-15 01:22:01",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/stella/memoria/estudo.py); número sem fonte (257, 352, 44, 8622): confirme no degrau de cima e rode de novo com --compara"
 }

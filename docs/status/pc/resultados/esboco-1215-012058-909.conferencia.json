@@ -1,0 +1,10 @@
+{
+ "pedido": "esboco-1215-012058-909",
+ "olho": "esboco",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/stella/memoria/estudo.py); número sem fonte (257, 352, 44, 8622): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
