@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797366814.9930458,
+   "r": "Loja real recebeu por engano as funções do main (dono, 17:29): conferi no código o que mudou para o cliente e avisei; nada mexido na loja — espera a decisão do dono (voltar ou ficar)"
+  },
+  {
    "t": 1797366507.649537,
    "r": "v728 no ramo (ordem de quem não está na mesa responde na hora), disparo do Teste pedido ao PC; APK do Teste em montagem; falta o dono conferir a publicação das funções do teste"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797359491.7623663,
    "r": "v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png"
-  },
-  {
-   "t": 1797357621.7518952,
-   "r": "mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje"
   }
  ],
  "leu": 1797366472.3189476,
