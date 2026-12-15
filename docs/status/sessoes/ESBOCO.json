@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: o pedido da aula do artigo, preciso e simples (dono 15/12 08:17)",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/02-artigo.json"
+ ],
  "ultimas": [
   {
    "t": 1797333170.9752188,
@@ -44,7 +46,7 @@
    "r": "o novo Intelecto: a ideia elaborada com o dono guardada nos planos (A a G) e no cartão; o gerador pequeno e o llama.cpp no PC; treina.py gerador (só mede; as medidas de 15/12 são rascunho) — espera o dono para a 1ª rodada dos materiais"
   }
  ],
- "leu": 1797333074.2152455,
+ "leu": 1797333489.2190804,
  "bateria": {
   "C": 0,
   "N": null,

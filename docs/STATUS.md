@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: o pedido da aula do artigo, preciso e simples (dono 15/12 08:17) | work/stella/escola/intelecto/base/02-artigo.json |
 
 ## Fila
 
