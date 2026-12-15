@@ -17,6 +17,9 @@
  "motores": {
   "pc-1215-043147-523": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "o olho PC está lendo o ponte.log em segundo plano (só leitura, nada alterado). Quando ele terminar, eu confiro as linhas copiadas e fecho o pedido.",
+ "fim": "2026-12-15 04:33:04",
+ "motivo": "a conferência não passou: número sem fonte (194, 200): confirme no degrau de cima e rode de novo com --compara"
 }

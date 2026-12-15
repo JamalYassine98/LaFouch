@@ -1,0 +1,10 @@
+{
+ "pedido": "pc-1215-043147-523",
+ "olho": "pc",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (194, 200): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
