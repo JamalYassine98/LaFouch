@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "fluxograma do código como é hoje (estudo por dentro) → circuito novo",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797357621.7518952,
+   "r": "mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje"
+  },
   {
    "t": 1797354998.2503834,
    "r": "as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app"
@@ -40,10 +42,6 @@
   {
    "t": 1797349618.3987727,
    "r": "Intelecto menor desligado na conversa (modelo.LIGADO = False), no main"
-  },
-  {
-   "t": 1797349384.2179768,
-   "r": "o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele"
   }
  ],
  "leu": 1797356866.867083,
