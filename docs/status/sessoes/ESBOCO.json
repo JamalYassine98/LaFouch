@@ -1,13 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Argus parte 1: soltar as amarras (dono 15/12 12:27 'Sim')",
- "arquivos": [
-  "work/stella/memoria/caderno/BASE.md",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797348569.6220636,
+   "r": "Argus parte 1 (soltar as amarras) no main: 4 arquivos, 1656 → 1654 linhas; backup backup-2026-12-15-antes-soltar-amarras; falta o teste do dono no chat do laboratório"
+  },
   {
    "t": 1797347988.2202802,
    "r": "circuito atualizado: um Intelecto só, o maior (a versão das 07:28)"
@@ -43,10 +42,6 @@
   {
    "t": 1797334753.580891,
    "r": "o novo Intelecto: provas PARALELAS (frases novas) — artigo 23/24 (95,8%: aprendeu o conceito, não decorou); substantivo 20/24 (83,3%: perde o nome de pessoa 'Rafa' e 'ajuda/ayuda'); receita de aula aprovada pelo dono"
-  },
-  {
-   "t": 1797334612.063714,
-   "r": "o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas"
   }
  ],
  "leu": 1797348442.473801,
