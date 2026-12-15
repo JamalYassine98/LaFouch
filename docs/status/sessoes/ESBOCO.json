@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Entende: as aulas do Claude + camadas novas (crescer por dentro), teste de 3 min",
- "arquivos": [
-  "work/stella/escola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797301787.1271303,
+   "r": "Entende: 840 aulas do Claude + crescer por dentro (12 camadas novas). Teste: aulas nunca vistas pt 84,0→88,9 · es 91,1→94,9; prova de sempre pt 67,0→65,8 · es 65,0→64,8 (o esquecimento quase sumiu). Guardado na escola; o cérebro não mudou."
+  },
   {
    "t": 1797292366.8260612,
    "r": "a noite: os nomes do circuito no código e no PC; o material do Entende; o Entende e o Ouvido juntos (160 frases); o treino pelo método aprovado (barrado pela trava); a voz e o veredito; a prova do Argus das Conversas"
@@ -40,10 +42,6 @@
   {
    "t": 1797265000.5762055,
    "r": "0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular"
-  },
-  {
-   "t": 1797262281.2125804,
-   "r": "ponte: não religa no meio da conversa + liga quente"
   }
  ],
  "leu": 1797300591.5500655,

@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Entende: as aulas do Claude + camadas novas (crescer por dentro), teste de 3 min | work/stella/escola |
 
 ## Fila
 
@@ -359,6 +358,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 14/12 23:29 — ESBOCO: Entende: 840 aulas do Claude + crescer por dentro (12 camadas novas). Teste: aulas nunca vistas pt 84,0→88,9 · es 91,1→94,9; prova de sempre pt 67,0→65,8 · es 65,0→64,8 (o esquecimento quase sumiu). Guardado na escola; o cérebro não mudou.
 - 14/12 20:52 — ESBOCO: a noite: os nomes do circuito no código e no PC; o material do Entende; o Entende e o Ouvido juntos (160 frases); o treino pelo método aprovado (barrado pela trava); a voz e o veredito; a prova do Argus das Conversas
 - 14/12 15:08 — ESBOCO: tela ao vivo v715 + regras do vídeo publicadas; F4 pontuação; G3 (veredito ensina a escada; voz no placar único)
 - 14/12 14:49 — ESBOCO: 0c: 1 atualização única · 2 Argus olho pela sala · 3 corpo + limpeza da mesa velha · 4 olhar a tela do dono (v714) · 5 F4 material · 6 D · 7 G2 — testes do dono no final
@@ -368,7 +368,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 14/12 13:45 — ESBOCO: 0b: sem fila (cada conversa na sua linha) — falta o teste do dono; próximo: as mensagens seguidas num pensamento só
 - 14/12 13:30 — ESBOCO: 0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono
 - 14/12 13:16 — ESBOCO: 0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular
-- 14/12 12:31 — ESBOCO: ponte: não religa no meio da conversa + liga quente
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
