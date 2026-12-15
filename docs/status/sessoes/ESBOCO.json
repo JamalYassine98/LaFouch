@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "ler por dentro os arquivos fora do lugar (o chão das mãos, a porta do laboratório)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
+ ],
  "ultimas": [
   {
    "t": 1797353987.7331417,

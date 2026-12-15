@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | ler por dentro os arquivos fora do lugar (o chão das mãos, a porta do laboratório) | work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md |
 
 ## Fila
 
