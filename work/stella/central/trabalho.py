@@ -321,7 +321,7 @@ def instrucao(P, continua_=False, aberto=True):
             'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
             'dono 12/12 17:31); não faça commit deles nem fale de commit ou git na resposta. ' + ('ASSIM QUE CADA PEDIDO estiver conferido (sem '
             'esperar os outros), escreva a linha dele, assim: ' if aberto else 'No fim, escreva UMA linha por pedido, assim: ') + (
-            '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, até 2 frases, em português simples, sem caminhos de arquivo, git nem termos '
+            '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, em português simples, do tamanho que o pedido precisa, sem caminhos de arquivo, git nem termos '
             'técnicos> — TÉCNICO: <o que fez, o que mudou (arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — é ela que '
             'volta a quem pediu (o dono lê a parte dele).')) % (pedidos, ramo(P[0]), PUBLICA_REGRAS_TESTE))
 

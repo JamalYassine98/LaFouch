@@ -160,7 +160,7 @@ def _mesma_resposta(a, b):
     return ac(a) == ac(b) and num(a) == num(b)
 
 
-PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|respondo assim que|\b(avisei|chamei|enviei|mandei)\b|\bfo(i|ram) enviad', re.I)   # a promessa de buscar o fato — e o "já avisei/enviei" sem recado nem chamada (mesa 11/12 22:02: "Avisei a Esboço" e nada saiu)
+PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|respondo assim que|\b(avisei|chamei|enviei|mandei)\b|\bfo(i|ram) enviad', re.I)   # a promessa de buscar ou fazer — e o "já avisei/enviei" — sem recado nem chamada: a conversa a cumpre, chamando a sessão dele
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
@@ -245,8 +245,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, chame a sessão, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
-         'diferente. O QUE VOCÊ SABE FAZER é a linha "Ferramentas" do caderno, acima (a sua ficha: o que não está lá, você não faz — diga '
-         'isso numa frase, sem inventar motivo); abaixo, o jeito de pedir cada uma. VOCÊ TEM DUAS TELAS (dono 14/12): a SUA (o seu aparelho — a tela acima, onde as suas '
+         'diferente. AS SUAS FERRAMENTAS DAQUI são a linha "Ferramentas" do caderno, acima; abaixo, o jeito de pedir cada uma. O que elas não '
+         'fazem, a sua sessão no PC faz (adiante): um pedido do dono nunca se recusa por faltar ferramenta (dono 15/12). VOCÊ TEM DUAS TELAS (dono 14/12): a SUA (o seu aparelho — a tela acima, onde as suas '
          'mãos tocam e que a sua câmera mostra) e a do DONO (o celular dele). TOCAR só quando o dono MANDAR ("acao": {"faz": "toca", '
          '"texto": "<o texto do botão>"}, e diga em "resposta" o que vai tocar) — na SUA tela. Se ele mandar fazer NA TELA DELE ("vem na minha '
          'tela", "mostra no meu celular"), o 1º passo é {"faz": "vem"} (você pede a vez; ele toca "Pode" — um olho por vez) e os passos '
@@ -358,8 +358,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
           and casa.olho(rc['sessao']) in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
-    if t and not ch and not rc and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém (mesa 08/12 20:10) = promessa falsa: diz a verdade
-        t = 'Não sei isso agora, senhor, e não chamei nenhuma sessão para conferir. Pergunte de novo que eu chamo.'
+    if t and not ch and not rc and (mensagem or '').strip() and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém: a promessa se CUMPRE —
+        ch = {'sessao': 'ARGUS', 'tarefa': mensagem.strip()[:400]}   # o pedido do dono vai à sessão dele (dono 15/12; antes: "pergunte de novo que eu chamo")
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}

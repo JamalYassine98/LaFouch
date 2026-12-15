@@ -391,18 +391,17 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
 
 
 ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
-                'responda curto ao dono (até 4 frases, em português, sem código).')
-OLHO_TAREFA = ('O Argus está na mesa com o dono e precisa de um FATO do projeto para responder. O dono perguntou: "%s". O que achar: %s. '
-               'Leia o que precisar (CLAUDE.md, docs/, work/esbocos/…) e NÃO mude nada no projeto. Termine o resumo com UMA linha assim: '
-               '"PARA O DONO: <a resposta em até 2 frases, em português, dizendo de onde tirou>".')
+                'responda ao dono em português simples, sem código.')
+OLHO_TAREFA = ('O Argus está com o dono e te passou esta parte: %s. O dono escreveu: "%s". Faça-a com as suas ferramentas, no seu papel, '
+               'e termine o resumo com UMA linha assim: "PARA O DONO: <a resposta, em português simples, dizendo de onde tirou>".')
 
 
 def pedido_do_olho(ch, pergunta, lugar, junto=''):
     """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), num lugar só — a mesa (chama_olho) e o chat (a ponte):
-    a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = o FATO que ele acha.
+    a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = a parte que o Argus lhe passou.
     junto = a foto do chat (o caminho do arquivo), que a sessão lê."""
     if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', pergunta, junto)
-    return OLHO_TAREFA % (str(pergunta)[:300], ch['tarefa'])
+    return OLHO_TAREFA % (ch['tarefa'], str(pergunta)[:300])
 
 
 def para_o_dono(txt):
@@ -417,7 +416,7 @@ def fala_do_olho(s, r):
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
-        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'A %s conferiu, senhor: %s' % (s, dito))[:500]   # ARGUS = a ordem que ele mesmo fez (13/12)
+        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'A %s conferiu, senhor: %s' % (s, dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12)
     return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, a ' + s + ' não conseguiu conferir: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
 
 

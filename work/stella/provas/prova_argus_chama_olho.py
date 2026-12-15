@@ -17,11 +17,11 @@ r = com_resposta({'resposta': 'Vou pedir à ESBOCO, senhor; respondo assim que e
                   'chama': {'sessao': 'esboco', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
 caso('o cérebro chamou a ESBOCO: a conversa devolve o pedido ao olho', r['chama'] == {'sessao': 'ESBOCO', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'} and 'ESBOCO' in r['texto'], r)
 r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'ROOT; rm -rf', 'tarefa': 'x'}})
-caso('sessão desconhecida no "chama" é ignorada (nada vai ao PC)', r['chama'] is None, r)
+caso('sessão desconhecida no "chama" é ignorada: nem o nome nem a tarefa dela vão ao PC (a promessa "vou pedir" leva só o pedido do DONO à sessão do Argus)', r['chama'] is None or (r['chama']['sessao'] == 'ARGUS' and 'rm -rf' not in str(r['chama']) and r['chama']['tarefa'] != 'x'), r)
 r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
 caso('conversa comum: nenhum olho é chamado', r['chama'] is None)
 r = com_resposta({'resposta': 'Ainda não conferi, senhor. Vou pedir ao PC para verificar as sessões agora e respondo assim que ele conferir.', 'certeza': 0.8})
-caso('prometeu pedir ao PC sem chamar ninguém (mesa 08/12 20:10): a promessa falsa sai, ele diz a verdade', r['chama'] is None and 'não chamei' in r['texto'], r['texto'])
+caso('prometeu pedir ao PC sem chamar ninguém: a promessa se CUMPRE — o pedido do dono vai à sessão do Argus (dono 15/12)', (r['chama'] or {}).get('sessao') == 'ARGUS' and 'não chamei' not in r['texto'], (r['chama'], r['texto']))
 escada.soma = _soma
 caso('a instrução do cérebro manda chamar sem perguntar (e diz quem cuida de quê)', 'NÃO pergunte se pode' in open(PS.__file__, encoding='utf-8').read())
 # 2 · o vigia: pede ao PC, espera e fala o que a sessão achou
@@ -32,8 +32,8 @@ res = lambda raiz, p: RES.get(p['id'])
 th = threading.Thread(target=V.chama_olho, args=({'sessao': 'ESBOCO', 'tarefa': 'contar as telas'}, 'Argus, quantas telas?', FALAS.append),
                       kwargs=dict(log=lambda t: None, pede=pede, resultado=res, raiz='/x', espera=0.05, prazo=5)); th.start()
 time.sleep(0.2); RES['esboco-1208-190000-001'] = {'estado': 'rodando'}; time.sleep(0.2)
-caso('o pedido foi ao olho–PC da ESBOCO, com a pergunta do dono, sem mudar nada, pedindo a linha "PARA O DONO"', PED and PED[0][0] == 'ESBOCO' and PED[0][2] == 'ARGUS'
-     and 'quantas telas' in PED[0][1] and 'NÃO mude nada' in PED[0][1] and 'PARA O DONO' in PED[0][1], PED)
+caso('o pedido foi ao olho–PC da ESBOCO, com a parte dele e a pergunta do dono, pedindo a linha "PARA O DONO"', PED and PED[0][0] == 'ESBOCO' and PED[0][2] == 'ARGUS'
+     and 'quantas telas' in PED[0][1] and 'contar as telas' in PED[0][1] and 'PARA O DONO' in PED[0][1], PED)
 caso('enquanto a sessão trabalha, o Argus não fala pela metade', FALAS == [], FALAS)
 RES['esboco-1208-190000-001'] = {'estado': 'pronto', 'resumo': 'Li o mapa.\n\nPARA O DONO: São 58 telas aprovadas (docs/APP-MAPA.md §2).'}
 th.join(3)
@@ -85,8 +85,8 @@ FALAS.clear(); V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-
 pm = V.pedido_do_olho(PEDIU[0], 'Argus, corrige o alinhamento da tela de Peças', 'mesa') if PEDIU else ''
 caso('o cérebro escolheu a última ferramenta: a sessão ARGUS recebe a ordem de fazer, na mesa', PEDIU and PEDIU[0]['sessao'] == 'ARGUS' and 'ORDEM DE FAZER' in pm and 'na mesa' in pm, (PEDIU, pm))
 pc = V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'x'}, 'corrige isso', 'chat', ' FOTO: f.jpg.')
-caso('no chat, o mesmo pedido (com a foto junto); um olho continua recebendo o pedido do FATO', 'no chat' in pc and 'FOTO: f.jpg' in pc
-     and 'NÃO mude nada' in V.pedido_do_olho({'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'quantas telas?', 'chat'), pc)
+caso('no chat, o mesmo pedido (com a foto junto); um olho recebe a parte que o Argus lhe passou', 'no chat' in pc and 'FOTO: f.jpg' in pc
+     and 'esta parte: contar' in V.pedido_do_olho({'sessao': 'ESBOCO', 'tarefa': 'contar'}, 'quantas telas?', 'chat'), pc)
 r = com_resposta({'resposta': 'Recebido, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'argus', 'tarefa': 'corrigir o alinhamento'}})
 escada.soma = _soma
 caso('a conversa aceita a sessão ARGUS no "chama" (a última ferramenta)', r['chama'] == {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento'}, r)
