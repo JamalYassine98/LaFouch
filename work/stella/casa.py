@@ -44,16 +44,20 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
 OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
-APELIDOS = {'IDEIAS': 'ESBOCO',   # "Ideias" chama a ESBOCO (dono 11/12 18:07)
-            'TRACO': 'ESBOCO', 'OBRA': 'APP', 'VITRINE': 'SITE', 'COFRE': 'NUVEM', 'OFICINA': 'PC', 'ATALHO': 'AJUDANTE',   # os nomes que se veem (dono 15/12 02:25): chamam o mesmo olho
-            'ARAUTO': 'IDEIAS'}   # o 8º, o olho que conversa com o dono: por dentro é a vaga IDEIAS da sala (ainda sem ofício: não é sessão)
-SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
-# mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
-# é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.
+# OS 8 OLHOS COM O NOME QUE SE VÊ, NUM LUGAR SÓ DA CASA (dono 15/12 02:25 "Gostei de todos"; 03:51 "assim fica tudo em um unico lugar") —
+# a mesma lista, na mesma ordem, da sala do app (SA_NOMES, src/89a-sala-argus.js): o nome de dentro (as regras da nuvem, os ramos, o
+# status) e o que se vê. O 7º é o olho que conversa com o dono: por dentro é a vaga IDEIAS da sala (ainda sem ofício: não é sessão).
+OLHOS_NOMES = (('ESBOCO', 'Traço'), ('APP', 'Obra'), ('SITE', 'Vitrine'), ('NUVEM', 'Cofre'), ('PC', 'Oficina'), ('RETRATOS', 'Retratos'),
+               ('IDEIAS', 'Arauto'), ('AJUDANTE', 'Atalho'))
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata
     return ''.join(c for c in unicodedata.normalize('NFD', str(t or '')) if unicodedata.category(c) != 'Mn')
+# os nomes que CHAMAM um olho além do de dentro: o que se vê (da lista acima) e "Ideias", o apelido antigo da ESBOCO (dono 11/12 18:07)
+APELIDOS = dict({'IDEIAS': 'ESBOCO'}, **{sem_acento(n).upper(): i for i, n in OLHOS_NOMES if sem_acento(n).upper() != i})
+SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
+# mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
+# é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.
 def olho(nome):
     """o nome de uma sessão como foi dito ou escrito ("Esboço", "esboco", "Ideias") → o papel dela (ESBOCO). UM lugar só: sem acento, em
     maiúsculas, com o apelido (11/12 22:02: o motor escreveu "Esboço", o "ESBOÇO" não estava nos OLHOS e o recado se perdeu calado)."""
