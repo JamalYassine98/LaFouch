@@ -208,6 +208,11 @@ A receita completa, com 13 passos, está em `intelecto/RECEITA-DE-AULA.md`. O es
 ---
 
 **9. O FORMULÁRIO DO BOM ATENDIMENTO (dono 15/12 14:40) é agora o mapa de toda a escada do atendimento:** `FORMULARIO-DO-ATENDIMENTO.md` (os 10 padrões, os 13 campos, as 7 receitas, quem decide o quê, o método por campo e o que só o dono define). Ensinar na ordem dele; o material antes da aula. Resultados de 15/12 (leitura): aula 1 montar a fala 5/6 e a paralela 4/6; contexto 03 já disse e falta 3/8 (raiz: falta o "precisa de" por situação).
+**10. O CICLO DO INTELECTO (ideia do dono 15/12 15:37, ainda para elaborar com outra sessão — NADA implementado):** o Intelecto tem as duas funções, ENTENDER e MONTAR a fala, mas só UMA decisão, no entender.
+- **Entendeu** (achou a interpretação e as palavras na memória) → ele mesmo monta a fala. A escada não é chamada. Quando só o entender basta (ação no app, ex. "Argus, toque em Ajustes"), não há fala.
+- **Não conseguiu interpretar, ou entendeu mas não achou as palavras** → sobe a escada (Groq → Haiku → Sonnet) levando a interpretação já pronta; a escada gera a fala e ela **entra na memória de todo jeito**, ligada à interpretação. Na próxima vez ele monta sozinho: é o ciclo que alimenta a memória e gasta IA paga só uma vez por situação.
+- **Trava sugerida (não decidida):** a fala gerada entra como candidata e serve já; só vira fala fixa depois de lida (professor ou dono em lote), para uma frase torta não se repetir para todos os clientes. O dono decide quem aprova.
+- **Para a escola:** a nota do entender passa a incluir "reconhecer que não entendeu" (dizer em vez de chutar); a aula montar-frase cobra "só monta quando achou as palavras". Campo 10 (confiança) do FORMULÁRIO vira o sinal único "achei as palavras?". **Não conferido no código:** como a escada de hoje trata o menor/maior.
 
 ## 11. O que falta na grade
 
