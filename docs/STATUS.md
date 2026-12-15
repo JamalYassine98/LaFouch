@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o circuito de como o código deve ficar (nasce do código + o plano) | work/esbocos/sessoes-potenciadas/hoje_gera.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito de como o código deve ficar (nasce do código + o plano)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/hoje_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797360435.9183915,
