@@ -394,7 +394,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     `paralela`: a prova é a do campo "paralela". `super_n`: SUPER TESTE — N frases novas geradas por moldes (escola/supergerar.py), gabarito certo por
     construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
     Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
-    lg = {'portugues': 'pt', 'espanhol': 'es'}[materia]
+    lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
     A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
@@ -668,10 +668,11 @@ if __name__ == '__main__':
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['gerador']: gerador(); sys.exit()
     if a[:1] == ['aula']:
-        mat = next((x for x in a[1:] if x in ('portugues', 'espanhol')), None)
-        if not mat: sys.exit('uso: treina.py aula <portugues|espanhol> [NN] [paralela|paralela2…] [super [N]]')
+        materias = sorted(os.path.basename(d) for d in glob.glob(casa.escola('intelecto', 'base', '*')) if os.path.isdir(d))   # cada pasta de base/ é uma matéria
+        mat = next((x for x in a[1:] if x in materias), None)
+        if not mat: sys.exit('uso: treina.py aula <%s> [NN] [paralela|paralela2…] [super [N]]' % '|'.join(materias))
         ns = next((int(a[k + 1]) for k in range(len(a) - 1) if a[k] == 'super' and a[k + 1].isdigit()), 5000) if 'super' in a else 0
-        nome = next((x for k, x in enumerate(a[1:], 1) if x not in ('portugues', 'espanhol', 'super') and not x.startswith('paralela') and not (k and a[k - 1] == 'super')), '')
+        nome = next((x for k, x in enumerate(a[1:], 1) if x not in materias and x != 'super' and not x.startswith('paralela') and not (k and a[k - 1] == 'super')), '')
         aula(mat, nome, paralela=next((x for x in a if x.startswith('paralela')), False), super_n=ns); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)

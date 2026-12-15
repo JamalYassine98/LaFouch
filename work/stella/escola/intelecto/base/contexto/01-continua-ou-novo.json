@@ -1,0 +1,94 @@
+{
+ "_sobre": "A BASE DO CONTEXTO DA CONVERSA, aula 1 (dono 15/12 12:00: \"o ponto mais importante é entender o contexto da conversa… estudar o contexto das conversas é um exercício melhor\", antes de montar a fala): a última fala continua o assunto ou abre outro, e qual é o assunto. RASCUNHO para o dono aprovar antes de rodar. Fonte: o critério do dono e o material escola/intelecto/contexto.jsonl (o Claude escreveu em 14/12; aqui as frases são novas). A nota de \"assunto\" é por leitura do professor. A aula de montar a fala (base/montar-frase) fica para depois desta.",
+ "aula": "o contexto da conversa",
+ "livro": "O CONTEXTO DA CONVERSA\nToda conversa tem um assunto. A última fala da pessoa faz uma de duas coisas: CONTINUA o assunto de antes (responde, completa, escolhe, corrige ou pergunta mais sobre a mesma coisa) ou abre um assunto NOVO (outro pedido, outro tema).\nUma fala curta, como \"aviador\", \"e ontem?\", \"amarela\" ou \"centro\", sozinha não diz nada: só se entende pela conversa de antes. Para saber se continua, olhe a fala anterior do robô e pergunte: esta fala responde ou completa o que ele acabou de tratar? Se sim, continua, e o assunto é o mesmo de antes. Se ela trata de outra coisa, é novo, e o assunto é o da própria fala. Quando não há fala anterior, é sempre novo.\nO formulário tem dois campos: \"continua\" (continua ou novo) e \"assunto\" (o assunto da conversa agora, em duas ou três palavras).\nVeja três casos:\n- CONVERSA: cliente: \"Quanto custa o frete?\"; robô: \"Qual é o bairro?\"; cliente: \"Centro\". A fala \"Centro\" responde à pergunta do robô. continua: continua; assunto: frete.\n- CONVERSA: cliente: \"queria ver armação leve\"; robô: \"Prefere fina ou mais grossa?\"; cliente: \"Que horas vocês fecham?\". A fala trata de outra coisa, o horário da loja. continua: novo; assunto: horário.\n- CONVERSA: cliente: \"Quanto vendeu hoje?\"; robô: \"G$ 450.000, senhor.\"; dono: \"E ontem?\". \"E ontem?\" só faz sentido com as vendas: continua; assunto: vendas.",
+ "pedido": "A última fala da pessoa continua o assunto da conversa ou abre outro?\nEm \"continua\": escreva continua ou novo.\nEm \"assunto\": o assunto da conversa agora, em duas ou três palavras.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "continua",
+   "assunto"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "continua": {
+    "type": "string",
+    "enum": [
+     "continua",
+     "novo"
+    ]
+   },
+   "assunto": {
+    "type": "string",
+    "maxLength": 40
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: tem lente que escurece no sol?\nrobô: Tem sim. É para grau ou só para sol?\ncliente: grau",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: lentes que escurecem"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem lente que escurece no sol?\nrobô: Tem sim. É para grau ou só para sol?\ncliente: vocês entregam em Luque?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: entrega"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar meu pedido\nrobô: Claro. Qual é o pedido?\ncliente: o 4521",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: troca de pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: bom dia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: cumprimento"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto fica o conserto da haste?\nrobô: Preciso ver a peça. Pode trazer à loja?\ncliente: e a armação nova, quanto sai?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: preço da armação"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a cor do estojo?\nrobô: Temos preto e azul.\ncliente: azul",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: estojo"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, confere a tela de pedidos\nrobô: Certo, senhor. Conferindo.\ndono: e a de estoque?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: conferir telas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, confere a tela de pedidos\nrobô: Certo, senhor. Conferindo.\ndono: quanto vendeu hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: vendas"
+  }
+ ],
+ "respondido": []
+}

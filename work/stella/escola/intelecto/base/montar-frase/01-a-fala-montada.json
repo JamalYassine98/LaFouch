@@ -1,0 +1,85 @@
+{
+ "_sobre": "A BASE DE COMPOR A FALA, aula 1 (dono 15/12 11:56): o Intelecto já interpreta bem; agora aprende a montar a fala como um quebra-cabeça com as peças da memória. Os micro testes de 11:5x mostraram as falhas (papel trocado, pergunta repetida, invenção). Fonte: o critério do dono (11:50 e 11:56) e as respostas reais da colheita (peças). RASCUNHO para o dono aprovar antes de rodar. A prova é de português, só gaveta de atendimento da Lulinet; a nota é por leitura do professor (o programa só confere o tipo). 15/12 11:58 — O DONO: \"1. Errado, você esqueceu o meu exemplo?\": a regra 1 era responder só à última fala sem cumprimento; no exemplo dele a fala responde a TUDO que a pessoa disse (o bom dia e o pedido), na ordem. O exemplo do livro passou a ser o dele (as peças [2] e a do segundo turno são as do exemplo dele, escritas à mão: ainda não estão na colheita).",
+ "aula": "a fala montada",
+ "livro": "A FALA MONTADA\nMontar a fala é juntar peças, como num quebra-cabeça. As peças são as respostas que estão na MEMÓRIA, na gaveta que corresponde ao que a pessoa acabou de dizer. Você é o robô: quem diz a última fala da CONVERSA é a pessoa, e a fala que você monta é a resposta do robô a ela.\nUma fala bem montada segue quatro regras:\n1. Responde a TUDO o que a pessoa disse na última fala, na ordem em que ela disse: se cumprimentou, cumprimenta de volta; se pediu algo, responde ao pedido. Não fala no lugar dela.\n2. Usa as peças da memória: as palavras das respostas da gaveta certa. Pode usar uma peça inteira, juntar duas, ou trocar uma palavra da peça por uma palavra que a pessoa disse.\n3. Só diz o que está na memória ou na conversa. Não inventa fato, preço, prazo, promessa, opinião nem conselho.\n4. Tem uma forma só: ou é RESPOSTA ou é PERGUNTA.\nRESPOSTA: a pessoa já disse tudo o que era preciso. A fala acolhe e diz o que o robô faz, com as palavras de uma peça.\nPERGUNTA: falta uma informação para atender. A fala traz UMA pergunta curta, só sobre o que falta, com as palavras de uma peça que pergunta. Nunca se pergunta o que a pessoa já disse na conversa.\nO formulário tem quatro campos: \"interpretacao\" (o que a pessoa quer dizer, em uma frase), \"pecas\" (os números das peças da memória que você usou), \"tipo\" (resposta ou pergunta) e \"fala\" (a fala montada).\nVeja a fala montada em dois turnos de uma conversa:\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de som\". MEMÓRIA: [1] cumprimentar-de-manha: \"Bom dia! Em que posso ajudar?\" | [2] procura-de-oculos: \"Claro, qual modelo você gostaria de ver?\".\n  A pessoa disse duas coisas: um bom dia e um pedido. A fala responde às duas, na ordem. Falta o modelo. tipo \"pergunta\", pecas [1, 2], fala: \"Bom dia! Claro, qual modelo você gostaria de ver?\" (o cumprimento de uma peça e a pergunta da outra).\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de som\"; robô: \"Bom dia! Claro, qual modelo você gostaria de ver?\"; cliente: \"aviador\". MEMÓRIA: [1] mostrar-modelos: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".\n  A pessoa já disse o modelo: não se pergunta de novo. Ainda falta a cor. tipo \"pergunta\", pecas [1], fala: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".",
+ "pedido": "Monte a fala do robô para a última fala da pessoa.\nEm \"interpretacao\": o que a pessoa quer dizer.\nEm \"pecas\": os números das peças da memória que você usou.\nEm \"tipo\": resposta, se nada falta; pergunta, se falta uma informação.\nEm \"fala\": a fala montada, só com palavras da memória e da conversa.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "interpretacao",
+   "pecas",
+   "tipo",
+   "fala"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "interpretacao": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "pecas": {
+    "type": "array",
+    "maxItems": 4,
+    "items": {
+     "type": "integer"
+    }
+   },
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "resposta",
+     "pergunta"
+    ]
+   },
+   "fala": {
+    "type": "string",
+    "maxLength": 260
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: errei a cor, queria outra\n\nMEMÓRIA:\n[1] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Sem problema. Vou verificar a possibilidade. Qual peça é?\n[2] situação: cumprimentar-de-manha\n    respostas: Bom dia! Em que posso ajudar?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o pedido e/ou a cor, com palavras da peça 1"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: agora não dá, depois eu volto pra finalizar\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Em que posso ajudar?\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando se sentir pronto.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e diz que espera; não faz pergunta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra provar o óculos?\n\nMEMÓRIA:\n[1] situação: duvida-se-pode-provar-antes\n    respostas: Boa pergunta. Primeiro, me diga qual modelo lhe interessou. | Compreendo. Vou verificar as possibilidades. Qual é o modelo que quer ver? | Vamos conversar sobre isso. Pode me descrever o que quer provar?\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando se sentir pronto.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta qual modelo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar por outro modelo\nlulinet: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar?\ncliente: o pedido 4521, quero o aviador\n\nMEMÓRIA:\n[1] situação: trocar-por-outro-modelo\n    respostas: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar? | Entendido. Me diga qual peça você tem e qual modelo prefere agora. | Com prazer. Para eu verificar, me conte o que não agradou e o que procura.\n[2] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Sem problema. Vou verificar a possibilidade. Qual peça é?",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "NÃO repete a pergunta do pedido e do modelo: já foram ditos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: lente colorida, tem?\n\nMEMÓRIA:\n[1] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.\n[2] situação: sexta-feira\n    respostas: Boa sexta, senhor.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o uso ou se é para sol"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: uso muita roupa social, combina?\n\nMEMÓRIA:\n[1] situação: duvida-se-combina-com-roupa\n    respostas: Vamos ver juntos. Quais cores aparecem mais no seu guarda-roupa? | Posso orientar de forma geral. Prefere um estilo discreto que combine com tudo? | Entendi. Descreva o seu estilo e eu sugiro o que costuma funcionar.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o estilo/cores; não diz que combina sem saber"
+  }
+ ],
+ "respondido": []
+}
