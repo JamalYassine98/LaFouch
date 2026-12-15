@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "passagem: a escola e o método de estudo do Intelecto maior",
- "arquivos": [
-  "work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797343801.9569316,
+   "r": "passagem do Intelecto maior escrita (work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md); respostas às 5 dúvidas das aulas 04/06/07 no main; 8 provas esperando o PC voltar"
+  },
   {
    "t": 1797339096.3767567,
    "r": "Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular."
@@ -40,10 +42,6 @@
   {
    "t": 1797333170.9752188,
    "r": "o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar"
-  },
-  {
-   "t": 1797332973.1085908,
-   "r": "o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono"
   }
  ],
  "leu": 1797343640.8707778,
