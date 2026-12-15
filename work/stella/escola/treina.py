@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\LaFouch\Stella\escola\intelecto (casa.pc_escola(materia='intelecto'));
 # na nuvem, STELLA_INTELECTO=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\LaFouch\Stella\cerebro\intelecto
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py gerador (a medida do gerador pequeno, o candidato a Intelecto maior: só mede)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py gerador (a medida do gerador pequeno, o candidato a Intelecto maior: só mede)   ·   treina.py aula [nome] (a rodada pequena da base linguística: o livro aberto, a prova da aula com o gabarito e as dúvidas)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import intelecto, medir
@@ -333,6 +333,89 @@ GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o candidato: a pasta d
 PESOS = ('simples', 'normal', 'pesado', 'muito')   # os pesos da régua da frase (cerebro/intelecto/regua.py). O SENTIMENTO da ficha ainda não tem lista: o dono define (15/12)
 
 
+import contextlib
+
+
+@contextlib.contextmanager
+def _gerador_ligado(log=print, porta=8137):
+    """O GERADOR NA PLACA, num lugar só (a medida e as aulas usam este): liga o llama-server com o arquivo do candidato, espera o modelo carregar
+    e entrega anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor); ao sair, desliga.
+    A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
+    lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
+    Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
+    import subprocess, urllib.request, urllib.error
+    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
+    def placa():
+        try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception: return '?'
+    antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
+    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '8192', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
+                           stdout=saida, stderr=subprocess.STDOUT)
+    def pede(caminho, corpo=None, prazo=120):
+        r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
+        return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
+    def anota(sistema, frase, forma, teto=120):
+        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
+        try:
+            r = pede('/completion', {'prompt': pede('/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True})
+            txt, n = r.get('content') or '', r.get('tokens_predicted')
+        except (urllib.error.URLError, KeyError, ValueError) as e:
+            r = pede('/v1/chat/completions', {'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
+                                              'chat_template_kwargs': {'enable_thinking': False}})
+            m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais = {'pelo_chat': '%s: %s' % (type(e).__name__, e)}
+            if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
+        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+        except ValueError: f = {'ilegivel': txt[:200]}
+        return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
+    try:
+        fim = time.time() + 240
+        while True:   # o modelo carregando na placa
+            try:
+                if pede('/health', prazo=5).get('status') == 'ok': break
+            except Exception: pass
+            if srv.poll() is not None or time.time() > fim: raise RuntimeError('o llama-server não ligou (ver %s)' % saida.name)
+            time.sleep(2)
+        log('o gerador ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
+        yield anota
+    finally:
+        srv.terminate()
+        try: srv.wait(20)
+        except Exception: srv.kill()
+        saida.close()
+
+
+def aula(nome='', log=print):
+    """A RODADA PEQUENA DA BASE LINGUÍSTICA (a metodologia nova, dono 15/12 07:21–07:30: "o método é você mesmo explicar sendo o professor";
+    "primeiro você vai colocar as informações dentro dele — depois ele ao rodar na placa… terá um teste com o gabarito. Se ele tiver dúvidas
+    responda"; "faça rodadas pequenas"). As aulas moram em escola/intelecto/base/NN-<nome>.json, escritas pelo professor: o LIVRO (as regras da
+    língua — português do Brasil e espanhol da América Latina), o PEDIDO, o FORMULÁRIO e a PROVA com o gabarito. LIVRO ABERTO: o gerador
+    carrega os livros de todas as aulas até esta e faz a prova DESTA; no formulário ele pode dizer a DÚVIDA em vez de chutar. O resultado
+    (a nota pelo gabarito, cada resposta e as dúvidas) fica na pasta do candidato, para o professor responder antes da rodada seguinte.
+    Uso: treina.py aula [um pedaço do nome; sem ele, a última]"""
+    A = sorted(glob.glob(casa.escola('intelecto', 'base', '*.json')))
+    ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
+    L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
+    livro = '\n\n'.join(x['livro'] for x in L) + '\n\n' + a['pedido']
+    igual = lambda x, y: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"') == casa.sem_acento(str(y or '').lower()).strip(' .,!?¿¡"')
+    R = []
+    with _gerador_ligado(log) as anota:
+        anota(livro, 'bom dia', a['formulario'], 80)   # a 1ª leitura esquenta (o livro fica lido: cache_prompt)
+        for q in a['prova']:
+            f, seg, n, tm = anota(livro, q['frase'], a['formulario'], 80)
+            certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
+            R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
+            log('%s %.2f s · %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260]))
+    n = len(R) or 1; T = sorted(r['s'] for r in R); campos = sorted({k for r in R for k in r['certo']})
+    res = {'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
+           'por_campo_%': {k: round(100 * sum(r['certo'].get(k, False) for r in R) / n, 1) for k in campos},
+           'por_lingua_%': {lg: round(100 * sum(all(r['certo'].values()) for r in R if r.get('lingua') == lg) / max(1, sum(r.get('lingua') == lg for r in R)), 1) for lg in sorted({r.get('lingua') for r in R})},
+           'duvidas': [{'frase': r['frase'], 'duvida': r['resposta'].get('duvida')} for r in R if str(r['resposta'].get('duvida') or '').strip()],
+           'pensou_em': sum(bool(r['resposta'].get('pensou')) for r in R), 'pelo_chat': sum(bool(r['resposta'].get('pelo_chat')) for r in R),
+           'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None}, 'linhas': R}
+    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s.json' % (os.path.basename(A[ate])[:2], time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('A PROVA DA AULA "%s": ' % a.get('aula') + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
+
+
 def gerador(log=print, por_categoria=4, porta=8137):
     """A MEDIDA DO GERADOR PEQUENO (dono 15/12 05:35 "vamos de gerador pequeno"; 06:05 "Sim"): o candidato a Intelecto maior — um modelo que LÊ
     e INTERPRETA em vez de decorar — lê frases NUNCA VISTAS da colheita (as mesmas guardadas do exame) e preenche a FICHA da frase (o plano de
@@ -340,7 +423,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
     escreve resposta. Conta: a categoria certa (o gabarito é a da colheita) e o TEMPO de cada frase na placa. O Intelecto de hoje lê as
     MESMAS frases (a categoria da gaveta mais perto, com e sem a régua da dúvida), para comparar. Só mede: nada vai ao cérebro.
     O programa que roda o arquivo é o llama.cpp (casa.pc_ferramenta('intelecto', 'llama-cpp'): uma pasta, sem instalar). Uso: treina.py gerador"""
-    import subprocess, urllib.request, numpy as np
+    import numpy as np
     tr, G, prova = material('pt'); rnd = random.Random(7); por = collections.defaultdict(list)
     for g, of, j in prova: por[tr[g][0].get('categoria')].append((g, of, j))
     CAT = sorted(c for c in por if c)
@@ -351,44 +434,15 @@ def gerador(log=print, por_categoria=4, porta=8137):
         'pedacos': {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'object', 'required': ['categoria', 'sobre'], 'additionalProperties': False,
                     'properties': {'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string', 'maxLength': 60}}}},
         'peso': {'type': 'string', 'enum': list(PESOS)}}}
-    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
-    def placa():
-        try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
-        except Exception: return '?'
-    antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '4096', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
-                           stdout=saida, stderr=subprocess.STDOUT)
-    def pede(caminho, corpo=None, prazo=120):
-        r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
-        return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
-    def le(frase):
-        """→ (a ficha, os segundos, os pedaços escritos, os tempos do servidor). A saída TRAVADA no formulário; o que ele PENSOU antes de anotar
-        (o modo de pensar do modelo, num canal à parte) fica na ficha ('pensou'): é tempo gasto, e a medida conta em quantas frases aconteceu"""
-        t0 = time.time()
-        r = pede('/v1/chat/completions', {'messages': [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}], 'temperature': 0, 'max_tokens': 600,
-                                          'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma}, 'chat_template_kwargs': {'enable_thinking': False}})
-        c = r['choices'][0]; m = c['message']; txt = m.get('content') or ''
-        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-        except ValueError: f = {'ilegivel': txt[:200], 'parou': c.get('finish_reason')}
-        if m.get('reasoning_content'): f['pensou'] = str(m['reasoning_content'])[:3000]
-        return f, round(time.time() - t0, 3), (r.get('usage') or {}).get('completion_tokens'), r.get('timings') or {}
-    R = []
-    try:
-        fim = time.time() + 240
-        while True:   # o modelo carregando na placa
-            try:
-                if pede('/health', prazo=5).get('status') == 'ok': break
-            except Exception: pass
-            if srv.poll() is not None or time.time() > fim: raise RuntimeError('o llama-server não ligou (ver %s)' % saida.name)
-            time.sleep(2)
-        log('o gerador ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
+    pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'); R = []
+    with _gerador_ligado(log, porta) as anota:
         L = intelecto.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
-        le('bom dia')   # a 1ª leitura esquenta
+        anota(sistema, 'bom dia', forma)   # a 1ª leitura esquenta
         reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
         for g, of, j, *q in [(g, of, j) for g, of, j in P] + reais:
             x = tr[g][0] if g else {}; robo = casa.ROBOS[0] if of == casa.TODOS else of; quem = q[0] if q else ('cliente' if x.get('para') == 'cliente' else 'dono')
             frase = j.replace('{robo}', robo.capitalize()).strip(' ,')
-            f, seg, n, tm = le(frase)
+            f, seg, n, tm = anota(sistema, frase, forma, 600)
             linha = {'frase': frase, 'robo': robo, 'quem': quem, 'categoria': x.get('categoria'), 'situacao': x.get('situacao'), 'ficha': f, 's': seg, 'pedacos_escritos': n,
                      'ms_ler': tm.get('prompt_ms'), 'ms_escrever': tm.get('predicted_ms')}
             if g and V is not None:   # o Intelecto de hoje na MESMA frase: a categoria da gaveta mais perto, e se a régua deixava dizer
@@ -396,11 +450,6 @@ def gerador(log=print, por_categoria=4, porta=8137):
                 hoje = tr.get(str(V['nomes'][i[0]]), ({},))[0].get('categoria')
                 linha.update(hoje=hoje, hoje_certeza=bool(s[i[0]] >= Rg['minimo'] and s[i[0]] - s[i[1]] >= Rg['margem']))
             R.append(linha); log('%.2f s · %s · %s → %s' % (seg, frase[:60], x.get('categoria') or '—', json.dumps(f, ensure_ascii=False)[:200]))
-    finally:
-        srv.terminate()
-        try: srv.wait(20)
-        except Exception: srv.kill()
-        saida.close()
     M = [r for r in R if r['categoria']]; n = len(M) or 1; T = sorted(r['s'] for r in R)
     peds = lambda r: [p for p in (r['ficha'].get('pedacos') or []) if isinstance(p, dict)]; cats = lambda r: [p.get('categoria') for p in peds(r)]
     S = [(casa.sem_acento(str(p.get('sobre') or '').lower()), casa.sem_acento(r['frase'].lower())) for r in R for p in peds(r) if str(p.get('sobre') or '').strip()]
@@ -582,6 +631,7 @@ if __name__ == '__main__':
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['gerador']: gerador(); sys.exit()
+    if a[:1] == ['aula']: aula(a[1] if len(a) > 1 else ''); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
     if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()

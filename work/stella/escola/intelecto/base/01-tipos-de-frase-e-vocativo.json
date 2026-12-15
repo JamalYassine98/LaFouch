@@ -1,0 +1,180 @@
+{
+ "_sobre": "A BASE LINGUÍSTICA do Intelecto, aula 1 (dono 15/12 07:21–07:30): o LIVRO que ele carrega aberto, o PEDIDO (o que fazer com a frase), o FORMULÁRIO (a saída travada) e a PROVA DA AULA com o gabarito, escritos pelo professor (o Claude). Roda por treina.py aula. As dúvidas que ele disser voltam ao professor, e a resposta entra no livro antes da rodada seguinte.",
+ "aula": "os tipos de frase e o vocativo",
+ "livro": "O TIPO DA FRASE (português do Brasil)\nToda frase é de um só destes quatro tipos. Decida nesta ordem e pare na primeira regra que servir:\n1. interrogativa: a frase pergunta. Sinais: termina com \"?\"; ou, sem \"?\", começa com palavra de pergunta (quem, o que, que, qual, quais, quando, onde, cadê, como, quanto, quantos, por que, será que) e pede uma informação. O pedido feito em forma de pergunta (\"pode abrir a tela?\") é interrogativa.\n2. imperativa: a frase manda ou pede que quem ouve faça algo. Sinal: o verbo principal está no imperativo, dirigido a quem ouve (toque, toca, abra, abre, mostre, mostra, me mostra, confira, confere, me leva, espera, para). Vale com \"!\" ou sem.\n3. exclamativa: a frase exprime emoção (surpresa, alegria, raiva, admiração) e não manda nada. Sinais: termina com \"!\"; ou começa com \"que\" ou \"como\" de admiração (\"que lindo\", \"como demorou\").\n4. declarativa: a frase afirma ou nega algo. É todo o resto, com \".\" ou sem pontuação.\n\nEL TIPO DE LA FRASE (español de América Latina)\nToda frase es de uno solo de estos cuatro tipos. Decida en este orden y pare en la primera regla que sirva:\n1. interrogativa: la frase pregunta. Señales: va entre \"¿\" y \"?\" o termina con \"?\"; o, sin signos, empieza con palabra de pregunta (quién, qué, cuál, cuáles, cuándo, dónde, cómo, cuánto, cuántos, por qué) y pide una información. El pedido hecho en forma de pregunta (\"¿podés abrir la pantalla?\") es interrogativa.\n2. imperativa: la frase manda o pide que quien escucha haga algo. Señal: el verbo principal está en imperativo, dirigido a quien escucha, con tú, usted o vos (toca, toque, tocá, abre, abra, abrí, muestra, muéstrame, mostrame, espera, esperá, andá). Vale con \"!\" o sin él.\n3. exclamativa: la frase expresa emoción y no manda nada. Señales: va entre \"¡\" y \"!\" o termina con \"!\"; o empieza con \"qué\" o \"cómo\" de admiración (\"qué lindo\").\n4. declarativa: la frase afirma o niega algo. Es todo lo demás.\n\nO VOCATIVO (nas duas línguas)\nO vocativo é a palavra ou o nome com que a frase CHAMA quem ouve. Ele não faz parte do que se diz sobre o assunto. Sinais: vem separado por vírgula no começo, no meio ou no fim (\"Argus, abre a tela\" · \"abre a tela, Argus\" · \"olha, senhor, chegou\"); em mensagem escrita depressa pode vir no começo sem vírgula, antes de um verbo no imperativo (\"Argus abre a tela\"). Um nome que é o sujeito da frase NÃO é vocativo: em \"o Argus abriu a tela\" ninguém é chamado.",
+ "pedido": "Aplique as regras acima à frase e preencha o formulário. Em \"tipo\": o tipo da frase. Em \"vocativo\": copie só a palavra ou o nome que chama quem ouve, como está na frase; se a frase não chama ninguém, deixe \"\". Em \"duvida\": se as regras decidem, deixe \"\"; se não decidem, escreva em poucas palavras o que faltou saber.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "tipo",
+   "vocativo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "interrogativa",
+     "imperativa",
+     "exclamativa",
+     "declarativa"
+    ]
+   },
+   "vocativo": {
+    "type": "string",
+    "maxLength": 40
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Argus, toque em Ajustes",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "imperativa",
+    "vocativo": "Argus"
+   }
+  },
+  {
+   "frase": "quanto custa a armação redonda?",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "o pedido chegou ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "declarativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "que óculos lindo!",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "exclamativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "abre a tela de estoque, Titan",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "imperativa",
+    "vocativo": "Titan"
+   }
+  },
+  {
+   "frase": "cadê o relatório de hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "senhor, a entrega atrasou",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "declarativa",
+    "vocativo": "senhor"
+   }
+  },
+  {
+   "frase": "Pode abrir os Ajustes?",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "o Argus conferiu a tela",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "declarativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "Lulinet me mostra os modelos de sol",
+   "lingua": "pt",
+   "gabarito": {
+    "tipo": "imperativa",
+    "vocativo": "Lulinet"
+   }
+  },
+  {
+   "frase": "Argus, abrí la pantalla de ajustes",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "imperativa",
+    "vocativo": "Argus"
+   }
+  },
+  {
+   "frase": "¿cuánto sale el armazón negro?",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "el pedido llegó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "declarativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "¡qué lindos anteojos!",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "exclamativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "mostrame los modelos de sol, Lulinet",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "imperativa",
+    "vocativo": "Lulinet"
+   }
+  },
+  {
+   "frase": "señor, la entrega se atrasó",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "declarativa",
+    "vocativo": "señor"
+   }
+  },
+  {
+   "frase": "dónde está el informe de hoy",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  },
+  {
+   "frase": "¿Podés abrir los ajustes?",
+   "lingua": "es",
+   "gabarito": {
+    "tipo": "interrogativa",
+    "vocativo": ""
+   }
+  }
+ ]
+}
