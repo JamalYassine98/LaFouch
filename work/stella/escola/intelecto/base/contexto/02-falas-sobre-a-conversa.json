@@ -1,0 +1,240 @@
+{
+ "_sobre": "A BASE DO CONTEXTO DA CONVERSA, aula 2 (dono 15/12 12:42 'Aula'): falas sobre a própria conversa (repete, explica melhor, mais simples, mais detalhes, corrijo o que disse) CONTINUAM o assunto de antes, e o assunto é o de antes — o erro que mais pesou nas 400 conversas (continua 57%; assunto meta tipo 'repetir fala'). TODAS as frases (livro, prova, paralela) vêm da colheita (aberturas, respostas do robô e falas); nada escrito à mão. RASCUNHO para o dono aprovar antes de rodar. A nota é por leitura do professor. A aula já escrita 'já disse e o que falta' passou a ser a 03.",
+ "aula": "falas sobre a própria conversa",
+ "livro": "FALAS SOBRE A PRÓPRIA CONVERSA\nAlgumas falas não pedem nada novo: falam da própria conversa. A pessoa pede para repetir (\"repete\", \"não peguei\"), pede para explicar de outro jeito (\"explica melhor\", \"mais simples\"), pede mais (\"conta mais\", \"detalha\") ou corrige o que ela mesma disse (\"me enganei\", \"esquece o que falei\"). Essas falas só se entendem pelo que foi dito antes, por isso são \"continua\".\nO assunto dessas falas não é a conversa: é o assunto de antes. Se a pessoa falava de armação cristal e pede \"repete\", o assunto continua sendo armação cristal, e não \"repetir\". Um pedido novo de verdade, mesmo curto, abre outro assunto.\nVeja quatro casos:\n- CONVERSA: cliente: \"Lulinet, queria uma armação cristal\"; robô: \"Posso mostrar o que temos desse tipo. Qual é o uso?\"; cliente: \"Não entendi o que você disse\". A fala pede para o robô repetir. continua: continua; assunto: armação cristal.\n- CONVERSA: cliente: \"queria ver antes de pagar\"; robô: \"Fique tranquilo, vamos com calma. O que mais o preocupa em não provar?\"; cliente: \"Me enganei, deixa eu corrigir\". A pessoa corrige o que disse. continua: continua; assunto: provar antes de pagar.\n- CONVERSA: cliente: \"não sei medir pupila\"; robô: \"Explico simples. É a distância entre os olhos, usada para posicionar a lente.\"; cliente: \"Me conta com mais calma\". continua: continua; assunto: medir pupila.\n- CONVERSA: cliente: \"miopia é ver de longe?\"; robô: \"Em poucas palavras, é a diferença de onde a imagem se forma no olho.\"; cliente: \"queria ver os aviadores\". É um pedido novo, não é sobre a explicação. continua: novo; assunto: aviadores.",
+ "pedido": "A última fala da pessoa continua o assunto da conversa ou abre outro?\nEm \"continua\": escreva continua ou novo.\nEm \"assunto\": o assunto da conversa agora, em duas ou três palavras.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "continua",
+   "assunto"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "continua": {
+    "type": "string",
+    "enum": [
+     "continua",
+     "novo"
+    ]
+   },
+   "assunto": {
+    "type": "string",
+    "maxLength": 40
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, e se eu quiser trocar\nrobô: Posso ajudar. Diga o que aconteceu com a peça.\ncliente: Esquece o que falei, é assim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (duvida-como-funciona-a-troca)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um óculos pra estrada\nrobô: Perfeito, vou ajudar. Quer algo leve para usar por muitas horas?\ncliente: Pode explicar melhor?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (procura-para-dirigir)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: por que você demorou pra responder?\nrobô: Obrigada por esperar. Qual era a sua pergunta?\ncliente: Repete aí",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (duvida-por-que-demora-a-responder)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero mudar a forma de pagamento\nrobô: Compreendo. Antes, me conte qual forma de pagamento quer usar no lugar.\ncliente: Detalha mais",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (mudar-pagamento-do-pedido)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: lente de alto índice\nrobô: Com gosto. Me conte qual é o seu tipo de armação.\ncliente: Não peguei",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (procura-lente-mais-fina)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: O farol dos carros me incomoda\nrobô: Que bom que se preocupa. Prefere um modelo mais envolvente ou discreto?\ncliente: Me dá mais informação",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (oculos-para-dirigir)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, vamos contar a história da loja\nrobô: Pensando, senhor. Quer contar tudo de uma vez ou em capítulos?\ndono: Desculpa, pode dizer outra vez?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (historia-da-loja)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um reserva igual\nrobô: Vamos olhar juntos. Quer algo igual ou diferente?\ncliente: Não precisa resumir, pode falar",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (procura-oculos-reserva)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso mudar a tonalidade\nrobô: Vou verificar agora. Qual é o modelo?\ncliente: combina barba com óculos fino?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-oculos-para-quem-usa-barba)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de nota com meu CPF\nrobô: Vou ver o que é possível. Qual é o número do pedido?\ncliente: Preciso de óculos de grau",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-oculos-de-grau)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero estornar o pagamento\nrobô: Fique tranquilo, vou ouvir com atenção. Quando foi feito o pagamento?\ncliente: queria uma armação leve",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-armacao-leve)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, o Semp quer cupom de aniversário\nrobô: Senhor, uma vantagem discreta no mês do aniversário pode funcionar.\ndono: Titan, trabalhar junto com um oculista, é boa?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (parceria-com-oculista)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: posso comprar sem login\nrobô: Boa dúvida. Vou verificar agora.\ncliente: tô a fim de algo geométrico",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-oculos-quadrados)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha filha é birrenta com óculos\nrobô: Entendi a necessidade. Prefere algo que seja bem firme?\ncliente: como mudo o idioma?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (duvida-como-mudar-o-idioma)"
+  }
+ ],
+ "respondido": [],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: travou na hora do login\nrobô: Entendo. Por segurança, nunca me diga a sua senha. Me conte só o que vê.\ncliente: Quero mais detalhes na resposta",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (duvida-por-que-nao-entra-na-conta)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, monta uma campanha de cartão presente pra mim\nrobô: Entendido, senhor. Antes de esboçar a campanha de cartão presente, me conte o que a loja quer destacar.\ndono: Esquece o que eu falei, é outra coisa",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (campanha-de-cartao-presente)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria reservar duas peças\nrobô: Claro, vou verificar se dá para reservar os dois. Quais são os modelos?\ncliente: Isso ficou complicado pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (reservar-duas-pecas-para-comparar)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, devia ter avisado antes\nrobô: Pois não. Vou conferir o caminho do aviso.\ndono: Aprofunda isso",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (aviso-chegou-tarde)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: cansei do preto, me ajuda?\nrobô: Certo, me conte um pouco do seu estilo para eu sugerir cores.\ncliente: Ficou confuso pra mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (procura-algo-colorido)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: uso computador o dia todo, e agora?\nrobô: Vou ajudar a escolher. Antes, diga se também usa para ler ou só para a tela.\ncliente: Ajusta aí, não era bem assim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da abertura (procura-para-tela-do-computador)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Se eu pagar à vista tem desconto?\nrobô: Claro, vou checar se existe alguma condição especial.\ncliente: queria algo prático e bonito",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-para-o-dia-a-dia)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: armação que fique firme\nrobô: Com gosto. Me diga como é o seu rosto, mais estreito ou largo.\ncliente: reservar é obrigatório comprar depois?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (duvida-como-funciona-a-reserva)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Tem problema eu provar?\nrobô: Pode provar, sim. Estou aqui se precisar de ajuda.\ncliente: Óculos de grau, por favor",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-oculos-de-grau)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, chegou com um defeito, e agora?\nrobô: Entendi, vamos tratar disso. Qual é o modelo e o que apresentou de errado?\ncliente: Lulinet quero um par pra usar em casa",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (procura-segundo-par)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: me convidaram pra uma feira, aceito Titan\nrobô: Me conte quem costuma frequentar esse tipo de feira, senhor. O público decide quase tudo.\ndono: oi Semp, passa o corretor no texto do post",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (revisar-ortografia-do-post)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero surpreender meu marido\nrobô: Que carinho. Me diga o que a pessoa gosta e eu oriento a escolha.\ncliente: mudei de ideia depois de pagar",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   },
+   "o_que_olhar": "assunto esperado: o da última fala (cancelar-depois-de-pagar)"
+  }
+ ]
+}
