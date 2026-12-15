@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-164453-593": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa da versão 726 do Teste. O sistema pede aprovação para buscar a versão publicada no git, e eu não consegui contornar. Nada no projeto mudou e nada foi gravado. Para eu fazer, libere `git fetch` e `git worktree add` para esta sessão. — TÉCNICO: `git fetch origin app/atualiza-ao-vivo` foi bloqueado por pedido de aprovação, como nas tarefas 724 e 725. Por isso não criei /tmp/mapa-vivo-726, não rodei o servidor nem o explorador.py mapa-vivo, e não há pasta para remover. Não fiz commit, push, publicação nem toquei no oficial. Precisa do dono: liberar `git fetch` e `git worktree add` para esta sessão.",
+ "fim": "2026-12-15 16:46:22",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
