@@ -73,12 +73,16 @@
   // sozinho (tvVolta) — a sala continua viva na nuvem e as sessões nunca saíram. Fechada, vencida ou terminada: nada guardado.
   function tvGuarda() {
     var viva = (TV.estado === 'esperando' || TV.estado === 'testando') && TV.codigo;
-    var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '' } : null;
+    // as ordens JÁ CUMPRIDAS fazem parte da mesa que sobrevive (15/12, achado na mesa ao atualizar para a v724: o "lido" morava só na
+    // memória — o app reiniciava e REFAZIA todas as ordens da sala, uma a uma, inclusive na tela do dono)
+    var novo = viva ? { codigo: TV.codigo, vence: TV.vence, estado: TV.estado, quem: TV.quem || '', lidas: Object.keys(tvLido || {}) } : null;
     if (JSON.stringify(S.tvMesa || null) !== JSON.stringify(novo)) { S.tvMesa = novo; saveSoon(); }
   }
   function tvVolta() {
     var m = S.tvMesa;
     if (!m || !m.codigo || TV.codigo) return;   // a sala diz se ainda vive (a ronda): nenhum relógio daqui
+    // volta sabendo o que já cumpriu; mesa guardada por uma versão de antes (sem a lista) = não sabe: nada do que já está na sala é refeito
+    if (m.lidas) { tvLido = {}; m.lidas.forEach(function (k) { tvLido[k] = 1; }); } else tvLido = null;
     Object.assign(TV, { codigo: m.codigo, vence: m.vence, estado: m.estado, quem: m.quem || '' }); tvFaixa(); chatDesenha();
     tvAnda();   // o celular do dono volta a fazer a ronda da sala (quem está, mensagens, câmeras)
   }
@@ -443,6 +447,7 @@
       tvLeMensagens(cod);
       return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=300').then(function (j) {
         var todas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); o.doc = x.name.split('/').pop(); o.sessao = tvSessao(o.doc); return o; });
+        if (!tvLido) { tvLido = {}; todas.forEach(function (o) { tvLido[o.doc] = 1; }); tvGuarda(); }   // (tvVolta: mesa de antes da lista)
         var ords = todas.filter(function (o) { return !tvLido[o.doc]; })
           .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.doc < b.doc ? -1 : 1; });
         var vai = Promise.resolve();
@@ -452,7 +457,7 @@
             var feitas = Object.keys(tvLido).length;
             tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });
             return tvCumpre(o).then(function (res) {
-              var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; res.id = o.doc;
+              var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
                 if (fim) { tvPara(); tvMuda({ estado: 'terminado', difs: fim.difs, total: fim.total }); return tvPainel({ estado: 'terminada', passo: TV.passo, difs: TV.difs, total: TV.total }); }
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
