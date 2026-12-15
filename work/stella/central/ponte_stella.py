@@ -69,13 +69,34 @@ def novos(robo, tok):
     return out
 
 
+_SINAL = globals().get('_SINAL') or {'erro': None}
+
+
+def sinal(doc, tok, log=print):
+    """O SINAL DA CONVERSA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?"): toda vez que o pedido de
+    uma conversa muda (pegou, o passo, escrevendo, respondeu), quem atende marca a hora em conversas/<robô> do canal ao vivo; o app
+    do dono escuta esse número e SÓ ENTÃO lê o pedido (chat-unico.js) — sem relógio. Vai por fora (uma linha própria, 5 s de prazo):
+    nunca atrasa nem derruba a resposta; cada erro aparece uma vez só no registro."""
+    if doc.get('acao') != 'conversa': return
+    robo = doc.get('para') or ROBO_DA_MAQUINA   # (a conversa pendente guardada antes de 15/12 não levava o 'para': só o Argus conversa)
+    def vai():
+        try:
+            u = '%s/conversas/%s.json?auth=%s' % (casa.canal_vivo(PROJ), robo, tok)
+            urllib.request.urlopen(urllib.request.Request(u, data=b'{".sv":"timestamp"}', method='PUT', headers={'Content-Type': 'application/json'}), timeout=5).read()
+            _SINAL['erro'] = None
+        except Exception as e:
+            m = '%s: %s' % (type(e).__name__, str(e)[:120])
+            if m != _SINAL['erro']: _SINAL['erro'] = m; log('o sinal da conversa não foi (o app só vê a resposta ao voltar à frente): ' + m)
+    threading.Thread(target=vai, daemon=True).start()
+
+
 def pega(doc, tok):
     """PEGA o pedido para si, de uma vez (um de cada, dono 07/12 05:07): marca 'recebido' só se ninguém mexeu nele desde a leitura
     (a versão lida em novos). O PC e a nuvem leem os mesmos pedidos; quem pega primeiro atende — o outro recebe False e passa."""
     w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': 'recebido'}}}, 'updateMask': {'fieldPaths': ['estado']},
          'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
     if doc.get('_versao'): w['currentDocument'] = {'updateTime': doc['_versao']}
-    try: _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok); return True
+    try: _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok); sinal(doc, tok); return True
     except urllib.error.HTTPError as e:
         if e.code in (400, 409, 412): return False   # FAILED_PRECONDITION / ABORTED: outro corpo já pegou
         raise
@@ -86,6 +107,7 @@ def andamento(doc, texto, tok, campo='andamento'):
     mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22), até 2000 letras."""
     w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:2000 if campo == 'escrevendo' else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
+    sinal(doc, tok)
 
 
 def anda_pendentes(CX, tok, log=print):
@@ -109,6 +131,7 @@ def responde(doc, estado, resposta, tok):
          'updateMask': {'fieldPaths': ['estado'] + (['resposta'] if resposta is not None else [])},
          'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
+    sinal(doc, tok)
 
 
 # A CENTRAL (fatia 2, work/esbocos/central-pc/FATIA2-MAQUINAS.md): o PC conta à Central o que faz, em stellaMaquinas/pc — no formato
@@ -689,7 +712,7 @@ def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None):
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {})})   # ja = as falas de quem a ferramenta já resolveu (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {})})   # ja = as falas de quem a ferramenta já resolveu (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 

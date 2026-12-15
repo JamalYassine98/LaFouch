@@ -150,6 +150,7 @@ CONTA = {'pc': 'stella-pc', 'nuvem': 'stella-casa'}   # o crachá de cada máqui
 def conta(onde): return '%s@%s.iam.gserviceaccount.com' % (CONTA[onde], CASA_NUVEM)
 def firestore(projeto): return 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % projeto
 def porta_passe(projeto): return 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REGIAO_NUVEM, projeto)
+def canal_vivo(projeto): return 'https://%s-default-rtdb.firebaseio.com' % projeto   # o Realtime Database do projeto: a presença e o sinal da conversa
 
 LAFOUCH_WIN, LAFOUCH_WSL = 'D:\\LaFouch', '/mnt/d/LaFouch'   # AS PASTAS DO DONO NO PC, num lugar só (dono 14/12 03:29: "D:\LaFouch <- é nesta pasta
 #   que eu colei todas aquelas outras"; antes soltas em C:\Users\jamal; nomes curtos 14/12 03:45): projeto · apks · chaves · pacotes · backups · Stella

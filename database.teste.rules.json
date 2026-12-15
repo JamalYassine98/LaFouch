@@ -16,6 +16,13 @@
           }
         }
       }
+    },
+    "conversas": {
+      ".read": "auth != null && auth.uid === 'uvYpqxPJZjTsSE9SACouW0nZH4d2'",
+      "$robo": {
+        ".write": "auth != null && auth.token.robo === $robo && auth.token.onde.matches(/^(pc|nuvem)$/) && auth.token.ate > now",
+        ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && newData.isNumber() && newData.val() <= now"
+      }
     }
   }
 }

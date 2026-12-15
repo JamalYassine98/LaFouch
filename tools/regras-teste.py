@@ -428,6 +428,16 @@ def presenca():
                 '$outro': {'.validate': False},
             }},
         },
+        # O SINAL DA CONVERSA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?"): conversas/<robô> = a hora
+        # em que uma conversa dele mudou pela última vez (pegou, o passo, escrevendo, respondeu). Quem atende (o robô, no PC ou na nuvem)
+        # grava; o app do dono ESCUTA e só então lê o pedido — sem relógio. Um número só por robô, sempre trocado: nada cresce.
+        'conversas': {
+            '.read': "auth != null && auth.uid === '" + UID_TESTE + "'",
+            '$robo': {
+                '.write': "auth != null && auth.token.robo === $robo && auth.token.onde.matches(/^(" + '|'.join(ONDES_PRESENCA) + ")$/) && auth.token.ate > now",
+                '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && newData.isNumber() && newData.val() <= now',
+            },
+        },
     }}, ensure_ascii=False, indent=2) + '\n'
 
 

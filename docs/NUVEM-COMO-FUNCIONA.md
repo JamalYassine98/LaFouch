@@ -5,6 +5,15 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 
 > Onde parei (troca de conta 29/11): `work/nuvem/CONTINUAR-AQUI.md`. Também: app Android com.lafouch.app.teste no lafouch-teste (`app-android-teste.yml`, segredo GOOGLE_SERVICES_JSON_TESTE).
 
+## O sinal da conversa (15/12/2026, dono 18:01 "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 18:02 "Pode fazer")
+- Canal ao vivo do teste (Realtime Database, o mesmo da presença): `conversas/<robô>` = a hora em que uma conversa do robô mudou pela
+  última vez. Um número por robô, sempre trocado (nada cresce). Regra em `tools/regras-teste.py` (`presenca()` → `database.teste.rules.json`):
+  só o dono lê; só o crachá do próprio robô (pc ou nuvem, dentro do prazo) grava, e só um número ≤ agora.
+- Quem grava: `ponte_stella.sinal(doc, tok)`, chamado num lugar só depois de cada gravação no pedido de conversa (`pega`, `andamento`,
+  `responde`) — vale para o PC e para o corpo na nuvem (o mesmo código). Vai por fora (linha própria, 5 s): nunca atrasa a resposta.
+- Quem escuta: o app do dono (`src/nucleo/chat-unico.js`), que só lê o pedido quando o sinal chega — sem relógio.
+- Publicar a regra: `publicar-nuvem.yml` com `o_que=regras`, `onde=teste` (o PC pode). Nenhuma função nova.
+
 ## Hosting do app (oficial e teste, 08/12)
 - `firebase.json` (só ele tem `hosting`): alvo `app` = lafouch-2f6bd.web.app (oficial) e lafouch-teste.web.app (teste). O `predeploy` roda
   `tools/hosting-montar.py`, que monta `.hosting/` com o `www/` + o APK mais novo do canal + `apk/ultimo.json`; oficial só com `LF_HOSTING_OFICIAL=sim`.
