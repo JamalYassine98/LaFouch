@@ -375,7 +375,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
             r = pede('/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': 160, 'cache_prompt': True}, **corpo)); c = r['choices'][0]; m = c['message']
             txt = m.get('content') or ''
             try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-            except ValueError: f = {'ilegivel': txt[:200], 'vazio': {'parou': c.get('finish_reason'), 'pensou': str(m.get('reasoning_content') or '')[:200], 'chaves': sorted(m)}}
+            except ValueError: f = {'ilegivel': txt[:200], 'vazio': {'parou': c.get('finish_reason'), 'pensou': str(m.get('reasoning_content') or '')[:3000], 'chaves': sorted(m)}}
             return f, r
         f, r = uma({'response_format': {'type': 'json_schema', 'schema': forma}, 'chat_template_kwargs': {'enable_thinking': False}})
         if 'ilegivel' in f:
