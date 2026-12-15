@@ -200,8 +200,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None, quem=None):
         # toda da sessão segue para a conversa, onde o cérebro escolhe o gesto e as mãos do aparelho fazem)
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': _o_que_pede.herdou, 'tipo': None, 'lingua': None, 'estranhos': []}
-    if por == 'ferramenta' and nome == 'maos' and not quem: return None   # as mãos daqui são outras (o cômodo da mesa): o cérebro pede o gesto
-    if por == 'ferramenta' and nome in ferramentas_().FERRAMENTAS and (not quais or nome in quais):
+    if por == 'ferramenta' and nome in ferramentas_().FAZEM and (not quais or nome in quais):   # a que FAZ: o resultado dela é a resposta
         t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem}, 'argus', quais)   # quem = de quem são as mãos
         caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
@@ -302,6 +301,13 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         trabalho_[0] = trabalho and aprende_().resolve_de(ficha_)[0] is None   # o trabalho que a memória marcou como conversa se responde falando
         p += ('\n\nO QUE A FRASE PEDE (o intelecto entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
               'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho_[0] else ''))
+    por_, nome_ = aprende_().resolve_de(ficha_) if lido else (None, None)
+    if por_ == 'ferramenta' and nome_ in ferramentas.FERRAMENTAS and nome_ not in ferramentas.FAZEM and (not quais or nome_ in quais):
+        # A MEMÓRIA SABE QUAL CONSULTA RESPONDE (o circuito: memória → ferramenta): o código consulta ANTES de pensar — o motor já recebe o
+        # que ela achou e só diz ao dono (uma volta só, sem gastar uma para pedir a consulta)
+        t_ = time.time(); n_cons[0] = 1; res = ferramentas.consulta({'onde': nome_, 'busca': mensagem}, 'argus', quais); usou.append(nome_); achou.append(res)
+        caminho.append('a memória: "%s" se responde com a consulta %s — o código consultou antes de pensar (⏱ %.1f s)' % (lido, nome_, time.time() - t_))
+        p += '\n\nCONSULTA 1 (%s · a memória sabe que é ela que responde isto) — O QUE ACHOU (fonte "consulta"):\n%s\nResponda com isto, ou peça mais UMA consulta se ainda faltar.' % (nome_, res)
     duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
     if duvida:   # A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não
         # aproveitar para atender a dúvida?"): quem responde ao dono diz também qual das duas situações a mensagem é — a aula sai na hora

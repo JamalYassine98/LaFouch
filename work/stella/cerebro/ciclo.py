@@ -28,6 +28,8 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · A LISTA do que ela não sabe (estudo.lista) e os exercícios (placar): quando uma conversa acaba de ser GUARDADA — quem atendeu
 #     anota (conversa_guardada, chamada pelo atendimento, central/vigia.atende: vale igual no PC e na nuvem);
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
+#   · A COLHEITA (estudo.junta_colheita): do mesmo jeito dos livros — um arquivo dela mudou no disco → entra na memória (15/12: as
+#     situações novas e a marca "o que resolve" ficavam no projeto esperando alguém rodar à mão no PC);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
@@ -41,9 +43,12 @@ LIVROS = None     # a pasta dos livros (a prova troca); None = work/stella/conhe
 _TRAVA_LISTA = __import__('threading').Lock()
 
 
-def _marca_livros(agora):
+def _marca(*padrao):   # os arquivos de um lugar com o tamanho e a hora de cada um: mudou um = a marca muda
     import glob
-    return tuple((os.path.basename(p), os.path.getsize(p), int(os.path.getmtime(p))) for p in sorted(glob.glob(os.path.join(LIVROS or casa.memoria('conhecimentos'), '*.md'))))
+    return tuple((os.path.basename(p), os.path.getsize(p), int(os.path.getmtime(p))) for p in sorted(glob.glob(os.path.join(*padrao))))
+
+
+def _marca_livros(agora): return _marca(LIVROS or casa.memoria('conhecimentos'), '*.md')
 
 
 def _livros(agora):
@@ -116,6 +121,7 @@ def _estuda_intelecto(agora=None, CX=None):
 
 
 MOTIVOS = (('livros', _marca_livros, _livros),                                                             # qualquer corpo
+           ('colheita', lambda agora: _marca(casa.escola('intelecto', 'colheita'), '*', '*.jsonl'), lambda agora: estudo.junta_colheita(casa.escola('intelecto', 'colheita'))),
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
            ('mapa vivo', _versao_teste, _mapa_vivo),                                                       # a versão do Teste mudou

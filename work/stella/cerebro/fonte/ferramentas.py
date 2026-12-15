@@ -171,8 +171,8 @@ FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase 
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela),
 }
 
-
-
+FAZEM = ('maos', 'confere_tela')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
+                                   # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 
 def viva(nome, robo='argus'):
@@ -213,7 +213,7 @@ OLHOS_FERRAMENTA = (
     ('o seu aparelho (ver, tocar, conferir)', 'CADA OLHO TEM O APARELHO DELE no PC (o LaFouch Teste, filmado ao vivo para o dono, com o olho-cursor andando e tocando): ir a uma tela, tocar, olhar o que está nela, conferir uma tela com o retrato aprovado (o olho aponta cada diferença e fica no defeito). Use o SEU nome; os 8 trabalham ao mesmo tempo',
      'python3 work/stella/robos/argus/maos/olho.py <OLHO> olha | vai "<tela>" | toca "<botão>" | confere "<tela>"'),
     ('conferir a parte de um olho', 'OBRIGATÓRIO para cada parte que um olho devolve: o app/site pela porta, a resposta pela fonte e os NÚMEROS, que o código mede na fonte (linhas de tabela, itens de lista, itens de pasta; só o que ele não consegue medir sobe ao degrau de cima) — e a escada aprende com o resultado',
-     'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
+     'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',
      'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
     ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),

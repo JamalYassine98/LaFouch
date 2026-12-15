@@ -431,6 +431,8 @@
 - [elaborada] proposta (15/12 02:58 · dono) “ta e agora corrige” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
 - [elaborada] proposta (15/12 03:12 · dono) “sem testes de simulação, somente o teste real no celular” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
 - [elaborada] proposta (15/12 03:14 · dono) “quer saber? deixa assim, claramente a sua dificuldade é pq ta pesado, faz o seguinte vou criar uma nova sessão, guarda todos os planos originais + o sistema de intelecto que eu propus + os problemas com o Argus, com todos os detalhes, SEM INTERPRETAÇÃO, tem que ser tudo igual, me passe o prompt” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
+- [elaborada] proposta (15/12 03:22) “Uma consulta: você melhoraria o que existe e corrigiria o que esta feito? ou criaria novas funções?” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [aprovada] decisão (15/12 03:22) “excelente, faça a correção, não teste em nenhuma simulação, eu quero que você teste no laboratorio de testes, te dou total autorização para entrar” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 
 ## os problemas do Argus vistos no celular em 15/12
 - [ideia] correção (15/12 01:34 · dono) “Olha como retratos é uma imagem estática e bugada  [o print: a câmera ampliada do Retratos mostrando uma foto parada; a caixa amarela tracejada fora do lugar da barra "Chame pelo nome…"; o cartão "Retratos achou: caixa em volta de "Chame pelo nome…" sobra (está no app, não está no retrato)" por cima]” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)

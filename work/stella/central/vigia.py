@@ -10,9 +10,6 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, re, time, threading
 sys.path.append(casa.robo('argus', 'setor_app'))
 QUEM = 'ARGUS'
-MAOS = globals().get('MAOS', {})   # código da sala → a fila das mãos do Argus nela (o cômodo dele; com a vez, a tela do dono)
-def maos_vivas():   # as mãos do Argus agora (a sala mais nova com o vigia vivo) ou None — o chat usa as MESMAS (um corpo só)
-    return next((m for c, m in reversed(list(MAOS.items())) if vivo(c)), None)
 ATIVO = globals().get('ATIVO', {})   # código → a linha do vigia que roda nesta ponte (sobrevive ao 'código novo sem religar': o reload não pode esquecer quem está na mesa)
 
 
@@ -338,7 +335,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         sys.path.insert(0, casa.cerebro()); import intelecto; dito = intelecto.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
-        try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12)
+        try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log, maos_de=QUEM if pedidos is not None else None)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12); na mesa, a ferramenta das mãos usa as dele (15/12)
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         marca('a conversa lida + o cérebro')
         rp.update(r or {})
@@ -477,8 +474,8 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
     threading.Thread(target=pulsa, daemon=True).start()
     import queue; pedidos = None
     if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
-        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, pedidos), daemon=True).start()
-        MAOS[getattr(S, 'codigo', '')] = pedidos   # O CORPO DELE (14/12): as mesmas mãos servem a conversa do chat (ponte_stella) — minha tela / a sua pela vez
+        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, pedidos), daemon=True).start()   # O CORPO DELE: a fila
+        # fica no aparelho (aparelho.na_mesa → fila) e serve também a conversa do chat e a ferramenta das mãos — a minha tela / a sua pela vez
     n = 0; ultimas, fechou = [], False
     while True:
         try:
@@ -504,7 +501,7 @@ def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, 
         except (TimeoutError, ConnectionError, OSError) as e:   # a internet piscou (20:05: um 'read timed out' derrubou o Argus da mesa):
             log('vigia: a internet falhou (%s: %s); sigo na mesa' % (type(e).__name__, str(e)[:120])); dorme(3); continue   # tenta de novo
         dorme(1)
-    para.set(); MAOS.pop(getattr(S, 'codigo', ''), None); log('vigia: saiu da sala')
+    para.set(); log('vigia: saiu da sala')
     if fechou:   # A ATA (ponto 3, aprovado pelo dono 07/12): a mesa fechou → a Stella escreve o que foi decidido, o que ficou e quem fez
         try:
             sys.path.insert(0, casa.memoria()); import ata

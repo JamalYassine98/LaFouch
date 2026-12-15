@@ -2,6 +2,27 @@
 
 O cartão antigo (longo) está em `work/obsoletos/FENIX-ESBOCO-ate-11-12.md` — só consulta. ESTE é curto de propósito.
 
+## 15/12 04:00 — JUNTAR O ARGUS: O PACOTE DA CORREÇÃO (a sessão nova; dono 03:22: "faça a correção, não teste em nenhuma simulação… teste no laboratorio")
+As palavras dele desta conversa estão no mesmo assunto (planos.py falas "juntar o Argus: um Argus só, o corpo, os 8 olhos e o circuito único").
+Backup antes de mexer: o ramo backup-2026-12-15-antes-juntar-argus (o main 5882c0ad8). NADA foi rodado em simulação — só compilado.
+O QUE MUDOU (melhorando o que existia; o que foi substituído saiu):
+- UM CORPO DAS MÃOS: aparelho.fila(quem) é o único lugar que escolhe onde estão as mãos de alguém (a sala, se ele está nela; senão o
+  aparelho dele no PC) — pede() passa por ela; saíram vigia.MAOS/maos_vivas e os "se" da ponte (ab · mv · o abrir à parte). A ferramenta
+  das mãos (ferramentas._maos) agora serve também com a mesa aberta (antes pulava e ia ao motor) e na Reunião (vigia.atende passa as dele).
+- A MEMÓRIA DIZ O QUE RESOLVE COM AS QUE LEEM: ferramentas.FAZEM = as que respondem sozinhas (maos, confere_tela); as outras (memoria,
+  mudou_hoje, casos, tela, botao), quando a ficha as marca, o código consulta ANTES de pensar (pede_stella.conversa) — uma volta de motor a
+  menos. Na colheita do Argus, 27 linhas de pergunta de fato (já subiu? · o que é o selo? …) ganharam a marca (mudou_hoje / memoria).
+- A COLHEITA ENTRA NA MEMÓRIA PELO MOTIVO DELA (cerebro/ciclo MOTIVOS 'colheita', igual aos livros) — não precisa mais rodar à mão no PC.
+- A SESSÃO LEVE: a ordem feita ao Argus usa primeiro as ferramentas dele, sem repartir o que é simples (trabalho.instrucao); a conferência
+  da parte é obrigatória só quando um olho foi chamado (trabalho._confere lê o registro); a tela é fonte (confere.py --fonte tela:<OLHO>).
+- O PASSO DE VERDADE: a ponte do PC agora escreve o andamento de toda sessão chamada (anda_pendentes no ciclo; antes só a nuvem); o app
+  v721 mostra esse passo no lugar do "Recebi pelo PC… trabalhando nisso" (src/nucleo/chat-unico.js chatAcompanha).
+O QUE EU DISSE ERRADO AO DONO E CORRIJO: (1) as "261 que vão direto à sessão" são 144 situações (pt+es) e quase todas são publicar ou
+conferências que nenhuma ferramenta faz — a sessão ali está certa; (2) o nome lido em três lugares são DUAS regras de verdade: a do chat
+(app chatPara = trabalho.chamadas, a mesma em duas línguas de programa) e a da conversa de grupo da mesa (quem.para_quem) — não juntei.
+O QUE FICOU DE FORA (dizer ao dono): "APP e Esboço, …" (vários nomes) ainda vai direto às sessões; as listas de nomes do app (CHAT_SESSAO ·
+SA_NOMES); o Arauto; o vídeo pelo próprio app + o relé; as fotos de referência de 26/11.
+
 ## 15/12 03:15 — ONDE PAROU (o dono vai abrir uma sessão nova: "deixa assim… guarda todos os planos originais + o sistema de intelecto que eu propus + os problemas com o Argus, com todos os detalhes, SEM INTERPRETAÇÃO")
 AS PALAVRAS EXATAS do dono desta conversa (107 falas) estão na memória dos planos, ofício argus, em três assuntos — leia-as ANTES de tudo:
   python3 work/stella/memoria/planos.py falas "a escola do Intelecto"

@@ -42,6 +42,11 @@ def fonte(f):
     """o texto de uma fonte: o arquivo inteiro; a PASTA = os nomes do que tem dentro, com e sem a extensão (teste 5, 12/12: "7 fichas em
     .claude/agents/" estava certo e a conferência recusou, porque só sabia ler arquivo)."""
     if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f)))
+    if f.startswith('tela:'):   # A TELA É FONTE (15/12 03:12: a resposta boa tirada da tela era reprovada — a conferência só sabia ler arquivo):
+        # tela:<OLHO> = o que está agora na tela do aparelho daquele olho (as mesmas mãos de todos: aparelho.pede)
+        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        o = aparelho.pede(f[5:].strip().upper(), {'faz': 'olha'})
+        return ' '.join([str(o.get('tela') or '')] + list(o.get('textos') or [])) if isinstance(o, dict) else ''
     return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''
 
 
@@ -52,6 +57,7 @@ def medidas(f):
     """o que o CÓDIGO conta numa fonte → {(onde, o quê): quantos}: a pasta = quantos itens tem; o texto = as linhas de tabela e os itens
     de lista de cada título (com as subseções dentro) e do arquivo inteiro. O cabeçalho e o separador da tabela não contam."""
     if os.path.isdir(f): return {(f, 'itens'): len(os.listdir(f))}
+    if f.startswith('tela:'): return {}   # a tela não tem títulos nem tabelas a contar
     M, pilha, L = {}, [], fonte(f).split('\n')
     for i, l in enumerate(L):
         m = re.match(r'^(#{1,6})\s+(.+)', l)

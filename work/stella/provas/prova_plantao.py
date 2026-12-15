@@ -408,11 +408,11 @@ if S:
             o, v = _f2.get(); _pedidos.append(o.get('faz'))
             v.put({'tela': 'inicio', 'textos': ['Início', 'Ajustes']} if o.get('faz') == 'olha' else 'cheguei na sua tela (inicio)' if o.get('faz') == 'vem' else 'saí da sua tela' if o.get('faz') == 'sai' else 'cheguei em ajustes: Ajustes')
     _th.Thread(target=_maos2, daemon=True).start()
-    import vigia as _vg; _vg_mv = _vg.maos_vivas; _vg.maos_vivas = lambda: _f2
+    _apr._SALA['ARGUS'] = _f2   # o Argus na sala: a fila das mãos dele é a da sala (aparelho.fila)
     try:
         _VEM = lambda m, h: {'texto': 'Vou à sua tela, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acoes': [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Ajustes'}]}
         rv = json.loads(PS.conversa(CX8, {'dados': {'texto': 'Argus, vem na minha tela e abre Ajustes', 'lugar': 'sala'}}, 'argus', pensa=_VEM))
-    finally: _vg.maos_vivas = _vg_mv
+    finally: _apr._SALA.pop('ARGUS', None)
     caso('21 "vem na minha tela": pede a vez, faz os passos e sai (as mesmas mãos do cômodo, pela sala)', [x for x in _pedidos if x != 'olha'] == ['vem', 'vai', 'sai'] and 'cheguei na sua tela' in rv['texto'])
     rn = json.loads(PS.conversa(CX8, {'dados': {'texto': 'O que tem na impressora?', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
     caso('21 sem ordem de mexer, nada é tocado', 'maos' not in rn and 'Toquei' not in rn['texto'])

@@ -316,15 +316,34 @@ def abre(quem, tela=None, log=None, prazo=60):
     return None
 
 
+_SALA = {}   # quem → a fila das mãos dele NA SALA (o cômodo dele no app do dono; com a vez, a tela do dono): na_mesa a põe e a tira
+
+
+def na_sala(quem='ARGUS'):
+    """a fila das mãos de `quem` na sala aberta agora, ou None (o laboratório fechado)"""
+    return _SALA.get(quem)
+
+
+def fila(quem, abre_=False, log=None):
+    """AS MÃOS DE `quem`, NUM LUGAR SÓ (juntar o Argus, dono 15/12: "os olhos são parte dele"; "essa MESMA ferramenta a sessão pode usar"):
+    a fila por onde se pede um gesto a ele — a da SALA, se ele está nela (o cômodo dele; com a vez, a tela do dono); senão a do APARELHO
+    dele no PC, se está aberto; abre_=True abre o aparelho se precisar. Quem escolhe o corpo é só esta função: a conversa (ponte_stella), a
+    ferramenta das mãos e a sessão (pede) passam por aqui. → a fila, ou None (sem corpo agora)."""
+    s = _SALA.get(quem)
+    if s is not None: return s
+    e = abre(quem, None, log) if abre_ else _ESCRITORIO.get(quem)
+    return e['pedidos'] if e and e.get('tela') else None
+
+
 def pede(quem, gesto, log=None, prazo=240):
-    """UM gesto no aparelho do olho → o que aconteceu (o texto do faz; o dict do olha). O caminho único de todas as mãos: aqui, se este
-    processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só."""
+    """UM gesto com as mãos de `quem` → o que aconteceu (o texto do faz; o dict do olha). O caminho único de todas as mãos: aqui, se este
+    processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só (fila)."""
     import queue
     if not _SERVINDO and ponte_viva():
         import olho; return olho.manda(quem, gesto, prazo)
-    e = abre(quem, None, log)
-    if not e: return 'o aparelho de %s não abriu agora' % quem
-    volta = queue.Queue(); e['pedidos'].put((gesto, volta))
+    f = fila(quem, True, log)
+    if f is None: return 'o aparelho de %s não abriu agora' % quem
+    volta = queue.Queue(); f.put((gesto, volta))
     try: return volta.get(timeout=prazo)
     except queue.Empty: return 'o aparelho de %s não respondeu a tempo' % quem
 
@@ -445,6 +464,7 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
         velho.set(); t0 = time.time()
         while _VIVOS.get(quem) is velho and time.time() - t0 < 15: time.sleep(0.5)
     _ATIVOS[quem] = para; _VIVOS[quem] = para
+    if pedidos is not None: _SALA[quem] = pedidos   # as mãos dele agora são as da sala (fila)
     try:
         log('mãos: o %s está na sala pelo cômodo dele (o app do dono)' % quem)
         viva_em = 0
@@ -461,4 +481,5 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
             para.wait(1)
     finally:
         if _VIVOS.get(quem) is para: _VIVOS[quem] = None
+        if _SALA.get(quem) is pedidos: _SALA.pop(quem, None)
     log('mãos: o %s saiu da sala' % quem)
