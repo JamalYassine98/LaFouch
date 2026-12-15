@@ -543,5 +543,253 @@
    "lingua": "es",
    "resposta_do_professor": "una frase puede no tener NINGÚN sustantivo. En \"llegó temprano hoy\" hay un verbo (\"llegó\") y dos palabras que dicen cuándo (\"temprano\" y \"hoy\"): ninguna nombra nada. La lista queda vacía y no hay duda."
   }
+ ],
+ "paralela": [
+  {
+   "frase": "Rafa, confere o estoque",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "Rafa",
+     "estoque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a vitrine ficou linda",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "vitrine"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quero ver as armações de metal",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "armações",
+     "metal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o vendedor ligou ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "vendedor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "chegou o pedido do Marcos",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "pedido",
+     "Marcos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso de ajuda com o orçamento",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "ajuda",
+     "orçamento"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "voltamos amanhã",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a cor da lente agradou",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "cor",
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet, mostra o preço",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "preço"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela comprou três estojos",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "estojos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "falou baixo",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a chuva atrasou a entrega",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "chuva",
+     "entrega"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Rafa, revisá el inventario",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "Rafa",
+     "inventario"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la vitrina quedó linda",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "vitrina"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero ver los armazones de metal",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "armazones",
+     "metal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el vendedor llamó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "vendedor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llegó el pedido de Marcos",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "pedido",
+     "Marcos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito ayuda con el presupuesto",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "ayuda",
+     "presupuesto"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "volvemos mañana",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el color de la lente gustó",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "color",
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet, mostrame el precio",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "precio"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella compró tres estuches",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "estuches"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "habló bajo",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la lluvia atrasó la entrega",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "lluvia",
+     "entrega"
+    ],
+    "duvida": ""
+   }
+  }
  ]
 }

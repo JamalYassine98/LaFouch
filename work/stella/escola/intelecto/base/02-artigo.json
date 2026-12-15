@@ -282,5 +282,211 @@
    "lingua": "es",
    "resposta_do_professor": "Una frase puede tener ningún artículo, un artículo o más de uno. Mire TODAS las palabras de la frase, de la primera a la última, y no pare en el primer artículo que encuentre. En la frase \"la vendedora trajo un estuche\" hay dos artículos escritos: \"la\" (primera palabra, antes de \"vendedora\") y \"un\" (antes de \"estuche\"). La respuesta son los dos: \"la\", \"un\"."
   }
+ ],
+ "paralela": [
+  {
+   "frase": "o estoque acabou",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "o"
+    ]
+   }
+  },
+  {
+   "frase": "as armações chegaram cedo",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "as"
+    ]
+   }
+  },
+  {
+   "frase": "vendi uns estojos hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "uns"
+    ]
+   }
+  },
+  {
+   "frase": "ela pediu umas lentes",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "umas"
+    ]
+   }
+  },
+  {
+   "frase": "a cliente trouxe um recibo",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "a",
+     "um"
+    ]
+   }
+  },
+  {
+   "frase": "os pedidos de hoje saíram",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "os"
+    ]
+   }
+  },
+  {
+   "frase": "procuro armação leve",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "Titan, confere o caixa",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "o"
+    ]
+   }
+  },
+  {
+   "frase": "chegaram dois pacotes",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "o motoboy deixou uma caixa",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "o",
+     "uma"
+    ]
+   }
+  },
+  {
+   "frase": "Rafa voltou amanhã",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "preciso de lente nova",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "el stock se acabó",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el"
+    ]
+   }
+  },
+  {
+   "frase": "los armazones llegaron temprano",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "los"
+    ]
+   }
+  },
+  {
+   "frase": "vendí unos estuches hoy",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "unos"
+    ]
+   }
+  },
+  {
+   "frase": "ella pidió unas lentes",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "unas"
+    ]
+   }
+  },
+  {
+   "frase": "la clienta trajo un recibo",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la",
+     "un"
+    ]
+   }
+  },
+  {
+   "frase": "las ventas de hoy subieron",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "las"
+    ]
+   }
+  },
+  {
+   "frase": "busco armazón liviano",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "Titan, revisá la caja",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la"
+    ]
+   }
+  },
+  {
+   "frase": "llegaron dos paquetes",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "el motoquero dejó una caja",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "el",
+     "una"
+    ]
+   }
+  },
+  {
+   "frase": "Rafa volvió mañana",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": []
+   }
+  },
+  {
+   "frase": "necesito lente nuevo",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": []
+   }
+  }
  ]
 }
