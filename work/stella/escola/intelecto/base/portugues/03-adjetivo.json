@@ -1,0 +1,239 @@
+{
+ "_sobre": "A BASE LINGUÍSTICA do Intelecto, aula 3 (português): o adjetivo — escrita em 15/12 09:50 a partir de fontes (dono 09:44: 'leia uma e ensine'). Fontes lidas: Bechara (definição, via tese PUC-Rio), Azeredo (critérios por função, via artigo na Dialnet), NGB 1959 (as 10 classes). Os resumos foram feitos por ferramenta de leitura: conferir com o texto completo. Escolhas desta aula: locução adjetiva ('de couro') NÃO conta como adjetivo (só palavra sozinha); pronomes (meu, este) ficam para a aula do pronome; 'mais/muito' reforçam e não são adjetivo. Apoia-se nas aulas 1 (substantivo) e 2 (artigo).",
+ "aula": "o adjetivo",
+ "livro": "O ADJETIVO\nAdjetivo é a palavra que diz como é o substantivo: a sua qualidade, o seu estado ou o seu jeito de ser.\nO adjetivo acompanha o substantivo e combina com ele: se o substantivo está no feminino ou no plural, o adjetivo também fica.\nVeja o adjetivo em frases:\n- \"comprei uma lente grossa\": o adjetivo é \"grossa\" (diz como é a lente).\n- \"chegou a nova coleção\": o adjetivo é \"nova\" (diz como é a coleção; ele pode vir antes do substantivo).\n- \"a vitrine ficou limpa\": o adjetivo é \"limpa\" (diz como a vitrine ficou; ele pode vir depois de ficou, está, é).\n- \"os óculos estão prontos\": o adjetivo é \"prontos\" (diz como os óculos estão).\n- \"um cartão fino e resistente\": esta frase tem dois adjetivos, \"fino\" e \"resistente\" (os dois dizem como é o cartão).\n- \"chegou a lente alemã\": o adjetivo é \"alemã\" (diz de onde a lente é).\n- \"a bolsa é muito cara\": o adjetivo é \"cara\"; a palavra \"muito\" só reforça o adjetivo e não é adjetivo.\n- \"o cliente chegou\": esta frase não tem adjetivo; ninguém diz como o cliente é.\n- \"Argus, abre os pedidos\": esta frase não tem adjetivo.\nO mesmo adjetivo muda de forma junto com o substantivo: \"o relógio novo\", \"a lente nova\", \"os relógios novos\", \"as lentes novas\". Alguns têm uma forma só para masculino e feminino: \"o estojo azul\", \"a caixa azul\", \"os estojos azuis\".\nO QUE NÃO É ADJETIVO\n- O substantivo dá nome ao ser (cliente, armação); o adjetivo diz como ele é.\n- O artigo (o, a, os, as, um, uma, uns, umas) vem antes do substantivo; não diz como ele é.\n- A palavra que diz o que acontece ou o que alguém faz não é adjetivo: em \"a lente quebrou\", \"quebrou\" diz o que aconteceu. Já em \"a lente quebrada\", \"quebrada\" diz como a lente está: é adjetivo.\n- A palavra que diz quando ou como alguém faz algo não é adjetivo: agora, depressa, bem, aqui.\n- A palavra que diz quantos são não é adjetivo: dois, três, dez.\n- As palavras que mostram de quem é ou qual é o ser não são adjetivos: meu, seu, nosso, este, esse, aquele. Em \"o meu pedido chegou\" a resposta é nenhum adjetivo.\n- A expressão \"de couro\" faz o papel de adjetivo, mas as suas palavras não são adjetivos: \"de\" não diz como o ser é e \"couro\" é substantivo. Em \"comprei um estojo de couro\" a resposta é nenhum adjetivo. Marque só as palavras que, sozinhas, dizem como o ser é.\n(Fonte da aula: definição de Bechara, Moderna Gramática Portuguesa; critério por função, sem se apoiar só no significado, segundo Azeredo, Gramática Houaiss; nomenclatura da NGB/1959.)",
+ "pedido": "Quais palavras desta frase são adjetivos?\nEm \"adjetivos\": escreva só as palavras que estão escritas na frase e são adjetivos, na ordem em que aparecem.\nSe a frase não tem nenhum adjetivo: deixe \"adjetivos\" vazia e escreva em \"duvida\": não encontrei adjetivo.\nSe você não sabe dizer se uma palavra da frase é adjetivo: escreva essa palavra em \"duvida\".\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "adjetivos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "adjetivos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "quero um óculos polarizado",
+   "gabarito": {
+    "adjetivos": [
+     "polarizado"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a lente ficou riscada",
+   "gabarito": {
+    "adjetivos": [
+     "riscada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o vendedor novo chegou",
+   "gabarito": {
+    "adjetivos": [
+     "novo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, mostra a tela principal",
+   "gabarito": {
+    "adjetivos": [
+     "principal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "as armações pretas saíram",
+   "gabarito": {
+    "adjetivos": [
+     "pretas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostra o modelo mais barato",
+   "gabarito": {
+    "adjetivos": [
+     "barato"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o pedido grande atrasou",
+   "gabarito": {
+    "adjetivos": [
+     "grande"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o motoboy saiu",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, confere o estoque",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "uma caixa fina e leve chegou",
+   "gabarito": {
+    "adjetivos": [
+     "fina",
+     "leve"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o cliente comprou depressa",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o preço está justo",
+   "gabarito": {
+    "adjetivos": [
+     "justo"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a lente azul quebrou",
+   "gabarito": {
+    "adjetivos": [
+     "azul"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o estojo ficou pesado",
+   "gabarito": {
+    "adjetivos": [
+     "pesado"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "comprei óculos redondos",
+   "gabarito": {
+    "adjetivos": [
+     "redondos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela quer uma armação transparente",
+   "gabarito": {
+    "adjetivos": [
+     "transparente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a vendedora simpática ligou",
+   "gabarito": {
+    "adjetivos": [
+     "simpática"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "as lentes estão sujas",
+   "gabarito": {
+    "adjetivos": [
+     "sujas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o relógio suíço chegou",
+   "gabarito": {
+    "adjetivos": [
+     "suíço"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "um cliente antigo voltou",
+   "gabarito": {
+    "adjetivos": [
+     "antigo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o técnico chegou cedo",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, mostra as vendas",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o gerente ligou ontem",
+   "gabarito": {
+    "adjetivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a caixa pequena e pesada chegou",
+   "gabarito": {
+    "adjetivos": [
+     "pequena",
+     "pesada"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": []
+}
