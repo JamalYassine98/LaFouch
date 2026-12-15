@@ -207,6 +207,8 @@ A receita completa, com 13 passos, está em `intelecto/RECEITA-DE-AULA.md`. O es
 
 ---
 
+**9. O FORMULÁRIO DO BOM ATENDIMENTO (dono 15/12 14:40) é agora o mapa de toda a escada do atendimento:** `FORMULARIO-DO-ATENDIMENTO.md` (os 10 padrões, os 13 campos, as 7 receitas, quem decide o quê, o método por campo e o que só o dono define). Ensinar na ordem dele; o material antes da aula. Resultados de 15/12 (leitura): aula 1 montar a fala 5/6 e a paralela 4/6; contexto 03 já disse e falta 3/8 (raiz: falta o "precisa de" por situação).
+
 ## 11. O que falta na grade
 
 1. **Português, classes:** pronome, verbo, interjeição. Depois: a aula da contração e a aula "mesma palavra, função diferente" (um/uma, que, como, para, a…).
