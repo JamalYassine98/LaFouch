@@ -233,5 +233,14 @@
    }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Na frase \"Rafa, fecha o caixa\" não há preposição. As palavras escritas são \"Rafa\", \"fecha\", \"o\" e \"caixa\": nenhuma liga duas palavras de modo que a segunda dependa da primeira, e nenhuma está na lista das preposições. A resposta é a lista vazia, e em \"duvida\" vai \"não encontrei preposição\"."
+  },
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Na frase \"o cliente voltou amanhã\" não há preposição. A palavra \"amanhã\" diz quando o cliente voltou: é advérbio e não liga duas palavras. A resposta é a lista vazia, e em \"duvida\" vai \"não encontrei preposição\"."
+  }
+ ]
 }

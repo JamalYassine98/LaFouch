@@ -234,5 +234,14 @@
    }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Na frase \"o relógio dourado chegou cedo\" não há conjunção. \"dourado\" diz como é o relógio e \"cedo\" diz quando ele chegou: nenhuma liga duas palavras ou duas partes da frase. A lista leva só palavras escritas na frase, e a palavra \"duvida\" não está na frase. A resposta é a lista vazia, e em \"duvida\" vai \"não encontrei conjunção\"."
+  },
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Na frase \"o motoboy deixou o pacote ontem\" não há conjunção. \"ontem\" diz quando ele deixou o pacote, é advérbio e não liga nada. A resposta é a lista vazia, e em \"duvida\" vai \"não encontrei conjunção\"."
+  }
+ ]
 }

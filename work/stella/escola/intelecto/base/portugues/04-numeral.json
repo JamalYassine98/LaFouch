@@ -235,5 +235,10 @@
    }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Na frase \"vieram vários clientes\" não há numeral. A palavra \"vários\" não diz uma quantidade exata, como sete ou dois: diz só que são muitos, sem contar quantos. Numeral é a palavra que diz a quantidade exata ou a ordem. A resposta é a lista vazia, e escrever \"não encontrei numeral\" em \"duvida\" está certo."
+  }
+ ]
 }
