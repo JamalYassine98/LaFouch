@@ -139,9 +139,14 @@ def _marca(pasta):
     return arqs, importlib.util.find_spec('sentence_transformers') is not None
 
 
+LIGADO = False   # O INTELECTO MENOR ESTÁ DESLIGADO (dono 15/12 12:46: "o intelecto não interpreta nada, esse intelecto menor foi um fracasso" ·
+                 # "Desativa ele"): na conversa vale a reserva das palavras, como já era sem ele. A escola (carrega, notas) não muda. Religar = True.
+
+
 def ligado():
     """o intelecto do cérebro, pronto para ler (liga uma vez; liga de novo se o cérebro mudou) → {'m', 'gavetas': {língua: V}, 'regua'} ou
-    None (sem o intelecto, sem a régua medida, sem o torch: as palavras respondem)."""
+    None (desligado pelo dono, sem o intelecto, sem a régua medida, sem o torch: as palavras respondem)."""
+    if not LIGADO: return None
     pasta = os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto'); mk = _marca(pasta)
     if _VIVO.get('marca') == mk: return _VIVO.get('intelecto')
     _VIVO.clear(); _VIVO['marca'] = mk
