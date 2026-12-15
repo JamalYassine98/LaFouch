@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | juntar o Argus, parte 2: vários nomes pelo circuito e uma lista só de nomes dos olhos | work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/casa.py |
 
 ## Fila
 

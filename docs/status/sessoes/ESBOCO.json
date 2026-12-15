@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar o Argus, parte 2: vários nomes pelo circuito e uma lista só de nomes dos olhos",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1797316747.80238,
@@ -44,7 +48,7 @@
    "r": "a noite: os nomes do circuito no código e no PC; o material do Entende; o Entende e o Ouvido juntos (160 frases); o treino pelo método aprovado (barrado pela trava); a voz e o veredito; a prova do Argus das Conversas"
   }
  ],
- "leu": 1797315913.0648243,
+ "leu": 1797317514.9471226,
  "bateria": {
   "C": 0,
   "N": null,
