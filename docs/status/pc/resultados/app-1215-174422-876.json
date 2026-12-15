@@ -17,6 +17,9 @@
  "motores": {
   "app-1215-174422-876": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A publicação no Teste foi enviada. Não consegui ler a lista de arquivos do APK: o sistema pediu aprovação para esse comando. Se você quiser essa lista, libere a consulta ou confira na aba Releases do GitHub (release apk). — TÉCNICO: o olho APP (haiku) rodou `gh api -X POST …/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo`, sem erro (\"disparo enviado\"). Depois, `gh release view apk --json assets` foi bloqueado por pedido de aprovação, então a lista ficou sem resposta. Não rodou nenhum build de APK nem tocou no oficial. Não acompanhei a rodada no Actions. Conferência: passou (confere.py, motor haiku).",
+ "fim": "2026-12-15 17:46:26",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras)"
 }
