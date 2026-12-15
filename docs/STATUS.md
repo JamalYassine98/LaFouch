@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: as 3 dúvidas do artigo respondidas à parte, com detalhe (dono 15/12 08:24) | work/stella/escola/intelecto/base/02-artigo.json |
 
 ## Fila
 

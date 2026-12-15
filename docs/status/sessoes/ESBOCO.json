@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: as 3 dúvidas do artigo respondidas à parte, com detalhe (dono 15/12 08:24)",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/02-artigo.json"
+ ],
  "ultimas": [
   {
    "t": 1797333557.4527667,
@@ -44,7 +46,7 @@
    "r": "o novo Intelecto: a base linguística, aula 1 (tipos de frase e vocativo) e a rodada pequena (treina.py aula) — na placa do dono: 18 de 18 certas, 0,36 s por frase, sem pensar por escrito; espera o dono para a aula 2"
   }
  ],
- "leu": 1797333489.2190804,
+ "leu": 1797333894.1184394,
  "bateria": {
   "C": 0,
   "N": null,
