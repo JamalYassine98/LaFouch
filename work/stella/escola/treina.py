@@ -425,7 +425,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         for q in prova:
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia not in ("montar-frase",) else 300)
+            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao") else 300)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 f['numero'] = f['mais_proxima'] if f.get('bate') == 'sim' else '0'
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
