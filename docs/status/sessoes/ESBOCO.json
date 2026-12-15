@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a mesa sem a hora parada (dono 15/12 15:17 e 15:18: autorização de nuvem)",
- "arquivos": [
-  "functions/sala.js",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797360435.9183915,
+   "r": "a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)"
+  },
   {
    "t": 1797360276.2822676,
    "r": "v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)"
@@ -41,10 +42,6 @@
   {
    "t": 1797353987.7331417,
    "r": "o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido"
-  },
-  {
-   "t": 1797352276.1147716,
-   "r": "organizar as mãos: estudo e destino escritos (ORGANIZAR-AS-MAOS.md); nenhum arquivo movido ainda"
   }
  ],
  "leu": 1797358915.8874657,
