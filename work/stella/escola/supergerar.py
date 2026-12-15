@@ -287,7 +287,7 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
             conversa += '\nrobô: ' + perg[i]
             if resp == 'sim':
                 valor = {'troca': {0: N(), 1: 'o ' + M()}, 'frete': {0: R.choice(_BAIRRO)}, 'cancelar a reserva': {0: 'o ' + M(), 1: P()}, 'reservar': {0: 'o ' + M(), 1: 'até ' + R.choice(_ATE)},
-                         'defeito': {0: 'o ' + M(), 1: R.choice(_APRES)}, 'provar': {0: 'o ' + M()}, 'comprar a armação': {0: 'a ' + M()}, 'lente para ler': {0: R.choice(_GRAU)},
+                         'defeito': {0: 'o ' + M(), 1: R.choice(_APRES)}, 'provar': {0: 'o ' + M()}, 'comprar a armação': {0: (lambda m: ('a ' if m in ('Céleste', 'Rosé') else 'o ') + m)(M())}, 'lente para ler': {0: R.choice(_GRAU)},
                          'óculos de sol': {0: 'o ' + M()}, 'vendas': {0: R.choice(_QUANDO)}, 'exame de vista': {0: R.choice(_DIA), 1: 'às ' + R.choice(_HORA)}}[tipo][i]
                 conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', valor); falta.remove(falta[0])
             else: conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', R.choice(_AINDA))
