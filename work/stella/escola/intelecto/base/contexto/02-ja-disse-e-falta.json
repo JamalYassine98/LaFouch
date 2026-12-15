@@ -1,0 +1,157 @@
+{
+ "_sobre": "A BASE DO CONTEXTO DA CONVERSA, aula 2 (dono 15/12 12:13 'Sim'): o que a pessoa JÁ DISSE e o que AINDA FALTA para atender. É o passo que antecede a pergunta elaborada do exemplo do dono ('qual modelo você gostaria de ver?'). RASCUNHO para o dono aprovar antes de rodar. A nota é por leitura do professor; o critério de cada item está em o_que_olhar, fixado ANTES da prova. Frases novas, nenhuma da aula 1.",
+ "aula": "o que já foi dito e o que falta",
+ "livro": "O QUE JÁ FOI DITO E O QUE FALTA\nTodo pedido tem partes de que o atendimento precisa para ser feito. Algumas a pessoa já disse, em QUALQUER fala da conversa, não só na última. Outras ainda não foram ditas. O que falta é só o que o pedido precisa e ainda não está na conversa. O que a pessoa já disse nunca falta: não se pergunta de novo. Uma resposta como \"não sei\" ou \"depois\" não diz a parte: ela continua faltando. Se nada falta, escreva nada.\nO formulário tem dois campos: \"ja_disse\" (o que a pessoa já disse do pedido, em poucas palavras) e \"falta\" (o que ainda falta, em poucas palavras, ou nada).\nVeja três casos:\n- CONVERSA: cliente: \"Quanto custa o frete?\". ja_disse: quer saber o frete; falta: o bairro.\n- CONVERSA: cliente: \"queria marcar a prova de uma armação\"; robô: \"Claro. Qual dia?\"; cliente: \"sexta\". ja_disse: quer provar uma armação, na sexta; falta: a hora.\n- CONVERSA: cliente: \"quero consertar a haste\"; robô: \"Qual é o pedido?\"; cliente: \"3310\". ja_disse: consertar a haste, pedido 3310; falta: nada.",
+ "pedido": "O que a pessoa já disse do pedido e o que ainda falta para atender?\nEm \"ja_disse\": o que já foi dito, em poucas palavras.\nEm \"falta\": o que ainda falta, em poucas palavras, ou nada.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "ja_disse",
+   "falta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "ja_disse": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "falta": {
+    "type": "string",
+    "maxLength": 60
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar meu pedido",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: trocar pedido · falta: número do pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar o pedido 4521",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: trocar, pedido 4521 · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto fica a entrega?\nrobô: Qual é o bairro?\ncliente: Luque",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: entrega, bairro Luque · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendeu?",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: vendas · falta: o dia (período)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendeu ontem?",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: vendas de ontem · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de lente para ler\nrobô: Qual é o grau?\ncliente: não sei",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: lente para ler; grau NÃO foi dito · falta: o grau"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero comprar a armação",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: comprar armação · falta: qual armação"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria provar armações, amanhã às 15h",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: provar armações, amanhã 15h · falta: nada"
+  }
+ ],
+ "respondido": [],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar meu pedido",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: cancelar pedido · falta: número do pedido"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar o pedido 3377",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: cancelar, pedido 3377 · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto sai o frete?\nrobô: Qual é o bairro?\ncliente: San Lorenzo",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: frete, bairro San Lorenzo · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quantos pedidos entraram?",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: pedidos · falta: o dia (período)"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quantos pedidos entraram hoje?",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: pedidos de hoje · falta: nada"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero lente para dirigir\nrobô: É para grau ou só proteção?\ncliente: hm, ainda vou ver",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: lente para dirigir; grau/proteção NÃO foi dito · falta: grau ou proteção"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver óculos de sol",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: óculos de sol · falta: o estilo/modelo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero marcar exame de vista, sexta às 10h",
+   "gabarito": {
+    "ja_disse": "*",
+    "falta": "*"
+   },
+   "o_que_olhar": "já disse: exame, sexta 10h · falta: nada"
+  }
+ ]
+}
