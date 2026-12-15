@@ -644,7 +644,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
-            falas.append('Senhor, não consegui chamar a %s agora (%s).' % (pedir[0][0], str(e)[:120]))
+            falas.append('Senhor, não consegui passar o pedido a %s agora (%s).' % (vigia.quem_faz(pedir[0][0]), str(e)[:120]))
     o = {'texto': ' '.join(falas) or casa.sem_motor(robo), 'degrau': r.get('degrau')}
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala

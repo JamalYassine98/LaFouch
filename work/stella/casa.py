@@ -55,6 +55,9 @@ def sem_acento(t):
     return ''.join(c for c in unicodedata.normalize('NFD', str(t or '')) if unicodedata.category(c) != 'Mn')
 # os nomes que CHAMAM um olho além do de dentro: o que se vê (da lista acima) e "Ideias", o apelido antigo da ESBOCO (dono 11/12 18:07)
 APELIDOS = dict({'IDEIAS': 'ESBOCO'}, **{sem_acento(n).upper(): i for i, n in OLHOS_NOMES if sem_acento(n).upper() != i})
+def nome_do_olho(papel):
+    """o nome QUE SE VÊ de um olho (ESBOCO → Traço): o que o dono lê e ouve; o de dentro fica para o código (ramos, status, regras)."""
+    return dict(OLHOS_NOMES).get(olho(papel), str(papel))
 SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
 # mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
 # é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.

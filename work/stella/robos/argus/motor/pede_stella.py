@@ -71,7 +71,7 @@ if __name__ == '__main__':   # testar a Stella com uma foto marcada de verdade: 
 
 # CONVERSAR COM O ARGUS (dono 05/12 15:10: "assim finalmente posso falar com meu primeiro robô"). O vigia da sala (central/vigia.py)
 # manda a mensagem do dono, a tela que ele vê e a conversa recente; a Stella pensa com a FICHA DE PERSONALIDADE do Argus (identidade/)
-# e responde no jeito dele. Só os degraus grátis. Não muda nada no app nem dá selo: ele só olha e conta (a ficha manda).
+# e responde no jeito dele. O que as ferramentas daqui não resolvem vai à sessão dele (dono 15/12); o selo vem da conferência.
 def _ficha(pergunta=''):
     t = casa.personalidade('argus') or 'Você é o Argus, o fiscal sério e leal da loja LaFouch. Fala pouco, só com fato, chama o dono de "senhor".'   # A FICHA ÚNICA (casa.personalidade, 14/12)
     # O QUE A STELLA TE PASSA (dono 06/12 18:39: um caderno SÓ, o da Stella — a base dela + a seção do Argus), relido a cada mensagem
@@ -236,13 +236,14 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # A PERGUNTA NUNCA SE PERDE NA FICHA (14/12 13:55: o Haiku pelo plano respondeu "Recebi a ficha de personalidade do Argus, mas a
     # mensagem não diz o que o senhor quer que eu faça com ela"): a ficha vem marcada como QUEM VOCÊ É, e a mensagem do dono vai sempre
     # por ÚLTIMO (pensa_), depois de tudo o que se soma ao pedido (o que a frase pede, a foto, as consultas)
+    N = dict(casa.OLHOS_NOMES)   # os olhos pelo nome que se vê (a lista única da casa)
     p = ('QUEM VOCÊ É (a sua ficha — não é o pedido; o pedido é a mensagem do dono, no fim):\n%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono vem NO FIM, depois destas instruções.\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas. PENSE COMO UMA PESSOA LÓGICA (dono 09/12: "por que você dá regras que impedem o Argus de '
          'ter raciocínio lógico?"): deduza, faça contas, junte o que o dono disse com o que você vê, explique, converse. Os limites DUROS '
          'não são seus — o CÓDIGO os garante: o selo e a conferência das telas são das suas regras fixas; um toque sem ordem do dono é '
          'barrado; nada mexe na loja. Por isso, na conversa, você é livre para pensar. UM cuidado só: um FATO DO PROJETO que você não leu '
-         '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, chame a sessão, ou diga "acho" / '
+         '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, passe ao olho, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
          'diferente. AS SUAS FERRAMENTAS DAQUI são a linha "Ferramentas" do caderno, acima; abaixo, o jeito de pedir cada uma. O que elas não '
@@ -258,13 +259,13 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista(quais) + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
-         '(nunca chute). AVISAR UMA SESSÃO (um recado do dono: "avisa a Esboço que…"): ponha {"recado": {"sessao": '
-         '"<SESSÃO>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei a <SESSÃO>, senhor.", "certeza": 0.9} — o recado vai na '
-         'mesa com o nome dela e a acorda. CHAMAR O OLHO (dono 08/12: "o exemplo PERFEITO"): se o que falta é coisa do time que se acha lendo o projeto ou '
-         'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: chame você mesmo a sessão '
-         'certa — ESBOCO (esboços, mapa, aprovados) · APP (o código do app) · SITE · NUVEM (functions, regras) · PC (o computador, Android) · '
-         'RETRATOS — pondo {"chama": {"sessao": "<SESSÃO>", "tarefa": "<o que ela deve achar, uma frase>"}, "resposta": "Vou pedir '
-         'à <SESSÃO>, senhor; respondo assim que ela conferir.", "certeza": 0.9}. Só para FATO do projeto, nunca para conversa. '
+         '(nunca chute). AVISAR UM OLHO (um recado do dono: "avisa o ' + N['ESBOCO'] + ' que…"): ponha {"recado": {"sessao": '
+         '"<o olho>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei o olho <nome>, senhor.", "certeza": 0.9} — o recado vai na '
+         'mesa com o nome dele e o acorda. OS OLHOS SÃO AS SUAS FERRAMENTAS (dono 15/12): se o que falta é coisa que se acha lendo o projeto ou '
+         'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: passe você mesmo a parte ao olho '
+         'certo — ' + N['ESBOCO'] + ' (esboços, mapa, aprovados) · ' + N['APP'] + ' (o código do app) · ' + N['SITE'] + ' (o site) · ' + N['NUVEM'] + ' (functions, regras) · ' + N['PC'] + ' (o computador, Android) · ' + N['RETRATOS'] +
+         ' (confere as telas) — pondo {"chama": {"sessao": "<o olho>", "tarefa": "<a parte dele, uma frase>"}, "resposta": "Vou passar '
+         'ao olho <nome>, senhor; respondo assim que ele terminar.", "certeza": 0.9}. Nunca para conversa. '
          'A SUA SESSÃO NO PC É A ÚLTIMA FERRAMENTA (dono 14/12: "se a Stella souber o contexto pela memória, ela deduz quais ferramentas '
          'usar; se não tiver ferramenta, aí vai o Argus no PC"): quando o dono MANDA FAZER algo que nada acima resolve — mudar o app, '
          'consertar, rodar um trabalho no projeto —, ponha {"chama": {"sessao": "ARGUS", "tarefa": "<a ordem, numa frase>"}, "resposta": '

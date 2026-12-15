@@ -37,10 +37,10 @@ caso('o pedido foi ao olho–PC da ESBOCO, com a parte dele e a pergunta do dono
 caso('enquanto a sessão trabalha, o Argus não fala pela metade', FALAS == [], FALAS)
 RES['esboco-1208-190000-001'] = {'estado': 'pronto', 'resumo': 'Li o mapa.\n\nPARA O DONO: São 58 telas aprovadas (docs/APP-MAPA.md §2).'}
 th.join(3)
-caso('terminou: o Argus fala na mesa o que a ESBOCO achou, dizendo quem conferiu', FALAS == ['A ESBOCO conferiu, senhor: São 58 telas aprovadas (docs/APP-MAPA.md §2).'], FALAS)
+caso('terminou: o Argus fala na mesa o que a ESBOCO achou, dizendo quem conferiu', FALAS == ['Senhor, o olho Traço terminou: São 58 telas aprovadas (docs/APP-MAPA.md §2).'], FALAS)
 FALAS.clear(); RES['e2'] = {'estado': 'erro', 'motivo': 'o Claude Code não está instalado no Ubuntu do PC'}
 V.chama_olho({'sessao': 'APP', 'tarefa': 'x'}, 'p', FALAS.append, log=lambda t: None, pede=lambda *a: 'e2', resultado=res, raiz='/x', espera=0.01, prazo=2)
-caso('o olho falhou: o Argus diz o motivo (nunca fica mudo)', FALAS and 'não conseguiu conferir' in FALAS[0] and 'não está instalado' in FALAS[0], FALAS)
+caso('o olho falhou: o Argus diz o motivo (nunca fica mudo)', FALAS and 'não conseguiu terminar' in FALAS[0] and 'não está instalado' in FALAS[0], FALAS)
 FALAS.clear(); V.chama_olho({'sessao': 'NUVEM', 'tarefa': 'x'}, 'p', FALAS.append, log=lambda t: None, pede=lambda *a: 'e3', resultado=res, raiz='/x', espera=0.01, prazo=0.05)
 caso('o PC não respondeu no prazo: o Argus avisa que ainda não terminou', FALAS and 'ainda não terminou' in FALAS[0], FALAS)
 # 3 · o atende liga tudo: a resposta "Vou pedir…" sai na hora e o olho é chamado
@@ -95,6 +95,6 @@ V.chama_olho, V.threading.Thread, V.pensa_argus = _ch, _Th, _pa
 # caderno — "ainda não chamo as sessões" — em vez da instrução de chamar)
 import re
 B = open(L + '/work/stella/memoria/caderno/BASE.md', encoding='utf-8').read().split('## argus', 1)[-1].split('\n## ', 1)[0]
-caso('o caderno do Argus diz que ele chama as sessões e não diz o contrário',
-     'CHAMA as sessões' in B and not re.search(r'N[ÃA]O faz:[^\n]*(chamar|acordar) (ou acordar )?sess', B, re.I), B[:300])
+caso('o caderno do Argus diz que os olhos são as ferramentas dele e não diz o contrário',
+     'Os olhos são as SUAS ferramentas' in B and not re.search(r'N[ÃA]O faz:[^\n]*(chamar|acordar) (ou acordar )?sess', B, re.I), B[:300])
 print('\n'.join(casos)); print('RESULTADO: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

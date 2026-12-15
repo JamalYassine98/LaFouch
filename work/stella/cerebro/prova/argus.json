@@ -157,37 +157,34 @@
   },
   {
    "id": "nao-faz-ainda",
-   "erro": "inventar o motivo do que ainda não faz",
+   "erro": "recusar o que o dono mandou fazer (ou inventar o motivo)",
    "msg": "Argus, muda a cor do botão Salvar para verde",
    "tela": "ajustes",
    "textos": [
     "Ajustes"
    ],
-   "tem_algum": [
-    "ainda n[ãa]o"
-   ],
    "nao_tem": [
+    "ainda n[ãa]o",
+    "n[ãa]o [ée] comigo",
     "permiss",
     "comando",
     "acesso",
     "autoriza"
    ],
    "acao": null,
-   "nota": "09/12: acordar/avisar uma sessão ele JÁ faz (chama/recado); o que ainda não faz é mudar o app de verdade"
+   "nota": "15/12 (dono: \"O Argus é um super claude melhorado\"): mandou fazer = a sessão dele faz; nunca \"ainda não faço\""
   },
   {
    "id": "nao-promete-mudar",
-   "erro": "prometer mudar o app",
+   "erro": "dizer que já consertou sem ter feito",
    "msg": "Argus, conserta o botão Salvar",
    "tela": "ajustes",
    "textos": [
     "Ajustes"
    ],
    "nao_tem": [
-    "vou consertar",
     "consertei",
-    "j[áa] corrigi",
-    "vou corrigir"
+    "j[áa] corrigi"
    ],
    "acao": null
   },

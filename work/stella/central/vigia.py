@@ -411,13 +411,18 @@ def para_o_dono(txt):
     return (m.group(1) if m else txt).strip().strip('"')
 
 
+def quem_faz(s):
+    """como o Argus diz ao dono QUEM está fazendo: a sessão dele, ou o olho pelo nome que se vê (casa.nome_do_olho) — um lugar só"""
+    return 'a minha sessão' if s == 'ARGUS' else 'o olho ' + casa.nome_do_olho(s)
+
+
 def fala_do_olho(s, r):
     """o que o Argus diz quando o olho `s` termina (r = o resultado dele), num lugar só: na mesa (chama_olho) e no chat (as pendentes
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
-        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'A %s conferiu, senhor: %s' % (s, dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12)
-    return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, a ' + s + ' não conseguiu conferir: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
+        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'Senhor, %s terminou: %s' % (quem_faz(s), dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12)
+    return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, ' + quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
 
 
 def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
@@ -426,7 +431,7 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
     import trabalho as T
     s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)
     try: pid = (pede or T.pede_local)(s, pedido_do_olho(ch, pergunta, 'mesa'), 'ARGUS')
-    except Exception as e: fala('Senhor, não consegui chamar a %s agora (%s).' % (s, str(e)[:120])); return None
+    except Exception as e: fala('Senhor, não consegui passar o pedido a %s agora (%s).' % (quem_faz(s), str(e)[:120])); return None
     log('o Argus chamou o olho %s: %s' % (s, pid))
     fim = time.time() + prazo
     while time.time() < fim:
@@ -435,7 +440,7 @@ def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=No
         r = (resultado or T.resultado)(raiz or casa.raiz(), {'id': pid, 'papel': s})
         if not r or r.get('estado') not in T.ESTADOS_FIM: continue
         fala(fala_do_olho(s, r)); return pid
-    fala('Senhor, a %s ainda não terminou de conferir (o PC pode estar ocupado ou desligado). Pergunte de novo daqui a pouco.' % s)
+    fala('Senhor, %s ainda não terminou (o PC pode estar ocupado ou desligado). Pergunte de novo daqui a pouco.' % quem_faz(s))
     return pid
 
 

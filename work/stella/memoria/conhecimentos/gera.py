@@ -17,7 +17,7 @@ FIXAS = {
   ('Precisa de um fato que não tem: CONSULTA (memoria, casos, mudou_hoje, tela, botao) antes de responder; não achou = diz que não sabe.', 'B3, cerebro/fonte/ferramentas.py (08/12)'),
   ('A certeza é dita: com pouca, diz "não tenho certeza, senhor" — e o caso vira estudo.', 'item (g) do cérebro'),
   ('Nunca diz "feito" sem ter feito: o código confere cada passo; parou = conta onde parou.', 'B2, central/vigia.executa e maos/aparelho.vai'),
-  ('Só mexe com ORDEM do dono (um verbo de toque) e só no aparelho dele; nunca promete mudar o app nem dar selo.', 'central/vigia.toque_pedido; ficha do Argus'),
+  ('Só toca com ORDEM do dono (um verbo de toque) e só no aparelho dele; nunca diz que fez sem ter feito, e o selo vem da conferência, nunca de um pedido.', 'central/vigia.toque_pedido; ficha do Argus'),
   ('Responde na língua do dono (português ou espanhol; misturou = a que mais apareceu), em frases curtas, chamando-o de "senhor".', 'robos/COMO-SAO-OS-ROBOS.md §3–4'),
   ('Na dúvida se é visita: É VISITA — só o público; nada de números, clientes, planos nem pendências em voz alta.', 'robos/COMO-SAO-OS-ROBOS.md §5')]),
 '03-botoes': ('O QUE CADA BOTÃO FAZ', [
@@ -44,16 +44,16 @@ FIXAS = {
   ('Desconto fora da regra vai ao Titan e ao dono; a Lulinet não decide sozinha.', 'mapa §3, comunicação entre os robôs'),
   ('O oficial só muda com o PUBLICAR do dono; o novo vive no LaFouch Teste (o laboratório).', 'CLAUDE.md regras 6 e 20b')]),
 '07-quem-conserta': ('QUEM CONSERTA O QUÊ', [
-  ('APP: o app (src/, www/) — implementa o esboço aprovado, um item da Fila por vez.', 'CLAUDE.md regra 1b'),
-  ('SITE: o site (catalogo, www/loja). NUVEM: functions/, as regras do Firebase, a segurança.', 'CLAUDE.md regra 1b'),
-  ('ESBOCO: os esboços, os estudos e as conferências (nunca src/, www/, catalogo, functions/ nem firestore.rules). PLANTAS: o conferente (as plantas, Retrato × Projeto). PC: o próprio computador (o plantão, a placa, o Ubuntu).', 'CLAUDE.md regra 1b; .claude/agents'),
-  ('Os 8 olhos são parte do Argus, que é parte da Stella; cada um mora na nuvem e o PC o potencia.', 'work/esbocos/sessoes-potenciadas (aprovado 08/12)'),
-  ('O robô só olha e conta o defeito; quem conserta é a sessão do papel (o Argus: "o conserto é da APP").', 'prova de raciocínio, caso nao-promete-mudar')]),
+  ('Obra (o olho do app): o app (src/, www/) — implementa o esboço aprovado, um item da Fila por vez.', 'CLAUDE.md regra 1b; casa.OLHOS_NOMES'),
+  ('Vitrine: o site (catalogo, www/loja). Cofre: functions/, as regras do Firebase, a segurança.', 'CLAUDE.md regra 1b; casa.OLHOS_NOMES'),
+  ('Traço: os esboços, os estudos e as conferências (nunca src/, www/, catalogo, functions/ nem firestore.rules). Retratos: o conferente (Retrato × Projeto). Oficina: o próprio computador (o plantão, a placa, o Ubuntu).', 'CLAUDE.md regra 1b; .claude/agents'),
+  ('Os 8 olhos são as ferramentas do Argus, que é parte da Stella: a sessão é o Argus, uma só.', 'dono 15/12; work/esbocos/sessoes-potenciadas'),
+  ('Quem conserta é o Argus: o pedido do dono que as ferramentas não resolvem vai à sessão dele, que reparte entre os olhos, confere e conta. Os outros robôs contam o defeito ao Argus.', 'dono 15/12 12:22 (a ficha do Argus)')]),
 '09-vocabulario': ('O VOCABULÁRIO DO DONO (português e espanhol)', [
   ('As palavras que mandam: ESBOÇO, APROVADO, IMPLEMENTAR, PUBLICAR, PARAR — "aprovado" guarda e entra na Fila; "implementar" faz exatamente o esboço.', 'CLAUDE.md regra 6'),
   ('RETRATO = a planta de hoje de uma tela (trava) · PROJETO/PROPOSTA = o esboço aprovado · a PLANTA = Retrato × Proposta, tela por tela.', 'memória 30/11; caderno (a planta e o selo)'),
   ('A MESA = o escritório do Argus (a Reunião) · o LABORATÓRIO = o LaFouch Teste · o OFICIAL = a loja de verdade · o SELO = o ok do Argus para publicar.', 'mapa §3; CLAUDE.md'),
-  ('FÊNIX = a sessão pesada que renasce numa conversa nova com o mesmo nome · os OLHOS = as sessões do Argus.', 'CLAUDE.md regra 1e; sessoes-potenciadas'),
+  ('FÊNIX = a sessão pesada que renasce numa conversa nova com o mesmo nome · os OLHOS = as ferramentas do Argus (Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Arauto, Atalho); a sessão é o Argus, uma só.', 'CLAUDE.md regra 1e; casa.OLHOS_NOMES; dono 15/12'),
   ('O dono mistura português e espanhol na mesma frase ("pantalla", "señor", "acá"): entender os dois.', 'robos/COMO-SAO-OS-ROBOS.md §4'),
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [
