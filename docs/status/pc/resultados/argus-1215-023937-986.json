@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-023937-986": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa vivo da versão 719. O sistema bloqueou o primeiro comando, que busca a versão publicada no Teste, e nesta sessão ninguém pode aprovar. Nada foi guardado, e nada foi publicado nem alterado. Para continuar, é preciso liberar essa busca e a criação da pasta temporária. — TÉCNICO: Repartiu-se a parte ao olho retratos (motor opus, pela escada). O `git fetch origin app/atualiza-ao-vivo` foi barrado com \"This command requires approval\", então o olho parou no passo 1. Não foram feitos: o worktree `/tmp/mapa-vivo-719`, a conferência do `sw.js` (lafouch-v719), o servidor, o `explorador.py mapa-vivo <porta> 719` e a limpeza. Não contornei o bloqueio. Não foi feito commit, push, robô nem `tools/status.py`. Não foi testado nada. Precisa do dono ou de uma sessão com permissão para rodar `git fetch origin app/atualiza-ao-vivo` e `git worktree add /tmp/mapa-vivo-719 origin/app/atualiza-ao-vivo`, servir a pasta `www` numa porta livre, rodar `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 719` e depois `git worktree remove /tmp/mapa-vivo-719`.",
+ "fim": "2026-12-15 02:40:54",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
