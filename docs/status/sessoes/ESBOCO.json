@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "organizar as mãos: o estudo por dentro e o destino escrito antes de mexer (dono 15/12 13:28)",
+ "arquivos": [
+  "work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md"
+ ],
  "ultimas": [
   {
    "t": 1797350231.9679754,
@@ -44,7 +46,7 @@
    "r": "Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)"
   }
  ],
- "leu": 1797349593.0066276,
+ "leu": 1797352139.2954588,
  "bateria": {
   "C": 0,
   "N": null,

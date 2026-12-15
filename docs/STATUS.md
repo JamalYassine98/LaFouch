@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | organizar as mãos: o estudo por dentro e o destino escrito antes de mexer (dono 15/12 13:28) | work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md |
 
 ## Fila
 
