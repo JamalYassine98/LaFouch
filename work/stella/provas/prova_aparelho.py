@@ -2,7 +2,7 @@
 # o app do Teste, entra na mesa como ARGUS pela porta das sessões e pede a sincronização. As "nuvens" aqui são de mentira.
 import hashlib, io, json, os, shutil, sys, zipfile, subprocess, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/robos/argus/motor'); sys.path.insert(0, L + '/work/stella/robos/argus/maos'); sys.path.insert(0, L + '/work/kit')
+sys.path.insert(0, L + '/work/stella/robos/argus/motor'); sys.path.insert(0, L + '/work/stella/cerebro/maos'); sys.path.insert(0, L + '/work/kit')
 import esboco
 F = '/tmp/argus_paginas_falsas'; shutil.rmtree(F, ignore_errors=True); os.makedirs(F + '/teste')
 os.environ['ARGUS_TESTE_URL'] = 'http://127.0.0.1:8874/teste/'; os.environ['ARGUS_APARELHO'] = '/tmp/argus_aparelho_prova'

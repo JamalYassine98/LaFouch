@@ -1,8 +1,8 @@
-# PROVA · as mãos do Argus (work/stella/robos/argus/maos/maos.py): cada passo funciona na cópia do Teste, cada trava recusa e nada
+# PROVA · as mãos do Argus (work/stella/cerebro/maos/maos.py): cada passo funciona na cópia do Teste, cada trava recusa e nada
 # sai para outro endereço. Roda aqui (simulador) e no PC.
 import os, sys, time, statistics
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/robos/argus/motor'); sys.path.insert(0, L + '/work/stella/robos/argus/maos'); sys.path.insert(0, L + '/work/kit')
+sys.path.insert(0, L + '/work/stella/robos/argus/motor'); sys.path.insert(0, L + '/work/stella/cerebro/maos'); sys.path.insert(0, L + '/work/kit')
 import esboco, loja, aparelhos, sim, maos
 from playwright.sync_api import sync_playwright
 BASE = open(L + '/work/esbocos/reuniao/base.txt').read().strip()

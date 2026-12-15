@@ -1,7 +1,7 @@
 # PROVA: o aparelho do Argus desenha com as LETRAS DO CELULAR do dono (APP 06/12 23:24: no PC ele usava a letra do Windows e a tela
 # ficava "diferente da sua") — o app pede 'Segoe UI'/'Inter'/Georgia e o aparelho entrega Roboto/serifa do Android, em qualquer PC.
 import os, sys, tempfile, http.server, threading, functools
-R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'robos/argus/maos'), os.path.join(os.path.dirname(R), 'kit')]
+R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'cerebro/maos'), os.path.join(os.path.dirname(R), 'kit')]
 import aparelho
 from playwright.sync_api import sync_playwright
 ok = 0; tot = 0

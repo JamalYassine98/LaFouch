@@ -5,8 +5,8 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import glob, hashlib, io, json, os, re, urllib.request, zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
-sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', '..', 'kit'))
+sys.path.insert(0, AQUI); sys.path.insert(0, casa.robo('argus', 'motor'))
+sys.path.insert(0, casa.kit())
 import maos
 
 TESTE = os.environ.get('ARGUS_TESTE_URL', 'https://jamalyassine98.github.io/LaFouch/teste/')   # o canal do TESTE (src/nucleo/canal.js)
@@ -140,7 +140,7 @@ def vai(A, destino):
     """B2 · O CICLO (pacote do dono 21:13): ir até uma tela = o CAMINHO dos retratos aprovados (cerebro/fonte/caminhos.py), passo a passo:
     olha → toca → CONFERE (a tela mudou?) → próximo. Um passo que não muda a tela para tudo e conta onde parou: ele nunca diz que
     chegou sem ter chegado. No fim confere o título da tela (o destino)."""
-    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
+    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
     p = caminhos.plano(destino or '')
     if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (destino, ', '.join(caminhos.telas()))
     feitos = []
@@ -164,7 +164,7 @@ def exercicio(pasta, log=print):
     """B6 · o exercício do bug (escola/exercicio.py) com os olhos e as mãos DELE: dois aparelhos novos (o app de hoje e a cópia com o
     defeito), cada um andando pelas telas pelo mapa de caminhos — o aparelho da mesa segue onde está."""
     from playwright.sync_api import sync_playwright
-    sys.path[:0] = [os.path.join(AQUI, '..', '..', '..', 'escola'), os.path.join(AQUI, '..', '..', '..', 'cerebro')]
+    sys.path[:0] = [casa.escola(), casa.cerebro()]
     import exercicio as E
     from fonte import caminhos
     www = baixa()[0]; portas = iter((PORTA + 11, PORTA + 12))
@@ -188,7 +188,7 @@ def _e_tela(alvo):
     """TOCAR NUM NOME DE TELA QUE NÃO ESTÁ À VISTA = IR ATÉ ELA (dono 14/12 15:15, o print: "Na sua tela toque em ajustes" → "não achei"):
     o botão não está nesta tela, mas o nome é de uma tela que o mapa conhece — as mãos andam o caminho, como uma pessoa faria. Um lugar só
     para as duas mãos (o aparelho no PC: faz · o cômodo na sala: no_comodo)."""
-    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
+    sys.path.insert(0, casa.cerebro()); from fonte import caminhos
     return bool(caminhos.plano(alvo or ''))
 
 
@@ -257,13 +257,13 @@ def no_comodo(S, o, espera=25):
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não mandou o vídeo'}
         b = S.baixa(r['foto'])
         if not b: return {'erro': 'o vídeo não chegou'}
-        import tempfile; sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); import visao   # a VISÃO (cerebro/visao.py): marca piscou/travou/apagou, sem IA
+        import tempfile; sys.path.insert(0, casa.cerebro()); import visao   # a VISÃO (cerebro/visao.py): marca piscou/travou/apagou, sem IA
         d = tempfile.mkdtemp(prefix='lf-tela-'); arq = os.path.join(d, 'tela.mp4'); open(arq, 'wb').write(b)
         Q = visao.quadros(arq); M = visao.fotos(Q, visao.olha(Q), os.path.join(d, 'momentos'))
         return {'momentos': [{k: v for k, v in m.items() if k != 'i'} for m in M], 'segundos': round(Q[-1][0], 1) if Q else 0,
                 'ultimo': visao.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
     if faz_ == 'vai':
-        sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import caminhos
+        sys.path.insert(0, casa.cerebro()); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')
         if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (o.get('tela'), ', '.join(caminhos.telas()))
         feitos = []
@@ -375,7 +375,7 @@ def confere(A, busca, quem, T, log=print):
     """CONFERIR UMA TELA NO APARELHO DO OLHO (o comparador do selo, motor/compara.py: o mundo fixo, peça por peça): a aba da conferência
     abre no navegador dele, a câmera dele a segue (aovivo.olho_viu), o olho LÊ a tela e APONTA cada diferença, e a aba FICA como a tela
     dele, com o olho parado na 1ª diferença — as mãos tocam ali e a câmera mostra ali. Volta o texto de sempre da ferramenta."""
-    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import ferramentas
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
     R = ferramentas.retratos(busca)
     if not R: return 'não há retrato aprovado de "%s"' % busca
     pl = R[0]; import esboco, compara, abrir, aparelhos, aovivo
@@ -400,7 +400,7 @@ def _escritorio(quem, tela, e, log):
         with sync_playwright() as pw:
             A = Aparelho(pw); A.abre(www, _porta(quem)); A.www, A.versao = www, v.get('v') or v.get('versao') or '?'
             log('aparelho de %s: %s' % (quem, vai(A, tela) if tela else 'no Início'))
-            sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'central')); import video, aparelhos
+            sys.path.insert(0, casa.central()); import video, aparelhos
             W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
             T = video.Transmissor(A.ctx, A.pg, video.SinalEscritorio(quem), W, H, DPR, log)
             try:

@@ -94,7 +94,7 @@ ok('um gesto que não deu: "Não deu", nunca "Feito: não achei"', F_[-1].starts
 F_ = um_gesto('toquei em "Ajustes": fui de inicio para ajustes')
 ok('um gesto que deu: "Feito"', F_[-1].startswith('Feito'), F_)
 # 14/12: tocar num NOME DE TELA que não está à vista = ir até ela (aparelho._e_tela, as duas mãos)
-sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'maos')); import aparelho
+sys.path.insert(0, os.path.join(R, 'cerebro', 'maos')); import aparelho
 ok('"Ajustes" é uma tela que o mapa conhece; "Salvar" não', aparelho._e_tela('Ajustes') and not aparelho._e_tela('Salvar'))
 class SalaM:
     _n = 0; inicio = 0

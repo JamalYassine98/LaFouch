@@ -131,7 +131,7 @@ EXERCICIO = re.compile(r'^\s*(?:argus[\s,:]+)?(?:faz|faça|faca|começa|comece)?
 
 def _exercicio(S, CX, log):
     try:
-        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
+        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]
         import aparelho
         S.fala(aparelho.exercicio(os.path.join(CX, 'aprendizado'), log)[:500])
     except BaseException as e:
@@ -234,7 +234,7 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), foto_de='dono'
 
 def maos_na_mesa(S, log, para, pedidos=None):
     """AS MÃOS DO ARGUS NA SALA: o cômodo dele no app do dono, com o crachá do vigia (aparelho.na_mesa)."""
-    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
+    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho
     aparelho.na_mesa(S, log, para, 'ARGUS', pedidos)
 

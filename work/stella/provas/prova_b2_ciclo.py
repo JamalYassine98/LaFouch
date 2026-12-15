@@ -2,7 +2,7 @@
 # conferindo cada um; nunca diz que chegou sem ter chegado. No aparelho de verdade (o app montado, as mãos do Argus).
 import os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-for p in ('robos/argus/maos', 'robos/argus/motor', 'cerebro', 'central', '../kit'): sys.path.insert(0, os.path.join(R, p))
+for p in ('cerebro/maos', 'robos/argus/motor', 'cerebro', 'central', '../kit'): sys.path.insert(0, os.path.join(R, p))
 import esboco, loja, aparelhos, sim, maos, aparelho, vigia
 from fonte import caminhos
 from playwright.sync_api import sync_playwright

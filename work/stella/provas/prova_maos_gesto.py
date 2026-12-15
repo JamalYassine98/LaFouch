@@ -1,7 +1,7 @@
 # PROVA (06/12 19:15): o gesto pedido pelo cérebro passa pelas MÃOS (com as travas e o ponteiro) (a câmera da mesa velha saiu em 14/12).
 import os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(AQUI, '..', 'robos', 'argus', 'maos'))
+sys.path.insert(0, os.path.join(AQUI, '..', 'cerebro', 'maos'))
 import aparelho, maos
 
 ok = tot = 0

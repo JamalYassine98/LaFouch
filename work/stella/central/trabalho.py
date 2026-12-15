@@ -290,7 +290,7 @@ def instrucao(P, continua_=False, aberto=True):
             'falas "<assunto>"; "A CONFIRMAR" não é decisão). As suas ferramentas (ver, tocar, conferir, a memória): python3 '
             'work/stella/cerebro/fonte/ferramentas.py. ') + 'OS OLHOS TÊM CORPO (dono 15/12): cada olho — e você — tem '
             'o SEU APARELHO no PC (o LaFouch Teste filmado ao vivo para o dono, com o olho-cursor andando e tocando): o que é de TELA (ver, ir, '
-            'tocar, conferir com o retrato) se faz nele, nunca de memória nem por foto velha: python3 work/stella/robos/argus/maos/olho.py <OLHO> '
+            'tocar, conferir com o retrato) se faz nele, nunca de memória nem por foto velha: python3 work/stella/cerebro/maos/olho.py <OLHO> '
             'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA: o pedido feito a um OLHO vai '
             'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
             '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '

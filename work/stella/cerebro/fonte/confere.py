@@ -44,7 +44,7 @@ def fonte(f):
     if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f)))
     if f.startswith('tela:'):   # A TELA É FONTE (15/12 03:12: a resposta boa tirada da tela era reprovada — a conferência só sabia ler arquivo):
         # tela:<OLHO> = o que está agora na tela do aparelho daquele olho (as mesmas mãos de todos: aparelho.pede)
-        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         o = aparelho.pede(f[5:].strip().upper(), {'faz': 'olha'})
         return ' '.join([str(o.get('tela') or '')] + list(o.get('textos') or [])) if isinstance(o, dict) else ''
     return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''

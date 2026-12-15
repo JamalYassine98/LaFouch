@@ -31,7 +31,7 @@ with sync_playwright() as pw:
 print("RESULTADO: %d/%d" % (ok, tot))
 if ok != tot: sys.exit(1)
 # O FILME EM 2× (dono 06/12 23:06 "a resolução está estranha"): o aparelho do Argus abre o Chrome forçando a escala do celular
-sys.path[:0] = [os.path.join(R, 'robos/argus/maos'), os.path.join(os.path.dirname(R), 'kit')]
+sys.path[:0] = [os.path.join(R, 'cerebro/maos'), os.path.join(os.path.dirname(R), 'kit')]
 import aparelho, base64 as B64, io
 from PIL import Image
 ok2 = 0

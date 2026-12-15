@@ -40,7 +40,7 @@
 - NO LUGAR: 13 arquivos (porta, motor, cache, lugares, geracao/, verdade/) [C]
 - FORA DO LUGAR: `work/stella/ferramentas/gesto/` (3 arquivos: o gesto dos robôs — o rosto que se move) [C] — uma pasta "ferramentas" solta, fora do cérebro
 ### MÃOS · tocam (o corpo: de todos os robôs, cada um no que é do seu trabalho — dono 15/12 13:27) → `cerebro/maos/`
-- FORA DO LUGAR: `robos/argus/maos/maos.py` [L] · `robos/argus/maos/aparelho.py` [L] · `robos/argus/maos/olho.py` [L] — moram na pasta do Argus
+- NO LUGAR (movidas em 15/12 14:2x, backup `backup-2026-12-15-antes-mover-as-maos`; o endereço é `casa.maos()`; 50 funções antes e depois; as travas das mãos iguais a antes): maos.py [L] · aparelho.py [L] · olho.py [L]
 - FORA DO LUGAR: `robos/argus/setor_app/ao_vivo.py` [P] — a porta do laboratório (as ordens na tela do dono), dentro da conferência do app
 - FORA DO LUGAR, a BASE das mãos (lida por dentro em 15/12 14:0x — é bem menor do que o cabeçalho fazia parecer): `robos/argus/motor/perigo.py` [L] (5 linhas: os botões que nunca se tocam) · de `motor/aparelhos.py` [L] só FAIXA, DONO e FUSO (o tamanho e o fuso do celular; o resto do arquivo, MODOS, é da conferência) · de `motor/esboco.py` [L] só a função `serve` (servir uma pasta numa porta; o resto do arquivo é o esboço montável) · o simulador `work/kit/sim.py` (fora de work/stella, não lido)
 - CORREÇÃO (15/12 14:0x, depois de ler por dentro): abrir.py, loja.py, mundo.py, js.py e dedo.py [L] NÃO são base das mãos — são da CONFERÊNCIA do Argus (o mundo fixo, a loja de teste, o tempo de mentira) e estão NO LUGAR. As mãos só chegam a eles pela função `confere` que mora dentro do aparelho.
@@ -65,8 +65,8 @@
 ---
 
 ## A CONTA
-- NO LUGAR: 139 arquivos (corrigido em 15/12 14:0x: eram 132 antes de ler a base das mãos por dentro).
-- FORA DO LUGAR: 14 arquivos — as mãos (3) · a base delas (1 arquivo inteiro e dois pedaços de outros dois) · a porta do laboratório (1) · a conversa (1) · o gesto (3) · a câmera (1) · a bateria (1) · os casos (1) · e 2 de nome/peça errada (vigia.atende, a função confere dentro do aparelho).
+- NO LUGAR: 142 arquivos (15/12 14:2x: as mãos entraram; corrigido em 15/12 14:0x: eram 132 antes de ler a base das mãos por dentro).
+- FORA DO LUGAR: 11 arquivos — a base das mãos (1 arquivo inteiro e dois pedaços de outros dois) · a porta do laboratório (1) · a conversa (1) · o gesto (3) · a câmera (1) · a bateria (1) · os casos (1) · e 2 de nome/peça errada (vigia.atende, a função confere dentro do aparelho).
 - LIDO SÓ PELO CABEÇALHO: cerca de 92 arquivos (a conferência do Argus, a voz, o ouvido, a escola). Nenhum deles se move antes de ser lido por dentro.
 
 ## O QUE FALTA NESTE MAPA

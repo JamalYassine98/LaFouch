@@ -110,6 +110,7 @@ def kit(*m): return _l('kit', *m)
 def obsoletos(*m): return _l('obsoletos', *m)
 def ferramenta(nome, *m): return _l('ferramentas', nome, *m)
 def cerebro(*m): return _l('cerebro', *m)
+def maos(*m): return _l('cerebro', 'maos', *m)   # AS MÃOS (o corpo: de todos os robôs — dono 15/12 13:27); até 15/12 em robos/argus/maos
 def base(*m): return _l('base', *m)
 def robos(): return list(ROBOS)
 def robo(nome, *m):

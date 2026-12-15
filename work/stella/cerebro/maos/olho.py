@@ -2,10 +2,10 @@
 # dela (o `claude -p` e os agentes dele, outro processo) têm o MESMO corpo que a conversa usa: cada olho, o aparelho dele (aparelho.py —
 # o LaFouch Teste filmado ao vivo, o olho-cursor andando e tocando). Este comando deixa o gesto na pasta de pedidos; a ponte (o processo
 # dos aparelhos) o faz e responde. Antes a sessão tinha o "ver e tocar" pela mesa (tools/mesa.py), que não existe mais desde 14/12.
-#   python3 work/stella/robos/argus/maos/olho.py <OLHO> olha
-#   python3 work/stella/robos/argus/maos/olho.py <OLHO> vai "<tela>"
-#   python3 work/stella/robos/argus/maos/olho.py <OLHO> toca "<botão>"
-#   python3 work/stella/robos/argus/maos/olho.py <OLHO> confere "<tela>"     (o olho aponta cada diferença e fica no defeito)
+#   python3 work/stella/cerebro/maos/olho.py <OLHO> olha
+#   python3 work/stella/cerebro/maos/olho.py <OLHO> vai "<tela>"
+#   python3 work/stella/cerebro/maos/olho.py <OLHO> toca "<botão>"
+#   python3 work/stella/cerebro/maos/olho.py <OLHO> confere "<tela>"     (o olho aponta cada diferença e fica no defeito)
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'confere': 'tela'}

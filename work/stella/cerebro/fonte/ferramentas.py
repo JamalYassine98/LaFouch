@@ -102,7 +102,7 @@ def _confere_tela(busca, robo):
     (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DO RETRATOS (maos/aparelho.confere, o corpo único
     dos olhos, 15/12): a câmera dele mostra a conferência ao vivo e o olho fica parado no defeito. Só o escuro. Só olha. Uns 20 s."""
     if not retratos(busca): return ''
-    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
     return aparelho.pede('RETRATOS', {'faz': 'confere', 'tela': busca})
 
 
@@ -137,7 +137,7 @@ def _acha_botao(resto, textos):
 
 def _maos(busca, robo, quem=None):
     if not quem: return ''
-    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
     from fonte import caminhos
     resto = caminhos._n(busca).split(); feitos = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
@@ -174,8 +174,8 @@ FERRAMENTAS = {
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
-    'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/robos/argus/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
-    'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/robos/argus/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
+    'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
+    'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
                     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
     'confere_site': ('CONFERIR O SITE e dar o selo dele (as conferências do site, os retratos, os toques, o medidor) — a sua sessão roda', None,

@@ -3,7 +3,7 @@
 # (olho.py → atende_pasta), o estado que vai às câmeras do app, as mãos da conversa só com o dono olhando, e a zona de cada foto.
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 import os, json, tempfile, threading, time
-sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor')]
+sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor')]
 import aparelho, olho, aovivo
 R = []
 def ok(nome, cond, info=''): R.append(bool(cond)); print(('ok   ' if cond else 'FALHA') + ' ' + nome + ('' if cond else '  → %s' % (info,)))

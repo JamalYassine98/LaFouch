@@ -587,7 +587,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # dele e, com a vez, a do dono; senão o aparelho dele no PC, aberto agora só se o dono mandou mexer). As mesmas da ferramenta e da sessão.
     quem_, maos, mv = olho_ or 'ARGUS', None, None
     try:
-        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         quem_ = olho_ or (aparelho.escritorio_aberto() or {}).get('quem') or 'ARGUS'
         maos = aparelho.fila(quem_, vigia.mandou_mexer(texto) and not foto, log)
         mv = maos if maos is not None and maos is aparelho.na_sala(quem_) and quem_ == 'ARGUS' else None   # a sala: por ela se vê a tela do DONO
@@ -769,7 +769,7 @@ def laco(CX, ff, log=print):
 def olhos_atende(log=print):
     """os aparelhos dos olhos moram neste processo: a sessão do Argus no PC e os olhos dela pedem gestos pela pasta (maos/olho.py)"""
     try:
-        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         aparelho.atende_pasta(log)
     except Exception as e: log('os aparelhos dos olhos (sem a pasta de pedidos): %s' % str(e)[:160])
 
