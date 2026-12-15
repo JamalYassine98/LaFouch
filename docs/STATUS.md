@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | aulas 04-07: responder as dúvidas do aluno e refazer a prova | work/stella/escola/intelecto/base/portugues/04-numeral.json, work/stella/escola/intelecto/base/portugues/06-preposicao.json, work/stella/escola/intelecto/base/portugues/07-conjuncao.json |
+| ESBOCO | passagem: a escola e o método de estudo do Intelecto maior | work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md |
 
 ## Fila
 
