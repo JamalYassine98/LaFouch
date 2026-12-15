@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: a 1ª rodada pequena (a aula dos tipos de frase e do vocativo) — material novo na escola e a metodologia do professor",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797330849.7129238,
+   "r": "o novo Intelecto: a base linguística, aula 1 (tipos de frase e vocativo) e a rodada pequena (treina.py aula) — na placa do dono: 18 de 18 certas, 0,36 s por frase, sem pensar por escrito; espera o dono para a aula 2"
+  },
   {
    "t": 1797330585.868656,
    "r": "o novo Intelecto: a ideia elaborada com o dono guardada nos planos (A a G) e no cartão; o gerador pequeno e o llama.cpp no PC; treina.py gerador (só mede; as medidas de 15/12 são rascunho) — espera o dono para a 1ª rodada dos materiais"
@@ -40,10 +42,6 @@
   {
    "t": 1797310060.053639,
    "r": "pacote os olhos vivos: o corpo de cada olho (aparelho filmado + olho-cursor), conferência no aparelho com o olho parado no defeito, zona de cada foto, olho.py para a sessão do Argus; montável do app à APP"
-  },
-  {
-   "t": 1797307093.2155316,
-   "r": "Saiu a ponte F3 (o herdar sozinho o trabalho aberto na dúvida): a dúvida do Intelecto vai à escada, que decide. Provas rápidas passaram."
   }
  ],
  "leu": 1797330699.7950692,
