@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a mesa em segundo plano: o serviço Android 'Mesa aberta' (dono 15/12 16:30 item 4 e 17:14 'só a questão do segundo plano')",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1797364985.6720364,
@@ -44,7 +46,7 @@
    "r": "estudo dos toques completado com o que foi conferido no app de teste; nenhum código mexido"
   }
  ],
- "leu": 1797363511.4018915,
+ "leu": 1797365294.5240886,
  "bateria": {
   "C": 0,
   "N": null,

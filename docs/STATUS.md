@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a mesa em segundo plano: o serviço Android 'Mesa aberta' (dono 15/12 16:30 item 4 e 17:14 'só a questão do segundo plano') | src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
