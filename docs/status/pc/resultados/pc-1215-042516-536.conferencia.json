@@ -1,0 +1,10 @@
+{
+ "pedido": "pc-1215-042516-536",
+ "olho": "PC",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o sonnet NÃO confirmou os números (186, 198)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "sonnet"
+}

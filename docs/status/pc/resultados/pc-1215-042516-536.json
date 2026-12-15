@@ -17,6 +17,9 @@
  "motores": {
   "pc-1215-042516-536": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A ponte da Stella foi ligada pela última vez às 04:09 de hoje. Não há registro de colheita nem de \"o cérebro reagiu\". O último aparelho a abrir foi o do PC, às 04:19, no Início. — TÉCNICO:",
+ "fim": "2026-12-15 04:26:50",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o sonnet NÃO confirmou os números (186, 198)"
 }
