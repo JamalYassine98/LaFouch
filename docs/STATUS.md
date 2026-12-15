@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a 1ª rodada pequena (a aula dos tipos de frase e do vocativo) — material novo na escola e a metodologia do professor | work/stella/escola/treina.py |
 
 ## Fila
 
