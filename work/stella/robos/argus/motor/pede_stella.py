@@ -5,6 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, re, time
 sys.path[:0] = [casa.cerebro(), casa.memoria()]; import escada, caderno
 from fonte import confere   # as palavras da conferência: a regra única da fonte (13/12: aqui havia um atalho para ela)   # o cérebro e o caderno da Stella (um só para os seis)
+import intelecto   # a junção: a fala que é só "Conferido" (so_conferencia)
 
 PERGUNTA = ('Você confere um app de loja. A 1ª imagem é a tela de HOJE e a 2ª o RETRATO APROVADO pelo dono. O programa mediu esta '
             'diferença: "%s". Responda SÓ com JSON: {"veredito": "defeito" | "igual" | "nao_sei", "certeza": 0 a 1, "motivo": '
@@ -359,8 +360,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
           and casa.olho(rc['sessao']) in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
-    if t and not ch and not rc and (mensagem or '').strip() and PROMETE.search(t):   # prometeu pedir/conferir sem chamar ninguém: a promessa se CUMPRE —
-        ch = {'sessao': 'ARGUS', 'tarefa': mensagem.strip()[:400]}   # o pedido do dono vai à sessão dele (dono 15/12; antes: "pergunte de novo que eu chamo")
+    feito_ = bool(usou or a or acoes)   # algo rodou de verdade nesta resposta (uma consulta, um gesto)
+    if t and not ch and not rc and (mensagem or '').strip() and (PROMETE.search(t) or (not feito_ and intelecto.so_conferencia(t))):
+        # prometeu sem chamar ninguém, ou disse "Conferido" sem nada ter rodado (o print do dono 15/12 12:41: "muda a cor do botão" → "Conferido,
+        # senhor."): o pedido do dono vai à sessão dele, que faz de verdade (antes: "pergunte de novo que eu chamo")
+        ch = {'sessao': 'ARGUS', 'tarefa': mensagem.strip()[:400]}
+        if not PROMETE.search(t): t = 'Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.'
     # o que a conferência estranhar (fato sem a fonte que ela disse) vai INTEIRO ao dono e volta em 'estranhos' → caso PARA ESTUDO
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}

@@ -24,12 +24,18 @@ def _inteira(t):
     return (t[0].upper() + t[1:] + ('' if re.search(r'[.!?…]$', t) else '.')) if t else ''
 
 
+def _frases(t): return [f for f in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if f]
+def _de_conferencia(f): return _VOCATIVO.sub('', f).strip(' .!,').lower() in _DE_CONFERENCIA or f.lower().startswith('encontrei isto')   # "Conferido, senhor." também (15/12: o vocativo a escondia)
+def so_conferencia(t):
+    """a fala é SÓ uma expressão de conferência ("Conferido, senhor.")? — sem conferência rodada, quem a disse não fez nada (pede_stella)"""
+    F = _frases(t); return bool(F) and all(_de_conferencia(f) for f in F)
+
+
 def junta(pedacos, ficha=None):
     """→ a fala. pedacos = as respostas de cada pedaço do pedido, na ordem (a memória: ficha = {'lingua'}; volta None se os pedaços são de
     línguas diferentes) ou o TEXTO do motor (ficha None: as frases dele são os pedaços, e nada se recusa)."""
     if ficha is None:
-        F = [f for f in re.split(r'(?<=[.!?])\s+', (pedacos or '').strip()) if f]
-        P = [f for f in F if f.strip(' .!').lower() not in _DE_CONFERENCIA and not f.lower().startswith('encontrei isto')]
+        P = [f for f in _frases(pedacos) if not _de_conferencia(f)]
         if not P: return pedacos   # a fala era SÓ a expressão: fica como veio (melhor que mudo)
     else:
         P = [str(p) for p in pedacos if str(p).strip()]

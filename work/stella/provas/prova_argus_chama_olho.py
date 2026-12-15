@@ -20,6 +20,8 @@ r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'s
 caso('sessão desconhecida no "chama" é ignorada: nem o nome nem a tarefa dela vão ao PC (a promessa "vou pedir" leva só o pedido do DONO à sessão do Argus)', r['chama'] is None or (r['chama']['sessao'] == 'ARGUS' and 'rm -rf' not in str(r['chama']) and r['chama']['tarefa'] != 'x'), r)
 r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
 caso('conversa comum: nenhum olho é chamado', r['chama'] is None)
+r = com_resposta({'resposta': 'Conferido, senhor.', 'certeza': 0.9})
+caso('disse "Conferido, senhor." sem nada ter rodado (o print do dono 15/12 12:41): o pedido vai à sessão do Argus e a fala não mente', (r['chama'] or {}).get('sessao') == 'ARGUS' and 'onferido' not in r['texto'], (r['chama'], r['texto']))
 r = com_resposta({'resposta': 'Ainda não conferi, senhor. Vou pedir ao PC para verificar as sessões agora e respondo assim que ele conferir.', 'certeza': 0.8})
 caso('prometeu pedir ao PC sem chamar ninguém: a promessa se CUMPRE — o pedido do dono vai à sessão do Argus (dono 15/12)', (r['chama'] or {}).get('sessao') == 'ARGUS' and 'não chamei' not in r['texto'], (r['chama'], r['texto']))
 escada.soma = _soma
