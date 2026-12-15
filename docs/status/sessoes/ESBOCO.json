@@ -1,8 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o Intelecto maior: medir o gerador pequeno (Gemma 4 E4B) no PC, com frases da escola — só medida, nada no projeto",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797330585.868656,
+   "r": "o novo Intelecto: a ideia elaborada com o dono guardada nos planos (A a G) e no cartão; o gerador pequeno e o llama.cpp no PC; treina.py gerador (só mede; as medidas de 15/12 são rascunho) — espera o dono para a 1ª rodada dos materiais"
+  },
   {
    "t": 1797320395.4499032,
    "r": "o circuito atualizado (os 8 olhos com o nome que se vê, o Claudinho, UM Intelecto com o menor e o maior — o maior tracejado: ideia) e a lista dos 8 nomes num lugar só da casa"
@@ -38,13 +42,9 @@
   {
    "t": 1797307093.2155316,
    "r": "Saiu a ponte F3 (o herdar sozinho o trabalho aberto na dúvida): a dúvida do Intelecto vai à escada, que decide. Provas rápidas passaram."
-  },
-  {
-   "t": 1797306799.3996863,
-   "r": "A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram."
   }
  ],
- "leu": 1797323843.894493,
+ "leu": 1797330545.4942975,
  "bateria": {
   "C": 0,
   "N": null,
