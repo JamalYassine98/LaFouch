@@ -406,7 +406,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     if super_n:
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, lg_lista=(lg,))]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
+        prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=super_n, lg_lista=(lg,))]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
     else: prova = [dict(q, lingua=lg) for q in a['paralela' if paralela else 'prova']]
     R = []
     with _gerador_ligado(log) as anota:
