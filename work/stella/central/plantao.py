@@ -195,11 +195,12 @@ def _batida(pasta):   # a batida de um motor vivo (até 15 s), ou None
     except (OSError, ValueError, KeyError): return None
 
 
-def aposenta(pasta, hoje, log):
+def aposenta(pasta, hoje, log, estudo=False):
     """um motor vivo de OUTRO código (velho, ou deixado por um plantão anterior) recebe o pedido de sair — ele termina o pedido em
-    curso antes; se não sai em 15 s, o plantão o desliga. True = havia um motor velho."""
+    curso antes; se não sai em 15 s, o plantão o desliga. True = havia um motor velho. estudo=True: sai também o motor de HOJE —
+    um estudo começou e a placa é dele (dono 14/12 22:34: "tire a voz da placa"); a próxima fala liga o motor de novo (a voz vem primeiro)."""
     v = _batida(pasta)
-    if not v or v.get('codigo') == hoje: return False
+    if not v or (v.get('codigo') == hoje and not estudo): return False
     nome = os.path.basename(pasta); para = os.path.join(pasta, 'para')
     open(para, 'w').write(json.dumps({'por': 'plantão', 'codigo_de_hoje': hoje, 'em': time.time()}))
     t = time.time()
@@ -207,21 +208,21 @@ def aposenta(pasta, hoje, log):
     v = _batida(pasta)
     if v:
         if v.get('pid'): mata(v['pid'], _no_windows(v))
-        log.write('motor %s velho (código %s) não saiu: desligado pelo plantão\n' % (nome, v.get('codigo', 'sem código')))
+        log.write('motor %s %s (código %s) não saiu: desligado pelo plantão\n' % (nome, 'deu a placa ao estudo' if estudo else 'velho', v.get('codigo', 'sem código')))
         try: os.remove(os.path.join(pasta, 'vivo'))
         except OSError: pass
-    else: log.write('motor %s velho saiu a pedido\n' % nome)
+    else: log.write('motor %s %s\n' % (nome, 'saiu para o estudo usar a placa inteira' if estudo else 'velho saiu a pedido'))
     try: os.remove(para)
     except OSError: pass
     log.flush(); return True
 
 
-def confere_motores(log):   # a cada volta do plantão: nenhum motor de outro código fica vivo segurando a RAM e as pastas
-    raiz = os.path.join(CX, 'motores')
+def confere_motores(log, estudo=False):   # a cada volta do plantão: nenhum motor de outro código fica vivo segurando a RAM e as pastas
+    raiz = os.path.join(CX, 'motores')     # estudo=True: um estudo começou — sai também o motor de hoje (a placa inteira para o estudo)
     if not os.path.isdir(raiz): return
     hoje = _motor_codigo()
     for n in sorted(os.listdir(raiz)):
-        if os.path.isdir(os.path.join(raiz, n)): aposenta(os.path.join(raiz, n), hoje, log)
+        if os.path.isdir(os.path.join(raiz, n)) and aposenta(os.path.join(raiz, n), hoje, log, estudo) and estudo: MOTORES.pop(n, None)
 
 
 def motor(nome, py, cam, log):
@@ -411,7 +412,9 @@ def uma():
         if pj.get('acao') == 'para_estudos':   # "Stella, para os estudos": na hora
             print('para os estudos:', E.para(CX), flush=True); shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); continue
         if pj.get('acao') == 'estuda':   # o ESTUDO (central/estuda.py): roda ao lado, o plantão nunca espera por ele
-            if not P.pausado('estudo'): print('estudo', os.path.basename(arq), '→', E.comeca(CX, arq, voz_python()), flush=True)
+            if not P.pausado('estudo'):
+                r_ = E.comeca(CX, arq, voz_python()); print('estudo', os.path.basename(arq), '→', r_, flush=True)
+                if r_ == 'rodando': confere_motores(sys.stdout, estudo=True)   # a voz sai da placa enquanto o estudo roda (dono 14/12 22:34)
             continue
         if P.pausado(pj.get('setor', 'app')): continue   # pausado para este setor: o pedido espera na caixa
         if k is not None and k in vistos:

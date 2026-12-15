@@ -75,6 +75,11 @@ try:
     espera(lambda: vivo(PQ).get('pid') == velho2.pid, 10)
     P.confere_motores(LOG)
     caso('10 sem pedido nenhum, a volta do plantão desliga o motor velho e deixa o de hoje', espera(lambda: velho2.poll() is not None, 5) and anda(v4.get('pid', 0)) and vivo(PV).get('pid') == v4.get('pid'))
+    # um ESTUDO começou (dono 14/12 22:34: "tire a voz da placa"): sai também o motor de HOJE; a próxima fala liga outro
+    P.confere_motores(LOG, estudo=True)
+    caso('11 o estudo começou: o motor de hoje sai da placa (e o plantão o esquece)', espera(lambda: not anda(v4.get('pid', 0)), 20) and 'voz' not in P.MOTORES)
+    pasta5 = P.motor('voz', sys.executable, lambda x: x, LOG)
+    caso('12 a próxima fala liga o motor de novo (a voz vem primeiro)', bool(pasta5) and anda(vivo(pasta5).get('pid', 0)))
 finally:
     for pr in PROCS:
         if pr.poll() is None: pr.kill()
