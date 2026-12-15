@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-042937-753": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Pronto, abri a tela de Ajustes no aparelho do Argus (ele confirmou que chegou lá). — TÉCNICO: Resolvido só com a ferramenta do Argus, sem chamar nenhum olho: `olho.py ARGUS toca \"Ajustes\"` retornou \"cheguei em Ajustes: Ajustes\". Nenhum arquivo foi mudado. Não comparei com o retrato aprovado nem tirei foto, então só a navegação está confirmada.",
+ "fim": "2026-12-15 04:30:59",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
