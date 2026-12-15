@@ -29,25 +29,23 @@ São DOIS programas (o app e a casa da Stella): uma lista em cada, os mesmos 8 n
 O QUE FICOU DE FORA (dizer ao dono): o Arauto (só o nome); o vídeo pelo próprio app + o relé; as fotos de referência de 26/11.
 O TESTE: às 03:35–03:40 entrei na mesa 963268 e pedi a vez ~18 vezes; o "Pode ›" não veio — NADA foi testado no celular ainda.
 
-## 15/12 04:05 — A PRÓXIMA COISA: O CLAUDINHO (aprovado, NÃO começado — a sessão ficou pesada e parou ANTES de mexer; nada foi trocado)
-O dono viu (03:57–03:58): a sessão do Claude entra na mesa como ESBOCO e ocupa a cadeira do olho TRAÇO — "tecnicamente traço é o Argus,
-você não é ele". É o desenho dele de 12/12 18:34: a mesa = o Argus + 8 olhos sem chave + UMA sessão, a única com crachá. Decidido: essa
-sessão ganha a cadeira e o nome dela — "Claudinho" (o nome é do dono) — e ele autorizou publicar a FUNÇÃO da sala no TESTE (03:59 "sim";
-só o Teste). O nome de dentro sugerido: CLAUDINHO. O ESBOCO continua sendo o nome de dentro do olho Traço e o do status (não mexer agora).
-TROCA DE UMA VEZ SÓ (regra do dono 14/12: relendo até não sobrar nada e sem quebrar). Onde uma cadeira da mesa é listada (ler CADA arquivo
-por inteiro antes; as linhas são as de hoje, com IDEIAS como exemplo de cadeira):
-- a NUVEM (no main E no ramo app/atualiza-ao-vivo — os dois têm functions/ e as regras, e DIFEREM em 13 arquivos: descobrir primeiro de
-  qual ramo o Teste publica; as regras: `publicar-nuvem.yml` o_que=regras onde=teste ramo=main): functions/sala.js:10 SESSOES ·
-  functions/mesa.js (as impressões digitais por sessão: a chave nova do Claudinho — `tools/mesa.py chave CLAUDINHO` — e o cofre novo
-  "Cofre da Mesa — CLAUDINHO"; a chave NUNCA no projeto nem no chat) · firestore.teste.rules:131, 345 (as listas de quem entra/responde;
-  as de 243/321/328 são as dos 8 OLHOS — o Claudinho não é olho) · storage.teste.rules:24 · tools/regras-teste.py:23 (gera as regras) ·
-  work/stella/robos/argus/setor_nuvem/regras.mjs (a prova das regras) · functions/teste-sala.js, teste-mesa.js, teste-portas.js (provas).
-- a CASA: work/stella/central/sala.py (SESSOES = casa.OLHOS: quem pode entrar com chave) · central/quem.py (NOMES: para quem é a fala
-  na mesa) · casa.py (OLHOS/APELIDOS — o Claudinho NÃO entra em OLHOS).
-- o APP (ramo app/atualiza-ao-vivo): src/97-reuniao-teste.js:12 REU_CADEIRAS (a 10ª cadeira) · src/89a-sala-argus.js (olhoNome: o nome
-  que se vê; SA_NOMES são só os 8 olhos) · src/nucleo/teste-ao-vivo.js (o cursor) · src/nucleo/comodos.js (o cômodo dele) ·
-  src/nucleo/chat-unico.js ("Claude" = a sala inteira: decidir com o dono se "Claudinho, …" chama a sessão).
-Publicar no Teste: a função (autorizado 03:59), as regras (autorizado 14/12), o app (publicar-app.yml no ramo). Depois: testar na mesa.
+## 15/12 04:25 — O CLAUDINHO: FEITO E PUBLICADO NO TESTE (o dono 04:02: "não, entendi?" — seguir na mesma sessão); falta o teste na mesa
+O dono viu (03:57–03:58): a sessão do Claude entrava na mesa como ESBOCO e ocupava a cadeira do olho TRAÇO — "tecnicamente traço é o
+Argus, você não é ele". O desenho dele de 12/12 18:34: a mesa = o Argus + 8 olhos sem chave + UMA sessão, a única com crachá. O nome é
+dele: "Claudinho" (por dentro CLAUDINHO). Backup: o ramo backup-2026-12-15-antes-claudinho. Sem simulação (só compilado; as provas da
+nuvem quem rodou foi o robô que publica).
+O QUE MUDOU: a NUVEM (main; publicada no TESTE pelo publicar-nuvem o_que=tudo onde=teste — autorizado 03:59): functions/sala.js SESSOES ·
+functions/mesa.js DIGITAIS.CLAUDINHO (só a impressão digital) · firestore.rules (a lista 'chama' — é o arquivo-fonte de onde as regras do
+teste são geradas; a LOJA não foi publicada) · tools/regras-teste.py e as regras geradas · teste-sala.js e teste-regras-teste.js. A CASA:
+casa.SESSAO = 'CLAUDINHO' · central/sala.py (a porta da mesa aceita os olhos + a sessão) · central/quem.py (o nome na conversa de grupo).
+O APP v723: a cadeira (REU_CADEIRAS), a porta das ordens (TV_SESSOES), o nome que se vê (olhoNome) e "Claudinho, …" no chat.
+VISTO DE VERDADE: a porta da mesa respondeu ao Claudinho "não há mesa aberta para você" (conhece o nome e a chave; falta o dono chamar).
+FALTA: (1) O TESTE: o dono, com a v723, diz "Claudinho, vem na minha tela" e toca em Pode → `python3 tools/mesa.py entra CLAUDINHO -`.
+(2) O COFRE: a chave está só num arquivo desta máquina da sessão (fora do projeto); o modo automático BARROU ler a chave para criar o
+"Cofre da Mesa — CLAUDINHO" — sessão nova sem o arquivo = gerar chave nova (`tools/mesa.py chave CLAUDINHO`), trocar a impressão em
+functions/mesa.js e publicar de novo. (3) A impressão do ESBOCO continua em mesa.js de propósito (a porta de reserva até o Claudinho
+entrar de verdade); depois sai, com o "sim" do dono. (4) O Claudinho NÃO tem cartão na Sala do Argus (lá só os 8 olhos): mostrá-lo muda
+a tela → precisa de esboço. (5) functions/ e as regras do ramo app/atualiza-ao-vivo são cópias velhas (o Teste publica do main).
 
 ## 15/12 03:15 — ONDE PAROU (o dono vai abrir uma sessão nova: "deixa assim… guarda todos os planos originais + o sistema de intelecto que eu propus + os problemas com o Argus, com todos os detalhes, SEM INTERPRETAÇÃO")
 AS PALAVRAS EXATAS do dono desta conversa (107 falas) estão na memória dos planos, ofício argus, em três assuntos — leia-as ANTES de tudo:

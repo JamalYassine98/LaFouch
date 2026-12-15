@@ -441,6 +441,7 @@
 - [aprovada] decisão (15/12 03:58) “Sim, que nome você quer?  [à pergunta: "Quer que eu corrija? Se sim, com que nome essa sessão aparece na mesa?" — a sessão do Claude de fora, a única com chave, ganha a cadeira e o nome dela, sem ocupar a do olho Traço]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [decidida] decisão (15/12 03:58) “Claudinho  [o nome que o dono deu à sessão do Claude na mesa; a sessão tinha dito "Claude"]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [aprovada] decisão (15/12 03:59) “sim, gostou do nome? (pode ser honesto)  [o "sim" responde: "Posso publicar a função da sala no Teste?" — só o Teste; a loja real não]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [vale] decisão (15/12 04:02) “não, entendi?  [à recomendação da sessão de abrir uma sessão nova para a troca do Claudinho: ele quis que seguisse na mesma]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 
 ## os problemas do Argus vistos no celular em 15/12
 - [ideia] correção (15/12 01:34 · dono) “Olha como retratos é uma imagem estática e bugada  [o print: a câmera ampliada do Retratos mostrando uma foto parada; a caixa amarela tracejada fora do lugar da barra "Chame pelo nome…"; o cartão "Retratos achou: caixa em volta de "Chame pelo nome…" sobra (está no app, não está no retrato)" por cima]” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
