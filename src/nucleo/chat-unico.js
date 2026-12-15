@@ -155,7 +155,10 @@
   // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
   // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
   // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
-  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {};
+  // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
+  // começa quando o envio acaba — com foto ele leva segundos (a foto sobe antes do pedido), e a conversa aberta de novo nesse meio
+  // perguntava pelo pedido que ainda não existia (404) e dizia "não chegou à nuvem" de uma mensagem que chegou.
+  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {}, CHAT_INDO = {};
   function chatSessaoPC(ses, t, foto) {
     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
     var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
@@ -209,8 +212,9 @@
     if (!jaDisse) L.push(eu); L.push(ele);
     if (para !== 'argus') { chatDesenha(); return chatOuveRobo(ele, eu, RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.'); }   // a 112b; a regra da NUVEM só aceita o Argus
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
-    ele.pedido = eu.pedido = chatNovoId(); ele.desde = new Date().toISOString(); saveSoon(); chatDesenha();
-    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, ele.pedido).then(function (id) {
+    var meu = ele.pedido = eu.pedido = chatNovoId(); CHAT_INDO[meu] = 1; ele.desde = new Date().toISOString(); saveSoon(); chatDesenha();
+    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu).then(function (id) {
+      delete CHAT_INDO[meu];
       if (!id) return chatOuveRobo(ele, eu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu);
     });
@@ -219,6 +223,7 @@
   // cada 1,5 s — 0,7 s enquanto ele escreve —, depois a cada 20 s, até o teto das sessões). erro = acabou antes de começar (o texto do aviso).
   function chatOuveRobo(ele, eu, erro) {
     var para = ele.de, id = ele.pedido;
+    if (!erro && CHAT_INDO[id]) return;   // ainda enviando: quem envia (chatRobo) começa a espera quando o envio acabar
     if (!erro && CHAT_OLHANDO[id]) return; if (!erro) CHAT_OLHANDO[id] = 1;
     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
     var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
