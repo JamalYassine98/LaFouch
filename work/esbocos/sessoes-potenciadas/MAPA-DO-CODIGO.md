@@ -58,8 +58,8 @@
 ## OS ROBÔS → `work/stella/robos/<nome>/` (só o que é do OFÍCIO de cada um)
 ### ARGUS — o ofício: conferir o app e o site, e dar o selo
 - `identidade/` — NO LUGAR [L]
-- A CONFERÊNCIA (o motor) — NO LUGAR: abrir · loja · mundo · js · dedo [L] · e, só pelo cabeçalho [C]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
-- OS SETORES — NO LUGAR [C]: setor_app (porta, itens, modos, versao, emulador, no_emulador/coleta, defeitos_conhecidos) · setor_site (8) · setor_nuvem (2) · nuvem/entrada.py · retratos/lotes (6)
+- A CONFERÊNCIA (o motor) — NO LUGAR: abrir · loja · mundo · js · dedo [L] · e, lidos por dentro em 15/12 [L]: retrato · compara · toques · familia · explorador · autoprova · escolha · mapa · mapa_telas · origem · relatorio · rodada · fila · selo · conhecidos · limpeza · tempo · migracao · montagem · plantao · github · anota · aovivo (a Sala ao vivo)
+- OS SETORES — NO LUGAR: setor_app (porta, itens, modos, versao, emulador, defeitos_conhecidos [L 15/12] · no_emulador/coleta [C]) · setor_site (8) · setor_nuvem (2) · nuvem/entrada.py · retratos/lotes (6)
 - NA PASTA DELE SEM SER DO OFÍCIO: pede_stella.py (a conversa) · maos/ (o corpo) · ao_vivo.py (o laboratório) · a base das mãos (perigo.py e dois pedaços) · bateria.py (o peso da sessão: é da Central — só central/trabalho.py a usa; lê o registro da conversa do Claude Code) [L 15/12] · casos.py [L 15/12]
 ### SEMP · TITAN · ELIA · LULINET · LAULINET
 - só a identidade (a nascer)
@@ -74,3 +74,19 @@
 ## O QUE FALTA NESTE MAPA
 - O DESENHO do circuito (circuito_gera.py) ainda não mostra estas caixas por dentro: as 15 ferramentas, a conferência do Argus, a Central. O desenho passa a nascer deste mapa.
 - As provas (104) não estão distribuídas por caixa.
+
+
+## ESTUDO POR DENTRO — o que a leitura de 15/12 achou (matéria do fluxograma de como é HOJE)
+Medido pelo próprio código (15/12 15:00): work/stella tem 257 arquivos .py · 26.543 linhas · 1.721 funções (com as provas: 5.311 linhas). Por pasta: robos/argus 6.825 · provas 5.311 · central 3.656 · memoria 1.986 · escola 3.117 · cerebro 4.442 · base 630 · ferramentas/gesto 217 · casa.py 194.
+
+**A conferência (robos/argus/motor + setores) é uma máquina só e fechada:** aparelhos → abrir → retrato → compara · toques · familia · tempo → itens (um por tela/modo) → fila (8 olhos, retoma) → rodada → porta (rápida · completa · inteligente) → selo → anota (status). Do lado: escolha + mapa_telas (a inteligente), origem, migracao, limpeza, autoprova (prova que ainda enxerga), explorador (o passeio → o mapa vivo), emulador + github (Android), aovivo (escreve a rodada no escritório do app), montagem (roda a porta sobre um commit: é a entrada do plantão). Não está espalhada.
+
+**Pontas soltas achadas (cada uma conferida no arquivo):**
+1. FALAR COM A NUVEM DO TESTE está escrito várias vezes, cada arquivo com o seu jeito (converter valor, pedir, gravar): central/ponte_stella.py · base/cotas.py · base/guarda.py · motor/aovivo.py · setor_app/ao_vivo.py · setor_site/ponte.py · setor_site/nuvem.py · motor/casos.py · central/lugar.py · cerebro/maos/maos.py · casa.py. É a maior função repetida do sistema.
+2. A porta do app (conferência) importa o arquivo da CONVERSA (motor/pede_stella.py) só para `olha_foto` e `frase` — a conversa e o olhar-a-foto moram no mesmo arquivo.
+3. Dois jeitos de dizer o endereço: `casa.…()` e `A = os.path.dirname(...)`/`'..','..','cerebro'` (explorador.py:60 e casos.py:75 chegam ao cérebro por caminho relativo, sem a casa).
+4. Nomes de arquivo repetidos: porta.py ×5 (gesto, setor_app, setor_site, cerebro/voz, cerebro/intelecto) · plantao.py ×2 (central e motor) · regua.py ×2 · aprende.py ×2 · estudo.py ×2 · confere.py ×2. Quem importa "porta" pega a que estiver primeiro no caminho.
+5. `motor/retrato.py` (o motor) chama `setor_site/lfsite` (um setor) — o motor depende do setor.
+6. gesto: `regua.py` ninguém chama (só à mão); gesto é ferramenta da PLACA (quem chama: central/plantao.py).
+7. bateria.py só serve à sessão (central/trabalho.py) e mora no motor da conferência.
+8. casos.py é do Argus (ler os erros do app), chamado por central/lugar.py.
