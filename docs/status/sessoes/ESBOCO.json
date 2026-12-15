@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Entende: as aulas do Claude + camadas novas (crescer por dentro), teste de 3 min",
+ "arquivos": [
+  "work/stella/escola"
+ ],
  "ultimas": [
   {
    "t": 1797292366.8260612,
@@ -44,13 +46,13 @@
    "r": "ponte: não religa no meio da conversa + liga quente"
   }
  ],
- "leu": 1797264902.727544,
+ "leu": 1797300591.5500655,
  "bateria": {
   "C": 0,
   "N": null,
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797277149.6626055
+  "em": 1797300637.0278108
  }
 }

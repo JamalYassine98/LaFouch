@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Entende: as aulas do Claude + camadas novas (crescer por dentro), teste de 3 min | work/stella/escola |
 
 ## Fila
 
