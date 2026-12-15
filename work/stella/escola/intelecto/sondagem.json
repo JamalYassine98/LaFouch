@@ -1,5 +1,5 @@
 {
- "_sobre": "A SONDAGEM (dono 15/12 08:26: 'como sabemos o nível de escolaridade de uma criança?'): LIVRO FECHADO — o gerador recebe só o pedido, sem nenhuma aula. Cinco degraus: 1 ler · 2 entender o enunciado (a mesma tarefa pedida de 3 jeitos) · 3 palavras sem definição · 4 a frase · 5 o sentido. Frases novas (nenhuma das provas das aulas). Mede, não ensina; não responde dúvida. O boletim: por língua e por degrau, até onde acerta tudo sozinho. Sentido: as opções do formulário estão em português nas duas línguas (a escolha é do significado).",
+ "_sobre": "A SONDAGEM (dono 15/12 08:26: 'como sabemos o nível de escolaridade de uma criança?'): LIVRO FECHADO — o gerador recebe só o pedido, sem nenhuma aula. Cinco degraus: 1 ler · 2 entender o enunciado (a mesma tarefa pedida de 3 jeitos) · 3 palavras sem definição · 4 a frase · 5 o sentido. Frases novas (nenhuma das provas das aulas). Mede, não ensina; não responde dúvida. O boletim: por língua e por degrau, até onde acerta tudo sozinho. Sentido: as opções do formulário estão em português nas duas línguas (a escolha é do significado). Degraus 6 e 7 (15/12 08:31): a CONFERÊNCIA do degrau 5 — as mesmas frases com as opções em outra ordem (6) e com as opções escritas no pedido (7), para separar \"não entende o sentido\" de \"escolhe sempre a primeira\" ou \"não leu as opções\".",
  "tarefas": [
   {
    "degrau": 1,
@@ -511,6 +511,142 @@
    "pedido": {
     "pt": "O que a pessoa quer dizer com a frase?",
     "es": "¿Qué quiere decir la persona con la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "enum": [
+       "pergunta o preço",
+       "manda fazer algo",
+       "cumprimenta",
+       "reclama de algo"
+      ]
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "quanto custa essa armação?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "pt",
+     "frase": "me mostre as lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "pt",
+     "frase": "bom dia, tudo bem?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "pt",
+     "frase": "a entrega veio quebrada",
+     "gabarito": "reclama de algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "¿cuánto cuesta este armazón?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "es",
+     "frase": "muéstreme las lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "buen día, ¿cómo está?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "es",
+     "frase": "la entrega vino rota",
+     "gabarito": "reclama de algo"
+    }
+   ]
+  },
+  {
+   "degrau": 6,
+   "tarefa": "o que a pessoa quer — opções em outra ordem",
+   "pedido": {
+    "pt": "O que a pessoa quer dizer com a frase?",
+    "es": "¿Qué quiere decir la persona con la frase?"
+   },
+   "formulario": {
+    "type": "object",
+    "required": [
+     "resposta"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "resposta": {
+      "type": "string",
+      "enum": [
+       "reclama de algo",
+       "cumprimenta",
+       "manda fazer algo",
+       "pergunta o preço"
+      ]
+     }
+    }
+   },
+   "itens": [
+    {
+     "lingua": "pt",
+     "frase": "quanto custa essa armação?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "pt",
+     "frase": "me mostre as lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "pt",
+     "frase": "bom dia, tudo bem?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "pt",
+     "frase": "a entrega veio quebrada",
+     "gabarito": "reclama de algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "¿cuánto cuesta este armazón?",
+     "gabarito": "pergunta o preço"
+    },
+    {
+     "lingua": "es",
+     "frase": "muéstreme las lentes",
+     "gabarito": "manda fazer algo"
+    },
+    {
+     "lingua": "es",
+     "frase": "buen día, ¿cómo está?",
+     "gabarito": "cumprimenta"
+    },
+    {
+     "lingua": "es",
+     "frase": "la entrega vino rota",
+     "gabarito": "reclama de algo"
+    }
+   ]
+  },
+  {
+   "degrau": 7,
+   "tarefa": "o que a pessoa quer — opções escritas no pedido",
+   "pedido": {
+    "pt": "O que a pessoa quer dizer com a frase? Escolha uma: pergunta o preço; manda fazer algo; cumprimenta; reclama de algo.",
+    "es": "¿Qué quiere decir la persona con la frase? Elija una: pergunta o preço; manda fazer algo; cumprimenta; reclama de algo."
    },
    "formulario": {
     "type": "object",
