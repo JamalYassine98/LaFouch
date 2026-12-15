@@ -1,11 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: receita aprovada — prova PARALELA do substantivo e do artigo (frases novas), depois refazer as aulas pela receita",
- "arquivos": [
-  "work/stella/escola/treina.py",
-  "work/stella/escola/intelecto/base"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797334753.580891,
+   "r": "o novo Intelecto: provas PARALELAS (frases novas) — artigo 23/24 (95,8%: aprendeu o conceito, não decorou); substantivo 20/24 (83,3%: perde o nome de pessoa 'Rafa' e 'ajuda/ayuda'); receita de aula aprovada pelo dono"
+  },
   {
    "t": 1797334612.063714,
    "r": "o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas"
@@ -41,10 +42,6 @@
   {
    "t": 1797332584.0102346,
    "r": "o novo Intelecto: a aula 2 (o artigo) refeita com a definição simples — 14 de 24: não melhorou (continua pondo artigo que não está na frase e deixando de fora o que está); parei e levei ao dono, sem remendar"
-  },
-  {
-   "t": 1797332348.4935632,
-   "r": "o novo Intelecto: a aula 2 pela raiz (o artigo) NÃO fechou — rodada a 16 de 24 (inventava artigo que não está na frase); as respostas do professor à parte fizeram ele pender para o outro lado: rodada b 22 de 32 (deixa artigos de fora, 3 respostas certas se perderam); parei e levei ao dono"
   }
  ],
  "leu": 1797334054.7122226,
