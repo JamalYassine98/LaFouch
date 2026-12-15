@@ -1,0 +1,22 @@
+{
+ "id": "argus-1215-042937-753",
+ "papel": "ARGUS",
+ "quem": "chat",
+ "commit": "a41fbe8d404e579fa1221afdefaee91f8883ede8",
+ "ramo": "pc/argus/argus-1215-042937-753",
+ "pedido_em": "2026-12-15 04:29:37",
+ "comeco": "2026-12-15 04:29:58",
+ "onde": "pc",
+ "argus": [
+  "argus-1215-042937-753"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~9 passos que faltam custam aqui 84k a mais; nascer custa 77k",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "argus-1215-042937-753": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
