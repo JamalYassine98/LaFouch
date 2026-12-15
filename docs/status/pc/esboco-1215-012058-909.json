@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1215-012058-909",
+ "papel": "ESBOCO",
+ "tarefa": "Tarefa curta, sem mudar código: git pull no main; depois, na raiz do projeto, com o python do plantão (o que tem o crachá da memória), rode UMA vez: python3 -c \"import sys; sys.path[:0]=['work/stella/memoria','work/stella']; import estudo, aprende, collections; r=estudo.junta_colheita('work/stella/escola/intelecto/colheita'); print('fichas novas', r['fichas'], 'lições novas', r['licoes']); print(collections.Counter(aprende.resolve_de(f)[0] for f in aprende.fichas()))\". Não mude nenhum arquivo, não faça commit, não rode a conferência de números. No resumo, as duas linhas exatamente como saíram.",
+ "commit": "5d2c8eecfcbc9c521bffedaf7f9078a9e2c71e80",
+ "quem": "ESBOCO",
+ "em": "2026-12-15 01:20:58",
+ "modelo": "haiku"
+}
