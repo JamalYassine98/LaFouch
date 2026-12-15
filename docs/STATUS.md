@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: completar a aula 1 (ação como coisa; como alguém faz) e o SUPER TESTE de 5000 perguntas geradas com gabarito certo (dono 15/12 08:47) | work/stella/escola/intelecto/base/01-classe-de-palavras-e-substantivo.json, work/stella/escola/treina.py |
 
 ## Fila
 
