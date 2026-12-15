@@ -1,0 +1,22 @@
+{
+ "id": "app-1215-014930-645",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "9a1302e539d95731c0c5701c367a21c2d264e9c8",
+ "ramo": "pc/app/app-1215-014930-645",
+ "pedido_em": "2026-12-15 01:49:30",
+ "comeco": "2026-12-15 01:49:52",
+ "onde": "pc",
+ "argus": [
+  "app-1215-014930-645"
+ ],
+ "continua": "6b133af1-da28-4c5b-ac38-2271ac08469a",
+ "sessao": "continua (34 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "app-1215-014930-645": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
