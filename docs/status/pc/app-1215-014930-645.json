@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-014930-645",
+ "papel": "APP",
+ "tarefa": "Implementar e publicar no TESTE o montável work/esbocos/olhos-vivos/mudanca.patch (leia work/esbocos/olhos-vivos/ESBOCO.md): aplicar sobre a v717 no ramo app/atualiza-ao-vivo, subir a versão (www/sw.js + docs/novidades.json), node --check, commit, push e o robô publicar-app do Teste. É o pacote 'os olhos vivos' que o dono mandou fazer às 01:37 para testar agora na mesa; o lado do PC já está no main. Nada a mais que o montável. No fim: a versão publicada.",
+ "commit": "9a1302e539d95731c0c5701c367a21c2d264e9c8",
+ "quem": "APP",
+ "em": "2026-12-15 01:49:30",
+ "modelo": "sonnet"
+}
