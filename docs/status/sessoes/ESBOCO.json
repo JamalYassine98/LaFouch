@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "fluxograma do código como é hoje (nasce do código)",
+ "agora": "implementar: a mesa sem limites (chamar pela janela Mesa) — v724 no ramo app/atualiza-ao-vivo",
  "arquivos": [
-  "work/esbocos/sessoes-potenciadas/hoje_gera.py"
+  "src/nucleo/teste-ao-vivo.js"
  ],
  "ultimas": [
   {
@@ -46,7 +46,7 @@
    "r": "Intelecto menor desligado na conversa (modelo.LIGADO = False), no main"
   }
  ],
- "leu": 1797357726.3067374,
+ "leu": 1797358915.8874657,
  "bateria": {
   "C": 0,
   "N": null,

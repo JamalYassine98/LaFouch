@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | fluxograma do código como é hoje (nasce do código) | work/esbocos/sessoes-potenciadas/hoje_gera.py |
+| ESBOCO | implementar: a mesa sem limites (chamar pela janela Mesa) — v724 no ramo app/atualiza-ao-vivo | src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
