@@ -17,6 +17,9 @@
  "motores": {
   "app-1215-171750-241": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Os dois pedidos foram enviados: a publicação da versão no Teste e o APK do Teste. Ainda não confirmei se as rodadas terminaram bem. — TÉCNICO: o olho APP (haiku) rodou dois comandos, um de cada vez, ambos sem erro: publicar-app.yml em app/atualiza-ao-vivo (\"1: disparo enviado\") e build-apk.yml em app/atualiza-ao-vivo (\"2: disparo enviado\"). Não mudou código, não fez commit nem push e não tocou no oficial. Não acompanhei as rodadas: o acompanhamento do GitHub segue bloqueado por aprovação. Conferência: passou (confere.py, motor haiku).",
+ "fim": "2026-12-15 17:19:33",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras)"
 }
