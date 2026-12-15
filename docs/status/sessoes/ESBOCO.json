@@ -1,8 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "Intelecto: aulas 04–07 do português (numeral, advérbio, preposição, conjunção) em paralelo, fonte única NGB+Bechara (dono 15/12 09:58)",
+ "agora": "aulas 04-07: responder as dúvidas do aluno e refazer a prova",
  "arquivos": [
-  "work/stella/escola/intelecto/base/portugues"
+  "work/stella/escola/intelecto/base/portugues/04-numeral.json",
+  "work/stella/escola/intelecto/base/portugues/06-preposicao.json",
+  "work/stella/escola/intelecto/base/portugues/07-conjuncao.json"
  ],
  "ultimas": [
   {
@@ -46,7 +48,7 @@
    "r": "o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono"
   }
  ],
- "leu": 1797338761.9199042,
+ "leu": 1797340865.0400195,
  "bateria": {
   "C": 0,
   "N": null,

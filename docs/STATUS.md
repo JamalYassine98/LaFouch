@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Intelecto: aulas 04–07 do português (numeral, advérbio, preposição, conjunção) em paralelo, fonte única NGB+Bechara (dono 15/12 09:58) | work/stella/escola/intelecto/base/portugues |
+| ESBOCO | aulas 04-07: responder as dúvidas do aluno e refazer a prova | work/stella/escola/intelecto/base/portugues/04-numeral.json, work/stella/escola/intelecto/base/portugues/06-preposicao.json, work/stella/escola/intelecto/base/portugues/07-conjuncao.json |
 
 ## Fila
 
