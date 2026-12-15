@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\entende (casa.pc_escola(materia='entende'));
 # na nuvem, STELLA_ENTENDE=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\entende
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] (o teste curto: o método antigo + o material novo, antes × depois)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
@@ -87,7 +87,7 @@ def _le_material(nome):
     except OSError: return []
 
 
-def materiais(tr, lingua, semente=7):
+def materiais(tr, lingua, semente=7, parte=None):
     """AS AULAS DO MATERIAL DO ENTENDE (dono 14/12 08:45 e 16:33: os nomes da casa, os antônimos, a pontuação e a vírgula, os acentos, a
     interpretação de texto e o contexto da conversa) → as mesmas aulas (frase · o que quer dizer · o que parece mas não é) das da colheita,
     para irem juntas no mesmo treino. Um lugar só: cada material vira aula aqui."""
@@ -119,6 +119,7 @@ def materiais(tr, lingua, semente=7):
                 for de, para in ((a, b), (b, a)):
                     if conta[k_] < POR_PAR and re.search(r'\b%s\b' % re.escape(de), j, re.I):
                         conta[k_] += 1; A.append((cl(j), cl(rnd.choice([k for k in J if k != j] or [j])), cl(re.sub(r'\b%s\b' % re.escape(de), para, j, flags=re.I)))); break
+    if parte: A = [x for x in A if (zlib.crc32(x[0].encode()) % 5 == 0) == (parte == 'prova')]   # 20% de cada material ficam para a prova (nunca estudados)
     return A
 
 
@@ -354,6 +355,62 @@ def destila(log=print, maximo=40000, professor_=None):
     log('entregue ao cérebro: %s' % entrega(aluno)); duvida(log=log); return R
 
 
+def prova_material(modelo, A):
+    """a prova do MATERIAL (as aulas guardadas, nunca estudadas): quantas vezes o Entende põe o que a frase quer dizer mais perto dela do
+    que o que parece mas não é — por material não dá (as aulas já vêm misturadas); é a nota do material inteiro"""
+    import numpy as np
+    if not A: return 0.0
+    T = sorted({t for x in A for t in x}); ix = {t: i for i, t in enumerate(T)}
+    E = modelo.encode(T, batch_size=128, normalize_embeddings=True, show_progress_bar=False, convert_to_numpy=True)
+    return 100.0 * float(np.mean([E[ix[a]] @ E[ix[p]] > E[ix[a]] @ E[ix[n]] for a, p, n in A]))
+
+
+def teste_curto(minutos=3, log=print):
+    """O TESTE CURTO (dono 14/12 22:22: "teste de 3 minutos, metodologia antiga, rodando o máximo que puder na minha placa"): o método
+    que fez o Entende de hoje (as aulas frase · o que quer dizer · o que parece mas não é, cada uma contra as do lote inteiro) com o
+    material novo — metade material, metade revisão da colheita —, o lote o maior que a placa aguenta, meia precisão, parando no tempo.
+    Mede ANTES e DEPOIS: a prova de sempre (frases nunca vistas, pt e es) e a prova do material (os 20% guardados). Só teste: o cérebro
+    não muda; o resultado fica na escola. Uso: treina.py teste [minutos]"""
+    import torch
+    from sentence_transformers import losses
+    from sentence_transformers.trainer import SentenceTransformerTrainer
+    from sentence_transformers.training_args import SentenceTransformerTrainingArguments
+    from transformers import TrainerCallback
+    from datasets import Dataset
+    rnd = random.Random(5); N, P, R = [], {}, []
+    for lg in ('pt', 'es'):
+        tr, G, prova = material(lg); N += materiais(tr, lg, parte='treino'); P[lg] = (tr, G, prova, materiais(tr, lg, parte='prova'))
+        C = aulas(tr, G); rnd.shuffle(C); R += C[:6000]
+    rnd.shuffle(N); rnd.shuffle(R); A = []
+    for k in range(max(len(N), 1)): A += [N[k % len(N)], R[k % len(R)]]   # metade material, metade revisão, alternados
+    A = A[:20000]
+    log('%d aulas do material + revisão (%d do material); a prova do material: %s' % (len(A), len(N), {lg: len(P[lg][3]) for lg in P}))
+    _, hoje = entende.carrega(); hoje.float(); hoje.max_seq_length = 64
+    ANTES = {lg: (round(exame(hoje, *P[lg][:3], log=lambda t: None), 1), round(prova_material(hoje, P[lg][3]), 1)) for lg in P}
+    log('ANTES (a prova de sempre · a prova do material): %s' % ANTES)
+    _, aluno = entende.carrega(); aluno.float(); aluno.max_seq_length = 64
+    for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
+    lote = int(os.environ.get('STELLA_LOTE') or 0)
+    if not lote:   # o lote o maior que a placa aguenta (mais frases no lote = mais "parece mas não é" em cada aula)
+        livre = torch.cuda.mem_get_info()[0] / 2 ** 30 if torch.cuda.is_available() else 0
+        lote = 128 if livre > 6 else 96 if livre > 4 else 64 if livre > 2.5 else 32
+    class Relogio(TrainerCallback):
+        def on_step_end(self, args, state, control, **k):
+            if time.time() - t0 > minutos * 60: control.should_training_stop = True
+    ds = Dataset.from_dict({'anchor': [a for a, _, _ in A], 'positive': [p for _, p, _ in A], 'negative': [n for _, _, n in A]})
+    out = os.path.join(SAIDA, 'teste-%s' % time.strftime('%Y%m%d-%H%M'))
+    args = SentenceTransformerTrainingArguments(output_dir=out, num_train_epochs=1, per_device_train_batch_size=lote, dataloader_pin_memory=False,
+                                                learning_rate=2e-5, warmup_ratio=0.1, logging_steps=10, save_strategy='no', report_to=[],
+                                                fp16=torch.cuda.is_available())
+    tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
+    t0 = time.time(); tr_.train(); passos = tr_.state.global_step
+    log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
+    DEPOIS = {lg: (round(exame(aluno, *P[lg][:3], log=lambda t: None), 1), round(prova_material(aluno, P[lg][3]), 1)) for lg in P}
+    log('DEPOIS (a prova de sempre · a prova do material): %s' % DEPOIS)
+    aluno.save(out); log('guardado na escola (o cérebro não muda): %s' % out)
+    return {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
+
+
 def todas_gavetas(modelo):
     """as gavetas de TODAS as línguas da colheita, lidas por este entende → {língua: gavetas}"""
     S, _ = medir.separa(COLHEITA, GUARDA)
@@ -401,4 +458,5 @@ if __name__ == '__main__':
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
+    if a[:1] == ['teste']: teste_curto(float(a[1]) if len(a) > 1 else 3); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
