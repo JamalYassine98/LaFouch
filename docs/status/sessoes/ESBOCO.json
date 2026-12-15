@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Argus parte 1: soltar as amarras (dono 15/12 12:27 'Sim')",
+ "arquivos": [
+  "work/stella/memoria/caderno/BASE.md",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797347988.2202802,
@@ -44,7 +49,7 @@
    "r": "o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas"
   }
  ],
- "leu": 1797347740.9434774,
+ "leu": 1797348442.473801,
  "bateria": {
   "C": 0,
   "N": null,

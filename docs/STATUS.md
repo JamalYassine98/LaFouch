@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Argus parte 1: soltar as amarras (dono 15/12 12:27 'Sim') | work/stella/memoria/caderno/BASE.md, work/stella/robos/argus/motor/pede_stella.py, work/stella/central/vigia.py, work/stella/central/trabalho.py |
 
 ## Fila
 
