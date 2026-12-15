@@ -1,0 +1,228 @@
+# PASSAGEM — A ESCOLA E O MÉTODO DE ESTUDO DO INTELECTO MAIOR (o gerador pequeno)
+
+Escrita pela sessão ESBOCO em 15/12/2026 11:10, a pedido do dono ("me passe todo o relatório para passar a outra sessão referente à escola e os métodos de estudo completo do intelecto maior — não deixe escapar nenhum detalhe").
+Quem recebe: leia inteiro ANTES de qualquer passo. O que está marcado **[não conferido]** eu não verifiquei; o que está marcado **[de memória]** veio da conversa e não foi relido em arquivo agora.
+
+---
+
+## 1. O que é o Intelecto maior e para que serve
+
+**As palavras do dono**
+- "O intelecto nada mais é: o sistema que permite entender o contexto do que está sendo solicitado. Interpretação de texto."
+- "SERÁ UM ÚNICO intelecto: menor e MAIOR dentro do mesmo intelecto." (15/12 04:35)
+- O alvo não é gramática de linguista: "é entender perfeitamente a frase que está lendo. Quero um óculos polarizado → quer um óculos de sol polarizado → pega da memória palavras prontas e dali retorna uma frase bem elaborada de atendimento. Isso não requer motor, por mais que pareça que sim." (15/12 09:41)
+- Por que as provas: "antes ele não conseguia fazer nada, literalmente retornava vazio." (09:43)
+- "O gargalo agora é o intelecto; sem ele totalmente desenvolvido, não adianta testarmos o Argus agora."
+
+**A ideia confirmada por ele ponto a ponto** (está na memória dos planos, linhas A a H; rodar e ler antes de tudo):
+
+```
+python3 work/stella/memoria/planos.py falas "o Intelecto da Stella: o porteiro, o grande e os cadernos (ideia em elaboração — NÃO é código)"
+```
+
+- **A.** O Intelecto é quem ENTENDE. Lê toda frase, sempre, em primeiro lugar. Não cria resposta: vai à memória e devolve a frase que serve ao que interpretou. O motor (Groq → Haiku → Sonnet → Opus) só escreve quando a memória não tem. O dado da loja quem dá é o Titan.
+- **B.** Um Intelecto só, em dois tamanhos: o maior na placa do PC; o menor na nuvem ("melhor ter ele do que não ter nada"). O maior é um modelo já pronto que LÊ E INTERPRETA em vez de decorar: o gerador pequeno. Ele só interpreta e escolhe da memória; nunca redige a resposta (senão vira "um Groq mais burro").
+- **C.** A Escada escolhe o motor certo ANTES de começar; para isso o peso e o tipo têm de vir da leitura do Intelecto.
+- **D.** O plano, nesta ordem: 1) materiais novos da escola + metodologia nova; 2) construir a base do novo Intelecto; 3) confirmar que aprendeu; 4) só então o teste das 40 frases da colheita (o gabarito dá a nota). **Nunca dar a prova antes de ensinar.**
+- **E.** Os materiais novos = a BASE LINGUÍSTICA: as regras da própria língua, português do Brasil e espanhol da América Latina ("castellano").
+- **F.** A metodologia: o professor (o Claude) explica; livro aberto; rodadas pequenas (ensina → prova com gabarito → ele declara dúvidas → o professor responde → próxima rodada). O dono não precisa ver os materiais antes.
+- **G.** Como instruir (medido): quanto mais ambígua a regra, mais ele demora e inventa. Nunca dar um papel ao modelo. Não sobrar decisão para ele: o que entregar, em que forma, onde parar.
+- **H.** Os ajustes: pela raiz, um conceito por aula; sanar a dúvida à parte sem mexer nas definições; ficar no conceito até acertar tudo.
+
+**O que NÃO está feito (visto no código em 15/12):** o Intelecto maior só existe na ESCOLA. O cérebro (`work/stella/cerebro/intelecto/modelo.py`) ainda usa o pequeno (a base e5 treinada, as "gavetas"), e na nuvem não há Intelecto nenhum (valem as palavras soltas). Ligar o maior ao cérebro é passo futuro, só com o dono.
+
+---
+
+## 2. As máquinas e os arquivos
+
+**O modelo:** Gemma 4 E4B, arquivo `gemma-4-E4B_q4_0-it.gguf` (QAT Q4_0, ~5,15 GB **[de memória]**; ~4 bilhões de parâmetros "efetivos"), oficial da Google, Apache 2.0.
+**O programa que o roda:** llama.cpp (`llama-server.exe`, versão b13304, CUDA 12.4 **[de memória]**), uma pasta, sem instalar. O Ollama foi desinstalado pelo dono.
+**A placa:** RTX 4060 Ti 8 GB. O gerador ocupa ~3,1 GB. Nas aulas: ~0,3 a 0,5 s por frase.
+
+**No PC do dono** (`D:\LaFouch\Stella`; da ponte do app aparece como `$HOME/mnt/LaFouch/Stella`):
+- `escola\intelecto\candidatos\gemma-4-e4b\` — o arquivo do modelo, `ORIGEM.txt`, `llama-server.log`, e os resultados: `aula-<matéria>-NN[-paralela|-superN]-<data>.json`, `sondagem-<data>.json`, `medida-<data>.json`.
+- `ferramentas\intelecto\llama-cpp\` — o programa.
+- `central\pedidos\` — onde se deixa o pedido; `central\resultados\<id>.log` e `<id>.json` — a saída.
+- `D:\LaFouch\chaves` — **nunca abrir** (regra 22).
+
+**No projeto** (`work/stella/escola/`):
+- `treina.py` — tudo num lugar: `aula`, `sondagem`, `gerador`.
+- `supergerar.py` — o super teste (frases geradas por moldes).
+- `intelecto/RECEITA-DE-AULA.md` — a receita aprovada (ler).
+- `intelecto/sondagem.json` — a sondagem do nível.
+- `intelecto/base/portugues/NN-*.json` e `intelecto/base/espanhol/NN-*.json` — as aulas.
+- `intelecto/colheita/` — o material de conversa (9.640 situações), de onde sai o teste final.
+- Superados: `work/obsoletos/intelecto-base-15-12/` (as duas aulas da manhã; o `LEIA.md` diz por quê) e `work/obsoletos/intelecto-base-uma-pasta-so/`.
+- Backups: ramos `backup-2026-12-15-antes-refazer-base` e `backup-2026-12-15-antes-separar-materias`.
+
+---
+
+## 3. Como o gerador é chamado (em `treina.py`, `_gerador_ligado`)
+
+- Liga o servidor: `-ngl 99 -c 24576 --host 127.0.0.1 --port 8137 --no-webui --reasoning off`.
+  O contexto subiu de 8192 para **24576** no commit `f812c12`, porque os livros crescem (7 aulas ≈ 21 mil letras ≈ 7 mil pedaços).
+- Cada frase: `POST /apply-template` (monta o texto com o molde do próprio modelo) e depois `POST /completion` com `json_schema` (o formulário), `temperature 0`, `cache_prompt true`, `n_predict` = o teto.
+- **A escrita é travada no formulário desde o primeiro pedaço.** Sem isso ele "pensa por escrito" antes de anotar: na 1ª medida, 22 de 50 respostas vieram vazias.
+- Se esse caminho falhar, vai pelo chat (`/v1/chat/completions`) e fica anotado `pelo_chat` e `pensou`.
+- A mensagem de sistema = os livros + o pedido; a mensagem do usuário = só a frase.
+
+---
+
+## 4. Como se roda um estudo na placa (o pedido "estuda")
+
+1. Escrever ou alterar o `.json` da aula. **Commit e push no main** (o plantão só roda commit que está no main).
+2. Deixar o pedido em `D:\LaFouch\Stella\central\pedidos\<id>.json`:
+
+```
+{"id": "aula-pt-05-prova-d", "acao": "estuda", "dados": {"commit": "<hash do main>", "materia": "intelecto", "script": "work/stella/escola/treina.py", "args": ["aula", "portugues", "05"], "quem": "ESBOCO", "porque": "..."}}
+```
+
+   Para a paralela: `"args": ["aula", "portugues", "05", "paralela"]`. Super teste: `["aula", "portugues", "01", "super", "5000"]`. Sondagem: `["sondagem"]`. Medida: `["gerador"]`.
+3. O plantão roda com o python da matéria, naquele commit. Estados do `<id>.json`: esperando · rodando · pronto · erro · parado. "esperando" traz o `motivo`.
+4. **A voz tem prioridade na placa.** Hoje 8 pedidos esperaram ~10 min atrás de pedidos de voz (`fala-*`). Cada aula leva ~0,3 min.
+5. Um estudo por vez. Parar: um pedido `{"acao": "para_estudos"}` ou o dono dizer "Stella, para os estudos".
+6. **Usar sempre um id novo** (um id que já tem resultado não roda de novo).
+7. Pela ponte do app: cada chamada dura no máximo 180 s; esperar com `sleep` de até 175 s e olhar de novo. Sem PC ligado e com o app do Claude aberto, não há como ler os resultados.
+
+---
+
+## 5. O formato de uma aula (`base/<matéria>/NN-nome.json`)
+
+```
+{"_sobre": "de onde veio, o que foi lido de verdade, o que mudou",
+ "aula": "o numeral",
+ "livro": "o texto da aula (uma língua só)",
+ "pedido": "a pergunta, curta",
+ "formulario": {esquema JSON que trava a resposta},
+ "prova": [{"frase": "...", "gabarito": {"numerais": ["sete"], "duvida": ""}}],
+ "paralela": [o mesmo conceito, frases diferentes],
+ "respondido": [{"rodada": "a", "resposta_do_professor": "..."}]}
+```
+
+- **Livro aberto e acumulado:** ao rodar a aula NN, o gerador recebe os livros de todas as aulas da matéria até a NN. Depois do livro de cada aula entram as respostas do professor dela, cada uma numa linha "- CASO RESPONDIDO PELO PROFESSOR: …". Por último, o pedido da aula NN.
+- **O pedido padrão:** "Quais palavras desta frase são X? / Em "x": escreva só as palavras que estão escritas na frase e são X, na ordem em que aparecem. / Se a frase não tem nenhum X: deixe "x" vazia e escreva em "duvida": não encontrei X. / Se você não sabe dizer se uma palavra da frase é X: escreva essa palavra em "duvida". / Se não tem dúvida: deixe "duvida" vazia."
+- **O formulário padrão:** `{"<chave>": lista de até 8 textos (até 16 letras; 30 no substantivo, 12 no artigo), "duvida": texto de até 140 letras}`. Chaves: substantivos · artigos · adjetivos · numerais · adverbios · preposicoes · conjuncoes.
+- **A nota** (`aula()` em `treina.py`): a lista conta certa se tem as mesmas palavras (comparadas sem acento, minúsculas, ordenadas); o campo de texto conta certo se for igual. `"*"` no gabarito = ele tem de dizer alguma coisa.
+
+---
+
+## 6. O método de ensino (a RECEITA + o que o dono corrigiu)
+
+A receita completa, com 13 passos, está em `intelecto/RECEITA-DE-AULA.md`. O essencial, com as palavras dele:
+
+1. **Um conceito por aula, pela raiz.** Definição simples, uma ideia só, sem termo que ainda não foi ensinado. ("de forma ambígua você disse o que é um artigo")
+2. **Mostrar cada caso do conceito numa frase**, apontado, inclusive o caso "não tem". ("você nem sequer mostrou os artigos")
+3. **O pedido é uma pergunta só**, curta, sem "aplique", sem ordem dupla. ("o pedido precisa ser preciso mas ao mesmo tempo simples de entender; quanto mais precisa a instrução, menor a margem de erro"). Ele segue o pedido ao pé da letra: "aplique a definição de artigo à frase" fez ele *colocar* artigo na frase. "Encontre O artigo" fez ele achar que só havia um.
+4. **Opção de escolha se escreve NO pedido.** Opção que está só no formulário ele não "vê" (visto na sondagem, degraus 5, 6 e 7).
+5. **Cada língua o seu livro.** Português do Brasil e espanhol da América Latina são matérias separadas, cada uma com a sua nota. ("o coitado não sabe a diferença entre espanhol e português")
+6. **Nunca testar antes de ensinar; nunca ensinar o gabarito.** Nenhuma frase da prova ou da paralela pode estar no livro, nem um trecho de 4 palavras seguidas igual (conferir por programa).
+7. **O que está certo não se mexe.** ("se está certo ele não desaprende o que está certo"). Reescrever uma definição que funcionava deixou a regra ambígua e ele perdeu respostas certas.
+8. **A DÚVIDA DO ALUNO SE RESPONDE — SEMPRE.** É a correção mais recente e a mais grave (15/12 10:19–10:20):
+   - "Você não sancionou as dúvidas do aluno."
+   - "Refazer o teste, desta vez você tem que explicar toda vez que ele tem dúvidas."
+   - Como fazer: a dúvida declarada NÃO é erro. O professor responde só aquele caso, À PARTE (no campo `respondido` da aula), na língua da frase, com detalhe, sem reescrever o livro. Depois roda de novo. Repetir até não sobrar dúvida. Só então olhar a nota.
+9. **Falta de conteúdo se conserta COMPLETANDO O LIVRO**, não com corretivo à parte. ("temos que refazer, o objetivo é ele ter material de alta qualidade"). À parte é só para dúvida declarada e caso raro.
+10. **Antes de dizer "o erro foi do material", conferir.** ("Como você sabe que foi no material e não no aluno?"). Para cada erro: abrir o livro e ver se a informação estava lá. Não estava → completar o livro. Estava → é capacidade dele ou jeito do pedido → o conserto é outro. Antes de culpar o aluno, olhar o que o professor pediu ("talvez o problema esteja nas instruções").
+11. **Ficar no conceito até acertar tudo**, com prova paralela (frases diferentes) depois de cada correção. Nunca repetir a mesma prova depois de corrigir.
+12. **Nunca dar papel ao modelo** ("thinking like Stella"). A instrução é só da língua.
+13. **Ler uma fonte e já ensinar.** ("Não adianta você ler as fontes, você vai esquecer depois. Leia uma e ensine.")
+14. **Fonte única e só dado.** ("Use a mesma fonte de estudo. Não existe opinião — o que existe é informação e dados.") Se a fonte não decide um caso, a frase fica fora das provas e o caso vai como dúvida.
+15. **Aulas em paralelo** só com a regra 14. O dono aprovou ("Sim") 4 ajudantes para numeral, advérbio, preposição e conjunção. Os ajudantes são sub-agentes da sessão (tipo `esboco`, pelo plano, sem chave paga), **não são olhos do Argus** e o dono não os vê pela câmera.
+16. **Tom com o dono:** responder ao que ele perguntou; dar **palpites marcados como palpite** (só para entender, nunca para agir sem o "sim" dele); ele acha o Sonnet sério demais.
+
+---
+
+## 7. As fontes (a hierarquia combinada)
+
+- **Nomes e classes:** Nomenclatura Gramatical Brasileira (Portaria MEC 36/1959). As 10 classes: substantivo, artigo, adjetivo, numeral, pronome, verbo, advérbio, preposição, conjunção, interjeição.
+- **Explicação de cada ponto:** Bechara (Moderna Gramática Portuguesa); Cunha & Cintra e Cegalla quando concordam.
+- **Ortografia:** o Acordo (Decreto 6.583/2008, planalto.gov.br).
+- **Espanhol:** Nueva gramática de la lengua española (RAE/ASALE).
+- **Uso e sentido:** Neves, Bagno. **Intenção:** atos de fala (Austin, Searle).
+- **A verdade sobre o que foi lido:** o texto original da NGB **não abriu** (cópias atrás de login; o link da USP devolveu só a página inicial). Bechara e Cunha & Cintra foram lidos **só por citações em teses e artigos, e por resumo de ferramenta** — nunca o texto completo. Toda aula diz isso no `_sobre`. Conferir com o original quando houver.
+- Não achei contradição concreta entre Bechara e Cunha & Cintra. As diferenças vistas (Azeredo: numeral dentro dos nomes; material da USP) são propostas de outra classificação: **não entram no livro**.
+- **Direito autoral:** as aulas são escritas com palavras próprias, sem copiar trecho dos livros.
+
+---
+
+## 8. As decisões fixas para todas as aulas de classe
+
+- "um, uma, uns, umas" contam como **artigo** nas provas. No livro do numeral: a função decide (antes do substantivo sem contar = artigo; contando = numeral).
+- **Contrações** (do, da, no, na, pelo, ao, à, num…) e a palavra "a" ficam **fora** de toda prova e paralela. A contração ganha aula própria depois da preposição.
+- **Palavras de função dupla ficam fora das provas:** que, como, quando, se, mais, menos, muito, pouco, só, até, ainda, logo, pois, segundo, meio, tudo, bastante, nada, também, apenas, aliás, inclusive, então, "por que".
+- Pronome ainda não foi ensinado: pode aparecer na frase, nunca como alvo.
+- Nenhuma frase reaproveitada de outra prova. 12 + 12 frases por aula; cerca de 3 em cada 12 sem o alvo.
+- "sim" saiu das provas do advérbio (a fonte não decide).
+- Locução ("de couro") não conta como adjetivo.
+- A lista das preposições é atribuída a **Bechara** (não à NGB).
+
+---
+
+## 9. O que já foi feito e as notas
+
+**De manhã (superado, só para saber):** duas aulas (tipos de frase; verbo e complemento): 18 de 18; 19 de 20 e 21 de 25. Mostraram que a rodada pequena funciona. Foram a obsoletos porque ensinavam sem dizer o que é cada classe.
+
+**A medida do gerador** (`treina.py gerador`, rascunho, imprecisa — o dono mandou parar): com um papel ("você é o Intelecto da Stella") → 22 de 50 vazias; só "leia e interprete a frase" → 8 a 9 s por frase e palavras inventadas; formulário curto, sem pensar → 1,2 a 1,7 s. Categoria certa 44% sem ter estudado nada, contra 69% do Intelecto pequeno, que fica em dúvida em 67% das mesmas frases.
+
+**A sondagem** (`treina.py sondagem`; livro fechado; 7 degraus: 1 ler · 2 entender o enunciado de 3 jeitos · 3 palavras · 4 a frase · 5 o sentido · 6 as opções em outra ordem · 7 as opções escritas no pedido). O boletim está no PC (`sondagem-*.json`). **[os números não estão comigo agora]**
+
+**As aulas (commits no main):**
+
+| Aula | Português | Espanhol |
+|---|---|---|
+| 01 classe de palavras e substantivo | feita; 48 de 48 nas duas línguas na 1ª série de rodadas | feita |
+| 02 artigo | feita (3 dúvidas respondidas à parte) | feita (3 respondidas) |
+| 03 adjetivo | prova 11/12 → livro completado → **12/12 e paralela 12/12** | não escrita |
+| 04 numeral | prova 11/12 · paralela 12/12 | não escrita |
+| 05 advérbio | prova 11/12 · paralela 10/12 | não escrita |
+| 06 preposição | prova 11/12 · paralela 9/12 | não escrita |
+| 07 conjunção | prova 11/12 · paralela 11/12 | não escrita |
+
+**Super teste da aula 01** (5.000 frases geradas): 93,3% no total (espanhol 97,1%, português 89,5%) — medido com um erro dentro do livro, depois corrigido.
+**Teste de 100 por língua:** espanhol 100/100; português 93/100. O livro do português foi completado depois (commit `57c1851`) e **o teste de 100 do português não foi rodado de novo**.
+
+**Os erros das aulas 04 a 07 (primeira rodada, commit `f812c12`):**
+- 04 prova: "vieram vários clientes" → lista vazia e "não encontrei numeral". Está CERTO; contou como erro por causa do corretor (ver 10).
+- 05 prova: "não quero lente grossa" → não achou "não". Paralela: "não chegaram as lentes" → não achou "não"; "agora a loja abre" → não achou "agora" (advérbio no começo da frase).
+- 06 prova: "quero uma lente com filtro azul" → ["com", "de"] (inventou "de"; levou 1,40 s). Paralela: "Rafa, fecha o caixa" → vazia e duvida "duvida"; "li um texto sobre armações" → ["um"] (não achou "sobre", marcou "um"); "o cliente voltou amanhã" → vazia e duvida "duvida".
+- 07 prova: "o relógio dourado chegou cedo" → ["duvida"] na lista. Paralela: "o motoboy deixou o pacote ontem" → ["duvida"].
+
+**O que foi feito depois (commit `d16471e`, 10:21):** as 5 dúvidas respondidas à parte (`respondido`, rodada "a"): uma na aula 04, duas na 06, duas na 07. A aula 05 não teve dúvida declarada.
+
+---
+
+## 10. O QUE ESTÁ PARADO AGORA (começar por aqui)
+
+1. **8 pedidos esperando ou já rodados no PC**, no commit `d16471e18694ab0d76b22c835c3d6a9260f9d964`: `aula-pt-04-prova-c`, `aula-pt-04-paralela-c`, e o mesmo para 05, 06 e 07. O PC caiu (luz ou internet) logo depois de eu deixá-los. **Não sei se rodaram.** Ao voltar o PC: olhar `central\resultados\aula-pt-0N-*-c.json`; se não rodaram e não estão mais em `pedidos\`, mandar de novo com outro id.
+2. **Ler os resultados separando:** (a) dúvida declarada → responder à parte e rodar de novo; (b) erro com certeza → conferir no livro se a informação estava lá (regra 10 do método) e só então decidir: completar o livro, ou mudar o pedido/exemplos.
+3. **Já se sabe (ainda sem conserto):**
+   - "sobre" estava no livro da preposição e ele errou: não é falta de material.
+   - Ele escreveu a palavra "duvida" como resposta. Pode ser falha de formato (repetiu o nome do campo) ou o jeito dele de dizer "não achei". O pedido não deixa claro o que escrever ali quando a dúvida é "não sei se tem".
+   - "não" e "agora" no começo da frase: olhar o livro do advérbio.
+4. **Defeito de medição, sem decisão clara do dono:** o pedido manda escrever "não encontrei X" quando não há nenhum, mas o gabarito espera `duvida` vazio. A resposta certa conta como erro. Eu perguntei se o corretor pode aceitar as duas formas; ele respondeu "Sim, mas tem um erro grave que você cometeu" e passou ao erro grave (as dúvidas). **O corretor NÃO foi mudado. Confirmar com ele antes de mexer.**
+5. **O dono ainda não respondeu** se quer a conferência erro por erro (material × aluno) mostrada a ele.
+
+---
+
+## 11. O que falta na grade
+
+1. **Português, classes:** pronome, verbo, interjeição. Depois: a aula da contração e a aula "mesma palavra, função diferente" (um/uma, que, como, para, a…).
+2. **Português, o livro inteiro** (pedido dele: "TUDO que representa a linguística portuguesa do Brasil… acentos, crase, vírgula"). O índice proposto, em 8 capítulos: 1 sons e sílabas · 2 escrita (acentos, hífen, maiúsculas, s/z/x/ch, g/j) · 3 palavras (formação, as 10 classes, gênero/número/grau, verbos) · 4 frase (sujeito, predicado, complementos, orações, concordância, regência, crase, colocação pronominal) · 5 pontuação · 6 sentido (sinônimos, polissemia, ambiguidade, figuras) · 7 uso (registro, gírias) · 8 intenção (pergunta, pedido, ordem).
+   **Palpite meu, não decidido:** como o livro inteiro não cabe num pedido só, cada capítulo vira um livro e o Intelecto consulta só os que precisa.
+3. **O teste grande** (a proposta dele: "em vez de dar substantivo apenas, ou verbo apenas, faz várias aulas, e depois um teste grande"): classificar TODA palavra da frase. Formulário pensado: `{"palavras": [{"palavra", "classe" (lista fechada)}], "duvida"}` + "o que a pessoa quer / de quê". Para isso: reescrever o `supergerar.py` (hoje só gera substantivo, 12 moldes) para rotular cada palavra; a comparação precisa respeitar a ordem. **Não reaproveitar as frases das provas das aulas 01 e 02** (elas se repetem entre si e aparecem em livros posteriores).
+4. **Espanhol** nas mesmas aulas (fonte RAE), e depois a aula de contraste português × espanhol nas duas matérias.
+5. **Rodar de novo o teste de 100 do português.**
+6. **Depois da grade:** construir a base no modelo, confirmar que aprendeu, e só então as 40 frases da colheita, comparando com o Intelecto pequeno (medido: ~41% hoje · 53% a base · 66,2% treinado em português). **[não conferido: quais são exatamente as 40 frases — perguntar ao dono ou achar na colheita antes de montar o teste]**
+7. Os dois testes não são iguais: o do gerador é de resposta exata, sem múltipla escolha, com frases novas em duas línguas; mas a tarefa é estreita. A comparação justa é só a das 40 frases.
+
+---
+
+## 12. Regras do projeto que valem aqui
+
+- No começo de cada pedido: `python3 tools/status.py ler ESBOCO`. Antes de mexer: `status.py comeco ESBOCO "assunto" arquivo…`. No fim: `status.py fim ESBOCO "o que fez"`. Nunca editar o STATUS.md à mão.
+- Resposta ao dono: português, curta, dizendo o que foi testado e o que NÃO foi testado no celular dele.
+- Sem teste de simulação em laço; o teste que vale do Argus é no celular dele. **As provas das aulas rodam só na placa do PC** — isso é o estudo, não teste do app.
+- Estudar = ler tudo por dentro antes de responder. Quando ele manda estudar, só ler, sem propor.
+- Correção é lógica, nunca remendo. Mover ou apagar só com ramo de backup. Superado vai para `work/obsoletos/`.
+- Chaves nunca no projeto, no chat ou em arquivo. Sem gasto sem ele autorizar. Baixar algo no PC dele só com o "sim" dele.
+- A bateria desta sessão mandou renascer em 15/12 11:10 (conversa pesada): por isso esta passagem.
