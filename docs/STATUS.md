@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a conferência da parte: a resposta nas palavras do olho não é reprovada | work/stella/cerebro/fonte/confere.py |
 
 ## Fila
 
