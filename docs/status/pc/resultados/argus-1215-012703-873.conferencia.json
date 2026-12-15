@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1215-012703-873",
+ "olho": "app",
+ "modelo": "sonnet",
+ "peso": "normal",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (tools/mesa.py)",
+ "fazer": "",
+ "modelo_cima": null
+}

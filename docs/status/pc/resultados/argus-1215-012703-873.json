@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-012703-873": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não toquei na aba Ajustes. A mesa só aceita as sessões APP, ESBOCO, SITE, NUVEM, PC e RETRATOS, e o Argus não está na lista. Diga qual sessão devo usar, ou me dê o código do Teste ao vivo, e eu toco e mando a foto. Nada foi testado no seu celular. — TÉCNICO: O olho app (sonnet) rodou `mesa.py ultimas ARGUS 8` e `mesa.py entra ARGUS -`. Os dois voltaram com \"sessão desconhecida: use ESBOCO, APP, SITE, NUVEM, PC, RETRATOS\". Não enviei as ordens `aba` e `foto`, e não falei na mesa. Não usei a chave de outra sessão, porque cada chave é da sessão dona dela. A conferência por código reprovou (\"não apoiada na fonte\") porque a resposta vem de um erro de comando. Nenhum arquivo foi mudado.",
+ "fim": "2026-12-15 01:28:41",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (tools/mesa.py)"
 }
