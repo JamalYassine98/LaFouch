@@ -490,3 +490,4 @@
 - [aprovada] decisão (15/12 04:37) “agora você precisa atualizar o circuito para os nomes novos, e o intelecto melhorado” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [vale] princípio (15/12 04:41) “o que eu me referia é que o gargalo agora é o intelecto, sem ele totalmente desenvolvido, não adianta testarmos o Argus agora” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [elaborada] princípio (15/12 04:44) “vou te elaborar os detalhes: o intelecto nada mais é: o sistema que permite entender o contexto do que esta sendo solicitado. Interpretação de texto” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [vale] decisão (15/12 07:12) “Primeiro daqui em diante pode guardar as novas instruções na sua memória, isso vai ajudar a elaborar” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
