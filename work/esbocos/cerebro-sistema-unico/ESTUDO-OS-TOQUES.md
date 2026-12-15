@@ -52,3 +52,9 @@ Onde: o ramo `origin/app/atualiza-ao-vivo`, commit `f8d030029c` (v723, 15/12 04:
 - As mãos de verdade já existem UMA vez, dentro do app (`TV_FAZ`). Em volta delas há três refeitas no Python: `maos.Maos` (ir, voltar, tocar, aba, rolar, digitar — com a própria lista do que é tocável), a tradução do `aparelho.no_comodo`, e o `dedo.py` (este é da conferência e mede o toque: fica).
 - O caminho único para as mãos dos robôs e dos olhos: todo gesto é uma ORDEM DO APP (`TV_FAZ`) — pela sala quando o laboratório está aberto, e direto por `__tvFaz` no aparelho do olho —, com a trava do perigo aplicada antes, num lugar só. Assim a lista "tocável/visível/nome" das mãos (a cópia) sai, e o Argus passa a ter as MESMAS ordens que as sessões têm (rolar, digitar, foto…), porque são as mesmas.
 - NÃO verificado ainda: o que cada ordem do `TV_FAZ` devolve (para o "o que o toque fez"), e se `__tvFaz` responde igual no aparelho do olho (nunca foi chamado de lá: `maos.py` usa só `__tvOlho.toca`).
+
+## TESTADO NO LABORATÓRIO EM 15/12 14:27–14:3x (a sessão entrou como Traço, sala 886623, app 723)
+- As mãos movidas (cerebro/maos) carregaram no PC de verdade: `sala/vigia.log` 14:26:26 "vigia: entrou na sala" · "mãos: o ARGUS está na sala pelo cômodo dele (o app do dono)" — a linha é do `aparelho.na_mesa`, já no endereço novo.
+- As ordens do próprio app (o `TV_FAZ`), no cômodo do Traço: `view ajustes` ok · `toca "Atualização"` ok (o botão que o Argus disse "não achei" às 12:44) · `toca "Botão que não existe"` → erro honesto "não achei" · `coleta retrato` ok.
+- O que cada ordem devolve (era o item não verificado): `{n, ok, ms, tela, erro}` — diz se deu e em que tela ficou; NÃO diz o que o toque fez.
+- NÃO testado: um gesto pedido ao Argus pelo dono depois da mudança (tocar/ir pelas mãos do Python).
