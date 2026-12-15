@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "ler por dentro os arquivos fora do lugar (o chão das mãos, a porta do laboratório)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797354106.3446994,
+   "r": "mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido"
+  },
   {
    "t": 1797353987.7331417,
    "r": "o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido"
@@ -40,10 +42,6 @@
   {
    "t": 1797347732.1112165,
    "r": "contexto aula 2 (já disse e falta) em rascunho, esperando o dono"
-  },
-  {
-   "t": 1797345350.9326031,
-   "r": "Intelecto maior: paralela2 (frases novas, 04-07) rodada e CORRIGIDA PELO PROFESSOR lendo cada resposta: 04 10/12 · 05 9/12 · 06 12/12 · 07 11/12; erro do aluno só 'sextos' (respondido à parte); os outros 5 = pedido contraditório sobre 'duvida' quando a frase não tem a classe; treina.py aceita o nome da prova (paralela2); espera o dono decidir o pedido (commit 685989ff)"
   }
  ],
  "leu": 1797352139.2954588,
