@@ -187,7 +187,7 @@ def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es')):
 PRECISA = {   # pedido: itens na ordem em que se perguntam
     'troca': ['o número do pedido', 'o que quer no lugar'], 'frete': ['o bairro'], 'cancelar a reserva': ['qual peça', 'em nome de quem'],
     'reservar': ['qual peça', 'por quanto tempo'], 'defeito': ['o modelo', 'o que apresentou'], 'provar': ['qual modelo'], 'comprar a armação': ['qual armação'],
-    'lente para ler': ['o grau'], 'óculos de sol': ['o modelo'], 'vendas': ['o período'], 'exame de vista': ['o dia', 'a hora'], 'despedida': []}
+    'lente para ler': ['o grau'], 'óculos de sol': ['o modelo'], 'vendas': ['o período'], 'despedida': []}
 _MOD = ['aviador', 'redondo', 'quadrado', 'gatinho', 'Lucien', 'Céleste', 'retangular', 'Rosé', 'Oriel']
 _BAIRRO = ['Luque', 'Capiatá', 'Limpio', 'Villa Elisa', 'Fernando de la Mora', 'Mariano Roque Alonso', 'Ñemby']
 _QUANDO = ['hoje', 'ontem', 'esta semana', 'este mês', 'na segunda', 'agora de manhã']
@@ -292,7 +292,7 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
                 conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', valor); falta.remove(falta[0])
             else: conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', R.choice(_AINDA))
         return conversa, ' e '.join(falta) or 'nada', tipo
-    tipos = list(PRECISA); falhas = 0; alvo = n - int(n * repetidas)
+    tipos = [t for t in PRECISA if t != 'exame de vista']; falhas = 0; alvo = n - int(n * repetidas)
     while len(saida) < alvo and falhas < 5000:
         conv, falta, tipo = um(tipos[len(saida) % len(tipos)] if R.random() < .6 else R.choice(tipos))
         k = norm(conv)
