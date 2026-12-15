@@ -19,6 +19,9 @@
   "argus-1215-154720-258": "haiku",
   "nuvem-1215-154712-312": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa da versão 725 do Teste. O sistema passou a pedir aprovação para os comandos do git que buscam a versão publicada, e eu não consegui contornar. Nada no projeto mudou e nada foi gravado. Para eu fazer, libere os comandos do git para esta sessão. — TÉCNICO: `git fetch origin app/atualiza-ao-vivo` foi bloqueado por pedido de aprovação; antes, na tarefa 724, `git worktree add` e `git archive` também foram bloqueados. Não existe a pasta /tmp/mapa-vivo-725, então não rodei o servidor nem o explorador.py mapa-vivo. Não há nada para remover. Não fiz commit, push, publicação nem toquei no oficial. Precisa do dono: liberar `git fetch` e `git worktree add` para esta sessão.",
+ "fim": "2026-12-15 15:49:03",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
