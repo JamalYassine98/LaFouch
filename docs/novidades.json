@@ -1,7 +1,8 @@
 {
- "nome": "5.86.27",
+ "nome": "5.86.28",
  "notas": [
-  "O Claudinho: a sessão do Claude tem a cadeira e o nome dela na mesa (o Traço é só o olho do Argus)."
+  "A Mesa chama quem você quiser à sua tela: toque na faixa verde e em \"Chamar … à minha tela\". O seu toque vale o teste inteiro.",
+  "A faixa diz o nome de quem está na sua tela (Claudinho, Traço…)."
  ],
- "build": 723
+ "build": 724
 }

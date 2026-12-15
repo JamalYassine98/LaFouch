@@ -1334,8 +1334,12 @@
       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
-      // a vez da tela do dono: quem está nela, e o botão de tirar (ele entrou com o "Pode ›" do dono; sai quando ele quiser)
-      (TV_VEZ.de ? '<p class="tvSub">' + esc(tvOlhoNome(TV_VEZ.de)) + ' está na sua tela</p><button type="button" class="go" data-act="tvVezTira">Tirar da minha tela</button>' : '') +
+      // QUEM ESTÁ NA MESA, e a tela do dono (dono 15/12 15:15: "eu te chamo ali mesmo"): cada um com o seu botão — "Chamar" traz à tela
+      // dele NA HORA (é ele quem manda: o sim é esse toque, e vale o teste inteiro); quem está nela tem o "Tirar da minha tela"
+      (TV.sessoes || []).map(function (s) {
+        return TV_VEZ.de === s ? '<p class="tvSub">' + esc(tvOlhoNome(s)) + ' está na sua tela</p><button type="button" class="go" data-act="tvVezTira">Tirar da minha tela</button>'
+          : '<button type="button" class="go" data-act="tvVezChama" data-id="' + esc(s) + '">Chamar ' + esc(tvOlhoNome(s)) + ' à minha tela</button>';
+      }).join('') +
       '<button type="button" class="go pri" data-act="tvParar">Parar o teste</button>';
     if (TV.estado === 'desligado') return '<p class="tvTx">' + esc(TV.erro || 'O código ainda não nasceu.') + '</p>' + // o código não nasceu: diz o porquê e o mesmo verbo
       '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
@@ -1364,7 +1368,7 @@
       f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn'); f.classList.remove('tvFim');
       f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvParaVer'); cmdFaixa(); return;
     }
-    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : ' · ' + tvOlhoNome(TV.quem).toUpperCase() + ' TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
+    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + tvOlhoNome(TV_VEZ.de).toUpperCase() + ' NA SUA TELA' : ' · ' + tvOlhoNome(TV.quem).toUpperCase() + ' TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
@@ -1624,7 +1628,7 @@
       tvVezPede(o.sessao);
       throw new Error(!TV_VEZ.sim[o.sessao] ? 'pedi a sua vez ao dono (Pode ›): mande puxa de novo depois que ele der' : 'a vez é de ' + TV_VEZ.de + ': você está na fila — mande puxa de novo daqui a pouco');
     },
-    solta: function (o) { TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== o.sessao; }); if (TV_VEZ.de === o.sessao) tvVezPassa(); else { delete TV_VEZ.sim[o.sessao]; delete TV_VEZ.pediu[o.sessao]; } },
+    solta: function (o) { TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== o.sessao; }); if (TV_VEZ.de === o.sessao) tvVezPassa(); else delete TV_VEZ.pediu[o.sessao]; },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
     // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
     // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
@@ -1650,7 +1654,7 @@
   // dono vê no topo "<quem> · Posso ir até a sua tela? · Pode ›" e a ordem responde na hora; com o sim dele e a tela livre ela tem a vez, e aí as
   // ordens dela são cumpridas NA TELA DELE (16:39: "no sentido LITERAL a minha tela") — o olho dela anda lá, a resposta diz a tela
   // dele e a faixa diz "<SESSÃO> NA SUA TELA" — até 'solta', o dono tirar (a janela Mesa: "Tirar da minha tela"), ela sair da mesa ou
-  // ficar 2 min sem ordem com alguém esperando. O sim vale para UMA vez. TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
+  // ficar 2 min sem ordem com alguém esperando. O sim vale o TESTE INTEIRO (dono 15/12 15:15): só o dono o tira ("Tirar da minha tela", "Parar o teste"). TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
   var TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
   // o quadro da câmera ao vivo (TV_FAZ.olhar): a cada 1 s confere se a tela mudou; mudou (ou ainda não foi nenhum) = tira e sobe por cima
   // do anterior. Acabou o prazo, para sozinho (e a faixa volta).
@@ -1678,11 +1682,11 @@
   // quem o dono JÁ DEU a vez — sem o "Pode ›" dele ninguém entra (dono 09/12 19:51: a vez não pode depender só da palavra na mesa)
   function tvVezPassa() {
     var s = TV_VEZ.de; if (TV_OLHOS[s]) { TV_OLHOS[s].remove(); delete TV_OLHOS[s]; }
-    delete TV_VEZ.sim[s]; delete TV_VEZ.pediu[s];
+    delete TV_VEZ.pediu[s];
     var prox = TV_VEZ.fila.filter(function (x) { return TV_VEZ.sim[x]; })[0] || '';
     TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== prox; });
     TV_VEZ.de = prox; TV_VEZ.em = Date.now(); tvFaixa(); if (tvJn) tvJanela();
-    if (prox) tvOlhoPisca(prox);   // quem entrou aparece NA HORA na tela do dono (o olho nasce e pisca) — sem isso o "Pode ›" parecia não fazer nada (dono 09/12 20:00)
+    if (prox) { var r = tvOlho(prox); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 2000); tvOlhoPisca(prox); }   // quem entrou aparece NA HORA na tela do dono (o olho nasce e pisca) — sem isso o "Pode ›" parecia não fazer nada (dono 09/12 20:00)
   }
   // O PEDIDO: o aviso do topo (o mesmo do "venha ver") "<quem> · Posso ir até a sua tela? · Pode ›"; fica até o dono tocar. Dar › = o sim dele
   function tvVezPede(ses) {
@@ -1690,7 +1694,13 @@
     lfAvisoTopo(tvOlhoNome(ses), 'Posso ir até a sua tela?', function () { tvVezDa(ses); }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });   // quem vai é a sessão; o dono fica onde está (dono 09/12 20:00: "é para eu ir até sua tela ou você vir até minha tela?")
   }
   function tvVezDa(ses) { if (TV_VEZ.fila.indexOf(ses) < 0) return; TV_VEZ.sim[ses] = 1; if (!TV_VEZ.de) tvVezPassa(); }
-  function tvVezTira() { if (TV_VEZ.de) tvVezPassa(); }   // o dono tira da tela dele quem está nela (a janela Mesa: "Tirar da minha tela")
+  function tvVezTira() { if (TV_VEZ.de) { delete TV_VEZ.sim[TV_VEZ.de]; tvVezPassa(); } }
+  // O DONO CHAMA (a janela Mesa, dono 15/12 15:15): a sessão vem à tela dele agora — quem estava nela volta ao cômodo (a tela é de UM por vez)
+  function tvVezChama(ses) {
+    if ((TV.sessoes || []).indexOf(ses) < 0 || TV_VEZ.de === ses) return;
+    TV_VEZ.sim[ses] = 1; TV_VEZ.fila = [ses].concat(TV_VEZ.fila.filter(function (x) { return x !== ses; }));
+    tvVezPassa(); if (tvJn) tvJn.fecha(true);   // a janela sai da frente: o dono vê a tela dele com o olho de quem chegou no meio (a faixa diz quem é)
+  }   // o dono tira da tela dele quem está nela (a janela Mesa: "Tirar da minha tela")
   function tvVezConfere() {   // a cada ronda: só quem está na mesa espera ou tem a vez; quem a tem e parou não prende os outros
     var na = TV.sessoes || [];
     TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return na.indexOf(x) >= 0; });
@@ -1817,6 +1827,7 @@
       else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
     };
     ACT.tvVezTira = function () { tvVezTira(); };
+    ACT.tvVezChama = function (id) { tvVezChama(id); };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está
     if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });
@@ -3045,9 +3056,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 723;
+  var APP_BUILD = 724;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.27'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.28'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
