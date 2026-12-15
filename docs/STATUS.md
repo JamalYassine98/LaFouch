@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Intelecto: REFAZER a aula 1 (classe de palavras e substantivo) pela receita, com material das gramáticas (dono 15/12 08:42) | work/stella/escola/intelecto/base/01-classe-de-palavras-e-substantivo.json |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 08:45 — ESBOCO: o novo Intelecto: AULA 1 REFEITA pela receita (fontes RAE + gramáticas brasileiras): prova 48/48; prova paralela 20/24 — nome de pessoa resolvido; ficam 'ajuda' (ação como coisa) e palavras de 'como/quando' em frase curta (amanhã, baixo); esperando o dono
 - 15/12 08:39 — ESBOCO: o novo Intelecto: provas PARALELAS (frases novas) — artigo 23/24 (95,8%: aprendeu o conceito, não decorou); substantivo 20/24 (83,3%: perde o nome de pessoa 'Rafa' e 'ajuda/ayuda'); receita de aula aprovada pelo dono
 - 15/12 08:36 — ESBOCO: o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas
 - 15/12 08:33 — ESBOCO: o novo Intelecto: sondagem, degrau 5 conferido — o erro era do PEDIDO (opções só no formulário, não no texto): com as opções escritas no pedido sobe de 1/4 para 3/4 nas duas línguas; a ordem das opções não era o problema
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 08:12 — ESBOCO: o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar
 - 15/12 08:09 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono
 - 15/12 08:05 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) mostrando cada artigo em frases — 16 de 24 (melhorou no que deixava de fora; continua pondo artigo que não está escrito depois de 'quero'); levei ao dono
-- 15/12 08:03 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) refeita com a definição simples — 14 de 24: não melhorou (continua pondo artigo que não está na frase e deixando de fora o que está); parei e levei ao dono, sem remendar
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

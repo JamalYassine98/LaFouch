@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: REFAZER a aula 1 (classe de palavras e substantivo) pela receita, com material das gramáticas (dono 15/12 08:42)",
- "arquivos": [
-  "work/stella/escola/intelecto/base/01-classe-de-palavras-e-substantivo.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797335135.8043842,
+   "r": "o novo Intelecto: AULA 1 REFEITA pela receita (fontes RAE + gramáticas brasileiras): prova 48/48; prova paralela 20/24 — nome de pessoa resolvido; ficam 'ajuda' (ação como coisa) e palavras de 'como/quando' em frase curta (amanhã, baixo); esperando o dono"
+  },
   {
    "t": 1797334753.580891,
    "r": "o novo Intelecto: provas PARALELAS (frases novas) — artigo 23/24 (95,8%: aprendeu o conceito, não decorou); substantivo 20/24 (83,3%: perde o nome de pessoa 'Rafa' e 'ajuda/ayuda'); receita de aula aprovada pelo dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797332746.474235,
    "r": "o novo Intelecto: a aula 2 (o artigo) mostrando cada artigo em frases — 16 de 24 (melhorou no que deixava de fora; continua pondo artigo que não está escrito depois de 'quero'); levei ao dono"
-  },
-  {
-   "t": 1797332584.0102346,
-   "r": "o novo Intelecto: a aula 2 (o artigo) refeita com a definição simples — 14 de 24: não melhorou (continua pondo artigo que não está na frase e deixando de fora o que está); parei e levei ao dono, sem remendar"
   }
  ],
  "leu": 1797334054.7122226,
