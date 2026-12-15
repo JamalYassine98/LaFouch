@@ -360,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 11:35 — ESBOCO: Intelecto maior: paralela2 (frases novas, 04-07) rodada e CORRIGIDA PELO PROFESSOR lendo cada resposta: 04 10/12 · 05 9/12 · 06 12/12 · 07 11/12; erro do aluno só 'sextos' (respondido à parte); os outros 5 = pedido contraditório sobre 'duvida' quando a frase não tem a classe; treina.py aceita o nome da prova (paralela2); espera o dono decidir o pedido (commit 685989ff)
 - 15/12 11:32 — ESBOCO: o fio das 5 estruturas (Argus, Stella, Memória, Cérebro, Escada) lido e analisado em work/esbocos/cerebro-sistema-unico/FIO.md; nenhum código mexido
 - 15/12 11:20 — ESBOCO: Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)
 - 15/12 11:10 — ESBOCO: passagem do Intelecto maior escrita (work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md); respostas às 5 dúvidas das aulas 04/06/07 no main; 8 provas esperando o PC voltar
@@ -369,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 08:36 — ESBOCO: o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas
 - 15/12 08:33 — ESBOCO: o novo Intelecto: sondagem, degrau 5 conferido — o erro era do PEDIDO (opções só no formulário, não no texto): com as opções escritas no pedido sobe de 1/4 para 3/4 nas duas línguas; a ordem das opções não era o problema
 - 15/12 08:30 — ESBOCO: o novo Intelecto: a SONDAGEM do nível montada (52 frases, 5 degraus, livro fechado) e rodada: degraus 1–3 certos, 4 quase, 5 só 1 de 4 nas duas línguas
-- 15/12 08:27 — ESBOCO: o novo Intelecto: a aula do artigo FECHOU 24 de 24 nas duas línguas (pedido preciso e simples + as 3 dúvidas respondidas à parte); o dono propôs a SONDAGEM do nível dele antes de seguir
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
