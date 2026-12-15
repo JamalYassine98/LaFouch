@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: cada frase recebe só o livro da língua dela (as aulas 1 e 2 separadas em português e espanhol)",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797333170.9752188,
+   "r": "o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar"
+  },
   {
    "t": 1797332973.1085908,
    "r": "o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797330585.868656,
    "r": "o novo Intelecto: a ideia elaborada com o dono guardada nos planos (A a G) e no cartão; o gerador pequeno e o llama.cpp no PC; treina.py gerador (só mede; as medidas de 15/12 são rascunho) — espera o dono para a 1ª rodada dos materiais"
-  },
-  {
-   "t": 1797320395.4499032,
-   "r": "o circuito atualizado (os 8 olhos com o nome que se vê, o Claudinho, UM Intelecto com o menor e o maior — o maior tracejado: ideia) e a lista dos 8 nomes num lugar só da casa"
   }
  ],
  "leu": 1797333074.2152455,

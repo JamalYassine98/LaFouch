@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Intelecto: cada frase recebe só o livro da língua dela (as aulas 1 e 2 separadas em português e espanhol) | work/stella/escola/treina.py |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 08:12 — ESBOCO: o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar
 - 15/12 08:09 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono
 - 15/12 08:05 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) mostrando cada artigo em frases — 16 de 24 (melhorou no que deixava de fora; continua pondo artigo que não está escrito depois de 'quero'); levei ao dono
 - 15/12 08:03 — ESBOCO: o novo Intelecto: a aula 2 (o artigo) refeita com a definição simples — 14 de 24: não melhorou (continua pondo artigo que não está na frase e deixando de fora o que está); parei e levei ao dono, sem remendar
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 07:38 — ESBOCO: o novo Intelecto: a aula 2 (o verbo e o complemento) — rodada a: 19 de 20; a dúvida dele respondida no livro; rodada b: 21 de 25 (a dúvida sarou, mas 2 respostas do espanhol que estavam certas mudaram e 2 frases novas erraram); 0,39 s por frase; espera o dono
 - 15/12 07:34 — ESBOCO: o novo Intelecto: a base linguística, aula 1 (tipos de frase e vocativo) e a rodada pequena (treina.py aula) — na placa do dono: 18 de 18 certas, 0,36 s por frase, sem pensar por escrito; espera o dono para a aula 2
 - 15/12 07:29 — ESBOCO: o novo Intelecto: a ideia elaborada com o dono guardada nos planos (A a G) e no cartão; o gerador pequeno e o llama.cpp no PC; treina.py gerador (só mede; as medidas de 15/12 são rascunho) — espera o dono para a 1ª rodada dos materiais
-- 15/12 04:39 — ESBOCO: o circuito atualizado (os 8 olhos com o nome que se vê, o Claudinho, UM Intelecto com o menor e o maior — o maior tracejado: ideia) e a lista dos 8 nomes num lugar só da casa
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
