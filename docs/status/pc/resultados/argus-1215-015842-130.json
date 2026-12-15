@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-015842-130": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa vivo da versão 718 do Teste. O sistema pediu aprovação para criar a pasta temporária com a versão publicada, e nesta sessão ninguém pode aprovar. Nada foi guardado na memória, e nada foi publicado nem alterado. — TÉCNICO: Repartiu-se a parte ao olho ajudante (motor sonnet, pela escada), que não tem shell e não rodou nada; depois ao olho retratos (motor sonnet, com shell). O retratos rodou `git fetch origin app/atualiza-ao-vivo` sem erro, mas `git worktree add /tmp/mapa-vivo-718 origin/app/atualiza-ao-vivo` foi bloqueado por permissão. Não foram feitos: conferência do `sw.js` (lafouch-v718), subida do servidor, `explorador.py mapa-vivo <porta> 718` e limpeza. Não contornei o bloqueio. Precisa do dono ou de uma sessão com permissão para: rodar `git worktree add /tmp/mapa-vivo-718 origin/app/atualiza-ao-vivo`, servir `/tmp/mapa-vivo-718/www` numa porta livre, rodar `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 718`, e depois `git worktree remove /tmp/mapa-vivo-718`. Não foi testado nada.",
+ "fim": "2026-12-15 02:01:09",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
