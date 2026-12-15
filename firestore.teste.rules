@@ -331,7 +331,7 @@ service cloud.firestore {
         && request.resource.data.resposta is string && request.resource.data.resposta.size() <= 20000 && request.resource.data.em is number;
       allow get: if dono();
     }
-    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; fecha depois de 1 h parada
+    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
@@ -343,9 +343,9 @@ service cloud.firestore {
     // a conversa de grupo (07/12 04:16): a quem a fala do dono responde — uma sessão da lista e o 'em' daquela fala
     function respondeOk(r) { return r is map && r.keys().hasOnly(['sessao', 'em']) && r.keys().hasAll(['sessao', 'em'])
       && r.sessao is string && r.sessao.matches('^(ESBOCO|APP|NUVEM|SITE|PC|IDEIAS|RETRATOS|CLAUDINHO|ARGUS|SEMP|TITAN|ELIA|LULINET|LAULINET)$') && r.em is string && r.em.size() <= 40; }
-    // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
-    // a mesma conta de functions/sala.js; 'vence' é só para o TTL
-    function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
+    // MESA SEM PRAZO (dono 06/12 23:40) e SEM A HORA PARADA (dono 15/12 15:17): quem acaba a sala é o dono; o relógio só varre a ESQUECIDA,
+    // 30 dias depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') — a mesma conta de functions/sala.js
+    function fim(d) { return d.get('ativa', d.criada) + duration.value(30, 'd'); }
     function viva(c) { return fim(sala(c)) > request.time; }
     function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
     function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs

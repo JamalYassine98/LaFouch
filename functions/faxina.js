@@ -4,7 +4,7 @@
 'use strict';
 const Sala = require('./sala');
 
-// viva = a conta única de sala.js (não parou nem terminou, e alguém mexeu nela na última hora)
+// viva = a conta única de sala.js (não parou nem terminou, e não está esquecida: Sala.DURA)
 const viva = Sala.viva;
 
 // salas: [{ codigo, doc: {estado, criada, ativa?}|null (null = o documento já sumiu e sobraram as subcoleções),

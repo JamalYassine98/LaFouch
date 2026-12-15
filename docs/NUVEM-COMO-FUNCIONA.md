@@ -68,7 +68,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   {token, vence}: o login `sala-<código>` com a marca {sala, sessao, ger} — SEM hora para acabar: vale enquanto a sala viver e for a geração atual. Cada erro é gravado em `salaBloqueio/geral` (só o servidor);
   5 erros em 10 min bloqueiam (429). `ordens/0001…` {n, faz, argumentos}: só a sessão da marca grava, com a sala ligada; o aparelho lê.
   `respostas/0001…` {n, ok, erro?, tela, coleta?, foto?, ms, diagnostico? (texto ≤ 30000, o pacote do gravador; Fila 144, 08/12)}: só o aparelho grava; a sessão lê. Fotos `salas/<c>/fotos/0001.jpg` (JPEG < 400 KB):
-  o aparelho grava, a sessão lê. Ninguém lista salas; nada abre depois de 1 h parada; ordem e resposta ninguém muda nem apaga.
+  o aparelho grava, a sessão lê. Ninguém lista salas; a sala acaba por motivo — o dono para o teste ou pede código novo (dono 15/12 15:17: "Tira o limite de 1 hora"); o relógio só varre a ESQUECIDA, 30 dias parada (um número: functions/sala.js DURA = tools/regras-teste.py DIAS_PARADA, travado no teste-sala.js); ordem e resposta ninguém muda nem apaga.
   `mensagens/{m}` {de, texto ≤ 500, em} (Fale com o Claude, Fila 124): o aparelho grava de:'dono' (com `responde:{sessao da lista, em ≤ 40}` opcional — a conversa de grupo, 07/12), a sessão de:'claude'; os dois leem;
   só com a sala ligada; ninguém muda nem apaga.
   O vocabulário das ordens mora no Argus (ao_vivo.py) e no app, não nas regras. Provas: `teste-sala.js`, `teste-regras-teste.js`,

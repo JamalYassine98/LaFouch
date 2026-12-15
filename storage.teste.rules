@@ -4,10 +4,10 @@ rules_version = '2';
 // do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
-    // a sala no banco (a mesma conta de fim() nas regras do banco): viva = alguém mexeu nela na última hora ('ativa'; sem ela, 'criada');
+    // a sala no banco (a mesma conta de fim() nas regras do banco): viva = não esquecida ('ativa'; sem ela, 'criada' — DIAS_PARADA);
     // daSalaS = a sessão da marca, na geração atual, com a sala viva (o crachá não tem hora: vale enquanto a sala viver)
     function salaS(c) { return firestore.get(/databases/(default)/documents/salas/$(c)).data; }
-    function vivaS(c) { return salaS(c).get('ativa', salaS(c).criada) + duration.value(1, 'h') > request.time; }
+    function vivaS(c) { return salaS(c).get('ativa', salaS(c).criada) + duration.value(30, 'd') > request.time; }
     function daSalaS(c) { return request.auth.token.get('sessao', '') != '' && salaS(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1) && vivaS(c); }
     match /relatorios/{uid}/{arq} {
       allow create: if request.auth != null

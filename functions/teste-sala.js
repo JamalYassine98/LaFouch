@@ -26,7 +26,7 @@ function nuvem(salas) {
 const falha = async (p) => { try { await p; return null; } catch (e) { return e.motivo || e.message; } };
 
 (async () => {
-  const T = 1_000_000_000_000, H = 3600e3;
+  const T = 1_000_000_000_000, H = require('./sala').DURA /* a sala esquecida: 30 dias parada (até 15/12: 1 h) */;
   // certo
   let db = nuvem({ '123456': { estado: 'esperando', criada: T } });
   const r = await Sala.entra(db.io, { codigo: '123 456', sessao: 'esboco' }, T);
@@ -54,7 +54,8 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   ok(r2.ok && db.salas['123456'].estado === 'ligada', 'passados 10 min do 5º erro: desbloqueia');
   ok(Sala.BLOQUEIO.erros === 5 && Sala.BLOQUEIO.janelaMin === 10 && Sala.DURA === H && Sala.SESSOES.join() === 'ESBOCO,APP,NUVEM,SITE,PC,IDEIAS,RETRATOS,CLAUDINHO,ARGUS,SEMP,TITAN,ELIA,LULINET,LAULINET'
     && /SESSOES = \['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET'\]/.test(require('fs').readFileSync(__dirname + '/../tools/regras-teste.py', 'utf8'))
-    && /chama\.hasOnly\(\['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET'\]\)/.test(require('fs').readFileSync(__dirname + '/../firestore.rules', 'utf8')) && String(Sala.CODIGO) === String(/^[0-9]{6}$/), 'a regra (5 erros / 10 min / 6 números / 1 h / sessões = as das regras e o chama do sala_entra) mora num lugar só (sala.js)');
+    && /chama\.hasOnly\(\['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET'\]\)/.test(require('fs').readFileSync(__dirname + '/../firestore.rules', 'utf8')) && String(Sala.CODIGO) === String(/^[0-9]{6}$/)
+    && new RegExp('^DIAS_PARADA = ' + Sala.DURA / 864e5 + '$', 'm').test(require('fs').readFileSync(__dirname + '/../tools/regras-teste.py', 'utf8')), 'a regra (5 erros / 10 min / 6 números / a sala esquecida: 30 dias / sessões = as das regras e o chama do sala_entra) mora num lugar só (sala.js)');
   // a 1ª entrada ABRE a mesa e chama a faxina uma vez só; erro na faxina não impede a entrada
   db = nuvem({ '888888': { estado: 'esperando', criada: T } }); const abriu = [];
   db.io.abriu = async (c) => { abriu.push(c); throw new Error('falhou de propósito'); };
@@ -65,10 +66,10 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   db = nuvem({ '343434': { estado: 'ligada', criada: T - 6 * H, ativa: T - 59 * 60e3 } });
   ok((await Sala.entra(db.io, { codigo: '343434', sessao: 'APP' }, T)).ok, 'sala aberta há 6 h, mexida há 59 min: ainda entra');
   db = nuvem({ '353535': { estado: 'ligada', criada: T - 2 * H, ativa: T - H } });
-  ok(await falha(Sala.entra(db.io, { codigo: '353535', sessao: 'APP' }, T)) === 'codigo', '1 h sem ninguém mexer: fechou');
+  ok(await falha(Sala.entra(db.io, { codigo: '353535', sessao: 'APP' }, T)) === 'codigo', 'esquecida (parada pelo tempo todo de Sala.DURA): fechou');
   const viva = { estado: 'ligada', criada: T - 3 * H, ativa: T - 2 * 60e3 };
   const rn = Sala.renova(viva, T);
-  ok(rn && rn.ativa === T && rn.vence === T + H, 'atividade: a nuvem marca ativa = agora e vence = agora + 1 h');
+  ok(rn && rn.ativa === T && rn.vence === T + H, 'atividade: a nuvem marca ativa = agora e vence = agora + DURA');
   ok(Sala.renova(Object.assign({}, viva, { ativa: T - 30e3 }), T) === null, 'marcada há menos de 1 min: não grava de novo');
   ok(Sala.renova(Object.assign({}, viva, { estado: 'parada' }), T) === null && Sala.renova(Object.assign({}, viva, { estado: 'terminada' }), T) === null, 'sala parada ou terminada: atividade não reabre');
   ok(Sala.renova(Object.assign({}, viva, { ativa: T - H - 1 }), T) === null && Sala.renova(null, T) === null, 'sala que já acabou (ou sumiu): atividade não revive');

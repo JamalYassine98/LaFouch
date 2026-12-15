@@ -20,7 +20,7 @@ function nuvem(mesas, salas) {
 }
 
 (async () => {
-  const T = 1_000_000_000_000, H = 3600e3;
+  const T = 1_000_000_000_000, H = require('./sala').DURA /* a sala esquecida: 30 dias parada (até 15/12: 1 h) */;
   const aberta = { codigo: '398614', vence: T + H, chama: ['RETRATOS', 'ESBOCO'], quando: T - 60e3 };
   const ligada = { '398614': { estado: 'ligada', criada: T - 60e3 } };
   let db = nuvem([aberta], ligada);
@@ -36,7 +36,7 @@ function nuvem(mesas, salas) {
   const lg = await Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T);
   ok(lg.codigo === '398614' && lg.vence === T - 60e3 + H, 'mesa aberta há 5 h com gente trabalhando: continua valendo (o prazo conta da última atividade)');
   db = nuvem([aberta], { '398614': { estado: 'ligada', criada: T - 3 * H, ativa: T - H - 1 } });
-  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'mesa parada há mais de 1 h: fechou sozinha (sem-mesa)');
+  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'mesa esquecida (parada mais que Sala.DURA): sem-mesa');
   db = nuvem([aberta], { '398614': { estado: 'esperando', criada: T - 60e3 } });
   ok((await Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)).codigo === '398614', 'sala aberta pelo dono e ninguém entrou ainda (nem o Argus): a sessão chamada recebe o código (dono 06/12 17:59)');
   db = nuvem([aberta], { '398614': { estado: 'parada', criada: T - 60e3 } });
@@ -44,7 +44,7 @@ function nuvem(mesas, salas) {
   db = nuvem([aberta], { '398614': { estado: 'terminada', criada: T - 60e3 } });
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'sala terminada: sem-mesa');
   db = nuvem([aberta], { '398614': { estado: 'ligada', criada: T - H - 1 } });
-  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'sala de mais de 1 h: sem-mesa');
+  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'sala esquecida (criada há mais que Sala.DURA, ninguém entrou): sem-mesa');
   db = nuvem([aberta, { codigo: '111111', vence: T + H, chama: ['RETRATOS'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'ligada', criada: T - 10e3 } }, ligada));
   ok((await Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)).codigo === '111111', 'duas mesas: vale a mais nova');
   db = nuvem([aberta, { codigo: '111111', chama: ['RETRATOS'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'terminada', criada: T - 10e3 } }, ligada));

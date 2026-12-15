@@ -22,6 +22,8 @@ UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (proje
 # Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
 SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+# a sala ESQUECIDA: quantos dias parada até o relógio a varrer — a MESMA conta do functions/sala.js (DURA; teste-sala.js confere)
+DIAS_PARADA = 30
 # os robôs da Stella (a mesma lista do functions/stella.js ROBOS; teste-regras-teste.js confere)
 ROBOS_PRESENCA = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus']
 
@@ -125,7 +127,7 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
 """
-SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; fecha depois de 1 h parada
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
@@ -137,9 +139,9 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 
     // a conversa de grupo (07/12 04:16): a quem a fala do dono responde — uma sessão da lista e o 'em' daquela fala
     function respondeOk(r) { return r is map && r.keys().hasOnly(['sessao', 'em']) && r.keys().hasAll(['sessao', 'em'])
       && r.sessao is string && r.sessao.matches('^(""" + '|'.join(SESSOES) + """)$') && r.em is string && r.em.size() <= 40; }
-    // MESA SEM PRAZO (dono 06/12 23:40): a sala acaba 1 h depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') —
-    // a mesma conta de functions/sala.js; 'vence' é só para o TTL
-    function fim(d) { return d.get('ativa', d.criada) + duration.value(1, 'h'); }
+    // MESA SEM PRAZO (dono 06/12 23:40) e SEM A HORA PARADA (dono 15/12 15:17): quem acaba a sala é o dono; o relógio só varre a ESQUECIDA,
+    // """ + str(DIAS_PARADA) + """ dias depois da ÚLTIMA ATIVIDADE ('ativa', que só a nuvem grava; sem ela, 'criada') — a mesma conta de functions/sala.js
+    function fim(d) { return d.get('ativa', d.criada) + duration.value(""" + str(DIAS_PARADA) + """, 'd'); }
     function viva(c) { return fim(sala(c)) > request.time; }
     function doAparelho(c) { return aparelho() && sala(c).uid == request.auth.uid; }
     function painel(d) {  // o que o app mostra na faixa: versao, passo, total, agora, difs
@@ -210,10 +212,10 @@ STORAGE = """rules_version = '2';
 // do Argus ao vivo (03/12: o crachá do Argus grava, sempre o mesmo nome por olho — não acumula; só o dono do teste lê).
 service firebase.storage {
   match /b/{bucket}/o {
-    // a sala no banco (a mesma conta de fim() nas regras do banco): viva = alguém mexeu nela na última hora ('ativa'; sem ela, 'criada');
+    // a sala no banco (a mesma conta de fim() nas regras do banco): viva = não esquecida ('ativa'; sem ela, 'criada' — DIAS_PARADA);
     // daSalaS = a sessão da marca, na geração atual, com a sala viva (o crachá não tem hora: vale enquanto a sala viver)
     function salaS(c) { return firestore.get(/databases/(default)/documents/salas/$(c)).data; }
-    function vivaS(c) { return salaS(c).get('ativa', salaS(c).criada) + duration.value(1, 'h') > request.time; }
+    function vivaS(c) { return salaS(c).get('ativa', salaS(c).criada) + duration.value(""" + str(DIAS_PARADA) + """, 'd') > request.time; }
     function daSalaS(c) { return request.auth.token.get('sessao', '') != '' && salaS(c).get('sessoes', {}).get(request.auth.token.sessao, 0) == request.auth.token.get('ger', -1) && vivaS(c); }
     match /relatorios/{uid}/{arq} {
       allow create: if request.auth != null

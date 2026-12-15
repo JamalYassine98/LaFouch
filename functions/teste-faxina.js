@@ -4,7 +4,7 @@
 const Faxina = require('./faxina');
 let falhas = 0, n = 0; const ok = (c, t) => { n++; console.log((c ? '  ok  ' : ' FALHA ') + t); if (!c) falhas++; };
 
-const T = 1_000_000_000_000, H = 3600e3, MIN = 60e3;
+const T = 1_000_000_000_000, H = require('./sala').DURA /* a sala esquecida: 30 dias parada (até 15/12: 1 h) */, MIN = 60e3;
 const msg = (id, de, t) => ({ id, de, t, dados: { de, texto: id, em: 'x' } });
 const ord = (id) => ({ id, dados: { n: +id.split('-')[1], faz: 'toca' } });
 function nuvem(salas) {
@@ -34,7 +34,7 @@ function nuvem(salas) {
   ];
   let db = nuvem(salas);
   const r = await Faxina.faz(db.io, '222222', T);
-  ok(db.apagadas.sort().join() === '000001,111111,444444', 'limpa as fechadas (terminada, a que o TTL apagou e a que passou de 1 h)');
+  ok(db.apagadas.sort().join() === '000001,111111,444444', 'limpa as fechadas (terminada, a que o TTL apagou e a esquecida)');
   ok(!db.apagadas.includes('333333') && !db.apagadas.includes('222222'), 'sala viva nunca é tocada (nem a nova, nem a de outro aparelho)');
   ok(db.movidas && db.movidas.nova === '222222' && db.movidas.p.mensagens.map((m) => m.id).join() === 'm3', 'passa para a nova só a mensagem do dono sem resposta');
   ok(db.movidas.p.ordens.map((o) => o.id).join() === 'ARGUS-0002' && db.movidas.p.ordens[0].dados.faz === 'toca', 'passa a ordem sem resposta, com os dados dela');
@@ -66,7 +66,7 @@ function nuvem(salas) {
   // MESA SEM PRAZO (dono 06/12 23:40): sala aberta há horas mas mexida na última hora está VIVA — a faxina não toca
   const pl = Faxina.plano(T, '999999', [{ codigo: '121212', doc: { estado: 'ligada', criada: T - 4 * H, ativa: T - 5 * MIN }, mensagens: [], ordens: [], respostas: [] },
     { codigo: '131313', doc: { estado: 'ligada', criada: T - 4 * H, ativa: T - H - 1 }, mensagens: [], ordens: [], respostas: [] }]);
-  ok(pl.limpar.length === 1 && pl.limpar[0] === '131313', 'sala velha com gente trabalhando fica; parada há mais de 1 h é limpa');
+  ok(pl.limpar.length === 1 && pl.limpar[0] === '131313', 'sala velha com gente trabalhando fica; a esquecida é limpa');
   console.log(falhas ? falhas + ' FALHA(S)' : 'faxina: ' + n + ' testes ok');
   process.exit(falhas ? 1 : 0);
 })();
