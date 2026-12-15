@@ -261,7 +261,107 @@
     ],
     "duvida": ""
    }
+  },
+  {
+   "frase": "quero lente azul",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a cliente pediu um desconto",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "a",
+     "um"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "gostei da cor da armação",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [
+     "da",
+     "da"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compraram duas lentes",
+   "lingua": "pt",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero lente azul",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta pidió un descuento",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la",
+     "un"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet mostró la vidriera",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [
+     "la"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compraron dos lentes",
+   "lingua": "es",
+   "gabarito": {
+    "artigos": [],
+    "duvida": ""
+   }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "15/12 07:59",
+   "frase": "quero óculos polarizado · Argus, toque em Ajustes · quiero anteojos polarizados",
+   "o_que_ele_fez": "pôs \"os\" e \"un\", que não estão escritos na frase",
+   "resposta_do_professor": "em \"artigos\" só entra palavra que ESTÁ ESCRITA na frase. O substantivo pode vir sem artigo nenhum: em \"quero óculos polarizado\", em \"Argus, toque em Ajustes\" e em \"quiero anteojos polarizados\" não há artigo escrito, e a lista fica vazia."
+  },
+  {
+   "rodada": "15/12 07:59",
+   "frase": "o cliente comprou uma armação · las lentes llegaron a la tienda · Titan mandó el informe",
+   "o_que_ele_fez": "deixou de fora \"o\", \"la\" e \"el\"",
+   "resposta_do_professor": "a frase pode ter mais de um artigo, em qualquer lugar dela: copie TODOS. Em \"o cliente comprou uma armação\" são dois: \"o\" e \"uma\". Em \"las lentes llegaron a la tienda\" são dois: \"las\" e \"la\" (o \"a\" sozinho é preposição). Em \"Titan mandó el informe\" é um: \"el\"."
+  },
+  {
+   "rodada": "15/12 07:59",
+   "frase": "preciso do telefone do fornecedor",
+   "o_que_ele_fez": "pôs \"o\" em vez de \"do\"",
+   "resposta_do_professor": "a contração se copia INTEIRA, como está escrita, cada vez que aparece: em \"preciso do telefone do fornecedor\" são duas contrações: \"do\" e \"do\"."
+  },
+  {
+   "rodada": "15/12 07:59",
+   "frase": "vendemos três óculos hoje",
+   "duvida_dele": "\"três\"",
+   "resposta_do_professor": "\"três\", \"dois\", \"duas\", \"dos\", \"tres\" dizem QUANTOS; não são artigos. Em \"vendemos três óculos hoje\" não há artigo: a lista fica vazia."
+  }
+ ]
 }
