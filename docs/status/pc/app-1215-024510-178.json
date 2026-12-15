@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-024510-178",
+ "papel": "APP",
+ "tarefa": "Publicar no TESTE a parte 3 dos olhos vivos (work/esbocos/olhos-vivos/ESBOCO.md 'PARTE 3'; conserto por dentro, regra 6b): na SUA pasta: 1) LEIA work/esbocos/olhos-vivos/mudanca-3.patch 2) git fetch origin app/atualiza-ao-vivo 3) git checkout -B olhos-vivos-3 origin/app/atualiza-ao-vivo (2aa77492e, v719) 4) a MESMA mudança com Edit em src/nucleo/chat-unico.js (nada a mais) 5) node --check 6) lafouch-v720 no www/sw.js + a linha em docs/novidades.json ('a mensagem para um olho fora da mesa vai ao PC') 7) commit 8) git push origin HEAD:app/atualiza-ao-vivo 9) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo. Conferência confere.py parte. No fim: a versão.",
+ "commit": "dd88071cfbc745546c4f3d4c1151ba5351970692",
+ "quem": "APP",
+ "em": "2026-12-15 02:45:10",
+ "modelo": "sonnet"
+}
