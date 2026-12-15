@@ -58,7 +58,7 @@
       f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn'); f.classList.remove('tvFim');
       f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvParaVer'); cmdFaixa(); return;
     }
-    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : ' · CLAUDE TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
+    f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + TV_VEZ.de + ' NA SUA TELA' : ' · ' + tvOlhoNome(TV.quem).toUpperCase() + ' TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
     f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
     if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
@@ -141,7 +141,7 @@
   // sessão trabalha: no CÔMODO dela (a réplica), ou na TELA DO DONO quando ela tem a vez (os dois lugares, tvCumpre) — na tela dele, um olho
   // só de cada vez. Soltou, perdeu a vez ou a sala terminou = sai da tela dele. "Reduzir movimento" = troca de jeito e de lugar sem animar.
   var TV_OLHOS = {}, TV_QUEM = '';
-  function tvOlhoNome(s) { return s === 'ARGUS' ? 'Argus' : 'Claude' + (s ? ' · ' + s : ''); }
+  function tvOlhoNome(s) { return olhoNome(s || 'ARGUS'); }   // o nome ao lado do cursor = só o nome do olho (dono 15/12 02:22: "pode ser só retratos, app, e tals"; saiu o "Claude ·", de quando eram as sessões na mesa)
   var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
   function tvOlho(s) {
     s = s || TV_QUEM;
@@ -183,7 +183,16 @@
     // o alvo sem lugar na tela (a aba de baixo numa tela sem a barra, ex.: a mesa da Stella): o olho toca de onde está — antes ia ao
     // canto de cima (0,0) e ficava lá (visto nas fotos de 09/12)
     return (q.width || q.height ? tvOlhoVai(x, y) : Promise.resolve()).then(function () { return tvOlhoJeito('seta'); }).then(function () { return tvOlhoOnda(); })
-      .then(function () { e.click(); return tvOlhoJeito(''); });
+      .then(function () { tvDedo(e, x, y); return tvOlhoJeito(''); });
+  }
+  // O DEDO DE VERDADE (dono 15/12 02:25, o print: "toquei no botão de atualização e nada aconteceu"): um dedo na tela é encostar
+  // (pointerdown) → soltar (pointerup) → o clique; o olho dava só o clique, e o que abre ao soltar o dedo (as dobras de Ajustes, que
+  // também se arrastam: 97-ajustes-lista.js) não sabia que foi tocado. O olho toca como o dedo: a mesma sequência, no mesmo ponto.
+  function tvDedo(e, x, y) {
+    var o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, pointerId: 1, pointerType: 'touch', isPrimary: true, button: 0, buttons: 1 };
+    e.dispatchEvent(new PointerEvent('pointerdown', o));
+    e.dispatchEvent(new PointerEvent('pointerup', Object.assign({}, o, { buttons: 0 })));
+    e.click();
   }
   // LER (a coleta): o olho passa pelo título e pelas peças à vista, de cima para baixo, a íris acompanhando, e pisca no fim
   function tvOlhoLe() {

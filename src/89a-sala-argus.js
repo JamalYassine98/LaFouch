@@ -14,7 +14,9 @@
   // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
   // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
   // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
-  var SA_NOMES = [['ESBOCO', 'Esboço'], ['APP', 'APP'], ['SITE', 'Site'], ['NUVEM', 'Nuvem'], ['PC', 'PC'], ['RETRATOS', 'Retratos']   /* PLANTAS não existe mais: o nome é RETRATOS (dono 11/12; 14/12 10:34) */, ['IDEIAS', 'Ideias'], ['AJUDANTE', 'Ajudante']];
+  // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
+  // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
+  var SA_NOMES = [['ESBOCO', 'Traço'], ['APP', 'Obra'], ['SITE', 'Vitrine'], ['NUVEM', 'Cofre'], ['PC', 'Oficina'], ['RETRATOS', 'Retratos'], ['IDEIAS', 'Arauto'], ['AJUDANTE', 'Atalho']];
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
