@@ -1,0 +1,323 @@
+{
+ "_sobre": "AULA 1 REFEITA 15/12 08:42 pela RECEITA DE AULA (dono: \"temos que refazer, o objetivo é ele ter material de alta qualidade\"). Fontes: RAE/ASALE Nueva gramática básica (cap. 6 El sustantivo: nombres comunes y propios, concretos y abstractos), Glosario de términos gramaticales (clase de palabras: forma, função, sentido); gramáticas brasileiras (Cunha & Cintra, Bechara, Castilho: substantivo nomeia seres, ações, estados, qualidades; o aviso da maiúscula no começo da frase). A definição é a do dono. O que NÃO é substantivo é dito por funções simples (quando, como é, quantos, o que alguém faz), sem usar nomes de classes ainda não ensinadas. Nenhuma frase da prova nem da prova paralela aparece no livro. MATÉRIA PORTUGUES (separada em 15/12 09:12: cada língua a sua pasta, o seu livro, a sua prova e a sua nota).",
+ "aula": "a classe de palavras e o substantivo",
+ "livro": "AULA 1 — O SUBSTANTIVO\nObjetivo: nesta aula você aprende a achar os substantivos de uma frase.\n\nAs palavras de uma frase se dividem em grupos. Cada grupo é uma classe de palavras. A primeira classe que você vai aprender é o substantivo.\n\nO QUE É\nSubstantivo é a classe de palavras usada para dar nome a seres, objetos, lugares, fenômenos, ações, sentimentos e ideias, reais ou imaginários.\nOu seja: o substantivo é a palavra que NOMEIA.\n\nO QUE O SUBSTANTIVO NOMEIA (veja cada caso numa frase; os substantivos estão entre colchetes)\n- uma pessoa: \"[Marta] chegou cedo\"; \"o [gerente] ligou\"; \"a [cliente] gostou\".\n- um ser ou sistema com nome próprio: \"[Argus], abre a tela\"; \"o [Titan] enviou um aviso\".\n- um objeto: \"comprei um [estojo]\"; \"o [estojo] quebrou\"; \"duas [armações]\".\n- um lugar: \"a [loja] abriu\"; \"abre a [tela] de ajustes\".\n- um fenômeno: \"a [chuva] atrasou o [carro]\".\n- uma ação vista como coisa: \"a [entrega] saiu hoje\"; \"fechamos a [venda]\"; \"fiz a [troca]\"; \"o [conserto] ficou pronto\".\n  Muitas palavras que nomeiam o que alguém faz também são substantivos quando aparecem como coisa: ajuda, pedido, compra, visita, devolução, pagamento, consulta, ajuste. \"preciso de [ajuda]\"; \"fiz um [pedido]\"; \"a [visita] terminou\". Para reconhecer: dá para pôr \"a\", \"o\", \"uma\" ou \"um\" antes (\"a ajuda\", \"um pedido\"). Compare: \"ajudou\" (diz o que alguém fez) não é substantivo; \"ajuda\" (a coisa) é.\n- um sentimento: \"a [saudade] da [Marta]\"; \"senti [medo]\".\n- uma ideia: \"o [preço] subiu\"; \"o [prazo] acabou\".\n\nCOMO RECONHECER\n- O substantivo aceita um artigo antes dele (o, a, os, as, um, uma): \"a entrega\", \"um óculos\", \"o preço\". Se não houver artigo escrito, ele ainda pode ser substantivo: \"[Marta] chegou\", \"quero [lente]\".\n- O substantivo tem gênero (masculino ou feminino) e número (singular ou plural): o cliente, a cliente, os clientes; a lente, as lentes.\n- O substantivo PRÓPRIO é o nome particular de uma pessoa, de um ser, de um lugar: Marta, Paulo, Argus, Titan, Ajustes. Escreve-se com letra maiúscula. Atenção: a primeira palavra de uma frase também pode ter letra maiúscula sem ser nome: em \"O cliente chegou\", \"O\" é só o começo da frase.\n- Uma pessoa chamada pelo nome no começo da frase é substantivo: \"[Marta], confere o [caixa]\"; \"[Paulo], me mostra os [óculos]\".\n- Depois de \"de\" que explica outro nome também vem substantivo: em \"óculos de grau\", \"óculos\" e \"grau\" são dois substantivos.\n\nO QUE NÃO É SUBSTANTIVO (a palavra não dá nome a nada)\n- palavras que dizem QUANDO: hoje, ontem, amanhã, cedo, tarde, agora. Em \"saímos amanhã cedo\" não há nenhum substantivo.\n- palavras que dizem COMO é o ser: polarizado, azul, bonita, nova. Em \"comprei um estojo azul\", o substantivo é \"estojo\"; \"polarizado\" diz como ele é.\n- palavras que dizem QUANTOS: um, dois, três, muitos. Em \"vendemos três lentes\", o substantivo é \"lentes\"; \"três\" diz quantos.\n- palavras que dizem o que alguém FAZ: chegou, comprou, abre, mostra. Em \"ela comprou\", \"comprou\" diz a ação de alguém; não é substantivo.\n- palavras que dizem COMO alguém faz algo: bem, mal, devagar, depressa, baixo, rápido. Em \"ele respondeu bem\" e \"ela andou devagar\" não há substantivo: \"bem\" e \"devagar\" dizem como a ação foi feita.\n- palavras pequenas que ligam ou acompanham: o, a, de, em, eu, ele, me.\n- Uma frase pode ter nenhum, um ou vários substantivos. Veja todas as palavras, da primeira à última.\n\nVEJA NA PRÁTICA\n- \"o vendedor guardou duas caixas\": os substantivos são \"vendedor\" e \"caixas\".\n- \"eu comprei um estojo azul\": o substantivo é \"óculos\".\n- \"ele saiu cedo\": nenhum substantivo.\n",
+ "pedido": "Quais palavras desta frase são substantivos?\nEm \"substantivos\": escreva só as palavras que estão escritas na frase e são substantivos, na ordem em que aparecem.\nSe a frase não tem nenhum substantivo: deixe \"substantivos\" vazia e escreva em \"duvida\": não encontrei substantivo.\nSe você não sabe dizer se uma palavra da frase é substantivo: escreva essa palavra em \"duvida\".\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "substantivos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "substantivos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 30
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Argus, toque em Ajustes",
+   "gabarito": {
+    "substantivos": [
+     "Argus",
+     "Ajustes"
+    ]
+   }
+  },
+  {
+   "frase": "a entrega atrasou",
+   "gabarito": {
+    "substantivos": [
+     "entrega"
+    ]
+   }
+  },
+  {
+   "frase": "eu quero óculos polarizado",
+   "gabarito": {
+    "substantivos": [
+     "óculos"
+    ]
+   }
+  },
+  {
+   "frase": "o cliente comprou duas armações ontem",
+   "gabarito": {
+    "substantivos": [
+     "cliente",
+     "armações"
+    ]
+   }
+  },
+  {
+   "frase": "me mostra os modelos de sol",
+   "gabarito": {
+    "substantivos": [
+     "modelos",
+     "sol"
+    ]
+   }
+  },
+  {
+   "frase": "a alegria da cliente foi grande",
+   "gabarito": {
+    "substantivos": [
+     "alegria",
+     "cliente"
+    ]
+   }
+  },
+  {
+   "frase": "chegou cedo hoje",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "preciso conferir o caixa",
+   "gabarito": {
+    "substantivos": [
+     "caixa"
+    ]
+   }
+  },
+  {
+   "frase": "a lente chegou ontem",
+   "gabarito": {
+    "substantivos": [
+     "lente"
+    ]
+   }
+  },
+  {
+   "frase": "quero uma armação leve agora",
+   "gabarito": {
+    "substantivos": [
+     "armação"
+    ]
+   }
+  },
+  {
+   "frase": "o Titan mandou o relatório",
+   "gabarito": {
+    "substantivos": [
+     "Titan",
+     "relatório"
+    ]
+   }
+  },
+  {
+   "frase": "a cliente gostou da armação vermelha",
+   "gabarito": {
+    "substantivos": [
+     "cliente",
+     "armação"
+    ]
+   }
+  },
+  {
+   "frase": "vendemos três óculos hoje",
+   "gabarito": {
+    "substantivos": [
+     "óculos"
+    ]
+   }
+  },
+  {
+   "frase": "ele chegou tarde",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "a loja abre amanhã",
+   "gabarito": {
+    "substantivos": [
+     "loja"
+    ]
+   }
+  },
+  {
+   "frase": "o preço da lente subiu",
+   "gabarito": {
+    "substantivos": [
+     "preço",
+     "lente"
+    ]
+   }
+  },
+  {
+   "frase": "Lulinet, mostra a vitrine",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "vitrine"
+    ]
+   }
+  },
+  {
+   "frase": "quero ver o estoque",
+   "gabarito": {
+    "substantivos": [
+     "estoque"
+    ]
+   }
+  },
+  {
+   "frase": "ela comprou uma lente azul",
+   "gabarito": {
+    "substantivos": [
+     "lente"
+    ]
+   }
+  },
+  {
+   "frase": "a venda foi boa",
+   "gabarito": {
+    "substantivos": [
+     "venda"
+    ]
+   }
+  },
+  {
+   "frase": "preciso do telefone do fornecedor",
+   "gabarito": {
+    "substantivos": [
+     "telefone",
+     "fornecedor"
+    ]
+   }
+  },
+  {
+   "frase": "está muito caro",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "saiu cedo hoje",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "voltou tarde ontem",
+   "gabarito": {
+    "substantivos": []
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Rafa, confere o estoque",
+   "gabarito": {
+    "substantivos": [
+     "Rafa",
+     "estoque"
+    ]
+   }
+  },
+  {
+   "frase": "a vitrine ficou linda",
+   "gabarito": {
+    "substantivos": [
+     "vitrine"
+    ]
+   }
+  },
+  {
+   "frase": "quero ver as armações de metal",
+   "gabarito": {
+    "substantivos": [
+     "armações",
+     "metal"
+    ]
+   }
+  },
+  {
+   "frase": "o vendedor ligou ontem",
+   "gabarito": {
+    "substantivos": [
+     "vendedor"
+    ]
+   }
+  },
+  {
+   "frase": "chegou o pedido do Marcos",
+   "gabarito": {
+    "substantivos": [
+     "pedido",
+     "Marcos"
+    ]
+   }
+  },
+  {
+   "frase": "preciso de ajuda com o orçamento",
+   "gabarito": {
+    "substantivos": [
+     "ajuda",
+     "orçamento"
+    ]
+   }
+  },
+  {
+   "frase": "voltamos amanhã",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "a cor da lente agradou",
+   "gabarito": {
+    "substantivos": [
+     "cor",
+     "lente"
+    ]
+   }
+  },
+  {
+   "frase": "Lulinet, mostra o preço",
+   "gabarito": {
+    "substantivos": [
+     "Lulinet",
+     "preço"
+    ]
+   }
+  },
+  {
+   "frase": "ela comprou três estojos",
+   "gabarito": {
+    "substantivos": [
+     "estojos"
+    ]
+   }
+  },
+  {
+   "frase": "falou baixo",
+   "gabarito": {
+    "substantivos": []
+   }
+  },
+  {
+   "frase": "a chuva atrasou a entrega",
+   "gabarito": {
+    "substantivos": [
+     "chuva",
+     "entrega"
+    ]
+   }
+  }
+ ],
+ "respondido": []
+}

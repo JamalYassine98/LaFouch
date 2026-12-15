@@ -384,55 +384,48 @@ def _gerador_ligado(log=print, porta=8137):
         saida.close()
 
 
-def aula(nome='', log=print, paralela=False, super_n=0):
-    """A RODADA PEQUENA DA BASE LINGUÍSTICA (a metodologia nova, dono 15/12 07:21–07:30: "o método é você mesmo explicar sendo o professor";
-    "primeiro você vai colocar as informações dentro dele — depois ele ao rodar na placa… terá um teste com o gabarito. Se ele tiver dúvidas
-    responda"; "faça rodadas pequenas"; 07:45–07:47: PELA RAIZ — cada aula é um conceito, pelos três lados: a forma, a função, o sentido). As aulas moram em escola/intelecto/base/NN-<nome>.json, escritas pelo professor: o LIVRO (as regras da
-    língua — português do Brasil e espanhol da América Latina), o PEDIDO, o FORMULÁRIO e a PROVA com o gabarito. LIVRO ABERTO: o gerador
-    carrega os livros de todas as aulas até esta e faz a prova DESTA; no formulário ele pode dizer a DÚVIDA em vez de chutar. O resultado
-    (a nota pelo gabarito, cada resposta e as dúvidas) fica na pasta do candidato, para o professor responder antes da rodada seguinte.
-    PROVA PARALELA (receita de aula, passo 10; Bloom): com `paralela`, a prova é a do campo "paralela" da aula — o mesmo conceito, frases
-    diferentes das da primeira prova (nunca repetir a mesma depois dos corretivos).
-    SUPER TESTE (dono 15/12 08:47): com `super`, a prova são N frases NOVAS geradas por moldes (escola/supergerar.py), com gabarito certo por construção
-    e fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
-    Uso: treina.py aula [um pedaço do nome; sem ele, a última] [paralela] [super [N]]"""
-    A = sorted(glob.glob(casa.escola('intelecto', 'base', '*.json')))
+def aula(materia, nome='', log=print, paralela=False, super_n=0):
+    """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
+    Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
+    (RECEITA-DE-AULA.md), cada uma com: o LIVRO (a língua da matéria, num texto só), o PEDIDO, o FORMULÁRIO, a PROVA com o gabarito, a PROVA
+    PARALELA (o mesmo conceito, frases diferentes — Bloom) e as respostas do professor às dúvidas (`respondido`, À PARTE, depois do livro).
+    LIVRO ABERTO: o gerador lê os livros de todas as aulas da matéria até esta e faz a prova DESTA; no formulário ele pode declarar a dúvida.
+    O resultado (nota pelo gabarito, cada resposta, as dúvidas) fica na pasta do candidato.
+    `paralela`: a prova é a do campo "paralela". `super_n`: SUPER TESTE — N frases novas geradas por moldes (escola/supergerar.py), gabarito certo por
+    construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
+    Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
+    lg = {'portugues': 'pt', 'espanhol': 'es'}[materia]
+    A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
-    da = lambda v, lg: v.get(lg) or next(iter(v.values())) if isinstance(v, dict) else v
-    def livro(lg):
-        """CADA LÍNGUA O SEU LIVRO (dono 15/12 08:10: "o coitado não sabe a diferença entre espanhol e português" — com as duas gramáticas juntas ele
-        respondia com artigo do espanhol em frase do português): a frase recebe só o livro, as respostas do professor e o pedido da língua dela.
-        A resposta a uma dúvida entra À PARTE, depois do livro da aula — a definição não é reescrita."""
-        return '\n\n'.join(da(x['livro'], lg) + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or [] if r.get('lingua') in (None, lg))
-                           for x in L) + '\n\n' + da(a['pedido'], lg)
+    # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
+    livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
-                          else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa (a dúvida que a regra manda declarar)
+                          else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa
     if super_n:
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = supergerar.gerar(super_n, {lg: livro(lg) for lg in ('pt', 'es')}, provas); log('o super teste: %d frases novas (%s)' % (len(prova), {lg: sum(q['lingua'] == lg for q in prova) for lg in ('pt', 'es')}))
-    else: prova = a['paralela' if paralela else 'prova']
+        prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, lg_lista=(lg,))]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
+    else: prova = [dict(q, lingua=lg) for q in a['paralela' if paralela else 'prova']]
     R = []
     with _gerador_ligado(log) as anota:
-        for q in sorted(prova, key=lambda q: q.get('lingua') or ''):   # uma língua de cada vez (o livro dela fica lido: cache_prompt)
-            f, seg, n, tm = anota(livro(q.get('lingua') or 'pt'), q['frase'], a['formulario'], 80)
+        for q in prova:
+            f, seg, n, tm = anota(livro, q['frase'], a['formulario'], 80)
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
             log('%s %.2f s · %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260]))
     n = len(R) or 1; T = sorted(r['s'] for r in R)[:-2] or [r['s'] for r in R]; campos = sorted({k for r in R for k in r['certo']})
-    res = {'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
+    res = {'materia': materia, 'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
            'por_campo_%': {k: round(100 * sum(r['certo'].get(k, False) for r in R) / n, 1) for k in campos},
-           'por_lingua_%': {lg: round(100 * sum(all(r['certo'].values()) for r in R if r.get('lingua') == lg) / max(1, sum(r.get('lingua') == lg for r in R)), 1) for lg in sorted({r.get('lingua') for r in R})},
            'duvidas': [{'frase': r['frase'], 'duvida': r['resposta'].get('duvida')} for r in R if str(r['resposta'].get('duvida') or '').strip()],
            **({'por_molde_%': {m: '%s/%d' % (sum(all(r['certo'].values()) for r in R if r.get('molde') == m), sum(r.get('molde') == m for r in R)) for m in sorted({r['molde'] for r in R})},
                'por_classe_%': {c: '%s/%d' % (sum(all(r['certo'].values()) for r in R if c in r['classes']), sum(c in r['classes'] for r in R)) for c in sorted({c for r in R for c in r['classes']})},
                'palavra_no_livro': {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
            'pensou_em': sum(bool(r['resposta'].get('pensou')) for r in R), 'pelo_chat': sum(bool(r['resposta'].get('pelo_chat')) for r in R),
            'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None}, 'linhas': R}
-    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s%s-%s.json' % (os.path.basename(A[ate])[:2], '-super' if super_n else '-paralela' if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    log('A PROVA DA AULA "%s": ' % a.get('aula') + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
+    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-super%d' % super_n if super_n else '-paralela' if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    log('A PROVA DA AULA (%s) "%s": ' % (materia, a.get('aula')) + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
 
 
 def sondagem(log=print):
@@ -675,9 +668,11 @@ if __name__ == '__main__':
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['gerador']: gerador(); sys.exit()
     if a[:1] == ['aula']:
-        num = next((int(x) for x in a[2:] if x.isdigit()), 5000) if 'super' in a else 0
-        aula(next((x for x in a[1:] if x not in ('paralela', 'super') and not (x.isdigit() and len(x) > 2)), ''), paralela='paralela' in a, super_n=num); sys.exit()
-    if a[:1] == ['sondagem']: sondagem(); sys.exit()
+        mat = next((x for x in a[1:] if x in ('portugues', 'espanhol')), None)
+        if not mat: sys.exit('uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]')
+        ns = next((int(a[k + 1]) for k in range(len(a) - 1) if a[k] == 'super' and a[k + 1].isdigit()), 5000) if 'super' in a else 0
+        nome = next((x for k, x in enumerate(a[1:], 1) if x not in ('portugues', 'espanhol', 'paralela', 'super') and not (k and a[k - 1] == 'super')), '')
+        aula(mat, nome, paralela='paralela' in a, super_n=ns); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
     if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()
