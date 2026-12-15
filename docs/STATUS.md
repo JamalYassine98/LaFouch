@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o novo Intelecto: a aula 2 pela raiz (o artigo), em rodadas até acertar tudo | — |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 07:59 — ESBOCO: o novo Intelecto: a aula 2 pela raiz (o artigo) NÃO fechou — rodada a 16 de 24 (inventava artigo que não está na frase); as respostas do professor à parte fizeram ele pender para o outro lado: rodada b 22 de 32 (deixa artigos de fora, 3 respostas certas se perderam); parei e levei ao dono
 - 15/12 07:55 — ESBOCO: o novo Intelecto: a aula 1 pela raiz (o substantivo) fechada — 4 rodadas na placa, 48 de 48 nas duas línguas, 0,3 s por frase, nenhuma resposta certa perdida; a metodologia ajustada guardada nos planos (linha H) e no cartão; espera o dono para a aula 2 (o artigo)
 - 15/12 07:50 — ESBOCO: o novo Intelecto: a base linguística refeita pela raiz — aula 1 (a classe de palavras e o substantivo): rodada a 13 de 16; os 2 erros respondidos à parte, sem tocar na definição; rodada b 18 de 20 e NENHUMA resposta certa se perdeu; 0,31 s por frase; as 2 aulas da manhã em obsoletos (backup-2026-12-15-antes-refazer-base); espera o dono
 - 15/12 07:38 — ESBOCO: o novo Intelecto: a aula 2 (o verbo e o complemento) — rodada a: 19 de 20; a dúvida dele respondida no livro; rodada b: 21 de 25 (a dúvida sarou, mas 2 respostas do espanhol que estavam certas mudaram e 2 frases novas erraram); 0,39 s por frase; espera o dono
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 04:23 — ESBOCO: a conferência da parte não reprova mais o resumo nas palavras do olho (confere os números); só compilado — o teste é o pedido de leitura ao PC
 - 15/12 04:10 — ESBOCO: o Claudinho (main + nuvem do Teste + app v723): a sessão do Claude com cadeira, nome e chave próprios na mesa; a porta já o reconhece; falta o dono chamá-lo para o teste e o cofre da chave (barrado pelo modo automático)
 - 15/12 04:00 — ESBOCO: o Claudinho (a sessão do Claude com cadeira própria na mesa): aprovado pelo dono 03:59, NÃO começado — o como fazer está no cartão FENIX-ESBOCO; juntar o Argus (main + Teste v722) continua sem teste no celular
-- 15/12 03:57 — ESBOCO: juntar o Argus, parte 2 (main 73773088c + Teste v722): vários nomes pelo mesmo circuito; os nomes dos olhos numa lista só (app: a da sala; casa: os 8). SEM simulação (só compilado); o teste no celular espera o Pode do dono
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
