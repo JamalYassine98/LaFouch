@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "troca de nome: Entende → Intelecto (de uma vez, relendo)",
- "arquivos": [
-  "work/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797304995.8403294,
+   "r": "Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22)."
+  },
   {
    "t": 1797304005.218365,
    "r": "Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22."
@@ -40,10 +42,6 @@
   {
    "t": 1797266733.1374524,
    "r": "0b: sem fila (cada conversa na sua linha) — falta o teste do dono; próximo: as mensagens seguidas num pensamento só"
-  },
-  {
-   "t": 1797265838.1300223,
-   "r": "0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono"
   }
  ],
  "leu": 1797300591.5500655,
