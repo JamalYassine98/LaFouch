@@ -251,5 +251,36 @@
    }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "h",
+   "lingua": "pt",
+   "resposta_do_professor": "Na frase \"quero armação preta\" não há artigo. As palavras escritas são três: \"quero\", \"armação\", \"preta\". Nenhuma delas é o, a, os, as, um, uma, uns, umas. O artigo \"uma\" caberia antes de \"armação\", mas ele NÃO está escrito na frase, então não entra na resposta. A resposta é a lista vazia. Já na frase \"quero uma armação preta\" a palavra \"uma\" está escrita: aí a resposta é \"uma\"."
+  },
+  {
+   "rodada": "h",
+   "lingua": "pt",
+   "resposta_do_professor": "Na frase \"chegaram dois pedidos\" não há artigo. \"dois\" é um número: diz quantos são. Palavra que diz quantos são (dois, três, quatro, dez) não é artigo. Os artigos são só os oito: o, a, os, as, um, uma, uns, umas. \"dois\" não é nenhum dos oito. A resposta é a lista vazia."
+  },
+  {
+   "rodada": "h",
+   "lingua": "pt",
+   "resposta_do_professor": "Uma frase pode ter nenhum artigo, um artigo ou mais de um. Olhe TODAS as palavras da frase, da primeira à última, e não pare no primeiro artigo que achar. Na frase \"a vendedora trouxe um estojo\" há dois artigos escritos: \"a\" (primeira palavra, antes de \"vendedora\") e \"um\" (antes de \"estojo\"). A resposta são os dois: \"a\", \"um\"."
+  },
+  {
+   "rodada": "h",
+   "lingua": "es",
+   "resposta_do_professor": "En la frase \"quiero armazón negro\" no hay artículo. Las palabras escritas son tres: \"quiero\", \"armazón\", \"negro\". Ninguna de ellas es el, la, los, las, un, una, unos, unas. El artículo \"un\" cabría antes de \"armazón\", pero NO está escrito en la frase, entonces no entra en la respuesta. La respuesta es la lista vacía. En cambio, en la frase \"quiero un armazón negro\" la palabra \"un\" está escrita: ahí la respuesta es \"un\"."
+  },
+  {
+   "rodada": "h",
+   "lingua": "es",
+   "resposta_do_professor": "En la frase \"llegaron dos pedidos\" no hay artículo. \"dos\" es un número: dice cuántos son. La palabra que dice cuántos son (dos, tres, cuatro, diez) no es artículo. Los artículos son solo los ocho: el, la, los, las, un, una, unos, unas. \"dos\" no es ninguno de los ocho. La respuesta es la lista vacía."
+  },
+  {
+   "rodada": "h",
+   "lingua": "es",
+   "resposta_do_professor": "Una frase puede tener ningún artículo, un artículo o más de uno. Mire TODAS las palabras de la frase, de la primera a la última, y no pare en el primer artículo que encuentre. En la frase \"la vendedora trajo un estuche\" hay dos artículos escritos: \"la\" (primera palabra, antes de \"vendedora\") y \"un\" (antes de \"estuche\"). La respuesta son los dos: \"la\", \"un\"."
+  }
+ ]
 }
