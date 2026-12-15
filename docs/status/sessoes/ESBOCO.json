@@ -1,7 +1,13 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o chat avisado pela nuvem (sem relógio): regras do canal ao vivo, ponte e app",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "database.teste.rules.json",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/casa.py",
+  "src/nucleo/chat-unico.js"
+ ],
  "ultimas": [
   {
    "t": 1797368352.9407575,
@@ -44,7 +50,7 @@
    "r": "v724 instalada no celular do dono (foto dele 15:35: os botões Chamar … à minha tela); v725 no ramo (as ordens cumpridas sobrevivem ao reinício) — disparo do Teste pedido ao PC; o app não responde às ordens desde a atualização (a tela pode estar apagada)"
   }
  ],
- "leu": 1797368107.9693735,
+ "leu": 1797368548.3899446,
  "bateria": {
   "C": 0,
   "N": null,

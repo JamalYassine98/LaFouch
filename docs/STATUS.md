@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o chat avisado pela nuvem (sem relógio): regras do canal ao vivo, ponte e app | tools/regras-teste.py, database.teste.rules.json, work/stella/central/ponte_stella.py, work/stella/casa.py, src/nucleo/chat-unico.js |
 
 ## Fila
 
