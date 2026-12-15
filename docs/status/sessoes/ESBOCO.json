@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito da Stella com os nomes novos (os 8 olhos, o Claudinho) e o Intelecto único (menor e maior)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1797319438.8834608,
@@ -44,7 +47,7 @@
    "r": "A Stella mora em D:\\LaFouch\\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\\Stella apagada com o sim do dono (00:43). A pasta C:\\Users\\jamal\\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono."
   }
  ],
- "leu": 1797319417.0613759,
+ "leu": 1797320241.7150123,
  "bateria": {
   "C": 0,
   "N": null,

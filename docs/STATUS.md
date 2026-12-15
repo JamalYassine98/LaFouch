@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o circuito da Stella com os nomes novos (os 8 olhos, o Claudinho) e o Intelecto único (menor e maior) | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/stella/casa.py |
 
 ## Fila
 
