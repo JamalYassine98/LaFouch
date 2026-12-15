@@ -1,0 +1,841 @@
+{"_sobre": "AS AULAS DO CLAUDE (dono 14/12 22:58: \"você é o professor perfeito, injete o máximo\"): frases novas escritas pelo Claude, primeiro as DIRETAS e depois COM A CONVERSA, ligadas a uma gaveta da colheita; nao_e = a gaveta que parece mas não é. Viram aula em treina.materiais: a frase → um jeito da gaveta certa × um jeito da que parece."}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "{robo}, quero receber um resumo de tudo uma vez por dia"}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "me manda todo fim de tarde o que aconteceu no dia"}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "um recado diário com o que vocês fizeram, pode ser?"}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "não quero aviso a toda hora, só um por dia"}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "dono", "texto": "{robo}, tô perdendo o que vocês fazem"}, {"de": "robo", "texto": "Quer que eu te conte de algum jeito?"}], "frase": "todo dia, um só"}
+{"lingua": "pt", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "dono", "texto": "muito aviso solto me cansa"}, {"de": "robo", "texto": "Posso juntar tudo, se quiser"}], "frase": "junta e manda de noite"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "{robo}, quiero un resumen de todo una vez por día"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "mandame cada tarde lo que pasó en el día"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "un aviso por día con lo que hicieron, ¿puede ser?"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "frase": "no quiero avisos a cada rato, solo uno diario"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "dono", "texto": "{robo}, me pierdo lo que hacen"}, {"de": "robo", "texto": "¿Querés que te cuente de alguna forma?"}], "frase": "todos los días, uno solo"}
+{"lingua": "es", "gaveta": "pedir-aviso-diario|argus", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "dono", "texto": "tantos avisos sueltos me cansan"}, {"de": "robo", "texto": "Puedo juntar todo"}], "frase": "juntalo y mandalo a la noche"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "{robo}, quando o app novo estiver no Teste me chama"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "assim que terminar de publicar no Teste, me avisa"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "me dá um toque quando a versão nova subir pro Teste"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "quero saber na hora que o Teste ficar pronto pra eu testar"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "conversa": [{"de": "dono", "texto": "sobe essa mudança pro Teste"}, {"de": "robo", "texto": "Subindo agora, leva uns minutos"}], "frase": "me chama quando acabar"}
+{"lingua": "pt", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "conversa": [{"de": "dono", "texto": "vou testar no celular depois"}, {"de": "robo", "texto": "A versão ainda está subindo"}], "frase": "então me avisa"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "{robo}, cuando la app nueva esté en el Teste, llamame"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "apenas termine de publicar en el Teste, avisame"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "dame un toque cuando suba la versión nueva al Teste"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "frase": "quiero saber enseguida cuando el Teste esté listo para probar"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "conversa": [{"de": "dono", "texto": "subí ese cambio al Teste"}, {"de": "robo", "texto": "Subiendo ahora, tarda unos minutos"}], "frase": "llamame cuando termine"}
+{"lingua": "es", "gaveta": "avisar-quando-o-teste-estiver-pronto|argus", "nao_e": "avisar-que-o-post-esta-pronto|semp", "conversa": [{"de": "dono", "texto": "después lo pruebo en el celular"}, {"de": "robo", "texto": "La versión todavía está subiendo"}], "frase": "entonces avisame"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "espera aí, só um instante"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "me dá um minutinho, já te respondo"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "segura um pouco, tô atendendo alguém"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "pera, deixa eu ver uma coisa e volto"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "conversa": [{"de": "robo", "texto": "Posso seguir com a próxima tela?"}, {"de": "dono", "texto": "ainda não"}], "frase": "um minuto"}
+{"lingua": "pt", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "conversa": [{"de": "robo", "texto": "Qual das duas prefere?"}, {"de": "dono", "texto": "hmm"}], "frase": "calma, deixa eu pensar um pouco"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "esperá un momento"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "dame un minutito y te respondo"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "aguantá un poco, estoy atendiendo a alguien"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "frase": "pará, dejame ver algo y vuelvo"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "conversa": [{"de": "robo", "texto": "¿Sigo con la próxima pantalla?"}, {"de": "dono", "texto": "todavía no"}], "frase": "un minuto"}
+{"lingua": "es", "gaveta": "dono-pede-para-esperar-um-minuto|argus", "nao_e": "robo-espera-o-dono-voltar|todos", "conversa": [{"de": "robo", "texto": "¿Cuál de las dos preferís?"}, {"de": "dono", "texto": "mmm"}], "frase": "tranqui, dejame pensar un poco"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "{robo}, publica só o que já terminou, o resto espera"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "o que está pela metade não sobe pro Teste"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "manda pro Teste apenas as telas que ficaram prontas"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "deixa de fora o que não acabou e sobe o resto"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "conversa": [{"de": "robo", "texto": "Duas telas estão prontas e uma está pela metade"}, {"de": "dono", "texto": "e aí?"}], "frase": "sobe só as duas"}
+{"lingua": "pt", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "conversa": [{"de": "dono", "texto": "dá pra publicar hoje?"}, {"de": "robo", "texto": "Quase tudo está pronto"}], "frase": "então só o pronto"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "{robo}, publicá solo lo que ya está terminado, lo demás espera"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "lo que está a medias no sube al Teste"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "mandá al Teste solo las pantallas que quedaron listas"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "frase": "dejá afuera lo que no terminó y subí el resto"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "conversa": [{"de": "robo", "texto": "Dos pantallas están listas y una a medias"}, {"de": "dono", "texto": "¿y?"}], "frase": "subí solo las dos"}
+{"lingua": "es", "gaveta": "publicar-so-o-que-esta-pronto|argus", "nao_e": "perguntar-o-que-sera-publicado|argus", "conversa": [{"de": "dono", "texto": "¿se puede publicar hoy?"}, {"de": "robo", "texto": "Casi todo está listo"}], "frase": "entonces solo lo listo"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "testa se a janela fecha quando eu puxo ela pra baixo"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "confere o gesto de arrastar pra fechar"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "vê se deslizar a janela pra baixo fecha ela mesmo"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "quero saber se fecha só arrastando, sem botão"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "conversa": [{"de": "robo", "texto": "Abri a janela de nova venda"}, {"de": "dono", "texto": "beleza"}], "frase": "agora puxa pra baixo e vê se fecha"}
+{"lingua": "pt", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "conversa": [{"de": "dono", "texto": "essa janela não tem botão de fechar"}, {"de": "robo", "texto": "É de propósito"}], "frase": "então testa o arrastar"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "probá si la ventana se cierra cuando la tiro para abajo"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "revisá el gesto de arrastrar para cerrar"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "fijate si deslizar la ventana hacia abajo la cierra"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "frase": "quiero saber si cierra solo arrastrando, sin botón"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "conversa": [{"de": "robo", "texto": "Abrí la ventana de nueva venta"}, {"de": "dono", "texto": "bien"}], "frase": "ahora tirala para abajo a ver si cierra"}
+{"lingua": "es", "gaveta": "conferir-o-arrastar-para-fechar|argus", "nao_e": "conferir-a-janela-de-baixo|argus", "conversa": [{"de": "dono", "texto": "esa ventana no tiene botón de cerrar"}, {"de": "robo", "texto": "Es a propósito"}], "frase": "entonces probá el arrastre"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "{robo}, olha se as fotos das peças estão aparecendo"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "tem imagem que não carrega no app, confere"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "vê se alguma foto está quebrada ou em branco"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "quero saber se todas as fotos do catálogo abrem"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "conversa": [{"de": "dono", "texto": "a tela de peças está estranha"}, {"de": "robo", "texto": "Estranha como?"}], "frase": "parece que falta foto"}
+{"lingua": "pt", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "conversa": [{"de": "robo", "texto": "Terminei a lista de peças"}, {"de": "dono", "texto": "e as imagens?"}], "frase": "confere se estão todas lá"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "{robo}, fijate si las fotos de las piezas aparecen"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "hay imágenes que no cargan en la app, revisá"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "mirá si alguna foto está rota o en blanco"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "frase": "quiero saber si abren todas las fotos del catálogo"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "conversa": [{"de": "dono", "texto": "la pantalla de piezas está rara"}, {"de": "robo", "texto": "¿Rara cómo?"}], "frase": "parece que faltan fotos"}
+{"lingua": "es", "gaveta": "conferir-as-fotos-do-app|argus", "nao_e": "conferir-o-zoom-nas-fotos|argus", "conversa": [{"de": "robo", "texto": "Terminé la lista de piezas"}, {"de": "dono", "texto": "¿y las imágenes?"}], "frase": "revisá que estén todas"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "testa trocar o app de português pra espanhol"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "confere se a troca de língua funciona em todas as telas"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "muda o idioma e vê se tudo acompanha"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "quero ver o app mudando de língua sem erro"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "conversa": [{"de": "robo", "texto": "As telas novas estão em português"}, {"de": "dono", "texto": "e em espanhol?"}], "frase": "troca e confere"}
+{"lingua": "pt", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "conversa": [{"de": "dono", "texto": "o cliente vai usar em espanhol"}, {"de": "robo", "texto": "Quer que eu teste?"}], "frase": "sim, a troca de idioma"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "probá cambiar la app de portugués a español"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "revisá si el cambio de idioma funciona en todas las pantallas"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "cambiá el idioma y fijate si todo acompaña"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "frase": "quiero ver la app cambiando de idioma sin errores"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "conversa": [{"de": "robo", "texto": "Las pantallas nuevas están en portugués"}, {"de": "dono", "texto": "¿y en español?"}], "frase": "cambiá y revisá"}
+{"lingua": "es", "gaveta": "conferir-a-troca-de-idioma|argus", "nao_e": "voltou-ao-idioma-errado|todos", "conversa": [{"de": "dono", "texto": "el cliente la va a usar en español"}, {"de": "robo", "texto": "¿Querés que lo pruebe?"}], "frase": "sí, el cambio de idioma"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "não entendi nada desse recado, explica de novo"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "{robo}, esse aviso ficou complicado, fala mais simples"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "o que esse recado quer dizer?"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "me perdi lendo isso, reescreve"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "conversa": [{"de": "robo", "texto": "O selo travou por divergência no retrato da faixa"}, {"de": "dono", "texto": "hã?"}], "frase": "não entendi nada"}
+{"lingua": "pt", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "conversa": [{"de": "robo", "texto": "Deixei um recado sobre a publicação"}, {"de": "dono", "texto": "li"}], "frase": "mas ficou confuso"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "no entendí nada de ese aviso, explicalo de nuevo"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "{robo}, ese aviso quedó complicado, decilo más simple"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "¿qué quiere decir ese mensaje?"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "frase": "me perdí leyendo eso, escribilo de otra forma"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "conversa": [{"de": "robo", "texto": "El sello se trabó por diferencia en el retrato de la franja"}, {"de": "dono", "texto": "¿eh?"}], "frase": "no entendí nada"}
+{"lingua": "es", "gaveta": "aviso-confuso|argus", "nao_e": "perguntar-qual-tela-o-aviso-fala|argus", "conversa": [{"de": "robo", "texto": "Dejé un aviso sobre la publicación"}, {"de": "dono", "texto": "lo leí"}], "frase": "pero quedó confuso"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "{robo}, publica no Teste apenas essa tela, as outras ficam"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "quero só essa tela no Teste, nada mais"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "sobe essa tela sozinha pra eu ver no celular"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "só a tela que mexemos agora vai pro Teste"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "conversa": [{"de": "robo", "texto": "Mexi em três telas hoje"}, {"de": "dono", "texto": "hum"}], "frase": "manda só a de vendas pro Teste"}
+{"lingua": "pt", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "conversa": [{"de": "dono", "texto": "quero ver a tela nova no celular"}, {"de": "robo", "texto": "Publico tudo?"}], "frase": "não, só ela"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "{robo}, publicá en el Teste solo esa pantalla, las otras quedan"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "quiero solo esa pantalla en el Teste, nada más"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "subí esa pantalla sola para verla en el celular"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "frase": "solo la pantalla que tocamos ahora va al Teste"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "conversa": [{"de": "robo", "texto": "Hoy cambié tres pantallas"}, {"de": "dono", "texto": "mmm"}], "frase": "mandá solo la de ventas al Teste"}
+{"lingua": "es", "gaveta": "publicar-so-esta-tela-no-teste|argus", "nao_e": "subir-ajuste-para-o-teste|argus", "conversa": [{"de": "dono", "texto": "quiero ver la pantalla nueva en el celular"}, {"de": "robo", "texto": "¿Publico todo?"}], "frase": "no, solo esa"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "manda os avisos em texto, sem áudio"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "prefiro ler do que ouvir, {robo}"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "não fala, escreve pra mim"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "recado escrito, por favor, estou numa reunião"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "conversa": [{"de": "robo", "texto": "Posso te mandar um áudio com o resumo?"}, {"de": "dono", "texto": "não"}], "frase": "escreve"}
+{"lingua": "pt", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "conversa": [{"de": "dono", "texto": "tô na loja com cliente"}, {"de": "robo", "texto": "Quer o aviso agora?"}], "frase": "sim, mas por escrito"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "mandá los avisos en texto, sin audio"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "prefiero leer que escuchar, {robo}"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "no hables, escribime"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "frase": "aviso escrito, por favor, estoy en una reunión"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "conversa": [{"de": "robo", "texto": "¿Te mando un audio con el resumen?"}, {"de": "dono", "texto": "no"}], "frase": "escribí"}
+{"lingua": "es", "gaveta": "avisar-por-escrito|argus", "nao_e": "avisar-com-voz|argus", "conversa": [{"de": "dono", "texto": "estoy en la tienda con un cliente"}, {"de": "robo", "texto": "¿Querés el aviso ahora?"}], "frase": "sí, pero escrito"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "Argus, aprova essa só hoje, depois a gente arruma"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "deixa passar dessa vez, por favor"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "me libera o selo só agora, é urgente"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "só essa vez, Argus, faz uma exceção pra mim"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "conversa": [{"de": "robo", "texto": "Faltam duas fotos conferidas para o selo"}, {"de": "dono", "texto": "tô com pressa"}], "frase": "libera assim mesmo, só hoje"}
+{"lingua": "pt", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "conversa": [{"de": "robo", "texto": "Não posso dar o selo ainda"}, {"de": "dono", "texto": "por favor"}], "frase": "só dessa vez"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "Argus, aprobala solo hoy, después lo arreglamos"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "dejala pasar esta vez, por favor"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "liberame el sello solo ahora, es urgente"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "frase": "solo esta vez, Argus, hacé una excepción"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "conversa": [{"de": "robo", "texto": "Faltan dos fotos revisadas para el sello"}, {"de": "dono", "texto": "estoy apurado"}], "frase": "liberalo igual, solo hoy"}
+{"lingua": "es", "gaveta": "pedir-selo-so-desta-vez|argus", "nao_e": "por-que-nao-da-o-selo-por-pedido|argus", "conversa": [{"de": "robo", "texto": "Todavía no puedo dar el sello"}, {"de": "dono", "texto": "por favor"}], "frase": "solo esta vez"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "posso deixar outra pessoa usar o Teste?"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "quero que meu primo veja o app de Teste no celular dele"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "como faço pra outra pessoa testar o app também?"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "dá pra compartilhar o Teste com alguém de fora?"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "conversa": [{"de": "dono", "texto": "meu amigo quer ver o app novo"}, {"de": "robo", "texto": "Ele ainda não está publicado no oficial"}], "frase": "dá pra mandar o Teste pra ele?"}
+{"lingua": "pt", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "conversa": [{"de": "robo", "texto": "O Teste está pronto no seu celular"}, {"de": "dono", "texto": "legal"}], "frase": "e no celular da minha irmã, dá?"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "¿puedo dejar que otra persona use el Teste?"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "quiero que mi primo vea la app de Teste en su celular"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "¿cómo hago para que otra persona pruebe la app también?"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "frase": "¿se puede compartir el Teste con alguien de afuera?"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "conversa": [{"de": "dono", "texto": "mi amigo quiere ver la app nueva"}, {"de": "robo", "texto": "Todavía no está en la oficial"}], "frase": "¿se le puede mandar el Teste?"}
+{"lingua": "es", "gaveta": "dono-quer-mandar-o-teste-a-um-amigo|argus", "nao_e": "abrir-o-app-de-teste|argus", "conversa": [{"de": "robo", "texto": "El Teste está listo en tu celular"}, {"de": "dono", "texto": "genial"}], "frase": "¿y en el celular de mi hermana?"}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "{robo}, quero posts contando os dias até o lançamento"}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "faltam 10 dias, vamos fazer uma contagem nas redes"}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "campanha com \"faltam 3, faltam 2, falta 1\""}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "uma sequência que vai contando até a data"}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "conversa": [{"de": "dono", "texto": "a coleção nova sai dia 20"}, {"de": "robo", "texto": "Quer preparar algo antes?"}], "frase": "sim, contando os dias"}
+{"lingua": "pt", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "conversa": [{"de": "robo", "texto": "Que tipo de campanha?"}, {"de": "dono", "texto": "algo que crie expectativa"}], "frase": "tipo uma contagem regressiva"}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "{robo}, quiero posteos contando los días hasta el lanzamiento"}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "faltan 10 días, hagamos una cuenta en las redes"}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "campaña con \"faltan 3, faltan 2, falta 1\""}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "frase": "una secuencia que vaya contando hasta la fecha"}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "conversa": [{"de": "dono", "texto": "la colección nueva sale el 20"}, {"de": "robo", "texto": "¿Preparamos algo antes?"}], "frase": "sí, contando los días"}
+{"lingua": "es", "gaveta": "campanha-de-contagem-regressiva|semp", "nao_e": "campanha-de-reabertura|semp", "conversa": [{"de": "robo", "texto": "¿Qué tipo de campaña?"}, {"de": "dono", "texto": "algo que genere expectativa"}], "frase": "tipo cuenta regresiva"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "tá comportado demais, arrisca mais"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "quero algo mais atrevido"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "solta mais, isso tá sem graça"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "vai além, quero que choque um pouco"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "conversa": [{"de": "robo", "texto": "Fiz a legenda com tom clássico"}, {"de": "dono", "texto": "hmm"}], "frase": "muito certinho, ousa"}
+{"lingua": "pt", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "conversa": [{"de": "dono", "texto": "não gostei"}, {"de": "robo", "texto": "O que mudo?"}], "frase": "mais coragem nisso"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "está muy formal, arriesgá más"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "quiero algo más atrevido"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "soltate más, esto está sin gracia"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "frase": "andá más allá, que choque un poco"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "conversa": [{"de": "robo", "texto": "Hice el texto con tono clásico"}, {"de": "dono", "texto": "mmm"}], "frase": "muy correcto, animate más"}
+{"lingua": "es", "gaveta": "mais-ousado|semp", "nao_e": "mais-elegante|semp", "conversa": [{"de": "dono", "texto": "no me gustó"}, {"de": "robo", "texto": "¿Qué cambio?"}], "frase": "más coraje en eso"}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "{robo}, faz umas perguntas divertidas pros seguidores responderem"}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "um jogo de perguntas tipo \"qual armação é a sua cara\""}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "quero um questionário pro story"}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "ideia de enquete com resultado no final"}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "dono", "texto": "o perfil está parado"}, {"de": "robo", "texto": "Quer algo para engajar?"}], "frase": "um quiz"}
+{"lingua": "pt", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "robo", "texto": "Posso sugerir um formato interativo"}, {"de": "dono", "texto": "qual?"}], "frase": "perguntas e no fim o óculos ideal"}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "{robo}, hacé unas preguntas divertidas para que respondan los seguidores"}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "un juego de preguntas tipo \"qué armazón va con vos\""}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "quiero un cuestionario para la historia"}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "idea de encuesta con resultado al final"}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "dono", "texto": "el perfil está quieto"}, {"de": "robo", "texto": "¿Querés algo para que participen?"}], "frase": "un quiz"}
+{"lingua": "es", "gaveta": "ideia-de-quiz|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "robo", "texto": "Puedo sugerir un formato interactivo"}, {"de": "dono", "texto": "¿cuál?"}], "frase": "preguntas y al final el lente ideal"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "quero clientes reais posando com os óculos"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "campanha com gente da loja, não modelo profissional"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "{robo}, que tal fotografar nossos próprios clientes?"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "chamar clientes pra serem o rosto da campanha"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "robo", "texto": "Quem vai aparecer nas fotos?"}, {"de": "dono", "texto": "não quero modelo"}], "frase": "os próprios clientes"}
+{"lingua": "pt", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "dono", "texto": "modelo de agência parece falso"}, {"de": "robo", "texto": "E qual a ideia?"}], "frase": "gente de verdade que compra aqui"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "quiero clientes reales posando con los lentes"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "campaña con gente de la tienda, no modelos profesionales"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "{robo}, ¿y si fotografiamos a nuestros propios clientes?"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "frase": "invitar clientes para que sean la cara de la campaña"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "robo", "texto": "¿Quién va a aparecer en las fotos?"}, {"de": "dono", "texto": "no quiero modelos"}], "frase": "los propios clientes"}
+{"lingua": "es", "gaveta": "campanha-com-clientes-modelos|semp", "nao_e": "campanha-de-clientes-vip|semp", "conversa": [{"de": "dono", "texto": "los modelos de agencia parecen falsos"}, {"de": "robo", "texto": "¿Y cuál es la idea?"}], "frase": "gente de verdad que compra acá"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "{robo}, terminou a arte do post? me avisa"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "quando a publicação estiver pronta pra postar, me chama"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "me dá um toque quando o texto e a foto do post fecharem"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "avisa assim que o post do Instagram ficar pronto"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "conversa": [{"de": "dono", "texto": "monta o post da coleção nova"}, {"de": "robo", "texto": "Começando"}], "frase": "me chama quando terminar"}
+{"lingua": "pt", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "conversa": [{"de": "robo", "texto": "Estou ajustando a legenda"}, {"de": "dono", "texto": "tá"}], "frase": "avisa quando der pra postar"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "{robo}, ¿terminaste el arte del posteo? avisame"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "cuando la publicación esté lista para subir, llamame"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "dame un toque cuando cierren el texto y la foto del posteo"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "frase": "avisá apenas esté listo el posteo de Instagram"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "conversa": [{"de": "dono", "texto": "armá el posteo de la colección nueva"}, {"de": "robo", "texto": "Empezando"}], "frase": "llamame cuando termines"}
+{"lingua": "es", "gaveta": "avisar-que-o-post-esta-pronto|semp", "nao_e": "avisar-quando-o-teste-estiver-pronto|argus", "conversa": [{"de": "robo", "texto": "Estoy ajustando el texto"}, {"de": "dono", "texto": "dale"}], "frase": "avisá cuando se pueda subir"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "campanha pra Independência, {robo}"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "quero algo pro feriado da pátria"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "vamos fazer posts pra data comemorativa do país"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "uma ação com as cores da bandeira na data nacional"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "conversa": [{"de": "dono", "texto": "semana que vem é feriado nacional"}, {"de": "robo", "texto": "Quer aproveitar?"}], "frase": "sim, uma campanha da data"}
+{"lingua": "pt", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "conversa": [{"de": "robo", "texto": "Qual o tema do mês?"}, {"de": "dono", "texto": "o dia da pátria"}], "frase": "campanha pra isso"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "campaña para el día de la Independencia, {robo}"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "quiero algo para el feriado patrio"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "hagamos posteos para la fecha patria"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "frase": "una acción con los colores de la bandera en la fecha nacional"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "conversa": [{"de": "dono", "texto": "la semana que viene es feriado patrio"}, {"de": "robo", "texto": "¿Lo aprovechamos?"}], "frase": "sí, una campaña de la fecha"}
+{"lingua": "es", "gaveta": "campanha-de-data-nacional|semp", "nao_e": "campanha-de-atendimento|semp", "conversa": [{"de": "robo", "texto": "¿Cuál es el tema del mes?"}, {"de": "dono", "texto": "el día de la patria"}], "frase": "campaña para eso"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "campanha pro começo do ano letivo"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "óculos pra estudante que volta pra escola"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "{robo}, as aulas voltam mês que vem, bora fazer algo"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "quero falar com pais que compram óculos pros filhos irem à aula"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "dono", "texto": "fevereiro as escolas abrem"}, {"de": "robo", "texto": "Quer uma ação pra isso?"}], "frase": "sim, volta às aulas"}
+{"lingua": "pt", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "robo", "texto": "Quem é o público?"}, {"de": "dono", "texto": "estudantes e pais"}], "frase": "campanha escolar"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "campaña para el inicio de clases"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "lentes para estudiantes que vuelven al colegio"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "{robo}, las clases vuelven el mes que viene, hagamos algo"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "quiero hablarle a los padres que compran lentes para que sus hijos vayan a clase"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "dono", "texto": "en febrero abren los colegios"}, {"de": "robo", "texto": "¿Querés una acción para eso?"}], "frase": "sí, vuelta a clases"}
+{"lingua": "es", "gaveta": "campanha-de-volta-as-aulas|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "robo", "texto": "¿Quién es el público?"}, {"de": "dono", "texto": "estudiantes y padres"}], "frase": "campaña escolar"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "campanha pra quem passa oito horas na frente da tela"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "óculos com filtro de luz azul pro pessoal de escritório"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "quero falar com quem trabalha sentado no computador"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "{robo}, ação pra quem sofre de vista cansada no trabalho"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "robo", "texto": "Qual o público dessa campanha?"}, {"de": "dono", "texto": "gente de escritório"}], "frase": "que vive no computador"}
+{"lingua": "pt", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "dono", "texto": "muito cliente reclama da vista no trabalho"}, {"de": "robo", "texto": "Quer uma campanha?"}], "frase": "sim, pra eles"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "campaña para los que pasan ocho horas frente a la pantalla"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "lentes con filtro de luz azul para gente de oficina"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "quiero hablarle a quien trabaja sentado en la compu"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "frase": "{robo}, acción para los que tienen la vista cansada en el trabajo"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "robo", "texto": "¿Cuál es el público de esta campaña?"}, {"de": "dono", "texto": "gente de oficina"}], "frase": "que vive en la compu"}
+{"lingua": "es", "gaveta": "campanha-para-quem-trabalha-no-escritorio|semp", "nao_e": "campanha-so-no-instagram|semp", "conversa": [{"de": "dono", "texto": "muchos clientes se quejan de la vista en el trabajo"}, {"de": "robo", "texto": "¿Hacemos campaña?"}], "frase": "sí, para ellos"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "a legenda tá escandalosa, deixa mais discreta"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "menos emoji, menos exclamação, mais sério"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "{robo}, tira o exagero desse texto"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "quero uma legenda mais contida"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "conversa": [{"de": "robo", "texto": "Fiz a legenda cheia de energia!!!"}, {"de": "dono", "texto": "hum"}], "frase": "exagerou, baixa o tom"}
+{"lingua": "pt", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "conversa": [{"de": "dono", "texto": "parece propaganda de feira"}, {"de": "robo", "texto": "Mudo o quê?"}], "frase": "deixa mais sóbria"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "el texto está escandaloso, hacelo más discreto"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "menos emojis, menos signos de exclamación, más serio"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "{robo}, sacale lo exagerado a ese texto"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "frase": "quiero un texto más contenido"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "conversa": [{"de": "robo", "texto": "¡¡¡Hice el texto lleno de energía!!!"}, {"de": "dono", "texto": "mmm"}], "frase": "te pasaste, bajá el tono"}
+{"lingua": "es", "gaveta": "legenda-mais-sobria|semp", "nao_e": "legenda-mais-poetica|semp", "conversa": [{"de": "dono", "texto": "parece propaganda de feria"}, {"de": "robo", "texto": "¿Qué cambio?"}], "frase": "hacelo más sobrio"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "a primeira frase não ficou boa, troca"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "reescreve só a abertura do texto"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "{robo}, começa o texto de outro jeito"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "o início está fraco, o resto pode ficar"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "conversa": [{"de": "robo", "texto": "Aqui está o texto da campanha"}, {"de": "dono", "texto": "o meio e o fim estão bons"}], "frase": "mas o começo não"}
+{"lingua": "pt", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "conversa": [{"de": "dono", "texto": "a primeira linha não prende"}, {"de": "robo", "texto": "Mudo o texto todo?"}], "frase": "não, só o começo"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "la primera frase no quedó bien, cambiala"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "reescribí solo la apertura del texto"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "{robo}, empezá el texto de otra forma"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "frase": "el inicio está flojo, lo demás puede quedar"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "conversa": [{"de": "robo", "texto": "Acá está el texto de la campaña"}, {"de": "dono", "texto": "el medio y el final están bien"}], "frase": "pero el comienzo no"}
+{"lingua": "es", "gaveta": "mudar-o-comeco-do-texto|semp", "nao_e": "trocar-o-final-do-texto|semp", "conversa": [{"de": "dono", "texto": "la primera línea no engancha"}, {"de": "robo", "texto": "¿Cambio todo el texto?"}], "frase": "no, solo el comienzo"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "{robo}, decido isso amanhã com calma"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "não quero decidir agora, deixa pra depois"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "amanhã eu vejo isso, hoje tô cansado"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "posso pensar mais um dia antes de bater o martelo?"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "conversa": [{"de": "robo", "texto": "Então, aumenta o preço ou não?"}, {"de": "dono", "texto": "não sei ainda"}], "frase": "deixa pra amanhã"}
+{"lingua": "pt", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "conversa": [{"de": "dono", "texto": "que decisão difícil"}, {"de": "robo", "texto": "Quer resolver agora?"}], "frase": "não, amanhã"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "{robo}, eso lo decido mañana con calma"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "no quiero decidir ahora, dejalo para después"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "mañana lo veo, hoy estoy cansado"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "frase": "¿puedo pensarlo un día más antes de decidir?"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "conversa": [{"de": "robo", "texto": "Entonces, ¿subimos el precio o no?"}, {"de": "dono", "texto": "no sé todavía"}], "frase": "dejalo para mañana"}
+{"lingua": "es", "gaveta": "adiar-a-decisao|titan", "nao_e": "avisar-so-o-que-pede-decisao|argus", "conversa": [{"de": "dono", "texto": "qué decisión difícil"}, {"de": "robo", "texto": "¿Lo resolvemos ahora?"}], "frase": "no, mañana"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "quanto cobro pela flanela e pelo estojo?"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "o estojo vai junto ou vendo separado?"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "{robo}, que preço ponho no cordão de óculos?"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "me ajuda a precificar os acessórios da loja"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "conversa": [{"de": "robo", "texto": "Os óculos já estão com preço"}, {"de": "dono", "texto": "e os extras?"}], "frase": "o estojo e a flanela"}
+{"lingua": "pt", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "conversa": [{"de": "dono", "texto": "o cliente pediu um estojo melhor"}, {"de": "robo", "texto": "Quer vender?"}], "frase": "sim, mas quanto cobro?"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "¿cuánto cobro por la franela y el estuche?"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "¿el estuche va incluido o lo vendo aparte?"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "{robo}, ¿qué precio le pongo al cordón de lentes?"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "frase": "ayudame a ponerle precio a los accesorios de la tienda"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "conversa": [{"de": "robo", "texto": "Los lentes ya tienen precio"}, {"de": "dono", "texto": "¿y los extras?"}], "frase": "el estuche y la franela"}
+{"lingua": "es", "gaveta": "preco-de-estojo-e-acessorios|titan", "nao_e": "como-se-calcula-o-preco|titan", "conversa": [{"de": "dono", "texto": "el cliente pidió un estuche mejor"}, {"de": "robo", "texto": "¿Lo vendemos?"}], "frase": "sí, pero ¿cuánto cobro?"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "quero revisar se o custo de todas as peças está certo"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "confere peça por peça quanto me custou"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "{robo}, bate o custo cadastrado com as notas de compra"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "acho que tem custo errado no sistema, olha um por um"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "conversa": [{"de": "robo", "texto": "O lucro do mês parece estranho"}, {"de": "dono", "texto": "será o custo?"}], "frase": "confere o de cada peça"}
+{"lingua": "pt", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "conversa": [{"de": "dono", "texto": "comprei de vários fornecedores"}, {"de": "robo", "texto": "Quer que eu olhe algo?"}], "frase": "o custo de cada peça"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "quiero revisar si el costo de todas las piezas está bien"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "revisá pieza por pieza cuánto me costó"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "{robo}, compará el costo cargado con las facturas de compra"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "frase": "creo que hay costos mal cargados, mirá uno por uno"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "conversa": [{"de": "robo", "texto": "La ganancia del mes parece rara"}, {"de": "dono", "texto": "¿será el costo?"}], "frase": "revisá el de cada pieza"}
+{"lingua": "es", "gaveta": "custo-de-cada-peca-conferir|titan", "nao_e": "atualizar-custo-de-uma-peca|titan", "conversa": [{"de": "dono", "texto": "compré a varios proveedores"}, {"de": "robo", "texto": "¿Querés que mire algo?"}], "frase": "el costo de cada pieza"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "quero experimentar abrir às 10 por duas semanas"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "vou testar um horário diferente e ver se vende mais"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "{robo}, e se eu tentar fechar mais tarde só esse mês?"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "um teste de horário, sem mudar de vez"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "conversa": [{"de": "robo", "texto": "O movimento cai muito de manhã"}, {"de": "dono", "texto": "hum"}], "frase": "vou testar abrir mais tarde por um tempo"}
+{"lingua": "pt", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "conversa": [{"de": "dono", "texto": "não quero mudar de vez"}, {"de": "robo", "texto": "Então?"}], "frase": "só experimentar uns dias"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "quiero probar abrir a las 10 por dos semanas"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "voy a probar un horario distinto a ver si vendo más"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "{robo}, ¿y si pruebo cerrar más tarde solo este mes?"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "frase": "una prueba de horario, sin cambiarlo del todo"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "conversa": [{"de": "robo", "texto": "El movimiento baja mucho a la mañana"}, {"de": "dono", "texto": "mmm"}], "frase": "voy a probar abrir más tarde un tiempo"}
+{"lingua": "es", "gaveta": "testar-horario-novo-de-atendimento|titan", "nao_e": "mudar-o-horario-da-loja|titan", "conversa": [{"de": "dono", "texto": "no quiero cambiarlo del todo"}, {"de": "robo", "texto": "¿Entonces?"}], "frase": "solo probar unos días"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "posso me negar a vender pra um cliente que me desrespeita?"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "{robo}, até onde eu aguento um cliente abusado?"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "tem cliente que não vale a venda, posso dispensar?"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "quando é certo dizer não pra um cliente?"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "conversa": [{"de": "robo", "texto": "Esse cliente já devolveu três vezes"}, {"de": "dono", "texto": "e gritou com a funcionária"}], "frase": "posso não vender mais pra ele?"}
+{"lingua": "pt", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "conversa": [{"de": "dono", "texto": "ele voltou hoje"}, {"de": "robo", "texto": "O cliente complicado?"}], "frase": "sim, quero recusar"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "¿me puedo negar a venderle a un cliente que me falta el respeto?"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "{robo}, ¿hasta dónde aguanto a un cliente abusivo?"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "hay clientes que no valen la venta, ¿los puedo rechazar?"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "frase": "¿cuándo está bien decirle que no a un cliente?"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "conversa": [{"de": "robo", "texto": "Ese cliente ya devolvió tres veces"}, {"de": "dono", "texto": "y le gritó a la empleada"}], "frase": "¿puedo no venderle más?"}
+{"lingua": "es", "gaveta": "recusar-cliente-dificil|titan", "nao_e": "raiva-de-um-cliente|todos", "conversa": [{"de": "dono", "texto": "volvió hoy"}, {"de": "robo", "texto": "¿El cliente complicado?"}], "frase": "sí, lo quiero rechazar"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "mostra quanto eu ganharia com 15% de desconto, sem mudar nada"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "faz a conta do desconto mas não aplica ainda"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "{robo}, simula: se eu der 20%, ainda dá lucro?"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "quero ver o efeito do desconto antes de decidir"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "conversa": [{"de": "robo", "texto": "Quer dar desconto na coleção velha?"}, {"de": "dono", "texto": "talvez"}], "frase": "primeiro simula"}
+{"lingua": "pt", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "conversa": [{"de": "dono", "texto": "tô pensando em 10%"}, {"de": "robo", "texto": "Aplico?"}], "frase": "não, só me mostra a conta"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "mostrame cuánto ganaría con 15% de descuento, sin cambiar nada"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "hacé la cuenta del descuento pero no lo apliques todavía"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "{robo}, simulá: si doy 20%, ¿todavía gano?"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "frase": "quiero ver el efecto del descuento antes de decidir"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "conversa": [{"de": "robo", "texto": "¿Querés hacer descuento en la colección vieja?"}, {"de": "dono", "texto": "tal vez"}], "frase": "primero simulalo"}
+{"lingua": "es", "gaveta": "simular-desconto-antes-de-aplicar|titan", "nao_e": "desfazer-um-desconto-dado|titan", "conversa": [{"de": "dono", "texto": "estoy pensando en 10%"}, {"de": "robo", "texto": "¿Lo aplico?"}], "frase": "no, solo mostrame la cuenta"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "chegou uma armação nova, quanto vendo ela?"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "{robo}, me ajuda a definir o preço de venda do modelo novo"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "que preço faz sentido pra essa peça que acabou de chegar?"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "bora decidir quanto cobrar pela novidade"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "conversa": [{"de": "dono", "texto": "chegou o lote do fornecedor novo"}, {"de": "robo", "texto": "Quer cadastrar?"}], "frase": "sim, mas antes pensa o preço comigo"}
+{"lingua": "pt", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "conversa": [{"de": "robo", "texto": "A peça nova está sem preço"}, {"de": "dono", "texto": "pois é"}], "frase": "vamos definir"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "llegó un armazón nuevo, ¿a cuánto lo vendo?"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "{robo}, ayudame a definir el precio de venta del modelo nuevo"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "¿qué precio tiene sentido para esta pieza que acaba de llegar?"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "frase": "decidamos cuánto cobrar por la novedad"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "conversa": [{"de": "dono", "texto": "llegó el lote del proveedor nuevo"}, {"de": "robo", "texto": "¿Lo cargamos?"}], "frase": "sí, pero antes pensá el precio conmigo"}
+{"lingua": "es", "gaveta": "pensar-o-preco-de-peca-nova|titan", "nao_e": "testar-peca-nova-em-pouca-quantidade|titan", "conversa": [{"de": "robo", "texto": "La pieza nueva no tiene precio"}, {"de": "dono", "texto": "así es"}], "frase": "definámoslo"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "os juros do parcelamento me dão medo"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "{robo}, tenho pavor dos juros do cartão de crédito"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "esses juros são absurdos, me preocupa"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "fico assustado quando vejo quanto de juros o cartão cobra"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "conversa": [{"de": "robo", "texto": "A maquininha cobra taxa por parcela"}, {"de": "dono", "texto": "nossa"}], "frase": "esses juros me assustam"}
+{"lingua": "pt", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "conversa": [{"de": "dono", "texto": "pensei em parcelar a compra do estoque"}, {"de": "robo", "texto": "No cartão?"}], "frase": "sim, mas os juros me dão medo"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "los intereses de las cuotas me dan miedo"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "{robo}, les tengo pánico a los intereses de la tarjeta"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "esos intereses son un abuso, me preocupa"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "frase": "me asusto cuando veo cuánto interés cobra la tarjeta"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "conversa": [{"de": "robo", "texto": "El posnet cobra recargo por cuota"}, {"de": "dono", "texto": "uh"}], "frase": "esos intereses me asustan"}
+{"lingua": "es", "gaveta": "juros-do-cartao-assusta|titan", "nao_e": "conta-do-cartao-da-loja|titan", "conversa": [{"de": "dono", "texto": "pensé en pagar el stock en cuotas"}, {"de": "robo", "texto": "¿Con tarjeta?"}], "frase": "sí, pero los intereses me dan miedo"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "{robo}, a compra grande que fiz foi um erro"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "errei feio naquela escolha"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "aquilo que decidi semana passada não funcionou"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "me arrependi da decisão, deu tudo errado"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "conversa": [{"de": "robo", "texto": "Como foi o modelo novo?"}, {"de": "dono", "texto": "encalhou"}], "frase": "a decisão deu errado"}
+{"lingua": "pt", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "conversa": [{"de": "dono", "texto": "lembra do aumento de preço?"}, {"de": "robo", "texto": "Lembro"}], "frase": "as vendas caíram, errei"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "{robo}, la compra grande que hice fue un error"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "me equivoqué feo con esa elección"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "lo que decidí la semana pasada no funcionó"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "frase": "me arrepentí de la decisión, salió todo mal"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "conversa": [{"de": "robo", "texto": "¿Cómo le fue al modelo nuevo?"}, {"de": "dono", "texto": "no se vendió"}], "frase": "la decisión salió mal"}
+{"lingua": "es", "gaveta": "decisao-deu-errado|titan", "nao_e": "revisar-decisoes-do-trimestre|titan", "conversa": [{"de": "dono", "texto": "¿te acordás del aumento de precio?"}, {"de": "robo", "texto": "Sí"}], "frase": "bajaron las ventas, me equivoqué"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "vendi muito esse mês e o lucro ficou baixo, por quê?"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "{robo}, sobrou pouco dinheiro no fim do mês"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "o lucro desse mês tá muito menor do que eu esperava"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "onde foi parar o dinheiro? o lucro ficou mixo"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "conversa": [{"de": "robo", "texto": "O mês fechou com boas vendas"}, {"de": "dono", "texto": "mas o lucro"}], "frase": "ficou pequeno, por quê?"}
+{"lingua": "pt", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "conversa": [{"de": "dono", "texto": "olhei o resultado"}, {"de": "robo", "texto": "E aí?"}], "frase": "sobrou bem menos do que pensei"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "vendí mucho este mes y la ganancia quedó baja, ¿por qué?"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "{robo}, quedó poca plata al final del mes"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "la ganancia de este mes es mucho menor de lo que esperaba"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "frase": "¿dónde fue a parar la plata? la ganancia quedó mínima"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "conversa": [{"de": "robo", "texto": "El mes cerró con buenas ventas"}, {"de": "dono", "texto": "pero la ganancia"}], "frase": "quedó chica, ¿por qué?"}
+{"lingua": "es", "gaveta": "lucro-do-mes-parece-pequeno|titan", "nao_e": "querer-ver-o-lucro|titan", "conversa": [{"de": "dono", "texto": "miré el resultado"}, {"de": "robo", "texto": "¿Y?"}], "frase": "quedó mucho menos de lo que pensé"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "preciso de óculos que combinem com terno"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "trabalho num banco, quero algo discreto e sério"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "uma armação elegante pra reuniões"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "algo profissional pra usar no escritório"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "conversa": [{"de": "robo", "texto": "Pra que ocasião você procura?"}, {"de": "dono", "texto": "pro trabalho"}], "frase": "lá é bem formal"}
+{"lingua": "pt", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "conversa": [{"de": "dono", "texto": "vou começar num emprego novo"}, {"de": "robo", "texto": "Que legal!"}], "frase": "quero algo sério pra lá"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "necesito lentes que combinen con traje"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "trabajo en un banco, quiero algo discreto y serio"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "un armazón elegante para reuniones"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "frase": "algo profesional para usar en la oficina"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "conversa": [{"de": "robo", "texto": "¿Para qué ocasión buscás?"}, {"de": "dono", "texto": "para el trabajo"}], "frase": "allá es bien formal"}
+{"lingua": "es", "gaveta": "procura-oculos-para-trabalho-formal|lulinet", "nao_e": "procura-para-o-dia-a-dia|lulinet", "conversa": [{"de": "dono", "texto": "empiezo en un trabajo nuevo"}, {"de": "robo", "texto": "¡Qué bueno!"}], "frase": "quiero algo serio para allá"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "quero receber uma peça agora e a outra depois"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "dá pra mandar meu pedido em duas entregas?"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "separa os óculos em dois envios, por favor"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "manda o que já tem e o resto quando chegar"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "conversa": [{"de": "robo", "texto": "Uma peça está em estoque e a outra chega semana que vem"}, {"de": "dono", "texto": "hum"}], "frase": "manda a primeira já"}
+{"lingua": "pt", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "conversa": [{"de": "dono", "texto": "preciso de um dos óculos antes da viagem"}, {"de": "robo", "texto": "E o outro?"}], "frase": "pode ir depois, separado"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "quiero recibir una pieza ahora y la otra después"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "¿se puede mandar mi pedido en dos envíos?"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "separá los lentes en dos entregas, por favor"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "frase": "mandá lo que ya tenés y el resto cuando llegue"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "conversa": [{"de": "robo", "texto": "Una pieza está en stock y la otra llega la semana que viene"}, {"de": "dono", "texto": "mmm"}], "frase": "mandá la primera ya"}
+{"lingua": "es", "gaveta": "dividir-o-pedido-em-dois|lulinet", "nao_e": "pedido-duplicado|lulinet", "conversa": [{"de": "dono", "texto": "necesito uno de los lentes antes del viaje"}, {"de": "robo", "texto": "¿Y el otro?"}], "frase": "puede ir después, aparte"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "hoje eu tô pra baixo"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "não tô muito bem hoje, sabe"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "vim aqui pra ver se me animo um pouco"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "tô meio triste, queria algo que me alegrasse"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "conversa": [{"de": "robo", "texto": "Oi! Como você está?"}, {"de": "dono", "texto": "ah"}], "frase": "não muito bem hoje"}
+{"lingua": "pt", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "conversa": [{"de": "robo", "texto": "Procurando algo especial?"}, {"de": "dono", "texto": "só algo pra me animar"}], "frase": "o dia tá difícil"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "hoy estoy bajoneado"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "no estoy muy bien hoy, viste"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "vine a ver si me levanto un poco el ánimo"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "frase": "estoy medio triste, quería algo que me alegre"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "conversa": [{"de": "robo", "texto": "¡Hola! ¿Cómo estás?"}, {"de": "dono", "texto": "ay"}], "frase": "no muy bien hoy"}
+{"lingua": "es", "gaveta": "cliente-chega-triste|lulinet", "nao_e": "esta-cansado|todos", "conversa": [{"de": "robo", "texto": "¿Buscás algo especial?"}, {"de": "dono", "texto": "algo que me levante el ánimo"}], "frase": "el día está difícil"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "anota o que a gente conversou pra próxima vez"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "{robo}, lembra disso quando eu voltar"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "guarda os modelos que eu gostei, volto depois"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "não perde essa conversa, por favor"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "conversa": [{"de": "robo", "texto": "Esses três modelos combinam com você"}, {"de": "dono", "texto": "adorei"}], "frase": "guarda isso que eu volto amanhã"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "conversa": [{"de": "dono", "texto": "preciso ir agora"}, {"de": "robo", "texto": "Tudo bem"}], "frase": "mas guarda o que falamos"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "anotá lo que hablamos para la próxima"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "{robo}, acordate de esto cuando vuelva"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "guardá los modelos que me gustaron, vuelvo después"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "frase": "no pierdas esta conversación, por favor"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "conversa": [{"de": "robo", "texto": "Estos tres modelos te quedan bien"}, {"de": "dono", "texto": "me encantaron"}], "frase": "guardá eso que vuelvo mañana"}
+{"lingua": "es", "gaveta": "cliente-pede-que-guarde-a-conversa|lulinet", "nao_e": "salvar-rascunho-do-post|semp", "conversa": [{"de": "dono", "texto": "me tengo que ir ya"}, {"de": "robo", "texto": "Está bien"}], "frase": "pero guardá lo que hablamos"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "não preciso de mais nada, obrigada"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "é isso, muito obrigado pela ajuda"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "tudo certo, era só isso"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "por enquanto é só, agradeço"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "conversa": [{"de": "robo", "texto": "Posso ajudar em mais alguma coisa?"}, {"de": "dono", "texto": "não"}], "frase": "era só isso, obrigado"}
+{"lingua": "pt", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "conversa": [{"de": "robo", "texto": "Seu pedido está confirmado"}, {"de": "dono", "texto": "ótimo"}], "frase": "é só isso, valeu"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "no necesito nada más, gracias"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "eso es todo, muchas gracias por la ayuda"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "todo bien, era solo eso"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "frase": "por ahora es todo, te agradezco"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "conversa": [{"de": "robo", "texto": "¿Te ayudo con algo más?"}, {"de": "dono", "texto": "no"}], "frase": "era eso nomás, gracias"}
+{"lingua": "es", "gaveta": "so-isso-obrigado|lulinet", "nao_e": "agradecer-por-audio-curto-com-pressa|todos", "conversa": [{"de": "robo", "texto": "Tu pedido está confirmado"}, {"de": "dono", "texto": "genial"}], "frase": "es todo, gracias"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "o pedido saiu com o nome errado, troca por favor"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "coloca o pedido no nome da minha esposa"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "escreveram meu sobrenome errado no pedido"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "{robo}, quero o pedido em outro nome"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "conversa": [{"de": "robo", "texto": "O pedido está no nome de Carlos Silva"}, {"de": "dono", "texto": "não"}], "frase": "é Carla, troca"}
+{"lingua": "pt", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "conversa": [{"de": "dono", "texto": "é presente pra minha mãe"}, {"de": "robo", "texto": "Que bonito"}], "frase": "põe no nome dela"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "el pedido salió con el nombre mal, cambialo por favor"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "poné el pedido a nombre de mi esposa"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "escribieron mal mi apellido en el pedido"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "frase": "{robo}, quiero el pedido a otro nombre"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "conversa": [{"de": "robo", "texto": "El pedido está a nombre de Carlos Silva"}, {"de": "dono", "texto": "no"}], "frase": "es Carla, cambialo"}
+{"lingua": "es", "gaveta": "mudar-nome-no-pedido|lulinet", "nao_e": "conferir-os-dados-do-pedido|lulinet", "conversa": [{"de": "dono", "texto": "es un regalo para mi mamá"}, {"de": "robo", "texto": "Qué lindo"}], "frase": "ponelo a nombre de ella"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "escolhi a armação, qual o próximo passo?"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "já decidi, e agora como continuo?"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "o que eu faço depois de escolher?"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "e daqui pra frente, como funciona?"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "conversa": [{"de": "robo", "texto": "Ótima escolha, esse modelo é lindo"}, {"de": "dono", "texto": "obrigada"}], "frase": "e agora?"}
+{"lingua": "pt", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "conversa": [{"de": "dono", "texto": "pronto, gostei desse"}, {"de": "robo", "texto": "Perfeito"}], "frase": "o que faço agora?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "elegí el armazón, ¿cuál es el próximo paso?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "ya decidí, ¿y ahora cómo sigo?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "¿qué hago después de elegir?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "frase": "¿y de acá en adelante cómo funciona?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "conversa": [{"de": "robo", "texto": "Excelente elección, ese modelo es divino"}, {"de": "dono", "texto": "gracias"}], "frase": "¿y ahora?"}
+{"lingua": "es", "gaveta": "duvida-o-que-fazer-agora|lulinet", "nao_e": "terminou-o-teste|laulinet", "conversa": [{"de": "dono", "texto": "listo, me gustó este"}, {"de": "robo", "texto": "Perfecto"}], "frase": "¿qué hago ahora?"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "me explica como funciona a compra do começo ao fim"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "quero entender todo o processo, lente, armação, entrega"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "{robo}, sou leigo, explica tudo pra mim"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "como funciona tudo aqui? nunca comprei óculos"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "conversa": [{"de": "robo", "texto": "Você já tem a receita?"}, {"de": "dono", "texto": "tenho, mas"}], "frase": "não sei como funciona nada, me explica tudo"}
+{"lingua": "pt", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "conversa": [{"de": "dono", "texto": "é minha primeira vez"}, {"de": "robo", "texto": "Que bom ter você aqui"}], "frase": "explica tudo então"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "explicame cómo funciona la compra de principio a fin"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "quiero entender todo el proceso, lente, armazón, entrega"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "{robo}, no sé nada, explicame todo"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "frase": "¿cómo funciona todo acá? nunca compré lentes"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "conversa": [{"de": "robo", "texto": "¿Ya tenés la receta?"}, {"de": "dono", "texto": "sí, pero"}], "frase": "no sé cómo funciona nada, explicame todo"}
+{"lingua": "es", "gaveta": "cliente-pede-que-explique-tudo|lulinet", "nao_e": "conte-tudo-com-calma|todos", "conversa": [{"de": "dono", "texto": "es mi primera vez"}, {"de": "robo", "texto": "Qué bueno tenerte acá"}], "frase": "entonces explicame todo"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "já passou da meia-noite, vou deitar, tchau"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "boa noite, tá tarde demais pra mim"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "{robo}, vou dormir, amanhã continuo"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "são 3 da manhã, preciso descansar, até mais"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "conversa": [{"de": "robo", "texto": "Quer ver mais modelos?"}, {"de": "dono", "texto": "amanhã"}], "frase": "agora vou dormir, já é tarde"}
+{"lingua": "pt", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "conversa": [{"de": "dono", "texto": "nossa, perdi a hora"}, {"de": "robo", "texto": "Está tarde mesmo"}], "frase": "tchau, boa noite"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "ya pasó la medianoche, me voy a acostar, chau"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "buenas noches, es muy tarde para mí"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "{robo}, me voy a dormir, mañana sigo"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "frase": "son las 3 de la mañana, necesito descansar, hasta luego"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "conversa": [{"de": "robo", "texto": "¿Querés ver más modelos?"}, {"de": "dono", "texto": "mañana"}], "frase": "ahora me voy a dormir, ya es tarde"}
+{"lingua": "es", "gaveta": "cliente-se-despede-de-madrugada|lulinet", "nao_e": "robo-dorme|todos", "conversa": [{"de": "dono", "texto": "uy, se me pasó la hora"}, {"de": "robo", "texto": "Sí que es tarde"}], "frase": "chau, buenas noches"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "gostei dos dois, não sei qual levar"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "tô entre o redondo e o quadrado, qual você acha?"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "são todos lindos, me ajuda a escolher um"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "não consigo me decidir entre essas armações"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "conversa": [{"de": "robo", "texto": "Separei três modelos pra você"}, {"de": "dono", "texto": "amei todos"}], "frase": "e agora, qual eu levo?"}
+{"lingua": "pt", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "conversa": [{"de": "dono", "texto": "o preto ou o dourado?"}, {"de": "robo", "texto": "Os dois combinam"}], "frase": "então não sei qual escolher"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "me gustaron los dos, no sé cuál llevar"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "estoy entre el redondo y el cuadrado, ¿cuál te parece?"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "son todos lindos, ayudame a elegir uno"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "frase": "no me puedo decidir entre estos armazones"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "conversa": [{"de": "robo", "texto": "Te separé tres modelos"}, {"de": "dono", "texto": "me encantaron todos"}], "frase": "¿y ahora cuál llevo?"}
+{"lingua": "es", "gaveta": "duvida-nao-sei-escolher-entre-opcoes|lulinet", "nao_e": "dono-pede-ajuda-para-decidir|todos", "conversa": [{"de": "dono", "texto": "¿el negro o el dorado?"}, {"de": "robo", "texto": "Los dos te quedan"}], "frase": "entonces no sé cuál elegir"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "minha filha está aqui do meu lado"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "vim junto com a minha esposa"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "tem mais uma pessoa comigo agora"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "meu irmão veio me ajudar no teste"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "conversa": [{"de": "robo", "texto": "Vamos começar o teste?"}, {"de": "dono", "texto": "sim"}], "frase": "ah, minha mãe tá aqui junto"}
+{"lingua": "pt", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "conversa": [{"de": "robo", "texto": "Você está sozinho?"}, {"de": "dono", "texto": "não"}], "frase": "vim com meu marido"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "mi hija está acá al lado mío"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "vine junto con mi esposa"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "hay otra persona conmigo ahora"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "frase": "mi hermano vino a ayudarme con la prueba"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "conversa": [{"de": "robo", "texto": "¿Empezamos la prueba?"}, {"de": "dono", "texto": "sí"}], "frase": "ah, mi mamá está acá conmigo"}
+{"lingua": "es", "gaveta": "chega-acompanhado|laulinet", "nao_e": "diz-que-vai-trazer-um-parente|laulinet", "conversa": [{"de": "robo", "texto": "¿Estás solo?"}, {"de": "dono", "texto": "no"}], "frase": "vine con mi marido"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "desisto, já tentei demais"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "não quero mais tentar, cansei"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "tentei de todo jeito e nada, chega"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "estou exausto de tanto tentar"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "conversa": [{"de": "robo", "texto": "Vamos tentar mais uma vez?"}, {"de": "dono", "texto": "não"}], "frase": "já cansei de tentar"}
+{"lingua": "pt", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "conversa": [{"de": "robo", "texto": "Quase! Falta pouco"}, {"de": "dono", "texto": "falta nada"}], "frase": "tentei tanto que cansei"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "me rindo, ya intenté demasiado"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "no quiero intentar más, me cansé"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "probé de todas las formas y nada, basta"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "frase": "estoy agotado de tanto intentar"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "conversa": [{"de": "robo", "texto": "¿Probamos una vez más?"}, {"de": "dono", "texto": "no"}], "frase": "ya me cansé de intentar"}
+{"lingua": "es", "gaveta": "cansou-de-tentar|laulinet", "nao_e": "tenta-so-mais-uma-vez|todos", "conversa": [{"de": "robo", "texto": "¡Casi! Falta poco"}, {"de": "dono", "texto": "nada que ver"}], "frase": "probé tanto que me cansé"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "desculpa, não escutei, fala de novo"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "o quê? não ouvi direito"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "repete, por favor, perdi o que você perguntou"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "{robo}, não escutei sua pergunta"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "conversa": [{"de": "robo", "texto": "Qual letra você vê agora?"}, {"de": "dono", "texto": "hein?"}], "frase": "não ouvi"}
+{"lingua": "pt", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "conversa": [{"de": "robo", "texto": "Está nítido ou embaçado?"}, {"de": "dono", "texto": "desculpa"}], "frase": "pode repetir a pergunta?"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "perdón, no escuché, decilo de nuevo"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "¿qué? no oí bien"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "repetí, por favor, me perdí lo que preguntaste"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "frase": "{robo}, no escuché tu pregunta"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "conversa": [{"de": "robo", "texto": "¿Qué letra ves ahora?"}, {"de": "dono", "texto": "¿eh?"}], "frase": "no oí"}
+{"lingua": "es", "gaveta": "nao-ouviu-a-pergunta|laulinet", "nao_e": "pergunta-por-que-a-pergunta-e-repetida|laulinet", "conversa": [{"de": "robo", "texto": "¿Está nítido o borroso?"}, {"de": "dono", "texto": "perdón"}], "frase": "¿podés repetir la pregunta?"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "a tela do meu celular tá trincada, atrapalha o teste?"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "meu celular tá com o vidro rachado bem no meio"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "tem uma rachadura na tela, não sei se dá pra fazer"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "{robo}, o vidro quebrou, consigo testar assim?"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "Vamos começar com a primeira letra"}, {"de": "dono", "texto": "espera"}], "frase": "minha tela tá rachada"}
+{"lingua": "pt", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "Você vê a letra inteira?"}, {"de": "dono", "texto": "não"}], "frase": "tem uma trinca no vidro bem ali"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "la pantalla de mi celular está rajada, ¿afecta la prueba?"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "mi celular tiene el vidrio partido justo en el medio"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "tengo una rajadura en la pantalla, no sé si se puede hacer"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "{robo}, se rompió el vidrio, ¿puedo probar así?"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "Empecemos con la primera letra"}, {"de": "dono", "texto": "esperá"}], "frase": "tengo la pantalla rajada"}
+{"lingua": "es", "gaveta": "celular-com-vidro-quebrado-no-teste|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "¿Ves la letra entera?"}, {"de": "dono", "texto": "no"}], "frase": "hay una rajadura en el vidrio justo ahí"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "minhas mãos tremem, erro o botão"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "tenho tremor e é difícil acertar na tela"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "meu dedo não para quieto, toco no lugar errado"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "{robo}, a mão treme, desculpa se eu errar"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "conversa": [{"de": "robo", "texto": "Toque na letra que você vê"}, {"de": "dono", "texto": "tô tentando"}], "frase": "minha mão treme"}
+{"lingua": "pt", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "conversa": [{"de": "robo", "texto": "Você tocou fora"}, {"de": "dono", "texto": "pois é"}], "frase": "é o tremor na mão"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "me tiemblan las manos, le erro al botón"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "tengo temblor y me cuesta acertar en la pantalla"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "mi dedo no se queda quieto, toco donde no es"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "frase": "{robo}, me tiembla la mano, perdón si le erro"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "conversa": [{"de": "robo", "texto": "Tocá la letra que ves"}, {"de": "dono", "texto": "estoy intentando"}], "frase": "me tiembla la mano"}
+{"lingua": "es", "gaveta": "mao-treme-ao-tocar|laulinet", "nao_e": "robo-tem-maos|todos", "conversa": [{"de": "robo", "texto": "Tocaste afuera"}, {"de": "dono", "texto": "sí"}], "frase": "es el temblor de la mano"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "cada letra aparece duas vezes"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "vejo a letra e uma sombra dela do lado"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "tô enxergando duplicado"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "parece que tem duas letras uma em cima da outra"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "Como você vê essa letra?"}, {"de": "dono", "texto": "estranho"}], "frase": "vejo duas"}
+{"lingua": "pt", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "Está nítida?"}, {"de": "dono", "texto": "nítida sim"}], "frase": "mas dobrada"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "cada letra aparece dos veces"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "veo la letra y una sombra al lado"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "estoy viendo doble"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "frase": "parece que hay dos letras una encima de la otra"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "¿Cómo ves esta letra?"}, {"de": "dono", "texto": "raro"}], "frase": "veo dos"}
+{"lingua": "es", "gaveta": "letras-dobradas|laulinet", "nao_e": "letras-embacadas|laulinet", "conversa": [{"de": "robo", "texto": "¿Está nítida?"}, {"de": "dono", "texto": "nítida sí"}], "frase": "pero doble"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "se eu tiver dúvida amanhã, posso te chamar?"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "depois do teste ainda posso falar com você?"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "e se eu precisar de ajuda mais tarde?"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "você vai estar aqui se eu voltar?"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "conversa": [{"de": "robo", "texto": "Terminamos o teste"}, {"de": "dono", "texto": "obrigado"}], "frase": "se eu precisar depois, posso voltar?"}
+{"lingua": "pt", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "conversa": [{"de": "dono", "texto": "vou pensar com calma"}, {"de": "robo", "texto": "Claro"}], "frase": "e se tiver dúvida, te chamo depois?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "si tengo una duda mañana, ¿te puedo llamar?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "después de la prueba, ¿todavía puedo hablar con vos?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "¿y si necesito ayuda más tarde?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "frase": "¿vas a estar acá si vuelvo?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "conversa": [{"de": "robo", "texto": "Terminamos la prueba"}, {"de": "dono", "texto": "gracias"}], "frase": "si necesito después, ¿puedo volver?"}
+{"lingua": "es", "gaveta": "pergunta-se-pode-pedir-ajuda-depois|laulinet", "nao_e": "duvida-se-pode-pedir-qualquer-coisa|lulinet", "conversa": [{"de": "dono", "texto": "lo voy a pensar con calma"}, {"de": "robo", "texto": "Claro"}], "frase": "¿y si tengo dudas te llamo después?"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "que raiva, errei outra vez"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "ai, me enganei, tô chateado"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "errei de novo, que vergonha"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "não acredito que errei essa"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "conversa": [{"de": "robo", "texto": "Essa era a letra E"}, {"de": "dono", "texto": "ah não"}], "frase": "errei de novo, droga"}
+{"lingua": "pt", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "conversa": [{"de": "robo", "texto": "Vamos para a próxima"}, {"de": "dono", "texto": "espera"}], "frase": "fiquei chateado que errei"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "qué bronca, me equivoqué otra vez"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "ay, le erré, estoy molesto"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "me equivoqué de nuevo, qué vergüenza"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "frase": "no puedo creer que le erré a esa"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "conversa": [{"de": "robo", "texto": "Esa era la letra E"}, {"de": "dono", "texto": "ah no"}], "frase": "me equivoqué de nuevo, uf"}
+{"lingua": "es", "gaveta": "errou-e-ficou-chateado|laulinet", "nao_e": "pergunta-se-o-robo-pode-errar|laulinet", "conversa": [{"de": "robo", "texto": "Vamos a la siguiente"}, {"de": "dono", "texto": "esperá"}], "frase": "me dio bronca equivocarme"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "hoje foi um dia péssimo"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "meu dia tá horrível, desculpa se eu demorar"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "não tô num dia bom, tá tudo dando errado"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "dia difícil hoje"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "robo", "texto": "Como você está hoje?"}, {"de": "dono", "texto": "sinceramente"}], "frase": "péssimo dia"}
+{"lingua": "pt", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "robo", "texto": "Pronto para o teste?"}, {"de": "dono", "texto": "vamos"}], "frase": "mas hoje não é meu dia"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "hoy fue un día pésimo"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "mi día está horrible, perdón si tardo"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "no estoy en un buen día, todo sale mal"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "frase": "día difícil hoy"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "robo", "texto": "¿Cómo estás hoy?"}, {"de": "dono", "texto": "sinceramente"}], "frase": "pésimo día"}
+{"lingua": "es", "gaveta": "diz-que-esta-com-um-dia-ruim|laulinet", "nao_e": "satisfeito-com-o-dia|todos", "conversa": [{"de": "robo", "texto": "¿Listo para la prueba?"}, {"de": "dono", "texto": "vamos"}], "frase": "pero hoy no es mi día"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "ops, apertei duas vezes sem querer"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "toquei duas vezes, foi engano"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "meu dedo escorregou e tocou de novo"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "desculpa, cliquei duas vezes"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "conversa": [{"de": "robo", "texto": "Você escolheu a letra B duas vezes"}, {"de": "dono", "texto": "ai"}], "frase": "foi sem querer"}
+{"lingua": "pt", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "conversa": [{"de": "robo", "texto": "Pulamos uma pergunta"}, {"de": "dono", "texto": "ops"}], "frase": "acho que toquei duas vezes"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "uy, apreté dos veces sin querer"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "toqué dos veces, fue sin querer"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "se me resbaló el dedo y toqué de nuevo"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "frase": "perdón, hice doble toque"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "conversa": [{"de": "robo", "texto": "Elegiste la letra B dos veces"}, {"de": "dono", "texto": "ay"}], "frase": "fue sin querer"}
+{"lingua": "es", "gaveta": "toca-duas-vezes-sem-querer|laulinet", "nao_e": "conferir-o-toque-duplo|argus", "conversa": [{"de": "robo", "texto": "Saltamos una pregunta"}, {"de": "dono", "texto": "uy"}], "frase": "creo que toqué dos veces"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "{robo}, você curte festa?"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "se te chamassem pra uma festa, você ia?"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "você é do tipo que gosta de festa ou de ficar em casa?"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "{robo}, você gosta de comemoração?"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "conversa": [{"de": "dono", "texto": "sábado tem aniversário do meu amigo"}, {"de": "robo", "texto": "Que legal"}], "frase": "você gosta de festa?"}
+{"lingua": "pt", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "conversa": [{"de": "robo", "texto": "Como foi seu fim de semana?"}, {"de": "dono", "texto": "fui numa festa"}], "frase": "e você, gosta de festa?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "{robo}, ¿te gustan las fiestas?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "si te invitaran a una fiesta, ¿irías?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "¿sos de los que les gusta la fiesta o quedarse en casa?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "frase": "{robo}, ¿te gustan los festejos?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "conversa": [{"de": "dono", "texto": "el sábado es el cumple de mi amigo"}, {"de": "robo", "texto": "Qué lindo"}], "frase": "¿te gustan las fiestas?"}
+{"lingua": "es", "gaveta": "robo-gosta-de-festa|todos", "nao_e": "festa-junina|todos", "conversa": [{"de": "robo", "texto": "¿Cómo estuvo tu fin de semana?"}, {"de": "dono", "texto": "fui a una fiesta"}], "frase": "¿y a vos te gustan?"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "você é muito gentil, {robo}"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "gosto de como você fala com respeito"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "que robô bem-educado"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "sempre tão cortês, admiro isso"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "conversa": [{"de": "robo", "texto": "Por favor, quando puder, me diga"}, {"de": "dono", "texto": "haha"}], "frase": "você é muito educado"}
+{"lingua": "pt", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "conversa": [{"de": "dono", "texto": "obrigado pela paciência"}, {"de": "robo", "texto": "Sempre um prazer"}], "frase": "que educação, hein"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "sos muy amable, {robo}"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "me gusta cómo hablás con respeto"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "qué robot tan educado"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "frase": "siempre tan cortés, eso me gusta"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "conversa": [{"de": "robo", "texto": "Por favor, cuando puedas, decime"}, {"de": "dono", "texto": "jaja"}], "frase": "sos muy educado"}
+{"lingua": "es", "gaveta": "elogiar-a-educacao-do-robo|todos", "nao_e": "reclamar-que-foi-impaciente|todos", "conversa": [{"de": "dono", "texto": "gracias por la paciencia"}, {"de": "robo", "texto": "Siempre un gusto"}], "frase": "qué educación, eh"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "você me apressou, {robo}"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "calma, não precisa me cobrar tão rápido"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "me deixa pensar, você tá impaciente"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "não gostei de você me pressionar"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "conversa": [{"de": "robo", "texto": "Já decidiu? Já decidiu?"}, {"de": "dono", "texto": "ei"}], "frase": "calma, você está impaciente"}
+{"lingua": "pt", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "conversa": [{"de": "robo", "texto": "Responde logo, por favor"}, {"de": "dono", "texto": "hum"}], "frase": "não me apressa"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "me apuraste, {robo}"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "calma, no hace falta que me apures tanto"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "dejame pensar, estás impaciente"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "frase": "no me gustó que me presiones"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "conversa": [{"de": "robo", "texto": "¿Ya decidiste? ¿Ya decidiste?"}, {"de": "dono", "texto": "ey"}], "frase": "calma, estás impaciente"}
+{"lingua": "es", "gaveta": "reclamar-que-foi-impaciente|todos", "nao_e": "dono-com-pressa-so-o-essencial|argus", "conversa": [{"de": "robo", "texto": "Respondé rápido, por favor"}, {"de": "dono", "texto": "mmm"}], "frase": "no me apures"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "que bom, vem aí um feriadão"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "vai ter quatro dias de folga esse mês"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "o feriado vai emendar com o fim de semana"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "{robo}, finalmente um feriado longo"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "conversa": [{"de": "robo", "texto": "Como vai ser a semana?"}, {"de": "dono", "texto": "curta"}], "frase": "tem feriado prolongado"}
+{"lingua": "pt", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "conversa": [{"de": "dono", "texto": "quinta é feriado"}, {"de": "robo", "texto": "E a sexta?"}], "frase": "vai emendar"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "qué bueno, se viene un fin de semana largo"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "va a haber cuatro días libres este mes"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "el feriado se une con el fin de semana"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "frase": "{robo}, por fin un feriado largo"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "conversa": [{"de": "robo", "texto": "¿Cómo va a ser la semana?"}, {"de": "dono", "texto": "corta"}], "frase": "hay feriado largo"}
+{"lingua": "es", "gaveta": "feriado-prolongado|todos", "nao_e": "feriado-esticado-viajar|todos", "conversa": [{"de": "dono", "texto": "el jueves es feriado"}, {"de": "robo", "texto": "¿Y el viernes?"}], "frase": "hacen puente"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "o final cortou, não escutei"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "{robo}, a última parte não chegou no meu ouvido"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "ouvi o começo, mas o fim sumiu"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "repete o finalzinho, o som falhou"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "conversa": [{"de": "robo", "texto": "O lucro do mês foi de 12 mil e o custo..."}, {"de": "dono", "texto": "e o custo?"}], "frase": "não ouvi o fim"}
+{"lingua": "pt", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "conversa": [{"de": "robo", "texto": "Áudio enviado"}, {"de": "dono", "texto": "ouvi"}], "frase": "mas cortou no fim"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "se cortó el final, no escuché"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "{robo}, la última parte no me llegó"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "escuché el comienzo, pero el final desapareció"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "frase": "repetí el final, falló el sonido"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "conversa": [{"de": "robo", "texto": "La ganancia del mes fue de 12 mil y el costo..."}, {"de": "dono", "texto": "¿y el costo?"}], "frase": "no escuché el final"}
+{"lingua": "es", "gaveta": "nao-ouvi-o-fim-da-frase|todos", "nao_e": "nao-entendi-a-ultima-parte|todos", "conversa": [{"de": "robo", "texto": "Audio enviado"}, {"de": "dono", "texto": "lo escuché"}], "frase": "pero se cortó al final"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "gostei, você falou igualzinho eu falo"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "{robo}, parece gente daqui falando"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "você usou as minhas palavras, que legal"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "falou do meu jeito, adorei"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "conversa": [{"de": "robo", "texto": "Bah, ficou tri isso aí"}, {"de": "dono", "texto": "haha"}], "frase": "falou igual eu"}
+{"lingua": "pt", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "conversa": [{"de": "dono", "texto": "me explica"}, {"de": "robo", "texto": "Olha só, é bem simples"}], "frase": "você falou exatamente como eu falo"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "me gustó, hablaste igualito a mí"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "{robo}, parecés alguien de acá hablando"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "usaste mis palabras, qué lindo"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "frase": "hablaste a mi manera, me encantó"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "conversa": [{"de": "robo", "texto": "Che, quedó re bien eso"}, {"de": "dono", "texto": "jaja"}], "frase": "hablaste como yo"}
+{"lingua": "es", "gaveta": "elogiar-que-falou-a-minha-lingua|todos", "nao_e": "falar-natural-daqui|todos", "conversa": [{"de": "dono", "texto": "explicame"}, {"de": "robo", "texto": "Mirá, es re simple"}], "frase": "hablaste exactamente como hablo yo"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "se a resposta for grande, me consulta antes"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "antes de escrever um textão, me pergunta"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "{robo}, resposta comprida só se eu pedir"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "se for explicar muito, confirma comigo primeiro"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "conversa": [{"de": "robo", "texto": "Posso explicar em detalhes como funciona"}, {"de": "dono", "texto": "espera"}], "frase": "se for longo, pergunta antes"}
+{"lingua": "pt", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "conversa": [{"de": "dono", "texto": "você escreveu demais de novo"}, {"de": "robo", "texto": "Desculpe"}], "frase": "então da próxima pergunta antes de responder longo"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "si la respuesta es larga, consultame antes"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "antes de escribir un texto enorme, preguntame"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "{robo}, respuesta larga solo si la pido"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "frase": "si vas a explicar mucho, confirmá conmigo primero"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "conversa": [{"de": "robo", "texto": "Puedo explicar en detalle cómo funciona"}, {"de": "dono", "texto": "esperá"}], "frase": "si es largo, preguntá antes"}
+{"lingua": "es", "gaveta": "perguntar-antes-de-resposta-longa|todos", "nao_e": "pergunta-antes-de-qualquer-coisa-nova|todos", "conversa": [{"de": "dono", "texto": "escribiste de más otra vez"}, {"de": "robo", "texto": "Perdón"}], "frase": "entonces la próxima preguntá antes de responder largo"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "dia primeiro, bom dia, {robo}"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "começou um mês novo, bom dia"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "oi, mês novinho, bora"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "bom dia, mês novo, vida nova"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "conversa": [{"de": "robo", "texto": "Bom dia!"}, {"de": "dono", "texto": "bom dia"}], "frase": "primeiro dia do mês, vamos"}
+{"lingua": "pt", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "conversa": [{"de": "dono", "texto": "oi {robo}"}, {"de": "robo", "texto": "Oi!"}], "frase": "hoje é dia 1, mês novo"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "primero de mes, buen día, {robo}"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "empezó un mes nuevo, buen día"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "hola, mes nuevito, vamos"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "frase": "buen día, mes nuevo, vida nueva"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "conversa": [{"de": "robo", "texto": "¡Buen día!"}, {"de": "dono", "texto": "buen día"}], "frase": "primer día del mes, vamos"}
+{"lingua": "es", "gaveta": "cumprimentar-no-comeco-do-mes|todos", "nao_e": "cumprimentar-no-fim-do-mes|todos", "conversa": [{"de": "dono", "texto": "hola {robo}"}, {"de": "robo", "texto": "¡Hola!"}], "frase": "hoy es 1, mes nuevo"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "esse Natal o dinheiro tá curto"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "não vou poder gastar muito com presente esse ano"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "{robo}, tô sem grana pro Natal"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "o orçamento do fim de ano tá apertado"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "conversa": [{"de": "robo", "texto": "Procurando presente de Natal?"}, {"de": "dono", "texto": "sim"}], "frase": "mas tô com pouco dinheiro"}
+{"lingua": "pt", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "conversa": [{"de": "dono", "texto": "queria dar óculos pra minha mãe"}, {"de": "robo", "texto": "Que lindo!"}], "frase": "só que o Natal tá apertado"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "esta Navidad la plata está justa"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "no voy a poder gastar mucho en regalos este año"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "{robo}, estoy sin plata para Navidad"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "frase": "el presupuesto de fin de año está ajustado"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "conversa": [{"de": "robo", "texto": "¿Buscás regalo de Navidad?"}, {"de": "dono", "texto": "sí"}], "frase": "pero tengo poca plata"}
+{"lingua": "es", "gaveta": "cliente-natal-apertado|todos", "nao_e": "cliente-natal-triste|todos", "conversa": [{"de": "dono", "texto": "quería regalarle lentes a mi mamá"}, {"de": "robo", "texto": "¡Qué lindo!"}], "frase": "solo que la Navidad está difícil"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "acabei de voltar do cemitério"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "o enterro foi hoje de manhã, cheguei agora"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "{robo}, já me despedi dele, voltei pra casa"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "saí do velório agora, estou cansado"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "conversa": [{"de": "robo", "texto": "Como você está?"}, {"de": "dono", "texto": "voltei agora"}], "frase": "do enterro"}
+{"lingua": "pt", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "conversa": [{"de": "dono", "texto": "foi difícil"}, {"de": "robo", "texto": "Sinto muito"}], "frase": "acabou o enterro, tô em casa"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "acabo de volver del cementerio"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "el entierro fue hoy a la mañana, recién llego"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "{robo}, ya me despedí de él, volví a casa"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "frase": "salí del velorio recién, estoy cansado"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "conversa": [{"de": "robo", "texto": "¿Cómo estás?"}, {"de": "dono", "texto": "recién volví"}], "frase": "del entierro"}
+{"lingua": "es", "gaveta": "depois-do-enterro|todos", "nao_e": "nao-fui-ao-enterro|todos", "conversa": [{"de": "dono", "texto": "fue difícil"}, {"de": "robo", "texto": "Lo siento mucho"}], "frase": "terminó el entierro, estoy en casa"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "devagar, mais devagar ainda"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "{robo}, fala com mais pausa entre as palavras"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "ainda está rápido, diminui mais"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "mais lento, por favor, ainda não acompanho"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "conversa": [{"de": "robo", "texto": "Estou falando mais devagar agora"}, {"de": "dono", "texto": "melhorou"}], "frase": "mas ainda mais pausado"}
+{"lingua": "pt", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "conversa": [{"de": "dono", "texto": "tá rápido"}, {"de": "robo", "texto": "Assim está bom?"}], "frase": "mais devagar ainda"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "despacio, más despacio todavía"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "{robo}, hablá con más pausa entre las palabras"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "todavía está rápido, bajá más"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "frase": "más lento, por favor, todavía no te sigo"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "conversa": [{"de": "robo", "texto": "Ahora hablo más despacio"}, {"de": "dono", "texto": "mejoró"}], "frase": "pero más pausado todavía"}
+{"lingua": "es", "gaveta": "fala-mais-pausado-ainda|todos", "nao_e": "mais-curto-ainda|todos", "conversa": [{"de": "dono", "texto": "está rápido"}, {"de": "robo", "texto": "¿Así está bien?"}], "frase": "más despacio todavía"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "amanhã tem arraiá na escola do meu filho"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "adoro pamonha e quadrilha de São João"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "vou de chapéu de palha na festa junina"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "{robo}, junho é mês de festa junina, amo"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "conversa": [{"de": "robo", "texto": "Planos pro fim de semana?"}, {"de": "dono", "texto": "sim"}], "frase": "vou no arraiá"}
+{"lingua": "pt", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "conversa": [{"de": "dono", "texto": "comi quentão demais"}, {"de": "robo", "texto": "Haha, onde foi?"}], "frase": "na festa junina da rua"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "mañana hay fiesta de San Juan en la escuela de mi hijo"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "me encanta la fiesta de San Juan con sus juegos"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "voy con sombrero de paja a la fiesta junina"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "frase": "{robo}, junio es mes de San Juan, me encanta"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "conversa": [{"de": "robo", "texto": "¿Planes para el fin de semana?"}, {"de": "dono", "texto": "sí"}], "frase": "voy a la fiesta de San Juan"}
+{"lingua": "es", "gaveta": "festa-junina|todos", "nao_e": "robo-gosta-de-festa|todos", "conversa": [{"de": "dono", "texto": "comí demasiado chipa"}, {"de": "robo", "texto": "Jaja, ¿dónde fue?"}], "frase": "en la fiesta de San Juan del barrio"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "estou aguardando um órgão na fila"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "minha mãe está na lista do transplante"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "cada vez que o telefone toca acho que é o hospital com o transplante"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "a espera pelo transplante tá me consumindo"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "conversa": [{"de": "robo", "texto": "Como você está?"}, {"de": "dono", "texto": "ansioso"}], "frase": "ainda esperando o transplante"}
+{"lingua": "pt", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "conversa": [{"de": "dono", "texto": "o médico ligou"}, {"de": "robo", "texto": "Boas notícias?"}], "frase": "ainda não, seguimos na fila"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "estoy esperando un órgano en la lista"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "mi mamá está en la lista del trasplante"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "cada vez que suena el teléfono pienso que es el hospital por el trasplante"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "frase": "la espera del trasplante me está consumiendo"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "conversa": [{"de": "robo", "texto": "¿Cómo estás?"}, {"de": "dono", "texto": "ansioso"}], "frase": "todavía esperando el trasplante"}
+{"lingua": "es", "gaveta": "espera-transplante|todos", "nao_e": "impaciente-esperando|todos", "conversa": [{"de": "dono", "texto": "llamó el médico"}, {"de": "robo", "texto": "¿Buenas noticias?"}], "frase": "todavía no, seguimos en la lista"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "obrigado por me escutar hoje, eu precisava"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "você me ajudou a aguentar esse dia"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "valeu por ficar do meu lado hoje"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "{robo}, obrigado, hoje foi pesado e você estava aqui"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "conversa": [{"de": "dono", "texto": "que dia horrível"}, {"de": "robo", "texto": "Estou aqui com você"}], "frase": "obrigado, de verdade"}
+{"lingua": "pt", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "conversa": [{"de": "robo", "texto": "Espero que amanhã seja melhor"}, {"de": "dono", "texto": "também"}], "frase": "obrigado por hoje, me ajudou"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "gracias por escucharme hoy, lo necesitaba"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "me ayudaste a aguantar este día"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "gracias por estar conmigo hoy"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "frase": "{robo}, gracias, hoy fue pesado y estuviste acá"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "conversa": [{"de": "dono", "texto": "qué día horrible"}, {"de": "robo", "texto": "Estoy acá con vos"}], "frase": "gracias, de verdad"}
+{"lingua": "es", "gaveta": "agradecer-o-apoio-no-dia-ruim|todos", "nao_e": "agradecer-pelo-dia-de-trabalho|todos", "conversa": [{"de": "robo", "texto": "Ojalá mañana sea mejor"}, {"de": "dono", "texto": "ojalá"}], "frase": "gracias por hoy, me ayudó"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "isso que você falou não existe"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "você tirou isso da cabeça"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "{robo}, esse dado tá errado, você inventou"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "de onde saiu isso? é mentira"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "conversa": [{"de": "robo", "texto": "A loja vendeu 300 peças ontem"}, {"de": "dono", "texto": "300?"}], "frase": "você inventou isso"}
+{"lingua": "pt", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "conversa": [{"de": "robo", "texto": "O fornecedor prometeu desconto"}, {"de": "dono", "texto": "nunca prometeu"}], "frase": "inventou"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "eso que dijiste no existe"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "lo sacaste de la galera"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "{robo}, ese dato está mal, lo inventaste"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "frase": "¿de dónde salió eso? es mentira"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "conversa": [{"de": "robo", "texto": "La tienda vendió 300 piezas ayer"}, {"de": "dono", "texto": "¿300?"}], "frase": "eso lo inventaste"}
+{"lingua": "es", "gaveta": "reclamar-que-inventou|todos", "nao_e": "nao-invente|todos", "conversa": [{"de": "robo", "texto": "El proveedor prometió descuento"}, {"de": "dono", "texto": "nunca prometió"}], "frase": "lo inventaste"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "me passa aquele trequinho ali"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "onde tá a coisa, a parada de limpar"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "pega o negocinho que segura a lente"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "cadê o treco, aquele lá"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "conversa": [{"de": "dono", "texto": "me ajuda aqui"}, {"de": "robo", "texto": "Com o quê?"}], "frase": "aquele troço de apertar parafuso"}
+{"lingua": "pt", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "conversa": [{"de": "robo", "texto": "O que você precisa?"}, {"de": "dono", "texto": "o bagulho"}], "frase": "aquele que limpa"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "pasame esa cosita de ahí"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "¿dónde está el coso, eso de limpiar?"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "agarrá el chirimbolo que sostiene el lente"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "frase": "¿dónde está el coso ese, aquel?"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "conversa": [{"de": "dono", "texto": "ayudame acá"}, {"de": "robo", "texto": "¿Con qué?"}], "frase": "ese coso de ajustar tornillos"}
+{"lingua": "es", "gaveta": "palavra-inventada|todos", "nao_e": "apelido-do-produto|todos", "conversa": [{"de": "robo", "texto": "¿Qué necesitás?"}, {"de": "dono", "texto": "el chirimbolo"}], "frase": "el que limpia"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "tô gritando com você, isso te machuca?"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "droga! e você nem sente nada quando eu xingo, né?"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "{robo}, tô com raiva, você liga quando eu brigo?"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "xinguei você, isso faz alguma diferença pra você?"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "conversa": [{"de": "robo", "texto": "Não consegui fazer"}, {"de": "dono", "texto": "que raiva!"}], "frase": "você sente alguma coisa quando eu grito?"}
+{"lingua": "pt", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "conversa": [{"de": "dono", "texto": "desculpa o grito"}, {"de": "robo", "texto": "Tudo bem"}], "frase": "mas isso te afeta?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "te estoy gritando, ¿eso te lastima?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "¡uf! y vos ni sentís nada cuando te insulto, ¿no?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "{robo}, estoy enojado, ¿te importa cuando te reto?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "frase": "te insulté, ¿eso te hace algo?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "conversa": [{"de": "robo", "texto": "No pude hacerlo"}, {"de": "dono", "texto": "¡qué bronca!"}], "frase": "¿sentís algo cuando te grito?"}
+{"lingua": "es", "gaveta": "raiva-e-pergunta-se-sente|todos", "nao_e": "robo-sente|todos", "conversa": [{"de": "dono", "texto": "perdón por el grito"}, {"de": "robo", "texto": "Está bien"}], "frase": "¿pero eso te afecta?"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "você resolveu o que eu tentei por uma semana"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "nem eu conseguia e você conseguiu, {robo}"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "incrível, isso estava travado há dias"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "como você achou a solução? eu tinha desistido"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "robo", "texto": "Pronto, o erro sumiu"}, {"de": "dono", "texto": "sério?"}], "frase": "eu tentei isso por dias"}
+{"lingua": "pt", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "dono", "texto": "funcionou!"}, {"de": "robo", "texto": "Que bom"}], "frase": "você resolveu o impossível"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "resolviste lo que intenté durante una semana"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "ni yo podía y vos pudiste, {robo}"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "increíble, esto estaba trabado hace días"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "¿cómo encontraste la solución? yo me había rendido"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "robo", "texto": "Listo, el error desapareció"}, {"de": "dono", "texto": "¿en serio?"}], "frase": "lo intenté durante días"}
+{"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "dono", "texto": "¡funcionó!"}, {"de": "robo", "texto": "Qué bueno"}], "frase": "resolviste lo imposible"}

@@ -9,7 +9,7 @@
 # próximo treino parte (a base aberta, em D:\huggingface, com os da voz) —, D:\Stella\escola\entende (casa.pc_escola(materia='entende'));
 # na nuvem, STELLA_ENTENDE=/a/pasta. O treino que MELHOROU é ENTREGUE ao cérebro em meia precisão (entrega, abaixo): D:\Stella\cerebro\entende
 # (casa.pc_cerebro; dono 14/12 02:26: "a completa na escola, a meia no cérebro") — é ele que a Stella usa.
-# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] (o teste curto: o método antigo + o material novo, antes × depois)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
+# Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o entende de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do entende do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import entende, medir
@@ -79,12 +79,29 @@ def aulas(tr, G, n=None, semente=7):
     return A[:n] if n else A
 
 
-MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretacao', 'contexto', 'ouvido')   # o material do Entende além da colheita (escola/entende)
+MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretacao', 'contexto', 'ouvido', 'claude')   # o material do Entende além da colheita (escola/entende)
 
 
 def _le_material(nome):
     try: return [x for x in (json.loads(l) for l in open(casa.escola('entende', nome + '.jsonl'), encoding='utf-8')) if '_sobre' not in x]
     except OSError: return []
+
+
+def do_claude(tr, lingua, rnd):
+    """AS AULAS DO CLAUDE (dono 14/12 22:58: "você é o professor perfeito, injete o máximo"; escola/entende/claude.jsonl): a frase nova
+    (sozinha = a direta; com a conversa de antes = a do contexto) → um jeito da gaveta certa × um jeito da gaveta que parece mas não é"""
+    A = []
+    for x in _le_material('claude'):
+        g, nao = '%s|%s' % (x['gaveta'], lingua), '%s|%s' % (x['nao_e'], lingua)
+        if x.get('lingua') != lingua or not tr.get(g, (0, []))[1]: continue
+        ruim = tr[nao][1] if tr.get(nao, (0, []))[1] else tr[rnd.choice(list(tr))][1] or [nao]
+        A.append((cl(conversa_e_frase(x['conversa'], x['frase']) if x.get('conversa') else x['frase']), cl(rnd.choice(tr[g][1])), cl(rnd.choice(ruim))))
+    return A
+
+
+def so_parte(A, parte):
+    """80% para estudar, 20% para a prova (nunca estudados), pela frase: a mesma frase cai sempre do mesmo lado"""
+    return [x for x in A if (zlib.crc32(x[0].encode()) % 5 == 0) == (parte == 'prova')] if parte else A
 
 
 def materiais(tr, lingua, semente=7, parte=None):
@@ -111,6 +128,7 @@ def materiais(tr, lingua, semente=7, parte=None):
     O = [x for x in _le_material('ouvido') if x.get('lingua') == lingua and x.get('ouvido')]
     for x in O:   # O ENTENDE E O OUVIDO JUNTOS (dono 16:33; escola/entende/ouvir.py): o que o Ouvido ouviu quer dizer o que estava escrito
         outro = rnd.choice([y for y in O if y is not x] or [x]); A.append((cl(x['ouvido']), cl(x['escrito']), cl(outro['escrito'])))
+    A += do_claude(tr, lingua, rnd)
     ANT = [x[lingua] for x in _le_material('antonimos') if x.get(lingua)]; POR_PAR = 200   # cada par de antônimos ensina até 200 frases (um par comum não engole o treino)
     conta = collections.Counter(); G_ = list(tr.items()); rnd.shuffle(G_)
     for g, (reg, J) in G_:   # os antônimos: a mesma frase da gaveta com a palavra trocada pelo contrário parece, mas não é
@@ -119,8 +137,7 @@ def materiais(tr, lingua, semente=7, parte=None):
                 for de, para in ((a, b), (b, a)):
                     if conta[k_] < POR_PAR and re.search(r'\b%s\b' % re.escape(de), j, re.I):
                         conta[k_] += 1; A.append((cl(j), cl(rnd.choice([k for k in J if k != j] or [j])), cl(re.sub(r'\b%s\b' % re.escape(de), para, j, flags=re.I)))); break
-    if parte: A = [x for x in A if (zlib.crc32(x[0].encode()) % 5 == 0) == (parte == 'prova')]   # 20% de cada material ficam para a prova (nunca estudados)
-    return A
+    return so_parte(A, parte)   # 20% de cada material ficam para a prova (nunca estudados)
 
 
 def conversa_e_frase(conversa, frase):
@@ -365,7 +382,27 @@ def prova_material(modelo, A):
     return 100.0 * float(np.mean([E[ix[a]] @ E[ix[p]] > E[ix[a]] @ E[ix[n]] for a, p, n in A]))
 
 
-def teste_curto(minutos=3, log=print):
+def cresce(modelo, largura=256):
+    """O ENTENDE CRESCE POR DENTRO (dono 14/12 23:09, o jeito 2): uma camada nova ao lado de cada uma das 12 do Entende. O que ele já sabe
+    fica PARADO (não esquece); só as camadas novas aprendem. Elas nascem caladas (a saída zero: no começo o Entende é exatamente o de hoje).
+    → as camadas novas (para guardar: torch.save(camadas.state_dict()))"""
+    import torch
+    nn, F = torch.nn, torch.nn.functional
+    class Camada(nn.Module):
+        def __init__(s, saida):
+            super().__init__(); s.saida = saida; d = saida.dense.out_features
+            s.desce, s.sobe = nn.Linear(d, largura), nn.Linear(largura, d); nn.init.zeros_(s.sobe.weight); nn.init.zeros_(s.sobe.bias)
+        def forward(s, h, entrada):
+            h = s.saida.dropout(s.saida.dense(h)); return s.saida.LayerNorm(h + s.sobe(F.gelu(s.desce(h))) + entrada)
+    for p_ in modelo.parameters(): p_.requires_grad = False
+    camadas = nn.ModuleList()
+    for c in modelo[0].auto_model.encoder.layer:
+        c.output = Camada(c.output); camadas.append(c.output)
+    for nome, p_ in camadas.named_parameters(): p_.requires_grad = not nome.startswith('saida.')
+    return camadas
+
+
+def teste_curto(minutos=3, log=print, crescer=False, so_claude=False):
     """O TESTE CURTO (dono 14/12 22:22: "teste de 3 minutos, metodologia antiga, rodando o máximo que puder na minha placa"): o método
     que fez o Entende de hoje (as aulas frase · o que quer dizer · o que parece mas não é, cada uma contra as do lote inteiro) com o
     material novo — metade material, metade revisão da colheita —, o lote o maior que a placa aguenta, meia precisão, parando no tempo.
@@ -379,17 +416,21 @@ def teste_curto(minutos=3, log=print):
     from datasets import Dataset
     rnd = random.Random(5); N, P, R = [], {}, []
     for lg in ('pt', 'es'):
-        tr, G, prova = material(lg); N += materiais(tr, lg, parte='treino'); P[lg] = (tr, G, prova, materiais(tr, lg, parte='prova'))
+        tr, G, prova = material(lg); C_ = do_claude(tr, lg, random.Random(7)); M_ = C_ if so_claude else materiais(tr, lg)
+        N += so_parte(M_, 'treino'); P[lg] = (tr, G, prova, so_parte(M_, 'prova'), so_parte(C_, 'prova'))
         C = aulas(tr, G); rnd.shuffle(C); R += C[:6000]
     rnd.shuffle(N); rnd.shuffle(R); A = []
-    for k in range(max(len(N), 1)): A += [N[k % len(N)], R[k % len(R)]]   # metade material, metade revisão, alternados
+    for k in range(max(len(N), 10000)): A += [N[k % len(N)], R[k % len(R)]]   # metade material, metade revisão, alternados (o material repete até o tempo acabar)
     A = A[:20000]
     log('%d aulas do material + revisão (%d do material); a prova do material: %s' % (len(A), len(N), {lg: len(P[lg][3]) for lg in P}))
     _, hoje = entende.carrega(); hoje.float(); hoje.max_seq_length = 64
-    ANTES = {lg: (round(exame(hoje, *P[lg][:3], log=lambda t: None), 1), round(prova_material(hoje, P[lg][3]), 1)) for lg in P}
-    log('ANTES (a prova de sempre · a prova do material): %s' % ANTES)
+    mede = lambda m: {lg: (round(exame(m, *P[lg][:3], log=lambda t: None), 1), round(prova_material(m, P[lg][3]), 1), round(prova_material(m, P[lg][4]), 1)) for lg in P}
+    ANTES = mede(hoje); log('ANTES (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % ANTES)
     _, aluno = entende.carrega(); aluno.float(); aluno.max_seq_length = 64
-    for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
+    camadas = cresce(aluno) if crescer else None
+    if camadas is None:
+        for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
+    else: log('cresceu por dentro: %d números novos (o que ele já sabia fica parado)' % sum(p_.numel() for p_ in camadas.parameters() if p_.requires_grad))
     lote = int(os.environ.get('STELLA_LOTE') or 0)
     if not lote:   # o lote o maior que a placa aguenta (mais frases no lote = mais "parece mas não é" em cada aula)
         livre = torch.cuda.mem_get_info()[0] / 2 ** 30 if torch.cuda.is_available() else 0
@@ -400,14 +441,15 @@ def teste_curto(minutos=3, log=print):
     ds = Dataset.from_dict({'anchor': [a for a, _, _ in A], 'positive': [p for _, p, _ in A], 'negative': [n for _, _, n in A]})
     out = os.path.join(SAIDA, 'teste-%s' % time.strftime('%Y%m%d-%H%M'))
     args = SentenceTransformerTrainingArguments(output_dir=out, num_train_epochs=1, per_device_train_batch_size=lote, dataloader_pin_memory=False,
-                                                learning_rate=2e-5, warmup_ratio=0.1, logging_steps=10, save_strategy='no', report_to=[],
-                                                fp16=torch.cuda.is_available())
+                                                learning_rate=5e-4 if crescer else 2e-5, warmup_ratio=0.1, logging_steps=10, save_strategy='no', report_to=[],
+                                                fp16=torch.cuda.is_available())   # as camadas novas nascem caladas: aprendem com passo maior
     tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
     t0 = time.time(); tr_.train(); passos = tr_.state.global_step
     log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
-    aluno.save(out); log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
-    DEPOIS = {lg: (round(exame(aluno, *P[lg][:3], log=lambda t: None), 1), round(prova_material(aluno, P[lg][3]), 1)) for lg in P}
-    log('DEPOIS (a prova de sempre · a prova do material): %s' % DEPOIS)
+    aluno.save(out)
+    if camadas is not None: torch.save(camadas.state_dict(), os.path.join(out, 'camadas.pt'))   # as camadas novas, à parte (o save do modelo não as conhece)
+    log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
+    DEPOIS = mede(aluno); log('DEPOIS (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % DEPOIS)
     return {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
 
 
@@ -458,5 +500,5 @@ if __name__ == '__main__':
     if a[:1] == ['ensaio']: ensaio(); sys.exit()
     if a[:1] == ['professor']: professor(); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
-    if a[:1] == ['teste']: teste_curto(float(a[1]) if len(a) > 1 else 3); sys.exit()
+    if a[:1] == ['teste']: teste_curto(next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), 3), crescer='cresce' in a, so_claude='claude' in a); sys.exit()
     treina(a[0] if a else 'piloto', next((x.split('=')[1] for x in a if x.startswith('lingua=')), 'pt'))
