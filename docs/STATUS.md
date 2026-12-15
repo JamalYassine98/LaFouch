@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: cada frase recebe só o livro da língua dela (as aulas 1 e 2 separadas em português e espanhol) | work/stella/escola/treina.py |
 
 ## Fila
 
