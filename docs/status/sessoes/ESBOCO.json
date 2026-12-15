@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "desligar o Intelecto menor (dono 15/12 12:46 'Desativa ele')",
- "arquivos": [
-  "work/stella/cerebro/intelecto/modelo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797349618.3987727,
+   "r": "Intelecto menor desligado na conversa (modelo.LIGADO = False), no main"
+  },
   {
    "t": 1797349384.2179768,
    "r": "o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele"
@@ -40,10 +42,6 @@
   {
    "t": 1797343801.9569316,
    "r": "passagem do Intelecto maior escrita (work/stella/escola/intelecto/PASSAGEM-INTELECTO-MAIOR.md); respostas às 5 dúvidas das aulas 04/06/07 no main; 8 provas esperando o PC voltar"
-  },
-  {
-   "t": 1797339096.3767567,
-   "r": "Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular."
   }
  ],
  "leu": 1797349593.0066276,
