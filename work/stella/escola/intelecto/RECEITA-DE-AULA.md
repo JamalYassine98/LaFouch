@@ -29,3 +29,9 @@ Um lugar só: toda aula nova e toda aula refeita segue esta receita. Cada passo 
 - O que já está certo não se mexe ("se está certo ele não desaprende").
 - Chega ao Intelecto só o que é do ensino da língua; nada de papel inventado ("thinking like Stella").
 - Nunca testar antes de ensinar; nunca ensinar o gabarito.
+
+## FONTE ÚNICA E SÓ DADO (dono 15/12 09:54: "use a mesma fonte de estudo. Não existe opinião — o que existe é informação e dados")
+- Português do Brasil: UMA referência para todas as aulas — a Nomenclatura Gramatical Brasileira (Portaria MEC 36/1959: os nomes, as 10 classes e os termos da sintaxe) e, para a explicação de cada ponto, a gramática normativa de Bechara. Espanhol: a Nueva gramática de la lengua española (RAE/ASALE). Ortografia: o texto oficial do Acordo (Decreto 6.583).
+- O livro só diz o que a fonte diz. Escolha minha de fronteira ("conta/não conta") NÃO entra: se a fonte não decide, a frase fica de fora das provas e o caso vai como dúvida que ele declara.
+- Cada aula leva a fonte e o que foi lido de verdade (texto completo ou resumo de ferramenta, dito com todas as letras).
+- Várias aulas em paralelo só com esta regra: a mesma fonte para todas.
