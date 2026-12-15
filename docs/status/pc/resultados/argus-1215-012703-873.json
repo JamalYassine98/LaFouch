@@ -1,0 +1,22 @@
+{
+ "id": "argus-1215-012703-873",
+ "papel": "ARGUS",
+ "quem": "chat",
+ "commit": "27f35a338e0e33d6c2612c30b1a1e7657bd3af38",
+ "ramo": "pc/argus/argus-1215-012703-873",
+ "pedido_em": "2026-12-15 01:27:03",
+ "comeco": "2026-12-15 01:27:42",
+ "onde": "pc",
+ "argus": [
+  "argus-1215-012703-873"
+ ],
+ "continua": "6b133af1-da28-4c5b-ac38-2271ac08469a",
+ "sessao": "continua (33 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "argus-1215-012703-873": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
