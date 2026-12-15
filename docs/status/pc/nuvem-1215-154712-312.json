@@ -1,0 +1,9 @@
+{
+ "id": "nuvem-1215-154712-312",
+ "papel": "NUVEM",
+ "tarefa": "PUBLICAR AS REGRAS DA NUVEM DO TESTE (dono 15/12 15:17 'Tira o limite de 1 hora' e 15:18 autorização de nuvem). NÃO mexa em código: a mudança já está no main (commit 430fb6df3). Rode só o comando exato das regras do teste: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main . Responda só 'disparo enviado' ou o erro do comando. NUNCA a loja real.",
+ "commit": "430fb6df3c0d83cfce96e58e9dfed88b72db0afa",
+ "quem": "NUVEM",
+ "em": "2026-12-15 15:47:12",
+ "modelo": "haiku"
+}
