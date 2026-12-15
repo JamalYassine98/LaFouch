@@ -19,6 +19,9 @@
   "argus-1215-024904-209": "haiku",
   "retratos-1215-024938-630": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Abri Ajustes e toquei em Atualização. Desta vez a linha abriu e mostrou o botão \"Buscar atualização\", que não toquei porque você só pediu para abrir. Ou seja, o toque como dedo de verdade já funciona nessa linha. — TÉCNICO:",
+ "fim": "2026-12-15 02:51:56",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (src/97-ajustes-lista.js, src/97-atualiza.js)"
 }
