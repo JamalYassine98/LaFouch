@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: conferir o degrau 5 da sondagem (ordem das opções e opções escritas no pedido) | work/stella/escola/intelecto/sondagem.json |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: conferir o degrau 5 da sondagem (ordem das opções e opções escritas no pedido)",
+ "arquivos": [
+  "work/stella/escola/intelecto/sondagem.json"
+ ],
  "ultimas": [
   {
    "t": 1797334211.7214146,
