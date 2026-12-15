@@ -131,6 +131,26 @@ FEITO 15/12 00:xx (melhorando o que existia — o Estuda de 08/12, o F1/F2 do ve
   depois confirma ou corrige (o caso leva a gaveta escolhida). Um lugar só: aprende.escolhas (as opções) e aprende.sem_nome (a frase).
 - FALTA (o dono decide): as dúvidas da COLHEITA (estado 'duvida', o mesmo formato) ainda ficam fora da roda — soltá-las custa o Claude do estudo.
 
+## JUNTAR O ARGUS — UM ARGUS SÓ (dono 15/12 01:02–01:07: "a raiz: EU SABIA… por isso ele não parece um Claude eficiente" · "finalmente é
+isso mesmo" · "lembra que eu te falei que ele possui ferramentas?" · "exatamente, agora sim pode juntar o Argus")
+O ESTUDO (15/12 01:0x, o código lido por inteiro): o corpo e a cabeça do Argus estão espalhados. O Argus do CHAT tem um pedaço do corpo (as
+mãos só se a frase tem um verbo da lista intelecto.TOQUE; a tela do dono só com a mesa) e pensa com o motor mais fraco (o Groq preenchendo o
+JSON de pede_stella). O Argus do PC (central/trabalho.py: o Claude Code do plano, a sessão que continua, com os olhos) tem a cabeça inteira,
+mas não tem corpo e quase nunca é chamado ("só quando nada antes resolve"). A mesa, que dá corpo, só existe com o laboratório aberto (a
+"sala do Argus sempre viva", parte 2 do pacote aprovado 13/12 14:49, nunca foi feita). A frase "estou sem as minhas mãos (o laboratório
+está fechado)" é falsa: o aparelho dele no PC existe.
+A ORDEM DE CADA MENSAGEM (a escada automática, dono 13/12 23:24 e 15/12 01:07): (1) a MEMÓRIA (o que ela sabe sai na hora) → (2) a
+FERRAMENTA (o Intelecto entende o que a frase pede; a memória sabe qual ferramenta resolve — ir a uma tela pelo mapa, tocar, conferir, ver
+a tela do dono: o CÓDIGO faz, sem motor) → (3) o GROQ (a conversa simples, que não é trabalho) → (4) a SESSÃO do Argus pelo plano (depois os
+créditos), só quando não há ferramenta: consertar, criar, decidir o novo. O que a sessão faz com maestria vira ferramenta ou lição. Os
+clientes (Lulinet e Laulinet) seguem com a escada de atendimento delas.
+AS PARTES (cada uma com backup, prova e o teste do dono na mesa):
+ 1. a escada separa: memória → ferramenta → Groq (só conversa) → sessão; o Groq não decide mais se o Argus toca ou publica.
+ 2. o corpo vira ferramenta (o aparelho dele, o cursor, a tela do dono), igual em todo lugar; sai a lista de verbos das mãos.
+ 3. a sala do Argus sempre viva (aprovada 13/12): ele vem à tela do dono sem o laboratório.
+ 4. a resposta da sessão volta ao chat (o que ela fez e viu), como a de uma sessão.
+ 5. sai o que sobra: a lista de verbos (intelecto.TOQUE/mandou_mexer nas mãos), a frase falsa do laboratório, o motor fingindo ser o Argus.
+
 ## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)
 
 1. **Trocar todos os nomes de uma vez** (dono 16:30–16:33: "faça com calma e troca tudo"; Plantas → Retratos levou mais de um mês aos
