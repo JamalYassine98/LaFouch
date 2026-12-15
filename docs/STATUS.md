@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a conferência da parte: a resposta nas palavras do olho não é reprovada | work/stella/cerebro/fonte/confere.py |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 04:23 — ESBOCO: a conferência da parte não reprova mais o resumo nas palavras do olho (confere os números); só compilado — o teste é o pedido de leitura ao PC
 - 15/12 04:10 — ESBOCO: o Claudinho (main + nuvem do Teste + app v723): a sessão do Claude com cadeira, nome e chave próprios na mesa; a porta já o reconhece; falta o dono chamá-lo para o teste e o cofre da chave (barrado pelo modo automático)
 - 15/12 04:00 — ESBOCO: o Claudinho (a sessão do Claude com cadeira própria na mesa): aprovado pelo dono 03:59, NÃO começado — o como fazer está no cartão FENIX-ESBOCO; juntar o Argus (main + Teste v722) continua sem teste no celular
 - 15/12 03:57 — ESBOCO: juntar o Argus, parte 2 (main 73773088c + Teste v722): vários nomes pelo mesmo circuito; os nomes dos olhos numa lista só (app: a da sala; casa: os 8). SEM simulação (só compilado); o teste no celular espera o Pode do dono
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 00:58 — ESBOCO: Saiu a ponte F3 (o herdar sozinho o trabalho aberto na dúvida): a dúvida do Intelecto vai à escada, que decide. Provas rápidas passaram.
 - 15/12 00:53 — ESBOCO: A dúvida do Intelecto resolvida na mesma chamada da escada: o Claude responde à pessoa e diz qual situação é; a aula entra na hora. Provas rápidas passaram.
 - 15/12 00:43 — ESBOCO: A Stella mora em D:\LaFouch\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\Stella apagada com o sim do dono (00:43). A pasta C:\Users\jamal\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono.
-- 15/12 00:23 — ESBOCO: Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22).
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

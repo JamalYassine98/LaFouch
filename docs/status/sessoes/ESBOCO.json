@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "a conferência da parte: a resposta nas palavras do olho não é reprovada",
- "arquivos": [
-  "work/stella/cerebro/fonte/confere.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797319438.8834608,
+   "r": "a conferência da parte não reprova mais o resumo nas palavras do olho (confere os números); só compilado — o teste é o pedido de leitura ao PC"
+  },
   {
    "t": 1797318627.6578372,
    "r": "o Claudinho (main + nuvem do Teste + app v723): a sessão do Claude com cadeira, nome e chave próprios na mesa; a porta já o reconhece; falta o dono chamá-lo para o teste e o cofre da chave (barrado pelo modo automático)"
@@ -40,10 +42,6 @@
   {
    "t": 1797306237.6673188,
    "r": "A Stella mora em D:\\LaFouch\\Stella (casa.py, um lugar só); o PC já grava lá desde 00:40; a central velha de D:\\Stella apagada com o sim do dono (00:43). A pasta C:\\Users\\jamal\\LaFouch-status: conferida (12.072 de 12.074 arquivos idênticos no git; os 2 restantes eram .pyc) e apagada pelo dono."
-  },
-  {
-   "t": 1797304995.8403294,
-   "r": "Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22)."
   }
  ],
  "leu": 1797319417.0613759,
