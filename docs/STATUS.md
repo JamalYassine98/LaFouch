@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | implementar: a mesa sem limites (chamar pela janela Mesa) — v724 no ramo app/atualiza-ao-vivo | src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 15:31 — ESBOCO: v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png
 - 15/12 15:00 — ESBOCO: mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje
 - 15/12 14:16 — ESBOCO: as mãos movidas para cerebro/maos (casa.maos()); travas iguais a antes; falta o teste do dono no app
 - 15/12 14:12 — ESBOCO: estudo dos toques completado com o que foi conferido no app de teste; nenhum código mexido
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 13:59 — ESBOCO: o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido
 - 15/12 13:31 — ESBOCO: organizar as mãos: estudo e destino escritos (ORGANIZAR-AS-MAOS.md); nenhum arquivo movido ainda
 - 15/12 12:57 — ESBOCO: as ferramentas do Argus numa lista só (ferramentas.FERRAMENTAS), todas na conversa; saiu a 2ª lista, a cópia do caderno e o filtro; falta o teste do dono
-- 15/12 12:46 — ESBOCO: Intelecto menor desligado na conversa (modelo.LIGADO = False), no main
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

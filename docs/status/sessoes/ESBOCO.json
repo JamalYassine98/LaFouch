@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "implementar: a mesa sem limites (chamar pela janela Mesa) — v724 no ramo app/atualiza-ao-vivo",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797359491.7623663,
+   "r": "v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png"
+  },
   {
    "t": 1797357621.7518952,
    "r": "mapa: gesto, bateria e casos lidos por dentro; o desenho real tirado do código (257 arquivos, quem usa quem) — segue o estudo para o fluxograma de como é hoje"
@@ -40,10 +42,6 @@
   {
    "t": 1797350231.9679754,
    "r": "as ferramentas do Argus numa lista só (ferramentas.FERRAMENTAS), todas na conversa; saiu a 2ª lista, a cópia do caderno e o filtro; falta o teste do dono"
-  },
-  {
-   "t": 1797349618.3987727,
-   "r": "Intelecto menor desligado na conversa (modelo.LIGADO = False), no main"
   }
  ],
  "leu": 1797358915.8874657,
