@@ -405,9 +405,9 @@ def teste_curto(minutos=3, log=print):
     tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
     t0 = time.time(); tr_.train(); passos = tr_.state.global_step
     log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
+    aluno.save(out); log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
     DEPOIS = {lg: (round(exame(aluno, *P[lg][:3], log=lambda t: None), 1), round(prova_material(aluno, P[lg][3]), 1)) for lg in P}
     log('DEPOIS (a prova de sempre · a prova do material): %s' % DEPOIS)
-    aluno.save(out); log('guardado na escola (o cérebro não muda): %s' % out)
     return {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
 
 
