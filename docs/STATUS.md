@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Claudinho: a mesma chave do Esboço (cofre + impressão) | functions/mesa.js |
 
 ## Fila
 

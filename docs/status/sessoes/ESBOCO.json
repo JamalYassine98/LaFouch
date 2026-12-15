@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Claudinho: a mesma chave do Esboço (cofre + impressão)",
+ "arquivos": [
+  "functions/mesa.js"
+ ],
  "ultimas": [
   {
    "t": 1797354998.2503834,
