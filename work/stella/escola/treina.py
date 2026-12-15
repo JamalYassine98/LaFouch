@@ -407,7 +407,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=super_n, lg_lista=(lg,))]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
-    else: prova = [dict(q, lingua=lg) for q in a[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
+    else: prova = [dict(q, lingua=lg) for q in next(x for x in reversed(L) if (paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova') in x)[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # a prova pedida é a da aula mais nova que a tem: um teste grande (ex.: paralela400) mora numa aula só e vale para o livro de qualquer aula depois dela   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
     R = []
     with _gerador_ligado(log) as anota:
         for q in prova:
