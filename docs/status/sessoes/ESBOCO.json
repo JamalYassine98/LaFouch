@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: GRADE COMPLETA — várias aulas (uma por classe de palavra) + um teste grande que classifica cada palavra (dono 15/12 09:27)",
- "arquivos": [
-  "work/stella/escola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797339096.3767567,
+   "r": "Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular."
+  },
   {
    "t": 1797335135.8043842,
    "r": "o novo Intelecto: AULA 1 REFEITA pela receita (fontes RAE + gramáticas brasileiras): prova 48/48; prova paralela 20/24 — nome de pessoa resolvido; ficam 'ajuda' (ação como coisa) e palavras de 'como/quando' em frase curta (amanhã, baixo); esperando o dono"
@@ -40,13 +42,9 @@
   {
    "t": 1797332973.1085908,
    "r": "o novo Intelecto: a aula 2 (o artigo) com a instrução do dono (não encontrou: diz a dúvida; o professor responde) — 15 de 24 e, respondidas as dúvidas, 17 de 24; ele passou a declarar dúvida em vez de inventar em 6 frases, mas ainda erra 7 (mistura as listas das duas línguas); levei ao dono"
-  },
-  {
-   "t": 1797332746.474235,
-   "r": "o novo Intelecto: a aula 2 (o artigo) mostrando cada artigo em frases — 16 de 24 (melhorou no que deixava de fora; continua pondo artigo que não está escrito depois de 'quero'); levei ao dono"
   }
  ],
- "leu": 1797334054.7122226,
+ "leu": 1797338761.9199042,
  "bateria": {
   "C": 0,
   "N": null,
