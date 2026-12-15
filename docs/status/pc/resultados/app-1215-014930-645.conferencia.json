@@ -1,0 +1,10 @@
+{
+ "pedido": "app-1215-014930-645",
+ "olho": "app",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta não está apoiada na fonte (work/esbocos/olhos-vivos/ESBOCO.md); número sem fonte (152, 1803): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}

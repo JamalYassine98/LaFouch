@@ -17,6 +17,9 @@
  "motores": {
   "app-1215-014930-645": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Os olhos vivos ainda não foram publicados no Teste, porque o computador pediu aprovação para criar a pasta de trabalho sobre o app publicado e neste modo ninguém aprova. Libere o comando `git worktree add --detach /tmp/wt-ov origin/app/atualiza-ao-vivo`, ou diga se prefere que eu troque de ramo na pasta atual, e eu sigo até a versão 718. Nada foi testado no seu celular. — TÉCNICO: O olho app (sonnet) conferiu a base: `origin/app/atualiza-ao-vivo` está em 90fd48d20, com `www/sw.js` em `lafouch-v717`. O ESBOCO.md diz que o patch mexe só em `src/89a-sala-argus.js` e `src/89b-sala-argus-vivo.js`. O `git worktree add` foi bloqueado com \"This command requires approval\", inclusive na forma com `git -C`. O olho precisava da worktree porque o ramo do pedido tem 1803 commits a mais e 152 a menos que o ramo do app, então o push sem forçar só funciona a partir de uma base nele. Não houve `git apply --check`, nem patch aplicado, nem versão nova, nem commit, nem push, nem disparo do robô. A conferência reprovou (\"número sem fonte: 152, 1803\"). Não improvisei trocar de ramo na pasta do plantão para não desviar o ramo que ele envia. Falta a sua decisão sobre o caminho.",
+ "fim": "2026-12-15 01:50:50",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (work/esbocos/olhos-vivos/ESBOCO.md); número sem fonte (152, 1803): confirme no degrau de cima e rode de novo com --compara"
 }
