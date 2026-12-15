@@ -355,23 +355,16 @@ A.veredito('argus', 'perfeito', cita=_em(1))
 _C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
 v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
 A.lida = _lida
-# F3 (dono 14/12 09:34): a CONVERSA DE ANTES — o intelecto em dúvida, a resposta continua o TRABALHO da última conversa
-A.lida = lambda t, robo, quem='dono': None   # a dúvida do intelecto (o veredito pelas palavras)
-_F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}},
-                        {'assunto': 'cumprimentar-f3', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
+# A HERANÇA SÓ PELO QUE O INTELECTO LEU (a ponte F3, que herdava o trabalho aberto na dúvida, saiu em 15/12: dono 00:56 "tira essa ponte" — ela
+# prendia "espera eu voltar da janta" a uma conferência de ontem): o caso herdado (herdou) aprovado não vira jeito de dizer o trabalho
+A.lida = lambda t, robo, quem='dono': None
+_F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
 _lig = intelecto.ligado; intelecto.ligado = lambda: True
+v(not hasattr(A, 'em_aberto'), 'a ponte F3 saiu: na dúvida do intelecto, nada é herdado sozinho (a dúvida vai à escada)')
 A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20))
-v((A.em_aberto('argus') or {}).get('assunto') == 'conferir-uma-tela-f3', 'a resposta depois de um trabalho continua aquele trabalho')
-intelecto.ligado = lambda: False
-v(A.em_aberto('argus') is None, 'sem o intelecto (a falta dele, não a dúvida) nada é herdado')
-intelecto.ligado = lambda: True
 A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22))
 A.veredito('argus', 'muito bem')
 v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o intelecto leu)')
-A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Groq', gaveta='cumprimentar-f3', em=_em(24))
-v(A.em_aberto('argus') is None, 'depois de uma conversa (não trabalho) nada fica aberto')
-A.caso('argus', 'confere a tela início', 'Início', 'Conferido, senhor: 6 sobras.', degrau='Haiku', gaveta='conferir-uma-tela-f3', consultas=['confere_tela'], feito=True, em=_em(26))
-v(A.em_aberto('argus') is None, 'o trabalho TERMINADO (a consulta trouxe o resultado) não fica aberto (mesa 10:58: o WoW virou conferência)')
 # F4 parte 1 (dono 14/12 11:04): a frase que o INTELECTO leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
 _F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
 A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28))

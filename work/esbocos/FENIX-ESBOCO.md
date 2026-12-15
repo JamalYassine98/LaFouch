@@ -85,7 +85,7 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
  3. Escolher o PROFESSOR: teste curto medido no PC (bge-m3 · multilingual-e5-large) na mesma prova.
  4. O MÉTODO NOVO do intelecto: destilação (as leituras do professor guardadas uma vez; meia precisão; frases curtas) + o intelecto de hoje ensinando o
     velho + o Claude nos erros; dentro dele, o treino da CONVERSA DE ANTES (F4 parte 1) — o treino "tudo" de 11:25 foi PARADO (do jeito velho).
- 5. Tirar a PONTE do F3 (aprende.em_aberto, o caso 'feito', ferramentas.consulta.achou) quando o intelecto novo entrar no cérebro.
+ 5. FEITO 15/12 00:5x (dono: "tira essa ponte"): a PONTE do F3 saiu (aprende.em_aberto, o caso 'feito', ferramentas.consulta.achou) — na dúvida, a escada decide (a dúvida na mesma chamada).
  6. F4 completo: os nomes da casa (sinônimos: configurações = Ajustes), os antônimos nas aulas "parece mas não é", a pontuação.
  7. O RESTO DOS PLANOS A–H (cerebro-sistema-unico/MAPA.md):
     · D-resto: o _fecha anota "terminou sem mudar nada";

@@ -123,7 +123,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, feito=False, tipo=None, hesitou=None):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -133,7 +133,6 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if juntou: c['juntou'] = [str(x)[:200] for x in juntou][:6]
     if tipo: c['tipo'] = str(tipo)[:20]   # o tipo que o motor disse (pessoas · conta · tela…): o veredito ensina a escada neste tipo (G3)
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
-    if feito: c['feito'] = True   # F3: a consulta trouxe o que se pediu — o trabalho terminou (não fica aberto)
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as duas fichas entre as quais o intelecto hesitou: vira o estudo "é a X ou a Y?" (estudo.lista)
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
@@ -528,22 +527,6 @@ def segue(robo, f, quem='dono'):
     C = casos(robo); c = C[-1] if C else {}
     g = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
     return g if g and _de_quem(g, robo) and _para(g, quem) else None
-
-
-def em_aberto(robo, quem='dono'):
-    """A CONVERSA DE ANTES (F3, dono 14/12 09:34 "Sim"): a ficha do TRABALHO que a última conversa deixou aberto — o intelecto ficou em dúvida na
-    resposta do dono ("Sim, é a tela de ajustes" depois de "se for a Ajustes, posso conferi-la") e ela continua aquele trabalho. Só com o
-    intelecto LIGADO (a dúvida dele, não a falta dele) e só trabalho: uma conversa (um "bom dia") não prende a seguinte. Só o trabalho que NÃO
-    TERMINOU (mesa 14/12 10:58: "Sí, se trata de World of Warcraft" virou uma conferência da tela Início, terminada às 10:24 — e a pergunta do
-    WoW tinha herdado aquele trabalho também): terminou = alguma consulta trouxe o que se pediu (caso 'feito'). Ponte até o F4 — quando o
-    intelecto aprender a ler a frase junto com a conversa de antes, isto sai (o caminho novo é segue: o intelecto diz que a frase continua)."""
-    try:
-        import intelecto
-        if not intelecto.ligado(): return None
-    except Exception: return None
-    C = casos(robo); c = C[-1] if C else {}
-    f = _ficha(fichas(), c['gaveta']) if c.get('gaveta') else None
-    return f if f and not c.get('feito') and f.get('categoria') == TRABALHO and _de_quem(f, robo) and _para(f, quem) else None
 
 
 def lida(pergunta, robo, quem='dono'):

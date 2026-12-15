@@ -1,4 +1,4 @@
-{"_sobre": "O Entende: os ACENTOS (dono 14/12 16:33). Pares em que o acento muda o sentido (mesmo=false) e pares em que o dono escreve sem acento e quer dizer o mesmo (mesmo=true) — o Entende aprende os dois: separar quando o acento muda, juntar quando só faltou. Material do treino (a destilação)."}
+{"_sobre": "O Intelecto: os ACENTOS (dono 14/12 16:33). Pares em que o acento muda o sentido (mesmo=false) e pares em que o dono escreve sem acento e quer dizer o mesmo (mesmo=true) — o Intelecto aprende os dois: separar quando o acento muda, juntar quando só faltou. Material do treino (a destilação)."}
 {"lingua": "pt", "a": "Está aberto?", "b": "Esta aberta?", "mesmo": false, "sentido_a": "pergunta se algo está aberto (verbo estar)", "sentido_b": "pergunta sobre 'esta' (esta coisa) aberta — demonstrativo"}
 {"lingua": "pt", "a": "Ele é o dono.", "b": "Ele e o dono.", "mesmo": false, "sentido_a": "afirma quem ele é", "sentido_b": "fala de duas pessoas: ele e o dono"}
 {"lingua": "pt", "a": "Não pode.", "b": "Não pôde.", "mesmo": false, "sentido_a": "proíbe agora", "sentido_b": "conta que não conseguiu (passado)"}

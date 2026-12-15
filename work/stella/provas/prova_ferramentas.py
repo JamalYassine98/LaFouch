@@ -20,8 +20,6 @@ b = ferramentas.consulta({'onde': 'botao', 'busca': '+ redondo ao lado do títul
 ok('botao: o "+ redondo ao lado do título" acha a REGRA da família (conhecimento 03-botoes), pelas palavras', '03-botoes' in b.splitlines()[0] and 'adiciona' in b, b[:200])
 ok('o que não existe: "não achei" (nunca erro, nunca inventa)', 'não achei' in ferramentas.consulta({'onde': 'memoria', 'busca': 'zzqqxx'}) and 'não existe' in ferramentas.consulta({'onde': 'cofre'}))
 ok('cada consulta devolve pouco (a pergunta continua curta)', len(ferramentas.consulta({'onde': 'mudou_hoje'})) <= ferramentas.TAM)
-ferramentas.consulta({'onde': 'memoria', 'busca': 'zzqqxx'}); _a = ferramentas.consulta.achou; ferramentas.consulta({'onde': 'mudou_hoje'})
-ok('a consulta DIZ se achou, como dado (F3, dono 14/12 11:02: a frase do "não achei" não é a prova)', _a is False and ferramentas.consulta.achou is True)
 ok('as ferramentas só LEEM (nenhuma escreve, apaga ou toca)', not any(w in open(ferramentas.__file__, encoding='utf-8').read() for w in ('.write(', 'os.remove', 'guarda.grava', 'shutil.')))
 # o laço, com um cérebro de mentira
 P = []; ROTEIRO = []

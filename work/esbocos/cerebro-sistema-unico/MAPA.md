@@ -146,7 +146,7 @@ FEITO 15/12 00:xx (melhorando o que existia — o Estuda de 08/12, o F1/F2 do ve
    (pt/es) para começar; a voz do dono quando o app guardar o áudio do microfone (hoje só o texto).
 4. **O treino** (na placa do PC, grátis): a escolha do professor (bge-m3 · e5-large) → a destilação (o Intelecto de hoje ensina o novo, o
    Claude nos erros) com todo o material (1–3).
-5. **Sair os remendos do intelecto fraco**: a ponte do F3 (aprende.em_aberto · o caso 'feito' · consulta.achou) — o Intelecto novo percebe a
+5. **Sair os remendos do intelecto fraco**: ~~a ponte do F3 (aprende.em_aberto · o caso 'feito' · consulta.achou)~~ SAIU 15/12 00:5x (dono: "tira essa ponte": ela prendia "espera eu voltar da janta" a uma conferência de ontem; na dúvida, a escada decide) — o Intelecto novo percebe a
    continuação da conversa sozinho. O "Sim, é a Ajustes" NÃO vira regra (dono 16:35: é remendo): entra só como lição comum da escola.
 6. **H**: a escola pelo motivo (não pelo relógio) · guardar só o novo · o Intelecto também na nuvem.
 7. **A voz ouve o veredito**: a situação "reclama da voz" no material → o "errado" do dono chega à voz.
