@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: REFAZER a aula 1 (classe de palavras e substantivo) pela receita, com material das gramáticas (dono 15/12 08:42) | work/stella/escola/intelecto/base/01-classe-de-palavras-e-substantivo.json |
 
 ## Fila
 
