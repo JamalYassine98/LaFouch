@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a dúvida do Intelecto resolvida na mesma chamada da escada",
+ "arquivos": [
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/memoria"
+ ],
  "ultimas": [
   {
    "t": 1797306237.6673188,

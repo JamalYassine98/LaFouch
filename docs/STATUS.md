@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a dúvida do Intelecto resolvida na mesma chamada da escada | work/stella/robos/argus/motor/pede_stella.py, work/stella/memoria |
 
 ## Fila
 
