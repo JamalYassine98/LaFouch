@@ -43,7 +43,49 @@ Debaixo do nome "Argus" moram TRÊS coisas diferentes:
 
 ---
 
-## 2. STELLA — a fazer
+## 2. STELLA (`work/stella/central`, `work/stella/base`, `casa.py`) — lida e analisada em 15/12
+
+16 arquivos · 4.512 linhas. Lidos por inteiro: casa, vigia, ponte_stella, trabalho, plantao, lugar, casa_nuvem, nuvem/mesa, sala, quem, estuda, dono, saude, video, cotas, guarda. Não lidos (não são o cérebro): `presenca.mjs`, `stella.pyw` (o escudinho) e os instaladores.
+
+### O que cada arquivo é e para onde o fio vai
+- **`casa.py`** — os endereços e as listas únicas (robôs, olhos, nomes). Todos usam. Fim de fio. Certo.
+- **`base/guarda.py`** — a porta única de guardar na nuvem (com a cópia na máquina). Usam: a Memória, a Escada (saúde), o mapa vivo. Fim de fio. Certo.
+- **`base/cotas.py`** — o caderno único dos gastos. Usam: a Escada, o estudo, o trabalho, o corpo da nuvem. Fim de fio. Certo.
+- **`plantao.py`** — o laço do PC (a cada 3 s): atualiza o código pelo main, faz os pedidos da caixa (conferência, voz, gesto, provas, estuda), chama `trabalho.olha` (a cada minuto), o ciclo do cérebro e liga a ponte. O fio vai para o Argus-conferente, a voz, `trabalho`, `ciclo`, `ponte_stella`.
+- **`ponte_stella.py`** — pega os pedidos do app (`stellaPedidos`) e responde. O fio da CONVERSA: `ciclo` → `atende_pedido` → `conversa` → `_conversa` → `vigia.atende`. Também: o estado do PC para a Central, a presença, o banco de falas (a voz de cada resposta), a foto do chat, a tela do dono, as conversas pendentes.
+- **`vigia.py`** — tem o nome de "vigia da sala", mas guarda o ATENDIMENTO ÚNICO de toda mensagem (`atende`): comandos fixos → veredito → resposta pronta da memória → `pela_escada` → `pede_stella.conversa` (Argus, parte C) → as mãos → guardar o caso.
+- **`trabalho.py`** — a sessão do Claude com as mãos (o "2º Claude"): a lista do que pode e do que nunca, a instrução, o plano primeiro e depois os créditos, a conversa que continua, a conferência obrigatória das partes.
+- **`lugar.py` + `nuvem/mesa.py`** — o corpo da nuvem (a máquina stella-mesa): nasce do main e chama o MESMO `ponte_stella.conversa` e o MESMO `vigia.vigia`.
+- **`casa_nuvem.py`** — OUTRO corpo de nuvem: uma máquina do GitHub que roda o `trabalho.py` quando o PC não pegou um pedido do main.
+- **`sala.py` + `quem.py`** — a porta da mesa para as sessões (chave, entra, escuta, diz) e a regra de "para quem é a mensagem".
+- **`estuda.py`** — o pedido "estuda" na placa. **`dono.py`** — o dono está trabalhando? **`saude.py`** — o sinal de vida. **`video.py`** — a câmera ao vivo dos aparelhos.
+
+### As portas por onde a fala do dono entra (todas chegam em `vigia.atende`)
+1. O chat do app → `ponte_stella` → `vigia.atende`.
+2. A mesa do laboratório → `vigia.vigia` (o laço da sala) → `vigia.atende`.
+3. Com o PC desligado → `nuvem/mesa.py` → `lugar` → os mesmos dois de cima.
+O atendimento é um só. **Isto está certo.**
+
+### O que está repetido dentro da Stella (o que tem de virar UM)
+1. **Os textos que mandam numa sessão do Claude — são 6:** `trabalho.instrucao` + `_pedidos_txt` (o Argus com os olhos) · `ponte_stella.MESA_RESPOSTA` (o olho na mesa: um `claude` novo por mensagem) · o texto do "APP, …" no chat (`ponte_stella._conversa`) · o texto do recado · `vigia.ORDEM_TAREFA` · `vigia.OLHO_TAREFA` ("ache um fato, não mude nada, 2 frases"). Cada um dá poderes diferentes ao mesmo Claude.
+2. **"Chamar a sessão e trazer a resposta" — 2 jeitos:** `vigia.chama_olho` (na mesa: uma linha que espera e pergunta de 20 em 20 s) e `ponte_stella._pendente` + `fecha_pendentes` (no chat). Os dois terminam em `vigia.fala_do_olho`.
+3. **A sessão na nuvem — 3 jeitos:** `lugar.volta` (o corpo stella-mesa roda o `trabalho.py`) · `casa_nuvem.py` (a máquina do GitHub roda o mesmo `trabalho.py`) · `robos/argus/nuvem/entrada.py` (o Argus antigo da nuvem, da conferência). O próprio código diz que falta juntar ("até a parte 2 de juntar a casa nuvem").
+4. **As caixas de pedidos — 4:** a caixa do PC (`central/pedidos`) · os pedidos das sessões (no main e em `~/.stella/sessoes/pedidos`) · `stellaPedidos` na nuvem · a pasta dos gestos (`~/.stella/olhos`). O circuito já marca "a caixa única: a analisar".
+5. **O atalho antigo ao lado do novo:** `vigia.ONDE_ORDEM` ("onde você está?") continua ao lado da ferramenta `onde_estou`. O CADERNO de 10/12 já dizia: "falta tirar o atalho antigo depois de provado".
+6. **Só o Argus existe de verdade:** `vigia.QUEM = 'ARGUS'`, as ordens fixas começam com "argus", e a ponte recusa outro robô ("só o Argus conversa por enquanto"). A Stella é dita "para os seis", mas o atendimento está escrito para um.
+
+### A mesa: o código e as regras não dizem a mesma coisa
+- Comentários no código: "a mesa velha saiu em 14/12", "a Reunião não existe mais".
+- Mas continuam vivos: o laço da sala (`vigia.vigia`), `sala.py`, o ouvido da mesa (`ponte_stella.ouvido`), `retoma`.
+- O dono disse (11/12): "a mesa não sai agora; primeiro o Argus completamente funcional". Então a mesa FICA; o que está errado são os comentários e as regras que a dão por morta.
+
+### Juntar — o que deu e o que não deu
+- **Certo e já único:** os endereços, a guarda, as cotas, o atendimento (`vigia.atende`), a hierarquia do plano.
+- **Para juntar (nesta ordem, de uma vez, com backup):** os 6 textos de sessão em um; os 2 jeitos de chamar a sessão em um; os 3 corpos de sessão na nuvem em um; o atalho `ONDE_ORDEM`.
+- **Nenhum código foi mexido.** O mesmo motivo do Argus: o `main` entra sozinho no PC e o PC está desligado.
+
+---
+
 ## 3. MEMÓRIA — a fazer
 ## 4. CÉREBRO — a fazer
 ## 5. ESCADA — a fazer
