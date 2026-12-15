@@ -17,7 +17,9 @@ const DIGITAIS = {
   PC: '5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca',
   APP: '5ce7ecb83a786f827fca97f575ed00374d65ae178b330a3e8741cccd81b5793e',
   // o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora — a única com chave, na cadeira DELA (o Traço é um olho do Argus: "você não é ele")
-  CLAUDINHO: '7a34cdd74676c633bedc3034e028c357002ca7c6c9047c986e0381940fb6eb36',
+  // a chave dele é A MESMA do ESBOCO (dono 15/12 14:25, o Cofre da Mesa — CLAUDINHO): a impressão de antes (7a34…) era de uma chave que
+  // nunca foi guardada num cofre — com ela o Claudinho não entrava ("a chave não confere", mesa 15/12)
+  CLAUDINHO: '29e6e3ab7b8ad7127b6878ca40e359228e3621de18c5e33607031ebf951ad727',
 };
 
 const digital = (k) => crypto.createHash('sha256').update(String(k)).digest('hex');
