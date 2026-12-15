@@ -1,9 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: completar a aula 1 (ação como coisa; como alguém faz) e o SUPER TESTE de 5000 perguntas geradas com gabarito certo (dono 15/12 08:47)",
+ "agora": "o novo Intelecto: separar as MATÉRIAS (português / espanhol) e rodar teste de 100 por matéria (dono 15/12 09:12)",
  "arquivos": [
-  "work/stella/escola/intelecto/base/01-classe-de-palavras-e-substantivo.json",
-  "work/stella/escola/treina.py"
+  "work/stella/escola"
  ],
  "ultimas": [
   {
