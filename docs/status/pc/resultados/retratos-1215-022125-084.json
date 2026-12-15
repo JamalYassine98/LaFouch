@@ -17,6 +17,9 @@
  "motores": {
   "retratos-1215-022125-084": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui tocar no botão de atualização. A linha \"Atualização 5.86.22\" em Ajustes não abre com o toque que o olho usa, e o \"Buscar atualização\" fica dentro dela, então também não foi tocado. O app em si não tem defeito. A falha é do jeito de tocar do olho, que precisa de um conserto. — TÉCNICO: A conferência mandou usar a resposta do opus (o sonnet não passou, porque a versão veio da tela ao vivo e não de um arquivo). No aparelho do olho RETRATOS, `vai \"Ajustes\"` e depois `toca \"Atualização 5.86.22\"` responderam \"fiquei em ajustes\". A segunda leitura da tela veio idêntica, sem o cartão \"Atualização do app\". A linha só abre com toque de dedo (apertar e soltar) ou Enter/Espaço (`src/97-ajustes-lista.js:130,152-157`), e o olho faz só `e.click()` (`work/stella/robos/argus/maos/maos.py`). Nem `olho.py` nem `maos.py` têm toque de dedo nem tecla Enter. O `toca \"Buscar atualização\"` deu \"não achei … na tela (ajustes)\". Não mexi em código. Não foi visto: o cartão aberto, a busca e o resultado dela, foto ou vídeo, e o celular do dono (sem a mesa). Precisa da sessão que pode mexer em `maos.py` (o conserto do toque como dedo vale para todas as linhas), ou do dono tocando na mesa. A lição para a memória não foi gravada, porque `camadas.py licao` não aceitou o comando.",
+ "fim": "2026-12-15 02:24:25",
+ "conferencia": "o opus NÃO confirmou os números (5.86)"
 }
