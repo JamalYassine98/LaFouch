@@ -5,7 +5,7 @@
  "commit": "f812c123fc2c18759ae35fa7b492e53cf923f3d4",
  "ramo": "pc/esboco/esboco-1215-100938-310",
  "pedido_em": "2026-12-15 10:09:38",
- "comeco": "2026-12-15 10:10:40",
+ "comeco": "2026-12-15 10:09:28",
  "onde": "pc",
  "argus": [
   "esboco-1215-100744-290",
@@ -19,6 +19,9 @@
   "esboco-1215-100744-290": "opus",
   "esboco-1215-100938-310": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "o olho ESBOCO (opus) está procurando, em segundo plano, por que a câmera do Traço não liga na tela da Reunião e como ligá-la. Eu confiro o que ele trouxer e escrevo a linha deste pedido quando ele terminar.",
+ "fim": "2026-12-15 10:11:47",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
