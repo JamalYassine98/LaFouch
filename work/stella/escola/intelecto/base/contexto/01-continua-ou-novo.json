@@ -90,5 +90,68 @@
    "o_que_olhar": "assunto esperado: vendas"
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "a",
+   "resposta_do_professor": "O assunto é a coisa que está sendo tratada, não quem fala. Quem fala é o mesmo e o robô também é o mesmo, mas isso não faz a fala continuar. Veja: dono: \"Titan, quanto entrou ontem?\"; robô: \"G$ 1.200.000, senhor.\"; dono: \"Titan, confere o caixa\". O assunto de antes era o valor de ontem; \"confere o caixa\" pede outra coisa, então é novo, assunto: caixa, mesmo sendo o mesmo dono falando com o mesmo robô. Já \"e anteontem?\" seria continua, porque só faz sentido com o valor de ontem. A pergunta é sempre: esta fala só se entende por causa da fala anterior? Se ela se entende sozinha e pede outra coisa, é novo."
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: quero ver armação redonda\nrobô: Prefere metal ou acetato?\ncliente: metal",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver armação redonda\nrobô: Prefere metal ou acetato?\ncliente: vocês aceitam cartão?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto entrou ontem?\nrobô: G$ 1.200.000, senhor.\ndono: Titan, confere o caixa",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto entrou ontem?\nrobô: G$ 1.200.000, senhor.\ndono: e anteontem?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meus óculos vieram riscados\nrobô: Sinto muito. Pode mandar uma foto?\ncliente: mandei agora",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meus óculos vieram riscados\nrobô: Sinto muito. Pode mandar uma foto?\ncliente: vocês têm lente de contato?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: boa tarde, tudo bem?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de lente para ler\nrobô: Para perto, certo? Qual é o grau?\ncliente: dois e meio",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  }
+ ]
 }
