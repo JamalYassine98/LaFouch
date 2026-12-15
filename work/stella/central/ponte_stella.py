@@ -273,16 +273,20 @@ def _mesa():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sala; return sala   # a mesa mora na casa (central/sala.py, 13/12)
 
 
+def sem_vocativo(t):
+    """"PC, lista…" → "lista…" · "APP e Esboço, confere…" → "confere…": os nomes que abrem a frase não são o pedido (a escada lê o verbo do
+    começo; o Intelecto lê o pedido). Os nomes são os da casa (os olhos com os nomes que se veem, os robôs), sem acento."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
+    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {a.lower() for a in casa.APELIDOS} | {'ajudante', 'todos', 'oi', 'e', 'y'}
+    while True:
+        m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
+        if not m or casa.sem_acento(m.group(1)).lower() not in nomes: return t
+        t = t[m.end():]
+
+
 def modelo_da_mesa(M, olho=None):
     """o modelo do olho que responde: pela MENSAGEM DO DONO (não pela instrução, que é sempre a mesma)."""
-    sys.path.insert(0, casa.cerebro()); import escada, re
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
-    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {'todos', 'oi', 'e'}
-    def sem_vocativo(t):   # "PC, lista…" → "lista…": o nome que abre a frase não é o pedido (a escada lê o verbo do começo)
-        while True:
-            m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
-            if not m or m.group(1).lower() not in nomes: return t
-            t = t[m.end():]
+    sys.path.insert(0, casa.cerebro()); import escada
     return escada.modelo_sessao(' '.join(sem_vocativo(m.get('texto', '')) for m in M if m.get('de') == 'dono') or 'conversa', olho)[0]   # a escada aprende por olho (12/12)
 
 
@@ -550,11 +554,22 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
     olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS + ('AJUDANTE',) else None
     if olho_: ses = []
-    if ses:   # "APP e Esboço, …" (o chat único, P4): vira o pedido ao Argus no PC de cada sessão; a resposta vai quando terminarem
-        ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
-                                      'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat') for s in ses]
-        _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
-        return None   # o pedido fica "recebido" (o app mostra que o PC está trabalhando) até os olhos terminarem
+    if ses:   # "APP e Esboço, …" (o chat único, P4) — VÁRIOS NOMES TAMBÉM NÃO PULAM O CIRCUITO (dono 15/12 03:42): cada nome passa pelo
+        # MESMO começo (pede_stella.pela_memoria: a memória → a ferramenta, com as mãos DELE); o que a ferramenta fez já é a fala dele; só
+        # o que não tem ferramenta vira o pedido à sessão daquele nome, e a resposta vai quando as que trabalham terminarem
+        sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
+        pedido_, ja, T = sem_vocativo(texto), [], []
+        for s in ses:
+            cam = []
+            try: f_ = None if foto else pede_stella.pela_memoria(pedido_, s, caminho=cam)[0]
+            except Exception as e: f_ = None; cam.append('%s: %s' % (type(e).__name__, str(e)[:120]))
+            log('%s (chamado com outros): %s' % (s, ' | '.join(str(x)[:160] for x in cam) or 'com foto: vai à sessão'))
+            if f_ and f_.get('degrau') == 'Ferramenta': ja.append({'sessao': s, 'texto': f_['texto']}); continue
+            T.append({'sessao': s, 'id': trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
+                                                                'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat')})
+        if not T: return json.dumps({'falas': ja}, ensure_ascii=False)   # as ferramentas resolveram tudo: nenhuma sessão
+        _pendente(CX, doc, T, ja=ja); log('conversa → pedido ao PC: %s' % ', '.join(t['id'] for t in T))
+        return None   # o pedido fica "recebido" (o app mostra o passo de cada sessão) até as que trabalham terminarem
     import vigia, datetime
     # A MEMÓRIA ANTES DA ESCADA (o circuito 13/12: comunica → 2 guarda → 3 escada; dono: "a memória é onde está guardado os dados"):
     # o atendimento (vigia.atende) dá a vez primeiro à memória — os comandos de aprender, o veredito, a resposta pronta; só o que ela não
@@ -669,12 +684,12 @@ def para_o_cerebro(arq, lado=1024):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
-def _pendente(CX, doc, trabalhos, argus=False, motor=False):
+def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None):
     """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {})})   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {})})   # ja = as falas de quem a ferramenta já resolveu (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -722,7 +737,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt[:640]})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
-        res = {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': falas}
+        res = {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas}
         try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)

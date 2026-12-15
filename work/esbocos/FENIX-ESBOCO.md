@@ -20,8 +20,14 @@ O QUE MUDOU (melhorando o que existia; o que foi substituído saiu):
 O QUE EU DISSE ERRADO AO DONO E CORRIJO: (1) as "261 que vão direto à sessão" são 144 situações (pt+es) e quase todas são publicar ou
 conferências que nenhuma ferramenta faz — a sessão ali está certa; (2) o nome lido em três lugares são DUAS regras de verdade: a do chat
 (app chatPara = trabalho.chamadas, a mesma em duas línguas de programa) e a da conversa de grupo da mesa (quem.para_quem) — não juntei.
-O QUE FICOU DE FORA (dizer ao dono): "APP e Esboço, …" (vários nomes) ainda vai direto às sessões; as listas de nomes do app (CHAT_SESSAO ·
-SA_NOMES); o Arauto; o vídeo pelo próprio app + o relé; as fotos de referência de 26/11.
+PARTE 2 (dono 03:51: "concordo, assim fica tudo em um unico lugar"): (a) VÁRIOS NOMES PELO CIRCUITO — "APP e Esboço, …" passa, nome por
+nome, pelo mesmo começo da conversa (pede_stella.pela_memoria, que a conversa também usa; as mãos são as do olho chamado); o que a
+ferramenta fez já é a fala dele (pendente 'ja'), só o resto vira pedido à sessão; ponte_stella.sem_vocativo saiu de dentro do modelo_da_mesa
+e agora tira também os nomes com acento e os que se veem. (b) UMA LISTA DE NOMES: no app (v722) o chat lê a lista da sala (SA_NOMES;
+chatSessoes) — saiu a cópia CHAT_SESSAO escrita à mão; na casa, APELIDOS ganhou ARAUTO → IDEIAS (a vaga; ainda sem ofício, não é sessão).
+São DOIS programas (o app e a casa da Stella): uma lista em cada, os mesmos 8 nomes. "Arauto, …" no chat: quem responde ainda é o Argus.
+O QUE FICOU DE FORA (dizer ao dono): o Arauto (só o nome); o vídeo pelo próprio app + o relé; as fotos de referência de 26/11.
+O TESTE: às 03:35–03:40 entrei na mesa 963268 e pedi a vez ~18 vezes; o "Pode ›" não veio — NADA foi testado no celular ainda.
 
 ## 15/12 03:15 — ONDE PAROU (o dono vai abrir uma sessão nova: "deixa assim… guarda todos os planos originais + o sistema de intelecto que eu propus + os problemas com o Argus, com todos os detalhes, SEM INTERPRETAÇÃO")
 AS PALAVRAS EXATAS do dono desta conversa (107 falas) estão na memória dos planos, ofício argus, em três assuntos — leia-as ANTES de tudo:

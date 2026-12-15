@@ -45,7 +45,8 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
 OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
 APELIDOS = {'IDEIAS': 'ESBOCO',   # "Ideias" chama a ESBOCO (dono 11/12 18:07)
-            'TRACO': 'ESBOCO', 'OBRA': 'APP', 'VITRINE': 'SITE', 'COFRE': 'NUVEM', 'OFICINA': 'PC', 'ATALHO': 'AJUDANTE'}   # os nomes que se veem (dono 15/12 02:25): chamam o mesmo olho
+            'TRACO': 'ESBOCO', 'OBRA': 'APP', 'VITRINE': 'SITE', 'COFRE': 'NUVEM', 'OFICINA': 'PC', 'ATALHO': 'AJUDANTE',   # os nomes que se veem (dono 15/12 02:25): chamam o mesmo olho
+            'ARAUTO': 'IDEIAS'}   # o 8º, o olho que conversa com o dono: por dentro é a vaga IDEIAS da sala (ainda sem ofício: não é sessão)
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata

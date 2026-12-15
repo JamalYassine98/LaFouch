@@ -213,6 +213,16 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None, quem=None):
     return None
 
 
+def pela_memoria(mensagem, quem=None, quais=None, caminho=None):
+    """O COMEÇO DO CIRCUITO, NUM LUGAR SÓ (memória → ferramenta → … a sessão): o que o Intelecto leu na frase e o que a memória diz que a
+    resolve. Usam a conversa (conversa, abaixo) e a mensagem com vários nomes ("APP e Esboço, …" — ponte_stella: cada nome passa por aqui
+    com as mãos dele). → (o resultado — a ferramenta fez, ou vai à sessão do Argus —, ou None: segue; o que leu; é trabalho?; a ficha)"""
+    caminho = [] if caminho is None else caminho
+    _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
+    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o intelecto não teve certeza'))
+    return _segue_a_memoria(mensagem, ficha_ if lido else None, _o_que_pede.hesitou, caminho, quais, quem), lido, trabalho, ficha_   # quem = de quem são as mãos
+
+
 def ferramentas_():
     """a Fonte (as ferramentas da casa), pelo endereço da casa"""
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas
@@ -293,9 +303,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: (lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA))(q + fim_)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
-    _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
-    caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o intelecto não teve certeza'))
-    seguiu = _segue_a_memoria(mensagem, ficha_ if lido else None, _o_que_pede.hesitou, caminho, quais, maos_de)   # maos_de = o aparelho cujas mãos a ferramenta usa
+    seguiu, lido, trabalho, ficha_ = pela_memoria(mensagem, maos_de, quais, caminho)   # maos_de = de quem são as mãos que a ferramenta usa
     if seguiu: return seguiu   # a memória disse o que resolve: a ferramenta (o código) ou a sessão do Argus — nenhum motor adivinha
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o intelecto leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho and aprende_().resolve_de(ficha_)[0] is None   # o trabalho que a memória marcou como conversa se responde falando
