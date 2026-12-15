@@ -1,7 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar as ferramentas do Argus numa lista só, todas sempre com ele (dono 15/12 12:47–12:54)",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/memoria/caderno.py",
+  "work/stella/memoria/caderno/BASE.md"
+ ],
  "ultimas": [
   {
    "t": 1797349618.3987727,

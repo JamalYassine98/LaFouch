@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | juntar as ferramentas do Argus numa lista só, todas sempre com ele (dono 15/12 12:47–12:54) | work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/memoria/caderno.py, work/stella/memoria/caderno/BASE.md |
 
 ## Fila
 
