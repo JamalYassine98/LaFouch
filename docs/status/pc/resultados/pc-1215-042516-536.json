@@ -1,0 +1,22 @@
+{
+ "id": "pc-1215-042516-536",
+ "papel": "PC",
+ "quem": "PC",
+ "commit": "5b582d212562ed0c22747dff5a38952054ffc59b",
+ "ramo": "pc/pc/pc-1215-042516-536",
+ "pedido_em": "2026-12-15 04:25:16",
+ "comeco": "2026-12-15 04:25:49",
+ "onde": "pc",
+ "argus": [
+  "pc-1215-042516-536"
+ ],
+ "continua": "ab0813c5-a429-487c-822c-775cd93816e3",
+ "sessao": "continua (14 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "pc-1215-042516-536": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
