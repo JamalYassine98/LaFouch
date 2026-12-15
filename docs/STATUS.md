@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | organização 1: a bateria sai do motor da conferência (é do Argus) | work/stella/robos/argus/motor/bateria.py |
 
 ## Fila
 

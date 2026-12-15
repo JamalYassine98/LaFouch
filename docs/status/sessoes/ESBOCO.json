@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "organização 1: a bateria sai do motor da conferência (é do Argus)",
+ "arquivos": [
+  "work/stella/robos/argus/motor/bateria.py"
+ ],
  "ultimas": [
   {
    "t": 1797361245.7276092,
@@ -44,7 +46,7 @@
    "r": "mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido"
   }
  ],
- "leu": 1797358915.8874657,
+ "leu": 1797363063.5949197,
  "bateria": {
   "C": 0,
   "N": null,
