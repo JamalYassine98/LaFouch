@@ -86,6 +86,49 @@ O atendimento é um só. **Isto está certo.**
 
 ---
 
-## 3. MEMÓRIA — a fazer
+## 3. MEMÓRIA (`work/stella/memoria`) — lida e analisada em 15/12
+
+9 arquivos de código · 2.123 linhas, mais os textos (o caderno BASE, os 10 conhecimentos, os planos). Lidos por inteiro: aprende, conversa, caderno + BASE.md, estudo, indice, planos, camadas, ata, conhecimentos/gera.
+
+### O que cada peça é e para onde o fio vai
+- **`aprende.py` (919 linhas) — o coração.** Guarda e acha: as fichas (os assuntos), as lições, a resposta pronta, os fatos da loja, o veredito do dono, a colheita, o aprender com o uso, o contador. O fio de ENTRADA: `vigia.atende`, `pede_stella`, as ferramentas, o estudo, o ciclo, a escola. O fio de SAÍDA: a guarda (a nuvem), o Intelecto (para ler a frase), a Fonte (a resposta viva), a Escada (o veredito ensina o motor).
+- **`conversa.py`** — a gaveta Conversas: cada fala e o caso dela. Entrada: o vigia e o aprende. Saída: a guarda.
+- **`estudo.py`** — a gaveta Estuda: a fila do que ela não sabe e como estuda um item. Saída: a Escada (uso "estudo"), as cotas, o índice.
+- **`indice.py`** — a busca nos documentos do projeto e nas lições. Entrada: a ferramenta "memoria", o estudo, os planos.
+- **`planos.py` + `planos/*.md`** — o que o dono planejou e decidiu, com as palavras dele. Mora no git.
+- **`camadas.py`** — o resumo de cada dia. **`ata.py`** — a ata da mesa.
+- **`caderno.py` + `caderno/BASE.md`** — "o que a Stella passa ao robô": um texto escrito à mão (o geral e a seção do Argus). Entrada: só `pede_stella._ficha`.
+- **`conhecimentos/gera.py` + as 10 páginas** — as regras escritas DENTRO do código (`FIXAS`), que viram páginas e depois lições (`aprende.le_livros`).
+
+### ACHADO PRINCIPAL — de onde vêm os "conceitos antigos" que o Argus repete
+Eles estão escritos na própria Memória, e ela os entrega em toda conversa:
+- **`conhecimentos/07-quem-conserta.md`** (gerado de `gera.py`): "O robô só olha e conta o defeito; quem conserta é a sessão do papel (o Argus: 'o conserto é da APP')". E ainda fala em "PLANTAS" (o nome antigo de Retratos) e "cada olho mora na nuvem e o PC o potencia".
+- **`conhecimentos/01-jeito-de-pensar.md`**: "nunca promete mudar o app".
+- **`conhecimentos/09-vocabulario.md`**: "os OLHOS = as sessões do Argus".
+- **`caderno/BASE.md`**: "As SESSÕES do Claude: ESBOÇO, APP, SITE, NUVEM, PC. Entram com a própria chave"; "Você CHAMA as sessões"; "Ainda NÃO faz… diga 'isso não é comigo, senhor'".
+- Como chega nele: as páginas 01, 03, 04, 05, 06, 07 e 09 são "livros" — cada linha vira LIÇÃO (do ofício `argus` ou `todos`) e vai sozinha na pergunta. O BASE.md vai em toda mensagem.
+- **Por isso corrigir na conversa não adianta:** a cada resposta ele relê o texto antigo.
+
+### O que está repetido dentro da Memória (o que tem de virar UM)
+1. **"Onde fica cada tela" em 3 lugares:** os blocos "Onde fica: …" do `BASE.md` (à mão) · a página `02-caminhos.md` (gerada) · o código `cerebro/fonte/caminhos.py` (o mapa vivo e os retratos — a verdade).
+2. **O saber fixo do robô em 2 casas:** o `BASE.md` (texto à mão) e o `gera.py` (texto dentro do código). Os dois dizem "como responder", "quem conserta o quê".
+3. **Cortar a frase em palavras, 3 funções diferentes:** `indice.palavras` (corta em 6 letras) · `intelecto.palavras` (a do aprende e do caderno) · `fonte/confere.palavras`. O CADERNO de 10/12 já marcava: "falta juntar".
+4. **Ordens reconhecidas por lista fixa, todas com "argus" escrito:** aprende, esquece, mudou, fato, resposta, aprova, recusa, lições paradas, o que você aprendeu. É a porta por palavra que o dono chamou de remendo; ficam até o Intelecto ler essas frases.
+
+### O fio que está ao contrário
+- A ideia confirmada pelo dono (linha A dos planos): "o Intelecto lê toda frase, sempre, em primeiro lugar; a memória nunca fica na frente dele".
+- No código: o atendimento chama a MEMÓRIA, e é a memória que chama o Intelecto por dentro (`aprende.lida`, `_do_intelecto`). Numa mensagem só, a frase é lida até 4 vezes por caminhos diferentes (o veredito, o julga, a resposta pronta, "o que a frase pede").
+
+### "O que resolve cada situação"
+- Só 592 das 9.640 situações têm a marca, todas do Argus: 75 ferramenta · 261 sessão · 256 conversa. As outras 9.048 não dizem o que as resolve.
+
+### Juntar — o que deu e o que não deu
+- **Certo e já único:** a guarda (uma porta), a conversa com o caso dentro (um caderno), os planos, a ficha → lição.
+- **Para juntar:** os 3 "onde fica" em um (o código); o saber fixo num lugar só; as 3 funções de palavras; e o Intelecto na frente da memória (o fio certo).
+- **Tirar os conceitos antigos das páginas muda o que a memória ensina** (as lições de livro saem e entram sozinhas quando a página muda). É mexer na memória viva: só com o "sim" do dono, de uma vez e com backup.
+- **Nenhum código foi mexido.**
+
+---
+
 ## 4. CÉREBRO — a fazer
 ## 5. ESCADA — a fazer
