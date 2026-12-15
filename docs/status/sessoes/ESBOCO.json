@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: refazer a base linguística desde a aula 1, pela raiz (as classes de palavras: o substantivo)",
+ "arquivos": [
+  "work/stella/escola/treina.py"
+ ],
  "ultimas": [
   {
    "t": 1797331110.9610574,
@@ -44,7 +46,7 @@
    "r": "15/12: guardadas as 107 falas do dono (planos argus) e o cartão FENIX-ESBOCO para a sessão nova; feito: o corpo dos olhos, v718–v720, as mãos como ferramenta"
   }
  ],
- "leu": 1797330991.919905,
+ "leu": 1797331572.5715423,
  "bateria": {
   "C": 0,
   "N": null,

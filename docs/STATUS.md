@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: refazer a base linguística desde a aula 1, pela raiz (as classes de palavras: o substantivo) | work/stella/escola/treina.py |
 
 ## Fila
 
