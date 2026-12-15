@@ -24,7 +24,7 @@ def caixa(r):
     if r.startswith('cerebro/'): return 'ESCADA'
     if r.endswith('motor/pede_stella.py'): return 'A CONVERSA'
     if r.endswith('setor_app/ao_vivo.py'): return 'O LABORATÓRIO'
-    if r.endswith('motor/bateria.py'): return 'A BATERIA'
+    if r.startswith('robos/argus/') and r.count('/') == 2: return 'O ARGUS'   # o que é dele sem ser conferência (a bateria das sessões dele)
     if r.endswith('motor/casos.py'): return 'OS CASOS'
     if r.startswith('robos/argus'): return 'A CONFERÊNCIA'
     return None
@@ -39,7 +39,7 @@ PLANO = {
     'central/quem.py':                      ('INTELECTO', 'cerebro/intelecto/quem.py', 'ler a quem a frase fala é ler a frase'),
     'robos/argus/motor/pede_stella.py':     ('A CONVERSA', 'cerebro/responde.py', 'responder a frase é do cérebro, não da conferência do Argus (conversa.py já existe na memória)'),
     'robos/argus/setor_app/ao_vivo.py':     ('CENTRAL', 'central/laboratorio.py', 'a porta do laboratório é da mesa (central/sala.py)'),
-    'robos/argus/motor/bateria.py':         ('CENTRAL', 'central/bateria.py', 'só a sessão de trabalho a usa'),
+    'robos/argus/motor/casos.py':           ('O ARGUS', 'robos/argus/casos.py', 'ler os erros do app é ofício do Argus, não peça do motor da conferência'),
     'escola/placar.py':                     ('MEMÓRIA', 'memoria/placar.py', 'o placar é um caderno: a escola, a escada e a voz anotam nele'),
     'ferramentas/gesto/porta.py':           ('VOZ e OUVIDO', 'cerebro/gesto/gesto.py', 'ferramenta da placa, irmã da voz'),
     'ferramentas/gesto/detalhe.py':         ('VOZ e OUVIDO', 'cerebro/gesto/detalhe.py', 'idem'),
@@ -54,14 +54,13 @@ PECAS = [('o crachá e o falar com a nuvem do teste', 'central/ponte_stella.py +
          ('o perigo (os botões que nunca se tocam)', 'robos/argus/motor/perigo.py', 'cerebro/maos/perigo.py', 'é a regra das mãos; a conferência a usa de lá')]
 DEVE = '--deve' in sys.argv
 ANDAR = {'CENTRAL': 0, 'A CONVERSA': 1, 'O LABORATÓRIO': 1, 'ESCADA': 2, 'FONTE': 2, 'INTELECTO': 2, 'MÃOS': 2, 'VOZ e OUVIDO': 2,
-         'MEMÓRIA': 3, 'ESCOLA': 3, 'A CONFERÊNCIA': 4, 'GESTO': 4, 'A BATERIA': 4, 'OS CASOS': 4, 'BASE': 5, 'CASA': 6}
+         'MEMÓRIA': 3, 'ESCOLA': 3, 'A CONFERÊNCIA': 4, 'GESTO': 4, 'O ARGUS': 4, 'OS CASOS': 4, 'BASE': 5, 'CASA': 6}
 O_QUE = {'CENTRAL': 'o plantão, a ponte, o vigia, a sala, a sessão de trabalho', 'A CONVERSA': 'um arquivo: pede_stella.py',
          'O LABORATÓRIO': 'um arquivo: ao_vivo.py', 'ESCADA': 'escolhe o motor · o ciclo · a visão', 'FONTE': 'ferramentas · caminhos · confere',
          'INTELECTO': 'lê a frase (o menor: desligado)', 'MÃOS': 'tocar · o aparelho · o olho', 'VOZ e OUVIDO': 'gerar a fala, julgar, escutar',
          'MEMÓRIA': 'aprende · estudo · planos · caderno', 'ESCOLA': 'treinar e medir', 'A CONFERÊNCIA': 'retrato, comparador, toques, porta, selo',
-         'GESTO': 'o rosto que se move (placa)', 'A BATERIA': 'o peso da sessão', 'OS CASOS': 'os erros do app', 'BASE': 'cotas · guarda', 'CASA': 'o endereço de tudo'}
-MORA_HOJE = {'A CONVERSA': 'mora em robos/argus/motor', 'O LABORATÓRIO': 'mora em robos/argus/setor_app', 'A BATERIA': 'mora em robos/argus/motor',
-        'OS CASOS': 'mora em robos/argus/motor', 'GESTO': 'mora em ferramentas/ (fora do cérebro)'}
+         'GESTO': 'o rosto que se move (placa)', 'O ARGUS': 'o que é só dele: a bateria das sessões', 'OS CASOS': 'os erros do app', 'BASE': 'cotas · guarda', 'CASA': 'o endereço de tudo'}
+MORA_HOJE = {'A CONVERSA': 'mora em robos/argus/motor', 'O LABORATÓRIO': 'mora em robos/argus/setor_app', 'OS CASOS': 'mora em robos/argus/motor', 'GESTO': 'mora em ferramentas/ (fora do cérebro)'}
 
 _caixa_hoje = caixa
 def caixa(r): return PLANO[r][0] if DEVE and r in PLANO else _caixa_hoje(r)

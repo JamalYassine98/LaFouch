@@ -187,7 +187,7 @@ FERRAMENTAS = {
     'confere_parte': ('conferir a parte que um olho devolveu (OBRIGATÓRIO na sessão: o app/site pela porta, a resposta pela fonte e os números medidos; a escada aprende com o resultado)', None,
                       'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     'status': ('quem faz o quê, a Fila e os recados; marcar antes de mexer (a sua sessão)', None, 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
-    'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/motor/bateria.py'),
+    'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
 }
 
 FAZEM = ('maos', 'confere_tela')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as

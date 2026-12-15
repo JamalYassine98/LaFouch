@@ -23,8 +23,8 @@ entrada a 4 → LER 0,05 · ESCREVER 2. Antes (08/12–11/12) a regra era um lim
 Sem o registro da conversa nesta máquina (a sessão da nuvem depois de continuar por resumo: medido 11/12 19:45) não há como medir o
 peso: a bateria DIZ isso e só aconselha pela pausa (sem_medida).
 
-    python3 work/stella/robos/argus/motor/bateria.py            → a linha da bateria (C, P, R, G e o conselho com o motivo)
-    python3 work/stella/robos/argus/motor/bateria.py --json     → o mesmo em JSON (para o Argus juntar)
+    python3 work/stella/robos/argus/bateria.py            → a linha da bateria (C, P, R, G e o conselho com o motivo)
+    python3 work/stella/robos/argus/bateria.py --json     → o mesmo em JSON (para o Argus juntar)
 """
 import glob, json, os, sys
 

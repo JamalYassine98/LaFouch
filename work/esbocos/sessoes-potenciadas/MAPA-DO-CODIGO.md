@@ -90,3 +90,6 @@ Medido pelo próprio código (15/12 15:00): work/stella tem 257 arquivos .py · 
 6. gesto: `regua.py` ninguém chama (só à mão); gesto é ferramenta da PLACA (quem chama: central/plantao.py).
 7. bateria.py só serve à sessão (central/trabalho.py) e mora no motor da conferência.
 8. casos.py é do Argus (ler os erros do app), chamado por central/lugar.py.
+
+## FEITO (a organização pelo plano — work/esbocos/sessoes-potenciadas/deve.png, "Sim" do dono 15/12 16:30)
+1. **A bateria** saiu do motor da conferência: `robos/argus/motor/bateria.py` → `robos/argus/bateria.py` (o plano dizia central/, mas o dono disse em 13/12 13:54 que a bateria é do ARGUS — fica na casa dele, fora do motor). Backup: `backup-2026-12-15-antes-mover-a-bateria`. Antes = depois: 138 linhas, 8 funções; prova_bateria 15/15, prova_trabalho 45/45; trocados os 6 que apontavam (trabalho.py, status.py, ferramentas.py, a prova, o próprio arquivo, CLAUDE.md 1e). Não é coisa do laboratório (o app não a usa): provada pelas provas e pelo status.

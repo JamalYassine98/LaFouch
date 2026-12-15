@@ -13,10 +13,10 @@ ol,ul{margin:0;padding-left:44px} li{font-size:23px;margin-bottom:14px;color:#ff
 li b{color:#fff} li span{display:block;font-size:18px;color:#8fa0b6;margin-top:2px}
 .pe{color:#8fa0b6;font-size:18px;margin-top:32px}
 </style></head><body><main><h1>O código da Stella como DEVE FICAR</h1><p class="sub">o mesmo código, contado com o plano de mudanças em 15/12 · 147 arquivos · 19.391 linhas (sem as provas)</p>
-<div class="and"><em>QUEM RECEBE O DONO</em><div class="fila"><div class="cx"><b>CENTRAL</b><i>o plantão, a ponte, o vigia, a sala, a sessão de trabalho</i><s>14 arquivos · 4.068 linhas</s></div></div></div>
+<div class="and"><em>QUEM RECEBE O DONO</em><div class="fila"><div class="cx"><b>CENTRAL</b><i>o plantão, a ponte, o vigia, a sala, a sessão de trabalho</i><s>13 arquivos · 3.929 linhas</s></div></div></div>
 <div class="and"><em>O CÉREBRO</em><div class="fila"><div class="cx"><b>A CONVERSA</b><i>responde a frase: memória → escada → fonte</i><s>1 arquivo · 380 linhas</s></div><div class="cx"><b>ESCADA</b><i>escolhe o motor · o ciclo · a visão</i><s>2 arquivos · 830 linhas</s></div><div class="cx"><b>FONTE</b><i>ferramentas · caminhos · confere</i><s>4 arquivos · 499 linhas</s></div><div class="cx"><b>INTELECTO</b><i>lê a frase (o menor: desligado)</i><s>6 arquivos · 494 linhas</s></div><div class="cx"><b>MÃOS</b><i>tocar · o aparelho · o olho</i><s>4 arquivos · 778 linhas</s></div><div class="cx"><b>VOZ e OUVIDO</b><i>gerar a fala, julgar, escutar</i><s>25 arquivos · 2.085 linhas</s></div></div></div>
 <div class="and"><em>O QUE ELE SABE</em><div class="fila"><div class="cx"><b>MEMÓRIA</b><i>aprende · estudo · planos · caderno</i><s>10 arquivos · 2.180 linhas</s></div><div class="cx"><b>ESCOLA</b><i>treinar e medir</i><s>28 arquivos · 3.046 linhas</s></div></div></div>
-<div class="and"><em>O OFÍCIO DO ARGUS e os soltos</em><div class="fila"><div class="cx"><b>A CONFERÊNCIA</b><i>retrato, comparador, toques, porta, selo</i><s>49 arquivos · 4.061 linhas</s></div><div class="cx"><b>OS CASOS</b><i>os erros do app</i><s>1 arquivo · 146 linhas</s></div></div></div>
+<div class="and"><em>O OFÍCIO DO ARGUS e os soltos</em><div class="fila"><div class="cx"><b>A CONFERÊNCIA</b><i>retrato, comparador, toques, porta, selo</i><s>49 arquivos · 4.061 linhas</s></div><div class="cx"><b>O ARGUS</b><i>o que é só dele: a bateria das sessões</i><s>2 arquivos · 285 linhas</s></div></div></div>
 <div class="and"><em>O CHÃO</em><div class="fila"><div class="cx"><b>BASE</b><i>cotas · guarda</i><s>2 arquivos · 630 linhas</s></div></div></div>
 <div class="and"><em></em><div class="fila"><div class="cx"><b>CASA</b><i>o endereço de tudo</i><s>1 arquivo · 194 linhas</s></div></div></div>
 <h2>O que muda de lugar <small>(10 arquivos e 5 peças) — cada mudança conserta um fio</small></h2><ul class="mud">
@@ -25,7 +25,7 @@ li b{color:#fff} li span{display:block;font-size:18px;color:#8fa0b6;margin-top:2
 <li><b>central/quem.py</b> → <b>cerebro/intelecto/quem.py</b><span>ler a quem a frase fala é ler a frase</span></li>
 <li><b>robos/argus/motor/pede_stella.py</b> → <b>cerebro/responde.py</b><span>responder a frase é do cérebro, não da conferência do Argus (conversa.py já existe na memória)</span></li>
 <li><b>robos/argus/setor_app/ao_vivo.py</b> → <b>central/laboratorio.py</b><span>a porta do laboratório é da mesa (central/sala.py)</span></li>
-<li><b>robos/argus/motor/bateria.py</b> → <b>central/bateria.py</b><span>só a sessão de trabalho a usa</span></li>
+<li><b>robos/argus/motor/casos.py</b> → <b>robos/argus/casos.py</b><span>ler os erros do app é ofício do Argus, não peça do motor da conferência</span></li>
 <li><b>escola/placar.py</b> → <b>memoria/placar.py</b><span>o placar é um caderno: a escola, a escada e a voz anotam nele</span></li>
 <li><b>ferramentas/gesto/porta.py</b> → <b>cerebro/gesto/gesto.py</b><span>ferramenta da placa, irmã da voz</span></li>
 <li><b>ferramentas/gesto/detalhe.py</b> → <b>cerebro/gesto/detalhe.py</b><span>idem</span></li>

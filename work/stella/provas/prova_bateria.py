@@ -1,7 +1,7 @@
-# PROVA · A BATERIA DA SESSÃO (work/stella/robos/argus/motor/bateria.py): a conta do dono — R (renascer = o que custou se ligar) × o que os passos que FALTAM vão custar a mais aqui (12/12; antes G, o já gasto); a pausa; o resumo conta como nascer de novo.
+# PROVA · A BATERIA DA SESSÃO (work/stella/robos/argus/bateria.py): a conta do dono — R (renascer = o que custou se ligar) × o que os passos que FALTAM vão custar a mais aqui (12/12; antes G, o já gasto); a pausa; o resumo conta como nascer de novo.
 import os, sys, json, tempfile
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-sys.path.insert(0, L + '/work/stella/robos/argus/motor'); import bateria as B
+sys.path.insert(0, L + '/work/stella/robos/argus'); import bateria as B
 ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))

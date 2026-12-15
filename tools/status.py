@@ -83,11 +83,11 @@ def sess(n):
 def grava(n,o):
   os.makedirs(os.path.join(D,'sessoes'),exist_ok=True);json.dump(o,open(os.path.join(D,'sessoes',n+'.json'),'w'),ensure_ascii=False,indent=1)
 def bateria(o):
-  """A BATERIA DOS OLHOS (dono 08/12): a cada comeco/fim, o peso da conversa desta sessão (work/stella/robos/argus/motor/bateria.py) vai no estado dela —
+  """A BATERIA DOS OLHOS (dono 08/12): a cada comeco/fim, o peso da conversa desta sessão (work/stella/robos/argus/bateria.py) vai no estado dela —
   o Argus lê e diz quem deve renascer; e a própria sessão vê o conselho no comeco e no fim (11/12: a bateria nova ativa a Fênix).
   Sem o registro da conversa aqui, só a pausa fala (bateria.sem_medida)."""
   try:
-    sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'work','stella','robos','argus','motor'));import bateria as B
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'work','stella','robos','argus'));import bateria as B
     a=B.conversa()
     m=B.agora(a) if a else B.sem_medida(max([u.get('t',0) for u in o.get('ultimas') or []]+[0]))
     if m: o['bateria']=dict(m,em=time.time())

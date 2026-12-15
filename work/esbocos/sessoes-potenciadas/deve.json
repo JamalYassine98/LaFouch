@@ -1,31 +1,31 @@
 {
  "arquivos": {
   "CASA": 1,
-  "CENTRAL": 14,
+  "CENTRAL": 13,
   "INTELECTO": 6,
   "MÃOS": 4,
   "VOZ e OUVIDO": 25,
   "BASE": 2,
   "ESCOLA": 28,
   "MEMÓRIA": 10,
+  "O ARGUS": 2,
   "A CONFERÊNCIA": 49,
   "A CONVERSA": 1,
-  "OS CASOS": 1,
   "ESCADA": 2,
   "FONTE": 4
  },
  "linhas": {
   "CASA": 194,
-  "CENTRAL": 4068,
+  "CENTRAL": 3929,
   "INTELECTO": 494,
   "MÃOS": 778,
   "VOZ e OUVIDO": 2085,
   "BASE": 630,
   "ESCOLA": 3046,
   "MEMÓRIA": 2180,
+  "O ARGUS": 285,
   "A CONFERÊNCIA": 4061,
   "A CONVERSA": 380,
-  "OS CASOS": 146,
   "ESCADA": 830,
   "FONTE": 499
  },
@@ -116,6 +116,10 @@
   ]
  },
  "fios": {
+  "CENTRAL → O ARGUS": [
+   "lugar → casos",
+   "trabalho → bateria"
+  ],
   "CENTRAL → CASA": [
    "ao_vivo → casa",
    "casa_nuvem → casa",
@@ -140,9 +144,6 @@
    "ponte_stella → escada",
    "trabalho → escada",
    "vigia → escada"
-  ],
-  "CENTRAL → OS CASOS": [
-   "lugar → casos"
   ],
   "CENTRAL → INTELECTO": [
    "ponte_stella → quem",
@@ -309,7 +310,7 @@
   "A CONVERSA → ESCADA": [
    "pede_stella → escada"
   ],
-  "OS CASOS → ESCADA": [
+  "O ARGUS → ESCADA": [
    "casos → escada"
   ],
   "A CONFERÊNCIA → FONTE": [

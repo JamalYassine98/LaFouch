@@ -6,10 +6,10 @@
   "BASE": 2,
   "ESCOLA": 29,
   "MEMÓRIA": 9,
+  "O ARGUS": 1,
   "A CONFERÊNCIA": 49,
   "A CONVERSA": 1,
   "OS CASOS": 1,
-  "A BATERIA": 1,
   "O LABORATÓRIO": 1,
   "ESCADA": 3,
   "VOZ e OUVIDO": 22,
@@ -24,10 +24,10 @@
   "BASE": 630,
   "ESCOLA": 3117,
   "MEMÓRIA": 2109,
+  "O ARGUS": 139,
   "A CONFERÊNCIA": 4061,
   "A CONVERSA": 380,
   "OS CASOS": 146,
-  "A BATERIA": 139,
   "O LABORATÓRIO": 258,
   "ESCADA": 1018,
   "VOZ e OUVIDO": 1868,
@@ -243,7 +243,7 @@
   ]
  },
  "fios": {
-  "CENTRAL → A BATERIA": [
+  "CENTRAL → O ARGUS": [
    "trabalho → bateria"
   ],
   "CENTRAL → CASA": [
