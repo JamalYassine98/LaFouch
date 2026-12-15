@@ -202,9 +202,28 @@ class SalaNuvem:
                 if calendar.timegm(time.strptime(m.get('updated', '')[:19], '%Y-%m-%dT%H:%M:%S')) < desde: return None
             return urllib.request.urlopen(urllib.request.Request(u + '?alt=media', headers=h), timeout=30).read()
         except (urllib.error.HTTPError, ValueError): return None
-    def mensagens(self):   # o chat da sala (Fale com o Claude), em ordem: [{de, sessao, texto, em}] — o vigia e as sessões leem aqui
-        j = self._pede('GET', self._doc('/mensagens?pageSize=300&orderBy=em')) or {}
-        return [{k: _py(v) for k, v in d.get('fields', {}).items()} for d in j.get('documents', [])]
+    _msgs = None   # a conversa já lida por ESTE objeto: {nome do documento: mensagem}
+    JANELA = 600   # s: a folga do relógio (o 'em' de cada fala é a hora de quem a escreveu — o celular e o PC podem diferir)
+    def mensagens(self):
+        """o chat da sala (Fale com o Claude), em ordem: [{de, sessao, texto, em}] — o vigia e as sessões leem aqui.
+        LÊ SÓ O QUE É NOVO (dono 15/12 16:38 "Concordo"): o vigia chama isto a cada segundo e a nuvem cobra por documento lido — reler a
+        conversa inteira a cada volta estourava a cota do dia em menos de uma hora de mesa aberta. A 1ª leitura traz a conversa; as
+        seguintes pedem só as falas com 'em' depois da última vista menos a folga (JANELA) e juntam pelo NOME do documento (a fala que
+        muda — o "pensando…" que vira a 1ª fala, chegou() — troca a anterior, não duplica). Quem chama recebe a lista inteira, como antes."""
+        docs = None
+        if self._msgs:
+            import calendar
+            try:
+                ult = max(m.get('em', '') for m in self._msgs.values())
+                desde = time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(calendar.timegm(time.strptime(ult[:19], '%Y-%m-%dT%H:%M:%S')) - self.JANELA))
+                r = self._pede('POST', self._doc('') + ':runQuery', {'structuredQuery': {'from': [{'collectionId': 'mensagens'}],
+                    'where': {'fieldFilter': {'field': {'fieldPath': 'em'}, 'op': 'GREATER_THAN', 'value': {'stringValue': desde}}}, 'orderBy': [{'field': {'fieldPath': 'em'}}]}})
+                docs = [x['document'] for x in (r or []) if isinstance(x, dict) and x.get('document')]
+            except ValueError: docs = None   # um 'em' que não é hora: lê tudo, como antes
+        if docs is None:
+            docs = (self._pede('GET', self._doc('/mensagens?pageSize=300&orderBy=em')) or {}).get('documents', []); self._msgs = {}
+        for d in docs: self._msgs[d.get('name', len(self._msgs))] = {k: _py(v) for k, v in d.get('fields', {}).items()}
+        return sorted(self._msgs.values(), key=lambda m: m.get('em', ''))
 
 
 class SalaMemoria:
