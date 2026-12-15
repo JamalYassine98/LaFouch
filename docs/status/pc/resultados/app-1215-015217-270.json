@@ -1,0 +1,22 @@
+{
+ "id": "app-1215-015217-270",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "0e0bcd5e2d8ff38568bc742705d96158df69d8ff",
+ "ramo": "pc/app/app-1215-015217-270",
+ "pedido_em": "2026-12-15 01:52:17",
+ "comeco": "2026-12-15 01:52:59",
+ "onde": "pc",
+ "argus": [
+  "app-1215-015217-270"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~5 passos que faltam custam aqui 78k a mais; nascer custa 78k",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "app-1215-015217-270": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
