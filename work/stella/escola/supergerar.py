@@ -179,3 +179,125 @@ def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es')):
             saida.append({'frase': frase, 'lingua': lg, 'gabarito': {'substantivos': subs}, 'molde': MOLDES[m], 'classes': cls,
                           'no_livro': all(re.search(r'\b%s\b' % re.escape(norm(s)), livro) for s in subs)})
     R.shuffle(saida); return saida
+
+
+# ---------- O SUPER TESTE DO CONTEXTO (aula "o que já foi dito e o que falta"; dono 15/12 14:56: 100 frases novas, algumas repetidas) ----------
+# O gabarito é certo por construção: cada pedido tem a sua lista de "o que precisa" (a tabela confirmada pelo dono 15/12 14:45) e cada molde diz
+# quais itens a pessoa já deu; a falta esperada = os itens não dados, na ordem da lista, ligados por " e ", ou "nada".
+PRECISA = {   # pedido: itens na ordem em que se perguntam
+    'troca': ['o número do pedido', 'o que quer no lugar'], 'frete': ['o bairro'], 'cancelar a reserva': ['qual peça', 'em nome de quem'],
+    'reservar': ['qual peça', 'por quanto tempo'], 'defeito': ['o modelo', 'o que apresentou'], 'provar': ['qual modelo'], 'comprar a armação': ['qual armação'],
+    'lente para ler': ['o grau'], 'óculos de sol': ['o modelo'], 'vendas': ['o período'], 'exame de vista': ['o dia', 'a hora'], 'despedida': []}
+_MOD = ['aviador', 'redondo', 'quadrado', 'gatinho', 'Lucien', 'Céleste', 'retangular', 'Rosé', 'Oriel']
+_BAIRRO = ['Luque', 'Capiatá', 'Limpio', 'Villa Elisa', 'Fernando de la Mora', 'Mariano Roque Alonso', 'Ñemby']
+_QUANDO = ['hoje', 'ontem', 'esta semana', 'este mês', 'na segunda', 'agora de manhã']
+_ATE = ['sexta', 'domingo', 'amanhã', 'segunda', 'quarta', 'o fim do mês']
+_DIA = ['na quinta', 'na sexta', 'no sábado', 'amanhã', 'na terça']
+_HORA = ['9h', '10h', '14h', '15h30', '16h']
+_APRES = ['a haste solta', 'a lente riscada', 'o parafuso frouxo', 'a armação torta', 'a lente embaçada']
+_GRAU = ['1,5', '2,0', '1,25', '0,75', '2,5']
+_AINDA = ['não sei', 'ainda não sei', 'depois eu vejo', 'hm, ainda vou ver', 'não lembro agora']
+_ABRE = ['quero', 'queria', 'preciso', 'gostaria de']
+
+def _mc(R, itens, pergunta, dados, verbo, frase_base):
+    """monta a conversa de uma vez só (1 fala) ou de duas falas (o robô pergunta o que falta e a pessoa responde ou desconversa)"""
+    pass
+
+def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
+    """n frases NOVAS de atendimento (pt); `repetidas` = parte das n que repete uma já gerada (o dono pediu "com algumas repetidas")."""
+    R = random.Random(semente); norm = lambda s: re.sub(r'[\[\]"]', '', s.lower()); visto = set(); saida = []
+    gram = lambda t: [' '.join(w[i:i + 4]) for w in [norm(t).split()] for i in range(len(w) - 3)]
+    livro = norm(livro); usadas = {norm(p) for p in provas}
+    M = lambda: R.choice(_MOD); N = lambda: str(R.randint(1000, 9999)); P = lambda: R.choice(NOMES)
+    def um(tipo):
+        a = R.choice(_ABRE); dados = {}   # item -> texto dado; faltando = não está
+        if tipo == 'troca':
+            m = M(); n_ = N(); c = R.choice(range(4))
+            if c == 0: f = '%s trocar o pedido %s por %s' % (a, n_, m); dados = {0: 1, 1: 1}
+            elif c == 1: f = '%s trocar meu pedido' % a
+            elif c == 2: f = '%s trocar o pedido %s' % (a, n_); dados = {0: 1}
+            else: f = '%s trocar por um %s' % (a, m); dados = {1: 1}
+            perg = ['Qual é o número do pedido?', 'O que você gostaria no lugar?']
+        elif tipo == 'frete':
+            b = R.choice(_BAIRRO); c = R.choice(range(3))
+            if c == 0: f = R.choice(['quanto sai o frete para %s?', 'quanto custa a entrega em %s?', 'vocês entregam em %s? quanto fica?']) % b; dados = {0: 1}
+            elif c == 1: f = R.choice(['quanto sai o frete?', 'quanto custa a entrega?', 'quanto fica a entrega?'])
+            else: f = 'moro em %s, entregam aí?' % b; dados = {0: 1}
+            perg = ['Qual é o bairro?']
+        elif tipo == 'cancelar a reserva':
+            m = M(); nome = P(); c = R.choice(range(4))
+            if c == 0: f = '%s cancelar a reserva do %s' % (a, m); dados = {0: 1}
+            elif c == 1: f = '%s cancelar a reserva em nome de %s' % (a, nome); dados = {1: 1}
+            elif c == 2: f = '%s cancelar a reserva do %s, está em nome de %s' % (a, m, nome); dados = {0: 1, 1: 1}
+            else: f = '%s cancelar a reserva' % a
+            perg = ['Qual peça você tinha reservado?', 'Em nome de quem está a reserva?']
+        elif tipo == 'reservar':
+            m = M(); t = R.choice(_ATE); c = R.choice(range(4))
+            if c == 0: f = '%s reservar o %s até %s' % (a, m, t); dados = {0: 1, 1: 1}
+            elif c == 1: f = '%s reservar o %s' % (a, m); dados = {0: 1}
+            elif c == 2: f = '%s reservar uma peça até %s' % (a, t); dados = {1: 1}
+            else: f = '%s reservar uma peça' % a
+            perg = ['Qual peça você quer reservar?', 'Por quanto tempo precisa da reserva?']
+        elif tipo == 'defeito':
+            m = M(); ap = R.choice(_APRES); c = R.choice(range(4))
+            if c == 0: f = 'o %s veio com %s' % (m, ap); dados = {0: 1, 1: 1}
+            elif c == 1: f = 'meu óculos veio com defeito'
+            elif c == 2: f = 'meu óculos veio com %s' % ap; dados = {1: 1}
+            else: f = 'o %s veio com defeito' % m; dados = {0: 1}
+            perg = ['Qual é o modelo?', 'O que o óculos apresentou?']
+        elif tipo == 'provar':
+            m = M(); c = R.choice(range(2))
+            if c == 0: f = R.choice(['dá pra provar o %s?', 'posso provar o %s antes de levar?', 'tem como experimentar o %s?']) % m; dados = {0: 1}
+            else: f = R.choice(['dá pra provar um óculos antes?', 'posso experimentar antes de comprar?', 'tem como provar na loja?'])
+            perg = ['Qual modelo você quer provar?']
+        elif tipo == 'comprar a armação':
+            m = M(); c = R.choice(range(2))
+            if c == 0: f = '%s comprar o %s' % (a, m); dados = {0: 1}
+            else: f = '%s comprar uma armação' % a
+            perg = ['Qual armação?']
+        elif tipo == 'lente para ler':
+            g = R.choice(_GRAU); c = R.choice(range(2))
+            if c == 0: f = '%s lente para ler, grau %s' % (a, g); dados = {0: 1}
+            else: f = '%s lente para ler' % a
+            perg = ['Qual é o grau?']
+        elif tipo == 'óculos de sol':
+            m = M(); c = R.choice(range(2))
+            if c == 0: f = '%s ver óculos de sol, o %s' % (a, m); dados = {0: 1}
+            else: f = '%s ver óculos de sol' % a
+            perg = ['Qual modelo você gostaria de ver?']
+        elif tipo == 'vendas':
+            q = R.choice(_QUANDO); rob = R.choice(['Titan', 'Semp']); c = R.choice(range(2))
+            if c == 0: f = '%s, quanto vendeu %s?' % (rob, q) if rob == 'Titan' else '%s, quantos pedidos entraram %s?' % (rob, q); dados = {0: 1}
+            else: f = '%s, quanto vendeu?' % rob if rob == 'Titan' else '%s, quantos pedidos entraram?' % rob
+            perg = ['De que período?']
+        elif tipo == 'exame de vista':
+            d = R.choice(_DIA); h = R.choice(_HORA); c = R.choice(range(4))
+            if c == 0: f = '%s marcar exame de vista %s às %s' % (a, d, h); dados = {0: 1, 1: 1}
+            elif c == 1: f = '%s marcar exame de vista %s' % (a, d); dados = {0: 1}
+            elif c == 2: f = '%s marcar exame de vista às %s' % (a, h); dados = {1: 1}
+            else: f = '%s marcar exame de vista' % a
+            perg = ['Que dia?', 'Que horas?']
+        else:   # despedida
+            f = R.choice(['gostei de conversar com você', 'obrigado pela ajuda, até logo', 'valeu, volto amanhã', 'foi ótimo, até a próxima', 'era só isso, obrigado']); perg = []
+        itens = PRECISA[tipo]; falta = [it for i, it in enumerate(itens) if i not in dados]
+        conversa = 'cliente: ' + f if not (tipo in ('vendas',) ) else 'dono: ' + f
+        # metade das conversas em que algo falta ganha uma 2ª rodada: o robô pergunta o primeiro item que falta; a pessoa responde ou desconversa
+        if falta and R.random() < .5:
+            i = itens.index(falta[0]); resp = R.choice(['sim', 'nao'])
+            conversa += '\nrobô: ' + perg[i]
+            if resp == 'sim':
+                valor = {'troca': {0: N(), 1: 'o ' + M()}, 'frete': {0: R.choice(_BAIRRO)}, 'cancelar a reserva': {0: 'o ' + M(), 1: P()}, 'reservar': {0: 'o ' + M(), 1: 'até ' + R.choice(_ATE)},
+                         'defeito': {0: 'o ' + M(), 1: R.choice(_APRES)}, 'provar': {0: 'o ' + M()}, 'comprar a armação': {0: 'a ' + M()}, 'lente para ler': {0: R.choice(_GRAU)},
+                         'óculos de sol': {0: 'o ' + M()}, 'vendas': {0: R.choice(_QUANDO)}, 'exame de vista': {0: R.choice(_DIA), 1: 'às ' + R.choice(_HORA)}}[tipo][i]
+                conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', valor); falta.remove(falta[0])
+            else: conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', R.choice(_AINDA))
+        return conversa, ' e '.join(falta) or 'nada', tipo
+    tipos = list(PRECISA); falhas = 0; alvo = n - int(n * repetidas)
+    while len(saida) < alvo and falhas < 5000:
+        conv, falta, tipo = um(tipos[len(saida) % len(tipos)] if R.random() < .6 else R.choice(tipos))
+        k = norm(conv)
+        if k in visto or k in usadas or any(g in livro for g in gram(conv)):
+            falhas += 1; continue
+        visto.add(k); saida.append({'frase': 'CONVERSA:\n' + conv, 'lingua': 'pt', 'gabarito': {'falta': falta}, 'pedido': tipo})
+    for q in R.sample(saida, min(len(saida), n - len(saida))): saida.append(dict(q))   # as repetidas
+    R.shuffle(saida); return saida
