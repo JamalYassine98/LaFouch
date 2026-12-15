@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a aula 2 (o artigo) passa a MOSTRAR cada artigo em frases, apontado (dono 15/12 08:03) | — |
 
 ## Fila
 
