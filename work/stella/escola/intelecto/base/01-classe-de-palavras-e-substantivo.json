@@ -472,6 +472,38 @@
     "substantivos": [],
     "duvida": ""
    }
+  },
+  {
+   "frase": "saiu cedo hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "voltou tarde ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "salió temprano hoy",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "volvió tarde ayer",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
   }
  ],
  "respondido": [
@@ -486,6 +518,12 @@
    "frase": "quiero anteojos polarizados",
    "o_que_ele_fez": "pôs \"polarizados\" como substantivo",
    "resposta_do_professor": "em \"anteojos polarizados\" e \"óculos polarizado\", a palavra \"polarizados\" / \"polarizado\" diz COMO É o substantivo que ela acompanha; não nomeia nada. Não é substantivo: o substantivo é \"anteojos\" / \"óculos\"."
+  },
+  {
+   "rodada": "15/12 07:55",
+   "frase": "chegou cedo hoje · llegó temprano hoy",
+   "duvida_dele": "\"hoy\" (e, em português, pôs \"hoje\" como substantivo)",
+   "resposta_do_professor": "uma frase pode não ter NENHUM substantivo. Em \"chegou cedo hoje\" e em \"llegó temprano hoy\" há um verbo (\"chegou\", \"llegó\") e duas palavras que dizem quando (\"cedo\" e \"hoje\"; \"temprano\" e \"hoy\"): nenhuma nomeia nada. A lista fica vazia e não há dúvida."
   }
  ]
 }
