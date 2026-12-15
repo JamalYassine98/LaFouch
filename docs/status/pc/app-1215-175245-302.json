@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-175245-302",
+ "papel": "APP",
+ "tarefa": "Rode exatamente: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo — responda só 'disparo enviado' ou o erro que o comando mostrou, sem comentar.",
+ "commit": "a2b82b6acc051891b3c0364342a1dddb0252e932",
+ "quem": "APP",
+ "em": "2026-12-15 17:52:45",
+ "modelo": "haiku"
+}
