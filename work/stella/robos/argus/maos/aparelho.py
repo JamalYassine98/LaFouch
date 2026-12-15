@@ -306,7 +306,7 @@ def abre(quem, tela=None, log=None, prazo=60):
     log = log or _LOG[0]
     e = _ESCRITORIO.get(quem)
     if e is None:
-        e = _ESCRITORIO[quem] = {'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None, 'faz': None, 'filmando': False, 'visto': time.time()}
+        e = _ESCRITORIO[quem] = {'quem': quem, 'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None, 'faz': None, 'filmando': False, 'visto': time.time()}
         threading.Thread(target=_escritorio, args=(quem, tela, e, log), daemon=True).start()
     t0 = time.time()
     while time.time() - t0 < prazo:

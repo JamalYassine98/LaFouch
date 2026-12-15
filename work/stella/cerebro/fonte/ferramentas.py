@@ -106,6 +106,56 @@ def _confere_tela(busca, robo):
     return aparelho.pede('RETRATOS', {'faz': 'confere', 'tela': busca})
 
 
+# AS MÃOS SÃO FERRAMENTA (dono 15/12 02:56: "o sistema precisa entender se dá para usar uma ferramenta sem chamar a sessão, e faz um simples
+# toque — essa MESMA ferramenta a sessão pode usar"): tocar e ir a uma tela sem motor nenhum. O CÓDIGO acha o alvo: o nome de uma tela que o
+# mapa conhece (caminhos) e os botões que estão NA TELA do aparelho daquele olho (aparelho.olha) — o que a frase nomeia, em ordem ("aperta
+# ajustes e depois atualização" = dois toques). Nada achado = '' (o cérebro decide). As mãos são as do aparelho (aparelho.pede), as mesmas
+# do maos/olho.py da sessão.
+_SO_LIGA = {'e', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'em', 'no', 'na', 'y', 'el', 'la', 'en'}
+
+
+def _rotulo(t):   # as palavras de um botão como o dono as diz: sem números e sem o valor ao lado ("Atualização 5.86.22" → ['atualizacao'])
+    from fonte import caminhos
+    return [w for w in caminhos._n(t).split() if not re.search(r'\d', w)]
+
+
+def _acha_botao(resto, textos):
+    """o botão da tela que a frase nomeia: o rótulo cujas primeiras palavras aparecem SEGUIDAS na frase (o mais comprido vence) → (texto, as
+    palavras usadas) ou (None, None)"""
+    melhor = (0, 0, None, None)   # (palavras, -onde na frase): o mais comprido; empate = o que foi dito primeiro
+    for t in textos:
+        R = _rotulo(t)
+        for k in range(min(len(R), 4), 0, -1):
+            pre = R[:k]
+            if not [w for w in pre if w not in _SO_LIGA and len(w) >= 3]: continue
+            i = next((i for i in range(len(resto) - k + 1) if resto[i:i + k] == pre), None)
+            if i is not None:
+                if (k, -i) > melhor[:2]: melhor = (k, -i, t, pre)
+                break
+    return melhor[2], melhor[3]
+
+
+def _maos(busca, robo, quem=None):
+    if not quem: return ''
+    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    from fonte import caminhos
+    resto = caminhos._n(busca).split(); feitos = []
+    telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
+    for _ in range(4):   # até 4 gestos numa frase (o mesmo teto dos vários passos)
+        o = aparelho.pede(quem, {'faz': 'olha'})
+        tx = o.get('textos', []) if isinstance(o, dict) else []
+        alvo, usou = _acha_botao(resto, tx)
+        if alvo: g = {'faz': 'toca', 'texto': alvo}
+        else:
+            t = next((v for v in telas if any(resto[i:i + len(caminhos._n(v['tela']).split())] == caminhos._n(v['tela']).split() for i in range(len(resto)))), None)
+            if not t: break
+            g, usou = {'faz': 'vai', 'tela': t['tela']}, caminhos._n(t['tela']).split()
+        r = str(aparelho.pede(quem, g)); feitos.append(r)
+        if not (r.startswith('toquei') or r.startswith('cheguei')): break
+        i = next(i for i in range(len(resto) - len(usou) + 1) if resto[i:i + len(usou)] == usou); resto = resto[i + len(usou):]   # segue com o que vem DEPOIS
+    return '; '.join(feitos)
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -117,6 +167,7 @@ FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase 
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela),
     'botao': ('o que um botão do app faz', _botao),
+    'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela),
 }
 
@@ -143,7 +194,7 @@ def consulta(pedido, robo='argus', quais=None):
     if not isinstance(pedido, dict): return 'consulta inválida (não achei nada).'
     onde = str(pedido.get('onde') or '').strip().lower(); busca = str(pedido.get('busca') or '')[:200]
     if onde not in FERRAMENTAS or (quais and onde not in quais): return 'a ferramenta "%s" não existe para você (não achei nada).' % onde
-    try: t = (FERRAMENTAS[onde][1](busca, robo) or '').strip()
+    try: t = (FERRAMENTAS[onde][1](busca, robo, **({'quem': pedido['quem']} if pedido.get('quem') else {})) or '').strip()   # quem = de quem são as mãos
     except Exception as e:   # A FERRAMENTA QUEBROU ≠ NÃO ACHOU (mesa 14/12 08:49: a confere_tela falhou e o Argus disse "não achei retrato da
         # Ajustes" — o erro era engolido e virava "não achei"): diz que falhou e o porquê, para ele não afirmar o que não é
         return ('a consulta "%s" FALHOU agora (não é que não exista): %s: %s' % (onde, type(e).__name__, str(e)[:160]))[:TAM]

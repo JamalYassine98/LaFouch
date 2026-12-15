@@ -562,7 +562,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # (o "chama" ARGUS, 14/12: faz, confere e a resposta chega quando terminar — fecha_pendentes).
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
-    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'])
+    maos_de = [None]   # de quem são as mãos da ferramenta (abaixo: o olho chamado, o que o dono olha, ou o Argus; o cômodo da mesa = nenhum)
+    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
     ap_ = sys.modules.get('aparelho'); ab = (ap_.escritorio_aberto(olho_) if olho_ else ap_.escritorio_aberto()) if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # o olho chamado pelo nome, ou o que o dono olha agora
@@ -570,6 +571,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
     mv = None if ab or olho_ else vigia.maos_vivas()   # chamou um olho pelo nome: as mãos são as dele, não o cômodo do Argus
+    maos_de[0] = (ab or {}).get('quem') or olho_ or (None if mv is not None else 'ARGUS')   # a ferramenta das mãos abre o aparelho se precisar
     sys.path.insert(0, casa.cerebro()); import intelecto as intelecto_
     if mv is not None: tl_ = lambda: vigia._olhos(mv)
     video = intelecto_.VIDEO_DONO.search(texto)

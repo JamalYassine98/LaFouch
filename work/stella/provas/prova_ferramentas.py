@@ -120,5 +120,25 @@ ok('a dúvida entre a sessão e uma ferramenta (15/12, "Toca na aba ajustes" ia 
 P.clear(); _A.hesitou = lambda robo, quem='dono': ['publicar-no-teste', 'consertar-o-app']
 r = pede_stella.conversa('Argus, sobe só a tela de vendas', 'Início', ['Início'], [])
 ok('a dúvida entre situações que só a sessão faz: a sessão decide', not P and (r['chama'] or {}).get('sessao') == 'ARGUS' and r['hesitou'] == ['publicar-no-teste', 'consertar-o-app'], r['caminho'][-2:])
+# AS MÃOS SÃO FERRAMENTA (15/12 02:56): "Retratos, toque em atualização" — o código acha o alvo e as mãos do aparelho DAQUELE olho tocam, sem motor
+import types
+TELA = {'v': ['Início', 'Vender', 'Peças', 'Dinheiro', 'Ajustes']}; GESTOS = []
+def _pede(quem, g, log=None, prazo=240):
+    if g.get('faz') == 'olha': return {'tela': 'x', 'textos': TELA['v']}
+    GESTOS.append((quem, g))
+    if g.get('texto') == 'Ajustes': TELA['v'] = ['Ajustes', 'Instagram não ligado', 'Atualização 5.86.22', 'Início', 'Ajustes']
+    return 'toquei em "%s": fiquei em ajustes' % g.get('texto') if g['faz'] == 'toca' else 'cheguei em %s: ok' % g.get('tela')
+sys.modules['aparelho'] = types.SimpleNamespace(pede=_pede)
+_A._grava('assuntos.jsonl', _A.fichas() + [{'assunto': 'tocar-um-botao', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'maos', 'de': 'professor'}}])
+P.clear(); _A.lida = _le('tocar-um-botao'); _A.hesitou = lambda robo, quem='dono': None
+r = pede_stella.conversa('Retratos, aperta ajustes e depois em atualização', 'Início', ['Início'], [], maos_de='RETRATOS')
+ok('as mãos são ferramenta: dois toques em ordem, no aparelho do olho chamado, SEM motor', not P and r['degrau'] == 'Ferramenta' and GESTOS == [('RETRATOS', {'faz': 'toca', 'texto': 'Ajustes'}), ('RETRATOS', {'faz': 'toca', 'texto': 'Atualização 5.86.22'})], (len(P), GESTOS, r['caminho'][-2:]))
+GESTOS.clear(); ROTEIRO[:] = [{'resposta': 'Tocando em Atualização, senhor.', 'certeza': 0.9, 'acao': {'faz': 'toca', 'texto': 'Atualização'}}]
+r = pede_stella.conversa('toque nele', 'Ajustes', ['Atualização'], [], maos_de='RETRATOS')
+ok('"toque nele": o código não acha o alvo e o cérebro decide pela conversa (nunca a sessão)', len(P) == 1 and not GESTOS and not r['chama'] and (r['acao'] or {}).get('texto') == 'Atualização', (len(P), GESTOS, r['caminho'][-2:]))
+P.clear(); ROTEIRO[:] = [{'resposta': 'Tocando, senhor.', 'certeza': 0.9}]
+r = pede_stella.conversa('Argus, toca em atualização', 'Início', ['Início'], [], maos_de=None)
+ok('sem as mãos do aparelho (o cômodo da mesa): a ferramenta não age, o cérebro pede o gesto', len(P) == 1 and not GESTOS, (len(P), GESTOS))
+del sys.modules['aparelho']
 _A.lida, _A.hesitou = _lida, _hes
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

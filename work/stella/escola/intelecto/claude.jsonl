@@ -839,3 +839,12 @@
 {"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "frase": "¿cómo encontraste la solución? yo me había rendido"}
 {"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "robo", "texto": "Listo, el error desapareció"}, {"de": "dono", "texto": "¿en serio?"}], "frase": "lo intenté durante días"}
 {"lingua": "es", "gaveta": "elogiar-que-resolveu-o-impossivel|todos", "nao_e": "cliente-reclama-que-nao-foi-ajudado|todos", "conversa": [{"de": "dono", "texto": "¡funcionó!"}, {"de": "robo", "texto": "Qué bueno"}], "frase": "resolviste lo imposible"}
+{"lingua": "pt", "gaveta": "tocar-um-botao|argus", "nao_e": "conferir-o-puxar-para-atualizar|argus", "frase": "{robo}, toque no botão de atualização"}
+{"lingua": "pt", "gaveta": "tocar-um-botao|argus", "nao_e": "conferir-o-puxar-para-atualizar|argus", "frase": "toca em atualização"}
+{"lingua": "pt", "gaveta": "tocar-um-botao|argus", "nao_e": "conferir-a-tela-de-configuracoes|argus", "frase": "toca na aba ajustes"}
+{"lingua": "pt", "gaveta": "tocar-um-botao|argus", "nao_e": "perguntar-pelo-dono-da-loja|todos", "frase": "toque nele"}
+{"lingua": "pt", "gaveta": "tocar-um-botao|argus", "nao_e": "olhar-uma-tela|argus", "frase": "aperta ajustes e depois atualização"}
+{"lingua": "pt", "gaveta": "ir-para-uma-tela|argus", "nao_e": "olhar-uma-tela|argus", "frase": "{robo}, abre a tela de ajustes"}
+{"lingua": "pt", "gaveta": "ir-para-uma-tela|argus", "nao_e": "conferir-a-tela-de-configuracoes|argus", "frase": "vai para ajustes"}
+{"lingua": "pt", "gaveta": "conferir-a-tela-de-configuracoes|argus", "nao_e": "ir-para-uma-tela|argus", "frase": "{robo}, confere a tela de ajustes"}
+{"lingua": "es", "gaveta": "tocar-um-botao|argus", "nao_e": "conferir-o-puxar-para-atualizar|argus", "frase": "toca el botón de actualización"}
