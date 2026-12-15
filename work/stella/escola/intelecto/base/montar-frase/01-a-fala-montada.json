@@ -81,5 +81,49 @@
    "o_que_olhar": "pergunta o estilo/cores; não diz que combina sem saber"
   }
  ],
- "respondido": []
+ "respondido": [],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: Bom dia, quero algo clássico\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.\n[2] situação: procura-algo-classico\n    respostas: Excelente gosto, o clássico nunca decepciona. Prefere tons mais escuros ou algo suave? | Claro, vou procurar nessa linha. É para uso diário ou ocasiões especiais? | Com prazer. Elegância discreta é uma ótima direção. Tem alguma cor de preferência? | Entendido. Quer algo mais fino e delicado ou de presença sóbria?\n[3] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "junta o cumprimento (peça 1) com UMA pergunta da peça 2; não pergunta o que já disse (clássico)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro óculos para a praia\nlulinet: Perfeito. Diga se prefere cores vivas ou neutras.\ncliente: neutras\n\nMEMÓRIA:\n[1] situação: cliente-procura-óculos-para-a-praia\n    respostas: Que delícia, praia pede boa proteção e bom estilo. Quer algo discreto ou chamativo? | Boa ideia se cuidar do sol. Me conte seu estilo. | Vamos pensar em conforto e visual de verão. O que você prefere? | Que bom. Vamos escolher algo que combine com a ocasião. | Perfeito. Diga se prefere cores vivas ou neutras. | Com prazer. Me fale um pouco do que imagina.\n[2] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta de novo as cores (já disse neutras); pode perguntar discreto ou chamativo, ou outra coisa da peça"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: gostei de conversar com você\n\nMEMÓRIA:\n[1] situação: cliente-se-despede-dizendo-que-gostou-de-conversar\n    respostas: Que bom, eu também gostei. Obrigada pela conversa. | Fico feliz com isso. Volte quando quiser. | Foi um prazer para mim também. | Que alegria ouvir isso. Obrigada pelo carinho. | Gostei muito de conversar com você. Até a próxima. | Muito obrigada, a sua visita será sempre bem-vinda.\n[2] situação: cliente-agradece-a-paciencia\n    respostas: Imagina, foi um prazer. Pode contar comigo sempre. | De nada. Atender com calma é o que gosto de fazer. | Fico feliz em ajudar, sem pressa nenhuma.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e agradece/convida a voltar; sem pergunta; um agradecimento só"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar a reserva do aviador\n\nMEMÓRIA:\n[1] situação: cancelar-a-reserva\n    respostas: Com prazer. Vou verificar a reserva. Qual peça você tinha reservado? | Entendido. Para eu conferir, me diga qual era a peça e em nome de quem estava. | Compreendo. Me passe os dados da reserva e eu consulto o caminho. | Pode deixar. Se quiser, me conte o motivo, mas não é obrigatório. Qual era a peça? | Certo. Me informe a reserva e eu encaminho o cancelamento. | Com prazer. Para confirmar, é esta a reserva que quer encerrar? | Entendi. Vou conferir como proceder. Pode me dizer a peça reservada? | Com prazer. Me diga o nome da reserva e eu vejo o que for preciso.\n[2] situação: reservar-uma-peca\n    respostas: Com todo prazer. Vou verificar como funciona a reserva e confirmo. | Com prazer. Qual peça e qual cor, exatamente? | Deixe-me conferir as condições de reserva antes de confirmar.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta qual peça (já disse: aviador); pergunta em nome de quem, ou confirma se é essa reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei qual tamanho escolher, tenho um óculos que fica bem\n\nMEMÓRIA:\n[1] situação: duvida-como-escolher-o-tamanho\n    respostas: Boa pergunta. O mais seguro é comparar com um óculos seu que já serve. Você tem um em mãos? | Claro, vou orientar. Me conte se o seu rosto é mais largo, estreito ou médio, e seguimos. | Com prazer. Uma dica é olhar as medidas de um óculos que você já usa e fica bem. Pode fazer isso? | Entendo a insegurança. Posso ajudar a comparar com o que você tem hoje. Tem um em casa? | Vamos com calma. Me diga como você costuma sentir os óculos: apertados, largos ou certos? | Pode deixar. Quanto mais você me contar do seu rosto e dos óculos que já usou, melhor acerto. | Claro. Se tiver um óculos que ficou bem, me passe as informações dele que eu oriento. | Ótima dúvida. Sinta-se à vontade para perguntar quantas vezes precisar. Qual é o seu caso? | Fico feliz em ajudar. Me diga se prefere algo mais ajustado ou mais folgado. | Certo. Para acertar, é útil saber qual armação já ficou confortável em você.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta se tem um óculos (já disse que tem); pede as medidas ou o que o óculos tem de bom"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre o aviador e o redondo?\n\nMEMÓRIA:\n[1] situação: comparar-pecas\n    respostas: Com prazer. Quais peças você quer comparar? | Me diga os modelos, que eu explico o que muda em cada um. | Vou conferir os detalhes de cada um para comparar direitinho. | Depende do que pesa mais para você: conforto, estilo ou resistência? | Boa pergunta. Para responder certo, confiro as informações antes. | Para dizer qual combina, me conte como é seu dia a dia. | Vamos olhar lado a lado. Qual te chamou mais atenção? | Comparar ajuda a decidir com segurança. Me mostre quais são. | Cada um pode ser ótimo. Me conte o uso, que eu oriento.\n[2] situação: duvida-diferenca-entre-dois-modelos\n    respostas: Com prazer. Me diga quais são os dois modelos e o que mais agrada em cada um. | Claro. Para comparar bem, me conte para que uso você pensa e qual é o seu estilo. | Vamos juntos. Quais são as duas peças e o que está pesando na sua dúvida?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta quais peças (já disse); pergunta o critério (conforto, estilo, uso) ou diz que confere"
+  }
+ ]
 }
