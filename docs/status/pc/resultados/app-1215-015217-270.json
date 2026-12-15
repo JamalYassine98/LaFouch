@@ -1,0 +1,25 @@
+{
+ "id": "app-1215-015217-270",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "0e0bcd5e2d8ff38568bc742705d96158df69d8ff",
+ "ramo": "pc/app/app-1215-015217-270",
+ "pedido_em": "2026-12-15 01:52:17",
+ "comeco": "2026-12-15 01:52:59",
+ "onde": "pc",
+ "argus": [
+  "app-1215-015217-270"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~5 passos que faltam custam aqui 78k a mais; nascer custa 78k",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "app-1215-015217-270": "sonnet"
+ },
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não publiquei no Teste: o sistema pediu uma aprovação que não dá para dar neste modo sem janela. Nada foi publicado, e o app oficial não foi tocado. Para continuar, é preciso liberar o comando que aplica o pacote \"os olhos vivos\". — TÉCNICO: O olho APP rodou o `git fetch` e criou o ramo `olhos-vivos` em `90fd48d20` (v717), como esperado. Parou no passo 4: o `git apply` do patch (e antes o `cp` para `../olhos-vivos.patch`) pediu aprovação. Ele não contornou o bloqueio. Ficou o patch em `.olhos-vivos.patch` na pasta do pedido, sem commit. Faltam:",
+ "fim": "2026-12-15 01:53:58",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
+}
