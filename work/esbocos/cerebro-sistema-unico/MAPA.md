@@ -32,8 +32,8 @@ work/stella/
   robos/                  os robôs; robos/argus/maos = as MÃOS do Argus
   ferramentas/gesto/      o gesto (a expressão do rosto) — a decidir com o dono onde mora
 ```
-No PC: D:\Stella\cerebro\intelecto (o Intelecto que vale) · D:\Stella\escola\intelecto (os treinos) · D:\Stella\ferramentas\intelecto (o python dele) ·
-D:\Stella\ferramentas\voz\aprendizado\aprendido_es.npz (era ouvido_es.npz). Os registros de antes (esboços antigos, falas do dono, status)
+No PC: D:\LaFouch\Stella\cerebro\intelecto (o Intelecto que vale) · D:\LaFouch\Stella\escola\intelecto (os treinos) · D:\LaFouch\Stella\ferramentas\intelecto (o python dele) ·
+D:\LaFouch\Stella\ferramentas\voz\aprendizado\aprendido_es.npz (era ouvido_es.npz). Os registros de antes (esboços antigos, falas do dono, status)
 ficam com os nomes da época: são o histórico do que aconteceu.
 
 ## 1 · COMUNICA (hoje espalhado em 3 lugares)
@@ -197,7 +197,7 @@ porta só · 3 a ficha da escola no SABE · 4 os PLANOS pela guarda (se as sess�
 FEITO · gavetas 1 (14/12): O CASO MORA NA CONVERSA — a fala do robô leva o caso (conversa.lembra caso=, conversa.casos, conversa.julgou;
 aprende.caso/casos lêem e gravam ali); saiu a gravação dupla (o pedido e a resposta iam também a stellaAprendizado/casos). Sem mudar a regra da
 nuvem (stellaMemoria/<robô> já era permitido). A caixa da conversa segue a do aprendizado (aprende._conversa); o momento do caso em milésimos.
-Os 307 casos antigos: junta_casos.py (uma vez, no PC, backup em D:\Stella\central\backup-2026-12-14-casos); o caderno velho FICA até o dono
+Os 307 casos antigos: junta_casos.py (uma vez, no PC, backup em D:\LaFouch\Stella\central\backup-2026-12-14-casos); o caderno velho FICA até o dono
 conferir. Achados para a NUVEM: firestore.stella.rules ainda aceita 'roteador' (virou placar em 13/12) e, depois da conferência, 'casos'.
 As ideias do dono: (1) a escada experimenta DESCER um nível — se não deu conta, aprende ("isso também é informação valiosa"); (2) a porta pelo
 VERBO é remendo puro: pelo contexto (a memória) a Stella deduz a ferramenta; sem ferramenta, aí sim o Argus no PC — vale para TODOS os robôs
@@ -300,7 +300,7 @@ cérebro; recomendação: fica no Intelecto e o circuito passa a mostrá-la lá,
 O RESULTADO DA NOITE (14/12 ~20:40): 3 FEITO — as 160 frases faladas e ouvidas (25 com o Ouvido errando: "abrenstock", "sierva la caja"),
 ouvido.jsonl no treino. 4 FEITO E BARRADO PELA TRAVA — o professor: o Intelecto de hoje pt 66,0% · es 65,8%; bge-m3 55,5% · 55,6%; e5-large
 58,4% · 59,5% (os maiores, SEM treino, acertam menos que o nosso treinado); a destilação com o e5-large (40.000 aulas, 126 min na placa):
-pt 67,0 → 65,2 · es 65,0 → 63,0 — PIOROU, o cérebro ficou com o de hoje (a completa guardada em D:\Stella\escola\intelecto\destila-20261214-1826).
+pt 67,0 → 65,2 · es 65,0 → 63,0 — PIOROU, o cérebro ficou com o de hoje (a completa guardada em D:\LaFouch\Stella\escola\intelecto\destila-20261214-1826).
 Leitura: o professor só ensina onde acerta (70% das aulas, contra 82,7% do de hoje) e puxa a régua para a dele. 5 ESPERA (o Intelecto novo não
 passou). 7 a marca da_voz está nas 11 fichas da memória (conferido no assuntos.jsonl do PC; as 10 "dúvidas" que o PC viu já existiam: elogios
 iguais em fichas de cliente e de dono). PARA O DONO DECIDIR: o próximo método — (a) treinar o próprio motor maior (e5-large) com as aulas, em

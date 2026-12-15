@@ -1,6 +1,6 @@
 # PROVA do pedido "estuda" (pedido-estudar, dono 08/12): o estudo roda o script do projeto (só work/) no commit do main pedido, numa
 # cópia só dos estudos, com o .log ao vivo e o .json do estado; um por vez; a voz vem primeiro; "Stella, para os estudos" para na hora.
-# Tudo numa caixa e num projeto de mentira (git de verdade, em pasta temporária): nunca toca o D:\Stella nem o projeto.
+# Tudo numa caixa e num projeto de mentira (git de verdade, em pasta temporária): nunca toca o D:\LaFouch\Stella nem o projeto.
 import os, sys, json, time, glob, shutil, subprocess, tempfile
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(R, 'central')); import estuda as E

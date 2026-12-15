@@ -138,14 +138,15 @@ def conta(onde): return '%s@%s.iam.gserviceaccount.com' % (CONTA[onde], CASA_NUV
 def firestore(projeto): return 'https://firestore.googleapis.com/v1/projects/%s/databases/(default)/documents' % projeto
 def porta_passe(projeto): return 'https://%s-%s.cloudfunctions.net/stellaPasse' % (REGIAO_NUVEM, projeto)
 
-# ── o PC do dono ── (a caixa e os resultados; D:\Stella, visto do Windows ou do Ubuntu do WSL)
-PC_WIN, PC_WSL = 'D:\\Stella', '/mnt/d/Stella'
+LAFOUCH_WIN, LAFOUCH_WSL = 'D:\\LaFouch', '/mnt/d/LaFouch'   # AS PASTAS DO DONO NO PC, num lugar só (dono 14/12 03:29: "D:\LaFouch <- é nesta pasta
+#   que eu colei todas aquelas outras"; antes soltas em C:\Users\jamal; nomes curtos 14/12 03:45): projeto · apks · chaves · pacotes · backups · Stella
+# ── o PC do dono ── (a caixa e os resultados) A STELLA MORA DENTRO DO LAFOUCH (o dono a moveu em 15/12 00:26; até ali D:\LaFouch\Stella), ao lado do
+# projeto e fora do git dele: D:\LaFouch\Stella, visto do Windows ou do Ubuntu do WSL
+PC_WIN, PC_WSL = LAFOUCH_WIN + '\\Stella', LAFOUCH_WSL + '/Stella'
 def pc_raiz():
     if os.environ.get('STELLA_PC'): return os.environ['STELLA_PC']
     return PC_WIN if os.name == 'nt' else PC_WSL
 def _pc(*m): return os.path.join(pc_raiz(), *m)
-LAFOUCH_WIN, LAFOUCH_WSL = 'D:\\LaFouch', '/mnt/d/LaFouch'   # AS PASTAS DO DONO NO PC, num lugar só (dono 14/12 03:29: "D:\LaFouch <- é nesta pasta
-#   que eu colei todas aquelas outras"; antes soltas em C:\Users\jamal; nomes curtos 14/12 03:45): projeto · apks · chaves · pacotes · backups
 def pc_lafouch(*m):
     if os.environ.get('LF_PC'): return os.path.join(os.environ['LF_PC'], *m)
     return os.path.join(LAFOUCH_WIN if os.name == 'nt' else LAFOUCH_WSL, *m)
@@ -153,16 +154,16 @@ def pc_central(*m): return _pc('central', *m)                       # a caixa: p
 def pc_aprendizado_voz(*m): return _pc('ferramentas', 'voz', 'aprendizado', *m)   # o banco de erros da voz
 def pc_ferramenta(nome, *m): return _pc('ferramentas', nome, *m)    # voz: qwen-tts, dados\vozes-paraguai · gesto: LivePortrait
 MATERIAS = ('intelecto', 'voz')   # as matérias da escola (G2, 14/12): cada uma com a pasta dela (pc_escola) e o python dela (pc_ferramenta)
-def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\Stella\escola\<matéria>
+def pc_escola(*m, materia='voz'):   # A ESCOLA, UM LUGAR SÓ (dono 13/12: "a escola não ia ficar em um só lugar?"): D:\LaFouch\Stella\escola\<matéria>
     # · voz (dono 08/12: os estudos longos na placa do PC): o livro do Common Voice (entonacao\), as melodias, o cache do Whisper — a pasta de
-    #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\Stella\escola\voz (até 13/12: D:\Stella\escola-voz).
+    #   dados dos estudos: ESTUDO_DADOS (o pedido 'estuda' passa); sem ele, D:\LaFouch\Stella\escola\voz (até 13/12: D:\LaFouch\Stella\escola-voz).
     # · intelecto (13/12): os treinos COMPLETOS (precisão cheia) — o material de onde o próximo treino parte (work/stella/escola/treina.py).
     #   O intelecto que a Stella USA não mora aqui: é do cérebro (pc_cerebro, abaixo; dono 14/12 02:10: "o leitor é NO CÉREBRO… a escola é o
     #   material de estudo").
     # Fora do PC (a sessão da nuvem) basta ESTUDO_DADOS=/a/pasta (voz) ou STELLA_INTELECTO (intelecto).
     return os.path.join((os.environ.get('ESTUDO_DADOS') if materia == 'voz' else None) or _pc('escola', materia), *m)
 def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Stella USA para pensar e é grande demais para o projeto — o intelecto
-    # (D:\Stella\cerebro\intelecto: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
+    # (D:\LaFouch\Stella\cerebro\intelecto: a versão que vale, em MEIA precisão, a mesma nota da completa com metade do tamanho). A escola entrega
     # aqui cada treino que melhorou; só a última versão vale. Na nuvem, por enquanto, não há (dono: "depois vemos onde a gente coloca na nuvem").
     return _pc('cerebro', *m)
 PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em cerebro/voz/porta.py)

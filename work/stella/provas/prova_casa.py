@@ -3,7 +3,7 @@ que saia errado" · "copiar exatamente como está; é só o caminho" · pastas v
 A casa (work/stella/casa.py) é a agenda de endereços: o único lugar que sabe onde mora cada coisa, no projeto e no PC.
 O que é CERTO:
   1. A casa responde todos os endereços (raiz, stella, central, memória, provas, ferramentas, robôs e a voz/gesto de cada um,
-     esbocos, kit, obsoletos; e no PC: D:\\Stella com central, aprendizado da voz e as vozes/gestos de cada robô).
+     esbocos, kit, obsoletos; e no PC: D:\\LaFouch\\Stella com central, aprendizado da voz e as vozes/gestos de cada robô).
   2. Todo endereço do projeto que a casa dá EXISTE de verdade.
   3. A casa acha a raiz SUBINDO até encontrar work/stella/casa.py — nunca contando pastas (mudar de lugar não a quebra).
   4. Nenhum arquivo de código fora da casa tem caminho por extenso do lugar velho (work/argus/…) nem conta pastas até a raiz.
@@ -70,8 +70,8 @@ else:
     _und = [l.replace(RAIZ + os.sep, '') for l in _pf.stdout.splitlines() if 'undefined name' in l]
     caso('4 nenhum nome usado sem estar definido (%d%s)' % (len(_und), (': ' + '; '.join(_und[:3])) if _und else ''), not _und)
 _t = tempfile.mkdtemp(); _sh.copy(os.path.join(RAIZ, 'work', 'stella', 'casa.py'), _t)
-_r = _sp.run([sys.executable, os.path.join(_t, 'casa.py'), 'pc_central'], capture_output=True, text=True, env=dict(os.environ, STELLA_PC='D:\\Stella'))
-caso('4 a casa sozinha (fora do projeto) responde o PC', _r.returncode == 0 and _r.stdout.strip().startswith('D:\\Stella') and 'central' in _r.stdout); _sh.rmtree(_t)
+_r = _sp.run([sys.executable, os.path.join(_t, 'casa.py'), 'pc_central'], capture_output=True, text=True, env=dict(os.environ, STELLA_PC='D:\\LaFouch\\Stella'))
+caso('4 a casa sozinha (fora do projeto) responde o PC', _r.returncode == 0 and _r.stdout.strip().startswith('D:\\LaFouch\\Stella') and 'central' in _r.stdout); _sh.rmtree(_t)
 conta = [f for f in vivos if f.startswith(('work/', 'tools/')) and f.endswith(('.py', '.pyw')) and not f.endswith('stella/casa.py') and os.path.exists(os.path.join(RAIZ, f))
          and re.search(r'\b(R|R0|_R|RAIZ|ROOT|raiz)\s*=\s*os\.path\.dirname\(os\.path\.dirname\(', open(os.path.join(RAIZ, f), encoding='utf-8', errors='replace').read())]
 caso('4 ninguém conta pastas até a raiz (%d)' % len(conta), not conta)

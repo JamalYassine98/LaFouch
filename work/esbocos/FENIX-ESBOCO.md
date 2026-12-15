@@ -106,9 +106,9 @@ A ORDEM (proposta 11:56, um por vez, mostrar ao dono antes do próximo):
 ## ONDE PARAMOS — 14/12/2026 manhã (a sessão da REESTRUTURAÇÃO, ESBOCO): O INTELECTO LIGADO NA CONVERSA (parte C)
 Plano: work/esbocos/cerebro-sistema-unico/MAPA.md (partes A…H; o método: para cada passo, estudar o arquivo e a gaveta, procurar o que já
 existe, mostrar ao dono, backup, testar na mesa com frases novas). FEITO hoje: A (a escada sem o ramo argus) · gavetas 1–2 (o caso na
-conversa; placar.anota) · D (a descida pela escada) · E(a)(b) (as ferramentas no caderno; confere_tela) · pastas: D:\Stella = arquivo ·
+conversa; placar.anota) · D (a descida pela escada) · E(a)(b) (as ferramentas no caderno; confere_tela) · pastas: D:\LaFouch\Stella = arquivo ·
 central · cerebro · escola (voz, intelecto) · ferramentas · robos; D:\LaFouch = projeto · apks · chaves · pacotes · backups (casa.pc_lafouch).
-PARTE C (aprovada 04:11) FEITA E TESTADA NA MESA: o intelecto treinado (meia + gavetas + regua.json em D:\Stella\cerebro\intelecto) roda no
+PARTE C (aprovada 04:11) FEITA E TESTADA NA MESA: o intelecto treinado (meia + gavetas + regua.json em D:\LaFouch\Stella\cerebro\intelecto) roda no
 PROCESSADOR dentro da conversa (o torch-cpu e o sentence-transformers no /home/jamal/.argus/venv); a memória pergunta a ele primeiro
 (aprende._do_intelecto); a régua da dúvida (pt 38,4 certo · 4,8 errado · 56,8 dúvida); o "para quem" nas gavetas (casa.VE_O_CLIENTE); o
 registro diz o que o intelecto fez (intelecto.ultima()); a COLHEITA ENTROU NA MEMÓRIA VIVA (07:02, pelo dono à mão: 9.285 fichas, 96.676 lições;
@@ -122,7 +122,7 @@ C:\Users\jamal\LaFouch-status — analisar; (5) o retrato de Ajustes desatualiza
 
 ## ONDE PARAMOS — 14/12/2026 (a 5ª fênix): APERFEIÇOAR O INTELECTO "O QUANTO ANTES" (dono 14/12)
 FEITO 14/12 03:1x · O INTELECTO NO PC (decisão do dono 02:10–02:26; parte B): enviado pela conversa e posto pelo dono, sha256 conferido no PC:
-D:\Stella\escola\intelecto = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\Stella\cerebro\intelecto = a MEIA (f1ab652fc848df53…,
+D:\LaFouch\Stella\escola\intelecto = a COMPLETA (762d967591248c5b…, 1.112.197.096 bytes) · D:\LaFouch\Stella\cerebro\intelecto = a MEIA (f1ab652fc848df53…,
 556.109.672 bytes) + gavetas-pt.npz e gavetas-es.npz. NÃO está ligado (parte C é da sessão da reestruturação). Nada foi ao GitHub (público).
 A outra sessão arrumou a escola (13/12): o material em work/stella/escola/intelecto/colheita, o treino em work/stella/escola/treina.py, a
 prova em work/stella/escola/medir.py (medir.separa = a separação única). CONFERIDO no lugar novo (14/12): medir.py = 30,2 · 8,7 · 17,6
@@ -146,8 +146,8 @@ Medidas (frases nunca vistas, qualquer certa vale): intelecto de hoje ~41% · ba
 O modelo final está na pasta de rascunho da sessão da nuvem (treino-es-20261213-1957; some em até 30 dias) — NÃO ligado no intelecto.
 O dono definiu (13/12): a ESCOLA forma as ferramentas; a MEMÓRIA guarda o que a Stella sabe. Ele vai reestruturar o cérebro inteiro (outra
 sessão): o sistema da escola está escrito em stella-ferramentas/ESBOCO.md ("A ESCOLA HOJE, PEÇA POR PEÇA"); avisar se algo quebrar.
-A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'intelecto') = D:\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
-D:\Stella\escola-voz MOVIDA para D:\Stella\escola\voz (14/12 02:58, ESBOCO pela ponte do dono: só troca de nome no mesmo disco, 15 itens e 25 subitens iguais antes/depois); D:\Stella\cerebro criada (vazia, espera o intelecto).
+A ESCOLA NUM LUGAR SÓ NO PC: casa.pc_escola(materia='voz'|'intelecto') = D:\LaFouch\Stella\escola\<matéria>; casa.PC_MODELOS = D:\huggingface. A pasta
+D:\LaFouch\Stella\escola-voz MOVIDA para D:\LaFouch\Stella\escola\voz (14/12 02:58, ESBOCO pela ponte do dono: só troca de nome no mesmo disco, 15 itens e 25 subitens iguais antes/depois); D:\LaFouch\Stella\cerebro criada (vazia, espera o intelecto).
 ABERTO (o dono decide): um lugar fixo para o modelo treinado · ligar o modelo no intelecto · a colheita na memória da nuvem.
 ATENÇÃO: nesta máquina da nuvem, o que roda em segundo plano morre quando a conversa para — acompanhar o treino sem encerrar a vez.
 
@@ -228,15 +228,15 @@ Ler as duas por inteiro ANTES de propor qualquer coisa.
   a madrugada (o dia do sistema vira às 21:00 daqui e ele não pergunta de novo); o estudo exige três lições idênticas (108 itens caíram);
   a lista do estudo se refaz dos casos (limpar não dura); frases de voz gravadas em dobro e uma descartada; o Argus disse "estou na nuvem"
   com o PC ligado, não sabe a hora e chamou a sessão PC duas vezes sozinho.
-- O acesso desta sessão: a pasta `D:\Stella` com escrita e `~/LaFouch` só leitura; a mesa pela chave do Cofre.
+- O acesso desta sessão: a pasta `D:\LaFouch\Stella` com escrita e `~/LaFouch` só leitura; a mesa pela chave do Cofre.
 
 ## PARA SE LIGAR
 - `CLAUDE.md` inteiro; `python3 tools/status.py ler ESBOCO` a cada pedido; `comeco` antes de mexer; `fim` ao terminar.
 - A chave da mesa está só na tarefa agendada "Cofre da Mesa — ESBOCO" (nunca no projeto, no chat ou em arquivo). A do ElevenLabs não foi
   herdada: se precisar, pedir ao dono, com o teto que ele disser.
-- O PC: a sessão de 11/12 só tinha `D:\Stella\central`, e só para LEITURA (por isso foi lenta: pedia tudo por `status.py pede-pc`).
-  Pedir ao dono, logo no começo, a pasta `D:\Stella` com escrita. Pedidos ao PC = arquivos JSON em `D:\Stella\central\pedidos\`;
-  respostas em `D:\Stella\central\resultados\`.
+- O PC: a sessão de 11/12 só tinha `D:\LaFouch\Stella\central`, e só para LEITURA (por isso foi lenta: pedia tudo por `status.py pede-pc`).
+  Pedir ao dono, logo no começo, a pasta `D:\LaFouch\Stella` com escrita. Pedidos ao PC = arquivos JSON em `D:\LaFouch\Stella\central\pedidos\`;
+  respostas em `D:\LaFouch\Stella\central\resultados\`.
 - Não existe sessão NUVEM hoje: o dono liberou a ESBOCO para a regra de teste do banco de falas ("eu te libero") — só isso.
 
 ## O QUE ESTÁ NO PROJETO (main) DESDE 11/12

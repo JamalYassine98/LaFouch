@@ -4,7 +4,7 @@ title Instalar o Argus de plantao
 rem ARGUS - instalador do plantao (Fase A5, aprovada pelo dono 02/12 00:59). Dois cliques: instala o Argus novo no Ubuntu (WSL),
 rem poe o icone ao lado do relogio e faz ele ligar junto com o Windows (pasta Inicializar). Nao pede nenhuma senha nem chave.
 set "AQUI=%~dp0"
-rem a caixa de entrada e a Central do PC: o endereco vem da casa da Stella (casa.py, um lugar so: D:\Stella\central)
+rem a caixa de entrada e a Central do PC: o endereco vem da casa da Stella (casa.py, um lugar so: D:\LaFouch\Stella\central)
 set "PY="
 where py >nul 2>nul && set "PY=py -3"
 if not defined PY (where python >nul 2>nul && set "PY=python")

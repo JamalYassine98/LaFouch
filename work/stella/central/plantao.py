@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Pega o pedido, confere com a força do PC (os olhos em paralelo da fila) e devolve o RESULTADO na mesma caixa. PC desligado ou
 # pausado = o pedido espera. Pausar/continuar: o escudinho ao lado do relógio (central/stella.pyw) escreve/apaga a pausa na caixa.
 #
-# A CAIXA é a Central do PC (casa.pc_central(): D:\Stella\central): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
+# A CAIXA é a Central do PC (casa.pc_central(): D:\LaFouch\Stella\central): as sessões que chegam ao PC (a ponte do app do Claude) deixam o
 # pedido ali, e o dono também (ícone: "Conferir o app agora"). A caixa na NUVEM DE TESTES (aprovada 00:59, para a Sala e o celular)
 # precisa das regras do Firestore, que são da sessão NUVEM (regra 1b) — quando ela existir, esta pasta vira só a cópia local.
 #

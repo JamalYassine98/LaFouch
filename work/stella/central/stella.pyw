@@ -20,7 +20,7 @@ import os, sys, json, time, shutil, subprocess, threading
 _aqui = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [_aqui, os.path.dirname(_aqui)]   # a oficial leva as peças junto; no projeto a casa mora um andar acima
 import saude as S, casa   # o mesmo juízo do plantão e a mesma casa (o instalar copia as duas)
 
-CAIXA = casa.pc_central()          # a Central do PC (D:\Stella\central): o endereço vem da casa, um lugar só
+CAIXA = casa.pc_central()          # a Central do PC (D:\LaFouch\Stella\central): o endereço vem da casa, um lugar só
 PAUSA = os.path.join(CAIXA, 'pausa.json')
 ESTADO = os.path.join(CAIXA, 'estado.json')
 SEM_JANELA = 0x08000000            # CREATE_NO_WINDOW: o wsl.exe roda sem janela

@@ -1,4 +1,4 @@
-# O TESTE DO ARGUS — ANTES da arrumação (13/12 16:24–16:27, na mesa, no app do dono v705; o registro: D:\Stella\central\ponte.log)
+# O TESTE DO ARGUS — ANTES da arrumação (13/12 16:24–16:27, na mesa, no app do dono v705; o registro: D:\LaFouch\Stella\central\ponte.log)
 Cada parte da arrumação repete estas frases e compara o CAMINHO (a escada) e a resposta.
 | frase | caminho antes |
 |---|---|

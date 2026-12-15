@@ -21,7 +21,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, sys, json, time, shutil, tempfile, subprocess, importlib, importlib.machinery
 sys.dont_write_bytecode = True   # a prova não deixa rastro (__pycache__) no projeto
 # a prova NUNCA toca a Central de verdade do PC (caso real de 05/12 15:05: rodada no PC, ela apagou a pausa.json de verdade porque
-# o escudinho pega o endereço da casa — D:\Stella\central — e a prova só trocava a caixa e o estado). Todo endereço do PC vira de mentira:
+# o escudinho pega o endereço da casa — D:\LaFouch\Stella\central — e a prova só trocava a caixa e o estado). Todo endereço do PC vira de mentira:
 PC_DE_MENTIRA = tempfile.mkdtemp(prefix='prova_pc_'); os.environ['STELLA_PC'] = PC_DE_MENTIRA
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = casa.raiz()
 PL = casa.central()
