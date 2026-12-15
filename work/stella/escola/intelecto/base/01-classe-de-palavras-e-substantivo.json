@@ -1,0 +1,196 @@
+{
+ "_sobre": "A BASE LINGUÍSTICA do Intelecto, PELA RAIZ (dono 15/12 07:45–07:47: \"pesquise os materiais que permitem desenvolver o significado dos conceitos… os fundamentos pela raiz\"; \"recomendo refazer desde a aula 1\"). CADA AULA É UM CONCEITO, definido pelos três lados de sempre (a forma, a função, o sentido) e depois aplicado à frase. A ORDEM é a das gramáticas: as classes de palavras, uma por aula (substantivo, artigo, adjetivo, numeral, pronome, verbo, advérbio, preposição, conjunção, interjeição); depois a oração (sujeito, predicado, complementos); depois os tipos de frase e o vocativo. FONTES (lidas pelo professor, escritas com as palavras dele): a Nomenclatura Gramatical Brasileira (Portaria nº 36, de 28/01/1959: os nomes e a ordem das classes) e as gramáticas brasileiras de referência; para o espanhol, o Glosario de términos gramaticales (RAE e ASALE, 2019: https://www.rae.es/gtg — \"clase de palabras\": os três critérios; \"nombre\") e a Nueva gramática básica (https://www.rae.es/gramática-básica/). COMO O PROFESSOR RESPONDE A UMA DÚVIDA: a resposta entra À PARTE, em \"respondido\", só sobre aquele caso — NUNCA reescrevendo a definição que já levou a respostas certas (o erro de 15/12: as regras 6 e 7 da aula antiga).",
+ "aula": "a classe de palavras e o substantivo",
+ "livro": "A CLASSE DE PALAVRAS (português do Brasil e espanhol da América Latina)\nToda palavra de uma frase pertence a uma classe. Uma classe de palavras é um grupo de palavras que se comportam do mesmo modo na frase. Reconhece-se a classe de uma palavra por três lados, sempre os mesmos:\n- a FORMA: como a palavra varia (ou se não varia);\n- a FUNÇÃO: o lugar que ela ocupa na frase e com que outras palavras se combina;\n- o SENTIDO: o tipo de coisa que ela quer dizer.\nUma palavra só é de uma classe quando os três lados concordam. Esta aula ensina a primeira classe: o substantivo.\n\nO SUBSTANTIVO (português do Brasil)\nSubstantivo é a classe de palavras usada para dar nome a seres, objetos, lugares, fenômenos, ações, sentimentos e ideias, reais ou imaginários.\n- SENTIDO: o substantivo NOMEIA. Nomeia uma pessoa ou um ser (cliente, Argus), um objeto (óculos, lente, armação), um lugar (loja, tela), um fenômeno (chuva), uma ação vista como coisa (entrega, venda, ajuste), um sentimento (alegria), uma ideia (preço, prazo).\n- FORMA: o substantivo tem gênero (masculino ou feminino) e número (singular ou plural): o cliente, a cliente, os clientes; a lente, as lentes.\n- FUNÇÃO: o substantivo aceita um artigo antes dele (o, a, os, as, um, uma): \"a entrega\", \"um óculos\", \"os Ajustes\". É a palavra principal do grupo que o artigo, o adjetivo e o numeral acompanham: em \"duas armações bonitas\", a palavra principal é \"armações\".\n- O substantivo PRÓPRIO é o nome particular de um ser, de um lugar ou de uma coisa, escrito com letra maiúscula: Argus, Titan, Lulinet, Ajustes (o nome de uma tela). O substantivo COMUM nomeia qualquer ser da mesma espécie: cliente, tela, óculos.\n- Depois de \"de\" que especifica outro substantivo também vem substantivo: em \"modelos de sol\", \"modelos\" e \"sol\" são dois substantivos.\n\nEL SUSTANTIVO (español de América Latina)\nEl sustantivo (o nombre) es la clase de palabras que se usa para nombrar seres, objetos, lugares, fenómenos, acciones, sentimientos e ideas, reales o imaginarios.\n- SENTIDO: el sustantivo NOMBRA: una persona o un ser (cliente, Argus), un objeto (anteojos, lente, armazón), un lugar (tienda, pantalla), una acción vista como cosa (entrega, venta, ajuste), un sentimiento (alegría), una idea (precio, plazo).\n- FORMA: el sustantivo tiene género (masculino o femenino) y número (singular o plural): el cliente, la clienta, los clientes.\n- FUNCIÓN: el sustantivo acepta un artículo delante (el, la, los, las, un, una): \"la entrega\", \"unos anteojos\". Es la palabra principal del grupo al que acompañan el artículo, el adjetivo y el numeral: en \"dos armazones lindos\", la palabra principal es \"armazones\".\n- El sustantivo PROPIO es el nombre particular de un ser, de un lugar o de una cosa, con mayúscula: Argus, Titan, Lulinet. El sustantivo COMÚN nombra a cualquier ser de la misma especie: cliente, pantalla, anteojos.\n- Después de \"de\" que especifica a otro sustantivo también va un sustantivo: en \"modelos de sol\", \"modelos\" y \"sol\" son dos sustantivos.",
+ "pedido": "Aplique a definição de substantivo à frase. Em \"substantivos\": copie, na ordem em que aparecem, todas as palavras da frase que são substantivos, uma palavra por item, como estão escritas; se a frase não tem nenhum substantivo, deixe a lista vazia. Em \"duvida\": se a definição decide, deixe \"\"; se não decide sobre alguma palavra, escreva qual palavra e o que faltou saber.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "substantivos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "substantivos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 30
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Argus, toque em Ajustes",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "Argus",
+     "Ajustes"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a entrega atrasou",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "entrega"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu quero óculos polarizado",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "óculos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o cliente comprou duas armações ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "cliente",
+     "armações"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me mostra os modelos de sol",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "modelos",
+     "sol"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a alegria da cliente foi grande",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "alegria",
+     "cliente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "chegou cedo hoje",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso conferir o caixa",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "caixa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, abrí la pantalla de ajustes",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "Argus",
+     "pantalla",
+     "ajustes"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido llegó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "pedido"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero anteojos polarizados",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "anteojos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta compró dos armazones",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "clienta",
+     "armazones"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostrame los modelos de sol",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "modelos",
+     "sol"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llegó temprano hoy",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito revisar la caja",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "caja"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la alegría del cliente fue grande",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "alegría",
+     "cliente"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": []
+}

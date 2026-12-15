@@ -387,7 +387,7 @@ def _gerador_ligado(log=print, porta=8137):
 def aula(nome='', log=print):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA (a metodologia nova, dono 15/12 07:21–07:30: "o método é você mesmo explicar sendo o professor";
     "primeiro você vai colocar as informações dentro dele — depois ele ao rodar na placa… terá um teste com o gabarito. Se ele tiver dúvidas
-    responda"; "faça rodadas pequenas"). As aulas moram em escola/intelecto/base/NN-<nome>.json, escritas pelo professor: o LIVRO (as regras da
+    responda"; "faça rodadas pequenas"; 07:45–07:47: PELA RAIZ — cada aula é um conceito, pelos três lados: a forma, a função, o sentido). As aulas moram em escola/intelecto/base/NN-<nome>.json, escritas pelo professor: o LIVRO (as regras da
     língua — português do Brasil e espanhol da América Latina), o PEDIDO, o FORMULÁRIO e a PROVA com o gabarito. LIVRO ABERTO: o gerador
     carrega os livros de todas as aulas até esta e faz a prova DESTA; no formulário ele pode dizer a DÚVIDA em vez de chutar. O resultado
     (a nota pelo gabarito, cada resposta e as dúvidas) fica na pasta do candidato, para o professor responder antes da rodada seguinte.
@@ -395,9 +395,10 @@ def aula(nome='', log=print):
     A = sorted(glob.glob(casa.escola('intelecto', 'base', '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
-    livro = '\n\n'.join(x['livro'] for x in L) + '\n\n' + a['pedido']
+    livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']   # a resposta a uma dúvida entra À PARTE, depois do livro da aula — a definição não é reescrita
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
-    igual = lambda x, y: bool(limpa(x)) if y == '*' else limpa(x) == limpa(y)   # "*" no gabarito = ele tem de DIZER alguma coisa (a dúvida que a regra manda declarar)
+    igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
+                          else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa (a dúvida que a regra manda declarar)
     R = []
     with _gerador_ligado(log) as anota:
         anota(livro, 'bom dia', a['formulario'], 80)   # a 1ª leitura esquenta (o livro fica lido: cache_prompt)
