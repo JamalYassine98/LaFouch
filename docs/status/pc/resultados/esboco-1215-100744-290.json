@@ -8,15 +8,20 @@
  "comeco": "2026-12-15 10:09:28",
  "onde": "pc",
  "argus": [
-  "esboco-1215-100744-290"
+  "esboco-1215-100744-290",
+  "esboco-1215-100938-310"
  ],
  "continua": "c54e9c72-6709-4df1-851b-2ed2bd953fb4",
  "sessao": "continua (2 vezes nesta conversa)",
  "modelo": "opus",
  "peso": "muito",
  "motores": {
-  "esboco-1215-100744-290": "opus"
+  "esboco-1215-100744-290": "opus",
+  "esboco-1215-100938-310": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: \"Traço\" é o nome que você aprovou para o olho Esboço do Argus. A câmera dele é o quadro desse olho na sala do Argus, onde aparece o vídeo ao vivo do aparelho dele, e tocar nela amplia a imagem. — TÉCNICO: o olho ESBOCO (opus) leu tudo e não mudou nada. Ele tirou a resposta destes lugares: a lista OLHOS_NOMES em work/stella/casa.py:50, aprovada em 15/12 02:25; work/esbocos/olhos-vivos/ESBOCO.md:9-12 (a câmera em vídeo, v718); work/stella/memoria/planos/argus.md:411 e :440; docs/APP-MAPA.md:40. O comando para abrir o aparelho é `olho.py ESBOCO olha`, mas ninguém o rodou, então a câmera não foi ligada de verdade. Conferência: passou (confere.py, opus).",
+ "fim": "2026-12-15 10:11:45",
+ "conferencia": "nada a conferir além da fonte"
 }
