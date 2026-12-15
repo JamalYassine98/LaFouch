@@ -4,6 +4,8 @@ Pedido do dono, 15/12 14:40: "em vez de remendar cada erro, formule um formulár
 
 Fontes (todas conferidas nesta sessão): o estudo de atendimento de luxo (Ritz-Carlton, 15/12) · docs/APP-MAPA.md "Comunicação entre os robôs" (Titan→Lulinet) · work/stella/robos/COMO-SAO-OS-ROBOS.md · work/stella/memoria/conhecimentos/06-loja.md (clientes sempre pela API) · decisão da escada do atendimento (12/12: memória, depois Groq, Haiku, Sonnet) · o esboço do atendente do site (v94, 28/11) · as palavras do dono de 15/12 (conversa do aviador, cancelamento, desconto, memória do cliente) · os resultados das aulas de hoje.
 
+JÁ EXISTIAM e valem junto com este arquivo (não repetir aqui): `work/stella/robos/lulinet/identidade/PERSONALIDADE-LULINET.md` e a da Laulinet (quem ela é, como fala, o que nunca faz), `work/ideias/16-padrao-luxo/VOZ-LAFOUCH.md` (a voz da loja), `work/stella/robos/COMO-SAO-OS-ROBOS.md`. Este arquivo acrescenta só o que faltava: o formulário por campo e o método de ensino. A Parte 1 resume os padrões que vão virar critério de prova.
+
 ## PARTE 1 — O que é um bom atendimento (os 10 padrões, a régua de toda fala)
 
 1. **Acolher:** cumprimento de volta, com calor; pelo nome quando a cliente está logada.
@@ -73,6 +75,23 @@ Regra de ouro (nova, nascida dos erros de hoje): **o material vem antes da aula.
 | Conferência | 13 | não feita | os 10 padrões como checklist | professor |
 
 Para cada aula, sempre: (1) sondagem; (2) o critério fixado ANTES da prova; (3) o livro traz o que a prova cobra; (4) um pedido curto; (5) prova com frases novas da colheita; (6) a nota é minha, por leitura (o programa é só filtro); (7) dúvida declarada = resposta à parte e prova nova; (8) paralela com outras frases; (9) não se avança enquanto não passar. Nunca ensinar o gabarito. Teste final: conversas inteiras da colheita, turno a turno, lidas por mim com os 10 padrões.
+
+## O "precisa de" — RASCUNHO para o dono confirmar (campo 5; levantado em 15/12)
+Marcado (L) = o que as falas da colheita já pedem; (S) = suposição minha, confirmar.
+| Situação | Precisa de |
+|---|---|
+| trocar o pedido (cor ou modelo) | (L) o número do pedido e o que quer no lugar |
+| entrega / frete | (S) o bairro (o seu exemplo da aula 3) |
+| cancelar a reserva | (L) qual peça e em nome de quem |
+| reservar uma peça | (L) qual peça e por quanto tempo |
+| defeito | (L) o modelo e o que apresentou |
+| dúvida de tamanho | (L) um óculos que já serve, ou o formato do rosto |
+| provar antes | (L) qual modelo |
+| comparar peças | (L) quais peças, ou o critério (conforto, estilo, uso) |
+| procurar clássico, praia, cor | (L) nada é obrigatório; ajuda saber a cor ou a ocasião |
+| comprar a armação | (S) qual armação |
+| lente para ler | (S) o grau |
+| despedida | nada |
 
 ## PARTE 6 — O que só o dono define (lista curta)
 
