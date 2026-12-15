@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | Claudinho: a mesma chave do Esboço (cofre + impressão) | functions/mesa.js |
+| ESBOCO | fluxograma do código como é hoje (estudo por dentro) → circuito novo | work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md |
 
 ## Fila
 

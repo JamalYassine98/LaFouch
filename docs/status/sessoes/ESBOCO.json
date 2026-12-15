@@ -1,8 +1,8 @@
 {
  "nome": "ESBOCO",
- "agora": "Claudinho: a mesma chave do Esboço (cofre + impressão)",
+ "agora": "fluxograma do código como é hoje (estudo por dentro) → circuito novo",
  "arquivos": [
-  "functions/mesa.js"
+  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
  ],
  "ultimas": [
   {
@@ -46,7 +46,7 @@
    "r": "o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele"
   }
  ],
- "leu": 1797352139.2954588,
+ "leu": 1797356866.867083,
  "bateria": {
   "C": 0,
   "N": null,
