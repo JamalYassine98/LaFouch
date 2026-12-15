@@ -153,5 +153,707 @@
     "assunto": "*"
    }
   }
+ ],
+ "paralela3": [
+  {
+   "frase": "CONVERSA:\ncliente: quero ver óculos de grau para criança\nrobô: Para qual idade?\ncliente: sete anos",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver óculos de grau para criança\nrobô: Para qual idade?\ncliente: vocês abrem no domingo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu óculos caiu e entortou\nrobô: Pode trazer à loja que ajustamos.\ncliente: tem custo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu óculos caiu e entortou\nrobô: Pode trazer à loja que ajustamos.\ncliente: tem armação vermelha?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês parcelam?\nrobô: Parcelamos em até 6 vezes no cartão.\ncliente: e no débito?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês parcelam?\nrobô: Parcelamos em até 6 vezes no cartão.\ncliente: qual o endereço da loja?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria lente anti-reflexo\nrobô: Temos sim. Para qual armação?\ncliente: a que comprei semana passada",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria lente anti-reflexo\nrobô: Temos sim. Para qual armação?\ncliente: vocês vendem estojo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto custa o exame de vista?\nrobô: O exame é gratuito na compra dos óculos.\ncliente: e se eu não comprar?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto custa o exame de vista?\nrobô: O exame é gratuito na compra dos óculos.\ncliente: tem lente transitions?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: perdi o parafuso da haste\nrobô: Traga o óculos que trocamos.\ncliente: hoje mesmo posso?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: perdi o parafuso da haste\nrobô: Traga o óculos que trocamos.\ncliente: vocês vendem lente de contato?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de óculos de sol polarizado\nrobô: Temos vários. Prefere quadrado ou redondo?\ncliente: redondo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso de óculos de sol polarizado\nrobô: Temos vários. Prefere quadrado ou redondo?\ncliente: quanto demora o grau?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu pedido ainda não chegou\nrobô: Qual é o número do pedido?\ncliente: 8812",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu pedido ainda não chegou\nrobô: Qual é o número do pedido?\ncliente: posso pagar com pix?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês fazem armação sob medida?\nrobô: Não fazemos, mas ajustamos.\ncliente: ajusta como?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês fazem armação sob medida?\nrobô: Não fazemos, mas ajustamos.\ncliente: tem promoção hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual o prazo para ficar pronto?\nrobô: Em média cinco dias úteis.\ncliente: e se for urgente?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual o prazo para ficar pronto?\nrobô: Em média cinco dias úteis.\ncliente: vocês aceitam cartão?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, como está o app?\nrobô: Sem erros, senhor.\ndono: e o site?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, como está o app?\nrobô: Sem erros, senhor.\ndono: Titan, quanto vendeu hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quantas armações temos em estoque?\nrobô: São 412, senhor.\ndono: e de lentes?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quantas armações temos em estoque?\nrobô: São 412, senhor.\ndono: Argus, confere o site",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quais pedidos estão atrasados?\nrobô: Três, senhor: 4410, 4415 e 4421.\ndono: manda aviso para eles",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quais pedidos estão atrasados?\nrobô: Três, senhor: 4410, 4415 e 4421.\ndono: Titan, quanto entrou esta semana?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, qual o lucro do mês?\nrobô: G$ 8.300.000, senhor.\ndono: e do mês passado?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, qual o lucro do mês?\nrobô: G$ 8.300.000, senhor.\ndono: Semp, tem pedido novo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Elia, qual o versículo de hoje?\nrobô: Salmo 23, senhor.\ndono: lê para mim",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Elia, qual o versículo de hoje?\nrobô: Salmo 23, senhor.\ndono: Argus, publica no teste",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, publica a versão no teste\nrobô: Publicada, senhor.\ndono: confere se abriu",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, publica a versão no teste\nrobô: Publicada, senhor.\ndono: Titan, qual o ticket médio?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quantos clientes novos hoje?\nrobô: Cinco, senhor.\ndono: e na semana?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, quantos clientes novos hoje?\nrobô: Cinco, senhor.\ndono: Elia, me ensina um versículo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto gastamos com frete?\nrobô: G$ 640.000 no mês, senhor.\ndono: e com embalagem?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto gastamos com frete?\nrobô: G$ 640.000 no mês, senhor.\ndono: Semp, confere o estoque de estojos",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, qual a versão do app?\nrobô: v642, senhor.\ndono: e a do site?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, qual a versão do app?\nrobô: v642, senhor.\ndono: Elia, bom dia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, lista os pedidos de hoje\nrobô: São 9, senhor.\ndono: só os pagos",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, lista os pedidos de hoje\nrobô: São 9, senhor.\ndono: Titan, fecha o caixa",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendemos em lentes?\nrobô: G$ 3.100.000 no mês.\ndono: e em armações?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendemos em lentes?\nrobô: G$ 3.100.000 no mês.\ndono: Argus, tem algum erro novo?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Lulinet, como foi o atendimento hoje?\nrobô: Doze conversas, senhor.\ndono: quantas viraram venda?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Lulinet, como foi o atendimento hoje?\nrobô: Doze conversas, senhor.\ndono: Semp, quantas armações restam?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Elia, me ajuda a orar\nrobô: Claro, senhor. Quer orar por quê?\ndono: pela loja",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Elia, me ajuda a orar\nrobô: Claro, senhor. Quer orar por quê?\ndono: Titan, quanto vendeu ontem?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: bom dia, tem lente progressiva?\nrobô: Temos sim. Já usa progressiva?\ncliente: não, é a primeira vez",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: bom dia, tem lente progressiva?\nrobô: Temos sim. Já usa progressiva?\ncliente: onde fica a loja?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero devolver meu óculos\nrobô: Sinto muito. Qual o motivo?\ncliente: não gostei da cor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero devolver meu óculos\nrobô: Sinto muito. Qual o motivo?\ncliente: vocês têm cartão presente?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação para rosto largo?\nrobô: Temos. Prefere metal ou acetato?\ncliente: acetato",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação para rosto largo?\nrobô: Temos. Prefere metal ou acetato?\ncliente: fazem entrega em Lambaré?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o óculos do meu pai quebrou\nrobô: Posso ajudar. Quebrou onde?\ncliente: na ponte",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o óculos do meu pai quebrou\nrobô: Posso ajudar. Quebrou onde?\ncliente: vocês vendem lenço de limpeza?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um óculos de leitura\nrobô: Claro. Já tem o grau?\ncliente: tenho a receita",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um óculos de leitura\nrobô: Claro. Já tem o grau?\ncliente: quanto custa o frete?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês têm lente fotossensível?\nrobô: Temos. Para grau?\ncliente: sim, 2.00",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês têm lente fotossensível?\nrobô: Temos. Para grau?\ncliente: quando abrem amanhã?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero comprar um presente\nrobô: Que bom. É para quem?\ncliente: para minha mãe",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero comprar um presente\nrobô: Que bom. É para quem?\ncliente: vocês parcelam?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha lente soltou\nrobô: Pode trazer que colocamos.\ncliente: agora?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha lente soltou\nrobô: Pode trazer que colocamos.\ncliente: tem óculos infantil?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual o preço da armação fina?\nrobô: Depende do modelo. Prefere dourada ou preta?\ncliente: preta",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual o preço da armação fina?\nrobô: Depende do modelo. Prefere dourada ou preta?\ncliente: posso retirar na loja?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar a lente\nrobô: Claro. Qual o motivo?\ncliente: o grau mudou",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar a lente\nrobô: Claro. Qual o motivo?\ncliente: vocês aceitam pix?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso do óculos para segunda\nrobô: Vamos ver o prazo. É grau ou sol?\ncliente: grau",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso do óculos para segunda\nrobô: Vamos ver o prazo. É grau ou sol?\ncliente: vocês têm lentes de contato?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação para esporte?\nrobô: Temos. Para qual esporte?\ncliente: corrida",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação para esporte?\nrobô: Temos. Para qual esporte?\ncliente: qual o horário de sábado?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria fazer o exame\nrobô: Claro. Qual dia prefere?\ncliente: quinta",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria fazer o exame\nrobô: Claro. Qual dia prefere?\ncliente: tem armação verde?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como cuido da lente?\nrobô: Limpe com flanela e água.\ncliente: posso usar álcool?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como cuido da lente?\nrobô: Limpe com flanela e água.\ncliente: quanto custa a lente de contato?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu pedido veio errado\nrobô: Sinto muito. O que veio errado?\ncliente: a cor",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu pedido veio errado\nrobô: Sinto muito. O que veio errado?\ncliente: vocês entregam hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver armação dourada\nrobô: Temos várias. Redonda ou quadrada?\ncliente: quadrada",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver armação dourada\nrobô: Temos várias. Redonda ou quadrada?\ncliente: fazem desconto à vista?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem garantia?\nrobô: Sim, seis meses.\ncliente: cobre arranhão?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem garantia?\nrobô: Sim, seis meses.\ncliente: qual o endereço de vocês?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um óculos para meu filho\nrobô: Quantos anos ele tem?\ncliente: doze",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um óculos para meu filho\nrobô: Quantos anos ele tem?\ncliente: vocês aceitam débito?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso atualizar minha receita\nrobô: Pode trazer a nova receita.\ncliente: serve a de três meses?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso atualizar minha receita\nrobô: Pode trazer a nova receita.\ncliente: tem armação branca?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto custa o ajuste?\nrobô: O ajuste é grátis para clientes.\ncliente: e para quem comprou em outra loja?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quanto custa o ajuste?\nrobô: O ajuste é grátis para clientes.\ncliente: abrem no feriado?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês consertam óculos de sol?\nrobô: Consertamos sim. Qual o problema?\ncliente: a lente rachou",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vocês consertam óculos de sol?\nrobô: Consertamos sim. Qual o problema?\ncliente: tem armação quadrada?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero lente mais fina\nrobô: Para qual grau?\ncliente: 4.00",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero lente mais fina\nrobô: Para qual grau?\ncliente: fazem entrega em Luque?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: esqueci minha senha do site\nrobô: Posso ajudar. Como você se cadastrou?\ncliente: uso o telefone",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: esqueci minha senha do site\nrobô: Posso ajudar. Como você se cadastrou?\ncliente: tem estojo rígido?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação de titânio?\nrobô: Temos duas. Prefere leve ou resistente?\ncliente: leve",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: tem armação de titânio?\nrobô: Temos duas. Prefere leve ou resistente?\ncliente: vocês parcelam no boleto?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: bom dia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: olá, tudo bem?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, confere o site",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendeu hoje?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: oi, tem armação azul?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, bom dia",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  }
  ]
 }
