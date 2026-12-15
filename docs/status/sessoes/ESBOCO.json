@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "o novo Intelecto: a aula 2 da base linguística (o verbo e o complemento)",
+ "arquivos": [
+  "work/stella/escola/treina.py"
+ ],
  "ultimas": [
   {
    "t": 1797330849.7129238,
@@ -44,7 +46,7 @@
    "r": "pacote os olhos vivos: o corpo de cada olho (aparelho filmado + olho-cursor), conferência no aparelho com o olho parado no defeito, zona de cada foto, olho.py para a sessão do Argus; montável do app à APP"
   }
  ],
- "leu": 1797330699.7950692,
+ "leu": 1797330991.919905,
  "bateria": {
   "C": 0,
   "N": null,

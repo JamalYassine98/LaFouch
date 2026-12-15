@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a aula 2 da base linguística (o verbo e o complemento) | work/stella/escola/treina.py |
 
 ## Fila
 
