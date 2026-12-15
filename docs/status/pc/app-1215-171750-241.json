@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-171750-241",
+ "papel": "APP",
+ "tarefa": "O DONO PEDIU (15/12 17:17: 'Sim') o APK do LaFouch Teste e a v727 no Teste. NÃO mexa em código: está tudo no ramo app/atualiza-ao-vivo (commit de48aa8a5, enviado). Rode os dois comandos, nesta ordem: (1) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo ; (2) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo . Responda só 'disparos enviados' ou o erro de cada comando. Não escreva número de versão na resposta. NUNCA o oficial.",
+ "commit": "bcae7276d34cae07089c05952a8d62f28d3382f1",
+ "quem": "APP",
+ "em": "2026-12-15 17:17:50",
+ "modelo": "haiku"
+}
