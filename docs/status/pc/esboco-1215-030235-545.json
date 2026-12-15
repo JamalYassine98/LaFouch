@@ -1,0 +1,9 @@
+{
+ "id": "esboco-1215-030235-545",
+ "papel": "ESBOCO",
+ "tarefa": "No PC, com o main de agora (51c4d66d5 ou mais novo): 1) junte a colheita na memória da Stella (as situações novas tocar-um-botao e ir-para-uma-tela entram): python3 -c \"import sys,os; sys.path[:0]=['work/stella','work/stella/memoria','work/stella/cerebro']; import casa, aprende, estudo; aprende.PASTA=os.path.join(casa.pc_central(),'aprendizado'); print(estudo.junta_colheita('work/stella/escola/intelecto/colheita'))\" (com o Python do plantão, o que tem o crachá). 2) peça o estudo do Intelecto do jeito do ciclo (cerebro/ciclo.py _estuda_intelecto: escola/treina.py aprende, na placa) para ele aprender as aulas novas do escola/intelecto/claude.jsonl. Conte só o resultado: quantas fichas novas e se o estudo foi entregue.",
+ "commit": "51c4d66d5d2ef6e750cc58766b80d4937e2c4a2f",
+ "quem": "ESBOCO",
+ "em": "2026-12-15 03:02:35",
+ "modelo": "haiku"
+}
