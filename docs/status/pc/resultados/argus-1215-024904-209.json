@@ -19,6 +19,9 @@
   "argus-1215-024904-209": "haiku",
   "retratos-1215-024938-630": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui montar o mapa vivo da versão 720, porque o sistema bloqueou de novo o primeiro passo, que busca a versão publicada no Teste. Já é a terceira vez seguida, e nesta sessão ninguém pode aprovar esse comando. Nada foi guardado nem alterado. Para o mapa vivo funcionar, é preciso liberar essa busca e a pasta temporária nas permissões desta sessão no PC. — TÉCNICO: O olho retratos (opus) rodou `git -C /home/jamal/.stella/sessoes/argus fetch origin app/atualiza-ao-vivo`, que devolveu \"This command requires approval\". Nas v718 e v719 o pedido foi barrado do mesmo jeito: na v718 no `git worktree add`, na v719 já no fetch. Os passos 2 a 6 não foram feitos: worktree `/tmp/mapa-vivo-720`, conferência do `sw.js`, servidor, `explorador.py mapa-vivo <porta> 720` e limpeza. Não contornei o bloqueio. Precisa do dono: liberar `git fetch origin app/atualiza-ao-vivo`, `git worktree add/remove /tmp/mapa-vivo-*`, `python3 -m http.server`, `curl` e `kill` nas permissões das sessões do Argus no PC. Sem isso, todo pedido de mapa vivo vai parar no mesmo ponto.",
+ "fim": "2026-12-15 02:50:53",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
