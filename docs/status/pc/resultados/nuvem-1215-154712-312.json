@@ -19,6 +19,9 @@
   "argus-1215-154720-258": "haiku",
   "nuvem-1215-154712-312": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O pedido de publicar as regras da nuvem no Teste foi enviado. Ainda não confirmei o resultado da rodada. — TÉCNICO: o olho NUVEM (haiku) rodou um único comando, `gh api -X POST …/publicar-nuvem.yml/dispatches` com o_que=regras, onde=teste, ramo=main, sem erro, e respondeu \"disparo enviado\". Não mexeu em código, não fez commit nem push e não tocou na loja real nem no oficial. Não acompanhei a rodada: o acompanhamento do GitHub está bloqueado por aprovação. Conferência: passou (confere.py, motor haiku).",
+ "fim": "2026-12-15 15:49:05",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras)"
 }
