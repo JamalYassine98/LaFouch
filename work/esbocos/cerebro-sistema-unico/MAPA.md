@@ -150,10 +150,23 @@ AS PARTES (cada uma com backup, prova e o teste do dono na mesa):
     do dono vale mais) → aprende.resolve_de → robos/argus/motor/pede_stella._segue_a_memoria: a ferramenta o código faz; a sessão vai pelo
     chama ARGUS; a dúvida entre situações de trabalho vai à sessão. aprende.SEM_MOTOR: a escada e a ferramenta não viram resposta pronta.
     Saiu a dica "A MEMÓRIA SABE COMO SE RESOLVE" (o código faz no lugar). Provas: ferramentas 31, aprende 163, estudo 70, cérebro 35.
- 2. o corpo vira ferramenta (o aparelho dele, o cursor, a tela do dono), igual em todo lugar; sai a lista de verbos das mãos.
+ 2. FEITA 15/12 02:xx (pacote "juntar o Argus + os olhos vivos", dono 01:37 "faz um pacote inteiro… é o único jeito de testarmos") — O
+    CORPO DE CADA OLHO: um aparelho por olho (o ARGUS e os 8; robos/argus/maos/aparelho.py abre/pede), o LaFouch Teste filmado pelo
+    Transmissor e com o olho-cursor do app; tudo o que o olho faz acontece nele (ir, tocar, olhar, CONFERIR). Um caminho só para quem manda:
+    a conversa (ponte_stella: o aparelho do ARGUS no lugar do do_argus), a ferramenta confere_tela (no aparelho do RETRATOS) e a SESSÃO do
+    Argus no PC com os olhos dela (maos/olho.py pela pasta ~/.stella/olhos, atendida pela ponte — os 8 ao mesmo tempo; a ficha de cada olho e
+    a instrução do Argus dizem isso; saiu o "ver e tocar" pela mesa, que não existe desde 14/12). O OLHO APONTA O ERRO (aprovado 01/12: "o
+    olho fica parado na tela do defeito"): na conferência o olho lê, passa por cada diferença e FICA na 1ª, sempre (antes só se alguém já
+    olhasse); a aba da conferência fica como a tela do olho (as mãos tocam ali). A ZONA amarela medida em cada foto (antes: no retrato, com
+    3 px fixos, e desenhada na de agora — o print de 01:34). Fecha 300 s sem trabalho e sem ninguém olhando. A dúvida que não é toda da
+    sessão segue para a conversa ("Toca na aba ajustes" ia à sessão). A frase falsa do laboratório saiu (sem mãos só se o aparelho falhou).
+    O app (montável para a APP: work/esbocos/olhos-vivos/mudanca.patch sobre a v717): a câmera do olho que trabalha no aparelho mostra o
+    VÍDEO (antes só a frase "no PC"), a câmera ampliada diz o que ele faz, e cada foto do aviso leva a SUA zona. Provas: olhos_corpo 12,
+    ferramentas 32, plantão 139.
  3. a sala do Argus sempre viva (aprovada 13/12): ele vem à tela do dono sem o laboratório.
- 4. a resposta da sessão volta ao chat (o que ela fez e viu), como a de uma sessão.
- 5. sai o que sobra: a lista de verbos (intelecto.TOQUE/mandou_mexer nas mãos), a frase falsa do laboratório, o motor fingindo ser o Argus.
+ 4. a resposta da sessão volta ao chat (o que ela fez e viu), como a de uma sessão — e o 8º olho, o que CONVERSA com o dono (pede, responde,
+    repassa ao Argus, confere e volta para contar), dono 15/12 01:31: falta o dono dizer qual dos 8 é.
+ 5. sai o que sobra: a lista de verbos (intelecto.TOQUE/mandou_mexer nas mãos), o motor fingindo ser o Argus.
 
 ## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)
 

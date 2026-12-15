@@ -98,21 +98,12 @@ def _botao(busca, robo):
 
 def _confere_tela(busca, robo):
     """CONFERIR UMA TELA DE VERDADE (dono 14/12: "conferir a tela de Ajustes" — ele respondia de memória, sem olhar): o app de HOJE (o
-    pacote publicado do Teste, o mesmo que o celular do dono recebe — maos/aparelho.baixa) servido nesta máquina e comparado com o
-    RETRATO APROVADO pelo comparador do selo (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone). Nada novo: só junta o
-    que existe. Só o escuro (o app é só escuro, dono 02/12). Só olha: não toca nem muda nada. Demora uns 20 s."""
-    R = retratos(busca)
-    if not R: return ''
-    pl = R[0]; sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]
-    import aparelho, esboco, compara, abrir, aparelhos, aovivo
-    from playwright.sync_api import sync_playwright
-    www, v = aparelho.baixa(); porta = esboco.serve(www, aparelho.PORTA + 21)
-    with sync_playwright() as pw:   # AO VIVO NO ESCRITÓRIO (dono 14/12 09:52): o RETRATOS aparece conferindo esta tela, em vídeo (aovivo.camera)
-        nav = abrir.navegador_de(pw, 'android' if aparelhos.FAIXA[aparelhos.DONO][3] else None)
-        with aovivo.camera(nav, pl) as fim: D = compara.confere(pw, pl, porta, temas=['escuro'], navegador=nav, olha=aovivo.olha).get('escuro') or []; fim(D)
-    feito = 'a tela "%s" do app de hoje (versão %s) × o retrato aprovado (%s)' % (pl['tela'], v.get('v') or v.get('versao') or '?', (pl.get('aprovacao') or '?')[:16])
-    if not D: return feito + ': IGUAL, nenhuma diferença.'
-    return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D)   # TODAS (mesa 14/12 10:21: "disse 9 diferenças, mas listou 8")
+    pacote publicado do Teste, o mesmo que o celular do dono recebe) comparado com o RETRATO APROVADO pelo comparador do selo
+    (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DO RETRATOS (maos/aparelho.confere, o corpo único
+    dos olhos, 15/12): a câmera dele mostra a conferência ao vivo e o olho fica parado no defeito. Só o escuro. Só olha. Uns 20 s."""
+    if not retratos(busca): return ''
+    sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    return aparelho.pede('RETRATOS', {'faz': 'confere', 'tela': busca})
 
 
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
@@ -168,8 +159,8 @@ OLHOS_FERRAMENTA = (
     ('memória', 'o que o dono decidiu (a interpretação e o como fazer por assunto, as palavras exatas, o mapa dos planos) e a busca em tudo',
      'python3 work/stella/memoria/planos.py cartao | mapa | falas "<assunto>" | busca "<palavras>"  ·  python3 work/stella/memoria/indice.py busca "<assunto>"'),
     ('status', 'quem faz o quê, a Fila, os recados; marcar antes de mexer', 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
-    ('ver e tocar', 'o LaFouch Teste com a mesa aberta: o cômodo da sessão e, com a vez dada pelo dono (puxa/solta), a tela dele. Ordens: view, aba, toca, rola, digita, coleta, foto, espera, puxa, solta, diagnostico',
-     'python3 tools/mesa.py entra <SESSÃO> -   (a chave vem do Cofre; falar: mesa.py diz · o fio: mesa.py ultimas)  ·  laboratório por código: python3 work/stella/robos/argus/setor_app/ao_vivo.py <código> --sessao <SESSÃO>'),
+    ('o seu aparelho (ver, tocar, conferir)', 'CADA OLHO TEM O APARELHO DELE no PC (o LaFouch Teste, filmado ao vivo para o dono, com o olho-cursor andando e tocando): ir a uma tela, tocar, olhar o que está nela, conferir uma tela com o retrato aprovado (o olho aponta cada diferença e fica no defeito). Use o SEU nome; os 8 trabalham ao mesmo tempo',
+     'python3 work/stella/robos/argus/maos/olho.py <OLHO> olha | vai "<tela>" | toca "<botão>" | confere "<tela>"'),
     ('conferir a parte de um olho', 'OBRIGATÓRIO para cada parte que um olho devolve: o app/site pela porta, a resposta pela fonte e os NÚMEROS, que o código mede na fonte (linhas de tabela, itens de lista, itens de pasta; só o que ele não consegue medir sobe ao degrau de cima) — e a escada aprende com o resultado',
      'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',

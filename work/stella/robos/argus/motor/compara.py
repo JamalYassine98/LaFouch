@@ -81,10 +81,11 @@ def mesma_versao(pecas, de, para):
     precisa ser regravada a cada publicação; uma versão errada na tela continua aparecendo como diferença)."""
     if not de or not para or de == para: return pecas
     return [dict(p, texto=p['texto'].replace(de, para)) if p.get('texto') and de in p['texto'] else p for p in pecas]
-def confere(pw, pl, porta=None, temas=None, navegador=None, olha=None):
+def confere(pw, pl, porta=None, temas=None, navegador=None, olha=None, fica=None):
     """Abre o app (2× por tema, para achar ruído) e compara com o retrato. Devolve {tema: [diferenças]}. navegador = um já aberto (a
     conferência filmada: aovivo.camera) — cada abertura vira uma aba nele. olha(pg, D) = depois de comparar, na 2ª aba (já coletada:
-    nada do que ela mostra entra na comparação), o olho percorre a tela e para em cada diferença (aovivo.olha — a câmera filma)."""
+    nada do que ela mostra entra na comparação), o olho percorre a tela e para em cada diferença (aovivo.olha — a câmera filma).
+    fica(fecha, pg) = a última aba olhada NÃO fecha: passa a quem pediu (o aparelho do olho: ela vira a tela dele, maos/aparelho.confere)."""
     out = {}
     for tema in (temas or list(pl['temas'])):
         tela = retrato.tela_de(pl)
@@ -95,5 +96,7 @@ def confere(pw, pl, porta=None, temas=None, navegador=None, olha=None):
         out[tema] = compara(mesma_versao(pl['temas'][tema]['pecas'], pl.get('versao_app'), v), L[0], ruido(L[0], L[1]))
         if olha:
             try: olha(pg, out[tema])
-            finally: b.close()
+            finally:
+                if fica and tema == (temas or list(pl['temas']))[-1]: fica(b, pg)
+                else: b.close()
     return out

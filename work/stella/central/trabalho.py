@@ -282,7 +282,10 @@ def instrucao(P, continua_=False, aberto=True):
             'LEIA UMA VEZ, para tudo: o CLAUDE.md e as regras do projeto; o que o '
             'dono decidiu, assunto por assunto (a interpretação curta e o endereço do como fazer; "A CONFIRMAR" não é decisão): python3 '
             'work/stella/memoria/planos.py cartao — e as palavras exatas: planos.py falas "<assunto>"; as ferramentas do Argus (ver, tocar, '
-            'conferir, a memória): python3 work/stella/cerebro/fonte/ferramentas.py. ') + 'Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
+            'conferir, a memória): python3 work/stella/cerebro/fonte/ferramentas.py. ') + 'OS OLHOS TÊM CORPO (dono 15/12): cada olho — e você — tem '
+            'o SEU APARELHO no PC (o LaFouch Teste filmado ao vivo para o dono, com o olho-cursor andando e tocando): o que é de TELA (ver, ir, '
+            'tocar, conferir com o retrato) se faz nele, nunca de memória nem por foto velha: python3 work/stella/robos/argus/maos/olho.py <OLHO> '
+            'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA — você COORDENA e CONFERE, não faz o trabalho dos '
             'pedidos: CADA pedido vai SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o '
             'parâmetro model da chamada) — quem decide o motor é a escada, nunca você nem a ficha. ' + (
             # O ARGUS ABERTO (aprovado 13/12 13:17: "e não dá para ele fazer 8 coisas por vez?"): os olhos trabalham AO MESMO TEMPO e o

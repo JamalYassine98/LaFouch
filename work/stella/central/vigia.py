@@ -157,7 +157,7 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     if not quis or acao: return texto
     mandou = mandou_mexer(mensagem)
     if not mandou and not ANUNCIA.search(texto or ''): return texto
-    if sem_maos: return 'Não toquei, senhor: estou sem as minhas mãos agora (o laboratório está fechado).'   # as mãos dele são o cômodo pela sala (vigia) ou o aparelho do olho na câmera
+    if sem_maos: return 'Não toquei, senhor: o meu aparelho não abriu agora.'   # as mãos: o cômodo pela sala, o aparelho do olho na câmera ou o DELE (aparelho.abre); sem nenhum, só se o aparelho falhou
     return nao_toquei(mensagem, quis, textos)
 
 

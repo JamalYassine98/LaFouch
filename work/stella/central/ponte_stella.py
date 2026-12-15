@@ -135,6 +135,8 @@ def maquina_campos(CX):
     s = S.saude(e); f = e.get('fazendo')
     try: import trabalho; olhos = trabalho.olhos_agora()   # os olhos trabalhando (as câmeras do app; o plantão e a ponte moram no mesmo processo)
     except Exception: olhos = {}
+    ap_ = sys.modules.get('aparelho')   # e os que estão com o APARELHO aberto (15/12): a câmera do app pede o vídeo deles; o que fazem vale mais
+    if ap_ and hasattr(ap_, 'estado'): olhos = dict(olhos, **ap_.estado())
     return {'por': ROBO_DA_MAQUINA, 'olhos': olhos,
             'fazendo': {'robo': ROBO_DA_MAQUINA, 'o_que': ((e.get('etapa') or f.get('setor') or 'pedido') + ' · ' + str(f.get('pedido', '')))[:80],
                         'desde': {'_hora': float(f.get('desde') or time.time())}} if f else None,
@@ -558,7 +560,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # só existe se uma conferência o abriu (aovivo.camera)
+    ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # o olho cuja câmera o dono olha agora (aparelho.escritorio_aberto)
     # AS MÃOS NA CONVERSA (14/12, um corpo só): o dono olhando a câmera de um olho no escritório = as mãos daquele aparelho (10:47); senão,
     # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
@@ -580,10 +582,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             img['de'] = 'video:a Visão não achou nada piscando, travando nem apagando nos últimos %s s' % q.get('segundos', 20) if video else 'tela'
         if not img['arqs']: img['de'] = 'sem_tela:%s' % str(q.get('erro') or 'o celular não respondeu')[:120]   # não veio: o cérebro sabe POR QUÊ (dono 14/12: "precisa do app novo" não chegava a ele)
         log('conversa: a tela do dono → %s' % img['de'])
-    if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (aparelho.do_argus)
+    if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (o aparelho do ARGUS)
         try:
             sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-            ab = aparelho.do_argus(log)
+            ab = aparelho.abre('ARGUS', log=log)
             if ab: tl_ = lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))
         except Exception as e: log('o aparelho do Argus (segue sem mãos): %s' % str(e)[:160])
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
@@ -733,10 +735,19 @@ def laco(CX, ff, log=print):
         except Exception: pass
     log('ponte da Stella ligada')
     threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o intelecto e a memória
+    threading.Thread(target=olhos_atende, args=(log,), daemon=True).start()   # O CORPO DOS OLHOS (15/12): os gestos da sessão do Argus no PC (olho.py)
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
     # trabalhando nem conversando (plantao.atualiza_argus) — o recarregar no meio da volta saiu (14:13: quebrou uma conversa em curso)
     while True:
         ciclo(CX, ff, log); time.sleep(espera())
+
+
+def olhos_atende(log=print):
+    """os aparelhos dos olhos moram neste processo: a sessão do Argus no PC e os olhos dela pedem gestos pela pasta (maos/olho.py)"""
+    try:
+        sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+        aparelho.atende_pasta(log)
+    except Exception as e: log('os aparelhos dos olhos (sem a pasta de pedidos): %s' % str(e)[:160])
 
 
 def aquece(CX, log=print):

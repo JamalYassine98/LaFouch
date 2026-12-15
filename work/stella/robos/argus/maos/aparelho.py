@@ -1,8 +1,9 @@
 # ARGUS · O APARELHO DELE (Mesa parte 3, parte 2; ESBOCO-MAOS.md). O LaFouch Teste PUBLICADO (o mesmo pacote que o celular do dono
 # recebe: /teste/version.json → www-<v>.zip + soma sha256) baixado, conferido, servido no próprio PC com o nome lafouch-teste e aberto
-# num navegador do Argus, dentro da cerca (maos.cerca: só o teste) — o aparelho do escritório (no_escritorio) e do exercício.
+# num navegador do Argus, dentro da cerca (maos.cerca: só o teste) — o corpo de cada olho (abre/pede) e o do exercício.
 # As mãos (maos.Maos) mexem só aqui — nunca no celular do dono nem no app oficial.
-import glob, hashlib, io, json, os, re, sys, urllib.request, zipfile
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+import glob, hashlib, io, json, os, re, urllib.request, zipfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI); sys.path.insert(0, os.path.join(AQUI, '..', 'motor'))
 sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', '..', 'kit'))
@@ -105,7 +106,18 @@ class Aparelho:
         faixa = self.pg.evaluate("()=>{const f=document.getElementById('canalFaixa');return location.hostname+'|'+(f?f.textContent:'')}")
         if not faixa.startswith('lafouch-teste|TESTE'): raise SystemExit('o aparelho do Argus abriu um app que não é o Teste (%s)' % faixa)
 
+    def usa(self, fecha_, pg):
+        """A TELA DO OLHO PASSA A SER ESTA ABA (a da conferência, no mundo fixo — a cópia do Teste servida aqui, sem a internet): as mãos
+        tocam nela e a câmera a mostra. A aba de conferência anterior fecha."""
+        if getattr(self, '_extra', None):
+            try: self._extra.close()
+            except Exception: pass
+        self._extra, self.pg = fecha_, pg; self.maos = maos.Maos(pg, casas=(maos.CASA, 'localhost'))
+
     def fecha(self):
+        if getattr(self, '_extra', None):
+            try: self._extra.close()
+            except Exception: pass
         (self.b or self.ctx).close()
 
 
@@ -267,64 +279,152 @@ def no_comodo(S, o, espera=25):
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
-# O APARELHO DO OLHO NO ESCRITÓRIO (dono 14/12 10:47–10:50: "toque no botão impressora" olhando a câmera — "você não vai criar nada né?
-# técnicamente ele tem ferramentas que fazem isso"): a conferência do chat terminou com o dono olhando a câmera → o aparelho do olho (o MESMO
-# Aparelho, o vai pelo mapa, as MÃOS e o faz da mesa, o Transmissor apresentado pelo escritório) abre na tela conferida e fica enquanto alguém
-# olha (SOBRA s sem ninguém = fecha). A conversa (ponte_stella) passa a tela e a fila de pedidos dele ao atendimento: o toque mandado vai às
-# mãos dele, com o olho, e a resposta conta o que aconteceu (o "Feito: toquei em …" de sempre).
-_ESCRITORIO = {}   # quem → {'pedidos', 'para', 'tela'}
-SOBRA = 60
+# O CORPO DE CADA OLHO (pacote "juntar o Argus + os olhos vivos", dono 15/12 01:37: "a correção do Argus separado e os olhos funcionando"):
+# UM aparelho por olho — o ARGUS e cada um dos 8 —, o mesmo Aparelho (o LaFouch Teste publicado), filmado pelo Transmissor (o vídeo de
+# verdade, apresentado pelo escritório) e com o OLHO do app (o cursor aprovado 08/12) andando e tocando. Tudo o que o olho FAZ acontece
+# nele: ir, tocar, olhar e CONFERIR — por isso a câmera dele mostra o trabalho ao vivo e, na conferência, o olho aponta cada diferença e
+# FICA parado no defeito (aprovado 01/12 21:50: "falha: o olho fica parado na tela do defeito"). Um caminho só para quem manda: a conversa
+# (ponte_stella), a ferramenta confere_tela e a sessão do Argus no PC com os olhos dela (maos/olho.py, pela pasta de pedidos — atende_pasta).
+# Abre quando o olho precisa; fecha SOBRA s depois do último trabalho com ninguém olhando. (Substitui o aparelho que só abria DEPOIS de uma
+# conferência, e só se o dono já estivesse olhando — a câmera ficava na foto parada —, e o do_argus, que era o mesmo corpo com outro nome.)
+QUEM = ('ARGUS',) + casa.OLHOS + ('IDEIAS', 'AJUDANTE')   # a cadeira fixa e os 8 olhos (a ordem da sala do app, SA_NOMES): a porta de cada um
+_ESCRITORIO = {}   # quem → {'pedidos', 'para', 'tela', 'faz', 'filmando', 'visto'}
+SOBRA = 300   # s sem trabalho e sem ninguém olhando = fecha (o dono lê o aviso e abre a câmera: o aparelho ainda está lá)
 
 
-def no_escritorio(quem, tela, log=print):
-    """abre o aparelho do olho numa linha de trabalho própria (o Playwright é dela); um por olho"""
-    import threading, queue
-    if quem in _ESCRITORIO: return
-    e = _ESCRITORIO[quem] = {'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None}
-    threading.Thread(target=_escritorio, args=(quem, tela, e, log), daemon=True).start()
+def _porta(quem, conferencia=False):
+    i = QUEM.index(quem) if quem in QUEM else len(QUEM)
+    return PORTA + (41 if conferencia else 31) + i   # cada olho na porta dele: dois olhos trabalhando ao mesmo tempo não se derrubam
+
+
+def abre(quem, tela=None, log=print, prazo=60):
+    """o aparelho do olho aberto (abre, se não está) → {'pedidos', 'tela', …} quando ele já vê a tela, ou None (o log diz por quê)."""
+    import threading, queue, time
+    e = _ESCRITORIO.get(quem)
+    if e is None:
+        e = _ESCRITORIO[quem] = {'pedidos': queue.Queue(), 'para': threading.Event(), 'tela': None, 'faz': None, 'filmando': False, 'visto': time.time()}
+        threading.Thread(target=_escritorio, args=(quem, tela, e, log), daemon=True).start()
+    t0 = time.time()
+    while time.time() - t0 < prazo:
+        if _ESCRITORIO.get(quem) is not e: return None   # não abriu
+        if e['tela']: return e
+        time.sleep(0.3)
+    return None
+
+
+def pede(quem, gesto, log=print, prazo=240):
+    """UM gesto no aparelho do olho → o que aconteceu (o texto do faz; o dict do olha). O caminho único de todas as mãos: aqui, se este
+    processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só."""
+    import queue
+    if not _SERVINDO and ponte_viva():
+        import olho; return olho.manda(quem, gesto, prazo)
+    e = abre(quem, None, log)
+    if not e: return 'o aparelho de %s não abriu agora' % quem
+    volta = queue.Queue(); e['pedidos'].put((gesto, volta))
+    try: return volta.get(timeout=prazo)
+    except queue.Empty: return 'o aparelho de %s não respondeu a tempo' % quem
 
 
 def escritorio_aberto(quem=None):
-    """o aparelho de OLHO aberto agora (o dono olhando a câmera dele) → {'pedidos', 'tela'} ou None; quem = o de um só. O do próprio
-    Argus (do_argus) não conta aqui: as mãos dele seguem a ordem dele — a sala primeiro, o PC sem ela (ponte_stella)."""
-    return _ESCRITORIO.get(quem) if quem else next((e for q, e in _ESCRITORIO.items() if q != 'ARGUS'), None)
+    """o aparelho do olho cuja câmera o DONO está olhando agora (as mãos da conversa vão a ele) → {'pedidos', 'tela'} ou None; quem = o
+    de um só, aberto. O do Argus não conta aqui: as mãos dele seguem a ordem dele (a sala primeiro, o aparelho dele sem ela — ponte_stella)."""
+    if quem: return _ESCRITORIO.get(quem)
+    return next((e for q, e in _ESCRITORIO.items() if q != 'ARGUS' and e.get('filmando')), None)
 
 
-def do_argus(log=print, prazo=40):
-    """O CORPO DO ARGUS SEM O LABORATÓRIO (14/12; a regra do dono 13/12: "o navegador do PC fica para quando o app do dono não está com a
-    mesa"): o aparelho DELE no escritório — o mesmo no_escritorio dos olhos, filmado pela câmera dele — aberto quando ele precisa das
-    mãos e ainda não está (fecha sozinho SOBRA s sem ninguém). Volta {'pedidos', 'tela'} quando ele já está vendo a tela, ou None."""
-    import time
-    no_escritorio('ARGUS', None, log); t0 = time.time()
-    while time.time() - t0 < prazo:
-        e = _ESCRITORIO.get('ARGUS')
-        if e is None: return None   # não abriu (o log diz por quê)
-        if e['tela']: return e
-        time.sleep(0.5)
-    return None
+def estado():
+    """OS OLHOS COM O APARELHO ABERTO, para as câmeras do app (stellaMaquinas/pc, o formato da regra: {OLHO: {'faz'}}): o que ele faz agora,
+    ou a tela em que está. A câmera do app pede o vídeo de quem aparece aqui."""
+    out = {}
+    for q, e in list(_ESCRITORIO.items()):
+        if q == 'ARGUS' or not e.get('tela'): continue
+        t = (e['tela'] or {}).get('textos') or []
+        out[q] = {'faz': (e.get('faz') or ('em ' + (t[0] if t else (e['tela'] or {}).get('tela') or 'o app')))[:80]}
+    return out
+
+
+def _diz(o):   # o que o olho está fazendo, em palavras (a câmera do app)
+    f = (o or {}).get('faz')
+    return {'confere': 'conferindo %s', 'vai': 'indo a %s', 'toca': 'tocando em %s'}.get(f, 'trabalhando%s') % (str((o or {}).get('tela') or (o or {}).get('texto') or '')[:60] if f in ('confere', 'vai', 'toca') else '')
+
+
+def confere(A, busca, quem, T, log=print):
+    """CONFERIR UMA TELA NO APARELHO DO OLHO (o comparador do selo, motor/compara.py: o mundo fixo, peça por peça): a aba da conferência
+    abre no navegador dele, a câmera dele a segue (aovivo.olho_viu), o olho LÊ a tela e APONTA cada diferença, e a aba FICA como a tela
+    dele, com o olho parado na 1ª diferença — as mãos tocam ali e a câmera mostra ali. Volta o texto de sempre da ferramenta."""
+    sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'cerebro')); from fonte import ferramentas
+    R = ferramentas.retratos(busca)
+    if not R: return 'não há retrato aprovado de "%s"' % busca
+    pl = R[0]; import esboco, compara, abrir, aparelhos, aovivo
+    porta = esboco.serve(A.www, _porta(quem, True))
+    nav = abrir.navegador_de(A.pw, 'android' if aparelhos.FAIXA[aparelhos.DONO][3] else None)
+    fica = []
+    with aovivo.camera(pl, quem, T, log=log) as fim:
+        D = compara.confere(A.pw, pl, porta, temas=['escuro'], navegador=nav, olha=lambda pg, D: aovivo.olha(pg, D, quem),
+                            fica=lambda b, pg: fica.append((b, pg))).get('escuro') or []
+        fim(D)
+    if fica: A.usa(*fica[0])
+    feito = 'a tela "%s" do app de hoje (versão %s) × o retrato aprovado (%s)' % (pl['tela'], A.versao, (pl.get('aprovacao') or '?')[:16])
+    if not D: return feito + ': IGUAL, nenhuma diferença.'
+    return feito + ': %d diferença(s):\n' % len(D) + '\n'.join('- %s: %s' % (p, o) for p, o, *_ in D)   # TODAS (mesa 14/12 10:21)
 
 
 def _escritorio(quem, tela, e, log):
     import time
     from playwright.sync_api import sync_playwright
     try:
-        www = baixa()[0]
+        www, v = baixa()
         with sync_playwright() as pw:
-            A = Aparelho(pw); A.abre(www, PORTA + 31)
-            log('aparelho de %s no escritório: %s' % (quem, vai(A, tela) if tela else 'no Início'))
+            A = Aparelho(pw); A.abre(www, _porta(quem)); A.www, A.versao = www, v.get('v') or v.get('versao') or '?'
+            log('aparelho de %s: %s' % (quem, vai(A, tela) if tela else 'no Início'))
             sys.path.insert(0, os.path.join(AQUI, '..', '..', '..', 'central')); import video, aparelhos
             W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
-            T = video.Transmissor(A.ctx, A.pg, video.SinalEscritorio(quem), W, H, DPR, log); visto = time.time()
+            T = video.Transmissor(A.ctx, A.pg, video.SinalEscritorio(quem), W, H, DPR, log)
             try:
-                while not e['para'].is_set() and time.time() - visto < SOBRA:
-                    T.volta(); e['tela'] = olha(A)
-                    if T.filmando: visto = time.time()
+                while not e['para'].is_set() and time.time() - e['visto'] < SOBRA:
+                    T.volta(); e['filmando'] = T.filmando; e['tela'] = olha(A)
+                    if T.filmando: e['visto'] = time.time()
                     while not e['pedidos'].empty():
-                        o, volta = e['pedidos'].get(); volta.put(faz(A, o)); visto = time.time()
+                        o, volta = e['pedidos'].get(); e['faz'] = _diz(o)
+                        try: volta.put(confere(A, o.get('tela'), quem, T, log) if (o or {}).get('faz') == 'confere' else faz(A, o))
+                        except Exception as x: volta.put('o gesto falhou (%s: %s)' % (type(x).__name__, str(x)[:120]))
+                        e['faz'] = None; e['visto'] = time.time()
                     e['para'].wait(1)
             finally: T.fecha(); A.fecha()
-    except Exception as x: log('aparelho de %s no escritório: %s: %s' % (quem, type(x).__name__, str(x)[:160]))
-    finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s no escritório: fechou (ninguém olhando)' % quem)
+    except Exception as x: log('aparelho de %s: %s: %s' % (quem, type(x).__name__, str(x)[:160]))
+    finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s: fechou (sem trabalho e ninguém olhando)' % quem)
+
+
+# A PASTA DE PEDIDOS DOS OLHOS (o mesmo pacote): a sessão do Argus no PC e os olhos dela (outro processo: o `claude -p`) mandam o gesto
+# por maos/olho.py, que deixa <id>.json aqui; a ponte (o processo dos aparelhos) atende e deixa <id>.resposta.json. Só no disco do PC.
+OLHOS_PEDIDOS = os.path.join(os.path.expanduser('~'), '.stella', 'olhos')
+_SERVINDO = []   # não vazio = este processo atende a pasta (é o dos aparelhos)
+
+
+def ponte_viva(pasta=None):
+    """a ponte está atendendo a pasta agora? (ela marca 'vivo' a cada volta)"""
+    import time
+    try: return time.time() - os.path.getmtime(os.path.join(pasta or OLHOS_PEDIDOS, 'vivo')) < 10
+    except OSError: return False
+
+
+def atende_pasta(log=print, pasta=None, para=None):
+    """roda na ponte, numa linha de trabalho própria: cada pedido da pasta vira um pede() (cada um na sua linha: os 8 ao mesmo tempo)."""
+    import threading, time, glob as G
+    pasta = pasta or OLHOS_PEDIDOS; os.makedirs(pasta, exist_ok=True); vistos = set(); _SERVINDO.append(1)
+    def um(arq):
+        try: p = json.load(open(arq, encoding='utf-8'))
+        except (OSError, ValueError): return
+        r = pede(str(p.get('quem') or '').upper(), p.get('gesto') or {}, log) if str(p.get('quem') or '').upper() in QUEM else 'olho desconhecido: %s' % p.get('quem')
+        tmp = arq[:-5] + '.resposta.tmp'; json.dump({'r': r}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq[:-5] + '.resposta.json')
+        try: os.remove(arq)
+        except OSError: pass
+    while not (para and para.is_set()):
+        for arq in sorted(G.glob(os.path.join(pasta, '*.json'))):
+            if arq.endswith('.resposta.json') or arq in vistos: continue
+            vistos.add(arq); threading.Thread(target=um, args=(arq,), daemon=True).start()
+        vistos = {a for a in vistos if os.path.exists(a)}
+        open(os.path.join(pasta, 'vivo'), 'w').close(); time.sleep(0.5)
 
 
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' das mãos mais novas · quem → o 'para' de quem ainda está de pé
@@ -334,7 +434,7 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
     """AS MÃOS DO ARGUS NA SALA (o laboratório aberto): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
     no CÔMODO dele dentro do app do dono — a tela DELE, que a câmera dele mostra ao vivo; com a vez (vem/sai), na tela do dono (no_comodo).
     Roda até a sala acabar ou para.is_set(). (14/12, a limpeza da mesa velha: o navegador de cada sessão no PC com a câmera da Reunião saiu —
-    a Reunião não existe mais e o app não pede mais esse vídeo; o navegador do PC do Argus é o do escritório: no_escritorio.)"""
+    a Reunião não existe mais e o app não pede mais esse vídeo; o navegador do PC do Argus é o corpo dele: abre/pede.)"""
     import time
     velho = _ATIVOS.get(quem)   # UMA mão só por quem (06/12 22:21): a sala nova manda a velha parar
     if velho and velho is not para:

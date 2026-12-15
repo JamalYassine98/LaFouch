@@ -92,9 +92,10 @@ _F = _A.fichas()
 ok('o Claude respondeu "qual": a aula entra NA HORA (jeito da certa, "não é" da outra) e o caso leva a gaveta', 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-por-escrito')['nomes'] and 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-com-voz').get('nao_e', []) and r['gaveta'] == 'avisar-por-escrito' and r['hesitou'] is None and any('na hora' in c for c in r['caminho']), (r.get('gaveta'), r['caminho'][-2:]))
 _A.lida, _A.hesitou, escada.soma = _lida, _hes, soma_mentira
 # JUNTAR O ARGUS, parte 1 (dono 15/12 01:07–01:14): A ESCADA SEGUE A MEMÓRIA — a situação diz o que a resolve: a ferramenta (o código, sem
-# motor), a sessão do Argus (o chama de sempre) ou a conversa (o motor); a dúvida entre situações de trabalho vai à sessão
+# motor), a sessão do Argus (o chama de sempre) ou a conversa (o motor); a dúvida entre situações que SÓ a sessão faz vai à sessão (15/12)
 _A._grava('assuntos.jsonl', _A.fichas() + [
     {'assunto': 'publicar-no-teste', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'sessao', 'de': 'professor'}},
+    {'assunto': 'consertar-o-app', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'sessao', 'de': 'professor'}},
     {'assunto': 'conferir-so-uma-tela', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'confere_tela', 'de': 'professor'}},
     {'assunto': 'avisar-por-escrito', 'oficio': 'argus', 'nomes': ['me avisa por escrito'], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'conversa', 'de': 'professor'}}])
 _le = lambda nome: (lambda f, robo, quem='dono': _A._ficha(_A.fichas(), nome))
@@ -113,7 +114,11 @@ P.clear(); ROTEIRO[:] = [{'resposta': 'Combinado, senhor: só por escrito.', 'ce
 r = pede_stella.conversa('Argus, me avisa por escrito', 'Início', ['Início'], [])
 ok('a memória diz CONVERSA: o motor responde falando (o trabalho marcado como conversa não exige ação)', len(P) == 1 and r['texto'].startswith('Combinado') and 'PEDIDO DE TRABALHO' not in P[0], (len(P), r['texto']))
 P.clear(); _A.lida = lambda f, robo, quem='dono': None; _A.hesitou = lambda robo, quem='dono': ['publicar-no-teste', 'conferir-so-uma-tela']
+ROTEIRO[:] = [{'resposta': 'Tocando, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, sobe só a tela de vendas', 'Início', ['Início'], [])
-ok('a dúvida entre situações de trabalho: é trabalho de qualquer jeito — a sessão decide', not P and (r['chama'] or {}).get('sessao') == 'ARGUS' and r['hesitou'] == ['publicar-no-teste', 'conferir-so-uma-tela'], r['caminho'][-2:])
+ok('a dúvida entre a sessão e uma ferramenta (15/12, "Toca na aba ajustes" ia à sessão): segue para a conversa, o cérebro escolhe', len(P) == 1 and not r['chama'], (len(P), r['caminho'][-2:]))
+P.clear(); _A.hesitou = lambda robo, quem='dono': ['publicar-no-teste', 'consertar-o-app']
+r = pede_stella.conversa('Argus, sobe só a tela de vendas', 'Início', ['Início'], [])
+ok('a dúvida entre situações que só a sessão faz: a sessão decide', not P and (r['chama'] or {}).get('sessao') == 'ARGUS' and r['hesitou'] == ['publicar-no-teste', 'consertar-o-app'], r['caminho'][-2:])
 _A.lida, _A.hesitou = _lida, _hes
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

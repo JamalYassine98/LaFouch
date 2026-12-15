@@ -155,6 +155,19 @@ def _achado(r):
     return str(a)[:500], None
 
 
+def zona(cx, imagem):
+    """A ZONA TRACEJADA NO LUGAR EXATO DE UMA FOTO (dono 15/12 01:34, o print: a caixa amarela fora do lugar — a zona era medida no
+    retrato, com 3 px por px fixos, e desenhada na foto de agora, de outro tamanho): a caixa vem em px da página (a largura do aparelho do
+    dono); cada foto da página inteira tem a sua escala (a largura dela ÷ a da página). → {t, h, l, r} em % DAQUELA foto, ou None."""
+    if not cx: return None
+    try:
+        from PIL import Image
+        sys.path.insert(0, os.path.join(A, 'motor')); import aparelhos
+        W, H = Image.open(imagem).size; k = W / float(aparelhos.FAIXA[aparelhos.DONO][0])
+    except Exception: return None
+    return {'t': round(100 * cx[1] * k / H, 2), 'h': round(100 * cx[3] * k / H, 2), 'l': round(100 * cx[0] * k / W, 2), 'r': round(100 - 100 * (cx[0] + cx[2]) * k / W, 2)}
+
+
 class Sinal:
     """O ao vivo de UMA fila (fila.roda): lê o que a fila já grava na pasta da rodada (progresso, olhos, itens) e escreve na nuvem."""
     def __init__(self, que, rodada, pasta, chaves, n0=1):
@@ -194,14 +207,11 @@ class Sinal:
                 x, (txt, cx) = achados[-1]; pid = str(x.get('olho')); o = por_pid.get(pid)
                 av = {'_chave': x['chave'], 'olho': o['n'] if o else 0, 'tela': _tela_do_item(x['chave']), 'texto': txt, 'fotos': {}, 'zona': None}
                 agora = os.path.join(self.d, 'olhos', '%s.jpg' % pid)
-                if os.path.exists(agora): av['fotos']['agora'] = foto(self.que, AVISO, 'agora', open(agora, 'rb').read())
+                if os.path.exists(agora):
+                    av['fotos']['agora'] = foto(self.que, AVISO, 'agora', open(agora, 'rb').read()); av['zona'] = zona(cx, agora)   # a zona na foto de AGORA
                 ap = os.path.join(A, 'retratos', 'app', '%s_escuro.jpg' % x['chave'][1]) if len(x['chave']) > 1 else ''
                 if ap and os.path.exists(ap):
-                    from PIL import Image
-                    av['fotos']['aprovado'] = foto(self.que, AVISO, 'aprovado', jpeg(ap))
-                    if cx:   # a caixa vem em px da tela (407 de largura); o retrato tem 3 px por px
-                        W, H = Image.open(ap).size; k = 3.0
-                        av['zona'] = {'t': round(100 * cx[1] * k / H, 2), 'h': round(100 * cx[3] * k / H, 2), 'l': round(100 * cx[0] * k / W, 2), 'r': round(100 - 100 * (cx[0] + cx[2]) * k / W, 2)}
+                    av['fotos']['aprovado'] = foto(self.que, AVISO, 'aprovado', jpeg(ap)); av['zona_aprovado'] = zona(cx, ap)   # e na do retrato
                 self.aviso = av
             if self.aviso:
                 for o in olhos:
@@ -237,9 +247,9 @@ def selo(que, rodada, res):
 
 
 # ── A CÂMERA DE UMA CONFERÊNCIA FORA DA RODADA (dono 14/12 09:45–09:52: "por que eu não posso ver ele conferir a tela? Na câmera") ───────
-# A conferência que o Argus faz pelo chat (cerebro/fonte/ferramentas: confere_tela) aparece no escritório como a da rodada: o MESMO Sinal
-# (o olho conferindo aquela tela, a foto, o aviso no fim) e o vídeo de verdade do Transmissor (central/video.py), apresentado pelo
-# escritório (SinalEscritorio) — não pela mesa, que não existe mais. Só filma com alguém olhando. Uma câmera por vez.
+# A conferência que um olho faz no APARELHO DELE (maos/aparelho.confere — a ferramenta confere_tela, a conversa e a sessão do Argus no PC)
+# aparece no escritório como a da rodada: o MESMO Sinal (o olho conferindo aquela tela, a foto, o aviso no fim), filmada pelo Transmissor
+# DO APARELHO DELE (o mesmo vídeo de antes e de depois da conferência: um corpo só, pacote de 15/12). Uma câmera por vez.
 _CAM = []     # o Transmissor da conferência que está rodando (olho_viu o aponta para cada tela aberta; vive o mantém respondendo)
 _VIVE = {}    # a última volta do Transmissor (no máximo uma por segundo)
 
@@ -254,45 +264,44 @@ def vive():
 
 
 def olha(pg, D, olho='RETRATOS'):
-    """O OLHO NA CÂMERA (dono 14/12 10:34: "agora só falta o ponteiro dele"): com alguém olhando a câmera, o olho aprovado (o ponteiro dos
-    olhos, 08/12 — src/nucleo/teste-ao-vivo.js, __tvOlho.confere) lê a tela e para em cada diferença. A aba está no tempo de mentira da foto:
-    o tempo anda aqui em passos curtos de verdade (sem o "parar" das fotos), para o olho andar como anda no celular. Sem ninguém olhando, nada."""
-    if not _CAM or not _CAM[0].filmando: return
+    """O OLHO APONTA O ERRO (dono 14/12 10:34 "só falta o ponteiro dele"; 15/12 01:34: "o olho mostrando onde está o erro", aprovado 01/12:
+    "o olho fica parado na tela do defeito"): o olho aprovado (o ponteiro dos olhos, 08/12 — src/nucleo/teste-ao-vivo.js, __tvOlho.confere)
+    LÊ a tela, passa por cada diferença piscando e FICA na primeira (a aba continua aberta como a tela do olho). Sempre — com ou sem
+    alguém olhando: quem abrir a câmera depois encontra o olho parado no defeito. A aba está no tempo de mentira da foto: o tempo anda aqui
+    em passos curtos de verdade, para o olho andar como anda no celular."""
     cx = [list(d[4]) for d in (D or []) if len(d) > 4 and isinstance(d[4], (list, tuple)) and len(d[4]) == 4][:6]
-    if not pg.evaluate("([q,c])=>{if(!(window.__tvOlho&&__tvOlho.confere))return 0;window.__argusOlhou=0;__tvOlho.confere(q,c).then(()=>{window.__argusOlhou=1});return 1}", [olho, cx]): return
-    for _ in range(300):   # no máximo ~15 s
+    if not pg.evaluate("([q,c])=>{if(!(window.__tvOlho&&__tvOlho.confere))return 0;window.__argusOlhou=0;__tvOlho.confere(q,c.concat(c.slice(0,1))).then(()=>{window.__argusOlhou=1});return 1}", [olho, cx]): return
+    for _ in range(400):   # no máximo ~20 s
         if pg.evaluate("()=>{if(window.__argusTempo)__argusTempo.avanca(50);return window.__argusOlhou}"): break
         vive(); pg.wait_for_timeout(50)
     pg.wait_for_timeout(600)   # o último pisco aparece no vídeo
 
 
 @contextlib.contextmanager
-def camera(navegador, retrato, olho='RETRATOS', que='app', log=print):
-    """A conferência de UMA tela (o retrato) fora da rodada, ao vivo no escritório: o olho (o conferente, RETRATOS) aparece conferindo
-    aquela tela e o vídeo dele anda. Devolve fim(diferenças) — o resultado vira o aviso, como na rodada. Desligado (ARGUS_AOVIVO=0) ou sem a
-    nuvem: a conferência segue igual, só não aparece."""
+def camera(retrato, olho='RETRATOS', T=None, que='app', log=print):
+    """A conferência de UMA tela (o retrato) fora da rodada, ao vivo no escritório: o olho aparece conferindo aquela tela e o vídeo do
+    aparelho dele (T, o Transmissor dele) segue cada aba que a conferência abre. Devolve fim(diferenças) — o resultado vira o aviso, como na
+    rodada. Desligado (ARGUS_AOVIVO=0) ou sem a nuvem: a conferência segue igual, só não aparece."""
     if os.environ.get('ARGUS_AOVIVO', '1') == '0' or _CAM: yield (lambda D: None); return
     d = tempfile.mkdtemp(prefix='argus-confere-'); chave = ['tela', retrato['id']]; pid = os.getpid(); t0 = time.time()
     os.makedirs(os.path.join(d, 'olhos')); os.makedirs(os.path.join(d, 'itens'))
     json.dump({'item': chave}, open(os.path.join(d, 'olhos', '%d.json' % pid), 'w'))
     antes = os.environ.get('ARGUS_OLHO_DIR'); os.environ['ARGUS_OLHO_DIR'] = os.path.join(d, 'olhos')
-    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=casa.OLHOS.index(olho) + 1).comeca(); T = None
-    try:
-        sys.path.insert(0, casa.central()); import video, aparelhos
-        W, H = aparelhos.FAIXA[aparelhos.DONO][:2]
-        T = video.Transmissor(navegador.new_context(), None, video.SinalEscritorio(olho), W, H, 2, log); _CAM.append(T)
-    except Exception as e: log('câmera da conferência: o vídeo não ligou (%s); fica a foto' % str(e)[:160])
+    S = Sinal(que, 'conversa ' + time.strftime('%H:%M'), d, {json.dumps(chave, ensure_ascii=False)}, n0=_n_do_olho(olho)).comeca()
+    if T is not None: _CAM.append(T)
     def fim(D):
         json.dump({'chave': chave, 'ok': True, 'resultado': [[str(p[0]), str(p[1]), None, None, list(p[4]) if len(p) > 4 and p[4] else None] for p in (D or [])],   # a caixa = a zona do aviso
                    'olho': pid, 'segundos': time.time() - t0}, open(os.path.join(d, 'itens', '1.json'), 'w'), ensure_ascii=False)
     try: yield fim
     finally:
         if T in _CAM: _CAM.remove(T)
-        if T and T.filmando:   # O DONO ESTÁ OLHANDO (dono 14/12 10:47–10:50): o aparelho do olho fica aberto naquela tela e as mãos dele recebem os toques
-            try: sys.path.insert(0, casa.robo('argus', 'maos')); import aparelho; aparelho.no_escritorio(olho, retrato.get('tela'), log)
-            except Exception as e: log('o aparelho do olho não abriu (%s)' % str(e)[:160])
-        if T: T.fecha()
         if antes is None: os.environ.pop('ARGUS_OLHO_DIR', None)
         else: os.environ['ARGUS_OLHO_DIR'] = antes
         def acaba(): S.fim(); shutil.rmtree(d, ignore_errors=True)   # o último estado (o aviso) vai ao lado: a resposta ao dono não espera a nuvem
         threading.Thread(target=acaba, daemon=True).start()
+
+
+def _n_do_olho(olho):
+    """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: ESBOCO, APP, SITE, NUVEM, PC, RETRATOS, IDEIAS, AJUDANTE) — 1 a 8"""
+    L = casa.OLHOS + ('IDEIAS', 'AJUDANTE')
+    return L.index(olho) + 1 if olho in L else 1

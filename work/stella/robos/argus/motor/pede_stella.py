@@ -190,12 +190,14 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None):
     ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
     que o intelecto leu diz o que a resolve (aprende.resolve_de). FERRAMENTA = o código faz (a Fonte), sem motor; não achou o que fazer (a
     tela sem retrato) = a sessão. SESSÃO = o Argus de verdade (o Claude do plano, com os olhos), pelo "chama" de sempre. A DÚVIDA entre
-    situações de trabalho que não se falam = trabalho de qualquer jeito: a sessão decide. → o resultado da conversa, ou None (segue: a conversa)."""
+    situações que só a sessão faz = a sessão decide; a dúvida com outra situação segue para a conversa. → o resultado, ou None (a conversa)."""
     ap = aprende_()
     por, nome = ap.resolve_de(ficha_) if ficha_ else (None, None)
     if not ficha_ and hesitou:
         A = ap.fichas(); R = [ap.resolve_de(ap._ficha(A, n)) for n in hesitou]
-        if any(r[0] in ('ferramenta', 'sessao') for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações de trabalho: a sessão decide')
+        if R and all(r[0] == 'sessao' for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações que só a sessão faz: a sessão decide')
+        # (15/12: "Toca na aba ajustes" ficou entre conferir uma tela e tocar — e ia à sessão por haver UMA de trabalho; a dúvida que não é
+        # toda da sessão segue para a conversa, onde o cérebro escolhe o gesto e as mãos do aparelho fazem)
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': _o_que_pede.herdou, 'tipo': None, 'lingua': None, 'estranhos': []}
     if por == 'ferramenta' and nome in ferramentas_().FERRAMENTAS and (not quais or nome in quais):

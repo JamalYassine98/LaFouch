@@ -56,14 +56,14 @@ def trava(alvo):
 
 
 class Maos:
-    def __init__(self, pagina):
-        self.pg = pagina
+    def __init__(self, pagina, casas=(CASA,)):
+        self.pg, self.casas = pagina, casas   # casas = os endereços onde estas mãos tocam (o Teste; na aba da conferência, a cópia servida aqui)
         self.passos = []   # [(passo, ms)] — o tempo de cada um, para a câmera e para medir
         self.ponto = {'x': 50, 'y': 50}   # onde o dedo dele tocou por último (% da tela): o ponteiro azul na câmera da Reunião
 
     def _casa(self):
         h = urlparse(self.pg.url).hostname or ''
-        if h != CASA: raise Recusa('fora do aparelho do Argus (%s)' % h)
+        if h not in self.casas: raise Recusa('fora do aparelho do Argus (%s)' % h)
 
     def _anota(self, passo, t0):
         self.pg.evaluate(QUIETO)
