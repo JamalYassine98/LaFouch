@@ -32,20 +32,6 @@ def base(robo, pergunta='', teto=None):
     return ('\n'.join(fixo + perto).strip() + ('\n' + mapa[0] if mapa else '')).strip()
 
 
-FERRAMENTAS = re.compile(r'(?m)^- Ferramentas:\s*(.+)$')
-
-
-def ferramentas(robo):
-    """AS FERRAMENTAS DO ROBÔ, num lugar só (dono 14/12 02:37: "aprovado" — antes em quatro lugares: a lista das consultas inteira para
-    todos, o caderno desatualizado e o texto fixo da pergunta): a linha "- Ferramentas:" da seção dele na BASE.md → os nomes, na ordem.
-    As consultas são as de cerebro/fonte/ferramentas.py (o `quais`); os gestos valem só para quem tem corpo (casa.CORPOS)."""
-    try: t = open(pasta('BASE.md'), encoding='utf-8').read()
-    except OSError: return []
-    sec = next((p.split('\n', 1)[1] for p in re.split(r'(?m)^## +', t)[1:] if p.split('\n', 1)[0].strip().lower() == robo and '\n' in p), '')
-    m = FERRAMENTAS.search(sec.split('\n###', 1)[0])
-    return [w for w in re.findall(r'[a-z_]+', m.group(1).split('(')[0].lower()) if w != 'gestos'] if m else []
-
-
 def _blocos(secao, pergunta, n=5):
     """(o de sempre: o texto antes do 1º "###" e os "### Sempre: …", [as n lições mais perto da pergunta])"""
     blocos = re.split(r'(?m)^(?=### )', secao); topo = blocos[0].strip() if blocos and not blocos[0].startswith('### ') else ''

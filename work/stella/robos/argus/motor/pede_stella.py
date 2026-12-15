@@ -186,7 +186,7 @@ def _o_que_pede(mensagem):
 SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e respondo aqui quando terminar.'
 
 
-def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None, quem=None):
+def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None):
     """A ESCADA SEGUE A MEMÓRIA (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
     ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
     que o intelecto leu diz o que a resolve (aprende.resolve_de). FERRAMENTA = o código faz (a Fonte), sem motor; não achou o que fazer (a
@@ -201,8 +201,8 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None, quem=None):
         # toda da sessão segue para a conversa, onde o cérebro escolhe o gesto e as mãos do aparelho fazem)
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': _o_que_pede.herdou, 'tipo': None, 'lingua': None, 'estranhos': []}
-    if por == 'ferramenta' and nome in ferramentas_().FAZEM and (not quais or nome in quais):   # a que FAZ: o resultado dela é a resposta
-        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem}, 'argus', quais)   # quem = de quem são as mãos
+    if por == 'ferramenta' and nome in ferramentas_().FAZEM:   # a que FAZ: o resultado dela é a resposta
+        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem}, 'argus')   # quem = de quem são as mãos
         caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             return dict(base, texto=('Feito, senhor: ' + res)[:480], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
@@ -214,14 +214,14 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quais=None, quem=None):
     return None
 
 
-def pela_memoria(mensagem, quem=None, quais=None, caminho=None):
+def pela_memoria(mensagem, quem=None, caminho=None):
     """O COMEÇO DO CIRCUITO, NUM LUGAR SÓ (memória → ferramenta → … a sessão): o que o Intelecto leu na frase e o que a memória diz que a
     resolve. Usam a conversa (conversa, abaixo) e a mensagem com vários nomes ("APP e Esboço, …" — ponte_stella: cada nome passa por aqui
     com as mãos dele). → (o resultado — a ferramenta fez, ou vai à sessão do Argus —, ou None: segue; o que leu; é trabalho?; a ficha)"""
     caminho = [] if caminho is None else caminho
     _o_que_pede.erro = _o_que_pede.ficha = _o_que_pede.hesitou = None; _o_que_pede.herdou = False; lido, trabalho = _o_que_pede(mensagem); ficha_ = _o_que_pede.ficha or {}
     caminho.append('o que a frase pede: %s' % ((lido + (' (TRABALHO)' if trabalho else '') + (' — continua a conversa de antes' if _o_que_pede.herdou else '')) if lido else ('erro — ' + _o_que_pede.erro) if _o_que_pede.erro else 'o intelecto não teve certeza'))
-    return _segue_a_memoria(mensagem, ficha_ if lido else None, _o_que_pede.hesitou, caminho, quais, quem), lido, trabalho, ficha_   # quem = de quem são as mãos
+    return _segue_a_memoria(mensagem, ficha_ if lido else None, _o_que_pede.hesitou, caminho, quem), lido, trabalho, ficha_   # quem = de quem são as mãos
 
 
 def ferramentas_():
@@ -232,7 +232,6 @@ def ferramentas_():
 def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', foto_de='dono', maos_de=None):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     ferramentas = ferramentas_()   # B3: as ferramentas de consulta (a casa da Stella)
-    quais = [n for n in caderno.ferramentas('argus') if n in ferramentas.FERRAMENTAS] or None   # AS DA FICHA DELE (o caderno, 14/12): só elas
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
     # A PERGUNTA NUNCA SE PERDE NA FICHA (14/12 13:55: o Haiku pelo plano respondeu "Recebi a ficha de personalidade do Argus, mas a
     # mensagem não diz o que o senhor quer que eu faça com ela"): a ficha vem marcada como QUEM VOCÊ É, e a mensagem do dono vai sempre
@@ -247,8 +246,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, passe ao olho, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
-         'diferente. AS SUAS FERRAMENTAS DAQUI são a linha "Ferramentas" do caderno, acima; abaixo, o jeito de pedir cada uma. O que elas não '
-         'fazem, a sua sessão no PC faz (adiante): um pedido do dono nunca se recusa por faltar ferramenta (dono 15/12). VOCÊ TEM DUAS TELAS (dono 14/12): a SUA (o seu aparelho — a tela acima, onde as suas '
+         'diferente. AS SUAS FERRAMENTAS são a lista de consultas abaixo — TODAS, sempre com você (dono 15/12) — mais os gestos e os olhos; abaixo, o jeito de '
+         'pedir cada uma (a que a sua sessão roda você pede igual: o pedido vai a ela). O que nenhuma faz, a sua sessão no PC faz (adiante): um '
+         'pedido do dono nunca se recusa por faltar ferramenta. VOCÊ TEM DUAS TELAS (dono 14/12): a SUA (o seu aparelho — a tela acima, onde as suas '
          'mãos tocam e que a sua câmera mostra) e a do DONO (o celular dele). TOCAR só quando o dono MANDAR ("acao": {"faz": "toca", '
          '"texto": "<o texto do botão>"}, e diga em "resposta" o que vai tocar) — na SUA tela. Se ele mandar fazer NA TELA DELE ("vem na minha '
          'tela", "mostra no meu celular"), o 1º passo é {"faz": "vem"} (você pede a vez; ele toca "Pode" — um olho por vez) e os passos '
@@ -258,7 +258,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '%s'
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
-         'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista(quais) + '. O sistema consulta e te pergunta de novo com o que achou. '
+         'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
          '(nunca chute). AVISAR UM OLHO (um recado do dono: "avisa o ' + N['ESBOCO'] + ' que…"): ponha {"recado": {"sessao": '
          '"<o olho>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei o olho <nome>, senhor.", "certeza": 0.9} — o recado vai na '
@@ -305,17 +305,17 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     pensa_ = lambda q: (lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA))(q + fim_)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
-    seguiu, lido, trabalho, ficha_ = pela_memoria(mensagem, maos_de, quais, caminho)   # maos_de = de quem são as mãos que a ferramenta usa
+    seguiu, lido, trabalho, ficha_ = pela_memoria(mensagem, maos_de, caminho)   # maos_de = de quem são as mãos que a ferramenta usa
     if seguiu: return seguiu   # a memória disse o que resolve: a ferramenta (o código) ou a sessão do Argus — nenhum motor adivinha
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o intelecto leu a frase inteira — no lugar da pré-consulta por palavras soltas
         trabalho_[0] = trabalho and aprende_().resolve_de(ficha_)[0] is None   # o trabalho que a memória marcou como conversa se responde falando
         p += ('\n\nO QUE A FRASE PEDE (o intelecto entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
               'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho_[0] else ''))
     por_, nome_ = aprende_().resolve_de(ficha_) if lido else (None, None)
-    if por_ == 'ferramenta' and nome_ in ferramentas.FERRAMENTAS and nome_ not in ferramentas.FAZEM and (not quais or nome_ in quais):
+    if por_ == 'ferramenta' and nome_ in ferramentas.FERRAMENTAS and nome_ not in ferramentas.FAZEM and not ferramentas.da_sessao(nome_):
         # A MEMÓRIA SABE QUAL CONSULTA RESPONDE (o circuito: memória → ferramenta): o código consulta ANTES de pensar — o motor já recebe o
         # que ela achou e só diz ao dono (uma volta só, sem gastar uma para pedir a consulta)
-        t_ = time.time(); n_cons[0] = 1; res = ferramentas.consulta({'onde': nome_, 'busca': mensagem}, 'argus', quais); usou.append(nome_); achou.append(res)
+        t_ = time.time(); n_cons[0] = 1; res = ferramentas.consulta({'onde': nome_, 'busca': mensagem}, 'argus'); usou.append(nome_); achou.append(res)
         caminho.append('a memória: "%s" se responde com a consulta %s — o código consultou antes de pensar (⏱ %.1f s)' % (lido, nome_, time.time() - t_))
         p += '\n\nCONSULTA 1 (%s · a memória sabe que é ela que responde isto) — O QUE ACHOU (fonte "consulta"):\n%s\nResponda com isto, ou peça mais UMA consulta se ainda faltar.' % (nome_, res)
     duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
@@ -328,8 +328,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
-        if not (j and isinstance(j.get('consulta'), dict)) or n_cons[0] >= ferramentas.MAX_CONSULTAS: break
-        n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(c, 'argus', quais); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
+        if not (j and isinstance(j.get('consulta'), dict)): break
+        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o comando
+            j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': ferramentas.para_sessao(j['consulta'], mensagem)}); j.pop('consulta'); break
+        if n_cons[0] >= ferramentas.MAX_CONSULTAS: break
+        n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
         achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))

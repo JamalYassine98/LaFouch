@@ -3,7 +3,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 # B3 · AS FERRAMENTAS NA CONVERSA — CONSULTAR, NÃO DECORAR (work/esbocos/cerebro-final/ESBOCO.md, dono 08/12: "vamos começar").
 # O robô pensa; se precisa de um FATO que não está na pergunta, ele pede {"consulta": {"onde": "<ferramenta>", "busca": "<o quê>"}};
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
-# na casa da Stella, para os seis robôs (cada ficha diz quais usa). O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
+# na casa da Stella. O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
 import os, re, json, glob, subprocess
 sys.path.insert(0, casa.cerebro())   # o intelecto e a escada, ao lado
 MAX_CONSULTAS = 2
@@ -160,15 +160,34 @@ def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o 
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
 
-FERRAMENTAS = {   # nome → (para que serve — vai na pergunta, a mesma frase para todos os robôs; a função)
-    'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou),
-    'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria),
-    'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos),
-    'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje),
-    'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela),
-    'botao': ('o que um botão do app faz', _botao),
-    'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos),
-    'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela),
+# AS FERRAMENTAS DO ARGUS — UMA LISTA SÓ, TODAS SEMPRE COM ELE (dono 15/12 12:47: "Todas as ferramentas dele precisam estar sempre com
+# ele, independente do motor ou se ta usando a memória"; 12:53: "TA TUDO ESPALHADO"). Antes: as 8 consultas aqui, os 9 comandos da sessão
+# em outra lista (OLHOS_FERRAMENTA), a linha "Ferramentas" escrita à mão no caderno (que ainda filtrava) e o texto fixo da conversa.
+# nome → (para que serve — vai na pergunta · a função que roda NA HORA, ou None = quem roda é a SESSÃO dele · o comando da sessão).
+# Na conversa ele pede qualquer uma do mesmo jeito ({"consulta": …}): a que tem função roda na hora; a que não tem, o pedido vai à sessão
+# dele já com o comando (para_sessao). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
+FERRAMENTAS = {
+    'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'onde_estou'),
+    'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria,
+                'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
+    'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
+    'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
+    'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
+    'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
+    'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/robos/argus/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
+    'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/robos/argus/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
+    'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
+                    'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
+    'confere_site': ('CONFERIR O SITE e dar o selo dele (as conferências do site, os retratos, os toques, o medidor) — a sua sessão roda', None,
+                     'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py site'),
+    'esboco_montavel': ('fazer um ESBOÇO montável: a mudança aplicada numa cópia do app (o src/ real não muda), Hoje × Proposta — a sua sessão faz, com o olho Traço', None,
+                        'work/stella/robos/argus/motor/esboco.py (prepara) · na mesa: python3 tools/esbocos_mesa.py'),
+    'olho_com_motor': ('um trabalho PESADO ou MECÂNICO num olho (mudar o app, o site, a nuvem; rodar algo longo) — a sua sessão reparte, cada parte com o motor que a escada der', None,
+                       'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>  ·  nota-pc <id> certo|corrigido ["o quê"]  ·  notas'),
+    'confere_parte': ('conferir a parte que um olho devolveu (OBRIGATÓRIO na sessão: o app/site pela porta, a resposta pela fonte e os números medidos; a escada aprende com o resultado)', None,
+                      'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
+    'status': ('quem faz o quê, a Fila e os recados; marcar antes de mexer (a sua sessão)', None, 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
+    'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/motor/bateria.py'),
 }
 
 FAZEM = ('maos', 'confere_tela')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
@@ -184,16 +203,29 @@ def viva(nome, robo='argus'):
     except Exception: return None
 
 
-def lista(quais=None):
-    """a frase das ferramentas para a pergunta (só as que o robô usa)."""
-    return '; '.join('"%s" = %s' % (n, FERRAMENTAS[n][0]) for n in (quais or FERRAMENTAS) if n in FERRAMENTAS)
+def lista():
+    """a frase das ferramentas para a pergunta: TODAS, sempre (dono 15/12)."""
+    return '; '.join('"%s" = %s' % (n, f[0]) for n, f in FERRAMENTAS.items())
 
 
-def consulta(pedido, robo='argus', quais=None):
+def da_sessao(nome):
+    """a ferramenta que quem roda é a SESSÃO dele (sem função para rodar na hora)?"""
+    f = FERRAMENTAS.get(str(nome or '').strip().lower()); return bool(f) and f[1] is None
+
+
+def para_sessao(pedido, mensagem):
+    """o pedido à sessão do Argus quando a conversa pede uma ferramenta que é dela: qual, para quê e as palavras do dono (o comando ela
+    lê nesta lista: ferramentas.py) — curto: cabe no pedido"""
+    n = str(pedido.get('onde') or '').strip().lower()
+    return 'use a sua ferramenta %s (o comando: ferramentas.py) para: %s. O dono escreveu: "%s"' % (n, str(pedido.get('busca') or '')[:80], str(mensagem or '')[:230])
+
+
+def consulta(pedido, robo='argus'):
     """faz UMA consulta pedida pelo cérebro → o texto do que achou (≤ TAM), ou a frase de "não achei". Nunca levanta erro."""
     if not isinstance(pedido, dict): return 'consulta inválida (não achei nada).'
     onde = str(pedido.get('onde') or '').strip().lower(); busca = str(pedido.get('busca') or '')[:200]
-    if onde not in FERRAMENTAS or (quais and onde not in quais): return 'a ferramenta "%s" não existe para você (não achei nada).' % onde
+    if onde not in FERRAMENTAS: return 'a ferramenta "%s" não existe (não achei nada).' % onde
+    if da_sessao(onde): return ('a ferramenta "%s" roda pela sua sessão, com: %s' % (onde, (FERRAMENTAS[onde] + (None,))[2]))[:TAM]
     try: t = (FERRAMENTAS[onde][1](busca, robo, **({'quem': pedido['quem']} if pedido.get('quem') else {})) or '').strip()   # quem = de quem são as mãos
     except Exception as e:   # A FERRAMENTA QUEBROU ≠ NÃO ACHOU (mesa 14/12 08:49: a confere_tela falhou e o Argus disse "não achei retrato da
         # Ajustes" — o erro era engolido e virava "não achei"): diz que falhou e o porquê, para ele não afirmar o que não é
@@ -201,34 +233,9 @@ def consulta(pedido, robo='argus', quais=None):
     return t[:TAM] if t else 'não achei nada sobre "%s" em %s.' % (busca, onde)
 
 
-# OS OLHOS-FERRAMENTA DO ARGUS (dono 11/12 18:50: "1 argus com 8 sessoes e olhos de ferramentas"; 19:31: "sem duplicados"). A sessão É o
-# Argus e estes são os olhos e as mãos dele: cada um JÁ EXISTE — aqui fica só a LISTA, num lugar só, para a sessão que nasce achar o
-# caminho sem procurar (nome · para que serve · o comando). As consultas acima (só leitura) são as mesmas do robô, agora também para as
-# sessões:  python3 work/stella/cerebro/fonte/ferramentas.py            (a lista inteira)
-#           python3 work/stella/cerebro/fonte/ferramentas.py consulta <nome> "<o quê>"
-OLHOS_FERRAMENTA = (
-    ('memória', 'o que o dono decidiu (a interpretação e o como fazer por assunto, as palavras exatas, o mapa dos planos) e a busca em tudo',
-     'python3 work/stella/memoria/planos.py cartao | mapa | falas "<assunto>" | busca "<palavras>"  ·  python3 work/stella/memoria/indice.py busca "<assunto>"'),
-    ('status', 'quem faz o quê, a Fila, os recados; marcar antes de mexer', 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
-    ('o seu aparelho (ver, tocar, conferir)', 'CADA OLHO TEM O APARELHO DELE no PC (o LaFouch Teste, filmado ao vivo para o dono, com o olho-cursor andando e tocando): ir a uma tela, tocar, olhar o que está nela, conferir uma tela com o retrato aprovado (o olho aponta cada diferença e fica no defeito). Use o SEU nome; os 8 trabalham ao mesmo tempo',
-     'python3 work/stella/robos/argus/maos/olho.py <OLHO> olha | vai "<tela>" | toca "<botão>" | confere "<tela>"'),
-    ('conferir a parte de um olho', 'OBRIGATÓRIO para cada parte que um olho devolve: o app/site pela porta, a resposta pela fonte e os NÚMEROS, que o código mede na fonte (linhas de tabela, itens de lista, itens de pasta; só o que ele não consegue medir sobe ao degrau de cima) — e a escada aprende com o resultado',
-     'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
-    ('conferir o app', 'a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido) e a completa (tudo; só ela dá o selo)',
-     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
-    ('conferir o site', 'a porta do site (conferências próprias, retratos, toques, medidor)', 'python3 work/stella/robos/argus/setor_site/porta.py rapida | completa'),
-    ('esboço montável', 'a mudança do esboço aplicada numa cópia do app (o src/ real não muda)', 'work/stella/robos/argus/motor/esboco.py (prepara) · na mesa: python3 tools/esbocos_mesa.py'),
-    ('bateria', 'o peso da conversa: diz quando renascer e por quê', 'python3 work/stella/robos/argus/motor/bateria.py'),
-    ('olho com motor', 'o trabalho PESADO ou MECÂNICO num olho do PC (ou da nuvem, com o PC desligado): o mecânico vai no haiku; depois, a nota do resultado',
-     'python3 tools/status.py pede-pc <PAPEL> "<a tarefa completa>" [haiku|sonnet|opus]  ·  pc <id>  ·  para-pc <id>  ·  nota-pc <id> certo|corrigido ["o quê"]  ·  notas'),
-)
-
-
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['consulta'] and len(a) > 2: print(consulta({'onde': a[1], 'busca': ' '.join(a[2:])}))
     else:
-        print('CONSULTAS (só leitura): python3 work/stella/cerebro/fonte/ferramentas.py consulta <nome> "<o quê>"')
-        for n in FERRAMENTAS: print('  %s — %s' % (n, FERRAMENTAS[n][0][:150]))
-        print('\nOS OLHOS-FERRAMENTA DO ARGUS:')
-        for n, serve, cmd in OLHOS_FERRAMENTA: print('  %s — %s\n      %s' % (n, serve, cmd))
+        print('AS FERRAMENTAS DO ARGUS (uma lista só; todas, sempre):')
+        for n, f in FERRAMENTAS.items(): print('  %s — %s\n      %s' % (n, f[0][:260], (f + (None,))[2]))
