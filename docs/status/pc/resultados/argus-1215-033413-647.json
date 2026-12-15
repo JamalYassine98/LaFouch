@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-033413-647": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Consegui baixar a versão 721 do Teste, mas não consegui montar o mapa vivo. O sistema pediu aprovação para criar a pasta temporária com essa versão, e nesta sessão ninguém pode aprovar. Nada foi guardado nem alterado. Para terminar, é preciso liberar essa criação de pasta ou rodar a sequência no seu terminal. — TÉCNICO: Fiz com as minhas ferramentas, sem chamar olho. O `git fetch origin app/atualiza-ao-vivo` passou e trouxe `origin/app/atualiza-ao-vivo` em `ee3cf6289` (v721). O `git worktree add /tmp/mapa-vivo-721 origin/app/atualiza-ao-vivo` foi barrado por permissão, e a conferência do `www/sw.js` nem rodou, porque depende da pasta. Não contornei o bloqueio (nada de cópia manual ou `git archive`). Não houve servidor, `explorador.py mapa-vivo <porta> 721`, nem commit, push, robô ou `tools/status.py`. Não foi testado nada. Para terminar, falta rodar: `git worktree add /tmp/mapa-vivo-721 origin/app/atualiza-ao-vivo`, servir `/tmp/mapa-vivo-721/www` numa porta livre, rodar `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 721` e depois `git worktree remove /tmp/mapa-vivo-721`.",
+ "fim": "2026-12-15 03:36:05",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
