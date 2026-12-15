@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Entende: a dúvida vira estudo, a resposta vira aula, o estudo por motivo",
+ "arquivos": [
+  "work/stella/cerebro/entende",
+  "work/stella/memoria",
+  "work/stella/escola"
+ ],
  "ultimas": [
   {
    "t": 1797301787.1271303,

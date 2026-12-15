@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Entende: a dúvida vira estudo, a resposta vira aula, o estudo por motivo | work/stella/cerebro/entende, work/stella/memoria, work/stella/escola |
 
 ## Fila
 
