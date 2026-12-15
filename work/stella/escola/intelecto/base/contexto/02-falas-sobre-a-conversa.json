@@ -138,7 +138,12 @@
    "o_que_olhar": "assunto esperado: o da última fala (duvida-como-mudar-o-idioma)"
   }
  ],
- "respondido": [],
+ "respondido": [
+  {
+   "rodada": "a",
+   "resposta_do_professor": "Duas coisas. Primeira: quando a pessoa corrige o que acabou de dizer (\"esquece o que falei\", \"é outra coisa\", \"me enganei\"), ela ainda não disse o assunto novo, só disse que o de antes estava errado. A fala continua a conversa, e o assunto é o que estava sendo tratado até ali. Exemplo: cliente: \"queria ver armação dourada\"; robô: \"Temos várias. Redonda ou quadrada?\"; cliente: \"Esquece, não é isso\". continua: continua; assunto: armação dourada. Só vira novo quando ela diz o assunto novo na mesma fala: \"Esquece, quero cancelar o pedido\" é novo, assunto: cancelar o pedido. Segunda: o assunto nunca é \"detalhes\", \"resposta\" ou \"outra coisa\", porque isso é o pedido da pessoa sobre a conversa, não o assunto. Exemplo: cliente: \"tenho receio de mandar meus dados\"; robô: \"Faz bem em perguntar. Posso esclarecer como guardamos.\"; cliente: \"Quero mais detalhes\". assunto: segurança dos dados."
+  }
+ ],
  "paralela": [
   {
    "frase": "CONVERSA:\ncliente: travou na hora do login\nrobô: Entendo. Por segurança, nunca me diga a sua senha. Me conte só o que vê.\ncliente: Quero mais detalhes na resposta",
@@ -235,6 +240,78 @@
     "assunto": "*"
    },
    "o_que_olhar": "assunto esperado: o da última fala (cancelar-depois-de-pagar)"
+  }
+ ],
+ "paralela2": [
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, não vejo diferença entre eles\nrobô: Boa pergunta. Imagine usar cada um no dia a dia. Qual combina mais com a sua rotina?\ncliente: Me enganei, deixa eu corrigir",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet quero resolver um defeito do pedido\nrobô: Sinto muito pelo transtorno. Me conte o que aconteceu com o óculos e eu ajudo.\ncliente: a luz dos faróis me incomoda",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Lulinet, o que significa astigmatismo\nrobô: Com gosto. Quer que eu explique como isso aparece na receita?\ncliente: Me confundi, deixa eu falar de novo",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, o limite do cartão da loja tá apertado?\nrobô: Entendido. Limite não é dinheiro extra, é crédito; vou lembrar isso na análise.\ndono: Semp, o post não deu certo",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que falta pra eu terminar?\nrobô: Perfeito. Para guiar, preciso saber o ponto atual. Qual é?\ncliente: Quero proteger a vista do computador",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Quero anular o pedido\nrobô: Tudo bem. Antes, posso ajudar com alguma dúvida que motivou?\ncliente: Não entendi o que você disse",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus testa a tela virada de lado\nrobô: Claro. Viro o aparelho e olho cada tela.\ndono: Perdão, o que disse?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: minha vista cansa, não sei dizer por quê\nrobô: Vamos devagar. O que mais atrapalha no seu dia a dia?\ncliente: meu grau é alto, tem lente fina?",
+   "gabarito": {
+    "continua": "novo",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: preciso ver melhor o que leio\nrobô: Pode deixar. Antes de tudo, é bom ter a receita à mão. Você tem?\ncliente: Me conta com mais calma",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero ver armação preta\nrobô: Temos várias. Prefere fina ou mais grossa?\ncliente: Pode dizer de novo?",
+   "gabarito": {
+    "continua": "continua",
+    "assunto": "*"
+   }
   }
  ]
 }
