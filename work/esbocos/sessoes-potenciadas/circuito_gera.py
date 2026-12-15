@@ -82,7 +82,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 14/12/2026 16:2x</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 15/12/2026 16:2x</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -232,9 +232,8 @@ rotulo(cx(2) - 18, YC + 120, 'sabe: sem motor', '#e2c3ff', 'end', 11); via(cx(4)
 trilha(f'M{cx(1) + 110} {YC + 56} V{YC + 80} H{cx(3) + 40} V{YD}', ROXO); rotulo(cx(1) + 122, YC + 74, 'não sabe', '#e2c3ff', 'start', 11)
 a(f'<rect x="{cx(2)}" y="{YD - 26}" width="{cx(5) + CW - cx(2)}" height="{YF + 146 - YD + 26}" rx="12" fill="none" stroke="{OURO}" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8"/>')
 silk(cx(5) + CW - 14, YD - 8, 'ESCADA · escolhe o motor · por dentro (o fluxograma)', 'end')
-for c_ in (2, 4, 5): trilha(f'M{cx(c_) + 110} {YD + 56} V{YE}', {2: OURO, 4: ROXO, 5: CIANO}[c_])   # decide → os três caminhos
-trilha(f'M{cx(2) + CW} {YE + 30} H{cx(3)}', CINZA, tracejado=True)                      # a conversa sem certeza → sobe
-trilha(f'M{cx(3) + CW} {YE + 22} H{cx(4)}', CINZA, tracejado=True); trilha(f'M{cx(4)} {YE + 42} H{cx(3) + CW}', CINZA, tracejado=True)
+for c_ in (2, 3, 4, 5): trilha(f'M{cx(c_) + 110} {YD + 56} V{YE}', {2: OURO, 3: OURO, 4: ROXO, 5: CIANO}[c_])   # a escada segue a memória → a conversa · a ferramenta · o novo · o Argus
+trilha(f'M{cx(3) + 110} {YE + 76} V{YG - 30} H{cx(3) + 110} V{YG}', OURO, tracejado=True)   # a ferramenta → a Fonte, pelo código (juntar o Argus)
 trilha(f'M{cx(4) + 110} {YE + 76} V{YF}', OURO); trilha(f'M{cx(5) + 110} {YE + 76} V{YF}', OURO)   # o Claude e o Argus pagam pela hierarquia
 trilha(f'M{cx(3) + CW} {YF + 28} H{cx(4)}', CINZA)                                      # o funcionamento ↔ a hierarquia (o plano livre? o degrau doente?)
 trilha(f'M{cx(5) + 110} {YF + 56} V{YF + 84}', CINZA, tracejado=True)                   # motor fora → o seguinte · todos fora
@@ -259,11 +258,11 @@ chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',),
 chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO', ('texto · voz · imagem → a ficha',), 13)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · guarda', ('UM caderno · tem a resposta?',), 13)
-chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'DECIDE ANTES DE GASTAR (parte 2 · feita)', ('lê: quem pede (o robô) · para quem (o dono ou o cliente) · o peso · o tipo',), 14)
+chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
-chip(cx(3), YE + 6, CW, 64, CINZA, 'SEM CERTEZA → SOBE', ('um degrau · vira caso',), 12, tracejado=True)
-chip(cx(4), YE, CW, 76, ROXO, 'PERGUNTA DIFÍCIL', ('→ o Claude: Haiku·Sonnet·Opus', 'cliente: no máximo o Haiku'), 13)
-chip(cx(5), YE, CW, 76, CIANO, 'ORDEM DE FAZER', ('→ a sessão do Argus + olhos', 'tocar na tela: as mãos, sem motor'), 12, fundo='url(#argus)')
+chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA', ('→ a Fonte, pelo código', 'sem motor · sem gastar'), 13, tracejado=True)
+chip(cx(4), YE, CW, 76, ROXO, 'O NOVO', ('→ a sessão do Argus (o plano)', 'a escada escolhe o motor'), 13, tracejado=True)
+chip(cx(5), YE, CW, 76, CIANO, 'UM ARGUS SÓ', ('a cabeça: a sessão + os olhos', 'o corpo: mãos · cursor · sua tela'), 12, fundo='url(#argus)', tracejado=True)
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
@@ -271,7 +270,7 @@ chip(cx(2), YG, CW, 56, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=F
 chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta antes · confere depois',), 12)
 chip(cx(4), YG, CW, 56, ROXO, 'VOZ · monta a fala', ('a junção: um tratamento · a ordem',), 12)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
-chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('fazem · pelo mapa vivo · sem IA',), 13)
+chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('ferramentas · em qualquer lugar',), 13, tracejado=True)
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · fala', ('gera · o INTELECTO julga a voz',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · texto e áudio',), 13)
@@ -283,9 +282,9 @@ silk(cx(4), YH + 82, 'A SAÍDA · voz e mãos')
 a('<rect x="40" y="1318" width="216" height="886" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
-                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'só o intelecto entende', 'só a memória guarda', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
+                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'só o intelecto entende', 'só a memória guarda', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
-                        'O QUE FALTA (14/12)', '1 trocar todos os nomes', '2 material do Intelecto:', 'interpretação · acentos ·', 'pontuação · vírgula · contexto', '3 o áudio: Intelecto + Ouvido', '4 o treino · 5 sai o F3', '6 H · 7 a voz e o veredito', '8 a prova das Conversas', '9 os testes do dono', ''
+                        'JUNTAR O ARGUS (15/12)', '1 a memória diz o que', 'resolve cada situação', '2 a escada segue a memória', '3 o corpo vira ferramenta', '4 a sala do Argus sempre viva', '5 a resposta da sessão no chat', '6 sai o que sobra', ''
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
     a(f'<text x="54" y="{1364 + i_ * 22}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
