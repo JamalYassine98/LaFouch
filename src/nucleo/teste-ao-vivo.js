@@ -431,6 +431,11 @@
   }
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
+    // QUEM NÃO ESTÁ NA MESA NÃO SEGURA A FILA (15/12 17:23, achado na mesa: a faxina trouxe 3 ordens do Traço para uma sala em que ele não
+    // entrou; cada uma esperava 20 s por um cômodo que nunca abriria, e a ordem do Argus venceu o prazo atrás delas): a ordem de tela de
+    // uma sessão fora da mesa é respondida NA HORA com o motivo — a sessão a refaz quando entrar
+    if (f && TV_DE_TELA[o.faz] && tvSozinha(o.sessao) && (TV.sessoes || []).indexOf(o.sessao) < 0)
+      return Promise.resolve({ n: o.n, ok: false, erro: 'a sessão ' + o.sessao + ' não está nesta mesa: entre e mande de novo', tela: '', ms: 0 });
     if (f && TV_DE_TELA[o.faz] && tvSozinha(o.sessao)) return cmdFaz(o).catch(function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200), tela: cmdTela(o.sessao), ms: Date.now() - t0 }; });
     if (f) TV_QUEM = o.sessao || TV_QUEM;   // o ponteiro que anda é o de quem mandou a ordem
     if (o.sessao && o.sessao === TV_VEZ.de) TV_VEZ.em = Date.now();
