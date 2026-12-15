@@ -17,6 +17,9 @@
  "motores": {
   "retratos-1215-025240-771": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Toquei em \"Buscar atualização\" e o app achou a versão nova, mostrando a opção de atualizar e um aviso com \"Atualizar\" e \"Depois\". Não instalei, então o aparelho continua na versão anterior; se quiser, toco em \"Atualizar\" e confiro se a versão muda. — TÉCNICO:",
+ "fim": "2026-12-15 02:53:57",
+ "conferencia": "nada a conferir além da fonte"
 }
