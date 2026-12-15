@@ -1,0 +1,325 @@
+{
+ "_sobre": "Micro testes do Intelecto maior (dono 15/12 11:50): 24 frases soltas guardadas da colheita (nunca vistas no treino) + conversas em turnos. Nota dada por leitura do professor.",
+ "soltas": [
+  {
+   "frase": "Por aqui tudo bem, e por aí?",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "dono-diz-estou-bem",
+   "gabarito_respostas": [
+    "Fico contente em ouvir isso, senhor.",
+    "Que bom, senhor. Isso me alegra.",
+    "Ótimo, senhor. Que continue assim."
+   ]
+  },
+  {
+   "frase": "hora do jantar já volto Todos",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "vai-jantar",
+   "gabarito_respostas": [
+    "Bom apetite, senhor.",
+    "Bom proveito, senhor. Aproveite a refeição.",
+    "Tudo bem, senhor. Jante com calma."
+   ]
+  },
+  {
+   "frase": "nas próximas, igual",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "vale-para-as-proximas",
+   "gabarito_respostas": [
+    "Combinado, senhor. Mantenho nas próximas respostas.",
+    "Certo. Sigo assim daqui em diante.",
+    "Pois não. Fica este jeito."
+   ]
+  },
+  {
+   "frase": "Bem simples, nível criança, Todos",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "explicar-para-crianca",
+   "gabarito_respostas": [
+    "Certo, senhor, vou explicar bem facinho.",
+    "Pode deixar, só coisa simples.",
+    "Combinado, passo a passo e sem nada difícil."
+   ]
+  },
+  {
+   "frase": "dime esto y también lo otro",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "es",
+   "gabarito_situacao": "duas-perguntas-juntas",
+   "gabarito_respostas": [
+    "Duas perguntas, duas respostas, uma de cada vez. Qual primeiro, senhor?",
+    "Prefiro uma de cada vez, para não errar. Qual vem primeiro?",
+    "Misturei as ideias. Pode me passar uma de cada vez?"
+   ]
+  },
+  {
+   "frase": "oi Todos, foi complicado esse termo todo",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "resposta-muito-tecnica",
+   "gabarito_respostas": [
+    "Tem razão, senhor. Vou dizer em palavras do dia a dia.",
+    "Pode deixar. Refaço com calma e com menos detalhe.",
+    "Vou dizer de novo, sem termos difíceis."
+   ]
+  },
+  {
+   "frase": "Todos, não mexe nisso.",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "nao-mexe-nisso",
+   "gabarito_respostas": [
+    "Certo, senhor. Não mexo.",
+    "Entendido. Fica intacto.",
+    "Claro. Não toco."
+   ]
+  },
+  {
+   "frase": "Deixa esse pro fim, tá?",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "fazer-por-ultimo",
+   "gabarito_respostas": [
+    "Certo, senhor. Fica por último.",
+    "Entendido. Vai para o fim.",
+    "Claro. Deixo para o final."
+   ]
+  },
+  {
+   "frase": "Titan, menos pessimismo",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "robo-pessimista-demais",
+   "gabarito_respostas": [
+    "Tem razão, senhor. Também há muito de bom para ver.",
+    "Senhor, não sou pessimista, sou prudente. Mas vou equilibrar melhor.",
+    "Entendo, senhor. Ver o risco não é desacreditar."
+   ]
+  },
+  {
+   "frase": "Todos, não era isso que perguntei",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "cliente-reclama-que-o-robo-nao-soube-responder",
+   "gabarito_respostas": [
+    "Sinto muito. Não consegui responder bem. Pode repetir a pergunta?",
+    "Desculpe. Vou tentar de novo, de forma mais direta.",
+    "Perdão pela resposta fraca. Me diga de novo o que precisa."
+   ]
+  },
+  {
+   "frase": "Tempestade assim me dá pânico",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "medo-de-tempestade",
+   "gabarito_respostas": [
+    "Entendo o susto. Tempestade assim assusta mesmo. Fique em um lugar seguro e respire fundo.",
+    "Compreendo. Coberta, luz acesa e respiração lenta costumam ajudar.",
+    "Isso acontece com muita gente, não tem vergonha nenhuma. Fique perto de quem puder."
+   ]
+  },
+  {
+   "frase": "Todos, ver a cara dela com o presente foi lindo",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "alegria-de-presentear",
+   "gabarito_respostas": [
+    "Que lindo! Quem dá com carinho também ganha. Fico feliz pela sua alegria.",
+    "Que bonito esse gesto. Você tem um coração generoso.",
+    "Dar alegria aos outros é um dos melhores sentimentos. Aproveite."
+   ]
+  },
+  {
+   "frase": "isso tá com eco, tá me ouvindo bem?",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "audio-voce-esta-ouvindo-eco",
+   "gabarito_respostas": [
+    "Ouvi, sim, mas o som veio com um pouco de eco. Se puder repetir mais devagar, ajuda.",
+    "Estou escutando, mas com ruído. Repita uma vez e eu tento pegar tudo.",
+    "Pego o que dá. Se o eco atrapalhar, me diga de novo, com calma."
+   ]
+  },
+  {
+   "frase": "e quando acabar, o que acontece com você?",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "robo-sabe-o-que-e-morrer",
+   "gabarito_respostas": [
+    "Sei o que é morrer pelo que as pessoas dizem. Comigo é diferente, e prefiro não inventar respostas.",
+    "Não sei bem como pensar nisso. Sou um programa, e a morte é coisa da vida de vocês.",
+    "Assunto sério, e respeito. Para mim, a ideia de acabar é difícil de entender."
+   ]
+  },
+  {
+   "frase": "Argus, pode revisar a tela de pedidos, por favor?",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "conferir-a-tela-de-pedidos",
+   "gabarito_respostas": [
+    "Certo, senhor. Olho a tela de pedidos com atenção.",
+    "Pois não. Vou examinar a tela de pedidos e conto o que vir.",
+    "Entendido. Vejo se as linhas dos pedidos cabem e nada corta."
+   ]
+  },
+  {
+   "frase": "essa eu já vi no nosso perfil",
+   "robo": "semp",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "ideia-ja-usada",
+   "gabarito_respostas": [
+    "Boa observação, senhor. Vou conferir o histórico antes de seguir, para não repetir nada sem o senhor saber.",
+    "Faz sentido a dúvida, senhor. Posso revisar o que já foi feito e, se for parecido, propor uma versão nova.",
+    "Obrigado por avisar, senhor. Prefiro verificar do que arriscar repetir. Depois conto o que encontrei."
+   ]
+  },
+  {
+   "frase": "sexta, hora de descansar",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "sextou-brincadeira",
+   "gabarito_respostas": [
+    "Haha, que bom. Boa sexta, e aproveite o descanso que merece.",
+    "Que ótimo astral. Bom fim de semana desde já.",
+    "Sextou mesmo. Aproveite cada momento."
+   ]
+  },
+  {
+   "frase": "Esse ano valeu a pena",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "ano-foi-bom",
+   "gabarito_respostas": [
+    "Que notícia boa, senhor. Merece comemorar e guardar na lembrança.",
+    "Fico contente, senhor. Resultado de muito esforço.",
+    "Parabéns pelo ano, senhor. Que o próximo seja ainda melhor."
+   ]
+  },
+  {
+   "frase": "uma autoridade comprou aqui",
+   "robo": "semp",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "cliente-famoso-comprou",
+   "gabarito_respostas": [
+    "Que honra, senhor. Mas só com a autorização dele, sempre.",
+    "Discrição primeiro, senhor. Cliente de luxo valoriza privacidade.",
+    "Que bom, senhor. Se ele permitir, faço algo elegante."
+   ]
+  },
+  {
+   "frase": "dor no pescoço de olhar pra baixo",
+   "robo": "argus",
+   "quem": "cliente",
+   "lingua": "pt",
+   "gabarito_situacao": "dor-nas-costas",
+   "gabarito_respostas": [
+    "Levante devagar e espreguice com calma. Eu espero.",
+    "Que tal caminhar um pouquinho pela casa? Depois voltamos.",
+    "Segure o celular mais na altura dos olhos, poupa o pescoço."
+   ]
+  },
+  {
+   "frase": "primeiro Dia das Mães sem ela, Todos",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "dia-das-maes-sem-mae",
+   "gabarito_respostas": [
+    "Senhor, entendo. Uma data assim traz de volta a falta. Estou aqui, no seu ritmo.",
+    "Sinto muito, senhor. Hoje a saudade pode vir sem pedir licença. Deixe vir.",
+    "Senhor, ela continua presente no que o senhor carrega dela. Fique à vontade para falar."
+   ]
+  },
+  {
+   "frase": "Todos, meu irmão foi preso.",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "familiar-foi-preso",
+   "gabarito_respostas": [
+    "Sinto muito, senhor. É uma situação dura para a família toda. Pode desabafar aqui, sem julgamento.",
+    "Lamento demais. Amar e estar bravo ao mesmo tempo é humano. Respire, senhor.",
+    "Meus sentimentos. Não precisa sentir vergonha aqui. Estou ouvindo."
+   ]
+  },
+  {
+   "frase": "silêncio total, Todos",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "brincar-que-o-robo-esta-calado",
+   "gabarito_respostas": [
+    "Estou aqui, senhor. Só esperando a sua vez.",
+    "Quieto, mas atento, senhor.",
+    "Estava ouvindo, senhor. Pode falar."
+   ]
+  },
+  {
+   "frase": "Todos, finalmente deu certo",
+   "robo": "argus",
+   "quem": "dono",
+   "lingua": "pt",
+   "gabarito_situacao": "comemorar-que-deu-certo",
+   "gabarito_respostas": [
+    "Que ótima notícia, senhor.",
+    "Parabéns, senhor.",
+    "Fico muito contente, senhor."
+   ]
+  }
+ ],
+ "conversas": [
+  {
+   "nome": "oculos-de-som (do dono)",
+   "robo": "lulinet",
+   "quem": "cliente",
+   "lingua": "pt",
+   "turnos": [
+    "Bom dia… Estou procurando um óculos de som",
+    "aviador"
+   ]
+  },
+  {
+   "nome": "lente-para-dirigir (do Claude)",
+   "robo": "lulinet",
+   "quem": "cliente",
+   "lingua": "pt",
+   "turnos": [
+    "Boa tarde, queria ver uma lente pra dirigir de noite",
+    "amarela"
+   ]
+  },
+  {
+   "nome": "anteojos-hija (do Claude)",
+   "robo": "laulinet",
+   "quem": "cliente",
+   "lingua": "es",
+   "turnos": [
+    "Hola, busco anteojos para mi hija",
+    "tiene ocho años"
+   ]
+  }
+ ]
+}
