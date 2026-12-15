@@ -27,8 +27,8 @@ Fontes (todas conferidas nesta sessão): o estudo de atendimento de luxo (Ritz-C
 | 4 | ja_disse | O que já foi dito (em qualquer fala)? | conversa | leitura |
 | 5 | falta | O que o pedido ainda precisa? ou nada | "precisa de" da situação (A COMPLETAR) | critério fixado antes |
 | 6 | para_quem | Quem fala, com quem, logada ou não, app ou site | etiqueta + sessão | automático |
-| 7 | dados | O que o cadastro/Titan entrega agora: peças, ofertas, cupom da conta, estoque, preço | cadastro e Titan | código (nunca palavras) |
-| 8 | opcoes | O que oferecer: modelos, saídas, recomendação | dados + situação | leitura |
+| 7 | dados | O que a casa entrega agora: preço, oferta e cupom da conta (Titan); peças, descrições e campanhas (Semp); estoque | Titan, Semp e cadastro | código (nunca palavras) |
+| 8 | opcoes | O que oferecer: modelos, saídas, recomendação | catálogo da Semp + dados + situação | leitura |
 | 9 | forma | resposta · pergunta · resposta+pergunta · ação · passar ao dono | receita da situação | tipo + leitura |
 | 10 | confianca | Tenho certeza? Se não: pergunta elaborada ou dono | acerto nas provas | limiar a definir |
 | 11 | pecas | Quais peças (abertura, reconhecimento, conteúdo, pergunta/saída, ação) | gaveta do robô | leitura |
@@ -50,7 +50,8 @@ Variações: a abertura muda de tom (Com prazer / Lamento / Boa pergunta / nenhu
 
 ## PARTE 4 — Quem decide o quê
 
-- **Titan** (finanças): preços, ofertas, cupons, regras. **Lulinet só comunica.** Desconto fora da regra vai ao Titan e ao dono.
+- **Titan** (finanças): os PREÇOS, as ofertas, os cupons e as regras de desconto (a tela Ofertas é da área do Titan no mapa). **Lulinet só comunica.** Desconto fora da regra vai ao Titan e ao dono.
+- **Semp** (marketing e catálogo; dono 15/12 14:42): os modelos, as descrições, as fotos e as campanhas. É dele o que a Lulinet mostra quando oferece ou recomenda peças (campo 8, opções). Semp e Titan combinam campanha × margem; a Lulinet devolve à Semp o que as clientes procuram.
 - **Cadastro:** peças, estoque, cor, polarização. Se o atributo não está no cadastro, ela pergunta, não afirma.
 - **Intelecto menor** (nuvem): lê, entende, situação, etapa, já disse, falta. Sempre ligado. **Intelecto maior** (PC): monta a fala e a pergunta elaborada. UM Intelecto só, uma gaveta por robô (dono 15/12).
 - **Escada do atendimento:** memória primeiro; sem resposta, Groq, Haiku, Sonnet. O Intelecto existe para o atendimento não ficar caro.
