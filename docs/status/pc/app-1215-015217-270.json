@@ -1,0 +1,9 @@
+{
+ "id": "app-1215-015217-270",
+ "papel": "APP",
+ "tarefa": "Publicar no TESTE o montável work/esbocos/olhos-vivos/mudanca.patch (ESBOCO.md ao lado), o pacote 'os olhos vivos' que o dono quer testar agora. SEM worktree (precisa de aprovação): na SUA pasta deste pedido (ela é só deste trabalho, pode trocar o ramo): 1) cp work/esbocos/olhos-vivos/mudanca.patch ../olhos-vivos.patch  2) git fetch origin app/atualiza-ao-vivo  3) git checkout -B olhos-vivos origin/app/atualiza-ao-vivo  (deve estar em 90fd48d20, a v717)  4) git apply ../olhos-vivos.patch  5) node --check nos 2 arquivos  6) subir lafouch-v718 no www/sw.js e a linha em docs/novidades.json ('as câmeras dos olhos mostram o trabalho ao vivo; a zona amarela no lugar certo de cada foto')  7) commit  8) git push origin HEAD:app/atualiza-ao-vivo (sem forçar)  9) o robô: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo e acompanhar até terminar. Nada a mais que o montável. No fim: a versão publicada.",
+ "commit": "0e0bcd5e2d8ff38568bc742705d96158df69d8ff",
+ "quem": "APP",
+ "em": "2026-12-15 01:52:17",
+ "modelo": "sonnet"
+}
