@@ -395,19 +395,24 @@ def aula(nome='', log=print):
     A = sorted(glob.glob(casa.escola('intelecto', 'base', '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
-    livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']   # a resposta a uma dúvida entra À PARTE, depois do livro da aula — a definição não é reescrita
+    da = lambda v, lg: v.get(lg) or next(iter(v.values())) if isinstance(v, dict) else v
+    def livro(lg):
+        """CADA LÍNGUA O SEU LIVRO (dono 15/12 08:10: "o coitado não sabe a diferença entre espanhol e português" — com as duas gramáticas juntas ele
+        respondia com artigo do espanhol em frase do português): a frase recebe só o livro, as respostas do professor e o pedido da língua dela.
+        A resposta a uma dúvida entra À PARTE, depois do livro da aula — a definição não é reescrita."""
+        return '\n\n'.join(da(x['livro'], lg) + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or [] if r.get('lingua') in (None, lg))
+                           for x in L) + '\n\n' + da(a['pedido'], lg)
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
                           else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa (a dúvida que a regra manda declarar)
     R = []
     with _gerador_ligado(log) as anota:
-        anota(livro, 'bom dia', a['formulario'], 80)   # a 1ª leitura esquenta (o livro fica lido: cache_prompt)
-        for q in a['prova']:
-            f, seg, n, tm = anota(livro, q['frase'], a['formulario'], 80)
+        for q in sorted(a['prova'], key=lambda q: q.get('lingua') or ''):   # uma língua de cada vez (o livro dela fica lido: cache_prompt)
+            f, seg, n, tm = anota(livro(q.get('lingua') or 'pt'), q['frase'], a['formulario'], 80)
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
             log('%s %.2f s · %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:260]))
-    n = len(R) or 1; T = sorted(r['s'] for r in R); campos = sorted({k for r in R for k in r['certo']})
+    n = len(R) or 1; T = sorted(r['s'] for r in R)[:-2] or [r['s'] for r in R]; campos = sorted({k for r in R for k in r['certo']})
     res = {'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
            'por_campo_%': {k: round(100 * sum(r['certo'].get(k, False) for r in R) / n, 1) for k in campos},
            'por_lingua_%': {lg: round(100 * sum(all(r['certo'].values()) for r in R if r.get('lingua') == lg) / max(1, sum(r.get('lingua') == lg for r in R)), 1) for lg in sorted({r.get('lingua') for r in R})},
