@@ -52,7 +52,27 @@
    },
    "falta": {
     "type": "string",
-    "maxLength": 60
+    "enum": [
+     "em nome de quem",
+     "nada",
+     "o bairro",
+     "o grau",
+     "o modelo",
+     "o modelo e o que apresentou",
+     "o número do pedido",
+     "o número do pedido e o que quer no lugar",
+     "o período",
+     "o que apresentou",
+     "o que quer no lugar",
+     "por quanto tempo",
+     "quais peças, ou o critério",
+     "qual armação",
+     "qual modelo",
+     "qual peça",
+     "qual peça e em nome de quem",
+     "qual peça e por quanto tempo",
+     "um óculos que já serve, ou o formato do rosto"
+    ]
    }
   }
  },
