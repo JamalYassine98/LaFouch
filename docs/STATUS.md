@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | chat: a foto enviada era dada como perdida (corrida entre o envio e a espera) | src/nucleo/chat-unico.js |
 
 ## Fila
 

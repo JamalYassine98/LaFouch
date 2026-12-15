@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "chat: a foto enviada era dada como perdida (corrida entre o envio e a espera)",
+ "arquivos": [
+  "src/nucleo/chat-unico.js"
+ ],
  "ultimas": [
   {
    "t": 1797366814.9930458,
@@ -44,7 +46,7 @@
    "r": "v724 no ramo app/atualiza-ao-vivo (a Mesa chama à tela do dono; aprovado 15:21) — disparo do Teste pedido ao PC; falta conferir no celular do dono. Desenho do código como é hoje: work/esbocos/sessoes-potenciadas/hoje.png"
   }
  ],
- "leu": 1797367964.7965164,
+ "leu": 1797368107.9693735,
  "bateria": {
   "C": 0,
   "N": null,
