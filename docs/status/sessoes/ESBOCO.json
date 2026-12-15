@@ -1,12 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "Entende: a dúvida vira estudo, a resposta vira aula, o estudo por motivo",
- "arquivos": [
-  "work/stella/cerebro/entende",
-  "work/stella/memoria",
-  "work/stella/escola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797304005.218365,
+   "r": "Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22."
+  },
   {
    "t": 1797301787.1271303,
    "r": "Entende: 840 aulas do Claude + crescer por dentro (12 camadas novas). Teste: aulas nunca vistas pt 84,0→88,9 · es 91,1→94,9; prova de sempre pt 67,0→65,8 · es 65,0→64,8 (o esquecimento quase sumiu). Guardado na escola; o cérebro não mudou."
@@ -42,10 +42,6 @@
   {
    "t": 1797265838.1300223,
    "r": "0b: escrevendo (a resposta aparece enquanto o motor escreve) — app v710 no Teste + regras do teste + ponte; falta o teste do dono"
-  },
-  {
-   "t": 1797265000.5762055,
-   "r": "0b parte 1: a sessão quente do Claude pelo plano no escada._pelo_plano (+ a ponte abre a do Haiku ao ligar); falta o teste do dono no celular"
   }
  ],
  "leu": 1797300591.5500655,
