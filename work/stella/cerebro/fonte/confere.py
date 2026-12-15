@@ -23,7 +23,7 @@ def tem_fonte(diz, fonte, minimo=0.6):
 # ---------- A CONFERÊNCIA DE CADA PARTE (dono 12/12: "tem uma ferramenta de conferência do Argus" · "a escada existe para isso") ----------
 # O Argus confere POR CÓDIGO o que cada olho devolveu, nunca de cabeça (teste 4, 12/12: o Haiku disse 26 telas, eram 59, e o Argus repassou):
 #   · o olho mexeu no app → a porta do Argus (setor_app/porta.py rapida); no site → setor_site/porta.py rapida;
-#   · a resposta → tem_fonte nas palavras E nos NÚMEROS, MEDIDOS pelo código (dono 12/12 14:57: "nem do Haiku precisava para determinar
+#   · a resposta → os NÚMEROS, MEDIDOS pelo código (as palavras só são anotadas: o resumo do olho não se reprova — 15/12) (dono 12/12 14:57: "nem do Haiku precisava para determinar
 #     que no menu de início são 11 telas"): o código conta na fonte (as linhas de tabela e os itens de lista de cada título, os itens de
 #     uma pasta — medidas). O número que é uma CONTAGEM ("59 telas") tem de bater com uma medida (estar escrito em outro lugar não basta:
 #     o "26 telas" passava por haver um 26 qualquer no mapa); o número contado sem palavra ("Início 11") vale se bater com uma medida ou
@@ -86,7 +86,10 @@ def parte(pedido, olho, modelo, peso_, resposta, fontes=(), compara=None, modelo
             if not ok: passou = False; motivo.append('a conferência do %s não passou: %s' % (lado, diz[-300:]))
             else: motivo.append('a conferência do %s passou' % lado)
     texto = ' '.join(fonte(f) for f in fontes)
-    if fontes and not tem_fonte(resposta, texto): passou = False; motivo.append('a resposta não está apoiada na fonte (%s)' % ', '.join(fontes))
+    # AS PALAVRAS DO OLHO NÃO SÃO O QUE SE MEDE (dono 15/12 03:13 e 04:22: a resposta boa era reprovada com "não está apoiada na fonte" —
+    # o olho resume com as palavras DELE, e contar palavras em comum trata todo resumo como invenção). O código confere o que consegue
+    # MEDIR — os números e as contagens, abaixo; o que ele não mede não reprova: fica dito no motivo.
+    if fontes and not tem_fonte(resposta, texto): motivo.append('a resposta está nas palavras do olho (o código confere os números, não as palavras)')
     med = {}
     for f in fontes: med.update(medidas(f))
     fala = set(palavras(resposta)); num_secao = set(re.findall(r'\b(?:se[cç][aã]o|parte)\s+(\d+[a-z]?)\b', casa.sem_acento((resposta or '').lower())))
