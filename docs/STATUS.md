@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | o mapa do código pelo circuito: o sistema inteiro, cada arquivo na sua caixa (dono 15/12 13:33–13:58) | work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 13:59 — ESBOCO: o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido
 - 15/12 13:31 — ESBOCO: organizar as mãos: estudo e destino escritos (ORGANIZAR-AS-MAOS.md); nenhum arquivo movido ainda
 - 15/12 12:57 — ESBOCO: as ferramentas do Argus numa lista só (ferramentas.FERRAMENTAS), todas na conversa; saiu a 2ª lista, a cópia do caderno e o filtro; falta o teste do dono
 - 15/12 12:46 — ESBOCO: Intelecto menor desligado na conversa (modelo.LIGADO = False), no main
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 12:19 — ESBOCO: circuito atualizado: um Intelecto só, o maior (a versão das 07:28)
 - 15/12 12:15 — ESBOCO: contexto aula 2 (já disse e falta) em rascunho, esperando o dono
 - 15/12 11:35 — ESBOCO: Intelecto maior: paralela2 (frases novas, 04-07) rodada e CORRIGIDA PELO PROFESSOR lendo cada resposta: 04 10/12 · 05 9/12 · 06 12/12 · 07 11/12; erro do aluno só 'sextos' (respondido à parte); os outros 5 = pedido contraditório sobre 'duvida' quando a frase não tem a classe; treina.py aceita o nome da prova (paralela2); espera o dono decidir o pedido (commit 685989ff)
-- 15/12 11:32 — ESBOCO: o fio das 5 estruturas (Argus, Stella, Memória, Cérebro, Escada) lido e analisado em work/esbocos/cerebro-sistema-unico/FIO.md; nenhum código mexido
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

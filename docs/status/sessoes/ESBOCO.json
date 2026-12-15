@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o mapa do código pelo circuito: o sistema inteiro, cada arquivo na sua caixa (dono 15/12 13:33–13:58)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797353987.7331417,
+   "r": "o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido"
+  },
   {
    "t": 1797352276.1147716,
    "r": "organizar as mãos: estudo e destino escritos (ORGANIZAR-AS-MAOS.md); nenhum arquivo movido ainda"
@@ -40,10 +42,6 @@
   {
    "t": 1797345350.9326031,
    "r": "Intelecto maior: paralela2 (frases novas, 04-07) rodada e CORRIGIDA PELO PROFESSOR lendo cada resposta: 04 10/12 · 05 9/12 · 06 12/12 · 07 11/12; erro do aluno só 'sextos' (respondido à parte); os outros 5 = pedido contraditório sobre 'duvida' quando a frase não tem a classe; treina.py aceita o nome da prova (paralela2); espera o dono decidir o pedido (commit 685989ff)"
-  },
-  {
-   "t": 1797345176.9584827,
-   "r": "o fio das 5 estruturas (Argus, Stella, Memória, Cérebro, Escada) lido e analisado em work/esbocos/cerebro-sistema-unico/FIO.md; nenhum código mexido"
   }
  ],
  "leu": 1797352139.2954588,
