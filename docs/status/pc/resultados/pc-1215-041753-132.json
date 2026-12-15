@@ -17,6 +17,9 @@
  "motores": {
   "pc-1215-041753-132": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Pelo registro que deu para ler, nenhum olho sentou na mesa hoje pelo PC: o Esboço abriu no Início às 02:25 e fechou às 02:33, e o Retratos abriu no Início às 02:50. Não achei linha de \"não entrou\" para o ouvido do Esboço. Não consegui ver a chave do Windows daqui, então ela precisa ser conferida direto no PC. — TÉCNICO:",
+ "fim": "2026-12-15 04:20:36",
+ "motivo": "a conferência não passou: a resposta não está apoiada na fonte (/mnt/d/LaFouch/Stella/central/ponte.log, tela:PC)"
 }
