@@ -762,6 +762,9 @@ def _nome_colhido(x):   # o nome da ficha leva o ofício, a língua e o para que
     return '%s (%s · %s · para %s)' % (x.get('situacao') or x.get('assunto'), x['area'], LINGUAS.get(x.get('lingua'), x.get('lingua') or '?'), x.get('para') or 'todos')
 
 
+DA_COLHEITA = ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz', 'resolve')   # o que a colheita passa à ficha, num lugar só (a junção e a ficha leem daqui)
+
+
 def colhe(itens):
     """itens = as situações colhidas {area, lingua, para, situacao, categoria, grupo, colhido: {jeitos, respostas}} →
     {'fichas': novas, 'licoes': novas, 'duvidas': [{'jeito', 'lingua', 'area', 'fichas': [...]}]}. A mesma situação de novo soma o que é novo."""
@@ -791,8 +794,7 @@ def colhe(itens):
         if not f:
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz') if x.get(c)}); f['de'] = 'colheita'
-        if x.get('resolve') and not (f.get('resolve') or {}).get('caso'): f['resolve'] = x['resolve']   # O QUE RESOLVE (a marca do professor); o que o veredito do dono ensinou (tem o caso) vale mais
+        f.update({c: x[c] for c in DA_COLHEITA if x.get(c) and not (c == 'resolve' and (f.get('resolve') or {}).get('caso'))}); f['de'] = 'colheita'   # o que resolve: o que o veredito do dono ensinou (tem o caso) vale mais que a marca do professor
         f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))

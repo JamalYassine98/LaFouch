@@ -412,7 +412,7 @@ def junta_colheita(pasta):
     """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
     organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/intelecto/colheita — já
     conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
-    import glob
+    import glob, aprende
     N = []
     for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
         if os.path.basename(os.path.dirname(p)) == 'estudo': continue   # os vereditos do passo 2 não são frase
@@ -421,7 +421,7 @@ def junta_colheita(pasta):
             if x.get('oficio') not in AREAS or not x.get('respostas'): continue
             N.append({'id': 'colheita-%d' % (zlib.crc32(('%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('situacao'))).encode()) % 10 ** 9),
                       'area': x['oficio'], 'pergunta': x.get('assunto') or x.get('situacao'), 'assunto': x.get('assunto') or '', 'situacao': x.get('situacao'),
-                      'categoria': x.get('categoria'), 'grupo': x.get('grupo'), 'lingua': x.get('lingua'), 'para': x.get('para'), 'veredito': x.get('veredito'), 'erro': x.get('erro'), 'continua': x.get('continua'),
+                      **{c: x.get(c) for c in aprende.DA_COLHEITA},   # o que a colheita passa à ficha (um lugar só: a marca "o que resolve" e a "da voz" ficavam de fora)
                       'colhido': {'jeitos': x.get('jeitos') or [], 'respostas': x['respostas']}, 'de': 'colheita', 'de_onde': x.get('de_onde'),
                       'julgado': False, 'ao_dono': x.get('ao_dono'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
     return junta_colhido(N)

@@ -218,6 +218,10 @@ caso('o jeito em duas situações do mesmo ofício, língua e para quem ("boas f
 caso('a situação sem etiqueta vai ao Estuda como dúvida; a marcada para o dono, como "dono" — nenhuma entra na memória', any(x.get('estado') == 'duvida' and 'sem-nome' in x['pergunta'] for x in _f) and any(x.get('estado') == 'dono' and 'ver-isso' in x['pergunta'] for x in _f) and not any('sem-nome' in a['assunto'] or 'ver-isso' in a['assunto'] for a in aprende.fichas()))
 caso('o Argus acha a de todos; o jeito em outra língua ("feliz ano novo" na ficha em espanhol da Luna) não é dúvida da portuguesa', (lambda r: r.get('resposta') or r.get('texto_cru'))(aprende.pronta('argus', 'feliz natal', conta=False) or {}) == 'Feliz Natal, senhor.' and 'feliz ano novo' in next(a for a in aprende.fichas() if a['assunto'].startswith('ano-novo'))['nomes'])
 caso('para o cliente (o site, a visita), só o que é para o cliente', (aprende.pronta('lulinet', '¡Feliz Navidad!', conta=False, quem='cliente') or {}).get('resposta') == '¡Feliz Navidad! ¿En qué le ayudo?' and aprende.pronta('lulinet', 'feliz natal', conta=False, quem='cliente') is None)
+_P2 = tempfile.mkdtemp(prefix='juntado_marca_'); os.makedirs(os.path.join(_P2, 'argus'))
+open(os.path.join(_P2, 'argus', 'trabalho.jsonl'), 'w', encoding='utf-8').write(_lin(oficio='argus', situacao='publicar-no-teste-p1', categoria='trabalho', jeitos=['sobe pro teste p1'], respostas=['Subindo, senhor.'], resolve={'por': 'sessao', 'de': 'professor'}))
+estudo.junta_colheita(_P2)
+caso('a junção leva a marca "o que resolve" da colheita à ficha (15/12: a lista de campos a deixava de fora)', aprende.resolve_de(next(a for a in aprende.fichas() if a['assunto'].startswith('publicar-no-teste-p1'))) == ('sessao', None))
 caso('as dúvidas e as marcadas ficam fora da roda do estudo', estudo.escolhe(_f) is None or estudo.escolhe(_f).get('de') != 'colheita')
 # A DÚVIDA DO INTELECTO VIRA AULA (dono 14/12 23:56–15/12 00:01): o caso com a dúvida (as duas fichas) → o item "é a X ou a Y?" →
 # a escada responde 3 vezes → a frase vira jeito da certa e "não é" da outra (aprende.ensina_gaveta, o mesmo caminho do veredito do dono)
