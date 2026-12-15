@@ -73,4 +73,24 @@ r = pede_stella.conversa('Argus, o que mudou hoje?', 'Início', ['Início'], [])
 ok('sem o intelecto (a nuvem): nada é antecipado — a pergunta vai com a lista das ferramentas', len(P) == 1 and 'O QUE ACHOU' not in P[0] and '"mudou_hoje"' in P[0], (len(P), r['caminho']))
 ok('a personalidade não leva as frases de exemplo compridas (o modelo pequeno as copiava)', 'Não consegui abrir o Android. Sem ele' not in pede_stella._ficha('x') and 'Conferido.' in pede_stella._ficha('x'))
 ok('a RESPOSTA VIVA é uma consulta como as outras (limpeza 10/12: um mecanismo só): "onde_estou" diz o corpo e a versão, e o cérebro também pode consultá-la', 'onde_estou' in ferramentas.lista() and ferramentas.consulta({'onde': 'onde_estou', 'busca': ''}).startswith('Estou no PC') and ferramentas.viva('onde estou').startswith('Estou no PC') and ferramentas.viva('zebra azul') is None)
+# A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24): o intelecto hesitou entre duas fichas → a pergunta à escada leva as duas;
+# quem ENSINA (o Claude: escada.USO['estudo']) diz "qual" e a aula entra na hora; o Groq não ensina (a dúvida segue para o Estuda)
+import tempfile, guarda
+class _Nuvem:
+    def le(self, *a, **k): return None
+    def grava(self, *a, **k): return False
+guarda.NUVEM = _Nuvem(); _A.PASTA = os.path.join(tempfile.mkdtemp(prefix='duvida_'), 'aprendizado')
+_A._grava('assuntos.jsonl', [{'assunto': 'avisar-por-escrito', 'oficio': 'argus', 'nomes': ['me avisa por escrito'], 'fatos': {}},
+                             {'assunto': 'avisar-com-voz', 'oficio': 'argus', 'nomes': ['me avisa falando'], 'fatos': {}}])
+_A.lida = lambda f, robo, quem='dono': None; _hes = _A.hesitou; _A.hesitou = lambda robo, quem='dono': ['avisar-por-escrito', 'avisar-com-voz']
+def _soma(degrau): return lambda q, aceita=None, prazo=None, compara=None, **k: (P.append(q), {'resposta': ROTEIRO.pop(0), 'degrau': degrau, 'caminho': ['mentira']})[1]
+P.clear(); ROTEIRO[:] = [{'resposta': 'Certo, senhor: só por escrito.', 'certeza': 0.9, 'qual': 1}]; escada.soma = _soma('Groq')
+r = pede_stella.conversa('Argus, prefiro ler, manda em texto', 'Início', ['Início'], [])
+ok('a pergunta leva a dúvida do intelecto (as duas situações) e pede "qual"', 'O SEU INTELECTO FICOU EM DÚVIDA' in P[0] and '1) avisar-por-escrito' in P[0] and '2) avisar-com-voz' in P[0], P[0][-400:])
+ok('o Groq respondeu: não ensina — a dúvida segue para o Estuda', r['hesitou'] == ['avisar-por-escrito', 'avisar-com-voz'] and 'prefiro ler, manda em texto' not in _A._ficha(_A.fichas(), 'avisar-por-escrito')['nomes'], r.get('hesitou'))
+P.clear(); ROTEIRO[:] = [{'resposta': 'Certo, senhor: só por escrito.', 'certeza': 0.9, 'qual': 1}]; escada.soma = _soma('Haiku')
+r = pede_stella.conversa('Argus, prefiro ler, manda em texto', 'Início', ['Início'], [])
+_F = _A.fichas()
+ok('o Claude respondeu "qual": a aula entra NA HORA (jeito da certa, "não é" da outra) e o caso leva a gaveta', 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-por-escrito')['nomes'] and 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-com-voz').get('nao_e', []) and r['gaveta'] == 'avisar-por-escrito' and r['hesitou'] is None and any('na hora' in c for c in r['caminho']), (r.get('gaveta'), r['caminho'][-2:]))
+_A.lida, _A.hesitou, escada.soma = _lida, _hes, soma_mentira
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

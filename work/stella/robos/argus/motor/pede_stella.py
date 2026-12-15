@@ -82,7 +82,7 @@ def _ficha(pergunta=''):
         # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/fonte/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b
         # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
-        import aprende; ap = aprende.para_o_cerebro('argus', pergunta)
+        ap = aprende_().para_o_cerebro('argus', pergunta)
         if ap: t += '\n\n' + ap[:1600]
     except Exception: pass
     # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
@@ -164,10 +164,15 @@ PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|
 OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
+def aprende_():
+    """a memória da Stella (aprende), pelo endereço da casa"""
+    sys.path.insert(0, casa.memoria()); import aprende; return aprende
+
+
 def _o_que_pede(mensagem):
     """o que o intelecto leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o intelecto (a nuvem)"""
     try:
-        sys.path.insert(0, casa.memoria()); import aprende; f = aprende.lida(mensagem, 'argus')
+        aprende = aprende_(); f = aprende.lida(mensagem, 'argus')
         _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do intelecto (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
         sg = aprende.segue('argus', f)   # o intelecto leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
         if sg: f = sg; _o_que_pede.herdou = True
@@ -264,6 +269,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         if jeito and (not quais or jeito in quais):   # O JEITO QUE RESOLVEU (a memória, pelo veredito do dono): vai direto à ferramenta
             p += (' A MEMÓRIA SABE COMO SE RESOLVE: com a consulta "%s" (o dono aprovou em %s) — peça-a já, com a busca tirada da mensagem.'
                   % (jeito, ficha_['resolve'].get('em') or '?'))
+    duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
+    if duvida:   # A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não
+        # aproveitar para atender a dúvida?"): quem responde ao dono diz também qual das duas situações a mensagem é — a aula sai na hora
+        p += ('\n\nO SEU INTELECTO FICOU EM DÚVIDA sobre o que a mensagem pede, entre estas situações:\n%s\nJunto da resposta, ponha "qual": '
+              'o número da situação que a mensagem é (0 se nenhuma das duas). Isso ensina o seu intelecto; não comente na resposta.' % duvida)
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         t_ = time.time(); r = pensa_(p); caminho += r['caminho'] + ['⏱ %.1f s' % (time.time() - t_)]   # o cronômetro de cada motor
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
@@ -279,6 +289,13 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     if j and isinstance(j.get('consulta'), dict) and not (isinstance(j.get('resposta'), str) and j['resposta'].strip()):
         j = dict(j, resposta='Não achei isso na minha memória, senhor.')   # pediu consulta além do limite: nunca inventa, diz que não achou
     t = j.get('resposta') if j and isinstance(j.get('resposta'), str) else None
+    hesitou, gaveta = _o_que_pede.hesitou, ficha_.get('assunto')
+    if duvida and j and r['degrau'] in escada.USO['estudo'] and str(j.get('qual', '')).isdigit():   # só quem ENSINA no estudo (o Claude) ensina aqui; o Groq não
+        k = int(j['qual'])
+        if 1 <= k <= len(hesitou):
+            gaveta = hesitou[k - 1]; n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), gaveta, [g for g in hesitou if g != gaveta])
+            caminho.append('a dúvida do intelecto: %s respondeu "%s" — %d aula(s) na hora' % (r['degrau'], gaveta, n)); hesitou = None   # resolvida: não vai ao Estuda
+        elif k == 0: caminho.append('a dúvida do intelecto: %s disse que não é nenhuma das duas' % r['degrau']); hesitou = None
     # O GESTO QUE VALE — um lugar só para o "acao" e os passos (dono 14/12: "vem a minha tela" respondia "peço a vez" e o {"faz": "vem"}
     # que o pedido ensina era jogado fora aqui: só toca e vai passavam). tocar (o texto) · ir (a tela) · vir à tela do dono · sair dela
     gesto = lambda x: isinstance(x, dict) and ((x.get('faz') == 'toca' and isinstance(x.get('texto'), str) and x['texto'].strip())
@@ -301,7 +318,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': ficha_.get('assunto'), 'hesitou': _o_que_pede.hesitou, 'herdou': _o_que_pede.herdou, 'feito': feito[0],
+    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou, 'feito': feito[0],
             'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

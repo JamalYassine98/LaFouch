@@ -212,7 +212,7 @@ def lista(fila, casos=None):
             entra(c, 'estranho-%d' % (zlib.crc32(str(f.get('diz')).encode()) % 997), 'Eu disse "%s" (fonte: %s) ao responder "%s". De onde veio isso de verdade? '
                   'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2, '%s %s' % (pedido, f.get('diz')))
         H = c.get('hesitou') or []
-        fr = re.sub(r'^\s*%s[\s,:]+' % re.escape(c.get('robo') or ''), '', pedido.strip(), flags=re.I).strip(' ?!.') if c.get('robo') else pedido.strip()
+        fr = aprende.sem_nome(c.get('robo'), pedido)
         if len(H) == 2 and fr:   # A DÚVIDA DO INTELECTO (dono 14/12 23:56): "é a X ou a Y?" — a resposta volta a ele como aula (faz_escolha)
             entra(c, 'hesitou', 'O dono disse "%s" e eu fiquei em dúvida entre "%s" e "%s". Qual das duas é?' % (fr[:160], H[0], H[1]), 'medio', 2, fr)
             it = next((x for x in reversed(fila) if x.get('de') == 'caso:%s:hesitou' % c.get('id')), None)
@@ -391,9 +391,8 @@ def faz_escolha(item, pensa=None):
     a resposta volta ao intelecto como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
     outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma das duas: nada ensina."""
     import escada, aprende
-    A = aprende.fichas(); F = [aprende._ficha(A, n) for n in item['fichas']]
-    if not all(F): return {'estado': 'caiu', 'onde_parou': 'uma das fichas da dúvida não existe mais'}
-    opcoes = '\n'.join('%d) %s — como dizem: %s' % (k + 1, f['assunto'], '; '.join(f.get('nomes', [])[:4]) or '—') for k, f in enumerate(F))
+    opcoes, F = aprende.escolhas(item['fichas'])
+    if not opcoes: return {'estado': 'caiu', 'onde_parou': 'uma das fichas da dúvida não existe mais'}
     texto = ESCOLHA % (item['area'], item['jeito'], opcoes)
     pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: str(j.get('certa', '')).isdigit(), prazo=90))
     R = []

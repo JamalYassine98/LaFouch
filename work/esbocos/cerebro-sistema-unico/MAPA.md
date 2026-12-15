@@ -125,6 +125,10 @@ FEITO 15/12 00:xx (melhorando o que existia — o Estuda de 08/12, o F1/F2 do ve
 - um caminho só que ensina as gavetas: aprende.ensina_gaveta (o veredito do dono F1/F2 e a dúvida respondida) — conta as aulas na ficha;
 - crescer por dentro mora no Intelecto (modelo.cresce/guarda; o carrega lê camadas.pt); o estudo por motivo: cerebro/ciclo ('intelecto':
   a cada 30 aulas, o pedido 'estuda' treina.py aprende → só vai ao cérebro se a prova de sempre não cair).
+- A DÚVIDA NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não aproveitar para atender a
+  dúvida? é justamente a eficiência"): a pergunta à escada leva as duas situações; quem ensina no estudo (o Claude) diz "qual" e a aula entra
+  na hora (robos/argus/motor/pede_stella.conversa → aprende.ensina_gaveta); o Groq não ensina — a dúvida segue ao Estuda. O veredito do dono
+  depois confirma ou corrige (o caso leva a gaveta escolhida). Um lugar só: aprende.escolhas (as opções) e aprende.sem_nome (a frase).
 - FALTA (o dono decide): as dúvidas da COLHEITA (estado 'duvida', o mesmo formato) ainda ficam fora da roda — soltá-las custa o Claude do estudo.
 
 ## O QUE FALTA — OS PLANOS ATUALIZADOS (dono 14/12 16:30–16:36; vale por cima da lista antiga logo abaixo)

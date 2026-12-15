@@ -187,13 +187,12 @@ def veredito(robo, texto_do_dono, cita=None):
         if c.get('veredito') is not None: return None
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c.get('pedido'))   # a reclamação desfaz o que aprendi sozinha
-        sem_nome = lambda t: re.sub(r'^\s*%s[\s,:]+' % re.escape(robo), '', (t or '').strip(), flags=re.I).strip(' ?!.')
         if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido'):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO
-            ensina_gaveta(sem_nome(c['pedido']), c['gaveta'])
+            ensina_gaveta(sem_nome(robo, c['pedido']), c['gaveta'])
         if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do intelecto. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
-            ensina_gaveta(sem_nome(c['pedido']), nao=[c['gaveta']])
+            ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']])
         if v in ('bom', 'ruim') and c.get('degrau') not in (None, 'Memória', NINGUEM):   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
             try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
@@ -204,6 +203,19 @@ def veredito(robo, texto_do_dono, cita=None):
             elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
     return None
+
+
+def sem_nome(robo, texto):
+    """a frase sem o nome do robô no começo ("Argus, confere a tela" → "confere a tela"): é ela que vira jeito de dizer a gaveta"""
+    return re.sub(r'^\s*%s[\s,:]+' % re.escape(robo or ''), '', (texto or '').strip(), flags=re.I).strip(' ?!.') if robo else (texto or '').strip(' ?!.')
+
+
+def escolhas(nomes):
+    """AS OPÇÕES DE UMA DÚVIDA DO INTELECTO, numeradas para quem responde (a escada na conversa e o Estuda): "1) <assunto> — como dizem:
+    …". → (o texto, as fichas na ordem) ou (None, []) se alguma ficha não existe mais"""
+    A = fichas(); F = [_ficha(A, n) for n in nomes]
+    if not F or not all(F): return None, []
+    return '\n'.join('%d) %s — como dizem: %s' % (k + 1, f['assunto'], '; '.join(f.get('nomes', [])[:4]) or '—') for k, f in enumerate(F)), F
 
 
 def ensina_gaveta(frase, certa=None, nao=()):
