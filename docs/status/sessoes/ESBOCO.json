@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o circuito de como o código deve ficar (nasce do código + o plano)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/hoje_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797361245.7276092,
+   "r": "desenho de como o código deve ficar (deve.png, nasce do código + o plano): 11 → 3 pares; esperando o dono (dirigindo até ~17:50) para as funções do teste, a chave do Claudinho e o sim do plano"
+  },
   {
    "t": 1797360435.9183915,
    "r": "a mesa sem a hora parada: função e regras do teste no main (430fb6df3), 34 testes da nuvem passam; regras pedidas ao PC; as FUNÇÕES do teste precisam do dono (o PC não tem essa permissão)"
@@ -40,10 +42,6 @@
   {
    "t": 1797354106.3446994,
    "r": "mapa corrigido depois de ler a base das mãos por dentro: 14 fora do lugar (eram 21); nenhum arquivo movido"
-  },
-  {
-   "t": 1797353987.7331417,
-   "r": "o mapa do código pelo circuito (MAPA-DO-CODIGO.md): 153 arquivos, cada um na sua caixa; 21 fora do lugar; nenhum arquivo movido"
   }
  ],
  "leu": 1797358915.8874657,
