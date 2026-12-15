@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | estudo próprio: os jeitos de tocar (mãos × dedo × tocaNome) | work/esbocos/cerebro-sistema-unico/ESTUDO-OS-TOQUES.md |
 
 ## Fila
 
