@@ -190,7 +190,60 @@
     ],
     "duvida": ""
    }
+  },
+  {
+   "frase": "a lente chegou ontem",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "lente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quero uma armação leve agora",
+   "lingua": "pt",
+   "gabarito": {
+    "substantivos": [
+     "armação"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el armazón llegó ayer",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "armazón"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero lentes oscuros ahora",
+   "lingua": "es",
+   "gabarito": {
+    "substantivos": [
+     "lentes"
+    ],
+    "duvida": ""
+   }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "15/12 07:49",
+   "frase": "chegou cedo hoje · llegó temprano hoy",
+   "o_que_ele_fez": "pôs \"hoje\" e \"hoy\" como substantivos",
+   "resposta_do_professor": "\"hoje\", \"ontem\", \"amanhã\", \"cedo\", \"tarde\", \"agora\" (em espanhol \"hoy\", \"ayer\", \"mañana\", \"temprano\", \"tarde\", \"ahora\") dizem QUANDO a coisa acontece; não nomeiam nada. Não são substantivos."
+  },
+  {
+   "rodada": "15/12 07:49",
+   "frase": "quiero anteojos polarizados",
+   "o_que_ele_fez": "pôs \"polarizados\" como substantivo",
+   "resposta_do_professor": "em \"anteojos polarizados\" e \"óculos polarizado\", a palavra \"polarizados\" / \"polarizado\" diz COMO É o substantivo que ela acompanha; não nomeia nada. Não é substantivo: o substantivo é \"anteojos\" / \"óculos\"."
+  }
+ ]
 }
