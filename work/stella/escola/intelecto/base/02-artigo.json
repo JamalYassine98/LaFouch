@@ -245,5 +245,24 @@
    }
   }
  ],
- "respondido": []
+ "respondido": [
+  {
+   "rodada": "15/12 08:09",
+   "frase": "Argus, toque em Ajustes · chegou cedo hoje · llegó temprano hoy",
+   "duvida_dele": "não encontrou artigo",
+   "resposta_do_professor": "você não encontrou artigo em \"Argus, toque em Ajustes\", em \"chegou cedo hoje\" e em \"llegó temprano hoy\" porque essas frases não têm artigo. Está certo: a lista vazia."
+  },
+  {
+   "rodada": "15/12 08:09",
+   "frase": "mostrame los modelos de sol",
+   "duvida_dele": "de",
+   "resposta_do_professor": "\"de\" não é artigo: não está entre os oito artigos. Em \"mostrame los modelos de sol\" o único artigo é \"los\"."
+  },
+  {
+   "rodada": "15/12 08:09",
+   "frase": "quiero lente azul",
+   "duvida_dele": "azul",
+   "resposta_do_professor": "\"azul\" não é artigo: não está entre os oito artigos. Em \"quiero lente azul\" nenhuma palavra escrita é artigo: a lista vazia."
+  }
+ ]
 }
