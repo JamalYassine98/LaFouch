@@ -17,6 +17,9 @@
  "motores": {
   "argus-1215-035641-342": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Consegui baixar a versão 722 do Teste, mas não consegui montar o mapa vivo. O sistema pediu aprovação para criar a pasta temporária com essa versão, e nesta sessão ninguém pode aprovar. Nada foi guardado nem alterado. Para terminar, é preciso liberar essa criação de pasta ou rodar a sequência no seu terminal. — TÉCNICO: Fiz com as minhas ferramentas, sem chamar olho. O `git fetch origin app/atualiza-ao-vivo` passou e trouxe `origin/app/atualiza-ao-vivo` em `39f3a5110` (v722). O `git worktree add /tmp/mapa-vivo-722 origin/app/atualiza-ao-vivo` foi barrado por permissão, a mesma etapa que já travou as versões 719, 720 e 721. Não contornei (nada de cópia manual ou `git archive`). A conferência do `www/sw.js` e o servidor não rodaram, nem o `explorador.py mapa-vivo <porta> 722`. Não houve commit, push, robô ou `tools/status.py`. Não foi testado nada. Para terminar, falta rodar: `git worktree add /tmp/mapa-vivo-722 origin/app/atualiza-ao-vivo`, servir `/tmp/mapa-vivo-722/www` numa porta livre, rodar `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> 722` e depois `git worktree remove /tmp/mapa-vivo-722`.",
+ "fim": "2026-12-15 03:58:02",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
