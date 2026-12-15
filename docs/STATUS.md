@@ -320,6 +320,7 @@
 - para **APP**: APROVADO pelo dono 10/12 15:08: o Argus fala no laboratório (Fila argus-fala). A tela é EXATAMENTE work/esbocos/argus-fala/mudanca.patch (base esboco/tela-real 
 - para **APP**: DONO 11/12 20:02–20:18 (falas 282–292, work/esbocos/PROPOSTAS-DO-DONO-11-12.md; planos.py cartao argus): o Argus é UM só, os olhos são ferramentas DELE (não nas
 - para **APP**: Achado pela prova work/stella/provas/prova_busca_pisca.py (13/12, o dono pediu corrigir): nas telas Peças e Vender, os cartões que JÁ estavam na lista reanimam 
+- para **APP**: Pacote 'os olhos vivos' (dono 15/12 01:37: 'faz um pacote inteiro'): montável em work/esbocos/olhos-vivos/mudanca.patch sobre a v717 (90fd48d20) + ESBOCO.md — a
 - para **IDEIAS**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
 - para **NUVEM**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
 - para **NUVEM**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
