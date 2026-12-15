@@ -544,7 +544,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     import trabalho
     junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''   # a foto, para a sessão que trabalha no PC
     ses = trabalho.chamadas(texto)
-    if ses:   # "APP, …" com a mesa fechada (o chat único, P4): vira o pedido ao Argus no PC de cada sessão; a resposta vai quando terminarem
+    # O NOME NÃO PULA O CIRCUITO (dono 15/12 02:50: "para que a sessão em si se tem a ferramenta?"): "Retratos, toque em…" passa pela
+    # MESMA escada de toda mensagem (memória → ferramenta → conversa → a sessão só quando não há ferramenta); o nome diz de QUEM são as
+    # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
+    olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS + ('AJUDANTE',) else None
+    if olho_: ses = []
+    if ses:   # "APP e Esboço, …" (o chat único, P4): vira o pedido ao Argus no PC de cada sessão; a resposta vai quando terminarem
         ids = [trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
                                       'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat') for s in ses]
         _pendente(CX, doc, [{'sessao': s, 'id': i} for s, i in zip(ses, ids)]); log('conversa → pedido ao PC: %s' % ', '.join(ids))
@@ -560,11 +565,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    ap_ = sys.modules.get('aparelho'); ab = ap_.escritorio_aberto() if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # o olho cuja câmera o dono olha agora (aparelho.escritorio_aberto)
+    ap_ = sys.modules.get('aparelho'); ab = (ap_.escritorio_aberto(olho_) if olho_ else ap_.escritorio_aberto()) if ap_ and hasattr(ap_, 'escritorio_aberto') else None   # o olho chamado pelo nome, ou o que o dono olha agora
     # AS MÃOS NA CONVERSA (14/12, um corpo só): o dono olhando a câmera de um olho no escritório = as mãos daquele aparelho (10:47); senão,
     # as do ARGUS — o cômodo dele pela sala (vigia.maos_vivas: a minha tela; com a vez, a tela do dono). Laboratório fechado = sem mãos.
     tl_ = (lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))) if ab else None
-    mv = None if ab else vigia.maos_vivas()
+    mv = None if ab or olho_ else vigia.maos_vivas()   # chamou um olho pelo nome: as mãos são as dele, não o cômodo do Argus
     sys.path.insert(0, casa.cerebro()); import intelecto as intelecto_
     if mv is not None: tl_ = lambda: vigia._olhos(mv)
     video = intelecto_.VIDEO_DONO.search(texto)
@@ -585,7 +590,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if mv is None and ab is None and not foto and vigia.mandou_mexer(texto):   # sem o laboratório e mandou mexer: o corpo dele no PC (o aparelho do ARGUS)
         try:
             sys.path[:0] = [casa.robo('argus', 'maos'), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-            ab = aparelho.abre('ARGUS', log=log)
+            ab = aparelho.abre(olho_ or 'ARGUS', log=log)
             if ab: tl_ = lambda: ((ab['tela'] or {}).get('tela'), (ab['tela'] or {}).get('textos', []))
         except Exception as e: log('o aparelho do Argus (segue sem mãos): %s' % str(e)[:160])
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
@@ -611,6 +616,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('andamento (segue): %s' % str(e)[:120])
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
+    if olho_ and ch and ch.get('sessao') == 'ARGUS': ch = dict(ch, sessao=olho_)   # não havia ferramenta: o trabalho vai ao olho que o dono chamou
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
             ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto))] if ch else [])
