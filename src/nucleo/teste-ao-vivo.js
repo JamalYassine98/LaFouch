@@ -116,6 +116,20 @@
     });
   }
   function tvCampos(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = tvFs(o[k]); }); return f; }
+  // LER SÓ O QUE É NOVO (dono 15/12 16:38 "Concordo"): a ronda roda a cada 2 s e a nuvem cobra por documento lido — reler todas as ordens e
+  // todas as mensagens a cada volta estourava a cota do dia em menos de uma hora de mesa aberta. A 1ª leitura de cada mesa traz tudo; as
+  // seguintes pedem só o que veio depois do último visto (as ordens pela 'criada', a hora do servidor; as mensagens pelo 'em', a hora de
+  // quem escreveu — por isso com 10 min de folga) e juntam pelo NOME do documento. Quem usa recebe a lista inteira, como antes.
+  var TV_JA = { cod: '', ord: null, msg: null };
+  function tvJa(cod) { if (TV_JA.cod !== cod) TV_JA = { cod: cod, ord: null, msg: null }; return TV_JA; }
+  function tvDoc(x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; }
+  function tvMaior(m, campo) { return Object.keys(m || {}).reduce(function (a, k) { var v = String(m[k][campo] || ''); return v > a ? v : a; }, ''); }
+  function tvNovos(cod, col, campo, valor, tudo) {   // → os documentos novos da coleção (todos, na 1ª vez)
+    if (tudo) return tvPede('GET', TV_DOC() + '/salas/' + cod + '/' + col + '?pageSize=300').then(function (j) { return (j && j.documents) || []; });
+    return tvPede('POST', TV_DOC() + '/salas/' + cod + ':runQuery', { structuredQuery: { from: [{ collectionId: col }],
+      where: { fieldFilter: { field: { fieldPath: campo }, op: 'GREATER_THAN_OR_EQUAL', value: valor } }, orderBy: [{ field: { fieldPath: campo } }] } })
+      .then(function (r) { return (r || []).filter(function (x) { return x.document; }).map(function (x) { return x.document; }); });
+  }
   var tvN4 = function (n) { return ('000' + n).slice(-4); };
   // nasce a sala (criada = hora do servidor; vence = agora + 55 min, a folga do relógio que a regra pede)
   function tvCriaSala(cod) {
@@ -445,8 +459,11 @@
       if (est !== 'ligada') { tvPara(); if (TV.estado === 'testando') tvMuda({ estado: 'terminado' }); return; }
       if (TV.estado !== 'testando') tvMuda({ estado: 'testando' });
       tvLeMensagens(cod);
-      return tvPede('GET', TV_DOC() + '/salas/' + cod + '/ordens?pageSize=300').then(function (j) {
-        var todas = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); o.doc = x.name.split('/').pop(); o.sessao = tvSessao(o.doc); return o; });
+      var ja = tvJa(cod), ultO = tvMaior(ja.ord, 'criada');
+      return tvNovos(cod, 'ordens', 'criada', { timestampValue: ultO }, !ultO).then(function (D) {
+        if (!ja.ord || !ultO) ja.ord = {};
+        D.forEach(function (x) { var o = tvDoc(x); o.doc = x.name.split('/').pop(); o.sessao = tvSessao(o.doc); ja.ord[o.doc] = o; });
+        var todas = Object.keys(ja.ord).map(function (k) { return ja.ord[k]; });
         if (!tvLido) { tvLido = {}; todas.forEach(function (o) { tvLido[o.doc] = 1; }); tvGuarda(); }   // (tvVolta: mesa de antes da lista)
         var ords = todas.filter(function (o) { return !tvLido[o.doc]; })
           .sort(function (a, b) { return String(a.criada || '') < String(b.criada || '') ? -1 : String(a.criada || '') > String(b.criada || '') ? 1 : a.doc < b.doc ? -1 : 1; });
@@ -476,8 +493,11 @@
   // sessões) a cada ronda — uma fonte só, nada de cópia local que se perde. Quem as mostra é o chat único (src/nucleo/chat-unico.js).
   var TV_MSG = [];
   function tvLeMensagens(cod) { // a lista inteira da nuvem é a verdade (as do dono e as de todas as sessões, por hora)
-    return tvPede('GET', TV_DOC() + '/salas/' + cod + '/mensagens?pageSize=300&orderBy=em').then(function (j) {
-      var L = ((j && j.documents) || []).map(function (x) { var o = {}; Object.keys(x.fields || {}).forEach(function (k) { o[k] = tvJs(x.fields[k]); }); return o; });
+    var ja = tvJa(cod), tU = Date.parse(tvMaior(ja.msg, 'em')), tudo = !ja.msg || isNaN(tU);   // 'em' que não é hora: lê tudo, como antes
+    return tvNovos(cod, 'mensagens', 'em', { stringValue: tudo ? '' : new Date(tU - 600000).toISOString() }, tudo).then(function (D) {
+      if (tudo) ja.msg = {};
+      D.forEach(function (x) { ja.msg[x.name] = tvDoc(x); });
+      var L = Object.keys(ja.msg).map(function (k) { return ja.msg[k]; }).sort(function (a, b) { return String(a.em) < String(b.em) ? -1 : String(a.em) > String(b.em) ? 1 : 0; });
       var indo = TV_MSG.filter(function (m) { return m.indo || m.erro; }).filter(function (m) { return !L.some(function (x) { return x.de === m.de && x.em === m.em; }); });
       var novo = L.concat(indo);
       if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; chatDesenha(); }

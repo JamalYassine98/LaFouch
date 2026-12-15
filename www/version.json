@@ -1,1 +1,1 @@
-{"v":725,"nat":2,"nome":"5.86.29","notas":["Ao reiniciar com a mesa aberta, o app não refaz mais as ordens que já tinha cumprido."]}
+{"v":726,"nat":2,"nome":"5.86.30","notas":["A mesa lê só o que é novo: as ordens e as mensagens deixam de ser relidas inteiras a cada 2 segundos (menos gasto na nuvem)."]}

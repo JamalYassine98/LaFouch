@@ -1,7 +1,7 @@
 {
- "nome": "5.86.29",
+ "nome": "5.86.30",
  "notas": [
-  "Ao reiniciar com a mesa aberta, o app não refaz mais as ordens que já tinha cumprido."
+  "A mesa lê só o que é novo: as ordens e as mensagens deixam de ser relidas inteiras a cada 2 segundos (menos gasto na nuvem)."
  ],
- "build": 725
+ "build": 726
 }
