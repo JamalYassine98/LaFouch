@@ -1,0 +1,49 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>O código da Stella como é hoje</title><style>
+body{margin:0;background:#05080c;color:#e9dcb5;font-family:Inter,Roboto,Arial,sans-serif;width:1080px}
+main{padding:32px}
+h1{font-size:40px;margin:0 0 8px;color:#d4a843} .sub{margin:0 0 24px;color:#8fa0b6;font-size:22px}
+h2{font-size:30px;color:#d4a843;margin:40px 0 16px} h2 small{display:block;font-size:20px;color:#8fa0b6;font-weight:400;margin-top:4px}
+.and{border-left:4px solid #223043;padding:8px 0 8px 16px;margin-bottom:16px} .and em{display:block;font-style:normal;font-size:18px;letter-spacing:2px;color:#8fa0b6;margin-bottom:8px}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.cx{flex:1 1 300px;background:#0e1620;border:2px solid #2f4057;border-radius:14px;padding:14px 16px}
+.cx b{display:block;font-size:26px;color:#fff} .cx i{display:block;font-style:normal;font-size:19px;color:#c9d3df;margin:4px 0}
+.cx s{display:block;text-decoration:none;font-size:18px;color:#8fa0b6} .cx u{display:block;text-decoration:none;font-size:18px;color:#f2c94c;margin-top:6px}
+.cx.solto{border:2px dashed #f2c94c}
+ol,ul{margin:0;padding-left:44px} li{font-size:23px;margin-bottom:14px;color:#ff8f8f} ul li{color:#f2c94c}
+li b{color:#fff} li span{display:block;font-size:18px;color:#8fa0b6;margin-top:2px}
+.pe{color:#8fa0b6;font-size:18px;margin-top:32px}
+</style></head><body><main><h1>O código da Stella como é HOJE</h1><p class="sub">tirado do próprio código em 15/12 · 147 arquivos · 19.391 linhas (sem as provas)</p>
+<div class="and"><em>QUEM RECEBE O DONO</em><div class="fila"><div class="cx"><b>CENTRAL</b><i>o plantão, a ponte, o vigia, a sala, a sessão de trabalho</i><s>13 arquivos · 3.698 linhas</s></div></div></div>
+<div class="and"><em>FORA DO LUGAR, NO MEIO DO CAMINHO</em><div class="fila"><div class="cx solto"><b>A CONVERSA</b><i>um arquivo: pede_stella.py</i><s>1 arquivo · 380 linhas</s><u>mora em robos/argus/motor</u></div><div class="cx solto"><b>O LABORATÓRIO</b><i>um arquivo: ao_vivo.py</i><s>1 arquivo · 258 linhas</s><u>mora em robos/argus/setor_app</u></div></div></div>
+<div class="and"><em>O CÉREBRO</em><div class="fila"><div class="cx"><b>ESCADA</b><i>escolhe o motor · o ciclo · a visão</i><s>3 arquivos · 1.018 linhas</s></div><div class="cx"><b>FONTE</b><i>ferramentas · caminhos · confere</i><s>4 arquivos · 499 linhas</s></div><div class="cx"><b>INTELECTO</b><i>lê a frase (o menor: desligado)</i><s>5 arquivos · 413 linhas</s></div><div class="cx"><b>MÃOS</b><i>tocar · o aparelho · o olho</i><s>3 arquivos · 644 linhas</s></div><div class="cx"><b>VOZ e OUVIDO</b><i>gerar a fala, julgar, escutar</i><s>22 arquivos · 1.868 linhas</s></div></div></div>
+<div class="and"><em>O QUE ELE SABE</em><div class="fila"><div class="cx"><b>MEMÓRIA</b><i>aprende · estudo · planos · caderno</i><s>9 arquivos · 2.109 linhas</s></div><div class="cx"><b>ESCOLA</b><i>treinar e medir</i><s>29 arquivos · 3.117 linhas</s></div></div></div>
+<div class="and"><em>O OFÍCIO DO ARGUS e os soltos</em><div class="fila"><div class="cx"><b>A CONFERÊNCIA</b><i>retrato, comparador, toques, porta, selo</i><s>49 arquivos · 4.061 linhas</s></div><div class="cx solto"><b>GESTO</b><i>o rosto que se move (placa)</i><s>3 arquivos · 217 linhas</s><u>mora em ferramentas/ (fora do cérebro)</u></div><div class="cx solto"><b>A BATERIA</b><i>o peso da sessão</i><s>1 arquivo · 139 linhas</s><u>mora em robos/argus/motor</u></div><div class="cx solto"><b>OS CASOS</b><i>os erros do app</i><s>1 arquivo · 146 linhas</s><u>mora em robos/argus/motor</u></div></div></div>
+<div class="and"><em>O CHÃO</em><div class="fila"><div class="cx"><b>BASE</b><i>cotas · guarda</i><s>2 arquivos · 630 linhas</s></div></div></div>
+<div class="and"><em></em><div class="fila"><div class="cx"><b>CASA</b><i>o endereço de tudo</i><s>1 arquivo · 194 linhas</s></div></div></div>
+<h2>Um precisa do outro <small>(11 pares) — não dá para mexer num sem o outro</small></h2><ol>
+<li><b>A CONFERÊNCIA</b> ⇄ <b>CENTRAL</b><span>aovivo → ponte_stella</span><span>plantao → montagem · plantao → mundo · video → aovivo</span></li>
+<li><b>BASE</b> ⇄ <b>CENTRAL</b><span>guarda → lugar · guarda → ponte_stella</span><span>lugar → cotas · plantao → cotas · trabalho → cotas</span></li>
+<li><b>CENTRAL</b> ⇄ <b>ESCADA</b><span>plantao → ciclo · ponte_stella → escada · trabalho → escada · vigia → ciclo · vigia → escada</span><span>ciclo → estuda · ciclo → trabalho</span></li>
+<li><b>CENTRAL</b> ⇄ <b>FONTE</b><span>vigia → caminhos</span><span>ferramentas → vigia</span></li>
+<li><b>CENTRAL</b> ⇄ <b>MÃOS</b><span>ponte_stella → aparelho · vigia → aparelho</span><span>aparelho → video</span></li>
+<li><b>ESCADA</b> ⇄ <b>FONTE</b><span>ciclo → caminhos</span><span>confere → escada</span></li>
+<li><b>ESCADA</b> ⇄ <b>MEMÓRIA</b><span>ciclo → aprende · ciclo → camadas · ciclo → estudo</span><span>aprende → escada · ata → escada · estudo → escada</span></li>
+<li><b>ESCOLA</b> ⇄ <b>MEMÓRIA</b><span>medir → aprende · placar → estudo · treina → aprende</span><span>estudo → placar</span></li>
+<li><b>ESCOLA</b> ⇄ <b>VOZ e OUVIDO</b><span>ouvir_placa → cache · ouvir_placa → lugares · ouvir_placa → sons</span><span>aprende → placar</span></li>
+<li><b>FONTE</b> ⇄ <b>MEMÓRIA</b><span>ferramentas → aprende · ferramentas → indice</span><span>aprende → confere · aprende → ferramentas · ata → confere · gera → caminhos</span></li>
+<li><b>FONTE</b> ⇄ <b>MÃOS</b><span>confere → aparelho · ferramentas → aparelho</span><span>aparelho → caminhos · aparelho → ferramentas</span></li>
+</ol><h2>O de baixo chamando quem recebe o dono <small>(2)</small></h2><ol>
+<li><b>A CONFERÊNCIA</b> precisa de <b>A CONVERSA</b><span>porta → pede_stella</span></li>
+<li><b>INTELECTO</b> precisa de <b>CENTRAL</b><span>porta → quem</span></li>
+</ol><h2>Usam peças da conferência do Argus sem ser conferência <small>(3)</small></h2><ol>
+<li><b>GESTO</b><span>detalhe → mundo</span></li>
+<li><b>MÃOS</b><span>aparelho → abrir · aparelho → aovivo · aparelho → aparelhos · aparelho → compara · aparelho → esboco · maos → perigo</span></li>
+<li><b>VOZ e OUVIDO</b><span>prosodia → mundo</span></li>
+</ol><h2>O mesmo nome em arquivos diferentes <small>(6)</small></h2><ul>
+<li><b>porta.py</b> ×5<span>cerebro/intelecto · cerebro/voz · ferramentas/gesto · robos/argus/setor_app · robos/argus/setor_site</span></li>
+<li><b>plantao.py</b> ×2<span>central · robos/argus/motor</span></li>
+<li><b>regua.py</b> ×2<span>cerebro/intelecto · ferramentas/gesto</span></li>
+<li><b>aprende.py</b> ×2<span>cerebro/intelecto/voz · memoria</span></li>
+<li><b>estudo.py</b> ×2<span>cerebro/intelecto/voz · memoria</span></li>
+<li><b>confere.py</b> ×2<span>cerebro/fonte · cerebro/intelecto/voz</span></li>
+</ul><p class="pe">amarelo tracejado = está numa pasta que não é a dele · o desenho se refaz sozinho: python3 hoje_gera.py --png</p></main></body></html>
