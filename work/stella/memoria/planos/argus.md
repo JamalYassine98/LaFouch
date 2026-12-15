@@ -436,6 +436,11 @@
 - [elaborada] proposta (15/12 03:42) “Ficou de fora: "APP e Esboço, …" (vários nomes juntos) ainda vai direto às sessões, e as duas listas de nomes do app continuam separadas. da para tirar isso? só responde” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [vale] correção (15/12 03:50) “tinha uma lista atualizada pros nomes dos olhos do argus” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 - [aprovada] decisão (15/12 03:51) “concordo, assim fica tudo em um unico lugar” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [vale] correção (15/12 03:57) “eu percebi uma coisa muito interessante, você substitui a sessão Arauto quando entra na mesa, percebeu?” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [vale] correção (15/12 03:58) “isso traço, tecnicamente traço é o Argus, você não é ele” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [aprovada] decisão (15/12 03:58) “Sim, que nome você quer?  [à pergunta: "Quer que eu corrija? Se sim, com que nome essa sessão aparece na mesa?" — a sessão do Claude de fora, a única com chave, ganha a cadeira e o nome dela, sem ocupar a do olho Traço]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [decidida] decisão (15/12 03:58) “Claudinho  [o nome que o dono deu à sessão do Claude na mesa; a sessão tinha dito "Claude"]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
+- [aprovada] decisão (15/12 03:59) “sim, gostou do nome? (pode ser honesto)  [o "sim" responde: "Posso publicar a função da sala no Teste?" — só o Teste; a loja real não]” · fonte: conversa da ESBOCO 15/12 madrugada, a sessão nova (as palavras exatas do dono)
 
 ## os problemas do Argus vistos no celular em 15/12
 - [ideia] correção (15/12 01:34 · dono) “Olha como retratos é uma imagem estática e bugada  [o print: a câmera ampliada do Retratos mostrando uma foto parada; a caixa amarela tracejada fora do lugar da barra "Chame pelo nome…"; o cartão "Retratos achou: caixa em volta de "Chame pelo nome…" sobra (está no app, não está no retrato)" por cima]” · fonte: conversa da ESBOCO 15/12 (as palavras exatas do dono)
