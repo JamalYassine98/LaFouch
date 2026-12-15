@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1215-011733-679": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A colheita da tela de trabalho foi levada para a memória da Stella, mas o resultado veio com 0 fichas e 0 lições, e aparecem dúvidas em vários cumprimentos (como \"Buenos días\"). Sem a sua decisão sobre essas dúvidas, nada novo entra na memória. Também não consegui conferir os números com o programa. — TÉCNICO: O olho esboco (haiku) fez `git pull --no-rebase origin main` (trouxe 1 commit de status, docs/status/pc/esboco-1215-011733-679.json). Rodou `junta_colheita('work/stella/escola/intelecto/colheita')`: o retorno começa com `{'fichas': 0, 'licoes': 0, 'duvidas': [...]}` e a primeira dúvida é 'Buenos días' (área argus). A saída completa tem 832,8 KB e ficou no arquivo de resultado da ferramenta, não colada. A contagem `resolve_de` deu `Counter({None: 9274, 'ferramenta': 1})`. Nenhum arquivo do projeto foi mudado e nada foi commitado. A conferência reprovou por \"número sem fonte (9274)\", porque a contagem é da memória, não de um arquivo do projeto. Não rodei de novo a colheita, porque ela grava na memória. Se você quiser ver as 832 KB inteiras ou resolver as dúvidas, diga.",
+ "fim": "2026-12-15 01:19:59",
+ "motivo": "a conferência não passou: número sem fonte (9274): confirme no degrau de cima e rode de novo com --compara"
 }
