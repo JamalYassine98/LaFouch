@@ -384,6 +384,7 @@ def gerar_montar(n, colheita, provas=(), semente=1):
 # ---------- O SUPER TESTE "QUAL É A SITUAÇÃO" (matéria situacao; ENTENDER nomeia a situação do pedido; dono 15/12) ----------
 # A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
 # (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
+_VAZIAS = {'cliente','clientes','quer','diz','pede','pergunta','procura','duvida','dúvida','para','como','sobre','chega','está','esta','óculos','oculos','pedido','loja','algo','pelo','pela','antes','depois','mais'}
 def gerar_situacao(n, colheita, provas=(), semente=1):
     import glob, json, os
     R = random.Random(semente); rows = []
@@ -395,7 +396,9 @@ def gerar_situacao(n, colheita, provas=(), semente=1):
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
-        outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria']]
+        if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3: falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
+        pal = lambda x: {w for w in re.findall(r'\w{4,}', (x['situacao'].replace('-', ' ') + ' ' + x['assunto']).lower())} - _VAZIAS
+        outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]   # candidata de outro assunto de verdade: sem palavra de assunto em comum
         ach = R.random() < 2 / 3
         cands = R.sample(outras, 5 if ach else 6)
         if ach: cands.insert(R.randrange(6), r)
