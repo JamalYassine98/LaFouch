@@ -407,7 +407,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=super_n, lg_lista=(lg,))]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
-    else: prova = [dict(q, lingua=lg) for q in a['paralela' if paralela else 'prova']]
+    else: prova = [dict(q, lingua=lg) for q in a[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
     R = []
     with _gerador_ligado(log) as anota:
         for q in prova:
@@ -424,7 +424,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
                'palavra_no_livro': {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
            'pensou_em': sum(bool(r['resposta'].get('pensou')) for r in R), 'pelo_chat': sum(bool(r['resposta'].get('pelo_chat')) for r in R),
            'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None}, 'linhas': R}
-    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-super%d' % super_n if super_n else '-paralela' if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-super%d' % super_n if super_n else '-' + (paralela if isinstance(paralela, str) else 'paralela') if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('A PROVA DA AULA (%s) "%s": ' % (materia, a.get('aula')) + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
 
 
@@ -669,10 +669,10 @@ if __name__ == '__main__':
     if a[:1] == ['gerador']: gerador(); sys.exit()
     if a[:1] == ['aula']:
         mat = next((x for x in a[1:] if x in ('portugues', 'espanhol')), None)
-        if not mat: sys.exit('uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]')
+        if not mat: sys.exit('uso: treina.py aula <portugues|espanhol> [NN] [paralela|paralela2…] [super [N]]')
         ns = next((int(a[k + 1]) for k in range(len(a) - 1) if a[k] == 'super' and a[k + 1].isdigit()), 5000) if 'super' in a else 0
-        nome = next((x for k, x in enumerate(a[1:], 1) if x not in ('portugues', 'espanhol', 'paralela', 'super') and not (k and a[k - 1] == 'super')), '')
-        aula(mat, nome, paralela='paralela' in a, super_n=ns); sys.exit()
+        nome = next((x for k, x in enumerate(a[1:], 1) if x not in ('portugues', 'espanhol', 'super') and not x.startswith('paralela') and not (k and a[k - 1] == 'super')), '')
+        aula(mat, nome, paralela=next((x for x in a if x.startswith('paralela')), False), super_n=ns); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
     if a[:1] == ['teste']: estudo_curto(minutos or 3, crescer='cresce' in a, so_claude='claude' in a); sys.exit()
