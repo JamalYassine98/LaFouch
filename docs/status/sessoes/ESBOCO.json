@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "Intelecto maior: ler os resultados da rodada c (aulas 04-07), responder à parte as dúvidas declaradas (rodada b) e rodar de novo",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/portugues/05-adverbio.json",
+  "work/stella/escola/intelecto/base/portugues/06-preposicao.json",
+  "work/stella/escola/intelecto/base/portugues/07-conjuncao.json"
+ ],
  "ultimas": [
   {
    "t": 1797343801.9569316,
@@ -44,7 +48,7 @@
    "r": "o novo Intelecto: cada frase com o livro da língua dela — o substantivo continua 48 de 48; o artigo 17 de 24 (a mistura das línguas sumiu, mas ele ainda põe artigo que não está escrito); o dono propôs duas MATÉRIAS separadas (português e espanhol): espera a confirmação dele para reorganizar"
   }
  ],
- "leu": 1797343640.8707778,
+ "leu": 1797344122.0891955,
  "bateria": {
   "C": 0,
   "N": null,

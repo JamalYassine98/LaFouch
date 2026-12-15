@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | Intelecto maior: ler os resultados da rodada c (aulas 04-07), responder à parte as dúvidas declaradas (rodada b) e rodar de novo | work/stella/escola/intelecto/base/portugues/05-adverbio.json, work/stella/escola/intelecto/base/portugues/06-preposicao.json, work/stella/escola/intelecto/base/portugues/07-conjuncao.json |
 
 ## Fila
 
