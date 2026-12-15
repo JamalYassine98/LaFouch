@@ -349,7 +349,7 @@ def _gerador_ligado(log=print, porta=8137):
         try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
         except Exception: return '?'
     antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '8192', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
+    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
                            stdout=saida, stderr=subprocess.STDOUT)
     def pede(caminho, corpo=None, prazo=120):
         r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
