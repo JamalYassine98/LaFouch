@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | organizar as mãos: o estudo por dentro e o destino escrito antes de mexer (dono 15/12 13:28) | work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 13:31 — ESBOCO: organizar as mãos: estudo e destino escritos (ORGANIZAR-AS-MAOS.md); nenhum arquivo movido ainda
 - 15/12 12:57 — ESBOCO: as ferramentas do Argus numa lista só (ferramentas.FERRAMENTAS), todas na conversa; saiu a 2ª lista, a cópia do caderno e o filtro; falta o teste do dono
 - 15/12 12:46 — ESBOCO: Intelecto menor desligado na conversa (modelo.LIGADO = False), no main
 - 15/12 12:43 — ESBOCO: o 'Conferido' sem conferência vira ordem à sessão do Argus (print do dono 12:41); no main, falta o teste dele
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 12:15 — ESBOCO: contexto aula 2 (já disse e falta) em rascunho, esperando o dono
 - 15/12 11:35 — ESBOCO: Intelecto maior: paralela2 (frases novas, 04-07) rodada e CORRIGIDA PELO PROFESSOR lendo cada resposta: 04 10/12 · 05 9/12 · 06 12/12 · 07 11/12; erro do aluno só 'sextos' (respondido à parte); os outros 5 = pedido contraditório sobre 'duvida' quando a frase não tem a classe; treina.py aceita o nome da prova (paralela2); espera o dono decidir o pedido (commit 685989ff)
 - 15/12 11:32 — ESBOCO: o fio das 5 estruturas (Argus, Stella, Memória, Cérebro, Escada) lido e analisado em work/esbocos/cerebro-sistema-unico/FIO.md; nenhum código mexido
-- 15/12 11:20 — ESBOCO: Intelecto maior, rodada b (commit d00f7023): os 8 pedidos da rodada c tinham rodado; 12 casos respondidos à parte (05: 4 · 06: 5 · 07: 3), livro intacto; rodada d na placa: listas 100% nas 6 provas (05 prova e paralela 12/12; 06 e 07 só perdem no campo duvida, pelo corretor que ainda espera 'duvida' vazia quando o aluno escreve 'não encontrei X' como o pedido manda — falta o dono confirmar a mudança do corretor)
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
