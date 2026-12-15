@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: as 3 dúvidas do artigo respondidas à parte, com detalhe (dono 15/12 08:24)",
- "arquivos": [
-  "work/stella/escola/intelecto/base/02-artigo.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797334055.3847244,
+   "r": "o novo Intelecto: a aula do artigo FECHOU 24 de 24 nas duas línguas (pedido preciso e simples + as 3 dúvidas respondidas à parte); o dono propôs a SONDAGEM do nível dele antes de seguir"
+  },
   {
    "t": 1797333557.4527667,
    "r": "o novo Intelecto: a aula do artigo com o pedido preciso e simples — de 17 para 20 de 24, sem perder nenhum acerto; faltam 4 (lente azul nas duas línguas, 'três', e o 'la' que ele não viu)"
@@ -40,13 +42,9 @@
   {
    "t": 1797331110.9610574,
    "r": "o novo Intelecto: a aula 2 (o verbo e o complemento) — rodada a: 19 de 20; a dúvida dele respondida no livro; rodada b: 21 de 25 (a dúvida sarou, mas 2 respostas do espanhol que estavam certas mudaram e 2 frases novas erraram); 0,39 s por frase; espera o dono"
-  },
-  {
-   "t": 1797330849.7129238,
-   "r": "o novo Intelecto: a base linguística, aula 1 (tipos de frase e vocativo) e a rodada pequena (treina.py aula) — na placa do dono: 18 de 18 certas, 0,36 s por frase, sem pensar por escrito; espera o dono para a aula 2"
   }
  ],
- "leu": 1797333894.1184394,
+ "leu": 1797334054.7122226,
  "bateria": {
   "C": 0,
   "N": null,
