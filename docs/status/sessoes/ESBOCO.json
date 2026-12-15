@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: a RECEITA DE AULA (didática) — para o dono aprovar antes de refazer as aulas",
- "arquivos": [
-  "work/stella/escola/intelecto/RECEITA-DE-AULA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797334612.063714,
+   "r": "o novo Intelecto: RECEITA DE AULA escrita (13 passos, com a fonte de cada um) — esperando o dono aprovar antes de refazer as aulas"
+  },
   {
    "t": 1797334382.9480066,
    "r": "o novo Intelecto: sondagem, degrau 5 conferido — o erro era do PEDIDO (opções só no formulário, não no texto): com as opções escritas no pedido sobe de 1/4 para 3/4 nas duas línguas; a ordem das opções não era o problema"
@@ -40,10 +42,6 @@
   {
    "t": 1797332348.4935632,
    "r": "o novo Intelecto: a aula 2 pela raiz (o artigo) NÃO fechou — rodada a 16 de 24 (inventava artigo que não está na frase); as respostas do professor à parte fizeram ele pender para o outro lado: rodada b 22 de 32 (deixa artigos de fora, 3 respostas certas se perderam); parei e levei ao dono"
-  },
-  {
-   "t": 1797332124.3613145,
-   "r": "o novo Intelecto: a aula 1 pela raiz (o substantivo) fechada — 4 rodadas na placa, 48 de 48 nas duas línguas, 0,3 s por frase, nenhuma resposta certa perdida; a metodologia ajustada guardada nos planos (linha H) e no cartão; espera o dono para a aula 2 (o artigo)"
   }
  ],
  "leu": 1797334054.7122226,
