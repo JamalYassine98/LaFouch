@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: refazer a base linguística desde a aula 1, pela raiz (as classes de palavras: o substantivo)",
- "arquivos": [
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797331850.360352,
+   "r": "o novo Intelecto: a base linguística refeita pela raiz — aula 1 (a classe de palavras e o substantivo): rodada a 13 de 16; os 2 erros respondidos à parte, sem tocar na definição; rodada b 18 de 20 e NENHUMA resposta certa se perdeu; 0,31 s por frase; as 2 aulas da manhã em obsoletos (backup-2026-12-15-antes-refazer-base); espera o dono"
+  },
   {
    "t": 1797331110.9610574,
    "r": "o novo Intelecto: a aula 2 (o verbo e o complemento) — rodada a: 19 de 20; a dúvida dele respondida no livro; rodada b: 21 de 25 (a dúvida sarou, mas 2 respostas do espanhol que estavam certas mudaram e 2 frases novas erraram); 0,39 s por frase; espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797316747.80238,
    "r": "juntar o Argus (main 90dd73bba + Teste v721): um corpo das mãos (aparelho.fila), a memória consulta antes de pensar, a colheita por motivo, a sessão leve, a tela como fonte, o passo de verdade no chat. SEM simulação (só compilado); falta o teste na tela do dono (espera o Pode)"
-  },
-  {
-   "t": 1797315412.1760232,
-   "r": "15/12: guardadas as 107 falas do dono (planos argus) e o cartão FENIX-ESBOCO para a sessão nova; feito: o corpo dos olhos, v718–v720, as mãos como ferramenta"
   }
  ],
  "leu": 1797331572.5715423,
