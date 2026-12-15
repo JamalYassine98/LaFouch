@@ -17,6 +17,9 @@
  "motores": {
   "esboco-1215-030235-545": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui juntar a colheita nem pedir o estudo do Intelecto. O olho de Esboço não teve permissão para rodar os comandos, e nesta sessão ninguém pode aprovar. Nada foi alterado. Para terminar, é preciso liberar esses comandos ou rodá-los no seu terminal. — TÉCNICO: O olho ESBOCO (motor haiku, pela escada) tentou o passo 1 (`junta_colheita`), mas todo Bash foi recusado com \"This command requires approval\" e nem o passo 2 foi lido. Não foi conferido se o main está em 51c4d66d5 ou mais novo. Não há número de fichas novas, nem resultado do estudo. Não houve commit, push, robô nem `tools/status.py`. Precisa do dono ou de sessão com permissão para: (1) o comando `junta_colheita` do pedido; (2) o estudo do Intelecto pelo `_estuda_intelecto` do ciclo, na placa.",
+ "fim": "2026-12-15 03:03:46",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
