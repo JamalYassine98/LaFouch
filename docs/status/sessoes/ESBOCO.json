@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797318028.8100898,
+   "r": "o Claudinho (a sessão do Claude com cadeira própria na mesa): aprovado pelo dono 03:59, NÃO começado — o como fazer está no cartão FENIX-ESBOCO; juntar o Argus (main + Teste v722) continua sem teste no celular"
+  },
+  {
    "t": 1797317830.7776012,
    "r": "juntar o Argus, parte 2 (main 73773088c + Teste v722): vários nomes pelo mesmo circuito; os nomes dos olhos numa lista só (app: a da sala; casa: os 8). SEM simulação (só compilado); o teste no celular espera o Pode do dono"
   },
@@ -38,13 +42,9 @@
   {
    "t": 1797304005.218365,
    "r": "Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22."
-  },
-  {
-   "t": 1797301787.1271303,
-   "r": "Entende: 840 aulas do Claude + crescer por dentro (12 camadas novas). Teste: aulas nunca vistas pt 84,0→88,9 · es 91,1→94,9; prova de sempre pt 67,0→65,8 · es 65,0→64,8 (o esquecimento quase sumiu). Guardado na escola; o cérebro não mudou."
   }
  ],
- "leu": 1797317514.9471226,
+ "leu": 1797317978.2320468,
  "bateria": {
   "C": 0,
   "N": null,
