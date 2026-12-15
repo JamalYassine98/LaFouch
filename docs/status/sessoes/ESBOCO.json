@@ -1,8 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "o novo Intelecto: mais provas do substantivo, em rodadas, até ele acertar tudo (dono 15/12 07:52)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797332124.3613145,
+   "r": "o novo Intelecto: a aula 1 pela raiz (o substantivo) fechada — 4 rodadas na placa, 48 de 48 nas duas línguas, 0,3 s por frase, nenhuma resposta certa perdida; a metodologia ajustada guardada nos planos (linha H) e no cartão; espera o dono para a aula 2 (o artigo)"
+  },
   {
    "t": 1797331850.360352,
    "r": "o novo Intelecto: a base linguística refeita pela raiz — aula 1 (a classe de palavras e o substantivo): rodada a 13 de 16; os 2 erros respondidos à parte, sem tocar na definição; rodada b 18 de 20 e NENHUMA resposta certa se perdeu; 0,31 s por frase; as 2 aulas da manhã em obsoletos (backup-2026-12-15-antes-refazer-base); espera o dono"
@@ -38,10 +42,6 @@
   {
    "t": 1797317830.7776012,
    "r": "juntar o Argus, parte 2 (main 73773088c + Teste v722): vários nomes pelo mesmo circuito; os nomes dos olhos numa lista só (app: a da sala; casa: os 8). SEM simulação (só compilado); o teste no celular espera o Pode do dono"
-  },
-  {
-   "t": 1797316747.80238,
-   "r": "juntar o Argus (main 90dd73bba + Teste v721): um corpo das mãos (aparelho.fila), a memória consulta antes de pensar, a colheita por motivo, a sessão leve, a tela como fonte, o passo de verdade no chat. SEM simulação (só compilado); falta o teste na tela do dono (espera o Pode)"
   }
  ],
  "leu": 1797331971.7474215,
