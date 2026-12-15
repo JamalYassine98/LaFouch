@@ -1,0 +1,22 @@
+{
+ "id": "retratos-1215-025240-771",
+ "papel": "RETRATOS",
+ "quem": "chat",
+ "commit": "0715a65d1c9800356507bbd3955671ac5f03bf44",
+ "ramo": "pc/retratos/retratos-1215-025240-771",
+ "pedido_em": "2026-12-15 02:52:40",
+ "comeco": "2026-12-15 02:53:01",
+ "onde": "pc",
+ "argus": [
+  "retratos-1215-025240-771"
+ ],
+ "continua": "ab0813c5-a429-487c-822c-775cd93816e3",
+ "sessao": "continua (9 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "retratos-1215-025240-771": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
