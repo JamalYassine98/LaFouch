@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | juntar o Argus, parte 2: vários nomes pelo circuito e uma lista só de nomes dos olhos | work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/casa.py |
 
 ## Fila
 
@@ -360,6 +359,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 03:57 — ESBOCO: juntar o Argus, parte 2 (main 73773088c + Teste v722): vários nomes pelo mesmo circuito; os nomes dos olhos numa lista só (app: a da sala; casa: os 8). SEM simulação (só compilado); o teste no celular espera o Pode do dono
 - 15/12 03:39 — ESBOCO: juntar o Argus (main 90dd73bba + Teste v721): um corpo das mãos (aparelho.fila), a memória consulta antes de pensar, a colheita por motivo, a sessão leve, a tela como fonte, o passo de verdade no chat. SEM simulação (só compilado); falta o teste na tela do dono (espera o Pode)
 - 15/12 03:16 — ESBOCO: 15/12: guardadas as 107 falas do dono (planos argus) e o cartão FENIX-ESBOCO para a sessão nova; feito: o corpo dos olhos, v718–v720, as mãos como ferramenta
 - 15/12 01:47 — ESBOCO: pacote os olhos vivos: o corpo de cada olho (aparelho filmado + olho-cursor), conferência no aparelho com o olho parado no defeito, zona de cada foto, olho.py para a sessão do Argus; montável do app à APP
@@ -369,7 +369,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 00:23 — ESBOCO: Troca de nome Entende → Intelecto, de uma vez: pastas do projeto e do PC (cerebro, escola, ferramentas), código, documentos e circuito; falas do dono e registros da história ficam como ditos. Todas as provas rápidas passaram; o PC já subiu com o intelecto (ponte quente 00:22).
 - 15/12 00:06 — ESBOCO: Entende num ciclo só: a dúvida dele vira o estudo 'é a X ou a Y?', a resposta da escada vira aula (ensina_gaveta, o mesmo caminho do veredito do dono), crescer por dentro mora no Entende e ele estuda sozinho a cada 30 aulas (só entra se a prova de sempre não cair). Provas: estudo 70/70, ciclo 23/23, cérebro 35/35, vários passos 22/22.
 - 14/12 23:29 — ESBOCO: Entende: 840 aulas do Claude + crescer por dentro (12 camadas novas). Teste: aulas nunca vistas pt 84,0→88,9 · es 91,1→94,9; prova de sempre pt 67,0→65,8 · es 65,0→64,8 (o esquecimento quase sumiu). Guardado na escola; o cérebro não mudou.
-- 14/12 20:52 — ESBOCO: a noite: os nomes do circuito no código e no PC; o material do Entende; o Entende e o Ouvido juntos (160 frases); o treino pelo método aprovado (barrado pela trava); a voz e o veredito; a prova do Argus das Conversas
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
