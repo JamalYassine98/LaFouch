@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | JUNTAR O ARGUS (um Argus só: a cabeça da sessão + o corpo como ferramenta) | work/esbocos/cerebro-sistema-unico/MAPA.md |
 
 ## Fila
 
