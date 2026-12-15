@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | o novo Intelecto: a aula 2 pela raiz (o artigo), em rodadas até acertar tudo | — |
 
 ## Fila
 
