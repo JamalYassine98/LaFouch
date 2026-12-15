@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | ler só o que é novo na mesa (dono 15/12 16:38 'Concordo') — as sessões e o Argus | work/stella/robos/argus/setor_app/ao_vivo.py |
 
 ## Fila
 

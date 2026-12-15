@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "ler só o que é novo na mesa (dono 15/12 16:38 'Concordo') — as sessões e o Argus",
+ "arquivos": [
+  "work/stella/robos/argus/setor_app/ao_vivo.py"
+ ],
  "ultimas": [
   {
    "t": 1797363187.7052498,
@@ -44,7 +46,7 @@
    "r": "estudo dos jeitos de tocar (ESTUDO-OS-TOQUES.md); nenhum código mexido"
   }
  ],
- "leu": 1797363063.5949197,
+ "leu": 1797363511.4018915,
  "bateria": {
   "C": 0,
   "N": null,
