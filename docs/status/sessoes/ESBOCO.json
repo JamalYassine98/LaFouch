@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "desligar o Intelecto menor (dono 15/12 12:46 'Desativa ele')",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/modelo.py"
+ ],
  "ultimas": [
   {
    "t": 1797349384.2179768,
@@ -44,7 +46,7 @@
    "r": "Intelecto: fontes dos capítulos levantadas; aula 3 (adjetivo, PT) escrita a partir de fontes e provada no PC: prova 12/12 e paralela 12/12 (a 1ª prova errou 'principal': livro completado). Commit 7955da7. Nada testado no celular."
   }
  ],
- "leu": 1797348605.6521719,
+ "leu": 1797349593.0066276,
  "bateria": {
   "C": 0,
   "N": null,

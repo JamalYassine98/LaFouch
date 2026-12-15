@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | desligar o Intelecto menor (dono 15/12 12:46 'Desativa ele') | work/stella/cerebro/intelecto/modelo.py |
 
 ## Fila
 
