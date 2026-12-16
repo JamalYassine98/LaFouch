@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella: vídeos que faltam (Bíblia, estrelas, dormindo, lendo) no Flow | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
