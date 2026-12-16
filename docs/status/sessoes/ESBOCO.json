@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "nomes dos olhos: o que leva o nome antigo FORA do projeto (tarefas agendadas, pastas das sessões no PC)",
- "arquivos": [
-  "work/esbocos/cracha-unico/PLANO-NOMES.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797394601.7972257,
+   "r": "nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)"
+  },
   {
    "t": 1797391927.722302,
    "r": "nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda"
@@ -40,10 +42,6 @@
   {
    "t": 1797387531.5868003,
    "r": "v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano"
-  },
-  {
-   "t": 1797387004.2303138,
-   "r": "escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros"
   }
  ],
  "leu": 1797394564.4233885,

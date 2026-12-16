@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | nomes dos olhos: o que leva o nome antigo FORA do projeto (tarefas agendadas, pastas das sessões no PC) | work/esbocos/cracha-unico/PLANO-NOMES.md |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 01:16 — ESBOCO: nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)
 - 16/12 00:32 — ESBOCO: nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda
 - 16/12 00:24 — ESBOCO: Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte
 - 16/12 00:20 — ESBOCO: A lista dos olhos existe uma vez: no main (casa → regras do teste e functions/nomes.json, com trava) e no app (v732 no Teste, provada no celular do dono pela sala: atualizou, a mesa sobreviveu e as ordens foram cumpridas). A troca dos nomes segue pronta nos ramos à parte (main 595/89 → 0; app 32/12 → 0)
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 23:26 — ESBOCO: A mesa em segundo plano provada no celular do dono com a tela apagada (v731 + APK 731): 6 ordens em 3 min, serviço ligado
 - 15/12 23:26 — ESBOCO: APK 731 instalado pelo dono: 6 ordens respondidas pela sala entre 23:22 e 23:25 e o diagnóstico diz 'serviço da mesa em segundo plano: ligado'; falta o dono confirmar que estava fora do app e o teste com a tela apagada
 - 15/12 23:18 — ESBOCO: v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano
-- 15/12 23:10 — ESBOCO: escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
