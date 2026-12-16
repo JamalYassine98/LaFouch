@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-161219-597": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Fiz o passo 6 inteiro. Separei outras 100 frases de prova da língua real, nenhuma repetida das 100 da vez anterior (conferido por programa). Rodei essas frases sem o reforço e com ele: o reforço mudou 65 das 100 respostas. Ainda não há nota, porque quem corrige é o professor. Também testei duas outras matérias para ver se o reforço estraga alguma coisa. Em \"limites\" a nota ficou igual, 97% sem e 97% com. Em \"língua certa\" ela caiu de 99% para 95% com o reforço: ele errou mais 4 frases, 3 delas de cliente que passa a escrever em espanhol num site em português. Você decide se essa queda pesa contra ligar o reforço; por enquanto ele não está ligado em nada e nenhum jogo foi aberto. Tudo levou uns 10 minutos. — TÉCNICO: Saída em `passo6`, usando o GGUF do passo 250. Língua real com semente 3: `aula-lingua-real-sem-lora-20261216-1616.json` e `aula-lingua-real-com-lora-20261216-1617.json`. Conferi por código que os dois têm 100 frases, as mesmas, e que 65 respostas diferem. A linha \"PROVA 0 EM COMUM\" (frase inteira 0, fala suja 0, gabarito 0) está na linha 1 de `respostas-sem-lora.log` e de `respostas-com-lora.log`. Notas do programa com semente 61216 fixa: limites 97.0% sem e 97.0% com (`aula-limites-01-super100-{sem,com}-lora.log`, linha 105); lingua-certa 99.0% sem e 95.0% com (`aula-lingua-certa-01-super100-{sem,com}-lora.log`, linha 205). O motivo dos 4 erros a mais vem do relato do olho; não conferi isso no código. Os logs vão de 16:14 a 16:24. A conferência por código mandou valer a minha recontagem, e é ela que está acima. Ressalvas: o log padrão do servidor não mostra a linha de carga do LoRA nas rodadas COM; a prova de carga continua sendo a do passo 5, mais a mudança nas respostas. As aulas também gravaram uma cópia em `candidatos\\gemma-4-e4b`. Pendências para a sessão: `work/stella/escola/lora_lingua.py` e `treina.py` foram trazidos do commit 3a3fa86dd sem commit, e o `lora_lingua.py` ganhou `--semente`, `frases_prova` e o comando `aula`. O `camadas.py licao` não existe nesta cópia, então a lição não foi guardada na memória.",
+ "fim": "2026-12-16 16:25:53",
+ "conferencia": "o opus NÃO confirmou os números (10, 65)"
 }
