@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-192354-154",
+ "papel": "TRACO",
+ "tarefa": "MEDIDA DA PLACA, SÓ LEITURA (dono 16/12 19:22: 'Sim'). Não ligue, não desligue e não mude NADA: nenhum motor, nenhum servidor, nenhum arquivo do projeto, nenhum commit. Só rode estes comandos de leitura e devolva os números crus no resumo: (1) nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader  — três vezes, com 5 segundos entre elas; (2) nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader ; (3) o conteúdo de /mnt/d/LaFouch/Stella/central/motores/voz/vivo e de /mnt/d/LaFouch/Stella/central/motores/qwen/vivo (se existirem) e a hora de agora em segundos (date +%s), para eu saber se o motor da voz estava vivo na hora da medida; (4) tasklist.exe | grep -i -E 'python|llama|tibia|client' (só os nomes e a memória). No resumo diga: memória da placa usada (as três leituras), total, a lista por processo (ou 'N/A' se o Windows não mostrar), se o motor da voz estava vivo, e se havia llama-server ligado. Não interprete nem proponha nada.",
+ "commit": "152ae1fc9a9804a12b429dcf83678c367d5e3509",
+ "quem": "TRACO",
+ "em": "2026-12-16 19:23:54",
+ "modelo": "haiku"
+}
