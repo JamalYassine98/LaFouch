@@ -42,7 +42,10 @@ def principal():
     av = d['aviso'].get('mapValue', {}).get('fields', {})
     ok('o aviso leva o texto, as duas fotos e a zona', bool(av.get('texto')) and 'agora' in json.dumps(av) and 'aprovado' in json.dumps(av) and 'zona' in av)
     ok('o onde vem do crachá (pc)', d['onde']['stringValue'] == 'pc')
-    for c in ('1-agora', '2-agora', '0-agora', '0-aprovado'):
+    for c in ('1-agora', '2-agora'):   # a foto de cada olho NÃO sobe mais (a câmera viva, dono 16/12 07:55): só as do aviso
+        try: foto(c); ok('a foto do olho %s não sobe' % c, False)
+        except urllib.error.HTTPError as e: ok('a foto do olho %s não sobe' % c, e.code == 404, e.code)
+    for c in ('0-agora', '0-aprovado'):
         try: m = foto(c); ok('foto %s em JPEG e < 400 KB' % c, m['contentType'] == 'image/jpeg' and int(m['size']) < 400 * 1024, m['size'])
         except urllib.error.HTTPError as e: ok('foto %s' % c, False, e.code)
     try: aovivo.foto('app', 1, 'outra', b'x'); ok('nome de foto fora do padrão é recusado', False)

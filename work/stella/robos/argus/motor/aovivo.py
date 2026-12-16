@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Quem LÊ é o app de teste (src/89b-sala-argus-vivo.js, montável work/esbocos/sala-argus-2). Este arquivo é quem ESCREVE,
 # num lugar só, com o formato da COFRE (recado 03/12 15:10, ramo nuvem/argus-vivo):
 #   Firestore stellaArgus/{app|site|cam} — um documento por frente, sempre substituído, no máximo 1 vez a cada 2 s
-#   Storage   stellaArgus/{que}/{n}-agora.jpg (a tela de cada olho) · 0-agora.jpg e 0-aprovado.jpg (as fotos do aviso)
+#   Storage   stellaArgus/{que}/0-agora.jpg e 0-aprovado.jpg (as fotos do aviso; a foto de cada olho saiu em 16/12: a câmera é só a tela viva)
 # Só o crachá do Argus escreve (stellaPasse: o login do Google do PC prova quem é, sem chave no projeto — regra 22); só o dono lê.
 # Liga sozinho nas rodadas de verdade (ARGUS_PLANTAO=1, posto pela montagem no PC e na nuvem); provas e testes não escrevem nada.
 # ARGUS_AOVIVO=0 desliga. No emulador do Firebase (FIRESTORE_EMULATOR_HOST + FIREBASE_STORAGE_EMULATOR_HOST) não pede crachá.
@@ -172,7 +172,7 @@ class Sinal:
     """O ao vivo de UMA fila (fila.roda): lê o que a fila já grava na pasta da rodada (progresso, olhos, itens) e escreve na nuvem."""
     def __init__(self, que, rodada, pasta, chaves, n0=1):
         self.que, self.rodada, self.d, self.chaves, self.n0 = que, str(rodada)[:40], pasta, chaves, n0   # n0 = a câmera do 1º olho (a rodada: 1)
-        self.t0 = time.time(); self.para = threading.Event(); self.ult = None; self.fotos = {}; self.aviso = None; self.erro = None
+        self.t0 = time.time(); self.para = threading.Event(); self.ult = None; self.aviso = None; self.erro = None
         self.th = threading.Thread(target=self._laco, daemon=True)
 
     def comeca(self): self.th.start(); return self
@@ -216,11 +216,6 @@ class Sinal:
             if self.aviso:
                 for o in olhos:
                     if o['n'] == self.aviso['olho'] and o['tela'] == self.aviso['tela']: o['estado'] = 'at'   # o olho está na tela do aviso
-            # a foto de cada olho (só a que mudou)
-            for o in olhos:
-                f = os.path.join(self.d, 'olhos', '%s.jpg' % o['pid'])
-                if os.path.exists(f) and self.fotos.get(o['n']) != os.path.getmtime(f):
-                    foto(self.que, o['n'], 'agora', open(f, 'rb').read()); self.fotos[o['n']] = os.path.getmtime(f)
             doc = {'rodada': self.rodada, 'feitas': len(itens), 'total': len(self.chaves), 'avisos': len(achados),
                    'toques': sum(1 for x in itens.values() if x.get('chave', [''])[0] == 'toques'), 'seg': int(time.time() - self.t0),
                    'olhos': [{k: v for k, v in o.items() if k != 'pid'} for o in olhos],
