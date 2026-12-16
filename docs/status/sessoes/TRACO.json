@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "guardar nos planos: tudo o que o dono propôs em 16/12 (mapa, navegação, conferência, telas dos olhos) e tudo o que falta organizar",
- "arquivos": [
-  "work/esbocos/mapa-unico/PLANO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797399954.780341,
+   "r": "o plano inteiro guardado: work/esbocos/mapa-unico/PLANO.md (propostas do dono, ordem de trabalho, defeitos, o que falta organizar) + lista viva + memória dos planos"
+  },
   {
    "t": 1797399316.260053,
    "r": "réplica medida no celular do dono: Início da tela dele × cômodo do Obra iguais texto a texto; a única diferença é a etiqueta do olho parada sobre a barra de baixo"
@@ -40,10 +42,6 @@
   {
    "t": 1797391927.722302,
    "r": "nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda"
-  },
-  {
-   "t": 1797391451.8948877,
-   "r": "Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte"
   }
  ],
  "leu": 1797399948.2335944,
