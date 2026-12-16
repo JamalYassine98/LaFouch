@@ -37,4 +37,20 @@ def main():
     print('TABELA ' + json.dumps(R, ensure_ascii=False), flush=True)
 
 
-if __name__ == '__main__': main()
+def no_processador():
+    """A VOZ GERANDO SÓ NA RAM E NO PROCESSADOR (dono 16/12 19:50: "o gerador de voz PODE usar RAM e processador, eu não ligo"): quanto demora
+    uma fala assim — a mesma frase da medida da placa (lá: 6 a 8 s)."""
+    import torch
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    import lugares
+    print('processadores: %s · fios do torch: %s · a placa antes: %s MiB' % (os.cpu_count(), torch.get_num_threads(), placa()), flush=True)
+    t = time.time(); m = ChatterboxMultilingualTTS.from_pretrained(device='cpu'); print('carregar_no_processador_s: %.1f' % (time.time() - t), flush=True)
+    amostra = os.path.join(lugares.casa.robo_voz('argus'), 'argus-novo.wav'); R = []
+    for frase in ('Buenas tardes, señor. Estoy atento.', 'Posso levá-lo até lá, senhor.'):
+        t = time.time(); torch.manual_seed(1)
+        w = m.generate(frase, language_id='es' if 'señor' in frase else 'pt', audio_prompt_path=amostra, exaggeration=0.5, cfg_weight=0.5)
+        R.append({'frase': frase, 'gerar_s': round(time.time() - t, 1), 'som_s': round(int(w.shape[-1]) / m.sr, 1)}); print('RESULTADO ' + json.dumps(R[-1], ensure_ascii=False), flush=True)
+    print('a placa depois: %s MiB' % placa(), flush=True); print('TABELA ' + json.dumps(R, ensure_ascii=False), flush=True)
+
+
+if __name__ == '__main__': no_processador() if 'processador' in sys.argv[1:] else main()
