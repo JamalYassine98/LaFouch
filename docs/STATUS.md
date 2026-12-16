@@ -342,6 +342,7 @@
 - para **ESBOCO**: TRACO (dono 16/12 19:15–19:20: 'instala todo ele… comece aqui mesmo' — o Intelecto MAIOR inteiro no lugar do menor; plano: work/esbocos/intelecto-maior-no-cereb
 - para **ESBOCO**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
 - para **ESBOCO**: Intelecto maior 1b (c19c373fc): o plantão agora mantém o llama-server do maior SEMPRE de pé na porta 8137 (plantao.maior_de_pe). A aula (treina → maior.ligado) 
+- para **ESBOCO**: Intelecto maior parte 2 (b7ffdee0a): na conversa do DONO quem entende a frase é o maior (cerebro/intelecto/maior.py: gaveta/aula), com o livro+formulário da aul
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
 - para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
 - para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
