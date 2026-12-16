@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | LoRA lingua real: separar prova e recado ao OFICINA | work/stella/escola/supergerar.py |
 
 ## Fila
 

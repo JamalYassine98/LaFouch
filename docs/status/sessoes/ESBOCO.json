@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "LoRA lingua real: separar prova e recado ao OFICINA",
+ "arquivos": [
+  "work/stella/escola/supergerar.py"
+ ],
  "ultimas": [
   {
    "t": 1797425115.191031,
