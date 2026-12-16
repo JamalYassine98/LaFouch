@@ -77,3 +77,9 @@ fica vivo quando a ponte recarrega o código), e diz a gaveta só com certeza (a
 A régua vai com o intelecto: `treina.py duvida` grava `regua.json`. Os Perfis (o entender antigo, só da medida) saíram: work/obsoletos/intelecto-perfis-ate-14-12.py.
 Conferido aqui com um intelecto de mentira: o caminho inteiro roda (entrega → régua → a memória); a medida da escola (medir.py) passa a medir a
 memória COM o intelecto quando ele está ligado. prova_aprende 137/137.
+**O INTELECTO MAIOR, A FERRAMENTA (16/12, `maior.py`; dono 19:15–19:20: "instalar o intelecto maior no lugar do intelecto menor… instala todo ele";
+plano: work/esbocos/intelecto-maior-no-cerebro/PLANO.md):** o ligar e o usar do maior (o Gemma 4 E4B no llama-server, porta 8137) moram no
+cérebro, uma vez — `maior.ligado(log)` entrega `anota(sistema, frase, formulário, teto)`: usa o servidor que já está ligado na porta e não o
+desliga; sem ele, liga um e desliga ao sair (a aula sozinha, como era o `_gerador_ligado` da escola até 16/12). A escola (`treina.py`,
+`micro.py`, `lado.py`) chama o mesmo. Ainda NÃO: o plantão manter o maior ligado; a conversa perguntar a ele (a porta `gaveta` segue com
+`LIGADO = False`); o montar.

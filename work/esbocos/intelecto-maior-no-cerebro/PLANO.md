@@ -44,3 +44,17 @@ menor no PC e o menor fica só na nuvem"; o menor desligado ("Desativa ele"); "s
 ## Risco dito ao dono
 Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferente troca o erro caro (resposta de outro assunto) pelo barato
 (sobe a escada). Fica só nas conversas DELE no app enquanto a régua não fechar? — **ele mandou instalar inteiro; o público (site) não foi dito.**
+
+## Andamento
+- **16/12 20:20 (dono 19:20: "Comece aqui mesmo") — parte 1a FEITA, por dentro:** `work/stella/cerebro/intelecto/maior.py` (GERADOR, PORTA,
+  `ligado` → `anota`): o ligar-e-usar saiu de `escola/treina.py` (`_gerador_ligado` e `GERADOR` não existem mais lá); `treina.py` (3 chamadas),
+  `micro.py` e `lado.py` chamam `maior.ligado`. Novo: se já há um servidor ligado na porta, usa e não desliga. Backup:
+  `backup-2026-12-16-antes-intelecto-maior-no-cerebro`. Linhas (treina+micro+lado+cerebro/intelecto): 1289 → 1299. Recado à ESBOCO.
+  Conferido aqui só com um servidor de mentira (o "já ligado" é usado e continua ligado; a resposta é lida). **NÃO testado no PC**: uma aula
+  de verdade pelo caminho novo (o ligar/desligar é o mesmo código de antes, mudado de lugar).
+- **Lido para a parte 1b** (`central/estuda.py` inteiro, `central/plantao.py` em parte): os estudos rodam como processo do Windows, um por
+  vez; a voz e o gesto vêm primeiro; ao começar um estudo o motor da voz SAI da placa (dono 14/12 22:34); placa ≥ 60% por outro programa =
+  o estudo espera. Já existe `estudo_sozinho` no plantão (não lido por dentro).
+- **Falta para a 1b (o plantão manter o maior ligado):** ler `plantao.py` por inteiro (os motores, `estudo_sozinho`, `placa_ocupada`) e
+  MEDIR no PC quanto a voz ocupa da placa junto com o maior (~3 GB) — a regra de hoje é "voz e cérebro revezam os 8 GB"; com o maior na
+  conversa os dois são precisos na mesma hora. A decisão da regra da placa é do dono.

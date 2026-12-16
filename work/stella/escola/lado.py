@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # e monta a fala com as respostas da memória). Nada é nota automática: o professor LÊ cada linha. Uso: treina.py não — direto: python3 work/stella/escola/lado.py [N]
 import os, json, random, re, time
 import treina, supergerar, intelecto
-from treina import _gerador_ligado
+from treina import _maior_ligado
 
 def main(n=100, log=print):
     R = random.Random(int(time.time()) % 100000)
@@ -34,7 +34,7 @@ def main(n=100, log=print):
         return a['livro'] + '\n\n' + a['pedido'], a['formulario']
     livro_s, forma_s = carrega_aula('situacao'); livro_m, forma_m = carrega_aula('montar-frase')
     out = []
-    with _gerador_ligado(log) as anota:
+    with _maior_ligado(log) as anota:
         for s, frase in casos:
             q = m.encode([intelecto.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
             # AS MESMAS 6 CANDIDATAS PARA OS DOIS (dono 15/12 23:51): fonte NEUTRA = a base e5 sem treino (5 vizinhas) + a certa sempre presente; cada um escolhe entre elas

@@ -45,7 +45,7 @@ def roda(log=print):
     L = intelecto.ligado()
     if not L: raise SystemExit('o intelecto menor não está pronto (sem torch ou sem regua.json)')
     R = []
-    with treina._gerador_ligado(log) as anota:
+    with treina._maior_ligado(log) as anota:
         def um(conversa, robo, quem, lg, rotulo):
             mem = memoria(L, D, [t for t in reversed([c['texto'] for c in conversa if c['de'] == 'cliente'])], robo, quem, lg)
             txt = '\n'.join('[%d] situação: %s\n    jeitos: %s\n    respostas: %s' % (i + 1, s, ' | '.join(j), ' | '.join(r)) for i, (s, n, j, r) in enumerate(mem))

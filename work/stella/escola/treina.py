@@ -13,6 +13,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import intelecto, medir
+from intelecto.maior import GERADOR, ligado as _maior_ligado   # o maior, a ferramenta (o ligar e o usar moram no cérebro: um servidor só para o cérebro e a escola)
 COLHEITA, GUARDA = medir.COLHEITA, medir.GUARDA   # o material e os 20% guardados: os da medida (um lugar só)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
 SAIDA = os.environ.get('STELLA_INTELECTO') or casa.pc_escola(materia='intelecto')
@@ -329,59 +330,7 @@ def professor(log=print, n=2000):
     log('o professor: %s' % melhor); return R
 
 
-GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o candidato: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PESOS = ('simples', 'normal', 'pesado', 'muito')   # os pesos da régua da frase (cerebro/intelecto/regua.py). O SENTIMENTO da ficha ainda não tem lista: o dono define (15/12)
-
-
-import contextlib
-
-
-@contextlib.contextmanager
-def _gerador_ligado(log=print, porta=8137):
-    """O GERADOR NA PLACA, num lugar só (a medida e as aulas usam este): liga o llama-server com o arquivo do candidato, espera o modelo carregar
-    e entrega anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor); ao sair, desliga.
-    A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
-    lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
-    Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    import subprocess, urllib.request, urllib.error
-    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
-    def placa():
-        try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
-        except Exception: return '?'
-    antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
-                           stdout=saida, stderr=subprocess.STDOUT)
-    def pede(caminho, corpo=None, prazo=120):
-        r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
-        return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
-    def anota(sistema, frase, forma, teto=120):
-        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
-        try:
-            r = pede('/completion', {'prompt': pede('/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True})
-            txt, n = r.get('content') or '', r.get('tokens_predicted')
-        except (urllib.error.URLError, KeyError, ValueError) as e:
-            r = pede('/v1/chat/completions', {'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
-                                              'chat_template_kwargs': {'enable_thinking': False}})
-            m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais = {'pelo_chat': '%s: %s' % (type(e).__name__, e)}
-            if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
-        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
-        except ValueError: f = {'ilegivel': txt[:200]}
-        return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
-    try:
-        fim = time.time() + 240
-        while True:   # o modelo carregando na placa
-            try:
-                if pede('/health', prazo=5).get('status') == 'ok': break
-            except Exception: pass
-            if srv.poll() is not None or time.time() > fim: raise RuntimeError('o llama-server não ligou (ver %s)' % saida.name)
-            time.sleep(2)
-        log('o gerador ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
-        yield anota
-    finally:
-        srv.terminate()
-        try: srv.wait(20)
-        except Exception: srv.kill()
-        saida.close()
 
 
 def livro_da_lingua(livro, frase):
@@ -444,7 +393,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
     import ao_vivo; vivo = ao_vivo.Aula(materia, a.get('aula'), len(prova), log)   # a aula contada ao app (escola/ao_vivo.py): contar nunca muda a nota nem para a aula
-    with _gerador_ligado(log) as anota:
+    with _maior_ligado(log) as anota:
         for q in prova:
             vivo.pergunta(q)
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
@@ -488,7 +437,7 @@ def sondagem(log=print):
     limpa = lambda x: casa.sem_acento(str(x if x is not None else '').lower()).strip(' .,!?¿¡"')
     certo = lambda r, g: (r == g) if isinstance(g, int) else (limpa(g) in limpa(r).split() if len(limpa(g).split()) == 1 and not isinstance(r, int) and limpa(g) not in ('pergunta', 'ordem', 'afirmacao') else limpa(r) == limpa(g))
     R = []
-    with _gerador_ligado(log) as anota:
+    with _maior_ligado(log) as anota:
         for t in S['tarefas']:
             for q in sorted(t['itens'], key=lambda q: q['lingua']):
                 f, seg, n, tm = anota(t['pedido'][q['lingua']], q['frase'], t['formulario'], 60)
@@ -522,7 +471,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
                     'properties': {'categoria': {'type': 'string', 'enum': CAT}, 'sobre': {'type': 'string', 'maxLength': 60}}}},
         'peso': {'type': 'string', 'enum': list(PESOS)}}}
     pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'); R = []
-    with _gerador_ligado(log, porta) as anota:
+    with _maior_ligado(log, porta) as anota:
         L = intelecto.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
         anota(sistema, 'bom dia', forma)   # a 1ª leitura esquenta
         reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
