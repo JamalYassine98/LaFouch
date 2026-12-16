@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "nomes dos olhos: o que leva o nome antigo FORA do projeto (tarefas agendadas, pastas das sessões no PC)",
+ "arquivos": [
+  "work/esbocos/cracha-unico/PLANO-NOMES.md"
+ ],
  "ultimas": [
   {
    "t": 1797391927.722302,
@@ -44,7 +46,7 @@
    "r": "escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros"
   }
  ],
- "leu": 1797391521.586467,
+ "leu": 1797394564.4233885,
  "bateria": {
   "C": 0,
   "N": null,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | nomes dos olhos: o que leva o nome antigo FORA do projeto (tarefas agendadas, pastas das sessões no PC) | work/esbocos/cracha-unico/PLANO-NOMES.md |
 
 ## Fila
 
