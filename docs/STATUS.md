@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
+| TRACO | guardar nos planos: tudo o que o dono propôs em 16/12 (mapa, navegação, conferência, telas dos olhos) e tudo o que falta organizar | work/esbocos/mapa-unico/PLANO.md |
 
 ## Fila
 

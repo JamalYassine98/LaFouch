@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar nos planos: tudo o que o dono propôs em 16/12 (mapa, navegação, conferência, telas dos olhos) e tudo o que falta organizar",
+ "arquivos": [
+  "work/esbocos/mapa-unico/PLANO.md"
+ ],
  "ultimas": [
   {
    "t": 1797399316.260053,
@@ -44,7 +46,7 @@
    "r": "Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte"
   }
  ],
- "leu": 1797399247.0003371,
+ "leu": 1797399948.2335944,
  "bateria": {
   "C": 0,
   "N": null,
