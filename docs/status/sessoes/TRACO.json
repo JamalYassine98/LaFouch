@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Esboço: tela única da Stella (Central sem Pendências|Máquinas)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/tela"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797456668.375541,
+   "r": "Esboço 'Central Stella = a tela única da Stella' pronto — esperando o dono"
+  },
   {
    "t": 1797456319.506499,
    "r": "Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797441584.5322845,
    "r": "Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas"
-  },
-  {
-   "t": 1797437707.1688762,
-   "r": "Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta"
   }
  ],
  "leu": 1797456201.0845466,
