@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Esboço A Stella agora: sai a linha Vozes (e a tela dela) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 

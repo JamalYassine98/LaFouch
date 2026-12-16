@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Esboço A Stella agora: sai a linha Vozes (e a tela dela)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/tela"
+ ],
  "ultimas": [
   {
    "t": 1797455614.5914476,
@@ -44,7 +46,7 @@
    "r": "Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos"
   }
  ],
- "leu": 1797455096.3185854,
+ "leu": 1797456201.0845466,
  "bateria": {
   "C": 0,
   "N": null,
