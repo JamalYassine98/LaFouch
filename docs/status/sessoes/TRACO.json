@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Esboço da tela: a câmera da Stella na Central (dez cenas aprovadas)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797455614.5914476,
+   "r": "Esboço da tela 'A Stella agora' pronto (work/esbocos/mapa-unico/stella-estudando/tela) — esperando o dono"
+  },
   {
    "t": 1797454842.6861215,
    "r": "Guardada a aprovação do dono (16/12 18:00): as dez cenas da Stella estudando; falta o esboço da tela"
@@ -40,10 +42,6 @@
   {
    "t": 1797436209.9500847,
    "r": "Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos"
-  },
-  {
-   "t": 1797432757.4701076,
-   "r": "a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)"
   }
  ],
  "leu": 1797455096.3185854,
