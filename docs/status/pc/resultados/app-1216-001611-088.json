@@ -1,0 +1,22 @@
+{
+ "id": "app-1216-001611-088",
+ "papel": "APP",
+ "quem": "APP",
+ "commit": "9b7e5d8a831c78e6f5f241980ab6c90a09fa1993",
+ "ramo": "pc/app/app-1216-001611-088",
+ "pedido_em": "2026-12-16 00:16:11",
+ "comeco": "2026-12-16 00:16:31",
+ "onde": "pc",
+ "argus": [
+  "app-1216-001611-088"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~6 passos que faltam custam aqui 78k a mais; nascer custa 77k",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "app-1216-001611-088": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
