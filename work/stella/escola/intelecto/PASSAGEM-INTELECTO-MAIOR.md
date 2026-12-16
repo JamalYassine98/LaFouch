@@ -260,3 +260,15 @@ Teste: frase = JEITO REAL da colheita da Lulinet (cliente, pt); o programa mostr
 - **situacao 01 reforçada (15/12 21:00–21:20, pedido do dono: mais detalhe, explicação e dificuldade):** livro ganhou o capítulo 2 (o teste do assunto em comum, 17 casos inventados com explicação, 6 erros típicos); a prova ficou mais difícil (60% das listas com candidatas da mesma família, sem palavra de assunto em comum; frases do livro nunca caem na prova). Rodada difícil sem conferente: **85/100** (15 erros, 14 deles "forçou uma candidata frouxa"). Com a 2ª leitura (o conferente: a candidata sozinha, as regras do capítulo 2): **79/100**, mas os erros mudaram de natureza: **17 "falso-zero"** (era a mesma situação e ele mandou subir) e **só 4 "forçou"** (candidata errada escolhida).
 - Leitura: o conferente trocou o erro CARO (resposta de outro assunto ao cliente) pelo erro BARATO (sobe a escada uma vez e a memória aprende). Com a regra "melhor subir do que forçar" isso é o lado seguro, mas custa chamadas de IA paga (~17% das frases). Não é "domínio": nota de leitura 79/100; 3 rodadas perfeitas NÃO alcançadas. Quem decide o ponto é o dono (limiar), e o ciclo da memória é o que reduz os falsos-zero com o tempo.
 - Lição de método: dois rodadas foram perdidas por medição (saída cortada em 80 tokens; log cortado em 260); o plantão do PC religou no meio de uma rodada (estado "erro", 52/100 lidas, descartada).
+
+
+---
+
+## 11. O PLANO EM TRÊS FASES (dono 16/12 01:14, aprovado)
+
+1. **Montar** as aulas e as provas de TODAS as camadas (1 língua certa · 2 língua real · 3 sentido/situação · 4 conversa de várias falas · 5 falar · 6 ofício e luxo · 7 limites · 8 outros interlocutores · 9 ciclo da memória), antes de ensinar.
+2. **Ensinar e testar** cada matéria até **95/100 três vezes seguidas** (100 frases novas por rodada; o professor LÊ cada resposta; livro parado nas 3 seguidas).
+3. **Refazer** tudo o que ele aprendeu, mais difícil, até **100/100 três vezes seguidas**.
+Decisões do dono desta data: o maior substitui o menor no PC; o menor fica na nuvem; o LoRA não vale (a memória muda todo dia); conversa limpa no dia seguinte (só conversa de várias falas dentro do dia, sem prova de dois dias); a ordem 5 (regra de segurança) → 2 (exemplos parecidos no pedido) → 4 (ler duas vezes e votar).
+Estado em 16/12 01:14: camadas 1, 4 (frases curtas) e 5 têm prova; 3 está em 83–84; 2, 6, 7, 8, 9 e a conversa de várias falas não existem.
+Lado a lado (16/12): mesmas 6 candidatas neutras para os dois → menor ~92, maior ~91 na situação (leitura do professor); falas: ~87 cada; os dois respondem em português a cliente em espanhol (a regra do idioma está no livro de montar-frase, sem prova própria).
