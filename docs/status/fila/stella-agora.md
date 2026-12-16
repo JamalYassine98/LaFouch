@@ -1,2 +1,2 @@
-APROVADO pelo dono 16/12 18:37 — implementar (um pacote)
-Central Stella = só a Stella, numa tela (work/esbocos/mapa-unico/stella-estudando/tela/ESBOCO.md + mudanca.patch sobre a v735; base no mapa). ANTES: a escola precisa contar a aula ao vivo ao app (S.stella) — sem isso a tela só diz 'Sem notícia da escola'; os dez vídeos vão recomprimidos para www/img/stella/cenas/; backup antes (sai a família voz e a família Máquinas)
+v736 publicado no Teste — falta a prova no celular do dono (mesa)
+Central Stella = só a Stella, numa tela + a aula ao vivo (escola/agora). Backup backup-2026-12-16-antes-central-stella. Falta: foto real na mesa; uma aula de verdade no PC contando ao app
