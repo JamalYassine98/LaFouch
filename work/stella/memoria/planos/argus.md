@@ -310,6 +310,7 @@
 - [vale] proposta (16/12/2026 12:23 · dono) “Sobre o limite: POR ENQUANTO é comunicação, ela vai estudar muitas coisas ainda”
 - [aprovada] proposta (16/12/2026 12:25 · dono) “E o Argus? — Mas isso seria aplicado no que? Não é um estudo — Esta bem (o Argus fica sem cena de estudo: ele é a câmera e a correção; os outros cinco têm cena; gerar as quatro imagens paradas: calculadora, Bíblia, desenho, leitura com o dedo)”
 - [ideia] proposta (16/12/2026 12:25 · dono) “Pensando melhor não faz sentido pq a Stella é o cérebro”
+- [vale] proposta (16/12/2026 12:46 · dono) “Mais ou menos isso, mas ele não tem nada que estudar que digamos (o Argus)”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
