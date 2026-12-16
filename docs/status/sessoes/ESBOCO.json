@@ -1,7 +1,10 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "livro por capitulos lingua real",
+ "arquivos": [
+  "work/stella/escola/treina.py",
+  "work/stella/escola/intelecto/base/lingua-real/01-escrever-do-jeito-certo.json"
+ ],
  "ultimas": [
   {
    "t": 1797416410.3001182,
@@ -24,13 +27,13 @@
    "r": "escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas"
   }
  ],
- "leu": 1797399476.6064801,
+ "leu": 1797424791.5664227,
  "bateria": {
   "C": 0,
   "N": null,
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797416404.6835594
+  "em": 1797424792.8520389
  }
 }

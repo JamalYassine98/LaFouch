@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | livro por capitulos lingua real | work/stella/escola/treina.py, work/stella/escola/intelecto/base/lingua-real/01-escrever-do-jeito-certo.json |
 
 ## Fila
 
