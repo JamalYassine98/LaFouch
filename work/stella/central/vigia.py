@@ -201,6 +201,11 @@ def pensa_argus(mensagem, tela, textos, historico, lugar='laboratorio', imagens=
     return pede_stella.conversa(mensagem, tela, textos, historico, lugar=lugar, imagens=imagens, caminho_=caminho_, foto_de=foto_de, maos_de=maos_de)
 
 
+def _ultima_do_intelecto():
+    try: sys.path.insert(0, casa.cerebro()); import intelecto; return intelecto.ultima()
+    except Exception as e: return 'sem o intelecto (%s)' % type(e).__name__
+
+
 def no_jeito(ap, robo, texto, pr, log=print):
     """A FICHA ÚNICA (0b, dono 14/12 14:00): a memória achou uma resposta COLHIDA PARA TODOS que este robô ainda não disse no jeito dele —
     o motor a reescreve UMA vez com a ficha de personalidade dele (casa.personalidade) e ela vira lição dele (aprende.no_jeito): daí em
@@ -328,7 +333,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             try: pr = ap.pronta(QUEM.lower(), texto); hes = ap.hesitou(QUEM.lower())   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('crua'): pr = no_jeito(ap, QUEM.lower(), texto, pr, log)   # a ficha única: a colhida de todos sai no jeito dele (uma vez)
-            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar'],
+            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}

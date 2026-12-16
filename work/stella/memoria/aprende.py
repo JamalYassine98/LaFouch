@@ -621,19 +621,33 @@ def _so_faz(f, l):
     return f.get('categoria') == TRABALHO and l.get('de') == 'colheita'
 
 
+def _crua(l, robo):
+    """a resposta COLHIDA para todos que este robô ainda não disse no jeito dele (a ficha única, 0b)"""
+    return bool(l.get('estado') == 'colhida' and l.get('robo') != robo and casa.personalidade(robo))
+
+
+def _intelecto_monta(pergunta, f, licoes):
+    """a fala que o INTELECTO monta com as respostas da ficha que ele leu → (a fala, o tipo) · False (subir) · None (sem o maior)"""
+    try: import intelecto; return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes])
+    except Exception: return None
+
+
 def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
     solta = não é com a memória: vai pensar). {nome} na resposta = um fato da loja ou uma resposta viva.
     A VARIAÇÃO (dono 12/12 05:48, a colheita valendo — parte 1): de cada pedaço, TODAS as respostas que servem — as das fichas daquele
-    pedaço, a do dono junto com as colhidas (fala 330) — e uma sorteada, nunca a mesma da última vez (se só há uma, ela). conta=False:
+    pedaço, a do dono junto com as colhidas (fala 330) — e uma sorteada, nunca a mesma da última vez (se só há uma, ela). Desde 16/12, quando
+    o INTELECTO leu a frase inteira, é ele quem MONTA a fala com essas respostas (intelecto.monta) em vez do sorteio — ou manda subir. conta=False:
     só conferir (aprender com o uso) — não conta uso nem a última. quem = quem fala ('dono' · 'cliente': o site e o modo visita).
     → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta, robo, quem)
     if not achados: return None
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
     R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
+    lido = lida(pergunta, robo, quem) if len(achados) == 1 else None; montada = {}   # a ficha que o INTELECTO leu na frase inteira (a mesma leitura do _achados: não pergunta de novo)
+    if lido is not achados[0][1]: lido = None
     for _, F, p, k in _pedacos(achados):
         boas = []
         for l, P in (x for f in F for x in R.get(_chave(f['assunto']), ()) if not _so_faz(f, x[0])):
@@ -641,7 +655,11 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
             if nota >= minimo: boas.append((nota, l, w))
         if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
         ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
-        l = random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])
+        suas = [b[1] for b in boas if not _crua(b[1], robo)] if lido else []   # o INTELECTO MONTA a fala com as respostas da situação que ele leu
+        m = _intelecto_monta(pergunta, lido, suas) if suas else None           # (16/12, parte 3); as colhidas de todos seguem pela ficha única, abaixo
+        if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
+        l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre
+        if m: montada[id(l)] = m[0]
         cobre |= p; cobre.update(*(b[2] for b in boas))
         if l not in usadas: usadas.append(l); de.append((k, l))
     resto = q0 - cobre - _ENCHE
@@ -653,11 +671,11 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
             from fonte import ferramentas; v = ferramentas.viva(m.group(1), robo)
         if v is None: falta.append(m.group(1).strip())
         return str(v or '')
-    pedacos = [re.sub(r'\{([^{}]+)\}', poe, l['resposta']) for l in usadas]
+    pedacos = [re.sub(r'\{([^{}]+)\}', poe, montada.get(id(l)) or l['resposta']) for l in usadas]
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
     # A FICHA ÚNICA (0b, dono 14/12 14:00): a resposta COLHIDA para todos que este robô ainda não disse no jeito dele não sai crua — volta
     # como 'crua' (quem chama a passa pela ficha uma vez e guarda: no_jeito); juntada com outros pedaços, a memória não responde (vai pensar)
-    crua = [l for l in usadas if l.get('estado') == 'colhida' and l.get('robo') != robo and casa.personalidade(robo)]
+    crua = [l for l in usadas if _crua(l, robo)]
     if crua and len(usadas) > 1: return None
     if crua: return {'resposta': None, 'crua': crua[0], 'texto_cru': pedacos[0], 'licao': crua[0]}
     texto = junta(pedacos, {'lingua': _lingua(pergunta)})

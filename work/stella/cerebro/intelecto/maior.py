@@ -110,6 +110,7 @@ def gaveta(frase, candidatas, porta=PORTA):
     (até CANDIDATAS). None = nenhuma bate, o maior não está ligado ou não respondeu a tempo: a frase segue o caminho de sempre (as palavras, a
     escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
     cands = tuple(tuple(c) for c in candidatas)[:CANDIDATAS]
+    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase   # frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma)
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, porta)
@@ -122,9 +123,38 @@ def gaveta(frase, candidatas, porta=PORTA):
     return None
 
 
+# O MONTAR (parte 3 do plano; dono 15/12 11:56 "montar a fala como um quebra-cabeça com as peças da memória" · 16:50 "só monta quando achou as
+# palavras; se não achou, subir"): com o MESMO livro e formulário da aula 'montar-frase'. A memória entrega a situação que ele leu e as
+# respostas dela (as peças); ele devolve a fala montada — ou SUBIR (a memória não tem as palavras: a escada gera).
+PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o lado a lado usam)
+
+
+@functools.lru_cache(maxsize=256)
+def _monta(frase, situacao, pecas, porta):
+    livro, forma = aula('montar-frase')
+    corpo = 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
+    g, seg, _n, _t = usa(porta, prazo=20)(livro, corpo, forma, 300)
+    return g, seg
+
+
+def monta(frase, situacao, respostas, porta=PORTA):
+    """A FALA MONTADA com as respostas da situação (até PECAS) → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
+    memória não responde, a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
+    pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
+    if not pecas or not vivo(porta, prazo=2): return None
+    try: g, seg = _monta(frase or '', situacao, pecas, porta)
+    except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    fala = str(g.get('fala') or '').strip()
+    if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
+        _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
+    tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
+    _ULT['montar'] = ' · montou (%s) em %.1f s' % (tipo, seg)
+    return fala, tipo
+
+
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    return _ULT.get('ultima') or 'não leu'
+    return (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
 
 
 def hesitou():

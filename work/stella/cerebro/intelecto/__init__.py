@@ -1,6 +1,6 @@
 from .porta import (VAZIAS, lista, palavras, chave, por_extenso, perto, MESMA, semelhanca, mesma_coisa, lingua_marcas, lingua)   # o intelecto da frase: a porta única (porta.py) — a ENTRADA do sistema de comunicação (os nomes, sem '*': 13/12)
 from .porta import _ABREV, _CURTAS   # as listas, para quem precisa ler o que o intelecto considera
 from .juncao import junta, so_conferencia   # a SAÍDA: a junção monta a resposta (juncao.py)
-from .maior import gaveta, ultima, hesitou   # o intelecto ENTENDE a frase da conversa: o MAIOR (maior.py) escolhe a situação entre as candidatas da memória
+from .maior import gaveta, monta, ultima, hesitou   # o intelecto ENTENDE a frase da conversa e MONTA a fala: o MAIOR (maior.py) escolhe a situação entre as candidatas da memória e monta com as respostas dela
 from .modelo import ligado, notas, carrega, cresce, guarda, cl, PESO_CENTRO, unidades, forma, sentidos   # o que a ESCOLA usa: o menor (para comparar) e as formas e os sentidos
 from .regua import peso, ficha, mandou_mexer, TOQUE, ANUNCIA, VE_DONO, VIDEO_DONO   # A RÉGUA DA FRASE (13/12): o que a frase É
