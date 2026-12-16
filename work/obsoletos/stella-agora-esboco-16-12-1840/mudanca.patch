@@ -1,0 +1,321 @@
+--- a/app.js	2026-12-16 18:12:46.784173438 -0300
++++ b/app.js	2026-12-16 18:24:53.925844428 -0300
+@@ -1917,26 +1917,75 @@
+     if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvAnda = tvAnda; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
+   });
+   // ===== CENTRAL STELLA › MÁQUINAS (aprovado 03/12: central-pc/app/esboco_central_stella.jpg; dados = FATIA2-MAQUINAS.md) =====
+-  // De cima para baixo: as FERRAMENTAS DA STELLA (Vozes, dono 04/12 00:18: "não do Argus, e sim DOS ROBÔS, da STELLA") · os RETRATOS dos
++  // De cima para baixo: A STELLA AGORA (a câmera da escola, esboço 16/12) · os RETRATOS dos
+   // seis com a bolinha (verde trabalhando bem · amarelo atenção · cinza sem notícia) · o PAINEL do escolhido (o que faz e onde; saúde e
+   // pausar) · AGORA (o "fazendo" do PC) · ÚLTIMOS ESTUDOS (stella/estudos, etiqueta PC|Nuvem). Os dados chegam pela central da Stella
+   // (S.maq = {pc:{vivo, fazendo, pausado}, estudos:[{robo, o_que, onde, estado, resumo}]}); sem notícia, cada parte diz isso.
+   var MAQ_ORDEM = ['semp', 'titan', 'elia', 'lulinet', 'laulinet', 'argus'];
+   function maqIco(d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+-  var MAQ_ONDA = maqIco('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>'), MAQ_PULSO = maqIco('<path d="M3 12h4l2-5 4 10 2-5h6"/>'), MAQ_PAUSA = maqIco('<path d="M9 6v12M15 6v12"/>');
++  var MAQ_PULSO = maqIco('<path d="M3 12h4l2-5 4 10 2-5h6"/>'), MAQ_PAUSA = maqIco('<path d="M9 6v12M15 6v12"/>');
+   function maqNome(k) { var r = MESA.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : k; }
+-  function maqRetratos(ativo, act) {   // os seis em fila (a mesma fila na Máquinas e na Vozes)
++  function maqRetratos(ativo, act) {   // os seis em fila
+     var M = S.maq || {}, est = M.estado || {};
+     return '<div class="mqRet" role="tablist">' + MAQ_ORDEM.map(function (k) {
+       var e = est[k] || 'fora', on = ativo === k;
+       return '<button type="button" class="mqR' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-act="' + act + '" data-id="' + k + '"><span class="mqF"><img src="' + FOTO[k] + '" alt=""><i class="mqB ' + e + '"></i></span><span>' + maqNome(k) + '</span></button>';
+     }).join('') + '</div>';
+   }
++  // A STELLA AGORA (esboço 16/12, dono 07:55–18:00): a câmera de segurança da escola (o olho do Argus) mostra a Stella. O VÍDEO é a cena
++  // (www/img/stella/cenas/<cena>.mp4, as dez aprovadas); o TEXTO do painel é do app, deitado no vidro. A cena sai do MOTIVO, num lugar só
++  // (stCena): PC desligado = dormindo · a pergunta da aula chegou = anotando (matéria de contas = calculadora) · a correção chegou =
++  // olhando o painel · sem aula = a cena livre que a escola sorteou. Cada cena: o que ela faz · o robô que ela usa · onde a câmera aponta.
++  var ST_CENAS = { anotando: ['anotando a aula', 'lulinet', 'mesa'], olhando: ['lendo a correção', 'argus', 'mesa'], calculadora: ['fazendo as contas', 'titan', 'mesa'],
++    rezando: ['rezando', 'elia', 'janela'], biblia: ['lendo a Bíblia', 'elia', 'mesa'], lendo: ['lendo um livro', 'lulinet', 'janela'], desenhando: ['desenhando', 'semp', 'mesa'],
++    planta: ['regando a planta', 'laulinet', 'mesa'], estrelas: ['olhando as estrelas', '', 'janela'], dormindo: ['dormindo', '', 'cama'] };
++  function stCena(st) {
++    var e = st.estudo, f = e && e.fase;
++    if (!st.pc) return 'dormindo';
++    if (f === 'pergunta') return e.materia === 'contas' ? 'calculadora' : 'anotando';
++    if (f === 'resposta') return 'olhando';
++    return ST_CENAS[st.livre] && st.livre !== 'dormindo' ? st.livre : 'rezando';
++  }
++  function stEmAula(st) { var e = st.estudo; return !!(st.pc && e && (e.fase === 'pergunta' || e.fase === 'resposta')); }
++  function stPainel(st, cena) {
++    var e = st.estudo, u = e && e.linhas[e.linhas.length - 1];
++    if (cena === 'dormindo') return '';   // o PC desligado: o painel apagado
++    if (!stEmAula(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
++    return '<span class="stHolo"><small>O cliente escreveu</small><i>' + esc(u.f.slice(0, e.letras)) + (e.letras < u.f.length ? '<b class="stCur"></b>' : '') + '</i>' +
++      (e.fase === 'resposta' && !u.c ? '<small class="ok">O certo</small><i class="ok">' + esc(u.g) + '</i>' : '') + '</span>';
++  }
++  function stCamera(st, inteira) {   // inteira = o quarto todo (o cartão da Central); senão a câmera acompanha a Stella (mesa · janela · cama)
++    var cena = stCena(st);
++    return '<span class="stCam ' + (inteira ? 'int' : ST_CENAS[cena][2]) + '"><span class="stPalco">' +
++      (st.quadro ? '<img alt="" src="' + st.quadro + '">' : '<video src="img/stella/cenas/' + cena + '.mp4" autoplay loop muted playsinline></video>') + stPainel(st, cena) + '</span></span>';
++  }
++  function stDiz(st) { return 'A Stella está ' + ST_CENAS[stCena(st)][0]; }
++  function stSub(st) { var e = st.estudo; return !st.pc ? 'o PC está desligado' : stEmAula(st) ? esc(e.aula) + ' · ' + e.feitas + ' de ' + e.total : 'tempo livre'; }
++  function stCertas(n) { return n + (n === 1 ? ' certa' : ' certas'); }
++  function stLinha(l) { return '<div class="stL ' + (l.c ? 'ok' : 'mau') + '"><span>' + esc(l.r) + '</span><em>' + (l.c ? 'certo ✓' : 'errou') + '</em></div>'; }
++  // A TELA (lugar ›, "‹ Central Stella"): a câmera grande, o que ela faz e com qual robô, e a aula de verdade (a pergunta, o que ela escreveu, o certo)
++  function renderAula() {
++    var el = $('v-aula');
++    if (!el || S.view !== 'aula') return;
++    var st = (S.maq || {}).stella, h = '<div class="top"><div><h1>A Stella agora</h1><p class="msSub stLema">Señor, Tú Eres La Luz. Amén.</p></div></div>';
++    if (!st) { el.innerHTML = h + lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); return; }
++    var cena = stCena(st), k = ST_CENAS[cena][1], e = st.estudo, aula = stEmAula(st), fim = aula && e.fase === 'resposta', u = aula && e.linhas[e.linhas.length - 1];
++    h += stCamera(st) + '<div class="stDiz"><b>' + stDiz(st) + '</b>' + (k ? '<span class="stRobo"><img src="' + FOTO[k] + '" alt="">' + maqNome(k) + '</span>' : '') + '</div>';
++    if (aula) {
++      h += '<div class="lbl">A aula</div><div class="stAula"><b>' + esc(e.aula) + '</b><span class="stBar"><i style="width:' + Math.round(100 * e.feitas / e.total) + '%"></i></span><small>' + e.feitas + ' de ' + e.total + ' · ' + stCertas(e.certas) + '</small></div>';
++      // as respostas dela, a mais nova em cima; enquanto ela escreve, a linha da vez diz isso
++      h += '<div class="lbl">O que a Stella escreveu</div><section class="nvLista">' + (fim ? stLinha(u) : '<div class="stL"><span>escrevendo…</span></div>') + e.linhas.slice(0, -1).reverse().slice(0, 5).map(stLinha).join('') + '</section>';
++    } else {
++      h += '<div class="lbl">' + (st.pc ? 'Tempo livre' : 'O PC está desligado') + '</div><p class="mqVz">' + (e ? 'Última aula: ' + esc(e.aula) + ' · ' + stCertas(e.certas) + ' de ' + e.feitas + '.' : 'Nenhuma aula ainda.') + (st.pc ? '' : ' Ela acorda quando o PC ligar.') + '</p>';
++    }
++    el.innerHTML = h;
++  }
+   function renderMaquinas() {
+     var M = S.maq || {}, k = S.maqRobo || 'argus', est = (M.estudos || []).filter(function (x) { return x.robo === k; }), pc = M.pc || null;
+     var fz = pc && pc.fazendo && pc.fazendo.robo === k ? pc.fazendo : null;
+-    var h = '<div class="lbl">Ferramentas da Stella</div><section class="nvLista"><button type="button" class="vzLinha" data-act="vozAbre"><span class="vzIc">' + MAQ_ONDA + '</span>' +
+-      '<span class="vzTx"><b>Vozes</b><small>gerar e ensinar a voz de cada robô</small></span><span class="vzSeta" aria-hidden="true">›</span></button></section>';
++    var st = M.stella;
++    var h = '<div class="lbl">A Stella agora</div>' + (st ? '<button type="button" class="stCartao" data-act="stAbre" aria-label="Ver a Stella agora">' + stCamera(st, true) +
++      '<span class="stLin"><span class="stTx"><b>' + stDiz(st) + '</b><small>' + stSub(st) + '</small></span><span class="stSeta" aria-hidden="true">›</span></span></button>' : '<p class="mqVz stSem">A escola ainda não contou o que a Stella faz.</p>');
+     h += '<div class="lbl">Robôs</div>' + maqRetratos(k, 'maqRobo');
+     h += '<div class="mqPainel"><div><b>' + maqNome(k) + ' · ' + (fz ? 'estudando no PC' : pc ? 'parado' : 'sem notícia') + '</b><small>' + (fz ? esc(fz.o_que) + ' · desde ' + esc(fz.desde) : pc ? 'nada agora' : 'o plantão do PC ainda não contou') + '</small></div>' +
+       '<button type="button" class="mqBt" data-act="maqSaude" aria-label="Saúde"' + (pc ? '' : ' disabled') + '>' + MAQ_PULSO + '</button><button type="button" class="mqBt" data-act="maqPausa" aria-label="Pausar"' + (pc ? '' : ' disabled') + '>' + MAQ_PAUSA + '</button></div>';
+@@ -1948,118 +1997,11 @@
+   }
+   document.addEventListener('DOMContentLoaded', function () {
+     ACT.maqRobo = function (k) { S.maqRobo = k; render(); };
++    ACT.stAbre = function () { setView('aula'); };
+     ACT.maqSaude = function () { lfToast('A saúde chega com a central da Stella', 'atencao'); };
+     ACT.maqPausa = function () { lfToast('Pausar chega com a central da Stella', 'atencao'); };
+   });
+   if (/#test/.test(location.hash)) window.__maqEsboco = function (o) { S.maq = o; render(); };
+-  // ===== VOZ DOS ROBÔS (dono 03/12 23:05 + 04/12 00:08–00:12): a ferramenta de voz na CENTRAL STELLA › Máquinas =====
+-  // O motor é o PC do dono (o plantão: o Qwen clona a voz do robô em várias tomadas e a RÉGUA escolhe; ninguém corrige à mão).
+-  // Esta tela só PEDE e MOSTRA, pela caixa de pedidos da Stella na nuvem (stellaPedidos: o pedido, o estado e a resposta; o áudio no Storage):
+-  //   Gerar  → stellaPedidos {acao:'voz_gera', dados:{robo, frase}} · o plantão grava, mede e responde {audio, natural, semelhanca, problemas[], palavras[], estudo, frase}
+-  //   Ensinar → stellaPedidos {acao:'voz_ensina', dados:{estudo, fala:'boa'|'robotica', palavras[], motivo}} · a ferramenta reaprende (regua/aprende.py)
+-  // PC desligado ou escudinho pausado = o pedido espera na caixa (a tela diz isso; nada se perde).
+-  // (as famílias carregam antes do estado S e do ACT: tudo nasce no DOMContentLoaded ou na primeira vez que a tela desenha)
+-  function vozS() { return S.voz || (S.voz = { robo: 'argus', frase: '', estado: 'livre', res: null, fala: '', ruins: [], motivo: '', pc: null }); }
+-  var VOZ_APROVADA = { argus: 1 };   // quem já tem a voz escolhida pelo dono (Argus: verdade/vozes/argus.wav, 03/12 23:31); os outros, quando o dono escolher
+-  function vozIco(d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+-  var VOZ_PLAY = vozIco('<path d="M8 5v14l11-7z"/>'), VOZ_ONDA = vozIco('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>');
+-  function vozPc() {
+-    var p = vozS().pc;
+-    return '<div class="vzPc' + (p === true ? ' on' : '') + '"><i></i>' + (p === true ? 'PC ligado · o plantão ouve os pedidos' : p === false ? 'PC desligado · o pedido espera na caixa até ele ligar' : 'procurando o PC…') + '</div>';
+-  }
+-  function renderVoz() {
+-    var el = $('v-voz');
+-    if (!el || S.view !== 'voz') return;
+-    var v = vozS(), nome = maqNome(v.robo), h = '<div class="top"><div><h1>Vozes</h1><p class="msSub">A voz de cada robô · o motor é o PC</p></div></div>' + maqRetratos(v.robo, 'vozRobo') + vozPc();
+-    if (!VOZ_APROVADA[v.robo]) { el.innerHTML = h + '<div class="ctVazio">' + VOZ_ONDA.replace('width="20" height="20"', 'width="40" height="40"') + '<b>A voz de ' + nome + ' ainda não foi escolhida</b><p>Quando o senhor escolher a voz dele, aqui ele gera e aprende como o Argus.</p></div>'; return; }
+-    h += '<div class="lbl">Gerar</div><div class="vzCaixa"><textarea class="vzFrase" rows="2" maxlength="300" aria-label="Frase em espanhol" placeholder="Frase em espanhol" data-voz="frase">' + esc(v.frase) + '</textarea>' +
+-      '<button type="button" class="go" data-act="vozGera"' + (v.estado === 'gerando' ? ' disabled' : '') + '>' + (v.estado === 'gerando' ? 'Gerando…' : 'Gerar') + '</button></div>';
+-    if (v.estado === 'gerando') h += '<div class="vzAnda"><span class="vzBarra"><i></i></span>O PC está gravando 8 tomadas; a régua escolhe a melhor</div>';
+-    if (v.res) {
+-      var r = v.res, ok = !r.problemas.length;
+-      h += '<div class="lbl">Resultado</div><section class="vzRes"><div class="vzOuve"><button type="button" class="vzPlay" data-act="vozToca" aria-label="Ouvir">' + VOZ_PLAY + '</button>' +
+-        '<div><b>' + esc(r.frase) + '</b><small>naturalidade ' + String(r.natural).replace('.', ',') + ' · semelhança ' + String(r.semelhanca).replace('.', ',') + '</small></div></div>' +
+-        '<div class="vzVeredito ' + (ok ? 'ok' : 'at') + '">' + (ok ? 'A régua diz: perfeita' : 'A régua diz: ' + r.problemas.length + (r.problemas.length === 1 ? ' ponto' : ' pontos')) + '</div>' +
+-        (ok ? '' : '<ul class="vzProb">' + r.problemas.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>') + '</section>';
+-      h += '<div class="lbl">Ensinar</div><section class="vzEnsina"><p class="vzQ">Como ficou para o senhor?</p><div class="ctLados" role="tablist">' +
+-        [['boa', 'Boa'], ['robotica', 'Robótica']].map(function (x) { return '<button type="button" class="seg' + (v.fala === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (v.fala === x[0]) + '" data-act="vozFala" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+-      if (v.fala === 'robotica') {
+-        h += '<p class="vzQ">Qual palavra soa robótica?</p><div class="vzPals">' + r.palavras.map(function (p) {
+-          var on = v.ruins.indexOf(p) >= 0; return '<button type="button" class="vzPal' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="vozPal" data-id="' + esc(p) + '">' + esc(p) + '</button>';
+-        }).join('') + '</div><input class="vzMotivo" type="text" maxlength="200" aria-label="O que o senhor ouviu" placeholder="O que o senhor ouviu (ex.: o S soa como X)" data-voz="motivo" value="' + esc(v.motivo) + '">';
+-      }
+-      if (v.fala) h += '<button type="button" class="go" data-act="vozEnsina">Ensinar</button>';
+-      h += '</section>';
+-    }
+-    el.innerHTML = h;
+-  }
+-  document.addEventListener('DOMContentLoaded', function () {
+-    ACT.vozAbre = function () { setView('voz'); };
+-    ACT.vozRobo = function (k) { var v = vozS(); if (v.robo !== k) { v.robo = k; v.res = null; v.fala = ''; v.ruins = []; } render(); };
+-    ACT.vozFala = function (k) { vozS().fala = k === 'robotica' ? 'robotica' : 'boa'; if (vozS().fala === 'boa') vozS().ruins = []; render(); };
+-    ACT.vozPal = function (p) { var L = vozS().ruins, i = L.indexOf(p); if (i >= 0) L.splice(i, 1); else L.push(p); render(); };
+-    ACT.vozGera = function () {
+-      var f = (vozS().frase || '').trim(); if (!f) return lfToast('Escreva a frase primeiro', 'atencao');
+-      vozS().estado = 'gerando'; vozS().res = null; vozS().fala = ''; vozS().ruins = []; vozS().motivo = ''; render();
+-      vozCaixa('voz_gera', 'Gerar a voz de ' + maqNome(vozS().robo) + ': ' + f, { robo: vozS().robo, frase: f });
+-    };
+-    ACT.vozEnsina = function () {
+-      var v = vozS(); if (!v.res || !v.fala) return;
+-      vozCaixa('voz_ensina', 'Ensinar a voz de ' + maqNome(v.robo) + ' (' + (v.fala === 'boa' ? 'boa' : 'robótica') + ')', { estudo: String(v.res.estudo || ''), fala: v.fala, palavras: v.ruins.slice(0, 20), motivo: String(v.motivo || '').slice(0, 300) })
+-        .then(function (ok) { if (ok) lfToast('Ensinado: a ferramenta reaprende no PC', 'ok'); });
+-      v.fala = ''; v.ruins = []; v.motivo = ''; render();
+-    };
+-    // o áudio mora no Storage de teste (stellaVozes/{robo}/{pedido}.mp3) e só o dono lê: baixa com o login dele e toca
+-    ACT.vozToca = function () {
+-      var r = vozS().res; if (!r || !r.audio) return;
+-      if (r.url) { try { new Audio(r.url).play(); } catch (e) {} return; }
+-      bfBaixa(r.audio).then(function (u) { r.url = u; new Audio(r.url).play(); }, function () { lfToast('Não consegui tocar o áudio', 'erro'); });   // o mesmo jeito de baixar do banco de falas (nucleo/falas.js)
+-    };
+-    document.addEventListener('input', function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute('data-voz'); if (k) vozS()[k] = e.target.value; });
+-  });
+-  // A CAIXA DE PEDIDOS DA STELLA (stellaPedidos, regras da NUVEM 04/12 00:38): o dono (login da nuvem do app) cria o pedido para o
+-  // robô escolhido; o plantão do PC (work/stella/central/ponte_stella.py, com o crachá do robô) faz e responde no mesmo documento
+-  // (estado feito|falhou + resposta JSON). Aqui: cria, olha a cada 5 s e mostra. PC ligado = stellaMaquinas/pc com "vivo" recente.
+-  function vozFs(o) { var f = {}; Object.keys(o).forEach(function (k) { var v = o[k]; f[k] = Array.isArray(v) ? { arrayValue: { values: v.map(function (x) { return { stringValue: String(x) }; }) } } : v && typeof v === 'object' ? { mapValue: { fields: vozFs(v) } } : { stringValue: String(v) }; }); return f; }
+-  function vozCaixa(acao, ordem, dados) {
+-    var v = vozS(), id = 'voz' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+-    var falha = function (m) { v.estado = 'livre'; render(); lfToast(m, 'erro'); return false; };
+-    if (!S.nuvem || !S.nuvem.rt) return Promise.resolve(falha('Entre na nuvem em Ajustes › Cópias e nuvem para pedir ao PC'));
+-    return nvToken().then(function (t) {
+-      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
+-        body: JSON.stringify({ writes: [{ update: { name: nome, fields: vozFs({ para: v.robo, de: 'dono', acao: acao, ordem: ordem.slice(0, 2000), estado: 'novo', dados: dados }) },
+-          currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
+-    }).then(relResposta).then(function () {
+-      if (acao !== 'voz_gera') return true;
+-      return vozEspera(id, Date.now());
+-    }, function (e) { return falha(relMotivo(e, 'o pedido não chegou ao PC')); });
+-  }
+-  function vozEspera(id, t0) { // a cada 5 s até feito | falhou (o pedido não se perde: com o PC desligado ele espera na caixa)
+-    var v = vozS();
+-    return new Promise(function (ok) { setTimeout(ok, 5000); }).then(function () {
+-      return nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+-        var f = (d && d.fields) || {}, est = f.estado && f.estado.stringValue, resp = f.resposta && f.resposta.stringValue;
+-        if (est === 'feito') { var r = {}; try { r = JSON.parse(resp || '{}'); } catch (e) {} v.estado = 'livre'; v.res = { audio: r.audio || '', natural: r.natural, semelhanca: r.semelhanca, problemas: r.problemas || [], palavras: r.palavras || [], estudo: r.estudo || '', frase: r.frase || v.frase }; render(); return true; }
+-        if (est === 'falhou') { var e = ''; try { e = JSON.parse(resp || '{}').erro || ''; } catch (x) {} v.estado = 'livre'; render(); lfToast('O PC não conseguiu: ' + (e || 'sem motivo'), 'erro'); return false; }
+-        if (S.view !== 'voz' || Date.now() - t0 > 15 * 60000) { v.estado = 'livre'; render(); lfToast('O pedido ficou na caixa: o PC faz quando ligar', 'atencao'); return false; }
+-        return vozEspera(id, t0);
+-      });
+-    });
+-  }
+-  // o PC está ligado? (o plantão escreve stellaMaquinas/pc com "vivo" = hora do servidor) — lido ao abrir a tela e a cada 30 s com ela aberta
+-  var vozPcVez = null;
+-  function vozPcLe() {
+-    if (!S.nuvem || !S.nuvem.rt) { vozS().pc = null; return; }
+-    nvApi('GET', 'stellaMaquinas/pc').then(function (d) {
+-      var t = d && d.fields && d.fields.vivo && Date.parse(d.fields.vivo.timestampValue); var era = vozS().pc;
+-      vozS().pc = !!t && Date.now() - t < 3 * 60000; if (era !== vozS().pc && S.view === 'voz') render();
+-    }, function () { if (vozS().pc !== false && S.view === 'voz') { vozS().pc = false; render(); } });
+-  }
+-  document.addEventListener('DOMContentLoaded', function () { // a tabela AO_ABRIR/AO_SAIR nasce depois das famílias (40-formatos-venda.js)
+-    AO_ABRIR.voz = function () { vozPcLe(); if (!vozPcVez) vozPcVez = setInterval(vozPcLe, 30000); };
+-    AO_SAIR.voz = function () { if (vozPcVez) { clearInterval(vozPcVez); vozPcVez = null; } };
+-  });
+-  if (/#test/.test(location.hash)) window.__vozEsboco = function (o) { Object.assign(vozS(), o); render(); };
+   // ===== Estado global (S), tipos de peça, utilitários de DOM/texto e regras de dados (limpeza, lotes no caixa). =====
+   // Tipos de peça base: preço de venda, reposição e custo (US$).
+   var TIPOS = [
+@@ -9171,7 +9113,7 @@
+     ['robo', 'Escritório'],
+     ['central', 'Central Stella'],
+     ['caso', 'Caso'],
+-    ['voz', 'Vozes'],
++    ['aula', 'A Stella agora'],
+     ['argus', 'Sala do Argus'],
+     ['argcam', 'Olho'],
+     ['argfotos', 'Fotos do aviso'],
+@@ -9186,7 +9128,7 @@
+   var AO_ABRIR = {}, AO_SAIR = {};
+   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
+   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
+-  function semBarra(v) { return ['mesa', 'central', 'caso', 'voz', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
++  function semBarra(v) { return ['mesa', 'central', 'caso', 'aula', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
+   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
+   // Uma lista só, lida pela navegação (99c, nvDesenha)
+   function voltaInicio(v) { return semBarra(v); }
+@@ -55174,7 +55116,7 @@
+     renderRobo();
+     renderCentral();
+     renderCaso();
+-    renderVoz();
++    renderAula();
+     renderSalaArgus();
+     chatConversa();
+     renderArgCam();
+--- a/style.css	2026-12-16 18:12:46.794733773 -0300
++++ b/style.css	2026-12-16 18:24:53.928387692 -0300
+@@ -3154,7 +3154,6 @@
+ .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+ .ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
+ #v-central .lbl.ctUrg{color:var(--bad)}
+-.ctVazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 16px;color:var(--mute)}.ctVazio b{color:var(--fg);font-size:15px}.ctVazio p{margin:0;font-size:13px;max-width:280px}
+ #v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
+ .msSub{margin:2px 0 0;font-size:12px;color:var(--mute)}
+ #v-mesa>.top h1{font-size:20px!important}   /* O CABEÇALHO COMPACTO DA STELLA (dono 13/12 01:07–01:10: "o Stella com a descrição está muito grande… deixa o Início também menor"): */
+@@ -3280,29 +3279,6 @@
+ #canalFaixa.tvOn{pointer-events:auto;cursor:pointer;background:var(--ok);color:var(--bg)}
+ #canalFaixa.tvFim{background:var(--accent);color:#fff}
+ 
+-/* VOZ DOS ROBÔS (familias/voz.js, dono 04/12 00:12) */
+-.vzLinha{display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+-.vzIc{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--sel-bg,var(--panel2));color:var(--accent-fg)}
+-.vzTx{flex:1;min-width:0}.vzTx b{display:block;font-size:16px}.vzTx small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+-.vzSeta{color:var(--mute);font-size:22px}
+-.vzPc{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:14px;color:var(--mute)}.vzPc i{width:8px;height:8px;border-radius:50%;background:var(--warn)}.vzPc.on i{background:var(--ok)}
+-.vzCaixa{display:flex;flex-direction:column;gap:16px}
+-.vzFrase,.vzMotivo{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:inherit;font-size:16px;resize:none}
+-.vzCaixa .go,.vzEnsina .go{width:100%;min-height:44px}
+-.vzAnda{display:flex;flex-direction:column;gap:8px;margin-top:16px;font-size:14px;color:var(--mute)}
+-.vzBarra{display:block;height:4px;border-radius:2px;background:var(--panel2);overflow:hidden}.vzBarra i{display:block;width:40%;height:100%;background:var(--accent-fg);animation:vzAnda 1.6s var(--lux-in) infinite}
+-@keyframes vzAnda{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+-.vzRes,.vzEnsina{display:flex;flex-direction:column;gap:16px}
+-.vzOuve{display:flex;align-items:center;gap:16px}.vzOuve b{display:block;font-size:16px}.vzOuve small{display:block;font-size:13px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+-.vzPlay{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
+-.vzVeredito{font-size:15px;font-weight:600}.vzVeredito.ok{color:var(--ok)}.vzVeredito.at{color:var(--warn)}
+-.vzProb{margin:0;padding-left:16px;font-size:14px;color:var(--mute);display:flex;flex-direction:column;gap:8px}
+-.vzQ{margin:0;font-size:15px}
+-.vzPals{display:flex;flex-wrap:wrap;gap:8px}
+-.vzPal{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:15px}
+-.vzPal.on{border-color:var(--warn);color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+-@media (prefers-reduced-motion:reduce){.vzBarra i{animation:none}}
+-
+ /* CENTRAL › MÁQUINAS (familias/maquinas.js, aprovado 03/12) — os retratos com a bolinha, o painel, os estudos */
+ .mqRet{display:flex;justify-content:space-between;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+ .mqR{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:13px}
+@@ -3318,7 +3294,6 @@
+ .mqEo{flex:1;min-width:0;font-size:15px}.mqOnde{padding:2px 8px;border-radius:10px;border:1px solid var(--line);font-size:12px;color:var(--mute)}
+ .mqEe{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.mqEe.at{color:var(--warn)}
+ .mqVz{margin:0;font-size:14px;color:var(--mute)}
+-#v-voz .mqRet{margin-bottom:16px}
+ 
+ /* O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar) — o desenho das Conversas da Stella (03/12) em TODAS as telas, as mesmas cores.
+    Fechada = a barra presa embaixo, com a sua última fala em cima (a tela reserva o lugar dela); aberta = a janela "Conversas" com a caixa DENTRO */
+@@ -3514,3 +3489,31 @@
+ .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+ .cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}
+ 
++
++/* A STELLA AGORA (familias/maquinas.js, esboço 16/12): a câmera da escola. O palco é o quadro inteiro do vídeo (1280×720) e encolhe até a
++   largura da câmera (a conta fica no CSS: tan(atan2(largura, medida)) = quantas vezes cabe); a câmera aponta para a mesa, a janela ou a cama */
++.stCam{display:block;position:relative;width:100%;aspect-ratio:930/720;overflow:hidden;border-radius:12px;background:#05070d;container-type:inline-size}
++.stCam.int{aspect-ratio:16/9}
++.stPalco{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,930px))) translateX(-170px)}
++.stCam.janela .stPalco{transform:scale(tan(atan2(100cqw,930px))) translateX(-290px)}
++.stCam.cama .stPalco{transform:scale(tan(atan2(100cqw,930px))) translateX(-40px)}
++.stCam.int .stPalco{transform:scale(tan(atan2(100cqw,1280px)))}
++.stPalco img,.stPalco video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
++.stHolo{position:absolute;left:0;top:0;width:560px;height:300px;transform-origin:0 0;transform:matrix3d(1.330033,-0.037891,0.000000,0.000649,0.327806,1.211916,0.000000,0.000524,0.000000,0.000000,1.000000,0.000000,233.194992,135.220001,0.000000,1.000000);display:flex;flex-direction:column;justify-content:center;color:#a9e6ff;opacity:.94;text-shadow:0 0 6px rgba(120,210,255,.9),0 0 18px rgba(90,190,255,.55);font-weight:300;letter-spacing:.03em}
++.stHolo small{display:block;font-size:19px;opacity:.7;margin-bottom:6px}.stHolo i{font-style:normal;font-size:40px;line-height:48px;display:block}
++.stHolo .ok{color:#9af0c0;text-shadow:0 0 6px rgba(110,235,170,.9),0 0 18px rgba(80,220,150,.5)}.stHolo small.ok{margin-top:18px}
++.stHolo.lema{align-items:center;text-align:center;color:#f1d79a;text-shadow:0 0 8px rgba(240,205,130,.9),0 0 24px rgba(235,190,100,.5)}.stHolo.lema i{font-size:38px;line-height:52px}
++.stCur{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-left:8px;box-shadow:0 0 12px 4px rgba(150,225,255,.95)}
++.stCartao{display:block;width:100%;padding:0;margin:0 0 16px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
++.stLin{display:flex;align-items:center;gap:16px;min-height:64px;padding:8px 0}
++.stTx{flex:1;min-width:0}.stTx b{display:block;font-size:16px}.stTx small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
++.stSeta{color:var(--mute);font-size:22px}
++.stSem{margin-bottom:16px}
++.stLema{color:#e6c98a}
++.stDiz{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;margin-bottom:16px;border-bottom:1px solid var(--line)}.stDiz b{font-size:16px;font-weight:600}
++.stRobo{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;color:var(--mute)}.stRobo img{width:24px;height:24px;border-radius:50%;object-fit:cover}
++.stAula{margin-bottom:16px}.stAula b{display:block;font-size:16px;font-weight:600}.stAula small{display:block;font-size:13px;color:var(--mute)}
++.stBar{display:block;height:2px;margin:8px 0;background:var(--line)}.stBar i{display:block;height:100%;background:var(--accent)}
++.stL{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font-size:14px;border-bottom:1px solid var(--line)}
++.stL span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stL:not(.ok):not(.mau) span{color:var(--mute)}.stL em{flex:none;font-style:normal;font-size:13px}.stL.ok em{color:var(--ok)}.stL.mau em{color:var(--warn)}
++#v-aula .nvLista{margin:0 0 16px}
+--- a/index.html	2026-12-16 18:12:46.798517239 -0300
++++ b/index.html	2026-12-16 18:24:53.929859635 -0300
+@@ -157,7 +157,7 @@
+   <div id="v-robo" class="view" hidden></div>
+   <div id="v-central" class="view" hidden></div>
+   <div id="v-caso" class="view" hidden></div>
+-  <div id="v-voz" class="view" hidden></div>
++  <div id="v-aula" class="view" hidden></div>
+   <div id="v-argus" class="view" hidden></div>
+   <div id="v-argcam" class="view" hidden></div>
+   <div id="v-argfotos" class="view" hidden></div>

@@ -1,4 +1,4 @@
-# Filma o esboço "A Stella agora" (Central Stella › Máquinas › A Stella agora) no tamanho do celular do dono.
+# Filma o esboço "Central Stella = a tela única da Stella" no tamanho do celular do dono.
 # uso: python3 filma.py <www> <porta> <saida> hoje|foto|filme
 import sys, os, json, subprocess
 R = '/home/claude/lafouch-app'
@@ -21,7 +21,6 @@ with sync_playwright() as pw:
     pg.evaluate("u=>location.replace(u)", base + 'index.html#test'); pg.wait_for_function('window.__LF', timeout=20000)
     pg.add_style_tag(content='*{animation:none!important}')
     pg.evaluate("()=>window.__LF.setView('central')"); pg.wait_for_timeout(500)
-    pg.evaluate("()=>{var e=[...document.querySelectorAll('.ctLados .seg')].find(x=>/M.quinas/.test(x.innerText)); e&&e.click()}"); pg.wait_for_timeout(400)
     n = [0]; clip = ['', 0]
     def foto(nome=None):
         pg.evaluate("()=>Promise.all([...document.images].filter(i=>!i.complete).map(i=>i.decode().catch(()=>0)))")
@@ -35,19 +34,16 @@ with sync_playwright() as pw:
         fr = clip[1] % 120 + 1; clip[1] += 1
         pg.evaluate("o=>window.__maqEsboco(o)", {'pc': {'vivo': pc}, 'stella': {'pc': pc, 'livre': livre, 'estudo': e, 'quadro': 'fl/%s_%03d.jpg' % (cena, fr)}})
         foto(nome)
-    def abre(): pg.evaluate("()=>document.querySelector('.stCartao').click()"); pg.wait_for_timeout(300)
-    if MODO == 'hoje':
-        pg.evaluate("o=>window.__maqEsboco(o)", {'pc': {'vivo': True}}); foto('hoje-central-maquinas')
+    if MODO == 'hoje':   # a Central de hoje: abre em Pendências; a outra parte é Máquinas
+        pg.evaluate("o=>window.__maqEsboco(o)", {'pc': {'vivo': True}}); foto('hoje-central-pendencias')
+        pg.evaluate("()=>{var e=[...document.querySelectorAll('.ctLados .seg')].find(x=>/M.quinas/.test(x.innerText)); e&&e.click()}"); pg.wait_for_timeout(400); foto('hoje-central-maquinas')
     elif MODO == 'foto':
-        poe('livre', nome='central-livre'); poe('pergunta', 2, 26, nome='central-aula')
-        abre()
         poe('pergunta', 2, 26, nome='aula-pergunta'); poe('resposta', 2, 99, nome='aula-correcao'); poe('resposta', 3, 99, nome='aula-certo')
+        pg.evaluate("()=>window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300); foto('aula-certo-baixo'); pg.evaluate("()=>window.scrollTo(0, 0)"); pg.wait_for_timeout(200)
         for cn in ('rezando', 'biblia', 'lendo', 'desenhando', 'planta', 'estrelas'): clip[0] = ''; poe('livre', 3, 0, livre=cn, nome='livre-' + cn)
         clip[0] = ''; poe('livre', 3, 0, pc=False, nome='dormindo')
     else:
-        for _ in range(66): poe('livre')
-        abre()
-        for _ in range(54): poe('livre')
+        for _ in range(78): poe('livre')
         for k in (1, 2):
             f = L[k - 1]['f']; N = len(f); t = 0
             while t < max(56, int(N / 1.2) + 18): poe('pergunta', k, min(N, int(t * 1.2))); t += 1
