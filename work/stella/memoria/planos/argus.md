@@ -313,6 +313,7 @@
 - [vale] proposta (16/12/2026 12:46 · dono) “Mais ou menos isso, mas ele não tem nada que estudar que digamos (o Argus)”
 - [aprovada] proposta (16/12/2026 14:10 · dono) “Pode usar (60 créditos: imagem da Bíblia com a fita dourada e os quatro vídeos que faltam — Bíblia, estrelas, dormindo, lendo)”
 - [esboço] proposta (16/12/2026 14:22 · sessao) “Vídeos da Stella prontos (Flow, 16/12): anotando, olhando, rezando, calculadora, desenhando, planta, Bíblia, lendo, estrelas, dormindo — em work/esbocos/mapa-unico/stella-estudando e D:\LaFouch\projeto\...\com-cama. A planta vira de frente no fim (cortar em ida e volta ou refazer). Falta: o aprovado do dono para a tela, o aro das seis cores pelo app, o esboço na Central.”
+- [vale] proposta (16/12/2026 14:26 · dono) “Não ficou 100% analiza os vídeos por favor — Repare que ela não usa óculos em alguns e eu quero ela sem óculos”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
