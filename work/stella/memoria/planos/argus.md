@@ -552,3 +552,6 @@
 
 ## a mesa em segundo plano (o serviço do Android)
 - [publicada] proposta (2026-12-15 23:26 · ESBOCO) “Dono 15/12 23:26: "boas noticias, desde o começo o celular ta apagado" — com o APK 731 (v731) e a TELA APAGADA, 6 ordens da sessão Claudinho foram respondidas pela sala entre 23:22 e 23:25 e o diagnóstico disse "serviço da mesa em segundo plano: ligado". Com o APK 730 (só o serviço), nenhuma voltava (23:04: o aviso "Mesa aberta" havia 20 min).”
+
+## a ordem das obras e a trava de perigo
+- [decidida] proposta (2026-12-15 23:34 · ESBOCO) “Dono 15/12 23:34: "7. isso é pq estamos no laboratorio, para testar qualquer bug · vamos fazer por ordem (com exceção do 7 por que não é defeito)" — a trava de perigo nas ordens da mesa NÃO é defeito (o laboratório é para testar qualquer coisa): não fazer. A ordem: 1 nomes dos olhos por dentro · 2 crachá único · 3 reorganização do código · 4 o app olhando a sala a cada 2 s · 5 a espera das sessões no chat por relógio · 6 o Argus na internet a cada 3 s · 8 as duas provas quebradas · 9 a foto no chat (v729) por testar · 10 a montagem do APK depender do servidor de peças · 11–13 esperam a palavra dele.”
