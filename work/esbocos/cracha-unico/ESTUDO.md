@@ -48,5 +48,5 @@ dono mostrar quem é; a regra aceita os nomes dos olhos só com o crachá do Arg
 - A mais do que já estava: sai a chave dos olhos no PC e as digitais de cada olho na nuvem (`functions/mesa.js DIGITAIS`: fica só a
   do Claudinho); a lista de nomes que o código de 6 dígitos aceita (`sala.js SESSOES`) encolhe para o Claudinho — quem tem só o
   código não se passa mais por robô NEM por olho.
-- A conferir com o dono antes de fazer: as conversas do Claude de fora que hoje entram com nome de olho (esta, ESBOCO, pelo cofre da
-  mesa; as outras de claude.ai) passam a entrar todas como visitante (Claudinho)?
+- CONFIRMADO pelo dono (15/12 22:54, "exatamente"): toda sessão de fora entra na mesa SÓ como Claudinho; nome de olho é só do que o
+  Argus chama. (O cofre "Cofre da Mesa — ESBOCO" deixa de ter uso; fica o do Claudinho.)

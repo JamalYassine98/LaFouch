@@ -547,3 +547,4 @@
 
 ## um crachá só (o Argus e os olhos); a pulseira só para a sessão de fora
 - [elaborada] proposta (2026-12-15 22:51 · ESBOCO) “Dono 15/12 22:47: "proponho fazer um estudo aprofundado, o que vale mais a pena, um crachá + pulseira, como você cita, ou se um unico crachá. Eu ainda não vejo diferença nenhuma, honestamente, estude" · 22:51: "os olhos também não faz sentido, eles são parte do Argus, a pulseira na verdade, só serve para você". Estudo: work/esbocos/cracha-unico/ESTUDO.md (recomenda um crachá só para o Argus e os olhos dele; a pulseira só para o Claudinho). Ainda não aprovado para implementar.”
+- [elaborada] proposta (2026-12-15 22:54 · ESBOCO) “Dono 15/12 22:54: "exatamente" — à pergunta "toda sessão de fora entra na mesa só como Claudinho?" (nome de olho fica só para o que o Argus chama). O desenho está confirmado; o "implementar" ainda não foi dito.”
