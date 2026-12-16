@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo: por que o mapa vivo do app está vazio (explorador → caminhos → ciclo → guarda) | — |
 
 ## Fila
 
