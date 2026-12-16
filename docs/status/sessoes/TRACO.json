@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Medidas da placa: a voz indo e voltando da RAM; o maior com menos camadas",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/mede_placa_maior.py",
-  "work/stella/escola/mede_placa_voz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797461212.5251875,
+   "r": "Medidas da placa feitas: a voz consegue morar na RAM (1,5 s ir, 0,9 s voltar); o maior por camadas (3,47 GB/1,4 s … 0,75 GB/17 s); falta medir os dois juntos na hora de gravar"
+  },
   {
    "t": 1797460885.6233368,
    "r": "Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias"
@@ -42,10 +42,6 @@
   {
    "t": 1797456319.506499,
    "r": "Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono"
-  },
-  {
-   "t": 1797455614.5914476,
-   "r": "Esboço da tela 'A Stella agora' pronto (work/esbocos/mapa-unico/stella-estudando/tela) — esperando o dono"
   }
  ],
  "leu": 1797459779.412843,
