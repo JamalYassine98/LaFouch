@@ -1,0 +1,9 @@
+{
+ "id": "nuvem-1216-001346-857",
+ "papel": "NUVEM",
+ "tarefa": "Rode exatamente: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main — responda só 'disparo enviado' ou o erro que o comando mostrou, sem comentar.",
+ "commit": "292bac46f48b1d4a56d0241d53270c6dfd55e96a",
+ "quem": "NUVEM",
+ "em": "2026-12-16 00:13:46",
+ "modelo": "haiku"
+}
