@@ -204,7 +204,9 @@ def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es'), chave='substanti
         while falas < por and vivos:
             m = R.choice(vivos); r = uma(R, lg, m)
             if not r: continue
-            frase, subs, cls = r; frase = frase[0].upper() + frase[1:] if frase.split()[0] in NOMES + SISTEMAS else frase
+            frase, subs, cls = r
+            if re.search(r'\b(de|em) (o|a|os|as)\b|\bde el\b', frase): continue   # "de o estoque" não existe: a frase agramatical não entra na prova
+            frase = frase[0].upper() + frase[1:] if frase.split()[0] in NOMES + SISTEMAS else frase
             k = norm(frase)
             if k in visto or k in usadas or any(g in livro for g in gram(frase)):
                 falhas[m] += 1
