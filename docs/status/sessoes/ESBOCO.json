@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "lingua(): vocabulario da colheita",
- "arquivos": [
-  "work/stella/cerebro/intelecto/porta.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797416410.3001182,
+   "r": "intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71"
+  },
   {
    "t": 1797403024.946353,
    "r": "escola: lingua certa com seletor do site ~96"

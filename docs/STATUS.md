@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | lingua(): vocabulario da colheita | work/stella/cerebro/intelecto/porta.py |
 
 ## Fila
 
@@ -362,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
 - 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
 - 16/12 03:17 — TRACO: os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele
 - 16/12 03:14 — TRACO: circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)
@@ -386,4 +386,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 04:17 — OBRA: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
 - 08/12 04:11 — COFRE: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
 - 08/12 04:06 — OBRA: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
-- 08/12 03:45 — COFRE: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
