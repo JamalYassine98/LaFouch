@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Peças 1 e 2: a escola conta a aula ao vivo (escola/agora) + a regra do teste | work/stella/escola/treina.py, work/stella/escola/ao_vivo.py, tools/regras-teste.py, database.teste.rules.json |
 
 ## Fila
 
@@ -368,6 +367,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 18:58 — TRACO: Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada
 - 16/12 18:41 — TRACO: Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono
 - 16/12 18:38 — TRACO: Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela
 - 16/12 18:36 — TRACO: Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono
@@ -377,7 +377,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 18:00 — TRACO: Guardada a aprovação do dono (16/12 18:00): as dez cenas da Stella estudando; falta o esboço da tela
 - 16/12 17:41 — TRACO: Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar
 - 16/12 15:58 — TRACO: Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup
-- 16/12 14:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
