@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma: todos os planos × o código correspondente — como ficaria (em cima do circuito que já existe) | — |
 
 ## Fila
 
