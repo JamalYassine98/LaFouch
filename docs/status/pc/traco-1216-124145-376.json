@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-124145-376",
+ "papel": "TRACO",
+ "tarefa": "Passo 4 do LoRA da língua real (dono aprovou). Código: work/stella/escola/lora_lingua.py (já feito no passo 3). Saída em D:\\Stella\\escola\\intelecto\\lora\\lingua-real. Cite o arquivo de log de CADA número do seu resumo.\n1) Medir o tamanho REAL em tokens dos exemplos de treino: gerar_real(parte='treino') + o pedido curto como system + a resposta JSON. Dar mínimo, mediana, p95 e máximo, e quantos passam de 700.\n2) Padding dinâmico (cada lote só até o maior exemplo dele); 700 fica só como teto de segurança.\n3) Ampliação: o treino roda com prioridade baixa de CPU; quando a placa livrar, aumenta o micro-lote (mantendo o MESMO lote efetivo, com acumulação); quando outro programa voltar a ocupar a placa, volta ao normal sozinho, sem perder o progresso. Provar com log.\n4) Não rodar o treino completo e não ligar o LoRA em nada. Não abrir nem observar o Tibia nem qualquer jogo: só medir memória e processador do sistema inteiro.\nResumo: o que mediu, o que provou, o que NÃO testou.",
+ "commit": "7749617959a014a2e83b5820eeedb1832027bc27",
+ "quem": "TRACO",
+ "em": "2026-12-16 12:41:45",
+ "modelo": "opus"
+}
