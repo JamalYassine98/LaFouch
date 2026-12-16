@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "mapa único, parte 1: o passeio do explorador guarda também o que cada botão faz e aonde leva",
+ "arquivos": [
+  "work/stella/robos/argus/motor/explorador.py"
+ ],
  "ultimas": [
   {
    "t": 1797398511.1522703,
@@ -44,7 +46,7 @@
    "r": "Nomes dos olhos: a troca pronta em dois ramos à parte (main 646 nomes/92 arquivos → 0; app 43/12 → 0), sem apelidos, com o estado vivo do status; provas iguais antes e depois. Falta: a lista num lugar só, os dados do banco, o texto corrido e a virada"
   }
  ],
- "leu": 1797398375.6037083,
+ "leu": 1797398636.7682037,
  "bateria": {
   "C": 0,
   "N": null,

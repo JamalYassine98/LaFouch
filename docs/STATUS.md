@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
+| TRACO | mapa único, parte 1: o passeio do explorador guarda também o que cada botão faz e aonde leva | work/stella/robos/argus/motor/explorador.py |
 
 ## Fila
 
