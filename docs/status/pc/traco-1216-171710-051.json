@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-171710-051",
+ "papel": "TRACO",
+ "tarefa": "Passo 7 do LoRA da língua real: amostragem grande, SEM e COM LoRA (dono 16/12 17:16: \"1000 frases cada com lora e sem, abrangendo todas as matérias\"). Rodar DEPOIS do pedido traco-1216-161219-597 (a GPU é uma só). Saída: D:\\LaFouch\\Stella\\escola\\intelecto\\lora\\lingua-real\\passo7. Adaptador: passo5\\lora-lingua-passo250-f16.gguf. Dê notícia a cada aula concluída (uma linha) e cite o arquivo de log de cada número. NÃO ligar o LoRA em nada; nenhum jogo aberto.\nAs aulas que existem em work/stella/escola/intelecto/base: contexto 01-03, espanhol 01-02, limites 01, lingua-certa 01, lingua-real 01, montar-frase 01, portugues 01-07, situacao 01 (17 aulas). Para CADA uma, com o comando de sempre (treina.py aula <materia> NN super 60) = 60 frases por aula, ~1020 no total, rodar duas vezes: SEM o LoRA e COM o LoRA carregado (llama-server --lora com o GGUF acima). As frases têm de ser as MESMAS nas duas rodadas (mesma semente) e sempre da parte 'prova'/frases novas, nunca vistas no treino.\nSalvar um JSON por aula e por modo (frase, gabarito, resposta, certo do programa). NÃO dar nota final: o TRACO lê. Para cada aula, o resumo traz a nota do programa SEM e COM e quantas respostas ficaram diferentes entre as duas rodadas, para eu ler só essas.\nResumo: tempos por modo, a nota do programa por aula (SEM, COM), e o que NÃO foi testado.",
+ "commit": "25dff770e20683c31190ef989b295e6a30c2c990",
+ "quem": "TRACO",
+ "em": "2026-12-16 17:17:10",
+ "modelo": "opus"
+}
