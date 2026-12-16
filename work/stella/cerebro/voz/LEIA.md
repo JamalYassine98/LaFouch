@@ -20,3 +20,8 @@ A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); que
 - Falta: o julgar da voz na nuvem (imagem do stella-argus com Whisper e wav2vec2) — junto com a Fase B.
 - O ESTÚDIO (10/12): pedido {"fala": {"frase", "lingua", "robo"}} → UMA fala pronta na voz nova do robô (`geracao/fala.py`: o Chatterbox no jeito de
   robos/<robô>/voz/<robô>-novo.wav → corta a sobra depois da última palavra → o Intelecto confere as palavras → fala.wav). A voz antiga (argus.wav) não foi apagada.
+
+**A VOZ GERA NA RAM E NO PROCESSADOR (16/12, dono 19:50: "o gerador de voz PODE usar RAM e processador… é uma só vez"):** o estúdio
+(`geracao/fala.py: _modelo`) carrega o chatterbox-mtl no processador; a placa de vídeo fica para o Intelecto maior. Medido no PC: uma fala
+curta em 16–28 s de geração (na placa eram 6–8 s). O teto de cada fala é a conta pela frase (`central/ponte_stella.py: fala_teto`). O ouvido
+(`cerebro/ouvido/sons.py`) segue indo à placa só enquanto confere a tomada.

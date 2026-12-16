@@ -93,3 +93,14 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
   a mesma frase) · a placa não foi usada (888 → 864 MiB). **Dá: ~3× mais lento por tomada, e a placa fica inteira para o maior.**
   NÃO lido ainda: o resto do estúdio da voz que usa a placa (o ouvido que confere cada tomada, a língua ouvida, o acabamento), o teto de
   180 s por fala no plantão (`FALA_PRAZO`) e o de 90 s no app (`BF_PRAZO`).
+- **16/12 19:57–20:00 — FEITO (dono 19:55: "Sim"): A VOZ GERA NA RAM E NO PROCESSADOR.** `cerebro/voz/geracao/fala.py: _modelo` carrega a
+  voz no processador (uma vez por motor, na RAM; não vai à placa). O teto de uma fala virou a conta pela frase, num lugar só —
+  `central/ponte_stella.py: fala_teto` (ligar 30 s + cada tentativa: 1 s por letra + 30 s do ouvido) — usada pelo plantão (`faz_voz`) e
+  pela ponte (`_grava_fala`, + 120 s da vez na caixa); `plantao.FALA_PRAZO` (180 s fixos) saiu. O ouvido que confere (`cerebro/ouvido/sons.py`)
+  não mudou: continua indo à placa só enquanto confere. Backup: `backup-2026-12-16-antes-voz-no-processador`. Recados à ESBOCO e à OFICINA.
+  Lido antes: o estúdio da voz (fala, cache, motor), o ouvido (onde usa a placa), `faz_voz` e `_grava_fala`, e o `bfUma` do app.
+  `prova_plantao.py`: 138 de 139 — a que falha ("o toque mandado vai às MÃOS dele") já falhava antes da mudança (conferido).
+  **PROVADO NO PC** (commit 7d9f82feb, pedido de voz de verdade pela caixa, fora do banco): "Entendido, señor. La placa queda libre para
+  el intelecto." → FALA PRONTA na 1ª tomada, o ouvido ouviu a frase exata (nota 1,0), gerar 27,5 s, a tomada inteira 44,6 s, o pedido
+  71 s com o motor recém-ligado (o teto dela: 288 s). **Não conferido:** a placa com a voz ligada (não consigo ler a placa daqui);
+  no app, a fala que demora mais de 90 s (`BF_PRAZO`) aparece sem voz na primeira vez e toca do banco depois — o app não foi mudado.
