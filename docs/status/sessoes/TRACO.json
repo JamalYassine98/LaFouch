@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "mapa vivo: o passeio vira ferramenta do Argus que só roda (aparelho dele → explorador), sem pedido à IA",
+ "arquivos": [
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/robos/argus/motor/explorador.py"
+ ],
  "ultimas": [
   {
    "t": 1797397561.2647932,
@@ -44,7 +47,7 @@
    "r": "Nomes dos olhos por dentro: estudo e plano guardados (work/esbocos/cracha-unico/PLANO-NOMES.md e INVENTARIO-NOMES.md); nada mexido no que funciona. A troca será num ramo à parte e entra no main com as sessões paradas"
   }
  ],
- "leu": 1797397525.5765126,
+ "leu": 1797397649.7254307,
  "bateria": {
   "C": 0,
   "N": null,

@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
+| TRACO | mapa vivo: o passeio vira ferramenta do Argus que só roda (aparelho dele → explorador), sem pedido à IA | work/stella/cerebro/ciclo.py, work/stella/robos/argus/motor/explorador.py |
 
 ## Fila
 
