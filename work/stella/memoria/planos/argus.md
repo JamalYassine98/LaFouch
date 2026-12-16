@@ -319,6 +319,7 @@
 - [vale] proposta (16/12/2026 14:28 · dono) “Na biblia ela não acompanha o movimento de passar a página”
 - [vale] proposta (16/12/2026 14:29 · dono) “O de regar ela rega o chão em vez da planta”
 - [vale] proposta (16/12/2026 14:32 · dono) “Ela desenhando o lapis não acompanha, é zoado”
+- [vale] proposta (16/12/2026 14:34 · dono) “Não a ia da conta sim é só ser coerente com o lapis que ela pega, e aproveitando coloca riqueza de detalhes, quando ela desenha tem que ser condizente com a cor. Tecnicamente todos eles só precisamos de uma base boa e dali podemos ter animações ilimitadas”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
