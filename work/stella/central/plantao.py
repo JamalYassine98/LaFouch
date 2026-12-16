@@ -473,6 +473,31 @@ def por_motivo(log=print, motivos=None):
     return MOTIVO['linha']
 
 
+# O INTELECTO MAIOR FICA LIGADO enquanto o plantão vive (dono 16/12 19:15–20:02: "instalar o intelecto maior no lugar do intelecto menor… instala
+# todo ele"; plano work/esbocos/intelecto-maior-no-cerebro, parte 1b): o ligar e o usar são do cérebro (cerebro/intelecto/maior.py) — aqui só
+# se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
+# com o plantão pausado nem com um estudo rodando (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
+# código novo acha o mesmo de pé e segue com ele.
+MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': ''}
+
+
+def maior_de_pe(log=print, cada=15):
+    if time.time() - MAIOR['olhou'] < cada: return None
+    MAIOR['olhou'] = time.time()
+    sys.path.insert(0, casa.cerebro()); from intelecto import maior
+    def diz(k, texto):   # cada novidade uma vez
+        if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto)
+    if maior.vivo(prazo=2): diz('vivo', 'o Intelecto maior está ligado (porta %d) · a placa: %s MiB' % (maior.PORTA, maior.placa())); return True
+    p = MAIOR['proc']
+    if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão
+        if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)
+        return False
+    if p: diz('caiu', 'o Intelecto maior saiu (código %s): ligo de novo' % p.poll())
+    if P.pausado() or E.rodando(): return False
+    MAIOR['proc'], _ = maior.liga(); MAIOR['desde'] = time.time(); diz('ligando', 'ligando o Intelecto maior · a placa antes: %s MiB' % maior.placa())
+    return False
+
+
 def avisa_trabalho(t):
     """o que o Argus no PC conta dos pedidos vai também à CAIXA (trabalho.log, ao lado do ponte.log): o registro do plantão mora no
     Ubuntu, onde o dono e a sessão não veem — 13/12: dois pedidos parados 15 min sem ninguém saber por quê."""
@@ -524,6 +549,8 @@ if __name__ == '__main__':
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=avisa_trabalho)
                 except Exception as e: avisa_trabalho('trabalho (segue): %r' % e)
+        try: maior_de_pe(lambda t: print(t, flush=True))   # o Intelecto maior de pé, na placa (cerebro/intelecto/maior.py)
+        except Exception as e: print('o Intelecto maior (segue):', e, flush=True)
         try: por_motivo(lambda t: print(t, flush=True))   # os livros e a lista do que ela não sabe: quando o motivo acontece, não de 30 em 30 min
         except Exception as e: print('o cérebro por motivo (segue):', e, flush=True)
         try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
