@@ -1,14 +1,14 @@
 --- www/app.js	2026-12-16 07:56:59.177569071 -0300
-+++ /tmp/cam/est/app.js	2026-12-16 09:49:51.607712405 -0300
++++ /tmp/cam/est/app.js	2026-12-16 11:26:54.401374114 -0300
 @@ -24250,6 +24250,7 @@
      if (p) return { e: 'chamado', p: p, diz: 'chamando' };
      var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
      if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
-+    if (pc && pc.estudo) return { e: 'pc', estudo: pc.estudo, diz: 'a Stella estuda', faz: 'a Stella estuda', curto: pc.estudo.certas + ' de ' + pc.estudo.feitas };
++    if (pc && pc.estudo) return { e: 'pc', estudo: pc.estudo, diz: 'a Stella estuda', faz: 'a Stella estuda', curto: 'estuda' };
      if (pc && pc.faz) return { e: 'pc', diz: 'no PC', faz: pc.faz };
      var o = n ? saOlho(n) : null;
      if (o && o.tela && saVideo(n)) return { e: 'conf', o: o, diz: o.tela, at: o.estado === 'at' || o.estado === 'al' };
-@@ -24260,6 +24261,21 @@
+@@ -24260,6 +24261,27 @@
    function olhoObraDiz(o) { return o.estado === 'construindo' ? 'construindo ' + o.nome + ' · passo ' + o.passo + ' de ' + o.de : 'testando'; }
    // a linha do andamento da obra (o passo de verdade), no pé da câmera e da visita
    function olhoObraLinha(o) { return '<span class="obLinha" aria-hidden="true"><i style="transform:scaleX(' + (o.estado === 'construindo' ? (o.passo / o.de).toFixed(3) : 1) + ')"></i></span>'; }
@@ -17,20 +17,26 @@
 +    var u = olhoEstudoUlt(e);
 +    return '<span class="esMini"><small>A Stella estuda</small><b>' + e.certas + '<i>/' + e.feitas + '</i></b><small>certas</small>' + (u ? '<em class="' + (u.c ? 'ok' : 'mau') + '">' + esc(u.r) + '</em>' : '') + '</span>';
 +  }
-+  // a cena da aula (esboço 16/12): o PROFESSOR (um monitor) aponta para o QUADRO com a pergunta de verdade; a STELLA escreve no caderno
-+  var ES_PROF = '<svg class="esProf" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="18" width="58" height="42" rx="7"/><path d="M26 70h18M35 60v10"/><circle cx="26" cy="36" r="2.4" fill="currentColor"/><circle cx="44" cy="36" r="2.4" fill="currentColor"/><path d="M28 46q7 5 14 0"/><g class="esBraco"><path d="M64 40L92 22"/><circle cx="92" cy="22" r="2.6" fill="currentColor"/></g></svg>';
-+  var ES_ALUNA = '<svg class="esAluna" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="esEstrela" d="M40 6l8.2 16.6 18.3 2.7-13.2 12.9 3.1 18.2L40 47.8l-16.4 8.6 3.1-18.2L13.5 25.3l18.3-2.7z"/><circle cx="35" cy="30" r="1.8" fill="currentColor"/><circle cx="45" cy="30" r="1.8" fill="currentColor"/><path d="M36 37q4 3 8 0"/><path d="M40 56v14M4 78h88"/><g class="esLapis"><path d="M40 62l22 10"/><path d="M62 72l8 5"/></g></svg>';
-+  function olhoEstudoTela(e) {
++  // A CENA DA AULA (esboço 16/12, dono 10:17–11:24): a câmera de segurança da escola = o olho do Argus. O vídeo (Flow) mostra a Stella;
++  // o TEXTO do painel é do app, por cima, deitado no vidro: a frase dela em dourado sem aula; a pergunta em azul; o certo em verde
++  function olhoEstudoHolo(e) {
 +    var u = olhoEstudoUlt(e);
-+    return '<span class="esTela"><small>Aula · ' + e.feitas + ' de ' + e.total + ' · ' + e.certas + ' certas</small><b>' + esc(e.aula) + '</b><span class="esBar"><i style="width:' + Math.round(100 * e.feitas / e.total) + '%"></i></span>' +
-+      (u ? '<span class="esCena"><span class="esProfC">' + ES_PROF + '<small>o professor</small></span><span class="esQuadro"><small>O cliente escreveu</small><p class="esQ">' + esc(u.f) + '</p>' + (u.c ? '' : '<small class="esCerto">O certo era</small><p class="esCerto">' + esc(u.g) + '</p>') + '</span></span>' +
-+        '<span class="esCena esMesa"><span class="esProfC ' + (u.c ? 'ok' : 'mau') + '">' + ES_ALUNA + '<small>a Stella</small></span><span class="esCad"><small>A Stella escreveu</small><p class="esS">' + esc(u.r) + '</p><span class="esV ' + (u.c ? 'ok' : 'mau') + '">' + (u.c ? 'certo ✓' : 'errou') + '</span></span></span>' : '') +
-+      '<span class="esLst">' + e.linhas.slice(0, -1).reverse().slice(0, 4).map(function (l) { return '<span class="' + (l.c ? 'ok' : 'mau') + '"><i>' + esc(l.r) + '</i><em>' + (l.c ? 'certo ✓' : 'errou') + '</em></span>'; }).join('') + '</span></span>';
++    if (e.fase === 'lema' || !u) return '<span class="esHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
++    return '<span class="esHolo"><small>O cliente escreveu</small><i>' + esc(u.f.slice(0, e.letras)) + (e.letras < u.f.length ? '<b class="esCur"></b>' : '') + '</i>' +
++      (e.fase === 'resposta' && !u.c ? '<small class="ok">O certo</small><i class="ok">' + esc(u.g) + '</i>' : '') + '</span>';
++  }
++  function olhoEstudoMini(e) { return '<span class="esMiniV"><img alt="" src="' + e.quadro + '"></span>'; }
++  function olhoEstudoTela(e) {
++    var u = olhoEstudoUlt(e), fim = e.fase === 'resposta';
++    return '<span class="esTela"><small class="esLema">S.T.E.L.L.A · Señor, Tú Eres La Luz. Amén.</small><span class="esCam"><img alt="" src="' + e.quadro + '">' + olhoEstudoHolo(e) + '</span>' +
++      '<b>' + esc(e.aula) + '</b><span class="esBar"><i style="width:' + Math.round(100 * e.feitas / e.total) + '%"></i></span><small>' + (e.fase === 'lema' ? 'a aula vai começar' : e.feitas + ' de ' + e.total + ' · ' + e.certas + ' certas') + '</small>' +
++      (u && fim ? '<small class="esR">A Stella escreveu</small><p class="esS">' + esc(u.r) + '</p><span class="esV ' + (u.c ? 'ok' : 'mau') + '">' + (u.c ? 'certo ✓' : 'errou') + '</span>' : u && e.fase === 'pergunta' ? '<small class="esR">A Stella está anotando…</small>' : '') +
++      '<span class="esLst">' + e.linhas.slice(0, fim ? -1 : e.linhas.length - 1).reverse().slice(0, 4).map(function (l) { return '<span class="' + (l.c ? 'ok' : 'mau') + '"><i>' + esc(l.r) + '</i><em>' + (l.c ? 'certo ✓' : 'errou') + '</em></span>'; }).join('') + '</span></span>';
 +  }
    function olhoCartao(id, cls) {
      var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
      var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), et = '<span class="saEt"><i></i>' + esc(nome) + (curto ? (c.curto ? ' · ' + esc(c.curto) : '') : ' · ' + esc(c.diz)) + '</span>';
-@@ -24267,9 +24283,11 @@
+@@ -24267,9 +24289,11 @@
      if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
        '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
      var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
@@ -42,7 +48,7 @@
        : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
        : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
      return '<button type="button" class="' + k + '" ' + act + '><span class="saTela">' + tela + '</span>' + et + '</button>';
-@@ -24355,8 +24373,9 @@
+@@ -24355,8 +24379,9 @@
      if (!el || S.view !== 'argcam') return;
      var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
      var c = olhoEstado(SA_NOMES[o.n - 1][0]);   // o mesmo estado do cartão (um lugar só): conferindo = com a tela viva; no PC = o que faz lá
