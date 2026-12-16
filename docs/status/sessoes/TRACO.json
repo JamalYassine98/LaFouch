@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Circuito: as duas medidas da voz (o Intelecto julga, a Voz confere as palavras)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito.html",
-  "work/esbocos/sessoes-potenciadas/circuito.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797464697.357148,
+   "r": "Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso."
+  },
   {
    "t": 1797464136.8694656,
    "r": "Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só."
@@ -42,10 +42,6 @@
   {
    "t": 1797459060.7853775,
    "r": "v736 no Teste: Central Stella = só a Stella, numa tela, com a aula ao vivo; falta a prova no celular do dono"
-  },
-  {
-   "t": 1797458331.58954,
-   "r": "Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada"
   }
  ],
  "leu": 1797464672.2321954,

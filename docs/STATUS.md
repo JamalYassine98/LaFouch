@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Circuito: as duas medidas da voz (o Intelecto julga, a Voz confere as palavras) | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html, work/esbocos/sessoes-potenciadas/circuito.png |
 
 ## Fila
 
@@ -374,6 +373,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 20:44 — TRACO: Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso.
 - 16/12 20:35 — TRACO: Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só.
 - 16/12 20:31 — TRACO: Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py.
 - 16/12 20:20 — TRACO: Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor fora da conversa. Falta a frase real do dono na mesa; partes 3–5.
@@ -383,7 +383,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 19:41 — TRACO: Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias
 - 16/12 19:22 — TRACO: Intelecto maior, parte 1a: maior.py no cérebro (ligar-e-usar num lugar só); falta a 1b (o plantão manter ligado: ler o plantão e medir a placa)
 - 16/12 19:11 — TRACO: v736 no Teste: Central Stella = só a Stella, numa tela, com a aula ao vivo; falta a prova no celular do dono
-- 16/12 18:58 — TRACO: Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
