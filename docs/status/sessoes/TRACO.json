@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Esboço: a Stella numa tela só (sem Robôs/painel/estudos)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/tela"
+ ],
  "ultimas": [
   {
    "t": 1797456668.375541,

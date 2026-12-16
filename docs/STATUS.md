@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Esboço: a Stella numa tela só (sem Robôs/painel/estudos) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 
