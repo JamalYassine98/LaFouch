@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "A voz gera na RAM e no processador; o teto da fala pela conta",
- "arquivos": [
-  "work/stella/cerebro/voz/geracao/fala.py",
-  "work/stella/central/plantao.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797461972.6101828,
+   "r": "A voz gera na RAM e no processador (provado no PC: fala pronta na 1ª tomada, 71 s); teto da fala pela conta (fala_teto); a placa fica para o Intelecto maior"
+  },
   {
    "t": 1797461212.5251875,
    "r": "Medidas da placa feitas: a voz consegue morar na RAM (1,5 s ir, 0,9 s voltar); o maior por camadas (3,47 GB/1,4 s … 0,75 GB/17 s); falta medir os dois juntos na hora de gravar"
@@ -42,10 +42,6 @@
   {
    "t": 1797456668.375541,
    "r": "Esboço 'Central Stella = a tela única da Stella' pronto — esperando o dono"
-  },
-  {
-   "t": 1797456319.506499,
-   "r": "Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono"
   }
  ],
  "leu": 1797461712.9557593,
