@@ -3,6 +3,11 @@
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
 # (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
 # · work/esbocos/casa-stella/ESBOCO.md · work/esbocos/sessoes-potenciadas/ESBOCO.md · os LEIA de cada robô (só o Argus implementado).
+# 16/12/2026 20:3x (dono 20:29–20:30: "Tem dois: Um que entende o que escutou. Outro que mede a voz, e pensando melhor não faz sentido, ele
+# devia ser parte da propia voz" · "atualiza o circuito"): O OUVIDO é só o que ENTENDE O QUE ESCUTOU (gente); MEDIR A VOZ dos robôs é da própria
+# VOZ (ela gera e mede a própria fala — sai "o intelecto julga a voz" de 14/12). No código ainda está em cerebro/ouvido/sons.py: a mudar.
+# E o que mudou hoje no sistema: o INTELECTO MAIOR fica sempre ligado na placa (plantao.maior_de_pe) e já ENTENDE a conversa do dono no PC
+# (maior.gaveta; montar a fala: a fazer); o menor saiu da conversa (sem o PC: as palavras e a escada); a voz gera no processador.
 # ATUALIZADO 11/12/2026 (dono 17:16: "pegue a foto do circuito… e acrescente todo o fluxograma nele e atualize tudo"): a faixa O CAMINHO DE
 # UMA FRASE (as cinco ferramentas e os fios — work/esbocos/PROPOSTAS-DO-DONO-11-12.md, falas 205–217; stella-estudo/ESBOCO.md e
 # escada-inteligente/ESBOCO.md) e o que mudou desde 08/12: o modelo do PC fora do pensamento (escada.py, 11/12), a porta única dos
@@ -96,7 +101,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 16/12/2026 03:4x</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 16/12/2026 20:3x</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -176,9 +181,9 @@ a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="
 a('<text x="797" y="486" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · UM SISTEMA</text>')
 a(f'<rect x="610" y="498" width="374" height="152" rx="8" fill="url(#chip)" stroke="{ROXO}" stroke-width="1.6"/>')
 a('<text x="797" y="518" class="s" text-anchor="middle">as peças do mesmo sistema (cada uma pelo que faz)</text>')
-for k_, (t_, l_) in enumerate((('ouvido · visão', 'escutam e veem (a voz, a tela, o movimento)'), ('intelecto', 'UM SÓ, o maior: lê toda frase, primeiro'),
+for k_, (t_, l_) in enumerate((('ouvido · visão', 'entende o que escutou · vê a tela'), ('intelecto', 'UM SÓ, o maior: lê toda frase, primeiro'),
         ('memória', 'guarda: Sabe · Estuda · Conversas · Ofícios'), ('escada', 'a memória não tem: o motor certo, antes'), ('fonte', 'acha: a consulta, o mapa e a conferência'),
-        ('voz e mãos', 'falam e tocam · as mãos são de todos'), ('escola', 'ensina todas: uma lição vale para todas'))):
+        ('voz e mãos', 'a voz fala e mede a própria fala · as mãos tocam'), ('escola', 'ensina todas: uma lição vale para todas'))):
     y_ = 536 + k_ * 16
     a(f'<text x="624" y="{y_}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
 # A BASE COMUM, UMA SÓ (as palavras não se repetem): o que o sistema todo usa — melhorou aqui, vale para todas as funções e todos os robôs
@@ -223,7 +228,7 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o CORPO do ouvido e da voz', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: SÓ aqui (dono 12/12 09:11)', 'na nuvem: o banco das falas gravadas', 'o INTELECTO (o maior): aqui · na escola'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz se mede aqui, só enquanto confere', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS (Claude Code)', ('na NUVEM (GitHub) e no PC: o mesmo olho', 'pega da caixa · paga: plano → créditos', 'uma pasta e um ramo de cada pedido'), 14, fundo='url(#argus)')
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
@@ -267,14 +272,14 @@ trilha(f'M{cx(1) + 60} {YI} V{YI - 14} H{cx(1) - 12} V{YB + 40} H{cx(1)}', ROXO,
 trilha(f'M{cx(1) + 110} {YI + 56} V{YI + 74} H{cx(0) - 26} V{YA - 16} H{cx(1) + 110} V{YA}', ROXO, tracejado=True)   # a escola ensina o ouvido JUNTO com o intelecto (a mesma lição, texto e áudio — dono 14/12 16:33; a fazer)
 trilha(f'M{cx(1) + 170} {YI + 56} V{YI + 84} H{cx(5) + 110} V{YH + 56}', ROXO, tracejado=True)   # e quem fala: a voz (hoje o banco de erros é dela; a juntar)
 chip(cx(0), YA, CW, 56, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
-chip(cx(1), YA, CW, 56, ROXO, 'OUVIDO · escuta', ('a fazer · hoje: o celular ouve',), 13, tracejado=True)
+chip(cx(1), YA, CW, 56, ROXO, 'OUVIDO · entende o que escutou', ('só gente · hoje: o celular ouve',), 13, tracejado=True)
 chip(cx(3), YA, CW, 56, ROXO, 'VISÃO · vê', ('a tela · o movimento: piscou, travou',), 13)
 chip(cx(2), YA, CW, 56, CINZA, 'O TEXTO', ('a qualquer robô · dono ou cliente',), 13, glow=False)
 chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
 # UM INTELECTO SÓ, O MAIOR (dono 15/12 12:18; os planos, A e B de 07:28): lê toda frase, sempre, em primeiro lugar — a memória nunca fica
-# na frente dele; só interpreta e escolhe da memória, nunca redige. Mora na placa; sem o PC, o menor, na nuvem. Tracejado: o maior ainda
-# está na escola (hoje quem lê é o menor).
-chip(cx(1), YB, cx(2) + CW - cx(1), 56, ROXO, 'INTELECTO · UM SÓ, o maior · lê toda frase, primeiro', ('só interpreta e escolhe da memória · sem o PC: o menor, na nuvem',), 13, tracejado=True)
+# na frente dele; só interpreta e escolhe da memória, nunca redige. Mora na placa, sempre ligado (16/12). Tracejado: está pela metade — no PC
+# já ENTENDE a conversa do dono (16/12 20:20); falta montar a fala, as outras camadas e o cliente. Sem o PC: as palavras e a escada.
+chip(cx(1), YB, cx(2) + CW - cx(1), 56, ROXO, 'INTELECTO · UM SÓ, o maior · lê toda frase, primeiro', ('no PC já entende o dono · montar a fala: a fazer · sem o PC: as palavras',), 13, tracejado=True)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · guarda', ('UM caderno · tem a resposta?',), 13)
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
@@ -289,7 +294,7 @@ chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta · o MAPA das telas ·
 chip(cx(4), YG, CW, 56, ROXO, 'VOZ · monta a fala', ('a junção: um tratamento · a ordem',), 12)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('um jeito só° · o cursor como pessoa',), 13, tracejado=True)
-chip(cx(5), YH, CW, 56, ROXO, 'VOZ · fala', ('gera · o INTELECTO julga a voz',), 12)
+chip(cx(5), YH, CW, 56, ROXO, 'VOZ · fala e se mede', ('gera · mede a própria fala',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · texto e áudio',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('cada frase vivida · colheita',), 13)
@@ -303,7 +308,7 @@ for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis 
                         'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'só o intelecto entende', 'só a memória guarda', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'JUNTAR O ARGUS (15/12)', '1 a memória diz o que', 'resolve cada situação', '2 a escada segue a memória', '3 o corpo vira ferramenta', '4 a sala do Argus sempre viva', '5 a resposta da sessão no chat', '6 sai o que sobra', '',
-                        'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê toda frase, primeiro', 'só interpreta e escolhe', 'da memória · nunca redige', 'sem o PC: o menor, na nuvem', '',
+                        'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê toda frase, primeiro', 'só interpreta e escolhe', 'da memória · nunca redige', 'no PC: já entende o dono', 'sem o PC: palavras e escada', '',
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
     a(f'<text x="54" y="{1362 + i_ * 18.6}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
