@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797387971.1138983,
+   "r": "APK 731 instalado pelo dono: 6 ordens respondidas pela sala entre 23:22 e 23:25 e o diagnóstico diz 'serviço da mesa em segundo plano: ligado'; falta o dono confirmar que estava fora do app e o teste com a tela apagada"
+  },
+  {
    "t": 1797387531.5868003,
    "r": "v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano"
   },
@@ -38,13 +42,9 @@
   {
    "t": 1797366814.9930458,
    "r": "Loja real recebeu por engano as funções do main (dono, 17:29): conferi no código o que mudou para o cliente e avisei; nada mexido na loja — espera a decisão do dono (voltar ou ficar)"
-  },
-  {
-   "t": 1797366507.649537,
-   "r": "v728 no ramo (ordem de quem não está na mesa responde na hora), disparo do Teste pedido ao PC; APK do Teste em montagem; falta o dono conferir a publicação das funções do teste"
   }
  ],
- "leu": 1797386999.4479167,
+ "leu": 1797387770.7620945,
  "bateria": {
   "C": 0,
   "N": null,
