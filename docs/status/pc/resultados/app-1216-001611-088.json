@@ -17,6 +17,9 @@
  "motores": {
   "app-1216-001611-088": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: disparo enviado — TÉCNICO: rodei o disparo do publicar-app no ramo app/atualiza-ao-vivo. O gh api não devolveu saída nem erro (um disparo que dá certo volta sem texto). Não conferi a execução do workflow depois do disparo.",
+ "fim": "2026-12-16 00:17:29",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
