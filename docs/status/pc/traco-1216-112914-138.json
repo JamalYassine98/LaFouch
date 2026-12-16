@@ -1,0 +1,8 @@
+{
+ "id": "traco-1216-112914-138",
+ "papel": "TRACO",
+ "tarefa": "LoRA do Gemma, passo 2 (dono 16/12 11:28: 'podemos testar'). Continue de onde o seu relatório traco-1216-095737-364 parou. (1) Antes de tudo: confira que NENHUM llama-server (nem outro processo) está usando a placa (nvidia-smi) e que a fila de estudos está parada; se houver, diga qual e NÃO o feche sem ser nosso (o llama-server da escola pode ser fechado; qualquer outro, avise o dono). (2) Carregue o Gemma 4 E4B original (pasta gemma-4-e4b-hf) em 4 bits SÓ com a parte de texto (sem as torres de imagem e de som) e meça a VRAM usada e a que sobra. (3) Faça um teste de encaixe do treino SEM guardar nada: aplique um LoRA pequeno (rank 16, camadas de atenção), 3 passos com lote 1 e textos de ~700 tokens, com gradient checkpointing, e meça o PICO de VRAM; diga se cabe nos 8 GB. Se estourar, tente uma vez com lote 1 e texto de ~400 tokens e diga a diferença. (4) Baixe as duas pastas extras que o conversor do adaptador precisa (as que você apontou), de graça, ao lado do convert_lora_to_gguf.py. (5) Ao fim, abra de novo o llama-server só se ele estava aberto antes. Nada de treino de verdade, nada pago, nenhum arquivo de aula ou do GGUF alterado. No resumo, ponha para cada número a fonte (o arquivo de log onde ele foi medido), senão a sua conferência trava de novo.",
+ "commit": "52f905677f34b41d4e4cc1354b7f28819b236c98",
+ "quem": "TRACO",
+ "em": "2026-12-16 11:29:14"
+}
