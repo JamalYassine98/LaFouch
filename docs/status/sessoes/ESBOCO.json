@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "escola: camada 1 lingua certa (pt x es)",
- "arquivos": [
-  "work/stella/escola/supergerar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797401304.523685,
+   "r": "escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86"
+  },
   {
    "t": 1797399172.8239427,
    "r": "escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3"
