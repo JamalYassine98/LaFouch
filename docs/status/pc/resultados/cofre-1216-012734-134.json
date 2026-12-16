@@ -17,6 +17,9 @@
  "motores": {
   "cofre-1216-012734-134": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: dois disparos enviados",
+ "fim": "2026-12-16 01:28:50",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
