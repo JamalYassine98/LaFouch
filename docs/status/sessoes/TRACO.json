@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Guardar a aprovação: Central Stella = só a Stella",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797457094.6099527,
+   "r": "Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela"
+  },
   {
    "t": 1797456962.1003416,
    "r": "Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797443018.5107594,
    "r": "Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela"
-  },
-  {
-   "t": 1797442618.0107536,
-   "r": "Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos"
   }
  ],
  "leu": 1797457061.6486075,
