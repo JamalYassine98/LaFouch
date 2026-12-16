@@ -559,3 +559,4 @@
 
 ## nomes-dos-olhos
 - [decidida] proposta (2026-12-16 01:22 · dono) “Dono 16/12 01:22, sobre o dia da troca dos nomes: "1. todas as outras sessões com exceção da \"correção de provas e nota de aluno\" ficam obsoletas · 2. pq você não pede ao Argus? [a rodada das funções no teste] · 3. sim [mesa nova] · extra: posso excluir o cofre da mesa esboço?"”
+- [aprovada] proposta (2026-12-16 01:24 · dono) “Dono 16/12 01:24: "Sim" — à pergunta "Você autoriza eu pôr na lista do Argus o comando exato que publica as funções só no teste?" (functions · teste · main, do mesmo jeito do comando das regras; a loja continua fechada).”

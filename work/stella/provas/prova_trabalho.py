@@ -75,8 +75,11 @@ caso('o OFICIAL continua fechado: push forçado, promover-app, Windows, firebase
 caso('o APK do TESTE pelo comando exato (dono 14/12 15:14): só o ramo do Teste, sem curinga', ('Bash(%s)' % T.APK_TESTE) in _P and T.APK_TESTE.endswith('-f ref=app/atualiza-ao-vivo') and 'build-apk.yml:*' not in _P and 'build-apk.yml/dispatches:*' not in _P)
 caso('as REGRAS do TESTE pelo comando exato (dono 14/12 09:52): só regras, só teste, só main — sem curinga no robô da nuvem',
      ('Bash(%s)' % T.PUBLICA_REGRAS_TESTE) in _P and 'inputs[onde]=teste' in T.PUBLICA_REGRAS_TESTE and 'publicar-nuvem.yml/dispatches:*' not in _P and 'publicar-nuvem.yml:*' not in _P)
+caso('as FUNÇÕES do TESTE pelo comando exato (dono 16/12 01:24): só functions, só teste, só main — e é o único outro comando do robô da nuvem',
+     ('Bash(%s)' % T.PUBLICA_FUNCOES_TESTE) in _P and T.PUBLICA_FUNCOES_TESTE.endswith('-f inputs[o_que]=functions -f inputs[onde]=teste -f inputs[ramo]=main')
+     and _P.count('publicar-nuvem.yml/dispatches') == 2 and 'onde]=loja' not in _P and 'o_que]=tudo' not in _P)
 caso('a NUVEM ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
-caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P.replace('Bash(%s)' % T.PUBLICA_REGRAS_TESTE, '').replace('Bash(%s)' % T.APK_TESTE, '') for x in ('promover-app', 'publicar-nuvem.yml/dispatches', 'firebase', 'gcloud', 'build-apk')))
+caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P.replace('Bash(%s)' % T.PUBLICA_REGRAS_TESTE, '').replace('Bash(%s)' % T.PUBLICA_FUNCOES_TESTE, '').replace('Bash(%s)' % T.APK_TESTE, '') for x in ('promover-app', 'publicar-nuvem.yml/dispatches', 'firebase', 'gcloud', 'build-apk')))
 caso('os Pythons da casa sem pedir (14/12 07:39): o do plantão e os comandos de ler/organizar (cd, mkdir, cp, wc)', ('Bash(%s:*)' % sys.executable) in _P and all(('Bash(%s:*)' % c) in _P for c in ('cd', 'mkdir', 'cp', 'wc')))
 caso('…e apagar continua fora: nem rm nem find (o -delete) na lista; rm -rf em NUNCA', 'Bash(rm' not in _P and 'Bash(find' not in _P and 'Bash(rm -rf:*)' in _N)
 g(RAIZ, 'fetch', '-q', 'origin')
