@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-140802-269",
+ "papel": "TRACO",
+ "tarefa": "Passo 5 do LoRA da língua real (dono 16/12 14:07: \"Pode fazer\" = rodar o treino de verdade). Código: work/stella/escola/lora_lingua.py. Saída em D:\\LaFouch\\Stella\\escola\\intelecto\\lora\\lingua-real\\passo5. Cite o arquivo de log de CADA número do resumo.\n1) Rodar o treino real com o vigia (retoma sozinho se cair), parte 'treino', medindo a perda na parte 'prova' (nunca treinada) a cada AVALIA passos, guardando o MELHOR e parando depois de 3 medidas sem melhorar. O treino se adapta sozinho se o dono usar a placa. Não abrir nem observar nenhum jogo.\n2) Converter o MELHOR adaptador para GGUF (convert_lora_to_gguf.py) e conferir que o llama-server carrega com --lora. O Gemma base não é tocado e o adaptador fica em arquivo separado.\n3) Gerar as respostas em 100 frases da parte 'prova' (as mesmas 100, pt e es misturadas), uma vez SEM LoRA e outra COM LoRA, pelo mesmo caminho de treina.py (mesmo livro por capítulos, constrained JSON). Salvar um JSON por rodada com frase, gabarito e resposta, no formato dos candidatos/gemma-4-e4b/aula-*.json. NÃO dar nota: quem lê e corrige é o TRACO.\n4) NÃO ligar o LoRA em nada (atendimento, porta, modelo.py). Só gerar os arquivos.\nResumo: o que rodou, quantos passos, perda inicial e final, tempo, e o que NÃO foi testado.",
+ "commit": "15ef444952e38d803510af49ad188e9f21a05b3c",
+ "quem": "TRACO",
+ "em": "2026-12-16 14:08:02",
+ "modelo": "opus"
+}
