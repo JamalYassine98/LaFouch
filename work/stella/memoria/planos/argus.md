@@ -326,6 +326,7 @@
 - [esboço] proposta (16/12/2026 14:55 · sessao) “Vídeos novos da base sem óculos (30 créditos, conta da loja): base/stella-desenhando.mp4 (um lápis vermelho a cena toda, o coração vai ficando vermelho) e base/stella-planta.mp4 (de perfil, rega a cena toda, mas o jato ainda passa do vaso e cai no chão em parte da cena — defeito não resolvido).”
 - [vale] proposta (16/12/2026 14:55 · dono) “De novo pq ela não rega a planta??”
 - [vale] proposta (16/12/2026 15:33 · dono) “Calma lá, pq você cometeu erros lembra? Quero que você coloque EXTREMA riqueza de detalhes (nos pedidos dos vídeos da Stella; conta lafouch.backup logada com 250 créditos)”
+- [aprovada] proposta (16/12/2026 15:34 · dono) “Desenhando ta aprovsdo (o vídeo work/esbocos/mapa-unico/stella-estudando/base/stella-desenhando.mp4, da base sem óculos: um lápis vermelho a cena inteira pintando o coração)”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
