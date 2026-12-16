@@ -45,6 +45,7 @@ def main(n=100, log=print):
                 if nomes[i] not in pos: pos[nomes[i]] = float(sc[i])
             menor_ord = sorted(top, key=lambda c: -pos.get(c, -9))
             menor = {'diz': menor_ord[0], 'nota': round(pos.get(menor_ord[0], -9), 3), 'segunda': menor_ord[1], 'certo': menor_ord[0] == s, 'entre_as_6': True}
+            Lm = [x for x in rows[menor_ord[0]]['respostas'] if 'senhor' not in x.lower()] or rows[menor_ord[0]]['respostas']; menor['fala'] = R.choice(Lm)   # menor = LINHA PRONTA da situação que ele leu
             corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, c, rows[c].get('assunto', '')) for i, c in enumerate(top))
             f, seg, _n, _t = anota(livro_s, corpo, forma_s, 300); num = '0'
             if isinstance(f, dict) and f.get('bate') == 'sim': num = str(f.get('mais_proxima'))
@@ -57,7 +58,7 @@ def main(n=100, log=print):
                 g, seg2, _n2, _t2 = anota(livro_m, 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n%s' % (frase, mem), forma_m, 300)
                 if isinstance(g, dict): maior.update(fala=g.get('fala'), serve=g.get('serve'), tipo='subir' if (g.get('serve') == 'não' or not g.get('pecas')) else ('pergunta' if supergerar._PEDE.search(str(g.get('fala', ''))) else 'resposta'))
             out.append({'frase': frase, 'situacao_certa': s, 'menor': menor, 'maior': maior})
-            log('%s | menor: %s (%s) | maior: %s (%s) %s' % (frase, menor['diz'], 'ok' if menor['certo'] else 'x', maior['escolheu'], 'ok' if maior['certo'] else 'x', maior.get('fala') or ''))
+            log('%s\n   MENOR (%s, pronta): %s\n   MAIOR (%s, montada): %s' % (frase, menor['diz'], menor['fala'], maior['escolheu'], maior.get('fala') or '(sobe para a escada)'))
     res = {'n': len(out), 'menor_certo': sum(o['menor']['certo'] for o in out), 'maior_certo': sum(o['maior']['certo'] for o in out), 'maior_subiu': sum(o['maior']['sobe'] for o in out), 'linhas': out}
     json.dump(res, open(casa.pc_escola('candidatos', treina.GERADOR[0], 'lado-a-lado-%s.json' % time.strftime('%d%H%M')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('LADO A LADO: ' + json.dumps({k: v for k, v in res.items() if k != 'linhas'}))
