@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Intelecto maior, parte 3: o maior MONTA a fala no lugar do sorteio (a conversa do dono) | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/__init__.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/escola/lado.py |
 
 ## Fila
 
@@ -375,6 +374,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 20:54 — TRACO: Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz.
 - 16/12 20:44 — TRACO: Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso.
 - 16/12 20:35 — TRACO: Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só.
 - 16/12 20:31 — TRACO: Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py.
@@ -384,7 +384,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 19:46 — TRACO: Medidas da placa feitas: a voz consegue morar na RAM (1,5 s ir, 0,9 s voltar); o maior por camadas (3,47 GB/1,4 s … 0,75 GB/17 s); falta medir os dois juntos na hora de gravar
 - 16/12 19:41 — TRACO: Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias
 - 16/12 19:22 — TRACO: Intelecto maior, parte 1a: maior.py no cérebro (ligar-e-usar num lugar só); falta a 1b (o plantão manter ligado: ler o plantão e medir a placa)
-- 16/12 19:11 — TRACO: v736 no Teste: Central Stella = só a Stella, numa tela, com a aula ao vivo; falta a prova no celular do dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

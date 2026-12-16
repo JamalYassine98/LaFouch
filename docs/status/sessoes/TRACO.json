@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Intelecto maior, parte 3: o maior MONTA a fala no lugar do sorteio (a conversa do dono)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/intelecto/__init__.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/escola/lado.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797465250.5295541,
+   "r": "Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz."
+  },
   {
    "t": 1797464697.357148,
    "r": "Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso."
@@ -44,10 +42,6 @@
   {
    "t": 1797459723.5145953,
    "r": "Intelecto maior, parte 1a: maior.py no cérebro (ligar-e-usar num lugar só); falta a 1b (o plantão manter ligado: ler o plantão e medir a placa)"
-  },
-  {
-   "t": 1797459060.7853775,
-   "r": "v736 no Teste: Central Stella = só a Stella, numa tela, com a aula ao vivo; falta a prova no celular do dono"
   }
  ],
  "leu": 1797465043.7387645,
