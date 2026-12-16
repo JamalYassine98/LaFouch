@@ -37,3 +37,16 @@ uma rodada do dono serve às duas). A saída A não se faz: B já traz a leitura
 ## Correção
 Em 15/12 22:33–22:37 a ESBOCO disse que a pulseira é o que garante "um Argus só" na tela do dono. Para o Argus isso está errado
 (item 4): quem garante é a presença. A geração garante "um por nome" só entre visitantes.
+
+## Emenda do dono (15/12 22:51): "os olhos também não faz sentido, eles são parte do Argus, a pulseira na verdade, só serve para você"
+Conferido no código: os olhos que o Argus chama rodam NO PC, postos à mesa pelo plantão (`ponte_stella.ouvido`: escuta por eles;
+cada um responde com `mesa.py diz`), e hoje entram com uma chave guardada no PC (`central/sala.py`: `ARGUS_MESA_CHAVE` → `mesaEntra`
+→ o código → a pulseira com o nome do olho). Rodam na mesma máquina que tem o crachá do robô. O dono está certo.
+
+**A saída B fica assim:** o crachá do Argus serve ao Argus E aos olhos dele (na ordem e na fala vai o nome do olho, para a tela do
+dono mostrar quem é; a regra aceita os nomes dos olhos só com o crachá do Argus). A pulseira fica SÓ para a sessão de fora (Claudinho).
+- A mais do que já estava: sai a chave dos olhos no PC e as digitais de cada olho na nuvem (`functions/mesa.js DIGITAIS`: fica só a
+  do Claudinho); a lista de nomes que o código de 6 dígitos aceita (`sala.js SESSOES`) encolhe para o Claudinho — quem tem só o
+  código não se passa mais por robô NEM por olho.
+- A conferir com o dono antes de fazer: as conversas do Claude de fora que hoje entram com nome de olho (esta, ESBOCO, pelo cofre da
+  mesa; as outras de claude.ai) passam a entrar todas como visitante (Claudinho)?
