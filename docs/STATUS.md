@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Estudo: como a escola conta a aula ao vivo ao app (S.stella) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 

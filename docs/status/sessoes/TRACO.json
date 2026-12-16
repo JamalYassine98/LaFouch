@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Estudo: como a escola conta a aula ao vivo ao app (S.stella)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/tela"
+ ],
  "ultimas": [
   {
    "t": 1797457094.6099527,
@@ -44,7 +46,7 @@
    "r": "Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela"
   }
  ],
- "leu": 1797457061.6486075,
+ "leu": 1797457148.4550755,
  "bateria": {
   "C": 0,
   "N": null,
