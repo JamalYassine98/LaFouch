@@ -14,14 +14,16 @@ def _abre(pw, nav, caminho, porta, cobertura):
             s = pg.context.new_cdp_session(pg); s.send('Profiler.enable'); s.send('Profiler.startPreciseCoverage', {'callCount': True, 'detailed': False}); cdp.append(s)
     b, pg = abrir.abre(pw, navegador=nav, porta=porta, antes=antes)
     cdp = cdp[0] if cdp else None
-    anda(pg, caminho)
-    return b, pg, cdp, erros
+    return b, pg, cdp, erros, anda(pg, caminho)
 def anda(pg, caminho):
-    """Refaz um caminho achado: aba da barra ou toque de dedo em cada passo."""
-    for tipo, i in caminho:
-        if tipo == 'aba': pg.evaluate(NAV, i)
-        else: dedo.toque(pg, i)
-        pg.wait_for_timeout(950)
+    """Refaz um caminho achado: aba da barra ou toque de dedo em cada passo. Devolve O QUE O ÚLTIMO TOQUE FEZ (dedo.faz: sai para ·
+    abre a janela de baixo · abre ali · nada…) — a seta do mapa; None se o caminho termina numa aba."""
+    fez = None
+    for k, (tipo, i) in enumerate(caminho):
+        if tipo == 'aba': pg.evaluate(NAV, i); pg.wait_for_timeout(950)
+        elif k == len(caminho) - 1: fez = dedo.faz(pg, i, 950)   # o mesmo toque e a mesma espera; só passa a dizer o que aconteceu
+        else: dedo.toque(pg, i); pg.wait_for_timeout(950)
+    return fez
 def _junta(cobertura, cdp):
     if cdp is None: return
     r = cdp.send('Profiler.takePreciseCoverage')
@@ -37,24 +39,26 @@ def explora(pw, profundidade=2, porta=None, max_toques=400, cobertura=True):
     """Devolve {'lugares': {nome: {'caminho', 'nivel'}}, 'erros': [...], 'cobertura': {(função, início): vezes}, 'toques': n}."""
     nav = sim.navegador(pw); cov = {} if cobertura else None
     lug = collections.OrderedDict(); erros = []; fila = []; n = 0
-    b, pg, cdp, er = _abre(pw, nav, [], porta, cov); nabas = pg.evaluate(NNAV); _junta(cov, cdp); b.close()
-    for k in range(nabas): fila.append(([('aba', k)], 1, [('aba', k)]))
+    b, pg, cdp, er, _ = _abre(pw, nav, [], porta, cov); nabas = pg.evaluate(NNAV); _junta(cov, cdp); b.close()
+    for k in range(nabas): fila.append(([('aba', k)], 1, [('aba', k)], None))
     while fila and n < max_toques:
-        cam, nivel, passos = fila.pop(0)
-        b, pg, cdp, er = _abre(pw, nav, cam, porta, cov); nome = _lugar(pg); n += 1
+        cam, nivel, passos, de = fila.pop(0)
+        b, pg, cdp, er, fez = _abre(pw, nav, cam, porta, cov); nome = _lugar(pg); n += 1
         erros += [(nome, e) for e in er]
+        # A SETA DO MAPA (dono 16/12: o mapa é uma melhoria do explorador; "um mapa só"): o botão tocado fica sabendo o que fez e aonde
+        # levou — mesmo quando leva a um lugar já conhecido (antes esse toque era jogado fora). É o mesmo dado das ligações dos retratos.
+        if de: de.update(faz=fez, para=nome)
         if nome in lug: _junta(cov, cdp); b.close(); continue
         toc = pg.evaluate(retrato.TOCAVEIS) if ' | janela: ' not in nome else []
         # O MAPA VIVO (dono 13/12 14:48): cada lugar guarda também o caminho PELO NOME (o dedo de qualquer aparelho acha o botão pelo
         # nome e a posição é a de lá, na hora) e o que dá para tocar nele — é daqui que o Argus e os olhos navegam sem pensar
-        lug[nome] = {'caminho': cam, 'nivel': nivel, 'passos': passos,
-                     'tocaveis': [{k: t.get(k) for k in ('nome', 'act', 'aba', 'sinal')} for t in toc if not perigo.perigoso(t)]}
-        if nivel >= profundidade + 1: toc = []
+        toc = [t for t in toc if not perigo.perigoso(t)]; bot = [{k: t.get(k) for k in ('nome', 'act', 'aba', 'sinal')} for t in toc]
+        lug[nome] = {'caminho': cam, 'nivel': nivel, 'passos': passos, 'tocaveis': bot}
         _junta(cov, cdp); b.close()
-        for t in toc:
-            if perigo.perigoso(t): continue
-            kk = sum(1 for x in toc[:toc.index(t)] if x.get('nome') == t.get('nome'))   # o k-ésimo botão com o mesmo nome (tocaNome)
-            fila.append((cam + [('toque', t['i'])], nivel + 1, passos + [('toca', t.get('nome'), kk)]))
+        if nivel >= profundidade + 1: continue
+        for t, x in zip(toc, bot):
+            kk = sum(1 for y in toc[:toc.index(t)] if y.get('nome') == t.get('nome'))   # o k-ésimo botão com o mesmo nome (tocaNome)
+            fila.append((cam + [('toque', t['i'])], nivel + 1, passos + [('toca', t.get('nome'), kk)], x))
     nav.close()
     return {'lugares': lug, 'erros': erros, 'cobertura': cov, 'toques': n, 'fila_restante': len(fila)}
 sys.path.insert(0, os.path.join(A, '..', '..', 'cerebro')); from fonte import caminhos   # o endereço do mapa vivo é um só: caminhos.VIVO (13/12)
