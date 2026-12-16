@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
+| TRACO | estudo por dentro: a navegação e as conferências do Argus (completa, inteligente, toques, retratos, explorador, mapa) para unificar num sistema só | — |
 
 ## Fila
 
