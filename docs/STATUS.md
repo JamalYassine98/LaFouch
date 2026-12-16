@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | a lista dos olhos num lugar só (casa → gerador das regras e funções, com trava) — por dentro, com os nomes de hoje | work/stella/casa.py, tools/regras-teste.py, functions/sala.js |
 
 ## Fila
 

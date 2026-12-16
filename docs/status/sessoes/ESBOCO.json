@@ -1,7 +1,11 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "a lista dos olhos num lugar só (casa → gerador das regras e funções, com trava) — por dentro, com os nomes de hoje",
+ "arquivos": [
+  "work/stella/casa.py",
+  "tools/regras-teste.py",
+  "functions/sala.js"
+ ],
  "ultimas": [
   {
    "t": 1797390434.8742087,
@@ -44,7 +48,7 @@
    "r": "APK do Teste 730 (com o serviço de segundo plano LfMesa) anunciado no canal às 22:41 — a 3ª montagem passou; falta o dono instalar e o teste do segundo plano. Chat avisado (v730) provado no celular do dono 22:26"
   }
  ],
- "leu": 1797389692.145415,
+ "leu": 1797390660.4379017,
  "bateria": {
   "C": 0,
   "N": null,
