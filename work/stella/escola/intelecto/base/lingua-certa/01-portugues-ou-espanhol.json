@@ -1,23 +1,27 @@
 {
  "aula": "Português ou espanhol?",
- "livro": "A LÍNGUA DA CONVERSA — O CLIENTE MUDOU DE LÍNGUA? (a camada 1)\nO site tem um seletor de idioma. Você recebe a linha \"Site em:\" (português ou espanhol: a língua em que a conversa começou) e a linha \"Fala:\" com UMA fala do cliente. Você NÃO decide a língua: você acha as palavras e o programa conta.\nLeia só a fala (ignore a linha \"Site em:\") e preencha duas listas, separando as palavras por vírgula:\n- \"so_portugues\": cada palavra da fala que só existe em português (use os SINAIS abaixo, inclusive abreviações e erros de letra: \"kero\", \"vc\", \"pq\", \"td\", \"nao\" = português).\n- \"so_espanhol\": cada palavra da fala que só existe em espanhol (\"kiero\", \"xq\", \"tmb\", \"pa\", \"toy\", \"oy\", \"tdo\", \"ola\" = hola e \"vos\", \"podés\", \"decime\" = espanhol).\nPalavra que existe nas duas línguas (para, hora, está, no, a, de, que, me, te, ok, nomes, números, risada) NÃO entra em lista nenhuma. Cada palavra entra só numa lista. Uma frase inteira em português ou em espanhol sempre tem várias palavras de um lado: ache todas. Lista vazia é \"\" (só quando a fala é \"ok\", \"oi\", só um nome, número ou risada).\nO programa conta as palavras de cada lista: a lista maior vence; se as duas listas empatam ou estão vazias, a conversa fica na língua do site.\n\nSINAIS (só de um lado)\nPortuguês: ã, õ, ç, lh, nh · você, vocês, obrigado/a, não, tudo, isso, muito, também, estou, tem, quero, preciso, ainda, só, mas, então, pra, né, tô, tá, vc, pq, tb, blz, hj, td.\nEspanhol: ñ, ¿, ¡ · usted, ustedes, gracias, todo, eso, mucho, también, estoy, tengo, quiero, necesito, todavía, solo, pero, entonces, pa, vos, tenés, porfa.\nNos dois lados e NÃO decidem: para, hora, está, no, a, de, que, me, te, modelo, lente, ok.\n\nEXEMPLOS (frases inventadas)\n- Site em português · \"vc tem lente transicao\" → português (vc, tem)\n- Site em português · \"necesito un marco nuevo pa mi hija\" → espanhol (necesito, marco, pa): o cliente mudou\n- Site em espanhol · \"preciso de armação nova pra criança\" → português (preciso, pra): o cliente mudou\n- Site em espanhol · \"ok, gracias\" → espanhol (gracias)\n- \"ok\" → as duas listas vazias\n- \"jajaja\" → as duas listas vazias\n- Site em português · \"oi, tengo q trocar o modelo\" → português (oi, trocar, o modelo contra tengo): 1 palavra de espanhol não muda\n- Site em português · \"tengo una duda sobre mi pedido\" → espanhol (tengo, una, duda, mi, pedido): mudou\n- Site em espanhol · \"gracias, todo bien\" → espanhol\n",
- "pedido": "Leia a fala do cliente (ignore a linha \"Site em:\") e liste as palavras que só existem em português e as que só existem em espanhol.",
+ "livro": "A LÍNGUA DA CONVERSA — O CLIENTE MUDOU DE LÍNGUA? (a camada 1)\nO site tem um seletor de idioma. Você recebe a linha \"Site em:\" (português ou espanhol: a língua em que a conversa começou) e a linha \"Fala:\" com UMA fala do cliente. Faça DUAS coisas, nesta ordem:\nPASSO 1 — ignore a linha \"Site em:\" e leia só a fala. Em que língua ELA está? Conte as palavras que só existem em português e as que só existem em espanhol (veja os SINAIS abaixo, inclusive abreviações e erros de letra) e escreva em \"pistas\" as palavras que achou. Se a maioria é de uma língua, escreva \"português\" ou \"espanhol\" em \"lingua_da_fala\". Só escreva \"sem sinal\" se a fala NÃO tem nenhuma palavra só de uma língua (ex.: \"ok\", \"oi\", \"jajaja\", só um nome ou número). Uma frase inteira em português ou em espanhol NUNCA é \"sem sinal\": ache as palavras.\nPASSO 2 — o programa faz sozinho: se a fala tem língua, o cliente fala essa língua (mesmo que seja outra do site: ele mudou); se é \"sem sinal\", a conversa fica na língua do site.\nPalavra de uma língua só dentro de frase da outra não muda nada: vale a MAIORIA das palavras (\"oi, tengo q trocar o modelo\" é português).\nAbreviação e erro de letra contam como a palavra que o cliente quis escrever: \"kero\", \"kria\", \"vc\", \"pq\", \"td\", \"nao\" = português · \"kiero\", \"xq\", \"tmb\", \"pa\", \"toy\", \"oy\", \"tdo\" = espanhol.\n\nSINAIS (só de um lado)\nPortuguês: ã, õ, ç, lh, nh · você, vocês, obrigado/a, não, tudo, isso, muito, também, estou, tem, quero, preciso, ainda, só, mas, então, pra, né, tô, tá, vc, pq, tb, blz, hj, td.\nEspanhol: ñ, ¿, ¡ · usted, ustedes, gracias, todo, eso, mucho, también, estoy, tengo, quiero, necesito, todavía, solo, pero, entonces, pa, vos, tenés, porfa.\nNos dois lados e NÃO decidem: para, hora, está, no, a, de, que, me, te, modelo, lente, ok.\n\nEXEMPLOS (frases inventadas)\n- Site em português · \"vc tem lente transicao\" → português (vc, tem)\n- Site em português · \"necesito un marco nuevo pa mi hija\" → espanhol (necesito, marco, pa): o cliente mudou\n- Site em espanhol · \"preciso de armação nova pra criança\" → português (preciso, pra): o cliente mudou\n- Site em espanhol · \"ok, gracias\" → espanhol (gracias)\n- \"ok\" → sem sinal (a conversa fica no site)\n- \"jajaja\" → sem sinal\n- Site em português · \"oi, tengo q trocar o modelo\" → português (oi, trocar, o modelo contra tengo): 1 palavra de espanhol não muda\n- Site em português · \"tengo una duda sobre mi pedido\" → espanhol (tengo, una, duda, mi, pedido): mudou\n- Site em espanhol · \"gracias, todo bien\" → espanhol\n",
+ "pedido": "Leia a fala do cliente (ignore a linha \"Site em:\") e diga em que língua ELA está: português, espanhol ou sem sinal. Anote em \"pistas\" as palavras que decidiram.",
  "formulario": {
   "type": "object",
   "required": [
-   "so_portugues",
-   "so_espanhol",
+   "pistas",
+   "lingua_da_fala",
    "duvida"
   ],
   "additionalProperties": false,
   "properties": {
-   "so_portugues": {
+   "pistas": {
     "type": "string",
     "maxLength": 100
    },
-   "so_espanhol": {
+   "lingua_da_fala": {
     "type": "string",
-    "maxLength": 100
+    "enum": [
+     "português",
+     "espanhol",
+     "sem sinal"
+    ]
    },
    "duvida": {
     "type": "string"
