@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
+| TRACO | montar a visão do dono (um pedido, um olho à vista, a entrega no chat) no plano atual, organizado | work/esbocos/mapa-unico/PLANO.md |
 
 ## Fila
 

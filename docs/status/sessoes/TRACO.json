@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "montar a visão do dono (um pedido, um olho à vista, a entrega no chat) no plano atual, organizado",
+ "arquivos": [
+  "work/esbocos/mapa-unico/PLANO.md"
+ ],
  "ultimas": [
   {
    "t": 1797400128.863415,
@@ -44,7 +46,7 @@
    "r": "nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)"
   }
  ],
- "leu": 1797400069.7261932,
+ "leu": 1797400805.478822,
  "bateria": {
   "C": 0,
   "N": null,
