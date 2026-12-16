@@ -361,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
 - 16/12 01:59 — TRACO: estudo: o mapa vivo está vazio porque o passeio é pedido ao Argus no PC e para sempre na permissão (git worktree) — causa achada, conserto a propor
 - 16/12 01:48 — TRACO: nomes dos olhos por dentro: feito de uma vez (main + app v733), regras e funções do teste publicadas pelo Argus no PC, provado no celular do dono na mesa
 - 16/12 01:16 — TRACO: nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)
@@ -385,4 +386,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 03:40 — OFICINA: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
 - 08/12 03:33 — COFRE: ESBOÇO a casa da Stella + saída do GitHub (913b41ee1, Fila 30-casa-stella esperando o dono). Nada mudou.
 - 08/12 02:10 — OFICINA: Ubuntu atualizado (backup feito); 'estuda' na placa pronto e provado; prova de raciocínio 10/12 (ciclo do cérebro não ligado); conserto da prova_cerebro no Windows
-- 08/12 02:06 — COFRE: Regras do cérebro novo publicadas no teste (f8d601127): cotas com plano do mês (só o dono), ciclo/reserva/estudo, pendências do cérebro (robô da TABELA), estudo e atas no cérebro; sobe.sh leva docs/status/sessoes. Provas: teste 315/315, loja 3881/3881+9/9, prova_cotas 46/46. Falta: imagem da nuvem (espera o 12/12 do PC) e o dono anotar o plano.
