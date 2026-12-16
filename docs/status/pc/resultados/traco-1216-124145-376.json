@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-124145-376": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o passo 4 está pronto. Não rodei o treino completo e o adaptador não foi ligado em nada.",
+ "fim": "2026-12-16 13:22:19",
+ "conferencia": "nada a conferir além da fonte"
 }
