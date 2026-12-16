@@ -531,18 +531,22 @@ def _real_ruido(frase, lg, R):
     return s, usados
 
 
-def gerar_real(n, colheita, provas=(), semente=1, livro=''):
-    """CAMADA 2: frase LIMPA da colheita (sem abreviação nem gíria) → frase SUJA por _real_ruido; gabarito = a limpa (a nota é a LEITURA do professor: o programa só filtra)."""
-    import glob, json, os
-    R = random.Random(semente); lim = {'pt': [], 'es': []}
+def gerar_real(n, colheita, provas=(), semente=1, livro='', parte='prova'):
+    """CAMADA 2: frase LIMPA da colheita (sem abreviação nem gíria) → frase SUJA por _real_ruido; gabarito = a limpa (a nota é a LEITURA do professor: o programa só filtra).
+    PARTE (dono 16/12, a trava do LoRA): a colheita se divide por SITUAÇÃO (todos os jeitos de uma situação ficam do mesmo lado, para não vazar frase parecida): 'prova' = 10% (crc32 % 10 == 0), que o treino nunca vê; 'treino' = os outros 90%."""
+    import glob, json, os, zlib
+    R = random.Random(semente); lim = {'pt': [], 'es': []}; fora = set()
     for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
         for l in open(f, encoding='utf-8'):
             try: r = json.loads(l)
             except Exception: continue
             if r.get('lingua') not in lim or r.get('para') not in ('cliente', 'todos'): continue
+            if (zlib.crc32(('%s|%s' % (r.get('oficio'), r.get('situacao') or r.get('assunto'))).encode()) % 10 == 0) != (parte == 'prova'):   # o outro lado: as frases dele não podem aparecer neste (a mesma frase em duas situações)
+                fora.update(j.strip().replace('{robo}', n) for j in r.get('jeitos') or [] for n in ('Luna', 'Lana')); continue
             for j in r.get('jeitos') or []:
                 j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
                 if 4 <= len(j.split()) <= 14 and not _REAL_JA.search(j) and '{' not in j and re.search(r'\b(%s)\b' % '|'.join(re.escape(c) for c, _ in (_REAL_PT if r['lingua'] == 'pt' else _REAL_ES)), j, flags=re.I): lim[r['lingua']].append(j)
+    lim = {k: [j for j in v if j not in fora] for k, v in lim.items()}
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
         lg = 'pt' if len(saida) % 2 == 0 else 'es'; limpa = R.choice(lim[lg]); suja, us = _real_ruido(limpa, lg, R)
