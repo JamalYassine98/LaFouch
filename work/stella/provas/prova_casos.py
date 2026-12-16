@@ -37,6 +37,12 @@ f2 = casos.cuida(R, CAD, stella, JA)
 caso('nada novo: não pergunta de novo à Stella (não gasta)', f2 == [] and len(PERG) == 2, (f2, len(PERG)))
 f3 = casos.cuida(R + [rel('12:01')], CAD, stella, JA)
 caso('o caso repetiu: atualiza a contagem no MESMO lugar (4 vezes)', f3 == [C[0]['id']] and CAD.pend[C[0]['id']]['sub'] == '4 vezes desde %s' % casos._hora(C[0]['primeiro']), CAD.pend.get(C[0]['id']))
+# o caso guardado com OUTRO "quem conserta" (o nome de um olho mudou) não conta como entregue: volta a ser entregue com o nome de hoje
+class _Cad:
+    FS_PEND = 'https://x/v1/projects/p/databases/(default)/documents/stellaPendencias'
+    def _http(self, m, u, q): return [{'document': {'name': 'x/stellaPendencias/caso-a', 'fields': {'vezes': {'stringValue': '3'}, 'quem': {'stringValue': casos.QUEM_CONSERTA}}}},
+                                      {'document': {'name': 'x/stellaPendencias/caso-b', 'fields': {'vezes': {'stringValue': '2'}, 'quem': {'stringValue': 'NOME-QUE-NAO-EXISTE-MAIS'}}}}]
+caso('entregue com o "quem" de hoje = já entregue; com outro nome = entrega de novo', casos.ja(_Cad()) == {'caso-a': 3}, casos.ja(_Cad()))
 fonte = open(L + '/work/stella/robos/argus/motor/casos.py').read()
 caso('a IA só explica: nada de selo nem de nota', 'selo' not in fonte.replace('o selo', ''))
 print('\n'.join(res)); print('prova_casos: %d/%d' % (ok, len(res))); sys.exit(0 if ok == len(res) else 1)

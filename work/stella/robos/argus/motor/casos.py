@@ -81,6 +81,9 @@ def le(caso, pensa=None):
             'porque': str(r.get('porque') or '')[:240] + ' O registro completo está com a sessão que for chamada.'}
 
 
+QUEM_CONSERTA = 'APP'   # o olho que conserta um caso do app (o botão "Quem conserta" da tela do caso chama este nome à mesa)
+
+
 def pendencia(caso, leitura):
     """o caso como Pendência da Central (o que o app desenha na linha e na tela do caso)."""
     canal = 'LaFouch oficial' if 'oficial' in caso['canais'] else 'LaFouch Teste'
@@ -88,7 +91,7 @@ def pendencia(caso, leitura):
             'grave': caso['grave'], 'vezes': str(caso['vezes']), 'desde': _hora(caso['primeiro']), 'ultimo': _hora(caso['ultimo']),
             'aparelhos': '%s %s.' % (canal, ', '.join(sorted(caso['versoes']))), 'onde': _nome_tela(caso['tela']) + (', ' + caso['acao'] if caso['acao'] else ''),
             'caminho': 'Último toque antes do erro: %s.' % (caso['acao'] or 'nenhum registrado'), 'causa': leitura['causa'], 'porque': leitura['porque'],
-            'quem': 'APP'}
+            'quem': QUEM_CONSERTA}
 
 
 def cuida(relatorios, caderno, pensa=None, ja=None):
@@ -124,13 +127,15 @@ def traz(cad):
 
 
 def ja(cad):
-    """{id do caso: vezes} das pendências que o Argus já entregou (a regra deixa o robô ler só as SUAS: a consulta pede robo == argus)."""
+    """{id do caso: vezes} das pendências que o Argus já entregou (a regra deixa o robô ler só as SUAS: a consulta pede robo == argus).
+    O caso guardado com OUTRO "quem conserta" não conta como entregue: é entregue de novo com o nome de hoje (o nome de um olho mudou →
+    o botão da tela do caso chamaria quem não existe mais)."""
     base = cad.FS_PEND.rsplit('/documents', 1)[0] + '/documents:runQuery'
     q = {'structuredQuery': {'from': [{'collectionId': 'stellaPendencias'}], 'where': {'fieldFilter': {'field': {'fieldPath': 'robo'}, 'op': 'EQUAL', 'value': {'stringValue': 'argus'}}}}}
     out = {}
     for x in cad._http('POST', base, q) or []:
         d = x.get('document') if isinstance(x, dict) else None
-        if d and d['name'].split('/')[-1].startswith('caso-'):
+        if d and d['name'].split('/')[-1].startswith('caso-') and _valor(d.get('fields', {}).get('quem', {})) == QUEM_CONSERTA:
             try: out[d['name'].split('/')[-1]] = int(_valor(d.get('fields', {}).get('vezes', {})) or 0)
             except (TypeError, ValueError): pass
     return out

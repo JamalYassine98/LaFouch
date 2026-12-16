@@ -54,7 +54,16 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
   nasce dela), o gerador escreve as regras do teste e functions/nomes.json (a porta da sala lê), a conferência trava também os dois pontos
   das regras da loja; no app (v732, provada no celular do dono pela sala) as cadeiras e a lista da porta nascem de SA_NOMES. Com isso a
   troca ficou menor: main 595 nomes em 89 arquivos → 0; app 32 em 12 → 0; provas iguais.
-- FALTA: (2) os dados do banco do Teste com nome antigo; (3) as menções em texto corrido que são o OLHO (e não o app, o site, a nuvem ou
+- OS DADOS DO BANCO DO TESTE (estudo pelas regras e pelo código, 16/12 00:30 — o banco em si não foi lido):
+  · `stellaMaquinas.olhos` (o que cada olho faz no PC): o Argus regrava o mapa inteiro a cada mudança → nasce com os nomes novos sozinho.
+  · `stellaPendencias.quem` (quem conserta o caso; o botão da tela do caso chama esse nome): o caso só era reentregue se a contagem
+    mudasse → FEITO no main: `casos.ja` não conta como entregue o caso guardado com outro "quem" (`QUEM_CONSERTA`); depois da virada cada
+    caso antigo é entregue de novo, uma vez, com o nome novo.
+  · `stellaVideoPede/<OLHO>` e `stellaVideoResp/<OLHO>`: ofertas de vídeo passageiras; os documentos com nome antigo ficam órfãos (até 16,
+    minúsculos, sem uso) — ninguém os apaga pelas regras; se o dono quiser, apaga-se pelo console.
+  · salas (sessoes, ordens, respostas, mensagens, fotos): vivem com a sala — na virada o dono abre uma mesa nova.
+  · pedidos (`chama`), memória e conversas: registro.
+- FALTA: (2) [estudado acima; nada a migrar à mão além do que o próprio Argus refaz]; (3) as menções em texto corrido que são o OLHO (e não o app, o site, a nuvem ou
   o PC), lidas uma a uma; (4) fora do projeto: as tarefas agendadas e as pastas do PC (~/.stella/sessoes/<papel>);
   (5) no dia: rodar o programa sobre o main e o app do dia, subir a versão do app, publicar regras e app no Teste, a rodada do
   dono (funções), e o teste da mesa no celular.
