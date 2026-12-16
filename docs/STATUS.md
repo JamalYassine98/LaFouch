@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Medidas da placa: a voz indo e voltando da RAM; o maior com menos camadas | work/stella/cerebro/intelecto/maior.py, work/stella/escola/mede_placa_maior.py, work/stella/escola/mede_placa_voz.py |
 
 ## Fila
 

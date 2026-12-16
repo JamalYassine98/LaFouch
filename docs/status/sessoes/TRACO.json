@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Medidas da placa: a voz indo e voltando da RAM; o maior com menos camadas",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/escola/mede_placa_maior.py",
+  "work/stella/escola/mede_placa_voz.py"
+ ],
  "ultimas": [
   {
    "t": 1797460885.6233368,
