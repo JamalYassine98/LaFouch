@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a câmera viva (aprovado 16/12 07:55): a foto de conferência sai da câmera",
- "arquivos": [
-  "src/89a-sala-argus.js",
-  "src/89b-sala-argus-vivo.js",
-  "work/stella/robos/argus/motor/aovivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797418928.1107068,
+   "r": "a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular"
+  },
   {
    "t": 1797417002.1717432,
    "r": "plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)"
@@ -42,10 +42,6 @@
   {
    "t": 1797399316.260053,
    "r": "réplica medida no celular do dono: Início da tela dele × cômodo do Obra iguais texto a texto; a única diferença é a etiqueta do olho parada sobre a barra de baixo"
-  },
-  {
-   "t": 1797398834.5233834,
-   "r": "mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok"
   }
  ],
  "leu": 1797418544.123676,
