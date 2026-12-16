@@ -113,7 +113,7 @@
   function cmdFaixa() { Object.keys(CMD.por).forEach(function (s) { try { CMD.por[s].w.__lfComodo.faixa(); } catch (e) {} }); }
   function cmdTela(ses) { var c = CMD.por[ses]; try { return c && c.w ? c.w.__lfComodo.tela() : ''; } catch (e) { return ''; } }
   function cmdNaMesa() {   // quem está na mesa (a sala viva)
-    return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }) : [];
+    return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return tvSessoes().indexOf(s) >= 0; }) : [];
   }
   // A OBRA (Fila 145, a câmera de quem IMPLEMENTA — aprovada 08/12 noite, work/esbocos/camera-construindo v2): a sessão que trabalha no
   // PC conta o andamento de verdade (o plantão, em stellaMaquinas/pc → olhos.<SESSÃO> = { faz, tela, nome, passo, de, estado }; lido por
@@ -122,11 +122,11 @@
   var CMD_OBRA = { construindo: 1, testando: 1, pronto: 1 };
   function cmdObraDe(ses) {
     var o = (S.olhosPC || {})[ses];
-    if (!o || !CMD_OBRA[o.estado] || !/^[a-z0-9]+$/.test(String(o.tela || '')) || TV_SESSOES.indexOf(ses) < 0 || cmdNaMesa().indexOf(ses) >= 0) return null;   // na mesa, a câmera é a da mesa
+    if (!o || !CMD_OBRA[o.estado] || !/^[a-z0-9]+$/.test(String(o.tela || '')) || tvSessoes().indexOf(ses) < 0 || cmdNaMesa().indexOf(ses) >= 0) return null;   // na mesa, a câmera é a da mesa
     var de = Math.max(1, Math.min(99, +o.de || 1));
     return { tela: o.tela, nome: String(o.nome || o.tela).slice(0, 40), de: de, passo: Math.max(0, Math.min(de, +o.passo || 0)), estado: o.estado };
   }
-  function cmdObras() { return TV_SESSOES.filter(cmdObraDe); }
+  function cmdObras() { return tvSessoes().filter(cmdObraDe); }
   // um cômodo por sessão NA MESA ou NA OBRA; saiu (ou a mesa fechou, ou a obra acabou) = o cômodo fecha e a memória dele volta. A tela de
   // cada um muda a câmera ("Esboço · em Ajustes") — chamado a cada ronda da sala, a cada ordem cumprida, quando um cômodo chega e
   // quando o andamento do PC muda.
@@ -182,7 +182,7 @@
   }
   function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
   // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
-  function cmdDe(ses) { return TV_SESSOES.indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
+  function cmdDe(ses) { return tvSessoes().indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
   function cmdFaz(o) { return cmdDe(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; }); }
   // a foto da sessão = a do cômodo dela, tirada lá dentro (cmdRetrata) — a tela do dono não muda
   function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }

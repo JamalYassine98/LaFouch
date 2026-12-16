@@ -504,7 +504,7 @@
   function cmdFaixa() { Object.keys(CMD.por).forEach(function (s) { try { CMD.por[s].w.__lfComodo.faixa(); } catch (e) {} }); }
   function cmdTela(ses) { var c = CMD.por[ses]; try { return c && c.w ? c.w.__lfComodo.tela() : ''; } catch (e) { return ''; } }
   function cmdNaMesa() {   // quem está na mesa (a sala viva)
-    return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return TV_SESSOES.indexOf(s) >= 0; }) : [];
+    return TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando') ? (TV.sessoes || []).filter(function (s) { return tvSessoes().indexOf(s) >= 0; }) : [];
   }
   // A OBRA (Fila 145, a câmera de quem IMPLEMENTA — aprovada 08/12 noite, work/esbocos/camera-construindo v2): a sessão que trabalha no
   // PC conta o andamento de verdade (o plantão, em stellaMaquinas/pc → olhos.<SESSÃO> = { faz, tela, nome, passo, de, estado }; lido por
@@ -513,11 +513,11 @@
   var CMD_OBRA = { construindo: 1, testando: 1, pronto: 1 };
   function cmdObraDe(ses) {
     var o = (S.olhosPC || {})[ses];
-    if (!o || !CMD_OBRA[o.estado] || !/^[a-z0-9]+$/.test(String(o.tela || '')) || TV_SESSOES.indexOf(ses) < 0 || cmdNaMesa().indexOf(ses) >= 0) return null;   // na mesa, a câmera é a da mesa
+    if (!o || !CMD_OBRA[o.estado] || !/^[a-z0-9]+$/.test(String(o.tela || '')) || tvSessoes().indexOf(ses) < 0 || cmdNaMesa().indexOf(ses) >= 0) return null;   // na mesa, a câmera é a da mesa
     var de = Math.max(1, Math.min(99, +o.de || 1));
     return { tela: o.tela, nome: String(o.nome || o.tela).slice(0, 40), de: de, passo: Math.max(0, Math.min(de, +o.passo || 0)), estado: o.estado };
   }
-  function cmdObras() { return TV_SESSOES.filter(cmdObraDe); }
+  function cmdObras() { return tvSessoes().filter(cmdObraDe); }
   // um cômodo por sessão NA MESA ou NA OBRA; saiu (ou a mesa fechou, ou a obra acabou) = o cômodo fecha e a memória dele volta. A tela de
   // cada um muda a câmera ("Esboço · em Ajustes") — chamado a cada ronda da sala, a cada ordem cumprida, quando um cômodo chega e
   // quando o andamento do PC muda.
@@ -573,7 +573,7 @@
   }
   function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
   // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
-  function cmdDe(ses) { return TV_SESSOES.indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
+  function cmdDe(ses) { return tvSessoes().indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
   function cmdFaz(o) { return cmdDe(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; }); }
   // a foto da sessão = a do cômodo dela, tirada lá dentro (cmdRetrata) — a tela do dono não muda
   function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
@@ -1384,7 +1384,10 @@
   }
   var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} };   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
   var TV_OLHAR = { ate: 0, quem: '', marca: '', ultimo: 0, indo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
-  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
+  // quem pode mandar ordens à tela: os olhos da mesa (da lista única, SA_NOMES — 89a-sala-argus.js, que nasce depois deste arquivo: por isso
+  // a lista é montada na 1ª vez que se usa), a sessão do Claude de fora e o Argus. As funções têm a mesma (functions/nomes.json, da casa da Stella).
+  var TV_SES = null;
+  function tvSessoes() { return TV_SES || (TV_SES = saDaMesa().concat(['CLAUDINHO', 'ARGUS'])); }
   function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   var tvJn = null;
   function tvJanela() {
@@ -1685,7 +1688,7 @@
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
-      if (TV_SESSOES.indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)');
+      if (tvSessoes().indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)');
       if (TV_VEZ.de === o.sessao) return;
       // ainda não é a vez dela: entra na fila, o dono recebe o pedido ("Pode ›") e a ordem responde na hora (esperar aqui travaria as
       // ordens de todos) — ela manda puxa de novo depois; só entra com o sim do dono E a tela livre
@@ -3133,9 +3136,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 731;
+  var APP_BUILD = 732;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.35'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.36'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24220,6 +24223,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
   // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
   var SA_NOMES = [['ESBOCO', 'Traço'], ['APP', 'Obra'], ['SITE', 'Vitrine'], ['NUVEM', 'Cofre'], ['PC', 'Oficina'], ['RETRATOS', 'Retratos'], ['IDEIAS', 'Arauto'], ['AJUDANTE', 'Atalho']];
+  // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa);
+  // o Atalho só lê e responde curto: tem câmera no escritório, nunca senta à mesa (o mesmo da casa da Stella: casa.FORA_DA_MESA)
+  var SA_FORA_DA_MESA = ['AJUDANTE'];
+  function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }).filter(function (id) { return SA_FORA_DA_MESA.indexOf(id) < 0; }); }
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -43290,7 +43297,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
   // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como ESBOCO e
   // ocupava a do olho Traço ("tecnicamente traço é o Argus, você não é ele")
-  var REU_CADEIRAS = ['ARGUS', 'ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'CLAUDINHO'].map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
+  var REU_CADEIRAS = ['ARGUS'].concat(saDaMesa(), ['CLAUDINHO']).map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
   var REU = { sala: null, lista: null, aberto: null };
   var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }

@@ -43,7 +43,10 @@
   }
   var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} };   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
   var TV_OLHAR = { ate: 0, quem: '', marca: '', ultimo: 0, indo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
-  var TV_SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS'];   // a mesma lista da porta (functions/sala.js)
+  // quem pode mandar ordens à tela: os olhos da mesa (da lista única, SA_NOMES — 89a-sala-argus.js, que nasce depois deste arquivo: por isso
+  // a lista é montada na 1ª vez que se usa), a sessão do Claude de fora e o Argus. As funções têm a mesma (functions/nomes.json, da casa da Stella).
+  var TV_SES = null;
+  function tvSessoes() { return TV_SES || (TV_SES = saDaMesa().concat(['CLAUDINHO', 'ARGUS'])); }
   function tvHora(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   var tvJn = null;
   function tvJanela() {
@@ -344,7 +347,7 @@
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
-      if (TV_SESSOES.indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)');
+      if (tvSessoes().indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)');
       if (TV_VEZ.de === o.sessao) return;
       // ainda não é a vez dela: entra na fila, o dono recebe o pedido ("Pode ›") e a ordem responde na hora (esperar aqui travaria as
       // ordens de todos) — ela manda puxa de novo depois; só entra com o sim do dono E a tela livre

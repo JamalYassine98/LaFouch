@@ -1,7 +1,7 @@
 {
- "nome": "5.86.35",
+ "nome": "5.86.36",
  "notas": [
-  "A mesa aberta segue respondendo com o app fora da frente (precisa do app novo instalado)."
+  "Arrumação por dentro: a lista dos olhos passa a existir uma vez só no app."
  ],
- "build": 731
+ "build": 732
 }
