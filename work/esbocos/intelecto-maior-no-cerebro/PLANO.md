@@ -58,3 +58,8 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
 - **Falta para a 1b (o plantão manter o maior ligado):** ler `plantao.py` por inteiro (os motores, `estudo_sozinho`, `placa_ocupada`) e
   MEDIR no PC quanto a voz ocupa da placa junto com o maior (~3 GB) — a regra de hoje é "voz e cérebro revezam os 8 GB"; com o maior na
   conversa os dois são precisos na mesma hora. A decisão da regra da placa é do dono.
+- **16/12 19:37 — A MEDIDA DA PLACA (foto do nvidia-smi mandada pelo dono):** 4751 MiB usados de 8188, uso 5%, com o motor da voz ligado
+  (pid 33312) e sem o maior. Pelos registros das aulas: sem a voz a placa fica em ~930–1230 MiB → a voz ≈ 3,5 GB; o maior ≈ 3,2 GB
+  (931 → 4128 MiB) e ≈ 3,47 GB nas rodadas mais novas (1218 → 4689). **Voz + maior ≈ 7,95–8,22 GB de 8,19 GB: não cabem com folga.**
+  Uma leitura só; o pico da voz enquanto gera não foi medido. O olho do PC sem janela não pode rodar nvidia-smi (pede aprovação): o
+  pedido de medida ocupou o olho 12 min e segurou duas respostas do Argus (parado às 19:36). A regra da placa espera o dono.
