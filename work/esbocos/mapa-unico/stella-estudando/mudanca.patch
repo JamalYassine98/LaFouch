@@ -1,0 +1,70 @@
+--- www/app.js	2026-12-16 07:56:59.177569071 -0300
++++ /tmp/cam/est/app.js	2026-12-16 09:45:20.714614578 -0300
+@@ -24250,6 +24250,7 @@
+     if (p) return { e: 'chamado', p: p, diz: 'chamando' };
+     var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
+     if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
++    if (pc && pc.estudo) return { e: 'pc', estudo: pc.estudo, diz: 'a Stella estuda', faz: 'a Stella estuda', curto: pc.estudo.certas + ' de ' + pc.estudo.feitas };
+     if (pc && pc.faz) return { e: 'pc', diz: 'no PC', faz: pc.faz };
+     var o = n ? saOlho(n) : null;
+     if (o && o.tela && saVideo(n)) return { e: 'conf', o: o, diz: o.tela, at: o.estado === 'at' || o.estado === 'al' };
+@@ -24260,6 +24261,17 @@
+   function olhoObraDiz(o) { return o.estado === 'construindo' ? 'construindo ' + o.nome + ' · passo ' + o.passo + ' de ' + o.de : 'testando'; }
+   // a linha do andamento da obra (o passo de verdade), no pé da câmera e da visita
+   function olhoObraLinha(o) { return '<span class="obLinha" aria-hidden="true"><i style="transform:scaleX(' + (o.estado === 'construindo' ? (o.passo / o.de).toFixed(3) : 1) + ')"></i></span>'; }
++  function olhoEstudoUlt(e) { return e.linhas[e.linhas.length - 1]; }
++  function olhoEstudoMini(e) {
++    var u = olhoEstudoUlt(e);
++    return '<span class="esMini"><small>A Stella estuda</small><b>' + e.certas + '<i>/' + e.feitas + '</i></b><small>certas</small>' + (u ? '<em class="' + (u.c ? 'ok' : 'mau') + '">' + esc(u.r) + '</em>' : '') + '</span>';
++  }
++  function olhoEstudoTela(e) {
++    var u = olhoEstudoUlt(e);
++    return '<span class="esTela"><small>Aula</small><b>' + esc(e.aula) + '</b><span class="esBar"><i style="width:' + Math.round(100 * e.feitas / e.total) + '%"></i></span><small>' + e.feitas + ' de ' + e.total + ' · ' + e.certas + ' certas</small>' +
++      (u ? '<small class="esR">O cliente escreveu</small><p>' + esc(u.f) + '</p><small class="esR">A Stella escreveu</small><p class="esS">' + esc(u.r) + '</p><span class="esV ' + (u.c ? 'ok' : 'mau') + '">' + (u.c ? 'certo ✓' : 'errou') + '</span>' + (u.c ? '' : '<small class="esR">O certo era</small><p>' + esc(u.g) + '</p>') : '') +
++      '<span class="esLst">' + e.linhas.slice(0, -1).reverse().slice(0, 5).map(function (l) { return '<span class="' + (l.c ? 'ok' : 'mau') + '"><i>' + esc(l.r) + '</i><em>' + (l.c ? 'certo ✓' : 'errou') + '</em></span>'; }).join('') + '</span></span>';
++  }
+   function olhoCartao(id, cls) {
+     var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
+     var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), et = '<span class="saEt"><i></i>' + esc(nome) + (curto ? (c.curto ? ' · ' + esc(c.curto) : '') : ' · ' + esc(c.diz)) + '</span>';
+@@ -24267,9 +24279,11 @@
+     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
+       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
+     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
++      : c.estudo ? olhoEstudoMini(c.estudo)
+       : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no aparelho dele = o vídeo; sem ele, a frase
+       : n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '</span>';   // só a tela VIVA (o vídeo de verdade); sem ela, livre — a foto guardada da conferência saiu da câmera (dono 16/12 07:55)
+     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
++      : c.estudo ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ver a Stella estudando"'
+       : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
+       : n ? 'data-act="saOlho" data-id="' + n + '" aria-label="Ampliar o olho ' + esc(nome) + '"' : 'disabled aria-label="' + esc(nome) + '"';
+     return '<button type="button" class="' + k + '" ' + act + '><span class="saTela">' + tela + '</span>' + et + '</button>';
+@@ -24355,8 +24369,9 @@
+     if (!el || S.view !== 'argcam') return;
+     var o = saOlho(S.saVez || 1), r = saRodada(), feitos = (o.feitos || []), fila = (o.fila || []);
+     var c = olhoEstado(SA_NOMES[o.n - 1][0]);   // o mesmo estado do cartão (um lugar só): conferindo = com a tela viva; no PC = o que faz lá
+-    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (c.e === 'conf' ? (c.at ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : c.e === 'pc' ? esc(c.faz || c.diz) : 'livre') + '</span></div>' +
+-      '<div class="saCam' + (c.at ? ' at' : '') + '"><span class="saTela">' + (saVideo(o.n) || '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
++    var h = '<div class="top saCab"><div><h1>' + saNomeOlho(o.n) + '</h1></div><span class="saNums">' + (c.estudo ? 'a Stella estuda' : c.e === 'conf' ? (c.at ? 'parado' : 'conferindo') + ' · <b>' + esc(o.tela) + '</b>' : c.e === 'pc' ? esc(c.faz || c.diz) : 'livre') + '</span></div>' +
++      '<div class="saCam' + (c.at ? ' at' : '') + '"><span class="saTela">' + (c.estudo ? olhoEstudoTela(c.estudo) : saVideo(o.n) || '<span class="saLivre">' + ICO_OLHO + '<small>nenhuma tela agora</small></span>') + '</span></div>';
++    if (c.estudo) { h += '<section class="saLst">' + c.estudo.linhas.slice(0, -1).reverse().map(function (l) { return '<div class="' + (l.c ? 'ok' : 'mau') + '"><span>' + esc(l.r) + '</span><span>' + (l.c ? 'certo ✓' : 'errou') + '</span></div>'; }).join('') + '</section>'; el.innerHTML = h; el._h = h; return; }
+     var av = r && r.aviso && r.aviso.olho === o.n ? r.aviso : null;
+     if (av) h += '<section class="saAv"><small>' + esc(saNomeOlho(o.n)) + ' achou</small><p>' + esc(av.texto || '') + '</p></section>';
+     if (av) {} else if (feitos.length || fila.length) {
+--- www/style.css	2026-12-16 07:56:59.003147520 -0300
++++ /tmp/cam/est/style.css	2026-12-16 09:45:20.721755074 -0300
+@@ -3514,3 +3514,15 @@
+ .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+ .cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}
+ 
++
++.esMini{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4px;padding:8px;color:var(--mute);text-align:center}
++.esMini small{font-size:10px}.esMini b{font-size:24px;color:var(--fg);font-variant-numeric:tabular-nums}.esMini b i{font-style:normal;font-size:12px;color:var(--mute)}
++.esMini em{font-style:normal;font-size:9px;line-height:12px;max-height:36px;overflow:hidden;margin-top:8px}.esMini em.ok,.esV.ok{color:var(--ok)}.esMini em.mau,.esV.mau{color:var(--warn)}
++.esTela{position:absolute;inset:0;display:block;padding:24px 16px;text-align:left;color:var(--mute);overflow:hidden}
++.esTela small{display:block;font-size:12px}.esTela b{display:block;font-size:16px;line-height:20px;color:var(--fg);margin:4px 0 16px;font-weight:600}
++.esBar{display:block;height:2px;background:var(--line);margin-bottom:8px}.esBar i{display:block;height:100%;background:var(--accent)}
++.esTela .esR{margin-top:24px}.esTela p{font-size:15px;line-height:20px;color:var(--fg);margin:4px 0 0}.esTela p.esS{color:var(--accent)}.esV{display:block;margin-top:8px;font-size:13px;font-weight:600}
++.saLst div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:16px}.saLst div span:last-child{flex:none}
++html.visita .esTela{padding:112px 24px 24px}
++.esLst{position:absolute;left:24px;right:24px;bottom:24px;display:block}.esLst span{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:8px 0;border-top:1px solid var(--line)}
++.esLst i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.esLst em{font-style:normal;flex:none}.esLst .ok em{color:var(--ok)}.esLst .mau em{color:var(--warn)}
