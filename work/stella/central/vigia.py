@@ -103,7 +103,7 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     alvo = (acao.get('texto') or '').strip().lower()
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
     # o alvo é um texto da TELA dele (um botão), nunca uma fala da conversa. Antes bastava o nome aparecer em QUALQUER fala para barrar
-    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a ESBOCO tinha escrito "aperte Ajustes" no chat).
+    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a TRACO tinha escrito "aperte Ajustes" no chat).
     # As falas já saem dos textos da tela (_tela, falas=); o que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
     if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
     if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
@@ -148,7 +148,7 @@ def _pensa_licao(p):   # a Stella pensa a lição (trabalho de dentro: a escada 
 
 
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
-    """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da NUVEM na prova de raciocínio 10/12): a trava das mãos só
+    """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da COFRE na prova de raciocínio 10/12): a trava das mãos só
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
     MANDOU mexer e não deu. Sem ordem e sem anúncio, o toque é descartado calado e a resposta certa do cérebro vai inteira."""
     if acao: return None if ANUNCIA.search(texto or '') else texto   # o gesto VAI acontecer: quem conta é o resultado das mãos, depois dele (02:16: "Toquei,

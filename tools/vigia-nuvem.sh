@@ -1,7 +1,7 @@
 #!/bin/bash
-# Vigia diário da nuvem (21/11/2026, NUVEM; dono: "Faça 1 e 2"). Só lê, não muda nada:
+# Vigia diário da nuvem (21/11/2026, COFRE; dono: "Faça 1 e 2"). Só lê, não muda nada:
 # (1) a sonda das portas no ar, (2) os erros das funções nas últimas 24 h, (3) o selo do App Check de ontem.
-# Escreve o resumo em /tmp/vigia.txt (o workflow manda como recado para a NUVEM no status).
+# Escreve o resumo em /tmp/vigia.txt (o workflow manda como recado para a COFRE no status).
 R=/tmp/vigia.txt; : > $R
 if bash tools/sonda-nuvem.sh > /tmp/sonda.txt 2>&1; then echo "portas: ok ($(grep -c '  ok ' /tmp/sonda.txt) conferências)" >> $R
 else echo "portas: FALHA — $(grep 'FALHA' /tmp/sonda.txt | head -5 | sed 's/^ *//' | tr '\n' ';')" >> $R; fi

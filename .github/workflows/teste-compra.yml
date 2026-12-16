@@ -1,6 +1,6 @@
 name: Teste de compra de ponta a ponta (nuvem de verdade)
 
-# 21/11/2026 (NUVEM; dono: "Faça 1 e 2"): faz o caminho de uma cliente — reservar, pedir, conferir, pagar por PIX (aviso do robô simulado),
+# 21/11/2026 (COFRE; dono: "Faça 1 e 2"): faz o caminho de uma cliente — reservar, pedir, conferir, pagar por PIX (aviso do robô simulado),
 # token — e confere cada etapa; no fim apaga tudo o que criou. Só quando chamado (botão "Run workflow" ou gh api ... dispatches).
 # O celular do dono recebe o aviso "Novo pedido … Teste automático (robô)".
 on:

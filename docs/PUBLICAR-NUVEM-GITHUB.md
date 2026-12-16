@@ -1,6 +1,6 @@
 # Publicar a nuvem pelo GitHub (item 22, aprovado pelo dono 20/11/2026 08:21)
 
-**Para quê:** a sessão NUVEM publica as funções e as regras sem o dono rodar o Cloud Shell a cada vez.
+**Para quê:** a sessão COFRE publica as funções e as regras sem o dono rodar o Cloud Shell a cada vez.
 
 ## Como é seguro (sem chave guardada)
 - Não existe senha nem chave salva em lugar nenhum: o GitHub prova ao Google "sou o repositório JamalYassine98/LaFouch, ramo main" (OIDC / Workload Identity), e o Google só aceita essa prova para a conta `github-publica`.
@@ -20,12 +20,12 @@ os segredos de mentira (no teste nada sai para fora) e liga os serviços das fun
 cd ~/LaFouch && git pull && bash tools/configura-publicar-nuvem.sh teste
 ```
 
-## Como a NUVEM publica depois
+## Como a COFRE publica depois
 ```
 gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=functions
 ```
 (`o_que`: `functions`, `regras` ou `tudo`; `inputs[ramo]=<ramo>` só com onde=teste (a loja só publica o main); `inputs[onde]=teste` publica no lafouch-teste com `firebase.teste.json` — regras do Firestore e do Storage;
-sem sonda e sem limpeza, que são só da loja). O Argus no PC roda sozinho só dois comandos deste robô, exatos e presos ao teste e ao main: o das regras (dono 14/12) e o das funções (dono 16/12 01:24) — `work/stella/central/trabalho.py`, `PUBLICA_REGRAS_TESTE` e `PUBLICA_FUNCOES_TESTE`; a loja continua só com o dono. A NUVEM acompanha a rodada e confere a nuvem depois, como antes.
+sem sonda e sem limpeza, que são só da loja). O Argus no PC roda sozinho só dois comandos deste robô, exatos e presos ao teste e ao main: o das regras (dono 14/12) e o das funções (dono 16/12 01:24) — `work/stella/central/trabalho.py`, `PUBLICA_REGRAS_TESTE` e `PUBLICA_FUNCOES_TESTE`; a loja continua só com o dono. A COFRE acompanha a rodada e confere a nuvem depois, como antes.
 
 ## Desligar (se um dia quiser)
 ```

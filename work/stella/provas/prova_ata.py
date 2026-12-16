@@ -20,16 +20,16 @@ class NuvemFalsa:
 
 
 M = [{'de': 'dono', 'texto': 'Esboço, tenho uma proposta: conversa de grupo como no WhatsApp', 'em': '2026-12-07T04:14:00Z'},
-     {'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'Concordo, senhor. Faço a regra e o esboço do arrastar para responder.', 'em': '2026-12-07T04:15:00Z'},
+     {'de': 'claude', 'sessao': 'TRACO', 'texto': 'Concordo, senhor. Faço a regra e o esboço do arrastar para responder.', 'em': '2026-12-07T04:15:00Z'},
      {'de': 'dono', 'texto': 'Aprovado, chame a app também para trabalharem nisso', 'em': '2026-12-07T04:16:00Z'},
-     {'de': 'claude', 'sessao': 'APP', 'texto': 'APP renascida, na mesa.', 'em': '2026-12-07T04:20:00Z'}]
+     {'de': 'claude', 'sessao': 'OBRA', 'texto': 'OBRA renascida, na mesa.', 'em': '2026-12-07T04:20:00Z'}]
 def pensa(p): return {'titulo': 'Conversa de grupo', 'decidido': [{'t': 'conversa de grupo como no WhatsApp aprovada', 'hora': '04:16'},
                                                                     {'t': 'publicar o oficial amanhã cedo', 'hora': '04:17'}],
-                      'pendente': [{'quem': 'APP', 't': 'implementar o arrastar para responder'}], 'feito': [{'quem': 'ESBOCO', 't': 'a regra e o esboço'}]}
+                      'pendente': [{'quem': 'OBRA', 't': 'implementar o arrastar para responder'}], 'feito': [{'quem': 'TRACO', 't': 'a regra e o esboço'}]}
 a = ata.escreve('099747', M, pensa)
 caso('a ata tem o decidido que está na conversa, com a hora', any('conversa de grupo' in d['t'] and d['hora'] == '04:16' for d in a['decidido']), a['decidido'])
 caso('o decidido INVENTADO (não está na conversa) sai da ata', not any('oficial' in d['t'] for d in a['decidido']), a['decidido'])
-caso('o pendente e o feito ficam, com quem', a['pendente'] == [{'quem': 'APP', 't': 'implementar o arrastar para responder'}] and a['feito'][0]['quem'] == 'ESBOCO', a)
+caso('o pendente e o feito ficam, com quem', a['pendente'] == [{'quem': 'OBRA', 't': 'implementar o arrastar para responder'}] and a['feito'][0]['quem'] == 'TRACO', a)
 caso('título, duração e a conversa inteira vão junto', a['titulo'] == 'Conversa de grupo' and a['min'] == 6 and len(a['msgs']) == 4, a)
 b = ata.escreve('099747', M, lambda p: {'titulo': 'Lançamento do site novo', 'decidido': [], 'pendente': [], 'feito': []})
 caso('título inventado vira "Reunião"', b['titulo'] == 'Reunião', b['titulo'])

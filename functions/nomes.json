@@ -1,12 +1,12 @@
 {
  "sala": [
-  "ESBOCO",
-  "APP",
-  "SITE",
-  "NUVEM",
-  "PC",
+  "TRACO",
+  "OBRA",
+  "VITRINE",
+  "COFRE",
+  "OFICINA",
   "RETRATOS",
-  "IDEIAS",
+  "ARAUTO",
   "CLAUDINHO",
   "ARGUS",
   "SEMP",
@@ -16,13 +16,13 @@
   "LAULINET"
  ],
  "olhos": [
-  "ESBOCO",
-  "APP",
-  "SITE",
-  "NUVEM",
-  "PC",
+  "TRACO",
+  "OBRA",
+  "VITRINE",
+  "COFRE",
+  "OFICINA",
   "RETRATOS",
-  "IDEIAS",
-  "AJUDANTE"
+  "ARAUTO",
+  "ATALHO"
  ]
 }

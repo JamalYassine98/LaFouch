@@ -308,7 +308,7 @@ if S:
         def sala(s): return {'estado': s.estado, 'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 120))}
         def fala(s, texto): s.ditas.append(texto)
         def mensagens(s): return list(s.msgs)
-        def manda(s, n, ordem):   # a regra da sala de verdade (NUVEM 05/12): ARGUS-0001…9999, inteiro, nunca repetido → senão 403
+        def manda(s, n, ordem):   # a regra da sala de verdade (COFRE 05/12): ARGUS-0001…9999, inteiro, nunca repetido → senão 403
             if not (isinstance(n, int) and 1 <= n <= 9999) or n in s.usados: raise SystemExit('sala: 403 ordem ARGUS-%s' % n)
             s.usados.add(n); s.n = n
         def resposta(s, n): return {'tela': 'voz', 'coleta': {'pecas': [{'texto': 'Vozes', 'caixa': [24, 66, 80, 30]}, {'texto': 'procurando o PC…', 'caixa': [24, 265, 200, 20]}]}}
@@ -318,7 +318,7 @@ if S:
     def dorme(_s):
         voltas.append(1)
         if len(voltas) == 2: sf.msgs.append({'de': 'dono', 'texto': 'Argus, está me ouvindo?', 'em': '2026-12-05T15:00:01.000Z'})
-        if len(voltas) == 3: sf.msgs.append({'de': 'claude', 'sessao': 'ESBOCO', 'texto': 'oi', 'em': '2026-12-05T15:00:02.000Z'})
+        if len(voltas) == 3: sf.msgs.append({'de': 'claude', 'sessao': 'TRACO', 'texto': 'oi', 'em': '2026-12-05T15:00:02.000Z'})
         if len(voltas) == 5: sf.estado = 'parada'
     FORA = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['a Stella fora do ar (prova)']}   # estes casos: a resposta de sempre
     V.vigia(sf, CX6, lambda t: None, dorme=dorme, pensa=FORA)

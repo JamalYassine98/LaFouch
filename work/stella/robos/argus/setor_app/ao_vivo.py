@@ -114,7 +114,7 @@ def partes(texto, n=500):
 
 class SalaNuvem:
     """A sala no Firestore do teste. base = o endereço do Firestore (o emulador: http://127.0.0.1:8080)."""
-    def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None, sessao='ESBOCO'):
+    def __init__(self, codigo, base='https://firestore.googleapis.com', funcoes=None, sessao='TRACO'):
         # Fila 125 (dono 04/12 01:14): cada sessão entra na MESMA sala com o próprio login e a própria fila (ordens/<SESSÃO>-0001)
         self.codigo, self.base, self.sessao = codigo, base.rstrip('/'), sessao
         self.funcoes = funcoes or 'https://%s-%s.cloudfunctions.net' % (REGIAO, PROJETO)
@@ -138,7 +138,7 @@ class SalaNuvem:
             raise SystemExit('sala: %s %s → %d %s' % (metodo, url.split('/documents/')[-1], e.code, e.read()[:200]))
     def _doc(self, caminho): return '%s/v1/projects/%s/databases/(default)/documents/salas/%s%s' % (self.base, PROJETO, self.codigo, caminho)
     def entra(self, guarda=False):
-        """salaEntra (NUVEM 03/12 18:21): 200 {ok, sala, vence (ms), uid, token} · 403 {motivo:'codigo'} · 429 {motivo:'bloqueado'}.
+        """salaEntra (COFRE 03/12 18:21): 200 {ok, sala, vence (ms), uid, token} · 403 {motivo:'codigo'} · 429 {motivo:'bloqueado'}.
         O token é de login PERSONALIZADO: troca-se pelo de uso no login do Firebase com a chave pública de web do teste.
         UM CRACHÁ POR SESSÃO (Reunião parte 2): cada salaEntra abre uma geração nova e derruba a anterior — então, se o aparelho da
         sessão já entrou nesta sala (porta guardada nesta máquina), as ordens usam a MESMA porta; guarda=True = quem entra primeiro guarda."""
@@ -160,7 +160,7 @@ class SalaNuvem:
             if self.renova and (guarda or daqui): j = dict(j, renova=self.renova); guarda_porta(self.codigo, self.sessao, j)   # a porta desta máquina ganha o renovar
         self.vence = j.get('vence', 0) / 1000.0
         self.porta = j   # a resposta da porta (o crachá desta geração): o aparelho do Argus entra com ELA, sem abrir outra geração
-        # a faxina da mesa (NUVEM f128, dono 22:02) passa para a sala nova as ordens SEM resposta da anterior com o mesmo nome
+        # a faxina da mesa (COFRE f128, dono 22:02) passa para a sala nova as ordens SEM resposta da anterior com o mesmo nome
         # <SESSÃO>-nnnn: a numeração desta sessão continua depois da maior que já existe (nunca colide com uma ordem passada)
         j = self._pede('GET', self._doc('/ordens?pageSize=300')) or {}
         ns = [int(m.group(1)) for d in j.get('documents', []) for m in [re.match(re.escape(self.sessao) + r'-(\d+)$', d['name'].rsplit('/', 1)[-1])] if m]
@@ -261,7 +261,7 @@ def roda(sala, roteiro, espera=60, log=print):
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; ses = 'ESBOCO'
+    a = sys.argv[1:]; ses = 'TRACO'
     if '--sessao' in a: i = a.index('--sessao'); ses = a[i + 1].upper(); del a[i:i + 2]   # Fila 125: cada sessão com o próprio nome
     if not a or not a[0].isdigit() or len(a[0]) != 6: raise SystemExit('uso: ao_vivo.py <código de 6 números> --sessao <SUA SESSÃO> [roteiro.json | -]')
     sys.argv = [sys.argv[0]] + a

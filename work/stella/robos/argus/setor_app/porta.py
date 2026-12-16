@@ -129,7 +129,7 @@ def roda(modo='rapida', so_telas=None, pedido=None):
                 RD.etapa('mapa das telas (conferência inteligente, parte 1)', 'ok' if len(M) == len(apr) else 'aviso',
                          ['%d de %d telas no mapa → %s' % (len(M), len(apr), os.path.relpath(arq, R))] + ['sem mapa: %s' % pl['tela'] for pl in apr if pl['id'] not in M])
             # 3b o MAPA dos aprovados (docs/APP-MAPA.md §6): retrato com desvio D aberto guardou o erro de 26/11 — só AVISO aqui;
-            #    a diferença dela continua FALHA acima até a ESBOCO conferir com o esboço e regravar o retrato (dono 29/11 15:07)
+            #    a diferença dela continua FALHA acima até a TRACO conferir com o esboço e regravar o retrato (dono 29/11 15:07)
             av_m = mapa.avisos([x for x, _ in P], difs)
             RD.etapa('desvios abertos no mapa dos aprovados', 'aviso' if av_m else 'ok', av_m)
             REL = os.path.join('/tmp/argus/relatorio', 'app'); fotos = []   # relatório: foto marcada de cada tela diferente (hoje × retrato)

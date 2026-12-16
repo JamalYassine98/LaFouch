@@ -1,6 +1,6 @@
 # PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39; Central fatia 2, 05/12): conta à Central o estado do PC (stellaMaquinas/pc) e
 # atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho) e a CONVERSA. Esta ponte, dentro do plantão
-# do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da NUVEM 04/12 00:35, sem chave guardada: a prova de
+# do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da COFRE 04/12 00:35, sem chave guardada: a prova de
 # quem é vem do login do dono no gcloud do Windows) e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000); a VOZ de cada
 # resposta sai do estúdio (o banco de falas, stellaVozes/{robo}/…mp3). (Até 13/12 o celular também pedia vozes — voz_gera/voz_ensina, o
 # caminho do VOZ.bat com o Qwen e a voz antiga — saiu, dono 13/12 22:15: "pode deletar"; está em work/obsoletos/voz-antiga-13-12.)
@@ -205,7 +205,7 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
 
-# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da NUVEM): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
+# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da COFRE): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
 # (o molde da Stella, lugar.py: por robô, não só o Argus — dono 06/12 11:28); um Node por robô que tem corpo no PC (CORPO)
 # enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
 # manda o crachá novo a cada renovação e lê dele se o Argus está trabalhando na nuvem (a troca da mesa, B8). O estado mora dentro do
@@ -281,7 +281,7 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
 
 # OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: "cadê as outras sessões? não era que já não preciso mais chamar vocês na nuvem? o Claude
 # Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o Argus no PC de cada uma (central/trabalho.py, pelos créditos),
-# que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: NUVEM), ouve (mesa.py escuta) e responde (mesa.py
+# que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: COFRE), ouve (mesa.py escuta) e responde (mesa.py
 # diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
 # O OUVIDO DA MESA (dono 09/12 09:12, na mesa: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE: por que você não muda seus
 # modelos automaticamente?"). Antes, cada olho chamado era UM `claude -p` que passava 50 min escutando — sempre em Opus (a ordem dele
@@ -307,7 +307,7 @@ def sem_vocativo(t):
     """"PC, lista…" → "lista…" · "APP e Esboço, confere…" → "confere…": os nomes que abrem a frase não são o pedido (a escada lê o verbo do
     começo; o Intelecto lê o pedido). Os nomes são os da casa (os olhos com os nomes que se veem, os robôs), sem acento."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
-    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {a.lower() for a in casa.APELIDOS} | {'ajudante', 'todos', 'oi', 'e', 'y'}
+    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {'atalho', 'todos', 'oi', 'e', 'y'}
     while True:
         m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
         if not m or casa.sem_acento(m.group(1)).lower() not in nomes: return t

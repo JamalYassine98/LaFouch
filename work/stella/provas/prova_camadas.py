@@ -13,7 +13,7 @@ texto, faltam = camadas.resume_dia('08/12/2026', lambda p: {'topicos': ['a prime
 caso('cada tópico do resumo tem o LINK para a linha do bruto', '(L%d)' % i1 in texto and '(L%d)' % i2 in texto)
 caso('tópico sem link, ou com link para linha que não é do dia, NÃO entra', 'inventada' not in texto and 'link falso' not in texto)
 caso('NUNCA PERDE: as linhas que o resumo esqueceu entram inteiras, com o link', len(faltam) == len(B) - 2 and all('(L%d)' % i in texto for i in faltam), len(faltam))
-cad = open(L + '/work/stella/CADERNO.md', encoding='utf-8').read() + open(L + '/work/esbocos/FENIX-ESBOCO.md', encoding='utf-8').read()
+cad = open(L + '/work/stella/CADERNO.md', encoding='utf-8').read() + open(L + '/work/esbocos/FENIX-TRACO.md', encoding='utf-8').read()
 p = camadas.prova(cad)
 caso('o "onde estamos" de hoje (o caderno + a Fênix) guarda TODOS os fatos da prova da memória', all(p.values()), [k for k, v in p.items() if not v])
 import re

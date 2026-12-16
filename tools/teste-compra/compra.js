@@ -1,4 +1,4 @@
-// Teste de COMPRA de ponta a ponta na nuvem de verdade (21/11/2026, NUVEM; dono: "Faça 1 e 2").
+// Teste de COMPRA de ponta a ponta na nuvem de verdade (21/11/2026, COFRE; dono: "Faça 1 e 2").
 // Faz o caminho de uma cliente como o site faz — reservar → mandar o pedido pela porta "pedido" → a nuvem conferir e criar a ficha →
 // o "robô do banco" avisar o PIX com o valor exato → pago, peça segura, token de entrega → a cliente pedir o token com o telefone —
 // e confere cada etapa. No fim APAGA tudo o que criou (pedido, ficha, reserva, token, marca do e-mail) e solta a peça.

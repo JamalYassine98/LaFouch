@@ -29,7 +29,7 @@ def onde(mod, nuvem):   # onde o cérebro guarda, rodando no PC (casa) ou no cor
 # 1 · o pensar
 caso('o mesmo código pensa nos dois corpos (vigia.atende → pede_stella → escada)',
      bool(linhas('work/stella/central/lugar.py', r'corpo\.vigia\(')) and bool(linhas('work/stella/central/ponte_stella.py', r'vigia\.atende\(')))
-# as chaves vêm do COFRE do teste (Secret Manager): o laço das chaves e o --set-secrets do trabalho (NUVEM 07/12)
+# as chaves vêm do COFRE do teste (Secret Manager): o laço das chaves e o --set-secrets do trabalho (COFRE 07/12)
 env = ''.join(linhas('work/stella/central/nuvem/sobe.sh', r'set-env-vars|for PAR in')) if linhas('work/stella/central/nuvem/sobe.sh', r'--set-secrets') else ''
 caso('a nuvem tem a chave do Groq (a escada grátis pensa com o PC desligado)', 'GROQ' in env,
      'o trabalho stella-mesa só recebe STELLA_RTDB: sem a chave a escada pula o Groq')

@@ -1,7 +1,7 @@
 # Nuvem (functions/) — como funciona
 
-Atualizado em 20/11/2026 pela sessão NUVEM · implementa (estado e pendências: 24/11). Quem mexe aqui é só a NUVEM (CLAUDE.md 1b).
-Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow; o dono pode rodar no PC).
+Atualizado em 20/11/2026 pela sessão COFRE · implementa (estado e pendências: 24/11). Quem mexe aqui é só a COFRE (CLAUDE.md 1b).
+Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow; o dono pode rodar no PC).
 
 > Onde parei (troca de conta 29/11): `work/nuvem/CONTINUAR-AQUI.md`. Também: app Android com.lafouch.app.teste no lafouch-teste (`app-android-teste.yml`, segredo GOOGLE_SERVICES_JSON_TESTE).
 
@@ -77,9 +77,9 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   (o passo "Qual projeto" é o único lugar que escolhe projeto, ponte e conta; loja é o padrão e não mudou). Prova: `teste-publicar-teste.js`.
 - Pacote do cupom NO TESTE (dono 28/11 18:17): ramo `nuvem/pacote-teste` (= pacote sobre o main, com o modo teste) publicado só no lafouch-teste
   (`publicar-nuvem.yml` com `ramo=` — outro ramo só no teste). Prova na nuvem do teste: workflow `teste-cupom.yml` → `tools/teste-cupom/cupom.js`
-  (emite, tenta burlar, simula o dia 7, roda o diário e confere saidas/; apaga tudo no fim). Loja real: só com OK ESBOCO e ordem do dono.
+  (emite, tenta burlar, simula o dia 7, roda o diário e confere saidas/; apaga tudo no fim). Loja real: só com OK TRACO e ordem do dono.
 - Configurar o teste sem o dono: depois da última rodada no Cloud Shell (18:25), a conta de publicação do TESTE ajusta as permissões do próprio
-  teste; a NUVEM roda `configurar-teste.yml`. Na loja real, nada mudou (lá só o dono).
+  teste; a COFRE roda `configurar-teste.yml`. Na loja real, nada mudou (lá só o dono).
 - Login anônimo (03/12, Fila 123): ligado SÓ no lafouch-teste pelo `configurar-teste.yml` (o LaFouch Teste entra anônimo: relatório e sala).
   Prova de fora `work/stella/robos/argus/setor_nuvem/login_anonimo.py`: o teste responde 200 e a loja real continua 400 ADMIN_ONLY_OPERATION.
   Ela roda no fim do configurar-teste e no Argus nuvem. TTL de `salas.vence` também é ligado ali.
@@ -104,15 +104,15 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `nuvem/pacote-cupom-24-11`. O `functions/` do main voltou a ser exatamente o que está publicado
   (último deploy: 4bbadb03, aviso da reserva suspeita). As notas abaixo sobre o pacote valem para o ramo.
 
-## Estado em 24/11/2026 (estudo da NUVEM)
+## Estado em 24/11/2026 (estudo da COFRE)
 - **Telefone completo (24/11, não publicado):** `fone.js` é a regra única — o número inteiro com o país (595…/55…/54…); cupons,
   compradores, VIP, limite de pedido por telefone e o token de entrega usam ela (antes: 9 ou 6 últimos dígitos, BR e PY podiam coincidir).
   Prova: `teste-fone.js` (trava: nenhuma parte compara pelos últimos dígitos).
 - Última publicação: 22/11 15:22 (03ff0f79, reserva suspeita parte 1). Vigia diário ok (23/11: portas ok, 0 erros em 24 h).
 - Testes: 25 arquivos `functions/teste-*.js`, todos ok aqui; o `teste-portas` só roda com `npm install` (precisa do `@simplewebauthn/server`), o GitHub roda antes de publicar.
-- **Pendências da NUVEM, em ordem:**
+- **Pendências da COFRE, em ordem:**
   1. ~~Reserva suspeita parte 2 (notificação)~~ — feito 24/11.
-  2. Cupom — parte da LOJA pronta 24/11 (NÃO publicada; espera a APP + OK ESBOCO): `emitir px` (caixa, só o dono) exige `venda`, `total`
+  2. Cupom — parte da LOJA pronta 24/11 (NÃO publicada; espera a OBRA + OK TRACO): `emitir px` (caixa, só o dono) exige `venda`, `total`
      e o E-MAIL da cliente; regra LOJA (≥ G$ 150.000, 10%, começa em 7 dias, vale 90); um por vez por e-mail decidido em transação
      (`cupomVez/`); o e-mail sai no dia em que começa (`avisaLoja` no diário; falhou = pendente + aviso, nunca duas vezes);
      `lojaDesfaz` cancela o cartão da venda desfeita (usado = aviso). No SITE, cartão pessoal (px, fiel, pe, vip, ani) só vale para a conta
@@ -151,7 +151,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
     `{robo (quem gravou por último), linhas (uma linha JSON por linha, ≤ 900 mil letras)}`; qualquer crachá da Stella lê e grava (um cérebro
     só para os seis); o dono lê e apaga. Quem usa: work/stella/cerebro/guarda.py.
   - `stellaMaquinas/{pc|nuvem}`: sinal de vida, o que está fazendo, saúde e `olhos?` (Fila 145, 08/12):
-    um mapa por sessão da câmera (ESBOCO, APP, SITE, NUVEM, PC, RETRATOS = a PLANTAS, IDEIAS, AJUDANTE), cada um
+    um mapa por sessão da câmera (TRACO, OBRA, VITRINE, COFRE, OFICINA, RETRATOS = a PLANTAS, ARAUTO, ATALHO), cada um
     {faz? ≤ 80, tela? [a-z0-9] ≤ 20, nome? ≤ 40, passo? e de? inteiros 0–99, estado? construindo|testando|pronto}. O PC substitui o
     documento inteiro: `olhos` vai junto em toda escrita.
   - `stellaEstudos`: o resultado de cada estudo; só cria.
@@ -267,4 +267,4 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
   `gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/conferir-nuvem.yml/dispatches -f ref=main`
 - **Teste de compra de ponta a ponta** (workflow "Teste de compra…", tools/teste-compra/compra.js; só quando chamado): reservar → pedido pela porta → ficha com o valor exato → PIX do robô simulado → pago, peça segura, token no lugar fechado → token pelo telefone (errado recusado) → aviso repetido = 1 → apaga tudo. O celular do dono recebe o aviso "Novo pedido … Teste automático (robô)".
   `gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/teste-compra.yml/dispatches -f ref=main`
-- **Vigia diário** (workflow "Vigia diário da nuvem", tools/vigia-nuvem.sh; 06:37 no Paraguai): sonda, erros das funções nas últimas 24 h e selo de ontem → recado VIGIA → NUVEM no status.
+- **Vigia diário** (workflow "Vigia diário da nuvem", tools/vigia-nuvem.sh; 06:37 no Paraguai): sonda, erros das funções nas últimas 24 h e selo de ontem → recado VIGIA → COFRE no status.

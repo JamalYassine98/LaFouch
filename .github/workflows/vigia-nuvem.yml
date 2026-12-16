@@ -1,8 +1,8 @@
 name: Vigia diário da nuvem
 
-# 21/11/2026 (NUVEM; dono: "Faça 1 e 2" — rodada agendada autorizada; repositório público = sem custo no GitHub).
+# 21/11/2026 (COFRE; dono: "Faça 1 e 2" — rodada agendada autorizada; repositório público = sem custo no GitHub).
 # Uma vez por dia, de manhã no Paraguai: sonda das portas no ar, erros das funções nas últimas 24 h e selo do App Check de ontem.
-# Só lê; o resumo vai como recado VIGIA → NUVEM no status. Também pode ser chamado pelo botão "Run workflow".
+# Só lê; o resumo vai como recado VIGIA → COFRE no status. Também pode ser chamado pelo botão "Run workflow".
 on:
   schedule:
     - cron: '37 9 * * *' # 06:37 no Paraguai
@@ -33,4 +33,4 @@ jobs:
       - name: Recado no status
         run: |
           git config user.name "vigia-nuvem"; git config user.email "vigia@users.noreply.github.com"
-          LF_RAIZ="$GITHUB_WORKSPACE" python3 tools/status.py recado VIGIA NUVEM "Vigia $(TZ=America/Asuncion date '+%d/%m %H:%M'): $(tr '\n' ' ' < /tmp/vigia.txt | cut -c1-1500)"
+          LF_RAIZ="$GITHUB_WORKSPACE" python3 tools/status.py recado VIGIA COFRE "Vigia $(TZ=America/Asuncion date '+%d/%m %H:%M'): $(tr '\n' ' ' < /tmp/vigia.txt | cut -c1-1500)"

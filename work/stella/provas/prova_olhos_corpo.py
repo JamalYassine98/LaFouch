@@ -31,12 +31,12 @@ ok('cada olho na porta dele (dois trabalhando não se derrubam)', len({aparelho.
 
 # a sessão do PC (outro processo) pela pasta: olho.py → atende_pasta → pede
 d = tempfile.mkdtemp(); para = threading.Event()
-ok('sem a ponte atendendo, o olho.py diz que falta o aparelho (nunca finge)', 'não está atendendo' in olho.manda('APP', {'faz': 'olha'}, 2, d))
+ok('sem a ponte atendendo, o olho.py diz que falta o aparelho (nunca finge)', 'não está atendendo' in olho.manda('OBRA', {'faz': 'olha'}, 2, d))
 threading.Thread(target=aparelho.atende_pasta, kwargs={'log': lambda t: None, 'pasta': d, 'para': para}, daemon=True).start(); time.sleep(0.8)
 res = {}
 def um(q): res[q] = olho.manda(q, {'faz': 'confere', 'tela': 'Ajustes'}, 20, d)
-T = [threading.Thread(target=um, args=(q,)) for q in ('APP', 'SITE', 'ESBOCO')]; [t.start() for t in T]; [t.join() for t in T]
-ok('a sessão do PC manda pela pasta e os olhos trabalham AO MESMO TEMPO, cada um no seu aparelho', res == {q: 'conferi Ajustes' for q in ('APP', 'SITE', 'ESBOCO')}, res)
+T = [threading.Thread(target=um, args=(q,)) for q in ('OBRA', 'VITRINE', 'TRACO')]; [t.start() for t in T]; [t.join() for t in T]
+ok('a sessão do PC manda pela pasta e os olhos trabalham AO MESMO TEMPO, cada um no seu aparelho', res == {q: 'conferi Ajustes' for q in ('OBRA', 'VITRINE', 'TRACO')}, res)
 ok('olho desconhecido é recusado', 'desconhecido' in str(olho.manda('FULANO', {'faz': 'olha'}, 5, d)))
 ok('a pasta fica limpa (nenhum pedido nem resposta sobrando)', not [f for f in os.listdir(d) if f != 'vivo'], os.listdir(d))
 para.set()

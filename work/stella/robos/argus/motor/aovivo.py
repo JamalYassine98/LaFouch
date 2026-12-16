@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · AO VIVO da Sala (Sala do Argus parte 2, dono 03/12 15:36): a rodada que o Argus faz aparece no LaFouch Teste.
 # Quem LÊ é o app de teste (src/89b-sala-argus-vivo.js, montável work/esbocos/sala-argus-2). Este arquivo é quem ESCREVE,
-# num lugar só, com o formato da NUVEM (recado 03/12 15:10, ramo nuvem/argus-vivo):
+# num lugar só, com o formato da COFRE (recado 03/12 15:10, ramo nuvem/argus-vivo):
 #   Firestore stellaArgus/{app|site|cam} — um documento por frente, sempre substituído, no máximo 1 vez a cada 2 s
 #   Storage   stellaArgus/{que}/{n}-agora.jpg (a tela de cada olho) · 0-agora.jpg e 0-aprovado.jpg (as fotos do aviso)
 # Só o crachá do Argus escreve (stellaPasse: o login do Google do PC prova quem é, sem chave no projeto — regra 22); só o dono lê.
@@ -302,6 +302,6 @@ def camera(retrato, olho='RETRATOS', T=None, que='app', log=print):
 
 
 def _n_do_olho(olho):
-    """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: ESBOCO, APP, SITE, NUVEM, PC, RETRATOS, IDEIAS, AJUDANTE) — 1 a 8"""
+    """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: TRACO, OBRA, VITRINE, COFRE, OFICINA, RETRATOS, ARAUTO, ATALHO) — 1 a 8"""
     L = casa.OLHOS_TODOS
     return L.index(olho) + 1 if olho in L else 1

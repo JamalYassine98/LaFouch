@@ -1,4 +1,4 @@
-# Problemas de animação — SITE e APP (15/11/2026, S330)
+# Problemas de animação — VITRINE e OBRA (15/11/2026, S330)
 
 Medido por programa nas telas reais (simulador). NADA foi implementado: tudo aqui espera a palavra **implementar**.
 

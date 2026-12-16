@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Diagnóstico da MESA no lafouch-teste (NUVEM, 06/12): SÓ LÊ. Mostra os pedidos sala_entra que ainda valem, a sala de cada um,
+# Diagnóstico da MESA no lafouch-teste (COFRE, 06/12): SÓ LÊ. Mostra os pedidos sala_entra que ainda valem, a sala de cada um,
 # os marcos da stellaMesa e a presença ao vivo. O código da sala aparece mascarado (só os 2 últimos números).
 import json, os, sys, time, urllib.request
 T = os.environ['GOOGLE_TOKEN']; P = 'lafouch-teste'

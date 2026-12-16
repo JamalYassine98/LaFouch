@@ -42,7 +42,7 @@ for R in roles/cloudfunctions.admin roles/run.admin roles/iam.serviceAccountUser
          roles/serviceusage.serviceUsageConsumer; do papel "$SA" "$R"; done
 [ "$ONDE" = teste ] && papel "$SA" roles/firebasestorage.admin   # no teste o GitHub publica também as regras do Storage
 # só no TESTE (dono 28/11 18:25: "como faço para não precisar rodar no Cloud Shell?"): a conta de publicação ajusta as permissões do
-# próprio projeto de teste, então a NUVEM roda este script pelo GitHub (configurar-teste.yml). Na loja real, nunca.
+# próprio projeto de teste, então a COFRE roda este script pelo GitHub (configurar-teste.yml). Na loja real, nunca.
 if [ "$ONDE" = teste ]; then
   for R in roles/resourcemanager.projectIamAdmin roles/iam.serviceAccountAdmin roles/serviceusage.serviceUsageAdmin roles/secretmanager.admin \
            roles/iam.workloadIdentityPoolAdmin roles/datastore.owner roles/firebaseauth.admin roles/firebase.admin roles/firebasehosting.admin; do papel "$SA" "$R"; done
@@ -145,10 +145,10 @@ liga() {
   tenta gcloud iam service-accounts add-iam-policy-binding "$1@$P.iam.gserviceaccount.com" --role=roles/iam.workloadIdentityUser \
     --member="principalSet://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/github/attribute.repository/$REPO" -q \
     && echo "ok  o GitHub (só esse repositório) pode usar a conta $1" \
-    || { echo "ERRO: não deu para ligar o GitHub à conta $1. Mande a foto desta tela para a sessão NUVEM."; exit 1; }
+    || { echo "ERRO: não deu para ligar o GitHub à conta $1. Mande a foto desta tela para a sessão COFRE."; exit 1; }
 }
 liga github-publica
 [ "$ONDE" = teste ] && liga github-le
-[ "$FALHOU" = 1 ] && { echo; echo "ERRO: algum papel não foi dado (veja o FALTA acima). Mande a foto desta tela para a sessão NUVEM."; exit 1; }
+[ "$FALHOU" = 1 ] && { echo; echo "ERRO: algum papel não foi dado (veja o FALTA acima). Mande a foto desta tela para a sessão COFRE."; exit 1; }
 echo
-echo "PRONTO. Avise a sessão NUVEM: 'configurei $ONDE, número $N'."
+echo "PRONTO. Avise a sessão COFRE: 'configurei $ONDE, número $N'."

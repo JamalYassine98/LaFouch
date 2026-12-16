@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# ARGUS · prova da trava da VERSÃO montada (D00, ESBOCO 29/11). Numa cópia do projeto em /tmp: montada certa = ok;
+# ARGUS · prova da trava da VERSÃO montada (D00, TRACO 29/11). Numa cópia do projeto em /tmp: montada certa = ok;
 # número subido sem montar (o erro do v641) = visto; nome diferente = visto. O main de verdade só é lido.
 import os, sys, shutil, subprocess, tempfile, re, json
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz(); sys.path.insert(0, os.path.join(A, 'setor_app'))

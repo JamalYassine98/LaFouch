@@ -67,7 +67,7 @@ RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e s
     }
 """
 
-# Argus AO VIVO na Sala do celular (03/12, parte 2 da Sala; ESBOCO): a porta do Argus escreve o estado da rodada a cada passo,
+# Argus AO VIVO na Sala do celular (03/12, parte 2 da Sala; TRACO): a porta do Argus escreve o estado da rodada a cada passo,
 # num documento por frente (app | site | cam), sempre substituído; só o dono lê. Quem escreve: o crachá do Argus (stellaPasse:
 # PC ou nuvem), sem chave no projeto (regra 22). O formato é o S.argusRodada que o app espera.
 ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
@@ -129,7 +129,7 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
 """
-SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da ESBOCO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {

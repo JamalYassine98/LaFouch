@@ -38,7 +38,7 @@ def escreve(codigo, mensagens, pensa=None):
     p = ('Você é a STELLA, a secretária da mesa de reunião do dono da loja LaFouch. Escreva a ATA desta reunião, só com o que está na '
          'conversa abaixo — nada inventado. Responda SÓ com JSON: {"titulo": "<até 6 palavras: o assunto principal>", '
          '"decidido": [{"t": "<o que o dono aprovou ou decidiu, curto>", "hora": "HH:MM"}], '
-         '"pendente": [{"quem": "<APP|NUVEM|SITE|PC|ESBOCO|Argus|Senhor>", "t": "<o que ficou para fazer>"}], '
+         '"pendente": [{"quem": "<OBRA|COFRE|VITRINE|OFICINA|TRACO|Argus|Senhor>", "t": "<o que ficou para fazer>"}], '
          '"feito": [{"quem": "<quem>", "t": "<o que essa pessoa fez na reunião>"}]}. Use as palavras da conversa.\n\nA CONVERSA:\n' + conversa)
     try: j = (pensa or _pensa_padrao)(p) or {}
     except Exception: j = {}

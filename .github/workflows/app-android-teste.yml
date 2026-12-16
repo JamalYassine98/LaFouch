@@ -1,6 +1,6 @@
 name: App Android do projeto de teste
 
-# 28/11/2026 (NUVEM; dono 23:17): cria no lafouch-teste (só nele) o app Android com.lafouch.app.teste, se ainda não existe,
+# 28/11/2026 (COFRE; dono 23:17): cria no lafouch-teste (só nele) o app Android com.lafouch.app.teste, se ainda não existe,
 # e entrega o google-services.json dele como artefato (o dono guarda no segredo GOOGLE_SERVICES_JSON_TESTE). Só quando chamado.
 on:
   workflow_dispatch:

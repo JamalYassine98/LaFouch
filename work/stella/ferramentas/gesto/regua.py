@@ -1,4 +1,4 @@
-"""RÉGUA DA ANIMAÇÃO (ESBOCO 03/12, dono 15:35: "rico em animações, sem deformações, sem serrilhados, com riqueza de detalhes quase no
+"""RÉGUA DA ANIMAÇÃO (TRACO 03/12, dono 15:35: "rico em animações, sem deformações, sem serrilhados, com riqueza de detalhes quase no
 nível do Google Flow"). Mede um vídeo de gesto com NÚMEROS — o mesmo jeito para a ferramenta da casa e para o Flow — e compara:
   deformação  · o rosto muda de forma? Os pontos firmes do rosto (contorno, testa, nariz) alinhados ao retrato a cada quadro;
                 sobra = quanto a forma mudou, em % da distância entre os olhos (0 = forma igual; a boca e os olhos não contam).

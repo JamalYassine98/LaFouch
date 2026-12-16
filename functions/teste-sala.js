@@ -29,28 +29,28 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   const T = 1_000_000_000_000, H = require('./sala').DURA /* a sala esquecida: 30 dias parada (até 15/12: 1 h) */;
   // certo
   let db = nuvem({ '123456': { estado: 'esperando', criada: T } });
-  const r = await Sala.entra(db.io, { codigo: '123 456', sessao: 'esboco' }, T);
-  ok(r.ok && r.sala === '123456' && r.vence === T + H && r.token === 'tok-sala-123456-ESBOCO' && r.sessao === 'ESBOCO', 'código certo: entra e devolve { token, vence } (contrato da sala)');
-  ok(db.tokens[0].claims.sala === '123456' && db.tokens[0].claims.sessao === 'ESBOCO' && db.tokens[0].claims.ger === 1 && Object.keys(db.tokens[0].claims).length === 3, 'o login leva só sala, sessao e ger — sem hora para acabar (mesa sem prazo, dono 06/12 23:40)');
+  const r = await Sala.entra(db.io, { codigo: '123 456', sessao: 'traco' }, T);
+  ok(r.ok && r.sala === '123456' && r.vence === T + H && r.token === 'tok-sala-123456-TRACO' && r.sessao === 'TRACO', 'código certo: entra e devolve { token, vence } (contrato da sala)');
+  ok(db.tokens[0].claims.sala === '123456' && db.tokens[0].claims.sessao === 'TRACO' && db.tokens[0].claims.ger === 1 && Object.keys(db.tokens[0].claims).length === 3, 'o login leva só sala, sessao e ger — sem hora para acabar (mesa sem prazo, dono 06/12 23:40)');
   ok(db.salas['123456'].estado === 'ligada', 'a sala fica "ligada"');
-  const r3 = await Sala.entra(db.io, { codigo: '123456', sessao: 'APP' }, T + 1);
-  ok(r3.ok && db.salas['123456'].sessoes.APP === 1 && db.salas['123456'].sessoes.ESBOCO === 1, 'sala já ligada: OUTRA sessão entra com o próprio login (Fila 125)');
-  const r4 = await Sala.entra(db.io, { codigo: '123456', sessao: 'ESBOCO' }, T + 2);
-  ok(r4.ok && db.salas['123456'].sessoes.ESBOCO === 2 && db.tokens[2].claims.ger === 2, 'a mesma sessão entra de novo: o login novo troca o velho (geração 2)');
+  const r3 = await Sala.entra(db.io, { codigo: '123456', sessao: 'OBRA' }, T + 1);
+  ok(r3.ok && db.salas['123456'].sessoes.OBRA === 1 && db.salas['123456'].sessoes.TRACO === 1, 'sala já ligada: OUTRA sessão entra com o próprio login (Fila 125)');
+  const r4 = await Sala.entra(db.io, { codigo: '123456', sessao: 'TRACO' }, T + 2);
+  ok(r4.ok && db.salas['123456'].sessoes.TRACO === 2 && db.tokens[2].claims.ger === 2, 'a mesma sessão entra de novo: o login novo troca o velho (geração 2)');
   ok(await falha(Sala.entra(db.io, { codigo: '123456', sessao: 'CHATGPT' }, T + 3)) === 'sessao' && db.erros.length === 0, 'sessão fora da lista: recusada (400), sem contar como erro de código');
   // errados
   db = nuvem({ '111111': { estado: 'esperando', criada: T - H } , '222222': { estado: 'parada', criada: T } });
-  ok(await falha(Sala.entra(db.io, { codigo: '111111', sessao: 'APP' }, T)) === 'codigo', 'sala vencida não abre');
-  ok(await falha(Sala.entra(db.io, { codigo: '222222', sessao: 'APP' }, T)) === 'codigo', 'sala parada não abre');
-  ok(await falha(Sala.entra(db.io, { codigo: '999999', sessao: 'APP' }, T)) === 'codigo', 'código que não existe não abre');
-  ok(await falha(Sala.entra(db.io, { codigo: '../x', sessao: 'APP' }, T)) === 'codigo' && await falha(Sala.entra(db.io, { sessao: 'APP' }, T)) === 'codigo', 'código fora do formato (6 números) nem é procurado');
+  ok(await falha(Sala.entra(db.io, { codigo: '111111', sessao: 'OBRA' }, T)) === 'codigo', 'sala vencida não abre');
+  ok(await falha(Sala.entra(db.io, { codigo: '222222', sessao: 'OBRA' }, T)) === 'codigo', 'sala parada não abre');
+  ok(await falha(Sala.entra(db.io, { codigo: '999999', sessao: 'OBRA' }, T)) === 'codigo', 'código que não existe não abre');
+  ok(await falha(Sala.entra(db.io, { codigo: '../x', sessao: 'OBRA' }, T)) === 'codigo' && await falha(Sala.entra(db.io, { sessao: 'OBRA' }, T)) === 'codigo', 'código fora do formato (6 números) nem é procurado');
   ok(db.erros.length === 5 && db.tokens.length === 0, 'cada erro fica gravado; nenhum login foi dado');
   // bloqueio
   db = nuvem({ '123456': { estado: 'esperando', criada: T } });
-  for (let i = 0; i < 5; i++) await falha(Sala.entra(db.io, { codigo: '000000', sessao: 'APP' }, T + i * 1000));
-  ok(await falha(Sala.entra(db.io, { codigo: '123456', sessao: 'APP' }, T + 6000)) === 'bloqueado', '5 erros em 10 min: bloqueia — nem o código certo entra');
+  for (let i = 0; i < 5; i++) await falha(Sala.entra(db.io, { codigo: '000000', sessao: 'OBRA' }, T + i * 1000));
+  ok(await falha(Sala.entra(db.io, { codigo: '123456', sessao: 'OBRA' }, T + 6000)) === 'bloqueado', '5 erros em 10 min: bloqueia — nem o código certo entra');
   ok(db.salas['123456'].estado === 'esperando' && db.tokens.length === 0, 'bloqueado: a sala não liga e nenhum login sai');
-  const r2 = await Sala.entra(db.io, { codigo: '123456', sessao: 'APP' }, T + 4000 + 10 * 60e3 + 1);
+  const r2 = await Sala.entra(db.io, { codigo: '123456', sessao: 'OBRA' }, T + 4000 + 10 * 60e3 + 1);
   ok(r2.ok && db.salas['123456'].estado === 'ligada', 'passados 10 min do 5º erro: desbloqueia');
   ok(Sala.BLOQUEIO.erros === 5 && Sala.BLOQUEIO.janelaMin === 10 && Sala.DURA === H && JSON.stringify(Sala.SESSOES) === JSON.stringify(require('./nomes.json').sala) && Sala.SESSOES.length === 14 && Sala.SESSOES.includes('CLAUDINHO') && Sala.SESSOES.includes('ARGUS')
     && !/SESSOES = \[/.test(require('fs').readFileSync(__dirname + '/sala.js', 'utf8'))   // a lista não é mais escrita à mão: vem da casa (functions/nomes.json, gerado e travado por tools/regras-teste.py --conferir)
@@ -60,13 +60,13 @@ const falha = async (p) => { try { await p; return null; } catch (e) { return e.
   db = nuvem({ '888888': { estado: 'esperando', criada: T } }); const abriu = [];
   db.io.abriu = async (c) => { abriu.push(c); throw new Error('falhou de propósito'); };
   const e1 = await Sala.entra(db.io, { codigo: '888888', sessao: 'ARGUS' }, T + 1);
-  await Sala.entra(db.io, { codigo: '888888', sessao: 'APP' }, T + 2);
+  await Sala.entra(db.io, { codigo: '888888', sessao: 'OBRA' }, T + 2);
   ok(e1.ok && abriu.join() === '888888' && !('abriu' in e1), 'a 1ª entrada abre a mesa (faxina 1 vez); as seguintes não; erro na faxina não impede a entrada');
   // MESA SEM PRAZO (dono 06/12 23:40): a sala vive enquanto alguém mexe; fecha sozinha depois de 1 h parada
   db = nuvem({ '343434': { estado: 'ligada', criada: T - 6 * H, ativa: T - 59 * 60e3 } });
-  ok((await Sala.entra(db.io, { codigo: '343434', sessao: 'APP' }, T)).ok, 'sala aberta há 6 h, mexida há 59 min: ainda entra');
+  ok((await Sala.entra(db.io, { codigo: '343434', sessao: 'OBRA' }, T)).ok, 'sala aberta há 6 h, mexida há 59 min: ainda entra');
   db = nuvem({ '353535': { estado: 'ligada', criada: T - 2 * H, ativa: T - H } });
-  ok(await falha(Sala.entra(db.io, { codigo: '353535', sessao: 'APP' }, T)) === 'codigo', 'esquecida (parada pelo tempo todo de Sala.DURA): fechou');
+  ok(await falha(Sala.entra(db.io, { codigo: '353535', sessao: 'OBRA' }, T)) === 'codigo', 'esquecida (parada pelo tempo todo de Sala.DURA): fechou');
   const viva = { estado: 'ligada', criada: T - 3 * H, ativa: T - 2 * 60e3 };
   const rn = Sala.renova(viva, T);
   ok(rn && rn.ativa === T && rn.vence === T + H, 'atividade: a nuvem marca ativa = agora e vence = agora + DURA');

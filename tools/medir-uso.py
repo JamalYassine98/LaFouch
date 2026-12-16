@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mede o uso diário da nuvem da loja (Firestore e funções) nos últimos 7 dias — SÓ LÊ (NUVEM, 02/12/2026).
+"""Mede o uso diário da nuvem da loja (Firestore e funções) nos últimos 7 dias — SÓ LÊ (COFRE, 02/12/2026).
 
 Pedido do dono (02/12 11:43): saber quanto o app e o site JÁ usam do grátis por dia, antes da central da Stella.
 Lê as métricas do Google (Cloud Monitoring) com o login que já estiver ativo (gcloud). Nada muda na nuvem.

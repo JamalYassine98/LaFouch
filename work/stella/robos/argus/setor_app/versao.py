@@ -1,4 +1,4 @@
-# ARGUS · setor App · a VERSÃO montada (D00, ESBOCO 29/11: o main v641 saiu com o app.js montado ANTES de subir o número —
+# ARGUS · setor App · a VERSÃO montada (D00, TRACO 29/11: o main v641 saiu com o app.js montado ANTES de subir o número —
 # app.js 640 × sw.js/version.json 641 —, e a atualização do APK recusava o arquivo para sempre). Um número, quatro lugares:
 # www/app.js (APP_BUILD/APP_NOME), www/sw.js (lafouch-vNNN), www/version.json (v/nome) e docs/novidades.json (build/nome),
 # e o `node build.js --check` tem de dizer que o app.js está em dia. Qualquer diferença trava o selo.

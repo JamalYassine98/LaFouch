@@ -12,7 +12,7 @@ for f in ('docs/MEMORIA-PROJETO.md', 'docs/FALTA-APROVAR-15-11.md'): open(os.pat
 g('add', '-A', c=W); g('commit', '-qm', 'base', c=W); g('push', '-q', 'origin', 'main', c=W)
 g('checkout', '-qb', 'ramo', c=W); open(os.path.join(W, 'codigo.txt'), 'w').write('novo\n')
 g('add', 'codigo.txt', c=W); g('commit', '-qm', 'commit do ramo', c=W)
-r = subprocess.run([sys.executable, os.path.join(W, 'tools', 'status.py'), 'fila', 'ESBOCO', '99-teste', 'estado'], env=dict(os.environ, LF_RAIZ=W), capture_output=True, text=True)
+r = subprocess.run([sys.executable, os.path.join(W, 'tools', 'status.py'), 'fila', 'TRACO', '99-teste', 'estado'], env=dict(os.environ, LF_RAIZ=W), capture_output=True, text=True)
 main = g('ls-tree', '-r', '--name-only', 'main', c=os.path.join(T, 'o.git')).stdout.split()
 ok = 'codigo.txt' not in main and 'docs/status/fila/99-teste.md' in main and g('log', '-1', '--format=%s', 'ramo', c=W).stdout.strip() == 'commit do ramo'
 print('ok — status no ramo não publica o ramo' if ok else 'FALHOU: ' + r.stdout + r.stderr + ' main=' + ' '.join(main)); sys.exit(0 if ok else 1)

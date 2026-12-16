@@ -29,7 +29,7 @@ caso('Stella sem certeza: fica o que as regras sabem ("Erro em Peças", "sem cau
 l3 = casos.le(C[1], lambda t: 1 / 0)
 caso('Stella fora do ar: não derruba (o mesmo de sem certeza)', l3['titulo'] == 'Erro em Peças')
 p = casos.pendencia(C[0], l)
-caso('a Pendência tem o que a Central e a tela do caso desenham (a hora no fuso do dono, 12/12)', p['robo'] == 'argus' and p['sub'] == '3 vezes desde %s' % casos._hora(C[0]['primeiro']) and p['grave'] and p['quem'] == 'APP' and p['onde'].startswith('Vendas'), p)
+caso('a Pendência tem o que a Central e a tela do caso desenham (a hora no fuso do dono, 12/12)', p['robo'] == 'argus' and p['sub'] == '3 vezes desde %s' % casos._hora(C[0]['primeiro']) and p['grave'] and p['quem'] == 'OBRA' and p['onde'].startswith('Vendas'), p)
 CAD = cotas.CadernoMemoria(); JA = {}; PERG.clear()
 f1 = casos.cuida(R, CAD, stella, JA)
 caso('cuida: entrega os dois casos na Central', set(f1) == set(CAD.pend) and len(CAD.pend) == 2)

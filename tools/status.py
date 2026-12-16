@@ -17,7 +17,7 @@ Comandos:
   status.py para-pc <id>                         para o pedido no PC
   status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)
   status.py notas                                quantos resultados de olho saíram certos e quantos foram corrigidos
-SESSÕES: APP (APP · implementa, S436) · SITE (SITE · implementa, S429) · NUVEM (NUVEM · implementa) · ESBOCO (Esboço · famílias, S435); 'todas' = recado para todas.
+SESSÕES: OBRA (o app) · VITRINE (o site) · COFRE (a nuvem) · TRACO (esboço); 'todas' = recado para todas.
 Cada comando: git fetch + rebase antes; commit + push depois (tenta de novo se der conflito).\nSe não der para juntar ou enviar, PARA com 'PAROU:' e sai com código 2 (nunca fica pela metade nem em silêncio).
 O 'fim' é BARRADO se houver recado para a sessão que ela não leu, ou se um arquivo dela estiver marcado por outra."""
 import sys,os,glob,time,json,subprocess
@@ -109,7 +109,7 @@ def marcados(menos):
     if s==menos: continue
     for a in sess(s)['arquivos']: m[a]=s
   return m
-SESSOES_MESA=('APP','ESBOCO','NUVEM','SITE','PC')
+SESSOES_MESA=('OBRA','TRACO','COFRE','VITRINE','OFICINA')
 def enderecos(dias=30):
   """o endereço MAIS NOVO da conversa de cada sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas
   Claude-Session dos commits dela ('status: APP …' / 'APP: …'). A sessão que renasce assina com o endereço novo no 1º commit."""

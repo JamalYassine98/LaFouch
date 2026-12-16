@@ -24,11 +24,11 @@ function nuvem(salas) {
     // a anterior, terminada: uma conversa respondida + uma mensagem do dono sem resposta; uma ordem respondida + uma sem resposta
     { codigo: '111111', doc: { estado: 'terminada', criada: T - 3 * H },
       mensagens: [msg('m1', 'dono', T - 3 * H + 1), msg('m2', 'claude', T - 3 * H + 2), msg('m3', 'dono', T - 3 * H + 3)],
-      ordens: [ord('APP-0001'), ord('ARGUS-0002')], respostas: ['APP-0001'] },
+      ordens: [ord('OBRA-0001'), ord('ARGUS-0002')], respostas: ['OBRA-0001'] },
     // uma que o TTL já apagou (só sobraram subcoleções): tudo respondido
-    { codigo: '000001', doc: null, mensagens: [msg('a1', 'dono', 1), msg('a2', 'claude', 2)], ordens: [ord('APP-0001')], respostas: ['APP-0001'] },
+    { codigo: '000001', doc: null, mensagens: [msg('a1', 'dono', 1), msg('a2', 'claude', 2)], ordens: [ord('OBRA-0001')], respostas: ['OBRA-0001'] },
     // uma sala VIVA de outro aparelho (ligada há 10 min): não se toca
-    { codigo: '333333', doc: { estado: 'ligada', criada: T - 10 * MIN }, mensagens: [msg('v1', 'dono', T - 5)], ordens: [ord('APP-0009')], respostas: [] },
+    { codigo: '333333', doc: { estado: 'ligada', criada: T - 10 * MIN }, mensagens: [msg('v1', 'dono', T - 5)], ordens: [ord('OBRA-0009')], respostas: [] },
     // uma que passou de 1 h sem ninguém parar: fechada pela hora
     { codigo: '444444', doc: { estado: 'ligada', criada: T - H - 1 }, mensagens: [], ordens: [], respostas: [] },
   ];
@@ -49,8 +49,8 @@ function nuvem(salas) {
   ok(db.movidas === null && db.apagadas.length === 0, 'só salas vivas: não mexe em nada');
   // a mesma ordem pendente em duas salas velhas: fica a da mais nova
   db = nuvem([salas[0],
-    { codigo: '555555', doc: { estado: 'parada', criada: T - 5 * H }, mensagens: [], ordens: [{ id: 'APP-0001', dados: { n: 1, faz: 'velha' } }], respostas: [] },
-    { codigo: '666666', doc: { estado: 'parada', criada: T - 2 * H }, mensagens: [], ordens: [{ id: 'APP-0001', dados: { n: 1, faz: 'nova' } }], respostas: [] }]);
+    { codigo: '555555', doc: { estado: 'parada', criada: T - 5 * H }, mensagens: [], ordens: [{ id: 'OBRA-0001', dados: { n: 1, faz: 'velha' } }], respostas: [] },
+    { codigo: '666666', doc: { estado: 'parada', criada: T - 2 * H }, mensagens: [], ordens: [{ id: 'OBRA-0001', dados: { n: 1, faz: 'nova' } }], respostas: [] }]);
   await Faxina.faz(db.io, '222222', T);
   ok(db.movidas.p.ordens.length === 1 && db.movidas.p.ordens[0].dados.faz === 'nova', 'mesmo nome de ordem em duas salas: passa a da sala mais nova');
   // mensagem do dono sem nenhuma resposta na sala inteira

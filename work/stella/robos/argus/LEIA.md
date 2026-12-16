@@ -8,7 +8,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - provas/parte0_chao.py — relógio, loja, cenários, "mesma tela 2× = igual" (3 telas × 3 aparelhos × 2 temas) e a autoprova (1 ponto colocado tem de ser visto). Resultado 24/11: 23 de 23 ok.
 
 ## Parte 1 · o retrato (24/11, feita)
-- motor/esboco.py — o esboço é uma mudança no src/ (patch) aplicada numa CÓPIA do app em /tmp e montada com o build.js: feito com as peças de família, como a APP vai fazer; o src/ real nunca muda. Guardado em esbocos/<id>/ (mudanca.patch + base.txt).
+- motor/esboco.py — o esboço é uma mudança no src/ (patch) aplicada numa CÓPIA do app em /tmp e montada com o build.js: feito com as peças de família, como a OBRA vai fazer; o src/ real nunca muda. Guardado em esbocos/<id>/ (mudanca.patch + base.txt).
 - motor/retrato.py — grava o retrato: as peças que aparecem (texto, caixa, letra, cor, fundo, borda, desenho do ícone) nos dois temas, título e tela, cenário, relógio, caminho e as LIGAÇÕES (cada botão tocado de verdade: sai para…, abre ali, janela de baixo, nada; botão de perigo não é tocado). valida(): aprovada só com a linha na lista viva; substitui(): a anterior vai para work/obsoletos/argus-retratos.
   · ORIGEM (dono 30/11 11:38): quem monta a cópia carimba de qual commit (e esboço) ela nasceu — `esboco.carimba`, chamado por `esboco._monta` (app) e `lfsite.monta` (site), no arquivo servido `argus_origem.json`; cada foto do Retrato guarda `temas.<modo>.origem`, lida da própria página fotografada (`js/origem.js`); sem carimbo = None. Nenhum lote grava origem (os antigos `site_commit` e `commit` saíram). Prova `provas/parte11c_origem.py` 7/7.
 - provas/parte1_retrato.py — 15 de 15 (roda numa pasta de teste em /tmp, não suja os retratos de verdade): 3 telas gravadas e regravadas iguais (peças e ligações), esboço demo-iva na cópia ("IVA" e "10%" à direita) sem mexer no app real, proteção (pendente / inválida / aprovada) e a troca para obsoletos.
@@ -54,7 +54,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Letra grande do jeito do Android (motor/js/letra.js, abrir.abre(letra=…)): os tamanhos do CSS crescem antes de o app desenhar; o app continua descendo a letra quando não cabe. Serve ao app e ao site.
 - O caminho até um setor de Preços mora num lugar só (retrato.precos); as 7 cópias do caminho de Regras saíram.
 - Trava (autoprova): linha que só abre com o dedo, aba que troca, menu solto, botão que não faz nada, letra 1,3× que ainda desce, tela que muda sozinha sem parar — 6 de 6 vistos.
-- Tela parada que muda sozinha sem parar (motor/tempo.py: muda_sozinha; base.js: sozinha) = falha "laço", e os tempos de toque daquela tela ficam "não conferidos" (uma causa, um achado). Achado real 25/11: a barra de baixo do app muda 60×/s parada (recado à APP).
+- Tela parada que muda sozinha sem parar (motor/tempo.py: muda_sozinha; base.js: sozinha) = falha "laço", e os tempos de toque daquela tela ficam "não conferidos" (uma causa, um achado). Achado real 25/11: a barra de baixo do app muda 60×/s parada (recado à OBRA).
 - A letra do simulador × a do Android (setor_app/emulador.py: letra_igual): mesmo texto, mesmo tamanho (até 0,5 px). Diferença achada 25/11: Compras 1,15× — o simulador desenha com Inter e o Android com Roboto (mais estreita), então só no simulador a lista desce um degrau de letra.
 
 ## Base de cada retrato (dono 25/11 10:29)
@@ -148,13 +148,13 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 ## Parte 9 · o mapa dos aprovados (29/11, pedido do dono 15:00 e "sim" 15:07)
 - O "certo" do app mora em UM lugar: `docs/APP-MAPA.md`. Os retratos de 26/11 são o app daquele dia ("retrato = hoje") e guardaram erros; a §6 do mapa diz, retrato por retrato, os desvios D que ela guardou (lista em `work/s435/desvios/DESVIOS-24-11.md`).
 - motor/mapa.py — lê a §6 (`le`, `abertos`, `sem_mapa`, `avisos`). Sem a §6 a rodada para.
-- setor_app/porta.py, etapa 3b "desvios abertos no mapa dos aprovados": só AVISO. Mostra cada retrato com D aberto e, se a tela mudou, diz que é para a ESBOCO conferir com o esboço e regravar o retrato. Não libera nada: a diferença continua FALHA no comparador.
-- Como fecha um D: APP conserta → fotos → ESBOCO "OK ESBOCO Dxx" → ESBOCO regrava o retrato (`retrato.substitui`) e tira o D da §6 no mesmo commit → APP roda a completa → selo.
+- setor_app/porta.py, etapa 3b "desvios abertos no mapa dos aprovados": só AVISO. Mostra cada retrato com D aberto e, se a tela mudou, diz que é para a TRACO conferir com o esboço e regravar o retrato. Não libera nada: a diferença continua FALHA no comparador.
+- Como fecha um D: APP conserta → fotos → TRACO "OK TRACO Dxx" → TRACO regrava o retrato (`retrato.substitui`) e tira o D da §6 no mesmo commit → OBRA roda a completa → selo.
 - provas/parte9_mapa.py — 11 de 11 (mapa real lido; casos estragados numa pasta de teste em /tmp).
 - Falta a Parte 10 (trava): sem selo se uma aprovação entrar sem o mapa atualizado no mesmo commit — com o "sim" do dono.
 - setor_app/versao.py + etapa 1b da porta (rápida e completa): "versão montada" — o número igual em www/app.js, www/sw.js, www/version.json e docs/novidades.json, e `node build.js --check` em dia; diferença = FALHA (sem selo). É a trava do D00 (o main v641 saiu com o app.js 640, e o APK recusava a atualização). Prova provas/parte9b_versao.py 5 de 5 (cópia em /tmp; o main v641 de hoje é visto).
 
-## 01/12 · Android emulado: internet de fora, abertura limpa, tempo como aviso (dúvidas da APP na completa da v642)
+## 01/12 · Android emulado: internet de fora, abertura limpa, tempo como aviso (dúvidas da OBRA na completa da v642)
 - CAUSA do câmbio "de verdade": o proxy morto (30/11) segurava o WebView mas NÃO os pedidos nativos (CapacitorHttp): a La Moneda respondeu
   no claro e no escuro (registro do Android). Agora: DNS privado apontando para um nome que não existe (vale para tudo) e a TRAVA — se o
   registro mostra resposta de um endereço de fora, a rodada daquele tema não vale (`emulador.compara_tudo`).
@@ -201,7 +201,7 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
   "Argus: parado — <motivo>", nunca "pausado". Causa (03/12 19:38): um atualizar-argus.bat ligou um 2º plantão numa janela
   minimizada do WSL; o dono a fechou e o escudinho seguia dizendo "pausado" (olhava a pausa antes da batida).
   A caixa de entrada, por enquanto, é a pasta D:\Argus\caixa do PC (pedidos/ → resultados/<id>/resultado.json + relatório;
-  pausa.json; estado.json). A da nuvem de testes espera a sessão NUVEM (as regras são dela, regra 1b). O commit pedido é montado numa
+  pausa.json; estado.json). A da nuvem de testes espera a sessão COFRE (as regras são dela, regra 1b). O commit pedido é montado numa
   pasta própria (git worktree) com o Argus de HOJE dentro (nunca o Argus velho que o commit carregava). motor/plantao.py = a pausa.
 - A6 ESCADA DE IA — hoje o CÉREBRO DA STELLA, work/stella/cerebro/escada.py (o Argus pede por motor/pede_stella.py; dono 05/12 14:33): (desde 11/12 o modelo de pensar do PC, Ollama qwen3-vl:8b, saiu da escada de sempre — fica só para o estudo, que o nomeia) Groq → Haiku 5.5 → Sonnet 5.5 → Opus 5.5; só nos SUSPEITOS; sobe com
   "não sei"/pouca certeza/sem chave/sem crédito/fora do ar; soma o gasto do Claude (preços de 02/12) e avisa em 80% do crédito; avisa

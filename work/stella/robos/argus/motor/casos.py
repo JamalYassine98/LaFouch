@@ -81,7 +81,7 @@ def le(caso, pensa=None):
             'porque': str(r.get('porque') or '')[:240] + ' O registro completo está com a sessão que for chamada.'}
 
 
-QUEM_CONSERTA = 'APP'   # o olho que conserta um caso do app (o botão "Quem conserta" da tela do caso chama este nome à mesa)
+QUEM_CONSERTA = 'OBRA'   # o olho que conserta um caso do app (o botão "Quem conserta" da tela do caso chama este nome à mesa)
 
 
 def pendencia(caso, leitura):

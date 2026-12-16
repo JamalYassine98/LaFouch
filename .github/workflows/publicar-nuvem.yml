@@ -1,6 +1,6 @@
 name: Publicar a nuvem (funções e regras)
 
-# Item 22 da Fila (aprovado pelo dono 20/11/2026 08:21): a sessão NUVEM publica sem o dono rodar o Cloud Shell.
+# Item 22 da Fila (aprovado pelo dono 20/11/2026 08:21): a sessão COFRE publica sem o dono rodar o Cloud Shell.
 # SEM CHAVE GUARDADA: o GitHub prova ao Google que é este repositório no ramo main (OIDC / Workload Identity),
 # e o Google só aceita essa prova para a conta "github-publica". Configuração feita uma vez pelo dono: docs/PUBLICAR-NUVEM-GITHUB.md
 # Roda só quando chamado (botão "Run workflow" ou gh api ... dispatches), só no main, e só depois de TODOS os testes da nuvem passarem.

@@ -1,4 +1,4 @@
-# ARGUS · prova dos consertos do Android emulado (01/12, dúvidas da APP na completa da v642):
+# ARGUS · prova dos consertos do Android emulado (01/12, dúvidas da OBRA na completa da v642):
 #  1 a rodada em que o app recebeu resposta da internet de fora NÃO vale (a La Moneda respondeu no claro e no escuro com o proxy morto)
 #  2 os milissegundos do Android são AVISO; laço (tela que não para) continua travando
 #  3 a coleta começa cada abertura LIMPA (nada vaza da anterior) e grava a tela ANTES das medidas de tempo

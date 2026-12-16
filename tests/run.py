@@ -4578,7 +4578,7 @@ async def main():
             if not ok: falhas.append('66 compras aprende'); print('        veio', got, semChave, pg.erros)
             await pg.close()
 
-            # Conferência ESBOCO 22/11 (v626–v631) + saída da tela Giro: lote de compra não é peça em Parados; o aviso curto não passa para a
+            # Conferência TRACO 22/11 (v626–v631) + saída da tela Giro: lote de compra não é peça em Parados; o aviso curto não passa para a
             # janela seguinte; vagas de Compras sem quebra (lfCabe) e graus em ordem crescente (lista e mensagem); sem foto = o quadro de pacote;
             # Giro saiu (Perdas e sobras na tela Contar o estoque; atalho antigo leva ao Inventário); vitrine da semana saiu.
             pg = await pagina(fam=True, tudo=False)
@@ -5888,7 +5888,7 @@ async def main():
             if not ok: falhas.append('lista sem excesso'); print('        veio', got, pg.erros)
             await pg.close()
 
-            # 24/11 · UM VOLTAR SÓ (work/s435/voltar/COMO-FAZER-VOLTAR.md; prova = voltar.py/voltar2.py da ESBOCO):
+            # 24/11 · UM VOLTAR SÓ (work/s435/voltar/COMO-FAZER-VOLTAR.md; prova = voltar.py/voltar2.py da TRACO):
             # os 3 jeitos (seta da tela, voltar do navegador/PWA, voltar do Android) dão a MESMA tela em cada passo;
             # o navegador não sai do app antes do Início; janela, Estúdio e peça aberta fecham no voltar (a tela de baixo fica).
             ONDE = "() => { const S = window.__LF.S; const v = document.querySelector('.view:not([hidden])'); const h = v && [...v.querySelectorAll('h1,h2')].find(e => e.getBoundingClientRect().height); const jan = [...document.querySelectorAll('.ljJn:not(.ljSai),.estOv,.lfa-ov:not(.sai)')].filter(e => e.getBoundingClientRect().height > 60).length; return [S.view, h ? h.textContent.trim().slice(0, 24) : '', (S.nvP || []).join('>'), jan, !!(S.vRef || (S.det && S.open))].join(' | '); }"

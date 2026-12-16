@@ -6,23 +6,23 @@ R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents i
 import escada, caderno
 T = []
 def ok(n, c, d=''): T.append(bool(c)); print(('ok    ' if c else 'FALHA ') + n + (' · ' + d if d else ''), flush=True)
-chamadas = []; DOIS = ('PC', 'Groq')   # 11/12: o modelo do PC saiu da escada de sempre; o degrau doente se prova com ele NOMEADO na ordem
+chamadas = []; DOIS = ('OFICINA', 'Groq')   # 11/12: o modelo do PC saiu da escada de sempre; o degrau doente se prova com ele NOMEADO na ordem
 def falso(d, texto, imagens, prazo=None, **k):
     chamadas.append(d['nome'])
-    if d['nome'] == 'PC': return 'isto não é json', None
+    if d['nome'] == 'OFICINA': return 'isto não é json', None
     return '{"resposta": "ok"}', None
 import cotas, tempfile; _TMP = tempfile.mkdtemp(); escada.saude_arq = lambda: os.path.join(_TMP, 'saude.jsonl')   # a saúde numa pasta de mentira
 escada._pergunta_degrau = falso; escada._anota_gasto = lambda d, u, b: None; escada.cotas.pode = lambda k: True
-escada.cfg = lambda: {'degraus': [{'nome': 'PC', 'tipo': 'ollama'}, {'nome': 'Groq', 'tipo': 'openai'}]}
+escada.cfg = lambda: {'degraus': [{'nome': 'OFICINA', 'tipo': 'ollama'}, {'nome': 'Groq', 'tipo': 'openai'}]}
 for _ in range(3): escada.pensa('x', ordem=DOIS)
-ok('3 falhas seguidas do PC: ele foi perguntado 3 vezes', chamadas.count('PC') == 3, str(chamadas))
+ok('3 falhas seguidas do PC: ele foi perguntado 3 vezes', chamadas.count('OFICINA') == 3, str(chamadas))
 r = escada.pensa('x', ordem=DOIS)
-ok('na 4ª o PC fica pulado (doente) e o Groq responde direto', chamadas.count('PC') == 3 and r['degrau'] == 'Groq' and any('falhou 3 vezes' in c for c in r['caminho']), str(r['caminho']))
-ok('(b) a saúde vai para o CÉREBRO: a outra máquina (o Argus da nuvem) também vê o PC doente', escada.saude_le().get('PC', 0) > time.time() and (escada.SAUDE.pop('PC') and escada.doente('PC')))
-escada.SAUDE['PC'] = {'falhas': 0, 'ate': time.time() - 1}; escada._SAUDE_NUVEM[1]['PC'] = time.time() - 1; chamadas.clear(); r = escada.pensa('x', ordem=DOIS)
-ok('passados os 10 min o PC volta a ser perguntado', chamadas[0] == 'PC', str(chamadas))
-escada.SAUDE.clear(); escada.falhou('PC'); escada.falhou('PC'); escada.acertou('PC'); escada.falhou('PC'); escada.falhou('PC')
-ok('um acerto zera a conta (2 falhas + acerto + 2 falhas ≠ doente)', not escada.doente('PC'))
+ok('na 4ª o PC fica pulado (doente) e o Groq responde direto', chamadas.count('OFICINA') == 3 and r['degrau'] == 'Groq' and any('falhou 3 vezes' in c for c in r['caminho']), str(r['caminho']))
+ok('(b) a saúde vai para o CÉREBRO: a outra máquina (o Argus da nuvem) também vê o PC doente', escada.saude_le().get('OFICINA', 0) > time.time() and (escada.SAUDE.pop('OFICINA') and escada.doente('OFICINA')))
+escada.SAUDE['OFICINA'] = {'falhas': 0, 'ate': time.time() - 1}; escada._SAUDE_NUVEM[1]['OFICINA'] = time.time() - 1; chamadas.clear(); r = escada.pensa('x', ordem=DOIS)
+ok('passados os 10 min o PC volta a ser perguntado', chamadas[0] == 'OFICINA', str(chamadas))
+escada.SAUDE.clear(); escada.falhou('OFICINA'); escada.falhou('OFICINA'); escada.acertou('OFICINA'); escada.falhou('OFICINA'); escada.falhou('OFICINA')
+ok('um acerto zera a conta (2 falhas + acerto + 2 falhas ≠ doente)', not escada.doente('OFICINA'))
 b = caderno.base('argus', 'como funciona a Reunião e a mesa?')
 ok('o Argus recebe do mapa aprovado o que fala da Reunião', 'Reunião' in b and 'O QUE O DONO APROVOU' in b)
 ok('pergunta sem assunto não puxa o mapa', 'O QUE O DONO APROVOU' not in caderno.base('argus', 'oi'))

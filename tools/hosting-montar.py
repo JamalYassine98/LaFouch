@@ -10,9 +10,9 @@ O que vai para o ar:
     tirado da pasta dos APKs montados no PC (LF_APKS; padrão D:\\LaFouch\\apks — casa.pc_lafouch —, fora do projeto);
   - apk/ultimo.json: {"n", "arquivo", "tam", "sha256"} — o app lê este para saber se há APK novo;
   - o pacote do canal (www-<v>.zip + version.json com zip e soma; no teste também sessoes.json e os esboços):
-    quem faz é o `node tools/canal.js hosting <canal> .hosting` da APP (um lugar só); sem o canal.js, vai o www puro.
+    quem faz é o `node tools/canal.js hosting <canal> .hosting` da OBRA (um lugar só); sem o canal.js, vai o www puro.
 
-De onde vem o app: LF_APP=<pasta do ramo da APP> (padrão: este projeto). O www/ e o tools/canal.js saem de lá;
+De onde vem o app: LF_APP=<pasta do ramo da OBRA> (padrão: este projeto). O www/ e o tools/canal.js saem de lá;
 o firebase.json e as travas saem sempre daqui. Ex.: LF_APP=D:/Dev/LaFouch-app-hosting firebase deploy --only hosting:app --project teste
 
 Travas:

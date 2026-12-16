@@ -41,4 +41,4 @@ echo "ok  ponte 'olho': só $REPO, só o main, só o robô 'Olho na nuvem'"
 gcloud iam service-accounts add-iam-policy-binding $SA@$P.iam.gserviceaccount.com --role=roles/iam.workloadIdentityUser \
   --member="principalSet://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/github/attribute.repository/$REPO" -q >/dev/null \
   && echo "ok  o robô pode usar a conta $SA" || { echo "ERRO ao ligar o robô à conta"; exit 1; }
-echo; echo "PRONTO. Diga à ESBOCO: 'olho na nuvem ligado, chaves $*, número $N'."
+echo; echo "PRONTO. Diga à TRACO: 'olho na nuvem ligado, chaves $*, número $N'."

@@ -11,13 +11,13 @@ const Sala = require('./sala');
 
 // impressões digitais por sessão (só sha256; a chave nunca entra aqui). Sessão sem impressão não entra.
 const DIGITAIS = {
-  ESBOCO: '29e6e3ab7b8ad7127b6878ca40e359228e3621de18c5e33607031ebf951ad727',
-  NUVEM: '50d7a312ea4025da708946a077b4097ed2822856fcf7d84d15f7cb32f379cf34',
-  SITE: 'ea157b37c1ab0dbcfc9b4626dfa36cf217ad1dc97c5a05e0002dea2f5fe0f7a1',
-  PC: '5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca',
-  APP: '5ce7ecb83a786f827fca97f575ed00374d65ae178b330a3e8741cccd81b5793e',
+  TRACO: '29e6e3ab7b8ad7127b6878ca40e359228e3621de18c5e33607031ebf951ad727',
+COFRE: '50d7a312ea4025da708946a077b4097ed2822856fcf7d84d15f7cb32f379cf34',
+VITRINE: 'ea157b37c1ab0dbcfc9b4626dfa36cf217ad1dc97c5a05e0002dea2f5fe0f7a1',
+OFICINA: '5d31cefebc221c096967b929d7bc7086c373b4d0baec01099af2676b5f8cd8ca',
+OBRA: '5ce7ecb83a786f827fca97f575ed00374d65ae178b330a3e8741cccd81b5793e',
   // o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora — a única com chave, na cadeira DELA (o Traço é um olho do Argus: "você não é ele")
-  // a chave dele é A MESMA do ESBOCO (dono 15/12 14:25, o Cofre da Mesa — CLAUDINHO): a impressão de antes (7a34…) era de uma chave que
+  // a chave dele é A MESMA do TRACO (dono 15/12 14:25, o Cofre da Mesa — CLAUDINHO): a impressão de antes (7a34…) era de uma chave que
   // nunca foi guardada num cofre — com ela o Claudinho não entrava ("a chave não confere", mesa 15/12)
   CLAUDINHO: '29e6e3ab7b8ad7127b6878ca40e359228e3621de18c5e33607031ebf951ad727',
 };

@@ -12,7 +12,7 @@ for i in $(seq 1 12); do sleep 8; A shell pm list packages >/dev/null 2>&1 && A 
 A shell pm grant com.lafouch.app android.permission.POST_NOTIFICATIONS
 # sem internet de fora, como no simulador (dono 30/11 08:30): o aparelho segue CONECTADO (sem a faixa "sem internet" do app), mas nenhum
 # nome de fora se resolve: o DNS privado aponta para um nome que não existe — vale para o WebView E para os pedidos nativos do app (câmbio
-# pelo CapacitorHttp). O proxy morto de 30/11 NÃO segurava os nativos (APP 01/12: a La Moneda respondeu no claro e no escuro).
+# pelo CapacitorHttp). O proxy morto de 30/11 NÃO segurava os nativos (OBRA 01/12: a La Moneda respondeu no claro e no escuro).
 A shell settings put global private_dns_mode hostname; A shell settings put global private_dns_specifier argus-sem-internet.invalid
 A logcat -G 16M; A logcat -c   # o registro inteiro da rodada (a trava abaixo lê os pedidos que saíram)
 if [ "$T" = escuro ]; then A shell cmd uimode night yes; else A shell cmd uimode night no; fi

@@ -1,6 +1,6 @@
 name: Stella - Argus na nuvem (subir, rodar, ver)
 
-# 02/12/2026 (ESBOCO; dono 12:43: "tinha uma que vocês não precisavam de mim para o cloudshell"). O Argus da nuvem (Fase B3) sem o
+# 02/12/2026 (TRACO; dono 12:43: "tinha uma que vocês não precisavam de mim para o cloudshell"). O Argus da nuvem (Fase B3) sem o
 # dono colar comando: entra no lafouch-teste pela conta de publicação DO TESTE, SEM CHAVE guardada (o mesmo acesso de
 # configurar-teste.yml; tools/teste-projeto.json). Só o lafouch-teste, só o trabalho stella-argus; a loja real não é tocada.
 #   subir = monta a imagem e atualiza o trabalho (work/stella/robos/argus/nuvem/sobe.sh)
