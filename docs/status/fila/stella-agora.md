@@ -1,2 +1,2 @@
 esboço pronto — esperando o dono
-A Stella agora (atualizado 16/12 18:40): a câmera da Stella na Central › Máquinas + tela nova; saem a linha Vozes e a tela Vozes (work/esbocos/mapa-unico/stella-estudando/tela/ESBOCO.md)
+Central Stella = a tela única da Stella (3ª versão, 16/12 19:00): a câmera da Stella em cima, robôs e estudos embaixo; saem Pendências|Máquinas, a lista de pendências da Central e as Vozes (work/esbocos/mapa-unico/stella-estudando/tela/ESBOCO.md)
