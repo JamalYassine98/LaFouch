@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella: a imagem base (sem óculos) no Flow | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
