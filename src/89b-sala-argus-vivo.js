@@ -57,13 +57,12 @@
       if (saAberta()) render();
     }).catch(function () {});
   }
-  // fotos dos esboços e provas (só com #test, como o __reuEsboco): a rodada e as fotos de cada olho vêm do roteiro, não da nuvem
+  // fotos dos esboços e provas (só com #test, como o __reuEsboco): a rodada e as fotos do aviso vêm do roteiro, não da nuvem
   if (/#test/.test(location.hash)) window.__olhosPC = function (o) { S.olhosPC = o; cmdSegue(); render(); };   // o andamento do PC, nas fotos e provas
   if (/#test/.test(location.hash)) window.__saEsboco = function (r, fotos) { S.argusRodada = r; Object.keys(fotos || {}).forEach(function (k) { SA_VIVO.fotos[k] = { k: 'esboco', url: fotos[k] }; }); render(); };
   function saFotos(r) {
     if (!r) return;
     var v = r.rodada + ':' + r.feitas + ':' + r.avisos;
-    (r.olhos || []).forEach(function (o) { if (o.tela) saFoto('stellaArgus/' + r.que + '/' + o.n + '-agora.jpg', v); });
     if (r.aviso && r.aviso.fotos) { saFoto(r.aviso.fotos.agora, v); saFoto(r.aviso.fotos.aprovado, v); }
   }
   // AS CÂMERAS EM VÍDEO DE VERDADE (dono 14/12 09:52 "Concordo"; o Transmissor aprovado 06/12, work/esbocos/mesa-video — o mesmo jeito
@@ -126,7 +125,6 @@
     });
   }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
-  function saFotoOlho(n) { var r = saRodada(); return r ? saUrl('stellaArgus/' + r.que + '/' + n + '-agora.jpg') : ''; }
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
   function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
