@@ -1,0 +1,9 @@
+{
+ "id": "obra-1216-013758-893",
+ "papel": "OBRA",
+ "tarefa": "Rode exatamente: gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches -f ref=app/atualiza-ao-vivo — responda só 'disparo enviado' ou o erro exato.",
+ "commit": "89ee68411b9e2cee6aeb1a7dd9c90a292c5b2fde",
+ "quem": "OBRA",
+ "em": "2026-12-16 01:37:58",
+ "modelo": "haiku"
+}
