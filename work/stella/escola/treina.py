@@ -405,7 +405,9 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
     A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
-    L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
+    if os.environ.get('LIVRO_VARIANTE'):   # experimento (dono 16/12 18:50, "vamos experimentar"): a aula lê a CÓPIA <pasta>-variantes/NN-nome.<variante>.json (ex.: flex, flex-caderno); vazio = o livro de sempre. A cópia mora fora da pasta da matéria: as outras aulas nunca a leem
+        A[ate] = os.path.join(os.path.dirname(A[ate]) + '-variantes', os.path.basename(A[ate])[:-len('.json')] + '.' + os.environ['LIVRO_VARIANTE'] + '.json')
+    L =[json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
