@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Peças 1 e 2: a escola conta a aula ao vivo (escola/agora) + a regra do teste",
+ "arquivos": [
+  "work/stella/escola/treina.py",
+  "work/stella/escola/ao_vivo.py",
+  "tools/regras-teste.py",
+  "database.teste.rules.json"
+ ],
  "ultimas": [
   {
    "t": 1797457261.6908622,

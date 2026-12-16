@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Peças 1 e 2: a escola conta a aula ao vivo (escola/agora) + a regra do teste | work/stella/escola/treina.py, work/stella/escola/ao_vivo.py, tools/regras-teste.py, database.teste.rules.json |
 
 ## Fila
 
