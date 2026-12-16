@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Circuito: as duas medidas da voz (o Intelecto julga, a Voz confere as palavras)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.html",
+  "work/esbocos/sessoes-potenciadas/circuito.png"
+ ],
  "ultimas": [
   {
    "t": 1797464136.8694656,
@@ -44,7 +48,7 @@
    "r": "Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada"
   }
  ],
- "leu": 1797464111.235928,
+ "leu": 1797464672.2321954,
  "bateria": {
   "C": 0,
   "N": null,
