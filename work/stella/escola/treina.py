@@ -392,6 +392,74 @@ def livro_da_lingua(livro, frase):
     return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
 
 
+def _limpa(x): return casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
+
+
+def igual(x, y):
+    """A comparação da aula com o gabarito (um lugar só): lista = as mesmas palavras em qualquer ordem; "*" = ele tem de DIZER alguma coisa; texto = igual sem acento, maiúscula nem pontuação nas pontas."""
+    if isinstance(y, list): return sorted(map(_limpa, x if isinstance(x, list) else [])) == sorted(map(_limpa, y))   # a lista (os substantivos da frase): as mesmas palavras
+    return bool(_limpa(x)) if y == '*' else _limpa(x) == _limpa(y)
+
+
+def confere(resposta, gabarito):
+    """A nota de cada campo da resposta pelo gabarito: {campo: certo?}."""
+    return {k: igual(resposta.get(k), v) for k, v in gabarito.items()}
+
+
+_VOCAB = {}
+_NEGA = {'nao', 'nem', 'nunca', 'nada', 'ninguem', 'nadie', 'jamas', 'tampoco', 'ni'}
+
+
+def _vocab():
+    """As palavras da colheita (todos os jeitos, sem acento; o {robo} vale Luna e Lana) e o vocabulário que separa português de espanhol (supergerar._vocab_lingua) — lidos uma vez."""
+    if not _VOCAB:
+        import supergerar
+        pal = set()
+        for f in glob.glob(os.path.join(COLHEITA, '*', '*.jsonl')):
+            for l in open(f, encoding='utf-8'):
+                try: r = json.loads(l)
+                except Exception: continue
+                for j in r.get('jeitos') or []: pal.update(re.findall(r'\w+', casa.sem_acento(j.replace('{robo}', 'Luna Lana').lower())))
+        _VOCAB.update(pal=pal, lingua=supergerar._vocab_lingua(COLHEITA))
+    return _VOCAB
+
+
+def triagem(fala, gabarito, resposta):
+    """O CORRETOR DA LÍNGUA REAL (dono 16/12 19:04, "o passo para ter a escola automática"): separa a resposta (a fala limpa) em três grupos, com o MOTIVO numa linha.
+    CERTO = as mesmas palavras do gabarito, com os mesmos acentos (pontuação, maiúscula e espaço não contam).
+    ERRADO = razão objetiva: vazia · muito mais longa/curta · língua trocada · palavra trocada ou inventada (fora da fala e do gabarito) · palavra suja da fala que não existe na colheita · faltou a negação.
+    DUVIDOSO = o resto (só acento, gíria da fala que existe na colheita, ordem, palavra que faltou) — o único grupo que vai ao olho humano.
+    Devolve (grupo, motivo)."""
+    import difflib
+    V = _vocab(); pal = lambda s: re.findall(r'\w+', str(s or '').lower()); sa = lambda L: [casa.sem_acento(w) for w in L]
+    ga, ra = pal(gabarito), pal(resposta); g, r = sa(ga), sa(ra); f = set(sa(pal(fala)))
+    if not r: return 'ERRADO', 'resposta vazia'
+    if len(r) > 1.5 * len(g) + 2: return 'ERRADO', 'muito mais longa: %d palavras (gabarito: %d)' % (len(r), len(g))
+    if len(r) < .5 * len(g): return 'ERRADO', 'muito mais curta: %d palavras (gabarito: %d)' % (len(r), len(g))
+    PT, ES = V['lingua']; conta = lambda L: (sum(w in PT for w in L), sum(w in ES for w in L)); (gp, ge), (rp, re_) = conta(ga), conta(ra)
+    if gp > ge and re_ >= 2 and re_ > rp: return 'ERRADO', 'língua trocada: o gabarito é português, a resposta é espanhol'
+    if ge > gp and rp >= 2 and rp > re_: return 'ERRADO', 'língua trocada: o gabarito é espanhol, a resposta é português'
+    if ra == ga: return 'CERTO', 'igual ao gabarito (só pontuação, maiúscula ou espaço)'
+    nega = _NEGA | ({'no'} if ge > gp else set()); duv = []
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=g, b=r, autojunk=False).get_opcodes():
+        if op == 'equal':
+            duv += ['acento "%s" → "%s"' % (x, y) for x, y in zip(ga[i1:i2], ra[j1:j2]) if x != y]; continue
+        G, Rr = g[i1:i2], r[j1:j2]
+        for w in Rr:
+            if w in G: continue
+            if w in g: duv.append('ordem: "%s"' % w)
+            elif w in f and w in V['pal']: duv.append('ficou a palavra da fala "%s" (existe na colheita; gabarito: "%s")' % (w, ' '.join(G) or '—'))
+            elif w in f: return 'ERRADO', 'ficou a palavra suja "%s", que não existe na colheita (gabarito: "%s")' % (w, ' '.join(G) or '—')
+            elif w not in V['pal']: return 'ERRADO', 'palavra nova "%s": não está na fala, no gabarito nem na colheita' % w
+            elif G: return 'ERRADO', 'palavra trocada: "%s" → "%s"' % (' '.join(G), w)
+            else: return 'ERRADO', 'palavra inventada "%s": não está na fala nem no gabarito' % w
+        for w in G:
+            if w in r: continue
+            if w in nega: return 'ERRADO', 'faltou a negação "%s"' % w
+            duv.append('faltou "%s"' % w)
+    return 'DUVIDOSO', '; '.join(duv) or 'diferença pequena'
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -410,9 +478,6 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     L =[json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
-    limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
-    igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
-                          else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa
     if super_n and materia == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
@@ -461,13 +526,15 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not f.get('pecas')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
-            certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
-            R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
+            certo = confere(f, q['gabarito'])
+            tri = dict(zip(('grupo', 'motivo'), triagem(re.search(r'Fala: (.*)', q['frase']).group(1), q['gabarito']['frase_limpa'], f.get('frase_limpa')))) if materia == 'lingua-real' else None   # o corretor: CERTO/ERRADO sozinho, DUVIDOSO vai ao olho humano
+            R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms'), **({'triagem': tri} if tri else {})))
             log('%s %.2f s · %s → %s%s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:700], '' if all(certo.values()) else '  (esperado: %s)' % json.dumps(q['gabarito'], ensure_ascii=False)))
     n = len(R) or 1; T = sorted(r['s'] for r in R)[:-2] or [r['s'] for r in R]; campos = sorted({k for r in R for k in r['certo']})
     res = {'materia': materia, 'aula': a.get('aula'), 'arquivo': os.path.basename(A[ate]), 'perguntas': len(R), 'tudo_certo_%': round(100 * sum(all(r['certo'].values()) for r in R) / n, 1),
            'por_campo_%': {k: round(100 * sum(r['certo'].get(k, False) for r in R) / n, 1) for k in campos},
            'duvidas': [{'frase': r['frase'], 'duvida': r['resposta'].get('duvida')} for r in R if str(r['resposta'].get('duvida') or '').strip()],
+           **({'triagem': {g: sum(r['triagem']['grupo'] == g for r in R) for g in ('CERTO', 'ERRADO', 'DUVIDOSO')}} if materia == 'lingua-real' else {}),   # o placar do corretor (passo 10): só os DUVIDOSO vão ao professor
            **({'por_molde_%': {m: '%s/%d' % (sum(all(r['certo'].values()) for r in R if r.get('molde', r.get('pedido', '-')) == m), sum(r.get('molde', r.get('pedido', '-')) == m for r in R)) for m in sorted({r.get('molde', r.get('pedido', '-')) for r in R})},
                'por_classe_%': {c: '%s/%d' % (sum(all(r['certo'].values()) for r in R if c in r.get('classes', [])), sum(c in r.get('classes', []) for r in R)) for c in sorted({c for r in R for c in r.get('classes', [])})},
                'palavra_no_livro': {} if materia in ('contexto', 'montar-frase', 'situacao', 'limites', 'lingua-real', 'lingua-certa') else {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
