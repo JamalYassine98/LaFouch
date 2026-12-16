@@ -547,5 +547,5 @@ def gerar_real(n, colheita, provas=(), semente=1, livro=''):
     while len(saida) < n and falhas < 5000:
         lg = 'pt' if len(saida) % 2 == 0 else 'es'; limpa = R.choice(lim[lg]); suja, us = _real_ruido(limpa, lg, R)
         if not us or norm(suja) == norm(limpa) or norm(suja) in visto or norm(suja) in usadas or (livro and norm(suja) in norm(livro)): falhas += 1; continue
-        visto.add(norm(suja)); saida.append({'frase': suja, 'lingua': lg, 'gabarito': {'frase_limpa': limpa}, 'truques': us})
+        visto.add(norm(suja)); saida.append({'frase': 'Língua: %s\nFala: %s' % ('português' if lg == 'pt' else 'espanhol', suja), 'lingua': lg, 'gabarito': {'frase_limpa': limpa}, 'truques': us})
     return saida
