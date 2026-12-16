@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola: fase 1, camada limites",
+ "arquivos": [
+  "work/stella/escola"
+ ],
  "ultimas": [
   {
    "t": 1797394601.7972257,
@@ -44,7 +46,7 @@
    "r": "v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano"
   }
  ],
- "leu": 1797394564.4233885,
+ "leu": 1797395057.0481849,
  "bateria": {
   "C": 0,
   "N": null,
