@@ -1,0 +1,10 @@
+{
+ "pedido": "traco-1216-171710-051",
+ "olho": "TRACO",
+ "modelo": "opus",
+ "peso": "normal",
+ "passou": false,
+ "motivo": "o opus NÃO confirmou os números (03, 1020, 17, 61216, 65, 66, 95, 96, 98)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}

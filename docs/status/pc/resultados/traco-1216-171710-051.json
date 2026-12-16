@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-171710-051": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Rodei a amostragem grande: 1.020 frases sem o reforço e as mesmas 1.020 com ele, de todas as 17 aulas, 60 por aula, com frases novas que não estavam no treino. O reforço ajuda no que ele treinou: a língua real subiu de 67% para 88% e a \"situação\" de 65% para 77%. Mas ele piora a gramática: espanhol 1 caiu de 97% para 72%, português 5 de 100% para 80%, português 1 de 97% para 82% e português 3 de 100% para 88%. Por isso não parece bom ligá-lo em tudo; o mais provável é usá-lo só na parte da língua real, e essa decisão é sua. As aulas de contexto 1 e 2 deram zero com e sem o reforço, mas isso é defeito da própria aula: ela pede respostas de um jeito e confere de outro. Ela precisa ser consertada antes de valer nota. Ainda falta o professor ler as respostas da língua real e do montar frase. O reforço não foi ligado em nada e nenhum jogo foi aberto. — TÉCNICO: Saída em `passo7`, com semente 61216 nas duas rodadas e o GGUF do passo 250. Conferi por código os 34 JSON (campos `linhas`, `tudo_certo_%`, `semente`, `lora`). São 17 aulas, com 1020 frases por modo, e frases e gabaritos são idênticos entre sem e com. Notas do programa e respostas diferentes, sem→com:",
+ "fim": "2026-12-16 17:48:56",
+ "conferencia": "o opus NÃO confirmou os números (03, 1020, 17, 61216, 65, 66, 95, 96, 98)"
 }
