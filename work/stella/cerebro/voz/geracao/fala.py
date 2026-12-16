@@ -22,9 +22,11 @@ QUEDA_DB, PAUSA_S, FOLGA_S, APAGA_S = 35.0, 0.20, 0.08, 0.06   # silêncio = 35 
 
 
 def _modelo():
-    import torch
+    # A VOZ GERA NA RAM E NO PROCESSADOR (dono 16/12 19:50: "o gerador de voz PODE usar RAM e processador, eu não ligo, até pq ele vai ficar
+    # gerando sem parar e é uma só vez"): a placa de vídeo fica para o Intelecto maior. Medido no PC do dono (16/12): uma fala curta em
+    # 16–25 s (na placa: 6–8 s), sem tocar na placa. Cada fala é gravada uma vez e mora no banco de falas.
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
-    return ChatterboxMultilingualTTS.from_pretrained(device='cuda' if torch.cuda.is_available() else 'cpu')
+    return ChatterboxMultilingualTTS.from_pretrained(device='cpu')
 
 
 def ultima_palavra(frase, ts):
@@ -70,7 +72,7 @@ def roda(pedido, saida, base='.'):
     frase, lg = d['frase'], d.get('lingua', 'es')
     modelo = os.path.join(base, d['modelo']) if d.get('modelo') else os.path.join(lugares.casa.robo_voz(d.get('robo', 'argus')), '%s-novo.wav' % d.get('robo', 'argus'))
     res = {'setor': 'voz', 'fala': d, 'falas': [], 'escolhida': None, 'selo': False}
-    with cache.modelo('chatterbox-mtl', _modelo, troca=False) as m:
+    with cache.modelo('chatterbox-mtl', _modelo, troca=False) as m:   # na RAM, uma vez por motor; não vai à placa (troca=False)
         for k in range(int(d.get('tentativas', 3))):
             arq = 'tomada-%02d.wav' % (k + 1); cam = os.path.join(saida, arq); t = time.time(); f = {'arquivo': arq, 'ok': False, 'problemas': []}
             try:

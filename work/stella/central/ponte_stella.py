@@ -411,6 +411,13 @@ def caixa_local(CX, p, espera=1500, passo=5):
 # POR FRASE (dono 10/12 16:09, "Concordo"): cada FRASE da resposta é uma fala do banco — "Buen día, señor." gravada uma vez serve a
 # toda resposta que a tiver, e a primeira frase já toca enquanto as outras são gravadas (medido no PC: a resposta inteira levava 22–32 s
 # e uma quase igual era gravada inteira de novo). A resposta leva a LISTA das etiquetas, na ordem; o app toca uma atrás da outra.
+# O TETO DE UMA FALA É UMA CONTA, não um número fixo (16/12: a voz gera no processador — ~0,6–0,7 s por letra medidos no PC; até 15/12 eram
+# 180 s para qualquer frase, do tempo da voz na placa): ligar o motor + cada tentativa (as letras da frase + o ouvido que confere a tomada).
+# Passou disso, o motor travou: o plantão o desliga (plantao.faz_voz) — a frase comprida não é mais confundida com motor travado.
+FALA_LIGA, FALA_LETRA, FALA_CONFERE = 30, 1.0, 30   # segundos: ligar · por letra da frase · conferir uma tomada
+def fala_teto(fala): return FALA_LIGA + int(fala.get('tentativas', 3)) * (len(str(fala.get('frase') or '')) * FALA_LETRA + FALA_CONFERE)
+
+
 VOZ_VERSAO = {'argus': 1}   # a versão da voz de cada robô que já fala: SOBE quando a escola melhora o gerador
 FALA_MAX = 240              # letras: frase maior ainda não foi julgada pelo dono → fica só no texto
 FRASES_MAX = 6              # resposta com mais frases que isso fica só no texto
@@ -476,7 +483,8 @@ def banco_fala(CX, robo, res, ff, log=print):
 def _grava_fala(CX, robo, et, frase, ff, log, lingua):
     try:
         pid = 'fala-%s-%d' % (et[:12], int(time.time()))
-        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}}, espera=300, passo=1)
+        fala = {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}
+        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': fala}, espera=fala_teto(fala) + 120, passo=1)   # o teto da fala + a vez dela na caixa
         if g.get('estado') != 'FALA PRONTA': raise RuntimeError(g.get('estado') or 'o estúdio não respondeu')
         wav = os.path.join(CX, 'resultados', pid, 'fala.wav'); mp3 = os.path.join(CX, 'resultados', pid, 'fala.mp3')
         subprocess.run([ff, '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)
