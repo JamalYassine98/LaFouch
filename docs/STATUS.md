@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
+| TRACO | plantão: o pedido antigo recusado (papel de nome antigo) é dito uma vez, não a cada minuto; e marcar o mapa vivo da v733 feito no PC | work/stella/central/trabalho.py |
 
 ## Fila
 

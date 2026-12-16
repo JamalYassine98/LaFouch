@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "plantão: o pedido antigo recusado (papel de nome antigo) é dito uma vez, não a cada minuto; e marcar o mapa vivo da v733 feito no PC",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797400812.3254576,
