@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Stella estudando: guardar a aprovação das dez cenas | docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 

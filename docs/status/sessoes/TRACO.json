@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella estudando: guardar a aprovação das dez cenas",
+ "arquivos": [
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1797453694.1355968,
@@ -44,7 +46,7 @@
    "r": "a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular"
   }
  ],
- "leu": 1797452216.0903714,
+ "leu": 1797454827.0929832,
  "bateria": {
   "C": 0,
   "N": null,
