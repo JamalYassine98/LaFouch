@@ -699,3 +699,4 @@
 ## o ouvido
 - [ideia] proposta (2026-12-16 20:29 · dono) “Dono 16/12 20:29 (ideia): "Tem dois: Um que entende o que escutou. Outro que mede a voz, e pensando melhor não faz sentido, ele devia ser parte da propia voz".”
 - [decidida] proposta (2026-12-16 20:30 · dono) “Dono 16/12 20:30: "Na verdade é so isso, atualiza o circuito". Feito no circuito (work/esbocos/sessoes-potenciadas): OUVIDO = entende o que escutou (só gente); VOZ = fala e mede a própria fala. No código o medidor ainda mora em cerebro/ouvido/sons.py: a mudar para a voz.”
+- [decidida] proposta (2026-12-16 20:35 · dono) “Dono 16/12 20:34–20:35: "Olha o voz monta e fala, não tá duplicado?" · "Sim" (corrigir o circuito): montar a fala é do INTELECTO (a junção, cerebro/intelecto/juncao.py); a VOZ é uma caixa só — fala e se mede.”
