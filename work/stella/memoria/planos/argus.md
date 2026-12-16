@@ -320,6 +320,7 @@
 - [vale] proposta (16/12/2026 14:29 · dono) “O de regar ela rega o chão em vez da planta”
 - [vale] proposta (16/12/2026 14:32 · dono) “Ela desenhando o lapis não acompanha, é zoado”
 - [vale] proposta (16/12/2026 14:34 · dono) “Não a ia da conta sim é só ser coerente com o lapis que ela pega, e aproveitando coloca riqueza de detalhes, quando ela desenha tem que ser condizente com a cor. Tecnicamente todos eles só precisamos de uma base boa e dali podemos ter animações ilimitadas”
+- [aprovada] proposta (16/12/2026 14:38 · dono) “Opção 1 (a base da Stella sem óculos: cabelo comprido ondulado com mais rosa nas pontas, blusa branca sem laço, presilha de lua com estrela, aro de seis luzes; arquivo flow-base-sem-oculos-opcoes-1-e-2.jpg; no Flow da conta da loja, projeto 78ac0d28, imagem 3c784ca7)”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
