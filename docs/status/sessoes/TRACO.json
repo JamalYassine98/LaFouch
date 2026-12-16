@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella: a imagem base (sem óculos) no Flow",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797442618.0107536,
+   "r": "Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos"
+  },
   {
    "t": 1797441584.5322845,
    "r": "Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas"
@@ -40,10 +42,6 @@
   {
    "t": 1797401466.5740366,
    "r": "fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')"
-  },
-  {
-   "t": 1797400962.4038587,
-   "r": "mapa vivo da v733 conferido no PC (105 lugares, 439 botões); plantão não repete mais o aviso dos pedidos antigos; plano: 'o objetivo' e a Visão como peça"
   }
  ],
  "leu": 1797434443.0901537,
