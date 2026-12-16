@@ -591,7 +591,7 @@ def gerar_lingua(n, colheita, provas=(), semente=1, livro=''):
         elif x < .7:
             O = 'es' if L == 'pt' else 'pt'; p1 = R.choice(lim[L]).split(); p2 = R.choice(lim[O]).split(); k1 = max(2, len(p1) // 2); k2 = len(p2) // 2
             j = ' '.join(p1[:k1] + p2[k2:]); a, b = cont(j); molde = 'mistura'
-            if a == b: falhas += 1; continue
+            if abs(a - b) < 2: falhas += 1; continue
             L = 'pt' if a > b else 'es'
         if norm(j) in visto or norm(j) in usadas or (livro and norm(j) in norm(livro)): falhas += 1; continue
         visto.add(norm(j)); saida.append({'frase': j, 'lingua': L, 'gabarito': {'lingua': 'português' if L == 'pt' else 'espanhol'}, 'molde': molde})
