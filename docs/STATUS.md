@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Stella: vídeos que faltam (Bíblia, estrelas, dormindo, lendo) no Flow | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
@@ -364,6 +363,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 14:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
 - 16/12 13:15 — TRACO: Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta
 - 16/12 12:50 — TRACO: Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos
 - 16/12 11:52 — TRACO: a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)
@@ -378,7 +378,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 03:11 — TRACO: fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')
 - 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
 - 16/12 03:02 — TRACO: mapa vivo da v733 conferido no PC (105 lugares, 439 botões); plantão não repete mais o aviso dos pedidos antigos; plano: 'o objetivo' e a Visão como peça
-- 16/12 03:00 — TRACO: o plano remontado em volta da visão do dono (um pedido, um olho à vista, a entrega no chat): work/esbocos/mapa-unico/PLANO.md
 - 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
 - 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
