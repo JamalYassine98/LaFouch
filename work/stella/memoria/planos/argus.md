@@ -556,3 +556,6 @@
 
 ## a ordem das obras e a trava de perigo
 - [decidida] proposta (2026-12-15 23:34 · ESBOCO) “Dono 15/12 23:34: "7. isso é pq estamos no laboratorio, para testar qualquer bug · vamos fazer por ordem (com exceção do 7 por que não é defeito)" — a trava de perigo nas ordens da mesa NÃO é defeito (o laboratório é para testar qualquer coisa): não fazer. A ordem: 1 nomes dos olhos por dentro · 2 crachá único · 3 reorganização do código · 4 o app olhando a sala a cada 2 s · 5 a espera das sessões no chat por relógio · 6 o Argus na internet a cada 3 s · 8 as duas provas quebradas · 9 a foto no chat (v729) por testar · 10 a montagem do APK depender do servidor de peças · 11–13 esperam a palavra dele.”
+
+## nomes-dos-olhos
+- [decidida] proposta (2026-12-16 01:22 · dono) “Dono 16/12 01:22, sobre o dia da troca dos nomes: "1. todas as outras sessões com exceção da \"correção de provas e nota de aluno\" ficam obsoletas · 2. pq você não pede ao Argus? [a rodada das funções no teste] · 3. sim [mesa nova] · extra: posso excluir o cofre da mesa esboço?"”
