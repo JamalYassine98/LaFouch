@@ -147,6 +147,7 @@ if __name__ == '__main__':
         for de, para in ARQUIVOS.items():
             if os.path.exists(de): subprocess.run(['git', 'mv', de, para], check=True)
         acertos(); print('estado vivo do status: %d coisas passadas para o nome novo' % status_vivo())
+        subprocess.run([sys.executable, 'tools/regras-teste.py'], check=True, capture_output=True)   # as regras do teste e functions/nomes.json nascem de novo da casa
         print('trocados %d nomes em %d arquivos; %d arquivos renomeados' % (n, arqs, len(ARQUIVOS)))
     else:
         for f, k in sorted(onde.items(), key=lambda x: -x[1]): print('%4d  %s' % (k, f))
