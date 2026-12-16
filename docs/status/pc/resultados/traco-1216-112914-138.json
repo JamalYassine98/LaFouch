@@ -1,0 +1,22 @@
+{
+ "id": "traco-1216-112914-138",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "52f905677f34b41d4e4cc1354b7f28819b236c98",
+ "ramo": "pc/traco/traco-1216-112914-138",
+ "pedido_em": "2026-12-16 11:29:14",
+ "comeco": "2026-12-16 11:29:26",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-112914-138"
+ ],
+ "continua": "f8d021a4-2d8d-43e6-afd1-770521ae7f48",
+ "sessao": "continua (8 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "pesado",
+ "motores": {
+  "traco-1216-112914-138": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
