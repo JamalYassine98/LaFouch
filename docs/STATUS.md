@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella: vídeos da base sem óculos com roteiro por tempo (lote 1: planta, Bíblia, dormindo) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
