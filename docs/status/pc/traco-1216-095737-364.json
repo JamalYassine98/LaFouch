@@ -1,0 +1,8 @@
+{
+ "id": "traco-1216-095737-364",
+ "papel": "TRACO",
+ "tarefa": "Preparar o PC para treinar um LoRA do Gemma (dono 16/12 09:55 aprovou; nada de treino ainda, só preparo e conferência). Faça pelo Python do venv D:\\Stella\\ferramentas\\intelecto\\venv (hoje: torch 2.6+cu124, transformers 5.20.2, accelerate 1.15): (1) pip install peft bitsandbytes nesse venv; (2) baixar os pesos ORIGINAIS google/gemma-4-E4B-it (Hugging Face, ~16 GB, Apache 2.0, sem token se for aberto) em D:\\Stella\\escola\\intelecto\\candidatos\\gemma-4-e4b-hf — se pedir token/licença, PARE e diga ao dono (nunca gravar chave); (3) baixar convert_lora_to_gguf.py do llama.cpp na MESMA versão do llama-server.exe de D:\\Stella\\ferramentas\\intelecto\\llama-cpp e guardar ao lado dele; (4) só carregar o modelo em 4 bits na placa (sem treinar nada, sem tocar no gemma-4-E4B_q4_0-it.gguf nem nas aulas) e responder: o transformers entende o Gemma 4? quanto de VRAM sobra? quais as versões instaladas? Nada pago. Resumo no fim: o que ficou pronto, o que falhou, e o que depende do dono.",
+ "commit": "10d9fa1996b6581c05a509dbb7ce58ec5d847bf7",
+ "quem": "TRACO",
+ "em": "2026-12-16 09:57:37"
+}
