@@ -1,0 +1,33 @@
+{
+ "aula": "Português ou espanhol?",
+ "livro": "PORTUGUÊS OU ESPANHOL? (a camada 1: a língua certa)\nVocê lê UMA fala de cliente e diz em que língua ela está: português ou espanhol. O cliente escreve rápido, abrevia, esquece acento e às vezes mistura. Responda pela língua da MAIORIA das palavras que só existem de um lado.\n\nCOMO SABER\n1. Sinais que só existem de um lado:\n   Português: ã, õ, ç (não, coração, ação) · lh, nh (olho, minha) · você, vocês, obrigado/obrigada, não, tudo, isso, muito, também, está, tem, quero, preciso, ainda, só, mas, então, pra, né, tô, tá.\n   Espanhol: ñ (año, mañana) · ¿ e ¡ no começo · ll, ch (llamo, mucho) · usted, ustedes, gracias, no, todo, eso, mucho, también, estoy, tengo, quiero, necesito, todavía, solo, pero, entonces, pa, vos, sos, tenés.\n2. Palavras que existem nos dois lados e NÃO decidem sozinhas: para, hora, está, no (em pt, \"no\" = em+o), a, de, que, un/uma, me, te, color, modelo, lente, óculos/anteojos (esta última só espanhol), ok. Procure outras palavras.\n3. Siglas: português vc, pq, tb, blz, obg, pfv, hj, td, kd, kria · espanhol x (= por), xq, tmb, grax, kiero, toy, oy, pa, cn, mxo, tdo, bno · as duas: q (= que), ola (= olá ou hola: olhe as outras palavras).\n4. Sem acento: \"nao\" = português (não) · \"manana\" = espanhol (mañana) · \"senhor\" = português · \"senor\" = espanhol · \"coracao\" = português · \"corazon\" = espanhol · \"ci\" não existe, olhe o resto.\n5. Mistura: some as palavras que só existem de cada lado. Quem tem mais, vence. Nome dos robôs (Luna, Lana, Argus, Semp, Titan, Elia), números, \"ok\", \"jaja\" e risada não contam. Se der empate, escreva a língua da ÚLTIMA palavra distintiva.\n6. Frase curta (\"ok\", \"oi\") sem sinal nenhum: escolha português e escreva a dúvida \"sem sinal\".\n\nEXEMPLOS (frases inventadas)\n- \"preciso de armação nova pra criança\" → português (preciso, pra)\n- \"necesito un marco nuevo pa mi hija\" → espanhol (necesito, pa)\n- \"vc tem lente transicao\" → português (vc, tem)\n- \"kiero lentes oscuros pa manejar\" → espanhol (kiero, pa, manejar)\n- \"ola Luna, nao entendi\" → português (nao, entendi: \"ola\" sozinho não decide)\n- \"hola Luna, no entendi\" → espanhol (hola)\n- \"tenho una duda sobre mi pedido\" → espanhol: tenho (pt) contra una, duda, mi, pedido (es): mistura, vence o espanhol\n- \"oi, tengo q trocar o modelo\" → português: oi, trocar, o modelo contra tengo\n- \"grax, todo bien\" → espanhol\n",
+ "pedido": "Leia a fala do cliente e diga em que língua ela está: português ou espanhol. Anote em \"pistas\" as palavras que decidiram.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pistas",
+   "lingua",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pistas": {
+    "type": "string",
+    "maxLength": 100
+   },
+   "lingua": {
+    "type": "string",
+    "enum": [
+     "português",
+     "espanhol"
+    ]
+   },
+   "duvida": {
+    "type": "string"
+   }
+  }
+ },
+ "prova": [],
+ "respondido": [],
+ "_sobre": "camada 1 (língua certa). Prova por super teste: supergerar.gerar_lingua (30% limpa, 40% suja, 15% curta, 15% mistura; rótulo da colheita conferido pelo vocabulário; gabarito = a língua)."
+}

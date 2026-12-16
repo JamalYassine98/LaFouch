@@ -549,3 +549,50 @@ def gerar_real(n, colheita, provas=(), semente=1, livro=''):
         if not us or norm(suja) == norm(limpa) or norm(suja) in visto or norm(suja) in usadas or (livro and norm(suja) in norm(livro)): falhas += 1; continue
         visto.add(norm(suja)); saida.append({'frase': 'Língua: %s\nFala: %s' % ('português' if lg == 'pt' else 'espanhol', suja), 'lingua': lg, 'gabarito': {'frase_limpa': limpa}, 'truques': us})
     return saida
+
+
+# ---- A CAMADA 1 (língua certa): português ou espanhol? ----
+def _vocab_lingua(colheita):
+    """As palavras que só aparecem (≥15 vezes, ≤3% na outra) num dos lados da colheita: o vocabulário que o PROGRAMA usa para limpar o rótulo (frases de rótulo errado saem) e para dar o gabarito das frases misturadas."""
+    import glob, json, os, collections
+    c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
+    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('lingua') in c:
+                for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
+    ou = lambda a, b: {w for w, n in c[a].items() if n >= 15 and c[b][w] <= n * .03}
+    return ou('pt', 'es'), ou('es', 'pt')
+
+
+def gerar_lingua(n, colheita, provas=(), semente=1, livro=''):
+    """CAMADA 1: a frase é em português ou em espanhol? 30% limpa · 40% suja (abreviação, letra, sem acento) · 15% curta (3–5 palavras) · 15% MISTURA (começo de uma língua, fim da outra; vale a língua da maioria das palavras distintivas, empate fica de fora). Rótulo da colheita conferido pelo vocabulário: frase cujo rótulo contradiz as palavras sai."""
+    import glob, json, os
+    R = random.Random(semente); PT, ES = _vocab_lingua(colheita); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
+    cont = lambda s: (sum(w in PT for w in tok(s)), sum(w in ES for w in tok(s)))
+    lim = {'pt': [], 'es': []}
+    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            L = r.get('lingua')
+            if L not in lim or r.get('para') not in ('cliente', 'todos'): continue
+            for j in r.get('jeitos') or []:
+                j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+                a, b = cont(j)
+                if len(j.split()) >= 3 and '{' not in j and ((L == 'pt' and a > b) or (L == 'es' and b > a)): lim[L].append(j)
+    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    while len(saida) < n and falhas < 5000:
+        L = R.choice(['pt', 'es']); x = R.random(); j = R.choice(lim[L]); molde = 'limpa'
+        if x < .4: j, _ = _real_ruido(j, L, R); molde = 'suja'
+        elif x < .55:
+            curtas = [t for t in lim[L] if len(t.split()) <= 5]; j = R.choice(curtas); molde = 'curta'
+        elif x < .7:
+            O = 'es' if L == 'pt' else 'pt'; p1 = R.choice(lim[L]).split(); p2 = R.choice(lim[O]).split(); k1 = max(2, len(p1) // 2); k2 = len(p2) // 2
+            j = ' '.join(p1[:k1] + p2[k2:]); a, b = cont(j); molde = 'mistura'
+            if a == b: falhas += 1; continue
+            L = 'pt' if a > b else 'es'
+        if norm(j) in visto or norm(j) in usadas or (livro and norm(j) in norm(livro)): falhas += 1; continue
+        visto.add(norm(j)); saida.append({'frase': j, 'lingua': L, 'gabarito': {'lingua': 'português' if L == 'pt' else 'espanhol'}, 'molde': molde})
+    return saida
