@@ -1416,10 +1416,12 @@
   // mantém o app acordado — fora da frente ou com a tela apagada a ronda segue lendo as ordens; acabou a mesa (Parar o teste, fechada,
   // terminada), o serviço sai. Um lugar só: quem diz se a mesa vive é o tvGuarda. APK sem o LfMesa (o de antes): não faz nada.
   var tvServ = null;
+  var tvServEst = 'não pedido';   // o que o serviço respondeu ao ligar/desligar: vai no diagnóstico que as sessões leem pela sala (o erro não some mais calado)
   function tvServico(liga) {
     if (tvServ === liga) return; tvServ = liga;
     var C = window.Capacitor, M = C && C.Plugins && C.Plugins.LfMesa;
-    if (M && M.liga) (liga ? M.liga() : M.desliga()).catch(function () {});
+    if (!(M && M.liga)) { tvServEst = 'este APK não tem o serviço'; return; }
+    (liga ? M.liga() : M.desliga()).then(function (r) { tvServEst = r && r.ligada ? 'ligado' : 'desligado'; }, function (e) { tvServEst = 'erro: ' + String((e && e.message) || e).slice(0, 160); });
   }
   function tvGuarda() {
     var viva = (TV.estado === 'esperando' || TV.estado === 'testando') && TV.codigo;
@@ -1651,7 +1653,7 @@
     // minutos do gravador (src/nucleo/relatorio.js: erros com a pilha, travadas, rede sem chaves, sincronização, o caminho, o
     // aparelho), já limpo (a privacidade da parte 1). Cumprida onde a sessão está, como as ordens de tela (os dois lugares): sem a vez, o pacote é
     // o do gravador do cômodo dela; com a vez, o do app do dono — o técnico lê o aparelho que foi consertar. O mesmo texto que o erro grave leva sozinho (relatorios/)
-    diagnostico: function () { return { diagnostico: relPacote() }; },
+    diagnostico: function () { return { diagnostico: 'serviço da mesa em segundo plano: ' + tvServEst + '\n' + relPacote() }; },
     // a FOTO = a do lugar onde a sessão está: sem a vez, a do CÔMODO dela, tirada por ele mesmo (comodos.js, cmdRetrata) — a tela do
     // dono nem fica sabendo; com a vez, a TELA DO DONO como ela está — no aparelho o plugin nativo LfFoto (android-extra/
     // LfFotoPlugin.java, PixelCopy); sem o plugin (o navegador, um APK antigo), a mesma tela pelo motor da WebView (cmdRetrata).
@@ -3131,9 +3133,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 730;
+  var APP_BUILD = 731;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.34'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.35'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
