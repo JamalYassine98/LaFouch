@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "nomes dos olhos: as menções em texto corrido (ler uma a uma o que é o olho) — no ramo nomes-dos-olhos",
- "arquivos": [
-  "work/esbocos/cracha-unico/troca_nomes.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797391927.722302,
+   "r": "nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda"
+  },
   {
    "t": 1797391451.8948877,
    "r": "Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte"
@@ -40,10 +42,6 @@
   {
    "t": 1797387004.2303138,
    "r": "escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros"
-  },
-  {
-   "t": 1797386262.5681264,
-   "r": "Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda"
   }
  ],
  "leu": 1797391521.586467,
