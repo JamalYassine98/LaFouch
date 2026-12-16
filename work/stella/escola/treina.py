@@ -341,7 +341,16 @@ def livro_da_lingua(livro, frase):
     return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
 
 
-def _limpa(x): return casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
+def _texto(x):
+    """O texto para comparar (um lugar só, vale para todas as aulas e o corretor): minúsculas, e o hífen DENTRO da palavra não a separa nem a muda
+    (e-mail = email, guarda-chuva = guardachuva, bem-vindo = bemvindo — uma palavra, escrita com ou sem o hífen); o travessão entre espaços segue pontuação."""
+    return re.sub(r'(?<=\w)-(?=\w)', '', str(x or '')).lower()
+
+
+def palavras(x): return re.findall(r'\w+', _texto(x))
+
+
+def _limpa(x): return casa.sem_acento(_texto(x)).strip(' .,!?¿¡"')
 
 
 def igual(x, y):
@@ -368,7 +377,7 @@ def _vocab():
             for l in open(f, encoding='utf-8'):
                 try: r = json.loads(l)
                 except Exception: continue
-                for j in r.get('jeitos') or []: pal.update(re.findall(r'\w+', casa.sem_acento(j.replace('{robo}', 'Luna Lana').lower())))
+                for j in r.get('jeitos') or []: pal.update(casa.sem_acento(w) for w in palavras(j.replace('{robo}', 'Luna Lana')))
         _VOCAB.update(pal=pal, lingua=supergerar._vocab_lingua(COLHEITA))
     return _VOCAB
 
@@ -380,8 +389,8 @@ def triagem(fala, gabarito, resposta):
     DUVIDOSO = o resto (só acento, gíria da fala que existe na colheita, ordem, palavra que faltou) — o único grupo que vai ao olho humano.
     Devolve (grupo, motivo)."""
     import difflib
-    V = _vocab(); pal = lambda s: re.findall(r'\w+', str(s or '').lower()); sa = lambda L: [casa.sem_acento(w) for w in L]
-    ga, ra = pal(gabarito), pal(resposta); g, r = sa(ga), sa(ra); f = set(sa(pal(fala)))
+    V = _vocab(); sa = lambda L: [casa.sem_acento(w) for w in L]
+    ga, ra = palavras(gabarito), palavras(resposta); g, r = sa(ga), sa(ra); f = set(sa(palavras(fala)))
     if not r: return 'ERRADO', 'resposta vazia'
     if len(r) > 1.5 * len(g) + 2: return 'ERRADO', 'muito mais longa: %d palavras (gabarito: %d)' % (len(r), len(g))
     if len(r) < .5 * len(g): return 'ERRADO', 'muito mais curta: %d palavras (gabarito: %d)' % (len(r), len(g))
