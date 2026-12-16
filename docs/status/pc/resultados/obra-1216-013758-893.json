@@ -17,6 +17,9 @@
  "motores": {
   "obra-1216-013758-893": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: disparo enviado",
+ "fim": "2026-12-16 01:40:20",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
