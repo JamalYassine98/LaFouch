@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo: a réplica (o cômodo de cada olho no app) — como carrega os dados e por que aparece sem login, vazia e com a etiqueta por cima | — |
 
 ## Fila
 
