@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
+| TRACO | estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem | — |
 
 ## Fila
 
