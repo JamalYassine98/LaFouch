@@ -203,7 +203,11 @@ def _mc(R, itens, pergunta, dados, verbo, frase_base):
     """monta a conversa de uma vez só (1 fala) ou de duas falas (o robô pergunta o que falta e a pessoa responde ou desconversa)"""
     pass
 
-def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
+_OI = ['oi, tudo bem?', 'olá, boa tarde', 'oi, tem alguém aí?', 'boa noite!', 'oi Luna', 'olá Lana, tudo certo?']
+_RESP_OI = ['Olá! Em que posso ajudar?', 'Tudo bem, e você? Como posso ajudar?', 'Boa tarde! Pode falar.']
+_ENROLA = ['ah, ', 'hmm, ', 'então, ', 'deixa eu ver… ', 'puxa, ', 'é que, ']
+_RUIDO = ['hoje o dia está bonito, né?', 'desculpa a demora, estava no trânsito', 'tô tomando um café aqui', 'minha internet está lenta hoje']
+def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1, dificil=False):
     """n frases NOVAS de atendimento (pt); `repetidas` = parte das n que repete uma já gerada (o dono pediu "com algumas repetidas")."""
     R = random.Random(semente); norm = lambda s: re.sub(r'[\[\]"]', '', s.lower()); visto = set(); saida = []
     gram = lambda t: [' '.join(w[i:i + 4]) for w in [norm(t).split()] for i in range(len(w) - 3)]
@@ -291,6 +295,13 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1):
                          'óculos de sol': {0: 'o ' + M()}, 'vendas': {0: R.choice(_QUANDO)}, 'exame de vista': {0: R.choice(_DIA), 1: 'às ' + R.choice(_HORA)}}[tipo][i]
                 conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', valor); falta.remove(falta[0])
             else: conversa += '\n%s: %s' % ('dono' if tipo == 'vendas' else 'cliente', R.choice(_AINDA))
+        if dificil:   # MAIS DIFÍCIL (dono 15/12 22:25): saudação em turno separado, chamar a robô pelo nome, enrolação na resposta, ruído no meio; o gabarito do que falta não muda
+            L = conversa.split('\n'); papel = L[0].split(':')[0]; r = R.random()
+            if r < .3 and tipo != 'vendas': L = ['cliente: ' + R.choice(_OI), 'robô: ' + R.choice(_RESP_OI)] + L
+            elif r < .55 and tipo != 'vendas': L[0] = 'cliente: ' + R.choice(['Luna, ', 'Lana, ', 'oi, ', 'bom dia, ']) + L[0][len('cliente: '):]
+            if len(L) >= 3 and L[-2].startswith('robô:') and R.random() < .5: L[-1] = L[-1].split(':', 1)[0] + ': ' + R.choice(_ENROLA) + L[-1].split(': ', 1)[1]
+            if tipo != 'vendas' and R.random() < .25: L.insert(1 if not L[1].startswith('robô') else 2, 'cliente: ' + R.choice(_RUIDO)) if len(L) > 1 and L[1].startswith('robô') is False else L.append('cliente: ' + R.choice(_RUIDO))
+            conversa = '\n'.join(L)
         return conversa, ' e '.join(falta) or 'nada', tipo
     tipos = [t for t in PRECISA if t != 'exame de vista']; falhas = 0; alvo = n - int(n * repetidas)
     while len(saida) < alvo and falhas < 5000:
