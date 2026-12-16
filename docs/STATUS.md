@@ -334,6 +334,7 @@
 - para **COFRE**: Vigia 13/12 22:19: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-12: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **COFRE**: Vigia 15/12 03:59: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-14: sem contagem 
 - para **COFRE**: Vigia 16/12 01:31: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
+- para **COFRE**: Vigia 16/12 16:37: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
 - para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
 - para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
@@ -363,28 +364,28 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
-- 16/12 15:58 — TRACO: Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup
-- 16/12 14:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
-- 16/12 14:43 — TRACO: Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela
-- 16/12 14:36 — TRACO: Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos
-- 16/12 14:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
-- 16/12 13:15 — TRACO: Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta
-- 16/12 12:50 — TRACO: Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos
-- 16/12 11:52 — TRACO: a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)
-- 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
-- 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
-- 16/12 08:02 — TRACO: a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular
-- 16/12 07:30 — TRACO: plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)
-- 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
-- 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
-- 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
-- 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
-- 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
-- 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
-- 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
-- 08/12 11:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
-- 08/12 11:19 — OFICINA: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
-- 08/12 05:30 — COFRE: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
-- 08/12 05:06 — COFRE: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
-- 08/12 04:24 — OFICINA: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
-- 08/12 04:17 — OBRA: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
+- 16/12 18:58 — TRACO: Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup
+- 16/12 17:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
+- 16/12 17:43 — TRACO: Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela
+- 16/12 17:36 — TRACO: Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos
+- 16/12 17:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
+- 16/12 16:15 — TRACO: Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta
+- 16/12 15:50 — TRACO: Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos
+- 16/12 14:52 — TRACO: a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)
+- 16/12 12:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
+- 16/12 12:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
+- 16/12 11:02 — TRACO: a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular
+- 16/12 10:30 — TRACO: plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)
+- 16/12 10:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
+- 16/12 06:37 — ESBOCO: escola: lingua certa com seletor do site ~96
+- 16/12 06:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
+- 16/12 05:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
+- 16/12 05:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
+- 12/12 21:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
+- 08/12 16:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
+- 08/12 14:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
+- 08/12 14:19 — OFICINA: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
+- 08/12 08:30 — COFRE: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
+- 08/12 08:06 — COFRE: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
+- 08/12 07:24 — OFICINA: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
+- 08/12 07:17 — OBRA: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
