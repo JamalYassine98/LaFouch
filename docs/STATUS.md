@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
 
 ## Fila
 

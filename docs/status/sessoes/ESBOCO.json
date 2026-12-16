@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola: camada 1 lingua certa (pt x es)",
+ "arquivos": [
+  "work/stella/escola/supergerar.py"
+ ],
  "ultimas": [
   {
    "t": 1797399172.8239427,
@@ -12,5 +14,5 @@
    "r": "escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas"
   }
  ],
- "leu": 1797397390.9748325
+ "leu": 1797399476.6064801
 }
