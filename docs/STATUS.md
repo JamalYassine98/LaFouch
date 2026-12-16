@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | nomes dos olhos: tirar os nomes antigos de vez (sem apelido) e seguir pelo estado vivo do status — no ramo nomes-dos-olhos | tools/status.py |
 
 ## Fila
 

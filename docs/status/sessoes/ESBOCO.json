@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "nomes dos olhos: tirar os nomes antigos de vez (sem apelido) e seguir pelo estado vivo do status — no ramo nomes-dos-olhos",
+ "arquivos": [
+  "tools/status.py"
+ ],
  "ultimas": [
   {
    "t": 1797389559.8038316,
@@ -44,7 +46,7 @@
    "r": "Argus avisado, parte 1: no PC a escuta ao vivo dos pedidos ligou (ponte.log 18:12:17) e a ponte só busca com aviso. Chat sem relógio: v730 publicada no Teste (falta provar no celular do dono). APK: canal segue no 715 depois da 2ª montagem"
   }
  ],
- "leu": 1797388822.5642562,
+ "leu": 1797389692.145415,
  "bateria": {
   "C": 0,
   "N": null,
