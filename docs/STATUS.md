@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | circuito: integrar o plano de 16/12 nas caixas que já existem (um circuito só, cada coisa uma vez), sem faixa à parte | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

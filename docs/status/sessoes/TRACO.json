@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito: integrar o plano de 16/12 nas caixas que já existem (um circuito só, cada coisa uma vez), sem faixa à parte",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797401466.5740366,
@@ -44,7 +46,7 @@
    "r": "estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono"
   }
  ],
- "leu": 1797401343.8742037,
+ "leu": 1797401560.193156,
  "bateria": {
   "C": 0,
   "N": null,
