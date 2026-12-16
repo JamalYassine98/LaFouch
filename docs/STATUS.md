@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | plano do mapa, passo 1: a tela do cômodo acompanha a tela cheia do dono | src/nucleo/comodos.js, src/89-notificacoes.js |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "plano do mapa, passo 1: a tela do cômodo acompanha a tela cheia do dono",
+ "arquivos": [
+  "src/nucleo/comodos.js",
+  "src/89-notificacoes.js"
+ ],
  "ultimas": [
   {
    "t": 1797401877.265096,
@@ -44,7 +47,7 @@
    "r": "estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono"
   }
  ],
- "leu": 1797401774.7444751,
+ "leu": 1797416583.1142817,
  "bateria": {
   "C": 0,
   "N": null,
