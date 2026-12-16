@@ -273,6 +273,7 @@
 - [ideia] proposta (12/12 18:30 · chat ESBOCO) “Proponho duas coisas então: Um sabe a animação legal quando você trabalha? Aqui no claude app, quando ta pensando e fazendo as coisas? Algo assim mas com a stella no lugar, o icone da stella ou algo de loading. Dois: eu ver os ponteiros dos olhos trabalhando. Pelas cameras”
 - [esboço] proposta (16/12/2026 09:42 · dono) “Quero video [da Stella estudando, vista pelas câmeras — esboço: work/esbocos/mapa-unico/stella-estudando-hoje-x-proposta.mp4]”
 - [ideia] proposta (16/12/2026 09:46 · dono) “Maravilhoso, e se dermos uma animação que represente a stella, estudando e o professor explicando? (O professor sendo um monitor de computador apontando pro quadro) E ela estudando? [sobre o esboço stella-estudando-hoje-x-proposta.mp4]”
+- [esboço] proposta (16/12/2026 09:49 · dono) “Ah sim mas também gostei dos estudos dela, ver o que ela escreveu e o que é a pergunta do professor, como você mostrou no video. Quero video dessa cena [esboço: work/esbocos/mapa-unico/stella-estudando-cena.mp4]”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
