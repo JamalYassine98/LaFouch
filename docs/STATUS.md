@@ -335,6 +335,7 @@
 - para **COFRE**: Vigia 13/12 22:19: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-12: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **COFRE**: Vigia 15/12 03:59: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-14: sem contagem 
 - para **COFRE**: Vigia 16/12 01:31: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
+- para **COFRE**: TRACO (dono 16/12 18:54: 'Sim', e a autorização dele de 15/12 para a nuvem do laboratório): entra em tools/regras-teste.py, junto da presença, o nó escola/agora
 - para **COFRE**: Vigia 16/12 16:37: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
 - para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
