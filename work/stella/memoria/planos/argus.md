@@ -316,6 +316,7 @@
 - [vale] proposta (16/12/2026 14:26 · dono) “Não ficou 100% analiza os vídeos por favor — Repare que ela não usa óculos em alguns e eu quero ela sem óculos”
 - [vale] proposta (16/12/2026 14:26 · dono) “Ela dorminado não faz sentido o edredom dela simplesmente de mexer”
 - [vale] proposta (16/12/2026 14:28 · dono) “A planta ela nem rega a planta”
+- [vale] proposta (16/12/2026 14:28 · dono) “Na biblia ela não acompanha o movimento de passar a página”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
