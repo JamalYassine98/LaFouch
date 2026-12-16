@@ -327,6 +327,7 @@
 - [vale] proposta (16/12/2026 14:55 · dono) “De novo pq ela não rega a planta??”
 - [vale] proposta (16/12/2026 15:33 · dono) “Calma lá, pq você cometeu erros lembra? Quero que você coloque EXTREMA riqueza de detalhes (nos pedidos dos vídeos da Stella; conta lafouch.backup logada com 250 créditos)”
 - [aprovada] proposta (16/12/2026 15:34 · dono) “Desenhando ta aprovsdo (o vídeo work/esbocos/mapa-unico/stella-estudando/base/stella-desenhando.mp4, da base sem óculos: um lápis vermelho a cena inteira pintando o coração)”
+- [vale] proposta (16/12/2026 15:36 · dono) “Eu não sei, você é o experto, eu te passei os defeitos, é só garantir extrema riqueza de detalhes para o google flow não errar. Coloca um script detalhado para cada margen de tempo, entende?”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
