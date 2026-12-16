@@ -1,0 +1,10 @@
+{
+ "pedido": "traco-1216-095737-364",
+ "olho": "TRACO",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (0.21, 0.51, 1.15, 14.6, 17.2, 2.6, 4060, 5.20, 6.91, 8.0, 8.6): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}

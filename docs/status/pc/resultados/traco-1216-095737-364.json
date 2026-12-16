@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-095737-364": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o PC está preparado: as ferramentas de treino estão instaladas, o Gemma 4 original foi baixado de graça e sem licença, e o programa entende o modelo. O ponto que trava o treino é a memória da placa de vídeo, que tem 8 GB: o modelo carregado ocupa toda a memória livre (sobrou 0). Do jeito que está, não dá para treinar. O passo seguinte seria carregar só a parte de texto (sem imagem e som) e fechar o servidor do Gemma antes. Você precisa decidir se testamos isso. Também falta uma decisão sua: baixar duas pastas extras, que só servem para converter o resultado do treino para o formato que o servidor usa. Nada foi treinado e nada foi pago.",
+ "fim": "2026-12-16 10:20:19",
+ "motivo": "a conferência não passou: número sem fonte (0.21, 0.51, 1.15, 14.6, 17.2, 2.6, 4060, 5.20, 6.91, 8.0, 8.6): confirme no degrau de cima e rode de novo com --compara"
 }
