@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "plano do mapa, passo 1: a tela do cômodo acompanha a tela cheia do dono",
- "arquivos": [
-  "src/nucleo/comodos.js",
-  "src/89-notificacoes.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797417002.1717432,
+   "r": "plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)"
+  },
   {
    "t": 1797401877.265096,
    "r": "os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele"
@@ -41,10 +42,6 @@
   {
    "t": 1797398834.5233834,
    "r": "mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok"
-  },
-  {
-   "t": 1797398511.1522703,
-   "r": "estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono"
   }
  ],
  "leu": 1797416583.1142817,
