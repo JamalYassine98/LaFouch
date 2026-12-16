@@ -17,6 +17,9 @@
  "motores": {
   "argus-1216-014158-281": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: não consegui gerar o mapa vivo da versão 733 agora. O sistema pediu aprovação para criar a cópia temporária do app publicado no Teste, e nesta sessão ninguém pode aprovar. Confirmei que o Teste já está na versão 733. Precisa do dono: liberar nesta sessão a criação de cópia temporária do ramo (ou rodar o mapa no PC).",
+ "fim": "2026-12-16 01:44:12",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
