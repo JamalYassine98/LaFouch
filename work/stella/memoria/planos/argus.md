@@ -541,3 +541,6 @@
 
 ## o Argus avisado (sem perguntar por tempo)
 - [aprovada] proposta (2026-12-15 18:08 · ESBOCO) “Dono 15/12 18:08: "Ah você fez aquele negócio do Argus não gastar mais?" · "Sim" — à proposta: o Argus ser avisado pelo canal ao vivo quando chega mensagem, em vez de perguntar à nuvem a cada 3 s / 15 s (e a sala a cada 1 s).”
+
+## os nomes dos olhos por dentro (ramos, status, regras)
+- [aprovada] proposta (2026-12-15 22:44 · ESBOCO) “Dono 15/12 22:41: "esses dois olhos deixaram de se chamar PC e nuvem, ele tem outros nomes agora" · 22:42: "e pq não aproveita e troca isso? ramos, status, regras? assim você não confunde o que é OLHO, e o que é PC/NUVEM" · 22:44: "sim" — à proposta: trocar os nomes de dentro dos olhos pelos de fora (ESBOCO→Traço, APP→Obra, SITE→Vitrine, NUVEM→Cofre, PC→Oficina, IDEIAS→Arauto, AJUDANTE→Atalho; Retratos fica) em tudo o que está VIVO, de uma vez, com backup e contagem antes/depois; os registros antigos ficam (histórico) com a tabela antigo→novo num lugar só; PC e NUVEM como LUGAR do Argus continuam. É o PRÓXIMO trabalho, depois do APK e da escuta da sala. Medido 15/12: ESBOCO em 791 arquivos (a maior parte registro), NUVEM 347, IDEIAS 279.”
