@@ -3,9 +3,10 @@
 Montado a pedido do dono (16/12 02:59: "Finalmente você entendeu PERFEITAMENTE o plano, agora sim, a gente vai pegar isso e montar no
 nosso plano atual, bem elaborado. E organizado"). O estudo de como é hoje está ao lado (`ESTUDO.md`). As palavras exatas de cada fala
 estão na memória dos planos (`python3 work/stella/memoria/planos.py falas "mapa-de-navegacao"`).
-Nesta página cada coisa aparece uma vez: 1 a visão · 2 as peças · 3 a ordem · 4 os defeitos · 5 o que falta ler · 6 o que falta organizar · 7 o que já vinha de antes · 8 as falas do dono.
+Nesta página cada coisa aparece uma vez: 1 o objetivo · 2 as peças · 3 a ordem · 4 os defeitos · 5 o que falta ler · 6 o que falta organizar · 7 o que já vinha de antes · 8 as falas do dono.
 
-## 1 — A visão (do dono)
+## 1 — O objetivo (do dono)
+(Não se chama "a visão": VISÃO é o nome de uma peça do circuito, a que faz os robôs enxergarem — dono 16/12 03:01.)
 **Um pedido, um olho trabalhando à vista, uma entrega no chat.**
 - O dono pede ao Argus, no chat, como falaria com uma pessoa (02:55: "eu peço um esboço ou traço ao Argus: o olho dele trabalha, constrói o esboço e ele me entrega no chat").
 - O Argus escolhe o olho; o olho trabalha na tela dele e o dono vê pela câmera, com o cursor andando.
@@ -13,17 +14,18 @@ Nesta página cada coisa aparece uma vez: 1 a visão · 2 as peças · 3 a ordem
 - O pedido atravessa os olhos como uma passagem de bastão visível: **Traço** (a proposta: o app como ficaria) → **Obra** (a proposta virando app) → **Retratos** (o que ficou × o proposto) → a entrega.
 - Para que serve tudo (02:44): "A navegação, a conferencia, a forma como o retrato, traço, e as coisas são vistas nas cameras, tudo isso é para facilitar o resultado." · (02:23) "aumentar a eficiencia, organização sem perder a qualidade dos resultados" · (02:07) "só melhora o que já existe".
 
-O que a visão exige para ser verdade (análise da sessão, aceita pelo dono em 02:59):
+O que o objetivo exige para ser verdade (análise da sessão, aceita pelo dono em 02:59):
 - a câmera é o lugar onde o trabalho acontece — nunca uma foto ou um vídeo de outro lugar;
 - cada olho tem um trabalho só, bem separado (onde dois fazem o mesmo, a câmera deixa de dizer quem é quem);
 - o que o Obra mostra é o app mudando a cada passo, não código passando.
 
-## 2 — As peças, e para que cada uma serve na visão
-| Peça | Para que serve na visão | Como é hoje (lido ou medido) | O que falta |
+## 2 — As peças, e para que cada uma serve no objetivo
+| Peça | Para que serve no objetivo | Como é hoje (lido ou medido) | O que falta |
 |---|---|---|---|
 | **O pedido e a entrega** | o dono fala só com o Argus e recebe no mesmo chat | o Argus chama sessões, responde "recebi pelo PC, respondo quando terminar", às vezes de outro assunto e com texto técnico (as 10 falas de 15/12) | o Argus escolher o olho e entregar no chat sem vai e volta — é o assunto aberto "juntar o Argus" e "um Argus só, olhos como ferramentas" |
 | **A tela de cada olho** | é onde o olho trabalha e o que a câmera mostra: "a tela é LITERALMENTE o simulador dele… não precisa separar" (02:31), réplica perfeita | três formas: o cômodo ao vivo (olho na mesa), um vídeo do aparelho no PC, uma foto (conferência). Medido: o Início do cômodo bate com a tela do dono texto a texto; o cômodo do Cofre nasceu 322 px curto; a etiqueta do cursor tampa "Vender"; o Retratos aparece por vídeo numa versão antiga (não medido) | uma tela só por olho, ao vivo, na versão do Teste, do tamanho da tela do dono |
 | **O mapa** | o olho chega rápido aonde precisa e o dono vê as rotas, a quebrada em vermelho | o mapa em 6 lugares; o mapa vivo estava vazio desde 14/12 | um mapa só, sempre na versão (feito: o Argus roda o passeio como programa; o passeio guarda o que cada botão faz) |
+| **A Visão** (o enxergar) | é a ferramenta que faz os robôs enxergarem (dono 03:01) | `cerebro/visao.py`: lê o vídeo da tela e marca, sem IA, piscou · travou · apagou; só esses pedaços vão à IA. Lido só o começo; usada num ponto só (`aparelho.py`, o vídeo da tela do dono) | ler por dentro; ver onde ela entra no passeio e na conferência (o que as fotos de hoje não pegam: o que pisca entre dois toques) |
 | **As mãos** | o cursor anda e aperta como uma pessoa | 4 jeitos de tocar (conferência, aparelho do Argus, celular, passos dos retratos) | um jeito só |
 | **O passeio** | conferir sem levar horas | cada conferência refaz o seu, abrindo o app do zero ~2.130 vezes por completa (246 min em 06/12) | um passeio só, na tela do Argus, sem perder os toques repetidos |
 | **A conferência** | o Argus sabe "exatamente o que tá diferente do que foi proposto e corrige" (02:40) | compara o app com o Retrato (o antes); a comparação com a proposta não existe (14 projetos guardados, nenhuma conferência os usa); a inteligente (partes 1–3) existe e depende de uma completa | as duas perguntas: "mudou algo que ninguém pediu?" e "ficou igual ao proposto?"; a lógica própria para o simples (pedido de 12/12) |
@@ -31,13 +33,13 @@ O que a visão exige para ser verdade (análise da sessão, aceita pelo dono em 
 | **Ver cada olho trabalhar** | o dono acompanha o trabalho (02:44; pedido também em 12/12 18:30) | — | a elaborar com o dono |
 
 ## 3 — A ordem (PROPOSTA DA SESSÃO — o dono ainda não a aprovou)
-A visão depende, antes de tudo, de a tela de cada olho ser verdadeira; por isso a sessão propõe:
+O objetivo depende, antes de tudo, de a tela de cada olho ser verdadeira; por isso a sessão propõe:
 1. **A tela de cada olho, certa e uma só** (a altura do cômodo, a etiqueta do cursor, todos os olhos pela mesma tela ao vivo, na versão do Teste). *Decidida só pela sessão; a altura tem causa achada e espera o sim do dono.*
-2. **O mapa só** (o mapa vivo de volta — **aprovado pelo dono, "Concordo" 02:07**, feito no código, falta ver no PC e ligar a nuvem; o passeio guarda o que cada botão faz — 1º passo feito; falta um nome só para cada lugar). *Proposta da sessão, começada.*
+2. **O mapa só** (o mapa vivo de volta — **aprovado pelo dono, "Concordo" 02:07**, feito e **conferido no PC 16/12 03:00: 105 lugares, 439 botões na v733**; falta ligar a nuvem; o passeio guarda o que cada botão faz — 1º passo feito; falta um nome só para cada lugar). *Proposta da sessão, começada.*
 3. **O passeio só, na tela do Argus**, sem perder os toques repetidos (condição do dono, 02:23). *Proposta da sessão.*
 4. **As mãos: um jeito só de tocar.** *Proposta da sessão; o dono: "pode ser" (02:23).*
 5. **A conferência contra o proposto**, com a lógica própria para o simples. *Fundamento do dono; a parte é proposta da sessão.*
-6. **O pedido e a entrega pelo Argus** (o olho certo, a entrega no chat). *Visão do dono; o como fazer vem do assunto "juntar o Argus".*
+6. **O pedido e a entrega pelo Argus** (o olho certo, a entrega no chat). *Objetivo do dono; o como fazer vem do assunto "juntar o Argus".*
 7. **A tela do mapa e ver cada olho trabalhar.** *Ideias do dono; a elaborar com ele (o esboço mostra a TELA).*
 
 Como garantir a qualidade em cada troca: rodar o jeito antigo e o novo na mesma versão e comparar as listas de achados; só troca quando saem iguais.
@@ -46,6 +48,7 @@ Como garantir a qualidade em cada troca: rodar o jeito antigo e o novo na mesma 
 - O cômodo de um olho nasce curto se nasce com o teclado aberto e nunca mais se corrige (medido: Cofre 322 px mais curto; causa: `#comodos{height:100dvh}` + a altura medida uma vez em `cmdAbre`).
 - A etiqueta do cursor fica parada em cima da barra de baixo, tampando "Vender" (na tela do dono e nos cômodos).
 - A câmera do Retratos mostra o vídeo do aparelho dele no PC: menor, borrado, na versão 5.86.22 (o Teste está na 5.86.37) e com duas barras de conversa. **Não medido**, lido na print e no código.
+- Depois da troca dos nomes, os 242 pedidos antigos do main eram recusados e escritos no `trabalho.log` a cada minuto (20.927 linhas em hora e meia). **Consertado 16/12 03:05** (dito uma vez por pedido).
 - Desde a v731 o diagnóstico vem com uma linha de texto antes do pacote e `tools/relatorios.py guarda_pacote` não grava o arquivo (defeito da sessão).
 - `tests/run.py` rodou duas vezes sem fechar limpo na v733 (a 1ª terminou com um erro não lido; a 2ª foi cortada pelo tempo). Não investigado.
 - No mapa da v733, no simulador: "Mandar uma foto" e "Conversar falando" → nada; "Ver as conversas" → "abre o menu: Foto". A conferir no celular antes de chamar de defeito.
@@ -115,4 +118,4 @@ Para ler as palavras: `planos.py falas "<assunto>"`.
 8. **A tela do Argus É o simulador dele** (02:31): literalmente um só, o que o dono vê nas câmeras; réplica perfeita; não precisa separar. Cuidado para não bugar como as telas dos olhos estão bugando nas câmeras.
 9. **Retrato e Traço** (02:40): Traço = como o app ficaria com a proposta; Retrato = como o app era antes da proposta; na conferência o Argus sabe exatamente o que está diferente do proposto e corrige. Fotos e vídeos de proposta ficam na aba de Pendências. (02:44: o dono diz que pode ter confundido — até agora não entendeu o que o Retrato faz em relação ao esboço que ele propõe; por isso propõe tudo isto.)
 10. **Ver como cada olho trabalha** (02:44): proposta nova, a elaborar mais tarde.
-11. **A visão inteira** (02:55–02:59): um pedido ao Argus → o olho trabalha à vista → a entrega no chat; o que se vê diz quem trabalha (ver a implementação no app = ver o Obra). "Finalmente você entendeu PERFEITAMENTE o plano… montar no nosso plano atual, bem elaborado. E organizado."
+11. **O objetivo inteiro** (02:55–02:59): um pedido ao Argus → o olho trabalha à vista → a entrega no chat; o que se vê diz quem trabalha (ver a implementação no app = ver o Obra). "Finalmente você entendeu PERFEITAMENTE o plano… montar no nosso plano atual, bem elaborado. E organizado."

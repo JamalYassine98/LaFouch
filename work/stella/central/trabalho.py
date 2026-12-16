@@ -633,6 +633,7 @@ def para(pid, motivo='o dono mandou parar'):
 
 
 import threading
+_RECUSADOS = set()   # os pedidos já recusados nesta vida do plantão (o aviso é um só por pedido)
 _VOLTA = globals().get('_VOLTA') or threading.Lock()   # o laço do plantão (de minuto em minuto) e o OUVIDO da mesa (na hora) chamam
                                                        # olha: uma volta por vez, senão os dois começam o mesmo pedido
 
@@ -654,7 +655,9 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
     for bruto in L:
         try: p = valida(bruto)
         except ValueError as x:
-            avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x))
+            # dito UMA vez (16/12: os 242 pedidos antigos do main, com o papel de antes da troca dos nomes dos olhos, eram recusados e
+            # escritos no registro a cada minuto — 20 mil linhas em hora e meia). Continuam recusados: nunca rodam de novo.
+            if bruto.get('id') not in _RECUSADOS: _RECUSADOS.add(bruto.get('id')); avisa('trabalho: pedido recusado (%s): %s' % (bruto.get('id'), x))
             if bruto.get('_arq'):   # o pedido LOCAL recusado sai da fila (vai para pedidos/recusados/), em vez de ser recusado de minuto em minuto
                 d = os.path.join(os.path.dirname(bruto['_arq']), 'recusados'); os.makedirs(d, exist_ok=True)
                 try: os.replace(bruto['_arq'], os.path.join(d, os.path.basename(bruto['_arq'])))
