@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-161219-597",
+ "papel": "TRACO",
+ "tarefa": "Passo 6 do LoRA da língua real (continuação do traco-1216-155431-758). Saída: D:\\LaFouch\\Stella\\escola\\intelecto\\lora\\lingua-real\\passo6. Use o adaptador GGUF passo5\\lora-lingua-passo250-f16.gguf (o melhor, passo 250). Dê notícia a cada etapa concluída (uma linha) e cite o arquivo de log de cada número. NÃO ligar o LoRA em nada; nenhum jogo aberto.\n1) OUTRAS 100 frases da parte 'prova' da língua real, DIFERENTES das 100 do passo 5 (outra semente; conferir 0 frases em comum com as do passo 5), pt e es misturadas: uma rodada SEM LoRA e uma COM LoRA, mesmo caminho de treina.py. Salvar os JSON no formato dos candidatos (frase, gabarito, resposta). NÃO dar nota: o TRACO corrige.\n2) Prova das OUTRAS matérias com e sem LoRA, para ver se o LoRA piora algo: rodar a prova de 100 frases de 'limites' e de 'lingua-certa' (a primeira aula de cada, o mesmo comando de sempre, treina.py aula <materia> 01 super 100), uma vez SEM e uma vez COM o LoRA carregado. Salvar os JSON e dizer a nota do programa de cada uma (a nota do TRACO vem depois).\n3) Se faltar GPU ou tempo, fazer 1) primeiro, depois 2).\nResumo: o que rodou, tempos, o que NÃO foi testado.",
+ "commit": "7ada9dfee3384420fefa80fe9d997a998f7ade05",
+ "quem": "TRACO",
+ "em": "2026-12-16 16:12:19",
+ "modelo": "opus"
+}
