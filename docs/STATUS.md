@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | nomes dos olhos: estudo (só leitura) dos dados do banco do Teste guardados com nome antigo | work/esbocos/cracha-unico/PLANO-NOMES.md |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 00:24 — ESBOCO: Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte
 - 16/12 00:20 — ESBOCO: A lista dos olhos existe uma vez: no main (casa → regras do teste e functions/nomes.json, com trava) e no app (v732 no Teste, provada no celular do dono pela sala: atualizou, a mesa sobreviveu e as ordens foram cumpridas). A troca dos nomes segue pronta nos ramos à parte (main 595/89 → 0; app 32/12 → 0)
 - 16/12 00:07 — ESBOCO: Nomes dos olhos: a troca pronta em dois ramos à parte (main 646 nomes/92 arquivos → 0; app 43/12 → 0), sem apelidos, com o estado vivo do status; provas iguais antes e depois. Falta: a lista num lugar só, os dados do banco, o texto corrido e a virada
 - 15/12 23:52 — ESBOCO: Nomes dos olhos por dentro: a troca feita no ramo nomes-dos-olhos (694 nomes em 94 arquivos vivos → 0; provas da nuvem e do status iguais); o main não mudou. Falta: o app, o estado vivo do status, a lista num lugar só, os dados do banco — work/esbocos/cracha-unico/PLANO-NOMES.md
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 23:18 — ESBOCO: v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano
 - 15/12 23:10 — ESBOCO: escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros
 - 15/12 22:57 — ESBOCO: Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda
-- 15/12 22:49 — ESBOCO: Estudo do crachá único guardado (work/esbocos/cracha-unico/ESTUDO.md): recomenda um crachá só para os robôs; espera o dono. APK 730 instalado pelo dono: o app respondeu às ordens às 22:47–22:48 (v730)
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

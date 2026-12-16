@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "nomes dos olhos: estudo (só leitura) dos dados do banco do Teste guardados com nome antigo",
- "arquivos": [
-  "work/esbocos/cracha-unico/PLANO-NOMES.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797391451.8948877,
+   "r": "Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte"
+  },
   {
    "t": 1797391250.9035022,
    "r": "A lista dos olhos existe uma vez: no main (casa → regras do teste e functions/nomes.json, com trava) e no app (v732 no Teste, provada no celular do dono pela sala: atualizou, a mesa sobreviveu e as ordens foram cumpridas). A troca dos nomes segue pronta nos ramos à parte (main 595/89 → 0; app 32/12 → 0)"
@@ -40,10 +42,6 @@
   {
    "t": 1797386262.5681264,
    "r": "Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda"
-  },
-  {
-   "t": 1797385795.7090604,
-   "r": "Estudo do crachá único guardado (work/esbocos/cracha-unico/ESTUDO.md): recomenda um crachá só para os robôs; espera o dono. APK 730 instalado pelo dono: o app respondeu às ordens às 22:47–22:48 (v730)"
   }
  ],
  "leu": 1797391370.4542716,
