@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Esboço: tela única da Stella (Central sem Pendências|Máquinas)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/tela"
+ ],
  "ultimas": [
   {
    "t": 1797456319.506499,

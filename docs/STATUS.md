@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Esboço: tela única da Stella (Central sem Pendências|Máquinas) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 
