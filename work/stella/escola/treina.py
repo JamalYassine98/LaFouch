@@ -337,19 +337,21 @@ import contextlib
 
 
 @contextlib.contextmanager
-def _gerador_ligado(log=print, porta=8137):
+def _gerador_ligado(log=print, porta=8137, extra=(), registro=None):
     """O GERADOR NA PLACA, num lugar só (a medida e as aulas usam este): liga o llama-server com o arquivo do candidato, espera o modelo carregar
     e entrega anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor); ao sair, desliga.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
-    Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
+    Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou').
+    extra: opções a mais do llama-server (ex.: ['--lora', arquivo.gguf] — o adaptador em arquivo separado, o Gemma base intocado);
+    registro: onde fica o log do servidor (padrão: llama-server.log na pasta do candidato)."""
     import subprocess, urllib.request, urllib.error
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     def placa():
         try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
         except Exception: return '?'
-    antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
+    antes = placa(); saida = open(registro or os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
+    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off', *extra],
                            stdout=saida, stderr=subprocess.STDOUT)
     def pede(caminho, corpo=None, prazo=120):
         r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
@@ -392,6 +394,16 @@ def livro_da_lingua(livro, frase):
     return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
 
 
+def livro_da_materia(materia, nome=''):
+    """O livro da matéria até a aula `nome` (sem nome: a última), num lugar só (a aula e as respostas do LoRA usam este): cada aula lida, as
+    respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula. Devolve (arquivos, índice, aulas, a aula, livro)."""
+    A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
+    ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
+    L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
+    livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
+    return A, ate, L, a, livro
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -403,11 +415,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
     Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
     lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
-    A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
-    ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
-    L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
-    # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
-    livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
+    A, ate, L, a, livro = livro_da_materia(materia, nome)
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
                           else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa

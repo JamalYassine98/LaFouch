@@ -17,6 +17,26 @@
  "motores": {
   "traco-1216-140802-269": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.77,
+  "cinco_horas": null,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-16 15:09:21",
+ "minutos": 60.9,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "tokens": {
+  "input_tokens": 106,
+  "cache_creation_input_tokens": 542182,
+  "cache_read_input_tokens": 3300675,
+  "output_tokens": 641,
+  "falas": 53
+ },
+ "motivo": "passou de 60 min sem notícia"
 }
