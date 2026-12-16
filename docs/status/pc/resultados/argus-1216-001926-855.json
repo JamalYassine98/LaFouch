@@ -17,6 +17,9 @@
  "motores": {
   "argus-1216-001926-855": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: não consegui gerar o mapa vivo da versão 732 agora. O sistema pediu aprovação para os comandos que pegam os arquivos do Teste, e nesta sessão ninguém pode aprovar. Confirmei que o Teste está na versão 732. O mapa ficou por fazer, e nada foi guardado na memória. Precisa do dono: liberar esses comandos nesta sessão, ou rodar o mapa no PC.",
+ "fim": "2026-12-16 00:20:33",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
