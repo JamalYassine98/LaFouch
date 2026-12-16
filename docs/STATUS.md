@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
 
 ## Fila
 
