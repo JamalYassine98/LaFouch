@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Intelecto maior, parte 1b: o plantão mantém o maior ligado | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py |
 
 ## Fila
 
@@ -373,6 +372,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 20:11 — TRACO: Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5.
 - 16/12 19:59 — TRACO: A voz gera na RAM e no processador (provado no PC: fala pronta na 1ª tomada, 71 s); teto da fala pela conta (fala_teto); a placa fica para o Intelecto maior
 - 16/12 19:46 — TRACO: Medidas da placa feitas: a voz consegue morar na RAM (1,5 s ir, 0,9 s voltar); o maior por camadas (3,47 GB/1,4 s … 0,75 GB/17 s); falta medir os dois juntos na hora de gravar
 - 16/12 19:41 — TRACO: Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias
@@ -382,7 +382,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 18:41 — TRACO: Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono
 - 16/12 18:38 — TRACO: Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela
 - 16/12 18:36 — TRACO: Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono
-- 16/12 18:31 — TRACO: Esboço 'Central Stella = a tela única da Stella' pronto — esperando o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

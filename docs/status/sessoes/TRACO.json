@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Intelecto maior, parte 1b: o plantão mantém o maior ligado",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797462679.5421977,
+   "r": "Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5."
+  },
   {
    "t": 1797461972.6101828,
    "r": "A voz gera na RAM e no processador (provado no PC: fala pronta na 1ª tomada, 71 s); teto da fala pela conta (fala_teto); a placa fica para o Intelecto maior"
@@ -41,10 +42,6 @@
   {
    "t": 1797456962.1003416,
    "r": "Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono"
-  },
-  {
-   "t": 1797456668.375541,
-   "r": "Esboço 'Central Stella = a tela única da Stella' pronto — esperando o dono"
   }
  ],
  "leu": 1797462153.7910113,
