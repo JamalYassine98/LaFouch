@@ -360,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 15/12 23:18 — ESBOCO: v731 e APK 731 (a página acordada com a mesa aberta) anunciados no canal do Teste às 23:18; falta o dono instalar e o teste do segundo plano
 - 15/12 23:10 — ESBOCO: escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros
 - 15/12 22:57 — ESBOCO: Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda
 - 15/12 22:49 — ESBOCO: Estudo do crachá único guardado (work/esbocos/cracha-unico/ESTUDO.md): recomenda um crachá só para os robôs; espera o dono. APK 730 instalado pelo dono: o app respondeu às ordens às 22:47–22:48 (v730)
@@ -369,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 17:59 — ESBOCO: v729 no ramo do app (Teste): a mensagem com foto não é mais dada como perdida (CHAT_INDO); pedido ao PC para publicar no Teste. APK: 2ª montagem pedida (a 1ª falhou por 429 do Maven)
 - 15/12 17:33 — ESBOCO: Loja real recebeu por engano as funções do main (dono, 17:29): conferi no código o que mudou para o cliente e avisei; nada mexido na loja — espera a decisão do dono (voltar ou ficar)
 - 15/12 17:28 — ESBOCO: v728 no ramo (ordem de quem não está na mesa responde na hora), disparo do Teste pedido ao PC; APK do Teste em montagem; falta o dono conferir a publicação das funções do teste
-- 15/12 17:17 — ESBOCO: a mesa em segundo plano: v727 + serviço Android LfMesa no ramo app/atualiza-ao-vivo (de48aa8a5); falta o dono dizer para gerar o APK do Teste e instalar
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
