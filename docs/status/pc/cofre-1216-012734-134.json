@@ -1,0 +1,9 @@
+{
+ "id": "cofre-1216-012734-134",
+ "papel": "COFRE",
+ "tarefa": "Rode exatamente estes dois comandos, um depois do outro, e nada mais: (1) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=regras -f inputs[onde]=teste -f inputs[ramo]=main (2) gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-nuvem.yml/dispatches -f ref=main -f inputs[o_que]=functions -f inputs[onde]=teste -f inputs[ramo]=main — responda só 'dois disparos enviados' ou o erro exato de cada um.",
+ "commit": "fd6d2615bd2b81dbf21a08dd61f8c30637738190",
+ "quem": "COFRE",
+ "em": "2026-12-16 01:27:34",
+ "modelo": "haiku"
+}
