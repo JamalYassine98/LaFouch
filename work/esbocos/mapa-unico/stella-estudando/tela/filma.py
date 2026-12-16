@@ -32,16 +32,17 @@ with sync_playwright() as pw:
         cena = 'dormindo' if not pc else 'anotando' if fase == 'pergunta' else 'olhando' if fase == 'resposta' else livre
         if cena != clip[0]: clip[0] = cena; clip[1] = 0
         fr = clip[1] % 120 + 1; clip[1] += 1
-        pg.evaluate("o=>window.__maqEsboco(o)", {'pc': {'vivo': pc}, 'stella': {'pc': pc, 'livre': livre, 'estudo': e, 'quadro': 'fl/%s_%03d.jpg' % (cena, fr)}})
+        pg.evaluate("o=>window.__stellaEsboco(o)", {'pc': pc, 'livre': livre, 'estudo': e, 'quadro': 'fl/%s_%03d.jpg' % (cena, fr)})
         foto(nome)
     if MODO == 'hoje':   # a Central de hoje: abre em Pendências; a outra parte é Máquinas
         pg.evaluate("o=>window.__maqEsboco(o)", {'pc': {'vivo': True}}); foto('hoje-central-pendencias')
         pg.evaluate("()=>{var e=[...document.querySelectorAll('.ctLados .seg')].find(x=>/M.quinas/.test(x.innerText)); e&&e.click()}"); pg.wait_for_timeout(400); foto('hoje-central-maquinas')
     elif MODO == 'foto':
         poe('pergunta', 2, 26, nome='aula-pergunta'); poe('resposta', 2, 99, nome='aula-correcao'); poe('resposta', 3, 99, nome='aula-certo')
-        pg.evaluate("()=>window.scrollTo(0, document.body.scrollHeight)"); pg.wait_for_timeout(300); foto('aula-certo-baixo'); pg.evaluate("()=>window.scrollTo(0, 0)"); pg.wait_for_timeout(200)
+        MEDE = "()=>{var v=document.getElementById('v-central'),u=v.lastElementChild.getBoundingClientRect(),z=document.querySelector('.cvz input[type=text]');return {tela:innerHeight,fimDoConteudo:Math.round(u.bottom),caixaDaConversa:z?Math.round(z.getBoundingClientRect().top):null,rola:document.documentElement.scrollHeight>innerHeight}}"
+        print('cabe? (aula)', pg.evaluate(MEDE), pg.evaluate("()=>({alturaDaPagina:document.documentElement.scrollHeight,folgaEmbaixo:getComputedStyle(document.getElementById('v-central')).paddingBottom+' '+getComputedStyle(document.body).paddingBottom+' '+getComputedStyle(document.querySelector('main')||document.body).paddingBottom})"))
         for cn in ('rezando', 'biblia', 'lendo', 'desenhando', 'planta', 'estrelas'): clip[0] = ''; poe('livre', 3, 0, livre=cn, nome='livre-' + cn)
-        clip[0] = ''; poe('livre', 3, 0, pc=False, nome='dormindo')
+        clip[0] = ''; poe('livre', 3, 0, pc=False, nome='dormindo'); print('cabe? (dormindo)', pg.evaluate(MEDE))
     else:
         for _ in range(78): poe('livre')
         for k in (1, 2):
