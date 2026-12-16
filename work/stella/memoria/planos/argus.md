@@ -323,6 +323,7 @@
 - [aprovada] proposta (16/12/2026 14:38 · dono) “Opção 1 (a base da Stella sem óculos: cabelo comprido ondulado com mais rosa nas pontas, blusa branca sem laço, presilha de lua com estrela, aro de seis luzes; arquivo flow-base-sem-oculos-opcoes-1-e-2.jpg; no Flow da conta da loja, projeto 78ac0d28, imagem 3c784ca7)”
 - [esboço] proposta (16/12/2026 14:45 · sessao) “Imagens paradas das dez cenas refeitas da base aprovada (sem óculos, mesma roupa, presilha e aro): work/esbocos/mapa-unico/stella-estudando/flow-dez-cenas-da-base-sem-oculos.jpg; no Flow da conta da loja (projeto 78ac0d28). Falta: o dono olhar e os vídeos (10 × 15 créditos).”
 - [aprovada] proposta (16/12/2026 14:47 · dono) “Quero ver os videos (as dez imagens da base nova; gerar desenhando e planta, 30 créditos)”
+- [esboço] proposta (16/12/2026 14:55 · sessao) “Vídeos novos da base sem óculos (30 créditos, conta da loja): base/stella-desenhando.mp4 (um lápis vermelho a cena toda, o coração vai ficando vermelho) e base/stella-planta.mp4 (de perfil, rega a cena toda, mas o jato ainda passa do vaso e cai no chão em parte da cena — defeito não resolvido).”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
