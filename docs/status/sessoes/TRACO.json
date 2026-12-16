@@ -1,17 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor sai da conversa",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/intelecto/modelo.py",
-  "work/stella/cerebro/intelecto/__init__.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/plantao.py",
-  "work/stella/escola/lado.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797463206.005272,
+   "r": "Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor fora da conversa. Falta a frase real do dono na mesa; partes 3–5."
+  },
   {
    "t": 1797462679.5421977,
    "r": "Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5."
@@ -47,10 +42,6 @@
   {
    "t": 1797457094.6099527,
    "r": "Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela"
-  },
-  {
-   "t": 1797456962.1003416,
-   "r": "Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono"
   }
  ],
  "leu": 1797462856.436728,
