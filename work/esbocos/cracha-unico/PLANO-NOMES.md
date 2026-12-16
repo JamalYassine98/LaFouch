@@ -37,3 +37,18 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
 
 ## Precisa do dono
 - As outras sessões paradas na hora do passo 5 · uma rodada das funções do Teste · o teste da mesa · o "PUBLICAR" das regras oficiais quando quiser.
+
+## Andamento (16/12 00:40) — no ramo `nomes-dos-olhos` (o main não mudou)
+- `troca_nomes.py` (nesta pasta): a troca inteira, repetível (`conta` / `troca`). No main de 15/12 23:45: **694 nomes em 410 linhas de 94
+  arquivos vivos → 0**; 8 arquivos renomeados (as 6 fichas dos olhos e 2 memórias de renascer); as regras do teste geradas de novo.
+- Os nomes antigos ficam num lugar só: `casa.ANTIGOS` (a chave para ler os registros e para quem ainda disser o nome velho).
+- Provas iguais antes e depois: nuvem 6 de 6 (sala 23, mesa 17, regras, faxina 12, stellamesa 30, stella 24) · status 2 de 2 ·
+  Stella: das 26 tocadas, 22 iguais (bateria e chat_pc acertadas à mão: citavam o olho em texto e no nome do pedido).
+- FALTA para as 4 que ainda diferem e para fechar:
+  1. o APP (ramo app/atualiza-ao-vivo: 9 linhas em 7 arquivos + a lista da sala) — as 3 provas de navegador (cômodos, diagnóstico,
+     olhos) esperam os olhos com o nome novo no app;
+  2. o ESTADO VIVO do status (docs/status/sessoes/<NOME>.json, recados/para-<NOME>, a fila): a prova_cerebro lê o andamento de verdade;
+     precisa do estudo do tools/status.py antes de migrar;
+  3. a lista existir UMA vez (casa → gerador das regras, funções e app, com trava) — ainda está só TROCADA, não unificada;
+  4. os dados do banco do Teste com nome antigo; 5. as menções em texto corrido que são o OLHO (e não o app, o site, a nuvem ou o PC) —
+     lidas uma a uma; 6. rodar o programa de novo sobre o main do dia da troca.
