@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | escola: fase 1, camada limites | work/stella/escola |
+| ESBOCO | o Argus no PC publica as FUNÇÕES só no teste (comando exato, dono 16/12 01:24) + a troca dos nomes dos olhos | work/stella/central/trabalho.py |
 
 ## Fila
 
