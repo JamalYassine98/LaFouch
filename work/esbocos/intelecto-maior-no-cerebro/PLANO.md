@@ -73,3 +73,17 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
      menos camadas não foi medida.** "O dono está usando o PC": hoje o PC só sabe (a) ele escreveu à casa nos últimos 30 min
      (`central/dono.py`) e (b) outro programa usa ≥ 60% da placa (`central/estuda.py`).
   Faltam duas medidas no PC (como pedido "estuda", sem ocupar o olho do Argus): a voz indo e voltando da RAM; o maior com menos camadas.
+- **16/12 19:42–19:50 — AS DUAS MEDIDAS NO PC (dono 19:40: "sim"; pedidos "estuda" mede-placa-voz-1216-1 e mede-placa-maior-1216-1, commit c4b72e19d; só mediram):**
+  - **A voz (chatterbox-mtl) consegue morar na RAM:** ir para a RAM 1,5 s · voltar à placa 0,9 s · depois da ida e volta ela falou igual
+    (a mesma frase: 8,0 s antes, 6,2 s depois, o mesmo tamanho). Na placa ela ocupa ~3,1 GB parada e ~3,4–3,6 GB no pico de gerar; com
+    ela na RAM a placa inteira fica em ~1,55 GB. O `cache.py` de hoje NÃO sabe movê-la (ela tem três redes dentro: t3, s3gen, ve).
+  - **O maior com menos camadas na placa** (o livro da situação, 10.387 letras; a resposta inteira do formulário):
+    | camadas na placa | ocupa | ligar | por frase |
+    |---|---|---|---|
+    | todas (99) | 3,47 GB | 7 s | ~1,4 s |
+    | 24 | 2,09 GB | 7 s | ~4,7 s |
+    | 12 | 1,86 GB | 7 s | ~12,5 s |
+    | 0 (só memória e processador) | 0,75 GB | 7 s | ~17 s |
+  - **A conta:** voz na RAM + maior inteiro = ~5,0 GB de 8,19 (cabe, sobra ~3 GB). Na hora em que a voz GRAVA uma fala com o maior inteiro
+    na placa: ~1,55 + ~3,5 + 3,47 ≈ 8,5 GB — passa ~0,3 GB do total. **Os dois juntos nessa hora não foram medidos.**
+  - `maior.ligado` ganhou `camadas` (quantas vão à placa ao ligar). Os dois programas de medida: `escola/mede_placa_voz.py` e `mede_placa_maior.py`.
