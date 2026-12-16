@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella estudando: imagens paradas das cenas dos robôs (Flow) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
