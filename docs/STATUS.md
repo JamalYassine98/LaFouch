@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto maior, parte 1b: o plantão mantém o maior ligado | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py |
 
 ## Fila
 
