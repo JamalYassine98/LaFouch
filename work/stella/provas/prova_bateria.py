@@ -29,24 +29,24 @@ with open(os.path.join(d, 'p', 'x.jsonl'), 'w') as f:
 caso('lê os passos do .jsonl do Claude Code (o mais novo), ignorando linhas tortas', B.passos(B.conversa(d)) == [1012, 5012])
 with open(os.path.join(d, 'p', 'x.jsonl'), 'a') as f:
     f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': 9000, 'cache_creation_input_tokens': 0},
-        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py comeco ESBOCO "x"'}}]}}) + '\n')
+        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py comeco TRACO "x"'}}]}}) + '\n')
 caso('o se ligar termina no 1º status.py comeco', B.leitura(B.conversa(d)) == ([1012, 5012, 9000], 2))
 with open(os.path.join(d, 'p', 'x.jsonl'), 'a') as f:
     for c in (9100, 9200): f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': c, 'cache_creation_input_tokens': 0}}}) + '\n')
     f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': 9300, 'cache_creation_input_tokens': 0},
-        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py fim ESBOCO "x"'}}]}}) + '\n')
+        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py fim TRACO "x"'}}]}}) + '\n')
 T = []; B.leitura(B.conversa(d), T); ag = B.agora(B.conversa(d))
 caso('mede o tamanho de cada tarefa (do comeco ao fim) e estima o que falta pela média', T == [3] and ag['F'] == 3 and ag['tarefas'] == [3], (T, ag))
 # o Argus lê a bateria no andamento (docs/status/sessoes/*.json): pesada e recente = "renascer no próximo intervalo"
 import time, importlib
 sys.path.insert(0, L + '/work/stella/robos/argus/motor'); import pede_stella as PS
 R = tempfile.mkdtemp(); os.makedirs(os.path.join(R, 'docs', 'status', 'sessoes'))
-json.dump({'nome': 'APP', 'agora': 'item 141', 'bateria': {'renascer': True, 'em': time.time()}}, open(os.path.join(R, 'docs/status/sessoes/APP.json'), 'w'))
-json.dump({'nome': 'SITE', 'agora': 'faixa', 'bateria': {'renascer': True, 'em': time.time() - 5 * 3600}}, open(os.path.join(R, 'docs/status/sessoes/SITE.json'), 'w'))
+json.dump({'nome': 'OBRA', 'agora': 'item 141', 'bateria': {'renascer': True, 'em': time.time()}}, open(os.path.join(R, 'docs/status/sessoes/OBRA.json'), 'w'))
+json.dump({'nome': 'VITRINE', 'agora': 'faixa', 'bateria': {'renascer': True, 'em': time.time() - 5 * 3600}}, open(os.path.join(R, 'docs/status/sessoes/VITRINE.json'), 'w'))
 _r = PS.casa.raiz; PS.casa.raiz = lambda: R
 a = PS._andamento('o que as sessões estão fazendo?'); a2 = PS._andamento('Argus, alguma sessão precisa renascer?'); PS.casa.raiz = _r
-caso('"alguma sessão precisa renascer?" já traz a bateria ao Argus (e diz como: o dono diz "fênix" no chat dela)', 'APP' in a2 and 'precisa renascer' in a2 and 'fênix' in a2, a2)
-caso('o Argus vê quem está pesada (a APP) e não acusa medida velha (a SITE, de 5 h atrás)', 'APP: fazendo agora: item 141 (CONVERSA PESADA' in a and 'SITE: fazendo agora: faixa' in a and a.count('PESADA') == 1, a)
+caso('"alguma sessão precisa renascer?" já traz a bateria ao Argus (e diz como: o dono diz "fênix" no chat dela)', 'OBRA' in a2 and 'precisa renascer' in a2 and 'fênix' in a2, a2)
+caso('o Argus vê quem está pesada (a OBRA) e não acusa medida velha (a VITRINE, de 5 h atrás)', 'OBRA: fazendo agora: item 141 (CONVERSA PESADA' in a and 'VITRINE: fazendo agora: faixa' in a and a.count('PESADA') == 1, a)
 # o status.py guarda a bateria no estado da sessão
 sys.path.insert(0, L + '/tools'); import status as ST
 o = {}; ST.bateria(o)

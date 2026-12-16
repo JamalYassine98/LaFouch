@@ -21,15 +21,15 @@ function nuvem(mesas, salas) {
 
 (async () => {
   const T = 1_000_000_000_000, H = require('./sala').DURA /* a sala esquecida: 30 dias parada (até 15/12: 1 h) */;
-  const aberta = { codigo: '398614', vence: T + H, chama: ['RETRATOS', 'ESBOCO'], quando: T - 60e3 };
+  const aberta = { codigo: '398614', vence: T + H, chama: ['RETRATOS', 'TRACO'], quando: T - 60e3 };
   const ligada = { '398614': { estado: 'ligada', criada: T - 60e3 } };
   let db = nuvem([aberta], ligada);
   const r = await Mesa.entra(db.io, { sessao: 'retratos', chave: K }, T);
   ok(r.ok && r.codigo === '398614' && r.sessao === 'RETRATOS' && r.vence === T - 60e3 + H, 'chave certa + mesa aberta + chamada: devolve o código e até quando vale');
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K + 'x' }, T)) === 'chave' && db.erros.length === 1, 'chave errada: recusa e conta o erro');
-  ok(await falha(Mesa.entra(db.io, { sessao: 'APP', chave: K }, T)) === 'chave', 'a chave de uma sessão não serve para outra');
+  ok(await falha(Mesa.entra(db.io, { sessao: 'OBRA', chave: K }, T)) === 'chave', 'a chave de uma sessão não serve para outra');
   ok(await falha(Mesa.entra(db.io, { sessao: 'CHATGPT', chave: K }, T)) === 'sessao', 'sessão fora da lista: 400');
-  db = nuvem([Object.assign({}, aberta, { chama: ['ESBOCO'] })], ligada);
+  db = nuvem([Object.assign({}, aberta, { chama: ['TRACO'] })], ligada);
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'mesa aberta, mas a sessão não foi chamada: sem-mesa');
   // MESA SEM PRAZO (dono 06/12 23:40): o 'vence' do pedido não conta; vale a sala viva (mexida na última hora)
   db = nuvem([Object.assign({}, aberta, { vence: T - 1 })], { '398614': { estado: 'ligada', criada: T - 5 * H, ativa: T - 60e3 } });
@@ -48,8 +48,8 @@ function nuvem(mesas, salas) {
   db = nuvem([aberta, { codigo: '111111', vence: T + H, chama: ['RETRATOS'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'ligada', criada: T - 10e3 } }, ligada));
   ok((await Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)).codigo === '111111', 'duas mesas: vale a mais nova');
   db = nuvem([aberta, { codigo: '111111', chama: ['RETRATOS'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'terminada', criada: T - 10e3 } }, ligada));
-  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'a mais nova acabou: NUNCA devolve a antiga que ainda vive (recado da APP, 06/12 23:29)');
-  db = nuvem([aberta, { codigo: '111111', chama: ['ESBOCO'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'ligada', criada: T - 10e3 } }, ligada));
+  ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'a mais nova acabou: NUNCA devolve a antiga que ainda vive (recado da OBRA, 06/12 23:29)');
+  db = nuvem([aberta, { codigo: '111111', chama: ['TRACO'], quando: T - 10e3 }], Object.assign({ '111111': { estado: 'ligada', criada: T - 10e3 } }, ligada));
   ok(await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: K }, T)) === 'sem-mesa', 'a mais nova não chamou esta sessão: não cai na antiga');
   db = nuvem([aberta], ligada);
   for (let i = 0; i < 5; i++) await falha(Mesa.entra(db.io, { sessao: 'RETRATOS', chave: 'errada-errada-errada-' + i }, T + i));

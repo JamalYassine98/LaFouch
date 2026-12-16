@@ -1,4 +1,4 @@
-// Prova do CUPOM na nuvem de verdade do PROJETO DE TESTE (28/11/2026, NUVEM; dono 18:17: "Sim" — pacote do cupom só no lafouch-teste).
+// Prova do CUPOM na nuvem de verdade do PROJETO DE TESTE (28/11/2026, COFRE; dono 18:17: "Sim" — pacote do cupom só no lafouch-teste).
 // Faz o que o app (dono) e o site (cliente logada) fazem e TENTA BURLAR: cartão da loja sem e-mail, abaixo de G$ 150.000, por quem não é
 // o dono, dois cartões para a mesma cliente (inclusive 5 toques ao mesmo tempo), usar antes do dia 7, usar sem conta, com outro e-mail,
 // com e-mail não confirmado, usar duas vezes ao mesmo tempo, desfazer a venda; e confere que o e-mail do dia 7 NÃO sai (vira saidas/).

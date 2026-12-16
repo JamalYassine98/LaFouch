@@ -73,7 +73,7 @@ def _tela(busca, robo):
 
 
 # Onde mora o que um botão faz, na ordem: a REGRA da família (o conhecimento B4 "os botões", gerado das regras do dono) → o estudo dos
-# botões por tela → como o código funciona. (PC 08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
+# botões por tela → como o código funciona. (OFICINA 08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
 # frase INTEIRA dentro de uma linha e não olhava a regra da família; agora conta as PALAVRAS, e a regra vem primeiro.)
 BOTAO_DOCS = (('work/stella/memoria/conhecimentos/03-botoes.md', 3), ('docs/APP-BOTOES.md', 2), ('docs/APP-COMO-FUNCIONA.md', 2))
 _VAZIAS = {'que', 'serve', 'para', 'botao', 'botão', 'faz', 'esse', 'este', 'esta', 'essa', 'tela', 'argus', 'senhor', 'qual', 'como', 'uma', 'com'}

@@ -14,7 +14,7 @@ def injeta(pasta, lista):
     js = ''.join("addEventListener('DOMContentLoaded',()=>{%s});\n" % open(os.path.join(raiz, p.strip()), encoding='utf-8').read() for p in lista)
     if not js: return
     f = os.path.join(out, pasta, 'index.html'); h = open(f, encoding='utf-8').read()
-    h = h.replace('</body>', '<script>/*ESBOCO*/\n' + js + '</script></body>', 1) if '</body>' in h else h + '<script>' + js + '</script>'
+    h = h.replace('</body>', '<script>/*TRACO*/\n' + js + '</script></body>', 1) if '</body>' in h else h + '<script>' + js + '</script>'
     open(f, 'w', encoding='utf-8').write(h)
 injeta('prop', props); injeta('hoje', hojes)
 print('ok', props)

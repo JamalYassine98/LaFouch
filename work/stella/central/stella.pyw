@@ -186,7 +186,7 @@ def acha_app(apps=None):
 
 
 def abrir_central(apps=None, abre=None):
-    """um clique: abre o app do PC na Central Stella (aberto = vem para a frente; o app ir direto à Central é da APP). False = não achou."""
+    """um clique: abre o app do PC na Central Stella (aberto = vem para a frente; o app ir direto à Central é da OBRA). False = não achou."""
     exe = acha_app(apps)
     if not exe: return False
     (abre or (lambda c: subprocess.Popen(c, creationflags=SEM_JANELA)))([exe, '--abrir=central-stella'])

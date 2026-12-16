@@ -1,9 +1,9 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-"""SETOR GESTO do Argus (ESBOCO 03/12/2026, dono 10:56–11:31): dá aos robôs o gesto de uma pessoa de verdade.
+"""SETOR GESTO do Argus (TRACO 03/12/2026, dono 10:56–11:31): dá aos robôs o gesto de uma pessoa de verdade.
 Recebe o RETRATO do robô e um vídeo de REFERÊNCIA (o dono gravando o gesto) e devolve o robô fazendo o mesmo movimento,
 com o rosto dele — pelo LivePortrait (aberto, grátis), na placa de vídeo do PC do dono (o "potenciador").
 Roda com o python do próprio LivePortrait (casa.pc_ferramenta('gesto', 'LivePortrait'), venv dele). Uso: porta.py pedido.json saida/
-LAÇO (ESBOCO 12/12, dono 23:39 "quando está calmo está literalmente parado"): com "laco": segundos no pedido, o movimento da
+LAÇO (TRACO 12/12, dono 23:39 "quando está calmo está literalmente parado"): com "laco": segundos no pedido, o movimento da
 referência vira um vídeo daquele tamanho que COMEÇA e TERMINA no retrato aprovado — a referência vai e volta num tempo que sai e
 chega devagar (cosseno), então o primeiro quadro e o último são o retrato e a emenda não salta. O tamanho do rosto não muda (a
 escala fica a do retrato): o aro do Argus é rígido e o queixo continua encaixado na gola."""

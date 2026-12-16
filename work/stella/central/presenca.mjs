@@ -1,4 +1,4 @@
-// PRESENÇA AO VIVO (B2, aprovada pelo dono 05/12 23:54; estrutura da NUVEM, ramo nuvem/b2): o PC diz "estou aqui" no Realtime Database
+// PRESENÇA AO VIVO (B2, aprovada pelo dono 05/12 23:54; estrutura da COFRE, ramo nuvem/b2): o PC diz "estou aqui" no Realtime Database
 // do lafouch-teste e deixa com o servidor o "ao desconectar" — caiu a luz, a internet ou o plantão, o servidor marca on:false NA HORA
 // (o REST e o firebase-admin do Python não têm onDisconnect; por isso este Node pequeno, que a ponte do PC liga e alimenta).
 //   node presenca.mjs <pasta node_modules> [robô=argus] [onde=pc]

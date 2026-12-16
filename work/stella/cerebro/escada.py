@@ -315,7 +315,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     b = 'plano' → pelo plano da semana (sem gasto de crédito; uso None)."""
     if b == 'plano': return _pelo_plano(d, texto, imagens, prazo), None
     nome_chave = chave_do_bolso(d, b)
-    # no Argus no PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (PC 08/12)
+    # no Argus no PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (OFICINA 08/12)
     chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:
@@ -337,7 +337,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
         corpo = e.read().decode(errors='ignore')[:300]
         if 'credit balance' in corpo.lower(): cotas.sem_credito(b or 'mes'); raise Pula('sem crédito na conta d%s' % ('a reserva' if b == 'reserva' else 'o plano'))
         if e.code == 429 and d['tipo'] == 'openai':
-            # O DIA × O MINUTO (PC 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
+            # O DIA × O MINUTO (OFICINA 06/12 23:10: uma recusa por excesso no MINUTO fechava o Groq o DIA inteiro — o Argus ficou só com o PC
             # com 3 pedidos gastos). Só o limite do DIA fecha o dia; o do minuto espera o tempo que o próprio Groq pede e tenta de novo.
             if por_dia(corpo): cotas.fecha('groq'); raise Pula('a cota do %s acabou hoje' % d['nome'])
             espera = espera_429(e.headers, corpo)

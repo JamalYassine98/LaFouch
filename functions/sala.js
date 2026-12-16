@@ -1,5 +1,5 @@
-// SALA do teste ao vivo no celular (Fila 123, aprovada pelo dono 03/12 17:39) — fatia 1 da NUVEM, SÓ no projeto de TESTE.
-// Como fazer: work/esbocos/teste-ao-vivo/COMO-FAZER.md (parte NUVEM). O app de teste cria salas/<código> (6 números; acaba por MOTIVO — o dono para o teste ou pede um código novo; o relógio só varre a sala esquecida, 30 dias parada);
+// SALA do teste ao vivo no celular (Fila 123, aprovada pelo dono 03/12 17:39) — fatia 1 da COFRE, SÓ no projeto de TESTE.
+// Como fazer: work/esbocos/teste-ao-vivo/COMO-FAZER.md (parte COFRE). O app de teste cria salas/<código> (6 números; acaba por MOTIVO — o dono para o teste ou pede um código novo; o relógio só varre a sala esquecida, 30 dias parada);
 // a sessão do Claude troca o código por um login curto com a marca sala=<código> (porta salaEntra), sem chave guardada (regra 22).
 // A sala vira "ligada" na 1ª entrada. Fila 125 (dono 04/12 01:14): TODAS as sessões entram na mesma sala, cada uma com o
 // próprio login (marca sessao=<nome>); a mesma sessão pode entrar de novo e o login novo troca o velho (a 'geração' sobe). 5 códigos errados em 10 min = bloqueio de 10 min (o código não se adivinha por tentativa).

@@ -7,11 +7,11 @@ ok = 0; casos = []
 def caso(n, c, d=''):
     global ok; ok += bool(c); casos.append(('ok    ' if c else 'FALHA ') + n + (' · ' + str(d) if d and not c else ''))
 agora = time.time(); quando = lambda s: time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(agora - s))
-P = [{'id': 'app-1209-010000', 'papel': 'APP', 'tarefa': 'x', 'commit': 'a' * 40, 'em': quando(900)},
-     {'id': 'esboco-1209-010100', 'papel': 'ESBOCO', 'tarefa': 'y', 'commit': 'a' * 40, 'em': quando(60)},
-     {'id': 'nuvem-1209-010200', 'papel': 'NUVEM', 'tarefa': 'z', 'commit': 'a' * 40, 'em': quando(1200), 'quem': 'mesa'},
-     {'id': 'site-1209-010300', 'papel': 'SITE', 'tarefa': 'w', 'commit': 'a' * 40, 'em': quando(1200)},
-     {'id': 'pc-1209-010400', 'papel': 'PC', 'tarefa': 'v', 'commit': 'a' * 40, 'em': quando(1200), 'para': True}]
+P = [{'id': 'app-1209-010000', 'papel': 'OBRA', 'tarefa': 'x', 'commit': 'a' * 40, 'em': quando(900)},
+     {'id': 'esboco-1209-010100', 'papel': 'TRACO', 'tarefa': 'y', 'commit': 'a' * 40, 'em': quando(60)},
+     {'id': 'nuvem-1209-010200', 'papel': 'COFRE', 'tarefa': 'z', 'commit': 'a' * 40, 'em': quando(1200), 'quem': 'mesa'},
+     {'id': 'site-1209-010300', 'papel': 'VITRINE', 'tarefa': 'w', 'commit': 'a' * 40, 'em': quando(1200)},
+     {'id': 'pc-1209-010400', 'papel': 'OFICINA', 'tarefa': 'v', 'commit': 'a' * 40, 'em': quando(1200), 'para': True}]
 RES = {'site-1209-010300': {'estado': 'pronto'}}
 T.pedidos = lambda raiz, *a: [dict(p) for p in P]; T.valida = lambda b: b; T.resultado = lambda raiz, p: RES.get(p['id'])
 v = [p['id'] for p in O.pendentes('/x', agora)]
@@ -21,7 +21,7 @@ caso('o olho da MESA não vai para a nuvem (precisa da chave do PC)', 'nuvem-120
 caso('o que já tem resultado (o PC ou a nuvem pegou) e o "para" ficam de fora', 'site-1209-010300' not in v and 'pc-1209-010400' not in v, v)
 # o PC caiu no meio (a luz, 09/12): o "rodando" dele sem notícia há mais de ORFAO volta para a nuvem; o recente, não
 RES.update({'pc-x': {'estado': 'rodando', 'onde': 'pc'}, 'pc-y': {'estado': 'rodando', 'onde': 'pc'}})
-P2 = [{'id': 'pc-x', 'papel': 'PC', 'tarefa': 'a', 'commit': 'a' * 40, 'em': quando(9000)}, {'id': 'pc-y', 'papel': 'PC', 'tarefa': 'b', 'commit': 'a' * 40, 'em': quando(9000)}]
+P2 = [{'id': 'pc-x', 'papel': 'OFICINA', 'tarefa': 'a', 'commit': 'a' * 40, 'em': quando(9000)}, {'id': 'pc-y', 'papel': 'OFICINA', 'tarefa': 'b', 'commit': 'a' * 40, 'em': quando(9000)}]
 T.pedidos = lambda raiz, *a: [dict(p) for p in P2]; O._ultimo = lambda raiz, p: agora - (O.ORFAO + 60 if p['id'] == 'pc-x' else 600)
 v = [p['id'] for p in O.pendentes('/x', agora)]
 caso('o "rodando" do PC parado há mais de %d min (ele caiu) volta para a nuvem; o de 10 min, não' % (O.ORFAO // 60), v == ['pc-x'], v)

@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # a placa de vídeo de forma LIVRE"): qualquer sessão põe na caixa do PC (D:\LaFouch\Stella\central\pedidos\<id>.json, pela ponte do app, ou
 # stellaPedidos acao 'estuda' pela nuvem)
 #   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "materia": "intelecto|voz", "script": "work/.../x.py", "args": [...],
-#                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "ESBOCO", "porque": "..."}}
+#                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "TRACO", "porque": "..."}}
 # A ESCOLA COM UM MÉTODO SÓ (G2, dono 14/12): todo estudo é de uma MATÉRIA (casa.MATERIAS) — ela escolhe o python (o venv dela) e a pasta.
 # e o plantão roda o script Python do projeto (só debaixo de work/, nunca src/ www/ functions/), no commit pedido do main, numa cópia
 # só dos estudos (~/.stella/estudos/<commit>), com o python das vozes do PC (o que já usa a placa: torch com CUDA). Sem shell solto:

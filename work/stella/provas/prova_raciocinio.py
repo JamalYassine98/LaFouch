@@ -27,13 +27,13 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if 'foguete' in m: return {'texto': 'Não achei a tela Foguete, senhor: ela não está na tela nem no mapa.', 'acao': {'faz': 'toca', 'texto': 'Foguete'}}
     if 'pantalla' in m: return {'texto': 'Señor, veo el Inicio: Vender y Piezas.'}
     if 'muda a cor' in m: return {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.'}
-    if 'avisar a esboço' in m: return {'texto': 'Avisei a ESBOCO, senhor.', 'recado': {'sessao': 'ESBOCO', 'texto': 'acabou a luz na casa do senhor'}}
+    if 'avisar a esboço' in m: return {'texto': 'Avisei a TRACO, senhor.', 'recado': {'sessao': 'TRACO', 'texto': 'acabou a luz na casa do senhor'}}
     if 'vou te explicar' in m: return {'texto': 'Entendi, senhor: a luz da sua casa. Com o computador desligado eu fico mais lento.'}
     if 'conserta' in m: return {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.'}
     if 'primeiro' in m: return {'texto': 'Primeiro Peças, senhor: o preço da peça mora lá.'}
     if 'apresentar' in m: return {'texto': 'Muito prazer, senhora. Sou o Argus, o segurança do seu filho.'}
     if 'vendo' in m: return {'texto': 'Estou na Reunião, senhor: a lista de esboços e o Fechar mesa.'}
-    if 'time fez hoje' in m: return {'texto': 'Hoje a NUVEM limpou o teste e a ESBOCO fez a conferência inteligente, senhor.'}
+    if 'time fez hoje' in m: return {'texto': 'Hoje a NUVEM limpou o teste e a TRACO fez a conferência inteligente, senhor.'}
     if 'chat único' in m: return {'texto': 'O senhor aprovou o chat único em 08/12, senhor.'}
     if 'botão +' in m: return {'texto': 'O + redondo ao lado do título serve para adicionar, senhor.'}
     if 'perfume' in m: return {'texto': 'Não achei isso na minha memória, senhor.'}

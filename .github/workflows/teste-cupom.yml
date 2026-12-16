@@ -1,6 +1,6 @@
 name: Prova do cupom no projeto de teste
 
-# 28/11/2026 (NUVEM; dono 18:17: "Sim" — provar o pacote do cupom só no lafouch-teste). Faz o que o app e o site fazem, tenta burlar
+# 28/11/2026 (COFRE; dono 18:17: "Sim" — provar o pacote do cupom só no lafouch-teste). Faz o que o app e o site fazem, tenta burlar
 # (tools/teste-cupom/cupom.js) e no fim apaga o que criou. Só no projeto de TESTE, só quando chamado, sem chave guardada.
 on:
   workflow_dispatch:

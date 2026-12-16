@@ -1,4 +1,4 @@
-"""Régua da voz — parte 1 (palavra por palavra + sílaba forte).  ESBOCO 30/11
+"""Régua da voz — parte 1 (palavra por palavra + sílaba forte).  TRACO 30/11
 Uso:  python regua.py audio.wav "fonemas esperados (com ˈ na sílaba forte)" [pt|es]
 Mostra, para cada palavra: sons esperados × ouvidos, nota, e se a sílaba mais forte
 (soma de volume, tom e duração da vogal) caiu onde devia.

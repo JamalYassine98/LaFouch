@@ -5,7 +5,7 @@ Cada esboço esperando o dono (work/esbocos/mesa-lista.json) vira uma versão de
 celular: o app de hoje (a pasta --raiz, o mesmo código que vai para o /teste/) + a mudança do esboço (mudanca.patch e arquivos/),
 montado com o mesmo build.js. Sai em <saida>/<id>/ (com esboco.json, que o app lê para a faixa "ESBOÇO · nome" + Decidir) e a
 lista em <saida>/lista.json (o botão Esboços da Reunião). Esboço cuja mudança não entra mais no app de hoje NÃO vai à lista — sai
-o motivo, para a ESBOCO refazer (nunca um esboço velho fingindo ser o de hoje).
+o motivo, para a TRACO refazer (nunca um esboço velho fingindo ser o de hoje).
 O PACOTE (dono 07/12 00:35: "ao serem pressionados ele abre o GitHub em vez de abrir na tela do app"): cada esboço vai também como
 <id>.zip + a soma (sha256) — o MESMO jeito das atualizações do Teste: o app baixa o pacote pelo plugin e troca para ele, sem sair do
 app; "Sair do esboço" volta ao Teste. A lista traz {id, nome, desde, onde, zip, soma}.

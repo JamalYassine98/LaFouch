@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · esboço montado numa CÓPIA do app (Parte 1; furo 1 do dono 24/11 15:50: "montagem igual").
 # O esboço é uma mudança (patch) no código-fonte do app — src/ e www/style.css — aplicada numa cópia em /tmp, montada com o
-# mesmo build.js. Assim o esboço é feito com as peças de família de verdade, do jeito que a APP vai fazer. O src/ real nunca muda.
+# mesmo build.js. Assim o esboço é feito com as peças de família de verdade, do jeito que a OBRA vai fazer. O src/ real nunca muda.
 # Guardado em esbocos/<id>/: mudanca.patch (pode faltar = a tela de hoje) e base.txt (o commit de onde a cópia nasceu).
 import os, subprocess, shutil, socket, time, json
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
@@ -55,7 +55,7 @@ def carimba(pasta_servida, setor, commit, esboco=None):
 def hoje():
     """O app de HOJE montado do código (src/) do commit atual, como o APK e a publicação montam — não o www/ guardado, que pode
     estar com o número de versão de antes. Montado uma vez por commit."""
-    # ARGUS_COMMIT = conferir/gravar o app de outro commit (ex.: o ramo da APP antes de publicar), sem trocar de ramo aqui
+    # ARGUS_COMMIT = conferir/gravar o app de outro commit (ex.: o ramo da OBRA antes de publicar), sem trocar de ramo aqui
     base = subprocess.run(['git', '-C', R, 'rev-parse', os.environ.get('ARGUS_COMMIT') or 'HEAD'], capture_output=True, text=True).stdout.strip()
     c = '/tmp/argus_hoje_' + base[:12]
     return os.path.join(c, 'www') if os.path.exists(os.path.join(c, 'www', ORIGEM)) else _monta(c, base)   # sem carimbo = cópia de antes: monta de novo

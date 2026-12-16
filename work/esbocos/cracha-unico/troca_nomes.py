@@ -17,6 +17,24 @@ SEQ = re.compile(r"\b(?:%s|RETRATOS|PLANTAS|CLAUDINHO|ARGUS)(?:(?: · |, ?| e )(
 # o nome dentro de um COMANDO que a sessão roda (olho.py APP olha · mesa.py entra ESBOCO · status.py ler ESBOCO · status.py pede-pc APP · LF_SESSAO=APP)
 CMD = re.compile(r"(?<=olho\.py )(%s)\b|(?<=mesa\.py entra )(%s)\b|(?<=mesa\.py escuta )(%s)\b|(?<=mesa\.py diz )(%s)\b|(?<=mesa\.py ultimas )(%s)\b|(?<=status\.py ler )(%s)\b|(?<=status\.py comeco )(%s)\b|(?<=status\.py fim )(%s)\b|(?<=status\.py pede-pc )(%s)\b|(?<=status\.py recado )(%s)\b|(?<=LF_SESSAO=)(%s)\b|(?<=--sessao )(%s)\b" % tuple([A] * 12))
 RX = re.compile(r"(?<=['\"`])(%s)(?=['\"`])|\b(%s)(?=-[0-9]{4}\b)|(?<=para-)(%s)\b|(?<=sess[aã]o )(%s)\b|(?<=sess[õo]es )(%s)\b|(?<![/\w-])(%s)(?=\.json\b)|(?<=FENIX-)(%s)\b|(?<=\|)(%s)\b|\b(%s)(?=\|)|(?<=\bm\.)(%s)\b|(?<=[{,] )(%s)(?=: )|(?<=olho )(%s)\b|(?<=-)(%s)(?=-chegando)|(?<=sala-[0-9]{6}-)(%s)\b|(?<=sessoes\.)(%s)\b|(?<=sessoes/)(%s)(?=\.json)|(?<=comodo=)(%s)\b|(?<![/\w-])(%s)\b(?!\.md|-[A-Za-z])" % tuple([A] * 17 + [SO]))
+# O OLHO CITADO EM TEXTO CORRIDO (lido linha a linha em 16/12): APP, SITE, NUVEM e PC são também palavras comuns (o app, o site, a nuvem,
+# o computador) — só troca onde o texto fala da SESSÃO: o artigo feminino ("a APP", "da SITE", "pela PC": a coisa é masculina), a marca
+# de autoria com data ("(NUVEM; dono 23:17)", "(PC 08/12: …)", "02/12/2026, NUVEM;"), o nome sozinho entre parênteses, "X · implementa",
+# "X renascida", o recado ("recado VIGIA NUVEM", "→ NUVEM") e as frases em que NUVEM é quem faz ("a NUVEM publica", "contrato da NUVEM").
+# A nuvem como LUGAR ou coisa ("na NUVEM", "pela NUVEM", "o corpo da NUVEM", "setor NUVEM", "NUVEM SEGURA") e as falas do dono entre aspas ficam.
+B = 'APP|SITE|PC|NUVEM|IDEIAS'
+PROSA = re.compile('|'.join((
+    r"(?:(?<=\b[aAàÀ] )|(?<=\b[dDnN]a )|(?<=\b[pP]ela )|(?<=\bpara a )|(?<=\bcom a ))(APP|SITE|PC)(?![\w.-])",
+    r"(?<=\()(%s)(?=(?:[;,]? ?(?:\d\d/\d\d|dono|mesa \d|Fase|ramo|f\d\d|· )|/dono))" % B,
+    r"(?<=\d\d\d\d, )(%s)(?=[;,) ]| ·| —)" % B, r"(?<=\d\d:\d\d, )(%s)(?= —)" % B,
+    r"(?<![\w.]\()(?<=\()(APP|SITE|NUVEM)(?=\))", r"(?<![\w/.-])(APP|SITE|NUVEM)(?= · implementa)", r"(?<![\w/.-])(APP|SITE|NUVEM|PC)(?= renascida)",
+    r"(?<=recado VIGIA )(NUVEM)\b", r"(?<=recado )(NUVEM)(?= \d)", r"(?<=→ )(NUVEM|APP|SITE)(?![\w.-])", r"(?<=ligar: )(NUVEM)\b", r"(?<=Por trás: )(NUVEM)\b",
+    r"(?<=Ordem: )(NUVEM)\b", r"(?<=Faz: )(NUVEM)\b", r"(?<=; )(NUVEM)(?=:)", r"(?<=; )(APP)(?=;)", r"(?<=  \+ )(APP)(?= ·)",
+    r"(?<=fatia \d da )(NUVEM)\b", r"(?<=\(parte )(NUVEM)(?=\))", r"(?<=contrato da )(NUVEM)\b", r"(?<=estrutura da )(NUVEM)\b", r"(?<=B2 da )(NUVEM)\b",
+    r"(?<=S3 da )(NUVEM)\b", r"(?<=achado da )(NUVEM|IDEIAS)\b", r"(?<=[eE]studo da )(NUVEM)\b", r"(?<=Pendências da )(NUVEM)\b", r"(?<=depende da )(NUVEM)\b",
+    r"(?<=é da )(NUVEM)(?= criar)", r"(?<=só a )(NUVEM)(?= \(CLAUDE)", r"(?<=[aA] )(NUVEM)(?= (?:publica|roda|escolhe|acompanha|troca|fizer|já publicou|ajusta)\b)",
+    r"(?<=vai à )(NUVEM)(?=,? por recado)", r"(?<=recado para a )(NUVEM)\b", r"(?<=formato da )(NUVEM)(?= \(recado)", r"(?<![\w/.-])(NUVEM)(?= \(eu\))",
+    r"(?<=aceita: )(NUVEM)\b", r"(?<=\()(IDEIAS)(?= em )", r"(?<=vaga )(IDEIAS)\b", r"(?<![\w/.-])(APP|SITE|NUVEM)(?=-chegando\b)")))
 REGISTROS = ('docs/status/', 'docs/STATUS.md', 'docs/FALTA-APROVAR', 'docs/MEMORIA', 'docs/ESTUDO-', 'docs/LISTA-', 'work/obsoletos', 'work/s3', 'work/s4', 'work/relatorios', 'work/ideias', 'work/conf',
              'work/kit/', 'work/status-metodo', 'work/esbocos/', 'work/stella/memoria/planos', 'work/stella/memoria/conversas', 'work/stella/escola/intelecto/colheita',
              'work/stella/escola/intelecto/PASSAGEM', 'work/stella/robos/argus/retratos', 'work/stella/robos/argus/projetos', 'work/stella/central/aprendizado', 'work/stella/CADERNO.md',
@@ -24,7 +42,8 @@ REGISTROS = ('docs/status/', 'docs/STATUS.md', 'docs/FALTA-APROVAR', 'docs/MEMOR
              'work/esboco/', 'work/nuvem/', 'work/argus/', 'work/s2', 'work/fornecimento', 'docs/PLANO-', 'work/stella/robos/argus/PLANO-ARGUS.md',
              'work/stella/robos/argus/REGRAS-20-21', 'work/stella/robos/argus/relatorios', 'work/stella/robos/semp/identidade', 'work/stella/robos/titan/POR-QUE',
              # duas provas presas a um app ANTIGO (a base guardada do esboço reuniao-nova, com os nomes daquele dia): são registro montável, não o app de hoje
-             'work/stella/provas/prova_diagnostico.py', 'work/stella/provas/prova_comodos.py')
+             'work/stella/provas/prova_diagnostico.py', 'work/stella/provas/prova_comodos.py',
+             'work/pc/', 'work/estudo-c', 'work/remendos', 'docs/FALTA-PARA-LANCAR', 'docs/INVENTARIO-', 'docs/MOCHI-')   # pastas e documentos de trabalhos antigos, datados
 # o que casa com a regra mas NÃO é nome de olho (lido linha a linha em 15/12): o selo "SITE" do cliente, o aparelho "PC", o degrau "PC" da escada,
 # o lugar do Argus escrito em maiúsculas num texto, e a trava que vigia justamente os nomes antigos na fala do Argus
 NAO = (('src/familias/maquinas.js', 'etiqueta PC|Nuvem'), ('src/familias/maquinas.js', "'Nuvem' : 'PC'"),   # o LUGAR do Argus (PC | Nuvem), não o olho
@@ -54,15 +73,16 @@ def passa(troca):
     for f in vivos():
         try: s = open(f, encoding='utf-8').read()
         except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError): continue
-        if not (RX.search(s) or SEQ.search(s) or CMD.search(s)): continue
+        if not (RX.search(s) or SEQ.search(s) or CMD.search(s) or PROSA.search(s)): continue
         L = s.split('\n'); mudou = False
         for i, l in enumerate(L):
             tem = [m.group(0) for m in SEQ.finditer(l) if re.search(r"\b(%s)\b" % A, m.group(0))]
-            if not (RX.search(l) or tem or CMD.search(l)) or poupada(f, l): continue
-            n += len(RX.findall(l)) + len(tem) + len(CMD.findall(l)); onde[f] = onde.get(f, 0) + 1
+            if not (RX.search(l) or tem or CMD.search(l) or PROSA.search(l)) or poupada(f, l): continue
+            n += len(RX.findall(l)) + len(tem) + len(CMD.findall(l)) + len(PROSA.findall(l)); onde[f] = onde.get(f, 0) + 1
             if troca:
                 l = SEQ.sub(lambda m: re.sub(r"\b(%s)\b" % A, lambda k: DE_PARA[k.group(0)], m.group(0)), l)
                 l = CMD.sub(lambda m: DE_PARA[m.group(0)], l)
+                l = PROSA.sub(lambda m: DE_PARA[m.group(0)], l)
                 L[i] = RX.sub(lambda m: DE_PARA[m.group(0)], l); mudou = True
         if mudou: open(f, 'w', encoding='utf-8').write('\n'.join(L)); arqs += 1
     return n, onde, arqs
@@ -102,8 +122,9 @@ def acertos():
         s = open(f, encoding='utf-8').read()
         for de, para in pares: assert de in s, (f, de); s = s.replace(de, para)
         open(f, 'w', encoding='utf-8').write(s)
-    todas('work/stella/provas/prova_chat_pc.py', [('esperando a APP conferir', 'esperando a OBRA conferir'), ('app-1208-120000-001', 'obra-1208-120000-001')])   # o pedido nasce com o papel em minúsculas
-    todas('work/stella/provas/prova_bateria.py', [("'APP: fazendo agora", "'OBRA: fazendo agora"), ("'SITE: fazendo agora", "'VITRINE: fazendo agora"), ('(a APP)', '(a OBRA)'), ('(a SITE,', '(a VITRINE,')])
+    todas('tools/status.py', [('SESSÕES: APP (OBRA · implementa, S436) · SITE (VITRINE · implementa, S429) · NUVEM (COFRE · implementa) · TRACO (Esboço · famílias, S435)', 'SESSÕES: OBRA (o app) · VITRINE (o site) · COFRE (a nuvem) · TRACO (esboço)')])   # a linha de ajuda dizia o nome duas vezes
+    todas('work/stella/provas/prova_chat_pc.py', [('app-1208-120000-001', 'obra-1208-120000-001')])   # o pedido nasce com o papel em minúsculas
+    todas('work/stella/provas/prova_bateria.py', [("'APP: fazendo agora", "'OBRA: fazendo agora"), ("'SITE: fazendo agora", "'VITRINE: fazendo agora")])
     # 6) AS PROVAS QUE FALAM COMO O DONO: sem apelido, o dono chama o olho pelo nome que vê ("Traço, …", "Obra, …") — as frases de mentira mudam junto
     FALADO = ((r'Esboço', 'Traço'), (r'esboço', 'traço'), (r'ESBOÇO', 'TRAÇO'), (r'\bEsboco\b', 'Traco'), (r'\besboco\b', 'traco'), (r'Ideias y Nuvem', 'Traço y Cofre'),
               (r"'app me diz'", "'obra me diz'"), (r'\bApp,', 'Obra,'), (r'(?<![/\w-])APP(?![\w-])', 'Obra'), (r'(?<![/\w-])PC, ', 'Oficina, '), (r'é para o PC \(07/12', 'é para a Oficina (07/12'))

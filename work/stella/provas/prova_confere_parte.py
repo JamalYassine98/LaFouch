@@ -22,7 +22,7 @@ open(mapa, 'w', encoding='utf-8').write('# Mapa\n## 2. Telas\n### Início\n| tel
                                         '## 6. Retratos\n| r | d |\n|---|---|\n' + ''.join('| R%d | D |\n' % i for i in range(26)) + 'O total é 99.\n')
 pasta = os.path.join(d, 'fichas'); os.makedirs(pasta)
 for n in ('app', 'site', 'pc'): open(os.path.join(pasta, n + '.md'), 'w').write('x')
-P = lambda r, f: confere.parte('p', 'ESBOCO', 'haiku', 'simples', r, f)
+P = lambda r, f: confere.parte('p', 'TRACO', 'haiku', 'simples', r, f)
 
 r = P('A seção 2 lista 21 telas: Início 11 e Preços 10.', [mapa])
 caso('o certo passa pelo que o código conta (sem subir)', r['passou'] and not r['fazer'], r['motivo'])
@@ -36,7 +36,7 @@ r = P('Há 3 fichas: app, site e pc.', [pasta])
 caso('a pasta é contada', r['passou'], r['motivo'])
 r = P('Há 4 fichas: app, site e pc.', [pasta])
 caso('a pasta com a conta errada sobe', not r['passou'] and r['fazer'] == 'subir', r['motivo'])
-r = confere.parte('p', 'ESBOCO', 'haiku', 'simples', 'A seção 2 lista 26 telas.', [mapa], compara='A seção 2 lista 21 telas.', modelo_cima='sonnet')
+r = confere.parte('p', 'TRACO', 'haiku', 'simples', 'A seção 2 lista 26 telas.', [mapa], compara='A seção 2 lista 21 telas.', modelo_cima='sonnet')
 caso('o degrau de cima que discorda manda usar a resposta dele', not r['passou'] and r['fazer'] == 'usar a resposta do degrau de cima', r['motivo'])
 
 print('\n'.join(casos)); print('prova_confere_parte: %d/%d' % (ok, len(casos)))

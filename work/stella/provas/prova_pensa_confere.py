@@ -1,4 +1,4 @@
-# PROVA · PENSAR E CONFERIR = EXERCÍCIO, NÃO CENSURA (proposta do dono 07/12, pela PC; a 1ª versão que trocava por "Não sei" deu 7/12 na
+# PROVA · PENSAR E CONFERIR = EXERCÍCIO, NÃO CENSURA (proposta do dono 07/12, pela OFICINA; a 1ª versão que trocava por "Não sei" deu 7/12 na
 # prova de raciocínio e não entrou). A resposta do cérebro chega INTEIRA; o que não tem a fonte que ela disse volta em 'estranhos' e vira
 # caso PARA ESTUDO no aprendizado. Sem rede: a escada é de mentira.
 import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)

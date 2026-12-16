@@ -2,7 +2,7 @@
 # É o MESMO Argus do PC: monta o commit pedido, põe o Argus de hoje por cima (motor/montagem.py) e roda a porta do mesmo jeito
 # (montagem.roda_porta). Faz tudo menos o Android emulado (esse fica no PC e no Test Lab — B4).
 # Por enquanto o pedido chega pelos argumentos e o resultado sai em /saida + no registro do Google; a CAIXA COMUM na nuvem de
-# testes (B1, sessão NUVEM) entra aqui quando estiver pronta.
+# testes (B1, sessão COFRE) entra aqui quando estiver pronta.
 #   python3 entrada.py app rapida [commit]
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, sys, json, time, subprocess

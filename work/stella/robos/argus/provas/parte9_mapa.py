@@ -16,7 +16,7 @@ av = mapa.avisos(P, set(), M)
 ok('aviso de desvio aberto para cada retrato com D', len([a for a in av if 'desvio aberto' in a]) == sum(1 for i in ids if M[i]))
 ok('sem diferença = não diz que a tela mudou', not any('MUDOU' in a for a in av))
 av2 = mapa.avisos(P, {('app-caixa', 'escuro')}, M)
-ok('Caixa diferente do retrato = aviso de conserto a conferir pela ESBOCO', any(a.startswith('Caixa:') and 'MUDOU' in a for a in av2))
+ok('Caixa diferente do retrato = aviso de conserto a conferir pela TRACO', any(a.startswith('Caixa:') and 'MUDOU' in a for a in av2))
 ok('tela diferente SEM desvio não vira aviso (continua só a FALHA do comparador)', not any(a.startswith('Dashboard') for a in mapa.avisos(P, {('app-dashboard-dia', 'escuro')}, M)))
 d = tempfile.mkdtemp(prefix='argus-mapa-')
 try:

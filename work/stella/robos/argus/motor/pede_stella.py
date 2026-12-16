@@ -260,11 +260,11 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
-         '(nunca chute). AVISAR UM OLHO (um recado do dono: "avisa o ' + N['ESBOCO'] + ' que…"): ponha {"recado": {"sessao": '
+         '(nunca chute). AVISAR UM OLHO (um recado do dono: "avisa o ' + N['TRACO'] + ' que…"): ponha {"recado": {"sessao": '
          '"<o olho>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei o olho <nome>, senhor.", "certeza": 0.9} — o recado vai na '
          'mesa com o nome dele e o acorda. OS OLHOS SÃO AS SUAS FERRAMENTAS (dono 15/12): se o que falta é coisa que se acha lendo o projeto ou '
          'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: passe você mesmo a parte ao olho '
-         'certo — ' + N['ESBOCO'] + ' (esboços, mapa, aprovados) · ' + N['APP'] + ' (o código do app) · ' + N['SITE'] + ' (o site) · ' + N['NUVEM'] + ' (functions, regras) · ' + N['PC'] + ' (o computador, Android) · ' + N['RETRATOS'] +
+         'certo — ' + N['TRACO'] + ' (esboços, mapa, aprovados) · ' + N['OBRA'] + ' (o código do app) · ' + N['VITRINE'] + ' (o site) · ' + N['COFRE'] + ' (functions, regras) · ' + N['OFICINA'] + ' (o computador, Android) · ' + N['RETRATOS'] +
          ' (confere as telas) — pondo {"chama": {"sessao": "<o olho>", "tarefa": "<a parte dele, uma frase>"}, "resposta": "Vou passar '
          'ao olho <nome>, senhor; respondo assim que ele terminar.", "certeza": 0.9}. Nunca para conversa. '
          'A SUA SESSÃO NO PC É A ÚLTIMA FERRAMENTA (dono 14/12: "se a Stella souber o contexto pela memória, ela deduz quais ferramentas '

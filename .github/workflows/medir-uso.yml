@@ -1,6 +1,6 @@
 name: Medir o uso da nuvem (só lê)
 
-# 02/12/2026 (NUVEM; dono: medir o uso diário atual do app e do site antes da central da Stella). Só lê as métricas.
+# 02/12/2026 (COFRE; dono: medir o uso diário atual do app e do site antes da central da Stella). Só lê as métricas.
 on:
   workflow_dispatch:
 

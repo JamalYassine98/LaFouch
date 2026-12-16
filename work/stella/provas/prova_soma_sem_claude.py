@@ -35,16 +35,16 @@ os.environ['GROQ_API_KEY'] = 'mentira'; os.environ['ANTHROPIC_API_KEY'] = 'menti
 serve = lambda j: float(j.get('certeza', 1)) >= 0.7
 def roda(groq, **k):
     DIZ['Groq'] = groq; CH.clear(); escada.SAUDE.clear(); return escada.soma('x', aceita=serve, **k)
-caso('o modelo do PC não está entre os que pensam a conversa', escada.PENSAR == ('Groq',) and all('PC' not in m for m in escada.USO.values()), escada.USO)
+caso('o modelo do PC não está entre os que pensam a conversa', escada.PENSAR == ('Groq',) and all('OFICINA' not in m for m in escada.USO.values()), escada.USO)
 # 1 · sem o plano (o Claude fechado)
 r = roda(BOA)
 caso('"bom dia", sem plano: UMA chamada (o Groq), nenhuma ao PC, nenhuma ao Claude', CH == ['Groq'] and r['degrau'] == 'Groq' and r['resposta'] == BOA, (CH, r))
 r = roda(GROQ)
 caso('o Groq sem certeza e o Claude fechado: nenhuma resposta "decidida"', r['resposta'] is None, r)
-caso('…fala a resposta do Groq (o robô não fica mudo), e não a do PC com certeza 0,95', r['ultima'] == (GROQ, 'Groq') and 'PC' not in CH, (r.get('ultima'), CH))
+caso('…fala a resposta do Groq (o robô não fica mudo), e não a do PC com certeza 0,95', r['ultima'] == (GROQ, 'Groq') and 'OFICINA' not in CH, (r.get('ultima'), CH))
 caso('o Claude nem foi chamado (sem plano)', not any(n in CH for n in ('Haiku', 'Sonnet', 'Opus')), CH)
 r = roda(None)
-caso('o Groq fora e o Claude fechado: ninguém responde — o PC NÃO vira reserva', r['resposta'] is None and not r.get('ultima') and 'PC' not in CH, (r, CH))
+caso('o Groq fora e o Claude fechado: ninguém responde — o PC NÃO vira reserva', r['resposta'] is None and not r.get('ultima') and 'OFICINA' not in CH, (r, CH))
 # 2 · com o plano do mês
 cotas.poe_plano('max', 1, 10)
 r = roda(BOA)

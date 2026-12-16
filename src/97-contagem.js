@@ -113,7 +113,7 @@
     );
     hi.style.margin = '0';
     c.appendChild(hi);
-    // o resultado das contagens dos últimos 30 dias (veio do Giro, ESBOCO 22/11): abre no lugar
+    // o resultado das contagens dos últimos 30 dias (veio do Giro, TRACO 22/11): abre no lugar
     var pc = perdasContagemHtml(), nct = S.contagens.filter(function (x) { return Date.now() - x.ts <= 30 * DAY; }).length;
     if (pc) {
       var pd = mk('div', 'fxG');

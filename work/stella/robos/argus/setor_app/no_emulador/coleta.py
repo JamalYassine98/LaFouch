@@ -67,7 +67,7 @@ def parada():
 def abre(cen, passos, foto=False):
     del PASSOS_ERRO[:]; modo_foto(foto)
     # começa LIMPO, como o simulador (cada abertura é um contexto novo lá): o WebView do APK guarda tudo entre aberturas — a cotação que
-    # o app buscou, a loja cheia das medidas de tempo, o que mudou com o dia — e isso vazava para a tela seguinte (APP 01/12: Câmbio,
+    # o app buscou, a loja cheia das medidas de tempo, o que mudou com o dia — e isso vazava para a tela seguinte (OBRA 01/12: Câmbio,
     # Ajustes, Caixa, Reservas só no escuro, que é o tema das medidas). Apaga tudo da origem do app e põe a loja do retrato.
     # A limpeza é feita numa página QUIETA da mesma origem (um arquivo do app, sem o app rodando): com o app aberto, o que ele grava
     # sozinho depois de abrir (no APK, o lf_boas da atualização ao vivo, PC 06/12) caía depois da limpeza e parecia vazamento.

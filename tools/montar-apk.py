@@ -4,7 +4,7 @@ Faz os mesmos passos, na mesma ordem, do .github/workflows/build-apk.yml (que va
 
 Uso (o dono roda num terminal, porque o openssl pede a frase da chave):
   python3 tools/montar-apk.py --canal oficial
-  python3 tools/montar-apk.py --canal teste      (só depois que a APP entregar o tools/canal.js)
+  python3 tools/montar-apk.py --canal teste      (só depois que a OBRA entregar o tools/canal.js)
 
 Só montar quando o dono pedir (regra 21 do CLAUDE.md).
 A chave fica sempre trancada em D:\\LaFouch\\chaves\\chave-nova.enc (casa.pc_lafouch; até 14/12 em C:\\Users\\jamal); ela é aberta numa pasta temporária só durante
@@ -90,7 +90,7 @@ def confere(f, canal):
     if not os.path.isfile(CHAVE_ENC):
         raise Para('falta a chave trancada em ' + CHAVE_ENC)
     if canal == 'teste' and not os.path.isfile(os.path.join(RAIZ, 'tools', 'canal.js')):
-        raise Para('o canal de teste ainda não existe: falta o tools/canal.js, que a APP está fazendo (Fases 2+3)')
+        raise Para('o canal de teste ainda não existe: falta o tools/canal.js, que a OBRA está fazendo (Fases 2+3)')
     n = re.search(r'lafouch-v(\d+)', open(os.path.join(RAIZ, 'www', 'sw.js'), encoding='utf-8').read())
     if not n:
         raise Para('não achei a versão (lafouch-vNNN) no www/sw.js')
@@ -123,7 +123,7 @@ def google_services(f, canal, d):
     lista = json.loads(roda([f['firebase'], 'apps:list', 'ANDROID', '--project', c['projeto'], '--json'], captura=True))
     ids = [a['appId'] for a in lista.get('result', []) if a.get('packageName') == c['pacote']]
     if not ids:
-        raise Para('o projeto %s não tem o app Android %s (é da NUVEM criar)' % (c['projeto'], c['pacote']))
+        raise Para('o projeto %s não tem o app Android %s (é da COFRE criar)' % (c['projeto'], c['pacote']))
     destino = os.path.join(d, 'android', 'app', 'google-services.json')
     if os.path.exists(destino):  # o Firebase não escreve por cima; sempre o arquivo novo
         os.remove(destino)

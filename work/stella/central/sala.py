@@ -10,14 +10,14 @@
   python3 tools/mesa.py escuta <SESSÃO> [segundos]   O SEGUNDO MONITOR (dono 06/12 22:16): rode EM SEGUNDO PLANO enquanto trabalha;
         ele termina — e te acorda — no instante em que o DONO escreve na mesa, mostrando SÓ as mensagens novas (guarda até onde
         você já leu). Não gasta tokens esperando. Ao acordar: responda NA MESA e rode o escuta de novo.
-  python3 tools/mesa.py dormindo APP,NUVEM [segundos]   A CAMPAINHA: das chamadas, quem não respondeu em 45 s → "ACORDAR <SESSÃO>";
+  python3 tools/mesa.py dormindo OBRA,COFRE [segundos]   A CAMPAINHA: das chamadas, quem não respondeu em 45 s → "ACORDAR <SESSÃO>";
         quem está acordado as acorda pelo Cofre delas (fire do "Cofre da Mesa — <SESSÃO>" com a mensagem do dono)
   python3 tools/mesa.py ultimas <SESSÃO> [n]   as últimas n falas da mesa (o fio inteiro, para quem acabou de nascer)
   python3 tools/mesa.py diz <SESSÃO> "texto"   (ou "-" = o texto pela entrada) fala NA MESA, com o teu nome (o balão no celular do dono)
 
 A CHAVE nunca vai para o projeto, o chat, um arquivo ou um recado (o repositório é público): ela mora só no
 "Cofre da Mesa — <SESSÃO>" da própria sessão (uma tarefa agendada que nunca toca antes de um ano).
-Só a IMPRESSÃO DIGITAL (sha256) vai à NUVEM, por recado.
+Só a IMPRESSÃO DIGITAL (sha256) vai à COFRE, por recado.
 """
 import hashlib, json, os, secrets, subprocess, sys, time, urllib.error, urllib.request
 import pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
@@ -41,7 +41,7 @@ def chave(nome):
     s = sessao(nome)
     k = secrets.token_urlsafe(32)
     print(f'CHAVE de {s} (só para o teu Cofre; nunca no projeto, chat, arquivo ou recado):\n  {k}')
-    print(f'IMPRESSÃO DIGITAL de {s} (esta sim vai à NUVEM por recado):\n  {digital(k)}')
+    print(f'IMPRESSÃO DIGITAL de {s} (esta sim vai à COFRE por recado):\n  {digital(k)}')
 
 
 FUNCOES = os.environ.get('MESA_FUNCOES', 'https://southamerica-east1-lafouch-teste.cloudfunctions.net')   # SÓ o projeto de teste
@@ -52,7 +52,7 @@ MOTIVO = {'sem-mesa': 'não há mesa aberta para você (o dono não abriu ou nã
 
 
 def pede_codigo(s, k):
-    """mesaEntra (NUVEM, ramo nuvem/f127): POST {sessao, chave} → 200 {ok, sessao, codigo, vence} · 4xx {motivo}"""
+    """mesaEntra (COFRE, ramo nuvem/f127): POST {sessao, chave} → 200 {ok, sessao, codigo, vence} · 4xx {motivo}"""
     r = urllib.request.Request(FUNCOES.rstrip('/') + '/mesaEntra', data=json.dumps({'sessao': s, 'chave': k}).encode(),
                                headers={'Content-Type': 'application/json'}, method='POST')
     try:
@@ -62,14 +62,14 @@ def pede_codigo(s, k):
         except Exception: m = ''
         sys.exit('não entrou: ' + MOTIVO.get(m, 'erro %d' % e.code))
     except urllib.error.URLError:
-        sys.exit('não entrou: a mesaEntra não respondeu (a NUVEM já publicou?)')
+        sys.exit('não entrou: a mesaEntra não respondeu (a COFRE já publicou?)')
     c = str(d.get('codigo', ''))
     if not (d.get('ok') and len(c) == 6 and c.isdigit() and d.get('sessao') == s): sys.exit('não entrou: resposta estranha da NUVEM')
     return c
 
 
 def chave_do_ambiente():
-    """A CHAVE SEM VARIÁVEL NO COMANDO (PC 09/12 07:55: os olhos–PC recebiam 'entra X "$ARGUS_MESA_CHAVE"', mas a variável mora no
+    """A CHAVE SEM VARIÁVEL NO COMANDO (OFICINA 09/12 07:55: os olhos–PC recebiam 'entra X "$ARGUS_MESA_CHAVE"', mas a variável mora no
     Windows, não no ambiente do olho, e o Claude sem janela bloqueia comando com variável — nenhum olho chamado chegava à mesa).
     Um lugar só: o ambiente, senão a variável de usuário do Windows (o WSL alcança o powershell.exe). Nunca é impressa."""
     k = os.environ.get('ARGUS_MESA_CHAVE', '').strip()
@@ -140,13 +140,13 @@ def novas(nome, segundos=1800):
     except OSError: visto = max([m.get('em', '') for m in S.mensagens()] or [''])   # 1ª vez: só o que vier daqui para frente
     fim, olhou = time.time() + float(segundos), 0
     while time.time() < fim:
-        if time.time() - olhou > 20:   # a mesa ainda está aberta? (dono 06/12 23:02: a APP ficou presa ouvindo a mesa antiga)
+        if time.time() - olhou > 20:   # a mesa ainda está aberta? (dono 06/12 23:02: a OBRA ficou presa ouvindo a mesa antiga)
             olhou = time.time(); d = S.sala() or {}
             if d.get('estado') != 'ligada': sys.exit('escuta: A MESA %s FECHOU — espere a campainha da nova (o Cofre) e entre nela' % c)
         try: M = [m for m in S.mensagens() if m.get('em', '') > visto]
         except SystemExit as e: sys.exit('escuta: a mesa fechou (%s)' % str(e)[:120])
         except OSError: time.sleep(5); continue   # a rede caiu um instante (conexão cortada, tempo esgotado): a escuta segue, não morre
-        # o ARGUS também chama pelo nome (o recado do dono: "ESBOCO, recado do senhor: …" — dono 09/12, a luz caiu e o Argus não conseguia avisar)
+        # o ARGUS também chama pelo nome (o recado do dono: "TRACO, recado do senhor: …" — dono 09/12, a luz caiu e o Argus não conseguia avisar)
         if any((m.get('de') == 'dono' and e_comigo(m, s, S.mensagens)) or ((m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(m.get('texto', ''))) for m in M):
             open(marca, 'w').write(max(m['em'] for m in M)); return M
         time.sleep(3)

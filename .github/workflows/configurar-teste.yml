@@ -1,6 +1,6 @@
 name: Configurar o projeto de teste
 
-# 28/11/2026 (NUVEM; dono 18:25: não rodar mais o Cloud Shell a cada ajuste). Roda tools/configura-publicar-nuvem.sh teste pelo GitHub,
+# 28/11/2026 (COFRE; dono 18:25: não rodar mais o Cloud Shell a cada ajuste). Roda tools/configura-publicar-nuvem.sh teste pelo GitHub,
 # com a conta de publicação DO TESTE (sem chave guardada). Só o lafouch-teste: a loja real continua só pelo dono.
 on:
   workflow_dispatch:

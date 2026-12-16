@@ -129,7 +129,7 @@ def _conv_duvida(self):
 escada.SAUDE.clear(); S.do_POST = _conv_duvida; cotas.recarregou(); cotas.poe_plano('max', 1, 10); CHAMADAS.clear(); PERGUNTAS.clear()
 r3 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
 ok('o Groq sem certeza (0,3) → o Haiku, pago pelos créditos do mês, recebe os fatos + o rascunho e decide (o PC não entra)', r3['degrau'] == 'Haiku' and r3['texto'] == 'Etapa 67 de 274, senhor.' and CHAMADAS == ['groq', 'claude:claude-haiku-5-5'] and 'RASCUNHOS DOS COLEGAS' in PERGUNTAS[-1], str(r3) + str(CHAMADAS))
-ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'ESBOCO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
+ok('a pergunta leva o ANDAMENTO anotado (o que cada sessão está fazendo) e pede a certeza', 'O ANDAMENTO do trabalho' in PERGUNTAS[0] and 'TRACO' in PERGUNTAS[0] and 'SEMPRE com' in PERGUNTAS[0], PERGUNTAS[0][:200])
 cotas.poe_plano('sem', 1, 10); CHAMADAS.clear()
 r4 = pede_stella.conversa('falta muito?', 'ajustes', [], [])
 ok('sem plano: os pagos ficam de fora e o robô NÃO fica mudo — fala a resposta do Groq, sem chamar o PC', r4['texto'] == 'Acho que falta pouco.' and CHAMADAS == ['groq'], str(r4) + str(CHAMADAS))

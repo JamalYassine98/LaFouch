@@ -48,7 +48,7 @@ def baixa():
 DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticada e borrada)
 
 
-# AS LETRAS DO CELULAR DO DONO (APP 06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
+# AS LETRAS DO CELULAR DO DONO (OBRA 06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
 # sua tela"). O app pede 'Segoe UI', system-ui…: no Android do dono isso é a Roboto; no Windows do PC era a Segoe UI. O aparelho do
 # Argus é o celular do dono, em qualquer computador: as letras do Android (as mesmas do simulador, motor/letras/arquivos) entram
 # pela própria página antes de ela nascer (FontFace, servidas no endereço do app — nada da máquina, nada mexe no app).

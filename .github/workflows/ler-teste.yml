@@ -1,6 +1,6 @@
 name: Ler o projeto de teste
 
-# 28/11/2026 (NUVEM, Fase 3 parte 3; dono: "Ta liberado"). Só LÊ o projeto lafouch-teste — relatórios de erro (com foto)
+# 28/11/2026 (COFRE, Fase 3 parte 3; dono: "Ta liberado"). Só LÊ o projeto lafouch-teste — relatórios de erro (com foto)
 # e a lista de envios que não saíram (saidas/) — com a conta github-le (só leitura, sem chave guardada).
 # Nunca toca na loja real. Chamado pelas sessões com: python3 tools/relatorios.py
 on:

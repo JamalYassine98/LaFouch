@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · o MAPA dos aprovados (docs/APP-MAPA.md, lugar único do "certo" do app — dono 18/11 e 29/11 15:00).
 # Lê a tabela "## 6. Retratos do Argus × desvios abertos": para cada retrato, os desvios D que ela guardou do app de 26/11.
-# Um retrato com D aberto NÃO é o certo naquele ponto: a porta avisa, e a diferença da tela continua FALHA até a ESBOCO
+# Um retrato com D aberto NÃO é o certo naquele ponto: a porta avisa, e a diferença da tela continua FALHA até a TRACO
 # conferir com o esboço e regravar o retrato (retrato.substitui) tirando o D da tabela. Nada aqui libera uma falha.
 import os, re
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = casa.raiz()
@@ -29,5 +29,5 @@ def avisos(retratos, difs, M=None):
     M = le() if M is None else M; mud = {i for i, _t in difs}; out = []
     for pl in retratos:
         d = abertos(pl['id'], M)
-        if d: out.append('%s: desvio aberto %s%s' % (pl['tela'], ' '.join(d), ' — a tela MUDOU: se for o conserto, a ESBOCO confere com o esboço (docs/APP-MAPA.md) e regrava o retrato' if pl['id'] in mud else ''))
+        if d: out.append('%s: desvio aberto %s%s' % (pl['tela'], ' '.join(d), ' — a tela MUDOU: se for o conserto, a TRACO confere com o esboço (docs/APP-MAPA.md) e regrava o retrato' if pl['id'] in mud else ''))
     return out + ['%s: retrato sem linha no mapa (docs/APP-MAPA.md §6)' % i for i in sem_mapa([pl['id'] for pl in retratos], M)]

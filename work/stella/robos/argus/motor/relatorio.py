@@ -1,4 +1,4 @@
-# ARGUS · o relatório (Parte 8): o que o dono e a ESBOCO olham. Um lugar só para app e site.
+# ARGUS · o relatório (Parte 8): o que o dono e a TRACO olham. Um lugar só para app e site.
 #   foto: a tela de hoje × o retrato, lado a lado, cada diferença com um quadro e um número (mesmo número nas duas e na lista)
 #   vídeo: o toque que falhou, filmado com o dedo de verdade (MP4, sem GIF — regra 11), do antes até 2 s depois
 import os, sys, base64, subprocess, shutil

@@ -8,10 +8,10 @@ ok = 0; tot = 0
 def v(c, n):
     global ok, tot; tot += 1; ok += bool(c); print(('ok  ' if c else 'FALHA ') + n)
 velha = {'token': 't', 'vence': (time.time() - 600) * 1000}
-A.guarda_porta('123456', 'ESBOCO', velha); v(A.porta_guardada('123456', 'ESBOCO') is None, 'porta de mais de 1 h SEM o renovar: não serve (o token de entrada venceu)')
-A.guarda_porta('123456', 'ESBOCO', dict(velha, renova='r1')); v(A.porta_guardada('123456', 'ESBOCO') is not None, 'com o renovar, a porta serve depois da 1ª hora (a mesa não tem prazo)')
-v(A.porta_guardada('654321', 'ESBOCO') is None, 'porta de outra mesa nunca serve')
-S = A.SalaNuvem('123456', sessao='ESBOCO'); chamou = []
+A.guarda_porta('123456', 'TRACO', velha); v(A.porta_guardada('123456', 'TRACO') is None, 'porta de mais de 1 h SEM o renovar: não serve (o token de entrada venceu)')
+A.guarda_porta('123456', 'TRACO', dict(velha, renova='r1')); v(A.porta_guardada('123456', 'TRACO') is not None, 'com o renovar, a porta serve depois da 1ª hora (a mesa não tem prazo)')
+v(A.porta_guardada('654321', 'TRACO') is None, 'porta de outra mesa nunca serve')
+S = A.SalaNuvem('123456', sessao='TRACO'); chamou = []
 S.renova, S.tok_vence, S.token = 'r1', time.time() + 60, 'velho'
 S._renova = lambda: (chamou.append(1), setattr(S, 'token', 'novo'), setattr(S, 'tok_vence', time.time() + 3600))
 import urllib.request

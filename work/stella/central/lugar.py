@@ -1,7 +1,7 @@
 # ONDE O ROBÔ TRABALHA — o MOLDE DA STELLA (dono 06/12 11:28: "isso é a Stella, não o Argus"; caderno, princípio 6: "PC potenciador,
 # nuvem reserva"). Vale para os SEIS: um robô chamado na mesa trabalha no PC quando o PC dele está presente; com o PC fora, a NUVEM liga
 # a máquina stella-mesa com o nome do robô e ele trabalha de lá; o PC voltou → a mesa volta ao PC sozinha, sem parecer outro robô.
-#   · presença ao vivo: presenca/<robô>/pc e presenca/<robô>/nuvem = {on, desde} (B2 da NUVEM; o PC grava com "ao desconectar")
+#   · presença ao vivo: presenca/<robô>/pc e presenca/<robô>/nuvem = {on, desde} (B2 da COFRE; o PC grava com "ao desconectar")
 #   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
 #   · a troca: a nuvem responde tudo o que já estava escrito, apaga a presença dela e sai calada; o PC entra calado e segue de
 #     respondido_ate (lido da própria conversa da sala — nenhum caminho a mais)
