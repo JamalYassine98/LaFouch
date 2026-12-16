@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella: imagens paradas das cenas a partir da base aprovada",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797443018.5107594,
+   "r": "Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela"
+  },
   {
    "t": 1797442618.0107536,
    "r": "Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos"
@@ -40,10 +42,6 @@
   {
    "t": 1797401657.0034583,
    "r": "circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)"
-  },
-  {
-   "t": 1797401466.5740366,
-   "r": "fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')"
   }
  ],
  "leu": 1797434443.0901537,
