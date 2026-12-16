@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a câmera viva (aprovado 16/12 07:55): a foto de conferência sai da câmera | src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, work/stella/robos/argus/motor/aovivo.py |
 
 ## Fila
 

@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a câmera viva (aprovado 16/12 07:55): a foto de conferência sai da câmera",
+ "arquivos": [
+  "src/89a-sala-argus.js",
+  "src/89b-sala-argus-vivo.js",
+  "work/stella/robos/argus/motor/aovivo.py"
+ ],
  "ultimas": [
   {
    "t": 1797417002.1717432,
@@ -44,7 +48,7 @@
    "r": "mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok"
   }
  ],
- "leu": 1797416583.1142817,
+ "leu": 1797418544.123676,
  "bateria": {
   "C": 0,
   "N": null,
