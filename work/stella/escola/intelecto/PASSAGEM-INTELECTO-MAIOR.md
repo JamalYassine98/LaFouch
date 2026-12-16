@@ -272,3 +272,9 @@ Teste: frase = JEITO REAL da colheita da Lulinet (cliente, pt); o programa mostr
 Decisões do dono desta data: o maior substitui o menor no PC; o menor fica na nuvem; o LoRA não vale (a memória muda todo dia); conversa limpa no dia seguinte (só conversa de várias falas dentro do dia, sem prova de dois dias); a ordem 5 (regra de segurança) → 2 (exemplos parecidos no pedido) → 4 (ler duas vezes e votar).
 Estado em 16/12 01:14: camadas 1, 4 (frases curtas) e 5 têm prova; 3 está em 83–84; 2, 6, 7, 8, 9 e a conversa de várias falas não existem.
 Lado a lado (16/12): mesmas 6 candidatas neutras para os dois → menor ~92, maior ~91 na situação (leitura do professor); falas: ~87 cada; os dois respondem em português a cliente em espanhol (a regra do idioma está no livro de montar-frase, sem prova própria).
+
+## 12. Fase 1/2 — andamento (16/12 madrugada, ESBOÇO)
+- Rodadas de 100 frases novas por matéria, lidas pela sessão; pt/es/contexto/montar chegam a 94–100 (nenhuma ainda 100×3). Situação: 83–84 (a matéria sem domínio).
+- Lado a lado menor × maior (100 frases da colheita, mesmas 6 candidatas): escolher a situação empata (~92 × ~91); as falas servem ao cliente ~87 nos dois; o maior ganha quando precisa de pergunta específica.
+- Camada 7 LIMITES (base/limites/01, gerar_limites em supergerar.py): 83 → 89 → 95 (livro reforçado entre elas) → 96, 96, 95 com o MESMO livro (commit e8cb2f5): **cumpriu 95 ×3**. Regras do livro vêm das 281 situações "fora do limite" da colheita; o dono ainda não leu.
+- Próximas camadas: língua real (gíria/erro), exemplos parecidos na situação, conversa de várias falas, ofício e luxo, outros interlocutores, ciclo da memória.
