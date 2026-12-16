@@ -440,6 +440,24 @@ def presenca():
                 '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && newData.isNumber() && newData.val() <= now',
             },
         },
+        # A AULA AO VIVO (dono 16/12 18:38–18:54; work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md): escola/agora = o passo de
+        # agora da aula da Stella (work/stella/escola/ao_vivo.py: a pergunta chegou · a resposta corrigida · o fim). Grava o robô com o crachá
+        # do PC (a aula roda no PC); o app do dono ESCUTA na Central Stella — sem relógio. Um lugar só, sempre trocado: nada cresce.
+        'escola': {
+            '.read': "auth != null && auth.uid === '" + UID_TESTE + "'",
+            'agora': {
+                '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+                '.validate': "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'certas', 'fase', 'em'])"
+                             " && newData.child('fase').val().matches(/^(pergunta|resposta|fim)$/)"
+                             " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && newData.child('certas').isNumber()"
+                             " && newData.child('em').isNumber() && newData.child('em').val() <= now",
+                **{k: {'.validate': 'newData.isString() && newData.val().length <= 200'} for k in ('aula', 'materia', 'fase', 'f', 'r', 'g')},
+                **{k: {} for k in ('total', 'feitas', 'certas', 'em')},
+                'c': {'.validate': 'newData.isBoolean()'},
+                'antes': {'r': {'.validate': 'newData.isString() && newData.val().length <= 200'}, 'c': {'.validate': 'newData.isBoolean()'}, '$outro': {'.validate': False}},
+                '$outro': {'.validate': False},
+            },
+        },
     }}, ensure_ascii=False, indent=2) + '\n'
 
 

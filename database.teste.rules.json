@@ -23,6 +23,52 @@
         ".write": "auth != null && auth.token.robo === $robo && auth.token.onde.matches(/^(pc|nuvem)$/) && auth.token.ate > now",
         ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && newData.isNumber() && newData.val() <= now"
       }
+    },
+    "escola": {
+      ".read": "auth != null && auth.uid === 'uvYpqxPJZjTsSE9SACouW0nZH4d2'",
+      "agora": {
+        ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+        ".validate": "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'certas', 'fase', 'em']) && newData.child('fase').val().matches(/^(pergunta|resposta|fim)$/) && newData.child('total').isNumber() && newData.child('feitas').isNumber() && newData.child('certas').isNumber() && newData.child('em').isNumber() && newData.child('em').val() <= now",
+        "aula": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "materia": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "fase": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "f": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "r": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "total": {},
+        "feitas": {},
+        "certas": {},
+        "em": {},
+        "c": {
+          ".validate": "newData.isBoolean()"
+        },
+        "antes": {
+          "r": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "c": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$outro": {
+            ".validate": false
+          }
+        },
+        "$outro": {
+          ".validate": false
+        }
+      }
     }
   }
 }
