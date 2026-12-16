@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto maior, parte 1a: o ligar-e-usar num lugar só (cerebro/intelecto/maior.py) | work/stella/escola/treina.py, work/stella/escola/micro.py, work/stella/escola/lado.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/__init__.py |
 
 ## Fila
 

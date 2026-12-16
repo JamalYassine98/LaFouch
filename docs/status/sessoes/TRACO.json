@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Intelecto maior, parte 1a: o ligar-e-usar num lugar só (cerebro/intelecto/maior.py)",
+ "arquivos": [
+  "work/stella/escola/treina.py",
+  "work/stella/escola/micro.py",
+  "work/stella/escola/lado.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/__init__.py"
+ ],
  "ultimas": [
   {
    "t": 1797459060.7853775,
