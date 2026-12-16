@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "nomes dos olhos: as menções em texto corrido (ler uma a uma o que é o olho) — no ramo nomes-dos-olhos",
+ "arquivos": [
+  "work/esbocos/cracha-unico/troca_nomes.py"
+ ],
  "ultimas": [
   {
    "t": 1797391451.8948877,
@@ -44,7 +46,7 @@
    "r": "Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda"
   }
  ],
- "leu": 1797391370.4542716,
+ "leu": 1797391521.586467,
  "bateria": {
   "C": 0,
   "N": null,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | nomes dos olhos: as menções em texto corrido (ler uma a uma o que é o olho) — no ramo nomes-dos-olhos | work/esbocos/cracha-unico/troca_nomes.py |
 
 ## Fila
 
