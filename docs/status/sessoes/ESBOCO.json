@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "LoRA lingua real: separar prova e recado ao OFICINA",
- "arquivos": [
-  "work/stella/escola/supergerar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797425531.7990344,
+   "r": "LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda"
+  },
   {
    "t": 1797425115.191031,
    "r": "livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA"
