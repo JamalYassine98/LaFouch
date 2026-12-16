@@ -1,0 +1,22 @@
+{
+ "id": "obra-1216-072521-717",
+ "papel": "OBRA",
+ "quem": "OBRA",
+ "commit": "8a54adfadb77c7065c51fdf86a4cc6e190fa655d",
+ "ramo": "pc/obra/obra-1216-072521-717",
+ "pedido_em": "2026-12-16 07:25:21",
+ "comeco": "2026-12-16 07:25:43",
+ "onde": "pc",
+ "argus": [
+  "obra-1216-072521-717"
+ ],
+ "continua": "f8d021a4-2d8d-43e6-afd1-770521ae7f48",
+ "sessao": "continua (5 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "obra-1216-072521-717": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
