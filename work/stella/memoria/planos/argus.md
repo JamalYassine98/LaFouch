@@ -328,6 +328,7 @@
 - [vale] proposta (16/12/2026 15:33 · dono) “Calma lá, pq você cometeu erros lembra? Quero que você coloque EXTREMA riqueza de detalhes (nos pedidos dos vídeos da Stella; conta lafouch.backup logada com 250 créditos)”
 - [aprovada] proposta (16/12/2026 15:34 · dono) “Desenhando ta aprovsdo (o vídeo work/esbocos/mapa-unico/stella-estudando/base/stella-desenhando.mp4, da base sem óculos: um lápis vermelho a cena inteira pintando o coração)”
 - [vale] proposta (16/12/2026 15:36 · dono) “Eu não sei, você é o experto, eu te passei os defeitos, é só garantir extrema riqueza de detalhes para o google flow não errar. Coloca um script detalhado para cada margen de tempo, entende?”
+- [esboço] proposta (16/12/2026 16:05 · sessao) “Lote 1 da base sem óculos com roteiro por tempo (conta lafouch.backup, projeto b812c674; quadro inicial = quadro final, 5 s, Omni 1.2 Flash): base/stella-planta.mp4 (agachada, água dentro do vaso a cena toda), base/stella-biblia.mp4 (a mão leva a página, a fita fica), base/stella-dormindo.mp4 (só a respiração; edredom parado). Gastou 60 créditos: 45 úteis + 15 perdidos por erro meu (escolhi a imagem errada no seletor, que muda de ordem a cada uso — conferir pelo endereço da miniatura antes de gerar). Sobram 190. Faltam: anotando, olhando, calculadora, rezando, lendo, estrelas.”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
