@@ -42,3 +42,15 @@ Isto é "por dentro" (não muda tela). **Nada foi mudado**: é o estudo e a prop
 - `presenca.mjs` por dentro; o limite de escrita do banco ao vivo.
 - A escola é da sessão que cuida das provas e da nota do aluno: mexer no `treina.py` precisa combinar com ela (recado pelo status).
 - Hoje a aula só acontece quando alguém roda o comando: fora dessas horas a tela mostra o tempo livre (ou ela dormindo, com o PC desligado).
+
+## Andamento
+- **16/12 19:00 (dono 18:54: "Sim") — peças 1 e 2 FEITAS:**
+  - Peça 1: `work/stella/escola/ao_vivo.py` (a classe `Aula`: `pergunta` · `resposta` · `fim`; grava `escola/agora` numa fila à parte) ligada
+    em `treina.aula()` nos dois pontos do laço + o fim (4 linhas). O que conta como "o que ela escreveu" e "o certo" são os campos do
+    GABARITO de cada pergunta (vale para todas as matérias, sem tabela por matéria). Conferido aqui, sem nuvem: a ordem, a conta e os
+    campos; e que uma falha de gravação é dita uma vez e não derruba a aula.
+  - Peça 2: o nó `escola/agora` em `tools/regras-teste.py` (junto da presença) → `database.teste.rules.json`; `teste-regras-teste.js` ok;
+    publicado SÓ no teste pela automação aprovada (publicar-nuvem: regras · teste · main — rodada 49914896677, verde; Firestore e Storage
+    do teste não mudaram).
+  - **NÃO testado**: uma aula de verdade no PC gravando no canal (o crachá do PC a partir de onde a aula roda). Recados deixados à ESBOCO (a escola) e à COFRE.
+- Falta a peça 3: o app escutar `escola/agora` e `presenca/argus/pc` ao abrir a Central — vai junto com a tela aprovada.
