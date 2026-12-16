@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "mapa vivo: o passeio vira ferramenta do Argus que só roda (aparelho dele → explorador), sem pedido à IA",
- "arquivos": [
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/robos/argus/motor/explorador.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797398071.7820694,
+   "r": "mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC"
+  },
   {
    "t": 1797397561.2647932,
    "r": "estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797389559.8038316,
    "r": "Nomes dos olhos por dentro: a troca feita no ramo nomes-dos-olhos (694 nomes em 94 arquivos vivos → 0; provas da nuvem e do status iguais); o main não mudou. Falta: o app, o estado vivo do status, a lista num lugar só, os dados do banco — work/esbocos/cracha-unico/PLANO-NOMES.md"
-  },
-  {
-   "t": 1797388562.5223887,
-   "r": "Nomes dos olhos por dentro: estudo e plano guardados (work/esbocos/cracha-unico/PLANO-NOMES.md e INVENTARIO-NOMES.md); nada mexido no que funciona. A troca será num ramo à parte e entra no main com as sessões paradas"
   }
  ],
  "leu": 1797397649.7254307,
