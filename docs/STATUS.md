@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
-| TRACO | plano: de quem é cada parte da ordem + o que já tinha sido elaborado antes e falta terminar (memória dos planos) | work/esbocos/mapa-unico/PLANO.md |
 
 ## Fila
 
@@ -363,6 +362,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 02:48 — TRACO: plano corrigido (de quem é cada parte) e completado com o que já tinha sido elaborado antes e falta terminar (46 assuntos abertos na memória dos planos)
 - 16/12 02:45 — TRACO: o plano inteiro guardado: work/esbocos/mapa-unico/PLANO.md (propostas do dono, ordem de trabalho, defeitos, o que falta organizar) + lista viva + memória dos planos
 - 16/12 02:35 — TRACO: réplica medida no celular do dono: Início da tela dele × cômodo do Obra iguais texto a texto; a única diferença é a etiqueta do olho parada sobre a barra de baixo
 - 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
@@ -374,7 +374,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 01:59 — TRACO: estudo: o mapa vivo está vazio porque o passeio é pedido ao Argus no PC e para sempre na permissão (git worktree) — causa achada, conserto a propor
 - 16/12 01:48 — TRACO: nomes dos olhos por dentro: feito de uma vez (main + app v733), regras e funções do teste publicadas pelo Argus no PC, provado no celular do dono na mesa
 - 16/12 01:16 — TRACO: nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)
-- 16/12 00:32 — TRACO: nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

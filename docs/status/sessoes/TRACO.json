@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "plano: de quem é cada parte da ordem + o que já tinha sido elaborado antes e falta terminar (memória dos planos)",
- "arquivos": [
-  "work/esbocos/mapa-unico/PLANO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797400128.863415,
+   "r": "plano corrigido (de quem é cada parte) e completado com o que já tinha sido elaborado antes e falta terminar (46 assuntos abertos na memória dos planos)"
+  },
   {
    "t": 1797399954.780341,
    "r": "o plano inteiro guardado: work/esbocos/mapa-unico/PLANO.md (propostas do dono, ordem de trabalho, defeitos, o que falta organizar) + lista viva + memória dos planos"
@@ -40,10 +42,6 @@
   {
    "t": 1797394601.7972257,
    "r": "nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)"
-  },
-  {
-   "t": 1797391927.722302,
-   "r": "nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda"
   }
  ],
  "leu": 1797400069.7261932,
