@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | circuito: integrar o plano de 16/12 nas caixas que já existem (um circuito só, cada coisa uma vez), sem faixa à parte | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
@@ -362,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 03:14 — TRACO: circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)
 - 16/12 03:11 — TRACO: fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')
 - 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
 - 16/12 03:02 — TRACO: mapa vivo da v733 conferido no PC (105 lugares, 439 botões); plantão não repete mais o aviso dos pedidos antigos; plano: 'o objetivo' e a Visão como peça
@@ -373,7 +373,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 02:27 — TRACO: mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok
 - 16/12 02:21 — TRACO: estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono
 - 16/12 02:14 — TRACO: mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC
-- 16/12 02:06 — TRACO: estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono
 - 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)

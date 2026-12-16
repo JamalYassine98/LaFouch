@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "circuito: integrar o plano de 16/12 nas caixas que já existem (um circuito só, cada coisa uma vez), sem faixa à parte",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797401657.0034583,
+   "r": "circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)"
+  },
   {
    "t": 1797401466.5740366,
    "r": "fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')"
@@ -40,10 +42,6 @@
   {
    "t": 1797398071.7820694,
    "r": "mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC"
-  },
-  {
-   "t": 1797397561.2647932,
-   "r": "estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono"
   }
  ],
  "leu": 1797401560.193156,
