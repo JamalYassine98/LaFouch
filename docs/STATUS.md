@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | a lista dos olhos num lugar só (casa → gerador das regras e funções, com trava) — por dentro, com os nomes de hoje | work/stella/casa.py, tools/regras-teste.py, functions/sala.js |
+| ESBOCO | app: as cadeiras e a lista da porta nascem de SA_NOMES (a lista do app num lugar só) — por dentro | src/nucleo/teste-ao-vivo.js, src/97-reuniao-teste.js, src/89a-sala-argus.js |
 
 ## Fila
 
