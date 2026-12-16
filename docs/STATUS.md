@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto maior, parte 3: o maior MONTA a fala no lugar do sorteio (a conversa do dono) | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/__init__.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/escola/lado.py |
 
 ## Fila
 
