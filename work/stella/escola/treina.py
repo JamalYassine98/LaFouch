@@ -418,6 +418,15 @@ def triagem(fala, gabarito, resposta):
     return 'DUVIDOSO', '; '.join(duv) or 'diferença pequena'
 
 
+# O GERADOR DO SUPER TESTE de cada aula — um lugar só (dono 16/12 19:48: o contexto 01 e 02 corrigidos com o gabarito da aula 03 davam 0 por construção).
+# A chave é a matéria; onde cada aula da matéria tem o SEU formulário (contexto: 01 e 02 = continua/assunto, 03 = precisa/já disse/falta), a chave é
+# "matéria/NN". Aula fora da tabela não tem super teste: a aula pára e diz por quê — nunca usa o gerador de outra aula.
+SUPER = {'contexto/03': 'contexto', 'situacao': 'situacao', 'limites': 'limites', 'lingua-real': 'lingua-real', 'lingua-certa': 'lingua-certa',
+         'montar-frase': 'montar-frase', 'portugues': 'lingua', 'espanhol': 'lingua'}
+SEM_SUPER = {'contexto/01': 'a colheita não tem conversas de várias falas nem o rótulo "novo" (só "continua" em 21 registros): o gabarito continua/novo não nasce dela sem inventar (passo 11)',
+             'contexto/02': 'a colheita não marca as falas sobre a própria conversa (repete, explica melhor…) nem o "novo": o gabarito continua/novo não nasce dela sem inventar (passo 11)'}
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -436,31 +445,33 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     L =[json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
-    if super_n and materia == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
+    qual = '%s/%s' % (materia, os.path.basename(A[ate])[:2]); ger = (SUPER.get(qual) or SUPER.get(materia)) if super_n else None   # o gerador DESTA aula (a tabela SUPER)
+    if super_n and not ger: raise SystemExit('super teste da aula %s: sem gerador próprio — %s' % (qual, SEM_SUPER.get(qual, 'não está na tabela treina.SUPER')))
+    if ger == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
         prova = [dict(q, gabarito=dict(q['gabarito'], precisa='*', ja_disse='*')) for q in supergerar.gerar_contexto(super_n, livro, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (contexto): %d conversas' % len(prova))
-    elif super_n and materia == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da colheita da Lulinet; gabarito (número da situação, 0 = nenhuma) certo por construção
+    elif ger == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da colheita da Lulinet; gabarito (número da situação, 0 = nenhuma) certo por construção
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(os.environ.get('SEMENTE') or int(time.time()) % 100000), livro=livro, pistas=int(os.environ.get('PISTAS') or 0))]; log('o super teste (situação): %d frases · semente %s · pistas %s' % (len(prova), os.environ.get('SEMENTE') or 'do relógio', os.environ.get('PISTAS') or 0))   # SEMENTE fixa = as mesmas frases; PISTAS=N = até N jeitos reais por candidata (0 = como antes)
-    elif super_n and materia == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
+    elif ger == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_limites(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (limites): %d frases' % len(prova))
-    elif super_n and materia == 'lingua-real':   # a camada 2: a fala suja do cliente → a mesma fala limpa; gabarito = a frase limpa da colheita, a nota é a LEITURA do professor
+    elif ger == 'lingua-real':   # a camada 2: a fala suja do cliente → a mesma fala limpa; gabarito = a frase limpa da colheita, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_real(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua real): %d frases' % len(prova))
-    elif super_n and materia == 'lingua-certa':   # a camada 1: português ou espanhol; gabarito pela colheita com o rótulo conferido pelo vocabulário
+    elif ger == 'lingua-certa':   # a camada 1: português ou espanhol; gabarito pela colheita com o rótulo conferido pelo vocabulário
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_lingua(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua certa): %d frases' % len(prova))
-    elif super_n and materia == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
+    elif ger == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_montar(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (montar a fala): %d conversas' % len(prova))
-    elif super_n:
+    elif ger == 'lingua':
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=int(time.time()) % 100000 if materia in ('portugues', 'espanhol') else super_n, lg_lista=(lg,), chave=list(a['formulario']['properties'])[0])]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
