@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "plano: de quem é cada parte da ordem + o que já tinha sido elaborado antes e falta terminar (memória dos planos)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/PLANO.md"
+ ],
  "ultimas": [
   {
    "t": 1797399954.780341,
@@ -44,7 +46,7 @@
    "r": "nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda"
   }
  ],
- "leu": 1797399948.2335944,
+ "leu": 1797400069.7261932,
  "bateria": {
   "C": 0,
   "N": null,

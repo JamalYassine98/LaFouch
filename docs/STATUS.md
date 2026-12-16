@@ -20,6 +20,7 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: camada 1 lingua certa (pt x es) | work/stella/escola/supergerar.py |
+| TRACO | plano: de quem é cada parte da ordem + o que já tinha sido elaborado antes e falta terminar (memória dos planos) | work/esbocos/mapa-unico/PLANO.md |
 
 ## Fila
 
