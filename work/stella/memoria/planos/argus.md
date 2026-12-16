@@ -285,6 +285,7 @@
 - [ideia] proposta (16/12/2026 10:16 · dono) “E mais uma coisa — O olho do Argus é quem ta observando, faz total sentido”
 - [ideia] proposta (16/12/2026 10:17 · dono) “Pensando melhor ela se quer tem professor? / Então, que tal isso: o painel holografico vai escrevendo, e a gente olha a Stella anotando e olhando pro quadro, ela esta de costas pra gente / E mais uma coisa / O olho do Argus é quem ta observando, faz total sentido, a camera de segurança da escola saca?”
 - [aprovada] proposta (16/12/2026 10:19 · dono) “Opção 1 [a imagem parada da cena da Stella estudando: vista pela câmera de segurança da escola (o olho do Argus), câmera mais alta e mais longe, ela de costas diante do painel holográfico vazio; Flow, projeto 22484ea6-c2cb-415a-af9e-34bd7466b73b, imagem d7d6ea4c-5a53-4c47-b4f0-8407a78ccbdd; recorte em work/esbocos/mapa-unico/stella-estudando/]”
+- [ideia] proposta (16/12/2026 10:21 · dono) “Espera que o amhiente o chão é de madeira / Espera tô falando / O ambiente ainda ta muito feio, a tela do quadro ta boa mas esse chão de madeira e essas paredes que parece presidiario não ta legal. Além disso cade o olho do Argus? [sobre a opção 1 da câmera de segurança]”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
