@@ -17,6 +17,8 @@
  "motores": {
   "nuvem-1216-001346-857": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-16 00:15:41"
 }
