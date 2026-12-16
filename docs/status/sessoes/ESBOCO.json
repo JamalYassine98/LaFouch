@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "troca dos nomes dos olhos por dentro — estudo (só leitura): onde cada nome é DEFINIDO e usado no que está vivo",
+ "arquivos": [
+  "work/esbocos/cracha-unico/INVENTARIO-NOMES.md"
+ ],
  "ultimas": [
   {
    "t": 1797388015.4400406,
@@ -44,7 +46,7 @@
    "r": "v729 no ramo do app (Teste): a mensagem com foto não é mais dada como perdida (CHAT_INDO); pedido ao PC para publicar no Teste. APK: 2ª montagem pedida (a 1ª falhou por 429 do Maven)"
   }
  ],
- "leu": 1797387770.7620945,
+ "leu": 1797388490.2109737,
  "bateria": {
   "C": 0,
   "N": null,

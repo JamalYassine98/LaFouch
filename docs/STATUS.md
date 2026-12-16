@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | troca dos nomes dos olhos por dentro — estudo (só leitura): onde cada nome é DEFINIDO e usado no que está vivo | work/esbocos/cracha-unico/INVENTARIO-NOMES.md |
 
 ## Fila
 
