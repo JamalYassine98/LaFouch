@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudo: a réplica (o cômodo de cada olho no app) — como carrega os dados e por que aparece sem login, vazia e com a etiqueta por cima | — |
 
 ## Fila
 
@@ -362,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 02:35 — TRACO: réplica medida no celular do dono: Início da tela dele × cômodo do Obra iguais texto a texto; a única diferença é a etiqueta do olho parada sobre a barra de baixo
 - 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
 - 16/12 02:27 — TRACO: mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok
 - 16/12 02:21 — TRACO: estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono
@@ -373,7 +373,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 01:16 — TRACO: nomes dos olhos: fora do projeto conferido (1 tarefa agendada, que sai no item 2; pastas do PC nascem sozinhas, as velhas saem no dia da troca)
 - 16/12 00:32 — TRACO: nomes dos olhos: texto corrido lido menção por menção (132); a troca nos ramos passa a 726 nomes em 121 arquivos → 0 (app 34 → 0), provas iguais; nada mudou no que roda
 - 16/12 00:24 — TRACO: Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte
-- 16/12 00:20 — TRACO: A lista dos olhos existe uma vez: no main (casa → regras do teste e functions/nomes.json, com trava) e no app (v732 no Teste, provada no celular do dono pela sala: atualizou, a mesa sobreviveu e as ordens foram cumpridas). A troca dos nomes segue pronta nos ramos à parte (main 595/89 → 0; app 32/12 → 0)
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram

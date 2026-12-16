@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo: a réplica (o cômodo de cada olho no app) — como carrega os dados e por que aparece sem login, vazia e com a etiqueta por cima",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797399316.260053,
+   "r": "réplica medida no celular do dono: Início da tela dele × cômodo do Obra iguais texto a texto; a única diferença é a etiqueta do olho parada sobre a barra de baixo"
+  },
   {
    "t": 1797398834.5233834,
    "r": "mapa único, parte 1 (1º passo): o passeio guarda o que cada botão faz e aonde leva; passeio curto de verdade na v733 ok"
@@ -38,10 +42,6 @@
   {
    "t": 1797391451.8948877,
    "r": "Nomes dos olhos: estudo dos dados do banco do Teste feito (nada a migrar à mão; o caso da Central com outro 'quem conserta' passa a ser reentregue — no main, prova 15/15); a troca segue pronta nos ramos à parte"
-  },
-  {
-   "t": 1797391250.9035022,
-   "r": "A lista dos olhos existe uma vez: no main (casa → regras do teste e functions/nomes.json, com trava) e no app (v732 no Teste, provada no celular do dono pela sala: atualizou, a mesa sobreviveu e as ordens foram cumpridas). A troca dos nomes segue pronta nos ramos à parte (main 595/89 → 0; app 32/12 → 0)"
   }
  ],
  "leu": 1797399247.0003371,
