@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella: vídeos novos da base sem óculos (desenhando, planta)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797443498.3807833,
+   "r": "Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)"
+  },
   {
    "t": 1797443018.5107594,
    "r": "Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela"
@@ -40,10 +42,6 @@
   {
    "t": 1797401877.265096,
    "r": "os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele"
-  },
-  {
-   "t": 1797401657.0034583,
-   "r": "circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)"
   }
  ],
  "leu": 1797434443.0901537,

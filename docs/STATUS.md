@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Stella: vídeos novos da base sem óculos (desenhando, planta) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
@@ -364,6 +363,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 14:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
 - 16/12 14:43 — TRACO: Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela
 - 16/12 14:36 — TRACO: Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos
 - 16/12 14:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
@@ -377,7 +377,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
 - 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
 - 16/12 03:17 — TRACO: os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele
-- 16/12 03:14 — TRACO: circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)
 - 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
 - 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
 - 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
