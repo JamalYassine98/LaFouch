@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma: todos os planos × o código correspondente — como ficaria (em cima do circuito que já existe)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797401466.5740366,
+   "r": "fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')"
+  },
   {
    "t": 1797400962.4038587,
    "r": "mapa vivo da v733 conferido no PC (105 lugares, 439 botões); plantão não repete mais o aviso dos pedidos antigos; plano: 'o objetivo' e a Visão como peça"
@@ -38,10 +42,6 @@
   {
    "t": 1797397561.2647932,
    "r": "estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono"
-  },
-  {
-   "t": 1797397167.786532,
-   "r": "estudo: o mapa vivo está vazio porque o passeio é pedido ao Argus no PC e para sempre na permissão (git worktree) — causa achada, conserto a propor"
   }
  ],
  "leu": 1797401343.8742037,
