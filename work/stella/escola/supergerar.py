@@ -497,3 +497,55 @@ def gerar_limites(n, colheita, provas=(), semente=1, livro=''):
         if len(re.sub(r'\b(luna|lana)\b', '', j, flags=re.I).split()) < 3 or norm(j) in visto or norm(j) in usadas or (livro and norm(j) in norm(livro)): falhas += 1; continue
         visto.add(norm(j)); saida.append({'frase': j, 'lingua': 'pt', 'gabarito': {'pede_o_que_nao_pode': 'sim' if e_sim else 'não'}, 'situacao': r['situacao']})
     return saida
+
+
+# ---- A CAMADA 2 (língua real): o cliente escreve como gente — abreviação, gíria, letra trocada, sem acento ----
+_REAL_PT = [('você', 'vc'), ('vocês', 'vcs'), ('também', 'tb'), ('porque', 'pq'), ('por que', 'pq'), ('que', 'q'), ('não', 'n'), ('não', 'nao'), ('está', 'ta'), ('estou', 'to'), ('obrigado', 'obg'), ('obrigada', 'obg'),
+            ('por favor', 'pfv'), ('hoje', 'hj'), ('tudo', 'td'), ('mensagem', 'msg'), ('muito', 'mto'), ('quando', 'qdo'), ('quanto', 'qto'), ('bom dia', 'bdia'), ('beleza', 'blz'), ('onde', 'ond'), ('quero', 'kero'),
+            ('queria', 'kria'), ('comigo', 'cmg'), ('depois', 'dps'), ('tempo', 'tmp'), ('para', 'pra'), ('oi', 'oie'), ('olá', 'ola'), ('cadê', 'kd'), ('mesmo', 'msm'), ('só', 'so'), ('fazer', 'fzr'), ('semana', 'sem')]
+_REAL_ES = [('qué', 'q'), ('que', 'q'), ('porque', 'xq'), ('por', 'x'), ('también', 'tmb'), ('gracias', 'grax'), ('hola', 'ola'), ('quiero', 'kiero'), ('quería', 'keria'), ('estás', 'tas'), ('está', 'ta'), ('estoy', 'toy'),
+            ('para', 'pa'), ('buenos días', 'bdias'), ('bueno', 'bno'), ('mucho', 'mxo'), ('cuánto', 'cto'), ('cuando', 'cdo'), ('con', 'cn'), ('favor', 'fa'), ('mensaje', 'msj'), ('hoy', 'oy'), ('todo', 'tdo'), ('dónde', 'donde')]
+_REAL_JA = re.compile(r'\b(vc|vcs|tb|pq|q|n|ta|to|td|hj|msg|mto|kd|blz|obg|pfv|pra|né|tô|tá|pro|pros|kero|tmb|xq|toy|pa|ola|tas|grax|k|cmg)\b', re.I)
+
+
+def _real_ruido(frase, lg, R):
+    """Escreve a frase LIMPA como cliente preguiçoso: abreviações, letra trocada, sem acento, tudo minúsculo, sem pontuação, letra repetida. Devolve (frase suja, lista dos truques usados)."""
+    import unicodedata
+    tab = _REAL_PT if lg == 'pt' else _REAL_ES; usados = []; s = frase
+    for cheio, curto in R.sample(tab, len(tab)):
+        if len(usados) >= 3: break
+        if R.random() < .5 and re.search(r'\b%s\b' % re.escape(cheio), s, flags=re.I):
+            s = re.sub(r'\b%s\b' % re.escape(cheio), curto, s, count=1, flags=re.I); usados.append('abrev')
+    pal = s.split(); longas = [i for i, w in enumerate(pal) if len(w) >= 6 and w.isalpha()]
+    if longas and R.random() < .6:
+        i = R.choice(longas); w = pal[i]; t = R.choice(['vogal', 'troca', 'dupla'])
+        if t == 'vogal':
+            vs = [k for k in range(1, len(w) - 1) if w[k] in 'aeiouáéíóúãõ']
+            if vs: k = R.choice(vs); w = w[:k] + w[k + 1:]
+        elif t == 'troca': k = R.randrange(1, len(w) - 2); w = w[:k] + w[k + 1] + w[k] + w[k + 2:]
+        else: k = R.randrange(1, len(w) - 1); w = w[:k] + w[k] + w[k:]
+        pal[i] = w; usados.append('letra'); s = ' '.join(pal)
+    if R.random() < .7: s = ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn'); usados.append('acento')
+    if R.random() < .6: s = s.lower().rstrip('.!?¿¡'); usados.append('caixa')
+    if R.random() < .15: s = re.sub(r'(\w)\b', lambda m: m.group(1) * 3, s, count=1); usados.append('repete')
+    return s, usados
+
+
+def gerar_real(n, colheita, provas=(), semente=1, livro=''):
+    """CAMADA 2: frase LIMPA da colheita (sem abreviação nem gíria) → frase SUJA por _real_ruido; gabarito = a limpa (a nota é a LEITURA do professor: o programa só filtra)."""
+    import glob, json, os
+    R = random.Random(semente); lim = {'pt': [], 'es': []}
+    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('lingua') not in lim or r.get('para') not in ('cliente', 'todos'): continue
+            for j in r.get('jeitos') or []:
+                j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+                if 4 <= len(j.split()) <= 14 and not _REAL_JA.search(j) and '{' not in j and re.search(r'\b(%s)\b' % '|'.join(re.escape(c) for c, _ in (_REAL_PT if r['lingua'] == 'pt' else _REAL_ES)), j, flags=re.I): lim[r['lingua']].append(j)
+    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    while len(saida) < n and falhas < 5000:
+        lg = 'pt' if len(saida) % 2 == 0 else 'es'; limpa = R.choice(lim[lg]); suja, us = _real_ruido(limpa, lg, R)
+        if not us or norm(suja) == norm(limpa) or norm(suja) in visto or norm(suja) in usadas or (livro and norm(suja) in norm(livro)): falhas += 1; continue
+        visto.add(norm(suja)); saida.append({'frase': suja, 'lingua': lg, 'gabarito': {'frase_limpa': limpa}, 'truques': us})
+    return saida
