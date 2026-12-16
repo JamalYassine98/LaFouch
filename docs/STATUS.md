@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Circuito: montar a fala é do Intelecto; a Voz fica uma caixa só | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html, work/esbocos/sessoes-potenciadas/circuito.png |
 
 ## Fila
 

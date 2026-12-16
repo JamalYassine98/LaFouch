@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Circuito: montar a fala é do Intelecto; a Voz fica uma caixa só",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.html",
+  "work/esbocos/sessoes-potenciadas/circuito.png"
+ ],
  "ultimas": [
   {
    "t": 1797463891.16713,
@@ -44,7 +48,7 @@
    "r": "Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono"
   }
  ],
- "leu": 1797463817.2790923,
+ "leu": 1797464111.235928,
  "bateria": {
   "C": 0,
   "N": null,
