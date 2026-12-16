@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "nomes dos olhos por dentro — preparar a troca inteira num ramo à parte (nomes-dos-olhos); o main não muda",
+ "arquivos": [
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1797388562.5223887,
@@ -44,7 +46,7 @@
    "r": "O sinal da conversa: regra do teste gerada e disparada pelo PC, ponte no main (sinal num lugar só), app v730 no ramo (NÃO publicado: espera a prova de que o sinal sai do PC). APK: canal ainda no 715"
   }
  ],
- "leu": 1797388490.2109737,
+ "leu": 1797388822.5642562,
  "bateria": {
   "C": 0,
   "N": null,

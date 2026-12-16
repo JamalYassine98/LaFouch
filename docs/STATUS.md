@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | nomes dos olhos por dentro — preparar a troca inteira num ramo à parte (nomes-dos-olhos); o main não muda | work/stella/casa.py |
 
 ## Fila
 
