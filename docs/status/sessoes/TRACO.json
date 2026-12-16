@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Atualizar o circuito: os dois ouvidos (o que mede a voz é da voz) e o Intelecto maior na conversa",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.html",
+  "work/esbocos/sessoes-potenciadas/circuito.png"
+ ],
  "ultimas": [
   {
    "t": 1797463206.005272,
@@ -44,7 +48,7 @@
    "r": "Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela"
   }
  ],
- "leu": 1797462856.436728,
+ "leu": 1797463817.2790923,
  "bateria": {
   "C": 0,
   "N": null,

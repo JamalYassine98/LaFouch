@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Atualizar o circuito: os dois ouvidos (o que mede a voz é da voz) e o Intelecto maior na conversa | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html, work/esbocos/sessoes-potenciadas/circuito.png |
 
 ## Fila
 
