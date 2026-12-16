@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "segundo plano: o serviço vive mas a página do app para — manter a página acordada com a mesa aberta",
+ "arquivos": [
+  "android-extra/LfMesaPlugin.java"
+ ],
  "ultimas": [
   {
    "t": 1797386262.5681264,
@@ -44,7 +46,7 @@
    "r": "Escola do Intelecto: contexto 03 três rodadas perfeitas; montar-frase em 94/100 (ainda não perfeito)"
   }
  ],
- "leu": 1797385119.3842742,
+ "leu": 1797386328.9323537,
  "bateria": {
   "C": 0,
   "N": null,

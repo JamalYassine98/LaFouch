@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | segundo plano: o serviço vive mas a página do app para — manter a página acordada com a mesa aberta | android-extra/LfMesaPlugin.java |
 
 ## Fila
 
