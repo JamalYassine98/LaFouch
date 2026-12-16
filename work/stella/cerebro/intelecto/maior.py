@@ -11,10 +11,11 @@ PORTA = 8137
 
 
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA):
+def ligado(log=print, porta=PORTA, camadas=99):
     """O MAIOR NA PLACA: entrega anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do
     servidor). Usa o servidor que já está ligado nesta porta; sem ele, liga o llama-server com o arquivo do modelo, espera carregar e, ao sair,
-    desliga o que ligou.
+    desliga o que ligou. camadas = quantas camadas do modelo vão à PLACA ao ligar (99 = todas; menos = o resto fica na memória e no
+    processador, mais devagar; 0 = nada na placa) — só vale para quem liga: não muda um servidor já ligado.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
@@ -45,7 +46,7 @@ def ligado(log=print, porta=PORTA):
         log('o maior já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield anota; return
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     antes = placa(); saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', '99', '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
+    srv = subprocess.Popen([exe, '-m', os.path.join(pasta, GERADOR[1]), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
                            stdout=saida, stderr=subprocess.STDOUT)
     try:
         fim = time.time() + 240
