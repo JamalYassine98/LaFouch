@@ -291,6 +291,7 @@
 - [ideia] proposta (16/12/2026 10:31 · dono) “Ja sei, justamente pelos 6 serem parte dela, que tal algo similar, ao que o Argus tem? Algo que represente que os 6 são parte della. E uma parte / Stella / Señor Tu Eres La Luz, para mostrar que Deus é a luz e o caminho, que a casa dela é a Casa do Señor”
 - [esboço] proposta (16/12/2026 10:32 · dono) “Cruz com a luz vindo [a janela em cruz com a luz dourada vindo do alto + o aro de seis luzes sobre ela; geradas 2 imagens no Flow: e703a2b3… e 05b59d19…, projeto 22484ea6]”
 - [aprovada] proposta (16/12/2026 10:56 · dono) “Opção 1 agora sim a animação, tem como ser o próprio texto que esta sendo ensinado no momento? [escolhida a opção 1 da luz pela janela em cruz: imagem e703a2b3-8418-4824-9930-a2e32c9c356f do projeto 22484ea6; o Flow pede 15 créditos por 5 s de vídeo (Omni 1.2 Flash 720p, 3 créditos/s, 3–10 s); saldo 59 — esperando o sim do dono]”
+- [esboço] proposta (16/12/2026 10:59 · dono) “Mas a forma que é escrito condiz com a tematica holografica mesma letra e cor? / Pode gerar [gerado no Flow 1 vídeo de 5 s, Omni 1.2 Flash 720p, 15 créditos, a cena "estudando": vídeo 99a55f54-6854-4818-a7d2-43bfaa26dc3d do projeto 22484ea6; o texto no painel será o do app, no azul do holograma, com brilho, inclinado como o painel]”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
