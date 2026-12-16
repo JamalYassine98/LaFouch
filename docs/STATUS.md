@@ -351,6 +351,7 @@
 - para **OBRA**: Pacote 'os olhos vivos' (dono 15/12 01:37: 'faz um pacote inteiro'): montável em work/esbocos/olhos-vivos/mudanca.patch sobre a v717 (90fd48d20) + ESBOCO.md — a
 - para **OFICINA**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
 - para **OFICINA**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
+- para **OFICINA**: Dono 16/12 09:50 aprovou testar um LoRA da língua real (só liga se ajudar e não piorar nada). Preciso no PC, por favor: (1) baixar o Gemma ORIGINAL google/gemma
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **VITRINE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
