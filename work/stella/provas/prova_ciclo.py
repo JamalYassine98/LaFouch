@@ -12,6 +12,17 @@ class NuvemMentira:
     def le(s, col, doc): return s.d.get((col, doc), guarda.NAO_EXISTE)
     def grava(s, col, doc, linhas): s.d[(col, doc)] = list(linhas); return True
 guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
+# O MAPA VIVO: o passeio de verdade (um navegador, ~30 min) nunca roda na prova — a prova troca o programa e a versão do Teste
+os.environ['STELLA_TRABALHO'] = tempfile.mkdtemp(); PASSEIOS = []; V_TESTE = ['900']
+class _R:
+    def __init__(s, rc, t): s.returncode, s.stdout, s.stderr = rc, t, t
+def _passeio_de_mentira(rc=0):
+    def roda():
+        PASSEIOS.append(V_TESTE[0])
+        if not rc: ciclo.caminhos.grava_vivo(V_TESTE[0], {'Ajustes': {'passos': [['aba', 4]], 'tocaveis': []}}, 'agora')
+        return _R(rc, 'mapa vivo: 1 lugares' if not rc else 'o navegador não abriu')
+    return roda
+ciclo._versao_teste = lambda agora=None: V_TESTE[0]; ciclo._passeia = _passeio_de_mentira()
 sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = tempfile.mkdtemp()   # a camada do dia vai para uma pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
 _c = aprende.caso('argus', 'Quero lhe apresentar a minha mãe', None, 'Não possuo dados sobre sua mãe.'); aprende._conversa().julgou('argus', _c, 'ruim', 'Você não entendeu')   # o caso mora na conversa (14/12)
@@ -69,4 +80,18 @@ C2.poe('sobra-' + cotas.periodo('claude_mes_usd', QUINTA), 'dono', 'sim'); C2.po
 caso('a resposta da sobra: o sim do dono e as horas desde a pergunta, lidos do caderno', cotas.resposta_sobra(QUINTA) == ('sim', None, 2.0), cotas.resposta_sobra(QUINTA))
 caso('as pendências do dono: contadas no caderno; sem conseguir ler = 1 (não libera sozinho)', cotas.pendencias_do_dono() == len(C2.pend) and (setattr(C2, 'fora', True) or cotas.pendencias_do_dono() == 1))
 C2.fora = False
+# O MAPA VIVO (dono 16/12 02:05: "o Argus neste caso não precisa pensar, só roda o programa")
+def _fim(): ciclo._PASSEIO['linha'] and ciclo._PASSEIO['linha'].join(5)
+_fim(); ciclo.caminhos.grava_vivo('899', {'Ajustes': {'passos': [['aba', 4]], 'tocaveis': []}}, 'antes')   # o mapa guardado é de uma versão anterior
+qm = (('mapa vivo', ciclo._marca_mapa, ciclo._mapa_vivo),); PASSEIOS.clear(); ciclo._VISTO.pop('mapa vivo', None)
+ciclo._passeia = _passeio_de_mentira(rc=1); T1 = time.time(); f1 = ciclo.motivos(T1, quais=qm); _fim()
+caso('mapa de outra versão: o passeio RODA como programa (sem pedido em texto a ninguém)', 'começou' in str(f1.get('mapa vivo')) and PASSEIOS == ['900'] and not hasattr(ciclo, 'MAPA_PEDIDO'), (f1, PASSEIOS))
+f2 = ciclo.motivos(T1 + 5, quais=qm); _fim()
+caso('o passeio falhou: não martela a cada batida — espera antes de tentar de novo', f2 == {} and PASSEIOS == ['900'] and ciclo.caminhos.versao_viva() == '899', (f2, PASSEIOS, ciclo.caminhos.versao_viva()))
+ciclo._passeia = _passeio_de_mentira(); f3 = ciclo.motivos(time.time() + 61, quais=qm); _fim()
+caso('passada a espera, tenta de novo; deu certo: o mapa é o da versão do Teste', 'começou' in str(f3.get('mapa vivo')) and PASSEIOS == ['900', '900'] and ciclo.caminhos.versao_viva() == '900', (f3, PASSEIOS, ciclo.caminhos.versao_viva()))
+f4 = ciclo.motivos(time.time() + 120, quais=qm); _fim(); f5 = ciclo.motivos(time.time() + 180, quais=qm)
+caso('o mapa já é o da versão: nada roda de novo', f4 == {} and f5 == {} and PASSEIOS == ['900', '900'], (f4, f5, PASSEIOS))
+V_TESTE[0] = '901'; f6 = ciclo.motivos(time.time() + 240, quais=qm); _fim()
+caso('saiu versão nova no Teste: passeia nela (por motivo, não por tempo)', 'começou' in str(f6.get('mapa vivo')) and PASSEIOS[-1] == '901' and ciclo.caminhos.versao_viva() == '901', (f6, PASSEIOS))
 print('\n'.join(casos)); print('prova_ciclo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

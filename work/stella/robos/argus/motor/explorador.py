@@ -66,6 +66,7 @@ def grava_mapa(X, versao):
     só para a tela do dono e a réplica (o mesmo app); quem anda por ele é o código (cerebro/fonte/caminhos.py), não a IA."""
     M = {'versao': versao, 'feito': __import__('time').strftime('%Y-%m-%d %H:%M'),
          'lugares': {n: {'passos': v['passos'], 'tocaveis': v.get('tocaveis') or []} for n, v in X['lugares'].items() if v.get('passos')}}
+    if not M['lugares']: raise SystemExit('o passeio não achou lugar nenhum: o mapa vivo não é trocado por um vazio')
     caminhos.grava_vivo(versao, M['lugares'], M['feito'])   # na casa da Stella, pela guarda (14/12): o PC e a nuvem leem o mesmo
     return M
 
@@ -82,8 +83,26 @@ def mapa(lugares, retratos_dir):
     return {nome: (pl.get(nome) or (None, 'sem retrato')) for nome in lugares}
 
 
-if __name__ == '__main__':   # python3 explorador.py mapa-vivo <porta> <versão> — o passeio só para o mapa vivo (o PC faz: é longo)
+def publicado():
+    """O APP DO PASSEIO É O DO APARELHO DO ARGUS (dono 16/12 02:05: "o Argus neste caso não precisa pensar, só roda o programa"; "no PC e
+    na nuvem"): o pacote publicado do Teste — o mesmo do celular do dono, baixado e conferido pela soma (cerebro/maos/aparelho.baixa) —
+    servido numa porta livre desta máquina (nunca a do aparelho vivo da mesa: servir derruba quem está na porta). → (porta, versão).
+    Até 16/12 o passeio era um pedido em texto ao Argus no PC (git worktree + servidor à mão): parava sempre na permissão."""
+    import socket
+    sys.path.insert(0, caminhos.casa.maos()); import aparelho, esboco   # a casa da Stella diz onde moram as mãos
+    www, v = aparelho.baixa()
+    if not str(v.get('v', '')).isdigit(): raise SystemExit('o Teste não respondeu agora: sem a versão confirmada não há mapa novo')
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); porta = s.getsockname()[1]; s.close()
+    return esboco.serve(www, porta), str(v['v'])
+
+
+if __name__ == '__main__':   # python3 explorador.py mapa-vivo [<porta> <versão>] — o passeio só para o mapa vivo (longo). Sem porta: o app publicado do Teste
     if sys.argv[1:2] == ['mapa-vivo']:
+        import subprocess
         from playwright.sync_api import sync_playwright
-        with sync_playwright() as pw: X = explora(pw, profundidade=2, max_toques=400, porta=int(sys.argv[2]), cobertura=False)
-        M = grava_mapa(X, sys.argv[3]); print('mapa vivo: %d lugares (versão %s) → %s/%s' % ((len(M['lugares']), sys.argv[3]) + caminhos.VIVO))
+        minha = not sys.argv[2:]; porta, versao = publicado() if minha else (int(sys.argv[2]), sys.argv[3])
+        try:
+            with sync_playwright() as pw: X = explora(pw, profundidade=2, max_toques=400, porta=porta, cobertura=False)
+        finally:
+            if minha: subprocess.run(['fuser', '-k', '%d/tcp' % porta], capture_output=True)   # o servidor que este passeio subiu sai com ele
+        M = grava_mapa(X, versao); print('mapa vivo: %d lugares (versão %s) → %s/%s' % ((len(M['lugares']), versao) + caminhos.VIVO))

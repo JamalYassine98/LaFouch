@@ -68,27 +68,42 @@ def _versao_teste(agora=None):
     return str(json.load(urllib.request.urlopen(TESTE, timeout=15))['v'])
 
 
-MAPA_PEDIDO = 'MAPA VIVO da versão %s do Teste'   # o começo do pedido: é por ele que se sabe se a versão já foi pedida
+_PASSEIO = {'linha': None, 'falhas': 0, 'fim': 0, 'depois': 0.0}   # o passeio do mapa vivo em curso (um por vez), as falhas seguidas, quantos já terminaram e, se falhou, quando tentar de novo
 
 
-def _mapa_vivo(agora=None, pede=None, pedidos=None):
+def _marca_mapa(agora=None):
+    """o motivo do mapa vivo: a versão do Teste mudou — ou um passeio terminou (aí se olha de novo se o mapa ficou na versão). O que
+    falhou espera a vez de tentar de novo (a espera dobra: 1 min, 2, 4… até o PERÍODO): durante ela a marca é 'espera' e nada roda."""
+    return _versao_teste(), _PASSEIO['fim'] if (agora or time.time()) >= _PASSEIO['depois'] else 'espera'
+
+
+def _passeia():
+    """o Argus roda o programa do passeio (não pensa): motor/explorador.py mapa-vivo, no app publicado do Teste pelo aparelho dele."""
+    import subprocess
+    return subprocess.run([sys.executable, casa.robo('argus', 'motor', 'explorador.py'), 'mapa-vivo'], capture_output=True, text=True, timeout=2 * 60 * 60)
+
+
+def _mapa_vivo(agora=None, roda=None):
     """O MAPA VIVO na versão do app (dono 13/12 14:56: refeito a cada publicação do Teste, por motivo e não por tempo): se o mapa guardado
-    é de outra versão, um pedido ao Argus no PC refaz o passeio (motor/explorador.py mapa-vivo; longo, por isso o PC).
-    UM PEDIDO POR VERSÃO, PELA VERDADE (dono 14/12 00:51: "resolver na raiz"): a lembrança de "já pedi" ficava só na memória do programa
-    (motivos._VISTO) e sumia a cada vez que a ponte religava — o mapa que nunca chegava era pedido de novo a cada código novo (14/12 00:02
-    e 00:37, no Opus). Agora quem diz é a LISTA DE PEDIDOS do PC (trabalho.locais): pedido desta versão, em qualquer estado, não se repete."""
+    é de outra versão, o passeio roda de novo — como PROGRAMA, numa linha ao lado (é longo: os outros motivos não esperam por ele).
+    O ARGUS SÓ RODA, NÃO PENSA (dono 16/12 02:05; até aqui era um pedido em texto ao Argus no PC, que parou na permissão do
+    `git worktree add` em todas as versões desde 13/12 — 48 pedidos lidos, nenhum mapa guardado). roda = a prova troca.
+    Quando o passeio termina, o motivo é OLHADO DE NOVO (a marca muda: _marca_mapa): deu certo = o mapa já é o da versão e nada roda; saiu outra versão
+    no meio = passeia nela; falhou = tenta de novo com a espera que dobra (1 min, 2, 4… até o PERÍODO), sem martelar."""
     v = _versao_teste()
     try: feito = caminhos.versao_viva()
     except Exception: feito = None
-    if feito == v: return None
-    if pede is None or pedidos is None: sys.path.insert(0, casa.central()); import trabalho
-    if any(str(p.get('tarefa') or '').startswith(MAPA_PEDIDO % v) for p in (pedidos or trabalho.locais)()): return None   # já pedido: não pede de novo
-    pede = pede or trabalho.pede_local
-    pid = pede('ARGUS', MAPA_PEDIDO % v + ': sem baixar nada da internet — `git fetch origin app/atualiza-ao-vivo` e '
-               '`git worktree add /tmp/mapa-vivo-%s origin/app/atualiza-ao-vivo` (o www/ desse ramo é o app publicado), sirva esse www/ numa '
-               'porta livre (python3 -m http.server --directory) e rode `python3 work/stella/robos/argus/motor/explorador.py mapa-vivo <porta> %s` — ele mesmo guarda '
-               'o mapa na memória da Stella (não há commit). No fim, `git worktree remove` da pasta. Não mexe em mais nada.' % (v, v), 'mapa', modelo='haiku')
-    return {'mapa vivo': 'versão %s pedida (%s)' % (v, pid)}
+    if feito == v: _PASSEIO['falhas'] = 0; return None
+    if (_PASSEIO['linha'] and _PASSEIO['linha'].is_alive()) or (agora or time.time()) < _PASSEIO['depois']: return None   # um por vez, e o que falhou espera: a marca muda quando o passeio termina e quando a espera passa
+    import threading
+    def anda():
+        try: r = (roda or _passeia)(); ok = not r.returncode; fim = ((r.stdout if ok else r.stderr or r.stdout) or '').strip().split('\n')[-1][:200]
+        except Exception as e: ok, fim = False, '%s: %s' % (type(e).__name__, str(e)[:160])
+        if not ok: _PASSEIO['depois'] = time.time() + min(TENTA_DE_NOVO * 2 ** _PASSEIO['falhas'], PERIODO); _PASSEIO['falhas'] += 1
+        _PASSEIO['fim'] += 1
+        print('mapa vivo (versão %s): %s' % (v, fim or ('feito' if ok else 'o passeio falhou sem dizer por quê')), flush=True)
+    _PASSEIO['linha'] = threading.Thread(target=anda, daemon=True); _PASSEIO['linha'].start()
+    return 'o passeio da versão %s começou (o Argus roda o programa, sem pensar)' % v
 
 
 AULAS_PARA_ESTUDAR = 30   # o Intelecto estuda quando junta estas aulas da conversa (o veredito do dono e as dúvidas respondidas)
@@ -124,7 +139,7 @@ MOTIVOS = (('livros', _marca_livros, _livros),                                  
            ('colheita', lambda agora: _marca(casa.escola('intelecto', 'colheita'), '*', '*.jsonl'), lambda agora: estudo.junta_colheita(casa.escola('intelecto', 'colheita'))),
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
-           ('mapa vivo', _versao_teste, _mapa_vivo),                                                       # a versão do Teste mudou
+           ('mapa vivo', _marca_mapa, _mapa_vivo),                                                         # a versão do Teste mudou (ou um passeio terminou)
            ('intelecto', _aulas, _estuda_intelecto))                                                           # juntou aulas da conversa: o Intelecto estuda
 
 
