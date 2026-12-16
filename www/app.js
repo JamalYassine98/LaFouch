@@ -412,17 +412,22 @@
     return c;
   }
   // a tela de um cômodo = a TELA DO DONO, inteira (v677, a réplica igual à tela dele — 09/12 18:35): a mesma largura e a mesma altura,
-  // com a barra da conversa dentro dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
-  function cmdTam() { return { w: innerWidth, h: cmdCamada().offsetHeight || innerHeight }; }
+  // com a barra da conversa dentro dele. A medida é a TELA CHEIA (telaCheia: sem o teclado, que no Android encolhe a janela) e o cômodo
+  // a ACOMPANHA sempre (v734: medida uma vez só ao nascer, o cômodo que nascia com o teclado aberto ficava cortado para sempre)
+  function cmdMede() {
+    var t = telaCheia();
+    Object.keys(CMD.por).forEach(function (s) { var f = CMD.por[s].f; f.style.width = t.w + 'px'; f.style.height = t.h + 'px'; });
+  }
+  if (cmdLiga()) addEventListener('resize', cmdMede);
   function cmdAbre(ses) {
     var c = CMD.por[ses];
     if (c) return c;
-    var t = cmdTam(), f = document.createElement('iframe');
+    var f = document.createElement('iframe');
     f.className = 'cmdF'; f.title = 'O cômodo de ' + olhoNome(ses); f.setAttribute('tabindex', '-1');
-    f.style.width = t.w + 'px'; f.style.height = t.h + 'px'; f.style.visibility = 'hidden';
+    f.style.visibility = 'hidden';
     f.src = location.pathname + '?comodo=' + ses + (window.__LF ? '#test' : '');   // o modo de teste (provas e fotos) passa ao cômodo
     c = CMD.por[ses] = { f: f, w: null, espera: [], tela: '' };
-    cmdCamada().appendChild(f);
+    cmdMede(); cmdCamada().appendChild(f);
     return c;
   }
   // o app de dentro avisa que chegou (teste-ao-vivo.js, ao abrir com CANAL.comodo) — só o iframe que ESTE app abriu é aceito
@@ -2897,6 +2902,11 @@
       (cores.length === 1 ? ' cor disponível.' : ' cores disponíveis.')
     );
   }
+  // A TELA CHEIA deste aparelho: a largura e a MAIOR altura da janela nesta largura. No app do Android o teclado ENCOLHE a janela
+  // (não fica por cima), então a altura de agora não serve de medida da tela. Um lugar só: o tamanho do teclado (mesaKb) e a tela de
+  // cada cômodo (comodos.js, cmdMede) saem daqui. Virar o aparelho = outra largura = mede de novo.
+  var TELA = { w: 0, h: 0 };
+  function telaCheia() { if (innerWidth !== TELA.w) { TELA.w = innerWidth; TELA.h = 0; } TELA.h = Math.max(TELA.h, innerHeight); return TELA; }
   var REDUCED = false;
   try {
     REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3136,9 +3146,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 733;
+  var APP_BUILD = 734;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.37'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.38'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24053,7 +24063,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
   // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
   // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
-  var MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  var MS_FOCO = 0;
   // o alto do que está embaixo da mesa (a cena sobe até o nome mais baixo ficar 16 px acima): o cartão da conversa, se aparece, senão a
   // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
   function mesaLimite() {
@@ -24065,10 +24075,8 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     return y === Infinity ? 0 : y;
   }
   function mesaKb() {
-    if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
-    MS_ALTO = Math.max(MS_ALTO, innerHeight);
     var sobre = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0;
-    return Math.max(0, MS_ALTO - innerHeight, sobre);
+    return Math.max(0, telaCheia().h - innerHeight, sobre);
   }
   function mesaTeclado(e) {
     var kb = mesaKb();

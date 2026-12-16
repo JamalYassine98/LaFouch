@@ -840,6 +840,11 @@
       (cores.length === 1 ? ' cor disponível.' : ' cores disponíveis.')
     );
   }
+  // A TELA CHEIA deste aparelho: a largura e a MAIOR altura da janela nesta largura. No app do Android o teclado ENCOLHE a janela
+  // (não fica por cima), então a altura de agora não serve de medida da tela. Um lugar só: o tamanho do teclado (mesaKb) e a tela de
+  // cada cômodo (comodos.js, cmdMede) saem daqui. Virar o aparelho = outra largura = mede de novo.
+  var TELA = { w: 0, h: 0 };
+  function telaCheia() { if (innerWidth !== TELA.w) { TELA.w = innerWidth; TELA.h = 0; } TELA.h = Math.max(TELA.h, innerHeight); return TELA; }
   var REDUCED = false;
   try {
     REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);

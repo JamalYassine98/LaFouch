@@ -21,17 +21,22 @@
     return c;
   }
   // a tela de um cômodo = a TELA DO DONO, inteira (v677, a réplica igual à tela dele — 09/12 18:35): a mesma largura e a mesma altura,
-  // com a barra da conversa dentro dele. A medida mora no CSS (#comodos: a altura da camada); aqui só se lê
-  function cmdTam() { return { w: innerWidth, h: cmdCamada().offsetHeight || innerHeight }; }
+  // com a barra da conversa dentro dele. A medida é a TELA CHEIA (telaCheia: sem o teclado, que no Android encolhe a janela) e o cômodo
+  // a ACOMPANHA sempre (v734: medida uma vez só ao nascer, o cômodo que nascia com o teclado aberto ficava cortado para sempre)
+  function cmdMede() {
+    var t = telaCheia();
+    Object.keys(CMD.por).forEach(function (s) { var f = CMD.por[s].f; f.style.width = t.w + 'px'; f.style.height = t.h + 'px'; });
+  }
+  if (cmdLiga()) addEventListener('resize', cmdMede);
   function cmdAbre(ses) {
     var c = CMD.por[ses];
     if (c) return c;
-    var t = cmdTam(), f = document.createElement('iframe');
+    var f = document.createElement('iframe');
     f.className = 'cmdF'; f.title = 'O cômodo de ' + olhoNome(ses); f.setAttribute('tabindex', '-1');
-    f.style.width = t.w + 'px'; f.style.height = t.h + 'px'; f.style.visibility = 'hidden';
+    f.style.visibility = 'hidden';
     f.src = location.pathname + '?comodo=' + ses + (window.__LF ? '#test' : '');   // o modo de teste (provas e fotos) passa ao cômodo
     c = CMD.por[ses] = { f: f, w: null, espera: [], tela: '' };
-    cmdCamada().appendChild(f);
+    cmdMede(); cmdCamada().appendChild(f);
     return c;
   }
   // o app de dentro avisa que chegou (teste-ao-vivo.js, ao abrir com CANAL.comodo) — só o iframe que ESTE app abriu é aceito

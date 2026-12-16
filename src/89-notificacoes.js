@@ -250,7 +250,7 @@
   // fica por cima), então "tela − visualViewport" dava 0 e a volta do tamanho desligava o recolher. O teclado é o maior dos dois: o
   // quanto a janela encolheu desde a maior altura nesta largura (Android) ou o quanto ele cobre por cima (Chrome/iOS). Fechar = sair da
   // caixa, ou a janela voltar ao tamanho cheio depois do toque (o "voltar" do Android baixa o teclado sem tirar o foco).
-  var MS_ALTO = 0, MS_LARG = 0, MS_FOCO = 0;
+  var MS_FOCO = 0;
   // o alto do que está embaixo da mesa (a cena sobe até o nome mais baixo ficar 16 px acima): o cartão da conversa, se aparece, senão a
   // caixa — com o teclado aberto ela já mora em cima dele. Lido pela cena a cada quadro (só a Stella aberta).
   function mesaLimite() {
@@ -262,10 +262,8 @@
     return y === Infinity ? 0 : y;
   }
   function mesaKb() {
-    if (innerWidth !== MS_LARG) { MS_LARG = innerWidth; MS_ALTO = 0; }
-    MS_ALTO = Math.max(MS_ALTO, innerHeight);
     var sobre = window.visualViewport ? innerHeight - visualViewport.height - visualViewport.offsetTop : 0;
-    return Math.max(0, MS_ALTO - innerHeight, sobre);
+    return Math.max(0, telaCheia().h - innerHeight, sobre);
   }
   function mesaTeclado(e) {
     var kb = mesaKb();

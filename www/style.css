@@ -3485,7 +3485,7 @@ html.visita .saCam .saTela img,html.visita .saCam .saTela video{object-fit:conta
 html.visita #v-argcam .saLst,html.visita #v-argcam > .note{display:none}
 /* ===== OS CÔMODOS (a reunião nova, Fila 144; src/nucleo/comodos.js): UMA camada fixa com o app de cada sessão da mesa; cada um vai, pelo
    transform, até a vaga dele — a câmera (miniatura ao vivo, o toque passa para o cartão) ou a visita (a tela inteira, o dedo entra) ===== */
-#comodos{position:fixed;left:0;top:0;width:0;height:100dvh;z-index:5}   /* a altura = a tela de um cômodo = a tela do dono, inteira (v677) */
+#comodos{position:fixed;left:0;top:0;width:0;height:0;z-index:5}   /* só a origem: o tamanho de cada cômodo = a tela cheia do dono (comodos.js, cmdMede) */
 html.visita .saCam.cmdVaga{inset:0}   /* a visita a um cômodo é a tela inteira: ele tem a própria barra de abas e a própria faixa */
 html.visita .cvz:not(.aberta) .tvCx{z-index:56}   /* a conversa da casa por cima da do cômodo, no mesmo lugar (o chão é o dele: chaoMede) */
 html.visitado .cvz{visibility:hidden}   /* dentro do cômodo visitado: a conversa dele não se pinta (o lugar fica) — a da casa é a que se vê */

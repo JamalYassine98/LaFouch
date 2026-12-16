@@ -1,7 +1,7 @@
 {
- "nome": "5.86.37",
+ "nome": "5.86.38",
  "notas": [
-  "Arrumação por dentro: os ajudantes do Argus passam a ter um nome só (Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Arauto, Atalho)."
+  "Na Sala do Argus, a tela de cada ajudante fica sempre inteira, do tamanho da sua tela (antes podia nascer cortada pela metade se o teclado estivesse aberto)."
  ],
- "build": 733
+ "build": 734
 }
