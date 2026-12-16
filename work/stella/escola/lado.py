@@ -25,6 +25,9 @@ def main(n=100, log=print):
     regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); _, m = intelecto.carrega(pasta, 'cpu')
     z = np.load(os.path.join(pasta, 'gavetas-pt.npz')); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
     nomes = [str(v).split('|')[0] for v in V['nomes']]
+    from sentence_transformers import SentenceTransformer
+    base = SentenceTransformer(os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base', device='cpu')
+    rows_n = list(rows); E = base.encode(['passage: %s %s' % (k.replace('-', ' '), rows[k].get('assunto', '')) for k in rows_n], normalize_embeddings=True, show_progress_bar=False)
     # o livro do maior: situação (ENTENDER) e montar a fala (MONTAR)
     def carrega_aula(mat):
         a = json.load(open(sorted(__import__('glob').glob(casa.escola('intelecto', 'base', mat, '*.json')))[-1], encoding='utf-8'))
@@ -34,12 +37,14 @@ def main(n=100, log=print):
     with _gerador_ligado(log) as anota:
         for s, frase in casos:
             q = m.encode([intelecto.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
-            sc = intelecto.notas(V, q, 'lulinet', 'cliente'); ordem = [i for i in np.argsort(-sc)]; vistas = []; top = []
-            for i in ordem:
-                if nomes[i] in vistas or nomes[i] not in rows: continue
-                vistas.append(nomes[i]); top.append(nomes[i])
-                if len(top) == 6: break
-            menor = {'diz': top[0], 'nota': round(float(sc[ordem[0]]), 3), 'segunda': top[1], 'certo': top[0] == s, 'entre_as_6': s in top}
+            # AS MESMAS 6 CANDIDATAS PARA OS DOIS (dono 15/12 23:51): fonte NEUTRA = a base e5 sem treino (5 vizinhas) + a certa sempre presente; cada um escolhe entre elas
+            qb = base.encode(['query: ' + re.sub(r'\{robo\}', '', frase)], normalize_embeddings=True, show_progress_bar=False)[0]
+            viz = [rows_n[i] for i in np.argsort(-(E @ qb)) if rows_n[i] != s][:5]; top = viz + [s]; R.shuffle(top)
+            sc = intelecto.notas(V, q, 'lulinet', 'cliente'); pos = {}
+            for i in np.argsort(-sc):
+                if nomes[i] not in pos: pos[nomes[i]] = float(sc[i])
+            menor_ord = sorted(top, key=lambda c: -pos.get(c, -9))
+            menor = {'diz': menor_ord[0], 'nota': round(pos.get(menor_ord[0], -9), 3), 'segunda': menor_ord[1], 'certo': menor_ord[0] == s, 'entre_as_6': True}
             corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, c, rows[c].get('assunto', '')) for i, c in enumerate(top))
             f, seg, _n, _t = anota(livro_s, corpo, forma_s, 300); num = '0'
             if isinstance(f, dict) and f.get('bate') == 'sim': num = str(f.get('mais_proxima'))
