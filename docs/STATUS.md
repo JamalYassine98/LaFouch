@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Esboço da tela: a câmera da Stella na Central (dez cenas aprovadas) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 

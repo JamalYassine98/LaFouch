@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Esboço da tela: a câmera da Stella na Central (dez cenas aprovadas)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando"
+ ],
  "ultimas": [
   {
    "t": 1797454842.6861215,
@@ -44,7 +46,7 @@
    "r": "a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)"
   }
  ],
- "leu": 1797454827.0929832,
+ "leu": 1797455096.3185854,
  "bateria": {
   "C": 0,
   "N": null,
