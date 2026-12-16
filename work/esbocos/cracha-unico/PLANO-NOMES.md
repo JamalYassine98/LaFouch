@@ -74,3 +74,8 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
 - Acerto novo: a linha de ajuda do `tools/status.py` (dizia cada nome duas vezes) é reescrita inteira.
 - Provas depois = antes: nuvem 6/6, status 2/2, as 28 da Stella tocadas iguais (prova_casos 15/15 por causa do caso novo do main; prova_olhos 34 ok + 4 falhas velhas, com o app trocado).
 - **Falta para a troca:** fora do projeto (nomes das tarefas agendadas; pastas `~/.stella/sessoes/<papel>` no PC) e o dia da troca (as outras sessões paradas; rodar o programa no main e no app do dia; versão do app; PC publica regras e app no Teste; a rodada do dono das funções no teste; mesa nova; teste no celular dele).
+
+## Fora do projeto (conferido 16/12 01:25)
+- **Tarefas agendadas** (lista lida): só UMA leva nome antigo — "Cofre da Mesa — ESBOCO". Não se renomeia: ela sai no item 2 (crachá único), com o ok do dono. "Cofre da Mesa — CLAUDINHO" fica. Não há cofre de outra sessão nesta conta.
+- **Pastas das sessões no PC** (`~/.stella/sessoes/<papel>`, `central/trabalho.py` `_pasta`): o código cria a pasta do papel a cada pedido (worktree novo), então as de nome novo (obra, traco, vitrine, cofre, oficina, atalho) nascem sozinhas no primeiro pedido depois da troca; a `argus` não muda. Sobram as de nome antigo (esboco, app, site, nuvem, pc, ajudante e as vagas -2, -3…) — NÃO conferidas no PC (a pasta fica fora do que alcanço); tirar no dia da troca, pela Oficina, com o ok do dono (é apagar no PC dele).
+- **Ramos** `pc/<papel antigo>/<id>` no GitHub: são registro de trabalhos feitos; ficam.
