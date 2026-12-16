@@ -697,7 +697,8 @@ if __name__ == '__main__':
         mat = next((x for x in a[1:] if x in materias), None)
         if not mat: sys.exit('uso: treina.py aula <%s> [NN] [paralela|paralela2…] [super [N]]' % '|'.join(materias))
         ns = next((int(a[k + 1]) for k in range(len(a) - 1) if a[k] == 'super' and a[k + 1].isdigit()), 5000) if 'super' in a else 0
-        nome = next((x for k, x in enumerate(a[1:], 1) if x not in materias and x != 'super' and not x.startswith('paralela') and not (k and a[k - 1] == 'super')), '')
+        nome = next((x for k, x in enumerate(a[1:], 1) if x not in materias and x not in ('super', 'sem-conferente') and not x.startswith('paralela') and not (k and a[k - 1] == 'super')), '')
+        if 'sem-conferente' in a: os.environ['STELLA_SEM_CONFERENTE'] = '1'
         aula(mat, nome, paralela=next((x for x in a if x.startswith('paralela')), False), super_n=ns); sys.exit()
     if a[:1] == ['destila']: destila(); sys.exit()
     minutos = next((float(x) for x in a[1:] if x.replace('.', '').isdigit()), None)
