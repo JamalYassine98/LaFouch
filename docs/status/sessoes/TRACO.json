@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "conferir contra o código os assuntos de 15/12 que ficaram pendentes na memória dos planos, para entrarem no plano",
- "arquivos": [
-  "work/esbocos/mapa-unico/PLANO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797401877.265096,
+   "r": "os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele"
+  },
   {
    "t": 1797401657.0034583,
    "r": "circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)"
@@ -40,10 +42,6 @@
   {
    "t": 1797398511.1522703,
    "r": "estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono"
-  },
-  {
-   "t": 1797398071.7820694,
-   "r": "mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC"
   }
  ],
  "leu": 1797401774.7444751,
