@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Esboço A Stella agora: sai a linha Vozes (e a tela dela)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/tela"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797456319.506499,
+   "r": "Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono"
+  },
   {
    "t": 1797455614.5914476,
    "r": "Esboço da tela 'A Stella agora' pronto (work/esbocos/mapa-unico/stella-estudando/tela) — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797437707.1688762,
    "r": "Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta"
-  },
-  {
-   "t": 1797436209.9500847,
-   "r": "Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos"
   }
  ],
  "leu": 1797456201.0845466,

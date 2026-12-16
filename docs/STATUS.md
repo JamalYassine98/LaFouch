@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Esboço A Stella agora: sai a linha Vozes (e a tela dela) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 
@@ -366,6 +365,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 18:25 — TRACO: Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono
 - 16/12 18:13 — TRACO: Esboço da tela 'A Stella agora' pronto (work/esbocos/mapa-unico/stella-estudando/tela) — esperando o dono
 - 16/12 18:00 — TRACO: Guardada a aprovação do dono (16/12 18:00): as dez cenas da Stella estudando; falta o esboço da tela
 - 16/12 17:41 — TRACO: Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar
@@ -375,7 +375,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 14:36 — TRACO: Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos
 - 16/12 14:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
 - 16/12 13:15 — TRACO: Stella: três vídeos novos (calculadora, desenho, planta) gerados no Flow, 45 créditos da terceira conta
-- 16/12 12:50 — TRACO: Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
