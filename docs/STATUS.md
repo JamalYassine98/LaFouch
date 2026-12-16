@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Implementar no Teste: Central Stella = só a Stella (v736), com a escuta da aula ao vivo | src/89-notificacoes.js, src/familias/maquinas.js, src/familias/voz.js, src/familias/stella-agora.js, www/style.css, www/index.html |
 
 ## Fila
 

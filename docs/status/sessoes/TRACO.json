@@ -1,7 +1,14 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Implementar no Teste: Central Stella = só a Stella (v736), com a escuta da aula ao vivo",
+ "arquivos": [
+  "src/89-notificacoes.js",
+  "src/familias/maquinas.js",
+  "src/familias/voz.js",
+  "src/familias/stella-agora.js",
+  "www/style.css",
+  "www/index.html"
+ ],
  "ultimas": [
   {
    "t": 1797458331.58954,
@@ -44,7 +51,7 @@
    "r": "Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup"
   }
  ],
- "leu": 1797458111.810319,
+ "leu": 1797458523.3576515,
  "bateria": {
   "C": 0,
   "N": null,
