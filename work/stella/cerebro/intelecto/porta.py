@@ -80,11 +80,24 @@ _ES = set('el los las y usted señor señora buenos buenas días día hola qué 
 _PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
 
 
+def _vocabulario():
+    """as palavras só de cada língua, tiradas da colheita (lingua.json, feito por escola/lingua_vocab.py); sem o arquivo, só as listas pequenas daqui"""
+    global _VOC
+    if _VOC is None:
+        try:
+            import json, os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingua.json'), encoding='utf-8')); _VOC = (set(d['es']), set(d['pt']))
+        except Exception: _VOC = (set(), set())
+    return _VOC
+
+
+_VOC = None
+
+
 def lingua_marcas(frase):
     """(as marcas do espanhol, as do português) na frase"""
-    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))
-    es = len(P & (_ES - _PT)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
-    pt = len(P & (_PT - _ES)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
+    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f)); VE, VP = _vocabulario(); E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
+    es = len(P & (E - T)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
+    pt = len(P & (T - E)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
     return es, pt
 
 
