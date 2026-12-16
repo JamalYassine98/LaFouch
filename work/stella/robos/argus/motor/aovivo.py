@@ -303,5 +303,5 @@ def camera(retrato, olho='RETRATOS', T=None, que='app', log=print):
 
 def _n_do_olho(olho):
     """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: ESBOCO, APP, SITE, NUVEM, PC, RETRATOS, IDEIAS, AJUDANTE) — 1 a 8"""
-    L = casa.OLHOS + ('IDEIAS', 'AJUDANTE')
+    L = casa.OLHOS_TODOS
     return L.index(olho) + 1 if olho in L else 1

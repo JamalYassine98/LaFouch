@@ -90,7 +90,7 @@ async function confere(regrasTexto, nome) {
     const ent = (o) => Object.assign({ robo: 'argus', tipo: 'atencao', assunto: 'conferencia:app:inicio', texto: 'A tela Início mudou 2 px.', quando: serverTimestamp(), de_onde: 'pc', expira: dias(90) }, o);
     const ped = (o) => Object.assign({ para: 'argus', de: 'dono', acao: 'conferir', ordem: 'Confira o Início.', quando: serverTimestamp(), estado: 'novo' }, o);
     const maq = (o) => Object.assign({ vivo: serverTimestamp(), por: 'argus', fazendo: { robo: 'semp', o_que: 'estudando as vozes', desde: Timestamp.now() }, pausado: false, saude: { disco_c_livre_gb: 40 } }, o);
-    const OLHOS = ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE'];
+    const OLHOS = JSON.parse(fs.readFileSync(new URL('../../../../../functions/nomes.json', import.meta.url))).olhos;   // a lista da casa da Stella (gerada: tools/regras-teste.py)
     const obra = (o) => Object.assign({ faz: 'implementando', tela: 'ajustes', nome: 'Ajustes', passo: 2, de: 5, estado: 'construindo' }, o);
     const est = (o) => Object.assign({ robo: 'argus', o_que: 'conferência do app', onde: 'pc', estado: 'pronto', resumo: 'tudo igual ao retrato', comeco: Timestamp.fromMillis(Date.now() - 60e3), fim: serverTimestamp(), expira: dias(30) }, o);
     const semente = (col, id, dados) => env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), col, id), dados));

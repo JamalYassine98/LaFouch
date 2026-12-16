@@ -7,7 +7,7 @@
 const { Falha } = require('./falha');
 
 const CODIGO = /^[0-9]{6}$/;
-const SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']; // os robôs da Stella também entram (o molde da Stella, 06/12: qualquer um dos seis pode ser chamado à mesa) // a mesma lista das regras (teste-sala.js confere)
+const SESSOES = require('./nomes.json').sala; // quem a porta aceita: os olhos, a sessão de fora e os seis robôs — a lista vem da casa da Stella (gerada por tools/regras-teste.py; nunca à mão)
 const BLOQUEIO = { erros: 5, janelaMin: 10 };
 // MESA SEM PRAZO (dono 06/12 23:40) E SEM A HORA PARADA (dono 15/12 15:17: "Tira o limite de 1 hora" — o app em segundo plano, a tela
 // apagada e a noite não fecham mais a mesa): a sala acaba por MOTIVO — "Parar o teste" ou "Novo código" no celular do dono. O relógio só

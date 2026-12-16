@@ -288,7 +288,7 @@ def no_comodo(S, o, espera=25):
 # (ponte_stella), a ferramenta confere_tela e a sessão do Argus no PC com os olhos dela (maos/olho.py, pela pasta de pedidos — atende_pasta).
 # Abre quando o olho precisa; fecha SOBRA s depois do último trabalho com ninguém olhando. (Substitui o aparelho que só abria DEPOIS de uma
 # conferência, e só se o dono já estivesse olhando — a câmera ficava na foto parada —, e o do_argus, que era o mesmo corpo com outro nome.)
-QUEM = ('ARGUS',) + casa.OLHOS + ('IDEIAS', 'AJUDANTE')   # a cadeira fixa e os 8 olhos (a ordem da sala do app, SA_NOMES): a porta de cada um
+QUEM = ('ARGUS',) + casa.OLHOS_TODOS   # a cadeira fixa e os 8 olhos (a ordem da sala do app, SA_NOMES): a porta de cada um
 _ESCRITORIO = {}   # quem → {'pedidos', 'para', 'tela', 'faz', 'filmando', 'visto'}
 _LOG = [print]     # o registro dos aparelhos: o da ponte (atende_pasta o liga) — quem pede sem dizer o registro escreve nele (15/12 02:14:
                    # a conferência pela ferramenta escrevia no print, e o registro do PC não mostrava se o aparelho abriu nem se o vídeo ligou)

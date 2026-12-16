@@ -43,12 +43,18 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # A DIVISÃO, ESCRITA UMA VEZ (dono 11/12 13:26: "não da para reaproveitar essa mesma divisão?"; 13:34: "tomar cuidado com os nomes para não
 # gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
-OLHOS = ('ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS')   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
 # OS 8 OLHOS COM O NOME QUE SE VÊ, NUM LUGAR SÓ DA CASA (dono 15/12 02:25 "Gostei de todos"; 03:51 "assim fica tudo em um unico lugar") —
 # a mesma lista, na mesma ordem, da sala do app (SA_NOMES, src/89a-sala-argus.js): o nome de dentro (as regras da nuvem, os ramos, o
 # status) e o que se vê. O 7º é o olho que conversa com o dono: por dentro é a vaga IDEIAS da sala (ainda sem ofício: não é sessão).
 OLHOS_NOMES = (('ESBOCO', 'Traço'), ('APP', 'Obra'), ('SITE', 'Vitrine'), ('NUVEM', 'Cofre'), ('PC', 'Oficina'), ('RETRATOS', 'Retratos'),
                ('IDEIAS', 'Arauto'), ('AJUDANTE', 'Atalho'))
+# A LISTA EXISTE UMA VEZ (16/12; dono 15/12: "cada coisa existe uma vez só"): quem precisa dos olhos lê DAQUI — as regras da nuvem e a
+# lista da porta da sala são GERADAS por tools/regras-teste.py (functions/nomes.json; a trava: --conferir, que a prova da nuvem roda).
+OLHOS_TODOS = tuple(i for i, _ in OLHOS_NOMES)   # os 8 de dentro, na ordem do escritório (as câmeras)
+FORA_DA_MESA = ('AJUDANTE',)   # só lê e responde curto: nunca senta à mesa
+SEM_OFICIO = ('IDEIAS',)   # a vaga do olho que conversa com o dono: tem cadeira e câmera, ainda não é sessão de trabalho
+OLHOS = tuple(o for o in OLHOS_TODOS if o not in SEM_OFICIO + FORA_DA_MESA)   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
+OLHOS_DE_TRABALHO = OLHOS + FORA_DA_MESA   # quem recebe trabalho do Argus: os da mesa e o que só lê
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata
@@ -61,6 +67,7 @@ def nome_do_olho(papel):
 SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
 # mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
 # é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.
+SALA = tuple(o for o in OLHOS_TODOS if o not in FORA_DA_MESA) + (SESSAO,) + tuple(r.upper() for r in ROBOS)   # quem a porta da mesa aceita: os olhos, a sessão de fora e os seis robôs
 def olho(nome):
     """o nome de uma sessão como foi dito ou escrito ("Esboço", "esboco", "Ideias") → o papel dela (ESBOCO). UM lugar só: sem acento, em
     maiúsculas, com o apelido (11/12 22:02: o motor escreveu "Esboço", o "ESBOÇO" não estava nos OLHOS e o recado se perdeu calado)."""

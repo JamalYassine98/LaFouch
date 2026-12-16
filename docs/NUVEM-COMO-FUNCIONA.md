@@ -14,6 +14,14 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a NUVEM publica pelo workflow
 - Quem escuta: o app do dono (`src/nucleo/chat-unico.js`), que só lê o pedido quando o sinal chega — sem relógio.
 - Publicar a regra: `publicar-nuvem.yml` com `o_que=regras`, `onde=teste` (o PC pode). Nenhuma função nova.
 
+## A lista dos olhos existe uma vez (16/12/2026; dono 15/12: "cada coisa existe uma vez só")
+- A fonte é a casa da Stella (`work/stella/casa.py`): `OLHOS_NOMES` (a tabela: o nome de dentro e o que se vê) e o que nasce dela —
+  `OLHOS_TODOS` (os 8), `OLHOS` (os da mesa), `OLHOS_DE_TRABALHO`, `SALA` (quem a porta da mesa aceita: olhos + a sessão de fora + os 6 robôs).
+- `tools/regras-teste.py` (o gerador) lê a casa e escreve: as regras do teste e **`functions/nomes.json`**, que o `functions/sala.js` lê
+  (`SESSOES`). Ninguém mais escreve a lista à mão; `--conferir` (rodado pela prova `functions/teste-regras-teste.js`) trava tudo, inclusive
+  os dois pontos das regras da LOJA (`firestore.rules`: `chama.hasOnly` e `olhosOk`), que são escritos à mão e têm de bater com a casa.
+- No app a lista é `SA_NOMES` (src/89a-sala-argus.js); as cadeiras e a lista da porta nascem dela.
+
 ## O Argus avisado dos pedidos novos — parte 1 (15/12/2026, dono 18:08 "Sim")
 - No PC, o Node da presença (`work/stella/central/presenca.mjs`, o mesmo crachá) ESCUTA a caixa de pedidos do robô (`stellaPedidos`:
   para = robô, estado = novo — a mesma busca que a ponte fazia a cada 3 s / 15 s) e diz `{"ouvindo": true, "pedidos": n}` a cada mudança.

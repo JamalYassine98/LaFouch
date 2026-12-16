@@ -15,7 +15,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, re, json, glob, time, shutil, subprocess
 sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
-PAPEIS = casa.OLHOS + ('AJUDANTE', 'ARGUS')   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
+PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS',)   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o AJUDANTE (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
@@ -500,7 +500,7 @@ def _olhos_do_argus(e):
             if not isinstance(b, dict): continue
             if b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
                 i = b.get('input') or {}; o = str(i.get('subagent_type') or '').upper()
-                if o in casa.OLHOS + ('AJUDANTE',): abertos[b.get('id')] = (o, str(i.get('description') or 'trabalhando'))
+                if o in casa.OLHOS_DE_TRABALHO: abertos[b.get('id')] = (o, str(i.get('description') or 'trabalhando'))
             elif b.get('type') == 'tool_result': abertos.pop(b.get('tool_use_id'), None)
     return {o: d for o, d in abertos.values()}
 
@@ -514,7 +514,7 @@ def olhos_agora():
         if 'log' not in e: continue
         for p in e.get('P') or [e.get('p') or {}]:
             if p.get('id') in (e.get('feitos') or set()): continue
-            if p.get('papel') in casa.OLHOS + ('AJUDANTE',): out.setdefault(p['papel'], passo(p['id'], p['papel']))
+            if p.get('papel') in casa.OLHOS_DE_TRABALHO: out.setdefault(p['papel'], passo(p['id'], p['papel']))
             elif p.get('papel') == 'ARGUS':
                 for o, d in _olhos_do_argus(e).items(): out.setdefault(o, d)
     return {o: {'faz': re.sub(r'\s+', ' ', str(f)).strip()[:80] or 'trabalhando'} for o, f in out.items()}

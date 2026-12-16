@@ -19,8 +19,10 @@ RAIZ = casa.raiz()
 UID_REAL = 'jJzNDoMHtuRNOAF1GhJfNYDMlE63'   # functions/index.js DONO_UID (projeto lafouch-2f6bd)
 UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (projeto lafouch-teste)
 
-# Fila 125 (dono 04/12 01:14): as sessões que entram na sala — a MESMA lista do functions/sala.js (SESSOES; teste-sala.js confere)
-SESSOES = ['ESBOCO', 'APP', 'NUVEM', 'SITE', 'PC', 'IDEIAS', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']
+# Fila 125 (dono 04/12 01:14): as sessões que entram na sala. A LISTA EXISTE UMA VEZ (16/12): vem da casa da Stella (casa.SALA) e daqui
+# sai também para as funções (functions/nomes.json, que o functions/sala.js lê) — ninguém mais a escreve à mão
+SESSOES = list(casa.SALA)
+OLHOS8 = list(casa.OLHOS_TODOS)   # os 8 olhos do escritório (as câmeras em vídeo, o mapa dos olhos)
 NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
 # a sala ESQUECIDA: quantos dias parada até o relógio a varrer — a MESMA conta do functions/sala.js (DURA; teste-sala.js confere)
 DIAS_PARADA = 30
@@ -89,20 +91,20 @@ ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crach
     // APRESENTAÇÃO WebRTC, sem a mesa — o vídeo não passa aqui. stellaVideoPede/<OLHO>: o celular do dono (quem olha a câmera) deixa a
     // OFERTA (oferta vazia com o mesmo id = saiu); stellaVideoResp/<OLHO>: o crachá do Argus (o PC que filma) responde. OLHO = os 8 do escritório.
     match /stellaVideoPede/{s} {
-      allow create, update: if dono() && s in ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']
+      allow create, update: if dono() && s in <OLHOS8>
         && request.resource.data.keys().hasOnly(['id', 'oferta', 'em']) && request.resource.data.keys().hasAll(['id', 'oferta', 'em'])
         && request.resource.data.id is string && request.resource.data.id.size() <= 40
         && request.resource.data.oferta is string && request.resource.data.oferta.size() <= 20000 && request.resource.data.em is number;
       allow get: if dono() || (cracha() && request.auth.token.robo == 'argus');
     }
     match /stellaVideoResp/{s} {
-      allow create, update: if cracha() && request.auth.token.robo == 'argus' && s in ['ESBOCO', 'APP', 'SITE', 'NUVEM', 'PC', 'RETRATOS', 'IDEIAS', 'AJUDANTE']
+      allow create, update: if cracha() && request.auth.token.robo == 'argus' && s in <OLHOS8>
         && request.resource.data.keys().hasOnly(['id', 'resposta', 'em']) && request.resource.data.keys().hasAll(['id', 'resposta', 'em'])
         && request.resource.data.id is string && request.resource.data.id.size() <= 40
         && request.resource.data.resposta is string && request.resource.data.resposta.size() <= 20000 && request.resource.data.em is number;
       allow get: if dono();
     }
-"""
+""".replace('<OLHOS8>', repr(OLHOS8))
 
 # SALA do teste ao vivo no celular (Fila 123, aprovada 03/12 17:39; COMO-FAZER work/esbocos/teste-ao-vivo/): o app de teste
 # (login anônimo, o mesmo do relatório) cria salas/<6 números> que vale 1 h; a sessão entra pela porta salaEntra, que devolve um login
@@ -454,10 +456,27 @@ def monta():
     return CABECA + corte + RELATORIOS + ARGUS_VIVO + SALAS + MESA + cotas() + '  }\n}\n', STORAGE, casa_regras(real)
 
 
+def nomes():
+    """a lista da casa para as FUNÇÕES (functions/nomes.json): a porta da sala (functions/sala.js) e quem mais precisar lê deste arquivo"""
+    return json.dumps({'sala': SESSOES, 'olhos': OLHOS8}, ensure_ascii=False, indent=1) + '\n'
+
+
+def oficiais():
+    """as regras da LOJA (firestore.rules) são escritas à mão e citam os olhos em dois pontos (quem o Argus chama à mesa; o mapa dos olhos):
+    têm de ser os MESMOS da casa — senão para aqui, dizendo onde acertar"""
+    import re
+    real = open(os.path.join(RAIZ, 'firestore.rules'), encoding='utf-8').read()
+    lista = lambda antes: set(re.findall(r"'([A-Z]+)'", re.search(re.escape(antes) + r"\(\[([^\]]*)\]\)", real).group(1)))
+    if lista('p.dados.chama.hasOnly') != set(SESSOES): raise SystemExit('firestore.rules: a lista de quem o Argus chama à mesa (chama.hasOnly) não é a da casa (casa.SALA)')
+    if lista('m.keys().hasOnly') != set(OLHOS8) or any(('olhoOk(m.%s)' % o) not in real for o in OLHOS8):
+        raise SystemExit('firestore.rules: o mapa dos olhos (olhosOk) não é o da casa (casa.OLHOS_TODOS)')
+
+
 def main():
     fs_teste, st_teste, fs_casa = monta()
     alvos = {'firestore.teste.rules': fs_teste, 'storage.teste.rules': st_teste, 'database.teste.rules.json': presenca(),
-             'firestore.stella.rules': fs_casa}
+             'firestore.stella.rules': fs_casa, 'functions/nomes.json': nomes()}
+    oficiais()
     if '--conferir' in sys.argv:
         ruins = [n for n, t in alvos.items() if not os.path.exists(os.path.join(RAIZ, n)) or open(os.path.join(RAIZ, n), encoding='utf-8').read() != t]
         if ruins:

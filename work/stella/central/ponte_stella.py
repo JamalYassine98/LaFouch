@@ -582,7 +582,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # O NOME NÃO PULA O CIRCUITO (dono 15/12 02:50: "para que a sessão em si se tem a ferramenta?"): "Retratos, toque em…" passa pela
     # MESMA escada de toda mensagem (memória → ferramenta → conversa → a sessão só quando não há ferramenta); o nome diz de QUEM são as
     # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
-    olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS + ('AJUDANTE',) else None
+    olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS_DE_TRABALHO else None
     if olho_: ses = []
     if ses:   # "APP e Esboço, …" (o chat único, P4) — VÁRIOS NOMES TAMBÉM NÃO PULAM O CIRCUITO (dono 15/12 03:42): cada nome passa pelo
         # MESMO começo (pede_stella.pela_memoria: a memória → a ferramenta, com as mãos DELE); o que a ferramenta fez já é a fala dele; só
