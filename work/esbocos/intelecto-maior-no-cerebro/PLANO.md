@@ -104,3 +104,9 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
   el intelecto." → FALA PRONTA na 1ª tomada, o ouvido ouviu a frase exata (nota 1,0), gerar 27,5 s, a tomada inteira 44,6 s, o pedido
   71 s com o motor recém-ligado (o teto dela: 288 s). **Não conferido:** a placa com a voz ligada (não consigo ler a placa daqui);
   no app, a fala que demora mais de 90 s (`BF_PRAZO`) aparece sem voz na primeira vez e toca do banco depois — o app não foi mudado.
+
+### Parte 1b — FEITA (16/12 20:10, commit c19c373fc)
+- `cerebro/intelecto/maior.py`: um lugar só para o maior — `liga()` (sobe o servidor) · `vivo()` · `usa()` (o anota) · `ligado()` (para um trabalho: usa o que está de pé; sem ele liga e desliga o seu).
+- `central/plantao.py: maior_de_pe()`: a cada 15 s, se ninguém responde na porta 8137 e não há pausa nem estudo rodando, liga; caiu, liga de novo; cada novidade uma vez no registro.
+- Visto no PC (indireto, pelo registro do servidor): subiu às 20:04:40 com o plantão no commit novo, carregou em 3,3 s, 4 lugares de fala ao mesmo tempo (n_slots = 4, 24.576 cada); a aula das 20:05 da escola (situação, 100 perguntas) rodou NELE (79% tudo certo, ~1,6 s por frase) e, quando ela acabou (20:09:50), o registro não recomeçou — o servidor não foi desligado pela aula.
+- NÃO conferido: a porta respondendo depois da aula (daqui não alcanço a porta nem o nvidia-smi); a placa com ele parado; o "encolher quando outro programa do dono pega a placa" NÃO foi feito (fica com a parte 2, junto da regra de quem está usando o PC); a aula escrevendo escola/agora.
