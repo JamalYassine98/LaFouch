@@ -384,6 +384,14 @@ def _gerador_ligado(log=print, porta=8137):
         saida.close()
 
 
+def livro_da_lingua(livro, frase):
+    """O livro por capítulos (dono 16/12): a linha do livro marcada [pt] ou [es] só entra no pedido quando a frase é daquela língua (a linha "Língua:" da frase); sem marca, vale para as duas. Um lugar só, para qualquer matéria."""
+    m = re.search(r'^Língua: (\w+)', frase, flags=re.M)
+    lg = {'português': 'pt', 'espanhol': 'es'}.get(m.group(1)) if m else None
+    if not lg: return re.sub(r'^\[(pt|es)\] ', '', livro, flags=re.M)
+    return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -439,7 +447,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         for q in prova:
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro, q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 300)
+            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 300)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
                     cand = re.search(r'^\[%s\] (.*)$' % re.escape(str(f.get('mais_proxima'))), q['frase'], flags=re.M); fala = re.search(r'cliente: (.*)', q['frase'])
