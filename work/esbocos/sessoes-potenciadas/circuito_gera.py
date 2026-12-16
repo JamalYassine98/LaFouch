@@ -3,6 +3,9 @@
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
 # (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
 # · work/esbocos/casa-stella/ESBOCO.md · work/esbocos/sessoes-potenciadas/ESBOCO.md · os LEIA de cada robô (só o Argus implementado).
+# 16/12/2026 20:45 (dono 20:40: "Não faz mais sentido o intelecto medir e a voz montar a voz?" · 20:44 "Sim"): SÃO DUAS MEDIDAS — o INTELECTO
+# JULGA a voz (soa natural ou robótica: o gosto, que aprende com o veredito do dono — cerebro/intelecto/voz, como no circuito de 14/12) e a
+# VOZ MONTA A VOZ (gera o som) e CONFERE AS PALAVRAS do que gerou (tenta de novo se saiu errado). O INTELECTO monta a fala (o texto).
 # 16/12/2026 20:36 (dono 20:34: "Olha o voz monta e fala, não tá duplicado?" · 20:35 "Sim"): MONTAR A FALA é do INTELECTO (o texto: a junção
 # mora em cerebro/intelecto/juncao.py, e na parte 3 do plano o maior monta) — a caixa deixa de se chamar VOZ; a VOZ é uma caixa só (fala e se mede).
 # 16/12/2026 20:3x (dono 20:29–20:30: "Tem dois: Um que entende o que escutou. Outro que mede a voz, e pensando melhor não faz sentido, ele
@@ -103,7 +106,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 16/12/2026 20:36</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 16/12/2026 20:45</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -183,9 +186,9 @@ a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="
 a('<text x="797" y="486" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · UM SISTEMA</text>')
 a(f'<rect x="610" y="498" width="374" height="152" rx="8" fill="url(#chip)" stroke="{ROXO}" stroke-width="1.6"/>')
 a('<text x="797" y="518" class="s" text-anchor="middle">as peças do mesmo sistema (cada uma pelo que faz)</text>')
-for k_, (t_, l_) in enumerate((('ouvido · visão', 'entende o que escutou · vê a tela'), ('intelecto', 'UM SÓ, o maior: lê a frase · monta a fala'),
+for k_, (t_, l_) in enumerate((('ouvido · visão', 'entende o que escutou · vê a tela'), ('intelecto', 'lê a frase · monta a fala · julga a voz'),
         ('memória', 'guarda: Sabe · Estuda · Conversas · Ofícios'), ('escada', 'a memória não tem: o motor certo, antes'), ('fonte', 'acha: a consulta, o mapa e a conferência'),
-        ('voz e mãos', 'a voz fala e mede a própria fala · as mãos tocam'), ('escola', 'ensina todas: uma lição vale para todas'))):
+        ('voz e mãos', 'a voz monta o som e confere as palavras · mãos'), ('escola', 'ensina todas: uma lição vale para todas'))):
     y_ = 536 + k_ * 16
     a(f'<text x="624" y="{y_}" class="h" font-size="12.5">{esc(t_)}</text><text x="972" y="{y_}" class="s" font-size="11" text-anchor="end">{esc(l_)}</text>')
 # A BASE COMUM, UMA SÓ (as palavras não se repetem): o que o sistema todo usa — melhorou aqui, vale para todas as funções e todos os robôs
@@ -230,7 +233,7 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('pega os pedidos da central e dos olhos', 'pausar · religar · estudar · a voz'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz se mede aqui, só enquanto confere', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
+chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ OS OLHOS (Claude Code)', ('na NUVEM (GitHub) e no PC: o mesmo olho', 'pega da caixa · paga: plano → créditos', 'uma pasta e um ramo de cada pedido'), 14, fundo='url(#argus)')
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
@@ -293,21 +296,21 @@ chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
 chip(cx(2), YG, CW, 56, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=False)
 chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta · o MAPA das telas · confere',), 12)
-chip(cx(4), YG, CW, 56, ROXO, 'INTELECTO · monta a fala', ('a junção: um tratamento · a ordem',), 12)
+chip(cx(4), YG, CW, 56, ROXO, 'INTELECTO · monta a fala', ('o texto: a junção · e julga a voz',), 12)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('um jeito só° · o cursor como pessoa',), 13, tracejado=True)
-chip(cx(5), YH, CW, 56, ROXO, 'VOZ · fala e se mede', ('gera · mede a própria fala',), 12)
+chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('gera o som · confere as palavras',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · texto e áudio',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('cada frase vivida · colheita',), 13)
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
 silk(cx(3) + CW - 4, YB + 34, 'A ENTRADA · UM INTELECTO SÓ', 'end')
 a(f'<rect x="{cx(4) - 12}" y="{YG - 12}" width="{cx(5) + CW - cx(4) + 24}" height="{YH + 56 - YG + 44}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
-silk(cx(4), YH + 82, 'A SAÍDA · o intelecto monta · a voz fala')
+silk(cx(4), YH + 82, 'A SAÍDA · a fala e a voz')
 a('<rect x="40" y="1318" width="216" height="886" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
-                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'o intelecto entende e monta', 'só a memória guarda', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
+                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'só a memória guarda', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'JUNTAR O ARGUS (15/12)', '1 a memória diz o que', 'resolve cada situação', '2 a escada segue a memória', '3 o corpo vira ferramenta', '4 a sala do Argus sempre viva', '5 a resposta da sessão no chat', '6 sai o que sobra', '',
                         'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê toda frase, primeiro', 'só interpreta e escolhe', 'da memória · nunca redige', 'no PC: já entende o dono', 'sem o PC: palavras e escada', '',
