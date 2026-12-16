@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella: vídeos novos da base sem óculos (desenhando, planta) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
