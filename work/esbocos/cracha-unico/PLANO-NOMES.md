@@ -79,3 +79,10 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
 - **Tarefas agendadas** (lista lida): só UMA leva nome antigo — "Cofre da Mesa — ESBOCO". Não se renomeia: ela sai no item 2 (crachá único), com o ok do dono. "Cofre da Mesa — CLAUDINHO" fica. Não há cofre de outra sessão nesta conta.
 - **Pastas das sessões no PC** (`~/.stella/sessoes/<papel>`, `central/trabalho.py` `_pasta`): o código cria a pasta do papel a cada pedido (worktree novo), então as de nome novo (obra, traco, vitrine, cofre, oficina, atalho) nascem sozinhas no primeiro pedido depois da troca; a `argus` não muda. Sobram as de nome antigo (esboco, app, site, nuvem, pc, ajudante e as vagas -2, -3…) — NÃO conferidas no PC (a pasta fica fora do que alcanço); tirar no dia da troca, pela Oficina, com o ok do dono (é apagar no PC dele).
 - **Ramos** `pc/<papel antigo>/<id>` no GitHub: são registro de trabalhos feitos; ficam.
+
+## FEITO — 16/12 01:50
+- Backups: ramos `backup-2026-12-16-antes-troca-nomes-main` e `-app`. Main: commit `fd6d2615b` (726 nomes, 121 arquivos, 8 renomeados, 37 coisas do status vivo). App: v733 (34 nomes).
+- O Argus no PC publicou regras e funções do teste (o dono autorizou 01:24 o comando exato das funções: `central/trabalho.py` `PUBLICA_FUNCOES_TESTE`) e o app no Teste.
+- No celular do dono (mesa 630546, v733): ordens de TRACO, OBRA e COFRE obedecidas; ESBOCO barrado pelas regras; SITE barrado na porta.
+- Falta: pastas de nome antigo em `~/.stella/sessoes` no PC (apagar com o ok do dono); `firestore.rules` oficial só com o PUBLICAR; o Argus chamar um olho pelo nome novo a pedido do dono (só ele pode pedir).
+- Achado à parte (não é dos nomes): desde a v731 o diagnóstico vem com uma linha de texto antes do pacote e o `tools/relatorios.py guarda_pacote` não consegue guardá-lo (a ordem funciona; o arquivo do relatório não é gravado).
