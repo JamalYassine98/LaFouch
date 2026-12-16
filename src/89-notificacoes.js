@@ -200,10 +200,10 @@
   // OS CASOS NA NUVEM (TRACO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
   // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
   // como a Sala lê o stellaArgus (89b): só no canal com a Central (a nuvem de teste) e com o login do dono, ao abrir a Stella, a
-  // Central, um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
+  // um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
   // sem login ou sem nuvem, a lista fica como estava.
   // (o AO_ABRIR roda antes de o S.view mudar: a primeira leitura espera a tela trocar)
-  var PD_TELAS = ['mesa', 'central', 'robo', 'caso'], PD_VIVO = { t: 0, ultimo: '' };
+  var PD_TELAS = ['mesa', 'robo', 'caso'], PD_VIVO = { t: 0, ultimo: '' };
   function pdLe() {
     if (PD_TELAS.indexOf(S.view) < 0 || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
     nvApi('GET', 'stellaPendencias?pageSize=300').then(function (j) {
@@ -223,25 +223,35 @@
   // ONDE CADA ROBÔ ESTÁ (o chat novo, 12/12 20:52: "Argus · fora do ar" com ele atendendo pela nuvem): a presença ao vivo da nuvem de teste
   // (presenca/<robô>/{pc, nuvem}, a mesma que a função lê), ESCUTADA enquanto a Mesa da Stella está aberta — chega quando muda, sem
   // relógio (o canal de eventos do Realtime Database). Fechou a Mesa, fecha o canal.
-  var PRES = { es: null };
+  var PRES = { o: null };
   function presLiga() {
-    if (S.view !== 'mesa' || PRES.es || !CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return;
-    PRES.es = 1;
+    if (S.view !== 'mesa' || PRES.o) return;
+    PRES.o = vivoAbre('presenca', function (d) { S.stellaPres = d || {}; if (S.view === 'mesa') render(); }, function (revogado) { presDesliga(); if (revogado) presLiga(); });
+  }
+  function presDesliga() { vivoFecha(PRES.o); PRES.o = null; }
+  // UM JEITO SÓ DE ESCUTAR O CANAL AO VIVO da nuvem de teste (o canal de eventos do Realtime Database: chega quando muda, sem relógio) —
+  // a presença dos robôs (a Mesa) e a aula da Stella (a Central, familias/stella-agora.js). vivoAbre(caminho, chega, caiu) → a escuta (ou
+  // null: sem o canal, sem o login da nuvem ou sem EventSource); chega(dado) recebe o caminho inteiro já com cada troca (put) e mistura
+  // (patch); caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  function vivoAbre(caminho, chega, caiu) {
+    if (!CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return null;
+    var o = { es: 1, dado: null };
     nvToken().then(function (t) {
-      if (S.view !== 'mesa') { PRES.es = null; return; }
-      var es = PRES.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/presenca.json?auth=' + encodeURIComponent(t));
-      var poe = function (e) {   // put = troca o que está no caminho; patch = mistura
+      if (!o.es) return;   // fechou antes de o crachá chegar
+      var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t));
+      var poe = function (e) {
         var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
-        var P = S.stellaPres = S.stellaPres || {}, k = String(d.path || '/').split('/').filter(Boolean);
-        if (!k.length) { if (e.type === 'put') S.stellaPres = d.data || {}; else Object.assign(P, d.data || {}); }
-        else { var o = P; for (var i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {}; o[k[k.length - 1]] = e.type === 'patch' ? Object.assign(o[k[k.length - 1]] || {}, d.data) : d.data; }
-        if (S.view === 'mesa') render();
+        var k = String(d.path || '/').split('/').filter(Boolean);
+        if (!k.length) o.dado = e.type === 'put' ? d.data : Object.assign(o.dado || {}, d.data || {});
+        else { var p = o.dado = o.dado || {}; for (var i = 0; i < k.length - 1; i++) p = p[k[i]] = p[k[i]] || {}; p[k[k.length - 1]] = e.type === 'patch' ? Object.assign(p[k[k.length - 1]] || {}, d.data) : d.data; }
+        chega(o.dado);
       };
       es.addEventListener('put', poe); es.addEventListener('patch', poe);
-      es.addEventListener('auth_revoked', function () { presDesliga(); presLiga(); });
-    }, function () { PRES.es = null; });
+      es.addEventListener('auth_revoked', function () { caiu(true); });
+    }, function () { caiu(false); });
+    return o;
   }
-  function presDesliga() { if (PRES.es && PRES.es.close) PRES.es.close(); PRES.es = null; }
+  function vivoFecha(o) { if (o && o.es && o.es.close) o.es.close(); if (o) o.es = null; }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
   // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).
@@ -283,7 +293,7 @@
     if (k === 'argus') return (S.argCasos || []).map(casoLinha).concat([{ t: 'No seu celular · ' + APP_NOME + ' (' + APP_BUILD + ')', s: 'a próxima versão só chega com o selo do Argus', c: 'var(--accent-fg)', act: 'view', id: 'ajustes' }]);
     return [];
   }
-  // O CASO (lugar ›, "‹ Central Stella"): o que o Argus leu do registro, em linhas de ler (⌄), e quem conserta (Chamar ›, o mesmo da Reunião)
+  // O CASO (lugar ›; abre pela lista do Argus — o escritório dele e a Sala do Argus › Pendências): o que o Argus leu do registro, em linhas de ler (⌄), e quem conserta (Chamar ›, o mesmo da Reunião)
   function renderCaso() {
     var el = $('v-caso');
     if (!el || S.view !== 'caso') return;
@@ -309,32 +319,15 @@
     mesaLab(por);
   }
 
-  // A CENTRAL STELLA (dono 03/12 07:51–09:09): o GLOBO da Mesa abre esta tela (lugar ›, "‹ STELLA"); a MESMA tela abre pelos dois
-  // cliques no escudinho do PC. Duas partes, escolha de dois lados: Pendências (o que os robôs têm para o senhor, por robô, urgentes
-  // primeiro — saiu da linha "Todas as pendências" da Mesa) e Máquinas (estudos e saúde dos seis: chega com o plantão na nuvem, fatia 2).
+  // A CENTRAL STELLA = SÓ A STELLA, NUMA TELA (aprovado 16/12 18:37; antes, 03/12: duas partes, Pendências | Máquinas): o GLOBO da Mesa
+  // abre esta tela (lugar ›, "‹ STELLA"); a MESMA tela abre pelos dois cliques no escudinho do PC. O que ela mostra é a Stella agora
+  // (familias/stella-agora.js), inteira numa tela do celular. As pendências moram em cada robô: a Mesa indica a urgência (vermelho,
+  // amarelo) e a lista fica no escritório dele. O quadro nasce uma vez; a cada desenho só troca o que mudou (o vídeo não recomeça).
   function renderCentral() {
     var el = $('v-central');
     if (!el || S.view !== 'central') return;
-    if (S.ctAba !== 'maq') S.ctAba = 'pend';
-    var por = itensMesa(), tot = 0, urg = 0;
-    MESA.forEach(function (r) { tot += por[r[0]].length; urg += por[r[0]].filter(function (i) { return i.urg; }).length; });
-    var h = '<div class="top"><div><h1>Central Stella</h1><p class="msSub">' + (tot ? tot + (tot === 1 ? ' pendência' : ' pendências') + (urg ? ' · <span class="msUr">' + urg + (urg === 1 ? ' urgente' : ' urgentes') + '</span>' : '') : 'nada para o senhor agora') + '</p></div></div>' +
-      '<div class="ctLados" role="tablist">' + [['pend', 'Pendências', urg], ['maq', 'Máquinas', 0]].map(function (x) {
-        return '<button type="button" class="seg' + (S.ctAba === x[0] ? ' on' : '') + '" role="tab" aria-selected="' + (S.ctAba === x[0]) + '" data-act="ctAba" data-id="' + x[0] + '">' + x[1] + (x[2] ? ' <span class="msUr">' + x[2] + '</span>' : '') + '</button>';
-      }).join('') + '</div>';
-    if (S.ctAba === 'pend') {
-      var algum = false;
-      ['titan', 'semp', 'lulinet', 'laulinet', 'argus', 'elia'].forEach(function (k) {
-        var r = MESA.filter(function (x) { return x[0] === k; })[0], L = por[k];
-        if (!L.length) return; algum = true;
-        var u = L.filter(function (i) { return i.urg; }).length;
-        h += '<div class="lbl' + (u ? ' ctUrg' : '') + '">' + r[1] + ' · ' + (u ? u + (u === 1 ? ' urgente' : ' urgentes') : L.length) + '</div><section class="nvLista">' + L.map(linhaAv).join('') + '</section>';
-      });
-      if (!algum) h += '<div class="note n-ok">nada para o senhor agora</div>';
-    } else {
-      h += renderMaquinas();   // familias/maquinas.js (aprovado 03/12; os dados chegam com a central da Stella)
-    }
-    el.innerHTML = h;
+    if (!el.querySelector('.stTela')) el.innerHTML = '<div class="top"><div><h1>Central Stella</h1><p class="msSub stLema">Señor, Tú Eres La Luz. Amén.</p></div></div><div class="stTela"></div>';
+    stDesenha();
   }
   // A MESA DE COMANDO (v15, dono 02/12 11:20): o laboratório 3D num arquivo à parte, que só carrega ao abrir a Stella (dono 12:52).
   // Cada robô: n = pendências dele; urgente/atenção = a cor do aviso; fora = sem notícia dele (a linha tracejada). Os do app estão de pé

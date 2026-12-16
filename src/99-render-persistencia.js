@@ -56,7 +56,6 @@
     renderRobo();
     renderCentral();
     renderCaso();
-    renderVoz();
     renderSalaArgus();
     chatConversa();
     renderArgCam();
