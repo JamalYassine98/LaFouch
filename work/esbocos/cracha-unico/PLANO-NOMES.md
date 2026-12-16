@@ -50,8 +50,11 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
   provas presas a um app antigo (diagnóstico e cômodos: a base guardada do esboço reuniao-nova).
 - Provas, antes × depois: nuvem 6 de 6 iguais · status 2 de 2 · Stella 26 de 26 iguais (a dos olhos com o app trocado: 34 ok e as
   MESMAS 4 falhas de antes — a prova ainda espera "APP · 2 de 5" onde o app de hoje já mostra "Obra").
-- FALTA: (1) a lista existir UMA vez (casa → gerador das regras, funções e app, com trava) — está trocada, não unificada;
-  (2) os dados do banco do Teste com nome antigo; (3) as menções em texto corrido que são o OLHO (e não o app, o site, a nuvem ou
+- FEITO 16/12 00:20, já no main e no app (com os nomes de hoje, por dentro): A LISTA EXISTE UMA VEZ — a casa define (OLHOS_NOMES e o que
+  nasce dela), o gerador escreve as regras do teste e functions/nomes.json (a porta da sala lê), a conferência trava também os dois pontos
+  das regras da loja; no app (v732, provada no celular do dono pela sala) as cadeiras e a lista da porta nascem de SA_NOMES. Com isso a
+  troca ficou menor: main 595 nomes em 89 arquivos → 0; app 32 em 12 → 0; provas iguais.
+- FALTA: (2) os dados do banco do Teste com nome antigo; (3) as menções em texto corrido que são o OLHO (e não o app, o site, a nuvem ou
   o PC), lidas uma a uma; (4) fora do projeto: as tarefas agendadas e as pastas do PC (~/.stella/sessoes/<papel>);
   (5) no dia: rodar o programa sobre o main e o app do dia, subir a versão do app, publicar regras e app no Teste, a rodada do
   dono (funções), e o teste da mesa no celular.
