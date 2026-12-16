@@ -279,6 +279,7 @@
 - [esboço] proposta (16/12/2026 10:04 · dono) “A stella mesmo, mas eu pensava algo mais carismático [quem estuda é a própria Stella, figura nova; geradas no Flow 2 opções carismáticas (professor-monitor de óculos + a Stella estrela), 0 créditos, projeto 22484ea6]”
 - [ideia] proposta (16/12/2026 10:08 · dono) “Quase lá, algo mais simples e ainda mais carismático, menos infantilizado também, e proponho a Stella ser como os outros 6, como uma criança aprendendo. Conhece o metaton de undertale?”
 - [ideia] proposta (16/12/2026 10:09 · dono) “Pense na stella como a fusão de todos eles, uma única entidade, uma criança que esta aprendendo”
+- [ideia] proposta (16/12/2026 10:11 · dono) “Quase lá, o robô monitor é muito humanoide, pretendia algo mais carismatico como o metaton é. E sem rosto pro monitor, em vez de uma sala de aula velha podia ser algo moderno tecnológico, e o quadro vai escrevendo justamente o que o professor esta ensinando”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
