@@ -1,10 +1,12 @@
 {
  "nome": "ESBOCO",
- "agora": "segundo plano: o serviço vive mas a página do app para — manter a página acordada com a mesa aberta",
- "arquivos": [
-  "android-extra/LfMesaPlugin.java"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797387004.2303138,
+   "r": "escola: rodadas 3 e 4 em paralelo (11 matérias, prova difícil); casos difíceis nos livros"
+  },
   {
    "t": 1797386262.5681264,
    "r": "Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda"
@@ -40,10 +42,6 @@
   {
    "t": 1797365828.4962406,
    "r": "a mesa em segundo plano: v727 + serviço Android LfMesa no ramo app/atualiza-ao-vivo (de48aa8a5); falta o dono dizer para gerar o APK do Teste e instalar"
-  },
-  {
-   "t": 1797364985.6720364,
-   "r": "Escola do Intelecto: contexto 03 três rodadas perfeitas; montar-frase em 94/100 (ainda não perfeito)"
   }
  ],
  "leu": 1797386328.9323537,
