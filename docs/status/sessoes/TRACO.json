@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella: lote 2 da base sem óculos (anotando, olhando, calculadora, rezando, lendo, estrelas)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797453694.1355968,
+   "r": "Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar"
+  },
   {
    "t": 1797447515.6923923,
    "r": "Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup"
@@ -40,10 +42,6 @@
   {
    "t": 1797418928.1107068,
    "r": "a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular"
-  },
-  {
-   "t": 1797417002.1717432,
-   "r": "plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)"
   }
  ],
  "leu": 1797452216.0903714,

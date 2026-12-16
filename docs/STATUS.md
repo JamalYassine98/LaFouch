@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Stella: lote 2 da base sem óculos (anotando, olhando, calculadora, rezando, lendo, estrelas) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
@@ -365,6 +364,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 17:41 — TRACO: Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar
 - 16/12 15:58 — TRACO: Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup
 - 16/12 14:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
 - 16/12 14:43 — TRACO: Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela
@@ -376,7 +376,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 08:02 — TRACO: a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular
-- 16/12 07:30 — TRACO: plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
 - 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
 - 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
