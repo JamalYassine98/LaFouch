@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | escola: rodada de reforço (língua real, situação), conserto do teste de contexto 1 e 2, corretor sem emenda | work/stella/escola/treina.py, work/stella/escola/supergerar.py |
+| TRACO | A voz gera na RAM e no processador; o teto da fala pela conta | work/stella/cerebro/voz/geracao/fala.py, work/stella/central/plantao.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
