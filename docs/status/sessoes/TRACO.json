@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Estudo: como a escola conta a aula ao vivo ao app (S.stella)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/tela"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797457261.6908622,
+   "r": "Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono"
+  },
   {
    "t": 1797457094.6099527,
    "r": "Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela"
@@ -40,10 +42,6 @@
   {
    "t": 1797443498.3807833,
    "r": "Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)"
-  },
-  {
-   "t": 1797443018.5107594,
-   "r": "Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela"
   }
  ],
  "leu": 1797457148.4550755,
