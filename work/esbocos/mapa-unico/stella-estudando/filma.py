@@ -30,7 +30,7 @@ html.visita .esTela{padding:96px 24px 24px}
 ''' % dict(h=720*s, l=-X0*s, w=1280*s, W0=W0, H0=H0, m=m3, W=W, z=100.0/W)
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS+['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
-    c = sim.contexto(b, W, Hh, toque=toque, dpr=2, lingua='pt-BR', escuro=True, sem_trabalhador=True, fuso=aparelhos.FUSO)
+    c = sim.contexto(b, W, Hh, toque=toque, dpr=1.5, lingua='pt-BR', escuro=True, sem_trabalhador=True, fuso=aparelhos.FUSO)
     c.route('**/*.googleapis.com/**', lambda r: r.fulfill(status=404, body='')); c.route('**/esboco.json', lambda r: r.fulfill(status=404, body=''))
     c.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
     pg = c.new_page(); base='http://lafouch-teste:%d/'%PORTA; E=[]; pg.on('pageerror', lambda e: E.append(str(e)))
@@ -41,12 +41,12 @@ with sync_playwright() as pw:
     pg.evaluate("s=>window.__tvEsboco({estado:'testando',codigo:'123456',vence:Date.now()+3600000,sessoes:s})", ['ARGUS','TRACO'])
     pg.wait_for_function("()=>document.querySelectorAll('#comodos iframe').length>=1&&[...document.querySelectorAll('#comodos iframe')].every(f=>f.contentWindow.__lfComodo)", timeout=30000)
     pg.wait_for_timeout(2500)
-    pg.evaluate("()=>{for(var k=1;k<=60;k++){for(var p of ['a','o','r']){var i=new Image();i.src='fl/'+p+'_'+String(k).padStart(3,'0')+'.jpg'}}}"); pg.wait_for_timeout(2500)
+    pg.evaluate("()=>{for(var k=1;k<=120;k++){for(var p of ['a','o','r']){var i=new Image();i.src='fl/'+p+'_'+String(k).padStart(3,'0')+'.jpg'}}}"); pg.wait_for_timeout(5000)
     n=[0]; clip=['o',0]
     def quadro(fase, k, letras):
         tipo = 'a' if fase=='pergunta' else 'r' if fase=='lema' else 'o'
         if tipo!=clip[0]: clip[0]=tipo; clip[1]=0
-        fr = clip[1]%60+1; clip[1]+=1
+        fr = clip[1]%120+1; clip[1]+=1
         ls=L[:k]; feitas = k if fase=='resposta' else max(0,k-1)
         e={'aula':'Escrever a fala do cliente do jeito certo','total':100,'feitas':feitas,'certas':sum(1 for x in ls[:feitas] if x['c']),'linhas':ls,'fase':fase,'letras':letras,'quadro':'fl/%s_%03d.jpg'%(tipo,fr)}
         pg.evaluate("o=>window.__olhosPC(o)", {'OFICINA':{'faz':'a Stella estuda','estudo':e}})
@@ -55,13 +55,13 @@ with sync_playwright() as pw:
         for _ in range(2): quadro('lema',0,0)
         pg.evaluate("()=>{var e=[...document.querySelectorAll('.saMon')].find(x=>/Oficina/.test(x.innerText)); e&&e.click()}"); pg.wait_for_timeout(700)
         quadro('lema',0,0); quadro('pergunta',2,30); quadro('resposta',2,99); print(n[0],E); b.close(); sys.exit()
-    for _ in range(26): quadro('lema',0,0)
+    for _ in range(52): quadro('lema',0,0)
     pg.evaluate("()=>{var e=[...document.querySelectorAll('.saMon')].find(x=>/Oficina/.test(x.innerText)); e&&e.click()}")
-    for _ in range(34): quadro('lema',0,0)
+    for _ in range(68): quadro('lema',0,0)
     for k in (1,2,3):
         f=L[k-1]['f']; N=len(f); t=0
-        while t < max(26, int(N/2.4)+8): quadro('pergunta',k,min(N,int(t*2.4))); t+=1
-        for _ in range(30 if L[k-1]['c'] else 44): quadro('resposta',k,N)
-    for _ in range(10): quadro('resposta',3,99)
+        while t < max(52, int(N/1.2)+16): quadro('pergunta',k,min(N,int(t*1.2))); t+=1
+        for _ in range(60 if L[k-1]['c'] else 88): quadro('resposta',k,N)
+    for _ in range(20): quadro('resposta',3,99)
     print(n[0],E); b.close()
 subprocess.run(['fuser','-k','%d/tcp'%PORTA],capture_output=True)
