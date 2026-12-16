@@ -17,6 +17,9 @@
  "motores": {
   "app-1215-230624-483": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O pedido do APK do Teste foi enviado. Ainda não confirmei se o APK ficou pronto. — TÉCNICO: o olho APP (haiku) rodou um único comando, `gh api -X POST …/build-apk.yml/dispatches -f ref=app/atualiza-ao-vivo`, sem erro, e respondeu \"disparo enviado\". Não mexeu em código, não fez commit nem push e não tocou no APK oficial nem na loja. Não acompanhei a rodada: o acompanhamento do GitHub segue bloqueado por aprovação. Conferência: passou (confere.py, motor haiku, peso normal).",
+ "fim": "2026-12-15 23:07:42",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras)"
 }
