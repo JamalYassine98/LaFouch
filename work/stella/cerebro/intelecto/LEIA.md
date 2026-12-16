@@ -69,6 +69,15 @@ O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados e
 **PARA QUEM NAS GAVETAS (14/12):** cada gaveta leva o `para` (dono · cliente · todos; sem = dono) e `treina.notas(V, q, robo, quem)` filtra pelos
 dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
 cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
+**O INTELECTO NA CONVERSA — DESDE 16/12 É O MAIOR** (dono 16/12 19:15: "instalar o intelecto maior no lugar do intelecto menor"; plano
+`work/esbocos/intelecto-maior-no-cerebro/PLANO.md`, parte 2): a memória (`memoria/aprende._do_intelecto`, dentro de `_achados`) junta até 6
+fichas candidatas (`_candidatas`: as de quem responde, para quem fala, na língua da frase, com palavra em comum) e chama
+`intelecto.gaveta(frase, candidatas)` (`maior.py`) — o maior lê com o MESMO livro e formulário da aula `situacao` da escola e devolve a
+posição da que bate, ou None (nenhuma bate, sem o maior: valem as palavras e a escada). `intelecto.ultima()` conta no registro o que ele fez.
+Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar (`ligado`, `carrega`, `notas`).
+
+*(o texto abaixo é o histórico do menor na conversa, 14–15/12)*
+
 **O INTELECTO NA CONVERSA (14/12, a parte C2 aprovada pelo dono 04:11):** `intelecto.gaveta(frase, robo, quem)` — o intelecto treinado do cérebro
 (a meia + gavetas + `regua.json`) lê a frase inteira, no PROCESSADOR, dentro da conversa (liga uma vez; liga de novo quando o cérebro muda;
 fica vivo quando a ponte recarrega o código), e diz a gaveta só com certeza (a régua). A memória pergunta primeiro a ele

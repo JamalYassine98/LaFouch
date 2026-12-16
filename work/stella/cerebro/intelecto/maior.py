@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # do PC pelo llama-server. O LIGAR E O USAR MORAM AQUI, UMA VEZ — o cérebro e a escola usam o MESMO servidor: quem chega e já acha um
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
-import os, json, time, contextlib, subprocess, urllib.request, urllib.error
+import os, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
@@ -27,7 +27,7 @@ def vivo(porta=PORTA, prazo=5):
     except Exception: return False
 
 
-def usa(porta=PORTA):
+def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
@@ -35,11 +35,11 @@ def usa(porta=PORTA):
     def anota(sistema, frase, forma, teto=120):
         t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         try:
-            r = _pede(porta, '/completion', {'prompt': _pede(porta, '/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True})
+            r = _pede(porta, '/completion', {'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, prazo)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
         except (urllib.error.URLError, KeyError, ValueError) as e:
             r = _pede(porta, '/v1/chat/completions', {'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
-                                                      'chat_template_kwargs': {'enable_thinking': False}})
+                                                      'chat_template_kwargs': {'enable_thinking': False}}, prazo)
             m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais = {'pelo_chat': '%s: %s' % (type(e).__name__, e)}
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
@@ -79,3 +79,57 @@ def ligado(log=print, porta=PORTA, camadas=99):
         try: srv.wait(20)
         except Exception: srv.kill()
         saida.close()
+
+
+# ── O MAIOR NA CONVERSA: o ENTENDER (dono 16/12 19:15 "instalar o intelecto maior no lugar do intelecto menor" · 20:14 "Sim" à parte 2) ──────────
+# A porta que a memória chama (memoria/aprende._do_intelecto) é a mesma de antes — gaveta · ultima · hesitou —, agora respondida pelo maior,
+# com o MESMO livro e o MESMO formulário da aula 'situacao' da escola: o que ela estuda é o que ela usa. O intelecto não guarda nada: as
+# candidatas vêm da memória, e ele só diz qual delas é a situação da frase — ou nenhuma (a frase sobe a escada).
+CANDIDATAS = 6   # o formulário da aula escolhe entre 6
+_AULA, _ULT = {}, {}
+
+
+def aula(materia):
+    """(o livro com o pedido, o formulário) da aula mais nova de uma matéria da escola (escola/intelecto/base/<matéria>); relido se o arquivo mudou"""
+    arq = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))[-1]; mk = (arq, os.path.getmtime(arq))
+    if _AULA.get(materia, (None,))[0] != mk:
+        a = json.load(open(arq, encoding='utf-8')); _AULA[materia] = (mk, a['livro'] + '\n\n' + a['pedido'], a['formulario'])
+    return _AULA[materia][1:]
+
+
+@functools.lru_cache(maxsize=256)
+def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+    livro, forma = aula('situacao')
+    corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    f, seg, _n, _t = usa(porta, prazo=20)(livro, corpo, forma, 300)
+    return f, seg
+
+
+def gaveta(frase, candidatas, porta=PORTA):
+    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)], da memória
+    (até CANDIDATAS). None = nenhuma bate, o maior não está ligado ou não respondeu a tempo: a frase segue o caminho de sempre (as palavras, a
+    escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
+    cands = tuple(tuple(c) for c in candidatas)[:CANDIDATAS]
+    if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
+    if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
+    try: f, seg = _entende(frase or '', cands, porta)
+    except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    n = str(f.get('mais_proxima') or '')
+    perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
+    if perto and f.get('bate') == 'sim':
+        _ULT['ultima'] = 'o maior leu %s em %.1f s ("%s")' % (perto, seg, str(f.get('interpretacao'))[:80]); return int(n) - 1
+    _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
+    return None
+
+
+def ultima():
+    """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
+    return _ULT.get('ultima') or 'não leu'
+
+
+def hesitou():
+    """as duas situações entre as quais ele hesitou na última frase (memoria/aprende.hesitou → o Estuda pergunta "é a X ou a Y?"). O maior
+    escolhe UMA ou nenhuma (o formulário da aula não tem a segunda): por enquanto None — a frase que não bateu vira estudo pela parte 5 do
+    plano (work/esbocos/intelecto-maior-no-cerebro/PLANO.md)."""
+    return None
+

@@ -53,7 +53,7 @@ def batida(fazendo=None, extra=None):
 
 def bate():
     with _BATE:
-        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado()} | ETAPA | REDE | AGORA
+        e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado(), 'maior': MAIOR['estado']} | ETAPA | REDE | AGORA
         S.grava(os.path.join(CX, 'estado.json'), e)   # o escudinho pode estar lendo no mesmo instante (saude.grava espera ele soltar)
 
 
@@ -478,7 +478,7 @@ def por_motivo(log=print, motivos=None):
 # se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
 # com o plantão pausado nem com um estudo rodando (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
 # código novo acha o mesmo de pé e segue com ele.
-MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': ''}
+MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa
 
 
 def maior_de_pe(log=print, cada=15):
@@ -486,7 +486,7 @@ def maior_de_pe(log=print, cada=15):
     MAIOR['olhou'] = time.time()
     sys.path.insert(0, casa.cerebro()); from intelecto import maior
     def diz(k, texto):   # cada novidade uma vez
-        if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto)
+        if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
     if maior.vivo(prazo=2): diz('vivo', 'o Intelecto maior está ligado (porta %d) · a placa: %s MiB' % (maior.PORTA, maior.placa())); return True
     p = MAIOR['proc']
     if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão

@@ -29,10 +29,7 @@ def main(n=100, log=print):
     base = SentenceTransformer(os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base', device='cpu')
     rows_n = list(rows); E = base.encode(['passage: %s %s' % (k.replace('-', ' '), rows[k].get('assunto', '')) for k in rows_n], normalize_embeddings=True, show_progress_bar=False)
     # o livro do maior: situação (ENTENDER) e montar a fala (MONTAR)
-    def carrega_aula(mat):
-        a = json.load(open(sorted(__import__('glob').glob(casa.escola('intelecto', 'base', mat, '*.json')))[-1], encoding='utf-8'))
-        return a['livro'] + '\n\n' + a['pedido'], a['formulario']
-    livro_s, forma_s = carrega_aula('situacao'); livro_m, forma_m = carrega_aula('montar-frase')
+    livro_s, forma_s = intelecto.maior.aula('situacao'); livro_m, forma_m = intelecto.maior.aula('montar-frase')
     out = []
     with _maior_ligado(log) as anota:
         for s, frase in casos:

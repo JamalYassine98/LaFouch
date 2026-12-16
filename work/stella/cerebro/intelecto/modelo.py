@@ -1,6 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O INTELECTO ENTENDE (dono 12/12, falas 343–344; o intelecto TREINADO desde 14/12, a parte C2 aprovada pelo dono 04:11).
-# 1) O INTELECTO TREINADO (gaveta, abaixo): a base aberta multilingual-e5 treinada na escola (escola/treina.py) com a colheita lê a frase INTEIRA
+# (16/12: na CONVERSA quem lê a frase é o INTELECTO MAIOR — maior.py. Daqui a conversa só usa mais nada; fica o que a ESCOLA usa.)
+# 1) O INTELECTO TREINADO (o menor): a base aberta multilingual-e5 treinada na escola (escola/treina.py) com a colheita lê a frase INTEIRA
 #    — o contexto, não palavras soltas — e diz de que GAVETA ela é. A versão que vale mora no cérebro do PC (casa.pc_cerebro('intelecto'): a
 #    meia precisão + as gavetas lidas + a régua da dúvida). Roda no PROCESSADOR, dentro da conversa (0,02–0,07 s por frase; não disputa a
 #    placa com a voz; o mesmo código no PC e na nuvem). Sem ele (a nuvem por enquanto, o PC sem o torch), quem acha a gaveta são as
@@ -139,14 +140,10 @@ def _marca(pasta):
     return arqs, importlib.util.find_spec('sentence_transformers') is not None
 
 
-LIGADO = False   # O INTELECTO MENOR ESTÁ DESLIGADO (dono 15/12 12:46: "o intelecto não interpreta nada, esse intelecto menor foi um fracasso" ·
-                 # "Desativa ele"): na conversa vale a reserva das palavras, como já era sem ele. A escola (carrega, notas) não muda. Religar = True.
-
-
 def ligado():
-    """o intelecto do cérebro, pronto para ler (liga uma vez; liga de novo se o cérebro mudou) → {'m', 'gavetas': {língua: V}, 'regua'} ou
-    None (desligado pelo dono, sem o intelecto, sem a régua medida, sem o torch: as palavras respondem)."""
-    if not LIGADO: return None
+    """O MENOR, SÓ PARA A ESCOLA COMPARAR (escola/micro.py, treina.py): na CONVERSA quem lê a frase é o MAIOR desde 16/12 (maior.gaveta —
+    dono 15/12 12:46 "esse intelecto menor foi um fracasso"; 16/12 19:15 "instalar o intelecto maior no lugar do intelecto menor").
+    → {'m', 'gavetas': {língua: V}, 'regua'} (liga uma vez; de novo se a pasta mudou) ou None (sem ele, sem a régua medida, sem o torch)."""
     pasta = os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto'); mk = _marca(pasta)
     if _VIVO.get('marca') == mk: return _VIVO.get('intelecto')
     _VIVO.clear(); _VIVO['marca'] = mk
@@ -159,40 +156,3 @@ def ligado():
         _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua}
     except Exception as e: _VIVO['erro'] = '%s: %s' % (type(e).__name__, e); return None
     return _VIVO['intelecto']
-
-
-@functools.lru_cache(maxsize=256)
-def _le(frase, robo, quem, marca):
-    import numpy as np
-    L = ligado(); lg = lingua(frase) or 'pt'
-    V, R = (L['gavetas'].get(lg), L['regua'].get(lg)) if L else (None, None)
-    if V is None or not R: return None
-    s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem); i = np.argsort(-s)[:2]
-    def qual(k): sit, of, lgg = str(V['nomes'][k]).split('|'); return {'situacao': sit, 'oficio': of, 'lingua': lgg, 'para': str(V['para'][k]) or None}
-    g = dict(qual(i[0]), nota=round(float(s[i[0]]), 3), margem=round(float(s[i[0]] - s[i[1]]), 3), segunda=qual(i[1]))   # a segunda: entre quais ele hesitou
-    return g, s[i[0]] >= R['minimo'] and s[i[0]] - s[i[1]] >= R['margem']   # A RÉGUA DA DÚVIDA: sem certeza, não diz
-
-
-def gaveta(frase, robo, quem='dono'):
-    """DE QUE GAVETA É A FRASE (a conversa: memoria/aprende._achados) → {'situacao', 'oficio', 'lingua', 'para', 'nota'} quando o intelecto
-    tem certeza (a régua da dúvida, medida na escola: errar ≤ 5%), ou None (dúvida, ou sem o intelecto: vale a reserva das palavras)."""
-    _VIVO['hesitou'] = None
-    if not ligado(): _VIVO['ultima'] = 'desligado' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else ''); return None
-    r = _le(frase or '', robo, quem, _VIVO.get('marca'))
-    if not r: _VIVO['ultima'] = 'sem gaveta nesta língua'; return None
-    g, certo = r
-    _VIVO['ultima'] = '%s %s (nota %.3f, margem %.3f)' % ('leu' if certo else 'DÚVIDA, o mais perto:', g['situacao'], g['nota'], g['margem'])
-    _VIVO['hesitou'] = None if certo else [g, g['segunda']]
-    return g if certo else None
-
-
-def hesitou():
-    """A DÚVIDA DO INTELECTO VIRA ESTUDO (dono 14/12 23:56: "quando ele diz dúvida, você atende as dúvidas dele?"): as duas gavetas entre
-    as quais ele hesitou na última frase lida (a mais perto e a segunda), ou None (leu com certeza, ou não leu). A conversa guarda no caso;
-    o Estuda pergunta "é a X ou a Y?" e a resposta volta a ele como aula (memoria/estudo.lista e faz_escolha)."""
-    return _VIVO.get('hesitou')
-
-
-def ultima():
-    """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    return _VIVO.get('ultima') or 'não leu'

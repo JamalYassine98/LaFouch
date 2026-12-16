@@ -259,7 +259,7 @@ def aulas_estudadas():
 
 def hesitou(robo, quem='dono'):
     """AS DUAS FICHAS ENTRE AS QUAIS O INTELECTO HESITOU na última frase que ele leu (intelecto.hesitou → a ficha da colheita de cada
-    gaveta: _nome_colhido), ou None. A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?"."""
+    gaveta: _nome_colhido), ou None (o maior, desde 16/12, ainda não diz a segunda: sempre None). A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?"."""
     try: import intelecto; H = intelecto.hesitou()
     except Exception: return None
     if not H: return None
@@ -515,18 +515,28 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
+def _candidatas(pergunta, robo, quem, M):
+    """as fichas que PODEM ser a situação da frase, para o intelecto escolher: as de quem vai responder e para quem fala, na língua da frase,
+    com alguma palavra dita num dos nomes — as que mais têm em comum com a frase primeiro."""
+    import intelecto
+    q = _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
+    for i in {i for w in q for i in M['por'].get(w, ())}:
+        f = M['A'][i]
+        if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
+    return [M['A'][i] for _, i in sorted(C)[:intelecto.maior.CANDIDATAS]]
+
+
 def _do_intelecto(pergunta, robo, quem, M):
-    """O INTELECTO TREINADO PRIMEIRO (14/12, a parte C2 aprovada pelo dono 04:11): ele lê a frase INTEIRA — o contexto, não palavras soltas —
-    e diz a gaveta quando tem certeza (a régua da dúvida). A gaveta dele é a ficha da colheita com o mesmo nome (_nome_colhido: a situação,
-    o ofício, a língua, o para quem). Dúvida, sem o intelecto (a nuvem, o PC sem o torch) ou ficha que não está aqui → None: vale a reserva,
-    as palavras (o resto de _achados — também a frase de vários pedaços, "bom dia, cadê você?")."""
+    """O INTELECTO PRIMEIRO (14/12, a parte C2; desde 16/12 o MAIOR — dono 19:15 "instalar o intelecto maior no lugar do intelecto menor"): ele
+    lê a frase INTEIRA e diz qual das candidatas da memória (_candidatas) é a situação dela → a ficha. Nenhuma bate, sem candidata ou sem o
+    maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados — também a frase de vários pedaços).
+    POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
+    if quem != 'dono': return None
     try:
-        import intelecto; g = intelecto.gaveta(pergunta, robo, quem)
+        C = _candidatas(pergunta, robo, quem, M); import intelecto
+        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C])
     except Exception: return None
-    if not g: return None
-    f = M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']})))
-    if f and _de_quem(f, robo) and _para(f, quem): return f
-    intelecto.modelo._VIVO['ultima'] = intelecto.ultima() + ' — mas a memória não tem essa ficha'   # o registro diz onde parou
+    return C[i] if i is not None else None
 
 
 def segue(robo, f, quem='dono'):

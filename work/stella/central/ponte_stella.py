@@ -818,7 +818,6 @@ def aquece(CX, log=print):
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
-        sys.path.insert(0, casa.cerebro()); import intelecto; intelecto.ligado()
         if ap: ap._mapa_fichas(); ap.casos('argus')
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
