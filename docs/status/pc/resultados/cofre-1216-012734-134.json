@@ -1,0 +1,22 @@
+{
+ "id": "cofre-1216-012734-134",
+ "papel": "COFRE",
+ "quem": "COFRE",
+ "commit": "fd6d2615bd2b81dbf21a08dd61f8c30637738190",
+ "ramo": "pc/cofre/cofre-1216-012734-134",
+ "pedido_em": "2026-12-16 01:27:34",
+ "comeco": "2026-12-16 01:27:51",
+ "onde": "pc",
+ "argus": [
+  "cofre-1216-012734-134"
+ ],
+ "continua": "f8d021a4-2d8d-43e6-afd1-770521ae7f48",
+ "sessao": "continua (2 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "cofre-1216-012734-134": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
