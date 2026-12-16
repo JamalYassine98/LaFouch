@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-194925-633": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O corretor foi consertado sem emenda. Um hífen dentro da palavra não a divide mais (\"e-mail\", \"guarda-chuva\", \"bem-vindo\" contam como uma palavra só), e isso vale num lugar só, para todas as aulas, sem lista de exceções. Recalculei as notas antigas e só uma mudou: a p5-sem-044, que passou a CERTO, como o senhor esperava.",
+ "fim": "2026-12-16 20:15:11",
+ "conferencia": "nada a conferir além da fonte"
 }
