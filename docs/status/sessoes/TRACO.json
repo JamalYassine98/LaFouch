@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Circuito: montar a fala é do Intelecto; a Voz fica uma caixa só",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito.html",
-  "work/esbocos/sessoes-potenciadas/circuito.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797464136.8694656,
+   "r": "Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só."
+  },
   {
    "t": 1797463891.16713,
    "r": "Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py."
@@ -42,10 +42,6 @@
   {
    "t": 1797458331.58954,
    "r": "Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada"
-  },
-  {
-   "t": 1797457261.6908622,
-   "r": "Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono"
   }
  ],
  "leu": 1797464111.235928,
