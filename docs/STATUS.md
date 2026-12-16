@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella: imagens paradas das cenas a partir da base aprovada | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
