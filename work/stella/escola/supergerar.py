@@ -74,7 +74,11 @@ ART = {'pt': {'d': {('m', 's'): 'o', ('f', 's'): 'a', ('m', 'p'): 'os', ('f', 'p
 DE = {'pt': {'armação': ['metal', 'acetato'], 'óculos': ['grau', 'sol'], 'estojo': ['couro'], 'caixa': ['papelão'], 'lente': ['contato'], 'vitrine': ['vidro'], 'pacote': ['papel']},
       'es': {'armazón': ['metal', 'acetato'], 'anteojos': ['sol', 'lectura'], 'estuche': ['cuero'], 'caja': ['cartón'], 'lente': ['contacto'], 'vitrina': ['vidrio'], 'paquete': ['papel']}}
 MOLDES = ['sujeito+verbo+tempo', 'nome+ordem+coisa', 'quero+coisa+adjetivo', 'verbo+número+coisa', 'nome+verbo+tempo', 'coisa de coisa+verbo', 'preciso de+coisa', 'duas coisas+verbo',
-          'sem nome: pronome+verbo+tempo', 'sem nome: verbo+tempo', 'sem nome: pronome+verbo+como', 'sem nome: pronome+ficou+adjetivo']
+          'sem nome: pronome+verbo+tempo', 'sem nome: verbo+tempo', 'sem nome: pronome+verbo+como', 'sem nome: pronome+ficou+adjetivo',
+          'coisa+prep+coisa', 'duas orações com conjunção', 'ordinal+coisa+verbo', 'coisa+adjetivo+verbo']
+ORD = {'pt': [('primeiro', 'primeira'), ('segundo', 'segunda'), ('terceiro', 'terceira'), ('quarto', 'quarta')], 'es': [('primero', 'primera'), ('segundo', 'segunda'), ('tercero', 'tercera'), ('cuarto', 'cuarta')]}
+PREP = {'pt': ['com', 'para', 'sem', 'sobre'], 'es': ['con', 'para', 'sin', 'sobre']}
+CONJ = {'pt': ['e', 'mas', 'ou'], 'es': ['y', 'pero', 'o']}
 
 
 def _forma(lg, e, pl):
@@ -154,18 +158,49 @@ def uma(R, lg, molde):
     if molde == 10:   # ela respondeu bem (hoje)
         p = R.choice(PRON[lg]); v = R.choice(VMODO[lg])[1 if p[2] == 'p' else 0]
         return '%s %s %s%s' % (p[0], v, R.choice(MODO[lg]), mais('')), [], ['-']
+    if molde == 12:   # quero o estojo com a lente / guardei as lentes sem o estojo
+        c1 = R.choice(['objeto', 'objeto', 'acao']); a1 = _caso(R, lg, c1); c2 = R.choice(['objeto', 'lugar', 'ideia']); a2 = _caso(R, lg, c2, False)
+        if a1[0] == a2[0]: return None
+        p = R.choice(PREP[lg]); ini = R.choice(QUERO[lg] + V1[lg])
+        return '%s %s %s %s %s %s' % (ini, _art(R, lg, a1[1], a1[2]), a1[0], p, _art(R, lg, a2[1], a2[2]), a2[0]), [a1[0], a2[0]], [c1, c2]
+    if molde == 13:   # a lente chegou mas o estojo atrasou
+        c1 = R.choice(['objeto', 'acao', 'lugar']); c2 = R.choice(['objeto', 'acao', 'ideia']); a1 = _caso(R, lg, c1); a2 = _caso(R, lg, c2)
+        if a1[0] == a2[0]: return None
+        return '%s %s %s %s %s %s %s' % (_art(R, lg, a1[1], a1[2]), a1[0], _verbo(R, lg, c1, a1[2]), R.choice(CONJ[lg]), _art(R, lg, a2[1], a2[2]), a2[0], _verbo(R, lg, c2, a2[2])), [a1[0], a2[0]], [c1, c2]
+    if molde == 14:   # o primeiro cliente chegou / a segunda entrega atrasou
+        c = R.choice(['pessoa', 'objeto', 'acao', 'lugar']); w, g, n = _caso(R, lg, c, False); o = R.choice(ORD[lg]); o = o[1] if g == 'f' else o[0]
+        d = 'o' if lg == 'pt' else 'el'; art = _art(R, lg, g, 's') if R.random() < .7 else _art(R, lg, g, n)
+        return '%s %s %s %s' % (_art(R, lg, g, 's'), o, w, _verbo(R, lg, c, 's')), [w], [c]
+    if molde == 15:   # a lente nova chegou
+        c = R.choice(['objeto', 'objeto', 'acao', 'lugar']); w, g, n = _caso(R, lg, c); a1 = _adj(R, lg, g, n)
+        return '%s %s %s %s' % (_art(R, lg, g, n), w, a1, _verbo(R, lg, c, n)), [w], [c]
     if molde == 11:   # ela ficou bonita (hoje)
         p = R.choice(PRON[lg]); a = _adj(R, lg, p[1], p[2]); return '%s %s %s%s' % (p[0], FICOU[lg][1 if p[2] == 'p' else 0], a, mais('')), [], ['-']
 
 
-def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es')):
+def _classe_do_token(lg, chave, frase, subs):
+    """O gabarito da aula (por construção): as palavras da frase que pertencem à classe pedida, na ordem em que aparecem. Cada lista vem do vocabulário do gerador."""
+    toks = re.findall(r"[\wáéíóúâêôãõçñü]+", frase, flags=re.I)
+    if chave == 'substantivos': return subs
+    art = set(ART[lg]['d'].values()) | set(ART[lg]['i'].values())
+    adj = {x for a in (APT if lg == 'pt' else AES) for x in a}
+    num = {x for a in NUM[lg] for x in a} | {x for a in ORD[lg] for x in a}
+    adv = set(TEMPO[lg]) | set(MODO[lg])
+    cj = set(CONJ[lg])
+    pr = set(PREP[lg]) | {'de'}
+    alvo = {'artigos': art, 'adjetivos': adj, 'numerais': num, 'adverbios': adv, 'preposicoes': pr, 'conjuncoes': cj}[chave]
+    nomes = {x.lower() for x in subs}
+    return [t for t in toks if t.lower() in alvo and t.lower() not in nomes]
+
+
+def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es'), chave='substantivos'):
     """n frases NOVAS (metade de cada língua, todos os moldes em partes iguais). Fora: o que já está no livro ou em qualquer prova escrita."""
     R = random.Random(semente); norm = lambda s: re.sub(r'[\[\]"]', '', s.lower()); visto = set(); saida = []
     gram = lambda t: [' '.join(w[i:i + 4]) for w in [norm(t).split()] for i in range(len(w) - 3)]
     usadas = {norm(p) for p in provas}
     por = n // len(lg_lista)
     for lg in lg_lista:
-        livro = norm(livros[lg]); falas = 0; vivos = list(range(len(MOLDES))); falhas = {m: 0 for m in vivos}
+        livro = norm(livros[lg]); falas = 0; vazias = 0; vivos = list(range(len(MOLDES))); falhas = {m: 0 for m in vivos}
         while falas < por and vivos:
             m = R.choice(vivos); r = uma(R, lg, m)
             if not r: continue
@@ -175,8 +210,12 @@ def gerar(n, livros, provas, semente=15, lg_lista=('pt', 'es')):
                 falhas[m] += 1
                 if falhas[m] > 400: vivos.remove(m)    # esse molde não tem mais frase nova
                 continue
+            gab = _classe_do_token(lg, chave, frase, subs)
+            if not gab:
+                if vazias >= max(1, int(por * .25)): continue   # no máximo 1/4 de frases SEM a classe pedida (para ele também aprender a dizer "nenhum")
+                vazias += 1
             visto.add(k); falas += 1
-            saida.append({'frase': frase, 'lingua': lg, 'gabarito': {'substantivos': subs}, 'molde': MOLDES[m], 'classes': cls,
+            saida.append({'frase': frase, 'lingua': lg, 'gabarito': {chave: _classe_do_token(lg, chave, frase, subs)}, 'molde': MOLDES[m], 'classes': cls,
                           'no_livro': all(re.search(r'\b%s\b' % re.escape(norm(s)), livro) for s in subs)})
     R.shuffle(saida); return saida
 
