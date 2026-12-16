@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Guardar a aprovação: Central Stella = só a Stella",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1797456962.1003416,
@@ -44,7 +47,7 @@
    "r": "Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos"
   }
  ],
- "leu": 1797456201.0845466,
+ "leu": 1797457061.6486075,
  "bateria": {
   "C": 0,
   "N": null,
