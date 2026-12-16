@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella estudando: imagens paradas das cenas dos robôs (Flow)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797436209.9500847,
+   "r": "Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos"
+  },
   {
    "t": 1797432757.4701076,
    "r": "a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)"
@@ -40,10 +42,6 @@
   {
    "t": 1797400128.863415,
    "r": "plano corrigido (de quem é cada parte) e completado com o que já tinha sido elaborado antes e falta terminar (46 assuntos abertos na memória dos planos)"
-  },
-  {
-   "t": 1797399954.780341,
-   "r": "o plano inteiro guardado: work/esbocos/mapa-unico/PLANO.md (propostas do dono, ordem de trabalho, defeitos, o que falta organizar) + lista viva + memória dos planos"
   }
  ],
  "leu": 1797434443.0901537,

@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Stella estudando: imagens paradas das cenas dos robôs (Flow) | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
@@ -364,6 +363,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 12:50 — TRACO: Stella estudando: quatro imagens paradas (calculadora, Bíblia, desenho, leitura com o dedo) geradas no Flow; vídeos esperam créditos
 - 16/12 11:52 — TRACO: a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
@@ -378,7 +378,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 03:02 — TRACO: mapa vivo da v733 conferido no PC (105 lugares, 439 botões); plantão não repete mais o aviso dos pedidos antigos; plano: 'o objetivo' e a Visão como peça
 - 16/12 03:00 — TRACO: o plano remontado em volta da visão do dono (um pedido, um olho à vista, a entrega no chat): work/esbocos/mapa-unico/PLANO.md
 - 16/12 02:48 — TRACO: plano corrigido (de quem é cada parte) e completado com o que já tinha sido elaborado antes e falta terminar (46 assuntos abertos na memória dos planos)
-- 16/12 02:45 — TRACO: o plano inteiro guardado: work/esbocos/mapa-unico/PLANO.md (propostas do dono, ordem de trabalho, defeitos, o que falta organizar) + lista viva + memória dos planos
 - 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
 - 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
