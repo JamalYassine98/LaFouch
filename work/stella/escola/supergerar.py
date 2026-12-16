@@ -567,11 +567,11 @@ def _vocab_lingua(colheita):
 
 
 def gerar_lingua(n, colheita, provas=(), semente=1, livro=''):
-    """CAMADA 1: a frase é em português ou em espanhol? 30% limpa · 40% suja (abreviação, letra, sem acento) · 15% curta (3–5 palavras) · 15% MISTURA (começo de uma língua, fim da outra; vale a língua da maioria das palavras distintivas, empate fica de fora). Rótulo da colheita conferido pelo vocabulário: frase cujo rótulo contradiz as palavras sai."""
+    """CAMADA 1 (dono 16/12 03:11): o SITE tem seletor de idioma, então a conversa começa na língua do seletor e só muda quando o cliente escreve claramente em outra. 60% a fala é na língua do seletor (limpa ou suja) · 25% o cliente MUDA (≥2 palavras só da outra língua e nenhuma da do seletor; limpa ou suja) · 15% frase curta SEM sinal (nenhuma palavra distintiva) → fica a língua do seletor. Rótulo da colheita conferido pelo vocabulário."""
     import glob, json, os
     R = random.Random(semente); PT, ES = _vocab_lingua(colheita); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
     cont = lambda s: (sum(w in PT for w in tok(s)), sum(w in ES for w in tok(s)))
-    lim = {'pt': [], 'es': []}
+    lim = {'pt': [], 'es': []}; neutra = ['ok', 'OK', 'ok ok', 'oi', 'Luna', 'Lana', 'Luna?', 'Lana!', 'jajaja', 'kkkkk', 'haha', 'hmm', 'ah', 'uhum', 'ok Luna', 'ok Lana', '???', '!!!', '10', '25 mil', 'Argus', 'Semp, Titan', 'jaja', 'k', 'ok!', 'Lana ok', 'Luna jaja', '👍', '1', '2 y 3'][:-1]
     for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
         for l in open(f, encoding='utf-8'):
             try: r = json.loads(l)
@@ -580,19 +580,16 @@ def gerar_lingua(n, colheita, provas=(), semente=1, livro=''):
             if L not in lim or r.get('para') not in ('cliente', 'todos'): continue
             for j in r.get('jeitos') or []:
                 j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+                if '{' in j: continue
                 a, b = cont(j)
-                if len(j.split()) >= 3 and '{' not in j and ((L == 'pt' and a > b) or (L == 'es' and b > a)): lim[L].append(j)
-    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+                if len(j.split()) >= 3 and ((L == 'pt' and a >= 2 and b == 0) or (L == 'es' and b >= 2 and a == 0)): lim[L].append(j)
+    nome = {'pt': 'português', 'es': 'espanhol'}; norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
-        L = R.choice(['pt', 'es']); x = R.random(); j = R.choice(lim[L]); molde = 'limpa'
-        if x < .4: j, _ = _real_ruido(j, L, R); molde = 'suja'
-        elif x < .55:
-            curtas = [t for t in lim[L] if len(t.split()) <= 5]; j = R.choice(curtas); molde = 'curta'
-        elif x < .7:
-            O = 'es' if L == 'pt' else 'pt'; p1 = R.choice(lim[L]).split(); p2 = R.choice(lim[O]).split(); k1 = max(2, len(p1) // 2); k2 = len(p2) // 2
-            j = ' '.join(p1[:k1] + p2[k2:]); a, b = cont(j); molde = 'mistura'
-            if abs(a - b) < 2: falhas += 1; continue
-            L = 'pt' if a > b else 'es'
-        if norm(j) in visto or norm(j) in usadas or (livro and norm(j) in norm(livro)): falhas += 1; continue
-        visto.add(norm(j)); saida.append({'frase': j, 'lingua': L, 'gabarito': {'lingua': 'português' if L == 'pt' else 'espanhol'}, 'molde': molde})
+        site = R.choice(['pt', 'es']); x = R.random()
+        if x < .6: j = R.choice(lim[site]); molde = 'igual'; esperado = site
+        elif x < .85: o = 'es' if site == 'pt' else 'pt'; j = R.choice(lim[o]); molde = 'muda'; esperado = o
+        else: j = R.choice(neutra); molde = 'sem-sinal'; esperado = site
+        if molde != 'sem-sinal' and R.random() < .45: j, _ = _real_ruido(j, 'pt' if molde == 'igual' and site == 'pt' or molde == 'muda' and site == 'es' else 'es', R)
+        if (norm(j) in visto and molde != 'sem-sinal') or norm(j) in usadas or (livro and molde != 'sem-sinal' and norm(j) in norm(livro)): falhas += 1; continue
+        visto.add(norm(j)); saida.append({'frase': 'Site em: %s\nFala: %s' % (nome[site], j), 'lingua': esperado, 'gabarito': {'lingua': nome[esperado]}, 'molde': molde})
     return saida
