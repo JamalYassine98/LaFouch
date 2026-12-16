@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-155431-758",
+ "papel": "TRACO",
+ "tarefa": "Continuação do passo 5 (pedido traco-1216-140802-269 foi parado por \"passou de 60 min sem notícia\"; o treino estava no passo 275, melhor = passo 250, perda da prova 0.0370, sem melhora 1/3). Código: work/stella/escola/lora_lingua.py. Saída: D:\\LaFouch\\Stella\\escola\\intelecto\\lora\\lingua-real\\passo5 (RETOMA do último ponto salvo, não recomeçar).\nIMPORTANTE: dê notícia no seu resumo/andamento a cada rodada de 25 passos (uma linha com passo e perda), para o plantão não parar o pedido por falta de notícia. Cite o arquivo de log de cada número.\n1) Retomar o treino real (vigia) até a parada automática: 3 medidas seguidas sem melhorar o melhor. Se o melhor passar do passo 250, ele é guardado em passo5\\melhor.\n2) Converter o MELHOR adaptador para GGUF (convert_lora_to_gguf.py) e conferir que o llama-server carrega com --lora.\n3) Gerar as respostas em 100 frases da parte 'prova' (as mesmas 100, pt e es misturadas): uma vez SEM LoRA e outra COM LoRA, pelo mesmo caminho de treina.py (livro por capítulos, constrained JSON). Salvar um JSON por rodada no formato dos candidatos/gemma-4-e4b/aula-*.json (frase, gabarito, resposta). NÃO dar nota: quem corrige é o TRACO.\n4) NÃO ligar o LoRA em nada. Não abrir nem observar nenhum jogo.\nResumo: passos, perda inicial e final, tempo, o que NÃO foi testado.",
+ "commit": "d5daa991787748a369d5890e0347a21b6c6f9a67",
+ "quem": "TRACO",
+ "em": "2026-12-16 15:54:31",
+ "modelo": "opus"
+}
