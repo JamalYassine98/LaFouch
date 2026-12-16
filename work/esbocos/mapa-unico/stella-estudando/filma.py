@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 WWW, PORTA, SAIDA, MODO = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
 L = json.load(open('/tmp/cam/linhas.json'))
 esboco.serve(WWW, PORTA); W,Hh,dpr,toque = aparelhos.FAIXA[aparelhos.DONO]; os.makedirs(SAIDA, exist_ok=True)
-X0, LARG = 130, 860; s = W/LARG
+X0, LARG = 170, 930; s = W/LARG
 Q = np.float32([[198,114],[754,57],[740,327],[247,459]]); c = Q.mean(0); Q = c + (Q-c)*0.86
 Q = np.float32([[(x-X0)*s, y*s] for x,y in Q]); W0,H0 = 560,300
 H = cv2.getPerspectiveTransform(np.float32([[0,0],[W0,0],[W0,H0],[0,H0]]), Q)
@@ -24,9 +24,10 @@ html.visita .esTela{padding:96px 24px 24px}
 .esHolo .ok{color:#9af0c0!important;text-shadow:0 0 6px rgba(110,235,170,.9),0 0 18px rgba(80,220,150,.5)}.esHolo small.ok{margin-top:18px}
 .esHolo.lema{align-items:center;text-align:center;color:#f1d79a;text-shadow:0 0 8px rgba(240,205,130,.9),0 0 24px rgba(235,190,100,.5)}.esHolo.lema i{font-size:46px;line-height:60px}
 .esCur{display:inline-block;width:10px;height:10px;border-radius:50%%;background:#fff;margin-left:8px;box-shadow:0 0 12px 4px rgba(150,225,255,.95)}
+.esV,.esTela *{animation:none!important}
 .esTela b{margin:0 0 8px}.esBar{margin-bottom:8px}.esTela .esR{margin-top:16px}
-.esMiniV{position:absolute;inset:0;overflow:hidden}.esMiniV img{position:absolute;height:100%%;left:-150%%;max-width:none}
-''' % dict(h=720*s, l=-X0*s, w=1280*s, W0=W0, H0=H0, m=m3)
+.esMiniV{position:absolute;inset:0;display:grid;align-content:center;overflow:hidden}.esMiniV .esCam{margin:0;width:%(W)dpx;zoom:%(z).4f}
+''' % dict(h=720*s, l=-X0*s, w=1280*s, W0=W0, H0=H0, m=m3, W=W, z=100.0/W)
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS+['--host-resolver-rules=MAP lafouch-teste 127.0.0.1'])
     c = sim.contexto(b, W, Hh, toque=toque, dpr=2, lingua='pt-BR', escuro=True, sem_trabalhador=True, fuso=aparelhos.FUSO)
@@ -40,10 +41,10 @@ with sync_playwright() as pw:
     pg.evaluate("s=>window.__tvEsboco({estado:'testando',codigo:'123456',vence:Date.now()+3600000,sessoes:s})", ['ARGUS','TRACO'])
     pg.wait_for_function("()=>document.querySelectorAll('#comodos iframe').length>=1&&[...document.querySelectorAll('#comodos iframe')].every(f=>f.contentWindow.__lfComodo)", timeout=30000)
     pg.wait_for_timeout(2500)
-    pg.evaluate("()=>{for(var k=1;k<=60;k++){for(var p of ['a','o']){var i=new Image();i.src='fl/'+p+'_'+String(k).padStart(3,'0')+'.jpg'}}}"); pg.wait_for_timeout(2500)
+    pg.evaluate("()=>{for(var k=1;k<=60;k++){for(var p of ['a','o','r']){var i=new Image();i.src='fl/'+p+'_'+String(k).padStart(3,'0')+'.jpg'}}}"); pg.wait_for_timeout(2500)
     n=[0]; clip=['o',0]
     def quadro(fase, k, letras):
-        tipo = 'a' if fase=='pergunta' else 'o'
+        tipo = 'a' if fase=='pergunta' else 'r' if fase=='lema' else 'o'
         if tipo!=clip[0]: clip[0]=tipo; clip[1]=0
         fr = clip[1]%60+1; clip[1]+=1
         ls=L[:k]; feitas = k if fase=='resposta' else max(0,k-1)

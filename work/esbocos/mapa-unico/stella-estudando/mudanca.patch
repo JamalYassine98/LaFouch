@@ -1,5 +1,5 @@
 --- www/app.js	2026-12-16 07:56:59.177569071 -0300
-+++ /tmp/cam/est/app.js	2026-12-16 11:26:54.401374114 -0300
++++ /tmp/cam/est/app.js	2026-12-16 12:04:49.652426717 -0300
 @@ -24250,6 +24250,7 @@
      if (p) return { e: 'chamado', p: p, diz: 'chamando' };
      var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
@@ -25,7 +25,7 @@
 +    return '<span class="esHolo"><small>O cliente escreveu</small><i>' + esc(u.f.slice(0, e.letras)) + (e.letras < u.f.length ? '<b class="esCur"></b>' : '') + '</i>' +
 +      (e.fase === 'resposta' && !u.c ? '<small class="ok">O certo</small><i class="ok">' + esc(u.g) + '</i>' : '') + '</span>';
 +  }
-+  function olhoEstudoMini(e) { return '<span class="esMiniV"><img alt="" src="' + e.quadro + '"></span>'; }
++  function olhoEstudoMini(e) { return '<span class="esMiniV"><span class="esCam"><img alt="" src="' + e.quadro + '">' + olhoEstudoHolo(e) + '</span></span>'; }   // a câmera pequena = a MESMA cena, com o painel e o texto (correção do dono 16/12 11:39)
 +  function olhoEstudoTela(e) {
 +    var u = olhoEstudoUlt(e), fim = e.fase === 'resposta';
 +    return '<span class="esTela"><small class="esLema">S.T.E.L.L.A · Señor, Tú Eres La Luz. Amén.</small><span class="esCam"><img alt="" src="' + e.quadro + '">' + olhoEstudoHolo(e) + '</span>' +
