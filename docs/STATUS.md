@@ -20,7 +20,6 @@
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
 | ESBOCO | escola: fase 1, camada lingua real | work/stella/escola/supergerar.py |
-| TRACO | estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem | — |
 
 ## Fila
 
@@ -363,6 +362,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 02:06 — TRACO: estudo: o passeio do mapa vivo como ferramenta do Argus, sem pensar, no PC e na nuvem — proposta ao dono
 - 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
 - 16/12 01:59 — TRACO: estudo: o mapa vivo está vazio porque o passeio é pedido ao Argus no PC e para sempre na permissão (git worktree) — causa achada, conserto a propor
 - 16/12 01:48 — TRACO: nomes dos olhos por dentro: feito de uma vez (main + app v733), regras e funções do teste publicadas pelo Argus no PC, provado no celular do dono na mesa
@@ -373,7 +373,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 00:07 — TRACO: Nomes dos olhos: a troca pronta em dois ramos à parte (main 646 nomes/92 arquivos → 0; app 43/12 → 0), sem apelidos, com o estado vivo do status; provas iguais antes e depois. Falta: a lista num lugar só, os dados do banco, o texto corrido e a virada
 - 15/12 23:52 — TRACO: Nomes dos olhos por dentro: a troca feita no ramo nomes-dos-olhos (694 nomes em 94 arquivos vivos → 0; provas da nuvem e do status iguais); o main não mudou. Falta: o app, o estado vivo do status, a lista num lugar só, os dados do banco — work/esbocos/cracha-unico/PLANO-NOMES.md
 - 15/12 23:36 — TRACO: Nomes dos olhos por dentro: estudo e plano guardados (work/esbocos/cracha-unico/PLANO-NOMES.md e INVENTARIO-NOMES.md); nada mexido no que funciona. A troca será num ramo à parte e entra no main com as sessões paradas
-- 15/12 23:26 — TRACO: A mesa em segundo plano provada no celular do dono com a tela apagada (v731 + APK 731): 6 ordens em 3 min, serviço ligado
 - 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
