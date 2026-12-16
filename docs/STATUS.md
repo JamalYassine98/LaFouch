@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | livro por capitulos lingua real | work/stella/escola/treina.py, work/stella/escola/intelecto/base/lingua-real/01-escrever-do-jeito-certo.json |
 
 ## Fila
 
@@ -362,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 08:02 — TRACO: a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular
 - 16/12 07:30 — TRACO: plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
@@ -386,4 +386,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 04:24 — OFICINA: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
 - 08/12 04:17 — OBRA: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
 - 08/12 04:11 — COFRE: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
-- 08/12 04:06 — OBRA: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
