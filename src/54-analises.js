@@ -266,7 +266,7 @@
       '</div>'
     );
   }
-  // Perdas e sobras das contagens de estoque (30 dias): mora na tela Contar o estoque (ESBOCO 22/11; antes no Giro)
+  // Perdas e sobras das contagens de estoque (30 dias): mora na tela Contar o estoque (TRACO 22/11; antes no Giro)
   function perdasContagemHtml() {
     var html = '';
     var ct = S.contagens.filter(function (x) {

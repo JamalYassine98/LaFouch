@@ -22,7 +22,7 @@
       var e = new Error(String(m)); e.recusa = { codigo: r.status, motivo: String(m).split(':')[0].trim().slice(0, 60) }; throw e;
     });
   }
-  // a frase que o dono vê (e manda à ESBOCO): sem rede → "Sem internet…"; recusa → "A nuvem de teste recusou: <motivo> (<código>)"
+  // a frase que o dono vê (e manda à TRACO): sem rede → "Sem internet…"; recusa → "A nuvem de teste recusou: <motivo> (<código>)"
   function relMotivo(e, oQue) {
     if (e && e.recusa) return 'A nuvem de teste recusou: ' + e.recusa.motivo + ' (' + e.recusa.codigo + ').';
     return 'Sem internet: ' + oQue + '. Tente de novo.';

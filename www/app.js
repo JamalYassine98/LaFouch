@@ -56,12 +56,12 @@
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
   // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
-  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela) e "Ideias", o apelido antigo
-  // do Traço (o mesmo da casa da Stella: casa.APELIDOS). Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
+  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela).
+  // Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
   var CHAT_SESSAO = null;
   function chatSessoes() {
     if (!CHAT_SESSAO) {
-      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO', ideias: 'ESBOCO' };
+      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO' };
       SA_NOMES.forEach(function (x) { var d = chatSemAcento(x[0]); if (!Object.prototype.hasOwnProperty.call(CHAT_SESSAO, d)) CHAT_SESSAO[d] = x[0]; CHAT_SESSAO[chatSemAcento(x[1])] = x[0]; });
     }
     return CHAT_SESSAO;
@@ -197,7 +197,7 @@
   }
   // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
   // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
-  // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
+  // ("a OBRA está trabalhando nisso") → o resumo de cada uma (e "esperando a OBRA conferir" quando mexeu em código: só entra no projeto
   // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
   // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
@@ -813,7 +813,7 @@
       return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
-        // (o andamento que o robô escreve: "chamando a ESBOCO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+        // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
         (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
@@ -1123,7 +1123,7 @@
       var e = new Error(String(m)); e.recusa = { codigo: r.status, motivo: String(m).split(':')[0].trim().slice(0, 60) }; throw e;
     });
   }
-  // a frase que o dono vê (e manda à ESBOCO): sem rede → "Sem internet…"; recusa → "A nuvem de teste recusou: <motivo> (<código>)"
+  // a frase que o dono vê (e manda à TRACO): sem rede → "Sem internet…"; recusa → "A nuvem de teste recusou: <motivo> (<código>)"
   function relMotivo(e, oQue) {
     if (e && e.recusa) return 'A nuvem de teste recusou: ' + e.recusa.motivo + ' (' + e.recusa.codigo + ').';
     return 'Sem internet: ' + oQue + '. Tente de novo.';
@@ -1339,7 +1339,7 @@
     if (/#test/.test(location.hash)) window.__rel = { envia: envia, anel: function () { return ANEL.slice(); }, pacote: pacote, travou: travou, sync: function (i, d, s) { gravSync(i, d, s); } };
   }
   relLiga();
-  // ===== TESTE AO VIVO NO CELULAR (esboço ESBOCO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
+  // ===== TESTE AO VIVO NO CELULAR (esboço TRACO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
   // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
   // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
@@ -1811,7 +1811,7 @@
       if (cod !== TV.codigo) return;
       var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
       if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
-      // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+      // quem está na mesa = quem entrou pela porta da sala (sessoes: {TRACO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
       cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo
@@ -12963,7 +12963,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       '</div>'
     );
   }
-  // Perdas e sobras das contagens de estoque (30 dias): mora na tela Contar o estoque (ESBOCO 22/11; antes no Giro)
+  // Perdas e sobras das contagens de estoque (30 dias): mora na tela Contar o estoque (TRACO 22/11; antes no Giro)
   function perdasContagemHtml() {
     var html = '';
     var ct = S.contagens.filter(function (x) {
@@ -23930,7 +23930,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return Date.now() - x.ts < 60 * DAY;
     }).slice(0, 60);
   }
-  // ESBOÇO Mesa da S.T.E.L.L.A (ESBOCO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
+  // ESBOÇO Mesa da S.T.E.L.L.A (TRACO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
   // onde cada robô senta com os assuntos dele e o dono decide. Uma lista só (notifAgora), separada por quem é dono do assunto.
   var JANELA = { temaVer: 1 }; // o que abre janela (tarefa/ler) não leva "›" — regra 16
   function ehAviso(i) { return i.id === 'novo' || i.id === 'upd'; } // aconteceu (pedido novo, atualização pronta) → Notificações
@@ -23969,7 +23969,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     S.notifs.forEach(function (x) { x.lida = true; });
   };
 
-  // ESBOÇO v2 (ESBOCO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
+  // ESBOÇO v2 (TRACO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
   // todos e uma linha só "Todas as pendências ⌄" (fechada; os urgentes aparecem nela em vermelho e o assento de quem cuida acende).
   // Tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA"): as pendências do setor (112a). A conversa, as Lições, o Caderno
   // e as Aulas são a 112b: só quando a S.T.E.L.L.A virar IA.
@@ -23994,13 +23994,13 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // o que o Argus e a Elia têm para a mesa hoje (dados de verdade do app; nada inventado)
   // OS CASOS DO GRAVADOR (esboço 06/12, work/esbocos/gravador): cada erro que o app mandou sozinho, lido pelo Argus — repetidos juntos
   // num caso, com a contagem e a causa provável. Chegam da nuvem de teste em S.argCasos (a parte da NUVEM); grave = urgente.
-  // o aviso sem contagem (as cotas das máquinas, cotas.py — ESBOCO 06/12 10:10) é linha simples, sem tela de caso
+  // o aviso sem contagem (as cotas das máquinas, cotas.py — TRACO 06/12 10:10) é linha simples, sem tela de caso
   function casoLinha(c) {
     var L = { t: c.titulo, s: c.sub || '', urg: !!c.grave, c: c.grave ? 'var(--bad)' : 'var(--warn)' };
     if (c.vezes) { L.s = c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde; L.act = 'argCaso'; L.id = c.id; }
     return L;
   }
-  // OS CASOS NA NUVEM (ESBOCO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
+  // OS CASOS NA NUVEM (TRACO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
   // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
   // como a Sala lê o stellaArgus (89b): só no canal com a Central (a nuvem de teste) e com o login do dono, ao abrir a Stella, a
   // Central, um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
@@ -24222,10 +24222,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
   // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
   // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
-  var SA_NOMES = [['ESBOCO', 'Traço'], ['APP', 'Obra'], ['SITE', 'Vitrine'], ['NUVEM', 'Cofre'], ['PC', 'Oficina'], ['RETRATOS', 'Retratos'], ['IDEIAS', 'Arauto'], ['AJUDANTE', 'Atalho']];
+  var SA_NOMES = [['TRACO', 'Traço'], ['OBRA', 'Obra'], ['VITRINE', 'Vitrine'], ['COFRE', 'Cofre'], ['OFICINA', 'Oficina'], ['RETRATOS', 'Retratos'], ['ARAUTO', 'Arauto'], ['ATALHO', 'Atalho']];
   // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa);
   // o Atalho só lê e responde curto: tem câmera no escritório, nunca senta à mesa (o mesmo da casa da Stella: casa.FORA_DA_MESA)
-  var SA_FORA_DA_MESA = ['AJUDANTE'];
+  var SA_FORA_DA_MESA = ['ATALHO'];
   function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }).filter(function (id) { return SA_FORA_DA_MESA.indexOf(id) < 0; }); }
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
@@ -32635,7 +32635,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     );
     hi.style.margin = '0';
     c.appendChild(hi);
-    // o resultado das contagens dos últimos 30 dias (veio do Giro, ESBOCO 22/11): abre no lugar
+    // o resultado das contagens dos últimos 30 dias (veio do Giro, TRACO 22/11): abre no lugar
     var pc = perdasContagemHtml(), nct = S.contagens.filter(function (x) { return Date.now() - x.ts <= 30 * DAY; }).length;
     if (pc) {
       var pd = mk('div', 'fxG');
@@ -38527,7 +38527,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     jn.innerHTML = '<div class="ljPuxa" aria-hidden="true"></div>' + (o.titulo ? '<div class="ljHd"><b>' + esc(o.titulo) + '</b>' + (o.extra || '') + '</div>' : '') + '<div class="ljCorpo"></div>';
     document.body.appendChild(bk);
     document.body.appendChild(jn);
-    // o aviso curto de uma janela não passa para a próxima (conferência ESBOCO 22/11)
+    // o aviso curto de uma janela não passa para a próxima (conferência TRACO 22/11)
     var ta = $('lfToast');
     if (ta) { clearTimeout(lfToast.t); ta.classList.remove('on'); }
     var corpo = jn.querySelector('.ljCorpo'),
@@ -43295,11 +43295,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // a visita (o cômodo dela na tela inteira).
   // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
   // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
-  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como ESBOCO e
+  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como TRACO e
   // ocupava a do olho Traço ("tecnicamente traço é o Argus, você não é ele")
   var REU_CADEIRAS = ['ARGUS'].concat(saDaMesa(), ['CLAUDINHO']).map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { APP: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { OBRA: { faz, tela, foto } } } (da nuvem de testes)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.
@@ -55853,7 +55853,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       var k = nvChave(), P = S.nvP, m = S._nvModo;
       S._nvModo = 0;
       // as Notificações (o sino) ficam POR CIMA do lugar onde se estava: guardam a pilha de lá para o voltar (e o sino de novo) voltarem
-      // ao mesmo lugar (ESBOCO 06/12: da Reunião, o voltar ia para o Início)
+      // ao mesmo lugar (TRACO 06/12: da Reunião, o voltar ia para o Início)
       if (k === 'notif') { if (P.length) S.nvNotifDe = P.slice(); S.nvP = []; return; }
       if (k === 'inicio') { S.nvP = []; S.nvNotifDe = null; return; }
       if (P[P.length - 1] === k) return;

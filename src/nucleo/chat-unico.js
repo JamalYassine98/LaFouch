@@ -11,12 +11,12 @@
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
   // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
-  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela) e "Ideias", o apelido antigo
-  // do Traço (o mesmo da casa da Stella: casa.APELIDOS). Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
+  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela).
+  // Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
   var CHAT_SESSAO = null;
   function chatSessoes() {
     if (!CHAT_SESSAO) {
-      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO', ideias: 'ESBOCO' };
+      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO' };
       SA_NOMES.forEach(function (x) { var d = chatSemAcento(x[0]); if (!Object.prototype.hasOwnProperty.call(CHAT_SESSAO, d)) CHAT_SESSAO[d] = x[0]; CHAT_SESSAO[chatSemAcento(x[1])] = x[0]; });
     }
     return CHAT_SESSAO;
@@ -152,7 +152,7 @@
   }
   // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
   // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
-  // ("a APP está trabalhando nisso") → o resumo de cada uma (e "esperando a APP conferir" quando mexeu em código: só entra no projeto
+  // ("a OBRA está trabalhando nisso") → o resumo de cada uma (e "esperando a OBRA conferir" quando mexeu em código: só entra no projeto
   // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
   // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
