@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| ESBOCO | nomes dos olhos: tirar os nomes antigos de vez (sem apelido) e seguir pelo estado vivo do status — no ramo nomes-dos-olhos | tools/status.py |
 
 ## Fila
 
@@ -361,6 +360,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 00:07 — ESBOCO: Nomes dos olhos: a troca pronta em dois ramos à parte (main 646 nomes/92 arquivos → 0; app 43/12 → 0), sem apelidos, com o estado vivo do status; provas iguais antes e depois. Falta: a lista num lugar só, os dados do banco, o texto corrido e a virada
 - 15/12 23:52 — ESBOCO: Nomes dos olhos por dentro: a troca feita no ramo nomes-dos-olhos (694 nomes em 94 arquivos vivos → 0; provas da nuvem e do status iguais); o main não mudou. Falta: o app, o estado vivo do status, a lista num lugar só, os dados do banco — work/esbocos/cracha-unico/PLANO-NOMES.md
 - 15/12 23:36 — ESBOCO: Nomes dos olhos por dentro: estudo e plano guardados (work/esbocos/cracha-unico/PLANO-NOMES.md e INVENTARIO-NOMES.md); nada mexido no que funciona. A troca será num ramo à parte e entra no main com as sessões paradas
 - 15/12 23:26 — ESBOCO: A mesa em segundo plano provada no celular do dono com a tela apagada (v731 + APK 731): 6 ordens em 3 min, serviço ligado
@@ -370,7 +370,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 15/12 22:57 — ESBOCO: Aprovados pelo dono 15/12 noite: troca dos nomes dos olhos por dentro (próximo trabalho) e um crachá só (depois). Guardados na lista viva e nos planos; inventário dos nomes vivos em work/esbocos/cracha-unico/INVENTARIO-NOMES.md. Nada mexido na mesa ainda
 - 15/12 22:49 — ESBOCO: Estudo do crachá único guardado (work/esbocos/cracha-unico/ESTUDO.md): recomenda um crachá só para os robôs; espera o dono. APK 730 instalado pelo dono: o app respondeu às ordens às 22:47–22:48 (v730)
 - 15/12 22:41 — ESBOCO: APK do Teste 730 (com o serviço de segundo plano LfMesa) anunciado no canal às 22:41 — a 3ª montagem passou; falta o dono instalar e o teste do segundo plano. Chat avisado (v730) provado no celular do dono 22:26
-- 15/12 18:19 — ESBOCO: Argus avisado, parte 1: no PC a escuta ao vivo dos pedidos ligou (ponte.log 18:12:17) e a ponte só busca com aviso. Chat sem relógio: v730 publicada no Teste (falta provar no celular do dono). APK: canal segue no 715 depois da 2ª montagem
 - 12/12 18:39 — NUVEM: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
 - 08/12 13:03 — PC: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
 - 08/12 11:35 — NUVEM: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
