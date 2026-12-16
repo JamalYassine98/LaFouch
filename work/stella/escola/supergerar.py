@@ -379,7 +379,7 @@ def _carrega(colheita):
             if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
     return rows
 
-def gerar_montar(n, colheita, provas=(), semente=1):
+def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
     R = random.Random(semente); rows = _carrega(colheita); visto = set(); saida = []
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}
     N = lambda: str(R.randint(1000, 9999)); M = lambda: R.choice(_MOD); P = lambda: R.choice(NOMES)
@@ -421,6 +421,10 @@ def gerar_montar(n, colheita, provas=(), semente=1):
             slugs = [slug]; quer = ['p' if tipo == 'pergunta' else 'r']
             if cump and _CUMP_SIT[cump] in rows: slugs = [_CUMP_SIT[cump], slug]; quer = ['r', quer[0]]
             else: cump = None
+        if dificil:   # MAIS DIFÍCIL (dono 15/12 22:25): chamar a robô pelo nome, enrolar, pedido com cortesia ou pressa; e uma situação a mais na memória que NÃO é a do pedido (ele tem de ignorar)
+            f = (R.choice(['Luna, ', 'Lana, ', 'oi, ', 'desculpa, ', 'então, ', '', '']) + f).strip() if not cump else f
+            f = f + R.choice(['', '', ', por favor', ', se puder', ' hoje mesmo', ', estou com pressa'])
+            if tipo != 'subir': slugs = slugs + [R.choice([x for x in outros if x not in slugs])]; quer = list(quer) + [None]
         fala = (cump + '… ' if cump else '') + f
         return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + (_VAZIA if tipo == 'subir' else memoria(slugs, quer)), tipo
     falhas = 0

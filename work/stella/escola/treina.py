@@ -414,7 +414,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     elif super_n and materia == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_montar(super_n, COLHEITA, provas, semente=int(time.time()) % 100000)]; log('o super teste (montar a fala): %d conversas' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_montar(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (montar a fala): %d conversas' % len(prova))
     elif super_n:
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
