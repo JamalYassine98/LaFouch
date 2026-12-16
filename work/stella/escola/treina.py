@@ -418,7 +418,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     elif super_n and materia == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da colheita da Lulinet; gabarito (número da situação, 0 = nenhuma) certo por construção
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (situação): %d frases' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(os.environ.get('SEMENTE') or int(time.time()) % 100000), livro=livro, pistas=int(os.environ.get('PISTAS') or 0))]; log('o super teste (situação): %d frases · semente %s · pistas %s' % (len(prova), os.environ.get('SEMENTE') or 'do relógio', os.environ.get('PISTAS') or 0))   # SEMENTE fixa = as mesmas frases; PISTAS=N = até N jeitos reais por candidata (0 = como antes)
     elif super_n and materia == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
