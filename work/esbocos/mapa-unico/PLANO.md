@@ -139,3 +139,9 @@ Para ler as palavras: `planos.py falas "<assunto>"`.
 9. **Retrato e Traço** (02:40): Traço = como o app ficaria com a proposta; Retrato = como o app era antes da proposta; na conferência o Argus sabe exatamente o que está diferente do proposto e corrige. Fotos e vídeos de proposta ficam na aba de Pendências. (02:44: o dono diz que pode ter confundido — até agora não entendeu o que o Retrato faz em relação ao esboço que ele propõe; por isso propõe tudo isto.)
 10. **Ver como cada olho trabalha** (02:44): proposta nova, a elaborar mais tarde.
 11. **O objetivo inteiro** (02:55–02:59): um pedido ao Argus → o olho trabalha à vista → a entrega no chat; o que se vê diz quem trabalha (ver a implementação no app = ver o Obra). "Finalmente você entendeu PERFEITAMENTE o plano… montar no nosso plano atual, bem elaborado. E organizado."
+
+## 9 · Andamento
+
+- **16/12 07:19 — o dono: "só continue os planos"; a peça "o Argus escolher o olho sozinho" espera o Intelecto melhorado, que ele passa na vez dela.**
+- **Passo 1 (a tela de cada olho), parte A — FEITA, v734 no Teste (16/12 07:30):** a tela do cômodo acompanha a tela cheia do dono (`telaCheia`, um lugar só com o tamanho do teclado). NÃO conferida no celular dele: a mesa 630546 não respondeu às 07:35.
+- **Passo 1, parte B — a fazer:** uma câmera só. Lido em `89a-sala-argus.js` (`olhoEstado`/`olhoCartao`): a câmera tem 4 estados — mesa e obra (o cômodo), pc (o vídeo do aparelho no PC, ou uma frase), conf (o vídeo, ou a FOTO da última rodada). A print do Retratos (borrada, 5.86.22) é, pela leitura do código, a foto de reserva de uma rodada antiga — NÃO conferido nos dados. O rótulo do ponteiro em cima da barra de baixo muda tela: espera a palavra do dono.
