@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Atualizar o circuito: os dois ouvidos (o que mede a voz é da voz) e o Intelecto maior na conversa",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito.html",
-  "work/esbocos/sessoes-potenciadas/circuito.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797463891.16713,
+   "r": "Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py."
+  },
   {
    "t": 1797463206.005272,
    "r": "Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor fora da conversa. Falta a frase real do dono na mesa; partes 3–5."
@@ -42,10 +42,6 @@
   {
    "t": 1797457261.6908622,
    "r": "Estudo: como a escola conta a aula ao app (DADOS-AO-VIVO.md) — esperando o dono"
-  },
-  {
-   "t": 1797457094.6099527,
-   "r": "Aprovação guardada (mapa, lista viva, Fila, planos): Central Stella = só a Stella, numa tela"
   }
  ],
  "leu": 1797463817.2790923,
