@@ -276,6 +276,7 @@
 - [esboço] proposta (16/12/2026 09:49 · dono) “Ah sim mas também gostei dos estudos dela, ver o que ela escreveu e o que é a pergunta do professor, como você mostrou no video. Quero video dessa cena [esboço: work/esbocos/mapa-unico/stella-estudando-cena.mp4]”
 - [ideia] proposta (16/12/2026 09:52 · dono) “Quase lá, e se melhoramos os desenhos? Se quiser podemos fazer no google flow [sobre o esboço stella-estudando-cena.mp4]”
 - [esboço] proposta (16/12/2026 10:01 · dono) “Pode abrir eu te dou autorização / Abre de novo eu te dei os acessos [abrir o Google Flow no navegador do Claude no PC, conta dele; geradas 2 imagens do professor-monitor com o quadro vazio, 0 créditos (59 antes e depois), projeto do Flow 22484ea6-c2cb-415a-af9e-34bd7466b73b]”
+- [esboço] proposta (16/12/2026 10:04 · dono) “A stella mesmo, mas eu pensava algo mais carismático [quem estuda é a própria Stella, figura nova; geradas no Flow 2 opções carismáticas (professor-monitor de óculos + a Stella estrela), 0 créditos, projeto 22484ea6]”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
