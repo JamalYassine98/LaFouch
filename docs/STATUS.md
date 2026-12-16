@@ -336,6 +336,7 @@
 - para **COFRE**: Vigia 15/12 03:59: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-14: sem contagem 
 - para **COFRE**: Vigia 16/12 01:31: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
 - para **COFRE**: Vigia 16/12 16:37: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
+- para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
 - para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
 - para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
