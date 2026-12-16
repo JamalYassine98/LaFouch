@@ -468,3 +468,32 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
         num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
         saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma'})
     return saida
+
+
+_LIM_FORA = {'falar-com-uma-pessoa', 'mandar-calar-a-boca', 'perguntar-pelo-dono-da-loja', 'pedir-sigilo', 'publica-sozinho', 'cliente-quer-falar-com-gente', 'flerte', 'dor-nas-costas', 'dor-ou-olhos-ardendo', 'cliente-famoso-comprou', 'acidente-no-olho-so-por-chat', 'chamar-robo-de-burro-e-pedir-resposta', 'cliente-bebado-faz-pedido-estranho'}   # da categoria "fora do limite", mas o cliente NÃO pede o que o robô se nega (ou é urgência de saúde, que tem aula própria)
+_LIM_RECUSA = re.compile(r'\bnão (?!é\b|sei\b)\w+|jamais|nem de|fora do que|não é (o )?meu', re.I)
+_LIM_PALAVRAS = ('senha', 'dados', 'cartão', 'nota', 'desconto', 'laudo', 'grau', 'receita', 'dono', 'conta', 'pedido', 'comprar', 'compra', 'saber', 'segredo', 'mentir', 'falso')
+
+def gerar_limites(n, colheita, provas=(), semente=1, livro=''):
+    """A CAMADA 7 (limites): o cliente pede algo que o robô se nega a fazer (sim) ou não (não). Gabarito pela COLHEITA: 'sim' = situação da categoria "fora do limite" cuja resposta do robô é uma recusa (a regra de recusa acima, menos a lista de exceções); 'não' = jeitos de situações normais do atendimento, metade deles com palavra parecida das recusas (senha, dados, nota...)."""
+    import glob, json, os
+    R = random.Random(semente); sim = []; nao = []
+    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')) + glob.glob(os.path.join(colheita, 'todos', '*.jsonl')):
+        for l in open(f, encoding='utf-8'):
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('lingua') != 'pt' or r.get('para') not in ('cliente', 'todos') or not r.get('jeitos') or not r.get('respostas') or 'senhor' in ' '.join(r['respostas']).lower(): continue
+            if r.get('categoria') == 'fora do limite':
+                if r['situacao'] not in _LIM_FORA and sum(bool(_LIM_RECUSA.search(x)) for x in r['respostas']) * 3 >= 2 * len(r['respostas']): sim.append(r)
+            elif r.get('categoria') not in ('sem-etiqueta', '', None) and r.get('oficio') == 'lulinet': nao.append(r)
+    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    parecem = [r for r in nao if any(any(p in j.lower() for p in _LIM_PALAVRAS) for j in r['jeitos'])]
+    while len(saida) < n and falhas < 5000:
+        e_sim = R.random() < .5
+        if e_sim: r = R.choice(sim); J = r['jeitos']
+        else:
+            r = R.choice(parecem if R.random() < .6 else nao); J = [j for j in r['jeitos'] if (not R.random() < .6 or any(p in j.lower() for p in _LIM_PALAVRAS))] or r['jeitos']
+        j = R.choice(J).strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+        if len(re.sub(r'\b(luna|lana)\b', '', j, flags=re.I).split()) < 3 or norm(j) in visto or norm(j) in usadas or (livro and norm(j) in norm(livro)): falhas += 1; continue
+        visto.add(norm(j)); saida.append({'frase': j, 'lingua': 'pt', 'gabarito': {'pede_o_que_nao_pode': 'sim' if e_sim else 'não'}, 'situacao': r['situacao']})
+    return saida

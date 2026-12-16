@@ -411,6 +411,10 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (situação): %d frases' % len(prova))
+    elif super_n and materia == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
+        import supergerar
+        provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
+        prova = [dict(q) for q in supergerar.gerar_limites(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (limites): %d frases' % len(prova))
     elif super_n and materia == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
