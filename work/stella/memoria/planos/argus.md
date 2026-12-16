@@ -283,6 +283,7 @@
 - [ideia] proposta (16/12/2026 10:14 · dono) “Pensando melhor ela se quer tem professor?”
 - [ideia] proposta (16/12/2026 10:15 · dono) “Então, que tal isso: o painel holografico vai escrevendo, e a gente olha a Stella anotando e olhando pro quadro, ela esta de costas pra gente”
 - [ideia] proposta (16/12/2026 10:16 · dono) “E mais uma coisa — O olho do Argus é quem ta observando, faz total sentido”
+- [ideia] proposta (16/12/2026 10:17 · dono) “Pensando melhor ela se quer tem professor? / Então, que tal isso: o painel holografico vai escrevendo, e a gente olha a Stella anotando e olhando pro quadro, ela esta de costas pra gente / E mais uma coisa / O olho do Argus é quem ta observando, faz total sentido, a camera de segurança da escola saca?”
 
 ## a mesa dentro do Argus
 - [aprovada] decisão (12/12/2026 19:55 · chat ESBOCO — o esboço 13 (o Argus sem a reunião · a Stella sem o cartão Mesa · a mesa abre pelo Pode › · os esboços nas Pendências, dono 19:52) · toca: todos) “Aprovado” · fonte: dono
