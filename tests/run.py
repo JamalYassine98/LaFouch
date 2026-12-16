@@ -2459,14 +2459,14 @@ async def main():
             total += 1
             print(('  ok  ' if rel_ok else ' FALHA ') + 'gravador de bordo: nos dois canais o erro grave vai à nuvem de TESTE (nunca a loja) com o registro, no máximo 20 por hora, o mesmo caso só soma; o toque sem texto')
             if not rel_ok: falhas.append('gravador de bordo'); print('        veio', rel_veio)
-            # 06/12 (ESBOCO 09:04) · OS CASOS NA NUVEM: no Teste, com o login do dono, abrir a Central lê stellaPendencias e os casos do
+            # 06/12 (TRACO 09:04) · OS CASOS NA NUVEM: no Teste, com o login do dono, abrir a Central lê stellaPendencias e os casos do
             # Argus (robo 'argus') viram linhas na Central e a tela do caso; o oficial nunca lê (a Central é só do Teste)
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             pd_res = {}
             for host in ('lafouch-teste', 'localhost'):
                 ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block'); lidos = []
                 caso = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/caso-abc', 'fields': {k: {'stringValue': v} for k, v in
-                        {'robo': 'argus', 'titulo': 'Venda não salvou', 'sub': '3 vezes desde 10:02', 'vezes': '3', 'desde': '10:02', 'ultimo': '10:40', 'onde': 'Vender', 'caminho': 'x', 'causa': 'c', 'porque': 'p', 'aparelhos': 'a', 'quem': 'APP'}.items()}}
+                        {'robo': 'argus', 'titulo': 'Venda não salvou', 'sub': '3 vezes desde 10:02', 'vezes': '3', 'desde': '10:02', 'ultimo': '10:40', 'onde': 'Vender', 'caminho': 'x', 'causa': 'c', 'porque': 'p', 'aparelhos': 'a', 'quem': 'OBRA'}.items()}}
                 caso['fields']['grave'] = {'booleanValue': True}
                 cota = {'name': 'projects/lafouch-teste/databases/(default)/documents/stellaPendencias/cota-x', 'fields': {'robo': {'stringValue': 'argus'}, 'titulo': {'stringValue': 'Cota do Test Lab'}, 'sub': {'stringValue': '80% usado'}}}
                 async def pega(route, *_, lidos=lidos):
@@ -2487,7 +2487,7 @@ async def main():
             print(('  ok  ' if pd_ok else ' FALHA ') + 'casos na nuvem: no Teste a Central lê stellaPendencias do Argus (caso com contagem abre a tela do caso; aviso sem contagem, como a cota, é linha simples); o oficial não lê')
             if not pd_ok: falhas.append('casos na nuvem'); print('        veio', pd_res)
 
-            # 06/12 (ESBOCO 09:12) · O SINO POR CIMA: as Notificações ficam por cima do lugar onde se estava — o voltar do aparelho e o
+            # 06/12 (TRACO 09:12) · O SINO POR CIMA: as Notificações ficam por cima do lugar onde se estava — o voltar do aparelho e o
             # sino de novo voltam a ele (da Reunião ia para o Início); o nome do sino é "Notificações" (o título da tela, regra 17)
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
@@ -2537,7 +2537,7 @@ async def main():
             print(('  ok  ' if rl_ok else ' FALHA ') + 'o voltar volta ao mesmo ponto: "‹" e o voltar do aparelho devolvem a rolagem da tela; ir começa do topo')
             if not rl_ok: falhas.append('voltar ao mesmo ponto'); print('        veio', rl_res)
 
-            # 06/12 (dono 03/12 17:48, ESBOCO 06/12) · A SALA DO ARGUS sem os botões dos trabalhos: o que está rodando vai na linha dos
+            # 06/12 (dono 03/12 17:48, TRACO 06/12) · A SALA DO ARGUS sem os botões dos trabalhos: o que está rodando vai na linha dos
             # números; "Selo dado" só com o selo dado (o selo vem como { dado }); "AO VIVO" só com a rodada rodando
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             ctx_r = await bt.new_context(viewport={'width': 412, 'height': 900}, service_workers='block')
@@ -2612,16 +2612,16 @@ async def main():
             await ctx_r.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
             pr = await ctx_r.new_page(); er6 = []; pr.on('pageerror', lambda e: er6.append(str(e)))
             await pr.goto('http://lafouch-teste:%d/index.html#test' % PORTA); await pr.wait_for_function('window.__LF', timeout=15000); await pr.wait_for_timeout(600)
-            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('mesa'); }")
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, OBRA: { faz: 'na mesa', tela: 'Início' } } }); window.__tvEsboco({ estado: 'testando', codigo: '909128', vence: Date.now() + 3e6 }); window.__LF.setView('mesa'); }")
             await pr.wait_for_timeout(600)
             # a reunião única + a reunião nova (Fila 142/144): a mesa é a grade da sala de reunião da Stella e a câmera é só a VAGA do
             # cômodo (o cômodo ao vivo é o iframe da camada #comodos, que nunca sai do lugar — prova_comodos); a etiqueta diz a tela
             # nova; na visita, um desenho novo mantém o "‹" (é da navegação) e ele volta à sala de reunião
-            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Peças' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            await pr.evaluate("() => { window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Peças' }, OBRA: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
             np_reu = await pr.evaluate("() => document.querySelectorAll('#v-mesa .reuGrade .saMon .cmdVaga').length === 2")
             np_txt = await pr.evaluate("() => [...document.querySelectorAll('#v-mesa .reuGrade .saMon')].some(e => e.textContent.includes('Peças'))")
             await pr.evaluate("() => { const b = document.querySelector('[data-act=reuCam][data-id=ARGUS]'); b && b.click(); }"); await pr.wait_for_timeout(700)
-            await pr.evaluate("() => { window.__mk = [...document.querySelectorAll('#v-reucam .nvVs')]; window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, APP: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
+            await pr.evaluate("() => { window.__mk = [...document.querySelectorAll('#v-reucam .nvVs')]; window.__reuEsboco({ ate: '20:08', quem: { ARGUS: { faz: 'na mesa', tela: 'Ajustes' }, OBRA: { faz: 'na mesa', tela: 'Início' } } }); }"); await pr.wait_for_timeout(300)
             np_vis = await pr.evaluate("() => { const a = [...document.querySelectorAll('#v-reucam .nvVs')]; return a.length === 1 && a[0] === window.__mk[0] && !!document.querySelector('#v-reucam .saCam.cmdVaga'); }")
             await pr.evaluate("() => document.querySelector('#v-reucam .nvVs').click()"); await pr.wait_for_timeout(500)
             np_volta = await pr.evaluate("() => window.__LF.S.view")
@@ -5021,7 +5021,7 @@ async def main():
             if not ok: falhas.append('66 compras aprende'); print('        veio', got, semChave, pg.erros)
             await pg.close()
 
-            # Conferência ESBOCO 22/11 (v626–v631) + saída da tela Giro: lote de compra não é peça em Parados; o aviso curto não passa para a
+            # Conferência TRACO 22/11 (v626–v631) + saída da tela Giro: lote de compra não é peça em Parados; o aviso curto não passa para a
             # janela seguinte; vagas de Compras sem quebra (lfCabe) e graus em ordem crescente (lista e mensagem); sem foto = o quadro de pacote;
             # Giro saiu (Perdas e sobras na tela Contar o estoque; atalho antigo leva ao Inventário); vitrine da semana saiu.
             pg = await pagina(fam=True, tudo=False)
@@ -6337,7 +6337,7 @@ async def main():
             if not ok: falhas.append('lista sem excesso'); print('        veio', got, pg.erros)
             await pg.close()
 
-            # 24/11 · UM VOLTAR SÓ (work/s435/voltar/COMO-FAZER-VOLTAR.md; prova = voltar.py/voltar2.py da ESBOCO):
+            # 24/11 · UM VOLTAR SÓ (work/s435/voltar/COMO-FAZER-VOLTAR.md; prova = voltar.py/voltar2.py da TRACO):
             # os 3 jeitos (seta da tela, voltar do navegador/PWA, voltar do Android) dão a MESMA tela em cada passo;
             # o navegador não sai do app antes do Início; janela, Estúdio e peça aberta fecham no voltar (a tela de baixo fica).
             ONDE = "() => { const S = window.__LF.S; const v = document.querySelector('.view:not([hidden])'); const h = v && [...v.querySelectorAll('h1,h2')].find(e => e.getBoundingClientRect().height); const jan = [...document.querySelectorAll('.ljJn:not(.ljSai),.estOv,.lfa-ov:not(.sai)')].filter(e => e.getBoundingClientRect().height > 60).length; return [S.view, h ? h.textContent.trim().slice(0, 24) : '', (S.nvP || []).join('>'), jan, !!(S.vRef || (S.det && S.open))].join(' | '); }"

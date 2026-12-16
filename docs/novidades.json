@@ -1,7 +1,7 @@
 {
- "nome": "5.86.36",
+ "nome": "5.86.37",
  "notas": [
-  "Arrumação por dentro: a lista dos olhos passa a existir uma vez só no app."
+  "Arrumação por dentro: os ajudantes do Argus passam a ter um nome só (Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Arauto, Atalho)."
  ],
- "build": 732
+ "build": 733
 }

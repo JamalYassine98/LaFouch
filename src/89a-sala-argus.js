@@ -16,10 +16,10 @@
   // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
   // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
   // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
-  var SA_NOMES = [['ESBOCO', 'Traço'], ['APP', 'Obra'], ['SITE', 'Vitrine'], ['NUVEM', 'Cofre'], ['PC', 'Oficina'], ['RETRATOS', 'Retratos'], ['IDEIAS', 'Arauto'], ['AJUDANTE', 'Atalho']];
+  var SA_NOMES = [['TRACO', 'Traço'], ['OBRA', 'Obra'], ['VITRINE', 'Vitrine'], ['COFRE', 'Cofre'], ['OFICINA', 'Oficina'], ['RETRATOS', 'Retratos'], ['ARAUTO', 'Arauto'], ['ATALHO', 'Atalho']];
   // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa);
   // o Atalho só lê e responde curto: tem câmera no escritório, nunca senta à mesa (o mesmo da casa da Stella: casa.FORA_DA_MESA)
-  var SA_FORA_DA_MESA = ['AJUDANTE'];
+  var SA_FORA_DA_MESA = ['ATALHO'];
   function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }).filter(function (id) { return SA_FORA_DA_MESA.indexOf(id) < 0; }); }
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }

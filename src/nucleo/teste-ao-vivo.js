@@ -1,4 +1,4 @@
-  // ===== TESTE AO VIVO NO CELULAR (esboço ESBOCO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
+  // ===== TESTE AO VIVO NO CELULAR (esboço TRACO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
   // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
   // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
@@ -470,7 +470,7 @@
       if (cod !== TV.codigo) return;
       var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
       if (!d) { tvPara(); return tvMuda({ estado: 'desligado', codigo: '' }); }
-      // quem está na mesa = quem entrou pela porta da sala (sessoes: {ESBOCO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+      // quem está na mesa = quem entrou pela porta da sala (sessoes: {TRACO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
       cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo

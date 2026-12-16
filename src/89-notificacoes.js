@@ -127,7 +127,7 @@
       return Date.now() - x.ts < 60 * DAY;
     }).slice(0, 60);
   }
-  // ESBOÇO Mesa da S.T.E.L.L.A (ESBOCO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
+  // ESBOÇO Mesa da S.T.E.L.L.A (TRACO 29/11, ideia do dono 16:32): o sino = NOTIFICAÇÕES (só o que aconteceu); as PENDÊNCIAS = a MESA,
   // onde cada robô senta com os assuntos dele e o dono decide. Uma lista só (notifAgora), separada por quem é dono do assunto.
   var JANELA = { temaVer: 1 }; // o que abre janela (tarefa/ler) não leva "›" — regra 16
   function ehAviso(i) { return i.id === 'novo' || i.id === 'upd'; } // aconteceu (pedido novo, atualização pronta) → Notificações
@@ -166,7 +166,7 @@
     S.notifs.forEach(function (x) { x.lida = true; });
   };
 
-  // ESBOÇO v2 (ESBOCO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
+  // ESBOÇO v2 (TRACO 29/11 20:01, ideia do dono): a MESA é a sala de reunião — limpa: os seis retratos em volta, a conversa com
   // todos e uma linha só "Todas as pendências ⌄" (fechada; os urgentes aparecem nela em vermelho e o assento de quem cuida acende).
   // Tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA"): as pendências do setor (112a). A conversa, as Lições, o Caderno
   // e as Aulas são a 112b: só quando a S.T.E.L.L.A virar IA.
@@ -191,13 +191,13 @@
   // o que o Argus e a Elia têm para a mesa hoje (dados de verdade do app; nada inventado)
   // OS CASOS DO GRAVADOR (esboço 06/12, work/esbocos/gravador): cada erro que o app mandou sozinho, lido pelo Argus — repetidos juntos
   // num caso, com a contagem e a causa provável. Chegam da nuvem de teste em S.argCasos (a parte da NUVEM); grave = urgente.
-  // o aviso sem contagem (as cotas das máquinas, cotas.py — ESBOCO 06/12 10:10) é linha simples, sem tela de caso
+  // o aviso sem contagem (as cotas das máquinas, cotas.py — TRACO 06/12 10:10) é linha simples, sem tela de caso
   function casoLinha(c) {
     var L = { t: c.titulo, s: c.sub || '', urg: !!c.grave, c: c.grave ? 'var(--bad)' : 'var(--warn)' };
     if (c.vezes) { L.s = c.vezes + (c.vezes === 1 ? ' vez' : ' vezes') + ' desde ' + c.desde; L.act = 'argCaso'; L.id = c.id; }
     return L;
   }
-  // OS CASOS NA NUVEM (ESBOCO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
+  // OS CASOS NA NUVEM (TRACO 06/12 09:04): o Argus (casos.py) escreve cada caso em stellaPendencias/caso-<assinatura> — o lugar
   // único dos avisos dos robôs (robo, titulo, sub, grave, vezes/desde/ultimo, onde, caminho, causa, porque, aparelhos, quem). O app lê
   // como a Sala lê o stellaArgus (89b): só no canal com a Central (a nuvem de teste) e com o login do dono, ao abrir a Stella, a
   // Central, um escritório ou um caso e a cada 30 s enquanto alguma delas está aberta. robo 'argus' → S.argCasos. Nada é inventado:
