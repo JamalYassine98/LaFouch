@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor sai da conversa | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/modelo.py, work/stella/cerebro/intelecto/__init__.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/central/plantao.py, work/stella/escola/lado.py |
 
 ## Fila
 

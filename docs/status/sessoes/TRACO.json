@@ -1,7 +1,16 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor sai da conversa",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/modelo.py",
+  "work/stella/cerebro/intelecto/__init__.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/plantao.py",
+  "work/stella/escola/lado.py"
+ ],
  "ultimas": [
   {
    "t": 1797462679.5421977,
@@ -44,7 +53,7 @@
    "r": "Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono"
   }
  ],
- "leu": 1797462153.7910113,
+ "leu": 1797462856.436728,
  "bateria": {
   "C": 0,
   "N": null,
