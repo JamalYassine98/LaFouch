@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Stella: lote 2 da base sem óculos (anotando, olhando, calculadora, rezando, lendo, estrelas)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando"
+ ],
  "ultimas": [
   {
    "t": 1797447515.6923923,
@@ -44,13 +46,13 @@
    "r": "plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)"
   }
  ],
- "leu": 1797434443.0901537,
+ "leu": 1797452216.0903714,
  "bateria": {
   "C": 0,
   "N": null,
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797343696.037802
+  "em": 1797452220.9144125
  }
 }
