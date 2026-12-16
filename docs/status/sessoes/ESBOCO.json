@@ -1,7 +1,9 @@
 {
  "nome": "ESBOCO",
- "agora": "",
- "arquivos": [],
+ "agora": "nomes dos olhos: estudo (só leitura) dos dados do banco do Teste guardados com nome antigo",
+ "arquivos": [
+  "work/esbocos/cracha-unico/PLANO-NOMES.md"
+ ],
  "ultimas": [
   {
    "t": 1797391250.9035022,
@@ -44,7 +46,7 @@
    "r": "Estudo do crachá único guardado (work/esbocos/cracha-unico/ESTUDO.md): recomenda um crachá só para os robôs; espera o dono. APK 730 instalado pelo dono: o app respondeu às ordens às 22:47–22:48 (v730)"
   }
  ],
- "leu": 1797390660.4379017,
+ "leu": 1797391370.4542716,
  "bateria": {
   "C": 0,
   "N": null,

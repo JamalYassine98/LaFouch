@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | nomes dos olhos: estudo (só leitura) dos dados do banco do Teste guardados com nome antigo | work/esbocos/cracha-unico/PLANO-NOMES.md |
 
 ## Fila
 
