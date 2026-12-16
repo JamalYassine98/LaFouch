@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo por dentro: a navegação e as conferências do Argus (completa, inteligente, toques, retratos, explorador, mapa) para unificar num sistema só",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797398511.1522703,
+   "r": "estudo por dentro da navegação e das conferências do app (work/esbocos/mapa-unico/ESTUDO.md): mapa em 6 lugares, 4 jeitos de tocar, 2.130 aberturas por completa; desenho hoje × unificado mostrado ao dono"
+  },
   {
    "t": 1797398071.7820694,
    "r": "mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC"
@@ -38,10 +42,6 @@
   {
    "t": 1797390434.8742087,
    "r": "Nomes dos olhos: a troca pronta em dois ramos à parte (main 646 nomes/92 arquivos → 0; app 43/12 → 0), sem apelidos, com o estado vivo do status; provas iguais antes e depois. Falta: a lista num lugar só, os dados do banco, o texto corrido e a virada"
-  },
-  {
-   "t": 1797389559.8038316,
-   "r": "Nomes dos olhos por dentro: a troca feita no ramo nomes-dos-olhos (694 nomes em 94 arquivos vivos → 0; provas da nuvem e do status iguais); o main não mudou. Falta: o app, o estado vivo do status, a lista num lugar só, os dados do banco — work/esbocos/cracha-unico/PLANO-NOMES.md"
   }
  ],
  "leu": 1797398375.6037083,
