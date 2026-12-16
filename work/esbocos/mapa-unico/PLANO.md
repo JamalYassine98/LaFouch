@@ -42,6 +42,11 @@ O objetivo depende, antes de tudo, de a tela de cada olho ser verdadeira; por is
 6. **O pedido e a entrega pelo Argus** (o olho certo, a entrega no chat). *Objetivo do dono; o como fazer vem do assunto "juntar o Argus".*
 7. **A tela do mapa e ver cada olho trabalhar.** *Ideias do dono; a elaborar com ele (o esboço mostra a TELA).*
 
+O que a conferência dos assuntos de 15/12 acrescenta à ordem (16/12 03:30; proposta da sessão):
+- o passo 1 (a tela de cada olho) tem de decidir o que fazer com o aparelho de cada olho filmado no PC (a parte 2 de "juntar o Argus", feita em 15/12): é ele que aparece como vídeo na câmera;
+- o passo 6 (o pedido e a entrega) é o resto de "juntar o Argus": a sala do Argus sempre viva, o olho que conversa, e sair o que sobra; e depende da palavra do dono sobre a escada e o Intelecto;
+- a reorganização do código (14 mudanças que faltam do `deve.png`) anda junto com cada peça: ao mexer numa ferramenta, ela vai para o lugar dela no corpo.
+
 Como garantir a qualidade em cada troca: rodar o jeito antigo e o novo na mesma versão e comparar as listas de achados; só troca quando saem iguais.
 
 ## 4 — Defeitos achados nesta madrugada (medidos ou lidos)
@@ -79,24 +84,39 @@ Fonte: a memória dos planos (`python3 work/stella/memoria/planos.py mapa`), que
 49 assuntos, 46 ABERTOS em 16/12. O estado é o das FALAS guardadas; **não foi conferido no código, assunto por assunto, o que já está feito**.
 Para ler as palavras: `planos.py falas "<assunto>"`.
 
-### Ligado direto ao plano de hoje (já tinha sido pedido)
+### Os assuntos de 15/12, CONFERIDOS contra o código em 16/12 03:30 (dono 03:16: "Confere os assuntos antigos de ontem que estão pendentes e acrescentaremos ao plano")
+14 assuntos de 15/12 na memória dos planos. Conferido = o arquivo foi aberto ou procurado hoje; o que não foi, está dito.
+
+| Assunto de 15/12 | O que o dono decidiu | Conferido no código | O que ficou pendente | Peça do plano (seção 2) |
+|---|---|---|---|---|
+| **juntar o Argus: um Argus só, o corpo, os 8 olhos, o circuito único** (92 falas) | a ordem de cada mensagem: memória → ferramenta → Groq → sessão (11:00, "É UM CONCEITO SIMPLES"); um Argus só, que nasce leve e lê pela memória (11:14); todas as ferramentas sempre com ele, qualquer que seja o motor (12:47) | parte 1 feita (a escada separa); parte 2 feita (um aparelho por olho no PC, filmado — `cerebro/maos/aparelho.py`); parte 4 em parte (a resposta leva só "PARA O DONO") | parte 3: a sala do Argus sempre viva (vir à tela do dono sem o laboratório) · parte 4: o olho que conversa com o dono · parte 5: sair o que sobra (`TOQUE` e `mandou_mexer` continuam em `cerebro/intelecto/regua.py`) | o pedido e a entrega · a tela de cada olho. **Atenção:** a parte 2 de ontem (o aparelho de cada olho filmado no PC) é o que hoje aparece como "vídeo" na câmera — um dos três jeitos da tela que o dono disse em 16/12 02:31 que não precisa separar |
+| **organizar o código pelo circuito** (o plano `sessoes-potenciadas/deve.png`, "Sim" 16:30) | "o circuito tem que ser a referência de como o código vai ficar organizado" (13:35); "Ta faça a organização" (13:28) | das 15 mudanças do plano, **1 feita** (a bateria → `robos/argus/bateria.py`); as mãos já estavam em `cerebro/maos` | continuam no lugar antigo: `cerebro/ciclo.py`, `central/video.py`, `central/quem.py`, `motor/pede_stella.py`, `setor_app/ao_vivo.py`, `motor/casos.py`, `escola/placar.py`, `ferramentas/gesto/*`, `motor/perigo.py`; não existem ainda `central/laboratorio.py`, `cerebro/responde.py`, `base/nuvem.py` | as ferramentas de todos (o mapa, as mãos, a Visão): pela lógica de 16/12 03:07 entram também `motor/explorador.py` e `motor/dedo.py`, que moram na conferência |
+| **os problemas do Argus vistos no celular** (10 falas, 01:34–03:13) | "retratos é uma imagem estática e bugada"; as câmeras vazias; diz que tocou sem tocar; "demora demais"; "um vai e volta sem fim" | feito na mesma noite: o dedo de verdade no celular (`tvDedo`), os nomes que se veem, a resposta só com "PARA O DONO" | o Retratos continua por foto ou vídeo (print de 16/12 02:36); a demora e o vai e volta do pedido pelo PC — não medidos hoje | a tela de cada olho · o pedido e a entrega |
+| **o laboratório sem limites** (5 falas) | chamar o Claudinho pela janela Mesa; sem o limite de 1 hora; a mesa em segundo plano | feito: v724 (a janela Mesa) e v731 (segundo plano, provado com a tela apagada) | nada do que foi pedido. Não pedidos (ficaram de fora de propósito): a conversa fora da sala; o sim que sobrevive ao reinício | — |
+| **o chat avisado pela nuvem** | "Pode fazer" (18:02) | feito e publicado (v730) | a espera das sessões no chat ainda é por relógio (`chatAcompanha`) | seção 6, item 5 |
+| **o Argus avisado** | "Sim" (18:08) | parte 1 feita (o PC ouve os pedidos novos) | a sala (o laço de 1 s) e o corpo da nuvem (3 s) | seção 6, itens 4 e 6 (vêm com o crachá único) |
+| **os nomes dos olhos por dentro** | "sim" (22:44); "prefiro que tire os nomes antigos" (23:54) | feito 16/12 (main + app v733), provado no celular | as pastas de nome antigo no PC; o `firestore.rules` oficial só com o PUBLICAR | seção 6, item 1 |
+| **um crachá só** | "assim fica organizado, limpo e mais seguro" (22:55) | não começado | tudo | seção 6, item 2 |
+| **a ordem das obras e a trava de perigo** | "vamos fazer por ordem (com exceção do 7 por que não é defeito)" (23:34) | — | é a lista da seção 6 | seção 6 |
+| **publicação na loja por engano** | "não esquenta, pq o app esta incompleto" (17:38): a loja fica como está | — | **não conferido:** se a loja recebeu publicação entre 28/11 e 15/12; se o site trata os motivos novos de recusa do cupom | — |
+| **a escola do Intelecto** (32 falas) e **o Intelecto da Stella** (48 falas) | "A escada devia escolher o motor quando a memória não é suficiente… o intelecto não está terminado ainda. Espere para mais instruções" (11:37); um único Intelecto, o maior (12:18) | **não conferido** — é trabalho da outra sessão (a da correção de provas e nota de aluno) | — | "o Argus escolhe o olho" depende do Intelecto e da escada: espera a palavra do dono |
+| **a mesa em segundo plano** | — | feito (v731) | fechado | — |
+| **o método de organizar** (estudar, juntar, tirar o morto, testar no laboratório) | vale como regra | — | — | vale para cada parte |
+
+### De antes de 15/12 e ligado direto ao plano de hoje (estado das falas; não conferido no código)
 - **a conferência do Argus com lógica própria** (12/12 14:57, ideia): melhorar a própria ferramenta de conferência, "que provavelmente tá toda solta e desorganizada", para o simples não precisar de sessão nem de Haiku.
 - **ver os olhos trabalhando** (12/12 18:30, ideia): uma animação da Stella enquanto ela trabalha, e ver os ponteiros dos olhos trabalhando pelas câmeras.
-- **os problemas do Argus vistos no celular em 15/12** (10 falas, ideia): "retratos é uma imagem estática e bugada"; as câmeras dos olhos vazias; o Argus diz que tocou sem tocar; "demora demais"; "um vai e volta sem fim".
 - **o Argus mexe como a sessão: réplica e o app do dono pelo crachá** (7 falas: 3 aprovada, 3 decidida).
 - **a sua tela ao vivo para o Argus (parte d)** (1 aprovada).
-- **o laboratório sem limites — chamar o Claudinho pela janela Mesa** (5 falas: 3 aprovada).
 - **a mesa dentro do Argus** (2 aprovada) · **o chat novo** (1 aprovada) · **as cenas do Flow, o rosto do Argus e a mesa ligando** (1 aprovada) · **a mesa alinhada e o escritório do Argus** (1 aprovada).
 
 ### O Argus e os olhos (a organização)
-- **juntar o Argus: um Argus só, o corpo, os 8 olhos e o circuito único** (90 falas: 71 elaborada, 4 aprovada, 10 decidida) — como fazer: `work/esbocos/cerebro-sistema-unico/ORGANIZAR-AS-MAOS.md` e `work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md`.
 - **um Argus só, olhos como ferramentas, e o Fênix guardando na memória** (33 falas: 7 aprovada, 9 elaborada, 10 interpretações a confirmar).
 - **os 8 olhos ligados ao Argus (a mesa só sai depois)** (13 falas) · **o Argus lê uma vez e reparte entre os olhos** (10 falas) · **os olhos na nuvem** (5 falas).
-- **organizar o código pelo circuito — o método do dono** · **a casa arrumada: limpar e organizar TUDO, testando na mesa** (8 falas) · **a reestruturação das ferramentas no padrão** (2 esboço).
-- **um crachá só** (aprovado, não começado) · **o Argus avisado, sem perguntar por tempo** (aprovado; parte 1 feita) · **a ordem das obras e a trava de perigo** (decidida).
+- **a casa arrumada: limpar e organizar TUDO, testando na mesa** (8 falas) · **a reestruturação das ferramentas no padrão** (2 esboço).
 
 ### O Intelecto, a escada e a escola (é de outra sessão: a da correção de provas e nota de aluno)
-- **a escola do Intelecto: a dúvida vira aula** (32 falas elaboradas) · **o Intelecto da Stella: o porteiro, o grande e os cadernos** (33 falas; "NÃO é código") · **a escada inteligente: a única que escolhe o motor** (4 falas) · **poucas ferramentas, muito úteis: o entende da frase** (9 falas) · **a régua das frases** (7 elaboradas) · **a colheita por categoria** (6 aprovadas) · **colher com os créditos antes de sábado** (6 elaboradas) · **o super estudo junto com o novo molde** (2 esboço) · **a Stella estuda com o plano do dono e alimenta a própria memória** (1 elaborada).
+- **a escada inteligente: a única que escolhe o motor** (4 falas) · **poucas ferramentas, muito úteis: o entende da frase** (9 falas) · **a régua das frases** (7 elaboradas) · **a colheita por categoria** (6 aprovadas) · **colher com os créditos antes de sábado** (6 elaboradas) · **o super estudo junto com o novo molde** (2 esboço) · **a Stella estuda com o plano do dono e alimenta a própria memória** (1 elaborada).
 
 ### A memória
 - **a memória em três partes e a memória dos planos** (5 falas: 3 elaborada, 1 aprovada) · **a memória no molde do escritório** (8 falas: 6 elaboradas) · **o cérebro da Stella, um sistema só** (1 elaborada).
@@ -105,7 +125,7 @@ Para ler as palavras: `planos.py falas "<assunto>"`.
 - **a comunicação da Stella: entender → pensar → gerar o áudio certo** (4 elaboradas) · **a régua e a escola da voz** · **o banco de áudio e a lista de vozes pendentes** (4 elaboradas).
 
 ### Outros
-- **o spam no atendimento** (2 elaboradas) · **a Elia entra depois, do jeito dela** · **publicação na loja por engano 15/12** (1 espera) · **testar para aprender a função** · **como trabalhar com o dono**.
+- **o spam no atendimento** (2 elaboradas) · **a Elia entra depois, do jeito dela** · **testar para aprender a função** · **como trabalhar com o dono**.
 
 ## 8 — As propostas do dono em 16/12, na ordem em que falou
 1. **O MAPA** (01:49–01:57): uma melhoria do próprio explorador; mostra em tempo real todas as rotas de navegação e permite testar onde uma navegação está bugada.
