@@ -361,6 +361,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
 - 16/12 03:17 — TRACO: os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele
 - 16/12 03:14 — TRACO: circuito da Stella: o plano de 16/12 integrado nas caixas que já existem (um circuito só)
 - 16/12 03:11 — TRACO: fluxograma do plano de 16/12 dentro do circuito da Stella (a faixa 'o Argus que o dono vê trabalhar')
@@ -385,4 +386,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 08/12 04:11 — COFRE: Hosting: CORS * + pacote do canal.js no hosting-montar (LF_APP); provado em previa do teste; nada no ar
 - 08/12 04:06 — OBRA: v668 (5.76.10) no ramo app/atualiza-ao-vivo (6e9460d29, push só do ramo): CANAL.atualiza = Firebase Hosting por canal, APK por apk/ultimo.json, tools/canal.js hosting; NADA publicado — espera NUVEM (CORS + pacote no hosting-montar), OK ESBOCO e a mesa do dono; oficial só com PUBLICAR
 - 08/12 03:45 — COFRE: Hosting oficial+teste prontos para app e APK (config, predeploy hosting-montar.py, cache, travas); provado em canal de previa do teste; nada novo no ar
-- 08/12 03:40 — OFICINA: pull ok; plano das cotas recusado (403, só o dono); prova 14: 10/14 e 7/14 (antigos 8 e 6 de 12), placar gravado; stella.pyw sem causa provada (autoatualização 03:10 recriou); sobra 90 de 09 a 11/12 com sim/24h; ciclo.passo quebra com a fila real (KeyError area)
