@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo: por que o mapa vivo do app está vazio (explorador → caminhos → ciclo → guarda)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797397167.786532,
+   "r": "estudo: o mapa vivo está vazio porque o passeio é pedido ao Argus no PC e para sempre na permissão (git worktree) — causa achada, conserto a propor"
+  },
   {
    "t": 1797396498.441139,
    "r": "nomes dos olhos por dentro: feito de uma vez (main + app v733), regras e funções do teste publicadas pelo Argus no PC, provado no celular do dono na mesa"
@@ -38,10 +42,6 @@
   {
    "t": 1797388015.4400406,
    "r": "A mesa em segundo plano provada no celular do dono com a tela apagada (v731 + APK 731): 6 ordens em 3 min, serviço ligado"
-  },
-  {
-   "t": 1797387971.1138983,
-   "r": "APK 731 instalado pelo dono: 6 ordens respondidas pela sala entre 23:22 e 23:25 e o diagnóstico diz 'serviço da mesa em segundo plano: ligado'; falta o dono confirmar que estava fora do app e o teste com a tela apagada"
   }
  ],
  "leu": 1797397075.6173553,
