@@ -361,6 +361,7 @@
 - para **OFICINA**: Dono 16/12 09:50 aprovou testar um LoRA da língua real (só liga se ajudar e não piorar nada). Preciso no PC, por favor: (1) baixar o Gemma ORIGINAL google/gemma
 - para **OFICINA**: Sobre o recado de 09:52 (LoRA da língua real): o dono mandou pedir ao Argus no PC (pede-pc). Se você ainda não começou, IGNORE — não duplique o download nem a i
 - para **OFICINA**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
+- para **OFICINA**: O plantão liga e mantém o llama-server do Intelecto maior (porta 8137, todas as camadas na placa) enquanto vive; a voz gera no processador. Se precisar da placa
 - para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
 - para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
 - para **VITRINE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
