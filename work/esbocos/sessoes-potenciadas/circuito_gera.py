@@ -45,6 +45,11 @@
 # 15/12/2026 12:2x (dono 12:18: "O caminho foi atualizado é um único intelecto o maior" · "Então pega o das 7:28"): O INTELECTO = UMA
 # caixa só, o MAIOR (na placa; com o PC ligado lê só ele), que lê toda frase em primeiro lugar; o menor só na nuvem, sem o PC — os planos,
 # "o Intelecto da Stella", as interpretações A, B e C confirmadas pelo dono em 15/12 07:28. Saíram as duas caixas "o menor na hora · o maior na dúvida".
+# 16/12/2026 03:2x (dono 02:59: "montar no nosso plano atual, bem elaborado. E organizado" · 03:08: "pega os planos, todos eles, e dali você
+# analiza isso, o código correspondente e desenha o fluxograma daquilo"): a faixa O ARGUS QUE O DONO VÊ TRABALHAR — um pedido → um olho à
+# vista → a entrega no chat (Traço → Pendências → Obra → Retratos), a tela de cada olho = o simulador dele, e as FERRAMENTAS DE TODOS OS
+# ROBÔS (o mapa, as mãos, a Visão, o passeio: capacidade do corpo; a conferência e o selo são o ofício do Argus). Fonte: os planos
+# (planos.py, "mapa-de-navegacao" e "as ferramentas que servem a todos os robôs") e work/esbocos/mapa-unico/PLANO.md e ESTUDO.md.
 #   python3 circuito_gera.py [--png]
 import os, sys, html, pathlib
 sys.path.insert(0, str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
@@ -52,7 +57,7 @@ sys.path.insert(0, str(next(q for q in pathlib.Path(__file__).resolve().parents 
 OLHOS = [(n, {'ESBOCO': 'ESBOÇO', 'IDEIAS': 'a conversa'}.get(i, i), i == 'IDEIAS') for i, n in casa.OLHOS_NOMES]   # (o nome que se vê, o ofício, ainda a fazer?)
 PASSO = 794 // len(OLHOS); LARG = PASSO - 6
 AQUI = os.path.dirname(os.path.abspath(__file__))
-W, H = 1800, 2356
+W, H = 1800, 2772
 O = []
 def a(x): O.append(x)
 def esc(t): return html.escape(t)
@@ -89,7 +94,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 15/12/2026 12:2x</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 16/12/2026 03:2x</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -300,12 +305,48 @@ for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis 
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
     a(f'<text x="54" y="{1362 + i_ * 18.6}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
-a(f'<rect x="20" y="2252" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
-a('<text x="40" y="2276" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o pedido entra na caixa · o olho (PC ou nuvem) pega · devolve no ramo · o olho confere e junta no main · '
+# ---------- O ARGUS QUE O DONO VÊ TRABALHAR (o plano de 16/12): um pedido → um olho à vista → a entrega no chat ----------
+PY = 2250; Y1, Y2, Y3 = PY + 44, PY + 166, PY + 294; CH = 72
+regiao(20, PY, W - 40, 390, 'O ARGUS QUE O DONO VÊ TRABALHAR · UM PEDIDO → UM OLHO À VISTA → A ENTREGA NO CHAT · o plano de 16/12 (work/esbocos/mapa-unico/PLANO.md)')
+def px(c): return 40 + c * 248
+# as trilhas (embaixo dos chips): o bastão; os olhos na tela; a tela nas câmeras; a tela usa as ferramentas de todos
+for c_, (cor_, cheia_) in enumerate(((OURO, True), (CIANO, False), (OURO, True), (CIANO, False), (CIANO, False), (OURO, False))):
+    trilha(f'M{px(c_) + 220} {Y1 + 36} H{px(c_ + 1)}', cor_, tracejado=not cheia_)
+for c_ in (2, 4, 5): trilha(f'M{px(c_) + 110} {Y1 + CH} V{Y2}', CIANO, tracejado=True)        # o olho trabalha NA TELA dele
+trilha(f'M{px(2)} {Y2 + 36} H500', OURO, tracejado=True)                                       # a tela é o que a câmera mostra ao dono
+for c_ in (2, 3, 4, 5): trilha(f'M{px(c_) + 110} {Y2 + CH} V{Y3}', ROXO, tracejado=True)      # a tela usa as ferramentas do corpo
+trilha(f'M{px(5) + 220} {Y3 + 36} H{px(6)}', CIANO, tracejado=True)                           # a conferência usa o passeio (e as outras)
+trilha(f'M{px(2)} {Y3 + 36} H500', ROSA, tracejado=True)                                       # os outros robôs usam as mesmas
+# o bastão
+chip(px(0), Y1, 220, CH, OURO, 'O DONO PEDE', ['no chat, ao Argus', 'como falaria com uma pessoa'], tam=14)
+chip(px(1), Y1, 220, CH, CIANO, 'O ARGUS ESCOLHE O OLHO', ['pela memória e pela escada', 'hoje: chama sessão, vai e volta'], tam=13.5, tracejado=True)
+chip(px(2), Y1, 220, CH, CIANO, 'TRAÇO · a proposta', ['o app como ficaria', 'cópia montável: motor/esboco.py'], tam=14)
+chip(px(3), Y1, 220, CH, OURO, 'PENDÊNCIAS · o sim do dono', ['fotos e vídeos da proposta', 'app: Esboços para aprovar'], tam=13.5)
+chip(px(4), Y1, 220, CH, CIANO, 'OBRA · a proposta vira app', ['a câmera mostra o app mudando', 'hoje: o trabalho não se vê'], tam=13.5, tracejado=True)
+chip(px(5), Y1, 220, CH, CIANO, 'RETRATOS · confere', ['igual ao proposto? (não existe)', 'mudou sem pedir? (existe)'], tam=14, tracejado=True)
+chip(px(6), Y1, 220, CH, OURO, 'A ENTREGA NO CHAT', ['o Argus entrega onde foi pedido', 'hoje: demora, às vezes erra'], tam=14, tracejado=True)
+# a tela de cada olho
+chip(40, Y2, 460, CH, OURO, 'O DONO VÊ PELAS CÂMERAS', ['o que se vê acontecendo diz quem está trabalhando', 'ver cada olho trabalhar: a elaborar com o dono'], tam=14, tracejado=True)
+chip(px(2), Y2, px(5) + 220 - px(2), CH, CIANO, 'A TELA DE CADA OLHO = O SIMULADOR DELE · O QUE A CÂMERA MOSTRA',
+     ['uma só, ao vivo, réplica perfeita do app do dono, na versão do Teste — "a tela é LITERALMENTE o simulador dele… não precisa separar" (dono 02:31)',
+      'hoje, três formas: o cômodo ao vivo (src/nucleo/comodos.js) · um vídeo do aparelho no PC (cerebro/maos/aparelho.py) · uma foto (a conferência)'], tam=14, tracejado=True, fundo='url(#argus)')
+chip(px(6), Y2, 220, CH, CINZA, 'DEFEITOS DA TELA (16/12)', ['cômodo nasce curto · etiqueta', 'tampa a barra · Retratos em vídeo'], tam=13.5, tracejado=True)
+# as ferramentas de todos os robôs (capacidade do corpo) e o ofício do Argus
+chip(40, Y3, 460, CH, ROSA, 'OS OUTROS ROBÔS USAM AS MESMAS FERRAMENTAS', ['capacidade é do corpo comum; ofício é de cada robô (dono 03:07)', 'ex.: o Semp guia o dono pela tela, com o mesmo mapa'], tam=14, tracejado=True)
+chip(px(2), Y3, 220, CH, ROXO, 'O MAPA · sabe o caminho', ['lugares · rotas · cada botão', 'explorador.py → caminhos.py'], tam=14)
+chip(px(3), Y3, 220, CH, ROXO, 'AS MÃOS · tocam', ['o cursor anda como pessoa', 'hoje: 4 jeitos de tocar'], tam=14, tracejado=True)
+chip(px(4), Y3, 220, CH, ROXO, 'A VISÃO · vê o movimento', ['piscou · travou · apagou', 'cerebro/visao.py · 1 uso hoje'], tam=14)
+chip(px(5), Y3, 220, CH, CIANO, 'O PASSEIO · um por versão', ['na tela do Argus, à vista', 'hoje: 2.130 aberturas/completa'], tam=14, tracejado=True)
+chip(px(6), Y3, 220, CH, CIANO, 'A CONFERÊNCIA DO ARGUS', ['usa as ferramentas · dá o selo', 'porta.py · escolha.py · selo.py'], tam=14)
+silk(px(2), Y3 + CH + 17, 'AS FERRAMENTAS DE TODOS OS ROBÔS · O CORPO (capacidade)'); silk(px(6), Y3 + CH + 17, 'O OFÍCIO (só do Argus)')
+
+LY = PY + 416
+a(f'<rect x="20" y="{LY}" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
+a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o pedido entra na caixa · o olho (PC ou nuvem) pega · devolve no ramo · o olho confere e junta no main · '
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
-a('<text x="40" y="2296" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
+a(f'<text x="40" y="{LY + 44}" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a('<text x="40" y="2316" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · fontes: COMO-SAO-OS-ROBOS, ponte_stella.py, escada.py, a escada (fluxo-2), o estudo das ferramentas · casa.OLHOS_NOMES · os planos (07:28) · 15/12 12:2x</text>')
+a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer (na faixa de 16/12: proposto, a fazer) · fontes: COMO-SAO-OS-ROBOS, ponte_stella.py, escada.py, a escada (fluxo-2), o estudo das ferramentas · casa.OLHOS_NOMES · os planos (07:28) · mapa-unico/PLANO.md · 16/12 03:2x</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
