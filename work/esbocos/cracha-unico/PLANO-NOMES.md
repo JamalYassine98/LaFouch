@@ -67,3 +67,10 @@ PC e NUVEM como LUGAR do Argus (onde ele roda: `onde: pc|nuvem`, `presenca/argus
   o PC), lidas uma a uma; (4) fora do projeto: as tarefas agendadas e as pastas do PC (~/.stella/sessoes/<papel>);
   (5) no dia: rodar o programa sobre o main e o app do dia, subir a versão do app, publicar regras e app no Teste, a rodada do
   dono (funções), e o teste da mesa no celular.
+
+## Texto corrido (16/12, madrugada) — lido menção por menção
+- O programa ganhou o passo PROSA (a sessão citada em frase: "a APP implementa", "(NUVEM; dono 23:17)", "recado à SITE", "(PC 08/12)"). 132 menções lidas uma a uma; com elas a troca passa a **726 nomes em 121 arquivos → 0** (app: 34 em 12 → 0).
+- **Ficam de propósito** (não são o olho): PC e nuvem como LUGAR ("a troca PC ↔ nuvem", "no PC", "na nuvem", `onde: pc|nuvem`, o degrau "PC→Groq→Claude" da escada, o rótulo "PC|Nuvem" das máquinas); variáveis chamadas NUVEM; "setor NUVEM" do Argus; "SITE e APP" como produtos; as palavras do dono entre aspas; documentos chamados ESBOCO.md; e os registros datados (docs/status antigos, memória, work/pc, work/estudo-c*, work/remendos, docs/FALTA-PARA-LANCAR, INVENTARIO-*, MOCHI-*).
+- Acerto novo: a linha de ajuda do `tools/status.py` (dizia cada nome duas vezes) é reescrita inteira.
+- Provas depois = antes: nuvem 6/6, status 2/2, as 28 da Stella tocadas iguais (prova_casos 15/15 por causa do caso novo do main; prova_olhos 34 ok + 4 falhas velhas, com o app trocado).
+- **Falta para a troca:** fora do projeto (nomes das tarefas agendadas; pastas `~/.stella/sessoes/<papel>` no PC) e o dia da troca (as outras sessões paradas; rodar o programa no main e no app do dia; versão do app; PC publica regras e app no Teste; a rodada do dono das funções no teste; mesa nova; teste no celular dele).
