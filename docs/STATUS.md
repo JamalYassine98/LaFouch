@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | conferir contra o código os assuntos de 15/12 que ficaram pendentes na memória dos planos, para entrarem no plano | work/esbocos/mapa-unico/PLANO.md |
 
 ## Fila
 

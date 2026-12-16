@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "conferir contra o código os assuntos de 15/12 que ficaram pendentes na memória dos planos, para entrarem no plano",
+ "arquivos": [
+  "work/esbocos/mapa-unico/PLANO.md"
+ ],
  "ultimas": [
   {
    "t": 1797401657.0034583,
@@ -44,7 +46,7 @@
    "r": "mapa vivo: o Argus só roda o programa do passeio (ciclo + explorador), o pedido em texto saiu; prova_ciclo 28/28 e passeio curto de verdade na v733; falta ver o passeio inteiro no PC"
   }
  ],
- "leu": 1797401560.193156,
+ "leu": 1797401774.7444751,
  "bateria": {
   "C": 0,
   "N": null,
