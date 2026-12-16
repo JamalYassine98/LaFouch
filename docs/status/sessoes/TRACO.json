@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Stella estudando: guardar a aprovação das dez cenas",
- "arquivos": [
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797454842.6861215,
+   "r": "Guardada a aprovação do dono (16/12 18:00): as dez cenas da Stella estudando; falta o esboço da tela"
+  },
   {
    "t": 1797453694.1355968,
    "r": "Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar"
@@ -40,10 +42,6 @@
   {
    "t": 1797432757.4701076,
    "r": "a cena da Stella estudando: esboços em vídeo, as cenas do Flow e as cinco imagens paradas guardadas em work/esbocos/mapa-unico; espera o dono (créditos e conta do Flow)"
-  },
-  {
-   "t": 1797418928.1107068,
-   "r": "a câmera viva (aprovado 16/12 07:55): v735 enviada ao Teste — só a tela viva ou livre; a foto de cada olho saiu do app e do PC; falta a foto real no celular"
   }
  ],
  "leu": 1797454827.0929832,
