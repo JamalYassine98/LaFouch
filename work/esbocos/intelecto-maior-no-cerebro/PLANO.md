@@ -87,3 +87,9 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
   - **A conta:** voz na RAM + maior inteiro = ~5,0 GB de 8,19 (cabe, sobra ~3 GB). Na hora em que a voz GRAVA uma fala com o maior inteiro
     na placa: ~1,55 + ~3,5 + 3,47 ≈ 8,5 GB — passa ~0,3 GB do total. **Os dois juntos nessa hora não foram medidos.**
   - `maior.ligado` ganhou `camadas` (quantas vão à placa ao ligar). Os dois programas de medida: `escola/mede_placa_voz.py` e `mede_placa_maior.py`.
+- **16/12 19:50–19:56 — o dono: "o gerador de voz PODE usar RAM e processador, eu não ligo, até pq ele vai ficar gerando sem parar e é uma
+  só vez". MEDIDO no PC (pedido "estuda" mede-voz-processador-1216-1, commit b2c1bc717; só mediu):** a voz de hoje gerando SÓ na RAM e no
+  processador (16 processadores, 8 fios): carregar 11,6 s · uma fala de 3,8 s de som em 25,0 s · uma de 2,3 s em 16,2 s (na placa: 6 a 8 s
+  a mesma frase) · a placa não foi usada (888 → 864 MiB). **Dá: ~3× mais lento por tomada, e a placa fica inteira para o maior.**
+  NÃO lido ainda: o resto do estúdio da voz que usa a placa (o ouvido que confere cada tomada, a língua ouvida, o acabamento), o teto de
+  180 s por fala no plantão (`FALA_PRAZO`) e o de 90 s no app (`BF_PRAZO`).
