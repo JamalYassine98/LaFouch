@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-Central Stella = só a Stella, numa tela sem rolar (4ª versão, 16/12 19:30): saem Pendências|Máquinas, Vozes e a família Máquinas (work/esbocos/mapa-unico/stella-estudando/tela/ESBOCO.md)
+APROVADO pelo dono 16/12 18:37 — implementar (um pacote)
+Central Stella = só a Stella, numa tela (work/esbocos/mapa-unico/stella-estudando/tela/ESBOCO.md + mudanca.patch sobre a v735; base no mapa). ANTES: a escola precisa contar a aula ao vivo ao app (S.stella) — sem isso a tela só diz 'Sem notícia da escola'; os dez vídeos vão recomprimidos para www/img/stella/cenas/; backup antes (sai a família voz e a família Máquinas)

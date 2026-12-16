@@ -290,7 +290,7 @@
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
-- **stella-agora** — esboço pronto — esperando o dono
+- **stella-agora** — APROVADO pelo dono 16/12 18:37 — implementar (um pacote)
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
 - **stella-cerebro-nuvem** — FAZENDO (ESBOCO + NUVEM) — regra do dono 07/12 04:47 (a Stella mora na nuvem)
 - **stella-conhecimento-organizado** — APROVADO (ESBOCO) — partes 1, 2 e 3 FEITAS e provadas em simulação (10/12); faltam 4 (a fonte do conhecimento de fora) e 5 (o estudo pesado); nada visto ainda com o Argus na mesa
