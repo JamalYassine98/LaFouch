@@ -1,15 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Implementar no Teste: Central Stella = só a Stella (v736), com a escuta da aula ao vivo",
- "arquivos": [
-  "src/89-notificacoes.js",
-  "src/familias/maquinas.js",
-  "src/familias/voz.js",
-  "src/familias/stella-agora.js",
-  "www/style.css",
-  "www/index.html"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797459060.7853775,
+   "r": "v736 no Teste: Central Stella = só a Stella, numa tela, com a aula ao vivo; falta a prova no celular do dono"
+  },
   {
    "t": 1797458331.58954,
    "r": "Aula ao vivo: peças 1 (escola/ao_vivo.py em treina.aula) e 2 (regra escola/agora, publicada só no teste) feitas; falta o app escutar, junto com a tela aprovada"
@@ -45,10 +42,6 @@
   {
    "t": 1797453694.1355968,
    "r": "Stella estudando: lote 2 da base sem óculos pronto (6 vídeos em work/esbocos/mapa-unico/stella-estudando/base) — esperando o dono aprovar"
-  },
-  {
-   "t": 1797447515.6923923,
-   "r": "Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup"
   }
  ],
  "leu": 1797458523.3576515,
