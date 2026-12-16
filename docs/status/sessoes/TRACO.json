@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella: vídeos da base sem óculos com roteiro por tempo (lote 1: planta, Bíblia, dormindo)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797447515.6923923,
+   "r": "Stella: lote 1 da base sem óculos (planta, Bíblia, dormindo) com roteiro detalhado; 60 créditos da conta backup"
+  },
   {
    "t": 1797443498.3807833,
    "r": "Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)"
@@ -40,10 +42,6 @@
   {
    "t": 1797417002.1717432,
    "r": "plano do mapa, passo 1 parte A: v734 no Teste — a tela do cômodo acompanha a tela cheia do dono; falta conferir no celular (mesa sem resposta)"
-  },
-  {
-   "t": 1797401877.265096,
-   "r": "os 14 assuntos de 15/12 conferidos contra o código e postos no plano (seção 7), cada um ligado à peça dele"
   }
  ],
  "leu": 1797434443.0901537,
