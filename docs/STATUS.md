@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| ESBOCO | lingua(): vocabulario da colheita | work/stella/cerebro/intelecto/porta.py |
 
 ## Fila
 
