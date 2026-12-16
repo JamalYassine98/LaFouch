@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Esboço: a Stella numa tela só (sem Robôs/painel/estudos) | work/esbocos/mapa-unico/stella-estudando/tela |
 
 ## Fila
 
@@ -366,6 +365,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 18:36 — TRACO: Esboço 'Central Stella = só a Stella, numa tela' pronto — esperando o dono
 - 16/12 18:31 — TRACO: Esboço 'Central Stella = a tela única da Stella' pronto — esperando o dono
 - 16/12 18:25 — TRACO: Esboço 'A Stella agora' atualizado (sem as Vozes) — esperando o dono
 - 16/12 18:13 — TRACO: Esboço da tela 'A Stella agora' pronto (work/esbocos/mapa-unico/stella-estudando/tela) — esperando o dono
@@ -375,7 +375,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 14:51 — TRACO: Stella: dois vídeos novos da base sem óculos (desenhando ok; planta ainda molha o chão)
 - 16/12 14:43 — TRACO: Stella: base sem óculos aprovada (opção 1) e as dez imagens paradas refeitas dela
 - 16/12 14:36 — TRACO: Stella: análise dos dez vídeos (defeitos do dono) e duas opções da imagem base sem óculos
-- 16/12 14:19 — TRACO: Stella: os quatro vídeos que faltavam (Bíblia, lendo, estrelas, dormindo) gerados no Flow, 60 créditos; dez cenas guardadas
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
