@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-155431-758": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O treino recomeçou de onde tinha parado e parou sozinho depois de 50 passos, porque passou três medições seguidas sem melhorar. O melhor resultado continua sendo o do passo 250, que já estava guardado, e ele não mudou. Esse melhor foi convertido para o formato que o servidor local usa, e o servidor carregou o arquivo sem erro. As mesmas 100 frases de prova (metade em português, metade em espanhol) foram respondidas duas vezes, uma sem o reforço e outra com ele, e as duas listas estão guardadas. As respostas mudam com o reforço: em \"queria um avador\", sem ele veio \"avatar\" e com ele veio \"avião\". Ninguém deu nota ainda; esse é o próximo passo, se você quiser. O reforço não foi ligado em nada e nenhum jogo foi aberto. Tudo levou uns 14 minutos. — TÉCNICO: O treino foi retomado do passo 275 com perda da prova 0.0374 e foi até o 325. Medidas: passo 300 deu 0.0399 (sem melhora 2/3) e passo 325 deu 0.0379 (sem melhora 3/3). A parada foi \"parada pela prova (3 sem melhora)\", às 16:05:56. O melhor continua [250, 0.0370] e `passo5\\melhor` ficou intacto. Todos esses números vêm de `passo5\\treino.log`, linhas 2773, 2788, 2979 e 2981. Criado `passo5\\lora-lingua-passo250-f16.gguf` (264 tensores). O llama-server carregou com --lora: `passo5\\llama-server-confere-lora.log:178` diz \"loaded 264 tensors from lora file\", e depois o servidor foi derrubado. Os JSONs são `passo5\\aula-lingua-real-sem-lora-20261216-1608.json` e `aula-lingua-real-com-lora-20261216-1609.json`, com 100 frases cada segundo o TRACO; eu conferi que os dois arquivos existem, mas não contei as frases. A conferência por código passou. Não testado: a nota SEM×COM e o uso do LoRA em qualquer coisa. Atenção: `work/stella/escola/lora_lingua.py` e `treina.py` foram copiados do commit 3a3fa86dd para esta pasta, porque o código não estava nela, e ficaram sem commit. Falta a sessão decidir se ficam. O comando `licao` do `camadas.py` não existe aqui, então a lição sobre a carga do LoRA não entrou na memória.",
+ "fim": "2026-12-16 16:10:34",
+ "conferencia": "nada a conferir além da fonte"
 }
