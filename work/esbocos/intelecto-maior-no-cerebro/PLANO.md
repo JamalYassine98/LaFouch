@@ -63,3 +63,13 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
   (931 → 4128 MiB) e ≈ 3,47 GB nas rodadas mais novas (1218 → 4689). **Voz + maior ≈ 7,95–8,22 GB de 8,19 GB: não cabem com folga.**
   Uma leitura só; o pico da voz enquanto gera não foi medido. O olho do PC sem janela não pode rodar nvidia-smi (pede aprovação): o
   pedido de medida ocupou o olho 12 min e segurou duas respostas do Argus (parado às 19:36). A regra da placa espera o dono.
+- **16/12 19:39 — as duas ideias do dono para a placa, CONFERIDAS no código (nada mudado):**
+  1. "a voz mais lenta e ocupando menos": a ferramenta já existe — `cerebro/voz/cache.py` guarda os modelos na RAM e só os leva à placa
+     durante o pedido (1–2 s), "a placa fica livre para o dono entre os pedidos" (dono 04/12). Mas a voz em uso, `chatterbox-mtl`
+     (`geracao/fala.py:73`), é pedida com `troca=False`: nasce na placa e FICA lá — são os ~3,5 GB da foto. O Qwen ficou assim porque a
+     troca dele "não pegou" (medido 04/12); do chatterbox não há medida: **não sei se a troca funciona nele**.
+  2. "o maior diminuir e ir para a memória/CPU": o programa que o roda aceita dizer quantas camadas vão à placa; hoje está fixo em TODAS
+     (`-ngl 99`, `cerebro/intelecto/maior.py`). Não muda com ele ligado: é preciso ligar de novo com outro número. **A velocidade com
+     menos camadas não foi medida.** "O dono está usando o PC": hoje o PC só sabe (a) ele escreveu à casa nos últimos 30 min
+     (`central/dono.py`) e (b) outro programa usa ≥ 60% da placa (`central/estuda.py`).
+  Faltam duas medidas no PC (como pedido "estuda", sem ocupar o olho do Argus): a voz indo e voltando da RAM; o maior com menos camadas.
