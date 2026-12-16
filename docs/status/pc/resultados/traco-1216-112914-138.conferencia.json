@@ -1,0 +1,10 @@
+{
+ "pedido": "traco-1216-112914-138",
+ "olho": "TRACO",
+ "modelo": "sonnet",
+ "peso": "pesado",
+ "passou": false,
+ "motivo": "número sem fonte (160): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}

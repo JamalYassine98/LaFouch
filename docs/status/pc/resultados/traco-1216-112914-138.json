@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-112914-138": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste de encaixe deu certo, mas a folga é mínima. Sem treinar nada, mostrei que um treino pequeno cabe nos 8 GB da placa com textos de 700 tokens, e sobram só uns 300 MB. Com textos de 400 tokens sobra bem mais, uns 1,9 GB. O segredo é carregar só a parte de texto do Gemma e deixar na memória do PC a tabela grande que ele usa por camada; assim o modelo ocupa cerca de 3,4 GB da placa. As duas pastas que faltavam para converter o adaptador foram baixadas e o conversor já abre. A fila de estudos estava parada e nenhum programa pesado usava a placa. O servidor do Gemma estava fechado, então não reabri nada. Você decide: treinar de verdade com 700 tokens (fechar navegador, Steam e Discord libera até 1 GB) ou com 400 tokens, que sobra mais. Treino real, conversão do adaptador e uso dele no servidor continuam sem teste.",
+ "fim": "2026-12-16 11:37:31",
+ "motivo": "a conferência não passou: número sem fonte (160): confirme no degrau de cima e rode de novo com --compara"
 }
