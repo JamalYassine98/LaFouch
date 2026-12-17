@@ -8,6 +8,17 @@ import os, json, time, glob, functools, contextlib, subprocess, urllib.request, 
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
+# O TAMANHO NA PLACA (dono 17/12 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta treinando" · "treinar o
+# máximo e compactar intelecto"; a medida escola/mede_placa_maior.py de 16/12: inteiro 3.471 MiB e 1,4 s por leitura · 24 camadas 2.093 MiB e 4,7 s).
+# Ele NUNCA sai da placa. Quem decide e troca é quem o mantém de pé (central/plantao.maior_de_pe); aqui moram os números e o "foi usado".
+INTEIRO, COMPACTO = 99, 24   # camadas do modelo na placa
+SILENCIO = 600               # segundos sem a conversa o usar até ele poder voltar a ser compacto (com o treino rodando)
+USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
+
+
+def usado():
+    """há quantos segundos a conversa usou o maior pela última vez"""
+    return time.time() - USADO['em']
 
 
 def placa():
@@ -34,7 +45,7 @@ def usa(porta=PORTA, prazo=120):
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
     def anota(sistema, frase, forma, teto=120, lora=None):
-        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
+        t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         i = carregados(porta).get(lora) if lora else None; L = {'lora': [{'id': i, 'scale': 1.0}]} if i is not None else {}   # só neste pedido: os outros seguem no modelo puro
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
@@ -72,7 +83,7 @@ def falta(porta=PORTA):
     return sorted(set(loras()) - set(carregados(porta)))
 
 
-def liga(porta=PORTA, camadas=99):
+def liga(porta=PORTA, camadas=INTEIRO):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
     na placa). O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
@@ -85,7 +96,7 @@ def liga(porta=PORTA, camadas=99):
 
 
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA, camadas=99):
+def ligado(log=print, porta=PORTA, camadas=INTEIRO):
     """O MAIOR PARA UM TRABALHO (a aula, a medida): entrega o anota de usa(). Usa o servidor que já está ligado nesta porta e deixa como achou;
     sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` só vale para quem liga: não muda um já ligado."""
     if vivo(porta):

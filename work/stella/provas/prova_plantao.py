@@ -542,6 +542,49 @@ print(json.dumps(R, default=str))
     caso('24 o plantão passa as funções de verdade (pendências e a resposta da sobra das cotas)', bool(R24.get('livre')) and R24['livre']['viu']['sobra'] == [None, None, 0] and isinstance(R24['livre']['viu']['pend'], int))
     caso('24 no máximo uma olhada por minuto (o ciclo mesmo age de 30 em 30 min)', R24.get('de_minuto') is True)
 
+# 30 · O TAMANHO DO INTELECTO MAIOR NA PLACA (dono 17/12 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta
+# treinando" · "treinar o máximo e compactar intelecto"): compacto só com o TREINO do LoRA rodando e a conversa calada; a conversa usou → inteiro;
+# o treino acabou → inteiro; nunca troca com uma conversa sendo atendida nem com OUTRO estudo rodando; nunca sai da placa (desligado → liga de novo).
+if S:
+    CX30 = os.path.join(T, 'caixa30'); os.makedirs(os.path.join(CX30, 'pedidos'))
+    roda30 = r'''
+import sys, os, json, time, importlib.util as U
+s = U.spec_from_file_location("plantao_central", %r); PL = U.module_from_spec(s); s.loader.exec_module(PL)
+import casa; R = {}
+sys.path.insert(0, casa.cerebro()); from intelecto import maior as MA
+EST = {'roda': None, 'script': None, 'args': [], 'curso': False, 'de_pe': MA.INTEIRO, 'vivo': True}; ATOS = []
+PL.E.rodando = lambda: EST['roda']; PL.E.o_que_roda = lambda: (EST['script'], EST['args']); PL.conversa_em_curso = lambda: EST['curso']
+PL._camadas_de_pe = lambda m: EST['de_pe']; PL._desliga_maior = lambda m: (ATOS.append('desliga'), EST.update(vivo=False), PL.MAIOR.update(proc=None, camadas=None))
+MA.vivo = lambda *a, **k: EST['vivo']; MA.falta = lambda *a: []; MA.carregados = lambda *a: {}; MA.placa = lambda: '0'
+MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas), (None, None))[2]
+def olha(usado_ha):
+    ATOS.clear(); MA.USADO['em'] = time.time() - usado_ha; PL.MAIOR['olhou'] = 0
+    PL.maior_de_pe(lambda t: None, cada=0)
+    if not EST['vivo']: PL.MAIOR['olhou'] = 0; PL.maior_de_pe(lambda t: None, cada=0)
+    return list(ATOS)
+PL.MAIOR.update(proc=None, camadas=None)
+R['30a sem estudo, inteiro: nada muda'] = olha(9999) == []
+EST.update(roda='t1', script='work/stella/escola/lora.py', args=['vigia', 'situacao'])
+R['30b o treino do LoRA roda e a conversa está calada: passa a compacto'] = olha(9999) == ['desliga', 'liga %%d' %% MA.COMPACTO]
+R['30c já compacto: nada muda'] = olha(9999) == []
+EST['curso'] = True
+R['30d a conversa o usou mas ainda está sendo atendida: espera'] = olha(5) == []
+EST['curso'] = False
+R['30e a conversa o usou e acabou de ser atendida: volta a inteiro, com o treino rodando'] = olha(5) == ['desliga', 'liga %%d' %% MA.INTEIRO]
+R['30f o silêncio passou: compacto de novo'] = olha(MA.SILENCIO + 1) == ['desliga', 'liga %%d' %% MA.COMPACTO]
+EST.update(roda=None, script=None, args=[])
+R['30g o treino acabou: inteiro'] = olha(9999) == ['desliga', 'liga %%d' %% MA.INTEIRO]
+EST.update(roda='a1', script='work/stella/escola/treina.py', args=['aula', 'situacao'], de_pe=MA.COMPACTO); PL.MAIOR['camadas'] = None
+R['30h outro estudo rodando (a aula usa este servidor): não troca'] = olha(9999) == []
+EST.update(script='work/stella/escola/lora.py', args=['rotula', 'situacao'], de_pe=MA.INTEIRO); PL.MAIOR['camadas'] = None
+R['30i a aula com correção do LoRA (rotula) não é o treino: fica inteiro'] = olha(9999) == []
+print(json.dumps(R))
+''' % os.path.join(PL, 'plantao.py')
+    r30 = subprocess.run([sys.executable, '-c', roda30], capture_output=True, text=True, timeout=120, env=dict(amb, ARGUS_CAIXA=CX30), cwd=T)
+    try: R30 = json.loads(r30.stdout.strip().splitlines()[-1])
+    except Exception: R30 = {}; print(r30.stdout[-1500:], r30.stderr[-1500:])
+    for nome in ['30a sem estudo, inteiro: nada muda', '30b o treino do LoRA roda e a conversa está calada: passa a compacto', '30c já compacto: nada muda', '30d a conversa o usou mas ainda está sendo atendida: espera', '30e a conversa o usou e acabou de ser atendida: volta a inteiro, com o treino rodando', '30f o silêncio passou: compacto de novo', '30g o treino acabou: inteiro', '30h outro estudo rodando (a aula usa este servidor): não troca', '30i a aula com correção do LoRA (rotula) não é o treino: fica inteiro']: caso(nome, R30.get(nome) is True)
+
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)
 print('PROVA OK %d/%d' % (casos, casos) if not falhas else 'FALHOU %d de %d:\n - ' % (len(falhas), casos) + '\n - '.join(falhas))

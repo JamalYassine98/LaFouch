@@ -13,13 +13,13 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   ponto e para o treino quando deixa de melhorar (PACIENCIA).
 #   A PLACA É DIVIDIDA: o treino mede, antes de cada pedacinho, o que os OUTROS programas usam (o Intelecto ligado, o jogo do dono) e se ajusta
 #   sozinho (Teto, Amplia, o modo leve); cai → o vigia abre de novo e ele retoma do último ponto salvo.
+#   Enquanto o treino roda (comando treina|vigia) e a conversa está calada, o plantão deixa o Intelecto COMPACTO (central/plantao.maior_de_pe).
 #   O RESULTADO FICA NA ESCOLA — casa.pc_escola('lora', <matéria>, materia='intelecto'). Ir ao cérebro (virar .gguf em pc_cerebro('intelecto',
 #   'lora'), onde o maior o carrega) é outro passo, depois de o dono ver as notas.
 # Uso (o python da matéria intelecto no PC; pedido "estuda"):
 #   lora.py rotula <matéria>            (só as matérias de aula com correção)
 #   lora.py vigia <matéria> [opções]    (o treino de verdade: se cair, abre de novo e retoma)
 #   lora.py treina <matéria> [--saida DIR] [--max-passos K] [--avalia N] [--n-prova N] [--salva-min M] [--volta-seg S] [--so-mede]
-#   lora.py estuda <matéria> [opções]   (rotula, se a matéria pede, e depois vigia)
 import os, json, time, math, gc, glob, random, argparse, subprocess
 sys.path[:0] = [casa.cerebro(), casa.escola()]
 
@@ -503,14 +503,14 @@ def vigia(cmd, log):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia', 'estuda')); ap.add_argument('materia')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia')); ap.add_argument('materia')
     ap.add_argument('--saida'); ap.add_argument('--log'); ap.add_argument('--max-passos', type=int, default=10 ** 9)
     ap.add_argument('--avalia', type=int, default=25); ap.add_argument('--n-prova', type=int, default=400)
     ap.add_argument('--salva-min', type=float, default=5); ap.add_argument('--volta-seg', type=int, default=60)
     ap.add_argument('--micro-fixo', action='store_true'); ap.add_argument('--confere', action='store_true'); ap.add_argument('--comeca-leve', action='store_true')
     ap.add_argument('--so-mede', action='store_true')
     a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'treino')
-    if a.cmd in ('rotula', 'estuda'): rotula(a)
+    if a.cmd == 'rotula': rotula(a)
     if a.cmd == 'treina': treina(a)
-    if a.cmd in ('vigia', 'estuda'):     # o jeito de rodar o treino de verdade: cai -> abre de novo -> retoma
+    if a.cmd == 'vigia':     # o jeito de rodar o treino de verdade: cai -> abre de novo -> retoma
         os.makedirs(a.saida, exist_ok=True); vigia([sys.executable, os.path.abspath(__file__), 'treina', a.materia] + sys.argv[3:], Log(os.path.join(a.saida, 'vigia.log')))

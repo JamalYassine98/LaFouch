@@ -112,6 +112,12 @@ def rodando():
     return None
 
 
+def o_que_roda():
+    """(o script, os argumentos) do estudo que roda agora, ou (None, []) — quem divide a placa com ele (o Intelecto maior) precisa saber QUAL é"""
+    i = (_RODANDO.get(rodando()) or {}).get('info') or {}
+    return i.get('script'), list(i.get('args') or [])
+
+
 def _fecha(pid, e, estado=None):
     rc = e['proc'].poll(); info = e['info']; e['log'].close(); _RODANDO.pop(pid, None)
     info.update({'estado': estado or ('pronto' if rc == 0 else 'erro'), 'saiu': rc, 'fim': _agora(),
@@ -150,7 +156,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     log.write('# estudo %s · %s · commit %s · %s\n' % (pid, script, c[:12], _agora())); log.flush()
     pr = subprocess.Popen([python, cam(alvo)] + args, cwd=os.path.dirname(alvo), env=env, stdout=log, stderr=subprocess.STDOUT)
     pl = placa()
-    info.update({'estado': 'rodando', 'commit': c, 'comeco': _agora(), '_t': time.time(), 'python': python, 'dados_de': dados_de,
+    info.update({'estado': 'rodando', 'commit': c, 'comeco': _agora(), '_t': time.time(), 'python': python, 'args': args, 'dados_de': dados_de,
                  'placa': pl and {'nome': pl[0], 'memoria_usada_mib': pl[2], 'memoria_total_mib': pl[3]}})
     info.pop('motivo', None)
     _RODANDO[pid] = {'proc': pr, 'log': log, 'info': info, 'CX': CX, 'marca': cam(cop)}

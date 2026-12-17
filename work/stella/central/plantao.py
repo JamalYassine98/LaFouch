@@ -12,7 +12,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # conferido é o do pedido e o Argus é sempre o novo, nunca o Argus velho que o commit X carregava.
 #   python3 work/stella/central/plantao.py            (o laço: o ícone liga isto no Ubuntu do WSL)
 #   python3 work/stella/central/plantao.py uma        (faz os pedidos que estão na caixa e sai)
-import os, sys, json, time, glob, shutil, subprocess, socket, threading
+import os, sys, re, json, time, glob, shutil, subprocess, socket, threading
 A = casa.robo('argus'); R = casa.raiz()
 CFG = os.path.join(os.path.expanduser('~'), '.argus', 'plantao.json')
 def cfg():
@@ -139,12 +139,18 @@ def atualiza_argus():
     # NUNCA no meio de um trabalho do Argus no PC (09/12: o main mudou o plantao.py às 02:37 e o recomeço matou app-1209-023728 — "o plantão
     # do PC religou no meio do trabalho"): com trabalho rodando, o código novo espera; o recomeço vem na 1ª volta sem ninguém trabalhando
     mudou = [_conteudo(f) for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
-    ps_ = sys.modules.get('ponte_stella'); conversando = bool(ps_ and (getattr(ps_, 'EM_CURSO', None) or {}).get('n'))   # NEM no meio de uma CONVERSA (mesa 14/12 12:06: o recomeço matou a dos óculos redondos)
-    atualiza_argus.pendente = recomeco(mudou, T._RODANDO or conversando) == 'espera'
-    if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho%s em curso terminar' % (' e a conversa' if conversando else ''), flush=True); return
+    conversando = conversa_em_curso()   # NEM no meio de uma CONVERSA (mesa 14/12 12:06: o recomeço matou a dos óculos redondos)
+    estudando = E.rodando()   # NEM no meio de um ESTUDO (17/12: o plantão que recomeça fecha o estudo em curso — estuda.arruma —, e um treino leva horas)
+    atualiza_argus.pendente = recomeco(mudou, T._RODANDO or conversando or estudando) == 'espera'
+    if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho%s%s em curso terminar' % (' e a conversa' if conversando else '', ' e o estudo %s' % estudando if estudando else ''), flush=True); return
     if mudou and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
         os.execv(sys.executable, [sys.executable, eu] + sys.argv[1:])
+
+
+def conversa_em_curso():
+    """há uma conversa sendo atendida AGORA (a ponte da Stella conta as dela)"""
+    ps_ = sys.modules.get('ponte_stella'); return bool(ps_ and (getattr(ps_, 'EM_CURSO', None) or {}).get('n'))
 
 
 def ferramentas():
@@ -476,10 +482,37 @@ def por_motivo(log=print, motivos=None):
 # O INTELECTO MAIOR FICA LIGADO enquanto o plantão vive (dono 16/12 19:15–20:02: "instalar o intelecto maior no lugar do intelecto menor… instala
 # todo ele"; plano work/esbocos/intelecto-maior-no-cerebro, parte 1b): o ligar e o usar são do cérebro (cerebro/intelecto/maior.py) — aqui só
 # se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
-# com o plantão pausado nem com um estudo rodando (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
+# com o plantão pausado nem com um estudo rodando que não seja o treino do LoRA (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
 # código novo acha o mesmo de pé e segue com ele. O maior nasce com os LoRAs que valem (maior.loras); o que está de pé sem um deles é trocado
 # uma vez, com o plantão livre (sem estudo e sem trabalho do Argus) — se voltar sem ele, fica dito e segue.
-MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa
+# O TAMANHO DELE NA PLACA (dono 17/12 00:43–00:45; os números: maior.INTEIRO/COMPACTO/SILENCIO): com o TREINO de um LoRA rodando e a conversa
+# calada, ele fica COMPACTO (o treino usa o máximo da placa); a conversa o usou → volta a INTEIRO (o treino percebe pela placa e se encolhe
+# sozinho: escola/lora.py, Teto); o treino acabou → inteiro. A troca é desligar e ligar no outro tamanho (~7 s), nunca com uma conversa sendo
+# atendida nem com outro estudo rodando (a aula da escola usa este mesmo servidor). Ele nunca sai da placa.
+MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None, 'camadas': None}   # estado: a última novidade dele, que o bate() leva à caixa · camadas: o tamanho do que está de pé (None = ainda não lido)
+
+
+def treino_do_lora():
+    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia)? Só ele divide a placa com o maior compacto."""
+    script, args = E.o_que_roda()
+    return bool(script and script.endswith('escola/lora.py') and args[:1] in (['treina'], ['vigia']))
+
+
+def camadas_do_maior(maior, treinando, usado_ha):
+    """quantas camadas o maior deve ter na placa AGORA: compacto só com o treino rodando e a conversa calada há mais que o SILENCIO"""
+    return maior.COMPACTO if treinando and usado_ha >= maior.SILENCIO else maior.INTEIRO
+
+
+def _camadas_de_pe(maior):
+    """o tamanho do maior que está de pé, lido do próprio servidor (o comando com que foi ligado: -ngl N), ou None"""
+    try: m = re.search(r'-ngl (\d+)', E._ps("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % maior.PORTA))
+    except Exception: return None
+    return int(m.group(1)) if m else None
+
+
+def _desliga_maior(maior):
+    for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
+    MAIOR['proc'] = None; MAIOR['camadas'] = None
 
 
 def maior_de_pe(log=print, cada=15):
@@ -492,17 +525,25 @@ def maior_de_pe(log=print, cada=15):
         f = maior.falta()   # o LoRA que vale e este servidor não carrega (ligado antes de o LoRA valer): troca-se o servidor, com ninguém a usá-lo
         if f and MAIOR.get('trocou') != f and not (P.pausado() or E.rodando() or T._RODANDO):
             MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
-            for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
-            MAIOR['proc'] = None; return False
+            _desliga_maior(maior); return False
+        if MAIOR['camadas'] is None: MAIOR['camadas'] = _camadas_de_pe(maior)
+        treinando = treino_do_lora(); quer = camadas_do_maior(maior, treinando, maior.usado())
+        if MAIOR['camadas'] not in (None, quer) and not (P.pausado() or conversa_em_curso() or (E.rodando() and not treinando)):
+            diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('COMPACTO (%d camadas na placa: o treino do LoRA está rodando e a conversa está calada)' % quer if quer == maior.COMPACTO
+                                                                                              else 'INTEIRO (%s)' % ('a conversa o usou' if treinando else 'o treino acabou')))
+            _desliga_maior(maior); return False
         c = sorted(maior.carregados())
-        diz('vivo', 'o Intelecto maior está ligado (porta %d)%s%s · a placa: %s MiB' % (maior.PORTA, c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
+        diz('vivo %s' % MAIOR['camadas'], 'o Intelecto maior está ligado (porta %d)%s%s%s · a placa: %s MiB' % (maior.PORTA, ' COMPACTO (%d camadas na placa)' % MAIOR['camadas'] if MAIOR['camadas'] == maior.COMPACTO else '', c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
     p = MAIOR['proc']
     if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão
         if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)
         return False
     if p: diz('caiu', 'o Intelecto maior saiu (código %s): ligo de novo' % p.poll())
-    if P.pausado() or E.rodando(): return False
-    MAIOR['proc'], _ = maior.liga(); MAIOR['desde'] = time.time(); diz('ligando', 'ligando o Intelecto maior · a placa antes: %s MiB' % maior.placa())
+    treinando = treino_do_lora()
+    if P.pausado() or (E.rodando() and not treinando): return False   # com outro estudo rodando não liga (a aula que achar a porta vazia liga o dela); com o treino do LoRA, liga no tamanho que cabe
+    quer = camadas_do_maior(maior, treinando, maior.usado())
+    MAIOR['proc'], _ = maior.liga(camadas=quer); MAIOR['camadas'] = quer; MAIOR['desde'] = time.time()
+    diz('ligando %d' % quer, 'ligando o Intelecto maior%s · a placa antes: %s MiB' % (' COMPACTO (%d camadas na placa)' % quer if quer == maior.COMPACTO else '', maior.placa()))
     return False
 
 
