@@ -1,9 +1,8 @@
 {
  "nome": "TRACO",
- "agora": "escola: exercício de RECUPERAÇÃO (100 frases em todas as aulas com prova)",
+ "agora": "Tirar o código morto da conferência da voz (a sílaba forte 'jeito 1' e a calibragem que ninguém lê)",
  "arquivos": [
-  "work/stella/escola/treina.py",
-  "work/stella/escola/supergerar.py"
+  "work/stella/cerebro/voz/conferencia/dito.py"
  ],
  "ultimas": [
   {
@@ -47,7 +46,7 @@
    "r": "Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py."
   }
  ],
- "leu": 1797467269.9493077,
+ "leu": 1797468320.4319735,
  "bateria": {
   "C": 0,
   "N": null,

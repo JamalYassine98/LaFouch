@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | escola: exercício de RECUPERAÇÃO (100 frases em todas as aulas com prova) | work/stella/escola/treina.py, work/stella/escola/supergerar.py |
+| TRACO | Tirar o código morto da conferência da voz (a sílaba forte 'jeito 1' e a calibragem que ninguém lê) | work/stella/cerebro/voz/conferencia/dito.py |
 
 ## Fila
 
