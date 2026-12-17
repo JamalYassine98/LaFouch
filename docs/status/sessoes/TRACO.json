@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "As ordens de trabalho ficam fora do Intelecto até a aula das ordens (dono 16/12 21:59)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797468458.80226,
@@ -44,7 +46,7 @@
    "r": "Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só."
   }
  ],
- "leu": 1797468320.4319735,
+ "leu": 1797469223.929462,
  "bateria": {
   "C": 0,
   "N": null,

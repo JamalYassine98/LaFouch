@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | As ordens de trabalho ficam fora do Intelecto até a aula das ordens (dono 16/12 21:59) | work/stella/memoria/aprende.py |
 
 ## Fila
 
