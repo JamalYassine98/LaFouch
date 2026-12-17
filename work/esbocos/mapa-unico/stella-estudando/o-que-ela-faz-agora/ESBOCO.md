@@ -30,3 +30,9 @@ Não muda: as dez cenas, o painel e o lema, o robô de cada cena, o PC desligado
 
 **Fotos:** `central-stella-o-que-ela-faz-agora.jpg` (2 de Hoje × 6 da Proposta, no tamanho do celular do dono; `fotos.py`).
 **Não testado:** nada no celular do dono; o não piscar só o celular prova. Conversar com a Stella: fica para depois (dono 14:57).
+
+## Ajuste 17/12 15:28 — o quarto inteiro (dono: "E por alguma razão ela ta muito perto?" → "Sim")
+A câmera mostra o quadro inteiro do vídeo (16:9), sem o recorte 930×640 de 16/12. Saem as três posições da câmera (mesa · janela · cama).
+Consequência: ela e o texto do painel ficam ≈ 27% menores; a tela continua cabendo sem rolar (a câmera ficou mais baixa).
+`mudanca-quarto-inteiro.patch` (sobre a v737) · foto do simulador `quarto-inteiro-v738.jpg` (correção · prova · tempo livre). NO TESTE: v738.
+**Não testado:** no celular do dono.

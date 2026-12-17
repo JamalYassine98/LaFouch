@@ -1,0 +1,51 @@
+diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
+index 6bee17c6a..c5b27f8e1 100644
+--- a/src/familias/stella-agora.js
++++ b/src/familias/stella-agora.js
+@@ -4,15 +4,15 @@
+   // que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ (o campo `faz` de escola/agora) e a tela só mostra — ST_FAZ: o que ela faz → a cena
+   // e a frase. Nada sendo feito (ou acabou, parou, caiu: o plantão do PC diz) = a cena livre, sorteada quando a tela abre e quando acaba;
+   // PC desligado = dormindo. Aula, prova, treino, recuperação ou o que vier: só precisa dizer o nome — a tela não muda.
+-  // Cada cena: o que ela faz no tempo livre · o robô que ela usa · onde a câmera aponta.
++  // Cada cena: o que ela faz no tempo livre · o robô que ela usa. A câmera mostra o QUARTO INTEIRO (dono 17/12 15:28), o vídeo sem recorte.
+   // OS DADOS CHEGAM AO VIVO, sem relógio (o canal da presença, vivoAbre em 89-notificacoes), só com a Central aberta:
+   //   escola/agora        o que ela faz agora, contado por quem faz (work/stella/escola/ao_vivo.py): faz · o passo (pergunta · resposta) · fim
+   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
+   // S.stella = {pc: null (sem notícia) | true | false, livre, estudo: {aula, faz, total, feitas, certas, fase, letras, linhas: [{i, f, r, g, c}]}}
+   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
+-  var ST_CENAS = { anotando: ['anotando a aula', 'lulinet', 'mesa'], olhando: ['lendo a correção', 'argus', 'mesa'], calculadora: ['fazendo as contas', 'titan', 'mesa'],
+-    rezando: ['rezando', 'elia', 'janela'], biblia: ['lendo a Bíblia', 'elia', 'mesa'], lendo: ['lendo um livro', 'lulinet', 'janela'], desenhando: ['desenhando', 'semp', 'mesa'],
+-    planta: ['regando a planta', 'laulinet', 'mesa'], estrelas: ['olhando as estrelas', '', 'janela'], dormindo: ['dormindo', '', 'cama'] };
++  var ST_CENAS = { anotando: ['anotando a aula', 'lulinet'], olhando: ['lendo a correção', 'argus'], calculadora: ['fazendo as contas', 'titan'],
++    rezando: ['rezando', 'elia'], biblia: ['lendo a Bíblia', 'elia'], lendo: ['lendo um livro', 'lulinet'], desenhando: ['desenhando', 'semp'],
++    planta: ['regando a planta', 'laulinet'], estrelas: ['olhando as estrelas', ''], dormindo: ['dormindo', ''] };
+   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
+     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
+   var ST_LIVRES = ['rezando', 'biblia', 'lendo', 'desenhando', 'planta', 'estrelas'], ST_VIVO = { aula: null, pc: null, letra: 0 };
+@@ -47,7 +47,6 @@
+     var palco = z.querySelector('.stPalco'), v = palco.querySelector('video[data-cena="' + cena + '"]');
+     var troca = function () {
+       if (z._cena !== cena || !v.parentNode) return;   // já pediram outra cena, ou a tela fechou
+-      z.querySelector('.stCam').className = 'stCam ' + ST_CENAS[cena][2];
+       [].forEach.call(palco.querySelectorAll('video'), function (x) { x.classList.toggle('on', x === v); if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); });
+     };
+     if (!v) {
+diff --git a/www/style.css b/www/style.css
+index 836b406ad..dc1c58dad 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3476,11 +3476,9 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ 
+ /* A STELLA AGORA (familias/stella-agora.js, aprovado 16/12 18:37): a tela da Central Stella, inteira numa tela do celular. O palco é o quadro
+    inteiro do vídeo (1280×720) e encolhe até a largura da câmera (a conta fica no CSS: tan(atan2(largura, medida)) = quantas vezes cabe);
+-   a câmera aponta para a mesa, a janela ou a cama (o recorte 930×640 do quadro: a tela inteira cabe no celular sem rolar) */
+-.stCam{display:block;position:relative;width:100%;margin-top:8px;aspect-ratio:930/640;overflow:hidden;border-radius:12px;background:#05070d;container-type:inline-size}
+-.stPalco{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,930px))) translate(-170px,-40px)}
+-.stCam.janela .stPalco{transform:scale(tan(atan2(100cqw,930px))) translate(-290px,-40px)}
+-.stCam.cama .stPalco{transform:scale(tan(atan2(100cqw,930px))) translate(-40px,-40px)}
++   a câmera mostra o QUARTO INTEIRO (dono 17/12 15:28): o quadro todo, sem recorte */
++.stCam{display:block;position:relative;width:100%;margin-top:8px;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#05070d;container-type:inline-size}
++.stPalco{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,1280px)))}
+ .stPalco video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+ .stPalco video:not(.on){visibility:hidden}
+ .stHolo{position:absolute;left:0;top:0;width:560px;height:300px;transform-origin:0 0;transform:matrix3d(1.330033,-0.037891,0.000000,0.000649,0.327806,1.211916,0.000000,0.000524,0.000000,0.000000,1.000000,0.000000,233.194992,135.220001,0.000000,1.000000);display:flex;flex-direction:column;justify-content:center;color:#a9e6ff;opacity:.94;text-shadow:0 0 6px rgba(120,210,255,.9),0 0 18px rgba(90,190,255,.55);font-weight:300;letter-spacing:.03em}
