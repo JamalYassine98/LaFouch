@@ -523,6 +523,9 @@ def _para_o_que_entendeu(entendeu, pergunta, robo, quem, M):
     q = _intelecto(entendeu) | _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
     for i in {i for w in q for i in M['por'].get(w, ())}:
         f = M['A'][i]
+        if f.get('categoria') == TRABALHO: continue   # AS ORDENS DE TRABALHO FICAM FORA DO INTELECTO ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa
+        # idéia"): os livros dele são de atendimento — "Toque em peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em
+        # vez de tocar. Sem ficha de trabalho para escolher, a ordem segue o caminho de antes (o cérebro escolhe a ferramenta). Sai com a aula.
         if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
     return [M['A'][i] for _, i in sorted(C)[:intelecto.maior.CANDIDATAS]]
 
