@@ -529,8 +529,7 @@ def _do_intelecto(pergunta, robo, quem, M):
         import intelecto; n = intelecto.maior.DO_CATALOGO
         C = [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * n) or ())
              if f and f.get('categoria') != TRABALHO and _de_quem(f, robo) and _para(f, quem)][:n]
-        if not C: return None
-        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)
+        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)   # sem candidata (só trabalho por perto): ele diz que não leu
     except Exception: return None
     return C[i] if i is not None else None
 
