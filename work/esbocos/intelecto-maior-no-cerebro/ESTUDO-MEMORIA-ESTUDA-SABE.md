@@ -93,3 +93,21 @@ Seguido no código (`vigia.atende` 300–395 → `aprende.veredito` → `ensina_
   motor é o Claude pago, que só estuda com o sim do dono à sobra; (3) os vereditos do dono, como hoje — poucos e os mais valiosos.
 - **O programa do treino do LoRA** não rodou como pedido "estuda" (o registro dos estudos não o tem): foi rodado direto pela sessão do PC,
   de uma pasta do Ubuntu que daqui não se lê. Continua fora do projeto.
+
+
+## A VISÃO DO DONO × O QUE JÁ EXISTE (17/12 12:27–12:33: "ESTUDE cada ponto do que já existe"; "melhorar o que já existe, só acrescenta se for novo")
+Relido por inteiro em 17/12 (aprende, conversa, camadas, estudo). O que soma ao que está acima:
+| O dono disse (17/12) | Já está no código |
+|---|---|
+| A Stella é uma só; os robôs são papéis | `estudo.py` (08/12): "o estudo é DELA; os robôs são as ÁREAS dela"; `conversa.py`: a conversa mora no cérebro dela |
+| O livro que cresce sem repetir | a ficha (assunto) cresce: nomes, fatos, lições; `estudo.faz`: a lição parecida é JUNTADA à velha (`parecida` + JUNTA); `ensina`: a mesma lição troca a anterior |
+| O fato num lugar só | `aprende.fato`: mora na ficha; as lições apontam `{nome}` |
+| Só entra se não esqueceu | `estudo.faz` (o exame da área) e `camadas.aceita` |
+| A escola corrige sozinha | `estudo.lista`: repetiu · "não sei" · fato estranho · hesitou (sem veredito) |
+| O repasse por ofício e a parede do público | `aprende._de_quem` e `_para` (casa.VE_O_CLIENTE): hoje é o robô filtrando a etiqueta |
+**As portas por onde o conhecimento entra (todas no mesmo caderno):** colheita (`colhe`) · "aprende:" (`ensina`) · "fato:" · "resposta:"
+(`ensina_pronta`) · os livros (`le_livros`, memoria/conhecimentos) · o uso (`aprende_do_uso`) · o veredito · o estudo (`estudo.faz`).
+**Corrigido (o TRACO disse errado ao dono em 17/12):** a memória GUARDA fatos e regras, não só situações de conversa; a conversa JÁ alimenta a memória.
+**O que falta para a visão (o que se ajusta, sem construir ao lado):** a ficha que nasce do uso sem endereço (`aprende.ficha`) · o grupo
+vazio em 5.919 fichas · a busca por palavras (`_para_o_que_entendeu`) sem a primeira decisão convívio × trabalho · o treino (escola/lora.py)
+fora das regras da memória (juntar, só entra se não piorar, voltar atrás) · a prova de área só do Argus · as 3.964 dúvidas paradas.
