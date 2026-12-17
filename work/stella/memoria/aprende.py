@@ -515,34 +515,57 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
-def _para_o_que_entendeu(entendeu, pergunta, robo, quem, M):
-    """A MEMÓRIA PROCURADA COM O QUE O INTELECTO ENTENDEU (dono 16/12 21:16: ele lê primeiro; a memória não fica na frente dele): as fichas
-    de quem vai responder e para quem fala, na língua da frase, que têm no nome ou num jeito de dizer as palavras da INTERPRETAÇÃO dele e as
-    da frase que ele leu — as que mais têm em comum primeiro (até as que cabem no formulário da aula: intelecto.maior.CANDIDATAS)."""
+def _mais_perto(F, entendeu, pergunta, M, n):
+    """das fichas F (posições no mapa), as n que mais têm em comum — no nome ou num jeito de dizer — com as palavras da INTERPRETAÇÃO do
+    intelecto e as da frase que ele leu; a ordem das palavras só desempata dentro do que o ENDEREÇO já escolheu (_pelo_endereco)."""
+    q = _intelecto(entendeu) | _intelecto(pergunta)
+    return [M['A'][i] for _, i in sorted((-max((len(q & p) / len(q | p) for p in M['nomes'][i]), default=0), i) for i in F)[:n]]
+
+
+def _pelo_endereco(entendeu, pergunta, robo, quem, M):
+    """A MEMÓRIA PROCURADA PELO ENDEREÇO (dono 17/12: a biblioteca — "para achar fichas parecidas devia ser pelo contexto e não pela palavra";
+    a 1ª decisão, convívio ou trabalho, e depois a gaveta; antes: as 6 fichas com mais palavras em comum, e "hoy" trazia "só por hoje"). Das
+    fichas de quem vai responder e para quem fala, na língua da frase, o INTELECTO escolhe pelo SENTIDO, descendo o endereço que a colheita
+    deu a cada uma (DA_COLHEITA): a CATEGORIA → o GRUPO dela → as situações do grupo. → as fichas candidatas (até intelecto.maior.ENDERECO)
+    ou None (nenhuma categoria ou grupo é o da frase: vale a reserva, as palavras). A ficha sem endereço (a que o dono ensinou, a que nasceu
+    do uso) entra junto com as do grupo: não se perde."""
     import intelecto
-    q = _intelecto(entendeu) | _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
-    for i in {i for w in q for i in M['por'].get(w, ())}:
-        f = M['A'][i]
-        if f.get('categoria') == TRABALHO: continue   # AS ORDENS DE TRABALHO FICAM FORA DO INTELECTO ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa
-        # idéia"): os livros dele são de atendimento — "Toque em peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em
-        # vez de tocar. Sem ficha de trabalho para escolher, a ordem segue o caminho de antes (o cérebro escolhe a ferramenta). Sai com a aula.
-        if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
-    return [M['A'][i] for _, i in sorted(C)[:intelecto.maior.CANDIDATAS]]
+    lg = _lingua(pergunta) or 'pt'; teto = intelecto.maior.ENDERECO
+    E = [i for i, f in enumerate(M['A']) if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg)]
+    def escolhe(F, campo, nivel, dentro):
+        """o intelecto escolhe, entre os valores do campo nas fichas F, o da frase → as fichas dele (um valor só: é ele, sem perguntar)"""
+        V = {}
+        for i in F:
+            if M['A'][i].get(campo): V.setdefault(M['A'][i][campo], []).append(i)
+        N = sorted(V, key=lambda v: (-len(V[v]), v))[:teto]
+        if len(N) < 2: return V.get(N[0]) if N else None, N[0] if N else None
+        k = intelecto.gaveta(pergunta, [(v, ' · '.join(dentro(V[v]))[:150]) for v in N], teto=teto, nivel=nivel)
+        return (V[N[k]], N[k]) if k is not None else (None, None)
+    grupos = lambda F: [g for g, _ in __import__('collections').Counter(M['A'][i].get('grupo') for i in F if M['A'][i].get('grupo')).most_common(5)]
+    nomes = lambda F: [str(M['A'][i].get('situacao') or M['A'][i]['assunto']).replace('-', ' ') for i in F[:3]]
+    F, cat = escolhe(E, 'categoria', 'a categoria', grupos)
+    if not F or cat == TRABALHO: return None   # AS ORDENS DE TRABALHO FICAM FORA DO INTELECTO ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"):
+    # os livros dele são de atendimento — "Toque em peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar.
+    # A ordem segue o caminho de antes (o cérebro escolhe a ferramenta). Sai com a aula.
+    G, _ = escolhe(F, 'grupo', 'o grupo', nomes)
+    if G is None: G = [i for i in F if not M['A'][i].get('grupo')]   # a categoria ainda sem grupos
+    return _mais_perto(G + [i for i in E if not M['A'][i].get('categoria')], entendeu, pergunta, M, teto) or None
 
 
 def _do_intelecto(pergunta, robo, quem, M):
     """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), NESTA
-    ORDEM (16/12 21:16): 1 ele lê a frase sozinho e diz o que ela quer (intelecto.interpreta) · 2 a memória é procurada com o que ele entendeu
-    (_para_o_que_entendeu) · 3 ele diz qual das situações que a memória trouxe é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, a
-    memória não trouxe nada ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados).
+    ORDEM (16/12 21:16): 1 ele lê a frase sozinho e diz o que ela quer (intelecto.interpreta) · 2 a memória é procurada pelo ENDEREÇO, com o
+    que ele entendeu (_pelo_endereco: a categoria, o grupo) · 3 ele diz qual das situações do grupo é a da frase (intelecto.gaveta) → a ficha.
+    Nenhuma bate, a memória não trouxe nada ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados).
     POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
     if quem != 'dono': return None
     try:
         import intelecto
         e = intelecto.interpreta(pergunta)
         if not e: return None
-        C = _para_o_que_entendeu(e[0], pergunta, robo, quem, M)
-        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C])
+        C = _pelo_endereco(e[0], pergunta, robo, quem, M)
+        if not C: return None
+        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=intelecto.maior.ENDERECO)
     except Exception: return None
     return C[i] if i is not None else None
 

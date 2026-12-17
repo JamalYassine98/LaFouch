@@ -73,9 +73,9 @@ cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do c�
 `work/esbocos/intelecto-maior-no-cerebro/PLANO.md`). A ORDEM (dono 16/12 21:16 — a regra A: ele lê primeiro; a memória não fica na frente dele),
 em `memoria/aprende._do_intelecto`, dentro de `_achados`:
 1. `intelecto.interpreta(frase)` — ele lê a frase SOZINHO e diz o que ela quer, em uma frase (o livro e o formulário da aula `limites`);
-2. `aprende._para_o_que_entendeu` — a memória é procurada com as palavras do que ele entendeu (e da frase que leu): até 6 fichas de quem
-   responde, para quem fala, na língua da frase;
-3. `intelecto.gaveta(frase, o que a memória trouxe)` — ele diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
+2. `aprende._pelo_endereco` — a memória é procurada pelo ENDEREÇO (17/12, a biblioteca): das fichas de quem responde, para quem fala, na
+   língua da frase, ele escolhe pelo sentido a CATEGORIA e depois o GRUPO (`intelecto.gaveta(…, nivel=)`); trabalho segue o caminho de antes;
+3. `intelecto.gaveta(frase, as situações do grupo)` — ele diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
 4. `intelecto.monta(frase, situação, respostas)` — em `aprende.pronta`, ele monta a fala com as respostas da situação (a aula `montar-frase`) ou manda subir.
 `intelecto.ultima()` conta no registro o que ele fez. Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar.
 

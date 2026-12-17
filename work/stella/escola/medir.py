@@ -63,5 +63,15 @@ def mede(pasta=COLHEITA, guarda_pct=GUARDA, log=print):
     return conta
 
 
+def le(frases, robo='argus', log=print):
+    """A CONFERÊNCIA RÁPIDA DA LEITURA (17/12, a busca pelo endereço): cada frase, dita pelo dono ao robô, lida pelo intelecto na memória DE
+    VERDADE (só lê: nada é guardado) → a ficha que ele leu (ou nenhuma) e o caminho que fez (intelecto.ultima). Uso: medir.py le "frase" "frase"…"""
+    import time, intelecto
+    for f in frases:
+        t = time.time(); x = aprende.lida(f, robo)
+        log('"%s" → %s · %.1f s\n     %s' % (f, x['assunto'] if x else 'NENHUMA (segue a reserva: as palavras, a escada)', time.time() - t, intelecto.ultima()))
+
+
 if __name__ == '__main__':
-    mede(sys.argv[1] if len(sys.argv) > 1 else COLHEITA)
+    if sys.argv[1:2] == ['le']: le(sys.argv[2:])
+    else: mede(sys.argv[1] if len(sys.argv) > 1 else COLHEITA)
