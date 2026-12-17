@@ -418,7 +418,8 @@ FALA_LIGA, FALA_LETRA, FALA_CONFERE = 30, 1.0, 30   # segundos: ligar · por let
 def fala_teto(fala): return FALA_LIGA + int(fala.get('tentativas', 3)) * (len(str(fala.get('frase') or '')) * FALA_LETRA + FALA_CONFERE)
 
 
-VOZ_VERSAO = {'argus': 1}   # a versão da voz de cada robô que já fala: SOBE quando a escola melhora o gerador
+VOZ_VERSAO = {}   # a versão da voz de cada robô que já fala: SOBE quando a escola melhora o gerador. A VOZ ESTÁ DESLIGADA POR ENQUANTO (dono 17/12 13:14:
+# "Vamos desativar a voz por enquanto, preciso analizar uma coisa"): sem robô aqui, a resposta fica só no texto e nada é gravado. Para religar: {'argus': 1}
 FALA_MAX = 240              # letras: frase maior ainda não foi julgada pelo dono → fica só no texto
 FRASES_MAX = 6              # resposta com mais frases que isso fica só no texto
 _GRAVANDO = set()

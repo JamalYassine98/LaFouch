@@ -195,7 +195,7 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS, nivel='a situação'
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
-        if nivel != 'a situação': _ULT['caminho'] = (_ULT.get('caminho') or '') + '%s: %s (%.1f s) › ' % (nivel, perto, seg)   # o caminho pelo endereço, para o registro
+        if nivel != 'a situação' and (nivel + ':') not in (_ULT.get('caminho') or ''): _ULT['caminho'] = (_ULT.get('caminho') or '') + '%s: %s (%.1f s) › ' % (nivel, perto, seg)   # o caminho pelo endereço, para o registro
         _ULT['ultima'] = 'o maior leu %s em %.1f s ("%s")' % (perto, seg, str(f.get('interpretacao'))[:80]); return int(n) - 1
     _ULT['ultima'] = 'o maior: %s — nenhuma das %d candidatas bate (a mais perto: %s) em %.1f s ("%s")' % (nivel, len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return None
