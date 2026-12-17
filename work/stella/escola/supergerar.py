@@ -403,7 +403,8 @@ def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
             if L is None: L = R.sample([x for x in rows[s]['respostas'] if 'senhor' not in x.lower()], k=3)
             out.append('[%d] situação: %s\n    respostas: %s' % (i + 1, s, ' | '.join(L)))
         return '\n'.join(out)
-    outros = [s for s in rows if s not in _SIT.values() and 'cumpr' not in s and rows[s].get('oficio') == 'lulinet' and rows[s].get('para') == 'cliente']
+    outros = [s for s in rows if s not in _SIT.values() and 'cumpr' not in s and rows[s].get('oficio') == 'lulinet' and rows[s].get('para') == 'cliente'
+              and sum('senhor' not in x.lower() for x in rows[s]['respostas']) >= 3]   # a situação de fora entra na memória com 3 falas: só as que têm 3 (um lugar só: o "subir" e a situação a mais do difícil)
     def um():
         tipo = R.choice(['pergunta', 'resposta', 'subir'])
         pedido = R.choice(['troca', 'cancelar', 'sol', 'provar', 'comparar'] + (['despedida', 'tchau'] if tipo != 'pergunta' else []))
@@ -418,7 +419,7 @@ def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
         cump = R.choice(_CUMP) if R.random() < .3 and pedido not in ('despedida', 'tchau') else None
         slug = _SIT[pedido]
         if tipo == 'subir':
-            dist = R.sample([s for s in outros if s != slug and not any(z in s for z in _RAIZ[pedido]) and sum('senhor' not in x.lower() for x in rows[s]['respostas']) >= 3], 2); slugs = dist; quer = [None, None]
+            dist = R.sample([s for s in outros if s != slug and not any(z in s for z in _RAIZ[pedido])], 2); slugs = dist; quer = [None, None]
         else:
             slugs = [slug]; quer = ['p' if tipo == 'pergunta' else 'r']
             if cump and _CUMP_SIT[cump] in rows: slugs = [_CUMP_SIT[cump], slug]; quer = ['r', quer[0]]

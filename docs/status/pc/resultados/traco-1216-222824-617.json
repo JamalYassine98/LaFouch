@@ -17,6 +17,27 @@
  "motores": {
   "traco-1216-222824-617": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "sessao_id": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "plano": {
+  "semana": 0.91,
+  "cinco_horas": null,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-16 22:56:27",
+ "minutos": 27.1,
+ "resumo": "O Experimento 5 foi interrompido no meio. Mandei o olho TRAÇO, no motor Opus, continuar de onde parou, e ele ainda está trabalhando.\n\n- **Já feitas:** situação, língua real, língua certa e contexto 03.\n- **Pela metade:** limites. Ele vai refazer só a rodada que ficou cortada, com as mesmas frases.\n- **Faltam:** espanhol 01–02, montar-frase e português 01–07.\n\nO Experimento 6 reescrito, com aula, prova A, recuperação e prova B, já está na fila. Ele começa assim que o 5 for conferido, porque precisa dos números do 5 para a comparação.",
+ "voltas": 5,
+ "custo_usd": 5.7500770999999995,
+ "tokens": {
+  "input_tokens": 68,
+  "cache_creation_input_tokens": 189278,
+  "cache_read_input_tokens": 2229956,
+  "output_tokens": 621,
+  "falas": 34
+ },
+ "motivo": "o dono mandou parar"
 }
