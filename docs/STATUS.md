@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: a Central Stella mostra o que ela faz agora (uma lógica só) e a câmera não pisca | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
@@ -382,6 +381,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 15:06 — TRACO: esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora
 - 17/12 14:49 — TRACO: o circuito com o caminho de uma frase como funciona agora
 - 17/12 14:38 — TRACO: o teste do esquecimento na lista do que ela estudou está rodando no PC (lora-nota-lista-1217)
 - 17/12 14:25 — TRACO: o circuito atualizado com o catálogo da memória
@@ -391,7 +391,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 12:53 — TRACO: os grupos do convívio conferidos e no main; o ciclo leva à memória
 - 17/12 12:37 — TRACO: estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio
 - 17/12 12:29 — TRACO: estudo do que existe, parte 1 (a memória): lido e escrito em work/esbocos/biblioteca-da-stella
-- 17/12 12:27 — TRACO: os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

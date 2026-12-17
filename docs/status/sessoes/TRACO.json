@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: a Central Stella mostra o que ela faz agora (uma lógica só) e a câmera não pisca",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797530763.126548,
+   "r": "esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora"
+  },
   {
    "t": 1797529791.4784267,
    "r": "o circuito com o caminho de uma frase como funciona agora"
@@ -40,10 +42,6 @@
   {
    "t": 1797521342.9041674,
    "r": "estudo do que existe, parte 1 (a memória): lido e escrito em work/esbocos/biblioteca-da-stella"
-  },
-  {
-   "t": 1797521231.8414834,
-   "r": "os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado"
   }
  ],
  "leu": 1797530398.165155,
