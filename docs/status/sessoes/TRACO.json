@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "biblioteca de palavras, parte 3: a medida do sentido pela companhia",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797548784.0285013,
+   "r": "Parte 3: medido o sentido pela companhia — não funcionou do jeito proposto; recomendação guardada, esperando o dono"
+  },
   {
    "t": 1797548113.017388,
    "r": "Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797545293.062245,
    "r": "Dicionário de gírias e abreviações (partes 1–3) feito num arquivo só (palavras.jsonl), nas duas línguas; recuperação do LoRA medida; achado: o 'sem treino' da medida não é o modelo puro (espera o dono)"
-  },
-  {
-   "t": 1797541880.1008768,
-   "r": "a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela"
   }
  ],
  "leu": 1797548747.8095748,
