@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "os três jeitos da escola na Central Stella (o combinado app × escola)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/camera-nao-pisca/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797471165.7017825,
+   "r": "combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola"
+  },
   {
    "t": 1797469230.2149742,
    "r": "As ordens de trabalho ficam fora do Intelecto até a aula das ordens; a ideia do dono de organizar a memória para o Intelecto achar fácil está guardada."
@@ -40,10 +42,6 @@
   {
    "t": 1797465250.5295541,
    "r": "Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz."
-  },
-  {
-   "t": 1797464697.357148,
-   "r": "Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso."
   }
  ],
  "leu": 1797471124.3847742,
