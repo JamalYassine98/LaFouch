@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo: aprender sem esquecer (LoRA do Gemma)",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797472128.331704,
+   "r": "estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono"
+  },
   {
    "t": 1797471165.7017825,
    "r": "combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola"
@@ -40,10 +42,6 @@
   {
    "t": 1797465681.782908,
    "r": "Parte 3: o montar não tira mais a variação (peças sorteadas, nunca a da última vez)."
-  },
-  {
-   "t": 1797465250.5295541,
-   "r": "Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz."
   }
  ],
  "leu": 1797472066.4121895,
