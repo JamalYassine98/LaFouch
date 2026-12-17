@@ -130,3 +130,45 @@ Formato: grupo situações/linhas.
 - **sobre-o-robo** (397): humor e sentimentos 48/89 · quem é, nome e papel 41/78 · gostos e vida pessoal 37/72 · ouvir, entender e falar 31/60 · amizade, ordens e cuidado 30/59 · trabalho e descanso 30/59 · brincadeiras e testes 27/54 · pensar, aprender e errar 28/54 · consciência e vida 27/52 · corpo, idade e origem 26/51 · lembrar, reconhecer e saudade 24/47 · confiança e sinceridade 22/41 · colegas, clientes e outros robôs 16/30 · raiva e pressa 10/20
 - **trabalho**: as 13 linhas sem grupo entraram nos grupos que já existiam (cuidar dos mais velhos com paciência · receber o cliente · as dúvidas do cliente · os avisos ao dono · contas e gastos · decisoes da loja).
 Ficou para o dono: os grupos de 1 situação herdados das de trabalho ("receber e encerrar" em cumprimento e datas, "o teste de leitura" em nao-entendi, "os avisos ao dono" em ordem-geral — que deixa `cliente-voltar-ao-assunto` longe de `voltar-ao-assunto`) não foram mexidos, porque a regra era não tocar no que já tinha grupo.
+
+
+# ESBOÇO · A BIBLIOTECA DE PALAVRAS (dono 17/12 19:32–19:37 — esperando o dono)
+
+As palavras do dono: "Não faz SENTIDO as fichas se repetirem" · "A idéia é ser uma biblioteca de palavras! Mas com os conhecimentos
+necessários para formular uma frase correta" · "Concordo" (à recomendação: palavras com conhecimento em cima de moldes, o Intelecto monta).
+Só esboço: nada foi mudado na memória nem no código. Dados de verdade: a cópia da memória do PC (central/aprendizado/assuntos.jsonl, 17/12 19:20).
+A memória inteira: 119.066 jeitos · 681.215 palavras escritas · 21.206 diferentes · 21.045 jeitos só diferem de outro em UMA palavra.
+
+## O grupo do exemplo: "avisar que vai sair" (cumprimento · espanhol · de todos)
+
+HOJE — 22 situações · 262 jeitos de dizer · 1.314 palavras escritas · só 259 palavras diferentes.
+"voy a" está escrito 85 vezes (79 jeitos começam assim, em 19 das 22 situações). Cada ficha guarda as frases inteiras:
+- vai-tomar-cafe: voy a tomar un café · voy a tomar un cafecito · voy a buscar un café · voy a hacerme un café · hora del café …
+- vai-almocar: voy a almorzar, después seguimos · voy a comer algo, ya vuelvo · voy a desayunar primero · voy a cenar y vuelvo …
+- vai-a-academia: voy a entrenar · voy a ejercitarme · voy a correr un rato · voy a hacer ejercicio …
+- desejar-boa-soneca: voy a tomar una siesta · voy a acostarme un ratito · voy a descansar los ojos …
+- vai-ao-aeroporto: voy a tomar un vuelo · vai-dirigir: voy a tomar el auto
+
+NA BIBLIOTECA DE PALAVRAS — a mesma coisa, cada parte uma vez:
+1. O MOLDE (uma vez): "voy a ___" (e os outros do grupo: "me voy a ___", "salgo para ___", "hora del ___", "ya vuelvo").
+2. AS PALAVRAS, cada uma com o que sabe:
+   - tomar — ação. O sentido depende de com quem anda: + café / cafecito / tereré → beber (vai-tomar-cafe) · + siesta → dormir
+     (desejar-boa-soneca) · + vuelo → viajar (vai-ao-aeroporto) · + el auto → dirigir (vai-dirigir).
+   - almorzar · comer · desayunar · cenar — ações da família REFEIÇÃO → vai-almocar.
+   - entrenar · ejercitarme · correr — ações da família EXERCÍCIO → vai-a-academia.
+   - café · cafecito · tereré — coisas da família BEBIDA.
+3. A FICHA guarda só o sentido (a situação) e aponta: o molde + a família que entra na lacuna.
+
+O QUE MUDA
+- 1.314 palavras escritas viram as 259 palavras (uma vez cada) + poucos moldes.
+- Frase nunca vista é entendida: "voy a tomar un jugo" — tomar + bebida → a situação de beber, sem ficha nova.
+- A palavra nova entra num lugar só (a família), e passa a valer em todos os moldes.
+- As vizinhas aparecem: "voy a cenar y vuelvo" está em vai-almocar e existe a situação vai-jantar — hoje isso fica escondido dentro das frases.
+
+O QUE EXISTE E É A BASE (nada novo ao lado): o dicionário escola/intelecto/palavras.jsonl (cresce) · as fichas (o sentido) · categorias e
+grupos (as estantes) · o mapa aprende._mapa_fichas (já quebra os jeitos em palavras) · a aula Montar a frase (o Intelecto monta).
+
+O QUE NÃO ESTÁ FEITO / NÃO CONFERIDO
+- As famílias deste exemplo foram separadas à mão pelo TRACO, só para o esboço; de verdade, uma ferramenta + o Intelecto separam e alguém confere.
+- "Com quem combina" tirado das frases da memória: ideia, ainda não medida.
+- Não medido: se a conversa fica mais rápida ou mais lenta; quanto a memória inteira encolhe (só este grupo foi contado).
