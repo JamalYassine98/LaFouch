@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "consertar o treino do LoRA (a conta da placa e a memória que não é solta)",
+ "arquivos": [
+  "work/stella/escola/lora.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797496254.6720383,
@@ -44,7 +48,7 @@
    "r": "parte 2: estudado antes de mexer; nada mudado; faltam duas medidas"
   }
  ],
- "leu": 1797479685.6268525,
+ "leu": 1797497078.5174131,
  "bateria": {
   "C": 0,
   "N": null,

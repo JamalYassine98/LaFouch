@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | consertar o treino do LoRA (a conta da placa e a memória que não é solta) | work/stella/escola/lora.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py |
 
 ## Fila
 
