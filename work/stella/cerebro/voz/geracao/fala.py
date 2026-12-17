@@ -7,7 +7,8 @@ espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12
      ouviu "um barulho estranho" do segundo 2 ao 5; medido: 0,3 a 2,6 s em todas as tomadas, pior nas frases curtas). A fala acaba na
      última palavra do TEXTO: depois de ela começar (a hora que o ouvido do Intelecto dá), a 1ª PAUSA DE VERDADE (0,20 s) é o fim; o que vem
      depois não é fala. (O silêncio curto do "t"/"p"/"k" dentro da palavra não é pausa — 10/12 14:17, o dono: cortava "cuaren|ta".)
-  3. O DIRETOR confere as PALAVRAS (o Intelecto: sons.ouvir + confere.texto_ok, a mesma nota de sempre): trocou palavra → grava de novo.
+  3. O DIRETOR confere as PALAVRAS (a própria Voz: o Ouvido escuta — sons.ouvir — e conferencia/dito.texto_ok dá a mesma nota de sempre): trocou
+     palavra → grava de novo.
   4. Só a que passou vai ao ar: UMA fala (fala.wav), com o acabamento do perfil (pontas, volume, pico).
 Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ao
 Intelecto (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
@@ -33,7 +34,7 @@ def ultima_palavra(frase, ts):
     """a hora em que COMEÇA a última palavra do TEXTO, pelas horas que o ouvido deu ([(palavra, começo, fim)]). O ouvido pode escrever
     a sobra como palavras a mais: conta só as do texto (ele às vezes junta duas numa — por isso nunca passa do que ele ouviu)."""
     if not ts: return None
-    n = len(lugares.julga()._norm(frase)); return float(ts[min(n, len(ts)) - 1][1])   # as palavras como o Intelecto as conta (um lugar só)
+    import dito; n = len(dito._norm(frase)); return float(ts[min(n, len(ts)) - 1][1])   # as palavras como a conferência as conta (um lugar só)
 
 
 def fim_da_fala(y, sr, comeco_ultima):
@@ -67,8 +68,8 @@ def corta_sobra(arq, frase, ts):
 
 def roda(pedido, saida, base='.'):
     import torch, torchaudio as ta
-    import sons, prosodia
-    R = lugares.julga(); d = pedido['fala']; os.makedirs(saida, exist_ok=True); t0 = time.time()
+    import sons, dito, prosodia
+    d = pedido['fala']; os.makedirs(saida, exist_ok=True); t0 = time.time()
     frase, lg = d['frase'], d.get('lingua', 'es')
     modelo = os.path.join(base, d['modelo']) if d.get('modelo') else os.path.join(lugares.casa.robo_voz(d.get('robo', 'argus')), '%s-novo.wav' % d.get('robo', 'argus'))
     res = {'setor': 'voz', 'fala': d, 'falas': [], 'escolhida': None, 'selo': False}
@@ -80,13 +81,13 @@ def roda(pedido, saida, base='.'):
                 w = m.generate(frase, language_id=lg, audio_prompt_path=modelo, exaggeration=float(d.get('exagero', 0.5)), cfg_weight=float(d.get('cfg', 0.5)))
                 ta.save(cam, w.cpu() if hasattr(w, 'cpu') else w, m.sr); f['gerar_s'] = round(time.time() - t, 1)
                 _, ouviu, _ = sons.ouvir(cam, lg); ts = list(sons._cache.get('ts') or [])
-                n = len(R._norm(frase)); so_texto = ' '.join(w_ for w_, _, _ in ts[:n]) if ts else ouviu   # sem as "palavras" da sobra
-                f['ouviu'] = ouviu; f['nota_texto'] = round(max(R.texto_ok(frase, ouviu), R.texto_ok(frase, so_texto)), 2)
+                n = len(dito._norm(frase)); so_texto = ' '.join(w_ for w_, _, _ in ts[:n]) if ts else ouviu   # sem as "palavras" da sobra
+                f['ouviu'] = ouviu; f['nota_texto'] = round(max(dito.texto_ok(frase, ouviu), dito.texto_ok(frase, so_texto)), 2)
                 f['sobra_cortada_s'] = corta_sobra(cam, frase, ts)
                 prosodia.acabamento(cam)   # as pontas, o volume e o pico do perfil
                 f['soou'] = sons.lingua_ouvida(cam)   # a REDE (11/12): pediu-se uma língua e a fala soou na outra → não vai ao ar, grava de novo
-                f['ok'] = f['nota_texto'] >= R.NOTA_TEXTO and f['soou'] == lg
-                if f['nota_texto'] < R.NOTA_TEXTO: f['problemas'].append('palavras: ouviu "%s"' % ouviu)
+                f['ok'] = f['nota_texto'] >= dito.NOTA_TEXTO and f['soou'] == lg
+                if f['nota_texto'] < dito.NOTA_TEXTO: f['problemas'].append('palavras: ouviu "%s"' % ouviu)
                 if f['soou'] != lg: f['problemas'].append('língua: pedi %s e soou %s' % (lg, f['soou']))
             except Exception as e: f['problemas'].append('não gravou: %s: %s' % (type(e).__name__, e))
             f['segundos'] = round(time.time() - t, 1); res['falas'].append(f)

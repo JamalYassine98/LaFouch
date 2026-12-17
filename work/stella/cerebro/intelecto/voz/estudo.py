@@ -35,7 +35,7 @@ def lufs(s):
 
 
 def estuda(arq, texto, lingua):
-    import sons, ritmo, librosa
+    import sons, dito, ritmo, librosa
     y16, palavras, seq = sons.ouvir(arq, lingua)
     ts = sons._cache['ts']
     s, T, F, I = curvas(arq)
@@ -54,7 +54,7 @@ def estuda(arq, texto, lingua):
     P = []
     for w, a, b in ts:
         so = [{'som': c, 'ms': round(1000 * (z - x)), 'em': round(x, 2)} for c, x, z in seq if a - 0.02 <= x < b]
-        vog = [q for q in so if q['som'][0] in sons.VOGAIS]
+        vog = [q for q in so if q['som'][0] in dito.VOGAIS]
         forte = None
         if vog:   # a vogal com mais volume × duração (onde a voz pôs o acento)
             def peso(q):
@@ -76,12 +76,12 @@ def alinha(y16, texto, lingua):
     """ALINHAMENTO FORÇADO (dono 03/12 20:05): o começo e o fim exatos de CADA som esperado da frase — o mesmo ouvido fonético do Intelecto
     (wav2vec2, sons.py), mas obrigado a seguir os sons que a frase TEM (CTC forçado do torchaudio), em vez de adivinhar onde cada
     palavra começa. Os sons esperados vêm do dicionário da língua (fonemas.py: o eSpeak da língua + as correções do dono)."""
-    import torch, torchaudio, sons, fonemas, re as _re
+    import torch, torchaudio, sons, dito, fonemas, re as _re
     o = sons.ouvidos(); voc = {v: k for k, v in o['v'].items()}
     pal = [p for p in fonemas.palavras(texto) if p not in '.,?!;:¿¡']
     corr = fonemas.dicionario(lingua); alvo, dono = [], []
     for i, p in enumerate(pal):
-        ss, _ = sons.sons(fonemas.fonemas_ipa(p, corr, lingua))
+        ss, _ = dito.sons(fonemas.fonemas_ipa(p, corr, lingua))
         for x in ss:
             for c in ([x] if x in voc else [c for c in x if c in voc]):   # som que o ouvido não tem inteiro: as letras dele
                 alvo.append(voc[c]); dono.append((i, c))

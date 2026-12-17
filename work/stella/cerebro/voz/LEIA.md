@@ -6,8 +6,9 @@ DIVISÕES (desenho aprovado 03/12 22:30 · parte 1 em 03/12 22:4x; lugares.py di
   confere.py, ritmo, natural, estudo, medidas, aprende, aprendido) e o escutar no Ouvido (`cerebro/ouvido/`: sons, fortes) · `provas/`.
 A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); quem garante que é a mesma é o Intelecto, que julga cada fala.
 
-- `porta.py pedido.json saida/` — despacha; o Intelecto (cerebro/intelecto/voz/confere.py) julga cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
-- o OUVIDO: `cerebro/ouvido/sons.py` + `fortes.py` (eram regua/sons.py e regua_forte.py) — Whisper (palavras) + wav2vec2 fonético (sons).
+- `porta.py pedido.json saida/` — despacha; o Intelecto (cerebro/intelecto/voz/confere.py) julga COMO SOOU cada fala e dá o selo (SELO DADO / SEM SELO) em saida/resultado.json.
+- o OUVIDO só ESCUTA: `cerebro/ouvido/sons.py` (era regua/sons.py) — Whisper (palavras) + wav2vec2 fonético (sons) + a língua em que soou.
+- a VOZ confere O QUE FOI DITO (dono 16/12 20:29–21:22: o ouvido que mede a voz é parte da própria voz): `conferencia/dito.py` (as palavras, os sons de cada palavra, as notas e as marcas — vieram de sons.py e de confere.py) + `conferencia/fortes.py` (a sílaba forte; era regua_forte.py).
 - `ritmo.py` (era esbocos/voz-argus/medidas.py) — pausas, velocidade e o 's', na mesma medida do espelho.
 - `espelho.json` — o locutor nativo (Rádio Câmara, CC BY; 72 janelas de voz masculina sem música): 10% · 50% · 90%.
 - Regras (fixas): letras ouvidas × texto ≥ 0,80 · cada palavra ≥ 0,75 · MARCAS do sotaque neutro (o 'u'/'i' átono do
@@ -24,4 +25,4 @@ A voz pode ser gerada no PC ou na nuvem (Kokoro: mesma receita = mesma voz); que
 **A VOZ GERA NA RAM E NO PROCESSADOR (16/12, dono 19:50: "o gerador de voz PODE usar RAM e processador… é uma só vez"):** o estúdio
 (`geracao/fala.py: _modelo`) carrega o chatterbox-mtl no processador; a placa de vídeo fica para o Intelecto maior. Medido no PC: uma fala
 curta em 16–28 s de geração (na placa eram 6–8 s). O teto de cada fala é a conta pela frase (`central/ponte_stella.py: fala_teto`). O ouvido
-(`cerebro/ouvido/sons.py`) segue indo à placa só enquanto confere a tomada.
+(`cerebro/ouvido/sons.py`) segue indo à placa só enquanto escuta a tomada.

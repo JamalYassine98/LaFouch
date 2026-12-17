@@ -1,7 +1,7 @@
 """SETOR VOZ do Argus (aprovado 30/11 01:22 + dono 03/12 06:10): a porta de qualidade de toda fala dos robôs.
 Um Intelecto só, a mesma no PC do dono e na nuvem. Dois ouvidos (IA) e um veredito por regra fixa:
-  1. SONS  (sons.py): Whisper ouve as palavras; o ouvido de fonemas (wav2vec2) ouve os sons de cada palavra
-     e compara com a pronúncia esperada (português neutro do Brasil / espanhol paraguaio).
+  1. O QUE FOI DITO (conferencia/dito.py, da Voz): o Ouvido escuta (cerebro/ouvido/sons.py: Whisper ouve as palavras; o ouvido de fonemas,
+     wav2vec2, os sons de cada palavra) e a Voz compara com a pronúncia esperada (português neutro do Brasil / espanhol paraguaio).
   2. RITMO (ritmo.py): pausas, velocidade e o som de 's', comparados com o ESPELHO NATIVO (espelho.json:
      locutores da Rádio Câmara, CC BY), na mesma medida.
 Uso:  python porta.py pedido.json pasta_saida

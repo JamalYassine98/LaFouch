@@ -10,7 +10,8 @@
 # mora em cerebro/intelecto/juncao.py, e na parte 3 do plano o maior monta) — a caixa deixa de se chamar VOZ; a VOZ é uma caixa só (fala e se mede).
 # 16/12/2026 20:3x (dono 20:29–20:30: "Tem dois: Um que entende o que escutou. Outro que mede a voz, e pensando melhor não faz sentido, ele
 # devia ser parte da propia voz" · "atualiza o circuito"): O OUVIDO é só o que ENTENDE O QUE ESCUTOU (gente); MEDIR A VOZ dos robôs é da própria
-# VOZ (ela gera e mede a própria fala — sai "o intelecto julga a voz" de 14/12). No código ainda está em cerebro/ouvido/sons.py: a mudar.
+# VOZ (ela gera e confere o que disse). No código (16/12 21:4x): cerebro/ouvido/sons.py só escuta · cerebro/voz/conferencia/dito.py confere o
+# que foi dito · cerebro/intelecto/voz/confere.py julga como soou.
 # E o que mudou hoje no sistema: o INTELECTO MAIOR fica sempre ligado na placa (plantao.maior_de_pe) e já ENTENDE a conversa do dono no PC
 # (maior.gaveta; montar a fala: a fazer); o menor saiu da conversa (sem o PC: as palavras e a escada); a voz gera no processador.
 # ATUALIZADO 11/12/2026 (dono 17:16: "pegue a foto do circuito… e acrescente todo o fluxograma nele e atualize tudo"): a faixa O CAMINHO DE

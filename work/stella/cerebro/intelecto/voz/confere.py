@@ -1,6 +1,8 @@
-"""O INTELECTO INTEIRA da voz (era o miolo da porta.py até 03/12 22:3x): sons, ritmo, melodia, acabamento, semelhança, naturalidade.
+"""O INTELECTO JULGA COMO A VOZ SOOU (o circuito, dono 16/12 20:44–21:22; era o miolo da porta.py até 03/12 22:3x): ritmo, melodia,
+acabamento, semelhança, naturalidade, o robótico e o que aprendeu com o veredito do dono. O QUE FOI DITO (palavras, sons, sílaba forte)
+quem confere é a VOZ (cerebro/voz/conferencia/dito.py): entra aqui como o passo 1, já conferido.
 Só mede. As constantes e os espelhos ficam aqui; os arquivos de verdade em verdade/ (lugares.py)."""
-import os, sys, json, re, unicodedata, difflib, time
+import os, sys, json, re, time
 import sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lugares
 AQUI = lugares.VERDADE   # os espelhos e as vozes aprovadas moram na verdade/
 ESP = json.load(open(os.path.join(AQUI, 'espelho.json'), encoding='utf-8'))
@@ -47,52 +49,17 @@ NATURAL_MIN = 4.0   # SOA HUMANO? (UTMOS, natural.py) — o dono 03/12 21:32: "o
                     # limpa mesmo". Calibrado pelo ouvido dele: es-6 (a evolução) 4,04 · es-5 3,94 · es-8 (robótico) 3,85.
 NATURAL_PEDACO_MIN = None   # o PIOR PEDAÇO (natural.pedacos, dono 03/12 22:03): sai das vozes humanas limpas (pedido natural-pedacos-1);
                             # enquanto None, o Intelecto só MOSTRA o pior pedaço e não reprova por ele
-NOTA_SOM = 0.75      # por palavra (a mesma do Intelecto de 30/11)
-NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
-
-
-def _norm(t):
-    t = unicodedata.normalize('NFD', (t or '').lower()); t = ''.join(c for c in t if unicodedata.category(c) != 'Mn')
-    return [w for w in re.findall(r"[a-z0-9]+", t)]
-
-
-def texto_ok(pedido, ouvido):
-    """Letra por letra (o Whisper junta palavras, 'seludado', e escreve números com algarismos, '12'): os algarismos
-    ouvidos saem da conta, e a nota é a parecença das letras."""
-    a = ''.join(_norm(pedido)); b = ''.join(w for w in _norm(ouvido) if not w.isdigit())
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
-
-
-def marcas(rel):
-    """As marcas do sotaque brasileiro neutro que o Intelecto de 03/12 mostrou (A0 aprovado × v2 recusado):
-    o 'u'/'i' átono do fim da palavra não some ('conferidU'), 'é' aberto não fecha ('tÉlas'), 'r' leve fica leve ('feRido')."""
-    out = []
-    for w in rel:
-        e, o = w['esperado'].split(), w['ouvido'].split()
-        if not o: continue
-        if e and e[-1] in ('u', 'i') and o[-1] not in ('u', 'i', 'ʊ', 'ɪ'): out.append('"%s": o "%s" do fim sumiu' % (w['palavra'], e[-1]))
-        if 'ɛ' in e and 'ɛ' not in o: out.append('"%s": o "é" aberto fechou' % w['palavra'])
-        if 'ɾ' in e and 'ɾ' not in o and 'r' in o: out.append('"%s": o "r" leve ficou forte' % w['palavra'])
-    return out
 
 
 def confere(item, base):
-    import librosa, sons, ritmo
+    import librosa, ritmo, dito
     import numpy as np
     arq = item['arquivo'] if os.path.isabs(item['arquivo']) else os.path.join(base, item['arquivo'])
     r = {'arquivo': os.path.basename(arq), 'problemas': []}
-    # 1. sons — o "esperado" sai do texto pelo mesmo caminho da geração (fonemas.py: dicionário + eSpeak), quando o pedido não traz
-    if item.get('esperado') is None:   # só quando o pedido não traz (vazio = o pedido quis assim)
-        import fonemas; L_ = item.get('lingua', 'pt'); corr = fonemas.dicionario(L_)
-        item['esperado'] = ' '.join(fonemas.fonemas_ipa(w, corr, L_) for w in fonemas.palavras(item['texto']) if w not in '.,?!;:¿¡')
-    palavras, rel = sons.medir(arq, item['esperado'], item.get('lingua', 'pt'), item.get('texto'))
-    r['palavras'] = palavras; r['sons'] = rel
-    r['nota_texto'] = round(texto_ok(item.get('texto', ''), palavras), 2) if item.get('texto') else None
-    if r['nota_texto'] is not None and r['nota_texto'] < NOTA_TEXTO: r['problemas'].append('palavras: ouviu "%s"' % palavras)
-    if item.get('lingua', 'pt') == 'pt': r['problemas'] += marcas(rel)   # as marcas do sotaque brasileiro só valem no português
+    # 1. O QUE FOI DITO (as palavras, os sons, a sílaba forte): quem confere é a VOZ (cerebro/voz/conferencia/dito.py) — aqui só entra o resultado
+    d_ = dito.confere(item, base)
+    r['palavras'], r['sons'], r['nota_texto'] = d_['palavras'], d_['sons'], d_['nota_texto']; r['problemas'] += d_['problemas']
     F = faixa(item.get('lingua', 'pt'))
-    for w in rel:
-        if w['nota'] < NOTA_SOM: r['problemas'].append('som de "%s": esperado [%s], ouvido [%s]' % (w['palavra'], w['esperado'], w['ouvido']))
     # 2. ritmo (mesma medida do espelho)
     y, _ = librosa.load(arq, sr=ritmo.SR); d = ritmo.medir(y)
     longas = [p for p in d['pausas'] if p >= 250]; curtas = [p for p in d['pausas'] if p < 250]
