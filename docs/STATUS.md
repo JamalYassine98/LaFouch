@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Arrumar o código pelo circuito: escutar no Ouvido, conferir o que foi dito na Voz, julgar como soou no Intelecto | work/stella/cerebro/ouvido/sons.py, work/stella/cerebro/ouvido/fortes.py, work/stella/cerebro/intelecto/voz/confere.py, work/stella/cerebro/intelecto/voz/estudo.py, work/stella/cerebro/voz/lugares.py, work/stella/cerebro/voz/geracao/fala.py, work/stella/cerebro/voz/porta.py, work/stella/cerebro/voz/LEIA.md, work/stella/robos/argus/provas/parteV1_voz.py |
 
 ## Fila
 
@@ -375,6 +374,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 21:28 — TRACO: Escola: situação rodada 2 (79→92 com flex+caderno+pistas, lido), língua real 100 novas (corretor 89/7/4, minha leitura ~91%), corretor sem emenda (hífen), contexto 01/02 sem gabarito possível na colheita (para sem inventar)
 - 16/12 21:18 — TRACO: Intelecto na ordem do dono: lê primeiro, a memória é procurada com o que ele entendeu; saíram o programa na frente dele e o remendo. Falta a frase real.
 - 16/12 21:08 — TRACO: A variação: a resposta da ficha única conta como a da última vez.
 - 16/12 21:06 — TRACO: Conserto da parte 2: a ordem de tocar entra nas candidatas do maior; a confere_tela não quebra mais com as mãos de quem pediu.
@@ -384,7 +384,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 20:35 — TRACO: Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só.
 - 16/12 20:31 — TRACO: Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py.
 - 16/12 20:20 — TRACO: Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor fora da conversa. Falta a frase real do dono na mesa; partes 3–5.
-- 16/12 20:11 — TRACO: Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5.
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

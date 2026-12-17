@@ -1,18 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Arrumar o código pelo circuito: escutar no Ouvido, conferir o que foi dito na Voz, julgar como soou no Intelecto",
- "arquivos": [
-  "work/stella/cerebro/ouvido/sons.py",
-  "work/stella/cerebro/ouvido/fortes.py",
-  "work/stella/cerebro/intelecto/voz/confere.py",
-  "work/stella/cerebro/intelecto/voz/estudo.py",
-  "work/stella/cerebro/voz/lugares.py",
-  "work/stella/cerebro/voz/geracao/fala.py",
-  "work/stella/cerebro/voz/porta.py",
-  "work/stella/cerebro/voz/LEIA.md",
-  "work/stella/robos/argus/provas/parteV1_voz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797467302.307536,
+   "r": "Escola: situação rodada 2 (79→92 com flex+caderno+pistas, lido), língua real 100 novas (corretor 89/7/4, minha leitura ~91%), corretor sem emenda (hífen), contexto 01/02 sem gabarito possível na colheita (para sem inventar)"
+  },
   {
    "t": 1797466689.7520747,
    "r": "Intelecto na ordem do dono: lê primeiro, a memória é procurada com o que ele entendeu; saíram o programa na frente dele e o remendo. Falta a frase real."
@@ -48,13 +42,9 @@
   {
    "t": 1797463206.005272,
    "r": "Intelecto maior, parte 2: o ENTENDER da conversa do dono pelo maior; o menor fora da conversa. Falta a frase real do dono na mesa; partes 3–5."
-  },
-  {
-   "t": 1797462679.5421977,
-   "r": "Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5."
   }
  ],
- "leu": 1797466938.3484564,
+ "leu": 1797467269.9493077,
  "bateria": {
   "C": 0,
   "N": null,
