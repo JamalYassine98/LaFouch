@@ -57,19 +57,23 @@
         "c": {
           ".validate": "newData.isBoolean()"
         },
-        "antes": {
-          "r": {
-            ".validate": "newData.isString() && newData.val().length <= 200"
+        "$outro": {
+          ".validate": false
+        }
+      },
+      "boletim": {
+        ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+        "$i": {
+          ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
           },
-          "c": {
-            ".validate": "newData.isBoolean()"
+          "v": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
           },
           "$outro": {
             ".validate": false
           }
-        },
-        "$outro": {
-          ".validate": false
         }
       }
     }

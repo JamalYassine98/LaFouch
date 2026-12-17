@@ -22,7 +22,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   lora.py nao_e <matéria> [--n N]     (a experiência do "não é": sem treino, as candidatas mostram o que NÃO são; fica na escola)
 #   lora.py nota <matéria>              (a NOTA de verdade: as perguntas da prova guardada, sem e com o LoRA treinado; fica na escola)
 #   lora.py treina <matéria> [--saida DIR] [--max-passos K] [--avalia N] [--n-prova N] [--salva-min M] [--volta-seg S] [--so-mede]
-import os, json, time, math, gc, glob, random, argparse, subprocess
+import os, re, json, time, math, gc, glob, random, argparse, subprocess
 sys.path[:0] = [casa.cerebro(), casa.escola()]
 
 GEMMA = casa.pc_escola('candidatos', 'gemma-4-e4b-hf', materia='intelecto')   # o Gemma em precisão cheia (o do treino; o da conversa é o .gguf do maior)
@@ -165,6 +165,13 @@ def _alvo_situacao(q, f):
     return {'interpretacao': certa[:140], 'assunto_do_pedido': certa[:60], 'mais_proxima': g, 'assunto_da_candidata': certa[:60], 'mesmo_assunto': certa[:70], 'bate': 'sim'}
 
 
+def _na_tela(q, f):
+    """a pergunta e a resposta como a Central Stella mostra (ao_vivo; aprovado 17/12 17:44): nesta matéria a resposta é um LIVRO — o assunto da
+    candidata escolhida, ou "nenhum livro serve" —, não o número dele"""
+    C = dict(re.findall(r'\[(\d)\] \S+ — ([^\n(]+)', q['frase'])); nome = lambda n: (C.get(n) or 'nenhum livro serve').strip()
+    return dict(q, gabarito={'livro': nome(q['gabarito']['numero'])}), {'livro': nome(_decisao(f))}
+
+
 def _rotulos(parte): return os.path.join(SAIDA, 'rotulos-%s.jsonl' % parte)
 
 
@@ -200,7 +207,7 @@ def rotula(a):
                 with open(_rotulos(p), 'a', encoding='utf-8') as sai:
                     for k, q in enumerate(falta):
                         vivo.pergunta(q); f, seg, _n, _t = anota(livro, q['frase'], forma, 300); certo = _decisao(f) == q['gabarito']['numero']; certas += certo
-                        sai.write(json.dumps(dict(q, resposta=f, s=seg), ensure_ascii=False) + '\n'); sai.flush(); vivo.resposta(q, dict(f, numero=_decisao(f)), certo)
+                        sai.write(json.dumps(dict(q, resposta=f, s=seg), ensure_ascii=False) + '\n'); sai.flush(); vivo.resposta(*_na_tela(q, f), certo)
                         if (k + 1) % 100 == 0: log('%d de %d · certas %d (%.1f%%) · %.2f s a última' % (k + 1, len(falta), certas, 100.0 * certas / (k + 1), seg))
             finally: vivo.fim()
     for p in ('treino', 'prova'):
@@ -236,7 +243,7 @@ def nota(a):
             t = time.time()
             for k, q in enumerate(Q):
                 vivo.pergunta(q); f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); certo = _decisao(f) == q['gabarito']['numero']
-                R[vez].append(dict(resposta=f, s=seg, certo=certo)); vivo.resposta(q, dict(f, numero=_decisao(f)), certo)
+                R[vez].append(dict(resposta=f, s=seg, certo=certo)); vivo.resposta(*_na_tela(q, f), certo)
             log('%s: %d perguntas em %.0f s · certas %d' % (vez, len(Q), time.time() - t, sum(x['certo'] for x in R[vez])))
     vivo.fim()
     json.dump([dict(frase=q['frase'], gabarito=q['gabarito'], pedido=q['pedido'], **{v: R[v][i] for v, _ in vezes}) for i, q in enumerate(Q)],
@@ -255,7 +262,7 @@ def nao_e(a):
     com os erros dela na aula com correção — as perguntas DEPOIS das --n primeiras em que ela disse "serve" para o livro errado; (2) as --n
     primeiras são refeitas com cada candidata mostrando o seu "não é" (até 2 falas, nunca a própria fala da pergunta); (3) a nota de antes ×
     depois só nas perguntas em que alguma candidata ganhou "não é" (as outras não mudam: o maior responde igual a mesma pergunta)."""
-    import re; from intelecto import maior
+    from intelecto import maior
     log = Log(os.path.join(a.saida, 'nao-e.log')); R = [json.loads(l) for l in open(_rotulos('treino'), encoding='utf-8')]; N = a.n or 500
     cand = lambda q: dict(re.findall(r'\[(\d)\] (\S+) — ', q['frase'])); fala = lambda q: re.search(r'cliente: (.*)', q['frase']).group(1).strip(); G = {}
     for q in R[N:]:
@@ -276,7 +283,7 @@ def nao_e(a):
         for vez in (0, 1):
             for q, nova, usou in Q:
                 p = dict(q, frase=nova if vez else q['frase']); vivo.pergunta(p); f = anota(livro, p['frase'], forma, 300)[0]; certo = _decisao(f) == q['gabarito']['numero']
-                S.append(dict(vez=vez, frase=p['frase'], gabarito=q['gabarito'], pedido=q['pedido'], certa=q['certa'], usou=usou, resposta=f, certo=certo)); vivo.resposta(p, dict(f, numero=_decisao(f)), certo)
+                S.append(dict(vez=vez, frase=p['frase'], gabarito=q['gabarito'], pedido=q['pedido'], certa=q['certa'], usou=usou, resposta=f, certo=certo)); vivo.resposta(*_na_tela(p, f), certo)
     vivo.fim(); json.dump(S, open(os.path.join(a.saida, 'nao-e-%s.json' % time.strftime('%Y%m%d-%H%M')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     A, D = S[:len(Q)], S[len(Q):]
     def nota(nome, sel):

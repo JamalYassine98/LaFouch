@@ -2,16 +2,21 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A ESCOLA CONTA A AULA AO VIVO (dono 16/12 18:38–18:54; estudo: work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md).
 # A tela "Central Stella" do app mostra a Stella estudando: para o painel escrever a aula de VERDADE, a aula (treina.aula) conta aqui cada
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
-# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, f, r, g, c, antes: {r, c}, em}.
+# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, f, r, g, c, em}.
 # UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
 # (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
 # O último passo fica também no PC (AGORA, abaixo): o plantão, que não lê a nuvem, diz o FIM do que parou ou caiu (fecha).
 #   f = a fala da pergunta · r = o que ela escreveu · g = o certo · c = acertou? — o GABARITO diz o que conta: r e g são os campos dele.
 # Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
 # CONTAR NUNCA ATRAPALHA A AULA: grava numa fila à parte, em ordem; se a nuvem ou o crachá falhar, diz uma vez e a aula segue igual.
-import json, os, queue, re, threading, time, urllib.request
+import glob, json, os, queue, re, threading, time, urllib.request
 
 LUGAR = 'escola/agora'
+# O BOLETIM (dono 17/12 17:26–17:44, aprovado: "no final de todo o estudo o boletim"): escola/boletim = [{n: a matéria, v: a nota}], na ordem
+# abaixo. Não é um caderno novo: é a LEITURA do que a escola já guarda — um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
+BOLETIM = 'escola/boletim'
+MATERIAS = (('portugues', 'Português'), ('espanhol', 'Espanhol'), ('lingua-certa', 'Língua certa'), ('lingua-real', 'Língua real'),
+            ('contexto', 'Contexto'), ('montar-frase', 'Montar a frase'), ('limites', 'Limites'), ('situacao', 'Situação'))
 TETO = 200   # letras por texto (a regra da nuvem recusa mais)
 
 
@@ -37,12 +42,41 @@ def do_gabarito(gabarito, de):
 def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o último passo contado, no PC
 
 
-def _grava(valor):
+def _poe(lugar, valor):
     sys.path.insert(0, casa.central()); import ponte_stella
+    u = '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, ponte_stella.cracha('argus'))
+    urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(valor).encode(), method='PUT', headers={'Content-Type': 'application/json'}), timeout=10).read()
+
+
+def _grava(valor):
     try: json.dump({k: v for k, v in valor.items() if k != 'em'}, open(_agora(), 'w', encoding='utf-8'), ensure_ascii=False)
     except OSError: pass
-    u = '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), LUGAR, ponte_stella.cracha('argus'))
-    urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(valor).encode(), method='PUT', headers={'Content-Type': 'application/json'}), timeout=10).read()
+    _poe(LUGAR, valor)
+
+
+def boletim(pasta=None, aulas=None):
+    """a última nota de cada matéria → [{n, v}]: de cada AULA que a matéria tem hoje (escola/intelecto/base/<matéria>/NN-*.json), a prova mais
+    nova que ela fez (50 perguntas ou mais; o arquivo do resultado em `pasta`: os candidatos da escola do PC); a nota da matéria é a média das
+    aulas dela. Matéria sem prova feita não entra."""
+    pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto'); aulas = aulas or casa.escola('intelecto', 'base'); N = {}
+    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):   # da mais nova para a mais velha: a primeira de cada aula vale
+        nome = re.sub(r'-\d{8}-\d{4}\.json$', '', os.path.basename(a))
+        if nome in N: continue
+        try: d = json.load(open(a, encoding='utf-8'))
+        except (OSError, ValueError): continue
+        N[nome] = (d.get('materia'), d.get('arquivo'), d.get('tudo_certo_%')) if isinstance(d, dict) and (d.get('perguntas') or 0) >= 50 else None
+        if N[nome]: N.setdefault(N[nome][:2], N[nome][2])
+    B = []
+    for m, n in MATERIAS:
+        v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(aulas, m, '*.json'))) if isinstance(N.get((m, os.path.basename(x))), (int, float))]
+        if v: B.append({'n': n, 'v': round(sum(v) / len(v))})
+    return B
+
+
+def conta_boletim(log=print, poe=_poe):
+    """o estudo acabou: o boletim vai ao app (o plantão chama junto com o fim — central/estuda._conta_o_fim)"""
+    try: B = boletim(); poe(BOLETIM, B); return B
+    except Exception as x: log('ao vivo: não consegui contar o boletim ao app (%s)' % str(x)[:120]); return None
 
 
 def fecha(log=print, grava=_grava):
@@ -62,7 +96,7 @@ class Aula:
 
     def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula'):
         self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0}
-        self.antes = None; self.log = log; self.grava = grava; self.calou = False
+        self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
     def _anda(self):
@@ -76,9 +110,7 @@ class Aula:
             if v is None: return
 
     def _conta(self, fase, **mais):
-        v = dict(self.e, fase=fase, em={'.sv': 'timestamp'}, **mais)
-        if self.antes: v['antes'] = self.antes
-        self.fila.put(v)
+        self.fila.put(dict(self.e, fase=fase, em={'.sv': 'timestamp'}, **mais))
 
     def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', f=fala(q.get('frase')))
 
@@ -87,10 +119,12 @@ class Aula:
     def resposta(self, q, f, certo):
         self.e['feitas'] += 1; self.e['certas'] = self.e.get('certas', 0) + bool(certo)
         self.e['faz'] = 'correcao' if self.faz == 'aula' and not certo else self.faz   # na aula, errou: ela lê a correção (dono 16/12 22:26)
-        r = do_gabarito(q.get('gabarito'), f)
-        self._conta('resposta', f=fala(q.get('frase')), r=r, g=do_gabarito(q.get('gabarito'), q.get('gabarito')), c=bool(certo))
-        self.antes = {'r': r, 'c': bool(certo)}
+        self._conta('resposta', f=fala(q.get('frase')), r=do_gabarito(q.get('gabarito'), f), g=do_gabarito(q.get('gabarito'), q.get('gabarito')), c=bool(certo))
 
     def fim(self):
         self._conta('fim'); self.fila.put(None)
         t = threading.Thread(target=self.fila.join, daemon=True); t.start(); t.join(8)   # espera o último recado sair, sem prender a aula
+
+
+if __name__ == '__main__':   # python3 ao_vivo.py boletim: conta o boletim de agora ao app (a primeira vez; depois o plantão conta a cada estudo que acaba)
+    if sys.argv[1:] == ['boletim']: print(conta_boletim())

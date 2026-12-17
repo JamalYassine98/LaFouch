@@ -134,7 +134,7 @@ def _conta_o_fim():
     justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
     o plantão não espera a nuvem."""
     def vai():
-        try: sys.path.insert(0, casa.escola()); import ao_vivo; ao_vivo.fecha()
+        try: sys.path.insert(0, casa.escola()); import ao_vivo; ao_vivo.fecha(); ao_vivo.conta_boletim()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 

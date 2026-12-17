@@ -455,8 +455,17 @@ def presenca():
                 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
                 **{k: {} for k in ('total', 'feitas', 'certas', 'em')},
                 'c': {'.validate': 'newData.isBoolean()'},
-                'antes': {'r': {'.validate': 'newData.isString() && newData.val().length <= 200'}, 'c': {'.validate': 'newData.isBoolean()'}, '$outro': {'.validate': False}},
                 '$outro': {'.validate': False},
+            },
+            # O BOLETIM (aprovado 17/12 17:44): a última nota de cada matéria, contada pela escola quando um estudo acaba (ao_vivo.conta_boletim)
+            'boletim': {
+                '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+                '$i': {
+                    '.validate': "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v'])",
+                    'n': {'.validate': 'newData.isString() && newData.val().length <= 40'},
+                    'v': {'.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 100'},
+                    '$outro': {'.validate': False},
+                },
             },
         },
     }}, ensure_ascii=False, indent=2) + '\n'
