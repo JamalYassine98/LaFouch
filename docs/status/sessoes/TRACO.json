@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Central Stella: o quarto inteiro na câmera (dono 17/12 15:28)",
- "arquivos": [
-  "src/familias/stella-agora.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797532428.0548801,
+   "r": "Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)"
+  },
   {
    "t": 1797531618.7143624,
    "r": "v737 publicado no Teste: a Central Stella mostra o que ela faz agora; PC e regra no main; falta a prova no celular do dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797522822.7218633,
    "r": "os grupos do convívio conferidos e no main; o ciclo leva à memória"
-  },
-  {
-   "t": 1797521875.5178056,
-   "r": "estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio"
   }
  ],
  "leu": 1797531980.4101233,
