@@ -380,6 +380,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 00:03 — TRACO: o programa do treino do LoRA achado (ramo pc/traco/traco-1216-235845-920); falta ler inteiro e trazer ao main
 - 16/12 23:56 — TRACO: parte 1: por que as correções não viram aula — 4 vereditos úteis em 472 casos; nada mudado no código
 - 16/12 23:54 — TRACO: estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md
 - 16/12 23:51 — TRACO: estudo de como a memória guarda o Estuda e o Sabe (só leitura)
@@ -389,7 +390,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 22:51 — TRACO: conferido no PC: a placa já treinou o LoRA da língua real; números no estudo
 - 16/12 22:48 — TRACO: estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono
 - 16/12 22:32 — TRACO: combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola
-- 16/12 22:00 — TRACO: As ordens de trabalho ficam fora do Intelecto até a aula das ordens; a ideia do dono de organizar a memória para o Intelecto achar fácil está guardada.
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
