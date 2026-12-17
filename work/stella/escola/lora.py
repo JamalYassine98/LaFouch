@@ -155,13 +155,19 @@ def _decisao(f):
     return str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'
 
 
+def _candidatas(q):
+    """{o número: o assunto} das candidatas de uma pergunta da situação"""
+    return {n: t.strip() for n, t in re.findall(r'\[(\d)\] \S+ — ([^\n(]+)', q['frase'])}
+
+
 def _alvo_situacao(q, f):
     """A CORREÇÃO: a resposta certa no formulário, a partir do que ela respondeu (f) e do gabarito (q). Acertou → fica como ela escreveu.
-    Errou → só o que estava errado é corrigido, com o assunto da situação certa. None = sem o que aproveitar (resposta ilegível num 'nenhuma')."""
+    Errou → a correção inteira, coerente do começo ao fim (o assunto do pedido · o assunto da candidata · se é o mesmo), com os assuntos de verdade. None = sem o que aproveitar (resposta ilegível num 'nenhuma')."""
     certa, g = q['certa']['assunto'], q['gabarito']['numero']; campos = ('interpretacao', 'assunto_do_pedido', 'mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')
     ok = all(isinstance(f.get(k), str) for k in campos)
     if ok and _decisao(f) == g: return {k: f[k] for k in campos}
-    if g == '0': return dict({k: f[k] for k in campos}, mesmo_assunto='nada em comum', bate='não') if ok else None   # forçou uma situação que não é a dele
+    if g == '0':   # forçou uma situação que não é a dele: a correção mostra O PORQUÊ (dono 17/12 17:00 "ensinando que isso tá certo sem ensinar o porquê… é emendo" · 19:22 "já virar aula") — o que o cliente quer de verdade ao lado do que a candidata dela trata; antes ficava a leitura dela (a que a fez dizer sim) só com o fim trocado
+        return {'interpretacao': certa[:140], 'assunto_do_pedido': certa[:60], 'mais_proxima': f['mais_proxima'], 'assunto_da_candidata': _candidatas(q)[f['mais_proxima']][:60], 'mesmo_assunto': 'nada em comum', 'bate': 'não'} if ok else None
     if ok and f['mais_proxima'] == g: return dict({k: f[k] for k in campos}, mesmo_assunto=certa[:70], bate='sim')   # achou a certa e não confiou
     return {'interpretacao': certa[:140], 'assunto_do_pedido': certa[:60], 'mais_proxima': g, 'assunto_da_candidata': certa[:60], 'mesmo_assunto': certa[:70], 'bate': 'sim'}
 
@@ -169,7 +175,7 @@ def _alvo_situacao(q, f):
 def _na_tela(q, f):
     """a pergunta e a resposta como a Central Stella mostra (ao_vivo; aprovado 17/12 17:44): nesta matéria a resposta é um LIVRO — o assunto da
     candidata escolhida, ou "nenhum livro serve" —, não o número dele"""
-    C = dict(re.findall(r'\[(\d)\] \S+ — ([^\n(]+)', q['frase'])); nome = lambda n: (C.get(n) or 'nenhum livro serve').strip()
+    C = _candidatas(q); nome = lambda n: C.get(n) or 'nenhum livro serve'
     return dict(q, gabarito={'livro': nome(q['gabarito']['numero'])}), {'livro': nome(_decisao(f))}
 
 
