@@ -148,3 +148,53 @@ o Intelecto ficava fora da placa enquanto ela rodava. Às 00:32:11 o plantão o 
 - **A nota:** 6 perguntas não dizem nada.
 - **Leitura:** a ideia do dono é certa em princípio (pesquisa: FlexLLM, Symbiosis), mas por ESTE programa não serve para atender: lento
   demais e sem a trava. Fica como caminho a estudar com outro programa; por agora vale o jeito flexível (o estudo cede a placa a quem atende).
+
+---
+
+## O ESTUDO DA NOITE DE 17/12 (antes de implementar — regra do dono 17/12 00:50)
+
+**Lido por inteiro, linha a linha:** `escola/treina.py` (682) · `escola/supergerar.py` (599) · `escola/medir.py` (67) · `central/estuda.py` (211) ·
+`central/plantao.py` (566) · `cerebro/intelecto/maior.py` (216) · o programa do treino do LoRA (versão 726fca410, 639 linhas) · a RECEITA-DE-AULA.
+**Material da escola:** os livros e pedidos de situação, limites, língua real, língua certa lidos inteiros; montar-frase e contexto (3 aulas) lidos
+no começo do livro (regras e exemplos) + o pedido inteiro; as 9 aulas de gramática (pt 7, es 2): só o começo de cada livro e o pedido.
+NÃO lidas: as perguntas das provas uma a uma (só contadas).
+
+### 1. O que o código de hoje diz (o que muda o plano)
+- **O programa do treino JÁ se encolhe sozinho.** Ele mede a placa antes de cada pedacinho (classe Teto: o que os OUTROS programas usam, pelo
+  nvidia-smi) e escolhe o tamanho do pedacinho (Amplia: 4, 8 ou 16 exemplos); apertou, cai para o modo leve (3,9 GB). Então o plantão só precisa
+  trocar o tamanho do INTELECTO: o treino percebe e se ajusta. Não é preciso recado entre os dois.
+- **O treino de hoje fala com coisas que não existem mais no main**: `treina._gerador_ligado` e `treina.livro_da_materia` (hoje é
+  `intelecto.maior.ligado` e o livro é montado dentro de `treina.aula`). São só as MEDIDAS velhas (respostas, aula_lora, real_fora_do_lora,
+  frases_prova) — as que o plano já mandava não trazer. O treino em si (dados, carregar, perda, treina, vigia) não depende delas.
+- **Caminhos escritos à mão** no treino (D:\LaFouch\Stella\…, o carga.py numa pasta do PC fora do projeto): passam para a casa.
+- **A separação treino × prova existe em DOIS jeitos**: `medir.separa` (20% dos JEITOS de cada situação, para o menor) e
+  `supergerar.gerar_real(parte=)` (10% das SITUAÇÕES inteiras, para o LoRA). `gerar_situacao`, `gerar_limites`, `gerar_lingua` não têm separação
+  nenhuma: treinar com eles e provar com eles seria prova com cola. → a regra dos 10% por situação vira UMA função e todos os geradores a usam.
+- **Um estudo por vez** (`estuda.comeca`), e ele não começa com a placa a ≥60% de uso. Com um estudo rodando, o plantão não liga nem troca o
+  Intelecto (ele fica como estava). O plantão que religa MATA o estudo em curso (`estuda.arruma`) — o treino retoma do último ponto salvo, mas só
+  se alguém o pedir de novo.
+- **A aula da escola usa o MESMO Intelecto ligado**: trocar o tamanho dele no meio de uma aula derruba a aula. A troca só pode acontecer com o
+  treino do LoRA rodando, nunca com outro estudo.
+- **A conversa faz 3 leituras por mensagem** (entender → qual situação → montar). Inteiro: ~4 s. Compacto (24 camadas): ~14 s. Cada leitura tem
+  prazo de 20 s: cabe, mas é lento.
+- `plantao.estudo_sozinho` faz `import cotas, dono` e `cerebro/dono.py` não existe neste lugar (conferir onde mora antes de mexer ali).
+
+### 2. O material da escola: há matéria repetida?
+Matéria inteira repetida: **não**. Mas o MESMO assunto é ensinado em mais de um lugar:
+- **"Em que língua está a fala"**: é a matéria língua-certa inteira E aparece de novo dentro do livro da língua-real ("a língua se decide pelas
+  palavras inteiras", "trocar de língua") — e esse mesmo livro manda "CONFIE na linha Língua". Um diz confie, o outro manda decidir.
+- **A lista de abreviações** (vc, pq, kiero…): em 3 lugares — livro da língua-certa, livro da língua-real e `supergerar._REAL_PT/_REAL_ES`.
+- **"O que cada pedido precisa"** (trocar → número do pedido…): no livro contexto/03 e em `supergerar.PRECISA`.
+- **"Esta situação serve?"**: a matéria situação decide ("bate"), o montar-frase decide de novo ("serve") e há um 3º juiz, o "conferente", cujo
+  texto mora dentro do `treina.aula` (código), não no material.
+- **"Interpretar a frase"** é pedido em 3 matérias (limites, situação, montar-frase): na conversa ela escreve a interpretação 3 vezes por mensagem.
+- **Nomes iguais para coisas diferentes**: `base/contexto/` (aulas do maior) × `contexto.jsonl` e `interpretacao.jsonl` (material do menor).
+- Espanhol tem 2 aulas de gramática; português tem 7 (falta, não repetição). Contexto 02 e 03 dizem as duas "aula 2".
+- Situação, limites, língua-real e língua-certa têm prova escrita vazia: a nota delas vem só do super teste.
+Nada disto foi mexido: vai ao dono como lista para decidir (parte B do plano).
+
+### 3. Como fica (o que será feito, sem emenda)
+- **A2** — `escola/lora.py`: o treino do LoRA, um arquivo, a MATÉRIA como parâmetro; a carga do modelo dentro; os caminhos pela casa; sem as
+  medidas velhas. A regra da prova guardada (10% das situações) num lugar só, usada por todos os geradores.
+- **A1** — `plantao.maior_de_pe`: com o treino do LoRA rodando e ninguém conversando, o Intelecto fica compacto (24 camadas); conversa → inteiro
+  (a troca acontece DEPOIS da resposta em curso, nunca no meio); o tamanho que está de pé é lido do próprio servidor, não de memória.
