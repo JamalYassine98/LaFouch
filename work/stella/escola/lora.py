@@ -19,6 +19,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Uso (o python da matéria intelecto no PC; pedido "estuda"):
 #   lora.py rotula <matéria>            (só as matérias de aula com correção)
 #   lora.py vigia <matéria> [opções]    (o treino de verdade: se cair, abre de novo e retoma)
+#   lora.py nao_e <matéria> [--n N]     (a experiência do "não é": sem treino, as candidatas mostram o que NÃO são; fica na escola)
 #   lora.py nota <matéria>              (a NOTA de verdade: as perguntas da prova guardada, sem e com o LoRA treinado; fica na escola)
 #   lora.py treina <matéria> [--saida DIR] [--max-passos K] [--avalia N] [--n-prova N] [--salva-min M] [--volta-seg S] [--so-mede]
 import os, json, time, math, gc, glob, random, argparse, subprocess
@@ -245,6 +246,46 @@ def nota(a):
         sabia = [i for i, x in enumerate(R['sem']) if x['certo']]; errava = [i for i, x in enumerate(R['sem']) if not x['certo']]
         log('NOTA %s: %s certas · a situação estava na lista: %s · não estava: %s%s' % (vez.upper(), conta(vez), conta(vez, 'achou'), conta(vez, 'nenhuma'),
             '' if not d else ' | NÃO ESQUECEU %d de %d (esqueceu %d) · APRENDEU %d de %d' % (sum(R[vez][i]['certo'] for i in sabia), len(sabia), sum(not R[vez][i]['certo'] for i in sabia), sum(R[vez][i]['certo'] for i in errava), len(errava))))
+
+
+def nao_e(a):
+    """A EXPERIÊNCIA DO "NÃO É" (dono 17/12 17:07–17:11: ela aprende o veredito sem o PORQUÊ; "vamos experimentar, com uma amostra pequena").
+    A gaveta "o que não é" de cada ficha da memória está vazia (0 de 9.279) e a porta dela já existe (memoria/aprende: "entendeu errado" → a
+    frase vai para o "não é" da ficha escolhida). Aqui, SEM treino e sem tocar na memória: (1) a gaveta de mentira é enchida pela mesma regra,
+    com os erros dela na aula com correção — as perguntas DEPOIS das --n primeiras em que ela disse "serve" para o livro errado; (2) as --n
+    primeiras são refeitas com cada candidata mostrando o seu "não é" (até 2 falas, nunca a própria fala da pergunta); (3) a nota de antes ×
+    depois só nas perguntas em que alguma candidata ganhou "não é" (as outras não mudam: o maior responde igual a mesma pergunta)."""
+    import re; from intelecto import maior
+    log = Log(os.path.join(a.saida, 'nao-e.log')); R = [json.loads(l) for l in open(_rotulos('treino'), encoding='utf-8')]; N = a.n or 500
+    cand = lambda q: dict(re.findall(r'\[(\d)\] (\S+) — ', q['frase'])); fala = lambda q: re.search(r'cliente: (.*)', q['frase']).group(1).strip(); G = {}
+    for q in R[N:]:
+        f = q['resposta']
+        if f.get('bate') == 'sim' and _decisao(f) != q['gabarito']['numero']: G.setdefault(cand(q)[f['mais_proxima']], []).append((fala(q), q['certa']['situacao']))
+    def com(q):
+        """a pergunta com o "não é" das candidatas → (a pergunta nova, [(situação, a fala, é da mesma situação da pergunta?)])"""
+        L = q['frase'].split('\n'); usou = []
+        for i, l in enumerate(L):
+            m = re.match(r'\[(\d)\] (\S+) — ', l); ne = [x for x in G.get(m.group(2), []) if x[0].lower() != fala(q).lower()][-2:] if m else []
+            if ne: L[i] = l + ' (NÃO é desta: %s)' % ' · '.join('"%s"' % x[0] for x in ne); usou += [(m.group(2), x[0], x[1] == q['certa']['situacao']) for x in ne]
+        return '\n'.join(L) + ('\n\n("NÃO é desta" = falas parecidas que já foram conferidas e não são daquela situação.)' if usou else ''), usou
+    Q = [(q, *com(q)) for q in R[:N]]; Q = [x for x in Q if x[2]]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
+    log('==== a experiência do "não é": a gaveta tem %d fichas (%d falas) vindas de %d perguntas · das %d primeiras, %d têm candidata com "não é"' % (len(G), sum(len(v) for v in G.values()), len(R) - N, N, len(Q)))
+    log('uma pergunta como ela vai ler:\n' + Q[0][1])
+    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: o que não é', 2 * len(Q), log, faz='prova'); S = []
+    with maior.ligado(log, porta=maior.PORTA + 1) as anota:
+        for vez in (0, 1):
+            for q, nova, usou in Q:
+                p = dict(q, frase=nova if vez else q['frase']); vivo.pergunta(p); f = anota(livro, p['frase'], forma, 300)[0]; certo = _decisao(f) == q['gabarito']['numero']
+                S.append(dict(vez=vez, frase=p['frase'], gabarito=q['gabarito'], pedido=q['pedido'], certa=q['certa'], usou=usou, resposta=f, certo=certo)); vivo.resposta(p, dict(f, numero=_decisao(f)), certo)
+    vivo.fim(); json.dump(S, open(os.path.join(a.saida, 'nao-e-%s.json' % time.strftime('%Y%m%d-%H%M')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    A, D = S[:len(Q)], S[len(Q):]
+    def nota(nome, sel):
+        I = [i for i in range(len(Q)) if sel(A[i])]; sabia = [i for i in I if A[i]['certo']]
+        log('%s: %d perguntas · antes %d certas · depois %d | NÃO ESQUECEU %d de %d (esqueceu %d) · APRENDEU %d de %d' % (nome, len(I), len(sabia), sum(D[i]['certo'] for i in I),
+            sum(D[i]['certo'] for i in sabia), len(sabia), sum(not D[i]['certo'] for i in sabia), sum(D[i]['certo'] for i in I if not A[i]['certo']), len(I) - len(sabia)))
+    nota('TODAS', lambda x: True); nota('nenhum livro serve', lambda x: x['pedido'] == 'nenhuma'); nota('um livro serve', lambda x: x['pedido'] == 'achou')
+    nota('o "não é" está no livro CERTO (o risco de afastar do certo)', lambda x: x['pedido'] == 'achou' and any(s == x['certa']['situacao'] for s, _, _ in x['usou']))
+    nota('o "não é" veio de uma fala da MESMA situação da pergunta', lambda x: any(m for _, _, m in x['usou']))
 
 
 def dados(tok, log):
@@ -573,7 +614,7 @@ def vigia(cmd, log):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia', 'nota')); ap.add_argument('materia')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia', 'nota', 'nao_e')); ap.add_argument('materia')
     ap.add_argument('--saida'); ap.add_argument('--log'); ap.add_argument('--max-passos', type=int, default=10 ** 9)
     ap.add_argument('--avalia', type=int, default=25); ap.add_argument('--n-prova', type=int, default=400)
     ap.add_argument('--salva-min', type=float, default=5); ap.add_argument('--volta-seg', type=int, default=60)
@@ -585,5 +626,6 @@ if __name__ == '__main__':
     if a.cmd == 'rotula': rotula(a)
     if a.cmd == 'treina': treina(a)
     if a.cmd == 'nota': nota(a)
+    if a.cmd == 'nao_e': nao_e(a)
     if a.cmd == 'vigia':     # o jeito de rodar o treino de verdade: cai -> abre de novo -> retoma
         os.makedirs(a.saida, exist_ok=True); vigia([sys.executable, os.path.abspath(__file__), 'treina', a.materia] + sys.argv[3:], Log(os.path.join(a.saida, 'vigia.log')))
