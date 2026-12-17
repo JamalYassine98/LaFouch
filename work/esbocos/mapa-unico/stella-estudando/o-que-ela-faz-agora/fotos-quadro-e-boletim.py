@@ -17,7 +17,8 @@ nome = MODO == 'prop'
 def est(feitas, certas, ks, fase='resposta', letras=99, **mais):
     L = [{'i': 60 + n, 'f': P[k][0], 'r': P[k][3 if nome else 1], 'g': P[k][4 if nome else 2], 'c': P[k][5]} for n, k in enumerate(ks)]
     o = {'pc': True, 'livre': 'rezando', 'estudo': dict({'aula': A, 'faz': 'prova', 'total': 300, 'feitas': feitas, 'certas': certas, 'fase': fase, 'linhas': L, 'letras': letras}, **mais)}
-    if nome: o['boletim'] = BOL
+    if nome:
+        o['boletim'] = BOL; import random; R = random.Random(7); m = ['1'] * certas + ['0'] * (feitas - certas); R.shuffle(m); m[-1] = '1' if L[-1]['c'] else '0'; o['estudo']['marcas'] = ''.join(m)
     return o
 E = [('1-pergunta', 'anotando', est(61, 46, [0, 1], 'pergunta', 17)), ('2-acertou', 'anotando', est(62, 47, [0, 1])), ('3-errou', 'anotando', est(64, 48, [2, 3])), ('4-comprida', 'anotando', est(63, 48, [1, 2])),
      ('5-livre', 'rezando', dict(est(300, 237, [2, 3], 'fim'), livre='rezando'))]
