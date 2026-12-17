@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a experiência do 'não é' numa amostra pequena (dono 17/12 17:11)",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797536106.9224143,
@@ -44,7 +46,7 @@
    "r": "a voz desligada por enquanto, a pedido do dono"
   }
  ],
- "leu": 1797537499.9188855,
+ "leu": 1797538286.5453284,
  "bateria": {
   "C": 0,
   "N": null,

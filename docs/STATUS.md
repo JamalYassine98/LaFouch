@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a experiência do 'não é' numa amostra pequena (dono 17/12 17:11) | work/stella/escola/lora.py |
 
 ## Fila
 
