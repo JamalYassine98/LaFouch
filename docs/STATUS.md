@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | levar os grupos do convívio à colheita no main | work/stella/escola/intelecto/colheita/todos |
 
 ## Fila
 

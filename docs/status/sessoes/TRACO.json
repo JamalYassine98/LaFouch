@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "levar os grupos do convívio à colheita no main",
+ "arquivos": [
+  "work/stella/escola/intelecto/colheita/todos"
+ ],
  "ultimas": [
   {
    "t": 1797521875.5178056,
@@ -44,7 +46,7 @@
    "r": "o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC"
   }
  ],
- "leu": 1797521588.9785478,
+ "leu": 1797522779.2299573,
  "bateria": {
   "C": 0,
   "N": null,
