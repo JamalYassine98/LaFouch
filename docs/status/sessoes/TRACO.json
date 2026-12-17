@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "trazer o treino do LoRA ao main (ler lora_lingua.py inteiro primeiro)",
+ "arquivos": [
+  "work/stella/escola/lora_lingua.py"
+ ],
  "ultimas": [
   {
    "t": 1797476605.7761989,
@@ -44,7 +46,7 @@
    "r": "combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola"
   }
  ],
- "leu": 1797476312.0078647,
+ "leu": 1797476637.1910672,
  "bateria": {
   "C": 0,
   "N": null,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | trazer o treino do LoRA ao main (ler lora_lingua.py inteiro primeiro) | work/stella/escola/lora_lingua.py |
 
 ## Fila
 
