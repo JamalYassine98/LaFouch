@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | biblioteca de palavras, parte 2: as situações gêmeas agrupadas | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 19:46 — TRACO: Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono
 - 17/12 19:43 — TRACO: Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações
 - 17/12 19:39 — TRACO: Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono
 - 17/12 19:38 — TRACO: Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 18:11 — TRACO: a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela
 - 17/12 18:00 — TRACO: o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias
 - 17/12 17:51 — TRACO: IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono
-- 17/12 17:16 — TRACO: a experiência do 'não é' (lora.py nao_e, 500 perguntas, sem treino, nada na memória) rodando no PC: lora-nao-e-1217
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

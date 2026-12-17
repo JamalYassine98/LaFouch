@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "biblioteca de palavras, parte 2: as situações gêmeas agrupadas",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797547598.1309242,
+   "r": "Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono"
+  },
   {
    "t": 1797547437.5704,
    "r": "Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações"
@@ -40,10 +42,6 @@
   {
    "t": 1797540692.021206,
    "r": "IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono"
-  },
-  {
-   "t": 1797538579.4612877,
-   "r": "a experiência do 'não é' (lora.py nao_e, 500 perguntas, sem treino, nada na memória) rodando no PC: lora-nao-e-1217"
   }
  ],
  "leu": 1797547551.2387073,
