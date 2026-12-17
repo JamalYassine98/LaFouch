@@ -65,3 +65,18 @@ LoRA com reforço onde ela erra.
   `/home/jamal/.stella/sessoes/argus/…` (a casa do Argus no Ubuntu do PC, que daqui não se lê). Em D:\ só há os resultados, o LoRA pronto
   (`passo5/lora-lingua-passo250-f16.gguf`), os dados (`dados.pt`, `exemplos.pt`) e os scripts dos passos 8–12.
   → a parte 1 (trazer o treino e a porta para o projeto) depende de a sessão da escola guardar esse programa no projeto. Não vou reescrever.
+
+## PARTE 2 — estudo antes de mexer (16/12 23:2x; dono 23:04 "sim") · NADA MUDADO NO CÓDIGO
+Lido por inteiro: `cerebro/intelecto/maior.py`, `memoria/aprende._do_intelecto`, `central/plantao.maior_de_pe`, `escola/lingua_vocab.py`,
+`escola/supergerar.gerar_real/_real_ruido`, o livro `base/lingua-real/01`, `casa.pc_escola/pc_cerebro`, os registros do servidor no passo 5.
+- O servidor do PC (llama.cpp build 13304) carrega o LoRA (visto no registro do passo 5). Ligar por pedido: pela documentação; NÃO provado neste PC.
+- O lugar do LoRA que ela USA, pela casa: `casa.pc_cerebro('intelecto', …)` (a escola guarda o material; o cérebro, o que vale).
+- O plantão hoje não troca um servidor já ligado: para o maior nascer com o LoRA, o `maior_de_pe` precisa trocar o servidor quando estiver livre.
+- **ERRO MEU:** eu disse "a lista de palavras já existe". Não existe. `lingua.json` só tem palavras exclusivas de cada língua; e a
+  colheita tem os jeitos REAIS do cliente — "kero", "pecas", "hj", "inventario" estão nela (≥2 vezes). Medido: só "estoqe"/"armacoes"
+  (letra comida) saem como desconhecidas. Não há lista de palavras BEM escritas → o gatilho "só quando há palavra desconhecida" não existe.
+- **NÃO MEDIDO (e decide a parte 2):** (a) o LoRA deixa IGUAL uma frase que já está limpa? (todas as provas foram com frase suja) ·
+  (b) limpar a frase antes melhora a leitura da SITUAÇÃO? (o LoRA melhora a nota da aula de limpar; ninguém mediu se isso ajuda o passo seguinte).
+  Sem (a) e (b), pôr a limpeza na conversa é apostar — contra a trava do dono ("só liga se ajudar e não prejudicar").
+- Proposta: medir (a) e (b) no PC com o que existe (o gerador da prova, a parte 'prova' de 10%, o LoRA do passo 5) — roda no Gemma, na placa,
+  sem gastar o plano — e no MESMO passo deixar o maior carregando o LoRA aprovado (o mecanismo, que serve a qualquer resultado).
