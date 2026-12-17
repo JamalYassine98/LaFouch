@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "medida: o catálogo acha a ficha da frase escondida?",
+ "arquivos": [
+  "work/stella/escola/mede_achar.py"
+ ],
  "ultimas": [
   {
    "t": 1797548925.008266,
@@ -44,7 +46,7 @@
    "r": "Régua da medida consertada (maior.usa: o pedido sem treino é o modelo puro), conferida no PC em 12 perguntas; prova da lista de 1.000 pedida de novo (19:19)"
   }
  ],
- "leu": 1797548865.1753485,
+ "leu": 1797549070.571275,
  "bateria": {
   "C": 0,
   "N": null,

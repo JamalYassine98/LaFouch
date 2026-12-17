@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | medida: o catálogo acha a ficha da frase escondida? | work/stella/escola/mede_achar.py |
 
 ## Fila
 
