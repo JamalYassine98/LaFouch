@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo: aprender sem esquecer (LoRA do Gemma)",
+ "arquivos": [
+  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md"
+ ],
  "ultimas": [
   {
    "t": 1797471165.7017825,
@@ -44,7 +46,7 @@
    "r": "Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz."
   }
  ],
- "leu": 1797471124.3847742,
+ "leu": 1797472066.4121895,
  "bateria": {
   "C": 0,
   "N": null,
