@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "medida: o catálogo acha a ficha da frase escondida?",
- "arquivos": [
-  "work/stella/escola/mede_achar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797549250.0900242,
+   "r": "Medido no PC: o catálogo acha a ficha em 96% (palavras 70%); a prova da lista com a régua certa: pura 860 × com o treino 815"
+  },
   {
    "t": 1797548925.008266,
    "r": "Parte 3: medido — achar a ficha pelas palavras tem teto de ~70%; falta medir o catálogo com a mesma prova no PC"
@@ -40,10 +42,6 @@
   {
    "t": 1797546235.9474142,
    "r": "A correção da aula da situação passou a ensinar o porquê (lora._alvo_situacao); a aula ainda não rodou — espera o dono"
-  },
-  {
-   "t": 1797546014.904742,
-   "r": "Régua da medida consertada (maior.usa: o pedido sem treino é o modelo puro), conferida no PC em 12 perguntas; prova da lista de 1.000 pedida de novo (19:19)"
   }
  ],
  "leu": 1797549070.571275,
