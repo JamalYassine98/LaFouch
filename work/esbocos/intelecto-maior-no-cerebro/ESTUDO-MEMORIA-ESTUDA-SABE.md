@@ -45,3 +45,36 @@ f. **A prova das lições só existe para o Argus** (`estudo.exame_area`); as ou
   arquivo à parte.
 - A porta em duas partes também se monta do que existe: "não esqueceu" = os `nomes` que ela já acertava; "aprendeu" = os guardados de `medir.separa`.
 - O conserto de (a) é trocar QUEM estuda quando as aulas juntam: o LoRA do maior no lugar do menor. Depende do programa do treino no projeto.
+
+
+---
+
+## LEITURA TERMINADA (17/12 ~00:3x; dono 16/12 23:53: "Concordo, e termine de ler")
+**Agora lido por inteiro:** `memoria/aprende.py` (as 959 linhas), `conversa.py`, `ata.py`, `indice.py`, `cerebro/ciclo.py` (as 202),
+`escola/treina.estudo_curto` (o começo: como monta o estudo). De `planos.py` li o cabeçalho e o `guarda` (o resto é busca e lista).
+
+### O estudo "aprende" que já existe (`treina.estudo_curto(crescer=True, entregar=True)`, pedido pelo `ciclo` a cada 30 aulas juntadas)
+- **Metade material novo, metade REVISÃO da colheita**, alternados — a revisão já é o método.
+- **"Cresce por dentro":** camadas novas; o que ele já sabia fica parado (a escolha do dono em 14/12).
+- **Mede ANTES e DEPOIS:** a prova de sempre (frases nunca vistas, pt e es) e a prova do material (os 20% guardados).
+- **A trava:** só vai ao cérebro se a prova de sempre NÃO CAIR nas duas línguas.
+→ É o ciclo que o dono descreveu em 16/12 (estudar com revisão, provar, só entrar se não piorar) — feito para o Intelecto MENOR.
+
+### Os números de verdade (lidos no PC, `D:\LaFouch\Stella\central\aprendizado`, 16/12 ~23:55)
+- **O Estuda (a fila): 4.515 itens** — 3.964 em "dúvida" (o jeito de dizer que serve a duas situações; fora da roda do estudo, parado),
+  383 na fila, 168 esperando o dono.
+- **As fichas: 9.279 · aulas da conversa por estudar: 0 · fichas com "parece mas não é": 0.**
+- **As lições: 97.503** — 97.425 colhidas (respostas prontas) · 41 aprovadas · 11 provadas · 18 pendentes (esperando o dono) · 8 aposentadas.
+- **Estudos "aprende" já pedidos ao PC: nenhum** (não há resultado `intelecto-aprende-*`).
+→ **O ciclo está construído e NUNCA GIROU:** nenhuma aula da conversa foi juntada (nem acerto novo esperando, nem "parece mas não é"),
+  então o estudo por motivo nunca foi pedido. Não conferi POR QUE as aulas não nascem (o veredito "bom" depende de o caso levar a
+  situação que o Intelecto leu; não segui esse caminho no `vigia.py`).
+
+### Mais pontas soltas
+g. **3.964 dúvidas paradas no Estuda** ("este jeito serve a duas situações: qual é a certa?"): ninguém as responde — eram para a escola
+   aprender a separar. São exatamente exercícios de "entender a situação".
+h. **18 lições pendentes** esperando o "aprova/recusa" do dono; ele não tem tela que as mostre (não conferi o app).
+i. **Restos no disco do PC** (na pasta do aprendizado): `colhido.jsonl` (17 MB; o caderno à parte que saiu em 12/12), `casos.jsonl`
+   (saiu em 14/12), `roteador.jsonl` e `exercicios.jsonl` (viraram o placar em 13/12), `assuntos.jsonl.novo-…` (2,3 MB, de 15/12).
+   O código não os lê mais. Não mexi (limpeza só com backup e a palavra do dono).
+j. `para_o_cerebro` chama de "O QUE O DONO TE ENSINOU" lições que também vêm dos livros e do estudo (o título diz mais do que é).
