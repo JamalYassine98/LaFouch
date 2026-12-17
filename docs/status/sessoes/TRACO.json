@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "biblioteca de palavras, parte 1: os moldes tirados da colheita",
- "arquivos": [
-  "work/stella/escola/lingua_vocab.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797547437.5704,
+   "r": "Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações"
+  },
   {
    "t": 1797547147.398172,
    "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797538579.4612877,
    "r": "a experiência do 'não é' (lora.py nao_e, 500 perguntas, sem treino, nada na memória) rodando no PC: lora-nao-e-1217"
-  },
-  {
-   "t": 1797536106.9224143,
-   "r": "a prova passa a contar cada pergunta ao quadro da Central Stella (vale na próxima prova); falta ver no celular do dono"
   }
  ],
  "leu": 1797547336.5232644,
