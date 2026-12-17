@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a aula nova da situação (a correção com o porquê): rodar e contar as 57 | work/stella/escola/lora.py |
 
 ## Fila
 

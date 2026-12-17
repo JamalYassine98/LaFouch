@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula nova da situação (a correção com o porquê): rodar e contar as 57",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797549250.0900242,
@@ -44,7 +46,7 @@
    "r": "A correção da aula da situação passou a ensinar o porquê (lora._alvo_situacao); a aula ainda não rodou — espera o dono"
   }
  ],
- "leu": 1797549070.571275,
+ "leu": 1797549560.4233682,
  "bateria": {
   "C": 0,
   "N": null,
