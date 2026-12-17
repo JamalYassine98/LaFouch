@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "os três jeitos da escola na Central Stella (o combinado app × escola)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/camera-nao-pisca/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797469230.2149742,
@@ -44,7 +46,7 @@
    "r": "Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso."
   }
  ],
- "leu": 1797469223.929462,
+ "leu": 1797471124.3847742,
  "bateria": {
   "C": 0,
   "N": null,

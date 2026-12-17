@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | os três jeitos da escola na Central Stella (o combinado app × escola) | work/esbocos/mapa-unico/stella-estudando/camera-nao-pisca/ESBOCO.md |
 
 ## Fila
 
