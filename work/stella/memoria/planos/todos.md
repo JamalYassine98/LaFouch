@@ -98,3 +98,6 @@
 
 ## a voz da Stella
 - [vale] decisão (2026-12-17 13:15 · dono) “Dono 17/12 13:14: "Vamos desativar a voz por enquanto, preciso analizar uma coisa". FEITO: ponte_stella.VOZ_VERSAO = {} (nenhum robô com voz: a resposta fica só no texto, nada é gravado). Para religar: VOZ_VERSAO = {'argus': 1}. Motivo visto no registro: com a voz gerando (178 s numa fala), as respostas da memória levaram 12–13 s.”
+
+## Central Stella — as cenas
+- [ideia] proposta (2026-12-17 16:36 · dono) “"isso me deu uma idéia sobre ela desenhando, pq ela não desenha mais coisas? Técnicamente são animações simples de fazer" (16:36)”
