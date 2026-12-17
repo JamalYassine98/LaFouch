@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a voz desligada por enquanto (dono 17/12 13:14)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797524118.2522862,
+   "r": "a voz desligada por enquanto, a pedido do dono"
+  },
   {
    "t": 1797523754.8484094,
    "r": "a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa"
@@ -40,10 +42,6 @@
   {
    "t": 1797513522.792545,
    "r": "a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono"
-  },
-  {
-   "t": 1797509385.892334,
-   "r": "o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono"
   }
  ],
  "leu": 1797524099.3494663,
