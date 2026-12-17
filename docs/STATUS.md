@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a voz desligada por enquanto (dono 17/12 13:14) | work/stella/central/ponte_stella.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a voz desligada por enquanto (dono 17/12 13:14)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797523754.8484094,
@@ -44,7 +46,7 @@
    "r": "o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono"
   }
  ],
- "leu": 1797523326.6821012,
+ "leu": 1797524099.3494663,
  "bateria": {
   "C": 0,
   "N": null,
