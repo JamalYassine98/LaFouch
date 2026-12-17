@@ -126,3 +126,11 @@ Abaixo da régua dele (95×3): na situação, ~1 em 10 leituras erra; o conferen
 - No PC 20:53: o plantão religou com o código novo e achou o maior de pé. A memória do Argus tem 5.659 respostas colhidas dele + 4 provadas (onde o montar vale) e 65.440 "de todos" (ficha única).
 - DIFERENTE da escola: as peças vão como estão na memória (com "senhor", sem tirar as frases que perguntam — o lado a lado tirava); nenhuma conferência de programa de "só palavras das peças" (na escola quem lê é o professor).
 - Conferido: prova_aprende 163/163; conferência rápida com servidor de mentira (montou, subir, desligado; 2 pedidos ao maior por mensagem). NÃO testado: frase real do dono; o tempo (entender + montar: estimo 3–6 s por mensagem pela velocidade da aula); a qualidade da fala montada para o DONO (o livro foi escrito para cliente).
+
+### A ORDEM CERTA — o Intelecto lê primeiro (16/12 21:2x; backup `backup-2026-12-16-antes-o-intelecto-le-primeiro`)
+- Dono 21:10–21:16: "Não é pra ter supostamente conserto, deu muito trabalho contruir o intelecto" · "Sem remendo" · "Era para o intelecto pegar da memória" · "Eu solicitei esse programa?" · "Sim" (tirar o programa na frente dele e o remendo, e instalar na ordem: o Intelecto lê primeiro, depois a memória).
+- SAIU: `aprende._candidatas` (o programa que separava 6 situações pelas palavras da frase ANTES de ele ler — decisão minha na parte 2, não pedida) e a regra do verbo de tocar posta por cima.
+- ENTROU, com o que a escola já tem: 1 `intelecto.interpreta` (a aula `limites`: a interpretação em uma frase) · 2 `aprende._para_o_que_entendeu` (a memória procurada com as palavras do que ele entendeu e da frase que leu) · 3 `intelecto.gaveta` (a aula `situacao`) · 4 `intelecto.monta` (a aula `montar-frase`).
+- O registro (ponte.log) passa a mostrar a linha inteira do que o Intelecto fez (o corte era de 160 letras e escondia o "montou").
+- NÃO decidido / NÃO feito: o que fazer quando ele marca "pede o que não pode" (hoje só aparece no registro); a procura na memória continua por palavras em comum (agora com a interpretação dele); 3 leituras do maior por mensagem (interpretar, escolher, montar).
+- Conferido: prova_aprende 163/163; conferência rápida com servidor de mentira (a ordem dos pedidos; "aperta o botão de peças" → tocar-um-botao sem regra de verbo). NÃO testado com frase real.

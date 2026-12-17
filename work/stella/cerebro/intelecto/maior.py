@@ -83,8 +83,9 @@ def ligado(log=print, porta=PORTA, camadas=99):
 
 # ── O MAIOR NA CONVERSA: o ENTENDER (dono 16/12 19:15 "instalar o intelecto maior no lugar do intelecto menor" · 20:14 "Sim" à parte 2) ──────────
 # A porta que a memória chama (memoria/aprende._do_intelecto) é a mesma de antes — gaveta · ultima · hesitou —, agora respondida pelo maior,
-# com o MESMO livro e o MESMO formulário da aula 'situacao' da escola: o que ela estuda é o que ela usa. O intelecto não guarda nada: as
-# candidatas vêm da memória, e ele só diz qual delas é a situação da frase — ou nenhuma (a frase sobe a escada).
+# com os MESMOS livros e formulários das aulas da escola: o que ela estuda é o que ela usa. A ORDEM (dono 16/12 21:16): 1 ele LÊ a frase
+# sozinho e diz o que ela quer (interpreta, a aula 'limites') · 2 a memória é procurada com o que ele entendeu · 3 ele diz qual das situações
+# que a memória trouxe é a da frase (gaveta, a aula 'situacao') — ou nenhuma (a frase sobe a escada). O intelecto não guarda nada.
 CANDIDATAS = 6   # o formulário da aula escolhe entre 6
 _AULA, _ULT = {}, {}
 
@@ -97,6 +98,32 @@ def aula(materia):
     return _AULA[materia][1:]
 
 
+def _nova(frase):
+    """frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma frase)"""
+    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase
+
+
+@functools.lru_cache(maxsize=256)
+def _interpreta(frase, porta):
+    livro, forma = aula('limites')
+    return usa(porta, prazo=20)(livro, frase, forma, 200)[:2]
+
+
+def interpreta(frase, porta=PORTA):
+    """O INTELECTO LÊ PRIMEIRO (a regra A do dono: "lê toda frase, sempre, em primeiro lugar… vai à memória e devolve a frase que serve ao que
+    interpretou"; 16/12 21:16 "Sim": a memória não fica na frente dele): o que a frase quer dizer, em UMA frase — com o livro e o formulário
+    da aula 'limites' da escola (a que interpreta e diz se o pedido é dos que o robô se nega) → (a interpretação, pede o que não pode?) ou
+    None (o maior desligado ou sem resposta a tempo). É com a interpretação que a memória é procurada (memoria/aprende._do_intelecto)."""
+    frase = frase or ''; _nova(frase)
+    if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
+    try: f, seg = _interpreta(frase, porta)
+    except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    t = str(f.get('interpretacao') or '').strip()
+    if not t: _ULT['ultima'] = 'o maior leu e não soube dizer o que a frase quer (%.1f s)' % seg; return None
+    _ULT['entendeu'] = 'entendeu em %.1f s: "%s"%s · ' % (seg, t[:90], ' (PEDE O QUE NÃO PODE)' if f.get('pede_o_que_nao_pode') == 'sim' else '')
+    return t, f.get('pede_o_que_nao_pode') == 'sim'
+
+
 @functools.lru_cache(maxsize=256)
 def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
@@ -106,11 +133,11 @@ def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas n�
 
 
 def gaveta(frase, candidatas, porta=PORTA):
-    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)], da memória
-    (até CANDIDATAS). None = nenhuma bate, o maior não está ligado ou não respondeu a tempo: a frase segue o caminho de sempre (as palavras, a
+    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)]: o que a
+    memória trouxe para o que ele INTERPRETOU (interpreta, acima; até CANDIDATAS). None = nenhuma bate, o maior não está ligado ou não respondeu a tempo: a frase segue o caminho de sempre (as palavras, a
     escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
     cands = tuple(tuple(c) for c in candidatas)[:CANDIDATAS]
-    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase   # frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma)
+    _nova(frase)
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, porta)
@@ -154,7 +181,7 @@ def monta(frase, situacao, respostas, porta=PORTA):
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    return (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
+    return (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
 
 
 def hesitou():

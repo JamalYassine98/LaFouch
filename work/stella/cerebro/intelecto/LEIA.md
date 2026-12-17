@@ -70,11 +70,14 @@ O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados e
 dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
 cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
 **O INTELECTO NA CONVERSA — DESDE 16/12 É O MAIOR** (dono 16/12 19:15: "instalar o intelecto maior no lugar do intelecto menor"; plano
-`work/esbocos/intelecto-maior-no-cerebro/PLANO.md`, parte 2): a memória (`memoria/aprende._do_intelecto`, dentro de `_achados`) junta até 6
-fichas candidatas (`_candidatas`: as de quem responde, para quem fala, na língua da frase, com palavra em comum) e chama
-`intelecto.gaveta(frase, candidatas)` (`maior.py`) — o maior lê com o MESMO livro e formulário da aula `situacao` da escola e devolve a
-posição da que bate, ou None (nenhuma bate, sem o maior: valem as palavras e a escada). `intelecto.ultima()` conta no registro o que ele fez.
-Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar (`ligado`, `carrega`, `notas`).
+`work/esbocos/intelecto-maior-no-cerebro/PLANO.md`). A ORDEM (dono 16/12 21:16 — a regra A: ele lê primeiro; a memória não fica na frente dele),
+em `memoria/aprende._do_intelecto`, dentro de `_achados`:
+1. `intelecto.interpreta(frase)` — ele lê a frase SOZINHO e diz o que ela quer, em uma frase (o livro e o formulário da aula `limites`);
+2. `aprende._para_o_que_entendeu` — a memória é procurada com as palavras do que ele entendeu (e da frase que leu): até 6 fichas de quem
+   responde, para quem fala, na língua da frase;
+3. `intelecto.gaveta(frase, o que a memória trouxe)` — ele diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
+4. `intelecto.monta(frase, situação, respostas)` — em `aprende.pronta`, ele monta a fala com as respostas da situação (a aula `montar-frase`) ou manda subir.
+`intelecto.ultima()` conta no registro o que ele fez. Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar.
 
 *(o texto abaixo é o histórico do menor na conversa, 14–15/12)*
 

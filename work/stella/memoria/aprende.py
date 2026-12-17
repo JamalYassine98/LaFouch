@@ -515,29 +515,30 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
-def _candidatas(pergunta, robo, quem, M):
-    """as fichas que PODEM ser a situação da frase, para o intelecto escolher: as de quem vai responder e para quem fala, na língua da frase,
-    com alguma palavra dita num dos nomes — as que mais têm em comum com a frase primeiro."""
+def _para_o_que_entendeu(entendeu, pergunta, robo, quem, M):
+    """A MEMÓRIA PROCURADA COM O QUE O INTELECTO ENTENDEU (dono 16/12 21:16: ele lê primeiro; a memória não fica na frente dele): as fichas
+    de quem vai responder e para quem fala, na língua da frase, que têm no nome ou num jeito de dizer as palavras da INTERPRETAÇÃO dele e as
+    da frase que ele leu — as que mais têm em comum primeiro (até as que cabem no formulário da aula: intelecto.maior.CANDIDATAS)."""
     import intelecto
-    q = _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
-    serve = lambda f: _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg)
+    q = _intelecto(entendeu) | _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
     for i in {i for w in q for i in M['por'].get(w, ())}:
-        if serve(M['A'][i]): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
-    # A FRASE QUE MANDA MEXER (a régua: intelecto.mandou_mexer) leva junto as situações que as MÃOS resolvem (resolve_de) — as palavras não
-    # veem o verbo ("aperta", "toca" são vazias para os nomes): 16/12 21:00 "Argus aperta o botão de peças" só tinha conferências para escolher
-    maos = [i for i, f in enumerate(M['A']) if resolve_de(f) == ('ferramenta', 'maos') and serve(f)] if intelecto.mandou_mexer(pergunta) else []
-    ordem = maos + [i for _, i in sorted(C) if i not in maos]
-    return [M['A'][i] for i in ordem[:intelecto.maior.CANDIDATAS]]
+        f = M['A'][i]
+        if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
+    return [M['A'][i] for _, i in sorted(C)[:intelecto.maior.CANDIDATAS]]
 
 
 def _do_intelecto(pergunta, robo, quem, M):
-    """O INTELECTO PRIMEIRO (14/12, a parte C2; desde 16/12 o MAIOR — dono 19:15 "instalar o intelecto maior no lugar do intelecto menor"): ele
-    lê a frase INTEIRA e diz qual das candidatas da memória (_candidatas) é a situação dela → a ficha. Nenhuma bate, sem candidata ou sem o
-    maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados — também a frase de vários pedaços).
+    """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), NESTA
+    ORDEM (16/12 21:16): 1 ele lê a frase sozinho e diz o que ela quer (intelecto.interpreta) · 2 a memória é procurada com o que ele entendeu
+    (_para_o_que_entendeu) · 3 ele diz qual das situações que a memória trouxe é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, a
+    memória não trouxe nada ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados).
     POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
     if quem != 'dono': return None
     try:
-        C = _candidatas(pergunta, robo, quem, M); import intelecto
+        import intelecto
+        e = intelecto.interpreta(pergunta)
+        if not e: return None
+        C = _para_o_que_entendeu(e[0], pergunta, robo, quem, M)
         i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C])
     except Exception: return None
     return C[i] if i is not None else None
