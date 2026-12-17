@@ -212,7 +212,8 @@ def rotula(a):
 def nota(a):
     """A NOTA DE VERDADE do LoRA treinado (o melhor ponto, SAIDA/treino/melhor), ainda na escola: as perguntas da prova guardada (as que o treino
     nunca viu) respondidas duas vezes pelo MESMO servidor, com o livro e o formulário da aula (como na conversa) — SEM o LoRA e COM ele, em cada DOSE pedida
-    (--doses 0.25,0.5,1: quanto do LoRA entra na resposta). Dá as duas notas de cada dose: NÃO ESQUECEU e APRENDEU. Liga um servidor só
+    (--doses 0.25,0.5,1: quanto do LoRA entra na resposta). Dá as duas notas de cada dose: NÃO ESQUECEU e APRENDEU. --parte treino: as mesmas
+    duas notas nas perguntas que ela ESTUDOU (a lista do que ela já acertava: aqui esquecer é perder o que estava guardado). Liga um servidor só
     para isto, numa porta ao lado (o da conversa não é mexido nem carrega este LoRA), e o desliga ao sair."""
     from intelecto import maior
     log = Log(os.path.join(a.saida, 'nota.log')); melhor = os.path.join(a.saida, 'melhor'); gg = os.path.join(a.saida, MATERIA + '.gguf')
@@ -220,7 +221,8 @@ def nota(a):
         r = subprocess.run([sys.executable, casa.pc_ferramenta('intelecto', 'llama-cpp', 'convert_lora_to_gguf.py'), '--base', GEMMA, '--outfile', gg, '--outtype', 'f16', melhor], capture_output=True, text=True)
         log('o LoRA virou .gguf (%s): código %s\n%s' % (gg, r.returncode, (r.stdout + r.stderr)[-1500:]))
         if r.returncode or not os.path.exists(gg): sys.exit('não consegui converter o LoRA')
-    Q = [json.loads(l) for l in open(_rotulos('prova'), encoding='utf-8')]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
+    Q = [json.loads(l) for l in open(_rotulos(a.parte), encoding='utf-8')][:a.n]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
+    log('==== a nota do LoRA nas perguntas de: %s (%d)%s' % (a.parte, len(Q), ' — A LISTA DO QUE ELA ESTUDOU: o que ela já acertava tem de continuar certo (dono 17/12 14:34: a memória guarda o que ela sabe; o treino novo não pode esquecer a lista)' if a.parte == 'treino' else ''))
     doses = [float(x) for x in (a.doses or '1').split(',')]; vezes = [('sem', 0.0)] + [('dose %g' % d, d) for d in doses]; R = {v: [] for v, _ in vezes}
     with maior.ligado(log, porta=maior.PORTA + 1, escola={MATERIA: gg}) as anota:
         c = maior.carregados(maior.PORTA + 1); log('LoRAs neste servidor: %s' % c)
@@ -231,7 +233,7 @@ def nota(a):
                 f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); R[vez].append(dict(resposta=f, s=seg, certo=_decisao(f) == q['gabarito']['numero']))
             log('%s: %d perguntas em %.0f s · certas %d' % (vez, len(Q), time.time() - t, sum(x['certo'] for x in R[vez])))
     json.dump([dict(frase=q['frase'], gabarito=q['gabarito'], pedido=q['pedido'], **{v: R[v][i] for v, _ in vezes}) for i, q in enumerate(Q)],
-              open(os.path.join(a.saida, 'nota-%s.json' % time.strftime('%Y%m%d-%H%M')), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+              open(os.path.join(a.saida, 'nota-%s-%s.json' % (a.parte, time.strftime('%Y%m%d-%H%M'))), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     def conta(vez, tipo=None): L = [R[vez][i]['certo'] for i, q in enumerate(Q) if tipo in (None, q['pedido'])]; return '%d de %d' % (sum(L), len(L))
     for vez, d in vezes:   # as DUAS notas de cada dose (dono 16/12: a prova em duas partes): NÃO ESQUECEU (das que acertava sem o LoRA, quantas segue acertando) e APRENDEU (das que errava, quantas passou a acertar)
         sabia = [i for i, x in enumerate(R['sem']) if x['certo']]; errava = [i for i, x in enumerate(R['sem']) if not x['certo']]
@@ -568,6 +570,7 @@ if __name__ == '__main__':
     ap.add_argument('--avalia', type=int, default=25); ap.add_argument('--n-prova', type=int, default=400)
     ap.add_argument('--salva-min', type=float, default=5); ap.add_argument('--volta-seg', type=int, default=60)
     ap.add_argument('--micro-fixo', action='store_true'); ap.add_argument('--confere', action='store_true'); ap.add_argument('--comeca-leve', action='store_true')
+    ap.add_argument('--parte', choices=('prova', 'treino'), default='prova'); ap.add_argument('--n', type=int)   # nota: em que perguntas (a prova guardada · a lista do que ela estudou) e quantas (as primeiras n)
     ap.add_argument('--so-mede', action='store_true'); ap.add_argument('--doses')   # nota: as doses do LoRA a medir, separadas por vírgula (1 = inteiro)
     a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'treino')
     if a.cmd == 'rotula': rotula(a)
