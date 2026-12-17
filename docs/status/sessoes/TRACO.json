@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o Intelecto fora da placa enquanto o treino roda (dono 17/12 07:25) e o prazo da leitura conforme onde ele roda",
- "arquivos": [
-  "work/stella/central/plantao.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797503226.0545013,
+   "r": "o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC"
+  },
   {
    "t": 1797497596.4390182,
    "r": "o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC"
@@ -42,10 +42,6 @@
   {
    "t": 1797475891.9584737,
    "r": "estudo de como a memória guarda o Estuda e o Sabe (só leitura)"
-  },
-  {
-   "t": 1797474383.235964,
-   "r": "o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou"
   }
  ],
  "leu": 1797503123.2395396,

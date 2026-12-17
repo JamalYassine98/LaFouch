@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | o Intelecto fora da placa enquanto o treino roda (dono 17/12 07:25) e o prazo da leitura conforme onde ele roda | work/stella/central/plantao.py, work/stella/cerebro/intelecto/maior.py, work/stella/escola/lora.py |
 
 ## Fila
 
@@ -381,6 +380,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 07:27 — TRACO: o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC
 - 17/12 05:53 — TRACO: o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC
 - 17/12 05:30 — TRACO: noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC
 - 17/12 01:12 — TRACO: estudo dos arquivos e da escola feito; escola/lora.py (treino do LoRA por matéria) e o Intelecto compacto durante o treino no main; a aula com correção da situação roda no PC
@@ -390,7 +390,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 23:56 — TRACO: parte 1: por que as correções não viram aula — 4 vereditos úteis em 472 casos; nada mudado no código
 - 16/12 23:54 — TRACO: estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md
 - 16/12 23:51 — TRACO: estudo de como a memória guarda o Estuda e o Sabe (só leitura)
-- 16/12 23:26 — TRACO: o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
