@@ -1,0 +1,9 @@
+{
+ "id": "traco-1216-235845-920",
+ "papel": "TRACO",
+ "tarefa": "GUARDAR NO PROJETO O PROGRAMA QUE TREINOU O LoRA (dono 16/12 23:58: 'Claro que pode'). SÓ COPIAR E GUARDAR — não rodar, não treinar, não mexer no conteúdo, não instalar nada. 1) Ache neste PC o programa que treinou hoje (16/12) o LoRA da língua real do Gemma 4 E4B, cujos resultados estão em D:\\LaFouch\\Stella\\escola\\intelecto\\lora\\lingua-real (prova-passo3, passo4, passo5): o treino (o que escreve treino.log: 'UM exemplo por sequência', 'LOTE 64', 'MEDIDA da prova', 'SALVO'), o vigia (vigia.log), o adapta/orquestra (orquestra.log), o ocupador (ocupador.log), o que monta dados.pt e exemplos.pt, e o que converte o LoRA para GGUF (lora-lingua-passo250-f16.gguf). Procure em /home/jamal/.stella/sessoes/ (as pastas das sessões do Argus, inclusive arquivos não guardados no git), em D:\\LaFouch\\Stella\\escola\\intelecto e em D:\\LaFouch\\Stella\\ferramentas\\intelecto. NÃO abra D:\\LaFouch\\chaves. 2) Copie esses arquivos COMO ESTÃO para work/stella/escola/lora/ neste ramo (crie a pasta), sem mudar uma letra dentro deles. 3) Escreva work/stella/escola/lora/DE-ONDE-VEIO.md com: de onde veio cada arquivo (o caminho completo), a linha de comando que o rodou (se estiver num registro) e o que cada um faz em uma linha. 4) Faça o commit e o push deste ramo. 5) No resumo: a lista dos arquivos copiados com o tamanho, e o que NÃO achou. Se não achar o treino, diga onde procurou e pare — não reescreva nada.",
+ "commit": "fe59c9e08ffa0df278c5712ed4e12d6efa0870a8",
+ "quem": "TRACO",
+ "em": "2026-12-16 23:58:45",
+ "modelo": "haiku"
+}
