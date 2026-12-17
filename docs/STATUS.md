@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a aula contada à tela quando a escola roda no python do Windows (o crachá) | work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -381,6 +380,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 11:06 — TRACO: o crachá no python do Windows (a aula volta a chegar à tela)
 - 17/12 10:18 — TRACO: a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono
 - 17/12 09:09 — TRACO: o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono
 - 17/12 07:27 — TRACO: o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC
@@ -390,7 +390,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 00:33 — TRACO: medida do Gemma único feita e parada (Intelecto de volta); proposta da memória organizada esperando o dono
 - 17/12 00:05 — TRACO: lido o programa do treino do LoRA (lora_lingua.py e carga.py); o plano de trazer ao main está no estudo; nada mudado no código
 - 17/12 00:03 — TRACO: o programa do treino do LoRA achado (ramo pc/traco/traco-1216-235845-920); falta ler inteiro e trazer ao main
-- 16/12 23:56 — TRACO: parte 1: por que as correções não viram aula — 4 vereditos úteis em 472 casos; nada mudado no código
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
