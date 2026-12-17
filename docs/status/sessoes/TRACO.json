@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797521231.8414834,
+   "r": "os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado"
+  },
+  {
    "t": 1797517535.773886,
    "r": "estudo da busca na memória (parte): achados e a correção nos planos"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797480745.7416098,
    "r": "estudo dos arquivos e da escola feito; escola/lora.py (treino do LoRA por matéria) e o Intelecto compacto durante o treino no main; a aula com correção da situação roda no PC"
-  },
-  {
-   "t": 1797478393.046215,
-   "r": "medida do Gemma único feita e parada (Intelecto de volta); proposta da memória organizada esperando o dono"
   }
  ],
  "leu": 1797503123.2395396,
