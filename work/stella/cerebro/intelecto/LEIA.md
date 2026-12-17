@@ -102,3 +102,5 @@ Um LoRA é o que ela aprendeu de UMA matéria, num arquivo ao lado do modelo (o 
 liga só o da matéria dele (`anota(..., lora='<matéria>')`); o plantão troca o servidor que está de pé sem um deles (`plantao.maior_de_pe`).
 Hoje: `lingua-real` (o do passo 5 da escola). NA CONVERSA ele ainda não é usado: depende da medida `escola/mede_lora_conversa.py`
 (a frase limpa sai igual? limpar antes melhora o entender?). Estudo: `work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md`.
+O TREINO de um LoRA mora na escola: `escola/lora.py` (a matéria como parâmetro; o resultado fica em `D:\LaFouch\Stella\escola\intelecto\lora\<matéria>`
+e só vem para cá, como .gguf, depois de o dono ver as notas). A prova guardada (10% das situações) é uma regra só: `supergerar._da_parte`.

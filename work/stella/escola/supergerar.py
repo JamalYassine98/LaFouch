@@ -437,11 +437,22 @@ def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
     return saida
 
 
+# ---------- A PROVA GUARDADA DO LoRA, UM LUGAR SÓ (dono 16/12, a trava do LoRA; 17/12: todo gerador que dá material de treino usa esta) ----------
+def _da_parte(r, parte):
+    """a situação r da colheita é desta PARTE? A colheita se divide por SITUAÇÃO (todos os jeitos de uma situação ficam do mesmo lado, para não
+    vazar frase parecida): 'prova' = 10% (crc32 % 10 == 0), que o treino nunca vê; 'treino' = os outros 90%; None = sem divisão (a aula de sempre)."""
+    import zlib
+    return parte is None or (zlib.crc32(('%s|%s' % (r.get('oficio'), r.get('situacao') or r.get('assunto'))).encode()) % 10 == 0) == (parte == 'prova')
+
+
 # ---------- O SUPER TESTE "QUAL É A SITUAÇÃO" (matéria situacao; ENTENDER nomeia a situação do pedido; dono 15/12) ----------
 # A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
 # (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
 _VAZIAS = {'cliente','clientes','quer','diz','pede','pergunta','procura','duvida','dúvida','para','como','sobre','chega','está','esta','óculos','oculos','pedido','loja','algo','pelo','pela','antes','depois','mais'}
-def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
+def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True, parte=None):
+    """PARTE (o material do LoRA, _da_parte): a frase vem só das situações desta parte e nunca é um jeito que também existe do outro lado; no
+    'treino' as candidatas também são só do treino (ele nunca lê o nome de uma situação da prova); na 'prova' as candidatas são de toda a
+    memória, como na conversa. Sem parte: a aula de sempre. Cada pergunta leva a situação certa ('certa': o nome e o assunto)."""
     import glob, json, os
     R = random.Random(semente); rows = []
     for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')):
@@ -450,13 +461,15 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
             except Exception: continue
             if r.get('lingua') == 'pt' and r.get('para') == 'cliente' and r.get('jeitos') and r.get('assunto') and 'senhor' not in ' '.join(r.get('respostas') or []).lower(): rows.append(r)
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    todas = rows; rows = [x for x in todas if _da_parte(x, parte)]; fora = {j.strip() for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
+    if parte == 'treino': todas = rows
     while len(saida) < n and falhas < 5000:
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
-        if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3: falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
+        if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3 or (fora and any(jeito == j.replace('{robo}', n_) for j in r['jeitos'] if j.strip() in fora for n_ in ('Luna', 'Lana'))): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
         pal = lambda x: {w for w in re.findall(r'\w{4,}', (x['situacao'].replace('-', ' ') + ' ' + x['assunto']).lower())} - _VAZIAS
         if livro and norm(re.sub(r'\{robo\}', '', jeito)).strip() in norm(livro): falhas += 1; continue   # frase que está no livro nunca cai na prova
-        if dificil and R.random() < .6: outras = [x for x in rows if x['situacao'] != r['situacao'] and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
-        else: outras = [x for x in rows if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
+        if dificil and R.random() < .6: outras = [x for x in todas if x['situacao'] != r['situacao'] and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
+        else: outras = [x for x in todas if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
         if len(outras) < 6: falhas += 1; continue   # candidata de outro assunto de verdade: sem palavra de assunto em comum
         ach = R.random() < 2 / 3
         cands = R.sample(outras, 5 if ach else 6)
@@ -466,7 +479,7 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
         if k in visto or k in usadas: falhas += 1; continue
         visto.add(k)
         num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
-        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma'})
+        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma', 'certa': {'situacao': r['situacao'], 'assunto': r['assunto']}})
     return saida
 
 
@@ -533,15 +546,15 @@ def _real_ruido(frase, lg, R):
 
 def gerar_real(n, colheita, provas=(), semente=1, livro='', parte='prova'):
     """CAMADA 2: frase LIMPA da colheita (sem abreviação nem gíria) → frase SUJA por _real_ruido; gabarito = a limpa (a nota é a LEITURA do professor: o programa só filtra).
-    PARTE (dono 16/12, a trava do LoRA): a colheita se divide por SITUAÇÃO (todos os jeitos de uma situação ficam do mesmo lado, para não vazar frase parecida): 'prova' = 10% (crc32 % 10 == 0), que o treino nunca vê; 'treino' = os outros 90%."""
-    import glob, json, os, zlib
+    PARTE: a prova guardada do LoRA (_da_parte, um lugar só)."""
+    import glob, json, os
     R = random.Random(semente); lim = {'pt': [], 'es': []}; fora = set()
     for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
         for l in open(f, encoding='utf-8'):
             try: r = json.loads(l)
             except Exception: continue
             if r.get('lingua') not in lim or r.get('para') not in ('cliente', 'todos'): continue
-            if (zlib.crc32(('%s|%s' % (r.get('oficio'), r.get('situacao') or r.get('assunto'))).encode()) % 10 == 0) != (parte == 'prova'):   # o outro lado: as frases dele não podem aparecer neste (a mesma frase em duas situações)
+            if not _da_parte(r, parte):   # o outro lado: as frases dele não podem aparecer neste (a mesma frase em duas situações)
                 fora.update(j.strip().replace('{robo}', n) for j in r.get('jeitos') or [] for n in ('Luna', 'Lana')); continue
             for j in r.get('jeitos') or []:
                 j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))

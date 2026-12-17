@@ -177,7 +177,7 @@ NÃO lidas: as perguntas das provas uma a uma (só contadas).
   treino do LoRA rodando, nunca com outro estudo.
 - **A conversa faz 3 leituras por mensagem** (entender → qual situação → montar). Inteiro: ~4 s. Compacto (24 camadas): ~14 s. Cada leitura tem
   prazo de 20 s: cabe, mas é lento.
-- `plantao.estudo_sozinho` faz `import cotas, dono` e `cerebro/dono.py` não existe neste lugar (conferir onde mora antes de mexer ali).
+- (conferido: o `dono.py` que o `plantao.estudo_sozinho` importa mora em `central/`, está certo.)
 
 ### 2. O material da escola: há matéria repetida?
 Matéria inteira repetida: **não**. Mas o MESMO assunto é ensinado em mais de um lugar:
