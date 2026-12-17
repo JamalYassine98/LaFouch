@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo aprender sem esquecer: o que a outra sessão já fez (passos 3–12 no PC) | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md |
 
 ## Fila
 
