@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a prova conta cada pergunta ao quadro da Central Stella (dono 17/12 16:34: o quadro não atualiza)",
+ "arquivos": [
+  "work/stella/escola/ao_vivo.py",
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797535946.876326,
@@ -44,7 +47,7 @@
    "r": "a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa"
   }
  ],
- "leu": 1797535807.864648,
+ "leu": 1797536091.8664114,
  "bateria": {
   "C": 0,
   "N": null,

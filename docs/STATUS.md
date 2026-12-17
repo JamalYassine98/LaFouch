@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a prova conta cada pergunta ao quadro da Central Stella (dono 17/12 16:34: o quadro não atualiza) | work/stella/escola/ao_vivo.py, work/stella/escola/lora.py |
 
 ## Fila
 
