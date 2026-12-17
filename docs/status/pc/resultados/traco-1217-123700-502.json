@@ -17,6 +17,9 @@
  "motores": {
   "traco-1217-123700-502": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Todas as situações de convívio da biblioteca já têm grupo. Elas estão em 12 categorias, cada uma com 12 a 14 grupos escolhidos pelo sentido. Exemplos: em sentimento, \"alegria e conquista\", \"cansaço e desânimo\" e \"medo e preocupação\"; em datas, \"natal e boas festas\" e \"datas difíceis e saudade\". Não existe grupo \"outros\" sobrando. A mesma situação em português e em espanhol, e para dono, cliente ou todos, fica no mesmo grupo. Nada mais mudou nas linhas, só o grupo. A lista completa, com quantas situações há em cada grupo, está no fim do estudo da memória, para o senhor olhar.",
+ "fim": "2026-12-17 12:45:18",
+ "conferencia": "contado pelo código (Os grupos do convívio (17/12): 12 itens)"
 }
