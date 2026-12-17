@@ -57,7 +57,8 @@ def usa(porta=PORTA, prazo=120):
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
     def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
-        i = carregados(porta).get(lora) if lora else None; L = {'lora': [{'id': i, 'scale': dose}]} if i is not None else {}   # só neste pedido: os outros seguem no modelo puro
+        C = carregados(porta); i = C.get(lora) if lora else None
+        L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
             r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **L), prazo)
@@ -76,7 +77,7 @@ def usa(porta=PORTA, prazo=120):
 # OS LoRAs (dono 16/12 22:45–23:08: "lora… aprende de verdade" · "vamos por sua recomendação"; estudo: work/esbocos/intelecto-maior-no-cerebro/
 # ESTUDO-APRENDER-SEM-ESQUECER.md). Um LoRA é o que ela aprendeu de UMA matéria, num arquivo AO LADO do modelo: o modelo não é mexido. O que
 # VALE mora no cérebro do PC — casa.pc_cerebro('intelecto', 'lora', '<matéria>.gguf'), um por matéria (a escola guarda o material; o cérebro,
-# o que ela usa). O servidor nasce com todos carregados e DESLIGADOS; cada pedido liga só o da matéria dele (anota(..., lora='<matéria>')):
+# o que ela usa). O servidor nasce com todos carregados; CADA PEDIDO diz quais valem nele — só o da matéria dele (anota(..., lora='<matéria>')), ou nenhum:
 # ligado em tudo, o da língua real derrubou "português ou espanhol" de 99 para 95 (medida da escola, 16/12).
 def loras():
     """{a matéria: o arquivo} dos LoRAs que valem neste PC"""
@@ -101,7 +102,7 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     o cérebro): carregados ao lado dos que valem, só neste servidor. O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
-    L = [x for p in dict(loras(), **(escola or {})).values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados e desligados (cada pedido liga o dele)
+    L = [x for p in dict(loras(), **(escola or {})).values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados (cada pedido diz qual vale nele: usa.anota)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
     return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida

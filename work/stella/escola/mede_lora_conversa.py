@@ -90,6 +90,8 @@ def instrumento(n=12):
         J = (('sem o campo', None), ('todos em 0', [{'id': i, 'scale': 0.0} for i in C.values()]), ('só o da situação', [{'id': s, 'scale': 1.0}]),
              ('só os outros', [{'id': i, 'scale': 1.0} for i in C.values() if i != s]), ('todos em 1', [{'id': i, 'scale': 1.0} for i in C.values()]), ('sem o campo, de novo no fim', None))
         R = {nome: [pede(q, lora) for q in Q] for nome, lora in J}
+        an = maior.usa(porta); P = [(an(livro, q['frase'], forma, 300)[0], an(livro, q['frase'], forma, 300, lora='situacao')[0]) for q in Q]; fo = lambda t: json.loads(t[t.find('{'):t.rfind('}') + 1] or '{}')
+        diz('PELA PORTA (maior.usa) · sem treino idêntico a "todos em 0": %d de %d · com o da situação idêntico a "só o da situação": %d de %d' % (sum(p[0] == fo(t) for p, t in zip(P, R['todos em 0'])), len(Q), sum(p[1] == fo(t) for p, t in zip(P, R['só o da situação'])), len(Q)))
         for nome, _ in J[1:]: diz('"sem o campo" idêntico a "%s": %d de %d' % (nome, sum(a == b for a, b in zip(R['sem o campo'], R[nome])), len(Q)))
         diz('"todos em 0" idêntico a "sem o campo, de novo no fim": %d de %d' % (sum(a == b for a, b in zip(R['todos em 0'], R['sem o campo, de novo no fim'])), len(Q)))
         diz('GET /lora-adapters no fim: ' + json.dumps(maior._pede(porta, '/lora-adapters', prazo=5), ensure_ascii=False))
