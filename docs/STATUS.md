@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Parte 3, conserto: o montar não pode tirar a variação (peças sorteadas, nunca a da última vez) | work/stella/memoria/aprende.py |
 
 ## Fila
 

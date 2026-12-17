@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Parte 3, conserto: o montar não pode tirar a variação (peças sorteadas, nunca a da última vez)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797465250.5295541,
