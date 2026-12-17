@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | biblioteca de palavras, parte 1: os moldes tirados da colheita | work/stella/escola/lingua_vocab.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "biblioteca de palavras, parte 1: os moldes tirados da colheita",
+ "arquivos": [
+  "work/stella/escola/lingua_vocab.py"
+ ],
  "ultimas": [
   {
    "t": 1797547147.398172,
