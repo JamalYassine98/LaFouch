@@ -51,3 +51,17 @@ LoRA com reforço onde ela erra.
 - Outras matérias com o LoRA LIGADO (passo 6, 100 perguntas, uma rodada): limites 97 × 97 (igual) · língua certa 99 × 95 (PIOROU 4).
 - Leitura: ligado em tudo, ele atrapalha matéria que não é a dele. É o item 3 da recomendação: o LoRA de uma matéria só liga no pedido
   daquela matéria (o servidor escolhe por pedido); nas outras, o Gemma puro. Não li os passos 8–12 nem o que a outra sessão concluiu deles.
+
+## O QUE A OUTRA SESSÃO JÁ FEZ (lido no PC 16/12 ~23:05; dono 22:55: "Sim pare, e continue com suas propostas")
+- Experimento 6 (traco-1216-222824-617) PARADO às 22:56:29 a mando do dono.
+- LIDO: a lista de todos os passos (3–12), os placares dos passos 5, 6, 10 e 12 e o começo de `passo12/recupera.py` (175 de ~400 linhas).
+  NÃO LIDO: o resto do recupera.py, os passos 8, 9 e 11 por dentro, e a mudança do treina.py nos ramos pc/traco (184 linhas: caderno, pistas, flex).
+- **Experimento 5 (passo 12) — o caderno DENTRO DO LIVRO, sem mexer na cabeça** (dono na outra sessão, 21:34–21:36: "toda vez que ela
+  erra ela tem que repetir o exercício" · "podemos fazer um exercício de recuperação"). As MESMAS 100 frases novas, sem × com o caderno no livro:
+  limites 95 × 93 · língua certa 93 × 95 · língua real 85 × 86 certas · situação 89 × 88 · montar 100 × 99 · português/espanhol ±1 ou 2.
+  LEITURA: o caderno no livro NÃO muda a nota (tudo dentro do sobe-e-desce de uma rodada). Com o LoRA a língua real subiu 4, 7 e 9 pontos.
+  → o caderno tem de alimentar o LoRA (a cabeça), não o livro.
+- **O programa do treino do LoRA NÃO está no projeto** (nenhum ramo) nem na pasta D:\LaFouch\Stella: os scripts dos passos chamam
+  `/home/jamal/.stella/sessoes/argus/…` (a casa do Argus no Ubuntu do PC, que daqui não se lê). Em D:\ só há os resultados, o LoRA pronto
+  (`passo5/lora-lingua-passo250-f16.gguf`), os dados (`dados.pt`, `exemplos.pt`) e os scripts dos passos 8–12.
+  → a parte 1 (trazer o treino e a porta para o projeto) depende de a sessão da escola guardar esse programa no projeto. Não vou reescrever.
