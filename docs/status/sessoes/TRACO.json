@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o dicionário de gírias e abreviações: um só, na memória, nas duas línguas (aprovado 17/12 18:55, partes 1 a 3)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/porta.py",
-  "work/stella/escola/lingua_vocab.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797545293.062245,
+   "r": "Dicionário de gírias e abreviações (partes 1–3) feito num arquivo só (palavras.jsonl), nas duas línguas; recuperação do LoRA medida; achado: o 'sem treino' da medida não é o modelo puro (espera o dono)"
+  },
   {
    "t": 1797541880.1008768,
    "r": "a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela"
@@ -42,10 +42,6 @@
   {
    "t": 1797530763.126548,
    "r": "esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora"
-  },
-  {
-   "t": 1797529791.4784267,
-   "r": "o circuito com o caminho de uma frase como funciona agora"
   }
  ],
  "leu": 1797544519.387978,

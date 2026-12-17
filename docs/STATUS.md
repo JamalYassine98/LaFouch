@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | o dicionário de gírias e abreviações: um só, na memória, nas duas línguas (aprovado 17/12 18:55, partes 1 a 3) | work/stella/cerebro/intelecto/porta.py, work/stella/escola/lingua_vocab.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 19:08 — TRACO: Dicionário de gírias e abreviações (partes 1–3) feito num arquivo só (palavras.jsonl), nas duas línguas; recuperação do LoRA medida; achado: o 'sem treino' da medida não é o modelo puro (espera o dono)
 - 17/12 18:11 — TRACO: a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela
 - 17/12 18:00 — TRACO: o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias
 - 17/12 17:51 — TRACO: IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 15:33 — TRACO: Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)
 - 17/12 15:20 — TRACO: v737 publicado no Teste: a Central Stella mostra o que ela faz agora; PC e regra no main; falta a prova no celular do dono
 - 17/12 15:06 — TRACO: esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora
-- 17/12 14:49 — TRACO: o circuito com o caminho de uma frase como funciona agora
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
