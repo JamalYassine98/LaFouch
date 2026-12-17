@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo, por dentro, de cada ponto do que já existe (memória · escola · conversa) — só ler | — |
 
 ## Fila
 
