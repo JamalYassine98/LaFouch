@@ -43,3 +43,11 @@ LoRA com reforço onde ela erra.
 - Se o LoRA ajuda de verdade na língua real (só a prova guardada diz).
 - Refazer do zero custa tempo de placa a cada vez (com ~3 mil frases deve ser pouco — estimativa, não medido); enquanto treina, a placa
   não serve o Intelecto maior.
+
+## CONFERIDO NO PC (16/12 ~22:55, só leitura de D:\LaFouch\Stella\escola\intelecto\lora\lingua-real) — corrige o "NADA treinado" acima
+- A placa (8188 MiB) JÁ TREINOU o LoRA da língua real hoje à tarde (outra sessão): pico ~4,3 GB, ~9,6 s por passo, rodadas de ~5 min,
+  parou sozinho pela prova no passo 325 (melhor no 250). Há o arquivo pronto para o servidor: `passo5/lora-lingua-passo250-f16.gguf` (18 MB).
+- Língua real, sem × com LoRA (placar do passo 10, três provas): 90 × 94 · 83 × 90 · 44 × 53 (de 60). AJUDA.
+- Outras matérias com o LoRA LIGADO (passo 6, 100 perguntas, uma rodada): limites 97 × 97 (igual) · língua certa 99 × 95 (PIOROU 4).
+- Leitura: ligado em tudo, ele atrapalha matéria que não é a dele. É o item 3 da recomendação: o LoRA de uma matéria só liga no pedido
+  daquela matéria (o servidor escolhe por pedido); nas outras, o Gemma puro. Não li os passos 8–12 nem o que a outra sessão concluiu deles.
