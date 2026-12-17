@@ -17,6 +17,9 @@
  "motores": {
   "argus-1216-210043-715": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Apertei o botão \"Peças\" na barra de baixo do app. A tela de Peças abriu com Inventário, Estúdio, Compras e Gerenciar grupo. — TÉCNICO: Li \"botão de peças\" como a aba Peças da barra inferior; não achei outro botão com esse nome em docs/APP-BOTOES.md. Usei só o aparelho do Argus: `olho.py ARGUS toca \"Peças\"` foi de início para grp, e `olha` mostrou a tela Peças com os quatro itens acima. Não mudei código e não chamei nenhum olho. Foi no aparelho de teste do PC, não no celular do dono. Se o dono quis dizer outro botão, por exemplo \"Ver peças (57) ›\", ele precisa dizer qual.",
+ "fim": "2026-12-16 21:02:19",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
