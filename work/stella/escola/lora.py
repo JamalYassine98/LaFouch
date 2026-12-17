@@ -329,10 +329,13 @@ def dados(tok, log):
     """Gera (uma vez, guardado em SAIDA/exemplos.pt) cada exemplo do treino e da prova como (ids, palavras da resposta), no molde de chat do
     Gemma: system = o PEDIDO da aula · user = a pergunta · modelo = a resposta certa em JSON. A perda conta só a resposta. Exemplo acima de
     SEQ_MAX é descartado (contado no log)."""
-    import torch
-    arq = os.path.join(SAIDA, 'exemplos.pt')
-    if os.path.exists(arq): return torch.load(arq)
-    tr, pv = perguntas('treino'), perguntas('prova')
+    import torch, zlib
+    arq = os.path.join(SAIDA, 'exemplos.pt'); tr, pv = perguntas('treino'), perguntas('prova')
+    marca = zlib.crc32(json.dumps([_aula()['pedido'], tr, pv], ensure_ascii=False).encode())   # do que os exemplos foram feitos: mudou a pergunta, a correção (_alvo_situacao) ou o pedido da aula → são refeitos (antes o arquivo antigo valia para sempre)
+    if os.path.exists(arq):
+        d = torch.load(arq)
+        if d.get('marca') == marca: return d
+        os.replace(arq, os.path.join(SAIDA, 'exemplos-antes-%s.pt' % time.strftime('%Y%m%d-%H%M%S'))); log('dados: o material mudou — os exemplos são refeitos (os de antes ficam guardados ao lado)')
     comum = {u for u, _ in tr} & {u for u, _ in pv}
     log('dados (%s): treino %d exemplos, prova %d exemplos, perguntas em comum %d' % (MATERIA, len(tr), len(pv), len(comum)))
     assert not comum, 'a prova vazou para o treino'
@@ -343,7 +346,7 @@ def dados(tok, log):
         s = sorted(len(ids) for ids, _ in todos)
         log('dados: %s %d exemplos (tokens: mediana %d, maior %d), %d acima de %d tokens DESCARTADOS, ficam %d' % (nome, len(todos), s[len(s) // 2], s[-1], len(todos) - len(fica), SEQ_MAX, len(fica)))
         return fica
-    d = {'treino': lista(tr, 'treino'), 'prova': lista(pv, 'prova')}
+    d = {'treino': lista(tr, 'treino'), 'prova': lista(pv, 'prova'), 'marca': marca}
     torch.save(d, arq); return d
 
 
@@ -658,7 +661,7 @@ if __name__ == '__main__':
     ap.add_argument('--so-mede', action='store_true'); ap.add_argument('--doses')   # nota: as doses do LoRA a medir, separadas por vírgula (1 = inteiro)
     ap.add_argument('--recupera', action='store_true'); ap.add_argument('--epocas', type=int); ap.add_argument('--aquece', type=int)   # treina: a aula de recuperação (as esquecidas da prova da lista, com a resposta de antes), quantas voltas e o aquecimento
     ap.add_argument('--livro', choices=('aberto', 'fechado'), default='aberto')   # nota: a pergunta com o livro (como na conversa) ou só com o pedido (como no treino)
-    a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'recupera' if a.recupera else 'treino')   # --recupera: o treino e a nota da aula de recuperação moram em <escola>/recupera
+    a = ap.parse_args(); materia(a.materia); a.saida = os.path.join(SAIDA, a.saida or ('recupera' if a.recupera else 'treino'))   # a pasta do treino e da nota dele, dentro da escola da matéria: 'treino' (o que vale) · 'recupera' (--recupera) · o nome dado em --saida (um treino a comparar; caminho inteiro também serve)
     if a.cmd == 'rotula': rotula(a)
     if a.cmd == 'treina': treina(a)
     if a.cmd == 'nota': nota(a)
