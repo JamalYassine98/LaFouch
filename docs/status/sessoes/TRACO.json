@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo: como a conversa busca na memória e de quem é cada ficha (ler por inteiro, sem mexer)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797517535.773886,
+   "r": "estudo da busca na memória (parte): achados e a correção nos planos"
+  },
   {
    "t": 1797517441.8483472,
    "r": "a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro"
@@ -38,10 +42,6 @@
   {
    "t": 1797478393.046215,
    "r": "medida do Gemma único feita e parada (Intelecto de volta); proposta da memória organizada esperando o dono"
-  },
-  {
-   "t": 1797476706.778015,
-   "r": "lido o programa do treino do LoRA (lora_lingua.py e carga.py); o plano de trazer ao main está no estudo; nada mudado no código"
   }
  ],
  "leu": 1797503123.2395396,
