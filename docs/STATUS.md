@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o Intelecto fora da placa enquanto o treino roda (dono 17/12 07:25) e o prazo da leitura conforme onde ele roda | work/stella/central/plantao.py, work/stella/cerebro/intelecto/maior.py, work/stella/escola/lora.py |
 
 ## Fila
 

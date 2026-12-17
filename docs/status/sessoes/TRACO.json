@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Intelecto fora da placa enquanto o treino roda (dono 17/12 07:25) e o prazo da leitura conforme onde ele roda",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797497596.4390182,
@@ -44,13 +48,13 @@
    "r": "o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou"
   }
  ],
- "leu": 1797497078.5174131,
+ "leu": 1797503123.2395396,
  "bateria": {
   "C": 0,
   "N": null,
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797452220.9144125
+  "em": 1797503170.5978665
  }
 }
