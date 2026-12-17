@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "medida: um Gemma só na placa para atender e estudar (velocidade, formulário, nota)",
- "arquivos": [
-  "work/stella/escola/mede_um_intelecto.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797478393.046215,
+   "r": "medida do Gemma único feita e parada (Intelecto de volta); proposta da memória organizada esperando o dono"
+  },
   {
    "t": 1797476706.778015,
    "r": "lido o programa do treino do LoRA (lora_lingua.py e carga.py); o plano de trazer ao main está no estudo; nada mudado no código"
@@ -40,10 +42,6 @@
   {
    "t": 1797472274.6938384,
    "r": "conferido no PC: a placa já treinou o LoRA da língua real; números no estudo"
-  },
-  {
-   "t": 1797472128.331704,
-   "r": "estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono"
   }
  ],
  "leu": 1797477280.3763707,
