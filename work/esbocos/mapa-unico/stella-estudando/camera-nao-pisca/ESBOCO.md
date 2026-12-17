@@ -23,3 +23,35 @@ Proposta = a v736 + o patch), filmadas quadro a quadro no simulador no ritmo rea
 
 **Não testado:** nada no celular do dono; se o WebView dele respeita a troca só depois de carregado (é o que a proposta faz, mas só o
 celular prova).
+
+---
+
+## OS TRÊS JEITOS DA ESCOLA (dono 16/12 22:26 e 22:28) — o combinado app × escola · ESPERANDO O "IMPLEMENTAR"
+
+**Palavras do dono:** "tem TRÊS possibilidades: Aula: ela anota e recebe a correção na hora se errar. Prova: Ela faz uma prova longa, e
+recebe as correções no final da prova. Recuperação: basicamente um reforço de onde ela tem dificuldade" · "Mas você ja pode preparar
+tudo? Pq os três vão existir".
+
+**O que a tela mostra em cada um (só com as cenas já aprovadas — nenhum vídeo novo, nenhum crédito):**
+
+| jeito | ela escrevendo (anotando · calculadora) | ela olhando o painel (olhando) |
+|---|---|---|
+| Aula | a cada pergunta | só quando errou e a correção chegou; depois volta a escrever |
+| Prova | a prova inteira, sem parar | só no fim, as correções uma a uma |
+| Recuperação | quando refaz | quando o painel mostra a explicação do ponto difícil |
+
+**A regra num lugar só (`stCena`):** a cena "olhando" aparece quando a escola diz que MOSTROU uma correção a ela — e nunca por outro
+motivo. Assim os três jeitos saem da mesma regra, sem um caminho por jeito.
+
+**O que a escola passa a contar em `escola/agora` (o mesmo lugar de hoje, `escola/ao_vivo.py`):**
+1. `modo`: `aula` · `prova` · `recuperacao` (sem ele = prova, que é o que roda hoje).
+2. um passo novo, `fase: 'correcao'`, no instante em que a correção é mostrada a ela: `f` (a pergunta) · `r` (o que ela escreveu) ·
+   `g` (o certo) · `x` (a explicação, quando houver — é o que o painel escreve na Recuperação).
+   Aula: logo depois da resposta errada. Prova: depois da última pergunta, uma por erro. Recuperação: antes de ela refazer.
+Os passos de hoje (pergunta · resposta · fim) não mudam.
+
+**No app (por cima do `mudanca.patch` desta pasta):** `stCena` devolve "olhando" na fase `correcao`; o painel escreve "O certo" (e a
+explicação) nessa fase; a linha da tela diz o jeito ("Aula", "Prova", "Recuperação"). O vídeo que não pisca é o mesmo conserto.
+
+**Depende de fora do app:** a escola fazer a Aula e a Recuperação e contar os dois sinais (sessão da escola); a regra da nuvem aceitar
+os campos novos `modo` e `x` e a fase `correcao` (COFRE) — NÃO CONFERIDO se a regra de hoje os recusa.
