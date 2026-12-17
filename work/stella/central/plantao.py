@@ -477,7 +477,8 @@ def por_motivo(log=print, motivos=None):
 # todo ele"; plano work/esbocos/intelecto-maior-no-cerebro, parte 1b): o ligar e o usar são do cérebro (cerebro/intelecto/maior.py) — aqui só
 # se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
 # com o plantão pausado nem com um estudo rodando (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
-# código novo acha o mesmo de pé e segue com ele.
+# código novo acha o mesmo de pé e segue com ele. O maior nasce com os LoRAs que valem (maior.loras); o que está de pé sem um deles é trocado
+# uma vez, com o plantão livre (sem estudo e sem trabalho do Argus) — se voltar sem ele, fica dito e segue.
 MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa
 
 
@@ -487,7 +488,14 @@ def maior_de_pe(log=print, cada=15):
     sys.path.insert(0, casa.cerebro()); from intelecto import maior
     def diz(k, texto):   # cada novidade uma vez
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
-    if maior.vivo(prazo=2): diz('vivo', 'o Intelecto maior está ligado (porta %d) · a placa: %s MiB' % (maior.PORTA, maior.placa())); return True
+    if maior.vivo(prazo=2):
+        f = maior.falta()   # o LoRA que vale e este servidor não carrega (ligado antes de o LoRA valer): troca-se o servidor, com ninguém a usá-lo
+        if f and MAIOR.get('trocou') != f and not (P.pausado() or E.rodando() or T._RODANDO):
+            MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
+            for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
+            MAIOR['proc'] = None; return False
+        c = sorted(maior.carregados())
+        diz('vivo', 'o Intelecto maior está ligado (porta %d)%s%s · a placa: %s MiB' % (maior.PORTA, c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
     p = MAIOR['proc']
     if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão
         if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)

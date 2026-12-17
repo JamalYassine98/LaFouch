@@ -28,19 +28,22 @@ def vivo(porta=PORTA, prazo=5):
 
 
 def usa(porta=PORTA, prazo=120):
-    """anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
+    """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
+    lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120):
+    def anota(sistema, frase, forma, teto=120, lora=None):
         t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
+        i = carregados(porta).get(lora) if lora else None; L = {'lora': [{'id': i, 'scale': 1.0}]} if i is not None else {}   # só neste pedido: os outros seguem no modelo puro
+        if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
-            r = _pede(porta, '/completion', {'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, prazo)
+            r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **L), prazo)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
         except (urllib.error.URLError, KeyError, ValueError) as e:
-            r = _pede(porta, '/v1/chat/completions', {'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
-                                                      'chat_template_kwargs': {'enable_thinking': False}}, prazo)
-            m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais = {'pelo_chat': '%s: %s' % (type(e).__name__, e)}
+            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
+                                                           'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
+            m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
         except ValueError: f = {'ilegivel': txt[:200]}
@@ -48,16 +51,37 @@ def usa(porta=PORTA, prazo=120):
     return anota
 
 
+# OS LoRAs (dono 16/12 22:45–23:08: "lora… aprende de verdade" · "vamos por sua recomendação"; estudo: work/esbocos/intelecto-maior-no-cerebro/
+# ESTUDO-APRENDER-SEM-ESQUECER.md). Um LoRA é o que ela aprendeu de UMA matéria, num arquivo AO LADO do modelo: o modelo não é mexido. O que
+# VALE mora no cérebro do PC — casa.pc_cerebro('intelecto', 'lora', '<matéria>.gguf'), um por matéria (a escola guarda o material; o cérebro,
+# o que ela usa). O servidor nasce com todos carregados e DESLIGADOS; cada pedido liga só o da matéria dele (anota(..., lora='<matéria>')):
+# ligado em tudo, o da língua real derrubou "português ou espanhol" de 99 para 95 (medida da escola, 16/12).
+def loras():
+    """{a matéria: o arquivo} dos LoRAs que valem neste PC"""
+    return {os.path.basename(p)[:-5]: p for p in sorted(glob.glob(casa.pc_cerebro('intelecto', 'lora', '*.gguf')))}
+
+
+def carregados(porta=PORTA):
+    """{a matéria: o número dele no servidor} dos LoRAs que o maior desta porta carrega; {} = nenhum (ou ele não respondeu)"""
+    try: return {os.path.basename(str(x['path']).replace('\\', '/'))[:-5]: x['id'] for x in _pede(porta, '/lora-adapters', prazo=5)}
+    except Exception: return {}
+
+
+def falta(porta=PORTA):
+    """as matérias cujo LoRA vale e o maior desta porta NÃO carrega (ele foi ligado antes de o LoRA valer): quem o mantém de pé troca-o"""
+    return sorted(set(loras()) - set(carregados(porta)))
+
+
 def liga(porta=PORTA, camadas=99):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
-    na placa). O programa é do Windows: chamado do Ubuntu do PC (o plantão), o caminho do modelo vai no jeito do Windows."""
+    na placa). O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
-    modelo = os.path.join(pasta, GERADOR[1])
-    if os.name != 'nt': modelo = subprocess.run(['wslpath', '-w', modelo], capture_output=True, text=True).stdout.strip() or modelo
+    win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
+    L = [x for p in loras().values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados e desligados (cada pedido liga o dele)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    return subprocess.Popen([exe, '-m', modelo, '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'],
-                            stdout=saida, stderr=subprocess.STDOUT), saida
+    return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
+                            + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida
 
 
 @contextlib.contextmanager

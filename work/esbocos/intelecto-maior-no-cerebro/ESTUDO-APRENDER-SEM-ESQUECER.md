@@ -80,3 +80,12 @@ Lido por inteiro: `cerebro/intelecto/maior.py`, `memoria/aprende._do_intelecto`,
   Sem (a) e (b), pôr a limpeza na conversa é apostar — contra a trava do dono ("só liga se ajudar e não prejudicar").
 - Proposta: medir (a) e (b) no PC com o que existe (o gerador da prova, a parte 'prova' de 10%, o LoRA do passo 5) — roda no Gemma, na placa,
   sem gastar o plano — e no MESMO passo deixar o maior carregando o LoRA aprovado (o mecanismo, que serve a qualquer resultado).
+
+## FEITO 16/12 23:3x (dono 23:08: "vamos por sua recomendação") — o mecanismo e a medida
+- `cerebro/intelecto/maior.py`: `loras` · `carregados` · `falta`; `liga` nasce com os LoRAs que valem (carregados e desligados); `anota(..., lora=)`.
+- `central/plantao.maior_de_pe`: troca uma vez o servidor que está de pé sem o LoRA que vale, com o plantão livre.
+- No PC: `cerebro\intelecto\lora\lingua-real.gguf` = cópia conferida (igual) do `passo5/lora-lingua-passo250-f16.gguf`.
+- `escola/mede_lora_conversa.py` (só mede; pedido "estuda"): A · a frase limpa sai igual? · B · limpar antes melhora a situação?
+- Duvida do dono (23:08): "ela não limpa a frase antes de analisar automaticamente?" — conferido: o Intelecto lê a frase COMO VEIO
+  (`aprende.pronta(texto)`); a busca por palavras ignora acento, plural, abreviação da tabela e uma letra trocada (`porta.lista/perto`);
+  só quando sobe ao cérebro a frase vai com as abreviações por extenso (`vigia.py:341`, `por_extenso`). A aula de limpar (língua real) só roda na escola.

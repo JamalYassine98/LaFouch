@@ -95,3 +95,10 @@ cérebro, uma vez — `maior.ligado(log)` entrega `anota(sistema, frase, formul�
 desliga; sem ele, liga um e desliga ao sair (a aula sozinha, como era o `_gerador_ligado` da escola até 16/12). A escola (`treina.py`,
 `micro.py`, `lado.py`) chama o mesmo. Ainda NÃO: o plantão manter o maior ligado; a conversa perguntar a ele (a porta `gaveta` segue com
 `LIGADO = False`); o montar.
+
+## OS LoRAs DO MAIOR (dono 16/12 23:08)
+Um LoRA é o que ela aprendeu de UMA matéria, num arquivo ao lado do modelo (o modelo não é mexido). O que vale mora no cérebro do PC:
+`D:\LaFouch\Stella\cerebro\intelecto\lora\<matéria>.gguf` (`maior.loras`). O maior nasce com todos carregados e desligados; cada pedido
+liga só o da matéria dele (`anota(..., lora='<matéria>')`); o plantão troca o servidor que está de pé sem um deles (`plantao.maior_de_pe`).
+Hoje: `lingua-real` (o do passo 5 da escola). NA CONVERSA ele ainda não é usado: depende da medida `escola/mede_lora_conversa.py`
+(a frase limpa sai igual? limpar antes melhora o entender?). Estudo: `work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md`.
