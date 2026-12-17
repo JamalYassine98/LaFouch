@@ -1,6 +1,8 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # MEDIDA (dono 16/12 23:08: "vamos por sua recomendação"; estudo: work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md, PARTE 2):
 # o LoRA da língua real serve à CONVERSA? A trava do dono é "só liga se ajudar e não prejudicar" — duas perguntas que ninguém tinha medido:
+#   0 · o INSTRUMENTO: o LoRA liga mesmo SÓ NO PEDIDO? as mesmas falas sujas no modelo puro · com o LoRA pedido · com o LoRA ligado no
+#       servidor inteiro (o jeito das provas da escola; volta a desligar em seguida). Pedido = servidor inteiro ≠ puro → liga. (`confere` = só isto)
 #   A · a frase que JÁ ESTÁ LIMPA sai igual? (todas as provas da escola foram com frase suja)
 #   B · limpar a frase antes melhora o ENTENDER (a aula da situação)? três leituras das mesmas perguntas: a fala como veio da colheita ·
 #       a fala suja · a fala suja limpa antes pelo LoRA.
@@ -21,7 +23,7 @@ def capitulos(livro, lg):   # o livro por capítulos (o mesmo corte de treina.li
     return '\n'.join(re.sub(r'^\[(pt|es)\] ?', '', l) for l in livro.split('\n') if not l.startswith(fora))
 
 
-def main(n=100, semente=16122308):
+def main(n=100, semente=16122308, so=''):
     livro_l, forma_l = maior.aula('lingua-real'); livro_s, forma_s = maior.aula('situacao'); R = random.Random(semente); diz = lambda *a: print(*a, flush=True)
     with maior.ligado(diz) as anota:
         diz('os LoRAs que valem: %s · os que este maior carrega: %s' % (sorted(maior.loras()), maior.carregados()))
@@ -32,8 +34,19 @@ def main(n=100, semente=16122308):
             f, seg, _n, _t = anota(livro_s, corpo, forma_s, 300)
             return (str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0') == gabarito['numero'], seg
 
+        # ── 0 · o LoRA liga mesmo só no pedido? ──
+        P = supergerar.gerar_real(n, COLHEITA, semente=semente, parte='prova'); i = maior.carregados().get('lingua-real'); Z = {'falas': 0, 'pedido_diferente_do_puro': 0, 'pedido_igual_ao_servidor_inteiro': 0}
+        for q in P[:20] if i is not None else []:
+            fala = re.search(r'Fala: (.*)', q['frase']).group(1); puro = limpa(fala, q['lingua'], None)[0]; pedido = limpa(fala, q['lingua'], 'lingua-real')[0]
+            try: maior._pede(maior.PORTA, '/lora-adapters', [{'id': i, 'scale': 1.0}]); inteiro = limpa(fala, q['lingua'], None)[0]
+            finally: maior._pede(maior.PORTA, '/lora-adapters', [{'id': i, 'scale': 0.0}])
+            Z['falas'] += 1; Z['pedido_diferente_do_puro'] += pedido != puro; Z['pedido_igual_ao_servidor_inteiro'] += pedido == inteiro
+            diz('  0 · %s | puro: %s | pedido: %s | servidor inteiro: %s' % (fala, puro, pedido, inteiro))
+        diz('RESULTADO 0 ' + json.dumps(Z, ensure_ascii=False))
+        if so == 'confere': return
+
         # ── A · a frase limpa sai igual? ──
-        P = supergerar.gerar_real(n, COLHEITA, semente=semente, parte='prova'); T = {'puro': 0, 'lora': 0}; S = []
+        T = {'puro': 0, 'lora': 0}; S = []
         for q in P:
             fala = q['gabarito']['frase_limpa']
             for k, lora in (('puro', None), ('lora', 'lingua-real')):
@@ -61,4 +74,4 @@ def main(n=100, semente=16122308):
     diz('TABELA ' + json.dumps({'A': A, 'B': B}, ensure_ascii=False))
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': main(so=(sys.argv[1:] or [''])[0])
