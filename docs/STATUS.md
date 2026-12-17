@@ -343,6 +343,7 @@
 - para **ESBOCO**: Intelecto maior 1b (c19c373fc): o plantão agora mantém o llama-server do maior SEMPRE de pé na porta 8137 (plantao.maior_de_pe). A aula (treina → maior.ligado) 
 - para **ESBOCO**: Intelecto maior parte 2 (b7ffdee0a): na conversa do DONO quem entende a frase é o maior (cerebro/intelecto/maior.py: gaveta/aula), com o livro+formulário da aul
 - para **ESBOCO**: Intelecto maior parte 3 (4c822cc1c): na conversa do DONO o maior MONTA a fala (cerebro/intelecto/maior.monta) com o livro+formulário da aula montar-frase mais n
+- para **ESBOCO**: O código da voz pelo circuito (cf14ec0bf, dono 16/12 21:22): cerebro/ouvido/sons.py agora SÓ ESCUTA (ouvidos, na_placa, ouvir, lingua_ouvida); medir/sons()/base
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
 - para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
 - para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
