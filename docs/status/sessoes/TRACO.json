@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a prova do LoRA de livro fechado (como ele treinou) — medir a causa do esquecimento",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797532428.0548801,
@@ -44,7 +46,7 @@
    "r": "os grupos do convívio conferidos e no main; o ciclo leva à memória"
   }
  ],
- "leu": 1797531980.4101233,
+ "leu": 1797535807.864648,
  "bateria": {
   "C": 0,
   "N": null,

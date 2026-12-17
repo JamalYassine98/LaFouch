@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a prova do LoRA de livro fechado (como ele treinou) — medir a causa do esquecimento | work/stella/escola/lora.py |
 
 ## Fila
 
