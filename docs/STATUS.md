@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o circuito com as mudanças de 17/12 (o catálogo) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

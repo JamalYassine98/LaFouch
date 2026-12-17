@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito com as mudanças de 17/12 (o catálogo)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797527887.6744711,
