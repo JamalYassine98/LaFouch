@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo da noite: o treino do LoRA e o tamanho do Intelecto (ler antes de mexer) | work/stella/central/plantao.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

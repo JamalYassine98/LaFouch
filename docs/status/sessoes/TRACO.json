@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo da noite: o treino do LoRA e o tamanho do Intelecto (ler antes de mexer)",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797478393.046215,
@@ -44,7 +47,7 @@
    "r": "conferido no PC: a placa já treinou o LoRA da língua real; números no estudo"
   }
  ],
- "leu": 1797477280.3763707,
+ "leu": 1797479685.6268525,
  "bateria": {
   "C": 0,
   "N": null,
