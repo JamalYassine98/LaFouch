@@ -111,3 +111,27 @@ Lido por inteiro: `cerebro/intelecto/maior.py`, `memoria/aprende._do_intelecto`,
 - Não achado: a linha de comando da conversão para GGUF (a ferramenta é `ferramentas\intelecto\llama-cpp\convert_lora_to_gguf.py`).
 - PRÓXIMO (não feito): ler o `lora_lingua.py` inteiro e trazê-lo ao main UMA vez, no lugar dele, com as medidas pelo maior (sem a cópia
   do treina.py e do supergerar.py que veio junto), e a matéria como parâmetro (hoje só língua real).
+
+## O PROGRAMA DO TREINO, LIDO (17/12 00:2x; dono 00:03 "Ok") — `lora_lingua.py` (a versão 726fca410, 639 linhas) e `carga.py` (no PC)
+LIDO POR INTEIRO: o cabeçalho, `Teto`, `Amplia`, `dados`, `tamanhos`, `Modo`/leve/normal, `carregar`, `perda`, `treina`, `respostas`, `ocupa`,
+`prova`, `vigia`, o `main`; e `D:\…\candidatos\lora-passo2\carga.py`. LIDO EM PARTE: `frases_prova`, `aula_lora`, `real_fora_do_lora` (470–535).
+- **O que treina:** system = só o PEDIDO da aula (não o livro) · user = a frase · resposta = o gabarito em JSON; a perda conta só na resposta.
+  LoRA r=16 nas atenções (q/k/v/o), Gemma em 4 bits, 2 épocas, lote 64, LR 2e-4. Exemplo com mais de 700 pedaços é descartado.
+- **A prova guardada é a porta do próprio treino:** a cada 25 passos mede a perda em 400 frases da parte 'prova'; guarda o MELHOR; para com
+  3 medidas sem melhora. Retoma sozinho se cair (`vigia`, estado salvo a cada 5 min).
+- **Respeita o dono usando a placa:** prioridade baixa, teto pela conta do nvidia-smi, micro-lote que sobe e desce, modo leve (parte na RAM).
+- **Preso à língua real:** os caminhos (`D:\…\lora\lingua-real`), o pedido e o gerador (`gerar_real`) estão escritos no arquivo.
+- **Depende de fora do projeto:** `carga.py` (carregar o Gemma em 4 bits só com o texto na placa) mora em `D:\…\candidatos\lora-passo2`;
+  o conversor para GGUF é o do llama.cpp (`ferramentas\intelecto\llama-cpp\convert_lora_to_gguf.py`), linha de comando não guardada.
+- **As medidas dele não servem mais:** `respostas` e `aula` ligam um servidor próprio com `--lora` pelo `treina._gerador_ligado`, que saiu do
+  main em 16/12 (o ligar mora em `maior.py` e o LoRA liga por pedido).
+
+### O que trazer ao main exige (NÃO FEITO)
+1. Um arquivo só na escola, com a MATÉRIA como parâmetro (pasta, pedido, gerador e resposta saem da matéria), o `carga` dentro, os
+   caminhos pela casa, sem as medidas velhas.
+2. Durante o treino o Intelecto maior tem de sair da placa (4,4 GB dele + 4,3 GB do treino não cabem nos 8 GB): o estudo o desliga e o
+   plantão o religa no fim (o `maior_de_pe` já não liga com estudo rodando).
+3. A conversão para GGUF e a entrega ao cérebro (`cerebro\intelecto\lora\<matéria>.gguf`) só depois da porta em duas partes.
+4. Para a SITUAÇÃO: o gerador não tem parte treino/prova (só a língua real tem); juntar com a separação de `medir.separa` (uma prova
+   guardada só); e a resposta do treino precisa do formulário inteiro da aula (o gabarito só tem o número).
+5. Prova no PC antes de valer: `--so-mede` (carrega e mede, sem treinar) e um treino curto.
