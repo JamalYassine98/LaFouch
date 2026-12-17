@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o teste do esquecimento na LISTA do que ela já acertava (lora.py nota --parte treino)",
- "arquivos": [
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797529139.3395402,
+   "r": "o teste do esquecimento na lista do que ela estudou está rodando no PC (lora-nota-lista-1217)"
+  },
   {
    "t": 1797528312.3005185,
    "r": "o circuito atualizado com o catálogo da memória"
@@ -40,10 +42,6 @@
   {
    "t": 1797517535.773886,
    "r": "estudo da busca na memória (parte): achados e a correção nos planos"
-  },
-  {
-   "t": 1797517441.8483472,
-   "r": "a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro"
   }
  ],
  "leu": 1797528985.1337574,
