@@ -135,3 +135,16 @@ LIDO POR INTEIRO: o cabeçalho, `Teto`, `Amplia`, `dados`, `tamanhos`, `Modo`/le
 4. Para a SITUAÇÃO: o gerador não tem parte treino/prova (só a língua real tem); juntar com a separação de `medir.separa` (uma prova
    guardada só); e a resposta do treino precisa do formulário inteiro da aula (o gabarito só tem o número).
 5. Prova no PC antes de valer: `--so-mede` (carrega e mede, sem treinar) e um treino curto.
+
+## MEDIDO: UM GEMMA SÓ PARA ATENDER E ESTUDAR (17/12 00:15–00:32; dono 00:11 "da para usar sim o mesmo intelecto…" · 00:13 "Sim")
+Registro: `D:\LaFouch\Stella\central\resultados\mede-um-intelecto-1217-1.log`. Parei a medida (minha) às 00:31:53: já tinha respondido, e
+o Intelecto ficava fora da placa enquanto ela rodava. Às 00:32:11 o plantão o religou ("ligado com o LoRA de lingua-real").
+- **L · o Intelecto de hoje** (100 perguntas da situação): 77 certas · 1,47 s por pergunta (a pior 2,07 s).
+- **H · o Gemma carregado como o treino carrega** (carga.py: 4 bits, a tabela por camada no processador): carregou em 20 s, 3,34 GB na placa
+  (a placa foi de 885 a 4.453 MiB). Só 6 perguntas em 13 minutos: **~20 s por resposta** (cada uma feita duas vezes: relendo o livro e com
+  o livro guardado) — umas 15 vezes mais lento que o de hoje. Não medi qual das duas vezes pesa mais (o resumo não chegou a sair).
+- **Sem a trava do formulário:** as 6 saíram em JSON, mas embrulhadas em ```json, com `mais_proxima` como número (5) em vez de texto ("5")
+  e com 0, que o formulário não aceita. Sem a trava, o formato não é seguido.
+- **A nota:** 6 perguntas não dizem nada.
+- **Leitura:** a ideia do dono é certa em princípio (pesquisa: FlexLLM, Symbiosis), mas por ESTE programa não serve para atender: lento
+  demais e sem a trava. Fica como caminho a estudar com outro programa; por agora vale o jeito flexível (o estudo cede a placa a quem atende).
