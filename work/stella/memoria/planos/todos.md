@@ -111,3 +111,5 @@
 ## a mega colheita
 - [ideia] proposta (17/12/2026 19:30 · dono) “Proponho uma mega colheita, uma ainda maior que as 100 mil frases que ela possui, para todos os oficios, lembra do nosso plano?”
 - [ideia] proposta (17/12/2026 19:32 · dono) “Calma, aqui é onde esta um problema: Não faz SENTIDO as fichas se repetirem / Hoy quiero comer algo rico / Hoy quiero tomar algo refrescante / Eu acho que da para ser mais eficiente, e assim evitar repetições, os dois são importantes e tem significados diferentes, mas tem palavras repetidas”
+- [decidida] decisão (17/12/2026 19:33 · dono) “É isso, e originalmente era isso que eu queria”
+- [vale] interpretação (17/12/2026 19:33 · traco) “(a leitura da sessão, confirmada pelo dono 19:33 "É isso") As fichas não devem repetir: em "Hoy quiero comer algo rico" e "Hoy quiero tomar algo refrescante" a parte igual ("Hoy quiero ___ algo ___") guarda-se UMA vez e, separado, só o que muda (comer/rico · tomar/refrescante); as duas frases continuam existindo, com os sentidos diferentes. Vem ANTES da mega colheita: ela cresce sem repetir.”
