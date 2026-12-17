@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a biblioteca guia na hora: o catálogo (o menor) feito da memória traz as candidatas, o maior lê uma vez (dono 14:06) | work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/modelo.py, work/stella/escola/treina.py, work/stella/cerebro/ciclo.py |
 
 ## Fila
 
@@ -382,6 +381,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 14:18 — TRACO: a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono
 - 17/12 13:15 — TRACO: a voz desligada por enquanto, a pedido do dono
 - 17/12 13:09 — TRACO: a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa
 - 17/12 12:53 — TRACO: os grupos do convívio conferidos e no main; o ciclo leva à memória
@@ -391,7 +391,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 11:25 — TRACO: estudo da busca na memória (parte): achados e a correção nos planos
 - 17/12 11:24 — TRACO: a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro
 - 17/12 11:06 — TRACO: o crachá no python do Windows (a aula volta a chegar à tela)
-- 17/12 10:18 — TRACO: a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

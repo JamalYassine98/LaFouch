@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a biblioteca guia na hora: o catálogo (o menor) feito da memória traz as candidatas, o maior lê uma vez (dono 14:06)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/intelecto/modelo.py",
-  "work/stella/escola/treina.py",
-  "work/stella/cerebro/ciclo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797527887.6744711,
+   "r": "a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono"
+  },
   {
    "t": 1797524118.2522862,
    "r": "a voz desligada por enquanto, a pedido do dono"
@@ -44,10 +42,6 @@
   {
    "t": 1797516418.9607723,
    "r": "o crachá no python do Windows (a aula volta a chegar à tela)"
-  },
-  {
-   "t": 1797513522.792545,
-   "r": "a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono"
   }
  ],
  "leu": 1797527210.6751344,
