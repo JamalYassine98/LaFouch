@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a nota do LoRA da situação (as 300 da prova guardada, com e sem)",
- "arquivos": [
-  "work/stella/escola/lora.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797513522.792545,
+   "r": "a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono"
+  },
   {
    "t": 1797509385.892334,
    "r": "o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1797476214.52465,
    "r": "parte 1: por que as correções não viram aula — 4 vereditos úteis em 472 casos; nada mudado no código"
-  },
-  {
-   "t": 1797476054.065053,
-   "r": "estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md"
   }
  ],
  "leu": 1797503123.2395396,
