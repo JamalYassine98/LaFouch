@@ -55,9 +55,9 @@ def usa(porta=PORTA, prazo=120):
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None):
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
-        i = carregados(porta).get(lora) if lora else None; L = {'lora': [{'id': i, 'scale': 1.0}]} if i is not None else {}   # só neste pedido: os outros seguem no modelo puro
+        i = carregados(porta).get(lora) if lora else None; L = {'lora': [{'id': i, 'scale': dose}]} if i is not None else {}   # só neste pedido: os outros seguem no modelo puro
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
             r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **L), prazo)
