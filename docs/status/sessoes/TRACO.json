@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797509385.892334,
+   "r": "o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono"
+  },
+  {
    "t": 1797503226.0545013,
    "r": "o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797476054.065053,
    "r": "estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md"
-  },
-  {
-   "t": 1797475891.9584737,
-   "r": "estudo de como a memória guarda o Estuda e o Sabe (só leitura)"
   }
  ],
  "leu": 1797503123.2395396,
