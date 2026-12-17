@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "A variação: a resposta que saiu pela ficha única também conta como 'a da última vez'",
+ "arquivos": [
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797465983.093631,

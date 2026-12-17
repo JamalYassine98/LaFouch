@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | A variação: a resposta que saiu pela ficha única também conta como 'a da última vez' | work/stella/memoria/aprende.py |
 
 ## Fila
 
