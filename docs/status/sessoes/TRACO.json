@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte 2 (LoRA por matéria no Intelecto): estudo antes de mexer",
+ "arquivos": [
+  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md"
+ ],
  "ultimas": [
   {
    "t": 1797473015.2549877,
@@ -44,7 +46,7 @@
    "r": "A variação: a resposta da ficha única conta como a da última vez."
   }
  ],
- "leu": 1797472533.9279766,
+ "leu": 1797473078.1956327,
  "bateria": {
   "C": 0,
   "N": null,
