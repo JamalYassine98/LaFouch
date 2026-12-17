@@ -503,13 +503,6 @@ def camadas_do_maior(maior, treinando, usado_ha):
     return maior.COMPACTO if treinando and usado_ha >= maior.SILENCIO else maior.INTEIRO
 
 
-def _camadas_de_pe(maior):
-    """o tamanho do maior que está de pé, lido do próprio servidor (o comando com que foi ligado: -ngl N), ou None"""
-    try: m = re.search(r'-ngl (\d+)', E._ps("Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % maior.PORTA))
-    except Exception: return None
-    return int(m.group(1)) if m else None
-
-
 def _desliga_maior(maior):
     for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
     MAIOR['proc'] = None; MAIOR['camadas'] = None
@@ -526,7 +519,7 @@ def maior_de_pe(log=print, cada=15):
         if f and MAIOR.get('trocou') != f and not (P.pausado() or E.rodando() or T._RODANDO):
             MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
             _desliga_maior(maior); return False
-        if MAIOR['camadas'] is None: MAIOR['camadas'] = _camadas_de_pe(maior)
+        if MAIOR['camadas'] is None: MAIOR['camadas'] = maior.camadas()
         treinando = treino_do_lora(); quer = camadas_do_maior(maior, treinando, maior.usado())
         if MAIOR['camadas'] not in (None, quer) and not (P.pausado() or conversa_em_curso() or (E.rodando() and not treinando)):
             diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('COMPACTO (%d camadas na placa: o treino do LoRA está rodando e a conversa está calada)' % quer if quer == maior.COMPACTO

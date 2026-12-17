@@ -554,8 +554,8 @@ import casa; R = {}
 sys.path.insert(0, casa.cerebro()); from intelecto import maior as MA
 EST = {'roda': None, 'script': None, 'args': [], 'curso': False, 'de_pe': MA.INTEIRO, 'vivo': True}; ATOS = []
 PL.E.rodando = lambda: EST['roda']; PL.E.o_que_roda = lambda: (EST['script'], EST['args']); PL.conversa_em_curso = lambda: EST['curso']
-PL._camadas_de_pe = lambda m: EST['de_pe']; PL._desliga_maior = lambda m: (ATOS.append('desliga'), EST.update(vivo=False), PL.MAIOR.update(proc=None, camadas=None))
-MA.vivo = lambda *a, **k: EST['vivo']; MA.falta = lambda *a: []; MA.carregados = lambda *a: {}; MA.placa = lambda: '0'
+PL._desliga_maior = lambda m: (ATOS.append('desliga'), EST.update(vivo=False), PL.MAIOR.update(proc=None, camadas=None))
+MA.vivo = lambda *a, **k: EST['vivo']; MA.camadas = lambda *a: EST['de_pe']; MA.falta = lambda *a: []; MA.carregados = lambda *a: {}; MA.placa = lambda: '0'
 MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas), (None, None))[2]
 def olha(usado_ha):
     ATOS.clear(); MA.USADO['em'] = time.time() - usado_ha; PL.MAIOR['olhou'] = 0

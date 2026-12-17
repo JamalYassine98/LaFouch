@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # do PC pelo llama-server. O LIGAR E O USAR MORAM AQUI, UMA VEZ — o cérebro e a escola usam o MESMO servidor: quem chega e já acha um
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
-import os, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
+import os, re, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
@@ -14,6 +14,13 @@ PORTA = 8137
 INTEIRO, COMPACTO = 99, 24   # camadas do modelo na placa
 SILENCIO = 600               # segundos sem a conversa o usar até ele poder voltar a ser compacto (com o treino rodando)
 USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
+
+
+def camadas(porta=PORTA):
+    """o tamanho do maior que está de pé, lido do próprio servidor (o comando com que foi ligado: -ngl N), ou None"""
+    try: o = subprocess.run(['powershell.exe', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % porta], capture_output=True, text=True, timeout=30).stdout
+    except Exception: return None
+    m = re.search(r'-ngl (\d+)', o); return int(m.group(1)) if m else None
 
 
 def usado():

@@ -328,6 +328,30 @@ def carregar(log):
     return pm
 
 
+def vivos(n=6):
+    """o que está VIVO na placa, somado por forma (o que explica a memória que não voltou depois de uma falta de memória)"""
+    import torch
+    S = {}
+    for o in gc.get_objects():
+        try:
+            if isinstance(o, torch.Tensor) and o.is_cuda: k = (tuple(o.shape), str(o.dtype).replace('torch.', ''), bool(o.requires_grad), o.grad_fn is not None); S[k] = S.get(k, [0, 0]); S[k][0] += 1; S[k][1] += o.numel() * o.element_size()
+        except Exception: pass
+    return ' · '.join('%dx %s %s%s%s = %d MiB' % (c, f, t, ' treina' if r else '', ' conta' if g else '', b >> 20) for (f, t, r, g), (c, b) in sorted(S.items(), key=lambda x: -x[1][1])[:n])
+
+
+def espera_o_maior(log):
+    """Quando o treino começa, o plantão passa o Intelecto maior a COMPACTO (desliga e liga, ~20 s). A conta da placa (Teto: o que os OUTROS
+    usam) parte de uma medida antes e outra depois de carregar o Gemma, e só vale se os outros não mudarem no meio: espera a troca acabar.
+    → o tamanho com que ele ficou (se alguém conversa, fica inteiro: segue assim)."""
+    from intelecto import maior
+    for _ in range(18):
+        c = maior.camadas() if maior.vivo() else None
+        if c == maior.COMPACTO: break
+        time.sleep(5)
+    log('o Intelecto maior antes de carregar: %s camadas na placa (%s)' % (c, 'compacto' if c == maior.COMPACTO else 'não ficou compacto em 90 s: sigo com ele como está'))
+    return c
+
+
 def perda(pm, ex):
     """Um micro-lote de exemplos (ids, palavras da resposta), preenchido À ESQUERDA com o PAD até o maior: as respostas
     terminam todas na última posição, e o modelo só calcula a saída nas R últimas (R = a maior resposta).
@@ -357,7 +381,8 @@ def treina(a):
         os.getpid(), a.saida, SEQ_MAX, LOTE, Amplia.degraus, LR, EPOCAS, a.avalia, a.n_prova, a.salva_min, a.volta_seg))
     log('PRIORIDADE de CPU lida de volta: %s (BELOW_NORMAL=%d, NORMAL=%d) -> %s' % (eu.nice(), psutil.BELOW_NORMAL_PRIORITY_CLASS, psutil.NORMAL_PRIORITY_CLASS,
         'BAIXA aplicada' if eu.nice() == psutil.BELOW_NORMAL_PRIORITY_CLASS else 'NÃO APLICADA'))
-    Teto.base = smi_mib(); log('antes de carregar:', sistema())
+    from intelecto import maior
+    tamanho = espera_o_maior(log); Teto.base = smi_mib(); log('antes de carregar:', sistema())
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(GEMMA)
     d = dados(tok, log); tr = d['treino']
@@ -365,6 +390,8 @@ def treina(a):
     pm = carregar(log); pm.train()
     torch.cuda.synchronize(); torch.cuda.empty_cache()
     Teto.total = torch.cuda.get_device_properties(0).total_memory >> 20
+    if (maior.camadas() if maior.vivo() else None) != tamanho:   # o Intelecto mudou de tamanho enquanto o Gemma carregava: a conta dos outros sairia errada
+        log('o Intelecto maior mudou de tamanho durante a carga: a conta da placa não vale; saio e o vigia abre de novo'); sys.exit(3)
     Teto.ctx = max(0, smi_mib() - Teto.base - (torch.cuda.memory_reserved() >> 20)); Teto.ajusta()
     log('teto da placa: total %d MiB, outros programas %d MiB, contexto do treino %d MiB, folga %d MiB -> teto %d MiB' % (Teto.total, Teto.outros, Teto.ctx, Teto.folga, Teto.teto))
     if a.confere:          # o preenchimento não muda a conta: o mesmo micro-lote junto x um exemplo por vez
@@ -408,8 +435,9 @@ def treina(a):
                     Teto.outros, ' (placa LOTADA)' if Teto.lotada else '', gb(livre), gb(livre_mgi), gb(precisa)))
                 if livre >= precisa and not Teto.lotada: Teto.aperto = False; Teto.ajusta(); vai_normal(log, 'a memória livrou')
             t = time.time()
+            fixo = torch.cuda.memory_allocated()
             try:
-                fixo = torch.cuda.memory_allocated(); torch.cuda.reset_peak_memory_stats()
+                torch.cuda.reset_peak_memory_stats()
                 if treinar:
                     s, n, ocup = perda(pm, ex); (s / n_tok).backward()
                 else:
@@ -431,6 +459,7 @@ def treina(a):
             s = n = None                                       # fora do except: o erro (e o que ele segurava na placa) já foi solto
             for p in params: p.grad = None                     # descarta só ESTE micro-passo
             gc.collect(); torch.cuda.empty_cache(); tent += 1
+            if torch.cuda.memory_allocated() - fixo > 200 * 2 ** 20: log('  NÃO VOLTOU depois da falta de memória: alocado %s GB (era %s antes do micro-passo) | vivo na placa: %s' % (gb(torch.cuda.memory_allocated()), gb(fixo), vivos()))
             log('OOM (b) tentativa %d no modo %s, micro-lote %d: %s | outros programas %d MiB, teto %d MiB%s' % (tent, 'LEVE' if Modo.leve else 'normal', len(ex), erro, Teto.outros, Teto.teto, ' (placa LOTADA)' if Teto.lotada else ''))
             if not Modo.leve and Amplia.nivel > 0: Amplia.muda(Amplia.nivel - 1, 'OOM'); return None
             if not Modo.leve and tent >= TENTATIVAS: vai_leve(log, 'OOM %d vezes seguidas' % tent); tent = 0; ultimo_olhar = time.time(); continue
