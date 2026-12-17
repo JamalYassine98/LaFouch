@@ -1,7 +1,14 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "IMPLEMENTAR o aprovado 17/12 17:44: a resposta no quadro e o boletim (app v739 + escola + regra da nuvem)",
+ "arquivos": [
+  "work/stella/escola/ao_vivo.py",
+  "work/stella/escola/lora.py",
+  "work/stella/escola/treina.py",
+  "tools/regras-teste.py",
+  "src/familias/stella-agora.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1797538579.4612877,
@@ -44,7 +51,7 @@
    "r": "a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono"
   }
  ],
- "leu": 1797539190.4415424,
+ "leu": 1797540313.6723344,
  "bateria": {
   "C": 0,
   "N": null,

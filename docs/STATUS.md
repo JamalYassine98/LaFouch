@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | IMPLEMENTAR o aprovado 17/12 17:44: a resposta no quadro e o boletim (app v739 + escola + regra da nuvem) | work/stella/escola/ao_vivo.py, work/stella/escola/lora.py, work/stella/escola/treina.py, tools/regras-teste.py, src/familias/stella-agora.js, www/style.css |
 
 ## Fila
 
