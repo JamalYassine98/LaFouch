@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "por que as correções do dono não viram aula (veredito → ficha)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797476214.52465,
+   "r": "parte 1: por que as correções não viram aula — 4 vereditos úteis em 472 casos; nada mudado no código"
+  },
   {
    "t": 1797476054.065053,
    "r": "estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md"
@@ -41,10 +42,6 @@
   {
    "t": 1797469230.2149742,
    "r": "As ordens de trabalho ficam fora do Intelecto até a aula das ordens; a ideia do dono de organizar a memória para o Intelecto achar fácil está guardada."
-  },
-  {
-   "t": 1797468458.80226,
-   "r": "Saiu o código morto da conferência da voz (161 → 130 linhas); a mesma fala conferida no PC antes e depois deu resultado igual."
   }
  ],
  "leu": 1797476136.3170946,
