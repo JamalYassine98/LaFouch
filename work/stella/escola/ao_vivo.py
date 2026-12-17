@@ -12,11 +12,11 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import glob, json, os, queue, re, threading, time, urllib.request
 
 LUGAR = 'escola/agora'
-# O BOLETIM (dono 17/12 17:26–17:44, aprovado: "no final de todo o estudo o boletim"): escola/boletim = [{n: a matéria, v: a nota}], na ordem
-# abaixo. Não é um caderno novo: é a LEITURA do que a escola já guarda — um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
+# O BOLETIM (dono 17/12 17:26–17:44, aprovado: "no final de todo o estudo o boletim"): escola/boletim = [{n: a matéria, v: a nota}]. Não é um
+# caderno novo: é a LEITURA do que a escola já guarda — as matérias são as PASTAS dela (escola/intelecto/base/<matéria>/, cada uma com o seu
+# MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
+# MATÉRIA NOVA ENTRA SOZINHA (dono 17/12 17:57–17:58): criou a pasta, ela fez a prova, aparece — sem o MATERIA.txt, com o nome da pasta, no fim.
 BOLETIM = 'escola/boletim'
-MATERIAS = (('portugues', 'Português'), ('espanhol', 'Espanhol'), ('lingua-certa', 'Língua certa'), ('lingua-real', 'Língua real'),
-            ('contexto', 'Contexto'), ('montar-frase', 'Montar a frase'), ('limites', 'Limites'), ('situacao', 'Situação'))
 TETO = 200   # letras por texto (a regra da nuvem recusa mais)
 
 
@@ -57,7 +57,7 @@ def _grava(valor):
 def boletim(pasta=None, aulas=None):
     """a última nota de cada matéria → [{n, v}]: de cada AULA que a matéria tem hoje (escola/intelecto/base/<matéria>/NN-*.json), a prova mais
     nova que ela fez (50 perguntas ou mais; o arquivo do resultado em `pasta`: os candidatos da escola do PC); a nota da matéria é a média das
-    aulas dela. Matéria sem prova feita não entra."""
+    aulas dela. Matéria sem prova feita não entra. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras, pelo nome."""
     pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto'); aulas = aulas or casa.escola('intelecto', 'base'); N = {}
     for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):   # da mais nova para a mais velha: a primeira de cada aula vale
         try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
@@ -67,10 +67,12 @@ def boletim(pasta=None, aulas=None):
         except ValueError: continue
         if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: N.setdefault((d['materia'], d['arquivo']), d['tudo_certo_%'])
     B = []
-    for m, n in MATERIAS:
-        v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(aulas, m, '*.json'))) if (m, os.path.basename(x)) in N]
-        if v: B.append({'n': n, 'v': round(sum(v) / len(v))})
-    return B
+    for d in sorted(x for x in glob.glob(os.path.join(aulas, '*')) if os.path.isdir(x)):
+        m = os.path.basename(d); v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(d, '*.json'))) if (m, os.path.basename(x)) in N]
+        try: L = [l.strip() for l in open(os.path.join(d, 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
+        except OSError: L = []
+        if v: B.append((int(L[1]) if len(L) > 1 and L[1].isdigit() else 999, (L[0] if L else m)[:40], round(sum(v) / len(v))))
+    return [{'n': n, 'v': v} for _, n, v in sorted(B)]
 
 
 def conta_boletim(log=print, poe=_poe):
