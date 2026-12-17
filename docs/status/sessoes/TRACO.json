@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "biblioteca de palavras, parte 3: medida de achar a ficha pelas palavras",
+ "arquivos": [
+  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
+ ],
  "ultimas": [
   {
    "t": 1797548784.0285013,
@@ -44,7 +46,7 @@
    "r": "Dicionário de gírias e abreviações (partes 1–3) feito num arquivo só (palavras.jsonl), nas duas línguas; recuperação do LoRA medida; achado: o 'sem treino' da medida não é o modelo puro (espera o dono)"
   }
  ],
- "leu": 1797548747.8095748,
+ "leu": 1797548865.1753485,
  "bateria": {
   "C": 0,
   "N": null,
