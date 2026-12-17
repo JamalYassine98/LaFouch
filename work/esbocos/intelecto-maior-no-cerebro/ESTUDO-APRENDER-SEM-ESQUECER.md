@@ -89,3 +89,14 @@ Lido por inteiro: `cerebro/intelecto/maior.py`, `memoria/aprende._do_intelecto`,
 - Duvida do dono (23:08): "ela não limpa a frase antes de analisar automaticamente?" — conferido: o Intelecto lê a frase COMO VEIO
   (`aprende.pronta(texto)`); a busca por palavras ignora acento, plural, abreviação da tabela e uma letra trocada (`porta.lista/perto`);
   só quando sobe ao cérebro a frase vai com as abreviações por extenso (`vigia.py:341`, `por_extenso`). A aula de limpar (língua real) só roda na escola.
+
+## MEDIDO NO PC 16/12 23:13–23:26 (registros: D:\LaFouch\Stella\central\resultados\mede-lora-conversa-1216-1.log e mede-lora-confere-1216-1.log)
+- **O mecanismo:** 23:12:53 o plantão desligou o maior que estava sem o LoRA; 23:13:26 "ligado com o LoRA de lingua-real", a placa 4375 → 4412 MiB.
+- **0 · o LoRA liga só no pedido?** 20 falas sujas: pedido = servidor inteiro em 20/20; pedido ≠ puro em 10/20. LIGA.
+- **A · a frase limpa sai igual?** 100 frases limpas: iguais 93 no modelo puro e 93 com o LoRA — as MESMAS 7 mudaram nos dois: 2 acentos
+  postos certo (día, perdón) e 5 erros (sea→ser · equivocan→equivocán · 3 em frase de língua misturada ou rótulo errado da colheita).
+  O LoRA não estraga mais que o modelo puro; limpar, com ou sem ele, mexe errado em ~3–5 de 100 frases que já estavam boas. Limpar: 0,38 s.
+- **B · limpar antes melhora a situação?** as mesmas 100 perguntas (leitura da conversa, sem conferente): como veio 81 · suja 78 · suja limpa
+  pelo LoRA 83. A sujeira tira pouco (3) e a limpeza devolve (5), tudo dentro do sobe-e-desce de uma rodada de 100: o Gemma já lê bem a frase suja.
+- **Leitura (TRACO):** ajuda pouco e arrisca pouco. Pela trava do dono, não entra na conversa com este número. O que seguraria a conversa é
+  um LoRA da matéria em que ela mais erra AO ENTENDER — a situação (81–89) —, não o de limpar. Depende do programa do treino (recado à escola).
