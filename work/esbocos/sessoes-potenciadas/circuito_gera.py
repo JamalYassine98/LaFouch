@@ -261,7 +261,8 @@ trilha(f'M{cx(1) + 110} {YA + 56} V{YB}', OURO, tracejado=True)                 
 trilha(f'M{cx(2) + 110} {YA + 56} V{YA + 72} H{cx(1) + 170} V{YB}', OURO)               # o texto → o intelecto
 trilha(f'M{cx(3) + 110} {YA + 56} V{YA + 86} H{cx(1) + 200} V{YB}', ROXO)                # a visão → o intelecto (a tela, a câmera, as fotos)
 trilha(f'M{cx(1)} {YB + 28} H{cx(0) + CW}', CINZA, tracejado=True)                      # o intelecto → spam (para aqui)
-trilha(f'M{cx(1) + 110} {YB + 56} V{YC}', OURO)                                         # o intelecto → a memória
+trilha(f'M{cx(1) + 110} {YB + 56} V{YC}', OURO)                                         # o menor ↔ a memória (o catálogo é feito dela)
+trilha(f'M{cx(1) + CW} {YB + 28} H{cx(2)}', ROXO)                                       # o menor põe as fichas na mesa do maior
 trilha(f'M{cx(1)} {YC + 28} H{cx(0) + CW}', OURO)                                       # a memória ↔ os dados da loja
 trilha(f'M{cx(1) + CW} {YC + 28} H{cx(2) - 12} V{YG - 30} H{cx(4) + 150} V{YG}', ROXO)   # sabe: sem motor → a junção
 rotulo(cx(2) - 18, YC + 120, 'sabe: sem motor', '#e2c3ff', 'end', 11); via(cx(4) + 24, YG - 30, ROXO)
@@ -295,7 +296,11 @@ chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',),
 # UM INTELECTO SÓ, O MAIOR (dono 15/12 12:18; os planos, A e B de 07:28): lê toda frase, sempre, em primeiro lugar — a memória nunca fica
 # na frente dele; só interpreta e escolhe da memória, nunca redige. Mora na placa, sempre ligado (16/12). Tracejado: está pela metade — no PC
 # já ENTENDE a conversa do dono (16/12 20:20); falta montar a fala, as outras camadas e o cliente. Sem o PC: as palavras e a escada.
-chip(cx(1), YB, cx(2) + CW - cx(1), 56, ROXO, 'INTELECTO · UM SÓ, o maior · lê toda frase, primeiro', ('lê UMA vez o que o catálogo pôs na mesa · monta a fala · sem o PC: palavras',), 13, tracejado=True)
+# 17/12 14:5x (dono 14:49: "atualiza o fluxograma do circuito de acordo como ta funcionando agora"): dentro do mesmo Intelecto, as DUAS peças na
+# ordem em que a frase passa — o MENOR aponta (o catálogo da memória: as fichas mais próximas, na hora) e o MAIOR lê uma vez e escolhe (ou diz
+# "nenhuma serve": a escada). O menor funciona (cheio); o maior ainda só na conversa do dono, no PC (tracejado).
+chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · o menor aponta', ('o catálogo: 14 fichas, na hora',), 13)
+chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · o maior lê', ('uma leitura: escolhe ou "falta"',), 13, tracejado=True)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · a biblioteca', ('o catálogo aponta na hora',), 13)
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
