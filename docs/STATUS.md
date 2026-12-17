@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a prova do LoRA de livro fechado (como ele treinou) — medir a causa do esquecimento | work/stella/escola/lora.py |
 
 ## Fila
 
@@ -382,6 +381,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 16:32 — TRACO: lora.py nota ganhou --livro fechado; a prova de 300 de livro fechado roda no PC (lora-nota-fechado-1217) para medir a causa do esquecimento
 - 17/12 15:33 — TRACO: Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)
 - 17/12 15:20 — TRACO: v737 publicado no Teste: a Central Stella mostra o que ela faz agora; PC e regra no main; falta a prova no celular do dono
 - 17/12 15:06 — TRACO: esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora
@@ -391,7 +391,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 14:18 — TRACO: a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono
 - 17/12 13:15 — TRACO: a voz desligada por enquanto, a pedido do dono
 - 17/12 13:09 — TRACO: a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa
-- 17/12 12:53 — TRACO: os grupos do convívio conferidos e no main; o ciclo leva à memória
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

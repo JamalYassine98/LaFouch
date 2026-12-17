@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a prova do LoRA de livro fechado (como ele treinou) — medir a causa do esquecimento",
- "arquivos": [
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797535946.876326,
+   "r": "lora.py nota ganhou --livro fechado; a prova de 300 de livro fechado roda no PC (lora-nota-fechado-1217) para medir a causa do esquecimento"
+  },
   {
    "t": 1797532428.0548801,
    "r": "Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)"
@@ -40,10 +42,6 @@
   {
    "t": 1797523754.8484094,
    "r": "a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa"
-  },
-  {
-   "t": 1797522822.7218633,
-   "r": "os grupos do convívio conferidos e no main; o ciclo leva à memória"
   }
  ],
  "leu": 1797535807.864648,
