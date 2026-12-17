@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o dicionário de gírias e abreviações: um só, na memória, nas duas línguas (aprovado 17/12 18:55, partes 1 a 3) | work/stella/cerebro/intelecto/porta.py, work/stella/escola/lingua_vocab.py, work/stella/memoria/aprende.py |
 
 ## Fila
 

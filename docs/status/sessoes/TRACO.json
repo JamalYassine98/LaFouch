@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o dicionário de gírias e abreviações: um só, na memória, nas duas línguas (aprovado 17/12 18:55, partes 1 a 3)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/porta.py",
+  "work/stella/escola/lingua_vocab.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797541880.1008768,
@@ -44,7 +48,7 @@
    "r": "o circuito com o caminho de uma frase como funciona agora"
   }
  ],
- "leu": 1797543260.4653265,
+ "leu": 1797544519.387978,
  "bateria": {
   "C": 0,
   "N": null,
