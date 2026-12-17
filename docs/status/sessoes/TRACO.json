@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "biblioteca de palavras, parte 2: juntar as gêmeas na colheita",
- "arquivos": [
-  "work/stella/escola/intelecto/colheita",
-  "work/stella/escola/supergerar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797547964.2645247,
+   "r": "Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas"
+  },
   {
    "t": 1797547598.1309242,
    "r": "Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797541206.1095157,
    "r": "o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias"
-  },
-  {
-   "t": 1797540692.021206,
-   "r": "IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono"
   }
  ],
  "leu": 1797547714.9592278,
