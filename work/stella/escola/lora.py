@@ -224,14 +224,16 @@ def nota(a):
     Q = [json.loads(l) for l in open(_rotulos(a.parte), encoding='utf-8')][:a.n]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
     log('==== a nota do LoRA nas perguntas de: %s (%d)%s' % (a.parte, len(Q), ' — A LISTA DO QUE ELA ESTUDOU: o que ela já acertava tem de continuar certo (dono 17/12 14:34: a memória guarda o que ela sabe; o treino novo não pode esquecer a lista)' if a.parte == 'treino' else ''))
     doses = [float(x) for x in (a.doses or '1').split(',')]; vezes = [('sem', 0.0)] + [('dose %g' % d, d) for d in doses]; R = {v: [] for v, _ in vezes}
+    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: ' + str(_aula().get('aula') or MATERIA), len(Q) * len(vezes), log, faz='prova'); feitas = 0   # a tela mostra o que ela faz (17/12)
     with maior.ligado(log, porta=maior.PORTA + 1, escola={MATERIA: gg}) as anota:
         c = maior.carregados(maior.PORTA + 1); log('LoRAs neste servidor: %s' % c)
         if MATERIA not in c: sys.exit('o servidor não carregou o LoRA da matéria')
         for vez, d in vezes:
             t = time.time()
             for k, q in enumerate(Q):
-                f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); R[vez].append(dict(resposta=f, s=seg, certo=_decisao(f) == q['gabarito']['numero']))
+                f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); R[vez].append(dict(resposta=f, s=seg, certo=_decisao(f) == q['gabarito']['numero'])); feitas += 1; vivo.passo(feitas)
             log('%s: %d perguntas em %.0f s · certas %d' % (vez, len(Q), time.time() - t, sum(x['certo'] for x in R[vez])))
+    vivo.fim()
     json.dump([dict(frase=q['frase'], gabarito=q['gabarito'], pedido=q['pedido'], **{v: R[v][i] for v, _ in vezes}) for i, q in enumerate(Q)],
               open(os.path.join(a.saida, 'nota-%s-%s.json' % (a.parte, time.strftime('%Y%m%d-%H%M'))), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     def conta(vez, tipo=None): L = [R[vez][i]['certo'] for i, q in enumerate(Q) if tipo in (None, q['pedido'])]; return '%d de %d' % (sum(L), len(L))
@@ -512,6 +514,7 @@ def treina(a):
     if a.comeca_leve: vai_leve(log, 'pedido --comeca-leve (só para medir)')
     acum = [torch.zeros_like(p, dtype=torch.float32) for p in params]
     ult_salva = time.time(); feitos = 0
+    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Treino: ' + str(_aula().get('aula') or MATERIA), total, log, faz='treino'); vivo.passo(est['passo'])   # a tela mostra o que ela faz (17/12)
     while est['passo'] < total and est['sem_melhora'] < PACIENCIA and feitos < a.max_passos:
         passo = est['passo']; ep, i0 = divmod(passo, por_epoca)
         ordem = random.Random(1000 + ep).sample(range(len(tr)), len(tr))
@@ -532,7 +535,7 @@ def treina(a):
         torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
         for g in acum: g.zero_()
         gc.collect(); torch.cuda.empty_cache()           # não segura memória à toa entre passos: a placa é do dono também
-        est['passo'] += 1; est['perda'] = round(soma / n_tok, 4); feitos += 1; dtp = time.time() - t0
+        est['passo'] += 1; est['perda'] = round(soma / n_tok, 4); feitos += 1; dtp = time.time() - t0; vivo.passo(est['passo'])
         log('passo %d ok: perda %.4f | %d exemplos, %d tokens de resposta | %.1f s/passo, %.2f exemplos/s | %d micro-passos %s | preenchimento %.1f%% | época %d' % (
             est['passo'], est['perda'], len(lote), n_tok, dtp, len(lote) / dtp, k, ' '.join(modos), 100.0 * (slots - reais) / slots, ep + 1))
         if est['passo'] % a.avalia == 0:
@@ -551,6 +554,7 @@ def treina(a):
     log('FIM desta rodada: passo %d | micro-passos normal %d (média %s s por exemplo) · leve %d (média %s s por exemplo) | pico normal %s GB | motivo: %s' % (
         est['passo'], len(tempos[False]), md(tempos[False]), len(tempos[True]), md(tempos[True]), gb(pico_normal[0] or 0),
         'parada pela prova (%d sem melhora)' % PACIENCIA if est['sem_melhora'] >= PACIENCIA else 'fim das épocas' if est['passo'] >= total else 'max-passos %d' % a.max_passos))
+    vivo.fim()
 
 
 def vigia(cmd, log):

@@ -447,11 +447,12 @@ def presenca():
             '.read': "auth != null && auth.uid === '" + UID_TESTE + "'",
             'agora': {
                 '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
-                '.validate': "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'certas', 'fase', 'em'])"
-                             " && newData.child('fase').val().matches(/^(pergunta|resposta|fim)$/)"
-                             " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && newData.child('certas').isNumber()"
+                '.validate': "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'fase', 'em'])"   # (17/12: o que ela faz agora — `faz`; o passo sem pergunta — 'passo'; sem acerto por passo no treino e na prova — 'certas' só quando há)
+                             " && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/)"
+                             " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber())"
                              " && newData.child('em').isNumber() && newData.child('em').val() <= now",
                 **{k: {'.validate': 'newData.isString() && newData.val().length <= 200'} for k in ('aula', 'materia', 'fase', 'f', 'r', 'g')},
+                'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
                 **{k: {} for k in ('total', 'feitas', 'certas', 'em')},
                 'c': {'.validate': 'newData.isBoolean()'},
                 'antes': {'r': {'.validate': 'newData.isString() && newData.val().length <= 200'}, 'c': {'.validate': 'newData.isBoolean()'}, '$outro': {'.validate': False}},

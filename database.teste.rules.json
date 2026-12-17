@@ -28,7 +28,7 @@
       ".read": "auth != null && auth.uid === 'uvYpqxPJZjTsSE9SACouW0nZH4d2'",
       "agora": {
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
-        ".validate": "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'certas', 'fase', 'em']) && newData.child('fase').val().matches(/^(pergunta|resposta|fim)$/) && newData.child('total').isNumber() && newData.child('feitas').isNumber() && newData.child('certas').isNumber() && newData.child('em').isNumber() && newData.child('em').val() <= now",
+        ".validate": "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'fase', 'em']) && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/) && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber()) && newData.child('em').isNumber() && newData.child('em').val() <= now",
         "aula": {
           ".validate": "newData.isString() && newData.val().length <= 200"
         },
@@ -46,6 +46,9 @@
         },
         "g": {
           ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "faz": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)"
         },
         "total": {},
         "feitas": {},

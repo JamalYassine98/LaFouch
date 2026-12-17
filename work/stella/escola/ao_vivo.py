@@ -2,11 +2,14 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A ESCOLA CONTA A AULA AO VIVO (dono 16/12 18:38–18:54; estudo: work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md).
 # A tela "Central Stella" do app mostra a Stella estudando: para o painel escrever a aula de VERDADE, a aula (treina.aula) conta aqui cada
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
-# (o mesmo da presença): escola/agora = {aula, materia, total, feitas, certas, fase, f, r, g, c, antes: {r, c}, em}.
+# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, f, r, g, c, antes: {r, c}, em}.
+# UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
+# (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
+# O último passo fica também no PC (AGORA, abaixo): o plantão, que não lê a nuvem, diz o FIM do que parou ou caiu (fecha).
 #   f = a fala da pergunta · r = o que ela escreveu · g = o certo · c = acertou? — o GABARITO diz o que conta: r e g são os campos dele.
 # Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
 # CONTAR NUNCA ATRAPALHA A AULA: grava numa fila à parte, em ordem; se a nuvem ou o crachá falhar, diz uma vez e a aula segue igual.
-import json, queue, re, threading, time, urllib.request
+import json, os, queue, re, threading, time, urllib.request
 
 LUGAR = 'escola/agora'
 TETO = 200   # letras por texto (a regra da nuvem recusa mais)
@@ -31,17 +34,34 @@ def do_gabarito(gabarito, de):
     return _texto(' · '.join(_texto(de.get(k)) for k, v in (gabarito or {}).items() if v != '*' and isinstance(de, dict)))
 
 
+def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o último passo contado, no PC
+
+
 def _grava(valor):
     sys.path.insert(0, casa.central()); import ponte_stella
+    try: json.dump({k: v for k, v in valor.items() if k != 'em'}, open(_agora(), 'w', encoding='utf-8'), ensure_ascii=False)
+    except OSError: pass
     u = '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), LUGAR, ponte_stella.cracha('argus'))
     urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(valor).encode(), method='PUT', headers={'Content-Type': 'application/json'}), timeout=10).read()
 
 
-class Aula:
-    """uma aula contada ao vivo: pergunta(q) antes de perguntar · resposta(q, f, certo) depois de corrigir · fim() no fim."""
+def fecha(log=print, grava=_grava):
+    """O QUE ELA FAZIA ACABOU, PAROU OU CAIU (dono 17/12 00:48 e 15:08): o plantão chama quando um estudo termina, de qualquer jeito
+    (central/estuda._fecha e arruma) — se o último passo contado não foi o fim, conta o fim: a tela vai para o tempo livre."""
+    try: v = json.load(open(_agora(), encoding='utf-8'))
+    except (OSError, ValueError): return False
+    if v.get('fase') == 'fim': return False
+    try: grava(dict({k: x for k, x in v.items() if k in ('aula', 'faz', 'materia', 'total', 'feitas', 'certas')}, fase='fim', em={'.sv': 'timestamp'})); return True
+    except Exception as x: log('ao vivo: não consegui contar o fim ao app (%s)' % str(x)[:120]); return False
 
-    def __init__(self, materia, nome, total, log=print, grava=_grava):
-        self.e = {'aula': _texto(nome), 'materia': _texto(materia), 'total': int(total), 'feitas': 0, 'certas': 0}
+
+class Aula:
+    """o que ela faz, contado ao vivo. faz='aula': pergunta(q) antes de perguntar · resposta(q, f, certo) depois de corrigir (errou = ela
+    lê a correção) · fim() no fim. faz='prova' | 'treino' | …: passo(feitas) a cada passo (sem pergunta nem acerto por passo) · fim()."""
+
+    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula'):
+        self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0}
+        if faz == 'aula': self.e['certas'] = 0
         self.antes = None; self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
@@ -60,10 +80,12 @@ class Aula:
         if self.antes: v['antes'] = self.antes
         self.fila.put(v)
 
-    def pergunta(self, q): self._conta('pergunta', f=fala(q.get('frase')))
+    def pergunta(self, q): self.e['faz'] = 'aula'; self._conta('pergunta', f=fala(q.get('frase')))
+
+    def passo(self, feitas): self.e['feitas'] = int(feitas); self._conta('passo')
 
     def resposta(self, q, f, certo):
-        self.e['feitas'] += 1; self.e['certas'] += bool(certo)
+        self.e['feitas'] += 1; self.e['certas'] += bool(certo); self.e['faz'] = 'aula' if certo else 'correcao'   # errou: ela lê a correção (dono 16/12 22:26)
         r = do_gabarito(q.get('gabarito'), f)
         self._conta('resposta', f=fala(q.get('frase')), r=r, g=do_gabarito(q.get('gabarito'), q.get('gabarito')), c=bool(certo))
         self.antes = {'r': r, 'c': bool(certo)}

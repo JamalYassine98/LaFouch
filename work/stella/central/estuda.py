@@ -13,7 +13,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A VEZ DA PLACA (regra de 05/12: voz e cérebro revezam os 8 GB): um estudo por vez; ele só COMEÇA sem voz/gesto esperando na caixa e
 # com a placa livre (o dono jogando/vendo vídeo = placa ocupada → espera); enquanto roda, o plantão nunca espera por ele (a voz e a
 # conversa seguem) e ele roda com prioridade baixa no Windows. "Stella, para os estudos" (conversa) / acao 'para_estudos' = para na hora.
-import os, json, time, glob, shutil, subprocess, re
+import os, json, time, glob, shutil, subprocess, re, threading
 
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 COPIAS = os.path.join(os.path.expanduser('~'), '.stella', 'estudos')
@@ -126,6 +126,17 @@ def _fecha(pid, e, estado=None):
     reg = os.path.join(e['CX'], 'estudos', 'registro.jsonl'); os.makedirs(os.path.dirname(reg), exist_ok=True)
     with open(reg, 'a', encoding='utf-8') as f:
         f.write(json.dumps({k: info.get(k) for k in ('id', 'quem', 'porque', 'script', 'commit', 'comeco', 'fim', 'minutos', 'estado')}, ensure_ascii=False) + '\n')
+    _conta_o_fim()
+
+
+def _conta_o_fim():
+    """TODO ESTUDO QUE TERMINA — pronto, parado ou caído — diz à tela que acabou (dono 17/12 00:48: "quando a aula é parada ela devia
+    justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
+    o plantão não espera a nuvem."""
+    def vai():
+        try: sys.path.insert(0, casa.escola()); import ao_vivo; ao_vivo.fecha()
+        except Exception: pass
+    threading.Thread(target=vai, daemon=True).start()
 
 
 def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
@@ -214,4 +225,4 @@ def arruma(CX, pasta=COPIAS):
         try: v = json.load(open(j, encoding='utf-8'))
         except Exception: continue
         if v.get('estado') == 'rodando' and v.get('id') not in _RODANDO:
-            v.update({'estado': 'erro', 'motivo': 'o plantão religou no meio do estudo', 'fim': _agora()}); _grava(CX, v['id'], v)
+            v.update({'estado': 'erro', 'motivo': 'o plantão religou no meio do estudo', 'fim': _agora()}); _grava(CX, v['id'], v); _conta_o_fim()
