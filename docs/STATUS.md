@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | biblioteca de palavras, parte 2: juntar as gêmeas na colheita | work/stella/escola/intelecto/colheita, work/stella/escola/supergerar.py |
 
 ## Fila
 

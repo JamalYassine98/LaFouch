@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "biblioteca de palavras, parte 2: juntar as gêmeas na colheita",
+ "arquivos": [
+  "work/stella/escola/intelecto/colheita",
+  "work/stella/escola/supergerar.py"
+ ],
  "ultimas": [
   {
    "t": 1797547598.1309242,
@@ -44,7 +47,7 @@
    "r": "IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono"
   }
  ],
- "leu": 1797547551.2387073,
+ "leu": 1797547714.9592278,
  "bateria": {
   "C": 0,
   "N": null,
