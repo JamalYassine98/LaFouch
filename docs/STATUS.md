@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o boletim lê as pastas das matérias (matéria nova entra sozinha; dono 17/12 17:58) | work/stella/escola/ao_vivo.py |
 
 ## Fila
 

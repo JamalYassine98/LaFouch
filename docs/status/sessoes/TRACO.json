@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o boletim lê as pastas das matérias (matéria nova entra sozinha; dono 17/12 17:58)",
+ "arquivos": [
+  "work/stella/escola/ao_vivo.py"
+ ],
  "ultimas": [
   {
    "t": 1797540692.021206,
@@ -44,7 +46,7 @@
    "r": "o circuito atualizado com o catálogo da memória"
   }
  ],
- "leu": 1797540313.6723344,
+ "leu": 1797541109.295001,
  "bateria": {
   "C": 0,
   "N": null,
