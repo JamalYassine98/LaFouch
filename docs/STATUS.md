@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | aplicar os planos da biblioteca: juntar os estudos repetidos, terminar a leitura, conferir o circuito | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 

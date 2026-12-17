@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "aplicar os planos da biblioteca: juntar os estudos repetidos, terminar a leitura, conferir o circuito",
+ "arquivos": [
+  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
+ ],
  "ultimas": [
   {
    "t": 1797521342.9041674,
@@ -44,7 +46,7 @@
    "r": "noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC"
   }
  ],
- "leu": 1797503123.2395396,
+ "leu": 1797521588.9785478,
  "bateria": {
   "C": 0,
   "N": null,
