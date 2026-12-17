@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a busca pelo endereço numa leitura só (dono 13:19 Concordo) | work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py |
+| TRACO | a biblioteca guia na hora: o catálogo (o menor) feito da memória traz as candidatas, o maior lê uma vez (dono 14:06) | work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/modelo.py, work/stella/escola/treina.py, work/stella/cerebro/ciclo.py |
 
 ## Fila
 

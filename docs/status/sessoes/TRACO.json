@@ -1,9 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a busca pelo endereço numa leitura só (dono 13:19 Concordo)",
+ "agora": "a biblioteca guia na hora: o catálogo (o menor) feito da memória traz as candidatas, o maior lê uma vez (dono 14:06)",
  "arquivos": [
   "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py"
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/modelo.py",
+  "work/stella/escola/treina.py",
+  "work/stella/cerebro/ciclo.py"
  ],
  "ultimas": [
   {
@@ -47,7 +50,7 @@
    "r": "a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono"
   }
  ],
- "leu": 1797524099.3494663,
+ "leu": 1797527210.6751344,
  "bateria": {
   "C": 0,
   "N": null,
