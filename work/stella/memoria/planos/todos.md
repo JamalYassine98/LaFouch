@@ -110,3 +110,4 @@
 
 ## a mega colheita
 - [ideia] proposta (17/12/2026 19:30 · dono) “Proponho uma mega colheita, uma ainda maior que as 100 mil frases que ela possui, para todos os oficios, lembra do nosso plano?”
+- [ideia] proposta (17/12/2026 19:32 · dono) “Calma, aqui é onde esta um problema: Não faz SENTIDO as fichas se repetirem / Hoy quiero comer algo rico / Hoy quiero tomar algo refrescante / Eu acho que da para ser mais eficiente, e assim evitar repetições, os dois são importantes e tem significados diferentes, mas tem palavras repetidas”
