@@ -493,9 +493,10 @@ MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None} 
 
 
 def treino_do_lora():
-    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia)? Só com ele o maior sai da placa."""
+    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia) ou a NOTA dele (nota: liga um segundo servidor com o LoRA da
+    escola)? Só com eles o maior sai da placa."""
     script, args = E.o_que_roda()
-    return bool(script and script.endswith('escola/lora.py') and args[:1] in (['treina'], ['vigia']))
+    return bool(script and script.endswith('escola/lora.py') and args[:1] in (['treina'], ['vigia'], ['nota']))
 
 
 def camadas_do_maior(maior, treinando, usado_ha):

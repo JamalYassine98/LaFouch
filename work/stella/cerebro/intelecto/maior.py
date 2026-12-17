@@ -94,25 +94,26 @@ def falta(porta=PORTA):
     return sorted(set(loras()) - set(carregados(porta)))
 
 
-def liga(porta=PORTA, camadas=INTEIRO):
+def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
-    na placa). O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
+    na placa). escola = {a matéria: o arquivo} de LoRAs que ainda estão na ESCOLA (a medida da nota deles, antes de o dono os aprovar para
+    o cérebro): carregados ao lado dos que valem, só neste servidor. O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
-    L = [x for p in loras().values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados e desligados (cada pedido liga o dele)
+    L = [x for p in dict(loras(), **(escola or {})).values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados e desligados (cada pedido liga o dele)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
     return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida
 
 
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA, camadas=INTEIRO):
+def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
     """O MAIOR PARA UM TRABALHO (a aula, a medida): entrega o anota de usa(). Usa o servidor que já está ligado nesta porta e deixa como achou;
-    sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` só vale para quem liga: não muda um já ligado."""
+    sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` e `escola` (liga) só valem para quem liga: não mudam um já ligado."""
     if vivo(porta):
         log('o maior já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield usa(porta); return
-    antes = placa(); srv, saida = liga(porta, camadas)
+    antes = placa(); srv, saida = liga(porta, camadas, escola)
     try:
         fim = time.time() + 240
         while not vivo(porta):   # o modelo carregando na placa

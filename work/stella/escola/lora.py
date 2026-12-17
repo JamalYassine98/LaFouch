@@ -19,6 +19,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Uso (o python da matéria intelecto no PC; pedido "estuda"):
 #   lora.py rotula <matéria>            (só as matérias de aula com correção)
 #   lora.py vigia <matéria> [opções]    (o treino de verdade: se cair, abre de novo e retoma)
+#   lora.py nota <matéria>              (a NOTA de verdade: as perguntas da prova guardada, sem e com o LoRA treinado; fica na escola)
 #   lora.py treina <matéria> [--saida DIR] [--max-passos K] [--avalia N] [--n-prova N] [--salva-min M] [--volta-seg S] [--so-mede]
 import os, json, time, math, gc, glob, random, argparse, subprocess
 sys.path[:0] = [casa.cerebro(), casa.escola()]
@@ -206,6 +207,37 @@ def rotula(a):
         ac = lambda L: sum(_decisao(q['resposta']) == q['gabarito']['numero'] for q in L)
         log('NOTA ANTES DO TREINO (%s, com o livro): %d de %d certas (%.1f%%) · a situação estava na lista: %d de %d · não estava: %d de %d · sem o que aproveitar: %d' % (
             p, ac(R), len(R), 100.0 * ac(R) / max(1, len(R)), ac(c('achou')), len(c('achou')), ac(c('nenhuma')), len(c('nenhuma')), sum(_alvo_situacao(q, q['resposta']) is None for q in R)))
+
+
+def nota(a):
+    """A NOTA DE VERDADE do LoRA treinado (o melhor ponto, SAIDA/treino/melhor), ainda na escola: as perguntas da prova guardada (as que o treino
+    nunca viu) respondidas duas vezes pelo MESMO servidor, com o livro e o formulário da aula (como na conversa) — SEM o LoRA e COM ele. Conta
+    as certas de cada vez e o que mudou: as que ela passou a acertar (aprendeu) e as que deixou de acertar (esqueceu). Liga um servidor só
+    para isto, numa porta ao lado (o da conversa não é mexido nem carrega este LoRA), e o desliga ao sair."""
+    from intelecto import maior
+    log = Log(os.path.join(a.saida, 'nota.log')); melhor = os.path.join(a.saida, 'melhor'); gg = os.path.join(a.saida, MATERIA + '.gguf')
+    if not os.path.exists(gg) or os.path.getmtime(gg) < os.path.getmtime(os.path.join(melhor, 'adapter_model.safetensors')):
+        r = subprocess.run([sys.executable, casa.pc_ferramenta('intelecto', 'llama-cpp', 'convert_lora_to_gguf.py'), '--base', GEMMA, '--outfile', gg, '--outtype', 'f16', melhor], capture_output=True, text=True)
+        log('o LoRA virou .gguf (%s): código %s\n%s' % (gg, r.returncode, (r.stdout + r.stderr)[-1500:]))
+        if r.returncode or not os.path.exists(gg): sys.exit('não consegui converter o LoRA')
+    Q = [json.loads(l) for l in open(_rotulos('prova'), encoding='utf-8')]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
+    R = {'sem': [], 'com': []}
+    with maior.ligado(log, porta=maior.PORTA + 1, escola={MATERIA: gg}) as anota:
+        c = maior.carregados(maior.PORTA + 1); log('LoRAs neste servidor: %s' % c)
+        if MATERIA not in c: sys.exit('o servidor não carregou o LoRA da matéria')
+        for vez, lora in (('sem', None), ('com', MATERIA)):
+            t = time.time()
+            for k, q in enumerate(Q):
+                f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=lora); R[vez].append(dict(resposta=f, s=seg, certo=_decisao(f) == q['gabarito']['numero']))
+                if (k + 1) % 100 == 0: log('%s o LoRA: %d de %d · certas %d' % (vez, k + 1, len(Q), sum(x['certo'] for x in R[vez])))
+            log('%s o LoRA: %d perguntas em %.0f s' % (vez, len(Q), time.time() - t))
+    json.dump([dict(frase=q['frase'], gabarito=q['gabarito'], pedido=q['pedido'], sem=R['sem'][i], com=R['com'][i]) for i, q in enumerate(Q)], open(os.path.join(a.saida, 'nota.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    def conta(vez, tipo=None): L = [R[vez][i]['certo'] for i, q in enumerate(Q) if tipo in (None, q['pedido'])]; return '%d de %d' % (sum(L), len(L))
+    for vez in ('sem', 'com'): log('NOTA %s o LoRA: %s certas · a situação estava na lista: %s · não estava: %s · ilegíveis %d · mediana %.2f s' % (
+        vez.upper(), conta(vez), conta(vez, 'achou'), conta(vez, 'nenhuma'), sum('ilegivel' in x['resposta'] for x in R[vez]), sorted(x['s'] for x in R[vez])[len(Q) // 2]))
+    log('O QUE MUDOU: passou a acertar %d · deixou de acertar %d · respostas iguais %d de %d' % (
+        sum(c['certo'] and not s_['certo'] for s_, c in zip(R['sem'], R['com'])), sum(s_['certo'] and not c['certo'] for s_, c in zip(R['sem'], R['com'])),
+        sum(s_['resposta'] == c['resposta'] for s_, c in zip(R['sem'], R['com'])), len(Q)))
 
 
 def dados(tok, log):
@@ -532,7 +564,7 @@ def vigia(cmd, log):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia')); ap.add_argument('materia')
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('rotula', 'treina', 'vigia', 'nota')); ap.add_argument('materia')
     ap.add_argument('--saida'); ap.add_argument('--log'); ap.add_argument('--max-passos', type=int, default=10 ** 9)
     ap.add_argument('--avalia', type=int, default=25); ap.add_argument('--n-prova', type=int, default=400)
     ap.add_argument('--salva-min', type=float, default=5); ap.add_argument('--volta-seg', type=int, default=60)
@@ -541,5 +573,6 @@ if __name__ == '__main__':
     a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'treino')
     if a.cmd == 'rotula': rotula(a)
     if a.cmd == 'treina': treina(a)
+    if a.cmd == 'nota': nota(a)
     if a.cmd == 'vigia':     # o jeito de rodar o treino de verdade: cai -> abre de novo -> retoma
         os.makedirs(a.saida, exist_ok=True); vigia([sys.executable, os.path.abspath(__file__), 'treina', a.materia] + sys.argv[3:], Log(os.path.join(a.saida, 'vigia.log')))
