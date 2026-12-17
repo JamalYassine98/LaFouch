@@ -298,7 +298,7 @@
 - **stella-entender-o-cliente** — APROVADO (ESBOCO) — dono 10/12 09:05: a busca não pode depender de palavra escrita igual (o 'tá' do dono: 'exemplo PERFEITO de como o atendimento da Lulinet pode facilmente ser quebrado'); FAZENDO o passo 1
 - **stella-limpeza-conhecimento** — FAZENDO (ESBOCO) — passo 1 feito; o livro dos vereditos FICA (dono 10/12 10:18: 'vai ser útil pro futuro, vai ser nossa ferramenta para construirmos o app; agora estamos construindo o Argus porque ele precisa dessa inteligência e eficiência')
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
-- **stella-quadro-boletim** — esboço pronto — esperando o dono (17/12 17:3x): a resposta dela no quadro e o boletim embaixo
+- **stella-quadro-boletim** — v739 publicado no Teste (17/12) — falta o celular do dono
 - **stella-raciocinio** — FAZENDO (ESBOCO) — 1 prova ✓ · 2 pensar e conferir = exercício (ramo, esperando a nota da PC) · estudo automático APROVADO 07/12 (PC em passos pequenos + sobra do Groq) · 3 a ata ✓ no cérebro (tela na APP)
 - **stella-seis-robos** — APROVADO (ESBOCO) — dono 10/12 11:05: o plano dos seis robôs; o texto inteiro está na lista viva (docs/FALTA-APROVAR-15-11.md, 10/12/2026 11:05)
 - **stella-um-argus-so** — APROVADO (ESBOCO) — dono 10/12 08:51: UM Argus que vive no PC e na nuvem; PC ligado = mais forte, desligado = continua normal
