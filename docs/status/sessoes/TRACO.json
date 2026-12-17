@@ -1,15 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "IMPLEMENTAR o aprovado 17/12 17:44: a resposta no quadro e o boletim (app v739 + escola + regra da nuvem)",
- "arquivos": [
-  "work/stella/escola/ao_vivo.py",
-  "work/stella/escola/lora.py",
-  "work/stella/escola/treina.py",
-  "tools/regras-teste.py",
-  "src/familias/stella-agora.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797540692.021206,
+   "r": "IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono"
+  },
   {
    "t": 1797538579.4612877,
    "r": "a experiência do 'não é' (lora.py nao_e, 500 perguntas, sem treino, nada na memória) rodando no PC: lora-nao-e-1217"
@@ -45,10 +42,6 @@
   {
    "t": 1797528312.3005185,
    "r": "o circuito atualizado com o catálogo da memória"
-  },
-  {
-   "t": 1797527887.6744711,
-   "r": "a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono"
   }
  ],
  "leu": 1797540313.6723344,
