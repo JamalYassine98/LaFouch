@@ -1922,15 +1922,15 @@
   // que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ (o campo `faz` de escola/agora) e a tela só mostra — ST_FAZ: o que ela faz → a cena
   // e a frase. Nada sendo feito (ou acabou, parou, caiu: o plantão do PC diz) = a cena livre, sorteada quando a tela abre e quando acaba;
   // PC desligado = dormindo. Aula, prova, treino, recuperação ou o que vier: só precisa dizer o nome — a tela não muda.
-  // Cada cena: o que ela faz no tempo livre · o robô que ela usa · onde a câmera aponta.
+  // Cada cena: o que ela faz no tempo livre · o robô que ela usa. A câmera mostra o QUARTO INTEIRO (dono 17/12 15:28), o vídeo sem recorte.
   // OS DADOS CHEGAM AO VIVO, sem relógio (o canal da presença, vivoAbre em 89-notificacoes), só com a Central aberta:
   //   escola/agora        o que ela faz agora, contado por quem faz (work/stella/escola/ao_vivo.py): faz · o passo (pergunta · resposta) · fim
   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
   // S.stella = {pc: null (sem notícia) | true | false, livre, estudo: {aula, faz, total, feitas, certas, fase, letras, linhas: [{i, f, r, g, c}]}}
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
-  var ST_CENAS = { anotando: ['anotando a aula', 'lulinet', 'mesa'], olhando: ['lendo a correção', 'argus', 'mesa'], calculadora: ['fazendo as contas', 'titan', 'mesa'],
-    rezando: ['rezando', 'elia', 'janela'], biblia: ['lendo a Bíblia', 'elia', 'mesa'], lendo: ['lendo um livro', 'lulinet', 'janela'], desenhando: ['desenhando', 'semp', 'mesa'],
-    planta: ['regando a planta', 'laulinet', 'mesa'], estrelas: ['olhando as estrelas', '', 'janela'], dormindo: ['dormindo', '', 'cama'] };
+  var ST_CENAS = { anotando: ['anotando a aula', 'lulinet'], olhando: ['lendo a correção', 'argus'], calculadora: ['fazendo as contas', 'titan'],
+    rezando: ['rezando', 'elia'], biblia: ['lendo a Bíblia', 'elia'], lendo: ['lendo um livro', 'lulinet'], desenhando: ['desenhando', 'semp'],
+    planta: ['regando a planta', 'laulinet'], estrelas: ['olhando as estrelas', ''], dormindo: ['dormindo', ''] };
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
   var ST_LIVRES = ['rezando', 'biblia', 'lendo', 'desenhando', 'planta', 'estrelas'], ST_VIVO = { aula: null, pc: null, letra: 0 };
@@ -1965,7 +1965,6 @@
     var palco = z.querySelector('.stPalco'), v = palco.querySelector('video[data-cena="' + cena + '"]');
     var troca = function () {
       if (z._cena !== cena || !v.parentNode) return;   // já pediram outra cena, ou a tela fechou
-      z.querySelector('.stCam').className = 'stCam ' + ST_CENAS[cena][2];
       [].forEach.call(palco.querySelectorAll('video'), function (x) { x.classList.toggle('on', x === v); if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); });
     };
     if (!v) {
@@ -3113,9 +3112,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 737;
+  var APP_BUILD = 738;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.41'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.42'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
