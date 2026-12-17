@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a aula nova da situação (a correção com o porquê): rodar e contar as 57",
- "arquivos": [
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797549787.3263817,
+   "r": "Aula nova da situação rodando no PC desde 20:21 (as mesmas lições, só a correção muda); depois a nota e a contagem das 57"
+  },
   {
    "t": 1797549250.0900242,
    "r": "Medido no PC: o catálogo acha a ficha em 96% (palavras 70%); a prova da lista com a régua certa: pura 860 × com o treino 815"
@@ -40,10 +42,6 @@
   {
    "t": 1797547117.7960994,
    "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
-  },
-  {
-   "t": 1797546235.9474142,
-   "r": "A correção da aula da situação passou a ensinar o porquê (lora._alvo_situacao); a aula ainda não rodou — espera o dono"
   }
  ],
  "leu": 1797549560.4233682,
