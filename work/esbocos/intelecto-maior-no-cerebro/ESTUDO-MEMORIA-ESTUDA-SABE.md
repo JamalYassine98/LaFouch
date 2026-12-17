@@ -172,3 +172,34 @@ O QUE NÃO ESTÁ FEITO / NÃO CONFERIDO
 - As famílias deste exemplo foram separadas à mão pelo TRACO, só para o esboço; de verdade, uma ferramenta + o Intelecto separam e alguém confere.
 - "Com quem combina" tirado das frases da memória: ideia, ainda não medida.
 - Não medido: se a conversa fica mais rápida ou mais lenta; quanto a memória inteira encolhe (só este grupo foi contado).
+
+## BIBLIOTECA DE PALAVRAS · PARTE 2: AS GÊMEAS DA COLHEITA, AGRUPADAS (17/12 20:00 — só leitura, nada apagado; esperando o dono)
+
+Medido na colheita (frase igual, mesma língua, mesmo para quem, duas situações que o mesmo robô vê): 1.059 pares de situações dividem
+907 frases. 938 pares dividem UMA frase só · 90 dividem duas · 31 dividem 3 ou mais. Lidos um a um os 47 pares fortes (3+ frases
+iguais, ou 30%+ da menor). Três tipos, cada um com o seu jeito natural:
+
+A · A MESMA COISA DUAS VEZES → juntar numa só (12 assuntos, em pt e es):
+ 1 despedida: todos/cliente-se-despede × todos/despedir-tchau (+ lulinet/cliente-diz-tchau-simples · laulinet/diz-ate-a-proxima)
+ 2 falar com uma pessoa: todos/cliente-quer-falar-com-gente × todos/falar-com-uma-pessoa × todos/cliente-pede-um-humano (+ lulinet/cliente-pede-falar-com-pessoa)
+ 3 todos/robo-e-amigo-do-dono × todos/robo-me-considera-amigo
+ 4 todos/robo-cliente-pode-confiar × todos/robo-e-confiavel
+ 5 todos/agradece-pelo-atendimento × todos/grato-pela-ajuda
+ 6 todos/estou-de-volta × todos/voltei
+ 7 todos/pedir-para-esperar × todos/pedir-um-momento
+ 8 lulinet/cliente-chega-so-olhando × lulinet/cliente-so-olhando
+ 9 lulinet/cliente-pergunta-o-que-ela-faz × lulinet/duvida-o-que-voce-faz
+10 lulinet/cliente-pergunta-se-esta-atendendo × lulinet/cliente-pergunta-se-tem-alguem-ai
+11 lulinet/cliente-chega-pela-segunda-vez-no-dia × todos/cliente-volta-e-cumprimenta-de-novo
+12 argus/dono-nao-entendeu-o-aviso × todos/nao-entendi-o-aviso
+   (robô × todos: pela visão do dono de 17/12 12:19 — uma biblioteca só, os robôs são papéis — fica UM livro; o jeito de responder do robô fica dentro dele)
+
+B · DIFERENTES DE VERDADE, A FRASE É QUE NÃO DECIDE → ficam as duas; a frase é marcada "serve às duas" (a escola aceita qualquer uma
+    como certa; na conversa o contexto decide ou ela pergunta): dia-das-maes-esquecido × dia-dos-pais-esquecido ("rápido esqueci a data") ·
+    duvida-por-que-nao-entra-na-conta × esqueceu-a-senha · alergia-a-certos-materiais × nariz-sensivel · e os 938 pares de uma frase só
+    (ex.: "gracias por la paciencia" em dono-agradece-a-paciencia × obrigado-por-esperar × agradecer-a-ajuda-nas-contas).
+
+C · FRASE NO LUGAR ERRADO → tirar a frase de lá: as situações so-numeros · so-simbolos · so-o-nome-do-robo · cliente-manda-so-um-emoji ·
+    some-no-meio têm "oi" / "hola" / "olha" como jeito de dizer (são situações de mensagem SEM palavra); o "oi" é de cliente-diz-so-oi.
+
+Qualquer mudança na colheita ou na memória: só com o backup da regra 8 e a palavra do dono.
