@@ -41,7 +41,43 @@ trabalho ficam fora do intelecto até a "aula das ordens"; só a conversa do DON
 mesma lição não entra duas vezes; o fato fica num lugar e é apontado. **Longe:** quase tudo o que está lá é situação de conversa da colheita;
 o repasse é o robô filtrando pela etiqueta (não a Stella entregando); não há a "primeira decisão" convívio × trabalho pelo sentido.
 
-## 2. Ainda NÃO lido nesta leitura (a ler, na ordem)
-memoria/conversa.py (93) · memoria/camadas.py (74) · memoria/estudo.py · memoria/guarda.py (a porta da nuvem) · cerebro/intelecto/maior.py (as três
+## 2. memoria/conversa.py (93) e memoria/camadas.py (74) — LIDOS INTEIROS
+- **conversa.py — a gaveta CONVERSAS**: cada conversa do dono com um robô fica no cérebro da STELLA (stellaMemoria/<robô>), não no robô
+  ("o cérebro é dela, o Argus é só um pedaço", dono 07/12): uma linha por fala {em, robo, lugar, de, texto}; a fala do robô leva O CASO
+  (tela, ação, resultado, degrau, gaveta, veredito, porque…). O que foi dito num lugar (Reunião, escritório, Mesa) o robô sabe nos outros.
+- **camadas.py — a memória em camadas que nunca perde** (das sessões/projeto, não da conversa): o BRUTO fica inteiro; os resumos têm link
+  para a linha do bruto; **um resumo novo só entra se guardar TODOS os fatos que o anterior guardava** (`aceita`: a "prova da memória").
+  → a regra "só entra se não esqueceu" JÁ EXISTE no projeto, para os resumos.
+
+## 3. memoria/estudo.py — LIDO INTEIRO (454 linhas): O ESTUDO DA MEMÓRIA
+O cabeçalho já diz a visão do dono (08/12): "o estudo é DELA; os robôs são as ÁREAS dela… a STELLA é o cérebro".
+- **A fila do que ela NÃO sabe nasce SOZINHA das conversas** (`lista`): o dono disse que foi ruim ou misto · ela respondeu a mesma coisa duas
+  vezes · disse "não sei" · a conferência estranhou um fato · o intelecto hesitou entre duas fichas. Cada caso entra uma vez. (A ESCOLA SE
+  ENCARREGAR, sem o veredito do dono, já tem aqui 4 dos 5 sinais.)
+- **Um item por vez**, o de maior prioridade; rodízio das áreas; o dono chamou → para na hora; a escada escolhe o motor; os pagos só com o sim dele.
+- **Como estuda uma REGRA** (`faz`): junta as FONTES de dentro (o índice da memória: saber e história; as lições e os casos) → o motor responde
+  3 VEZES; só vale se as 3 disserem a mesma coisa E o trecho citado existir nas fontes (sem fonte = invenção, cai) → vira lição.
+  · **A LIÇÃO NOVA APRIMORA A VELHA** (dono 07/12: "aprimorar o conhecimento, e remover informações incorretas"): a parecida da mesma área é
+    JUNTADA numa só (o que a velha tinha de certo + o novo); a velha sai de uso mas fica guardada ('aprimorada'). A do DONO nunca é trocada.
+  · **O EXAME — A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR**: a nota da prova da área antes × depois (e das áreas que ela TOCA); piorou →
+    a lição SAI e a velha VOLTA; 3 quedas → fica para o dono. Área sem prova → a lição fica PENDENTE para o dono.
+  · **"Mudou"**: só aquele assunto é reaprendido; o resto da memória não é tocado.
+- **Como estuda uma FRASE** (`faz_frase`): jeitos + respostas, com a trava do fato; entra pela porta única (`aprende.colhe`).
+- **A dúvida do intelecto** (`faz_escolha`): "é a X ou a Y?" respondida 3 vezes; volta ao intelecto como aula (`ensina_gaveta`: É desta, NÃO É daquela).
+- **Só existe a prova de raciocínio do Argus** (`exame_area`): as outras áreas não têm prova → tudo delas fica pendente.
+
+## 4. O QUE O ESTUDO MUDA NA CONVERSA COM O DONO (17/12)
+**Para o CONHECIMENTO, a visão dele já está desenhada e em parte construída na memória:** uma Stella só com áreas (ofícios); o assunto (a
+ficha) que cresce; a lição nova que se JUNTA à velha em vez de repetir; o fato num lugar só, apontado; a entrada com exame (não entra se
+piorar; volta atrás sozinha); a lista do que ela não sabe nascendo das conversas; o reaprender só do assunto que mudou; a lição do dono manda.
+**O que NÃO está funcionando / não existe:**
+1. Quase não roda: 41 lições aprovadas + 11 provadas contra 97.425 colhidas; 3.964 dúvidas paradas na fila; só o Argus tem prova de área.
+2. A colheita (situações de conversa) entrou em massa por FORA desse cuidado: vale só como resposta pronta, sem exame.
+3. A ESCOLA (o treino, o LoRA) não segue as regras que a memória já tem (juntar em vez de repetir; só entra se não piorar; voltar atrás).
+4. A busca é por palavras; não há a primeira decisão convívio × trabalho; categoria e grupo só o Claude dá.
+5. O repasse é o robô filtrando a etiqueta; a "parede" para quem atende o público é esse filtro (`_de_quem`, `_para`).
+
+## 5. Ainda NÃO lido nesta leitura (a ler, na ordem)
+guarda.py (a porta da nuvem) · cerebro/intelecto/maior.py (as três
 leituras) · central/vigia.py (atende) · central/ponte_stella.py (quem fala) · cerebro/ciclo.py · escola/treina.py (a aula) · memoria/conhecimentos/*.md
 (os livros que existem) · a tela da Stella no app · as decisões do dono de 11–14/12 sobre a divisão da memória.
