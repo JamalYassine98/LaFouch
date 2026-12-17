@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo: como a memória guarda o Estuda e o Sabe hoje (para o estudo do LoRA ler de lá) | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 

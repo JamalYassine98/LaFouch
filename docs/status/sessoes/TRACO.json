@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo: como a memória guarda o Estuda e o Sabe hoje (para o estudo do LoRA ler de lá)",
+ "arquivos": [
+  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
+ ],
  "ultimas": [
   {
    "t": 1797474383.235964,
@@ -44,7 +46,7 @@
    "r": "Escola: situação rodada 2 (79→92 com flex+caderno+pistas, lido), língua real 100 novas (corretor 89/7/4, minha leitura ~91%), corretor sem emenda (hífen), contexto 01/02 sem gabarito possível na colheita (para sem inventar)"
   }
  ],
- "leu": 1797473078.1956327,
+ "leu": 1797475811.0118344,
  "bateria": {
   "C": 0,
   "N": null,
