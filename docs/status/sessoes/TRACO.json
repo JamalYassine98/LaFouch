@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "medida: um Gemma só na placa para atender e estudar (velocidade, formulário, nota)",
+ "arquivos": [
+  "work/stella/escola/mede_um_intelecto.py"
+ ],
  "ultimas": [
   {
    "t": 1797476706.778015,
@@ -44,7 +46,7 @@
    "r": "estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono"
   }
  ],
- "leu": 1797476637.1910672,
+ "leu": 1797477280.3763707,
  "bateria": {
   "C": 0,
   "N": null,

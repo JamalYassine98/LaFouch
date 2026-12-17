@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | medida: um Gemma só na placa para atender e estudar (velocidade, formulário, nota) | work/stella/escola/mede_um_intelecto.py |
 
 ## Fila
 
