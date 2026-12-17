@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço da biblioteca de palavras",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797547147.398172,
+   "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
+  },
   {
    "t": 1797547117.7960994,
    "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797536106.9224143,
    "r": "a prova passa a contar cada pergunta ao quadro da Central Stella (vale na próxima prova); falta ver no celular do dono"
-  },
-  {
-   "t": 1797535946.876326,
-   "r": "lora.py nota ganhou --livro fechado; a prova de 300 de livro fechado roda no PC (lora-nota-fechado-1217) para medir a causa do esquecimento"
   }
  ],
  "leu": 1797547071.9353094,
