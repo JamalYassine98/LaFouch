@@ -158,7 +158,7 @@ def ligado():
         regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); G = {}
         if m is None: _, m = carrega(pasta, 'cpu')
         for lg in regua:
-            z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); G[lg] = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
+            with np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)) as z: G[lg] = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}   # fechado: quem refaz o catálogo precisa trocar o arquivo
         _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua}
     except Exception as e: _VIVO['erro'] = '%s: %s' % (type(e).__name__, e); return None
     return _VIVO['intelecto']

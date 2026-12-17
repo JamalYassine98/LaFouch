@@ -674,7 +674,7 @@ def refaz_gavetas(pasta=None, log=print, ligado=None):
     pasta = pasta or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
     antes = {}
     for f in glob.glob(os.path.join(pasta, 'gavetas-*.npz')):
-        z = np.load(f); antes[os.path.basename(f)[len('gavetas-'):-len('.npz')]] = {k: z[k] for k in z.files}
+        with np.load(f) as z: antes[os.path.basename(f)[len('gavetas-'):-len('.npz')]] = {k: z[k] for k in z.files}   # fechado: o arquivo aberto não deixa trocar (Windows)
     m = ligado['m'] if ligado else intelecto.carrega(pasta)[1]
     G = todas_gavetas(m, antes); R = {lg: (len(V['nomes']), V['mudaram']) for lg, V in G.items()}
     if any(V['mudaram'] or len(V['nomes']) != len((antes.get(lg) or {}).get('nomes', ())) for lg, V in G.items()): grava_gavetas(pasta, G)
