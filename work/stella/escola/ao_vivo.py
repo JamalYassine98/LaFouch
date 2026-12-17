@@ -56,12 +56,12 @@ def fecha(log=print, grava=_grava):
 
 
 class Aula:
-    """o que ela faz, contado ao vivo. faz='aula': pergunta(q) antes de perguntar · resposta(q, f, certo) depois de corrigir (errou = ela
-    lê a correção) · fim() no fim. faz='prova' | 'treino' | …: passo(feitas) a cada passo (sem pergunta nem acerto por passo) · fim()."""
+    """o que ela faz, contado ao vivo. Com perguntas (faz='aula' | 'prova' | …): pergunta(q) antes de perguntar · resposta(q, f, certo) depois
+    de corrigir — o quadro escreve a pergunta de verdade (dono 17/12 16:34: na prova "o quadro não atualiza"); na AULA, errou = ela lê a
+    correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
 
     def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula'):
-        self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0}
-        if faz == 'aula': self.e['certas'] = 0
+        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0}
         self.antes = None; self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
@@ -80,12 +80,13 @@ class Aula:
         if self.antes: v['antes'] = self.antes
         self.fila.put(v)
 
-    def pergunta(self, q): self.e['faz'] = 'aula'; self._conta('pergunta', f=fala(q.get('frase')))
+    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', f=fala(q.get('frase')))
 
     def passo(self, feitas): self.e['feitas'] = int(feitas); self._conta('passo')
 
     def resposta(self, q, f, certo):
-        self.e['feitas'] += 1; self.e['certas'] += bool(certo); self.e['faz'] = 'aula' if certo else 'correcao'   # errou: ela lê a correção (dono 16/12 22:26)
+        self.e['feitas'] += 1; self.e['certas'] = self.e.get('certas', 0) + bool(certo)
+        self.e['faz'] = 'correcao' if self.faz == 'aula' and not certo else self.faz   # na aula, errou: ela lê a correção (dono 16/12 22:26)
         r = do_gabarito(q.get('gabarito'), f)
         self._conta('resposta', f=fala(q.get('frase')), r=r, g=do_gabarito(q.get('gabarito'), q.get('gabarito')), c=bool(certo))
         self.antes = {'r': r, 'c': bool(certo)}

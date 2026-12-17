@@ -227,14 +227,15 @@ def nota(a):
     if a.livro == 'fechado': livro = _aula()['pedido']
     log('==== a nota do LoRA nas perguntas de: %s (%d), livro %s%s' % (a.parte, len(Q), a.livro, ' — A LISTA DO QUE ELA ESTUDOU: o que ela já acertava tem de continuar certo (dono 17/12 14:34: a memória guarda o que ela sabe; o treino novo não pode esquecer a lista)' if a.parte == 'treino' else ''))
     doses = [float(x) for x in (a.doses or '1').split(',')]; vezes = [('sem', 0.0)] + [('dose %g' % d, d) for d in doses]; R = {v: [] for v, _ in vezes}
-    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: ' + str(_aula().get('aula') or MATERIA), len(Q) * len(vezes), log, faz='prova'); feitas = 0   # a tela mostra o que ela faz (17/12)
+    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: ' + str(_aula().get('aula') or MATERIA), len(Q) * len(vezes), log, faz='prova')   # a tela mostra o que ela faz, pergunta a pergunta (17/12)
     with maior.ligado(log, porta=maior.PORTA + 1, escola={MATERIA: gg}) as anota:
         c = maior.carregados(maior.PORTA + 1); log('LoRAs neste servidor: %s' % c)
         if MATERIA not in c: sys.exit('o servidor não carregou o LoRA da matéria')
         for vez, d in vezes:
             t = time.time()
             for k, q in enumerate(Q):
-                f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); R[vez].append(dict(resposta=f, s=seg, certo=_decisao(f) == q['gabarito']['numero'])); feitas += 1; vivo.passo(feitas)
+                vivo.pergunta(q); f, seg, _n, mais = anota(livro, q['frase'], forma, 300, lora=MATERIA if d else None, dose=d); certo = _decisao(f) == q['gabarito']['numero']
+                R[vez].append(dict(resposta=f, s=seg, certo=certo)); vivo.resposta(q, dict(f, numero=_decisao(f)), certo)
             log('%s: %d perguntas em %.0f s · certas %d' % (vez, len(Q), time.time() - t, sum(x['certo'] for x in R[vez])))
     vivo.fim()
     json.dump([dict(frase=q['frase'], gabarito=q['gabarito'], pedido=q['pedido'], **{v: R[v][i] for v, _ in vezes}) for i, q in enumerate(Q)],
