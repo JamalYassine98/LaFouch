@@ -441,8 +441,11 @@ def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
 # A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
 # (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
 _VAZIAS = {'cliente','clientes','quer','diz','pede','pergunta','procura','duvida','dúvida','para','como','sobre','chega','está','esta','óculos','oculos','pedido','loja','algo','pelo','pela','antes','depois','mais'}
-def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
-    import glob, json, os
+def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True, pistas=0):
+    # pistas=N (experimento do dono 16/12 18:46, "se for pior a gente reverte"; 0 = como antes): cada candidata mostra até N JEITOS reais dela ("ex.:").
+    # As frases, os gabaritos e as listas são as MESMAS com qualquer N: as pistas têm o seu próprio sorteio (semente fixa por frase), fora do R.
+    # Anti-trapaça: a fala testada (ou jeito igual a ela) nunca vira pista, nem frase do livro ou das provas escritas; jeito de 1-2 palavras não entra.
+    import glob, json, os, unicodedata
     R = random.Random(semente); rows = []
     for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')):
         for l in open(f, encoding='utf-8'):
@@ -450,6 +453,8 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
             except Exception: continue
             if r.get('lingua') == 'pt' and r.get('para') == 'cliente' and r.get('jeitos') and r.get('assunto') and 'senhor' not in ' '.join(r.get('respostas') or []).lower(): rows.append(r)
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
+    nz = lambda s: ' '.join(re.findall(r'\w+', ''.join(ch for ch in unicodedata.normalize('NFD', re.sub(r'\{robo\}|\b(luna|lana)\b', ' ', s.lower(), flags=re.I)) if unicodedata.category(ch) != 'Mn')))   # para comparar: sem caixa, acento, pontuação nem o nome da robô
+    fora = None
     while len(saida) < n and falhas < 5000:
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
         if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3: falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
@@ -465,6 +470,18 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True):
         k = norm(corpo)
         if k in visto or k in usadas: falhas += 1; continue
         visto.add(k)
+        if pistas:   # o mesmo corpo, cada candidata com até N jeitos dela (o sorteio das pistas não mexe no R: as frases continuam as mesmas)
+            if fora is None: fora = ' %s %s ' % (nz(livro), ' | '.join(nz(p) for p in provas))
+            Rp = random.Random('%s|pistas|%d' % (semente, len(saida))); falada = nz(jeito); linhas = []
+            for i, c in enumerate(cands):
+                vistos, ok = set(), []
+                for j in c['jeitos']:
+                    t = re.sub(r'\s+', ' ', re.sub(r'\{robo\}', '', j)).strip(' ,.;:!-'); z = nz(t)
+                    if len(z.split()) < 3 or z == falada or z in vistos or ' %s ' % z in fora: continue
+                    vistos.add(z); ok.append(t)
+                ex = Rp.sample(ok, min(pistas, len(ok)))
+                linhas.append('[%d] %s — %s' % (i + 1, c['situacao'], c['assunto']) + (' — ex.: ' + '; '.join('"%s"' % t for t in ex) if ex else ''))
+            corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join(linhas)
         num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
         saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma'})
     return saida

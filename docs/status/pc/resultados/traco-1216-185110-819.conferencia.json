@@ -1,0 +1,10 @@
+{
+ "pedido": "traco-1216-185110-819",
+ "olho": "TRACO",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "contado pelo código (treina.py: 2 itens); o opus NÃO confirmou os números (15, 7002, 7005, 83, 87, 90)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}

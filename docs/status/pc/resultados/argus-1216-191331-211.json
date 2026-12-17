@@ -1,0 +1,28 @@
+{
+ "id": "argus-1216-191331-211",
+ "papel": "ARGUS",
+ "quem": "chat",
+ "commit": "046aba9d5dfd4ee118ff238ac950dd8554ccec48",
+ "ramo": "pc/argus/argus-1216-191331-211",
+ "pedido_em": "2026-12-16 19:13:31",
+ "comeco": "2026-12-16 19:13:41",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-184800-312",
+  "traco-1216-185110-819",
+  "traco-1216-190513-835",
+  "argus-1216-191331-211"
+ ],
+ "continua": "791ca424-d8bd-4b3a-9d02-323de56077d0",
+ "sessao": "continua (3 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1216-184800-312": "opus",
+  "traco-1216-185110-819": "opus",
+  "traco-1216-190513-835": "opus",
+  "argus-1216-191331-211": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
