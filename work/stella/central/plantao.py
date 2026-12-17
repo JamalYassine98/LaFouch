@@ -485,27 +485,27 @@ def por_motivo(log=print, motivos=None):
 # com o plantão pausado nem com um estudo rodando que não seja o treino do LoRA (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
 # código novo acha o mesmo de pé e segue com ele. O maior nasce com os LoRAs que valem (maior.loras); o que está de pé sem um deles é trocado
 # uma vez, com o plantão livre (sem estudo e sem trabalho do Argus) — se voltar sem ele, fica dito e segue.
-# O TAMANHO DELE NA PLACA (dono 17/12 00:43–00:45; os números: maior.INTEIRO/COMPACTO/SILENCIO): com o TREINO de um LoRA rodando e a conversa
-# calada, ele fica COMPACTO (o treino usa o máximo da placa); a conversa o usou → volta a INTEIRO (o treino percebe pela placa e se encolhe
+# ONDE ELE RODA (dono 17/12 07:20–07:25; os números: maior.INTEIRO/FORA/SILENCIO/PRAZO): com o TREINO de um LoRA rodando e a conversa
+# calada, ele fica FORA DA PLACA (roda no processador, mais devagar, e o treino usa a placa toda); a conversa o usou → volta a INTEIRO (o treino percebe pela placa e se encolhe
 # sozinho: escola/lora.py, Teto); o treino acabou → inteiro. A troca é desligar e ligar no outro tamanho (~7 s), nunca com uma conversa sendo
 # atendida nem com outro estudo rodando (a aula da escola usa este mesmo servidor). Ele nunca sai da placa.
-MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None, 'camadas': None}   # estado: a última novidade dele, que o bate() leva à caixa · camadas: o tamanho do que está de pé (None = ainda não lido)
+MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa (o tamanho do que está de pé mora em maior.DE_PE)
 
 
 def treino_do_lora():
-    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia)? Só ele divide a placa com o maior compacto."""
+    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia)? Só com ele o maior sai da placa."""
     script, args = E.o_que_roda()
     return bool(script and script.endswith('escola/lora.py') and args[:1] in (['treina'], ['vigia']))
 
 
 def camadas_do_maior(maior, treinando, usado_ha):
-    """quantas camadas o maior deve ter na placa AGORA: compacto só com o treino rodando e a conversa calada há mais que o SILENCIO"""
-    return maior.COMPACTO if treinando and usado_ha >= maior.SILENCIO else maior.INTEIRO
+    """quantas camadas o maior deve ter na placa AGORA: fora da placa só com o treino rodando e a conversa calada há mais que o SILENCIO"""
+    return maior.FORA if treinando and usado_ha >= maior.SILENCIO else maior.INTEIRO
 
 
 def _desliga_maior(maior):
     for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
-    MAIOR['proc'] = None; MAIOR['camadas'] = None
+    MAIOR['proc'] = None; maior.DE_PE['camadas'] = None
 
 
 def maior_de_pe(log=print, cada=15):
@@ -519,24 +519,24 @@ def maior_de_pe(log=print, cada=15):
         if f and MAIOR.get('trocou') != f and not (P.pausado() or E.rodando() or T._RODANDO):
             MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
             _desliga_maior(maior); return False
-        if MAIOR['camadas'] is None: MAIOR['camadas'] = maior.camadas()
+        if maior.DE_PE['camadas'] is None: maior.DE_PE['camadas'] = maior.camadas()
         treinando = treino_do_lora(); quer = camadas_do_maior(maior, treinando, maior.usado())
-        if MAIOR['camadas'] not in (None, quer) and not (P.pausado() or conversa_em_curso() or (E.rodando() and not treinando)):
-            diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('COMPACTO (%d camadas na placa: o treino do LoRA está rodando e a conversa está calada)' % quer if quer == maior.COMPACTO
+        if maior.DE_PE['camadas'] not in (None, quer) and not (P.pausado() or conversa_em_curso() or (E.rodando() and not treinando)):
+            diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('FORA DA PLACA (o treino do LoRA está rodando e a conversa está calada)' if quer == maior.FORA
                                                                                               else 'INTEIRO (%s)' % ('a conversa o usou' if treinando else 'o treino acabou')))
             _desliga_maior(maior); return False
         c = sorted(maior.carregados())
-        diz('vivo %s' % MAIOR['camadas'], 'o Intelecto maior está ligado (porta %d)%s%s%s · a placa: %s MiB' % (maior.PORTA, ' COMPACTO (%d camadas na placa)' % MAIOR['camadas'] if MAIOR['camadas'] == maior.COMPACTO else '', c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
+        diz('vivo %s' % maior.DE_PE['camadas'], 'o Intelecto maior está ligado (porta %d)%s%s%s · a placa: %s MiB' % (maior.PORTA, ' FORA DA PLACA (roda no processador)' if maior.DE_PE['camadas'] == maior.FORA else '', c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
     p = MAIOR['proc']
     if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão
         if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)
         return False
     if p: diz('caiu', 'o Intelecto maior saiu (código %s): ligo de novo' % p.poll())
     treinando = treino_do_lora()
-    if P.pausado() or (E.rodando() and not treinando): return False   # com outro estudo rodando não liga (a aula que achar a porta vazia liga o dela); com o treino do LoRA, liga no tamanho que cabe
+    if P.pausado() or (E.rodando() and not treinando): return False   # com outro estudo rodando não liga (a aula que achar a porta vazia liga o dela); com o treino do LoRA, liga fora da placa
     quer = camadas_do_maior(maior, treinando, maior.usado())
-    MAIOR['proc'], _ = maior.liga(camadas=quer); MAIOR['camadas'] = quer; MAIOR['desde'] = time.time()
-    diz('ligando %d' % quer, 'ligando o Intelecto maior%s · a placa antes: %s MiB' % (' COMPACTO (%d camadas na placa)' % quer if quer == maior.COMPACTO else '', maior.placa()))
+    MAIOR['proc'], _ = maior.liga(camadas=quer); maior.DE_PE['camadas'] = quer; MAIOR['desde'] = time.time()
+    diz('ligando %d' % quer, 'ligando o Intelecto maior%s · a placa antes: %s MiB' % (' FORA DA PLACA (roda no processador)' if quer == maior.FORA else '', maior.placa()))
     return False
 
 

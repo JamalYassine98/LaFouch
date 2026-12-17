@@ -104,3 +104,5 @@ Hoje: `lingua-real` (o do passo 5 da escola). NA CONVERSA ele ainda não é usad
 (a frase limpa sai igual? limpar antes melhora o entender?). Estudo: `work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md`.
 O TREINO de um LoRA mora na escola: `escola/lora.py` (a matéria como parâmetro; o resultado fica em `D:\LaFouch\Stella\escola\intelecto\lora\<matéria>`
 e só vem para cá, como .gguf, depois de o dono ver as notas). A prova guardada (10% das situações) é uma regra só: `supergerar._da_parte`.
+ONDE ELE RODA (dono 17/12 07:25): com o treino de um LoRA rodando e a conversa calada, o plantão o tira da placa (roda no processador:
+a mesma resposta, mais devagar; o prazo de cada leitura passa de 20 a 30 s — `maior.PRAZO`); a conversa o usou ou o treino parou → volta inteiro.

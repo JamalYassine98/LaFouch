@@ -13,7 +13,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   ponto e para o treino quando deixa de melhorar (PACIENCIA).
 #   A PLACA É DIVIDIDA: o treino mede, antes de cada pedacinho, o que os OUTROS programas usam (o Intelecto ligado, o jogo do dono) e se ajusta
 #   sozinho (Teto, Amplia, o modo leve); cai → o vigia abre de novo e ele retoma do último ponto salvo.
-#   Enquanto o treino roda (comando treina|vigia) e a conversa está calada, o plantão deixa o Intelecto COMPACTO (central/plantao.maior_de_pe).
+#   Enquanto o treino roda (comando treina|vigia) e a conversa está calada, o plantão tira o Intelecto da placa (central/plantao.maior_de_pe): a placa é do treino.
 #   O RESULTADO FICA NA ESCOLA — casa.pc_escola('lora', <matéria>, materia='intelecto'). Ir ao cérebro (virar .gguf em pc_cerebro('intelecto',
 #   'lora'), onde o maior o carrega) é outro passo, depois de o dono ver as notas.
 # Uso (o python da matéria intelecto no PC; pedido "estuda"):
@@ -340,15 +340,15 @@ def vivos(n=6):
 
 
 def espera_o_maior(log):
-    """Quando o treino começa, o plantão passa o Intelecto maior a COMPACTO (desliga e liga, ~20 s). A conta da placa (Teto: o que os OUTROS
+    """Quando o treino começa, o plantão tira o Intelecto maior da placa (desliga e liga no processador, ~20 s). A conta da placa (Teto: o que os OUTROS
     usam) parte de uma medida antes e outra depois de carregar o Gemma, e só vale se os outros não mudarem no meio: espera a troca acabar.
     → o tamanho com que ele ficou (se alguém conversa, fica inteiro: segue assim)."""
     from intelecto import maior
     for _ in range(18):
         c = maior.camadas() if maior.vivo() else None
-        if c == maior.COMPACTO: break
+        if c == maior.FORA: break
         time.sleep(5)
-    log('o Intelecto maior antes de carregar: %s camadas na placa (%s)' % (c, 'compacto' if c == maior.COMPACTO else 'não ficou compacto em 90 s: sigo com ele como está'))
+    log('o Intelecto maior antes de carregar: %s camadas na placa (%s)' % (c, 'fora da placa' if c == maior.FORA else 'não saiu da placa em 90 s: sigo com ele como está'))
     return c
 
 

@@ -8,11 +8,15 @@ import os, re, json, time, glob, functools, contextlib, subprocess, urllib.reque
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
-# O TAMANHO NA PLACA (dono 17/12 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta treinando" · "treinar o
-# máximo e compactar intelecto"; a medida escola/mede_placa_maior.py de 16/12: inteiro 3.471 MiB e 1,4 s por leitura · 24 camadas 2.093 MiB e 4,7 s).
-# Ele NUNCA sai da placa. Quem decide e troca é quem o mantém de pé (central/plantao.maior_de_pe); aqui moram os números e o "foi usado".
-INTEIRO, COMPACTO = 99, 24   # camadas do modelo na placa
-SILENCIO = 600               # segundos sem a conversa o usar até ele poder voltar a ser compacto (com o treino rodando)
+# ONDE ELE RODA (dono 17/12 07:20–07:25: "é possível ter o intelecto maior fora da placa, quando ela estuda? Se parar de estudar o intelecto volta
+# para a placa" — "Sim"; troca a decisão de 00:43, o compacto de 24 camadas, que com o treino da situação só cabia no limite da placa). INTEIRO =
+# todo na placa (3.471 MiB, 1,4 s por leitura); FORA = todo no processador e na memória do PC (748 MiB na placa, 17 s por leitura; a medida
+# escola/mede_placa_maior.py de 16/12). É o MESMO modelo: a resposta é a mesma, só demora mais — por isso o prazo de cada leitura acompanha
+# (PRAZO). Quem decide e troca é quem o mantém de pé (central/plantao.maior_de_pe); aqui moram os números, o tamanho de pé e o "foi usado".
+INTEIRO, FORA = 99, 0        # camadas do modelo na placa
+PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
+SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
+DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
 USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
 
 
@@ -148,7 +152,7 @@ def _nova(frase):
 @functools.lru_cache(maxsize=256)
 def _interpreta(frase, porta):
     livro, forma = aula('limites')
-    return usa(porta, prazo=20)(livro, frase, forma, 200)[:2]
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, frase, forma, 200)[:2]
 
 
 def interpreta(frase, porta=PORTA):
@@ -170,7 +174,7 @@ def interpreta(frase, porta=PORTA):
 def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
     corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
-    f, seg, _n, _t = usa(porta, prazo=20)(livro, corpo, forma, 300)
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
     return f, seg
 
 
@@ -202,7 +206,7 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 def _monta(frase, situacao, pecas, porta):
     livro, forma = aula('montar-frase')
     corpo = 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
-    g, seg, _n, _t = usa(porta, prazo=20)(livro, corpo, forma, 300)
+    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
     return g, seg
 
 
