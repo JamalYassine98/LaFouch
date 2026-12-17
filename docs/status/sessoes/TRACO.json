@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço da biblioteca de palavras",
- "arquivos": [
-  "work/esbocos/biblioteca-da-stella/ESBOCO-BIBLIOTECA-DE-PALAVRAS.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797547117.7960994,
+   "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
+  },
   {
    "t": 1797546235.9474142,
    "r": "A correção da aula da situação passou a ensinar o porquê (lora._alvo_situacao); a aula ainda não rodou — espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797535946.876326,
    "r": "lora.py nota ganhou --livro fechado; a prova de 300 de livro fechado roda no PC (lora-nota-fechado-1217) para medir a causa do esquecimento"
-  },
-  {
-   "t": 1797532428.0548801,
-   "r": "Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)"
   }
  ],
  "leu": 1797547071.9353094,
