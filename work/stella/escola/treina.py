@@ -620,10 +620,40 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
     return R_
 
 
-def todas_gavetas(modelo):
-    """as gavetas de TODAS as línguas da colheita, lidas por este intelecto → {língua: gavetas}"""
-    S, _ = medir.separa(COLHEITA, GUARDA)
-    return {lg: gavetas(modelo, material(lg)[0]) for lg in sorted({x.get('lingua') for x, _, _ in S if x.get('lingua')})}
+def da_memoria(lingua):
+    """AS FICHAS DA MEMÓRIA COMO GAVETAS (dono 17/12 14:03–14:06: o catálogo é feito "da própria memória" — até aqui as gavetas do cérebro
+    eram uma cópia da colheita de 14/12 e o livro novo ficava invisível) → tr {o assunto da ficha (a chave da memória): (registro, os jeitos
+    de dizer)} das fichas desta língua e das sem língua (as que o dono ensinou). O registro traz o que gavetas() e contexto() leem."""
+    sys.path.insert(0, casa.memoria()); import aprende
+    R = {}
+    for l in aprende._le('licoes.jsonl'):
+        if l.get('resposta') and l.get('assunto') and l.get('estado') in ('aprovada', 'provada', 'colhida'): R.setdefault(aprende._chave(l['assunto']), []).append(l['resposta'])
+    tr = {}
+    for f in aprende.fichas():
+        if f.get('lingua') not in (None, lingua): continue
+        dito = str(f.get('situacao') or f['assunto']).replace('-', ' ')
+        tr[f['assunto']] = ({'oficio': f.get('oficio') or casa.TODOS, 'para': f.get('para') or '', 'situacao': dito, 'respostas': R.get(aprende._chave(f['assunto']), [])[:2]},
+                            [n for n in f.get('nomes') or [] if n.strip()] or [dito])
+    return tr
+
+
+def todas_gavetas(modelo, antes=None):
+    """O CATÁLOGO DA MEMÓRIA, lido por este intelecto → {língua: gavetas}, cada uma com a 'marca' do que foi lido (os jeitos e o contexto).
+    antes = o catálogo que já existe, lido pelo MESMO intelecto: só a ficha nova ou mudada é lida de novo (a memória muda a cada conversa;
+    o resto é copiado). Sem ele (o intelecto novo, a entrega): tudo."""
+    import numpy as np
+    sys.path.insert(0, casa.memoria()); import aprende
+    G = {}
+    for lg in sorted(aprende.LINGUAS):
+        tr = da_memoria(lg); nomes = list(tr); mk = np.array([zlib.crc32(json.dumps([tr[g][1], contexto(tr[g][0])], ensure_ascii=False).encode()) for g in nomes], dtype=np.int64)
+        V = (antes or {}).get(lg); V = V if V is not None and 'marca' in V else None
+        pos = {str(n): i for i, n in enumerate(V['nomes'])} if V else {}
+        muda = [g for g, k in zip(nomes, mk) if g not in pos or int(V['marca'][pos[g]]) != int(k)]
+        N = gavetas(modelo, {g: tr[g] for g in muda}) if muda else None; novo = {g: i for i, g in enumerate(muda)}
+        lin = lambda campo: np.stack([np.asarray(N[campo][novo[g]] if g in novo else V[campo][pos[g]], dtype=np.float32) for g in nomes]) if nomes else np.zeros((0, 1), dtype=np.float32)
+        G[lg] = {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]), 'para': np.array([tr[g][0]['para'] for g in nomes]),
+                 'centro': lin('centro'), 'contexto': lin('contexto'), 'marca': mk, 'mudaram': len(muda)}
+    return G
 
 
 def grava_gavetas(pasta, G):
@@ -631,16 +661,24 @@ def grava_gavetas(pasta, G):
     import numpy as np
     for lg, V in G.items():
         f = os.path.join(pasta, 'gavetas-%s.npz' % lg); t = f + '.novo.npz'
-        np.savez(t, nomes=V['nomes'], oficio=V['oficio'], para=V['para'],
+        np.savez(t, nomes=V['nomes'], oficio=V['oficio'], para=V['para'], marca=V['marca'],
                  centro=V['centro'].astype(np.float16), contexto=np.asarray(V['contexto']).astype(np.float16))
         os.replace(t, f)
 
 
-def refaz_gavetas(pasta=None, log=print):
-    """REFAZ AS GAVETAS do intelecto do cérebro, sem treinar (14/12): quando a colheita muda (gavetas novas, o "para quem") o intelecto é o mesmo,
-    só as gavetas são lidas de novo. → {língua: quantas gavetas}"""
-    pasta, m = intelecto.carrega(pasta); G = todas_gavetas(m); grava_gavetas(pasta, G)
-    R = {lg: len(V['nomes']) for lg, V in G.items()}; log('gavetas refeitas em %s: %s' % (pasta, R)); return R
+def refaz_gavetas(pasta=None, log=print, ligado=None):
+    """REFAZ O CATÁLOGO do intelecto do cérebro, sem treinar: a MEMÓRIA mudou (uma ficha nova, um jeito novo) e o intelecto é o mesmo — só
+    o que mudou é lido de novo; o que não mudou nada, nada grava. ligado = o menor já ligado na conversa (intelecto.ligado(): o ciclo do
+    cérebro usa o mesmo, sem carregar outro). → {língua: (quantas gavetas, quantas lidas de novo)}"""
+    import numpy as np
+    pasta = pasta or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
+    antes = {}
+    for f in glob.glob(os.path.join(pasta, 'gavetas-*.npz')):
+        z = np.load(f); antes[os.path.basename(f)[len('gavetas-'):-len('.npz')]] = {k: z[k] for k in z.files}
+    m = ligado['m'] if ligado else intelecto.carrega(pasta)[1]
+    G = todas_gavetas(m, antes); R = {lg: (len(V['nomes']), V['mudaram']) for lg, V in G.items()}
+    if any(V['mudaram'] or len(V['nomes']) != len((antes.get(lg) or {}).get('nomes', ())) for lg, V in G.items()): grava_gavetas(pasta, G)
+    log('o catálogo da memória em %s (gavetas, lidas de novo): %s' % (pasta, R)); return R
 
 
 def entrega(modelo, destino=None):

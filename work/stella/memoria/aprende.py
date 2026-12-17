@@ -515,48 +515,22 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
-def _mais_perto(F, entendeu, pergunta, M, n):
-    """das fichas F (posições no mapa), as n que mais têm em comum — no nome ou num jeito de dizer — com as palavras da INTERPRETAÇÃO do
-    intelecto e as da frase que ele leu; a ordem das palavras só desempata dentro do que o ENDEREÇO já escolheu (_pelo_endereco)."""
-    q = _intelecto(entendeu) | _intelecto(pergunta)
-    return [M['A'][i] for _, i in sorted((-max((len(q & p) / len(q | p) for p in M['nomes'][i]), default=0), i) for i in F)[:n]]
-
-
-def _pelo_endereco(pergunta, robo, quem, M):
-    """A MEMÓRIA PROCURADA PELO ENDEREÇO (dono 17/12: a biblioteca — "para achar fichas parecidas devia ser pelo contexto e não pela palavra";
-    antes: as 6 fichas com mais palavras em comum, e "hoy" trazia "só por hoje"). O INTELECTO lê a frase UMA vez e já diz o endereço dela
-    (13:18: "a organização era para subir a velocidade"): entre os endereços — "categoria › grupo", os que a colheita deu (DA_COLHEITA) — das
-    fichas de quem vai responder e para quem fala, na língua da frase. O programa vai direto às fichas desse endereço → as candidatas (até
-    intelecto.maior.ENDERECO, as mais perto do que ele entendeu primeiro) ou None (nenhum endereço é o da frase: vale a reserva, as
-    palavras). A ficha sem endereço (a que o dono ensinou, a que nasceu do uso) entra junto quando tem palavra do que foi dito: não se perde."""
-    import intelecto
-    lg = _lingua(pergunta) or 'pt'; V = {}; soltas = []
-    for i, f in enumerate(M['A']):
-        if not (_de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg)): continue
-        if not f.get('categoria'): soltas.append(i)
-        else: V.setdefault((f['categoria'], None if f['categoria'] == TRABALHO else f.get('grupo') or None), []).append(i)
-    N = sorted(V, key=lambda k: (k[0], k[1] or ''))   # sempre na mesma ordem: a lista fica lida no servidor
-    nomes = lambda F: ' · '.join(str(M['A'][i].get('situacao') or M['A'][i]['assunto']).replace('-', ' ') for i in F[:3])[:150]
-    k = intelecto.gaveta(pergunta, [(' › '.join(x for x in c if x), 'pedidos de trabalho' if c[0] == TRABALHO else nomes(V[c])) for c in N], teto=len(N), endereco=True)
-    if k is None or N[k][0] == TRABALHO: return None   # AS ORDENS DE TRABALHO FICAM FORA DO INTELECTO ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"):
-    # os livros dele são de atendimento — "Toque em peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar.
-    # A ordem segue o caminho de antes (o cérebro escolhe a ferramenta). Sai com a aula.
-    e = intelecto.entendeu(); q = _intelecto(e) | _intelecto(pergunta)
-    return _mais_perto(V[N[k]] + [i for i in soltas if any(q & p for p in M['nomes'][i])], e, pergunta, M, intelecto.maior.ENDERECO) or None
-
-
 def _do_intelecto(pergunta, robo, quem, M):
-    """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), em DUAS
-    leituras: 1 ele lê a frase, diz o que ela quer e o ENDEREÇO dela na memória (_pelo_endereco) · 2 ele diz qual das situações desse
-    endereço é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, a memória não trouxe nada ou sem o maior (a nuvem, o PC com ele
-    desligado) → None: vale a reserva, as palavras (o resto de _achados).
-    POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
+    """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), com
+    A BIBLIOTECA GUIANDO (dono 17/12 13:48: "era para ser um guia para ela ir diretamente à resposta correta, e não uma trava"): 1 o
+    CATÁLOGO da memória põe na mesa, na hora e sem leitura, as fichas mais próximas da frase pelo sentido (intelecto.proximas: as de quem vai
+    responder, para quem fala, na língua dela) · 2 ele lê UMA vez e diz qual é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, sem o
+    catálogo ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados).
+    AS ORDENS DE TRABALHO FICAM FORA ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"): os livros dele são de atendimento — "Toque em
+    peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar; a ordem segue o caminho de antes (o cérebro
+    escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
     if quem != 'dono': return None
     try:
-        import intelecto
-        C = _pelo_endereco(pergunta, robo, quem, M)
+        import intelecto; n = intelecto.maior.DO_CATALOGO
+        C = [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * n) or ())
+             if f and f.get('categoria') != TRABALHO and _de_quem(f, robo) and _para(f, quem)][:n]
         if not C: return None
-        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=intelecto.maior.ENDERECO)
+        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)
     except Exception: return None
     return C[i] if i is not None else None
 

@@ -134,7 +134,7 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
 # sozinho e diz o que ela quer (interpreta, a aula 'limites') · 2 a memória é procurada com o que ele entendeu · 3 ele diz qual das situações
 # que a memória trouxe é a da frase (gaveta, a aula 'situacao') — ou nenhuma (a frase sobe a escada). O intelecto não guarda nada.
 CANDIDATAS = 6   # o formulário da aula escolhe entre 6
-ENDERECO = 14    # quantas situações do grupo que ele escolheu vão à leitura final (o grupo quase sempre cabe inteiro)
+DO_CATALOGO = 14 # quantas situações o CATÁLOGO da memória põe na mesa dele a cada frase (modelo.proximas; dono 17/12 14:06)
 _AULA, _ULT = {}, {}
 
 
@@ -173,40 +173,30 @@ def interpreta(frase, porta=PORTA):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, porta, lista_antes=False):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
-    lista = 'SITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)); fala = 'CONVERSA:\ncliente: ' + frase
-    corpo = lista + '\n\n' + fala if lista_antes else fala + '\n\n' + lista   # a lista que não muda vai ANTES da frase: o servidor já a tem lida (cache_prompt) e só lê a frase
+    corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
     return f, seg
 
 
-def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS, endereco=False):
-    """QUAL DAS CANDIDATAS É A DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome, o assunto em palavras)]: as situações que a
-    memória trouxe (até teto) ou, com endereco=True, os ENDEREÇOS da biblioteca — "categoria › grupo", todos numa leitura só (dono 17/12 13:18:
-    "a organização era para subir a velocidade": ele lê a frase UMA vez e já diz o endereço; a lista é sempre a mesma e fica lida no servidor;
-    memoria/aprende._pelo_endereco). None = nenhuma bate, o maior não está ligado ou não respondeu a tempo: a frase segue o caminho de sempre
-    (as palavras, a escada). O que aconteceu fica em ultima() — o registro da conversa mostra; o que ele entendeu, em entendeu()."""
+def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
+    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)]: as que o
+    CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). None = nenhuma bate, o maior não está ligado ou não respondeu
+    a tempo: a frase segue o caminho de sempre (as palavras, a escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]
     _nova(frase)
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, porta, endereco)
+    try: f, seg = _entende(frase or '', cands, porta)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
-    if endereco: _ULT['entendeu'] = 'entendeu em %.1f s: "%s" · o endereço: %s%s · ' % (seg, str(f.get('interpretacao'))[:90], perto, '' if f.get('bate') == 'sim' else ' (NÃO BATE)'); _ULT['leu'] = str(f.get('interpretacao') or '')
     if perto and f.get('bate') == 'sim':
-        if not endereco: _ULT['ultima'] = 'o maior leu %s em %.1f s ("%s")' % (perto, seg, str(f.get('interpretacao'))[:80])
-        return int(n) - 1
-    _ULT['ultima'] = 'o maior: nenhum%s das %d bate (mais perto: %s) em %.1f s ("%s")' % (' endereço' if endereco else 'a', len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
+        _ULT['ultima'] = 'o maior leu %s em %.1f s ("%s")' % (perto, seg, str(f.get('interpretacao'))[:80]); return int(n) - 1
+    _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return None
-
-
-def entendeu():
-    """o que ele entendeu da última frase, nas palavras dele (a leitura do endereço) — a memória ordena por elas as situações do grupo"""
-    return _ULT.get('leu') or ''
 
 
 # O MONTAR (parte 3 do plano; dono 15/12 11:56 "montar a fala como um quebra-cabeça com as peças da memória" · 16:50 "só monta quando achou as
@@ -240,7 +230,8 @@ def monta(frase, situacao, respostas, porta=PORTA):
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    return (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
+    from . import modelo
+    return modelo.catalogo() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
 
 
 def hesitou():

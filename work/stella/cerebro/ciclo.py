@@ -30,6 +30,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
 #   · A COLHEITA (estudo.junta_colheita): do mesmo jeito dos livros — um arquivo dela mudou no disco → entra na memória (15/12: as
 #     situações novas e a marca "o que resolve" ficavam no projeto esperando alguém rodar à mão no PC);
+#   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → o menor lê de novo só as que mudaram (_catalogo);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
@@ -135,7 +136,30 @@ def _estuda_intelecto(agora=None, CX=None):
     return 'o Intelecto vai estudar (%s)' % pid
 
 
-MOTIVOS = (('livros', _marca_livros, _livros),                                                             # qualquer corpo
+_CATALOGO = {'linha': None}
+
+
+def _marca_catalogo(agora=None):
+    import aprende; return aprende._versao('assuntos.jsonl'), bool(_CATALOGO['linha'] and _CATALOGO['linha'].is_alive())
+
+
+def _catalogo(agora=None):
+    """O CATÁLOGO ACOMPANHA A MEMÓRIA (dono 17/12 14:03: feito "da própria memória", sozinho): as fichas mudaram → o menor lê de novo só as
+    que mudaram (escola/treina.refaz_gavetas), numa linha ao lado e uma de cada vez; a conversa relê o catálogo sozinha (modelo.ligado).
+    Sem o menor nesta máquina (a nuvem, o PC sem o torch): nada."""
+    import threading
+    sys.path.insert(0, casa.cerebro()); import intelecto
+    L = intelecto.ligado()
+    if not L or (_CATALOGO['linha'] and _CATALOGO['linha'].is_alive()): return None
+    def refaz():
+        try: sys.path.insert(0, casa.escola()); import treina; treina.refaz_gavetas(ligado=L, log=lambda t: print(t, flush=True))
+        except Exception as e: print('o catálogo da memória: %s: %s' % (type(e).__name__, str(e)[:160]), flush=True)
+    _CATALOGO['linha'] = threading.Thread(target=refaz, daemon=True); _CATALOGO['linha'].start()
+    return 'o catálogo da memória está sendo conferido'
+
+
+MOTIVOS = (('livros', _marca_livros, _livros),
+           ('catálogo', _marca_catalogo, _catalogo),                                                       # as fichas mudaram: o catálogo lê só o que mudou                                                             # qualquer corpo
            ('colheita', lambda agora: _marca(casa.escola('intelecto', 'colheita'), '*', '*.jsonl'), lambda agora: estudo.junta_colheita(casa.escola('intelecto', 'colheita'))),
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),

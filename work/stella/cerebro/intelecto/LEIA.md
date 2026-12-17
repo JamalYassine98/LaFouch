@@ -73,9 +73,10 @@ cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do c�
 `work/esbocos/intelecto-maior-no-cerebro/PLANO.md`). A ORDEM (dono 16/12 21:16 — a regra A: ele lê primeiro; a memória não fica na frente dele),
 em `memoria/aprende._do_intelecto`, dentro de `_achados`:
 1. (`intelecto.interpreta(frase)`, a leitura da aula `limites` — o que a frase quer e se pede o que não pode — saiu do caminho da conversa em 17/12: a leitura do endereço já diz o que a frase quer; fica pronta para os limites);
-2. `aprende._pelo_endereco` — a memória é procurada pelo ENDEREÇO (17/12, a biblioteca): numa leitura só (`intelecto.gaveta(…, endereco=True)`)
-   ele diz o que a frase quer e o endereço dela ("categoria › grupo") entre os das fichas de quem responde; trabalho segue o caminho de antes;
-3. `intelecto.gaveta(frase, as situações do grupo)` — ele diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
+2. `intelecto.proximas(frase, robô, quem)` — O CATÁLOGO DA MEMÓRIA (17/12; `modelo.py`): o menor compara a frase pelo sentido com todas as fichas
+   de uma vez, sem leitura, e põe as mais próximas na mesa. O catálogo é feito da memória e refeito quando ela muda (`escola/treina.refaz_gavetas`,
+   pelo motivo "catálogo" do `cerebro/ciclo.py`); trabalho segue o caminho de antes;
+3. `intelecto.gaveta(frase, as fichas que o catálogo trouxe)` — ele lê UMA vez e diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
 4. `intelecto.monta(frase, situação, respostas)` — em `aprende.pronta`, ele monta a fala com as respostas da situação (a aula `montar-frase`) ou manda subir.
 `intelecto.ultima()` conta no registro o que ele fez. Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar.
 

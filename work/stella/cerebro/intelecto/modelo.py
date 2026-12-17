@@ -1,6 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O INTELECTO ENTENDE (dono 12/12, falas 343–344; o intelecto TREINADO desde 14/12, a parte C2 aprovada pelo dono 04:11).
-# (16/12: na CONVERSA quem lê a frase é o INTELECTO MAIOR — maior.py. Daqui a conversa só usa mais nada; fica o que a ESCOLA usa.)
+# (16/12: na CONVERSA quem lê a frase é o INTELECTO MAIOR — maior.py. 17/12: daqui a conversa usa o CATÁLOGO — proximas(): o menor põe na mesa
+# do maior as fichas mais próximas pelo sentido; não decide nada.)
 # 1) O INTELECTO TREINADO (o menor): a base aberta multilingual-e5 treinada na escola (escola/treina.py) com a colheita lê a frase INTEIRA
 #    — o contexto, não palavras soltas — e diz de que GAVETA ela é. A versão que vale mora no cérebro do PC (casa.pc_cerebro('intelecto'): a
 #    meia precisão + as gavetas lidas + a régua da dúvida). Roda no PROCESSADOR, dentro da conversa (0,02–0,07 s por frase; não disputa a
@@ -134,25 +135,54 @@ _VIVO = globals().get('_VIVO') or {}   # o intelecto ligado na conversa (a ponte
 
 
 def _marca(pasta):
-    """o que diz se o intelecto do cérebro mudou: o modelo, as gavetas, a régua — e se o torch está instalado"""
-    try: arqs = tuple(sorted((f, os.path.getmtime(os.path.join(pasta, f))) for f in os.listdir(pasta) if f.endswith(('.safetensors', '.npz', '.json', '.pt'))))
-    except OSError: arqs = ()
-    return arqs, importlib.util.find_spec('sentence_transformers') is not None
+    """o que diz se o intelecto do cérebro mudou — (o modelo, o catálogo: as gavetas e a régua) — e se o torch está instalado"""
+    try: A = sorted((f, os.path.getmtime(os.path.join(pasta, f))) for f in os.listdir(pasta) if f.endswith(('.safetensors', '.npz', '.json', '.pt')))
+    except OSError: A = []
+    cat = lambda f: f.endswith('.npz') or f == 'regua.json'
+    return tuple(x for x in A if not cat(x[0])), tuple(x for x in A if cat(x[0])), importlib.util.find_spec('sentence_transformers') is not None
 
 
 def ligado():
-    """O MENOR, SÓ PARA A ESCOLA COMPARAR (escola/micro.py, treina.py): na CONVERSA quem lê a frase é o MAIOR desde 16/12 (maior.gaveta —
-    dono 15/12 12:46 "esse intelecto menor foi um fracasso"; 16/12 19:15 "instalar o intelecto maior no lugar do intelecto menor").
-    → {'m', 'gavetas': {língua: V}, 'regua'} (liga uma vez; de novo se a pasta mudou) ou None (sem ele, sem a régua medida, sem o torch)."""
+    """O MENOR LIGADO: o leitor rápido (no processador) e o CATÁLOGO da memória (as gavetas: a impressão do sentido de cada ficha —
+    escola/treina.todas_gavetas, refeitas quando a memória muda). Na CONVERSA ele só põe as candidatas na mesa do MAIOR (proximas, abaixo; dono
+    17/12 14:06 "vamos usar o menor, da forma que você disse") — quem lê e escolhe é o maior (15/12 12:46: sozinho, "esse intelecto menor foi
+    um fracasso"). A escola o usa para comparar. → {'m', 'gavetas': {língua: V}, 'regua'} (liga uma vez; o catálogo mudou = só ele é relido)
+    ou None (sem ele, sem a régua medida, sem o torch)."""
     pasta = os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto'); mk = _marca(pasta)
     if _VIVO.get('marca') == mk: return _VIVO.get('intelecto')
+    m = (_VIVO.get('intelecto') or {}).get('m') if (_VIVO.get('marca') or ())[:1] == mk[:1] else None   # o mesmo modelo: fica na memória
     _VIVO.clear(); _VIVO['marca'] = mk
-    if not (mk[1] and os.path.isfile(os.path.join(pasta, 'regua.json'))): return None
+    if not (mk[2] and os.path.isfile(os.path.join(pasta, 'regua.json'))): return None
     try:
         import numpy as np
-        regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); _, m = carrega(pasta, 'cpu'); G = {}
+        regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); G = {}
+        if m is None: _, m = carrega(pasta, 'cpu')
         for lg in regua:
             z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); G[lg] = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua}
     except Exception as e: _VIVO['erro'] = '%s: %s' % (type(e).__name__, e); return None
     return _VIVO['intelecto']
+
+
+@functools.lru_cache(maxsize=256)
+def _proximas(frase, robo, quem, n, marca):
+    import numpy as np, time
+    L = _VIVO['intelecto']; V = L['gavetas'].get(lingua(frase) or 'pt'); t = time.time()
+    if V is None: return (), 0.0
+    s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem)
+    return tuple(str(V['nomes'][i]) for i in np.argsort(-s)[:n] if s[i] > -9), time.time() - t
+
+
+def proximas(frase, robo, quem='dono', n=14):
+    """O CATÁLOGO DA MEMÓRIA (dono 17/12 13:48–14:06: "uma biblioteca organizada, de fácil acesso e que é fácil de se guiar"): a frase é
+    comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua dela, de uma vez e sem leitura → os nomes das
+    n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem o catálogo (a nuvem, o PC sem o torch)."""
+    if not ligado(): _VIVO['catalogo'] = 'sem o catálogo' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else '') + ' · '; return None
+    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'))
+    _VIVO['catalogo'] = 'o catálogo trouxe %d em %.2f s · ' % (len(N), seg)
+    return list(N)
+
+
+def catalogo():
+    """o que o catálogo fez com a última frase (vai ao registro da conversa, na frente do que o maior leu: maior.ultima)"""
+    return _VIVO.get('catalogo') or ''
