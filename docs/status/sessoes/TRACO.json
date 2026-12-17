@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a correção da aula da situação ensina o porquê",
- "arquivos": [
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797546235.9474142,
+   "r": "A correção da aula da situação passou a ensinar o porquê (lora._alvo_situacao); a aula ainda não rodou — espera o dono"
+  },
   {
    "t": 1797546014.904742,
    "r": "Régua da medida consertada (maior.usa: o pedido sem treino é o modelo puro), conferida no PC em 12 perguntas; prova da lista de 1.000 pedida de novo (19:19)"
@@ -40,10 +42,6 @@
   {
    "t": 1797532428.0548801,
    "r": "Central Stella: o quarto inteiro na câmera — v738 no Teste (falta o celular do dono); prova do esquecimento lida: esqueceu 35 de 761, aprendeu 89 de 239; uma prova de verdade com o código novo rodando no PC (lora-nota-prova-1217-2)"
-  },
-  {
-   "t": 1797531618.7143624,
-   "r": "v737 publicado no Teste: a Central Stella mostra o que ela faz agora; PC e regra no main; falta a prova no celular do dono"
   }
  ],
  "leu": 1797546160.9831054,
