@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Intelecto: o maior carrega o LoRA que vale e liga por pedido + medida (frase limpa fica igual? limpar ajuda a situação?)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/plantao.py",
+  "work/stella/escola/mede_lora_conversa.py"
+ ],
  "ultimas": [
   {
    "t": 1797473207.1973643,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto: o maior carrega o LoRA que vale e liga por pedido + medida (frase limpa fica igual? limpar ajuda a situação?) | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py, work/stella/escola/mede_lora_conversa.py |
 
 ## Fila
 
