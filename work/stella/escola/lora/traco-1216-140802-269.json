@@ -1,0 +1,42 @@
+{
+ "id": "traco-1216-140802-269",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "15ef444952e38d803510af49ad188e9f21a05b3c",
+ "ramo": "pc/traco/traco-1216-140802-269",
+ "pedido_em": "2026-12-16 14:08:02",
+ "comeco": "2026-12-16 14:08:15",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-140802-269"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~9 passos que faltam custam aqui 83k a mais; nascer custa 79k",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1216-140802-269": "opus"
+ },
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.77,
+  "cinco_horas": null,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-16 15:09:21",
+ "minutos": 60.9,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "tokens": {
+  "input_tokens": 106,
+  "cache_creation_input_tokens": 542182,
+  "cache_read_input_tokens": 3300675,
+  "output_tokens": 641,
+  "falas": 53
+ },
+ "motivo": "passou de 60 min sem notícia"
+}
