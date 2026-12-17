@@ -349,6 +349,7 @@
 - para **ESBOCO**: Dono 16/12 22:26, as TRÊS possibilidades da escola (palavras dele): 'Aula: ela anota e recebe a correção na hora se errar. Prova: Ela faz uma prova longa, e rec
 - para **ESBOCO**: Os TRÊS jeitos da escola (dono 22:26/22:28: 'os três vão existir'): o combinado app × escola está em work/esbocos/mapa-unico/stella-estudando/camera-nao-pisca/E
 - para **ESBOCO**: Dono 16/12 22:55: mandou PARAR o Experimento 6 (traco-1216-222824-617) e disse 'continue com suas propostas' à proposta da TRACO para a escola e o Intelecto (pl
+- para **ESBOCO**: Para a parte 1 da proposta aprovada (dono 22:55): o programa que TREINA o LoRA (treino, vigia, adapta/ocupador, conversão para GGUF) não está em nenhum ramo nem
 - para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
 - para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
 - para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
