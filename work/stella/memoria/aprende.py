@@ -520,10 +520,14 @@ def _candidatas(pergunta, robo, quem, M):
     com alguma palavra dita num dos nomes — as que mais têm em comum com a frase primeiro."""
     import intelecto
     q = _intelecto(pergunta); lg = _lingua(pergunta) or 'pt'; C = []
+    serve = lambda f: _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg)
     for i in {i for w in q for i in M['por'].get(w, ())}:
-        f = M['A'][i]
-        if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
-    return [M['A'][i] for _, i in sorted(C)[:intelecto.maior.CANDIDATAS]]
+        if serve(M['A'][i]): C.append((-max(len(q & p) / len(q | p) for p in M['nomes'][i]), i))
+    # A FRASE QUE MANDA MEXER (a régua: intelecto.mandou_mexer) leva junto as situações que as MÃOS resolvem (resolve_de) — as palavras não
+    # veem o verbo ("aperta", "toca" são vazias para os nomes): 16/12 21:00 "Argus aperta o botão de peças" só tinha conferências para escolher
+    maos = [i for i, f in enumerate(M['A']) if resolve_de(f) == ('ferramenta', 'maos') and serve(f)] if intelecto.mandou_mexer(pergunta) else []
+    ordem = maos + [i for _, i in sorted(C) if i not in maos]
+    return [M['A'][i] for i in ordem[:intelecto.maior.CANDIDATAS]]
 
 
 def _do_intelecto(pergunta, robo, quem, M):

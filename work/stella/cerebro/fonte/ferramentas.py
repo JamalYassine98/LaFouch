@@ -96,7 +96,7 @@ def _botao(busca, robo):
     return '\n'.join(t for s, t in sorted(achou, key=lambda x: -x[0])[:6])
 
 
-def _confere_tela(busca, robo):
+def _confere_tela(busca, robo, quem=None):   # quem: as mãos de quem pediu (a mesa) — a conferência é sempre no aparelho do Retratos; sem o parâmetro, a consulta quebrava (16/12 21:00: TypeError)
     """CONFERIR UMA TELA DE VERDADE (dono 14/12: "conferir a tela de Ajustes" — ele respondia de memória, sem olhar): o app de HOJE (o
     pacote publicado do Teste, o mesmo que o celular do dono recebe) comparado com o RETRATO APROVADO pelo comparador do selo
     (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DO RETRATOS (maos/aparelho.confere, o corpo único
