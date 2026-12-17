@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o teste do esquecimento na LISTA do que ela já acertava (lora.py nota --parte treino) | work/stella/escola/lora.py |
 
 ## Fila
 

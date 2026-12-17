@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o teste do esquecimento na LISTA do que ela já acertava (lora.py nota --parte treino)",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797528312.3005185,
@@ -44,7 +46,7 @@
    "r": "a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro"
   }
  ],
- "leu": 1797527210.6751344,
+ "leu": 1797528985.1337574,
  "bateria": {
   "C": 0,
   "N": null,
