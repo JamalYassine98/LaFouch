@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a experiência do 'não é' numa amostra pequena (dono 17/12 17:11)",
- "arquivos": [
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797538579.4612877,
+   "r": "a experiência do 'não é' (lora.py nao_e, 500 perguntas, sem treino, nada na memória) rodando no PC: lora-nao-e-1217"
+  },
   {
    "t": 1797536106.9224143,
    "r": "a prova passa a contar cada pergunta ao quadro da Central Stella (vale na próxima prova); falta ver no celular do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797527887.6744711,
    "r": "a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono"
-  },
-  {
-   "t": 1797524118.2522862,
-   "r": "a voz desligada por enquanto, a pedido do dono"
   }
  ],
  "leu": 1797538286.5453284,
