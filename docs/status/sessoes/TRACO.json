@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797496254.6720383,
+   "r": "noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC"
+  },
+  {
    "t": 1797480745.7416098,
    "r": "estudo dos arquivos e da escola feito; escola/lora.py (treino do LoRA por matéria) e o Intelecto compacto durante o treino no main; a aula com correção da situação roda no PC"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797473207.1973643,
    "r": "parte 2: estudado antes de mexer; nada mudado; faltam duas medidas"
-  },
-  {
-   "t": 1797473015.2549877,
-   "r": "Experimento 6 parado a mando do dono; lido o que a escola já fez no PC; recado pedindo o programa do treino no projeto"
   }
  ],
  "leu": 1797479685.6268525,
