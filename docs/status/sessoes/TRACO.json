@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Fase 3 da biblioteca: a busca da memória pelo endereço (categoria → grupo → situação)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797523754.8484094,
+   "r": "a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa"
+  },
   {
    "t": 1797522822.7218633,
    "r": "os grupos do convívio conferidos e no main; o ciclo leva à memória"
@@ -41,10 +42,6 @@
   {
    "t": 1797509385.892334,
    "r": "o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono"
-  },
-  {
-   "t": 1797503226.0545013,
-   "r": "o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC"
   }
  ],
  "leu": 1797523326.6821012,
