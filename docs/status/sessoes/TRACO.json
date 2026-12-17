@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "trazer o treino do LoRA ao main (ler lora_lingua.py inteiro primeiro)",
- "arquivos": [
-  "work/stella/escola/lora_lingua.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797476706.778015,
+   "r": "lido o programa do treino do LoRA (lora_lingua.py e carga.py); o plano de trazer ao main está no estudo; nada mudado no código"
+  },
   {
    "t": 1797476605.7761989,
    "r": "o programa do treino do LoRA achado (ramo pc/traco/traco-1216-235845-920); falta ler inteiro e trazer ao main"
@@ -40,10 +42,6 @@
   {
    "t": 1797472128.331704,
    "r": "estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono"
-  },
-  {
-   "t": 1797471165.7017825,
-   "r": "combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola"
   }
  ],
  "leu": 1797476637.1910672,
