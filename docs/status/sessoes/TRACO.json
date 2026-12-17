@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Intelecto: o maior carrega o LoRA que vale e liga por pedido + medida (frase limpa fica igual? limpar ajuda a situação?)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py",
-  "work/stella/escola/mede_lora_conversa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797474383.235964,
+   "r": "o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou"
+  },
   {
    "t": 1797473207.1973643,
    "r": "parte 2: estudado antes de mexer; nada mudado; faltam duas medidas"
@@ -42,10 +42,6 @@
   {
    "t": 1797467302.307536,
    "r": "Escola: situação rodada 2 (79→92 com flex+caderno+pistas, lido), língua real 100 novas (corretor 89/7/4, minha leitura ~91%), corretor sem emenda (hífen), contexto 01/02 sem gabarito possível na colheita (para sem inventar)"
-  },
-  {
-   "t": 1797466689.7520747,
-   "r": "Intelecto na ordem do dono: lê primeiro, a memória é procurada com o que ele entendeu; saíram o programa na frente dele e o remendo. Falta a frase real."
   }
  ],
  "leu": 1797473078.1956327,
