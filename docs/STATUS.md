@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar o esquecimento do LoRA da situação (a dose e o ponto pelas duas notas) | work/stella/escola/lora.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

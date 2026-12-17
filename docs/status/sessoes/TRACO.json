@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar o esquecimento do LoRA da situação (a dose e o ponto pelas duas notas)",
+ "arquivos": [
+  "work/stella/escola/lora.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797513522.792545,
