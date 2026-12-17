@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Parte 2, conserto: a ordem de tocar lida como conferência (as candidatas não viam o verbo) + o erro da confere_tela com as mãos de quem",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/fonte/ferramentas.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797465983.093631,
+   "r": "Conserto da parte 2: a ordem de tocar entra nas candidatas do maior; a confere_tela não quebra mais com as mãos de quem pediu."
+  },
   {
    "t": 1797465681.782908,
    "r": "Parte 3: o montar não tira mais a variação (peças sorteadas, nunca a da última vez)."
@@ -41,10 +42,6 @@
   {
    "t": 1797461212.5251875,
    "r": "Medidas da placa feitas: a voz consegue morar na RAM (1,5 s ir, 0,9 s voltar); o maior por camadas (3,47 GB/1,4 s … 0,75 GB/17 s); falta medir os dois juntos na hora de gravar"
-  },
-  {
-   "t": 1797460885.6233368,
-   "r": "Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias"
   }
  ],
  "leu": 1797465043.7387645,
