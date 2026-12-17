@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797517441.8483472,
+   "r": "a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro"
+  },
+  {
    "t": 1797516418.9607723,
    "r": "o crachá no python do Windows (a aula volta a chegar à tela)"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797476706.778015,
    "r": "lido o programa do treino do LoRA (lora_lingua.py e carga.py); o plano de trazer ao main está no estudo; nada mudado no código"
-  },
-  {
-   "t": 1797476605.7761989,
-   "r": "o programa do treino do LoRA achado (ramo pc/traco/traco-1216-235845-920); falta ler inteiro e trazer ao main"
   }
  ],
  "leu": 1797503123.2395396,
