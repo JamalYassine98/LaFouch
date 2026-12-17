@@ -78,3 +78,18 @@ i. **Restos no disco do PC** (na pasta do aprendizado): `colhido.jsonl` (17 MB; 
    (saiu em 14/12), `roteador.jsonl` e `exercicios.jsonl` (viraram o placar em 13/12), `assuntos.jsonl.novo-…` (2,3 MB, de 15/12).
    O código não os lê mais. Não mexi (limpeza só com backup e a palavra do dono).
 j. `para_o_cerebro` chama de "O QUE O DONO TE ENSINOU" lições que também vêm dos livros e do estudo (o título diz mais do que é).
+
+## PARTE 1 — por que as correções do dono não viram aula (17/12 ~00:5x; dono 16/12 23:55: "Excelente pode começar") · NADA MUDADO
+Seguido no código (`vigia.atende` 300–395 → `aprende.veredito` → `ensina_gaveta`) e nos casos de verdade (PC, `memoria/argus.jsonl`):
+- O caminho está inteiro: o caso guarda a situação que respondeu (`gaveta`) e o veredito "bom" faz da frase um jeito novo dela.
+- **Os números:** 472 casos do Argus · só 11 com veredito (7 bom, 4 ruim) · só 54 com a situação guardada · **bom + situação: 4**, todos
+  da mesma ficha ("conferir a tela de ajustes", 14/12). Os 4 "ruim" caíram em casos sem situação (respondidos pelo Groq/Haiku) → nenhum
+  "parece mas não é". O estudo só é pedido com 30 aulas juntadas.
+- **Conclusão: não é defeito, é a torneira quase fechada.** O ciclo só aprende quando o dono elogia ou reclama LOGO DEPOIS de uma resposta
+  que veio de uma situação da memória. Isso aconteceu 4 vezes em 472 conversas. (E o silêncio dele não é aprovação — regra dele, 10/12.)
+- **De onde a aula pode vir sem depender do elogio:** (1) os exercícios que a escola fabrica da colheita, com a resposta certa por
+  construção — sem limite e sem custo (é o que o LoRA da língua real usou); (2) as 3.964 dúvidas paradas — o programa que as responde existe
+  (`estudo.faz_escolha`: o motor do estudo responde 3 vezes e ensina a ficha), mas elas estão fora da roda (`estado: duvida`) e esse
+  motor é o Claude pago, que só estuda com o sim do dono à sobra; (3) os vereditos do dono, como hoje — poucos e os mais valiosos.
+- **O programa do treino do LoRA** não rodou como pedido "estuda" (o registro dos estudos não o tem): foi rodado direto pela sessão do PC,
+  de uma pasta do Ubuntu que daqui não se lê. Continua fora do projeto.
