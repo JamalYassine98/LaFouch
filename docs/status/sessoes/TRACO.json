@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "consertar o treino do LoRA (a conta da placa e a memória que não é solta)",
- "arquivos": [
-  "work/stella/escola/lora.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797497596.4390182,
+   "r": "o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC"
+  },
   {
    "t": 1797496254.6720383,
    "r": "noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC"
@@ -42,10 +42,6 @@
   {
    "t": 1797474383.235964,
    "r": "o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou"
-  },
-  {
-   "t": 1797473207.1973643,
-   "r": "parte 2: estudado antes de mexer; nada mudado; faltam duas medidas"
   }
  ],
  "leu": 1797497078.5174131,
