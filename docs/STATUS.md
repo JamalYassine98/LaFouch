@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudo aprender sem esquecer: o conferido no PC | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md |
 
 ## Fila
 
@@ -379,6 +378,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 22:51 — TRACO: conferido no PC: a placa já treinou o LoRA da língua real; números no estudo
 - 16/12 22:48 — TRACO: estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono
 - 16/12 22:32 — TRACO: combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola
 - 16/12 22:00 — TRACO: As ordens de trabalho ficam fora do Intelecto até a aula das ordens; a ideia do dono de organizar a memória para o Intelecto achar fácil está guardada.
@@ -388,7 +388,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 21:18 — TRACO: Intelecto na ordem do dono: lê primeiro, a memória é procurada com o que ele entendeu; saíram o programa na frente dele e o remendo. Falta a frase real.
 - 16/12 21:08 — TRACO: A variação: a resposta da ficha única conta como a da última vez.
 - 16/12 21:06 — TRACO: Conserto da parte 2: a ordem de tocar entra nas candidatas do maior; a confere_tela não quebra mais com as mãos de quem pediu.
-- 16/12 21:01 — TRACO: Parte 3: o montar não tira mais a variação (peças sorteadas, nunca a da última vez).
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

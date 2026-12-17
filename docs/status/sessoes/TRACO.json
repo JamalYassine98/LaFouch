@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo aprender sem esquecer: o conferido no PC",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-APRENDER-SEM-ESQUECER.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797472274.6938384,
+   "r": "conferido no PC: a placa já treinou o LoRA da língua real; números no estudo"
+  },
   {
    "t": 1797472128.331704,
    "r": "estudo 'aprender sem esquecer' (LoRA do Gemma) com recomendação, esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797465983.093631,
    "r": "Conserto da parte 2: a ordem de tocar entra nas candidatas do maior; a confere_tela não quebra mais com as mãos de quem pediu."
-  },
-  {
-   "t": 1797465681.782908,
-   "r": "Parte 3: o montar não tira mais a variação (peças sorteadas, nunca a da última vez)."
   }
  ],
  "leu": 1797472066.4121895,
