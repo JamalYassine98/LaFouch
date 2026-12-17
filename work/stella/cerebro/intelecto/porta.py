@@ -7,12 +7,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # entendi), "para" ("para tudo" virava só "tudo" e respondia a "tudo bem?") e "você"; e o "no" do espanhol (no entendí = entendí).
 import re, unicodedata
 
-# as abreviações de quem escreve rápido viram a palavra inteira (dono 10/12 09:02: o "tá" no lugar de "está" quebrou a ordem)
-_ABREV = {'vc': 'voce', 'vcs': 'voce', 'ce': 'voce', 'q': 'que', 'pq': 'porque', 'ta': 'esta', 'to': 'estou', 'tava': 'estava', 'qnto': 'quanto',
-          'qto': 'quanto', 'qnt': 'quanto', 'qnd': 'quando', 'qdo': 'quando', 'tb': 'tambem', 'tbm': 'tambem', 'hj': 'hoje', 'pra': 'para',
-          'pro': 'para', 'obg': 'obrigado', 'blz': 'beleza', 'msg': 'mensagem', 'td': 'tudo', 'n': 'nao', 'eh': 'e', 'cmg': 'comigo', 'mt': 'muito',
-          'mto': 'muito', 'vlw': 'valeu', 'add': 'adicionar', 'info': 'informacao', 'tel': 'telefone', 'zap': 'whatsapp', 'wpp': 'whatsapp', 'whats': 'whatsapp',
-          'kd': 'cade', 'cd': 'cade', 'tu': 'voce', 'aonde': 'onde', 'ond': 'onde', 'oq': 'que', 'oie': 'oi', 'oii': 'oi', 'ola': 'oi'}
+# AS GÍRIAS E ABREVIAÇÕES de quem escreve rápido viram a palavra inteira (dono 10/12 09:02: o "tá" no lugar de "está" quebrou a ordem). O
+# DICIONÁRIO É UM SÓ e é DADO, não programa (dono 17/12 18:53–18:55, aprovado): escola/intelecto/palavras.jsonl, nas duas línguas, levado ao
+# cérebro em lingua.json (escola/lingua_vocab.py) junto com as palavras de cada língua — _vocabulario(), abaixo, lê os dois.
 _CURTAS = {'oi', 'ok', 'no'}   # as palavras de 2 letras que dizem alguma coisa (o "no" do espanhol é o NÃO); as outras são ruído
 
 
@@ -32,7 +29,7 @@ def lista(t):
     """as palavras da frase NA ORDEM: sem o plural ("ajuste" = "ajustes"), sem acento ("inventário" = "inventario"), com a abreviação por
     extenso ("qnto" = "quanto", "kd vc" = "cade voce") e sem as VAZIAS"""
     t = casa.sem_acento((t or '').lower())
-    W = (_ABREV.get(w, w) for w in re.findall(r'[a-z0-9]+', t))
+    W = (x for w in re.findall(r'[a-z0-9]+', t) for x in casa.sem_acento(inteira(w)).split())
     return [(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if (len(w) > 2 or w in _CURTAS) and w not in VAZIAS]
 
 
@@ -42,12 +39,21 @@ def palavras(t): return set(lista(t))
 def chave(nome): return ' '.join(sorted(palavras(nome)))   # a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto")
 
 
-def por_extenso(t):
-    """a frase de quem fala, com as abreviações escritas por inteiro e o resto como veio ("Kd vc?" → "cade voce?"): é assim que ela vai ao
-    CÉREBRO — o cérebro lia "Kd você?" como um "como vai" (10/12 11:14). O que fica guardado é o original."""
-    def um(m):
-        w = m.group(0); return _ABREV.get(casa.sem_acento(w.lower()), w)
-    return re.sub(r'[^\W_]+', um, t or '')
+def inteira(w, lg=None):
+    """a escrita rápida de quem fala → a palavra inteira, pelo dicionário de gírias e abreviações ("vc" → "você", "bn" → "bien"). lg = a língua
+    da frase: a palavra sai NESSA língua e a escrita que essa língua não tem fica como veio ("tu" numa frase em espanhol é "tu"); sem lg
+    (a chave de um nome, a frase sem marca de língua), a do dicionário — o português primeiro. O que não é do dicionário volta como veio."""
+    p = _vocabulario()[2].get(casa.sem_acento(w.lower()))
+    return w if not p else (p.get(lg) or w) if lg else (p.get('pt') or p.get('es'))
+
+
+def por_extenso(t, lg=None):
+    """a frase de quem fala, com as gírias e abreviações escritas por inteiro e o resto como veio ("Kd vc?" → "cadê você?"): é assim que ela
+    vai ao CÉREBRO — o cérebro lia "Kd você?" como um "como vai" (10/12 11:14). A LÍNGUA VEM PRIMEIRO, a troca depois (17/12): a língua é a
+    da frase como o cliente escreveu, e cada escrita vira a palavra dessa língua ("tb" → "también" numa frase em espanhol). O que fica guardado
+    é o original."""
+    lg = lg or lingua(t)
+    return re.sub(r'[^\W_]+', lambda m: inteira(m.group(0), lg), t or '')
 
 
 def perto(a, b):
@@ -81,12 +87,13 @@ _PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com
 
 
 def _vocabulario():
-    """as palavras só de cada língua, tiradas da colheita (lingua.json, feito por escola/lingua_vocab.py); sem o arquivo, só as listas pequenas daqui"""
+    """(as palavras só do espanhol, as só do português, o dicionário de gírias e abreviações) — lingua.json, feito do material da escola por
+    escola/lingua_vocab.py; sem o arquivo, só as listas pequenas daqui e nenhuma abreviação"""
     global _VOC
     if _VOC is None:
         try:
-            import json, os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingua.json'), encoding='utf-8')); _VOC = (set(d['es']), set(d['pt']))
-        except Exception: _VOC = (set(), set())
+            import json, os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingua.json'), encoding='utf-8')); _VOC = (set(d['es']), set(d['pt']), d.get('palavras') or {})
+        except Exception: _VOC = (set(), set(), {})
     return _VOC
 
 
@@ -95,7 +102,7 @@ _VOC = None
 
 def lingua_marcas(frase):
     """(as marcas do espanhol, as do português) na frase"""
-    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f)); VE, VP = _vocabulario(); E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
+    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f)); VE, VP = _vocabulario()[:2]; E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
     es = len(P & (E - T)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
     pt = len(P & (T - E)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
     return es, pt

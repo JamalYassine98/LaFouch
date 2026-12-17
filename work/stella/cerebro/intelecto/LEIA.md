@@ -107,3 +107,14 @@ O TREINO de um LoRA mora na escola: `escola/lora.py` (a matéria como parâmetro
 e só vem para cá, como .gguf, depois de o dono ver as notas). A prova guardada (10% das situações) é uma regra só: `supergerar._da_parte`.
 ONDE ELE RODA (dono 17/12 07:25): com o treino de um LoRA rodando e a conversa calada, o plantão o tira da placa (roda no processador:
 a mesma resposta, mais devagar; o prazo de cada leitura passa de 20 a 30 s — `maior.PRAZO`); a conversa o usou ou o treino parou → volta inteiro.
+
+## O dicionário de gírias e abreviações (dono 17/12 18:53–18:55, aprovado)
+UM dicionário, DADO e não programa: `escola/intelecto/palavras.jsonl` — uma linha por escrita do cliente: `{escrita, tipo (abreviação · gíria ·
+escrita), pt, es}`, só as línguas em que a escrita existe. `escola/lingua_vocab.py` o leva ao cérebro em `lingua.json` (junto com as palavras de
+cada língua) e a porta lê: `inteira(w, lg)` (a palavra inteira, na língua da frase) · `por_extenso(frase)` (A LÍNGUA PRIMEIRO, a troca depois:
+"Bn y tb" → "bien y también") · `lista` (as chaves, sem língua). Palavra nova: uma linha no arquivo e rodar `lingua_vocab.py`.
+Saíram as duas listas escritas no programa (`porta._ABREV`, só português, e `ABREV_PT/ES` do lingua_vocab).
+FALTA (parte 4, com o ciclo de aprender sozinha): a palavra que o dicionário não tem e ela nunca viu acender a luz e ser perguntada uma vez.
+QUEM LÊ por extenso hoje: a escada (central/vigia) e as chaves da memória. O catálogo (o menor) e o maior ainda leem a frase como o cliente
+escreveu — passar a ler por extenso muda a leitura da conversa e pede medida antes.
+

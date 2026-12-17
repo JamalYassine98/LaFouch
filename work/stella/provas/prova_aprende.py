@@ -177,9 +177,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 fch = pede_stella._ficha('cade você?')
 v('ONDE VOCÊ ESTÁ AGORA' in fch and 'Estou no PC' in fch, 'toda pergunta ao cérebro leva ONDE ELE ESTÁ como fato deste instante (não chuta mais "na nuvem")')
 # O CÉREBRO TAMBÉM RECEBE A FRASE POR EXTENSO (10/12 11:14: "Kd você?" → "Bem, senhor. De vigia, como sempre.")
-v(A.por_extenso('Kd você?') == 'cade você?' and A.por_extenso('Vc ta no pc ou na nuvem?') == 'voce esta no pc ou na nuvem?' and A.por_extenso('Abre a tela de Despesas') == 'Abre a tela de Despesas', 'por extenso: só a abreviação muda; o resto da frase vai como veio')
+v(A.por_extenso('Kd você?') == 'cadê você?' and A.por_extenso('Vc ta no pc ou na nuvem?') == 'você está no pc ou na nuvem?' and A.por_extenso('Abre a tela de Despesas') == 'Abre a tela de Despesas', 'por extenso: só a abreviação muda; o resto da frase vai como veio')
+# o dicionário de gírias e abreviações é UM, nas duas línguas (dono 17/12 18:55): a língua vem primeiro, a troca depois
+v(A.por_extenso('Bn y tb, q podemos hacer ahora?') == 'bien y también, que podemos hacer ahora?' and A.por_extenso('xq no me respondes') == 'porque no me respondes' and A.por_extenso('ola td bien') == 'hola todo bien',
+  'por extenso em espanhol: a abreviação vira a palavra do ESPANHOL ("tb" → "también", "bn" → "bien", "xq" → "porque")')
+v(A.por_extenso('cual es tu nombre') == 'cual es tu nombre' and A.por_extenso('tu tb pode vir pfv') == 'você também pode vir por favor', 'por extenso: a escrita que a língua da frase não tem fica como veio ("tu" no espanhol é "tu"; no português, "você")')
 viu = []; F = []; vigia.atende('Argus, kd vc hj?', '2026-12-10T14:20:00Z', [], F.append, tempfile.mkdtemp(), lambda t: None, pensa=lambda m, *a: (viu.append(m), {'texto': 'ok', 'degrau': 'Groq'})[1])
-v(viu == ['Argus, cade voce hoje?'], 'o cérebro recebe "cade voce hoje?" quando o dono escreve "kd vc hj?"')
+v(viu == ['Argus, cadê você hoje?'], 'o cérebro recebe "cadê você hoje?" quando o dono escreve "kd vc hj?"')
 # APRENDER COM O USO (dono 10/12 11:30: "verificar por que ele não está 'aprendendo' e usando a própria memória")
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); CXu = tempfile.mkdtemp(); vigia._APRENDE = None if hasattr(vigia, '_APRENDE') else None
 pensou = []

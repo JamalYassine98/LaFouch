@@ -11,7 +11,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #    escola/intelecto/colheita/juntar.py): cada palavra na forma base (simplemma, MIT) e os sentidos dela, os mesmos em pt e es (o Wordnet
 #    aberto). O PERFIL de cada situação (os Perfis) saiu em 14/12: work/obsoletos/intelecto-perfis-ate-14-12.py.
 import os, re, json, functools, collections, importlib.util
-from .porta import lista, lingua, _ABREV
+from .porta import lista, lingua, inteira
 
 SENTIDOS_POR_PALAVRA = 3   # os sentidos mais comuns de cada forma (os raros enchem de ruído)
 _WN = {}
@@ -51,7 +51,7 @@ def unidades(frase, lg=None):
     lg = lg or lingua(frase) or 'pt'; U = []; F = []
     ok = collections.Counter(lista(frase))
     for w0 in re.findall(r'[^\W\d_]+|\d+', (frase or '').lower()):
-        k = casa.sem_acento(w0); k = _ABREV.get(k, k); k1 = k[:-1] if len(k) > 4 and k.endswith('s') else k
+        k = casa.sem_acento(inteira(w0)); k1 = k[:-1] if len(k) > 4 and k.endswith('s') else k
         if not ok.get(k1): continue
         ok[k1] -= 1; w = w0 if k == casa.sem_acento(w0) else k
         f = forma(w, lg); F.append(casa.sem_acento(f)); U.append('f:' + F[-1])
