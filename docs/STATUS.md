@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo: como a conversa busca na memória e de quem é cada ficha (ler por inteiro, sem mexer) | — |
 
 ## Fila
 
