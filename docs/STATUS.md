@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço da biblioteca de palavras | work/esbocos/biblioteca-da-stella/ESBOCO-BIBLIOTECA-DE-PALAVRAS.md |
 
 ## Fila
 

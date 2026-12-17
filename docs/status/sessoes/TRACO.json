@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da biblioteca de palavras",
+ "arquivos": [
+  "work/esbocos/biblioteca-da-stella/ESBOCO-BIBLIOTECA-DE-PALAVRAS.md"
+ ],
  "ultimas": [
   {
    "t": 1797546235.9474142,
