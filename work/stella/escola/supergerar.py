@@ -428,12 +428,12 @@ def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
             f = f + R.choice(['', '', ', por favor', ', se puder', ' hoje mesmo', ', estou com pressa'])
             if tipo != 'subir': slugs = slugs + [R.choice([x for x in outros if x not in slugs])]; quer = list(quer) + [None]
         fala = (cump + '… ' if cump else '') + f
-        return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + (_VAZIA if tipo == 'subir' else memoria(slugs, quer)), tipo
+        return 'CONVERSA:\ncliente: ' + fala + '\n\nMEMÓRIA:\n' + (_VAZIA if tipo == 'subir' else memoria(slugs, quer)), tipo, pedido
     falhas = 0
     while len(saida) < n and falhas < 5000:
-        c, tipo = um(); k = norm(c)
+        c, tipo, pedido = um(); k = norm(c)
         if k in visto or k in usadas: falhas += 1; continue
-        visto.add(k); saida.append({'frase': c, 'lingua': 'pt', 'gabarito': {'tipo': tipo}, 'pedido': tipo})
+        visto.add(k); saida.append({'frase': c, 'lingua': 'pt', 'gabarito': {'tipo': tipo}, 'pedido': tipo, 'pedido_do_cliente': pedido, 'situacao': _SIT[pedido]})   # o que o cliente pediu e a situação certa dele (a chave da recuperação)
     return saida
 
 
@@ -483,7 +483,7 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True, pi
                 linhas.append('[%d] %s — %s' % (i + 1, c['situacao'], c['assunto']) + (' — ex.: ' + '; '.join('"%s"' % t for t in ex) if ex else ''))
             corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join(linhas)
         num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
-        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma'})
+        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma', 'situacao': r['situacao'], 'assunto': r['assunto']})   # a situação real da fala (a chave da recuperação: outros jeitos dela; a explicação diz qual era)
     return saida
 
 

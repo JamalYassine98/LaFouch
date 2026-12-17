@@ -1,0 +1,24 @@
+{
+ "id": "traco-1216-221656-193",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "3623fa3f192d61a7aeaa1753fe5495c85b84f992",
+ "ramo": "pc/traco/traco-1216-221656-193",
+ "pedido_em": "2026-12-16 22:16:56",
+ "comeco": "2026-12-16 22:17:52",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-213646-305",
+  "traco-1216-221656-193"
+ ],
+ "continua": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "sessao": "continua (2 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1216-213646-305": "opus",
+  "traco-1216-221656-193": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
