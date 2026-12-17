@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | implementar o aprovado 17/12 15:08: a Central Stella mostra o que ela faz agora (PC + regra + app) | work/stella/escola/ao_vivo.py, work/stella/central/estuda.py, work/stella/escola/lora.py, tools/regras-teste.py |
 
 ## Fila
 
