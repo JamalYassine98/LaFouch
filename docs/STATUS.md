@@ -290,7 +290,7 @@
 - **semp-1-criar** — NA GAVETA (dono 26/11 11:51) — NÃO implementar
 - **semp-2-estudio** — NA GAVETA (dono 26/11 11:51)
 - **site-desconto-exato** — esboço a fazer — depois do Argus (dono 24/11 21:01: o conserto do site vem depois)
-- **stella-agora** — IMPLEMENTAR (TRACO) — aprovado pelo dono 17/12 15:08: a Central Stella mostra o que ela faz agora (uma lógica só) + a câmera não pisca — montável em work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora
+- **stella-agora** — v737 publicado no Teste (17/12): a Central Stella mostra o que ela faz agora — falta a prova no celular do dono
 - **stella-camera-nao-pisca** — esboço pronto — esperando o dono
 - **stella-central** — APROVADO 02/12 12:49 — ESPERA o LaFouch Teste instalado no celular do dono (dono 13:26, opção A: a mais segura); depois implementar em fatias, só no teste
 - **stella-cerebro-nuvem** — FAZENDO (ESBOCO + NUVEM) — regra do dono 07/12 04:47 (a Stella mora na nuvem)
