@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o boletim lê as pastas das matérias (matéria nova entra sozinha; dono 17/12 17:58)",
- "arquivos": [
-  "work/stella/escola/ao_vivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797541206.1095157,
+   "r": "o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias"
+  },
   {
    "t": 1797540692.021206,
    "r": "IMPLEMENTADO o aprovado 17/12 17:44: a resposta no quadro e o boletim — app v739 no Teste, a escola conta o boletim (8 matérias) e o nome do livro, a regra da nuvem de teste publicada; falta o celular do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797529139.3395402,
    "r": "o teste do esquecimento na lista do que ela estudou está rodando no PC (lora-nota-lista-1217)"
-  },
-  {
-   "t": 1797528312.3005185,
-   "r": "o circuito atualizado com o catálogo da memória"
   }
  ],
  "leu": 1797541109.295001,
