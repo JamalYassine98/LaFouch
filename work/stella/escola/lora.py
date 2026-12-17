@@ -19,6 +19,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Uso (o python da matéria intelecto no PC; pedido "estuda"):
 #   lora.py rotula <matéria>            (só as matérias de aula com correção)
 #   lora.py vigia <matéria> [opções]    (o treino de verdade: se cair, abre de novo e retoma)
+#   lora.py treina <matéria> --recupera [--epocas K] [--aquece N]   (a AULA DE RECUPERAÇÃO: as que ela esqueceu na prova da lista voltam com a resposta de antes; fica em <escola>/recupera)
 #   lora.py nao_e <matéria> [--n N]     (a experiência do "não é": sem treino, as candidatas mostram o que NÃO são; fica na escola)
 #   lora.py nota <matéria>              (a NOTA de verdade: as perguntas da prova guardada, sem e com o LoRA treinado; fica na escola)
 #   lora.py treina <matéria> [--saida DIR] [--max-passos K] [--avalia N] [--n-prova N] [--salva-min M] [--volta-seg S] [--so-mede]
@@ -295,6 +296,29 @@ def nao_e(a):
     nota('o "não é" veio de uma fala da MESMA situação da pergunta', lambda x: any(m for _, _, m in x['usou']))
 
 
+def _exemplo(tok, x, log=None):
+    """(a pergunta, a resposta certa) → (ids, palavras da resposta), no molde de chat do Gemma: system = o PEDIDO da aula · user = a pergunta ·
+    modelo = a resposta em JSON"""
+    msgs = [{'role': 'system', 'content': _aula()['pedido']}, {'role': 'user', 'content': x[0]}]
+    resp = json.dumps(x[1], ensure_ascii=False)
+    cheio = tok.apply_chat_template(msgs + [{'role': 'assistant', 'content': resp}], tokenize=False)
+    p = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+    if not cheio.startswith(p): p = cheio[:cheio.rfind(resp)]
+    if log: log('molde de um exemplo (a perda conta só a parte depois de [[RESPOSTA]]):\n' + p + '[[RESPOSTA]]' + cheio[len(p):])
+    a = tok(p, add_special_tokens=False)['input_ids']; b = tok(cheio[len(p):], add_special_tokens=False)['input_ids']
+    return a + b, len(b)
+
+
+def _da_recuperacao(log):
+    """A AULA DE RECUPERAÇÃO (dono 17/12 18:05: "pegar o que ela esqueceu e reescrever pelo que ela acertou antes"): da prova da lista mais nova
+    do treino que vale (nota --parte treino, em SAIDA/treino), as perguntas que ela acertava SEM o treino e errou COM ele → cada uma com a
+    resposta que ela mesma deu antes, palavra por palavra (a da própria prova: o mesmo servidor, o mesmo livro)."""
+    arq = sorted(a for a in glob.glob(os.path.join(SAIDA, 'treino', 'nota-treino-*.json')) if 'livro-fechado' not in a)[-1]; N = json.load(open(arq, encoding='utf-8'))
+    com = [k for k in N[0] if isinstance(N[0][k], dict) and 'certo' in N[0][k]][-1]; campos = ('interpretacao', 'assunto_do_pedido', 'mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')
+    E = [(q['frase'], {k: q['sem']['resposta'][k] for k in campos}) for q in N if q['sem']['certo'] and not q[com]['certo']]
+    log('a recuperação: %d perguntas esquecidas (certas sem o treino, erradas com "%s") de %d, da prova %s' % (len(E), com, len(N), os.path.basename(arq))); return E
+
+
 def dados(tok, log):
     """Gera (uma vez, guardado em SAIDA/exemplos.pt) cada exemplo do treino e da prova como (ids, palavras da resposta), no molde de chat do
     Gemma: system = o PEDIDO da aula · user = a pergunta · modelo = a resposta certa em JSON. A perda conta só a resposta. Exemplo acima de
@@ -302,23 +326,13 @@ def dados(tok, log):
     import torch
     arq = os.path.join(SAIDA, 'exemplos.pt')
     if os.path.exists(arq): return torch.load(arq)
-    sistema_txt = _aula()['pedido']; tr, pv = perguntas('treino'), perguntas('prova')
+    tr, pv = perguntas('treino'), perguntas('prova')
     comum = {u for u, _ in tr} & {u for u, _ in pv}
     log('dados (%s): treino %d exemplos, prova %d exemplos, perguntas em comum %d' % (MATERIA, len(tr), len(pv), len(comum)))
     assert not comum, 'a prova vazou para o treino'
 
-    def exemplo(x, mostra=False):
-        msgs = [{'role': 'system', 'content': sistema_txt}, {'role': 'user', 'content': x[0]}]
-        resp = json.dumps(x[1], ensure_ascii=False)
-        cheio = tok.apply_chat_template(msgs + [{'role': 'assistant', 'content': resp}], tokenize=False)
-        p = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
-        if not cheio.startswith(p): p = cheio[:cheio.rfind(resp)]
-        if mostra: log('molde de um exemplo (a perda conta só a parte depois de [[RESPOSTA]]):\n' + p + '[[RESPOSTA]]' + cheio[len(p):])
-        a = tok(p, add_special_tokens=False)['input_ids']; b = tok(cheio[len(p):], add_special_tokens=False)['input_ids']
-        return a + b, len(b)
-
     def lista(lst, nome):
-        todos = [exemplo(x, mostra=(k == 0 and nome == 'treino')) for k, x in enumerate(lst)]
+        todos = [_exemplo(tok, x, log if k == 0 and nome == 'treino' else None) for k, x in enumerate(lst)]
         fica = [(torch.tensor(ids, dtype=torch.int32), nb) for ids, nb in todos if len(ids) <= SEQ_MAX]
         s = sorted(len(ids) for ids, _ in todos)
         log('dados: %s %d exemplos (tokens: mediana %d, maior %d), %d acima de %d tokens DESCARTADOS, ficam %d' % (nome, len(todos), s[len(s) // 2], s[-1], len(todos) - len(fica), SEQ_MAX, len(fica)))
@@ -473,6 +487,8 @@ def treina(a):
     from transformers import AutoTokenizer
     tok = AutoTokenizer.from_pretrained(GEMMA)
     d = dados(tok, log); tr = d['treino']
+    if a.recupera:
+        tr = [(torch.tensor(ids, dtype=torch.int32), nb) for ids, nb in (_exemplo(tok, x) for x in _da_recuperacao(log)) if len(ids) <= SEQ_MAX]
     pv = sorted(d['prova'][:a.n_prova], key=lambda e: -len(e[0]))
     pm = carregar(log); pm.train()
     torch.cuda.synchronize(); torch.cuda.empty_cache()
@@ -490,14 +506,17 @@ def treina(a):
     params = [p for p in pm.parameters() if p.requires_grad]
     import bitsandbytes as bnb
     opt = bnb.optim.AdamW8bit(params, lr=LR, weight_decay=0.0)
-    por_epoca = len(tr) // LOTE; total = por_epoca * EPOCAS
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / AQUECE) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
+    por_epoca = max(1, len(tr) // LOTE); total = por_epoca * (a.epocas or EPOCAS); aquece = a.aquece or AQUECE
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1, (s + 1) / aquece) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
     est = {'passo': 0, 'hist': [], 'melhor': None, 'sem_melhora': 0, 'perda': None}
     arq_est = os.path.join(a.saida, 'estado.pt')
     if os.path.exists(arq_est):
         e = torch.load(arq_est, weights_only=False)
         set_peft_model_state_dict(pm, e['lora']); opt.load_state_dict(e['opt']); sched.load_state_dict(e['sched']); est = e['est']
         log('RETOMADO (d) do último ponto: passo %d, perda do passo %s, medidas da prova %s, melhor %s' % (est['passo'], est['perda'], est['hist'], est['melhor']))
+    elif a.recupera:   # a recuperação parte do treino que vale (o melhor ponto do treino: o mesmo que a prova da lista mediu)
+        from safetensors.torch import load_file
+        de = os.path.join(SAIDA, 'treino', 'melhor'); set_peft_model_state_dict(pm, load_file(os.path.join(de, 'adapter_model.safetensors'))); log('a recuperação parte do treino que vale: %s (%s)' % (de, open(os.path.join(de, 'melhor.json')).read()))
     log('treino: %d exemplos = %d passos por época (%d exemplos por passo) x %d épocas = %d passos' % (len(tr), por_epoca, LOTE, EPOCAS, total))
 
     def salva(porque):
@@ -566,7 +585,7 @@ def treina(a):
     if a.comeca_leve: vai_leve(log, 'pedido --comeca-leve (só para medir)')
     acum = [torch.zeros_like(p, dtype=torch.float32) for p in params]
     ult_salva = time.time(); feitos = 0
-    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Treino: ' + str(_aula().get('aula') or MATERIA), total, log, faz='treino'); vivo.passo(est['passo'])   # a tela mostra o que ela faz (17/12)
+    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, ('Recuperação: ' if a.recupera else 'Treino: ') + str(_aula().get('aula') or MATERIA), total, log, faz='recuperacao' if a.recupera else 'treino'); vivo.passo(est['passo'])   # a tela mostra o que ela faz (17/12)
     while est['passo'] < total and est['sem_melhora'] < PACIENCIA and feitos < a.max_passos:
         passo = est['passo']; ep, i0 = divmod(passo, por_epoca)
         ordem = random.Random(1000 + ep).sample(range(len(tr)), len(tr))
@@ -606,6 +625,9 @@ def treina(a):
     log('FIM desta rodada: passo %d | micro-passos normal %d (média %s s por exemplo) · leve %d (média %s s por exemplo) | pico normal %s GB | motivo: %s' % (
         est['passo'], len(tempos[False]), md(tempos[False]), len(tempos[True]), md(tempos[True]), gb(pico_normal[0] or 0),
         'parada pela prova (%d sem melhora)' % PACIENCIA if est['sem_melhora'] >= PACIENCIA else 'fim das épocas' if est['passo'] >= total else 'max-passos %d' % a.max_passos))
+    if a.recupera and est['passo'] >= total:   # na recuperação quem julga é a prova da LISTA (nota --parte treino), não a perda: o ponto que vale é o último
+        pm.save_pretrained(os.path.join(a.saida, 'melhor')); json.dump({'passo': est['passo'], 'perda_treino': est['perda'], 'recuperacao': len(tr)}, open(os.path.join(a.saida, 'melhor', 'melhor.json'), 'w'))
+        log('a recuperação acabou: o ponto do passo %d guardado em %s' % (est['passo'], os.path.join(a.saida, 'melhor')))
     vivo.fim()
 
 
@@ -628,8 +650,9 @@ if __name__ == '__main__':
     ap.add_argument('--micro-fixo', action='store_true'); ap.add_argument('--confere', action='store_true'); ap.add_argument('--comeca-leve', action='store_true')
     ap.add_argument('--parte', choices=('prova', 'treino'), default='prova'); ap.add_argument('--n', type=int)   # nota: em que perguntas (a prova guardada · a lista do que ela estudou) e quantas (as primeiras n)
     ap.add_argument('--so-mede', action='store_true'); ap.add_argument('--doses')   # nota: as doses do LoRA a medir, separadas por vírgula (1 = inteiro)
+    ap.add_argument('--recupera', action='store_true'); ap.add_argument('--epocas', type=int); ap.add_argument('--aquece', type=int)   # treina: a aula de recuperação (as esquecidas da prova da lista, com a resposta de antes), quantas voltas e o aquecimento
     ap.add_argument('--livro', choices=('aberto', 'fechado'), default='aberto')   # nota: a pergunta com o livro (como na conversa) ou só com o pedido (como no treino)
-    a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'treino')
+    a = ap.parse_args(); materia(a.materia); a.saida = a.saida or os.path.join(SAIDA, 'recupera' if a.recupera else 'treino')   # --recupera: o treino e a nota da aula de recuperação moram em <escola>/recupera
     if a.cmd == 'rotula': rotula(a)
     if a.cmd == 'treina': treina(a)
     if a.cmd == 'nota': nota(a)
