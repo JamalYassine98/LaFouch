@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola: exercício de RECUPERAÇÃO (100 frases em todas as aulas com prova)",
+ "arquivos": [
+  "work/stella/escola/treina.py",
+  "work/stella/escola/supergerar.py"
+ ],
  "ultimas": [
   {
    "t": 1797467356.5604959,

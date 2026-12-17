@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | escola: exercício de RECUPERAÇÃO (100 frases em todas as aulas com prova) | work/stella/escola/treina.py, work/stella/escola/supergerar.py |
 
 ## Fila
 
