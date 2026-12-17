@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo da memória: terminar de ler",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797476054.065053,
+   "r": "estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md"
+  },
   {
    "t": 1797475891.9584737,
    "r": "estudo de como a memória guarda o Estuda e o Sabe (só leitura)"
@@ -40,10 +42,6 @@
   {
    "t": 1797468458.80226,
    "r": "Saiu o código morto da conferência da voz (161 → 130 linhas); a mesma fala conferida no PC antes e depois deu resultado igual."
-  },
-  {
-   "t": 1797467356.5604959,
-   "r": "O código pelo circuito: o Ouvido só escuta, a Voz confere o que foi dito, o Intelecto julga como soou — provado no PC com uma fala gerada e conferida."
   }
  ],
  "leu": 1797475811.0118344,

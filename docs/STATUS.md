@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudo da memória: terminar de ler | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 
@@ -381,6 +380,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 23:54 — TRACO: estudo da memória terminado de ler (só leitura); achados no ESTUDO-MEMORIA-ESTUDA-SABE.md
 - 16/12 23:51 — TRACO: estudo de como a memória guarda o Estuda e o Sabe (só leitura)
 - 16/12 23:26 — TRACO: o maior carrega o LoRA que vale e liga por pedido (provado no PC); medida feita: limpar a frase ajuda pouco — a conversa não mudou
 - 16/12 23:06 — TRACO: parte 2: estudado antes de mexer; nada mudado; faltam duas medidas
@@ -390,7 +390,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 22:32 — TRACO: combinado dos três jeitos da escola escrito no esboço da câmera; recado à escola
 - 16/12 22:00 — TRACO: As ordens de trabalho ficam fora do Intelecto até a aula das ordens; a ideia do dono de organizar a memória para o Intelecto achar fácil está guardada.
 - 16/12 21:47 — TRACO: Saiu o código morto da conferência da voz (161 → 130 linhas); a mesma fala conferida no PC antes e depois deu resultado igual.
-- 16/12 21:29 — TRACO: O código pelo circuito: o Ouvido só escuta, a Voz confere o que foi dito, o Intelecto julga como soou — provado no PC com uma fala gerada e conferida.
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
