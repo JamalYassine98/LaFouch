@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Central Stella: o quarto inteiro na câmera (dono 17/12 15:28) | src/familias/stella-agora.js, www/style.css |
 
 ## Fila
 

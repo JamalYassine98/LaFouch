@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Central Stella: o quarto inteiro na câmera (dono 17/12 15:28)",
+ "arquivos": [
+  "src/familias/stella-agora.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1797531618.7143624,
@@ -44,7 +47,7 @@
    "r": "estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio"
   }
  ],
- "leu": 1797530937.3748,
+ "leu": 1797531980.4101233,
  "bateria": {
   "C": 0,
   "N": null,
