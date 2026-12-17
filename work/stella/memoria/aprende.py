@@ -528,7 +528,7 @@ def _pelo_endereco(entendeu, pergunta, robo, quem, M):
     fichas de quem vai responder e para quem fala, na língua da frase, o INTELECTO escolhe pelo SENTIDO, descendo o endereço que a colheita
     deu a cada uma (DA_COLHEITA): a CATEGORIA → o GRUPO dela → as situações do grupo. → as fichas candidatas (até intelecto.maior.ENDERECO)
     ou None (nenhuma categoria ou grupo é o da frase: vale a reserva, as palavras). A ficha sem endereço (a que o dono ensinou, a que nasceu
-    do uso) entra junto com as do grupo: não se perde."""
+    do uso) entra junto com as do grupo quando tem palavra do que foi dito: não se perde."""
     import intelecto
     lg = _lingua(pergunta) or 'pt'; teto = intelecto.maior.ENDERECO
     E = [i for i, f in enumerate(M['A']) if _de_quem(f, robo) and _para(f, quem) and f.get('lingua') in (None, lg)]
@@ -547,9 +547,13 @@ def _pelo_endereco(entendeu, pergunta, robo, quem, M):
     if not F or cat == TRABALHO: return None   # AS ORDENS DE TRABALHO FICAM FORA DO INTELECTO ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"):
     # os livros dele são de atendimento — "Toque em peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar.
     # A ordem segue o caminho de antes (o cérebro escolhe a ferramenta). Sai com a aula.
-    G, _ = escolhe(F, 'grupo', 'o grupo', nomes)
-    if G is None: G = [i for i in F if not M['A'][i].get('grupo')]   # a categoria ainda sem grupos
-    return _mais_perto(G + [i for i in E if not M['A'][i].get('categoria')], entendeu, pergunta, M, teto) or None
+    G, g = escolhe(F, 'grupo', 'o grupo', nomes)
+    if G is None:
+        if any(M['A'][i].get('grupo') for i in F): return None   # a categoria tem grupos e nenhum é o da frase (conferido 17/12: sem isto, "Que podemos hacer hoy?" caía numa ficha solta)
+        G = F                                                    # a categoria ainda sem grupos: as fichas dela
+    q = _intelecto(entendeu) | _intelecto(pergunta)
+    soltas = [i for i in E if not M['A'][i].get('categoria') and any(q & p for p in M['nomes'][i])]   # a ficha sem endereço só entra se FALA do que foi dito
+    return _mais_perto(G + soltas, entendeu, pergunta, M, teto) or None
 
 
 def _do_intelecto(pergunta, robo, quem, M):
