@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o circuito: o caminho de uma frase como funciona agora (o catálogo) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

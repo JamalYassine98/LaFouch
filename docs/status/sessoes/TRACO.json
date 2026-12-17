@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito: o caminho de uma frase como funciona agora (o catálogo)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797529139.3395402,
