@@ -100,3 +100,14 @@ Lido por inteiro: `cerebro/intelecto/maior.py`, `memoria/aprende._do_intelecto`,
   pelo LoRA 83. A sujeira tira pouco (3) e a limpeza devolve (5), tudo dentro do sobe-e-desce de uma rodada de 100: o Gemma já lê bem a frase suja.
 - **Leitura (TRACO):** ajuda pouco e arrisca pouco. Pela trava do dono, não entra na conversa com este número. O que seguraria a conversa é
   um LoRA da matéria em que ela mais erra AO ENTENDER — a situação (81–89) —, não o de limpar. Depende do programa do treino (recado à escola).
+
+## O PROGRAMA DO TREINO DO LoRA — ACHADO (17/12 00:1x; dono 16/12 23:58 "Claro que pode")
+- Pedido ao Argus no PC `traco-1216-235845-920` (haiku): o programa estava no HISTÓRICO do git (ramos pc/traco de 16/12), não numa pasta
+  perdida: `work/stella/escola/lora_lingua.py` — commit `3a3fa86dd` (a versão que treinou o passo 5, o LoRA que vale) e `726fca410` (a mais
+  nova, com as medidas dos passos 6–7). Cópias no ramo `pc/traco/traco-1216-235845-920`, em `work/stella/escola/lora/` + `DE-ONDE-VEIO.md`.
+- O treino em si (`dados` · `carregar` · `perda` · `treina` · `vigia` · `Teto`/`Amplia`/modo leve: adapta-se ao dono usar a placa) só depende
+  de `supergerar.gerar_real` e do torch/peft. As MEDIDAS dele (`respostas`, `aula_lora`) chamam `treina._gerador_ligado(extra=('--lora', …))`
+  e `treina.livro_da_materia`, que não existem mais no main (o ligar mora em `cerebro/intelecto/maior.py` desde 16/12, e o LoRA liga por pedido).
+- Não achado: a linha de comando da conversão para GGUF (a ferramenta é `ferramentas\intelecto\llama-cpp\convert_lora_to_gguf.py`).
+- PRÓXIMO (não feito): ler o `lora_lingua.py` inteiro e trazê-lo ao main UMA vez, no lugar dele, com as medidas pelo maior (sem a cópia
+  do treina.py e do supergerar.py que veio junto), e a matéria como parâmetro (hoje só língua real).
