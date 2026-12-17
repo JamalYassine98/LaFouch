@@ -1,8 +1,8 @@
 diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
-index c5b27f8e1..02175e001 100644
+index c5b27f8e1..7b84028e0 100644
 --- a/src/familias/stella-agora.js
 +++ b/src/familias/stella-agora.js
-@@ -27,18 +27,30 @@
+@@ -27,18 +27,25 @@
      var e = st.estudo, u = e && e.linhas[e.linhas.length - 1];
      if (cena === 'dormindo') return '';   // o PC desligado: o painel apagado
      if (!stFaz(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
@@ -15,18 +15,13 @@ index c5b27f8e1..02175e001 100644
    }
    function stCertas(n) { return n + (n === 1 ? ' certa' : ' certas'); }
 -  function stLinha(l) { return '<div class="stL ' + (l.c ? 'ok' : 'mau') + '"><span>' + esc(l.r) + '</span><em>' + (l.c ? 'certo ✓' : 'errou') + '</em></div>'; }
-+  // A FOLHA DE RESPOSTAS (dono 17/12 17:40: "ela faz uma prova de uma materia e vai justamente anotando os erros e acertos"): uma marca por
-+  // pergunta, na ordem, verde = acertou · amarela = errou · vazia = falta; nada some. As marcas cabem sempre na mesma caixa (a conta é do CSS).
-+  function stFolha(e) {
-+    var m = e.marcas || '', h = '';
-+    for (var i = 0; i < e.total; i++) h += '<i' + (i < m.length ? ' class="' + (m.charAt(i) === '1' ? 'ok' : 'mau') + '"' : '') + '></i>';
-+    return '<span class="stFolha" style="--n:' + Math.ceil(Math.sqrt(e.total * 3.2)) + '">' + h + '</span>';
++  // O BOLETIM (dono 17/12 17:26–17:42: "embaixo ter o boletim dela" · "vai justamente anotando os erros e acertos, ai no final de todo o estudo o
++  // boletim" · "um boletim normal"): uma tabela só. DURANTE a aula ou a prova, o boletim DELA (acertos, erros, faltam, a nota até agora), anotado
++  // a cada resposta; QUANDO O ESTUDO ACABA, o boletim de todas as matérias (a última nota de cada uma, contada pela escola).
++  function stBoletim(titulo, B) {
++    return B.length ? '<section class="stBol"><b>' + titulo + '</b>' + B.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><em>' + x[1] + '</em></div>'; }).join('') + '</section>' : '';
 +  }
-+  // O BOLETIM (dono 17/12 17:26 e 17:40: "no final de todo o estudo o boletim"): a última nota de cada matéria, contada pela escola — aparece quando o estudo acaba
-+  function stBoletim(st) {
-+    var B = st.boletim || [];
-+    return B.length ? '<section class="stBol"><b>Boletim</b>' + B.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><em>' + x[1] + '</em></div>'; }).join('') + '</section>' : '';
-+  }
++  function stDaProva(e) { return [['Acertos', e.certas], ['Erros', e.feitas - e.certas], ['Faltam', e.total - e.feitas], ['Nota até agora', e.feitas ? Math.round(100 * e.certas / e.feitas) : '—']]; }
    // o que ela faz e com qual robô, e a aula de verdade: a aula e a conta; a resposta da vez (enquanto escreve, a linha diz isso) e a anterior
    function stInfo(st, cena) {
 -    var k = ST_CENAS[cena][1], e = st.estudo, f = stFaz(st), u = f && e.linhas[e.linhas.length - 1];
@@ -35,12 +30,12 @@ index c5b27f8e1..02175e001 100644
 -    if (f) return h + '<div class="stAula"><b>' + esc(e.aula) + '</b><span class="stBar"><i style="width:' + Math.round(100 * e.feitas / (e.total || 1)) + '%"></i></span><small>' + e.feitas + ' de ' + e.total + (e.certas === null ? '' : ' · ' + stCertas(e.certas)) + '</small></div>' +
 -      (u ? '<section class="stLst">' + (e.fase === 'resposta' ? stLinha(u) : '<div class="stL"><span>escrevendo…</span></div>') + e.linhas.slice(0, -1).reverse().slice(0, 1).map(stLinha).join('') + '</section>' : '');
 -    return h + '<div class="stAula"><b>' + (st.pc ? 'Tempo livre' : 'O PC está desligado') + '</b><small>' + (e ? 'Por último: ' + esc(e.aula) + (e.certas === null ? '' : ' · ' + stCertas(e.certas) + ' de ' + e.feitas) + '.' : 'Nada ainda.') + (st.pc ? '' : ' A Stella acorda quando o PC ligar.') + '</small></div>';
-+    if (f) return h + '<div class="stAula"><b>' + esc(e.aula) + '</b><span class="stBar"><i style="width:' + Math.round(100 * e.feitas / (e.total || 1)) + '%"></i></span><small>' + e.feitas + ' de ' + e.total + (e.certas === null ? '' : ' · ' + stCertas(e.certas) + ' · ' + (e.feitas - e.certas) + (e.feitas - e.certas === 1 ? ' errada' : ' erradas')) + '</small>' + (e.certas === null ? '' : stFolha(e)) + '</div>';
-+    return h + '<div class="stAula"><b>' + (st.pc ? 'Tempo livre' : 'O PC está desligado') + '</b><small>' + (e ? 'Por último: ' + esc(e.aula) + (e.certas === null ? '' : ' · ' + stCertas(e.certas) + ' de ' + e.feitas) + '.' : 'Nada ainda.') + (st.pc ? '' : ' A Stella acorda quando o PC ligar.') + '</small></div>' + stBoletim(st);
++    if (f) return h + '<div class="stAula"><b>' + esc(e.aula) + '</b><span class="stBar"><i style="width:' + Math.round(100 * e.feitas / (e.total || 1)) + '%"></i></span><small>' + e.feitas + ' de ' + e.total + '</small></div>' + (e.certas === null ? '' : stBoletim('Boletim da prova', stDaProva(e)));
++    return h + '<div class="stAula"><b>' + (st.pc ? 'Tempo livre' : 'O PC está desligado') + '</b><small>' + (e ? 'Por último: ' + esc(e.aula) + (e.certas === null ? '' : ' · ' + stCertas(e.certas) + ' de ' + e.feitas) + '.' : 'Nada ainda.') + (st.pc ? '' : ' A Stella acorda quando o PC ligar.') + '</small></div>' + stBoletim('Boletim', st.boletim || []);
    }
    // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
    // mostrava o quadro cinza de "tocar" até o novo carregar): o vídeo de cada cena nasce UMA vez e fica; trocar de cena é mostrar o outro, e
-@@ -85,7 +97,6 @@
+@@ -85,7 +92,6 @@
      if (d.fase === 'fim') { if (era !== 'fim') stSorteia(); stDesenha(); return; }
      if (d.fase !== 'pergunta' && d.fase !== 'resposta') { stDesenha(); return; }   // sem pergunta nem resposta (o treino): só a conta
      if (!u || u.i !== i) {
@@ -49,10 +44,10 @@ index c5b27f8e1..02175e001 100644
      }
      if (d.fase === 'resposta') { u.r = String(d.r || ''); u.g = String(d.g || ''); u.c = !!d.c; e.letras = u.f.length; }
 diff --git a/www/style.css b/www/style.css
-index dc1c58dad..f592219ad 100644
+index dc1c58dad..bd07495a2 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3483,13 +3483,15 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+@@ -3483,13 +3483,14 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
  .stPalco video:not(.on){visibility:hidden}
  .stHolo{position:absolute;left:0;top:0;width:560px;height:300px;transform-origin:0 0;transform:matrix3d(1.330033,-0.037891,0.000000,0.000649,0.327806,1.211916,0.000000,0.000524,0.000000,0.000000,1.000000,0.000000,233.194992,135.220001,0.000000,1.000000);display:flex;flex-direction:column;justify-content:center;color:#a9e6ff;opacity:.94;text-shadow:0 0 6px rgba(120,210,255,.9),0 0 18px rgba(90,190,255,.55);font-weight:300;letter-spacing:.03em}
  .stHolo small{display:block;font-size:19px;opacity:.7;margin-bottom:6px}.stHolo i{font-style:normal;font-size:40px;line-height:48px;display:block}
@@ -66,7 +61,6 @@ index dc1c58dad..f592219ad 100644
  .stBar{display:block;height:2px;margin:8px 0;background:var(--line)}.stBar i{display:block;height:100%;background:var(--accent)}
 -.stL{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font-size:14px;border-bottom:1px solid var(--line)}
 -.stL span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stL:not(.ok):not(.mau) span{color:var(--mute)}.stL em{flex:none;font-style:normal;font-size:13px}.stL.ok em{color:var(--ok)}.stL.mau em{color:var(--warn)}
-+.stFolha{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin-top:16px}.stFolha i{display:block;aspect-ratio:1;border-radius:50%;background:var(--line)}.stFolha i.ok{background:var(--ok)}.stFolha i.mau{background:var(--warn)}
 +.stBol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:24px 0 0}.stBol b{grid-column:1/-1;font-size:15px;font-weight:600;margin-bottom:8px}
 +.stBol div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;font-size:14px;border-bottom:1px solid var(--line)}.stBol span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stBol em{flex:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}
  .stDiz{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--line)}.stDiz b{font-size:16px;font-weight:600}
