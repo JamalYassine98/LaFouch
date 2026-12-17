@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a Central Stella mostra o que ela faz agora (uma lógica só) e a câmera não pisca",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando"
+ ],
  "ultimas": [
   {
    "t": 1797529791.4784267,
@@ -44,7 +46,7 @@
    "r": "os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado"
   }
  ],
- "leu": 1797528985.1337574,
+ "leu": 1797530398.165155,
  "bateria": {
   "C": 0,
   "N": null,

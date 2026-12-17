@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: a Central Stella mostra o que ela faz agora (uma lógica só) e a câmera não pisca | work/esbocos/mapa-unico/stella-estudando |
 
 ## Fila
 
