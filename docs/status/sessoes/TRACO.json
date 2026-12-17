@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a prova conta cada pergunta ao quadro da Central Stella (dono 17/12 16:34: o quadro não atualiza)",
- "arquivos": [
-  "work/stella/escola/ao_vivo.py",
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797536106.9224143,
+   "r": "a prova passa a contar cada pergunta ao quadro da Central Stella (vale na próxima prova); falta ver no celular do dono"
+  },
   {
    "t": 1797535946.876326,
    "r": "lora.py nota ganhou --livro fechado; a prova de 300 de livro fechado roda no PC (lora-nota-fechado-1217) para medir a causa do esquecimento"
@@ -41,10 +42,6 @@
   {
    "t": 1797524118.2522862,
    "r": "a voz desligada por enquanto, a pedido do dono"
-  },
-  {
-   "t": 1797523754.8484094,
-   "r": "a busca da memória pelo endereço (categoria → grupo → situação), conferida no PC com 20 frases; falta o teste do dono na mesa"
   }
  ],
  "leu": 1797536091.8664114,
