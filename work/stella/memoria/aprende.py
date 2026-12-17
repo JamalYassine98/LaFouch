@@ -655,8 +655,10 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
             if nota >= minimo: boas.append((nota, l, w))
         if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
         ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
-        suas = [b[1] for b in boas if not _crua(b[1], robo)] if lido else []   # o INTELECTO MONTA a fala com as respostas da situação que ele leu
-        m = _intelecto_monta(pergunta, lido, suas) if suas else None           # (16/12, parte 3); as colhidas de todos seguem pela ficha única, abaixo
+        suas = [b[1] for b in boas if not _crua(b[1], robo) and b[1].get('resposta') != ult] if lido else []   # o INTELECTO MONTA a fala com as respostas
+        random.shuffle(suas)                                                    # da situação que ele leu (16/12, parte 3) — A VARIAÇÃO CONTINUA (dono 16/12 20:59:
+        m = _intelecto_monta(pergunta, lido, suas) if suas else None           # "ele repete demais as frases em vez de variar"): as peças são sorteadas e nunca a da
+                                                                                # última vez; sem peça nova dele, vale o sorteio de sempre (as colhidas de todos: a ficha única)
         if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre
         if m: montada[id(l)] = m[0]
