@@ -83,15 +83,23 @@ def instrumento(n=12):
     Q = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-treino.jsonl', materia='intelecto'), encoding='utf-8')][:n]; porta = maior.PORTA + 1
     with maior.ligado(diz, porta=porta, escola={'situacao': gg}):
         diz('GET /lora-adapters: ' + json.dumps(maior._pede(porta, '/lora-adapters', prazo=5), ensure_ascii=False)); C = maior.carregados(porta); s = C['situacao']
-        def pede(q, lora):
+        def pede(q, lora, cache=True):
             M = [{'role': 'system', 'content': livro}, {'role': 'user', 'content': q['frase']}]
-            r = maior._pede(porta, '/completion', dict({'prompt': maior._pede(porta, '/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True}, **({} if lora is None else {'lora': lora})))
+            r = maior._pede(porta, '/completion', dict({'prompt': maior._pede(porta, '/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': cache}, **({} if lora is None else {'lora': lora})))
             return r.get('content') or ''
         J = (('sem o campo', None), ('todos em 0', [{'id': i, 'scale': 0.0} for i in C.values()]), ('só o da situação', [{'id': s, 'scale': 1.0}]),
              ('só os outros', [{'id': i, 'scale': 1.0} for i in C.values() if i != s]), ('todos em 1', [{'id': i, 'scale': 1.0} for i in C.values()]), ('sem o campo, de novo no fim', None))
         R = {nome: [pede(q, lora) for q in Q] for nome, lora in J}
         an = maior.usa(porta); P = [(an(livro, q['frase'], forma, 300)[0], an(livro, q['frase'], forma, 300, lora='situacao')[0]) for q in Q]; fo = lambda t: json.loads(t[t.find('{'):t.rfind('}') + 1] or '{}')
         diz('PELA PORTA (maior.usa) · sem treino idêntico a "todos em 0": %d de %d · com o da situação idêntico a "só o da situação": %d de %d' % (sum(p[0] == fo(t) for p, t in zip(P, R['todos em 0'])), len(Q), sum(p[1] == fo(t) for p, t in zip(P, R['só o da situação'])), len(Q)))
+        # A MEMÓRIA DO SERVIDOR (cache_prompt: ele guarda o começo já lido — o livro — para não reler): o guardado com um treino ligado suja a leitura seguinte, com outro?
+        z = [{'id': i, 'scale': 0.0} for i in C.values()]; so = [{'id': i, 'scale': 1.0 if i == s else 0.0} for i in C.values()]
+        S1 = [pede(q, z, False) for q in Q]; S2 = [pede(q, z, False) for q in Q]; T1 = [pede(q, so, False) for q in Q]
+        V = [(pede(q, so), pede(q, z)) for q in Q]   # alternando com a memória ligada, como a prova e a conversa fazem
+        diz('SEM A MEMÓRIA DO SERVIDOR · puro × puro de novo: %d de %d · alternando COM a memória: o puro igual ao puro limpo %d de %d · o da situação igual ao limpo %d de %d' % (
+            sum(a == b for a, b in zip(S1, S2)), len(Q), sum(v[1] == a for v, a in zip(V, S1)), len(Q), sum(v[0] == a for v, a in zip(V, T1)), len(Q)))
+        ve = lambda t: (fo(t).get('bate'), fo(t).get('mais_proxima'))
+        diz('  só a DECISÃO (bate + qual livro) · alternando com a memória: o puro igual ao limpo %d de %d · o da situação %d de %d' % (sum(ve(v[1]) == ve(a) for v, a in zip(V, S1)), len(Q), sum(ve(v[0]) == ve(a) for v, a in zip(V, T1)), len(Q)))
         for nome, _ in J[1:]: diz('"sem o campo" idêntico a "%s": %d de %d' % (nome, sum(a == b for a, b in zip(R['sem o campo'], R[nome])), len(Q)))
         diz('"todos em 0" idêntico a "sem o campo, de novo no fim": %d de %d' % (sum(a == b for a, b in zip(R['todos em 0'], R['sem o campo, de novo no fim'])), len(Q)))
         diz('GET /lora-adapters no fim: ' + json.dumps(maior._pede(porta, '/lora-adapters', prazo=5), ensure_ascii=False))
