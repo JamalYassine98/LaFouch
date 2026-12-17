@@ -1,0 +1,77 @@
+diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
+index 9501418cd..89621dc3a 100644
+--- a/src/familias/stella-agora.js
++++ b/src/familias/stella-agora.js
+@@ -1,8 +1,10 @@
+   // ===== A STELLA AGORA (aprovado 16/12 18:37: work/esbocos/mapa-unico/stella-estudando/tela/): a tela da Central Stella =====
+   // A câmera de segurança da escola (o olho do Argus) mostra a Stella. O VÍDEO é a cena (www/img/stella/cenas/<cena>.mp4, as dez
+-  // aprovadas); o TEXTO do painel é do app, deitado no vidro. A cena sai do MOTIVO, num lugar só (stCena): PC desligado = dormindo · a
+-  // pergunta da aula chegou = anotando (matéria de contas = calculadora) · a correção chegou = olhando o painel · sem aula = a cena livre,
+-  // sorteada quando a tela abre e quando a aula acaba. Cada cena: o que ela faz · o robô que ela usa · onde a câmera aponta.
++  // aprovadas); o TEXTO do painel é do app, deitado no vidro. A cena sai do MOTIVO, num lugar só (stCena): PC desligado = dormindo · em
++  // AULA = anotando, a aula inteira (matéria de contas = calculadora) · sem aula = a cena livre, sorteada quando a tela abre e quando a aula
++  // acaba. A cena só mostra o que ela FAZ de verdade (dono 16/12 22:11): na aula ela lê a pergunta e escreve a resposta, sem parar — quem
++  // corrige é o programa, e ela não vê a correção; "olhando o painel" fica guardada para quando ela reler de verdade (o exercício de
++  // recuperação). Cada cena: o que ela faz · o robô que ela usa · onde a câmera aponta.
+   // OS DADOS CHEGAM AO VIVO, sem relógio (o canal da presença, vivoAbre em 89-notificacoes), só com a Central aberta:
+   //   escola/agora        o passo da aula de verdade, contado pela escola (work/stella/escola/ao_vivo.py): pergunta · resposta · fim
+   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
+@@ -16,8 +18,7 @@
+   function stCena(st) {
+     var e = st.estudo, f = e && e.fase;
+     if (!st.pc) return 'dormindo';
+-    if (f === 'pergunta') return e.materia === 'contas' ? 'calculadora' : 'anotando';
+-    if (f === 'resposta') return 'olhando';
++    if (f === 'pergunta' || f === 'resposta') return e.materia === 'contas' ? 'calculadora' : 'anotando';
+     return ST_LIVRES.indexOf(st.livre) >= 0 ? st.livre : 'rezando';
+   }
+   function stEmAula(st) { var e = st.estudo; return !!(st.pc && e && (e.fase === 'pergunta' || e.fase === 'resposta')); }
+@@ -38,17 +39,29 @@
+       '<section class="stLst">' + (fim && u ? stLinha(u) : '<div class="stL"><span>escrevendo…</span></div>') + e.linhas.slice(0, -1).reverse().slice(0, 1).map(stLinha).join('') + '</section>';
+     return h + '<div class="stAula"><b>' + (st.pc ? 'Tempo livre' : 'O PC está desligado') + '</b><small>' + (e ? 'Última aula: ' + esc(e.aula) + ' · ' + stCertas(e.certas) + ' de ' + e.feitas + '.' : 'Nenhuma aula ainda.') + (st.pc ? '' : ' Ela acorda quando o PC ligar.') + '</small></div>';
+   }
+-  // DESENHAR SEM RECOMEÇAR O VÍDEO: a câmera só nasce de novo quando a CENA muda; o painel e o texto embaixo trocam no lugar
++  // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
++  // mostrava o quadro cinza de "tocar" até o novo carregar): o vídeo de cada cena nasce UMA vez e fica; trocar de cena é mostrar o outro, e
++  // só depois de ele ter imagem (até lá a cena de antes continua à vista). Escondido, o vídeo para: nenhum roda sem ser visto.
++  function stMostra(z, cena) {
++    var palco = z.querySelector('.stPalco'), v = palco.querySelector('video[data-cena="' + cena + '"]');
++    var troca = function () {
++      if (z._cena !== cena || !v.parentNode) return;   // já pediram outra cena, ou a tela fechou
++      z.querySelector('.stCam').className = 'stCam ' + ST_CENAS[cena][2];
++      [].forEach.call(palco.querySelectorAll('video'), function (x) { x.classList.toggle('on', x === v); if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); });
++    };
++    if (!v) {
++      v = document.createElement('video'); v.setAttribute('data-cena', cena); v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
++      v.src = 'img/stella/cenas/' + cena + '.mp4'; palco.insertBefore(v, palco.firstChild);
++    }
++    if (v.readyState >= 2) troca(); else v.addEventListener('loadeddata', troca, { once: true });
++  }
+   function stDesenha() {
+     var z = document.querySelector('#v-central .stTela');
+     if (!z || S.view !== 'central') return;
+     var st = stS(), cena = st.pc === null ? '' : stCena(st);
+-    if (z._cena !== cena) {
+-      z._cena = cena;
+-      z.innerHTML = cena ? '<span class="stCam ' + ST_CENAS[cena][2] + '"><span class="stPalco"><video src="img/stella/cenas/' + cena + '.mp4" autoplay loop muted playsinline></video><span class="stVidro"></span></span></span><div class="stInfo"></div>'
+-        : lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.');
+-    }
+-    if (!cena) return;
++    if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
++    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
++    if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
+     [['.stVidro', stPainel(st, cena)], ['.stInfo', stInfo(st, cena)]].forEach(function (x) { var el = z.querySelector(x[0]); if (el._h !== x[1]) { el.innerHTML = x[1]; el._h = x[1]; } });
+   }
+   function stSorteia() { var st = stS(), L = ST_LIVRES.filter(function (c) { return c !== st.livre; }); st.livre = L[Math.floor(Math.random() * L.length)]; }
+diff --git a/www/style.css b/www/style.css
+index 06b9cdbc7..836b406ad 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3482,6 +3482,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .stCam.janela .stPalco{transform:scale(tan(atan2(100cqw,930px))) translate(-290px,-40px)}
+ .stCam.cama .stPalco{transform:scale(tan(atan2(100cqw,930px))) translate(-40px,-40px)}
+ .stPalco video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
++.stPalco video:not(.on){visibility:hidden}
+ .stHolo{position:absolute;left:0;top:0;width:560px;height:300px;transform-origin:0 0;transform:matrix3d(1.330033,-0.037891,0.000000,0.000649,0.327806,1.211916,0.000000,0.000524,0.000000,0.000000,1.000000,0.000000,233.194992,135.220001,0.000000,1.000000);display:flex;flex-direction:column;justify-content:center;color:#a9e6ff;opacity:.94;text-shadow:0 0 6px rgba(120,210,255,.9),0 0 18px rgba(90,190,255,.55);font-weight:300;letter-spacing:.03em}
+ .stHolo small{display:block;font-size:19px;opacity:.7;margin-bottom:6px}.stHolo i{font-style:normal;font-size:40px;line-height:48px;display:block}
+ .stHolo .ok{color:#9af0c0;text-shadow:0 0 6px rgba(110,235,170,.9),0 0 18px rgba(80,220,150,.5)}.stHolo small.ok{margin-top:18px}
