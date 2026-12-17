@@ -352,7 +352,8 @@ def treina(a):
     os.makedirs(a.saida, exist_ok=True); log = Log(a.log or os.path.join(a.saida, 'treino.log')); Amplia.log = log; Amplia.espera = a.volta_seg
     eu = psutil.Process(); eu.nice(psutil.BELOW_NORMAL_PRIORITY_CLASS); psutil.cpu_percent(None)
     if a.micro_fixo: Amplia.degraus = MICROS[:1]
-    log('==== abre (pid %d) matéria ' + MATERIA + ' | saida=%s | UM exemplo por sequência (teto %d) | LOTE %d exemplos (lote efetivo fixo) | degraus do micro-lote %s | LR %g EPOCAS %d | avalia a cada %d passos em %d exemplos da prova | salva a cada %.2f min | volta-seg %d' % (
+    log('==== a matéria: %s' % MATERIA)
+    log('==== abre (pid %d) saida=%s | UM exemplo por sequência (teto %d) | LOTE %d exemplos (lote efetivo fixo) | degraus do micro-lote %s | LR %g EPOCAS %d | avalia a cada %d passos em %d exemplos da prova | salva a cada %.2f min | volta-seg %d' % (
         os.getpid(), a.saida, SEQ_MAX, LOTE, Amplia.degraus, LR, EPOCAS, a.avalia, a.n_prova, a.salva_min, a.volta_seg))
     log('PRIORIDADE de CPU lida de volta: %s (BELOW_NORMAL=%d, NORMAL=%d) -> %s' % (eu.nice(), psutil.BELOW_NORMAL_PRIORITY_CLASS, psutil.NORMAL_PRIORITY_CLASS,
         'BAIXA aplicada' if eu.nice() == psutil.BELOW_NORMAL_PRIORITY_CLASS else 'NÃO APLICADA'))
