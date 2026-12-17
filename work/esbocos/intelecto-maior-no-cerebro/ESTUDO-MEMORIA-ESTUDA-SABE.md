@@ -218,3 +218,27 @@ Qualquer mudança na colheita ou na memória: só com o backup da regra 8 e a pa
 - NÃO FEITO: a memória que responde (assuntos, no PC e na nuvem) ainda tem as fichas gêmeas — a colheita é a fonte, a memória é outro passo;
   as lições da escola no PC (rotulos) são da colheita antiga e são refeitas no próximo estudo. Ponta solta vista: lulinet/some-no-meio tem
   frases em espanhol na ficha em português e vice-versa.
+
+## BIBLIOTECA DE PALAVRAS · PARTE 3: AS FAMÍLIAS DAS PALAVRAS — ESBOÇO DE COMO SEPARAR (17/12 20:45 — esperando o dono)
+
+ACHADO: o que diz "o que a palavra é" e "de que família é" JÁ EXISTE no projeto — cerebro/intelecto/modelo.py (forma, sentidos, unidades):
+a forma base (simplemma) + o dicionário aberto de sentidos (Wordnet aberto, omw-es / omw-pt), os mesmos sentidos em pt e es. Hoje só a
+junção da colheita o usa. Experimentado aqui (17/12, instalando o mesmo dicionário + a estrutura omw-en):
+- o TIPO vem pronto: verbo (ação) · nome (coisa) · adjetivo (qualidade) · advérbio;
+- o MESMO SENTIDO vem pronto: "beber" e "tomar" dividem o sentido 01170052-v; o id é o mesmo em português e espanhol;
+- a FAMÍLIA vem pronta (o que está acima): cenar → comer → consumir/ingerir · desayunar → comer · beber → consumir/ingerir;
+- MEDIDO na colheita: 27.890 palavras diferentes (por língua); 20.877 (75%) têm sentido no dicionário (10.627 ações · 7.186 coisas ·
+  2.854 qualidades · 210 advérbios). As 25% sem sentido: as palavras que só ligam (el, que, me, para…), os nomes (Argus, Semp, Titan), e o
+  que é NOSSO — regional e da loja ("tereré", "cafecito").
+
+COMO SEPARAR (cada coisa uma vez):
+1. O dicionário aberto NÃO é copiado: a biblioteca pergunta a ele (forma → tipo, sentidos, família). 75% das palavras, sem IA e sem gasto.
+2. O sentido CERTO de cada palavra em cada situação (tomar = beber, e não "assumir"): escolhido pela companhia — o sentido cuja família
+   bate com as outras palavras da mesma situação da colheita ("tomar" ao lado de "café" → o sentido que divide com "beber"). IDEIA, NÃO MEDIDA.
+3. O que o dicionário aberto não sabe vai para o NOSSO dicionário (escola/intelecto/palavras.jsonl, o de hoje, que cresce): o regional,
+   a gíria, as palavras da loja — cada uma com a palavra-mãe ("tereré" → bebida; "cafecito" → café). Quem preenche: uma regra para os
+   diminutivos; o resto o Intelecto propõe e alguém confere.
+4. As palavras que só ligam não precisam de família.
+
+NÃO CONFERIDO: se o PC tem o dicionário com a estrutura (omw-en) instalado; o passo 2; o tamanho do "nosso" (quantas das 7 mil sem
+sentido são palavras de verdade).
