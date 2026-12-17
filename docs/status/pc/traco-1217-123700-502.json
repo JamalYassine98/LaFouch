@@ -1,0 +1,9 @@
+{
+ "id": "traco-1217-123700-502",
+ "papel": "TRACO",
+ "tarefa": "A BIBLIOTECA DA STELLA, Fase 2 (dono 17/12 12:27 'Concordo' e 12:33 'é só aplicar o que elaboramos; melhorar o que já existe, só acrescenta se for novo'): DAR O GRUPO às situações de CONVÍVIO da colheita, que hoje têm ofício, língua, para quem e categoria mas o grupo vazio (as de trabalho já têm). SÓ ISTO, nada mais. Onde: work/stella/escola/intelecto/colheita/todos/*.jsonl (12 arquivos, um por categoria; ~6.050 linhas com 'grupo': null). Como: 1) para CADA categoria (cada arquivo), leia TODAS as situações dela (os campos situacao, assunto e os 3 primeiros jeitos) e defina de 6 a 14 GRUPOS — nomes curtos em português, minúsculos, no jeito dos grupos que já existem nas de trabalho (ex.: 'receber e encerrar', 'preços e descontos'); o grupo é o TEMA dentro da categoria (ex. em sentimento: 'alegria e conquista', 'cansaço e desânimo', 'medo e preocupação'), pelo SENTIDO, nunca por uma palavra solta; a mesma situação em português e em espanhol, e para dono/cliente/todos, fica no MESMO grupo; nenhum grupo 'outros' com mais de 5% da categoria. 2) escreva o campo grupo em cada linha que o tem vazio, SEM mudar nenhum outro campo, nem a ordem das linhas, nem as que já têm grupo; o arquivo continua JSON por linha, ensure_ascii=False. 3) confira: nenhuma linha sem grupo em todos/; o número de linhas de cada arquivo igual ao de antes; json.loads em todas. 4) escreva em work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md, no FIM, uma seção curta '## Os grupos do convívio (17/12)' com a lista dos grupos de cada categoria e quantas situações em cada. NÃO rode juntar.py, NÃO mexa na memória da nuvem nem em mais nenhum arquivo, não publique nada no app. Commit no seu ramo e pare; o TRACO confere e é quem leva à memória.",
+ "commit": "38e910eac32400b323d83d6752beb89748a03b5a",
+ "quem": "TRACO",
+ "em": "2026-12-17 12:37:00",
+ "modelo": "opus"
+}
