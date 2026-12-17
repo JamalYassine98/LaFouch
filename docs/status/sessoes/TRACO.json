@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o circuito com as mudanças de 17/12 (o catálogo)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797528312.3005185,
+   "r": "o circuito atualizado com o catálogo da memória"
+  },
   {
    "t": 1797527887.6744711,
    "r": "a biblioteca guia na hora: o catálogo da memória (o menor) + uma leitura do maior; conferido no PC (1,6 s por ficha); falta o teste do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797517441.8483472,
    "r": "a noite e a manhã guardadas nos planos; renasce (fênix) para estudar o código da busca na memória por inteiro"
-  },
-  {
-   "t": 1797516418.9607723,
-   "r": "o crachá no python do Windows (a aula volta a chegar à tela)"
   }
  ],
  "leu": 1797527210.6751344,
