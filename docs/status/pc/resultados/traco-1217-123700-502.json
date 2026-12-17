@@ -1,0 +1,22 @@
+{
+ "id": "traco-1217-123700-502",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "38e910eac32400b323d83d6752beb89748a03b5a",
+ "ramo": "pc/traco/traco-1217-123700-502",
+ "pedido_em": "2026-12-17 12:37:00",
+ "comeco": "2026-12-17 12:37:13",
+ "onde": "pc",
+ "argus": [
+  "traco-1217-123700-502"
+ ],
+ "continua": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "sessao": "continua (5 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1217-123700-502": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
