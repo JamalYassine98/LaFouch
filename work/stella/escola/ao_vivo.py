@@ -60,15 +60,15 @@ def boletim(pasta=None, aulas=None):
     aulas dela. Matéria sem prova feita não entra."""
     pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto'); aulas = aulas or casa.escola('intelecto', 'base'); N = {}
     for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):   # da mais nova para a mais velha: a primeira de cada aula vale
-        nome = re.sub(r'-\d{8}-\d{4}\.json$', '', os.path.basename(a))
-        if nome in N: continue
-        try: d = json.load(open(a, encoding='utf-8'))
-        except (OSError, ValueError): continue
-        N[nome] = (d.get('materia'), d.get('arquivo'), d.get('tudo_certo_%')) if isinstance(d, dict) and (d.get('perguntas') or 0) >= 50 else None
-        if N[nome]: N.setdefault(N[nome][:2], N[nome][2])
+        try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
+        except OSError: continue
+        d = {k: (re.search(r'"%s": ("[^"]*"|[\d.]+)' % re.escape(k), c) or [None, 'null'])[1] for k in ('materia', 'arquivo', 'perguntas', 'tudo_certo_%')}
+        try: d = {k: json.loads(v) for k, v in d.items()}
+        except ValueError: continue
+        if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: N.setdefault((d['materia'], d['arquivo']), d['tudo_certo_%'])
     B = []
     for m, n in MATERIAS:
-        v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(aulas, m, '*.json'))) if isinstance(N.get((m, os.path.basename(x))), (int, float))]
+        v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(aulas, m, '*.json'))) if (m, os.path.basename(x)) in N]
         if v: B.append({'n': n, 'v': round(sum(v) / len(v))})
     return B
 
