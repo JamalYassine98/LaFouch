@@ -716,7 +716,9 @@ def no_jeito(robo, colhida, resposta):
     if any(l.get('robo') == robo and l.get('de_colhida') == colhida.get('texto') for l in L): return None   # já está no jeito dele
     l = {'robo': robo, 'texto': resposta, 'de': 'ficha', 'estado': 'provada', 'assunto': colhida['assunto'], 'perguntas': [], 'resposta': resposta,
          'de_colhida': colhida.get('texto'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
-    L.append(l); _grava('licoes.jsonl', L); return l
+    L.append(l); _grava('licoes.jsonl', L)
+    _ULTIMA[(robo, _chave(colhida['assunto']))] = l   # é a resposta que acabou de sair: conta como "a da última vez" (16/12 21:07: sem isto a
+    return l                                          # seguinte repetia esta — a pronta() devolve a crua antes de anotar a última)
 
 
 def _usou(L):
