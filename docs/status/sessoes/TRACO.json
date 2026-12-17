@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "aplicar os planos da biblioteca: juntar os estudos repetidos, terminar a leitura, conferir o circuito",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797521875.5178056,
+   "r": "estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio"
+  },
   {
    "t": 1797521342.9041674,
    "r": "estudo do que existe, parte 1 (a memória): lido e escrito em work/esbocos/biblioteca-da-stella"
@@ -40,10 +42,6 @@
   {
    "t": 1797497596.4390182,
    "r": "o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC"
-  },
-  {
-   "t": 1797496254.6720383,
-   "r": "noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC"
   }
  ],
  "leu": 1797521588.9785478,
