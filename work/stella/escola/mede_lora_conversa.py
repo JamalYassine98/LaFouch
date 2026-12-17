@@ -74,4 +74,27 @@ def main(n=100, semente=16122308, so=''):
     diz('TABELA ' + json.dumps({'A': A, 'B': B}, ensure_ascii=False))
 
 
-if __name__ == '__main__': main(so=(sys.argv[1:] or [''])[0])
+def instrumento(n=12):
+    """O "SEM TREINO" É MESMO O MODELO PURO? (17/12 19:05: a nota SEM treino da mesma lista deu 761 com um LoRA da situação carregado e 741
+    com outro; o pedido sem o campo `lora` devia ser o modelo puro.) Num servidor à parte, com os LoRAs que valem + o da situação da escola,
+    as mesmas n perguntas respondidas de cinco jeitos: sem o campo · todos pedidos em 0 · só o da situação · só os outros · todos em 1.
+    Diz quantas respostas de "sem o campo" são idênticas a cada um dos outros. SÓ MEDE."""
+    diz = lambda *a: print(*a, flush=True); livro, forma = maior.aula('situacao'); gg = casa.pc_escola('lora', 'situacao', 'treino', 'situacao.gguf', materia='intelecto')
+    Q = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-treino.jsonl', materia='intelecto'), encoding='utf-8')][:n]; porta = maior.PORTA + 1
+    with maior.ligado(diz, porta=porta, escola={'situacao': gg}):
+        diz('GET /lora-adapters: ' + json.dumps(maior._pede(porta, '/lora-adapters', prazo=5), ensure_ascii=False)); C = maior.carregados(porta); s = C['situacao']
+        def pede(q, lora):
+            M = [{'role': 'system', 'content': livro}, {'role': 'user', 'content': q['frase']}]
+            r = maior._pede(porta, '/completion', dict({'prompt': maior._pede(porta, '/apply-template', {'messages': M})['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True}, **({} if lora is None else {'lora': lora})))
+            return r.get('content') or ''
+        J = (('sem o campo', None), ('todos em 0', [{'id': i, 'scale': 0.0} for i in C.values()]), ('só o da situação', [{'id': s, 'scale': 1.0}]),
+             ('só os outros', [{'id': i, 'scale': 1.0} for i in C.values() if i != s]), ('todos em 1', [{'id': i, 'scale': 1.0} for i in C.values()]), ('sem o campo, de novo no fim', None))
+        R = {nome: [pede(q, lora) for q in Q] for nome, lora in J}
+        for nome, _ in J[1:]: diz('"sem o campo" idêntico a "%s": %d de %d' % (nome, sum(a == b for a, b in zip(R['sem o campo'], R[nome])), len(Q)))
+        diz('"todos em 0" idêntico a "sem o campo, de novo no fim": %d de %d' % (sum(a == b for a, b in zip(R['todos em 0'], R['sem o campo, de novo no fim'])), len(Q)))
+        diz('GET /lora-adapters no fim: ' + json.dumps(maior._pede(porta, '/lora-adapters', prazo=5), ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['instrumento']: instrumento()
+    else: main(so=(sys.argv[1:] or [''])[0])
