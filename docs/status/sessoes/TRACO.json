@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "biblioteca de palavras, parte 3: esboço das famílias",
- "arquivos": [
-  "work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797548113.017388,
+   "r": "Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono"
+  },
   {
    "t": 1797547964.2645247,
    "r": "Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas"
@@ -40,10 +42,6 @@
   {
    "t": 1797541880.1008768,
    "r": "a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela"
-  },
-  {
-   "t": 1797541206.1095157,
-   "r": "o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias"
   }
  ],
  "leu": 1797548018.7201617,

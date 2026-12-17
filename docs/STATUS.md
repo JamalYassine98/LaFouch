@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | biblioteca de palavras, parte 3: esboço das famílias | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 19:55 — TRACO: Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono
 - 17/12 19:52 — TRACO: Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas
 - 17/12 19:46 — TRACO: Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono
 - 17/12 19:43 — TRACO: Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 19:20 — TRACO: Régua da medida consertada (maior.usa: o pedido sem treino é o modelo puro), conferida no PC em 12 perguntas; prova da lista de 1.000 pedida de novo (19:19)
 - 17/12 19:08 — TRACO: Dicionário de gírias e abreviações (partes 1–3) feito num arquivo só (palavras.jsonl), nas duas línguas; recuperação do LoRA medida; achado: o 'sem treino' da medida não é o modelo puro (espera o dono)
 - 17/12 18:11 — TRACO: a aula de recuperação do LoRA (lora.py treina --recupera) rodando no PC com as 35 esquecidas; a prova da lista na fila atrás dela
-- 17/12 18:00 — TRACO: o boletim lê as pastas das matérias (matéria nova entra sozinha); conferido no PC: as mesmas 8 matérias
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
