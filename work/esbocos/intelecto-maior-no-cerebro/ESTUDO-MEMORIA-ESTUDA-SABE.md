@@ -203,3 +203,18 @@ C · FRASE NO LUGAR ERRADO → tirar a frase de lá: as situações so-numeros �
     some-no-meio têm "oi" / "hola" / "olha" como jeito de dizer (são situações de mensagem SEM palavra); o "oi" é de cliente-diz-so-oi.
 
 Qualquer mudança na colheita ou na memória: só com o backup da regra 8 e a palavra do dono.
+
+### PARTE 2 APLICADA NA COLHEITA (17/12 20:25 — dono 19:48 "Sim"; backup: ramo backup-2026-12-17-antes-juntar-gemeas)
+- A · FEITO: os 12 assuntos juntados, só eles (`juntar.py mesmas`, lista em colheita/_mesmas.jsonl): 9.640 situações → 9.613 · jeitos 146.051 →
+  145.953 (saíram as frases repetidas) · respostas 99.300 → 99.292. `cliente-pede-um-humano` ficou à parte (é o cliente insatisfeito: as
+  respostas são outras) e o que espera o dono não se mexeu (ex.: lulinet/cliente-pede-falar-com-pessoa).
+- B · FEITO pela lógica, sem marca guardada: a frase estar em duas situações JÁ É a marca; supergerar.gerar_situacao não põe mais como
+  candidata errada a outra dona da mesma frase (conferido: 0 em 3.300 perguntas).
+- C · NÃO FEITO — ERRO MEU: o "oi"/"hola" dentro de só-números, só-símbolos e só-emoji não existe; as frases são "oi {robo}, 7", "hola 🙂",
+  "{robo}, !!!" e a minha contagem tirava o número, o símbolo e o {robo}. Nada a tirar. (Os pares 31–46 da lista eram esse engano.)
+- A ferramenta: `juntar.py repetidas` (a junção da entrada) NÃO pode ser rodada de novo no que já está aqui — refaz todos os registros, perde
+  jeitos quase iguais e junta mais dois grupos (medido e desfeito); o registro juntado agora mora num lugar só (_registros) e guarda o que a
+  situação ganhou depois (veredito, resolve, continua…).
+- NÃO FEITO: a memória que responde (assuntos, no PC e na nuvem) ainda tem as fichas gêmeas — a colheita é a fonte, a memória é outro passo;
+  as lições da escola no PC (rotulos) são da colheita antiga e são refeitas no próximo estudo. Ponta solta vista: lulinet/some-no-meio tem
+  frases em espanhol na ficha em português e vice-versa.

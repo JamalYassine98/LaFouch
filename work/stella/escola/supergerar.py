@@ -463,13 +463,16 @@ def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True, pa
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     todas = rows; rows = [x for x in todas if _da_parte(x, parte)]; fora = {j.strip() for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
     if parte == 'treino': todas = rows
+    de = {}   # A FRASE QUE SERVE A DUAS SITUAÇÕES (dono 17/12 19:48 "Sim", as gêmeas tipo B: "rápido, esqueci a data" é do Dia das Mães e do Dia dos Pais): a escola nunca cobra uma contra a outra — a outra dona da mesma frase não entra na lista como candidata errada
+    for x in todas:
+        for j in x['jeitos']: de.setdefault(norm(j.strip()), set()).add(x['situacao'])
     while len(saida) < n and falhas < 5000:
-        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip().replace('{robo}', R.choice(['Luna', 'Lana']))   # o nome da robô entra no lugar do {robo}
+        r = R.choice(rows); cru = R.choice(r['jeitos']).strip(); jeito = cru.replace('{robo}', R.choice(['Luna', 'Lana'])); gemeas = de[norm(cru)]   # o nome da robô entra no lugar do {robo}
         if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3 or (fora and any(jeito == j.replace('{robo}', n_) for j in r['jeitos'] if j.strip() in fora for n_ in ('Luna', 'Lana'))): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
         pal = lambda x: {w for w in re.findall(r'\w{4,}', (x['situacao'].replace('-', ' ') + ' ' + x['assunto']).lower())} - _VAZIAS
         if livro and norm(re.sub(r'\{robo\}', '', jeito)).strip() in norm(livro): falhas += 1; continue   # frase que está no livro nunca cai na prova
-        if dificil and R.random() < .6: outras = [x for x in todas if x['situacao'] != r['situacao'] and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
-        else: outras = [x for x in todas if x['grupo'] != r['grupo'] and x['situacao'] != r['situacao'] and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
+        if dificil and R.random() < .6: outras = [x for x in todas if x['situacao'] not in gemeas and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
+        else: outras = [x for x in todas if x['grupo'] != r['grupo'] and x['situacao'] not in gemeas and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
         if len(outras) < 6: falhas += 1; continue   # candidata de outro assunto de verdade: sem palavra de assunto em comum
         ach = R.random() < 2 / 3
         cands = R.sample(outras, 5 if ach else 6)
