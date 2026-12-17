@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Fase 3 da biblioteca: a busca da memória pelo endereço (categoria → grupo → situação)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797522822.7218633,
@@ -44,7 +47,7 @@
    "r": "o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC"
   }
  ],
- "leu": 1797522779.2299573,
+ "leu": 1797523326.6821012,
  "bateria": {
   "C": 0,
   "N": null,
