@@ -253,3 +253,18 @@ ganham sempre. O dicionário serve para o TIPO, o MESMO SENTIDO e a FAMÍLIA; N�
 O QUE FICA (a recomendar ao dono): quem decide o sentido na frase é o Intelecto, que já lê a frase inteira; a biblioteca entrega o que a
 colheita já mostra — a palavra + a companhia → a situação ("tomar" + "café" → vai-tomar-cafe; "tomar" + "siesta" → soneca) — e o dicionário
 aberto entra só para a palavra NOVA: de que família ela é ("jugo" é bebida como "café").
+
+### PARTE 3 · MEDIDO ANTES DE CONSTRUIR (17/12 21:20; dono 20:07 "Sim"): ACHAR A FICHA PELAS PALAVRAS TEM TETO DE ~70%
+A prova: uma frase da colheita é escondida da ficha dela e procura-se a ficha com o resto (2.500 frases; fichas da Luna + de todos, para
+cliente; as palavras lidas por intelecto.lista). A ficha certa aparece:
+| como se procura                              | 1ª   | entre as 6 | entre as 14 |
+| palavras soltas (pt)                         | 36%  | 60%        | 69%         |
+| palavra + companhia, os pares (pt)           | 35%  | 51%        | 56%         |
+| pares + soltas (pt)                          | 37%  | 60%        | 68%         |
+| palavras soltas (es)                         | 38%  | 63%        | 71%         |
+| + forma base + mesmo sentido do dicionário (es) | 36% | 59%      | 69%         |
+| só a forma base (es)                         | 36%  | 61%        | 70%         |
+LEITURA: nem a companhia nem o dicionário aberto melhoram o achar; pelas palavras, 3 em cada 10 frases ditas de um jeito novo não chegam à
+mesa das 14. Quem foi feito para isso é o catálogo pelo SENTIDO (intelecto.proximas, treinado) — a medir com ESTA MESMA prova no PC, para
+comparar. A biblioteca de palavras continua valendo para: guardar sem repetir · mostrar as gêmeas (parte 2) · o dicionário de gírias ·
+dar as peças ao montar. NÃO vale (medido) como o jeito de ACHAR a ficha. Nada disto foi posto no código.
