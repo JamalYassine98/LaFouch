@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | tirar o esquecimento do LoRA da situação (a dose e o ponto pelas duas notas) | work/stella/escola/lora.py, work/stella/cerebro/intelecto/maior.py |
+| TRACO | a aula contada à tela quando a escola roda no python do Windows (o crachá) | work/stella/central/ponte_stella.py |
 
 ## Fila
 
