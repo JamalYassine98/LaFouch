@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "levar os grupos do convívio à colheita no main",
- "arquivos": [
-  "work/stella/escola/intelecto/colheita/todos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797522822.7218633,
+   "r": "os grupos do convívio conferidos e no main; o ciclo leva à memória"
+  },
   {
    "t": 1797521875.5178056,
    "r": "estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio"
@@ -40,10 +42,6 @@
   {
    "t": 1797503226.0545013,
    "r": "o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC"
-  },
-  {
-   "t": 1797497596.4390182,
-   "r": "o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC"
   }
  ],
  "leu": 1797522779.2299573,

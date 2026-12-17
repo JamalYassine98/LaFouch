@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | levar os grupos do convívio à colheita no main | work/stella/escola/intelecto/colheita/todos |
 
 ## Fila
 
@@ -381,6 +380,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 17/12 12:53 — TRACO: os grupos do convívio conferidos e no main; o ciclo leva à memória
 - 17/12 12:37 — TRACO: estudos juntos num lugar, circuito atualizado, pedido ao PC: o grupo das situações de convívio
 - 17/12 12:29 — TRACO: estudo do que existe, parte 1 (a memória): lido e escrito em work/esbocos/biblioteca-da-stella
 - 17/12 12:27 — TRACO: os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado
@@ -390,7 +390,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 10:18 — TRACO: a nota do LoRA da situação medida: 234 → 249 de 300; fica na escola, espera o dono
 - 17/12 09:09 — TRACO: o treino do LoRA da situação terminou (fica na escola); falta medir a nota com e sem ele — espera o dono
 - 17/12 07:27 — TRACO: o Intelecto fora da placa durante o treino + prazo 30 s (vale no próximo treino); o treino da situação segue no PC
-- 17/12 05:53 — TRACO: o treino do LoRA da situação consertado (a conta da placa) e retomado do passo 7; roda no PC
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
