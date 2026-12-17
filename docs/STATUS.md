@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço da biblioteca de palavras | work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md |
 
 ## Fila
 
