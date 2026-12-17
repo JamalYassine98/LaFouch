@@ -242,3 +242,14 @@ COMO SEPARAR (cada coisa uma vez):
 
 NÃO CONFERIDO: se o PC tem o dicionário com a estrutura (omw-en) instalado; o passo 2; o tamanho do "nosso" (quantas das 7 mil sem
 sentido são palavras de verdade).
+
+### PARTE 3 · A MEDIDA DO PASSO 2 (17/12 21:00; dono 20:05 "Sim") — NÃO FUNCIONOU DO JEITO PROPOSTO
+Grupo "avisar que vai sair" (es, 23 situações). O sentido de cada palavra escolhido pela companhia (o sentido cuja família, no dicionário
+aberto, mais bate com as outras palavras da situação): 283 palavras com mais de um sentido; a conta "decide com folga" em 172 — mas, LIDAS
+as escolhas, erra as que importam: "tomar" em vai-tomar-cafe → "asumir/tomar" (o certo: beber/tomar; errou em 5 das 6 situações) ·
+"vuelo" → "bandada/vuelo" · "vuelta" (dar una vuelta) → "giro" e não "paseo". Acerta siesta, auto, partido, café, comer.
+POR QUÊ: no dicionário aberto as ações e as coisas moram em árvores separadas ("tomar" não enxerga "café"), e os sentidos mais genéricos
+ganham sempre. O dicionário serve para o TIPO, o MESMO SENTIDO e a FAMÍLIA; NÃO serve para decidir o sentido dentro da frase.
+O QUE FICA (a recomendar ao dono): quem decide o sentido na frase é o Intelecto, que já lê a frase inteira; a biblioteca entrega o que a
+colheita já mostra — a palavra + a companhia → a situação ("tomar" + "café" → vai-tomar-cafe; "tomar" + "siesta" → soneca) — e o dicionário
+aberto entra só para a palavra NOVA: de que família ela é ("jugo" é bebida como "café").
