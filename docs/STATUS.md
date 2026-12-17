@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | por que as correções do dono não viram aula (veredito → ficha) | work/stella/central/vigia.py, work/stella/memoria/aprende.py |
 
 ## Fila
 

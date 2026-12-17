@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "por que as correções do dono não viram aula (veredito → ficha)",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797476054.065053,
@@ -44,7 +47,7 @@
    "r": "Saiu o código morto da conferência da voz (161 → 130 linhas); a mesma fala conferida no PC antes e depois deu resultado igual."
   }
  ],
- "leu": 1797475811.0118344,
+ "leu": 1797476136.3170946,
  "bateria": {
   "C": 0,
   "N": null,
