@@ -1,0 +1,45 @@
+{
+ "id": "traco-1216-213646-305",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "3623fa3f192d61a7aeaa1753fe5495c85b84f992",
+ "ramo": "pc/traco/traco-1216-213646-305",
+ "pedido_em": "2026-12-16 21:36:46",
+ "comeco": "2026-12-16 21:37:32",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-213646-305",
+  "traco-1216-221656-193"
+ ],
+ "continua": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "sessao": "continua (2 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1216-213646-305": "opus",
+  "traco-1216-221656-193": "opus"
+ },
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "sessao_id": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "plano": {
+  "semana": 0.9,
+  "cinco_horas": null,
+  "estado": "allowed_warning"
+ },
+ "saiu": -9,
+ "fim": "2026-12-16 22:29:05",
+ "minutos": 51.3,
+ "resumo": "O Experimento 6 entra na fila e começa quando o 5 terminar. O olho TRAÇO ainda está rodando o 5, e o 6 precisa dos números dele para a comparação.\n\nQuando o 5 terminar, confiro o resultado, escrevo a linha dele e mando o 6 ao mesmo olho, também no Opus. Vou passar junto o caminho dos resultados do 5, para a tabela do 6 mostrar os números das duas rodadas lado a lado.",
+ "voltas": 1,
+ "custo_usd": 9.029765900000003,
+ "tokens": {
+  "input_tokens": 106,
+  "cache_creation_input_tokens": 584168,
+  "cache_read_input_tokens": 5727404,
+  "output_tokens": 483,
+  "falas": 52
+ },
+ "motivo": "o dono mandou parar"
+}
