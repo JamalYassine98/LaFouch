@@ -6,15 +6,12 @@ aqui o veredito é regra fixa. Era a "régua da voz, parte 1" (TRACO 30/11, em s
 Uso:  python dito.py audio.wav "fonemas esperados (com ˈ na sílaba forte)" [pt|es]
 Mostra, para cada palavra: sons esperados × ouvidos, nota, e se a sílaba mais forte caiu onde devia."""
 import os, sys, re, difflib, unicodedata
-import numpy as np
 
 VOGAIS = set("aeiouɐɛɔəɪʊɨʌæ")
 # símbolos curtos do Kokoro -> IPA
 KOK = {"A": "eɪ", "I": "aɪ", "O": "oʊ", "W": "aʊ", "Y": "ɔɪ", "ʧ": "tʃ", "ʤ": "dʒ"}
 # sons que contam como iguais (variação normal, não erro)
 IGUAL = {"ɾ": "r", "ɹ": "r", "ʊ": "u", "ɪ": "i", "ɐ": "a", "ə": "a", "ʌ": "a", "ɨ": "ɨ", "ː": "", "j": "i", "w": "u", "ŋ": "n", "y": "i", "æ": "a", "ɛ": "ɛ"}
-CALIB = {"tʃ": "t", "dʒ": "d", "ʃ": "s", "ʒ": "ʒ", "ɨ": "i", "h": "r", "x": "r"}  # variações regionais (só na calibragem)
-MODO = {"calib": False}
 NOTA_SOM = 0.75      # por palavra (a mesma do Intelecto de 30/11)
 NOTA_TEXTO = 0.80    # letras ouvidas × texto pedido
 
@@ -48,19 +45,6 @@ def base(s):
     return "".join(IGUAL.get(c, c) for c in s)
 
 
-def forca_vogal(y, ini, fim):
-    import librosa
-    a, b = int(ini * 16000), max(int(fim * 16000), int(ini * 16000) + 160)
-    seg = y[a:b]
-    rms = float(np.sqrt(np.mean(seg ** 2)) + 1e-9)
-    try:
-        f0 = librosa.yin(seg, fmin=70, fmax=350, sr=16000, frame_length=min(1024, len(seg) // 2 * 2 or 2))
-        f0 = float(np.median(f0))
-    except Exception:
-        f0 = 0.0
-    return rms, f0, fim - ini
-
-
 def medir(wav, esperado, lingua="pt", texto=None):
     import sons as ouvido   # o OUVIDO escuta (cerebro/ouvido/sons.py); a função sons() deste arquivo dá os sons ESPERADOS de uma palavra
     y, palavras, seq = ouvido.ouvir(wav, lingua)
@@ -68,10 +52,9 @@ def medir(wav, esperado, lingua="pt", texto=None):
     fortes2 = fortes.medir(y, 16000, ouvido._cache["ts"], texto or palavras, esperado)
     ouv = [s for s, _, _ in seq]
     blocos = [w for w in re.split(r"\s+", esperado) if w.strip(".,?!¿¡")]
-    exp_all, mapa, fortes = [], [], []
+    exp_all, mapa = [], []
     for i, w in enumerate(blocos):
-        s, f = sons(w)
-        fortes.append(len(exp_all) + f if f is not None and f < len(s) else None)
+        s, _ = sons(w)
         exp_all += s; mapa += [i] * len(s)
     sm = difflib.SequenceMatcher(None, [base(x) for x in exp_all], [base(x) for x in ouv], autojunk=False)
     par = {}  # índice esperado -> índice ouvido
@@ -88,21 +71,7 @@ def medir(wav, esperado, lingua="pt", texto=None):
         else:
             o_ = []
         nota = difflib.SequenceMatcher(None, [base(x) for x in e], [base(x) for x in o_]).ratio() if o_ else 0.0
-        # sílaba forte: entre as vogais ouvidas desta palavra, qual tem mais força
-        forte_ok = None
-        if hit and fortes[i] is not None:
-            vog = [(par[k], k) for k in idx if k in par and exp_all[k][0] in VOGAIS]
-            if len(vog) >= 2:
-                medidas = []
-                for oi, ei in vog:
-                    _, ini, fim = seq[oi]
-                    r, f0, d = forca_vogal(y, ini, fim)
-                    medidas.append((ei, r, f0, d))
-                r = np.array([m[1] for m in medidas]); f = np.array([m[2] for m in medidas]); d = np.array([m[3] for m in medidas])
-                z = lambda x: (x - x.mean()) / (x.std() + 1e-9)
-                score = 1.0 * z(d) + 1.0 * z(r) + 0.5 * z(f)  # PT: a forte é mais longa e mais forte; o tom pesa menos
-                forte_ok = medidas[int(score.argmax())][0] == fortes[i]
-        forte_ok = fortes2.get(i, None)  # jeito 2 (Whisper + picos de volume) substitui o jeito 1
+        forte_ok = fortes2.get(i, None)  # a sílaba forte (fortes.py: o Whisper dá a palavra, os picos de volume dão as sílabas)
         rel.append({"palavra": w, "esperado": " ".join(e), "ouvido": " ".join(o_), "nota": round(nota, 2), "forte_ok": forte_ok})
     return palavras, rel
 
