@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula de recuperação do LoRA numa amostra pequena (dono 17/12 18:05–18:06)",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797541206.1095157,
@@ -44,7 +46,7 @@
    "r": "o teste do esquecimento na lista do que ela estudou está rodando no PC (lora-nota-lista-1217)"
   }
  ],
- "leu": 1797541109.295001,
+ "leu": 1797541640.6933708,
  "bateria": {
   "C": 0,
   "N": null,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a aula de recuperação do LoRA numa amostra pequena (dono 17/12 18:05–18:06) | work/stella/escola/lora.py |
 
 ## Fila
 
