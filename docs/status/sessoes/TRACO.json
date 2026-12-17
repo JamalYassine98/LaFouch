@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a nota do LoRA da situação (as 300 da prova guardada, com e sem)",
+ "arquivos": [
+  "work/stella/escola/lora.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797509385.892334,

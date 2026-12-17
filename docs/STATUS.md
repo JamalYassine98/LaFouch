@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a nota do LoRA da situação (as 300 da prova guardada, com e sem) | work/stella/escola/lora.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py |
 
 ## Fila
 
