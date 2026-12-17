@@ -1,0 +1,22 @@
+{
+ "id": "traco-1216-235845-920",
+ "papel": "TRACO",
+ "quem": "TRACO",
+ "commit": "fe59c9e08ffa0df278c5712ed4e12d6efa0870a8",
+ "ramo": "pc/traco/traco-1216-235845-920",
+ "pedido_em": "2026-12-16 23:58:45",
+ "comeco": "2026-12-16 23:59:19",
+ "onde": "pc",
+ "argus": [
+  "traco-1216-235845-920"
+ ],
+ "continua": "6a546a94-bc21-4631-88eb-a993da18e80f",
+ "sessao": "continua (4 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "traco-1216-235845-920": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
