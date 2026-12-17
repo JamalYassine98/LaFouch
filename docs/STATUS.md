@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Intelecto: o Intelecto lê primeiro e a memória é procurada com o que ele entendeu (sai o programa na frente dele e o remendo do verbo) | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/__init__.py, work/stella/memoria/aprende.py |
 
 ## Fila
 

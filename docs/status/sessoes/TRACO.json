@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Intelecto: o Intelecto lê primeiro e a memória é procurada com o que ele entendeu (sai o programa na frente dele e o remendo do verbo)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/__init__.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797466107.3157668,
@@ -44,7 +48,7 @@
    "r": "A voz gera na RAM e no processador (provado no PC: fala pronta na 1ª tomada, 71 s); teto da fala pela conta (fala_teto); a placa fica para o Intelecto maior"
   }
  ],
- "leu": 1797465043.7387645,
+ "leu": 1797466584.9817772,
  "bateria": {
   "C": 0,
   "N": null,
