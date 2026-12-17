@@ -3,6 +3,10 @@
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
 # (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
 # · work/esbocos/casa-stella/ESBOCO.md · work/esbocos/sessoes-potenciadas/ESBOCO.md · os LEIA de cada robô (só o Argus implementado).
+# 17/12/2026 (dono 12:08–12:33: as três raízes — como a memória é organizada, o LoRA esquecendo, a falta de quem organize; "a Stella sabe tudo… ela repassa
+# para cada robô, foi por isso que criamos o ofício"; "melhorar o que já existe"): A MEMÓRIA = A BIBLIOTECA (o endereço de cada ficha: ofício › categoria ›
+# grupo › situação — aprende.colhe, DA_COLHEITA); a ESCOLA só deixa entrar o que não fez esquecer (estudo.faz, lora.py nota); o INTELECTO monta a fala
+# (maior.monta, 16/12) e sai da placa enquanto a escola treina (plantao.maior_de_pe, 17/12 07:25).
 # 16/12/2026 20:45 (dono 20:40: "Não faz mais sentido o intelecto medir e a voz montar a voz?" · 20:44 "Sim"): SÃO DUAS MEDIDAS — o INTELECTO
 # JULGA a voz (soa natural ou robótica: o gosto, que aprende com o veredito do dono — cerebro/intelecto/voz, como no circuito de 14/12) e a
 # VOZ MONTA A VOZ (gera o som) e CONFERE AS PALAVRAS do que gerou (tenta de novo se saiu errado). O INTELECTO monta a fala (o texto).
@@ -285,9 +289,9 @@ chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',),
 # UM INTELECTO SÓ, O MAIOR (dono 15/12 12:18; os planos, A e B de 07:28): lê toda frase, sempre, em primeiro lugar — a memória nunca fica
 # na frente dele; só interpreta e escolhe da memória, nunca redige. Mora na placa, sempre ligado (16/12). Tracejado: está pela metade — no PC
 # já ENTENDE a conversa do dono (16/12 20:20); falta montar a fala, as outras camadas e o cliente. Sem o PC: as palavras e a escada.
-chip(cx(1), YB, cx(2) + CW - cx(1), 56, ROXO, 'INTELECTO · UM SÓ, o maior · lê toda frase, primeiro', ('no PC já entende o dono · montar a fala: a fazer · sem o PC: as palavras',), 13, tracejado=True)
+chip(cx(1), YB, cx(2) + CW - cx(1), 56, ROXO, 'INTELECTO · UM SÓ, o maior · lê toda frase, primeiro', ('no PC entende e monta a fala · fora da placa no treino · sem o PC: palavras',), 13, tracejado=True)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
-chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · guarda', ('UM caderno · tem a resposta?',), 13)
+chip(cx(1), YC, CW, 56, OURO, 'MEMÓRIA · a biblioteca', ('ofício › categoria › grupo › situação',), 13)
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA SIMPLES', ('→ o Groq', 'bom dia · dúvida rápida'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA', ('→ a Fonte, pelo código', 'sem motor · sem gastar'), 13, tracejado=True)
@@ -302,7 +306,7 @@ chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=Fals
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('um jeito só° · o cursor como pessoa',), 13, tracejado=True)
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('gera o som · confere as palavras',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('bom · ruim · aprova',), 13)
-chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('uma lição · texto e áudio',), 13)
+chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · ensina', ('só entra se não esqueceu',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('cada frase vivida · colheita',), 13)
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
 silk(cx(3) + CW - 4, YB + 34, 'A ENTRADA · UM INTELECTO SÓ', 'end')
@@ -311,10 +315,10 @@ silk(cx(4), YH + 82, 'A SAÍDA · a fala e a voz')
 a('<rect x="40" y="1318" width="216" height="886" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
-                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'só a memória guarda', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'só a escola ensina', '',
+                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'a memória é a biblioteca', 'e sabe o que resolve', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'a escola ensina sem esquecer', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'JUNTAR O ARGUS (15/12)', '1 a memória diz o que', 'resolve cada situação', '2 a escada segue a memória', '3 o corpo vira ferramenta', '4 a sala do Argus sempre viva', '5 a resposta da sessão no chat', '6 sai o que sobra', '',
-                        'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê toda frase, primeiro', 'só interpreta e escolhe', 'da memória · nunca redige', 'no PC: já entende o dono', 'sem o PC: palavras e escada', '',
+                        'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê toda frase, primeiro', 'só interpreta e escolhe', 'da memória · nunca redige', 'no PC: entende e monta a fala', 'sem o PC: palavras e escada', '',
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
     a(f'<text x="54" y="{1362 + i_ * 18.6}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
