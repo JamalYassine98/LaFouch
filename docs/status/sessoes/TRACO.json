@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "Parte 3, conserto: o montar não pode tirar a variação (peças sorteadas, nunca a da última vez)",
- "arquivos": [
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797465681.782908,
+   "r": "Parte 3: o montar não tira mais a variação (peças sorteadas, nunca a da última vez)."
+  },
   {
    "t": 1797465250.5295541,
    "r": "Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz."
@@ -40,10 +42,6 @@
   {
    "t": 1797460885.6233368,
    "r": "Escola: pistas+regra flexível+caderno de erros (situação 83→90% na prova nova, lido por mim) e corretor automático da língua real (passou nos 3 critérios, lido às cegas); LoRA segue desligado; falta 3 rodadas seguidas e ligar nas outras matérias"
-  },
-  {
-   "t": 1797459723.5145953,
-   "r": "Intelecto maior, parte 1a: maior.py no cérebro (ligar-e-usar num lugar só); falta a 1b (o plantão manter ligado: ler o plantão e medir a placa)"
   }
  ],
  "leu": 1797465043.7387645,
