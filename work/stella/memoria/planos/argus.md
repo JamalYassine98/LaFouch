@@ -729,3 +729,4 @@
 
 ## a memória da Stella
 - [ideia] proposta (2026-12-16 21:59 · dono) “Dono 16/12 21:59 (ideia, a elaborar): "deveríamos organizar melhor a memória, falei que o intelecto é dividido entre clientes e comigo ou app/site, mas a MEMÓRIA pode ser organizado de forma que o propio intelecto encontre extremamente facil o que precisa".”
+- [elaborada] proposta (2026-12-17 00:15 · traco) “Dono 16/12 23:48–23:50: "Qual a diferença do caderno guardado para sempre para a memória? É uma dúvida sincera" · "Legal, pode estudar, assim podemos melhorar a memória". ESTUDO (TRACO): work/esbocos/intelecto-maior-no-cerebro/ESTUDO-MEMORIA-ESTUDA-SABE.md — o ciclo acerto/erro da conversa → ficha (nomes/nao_e) → estudo do Intelecto com porta JÁ EXISTE, mas ainda treina o menor; duas provas guardadas; a palavra caderno já tem três donos.”
