@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o circuito: o caminho de uma frase como funciona agora (o catálogo)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797529791.4784267,
+   "r": "o circuito com o caminho de uma frase como funciona agora"
+  },
   {
    "t": 1797529139.3395402,
    "r": "o teste do esquecimento na lista do que ela estudou está rodando no PC (lora-nota-lista-1217)"
@@ -40,10 +42,6 @@
   {
    "t": 1797521231.8414834,
    "r": "os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado"
-  },
-  {
-   "t": 1797517535.773886,
-   "r": "estudo da busca na memória (parte): achados e a correção nos planos"
   }
  ],
  "leu": 1797528985.1337574,
