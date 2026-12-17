@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a régua da medida: o pedido sem treino é o modelo puro",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797545293.062245,
@@ -44,7 +46,7 @@
    "r": "esboço pronto — esperando o dono: a Central Stella mostra o que ela faz agora"
   }
  ],
- "leu": 1797544519.387978,
+ "leu": 1797545331.3183367,
  "bateria": {
   "C": 0,
   "N": null,

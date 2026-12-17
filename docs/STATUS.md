@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a régua da medida: o pedido sem treino é o modelo puro | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
