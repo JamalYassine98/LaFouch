@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Parte 2, conserto: a ordem de tocar lida como conferência (as candidatas não viam o verbo) + o erro da confere_tela com as mãos de quem | work/stella/memoria/aprende.py, work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 

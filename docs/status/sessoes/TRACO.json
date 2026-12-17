@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Parte 2, conserto: a ordem de tocar lida como conferência (as candidatas não viam o verbo) + o erro da confere_tela com as mãos de quem",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1797465681.782908,
