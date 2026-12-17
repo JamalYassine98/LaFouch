@@ -30,7 +30,7 @@ def cracha(robo, projeto=None):
     # e lê os bytes sem quebrar; a prova é a linha que começa com eyJ (o próprio token)
     import re
     r = subprocess.run(['cmd.exe', '/c', 'gcloud', 'auth', 'print-identity-token', '--impersonate-service-account=' + sa, '--audiences=' + aud, '--include-email'],
-                       capture_output=True, timeout=120, cwd='/mnt/c')
+                       capture_output=True, timeout=120, cwd='C:\\' if os.name == 'nt' else '/mnt/c')   # o C: de quem chama: o plantão mora no Ubuntu; a escola (a aula, o LoRA) roda no python do Windows
     m = re.search(rb'eyJ[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+', r.stdout)
     if not m: raise RuntimeError('o gcloud do Windows não deu a prova: ' + (r.stderr or r.stdout).decode('cp850', 'replace').strip()[-200:])
     prova = m.group(0).decode()

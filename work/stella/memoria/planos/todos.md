@@ -53,3 +53,6 @@
 
 ## o PC que volta sozinho (a Central Stella depois de um reinício)
 - [ideia] proposta (2026-12-17 08:15 · dono) “Dono 17/12 08:15 (o PC reiniciou no meio do treino da situação): "Isso me deu uma idéia: devíamos ver a forma da central stella continuar funcionando mesmo com o pc reiniciado"”
+
+## ver os olhos trabalhando
+- [implementada] como-fazer (2026-12-17 11:10 · traco) “Dono 17/12 11:03–11:06: "Tem como você reiniciar a animação do app?" · "Me refiro a animação de estudo dela". Achado (TRACO): desde a madrugada a aula não chega à tela porque o crachá do Argus (ponte_stella.cracha) chamava o gcloud a partir da pasta /mnt/c, que só existe no Ubuntu; a escola (a aula com correção, o LoRA) roda no python do Windows → "WinError 267, nome de diretório inválido" → a aula seguia sem contar ao app. Conserto: a pasta é o C: de quem chama. A tela só mostra ela estudando numa AULA de perguntas (ao_vivo); o treino do LoRA e a medida da nota não mandam nada à tela.”
