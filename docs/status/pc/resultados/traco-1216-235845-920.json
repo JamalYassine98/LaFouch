@@ -17,6 +17,9 @@
  "motores": {
   "traco-1216-235845-920": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Guardei no projeto o programa que treinou o LoRA da língua real, do jeito que está, sem mudar nada. Mas não consegui achar os arquivos do PC de hoje. Guardei a versão do programa que está no histórico do projeto (passo 5), o log daquele treino e um resumo. Ficaram de fora os registros do vigia e da orquestra, os dados de treino, o programa que converte para o formato GGUF e o próprio LoRA. Para guardar esses, preciso que alguém de dentro do PC (ou a sessão com acesso à pasta D:) os copie. Nenhuma chave foi tocada. — TÉCNICO: Copiei de `3a3fa86dd` e `726fca410` (git) para work/stella/escola/lora/: lora_lingua.py (38707 bytes), treina.py (68183), supergerar.py (51948), lora_lingua-versao-posterior-726fca410.py (46184), o log traco-1216-140802-269.log (60116) e o json (976), e DE-ONDE-VEIO.md. Conferi com cmp que lora_lingua.py e treina.py são idênticos aos originais no git. Commit d3d6e7ecf (sem push confirmado: o olho disse que foi para o ramo lf-pc/traco/traco-1216-235845-920, não pc/...; não consegui verificar o nome remoto, a consulta pediu aprovação). Não foi rodado nem treinado nada. Para completar: o olho não alcançou /mnt/d (bloqueio de leitura da sessão), então vigia.log, 03-orquestra.log, 03-ocupador.log, dados.pt, exemplos.pt, o binário do modelo e o convert_lora_to_gguf.py ficaram fora.",
+ "fim": "2026-12-17 00:02:22",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
