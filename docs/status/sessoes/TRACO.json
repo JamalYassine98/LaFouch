@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a busca pelo endereço numa leitura só (dono 13:19 Concordo)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797524118.2522862,

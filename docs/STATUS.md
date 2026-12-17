@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a busca pelo endereço numa leitura só (dono 13:19 Concordo) | work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
