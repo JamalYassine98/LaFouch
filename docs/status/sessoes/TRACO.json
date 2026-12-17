@@ -1,8 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo, por dentro, de cada ponto do que já existe (memória · escola · conversa) — só ler",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797521342.9041674,
+   "r": "estudo do que existe, parte 1 (a memória): lido e escrito em work/esbocos/biblioteca-da-stella"
+  },
   {
    "t": 1797521231.8414834,
    "r": "os planos atualizados com a visão do dono (a biblioteca única da Stella) e a ordem nova confirmada; nada implementado"
@@ -38,10 +42,6 @@
   {
    "t": 1797496254.6720383,
    "r": "noite: aula com correção da situação feita (81,4% / 79,7%); o treino do LoRA da situação parou no passo 7 por falta de memória (2 defeitos anotados nos planos); Intelecto compacto↔inteiro provado no PC"
-  },
-  {
-   "t": 1797480745.7416098,
-   "r": "estudo dos arquivos e da escola feito; escola/lora.py (treino do LoRA por matéria) e o Intelecto compacto durante o treino no main; a aula com correção da situação roda no PC"
   }
  ],
  "leu": 1797503123.2395396,
