@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a correção da aula da situação ensina o porquê",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797546014.904742,
@@ -44,7 +46,7 @@
    "r": "v737 publicado no Teste: a Central Stella mostra o que ela faz agora; PC e regra no main; falta a prova no celular do dono"
   }
  ],
- "leu": 1797545331.3183367,
+ "leu": 1797546160.9831054,
  "bateria": {
   "C": 0,
   "N": null,

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a correção da aula da situação ensina o porquê | work/stella/escola/lora.py |
 
 ## Fila
 
