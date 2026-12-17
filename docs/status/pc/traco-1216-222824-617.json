@@ -5,5 +5,6 @@
  "commit": "8b9cb508427456c0c23ebf025dccf5f21380c5ba",
  "quem": "TRACO",
  "em": "2026-12-16 22:28:24",
- "modelo": "opus"
+ "modelo": "opus",
+ "para": true
 }
