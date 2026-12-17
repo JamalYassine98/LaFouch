@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | o treino do LoRA no projeto (escola/lora.py) e a prova guardada num lugar só | work/stella/escola/supergerar.py, work/stella/escola/lora.py |
+| TRACO | o tamanho do Intelecto maior na placa (compacto com o treino do LoRA) | work/stella/central/plantao.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/estuda.py |
 
 ## Fila
 
