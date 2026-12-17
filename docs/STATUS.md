@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | Tirar o código morto da conferência da voz (a sílaba forte 'jeito 1' e a calibragem que ninguém lê) | work/stella/cerebro/voz/conferencia/dito.py |
 
 ## Fila
 
@@ -376,6 +375,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 16/12 21:47 — TRACO: Saiu o código morto da conferência da voz (161 → 130 linhas); a mesma fala conferida no PC antes e depois deu resultado igual.
 - 16/12 21:29 — TRACO: O código pelo circuito: o Ouvido só escuta, a Voz confere o que foi dito, o Intelecto julga como soou — provado no PC com uma fala gerada e conferida.
 - 16/12 21:28 — TRACO: Escola: situação rodada 2 (79→92 com flex+caderno+pistas, lido), língua real 100 novas (corretor 89/7/4, minha leitura ~91%), corretor sem emenda (hífen), contexto 01/02 sem gabarito possível na colheita (para sem inventar)
 - 16/12 21:18 — TRACO: Intelecto na ordem do dono: lê primeiro, a memória é procurada com o que ele entendeu; saíram o programa na frente dele e o remendo. Falta a frase real.
@@ -385,7 +385,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 16/12 20:54 — TRACO: Intelecto maior, parte 3: o maior monta a fala na conversa do dono (ou sobe). Falta a frase real do dono na mesa; partes 4–5; a arrumação do ouvido e da voz.
 - 16/12 20:44 — TRACO: Circuito: o Intelecto monta a fala e julga a voz; a Voz monta a voz e confere as palavras; o Ouvido entende o que escutou. O código ainda não foi arrumado para isso.
 - 16/12 20:35 — TRACO: Circuito: montar a fala passou a ser do Intelecto; a Voz ficou uma caixa só.
-- 16/12 20:31 — TRACO: Circuito atualizado: os dois ouvidos (o medidor é da voz) e o Intelecto maior ligado. No código o medidor ainda está em cerebro/ouvido/sons.py.
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
