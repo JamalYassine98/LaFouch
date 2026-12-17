@@ -1,7 +1,17 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "Arrumar o código pelo circuito: escutar no Ouvido, conferir o que foi dito na Voz, julgar como soou no Intelecto",
+ "arquivos": [
+  "work/stella/cerebro/ouvido/sons.py",
+  "work/stella/cerebro/ouvido/fortes.py",
+  "work/stella/cerebro/intelecto/voz/confere.py",
+  "work/stella/cerebro/intelecto/voz/estudo.py",
+  "work/stella/cerebro/voz/lugares.py",
+  "work/stella/cerebro/voz/geracao/fala.py",
+  "work/stella/cerebro/voz/porta.py",
+  "work/stella/cerebro/voz/LEIA.md",
+  "work/stella/robos/argus/provas/parteV1_voz.py"
+ ],
  "ultimas": [
   {
    "t": 1797466689.7520747,
@@ -44,7 +54,7 @@
    "r": "Intelecto maior, parte 1b: o plantão mantém o maior de pé na placa; a aula usa o mesmo (visto no PC pelo registro do servidor). Falta: encolher com a placa ocupada; partes 2–5."
   }
  ],
- "leu": 1797466584.9817772,
+ "leu": 1797466938.3484564,
  "bateria": {
   "C": 0,
   "N": null,

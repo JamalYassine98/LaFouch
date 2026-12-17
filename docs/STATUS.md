@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | Arrumar o código pelo circuito: escutar no Ouvido, conferir o que foi dito na Voz, julgar como soou no Intelecto | work/stella/cerebro/ouvido/sons.py, work/stella/cerebro/ouvido/fortes.py, work/stella/cerebro/intelecto/voz/confere.py, work/stella/cerebro/intelecto/voz/estudo.py, work/stella/cerebro/voz/lugares.py, work/stella/cerebro/voz/geracao/fala.py, work/stella/cerebro/voz/porta.py, work/stella/cerebro/voz/LEIA.md, work/stella/robos/argus/provas/parteV1_voz.py |
 
 ## Fila
 
