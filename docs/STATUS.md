@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo do cérebro inteiro + circuito: fluxograma das ligações soltas | work/esbocos/ligacoes-soltas/ESTUDO.md |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo do cérebro inteiro + circuito: fluxograma das ligações soltas",
+ "arquivos": [
+  "work/esbocos/ligacoes-soltas/ESTUDO.md"
+ ],
  "ultimas": [
   {
    "t": 1797603948.6434362,
@@ -44,22 +46,22 @@
    "r": "O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono"
   }
  ],
- "leu": 1797603896.7646575,
+ "leu": 1797604584.7582998,
  "bateria": {
-  "C": 169716,
+  "C": 183024,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 1984,
-  "E": 489,
-  "N": 976.6,
+  "G": 15318,
+  "E": 1154,
+  "N": 413.6,
   "F": 7,
-  "passos": 29,
+  "passos": 44,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7
   ],
-  "em": 1797603948.6526043
+  "em": 1797604585.339708
  }
 }
