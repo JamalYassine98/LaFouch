@@ -515,7 +515,7 @@ def _do_intelecto(pergunta, robo, quem, M):
         import intelecto; n = intelecto.maior.DO_CATALOGO
         C = [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * n) or ())
              if f and f.get('categoria') != TRABALHO and _de_quem(f, robo) and _para(f, quem)][:n]
-        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)   # sem candidata (só trabalho por perto): ele diz que não leu
+        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)   # cada candidata como a ESCOLA mostra: o nome e o assunto em palavras (a ficha sem ele — a que o dono ensinou — mostra dois jeitos, como antes) · sem candidata (só trabalho por perto): ele diz que não leu
         H = intelecto.hesitou() if i is None else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
@@ -777,7 +777,10 @@ def _nome_colhido(x):   # o nome da ficha leva o ofício, a língua e o para que
     return '%s (%s · %s · para %s)' % (x.get('situacao') or x.get('assunto'), x['area'], LINGUAS.get(x.get('lingua'), x.get('lingua') or '?'), x.get('para') or 'todos')
 
 
-DA_COLHEITA = ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz', 'resolve')   # o que a colheita passa à ficha, num lugar só (a junção e a ficha leem daqui)
+DA_COLHEITA = ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', 'erro', 'continua', 'da_voz', 'resolve', 'em_palavras')   # o que a colheita passa à ficha, num lugar só (a junção e a ficha leem daqui)
+# em_palavras (18/12) = O ASSUNTO DA SITUAÇÃO EM PALAVRAS ("chega empolgado"; na colheita o campo chama 'assunto', nome que na ficha já é o
+# nome dela). É o que o livro da aula ensina o Intelecto a ler de cada candidata ("um número, um nome e o assunto em palavras") e o que a
+# escola mostra (escola/supergerar.gerar_situacao). Até 18/12 a memória não o guardava e a conversa mostrava no lugar dois jeitos quaisquer.
 
 
 def colhe(itens):

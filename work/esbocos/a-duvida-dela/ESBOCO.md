@@ -204,3 +204,10 @@ Ou seja: na conversa ela lê outra coisa, que nunca foi medida.
   DIFERENTE do que eu tinha explicado: o desempate do Claude não é na hora — fica com o Estuda, para não criar uma segunda chamada nem um
   trabalho em segundo plano gravando na memória. Provas: prova_ferramentas 39/39 (+3), escada_inteligente 23/23, cérebro 35/35.
   FALTA: a 4ª (o assunto em palavras) e o Estuda rodar de fato (nunca estudou um item).
+- **A 4ª MUDANÇA IMPLEMENTADA (18/12, o dono: "Sim") — a parte 2a, a fidelidade:** a ficha guarda o assunto em palavras da colheita
+  (`em_palavras`, mais um nome em `aprende.DA_COLHEITA`; `estudo.junta_colheita` o passa) e `aprende._do_intelecto` mostra ao Intelecto cada
+  candidata como a escola mostra — o nome e o assunto em palavras; a ficha sem ele (a que o dono ensinou) mostra dois jeitos, como antes.
+  As fichas que já existem são preenchidas sozinhas: o ciclo do cérebro junta a colheita de novo quando o corpo nasce (o plantão recomeça com
+  o código novo). Conferido com a colheita de verdade numa memória de mentira: 9.245 fichas, as 9.245 com o assunto; juntar de novo não repete nada.
+  Provas: prova_aprende 180/180 · prova_estudo 74/74 · ciclo 28/28. NÃO TESTADO no PC nem no celular do dono.
+  FALTA: a 2b (o jeito mais parecido — medir antes) e o Estuda rodar.

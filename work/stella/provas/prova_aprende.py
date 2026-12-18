@@ -340,6 +340,10 @@ A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-ped
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
 _it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: None; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
+_viu = []; _it.gaveta = lambda frase, c, **k: (_viu.append(list(c)), None)[1]
+_Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._grava('assuntos.jsonl', _Fz); A.lida('o que ela lê', 'argus')
+v(len(_viu[-1]) == 2 and _viu[-1][0][1] == 'o dono cumprimenta de manhã' and '·' not in _viu[-1][0][1] and _viu[-1][1][1] and _viu[-1][1][1] != 'o dono cumprimenta de manhã', 'cada candidata chega ao Intelecto como na ESCOLA: o nome e o ASSUNTO EM PALAVRAS; a ficha sem ele mostra os jeitos, como antes (%s)' % (_viu[-1],))
+_it.gaveta = lambda frase, c, **k: None
 _it.hesitou = lambda: (1,)
 v(A.lida('pensei numa só', 'argus') is None and A.hesitou('argus') == [_nm[1]], 'a dúvida de UMA ficha ("é esta ou nenhuma?") também chega ao caso (%s)' % A.hesitou('argus'))
 _it.hesitou = lambda: None
