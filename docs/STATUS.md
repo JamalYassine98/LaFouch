@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | propostas para o dono provar que é o dono (segurança de quem fala) — estudo do lado do app e propostas | work/stella/memoria/planos/argus.md |
 
 ## Fila
 

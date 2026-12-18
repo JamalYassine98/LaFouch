@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "propostas para o dono provar que é o dono (segurança de quem fala) — estudo do lado do app e propostas",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797595144.3489773,
@@ -44,17 +46,17 @@
    "r": "Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido"
   }
  ],
- "leu": 1797595126.048677,
+ "leu": 1797595177.043486,
  "bateria": {
-  "C": 439720,
+  "C": 436892,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1941870,
-  "E": 14177,
-  "N": 39.1,
+  "G": 1969941,
+  "E": 14036,
+  "N": 39.5,
   "F": 16,
-  "passos": 310,
+  "passos": 312,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +72,6 @@
    24,
    8
   ],
-  "em": 1797595144.3876052
+  "em": 1797595177.5148633
  }
 }
