@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797596506.7138693,
+   "r": "Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido"
+  },
+  {
    "t": 1797596420.6989522,
    "r": "O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797594424.9852567,
    "r": "Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir"
-  },
-  {
-   "t": 1797594242.4699378,
-   "r": "Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher"
   }
  ],
- "leu": 1797596418.2562366,
+ "leu": 1797596504.5310318,
  "bateria": {
-  "C": 510524,
+  "C": 513268,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2873504,
-  "E": 17717,
-  "N": 31.3,
+  "G": 2927014,
+  "E": 17854,
+  "N": 31.1,
   "F": 15,
-  "passos": 369,
+  "passos": 372,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +73,6 @@
    16,
    12
   ],
-  "em": 1797596420.7480757
+  "em": 1797596506.759875
  }
 }
