@@ -41,3 +41,26 @@ A IDA funciona (entende → memória → escada → resposta). A VOLTA (aprender
 - `estudo.faz_frase` sem alimentador; `tudo=True` sem chamador; `ciclo.json` e `estudos/registro.jsonl` gravados sem leitor.
 - Duplicados: `estudo.NAO_SEI` × `aprende._NAO_SOUBE`; a regra dos 60% em pede_stella 149–152 × `confere.tem_fonte`; `sem_nome` × aprende 877.
 - Comentários que não batem com o código: plantao 435/604, ciclo 29–36, aprende 348/847, estudo 418.
+
+## O QUE FOI CONSERTADO (TRACO 18/12, ordem do dono: "aplique as correções no código. SEM EMENDOS, utilize o que já existe")
+Backup: ramo `backup-2026-12-18-antes-ligacoes-soltas`. Commits f5e696820 e ef7e7f38d. No PC desde 11:59 (commit ef7e7f38d2).
+- **2** · saiu a reescrita pelo motor (vigia.no_jeito, aprende.no_jeito, _crua, crua/texto_cru, de_colhida): a colhida é peça do Intelecto.
+  As 29 reescritas saíram da memória (97.887 → 97.858 lições; de=ficha: 0; as 29 originais valendo). Cópia antes:
+  `D:\LaFouch\Stella\central\aprendizado\copias\licoes-antes-tirar-reescritas-2026-12-18.jsonl` (conferida igual, 97.887 linhas).
+- **8** · o caso guarda a lição que respondeu (`caso['licao']`); `desaprende(robo, caso)` a desfaz mesmo depois de religar.
+- **1** · `maior.gaveta`: False = leu e não escolheu (sobe) · None = não leu (a reserva das palavras). `aprende._achados` não deixa as
+  palavras escolherem o que ele leu e recusou (`_le_o_maior`; as ordens de trabalho, que ele não lê, continuam pelas palavras).
+- **3** · o fato que faltou vai ao registro da conversa.
+- **9** · o elogio que o INTELECTO leu ensina a resposta do motor (`aprende_do_uso`: o "bom" vale pelas 3 vezes; número nunca; o elogio
+  lido só pelas palavras não cria memória — "Argus, tudo certo?" tem "certo"). Só age com o maior ligado (o PC).
+- **14** · `aprende.na_escola`: a aula só conta nas fichas que o treino lê (uma regra, dois usos).
+Provas: aprende 186/186 (eram 180) · estudo 74/74 · ciclo 28/28 · cerebro 35/35 · chat_pc 28/28 · casos 15/15 · argus_obedece 27/28 (a falha antiga).
+NÃO visto ao vivo: nenhuma conversa do dono passou pelo código novo ainda.
+Sobrou no PC (não apaguei): `aprendizado\licoes.jsonl.novo-12552-20564` (31 MB), resto da 1ª tentativa da limpeza, que parou sem gravar.
+
+## O QUE FALTA E POR QUÊ
+- **10 · 11 · 12 · 13 (o Estuda):** destravar o estudo GASTA crédito do Claude (regra 23: só com o dono) e o "sim" e as pendências precisam de
+  um lugar para aparecer ao dono (tela do app = a sessão do APP, com esboço). O 13 precisa do nome da situação que o motor dá.
+- **4** (a personalidade no motor que pensa): decisão do dono (quem dá o jeito quando a memória não sabe).
+- **5** pelo silêncio (sem elogio): entra pelo Estuda (13).
+- **6** (a conferência do de cima joga fora a resposta certa) e **7** (a resposta da sessão não vira caso): a estudar por dentro (escada 1–424 e trabalho.py não lidos).

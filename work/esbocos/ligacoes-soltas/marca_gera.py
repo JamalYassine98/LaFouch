@@ -6,7 +6,8 @@ A = os.path.dirname(os.path.abspath(__file__))
 CIRC = os.path.join(A, '..', 'sessoes-potenciadas', 'circuito.png')
 TOPO = 2546                      # onde começa "o cérebro da Stella, um sistema" no circuito (3600 × 4712)
 F = lambda n, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), n)
-VERM, BRANCO, FUNDO, CINZA = (255, 82, 82), (255, 255, 255), (13, 16, 22), (170, 178, 195)
+VERM, BRANCO, FUNDO, CINZA, VERDE = (255, 82, 82), (255, 255, 255), (13, 16, 22), (170, 178, 195), (46, 160, 100)
+FEITO = {1, 2, 3, 8, 9, 14}   # consertadas no código em 18/12 (provas; falta ver ao vivo) — as outras esperam o dono (gasto, tela) ou a parte seguinte
 # (número, x, y na parte de baixo em metade do tamanho, grave?, o texto da legenda)
 M = [(1, 1012, 242, 0, 'A dúvida nem sempre sobe: as palavras soltas ainda escolhem a ficha.'),
      (2, 776, 560, 1, 'A resposta certa passa pelo Groq antes de sair: 29 reescritas.'),
@@ -27,18 +28,20 @@ base = c.crop((0, TOPO, L, H - 216))          # sem a legenda de cores do circui
 d = ImageDraw.Draw(base); R = 40
 for n, x, y, g, _ in M:
     x, y = x * 2, y * 2 - (TOPO - 2356)
-    if g: d.ellipse((x - R - 14, y - R - 14, x + R + 14, y + R + 14), outline=VERM, width=8)
-    d.ellipse((x - R, y - R, x + R, y + R), fill=VERM, outline=BRANCO, width=5)
+    cor = VERDE if n in FEITO else VERM
+    if g: d.ellipse((x - R - 14, y - R - 14, x + R + 14, y + R + 14), outline=cor, width=8)
+    d.ellipse((x - R, y - R, x + R, y + R), fill=cor, outline=BRANCO, width=5)
     d.text((x, y), str(n), font=F(46), fill=BRANCO, anchor='mm')
 LIN, MARG = 92, 80
 leg = Image.new('RGB', (L, 330 + LIN * 7 + 60), FUNDO); e = ImageDraw.Draw(leg)
 e.text((MARG, 50), 'AS 14 LIGAÇÕES SOLTAS — a ida funciona, a volta está cortada', font=F(62), fill=BRANCO)
 e.text((MARG, 140), 'o circuito desenha a volta completa (os casos → a escola → o dono julga → a memória); o código não fecha essa volta · estudo de 18/12/2026, só leitura', font=F(38, False), fill=CINZA)
-e.text((MARG, 200), 'com anel = as três que seguram as outras · no circuito o Estuda (a lista do que ela não sabe) fica entre OS CASOS e a ESCOLA', font=F(38, False), fill=CINZA)
+e.text((MARG, 200), 'VERDE = consertada no código em 18/12 (provada; falta ver ao vivo) · VERMELHO = ainda solta · com anel = as três que seguram as outras', font=F(38, False), fill=CINZA)
 for i, (n, _, _, g, t) in enumerate(M):
     col, lin = divmod(i, 7); x = MARG + col * (L // 2 - 20); y = 300 + lin * LIN
-    if g: e.ellipse((x - 8, y - 8, x + 72, y + 72), outline=VERM, width=5)
-    e.ellipse((x, y, x + 64, y + 64), fill=VERM); e.text((x + 32, y + 32), str(n), font=F(36), fill=BRANCO, anchor='mm')
+    cor = VERDE if n in FEITO else VERM
+    if g: e.ellipse((x - 8, y - 8, x + 72, y + 72), outline=cor, width=5)
+    e.ellipse((x, y, x + 64, y + 64), fill=cor); e.text((x + 32, y + 32), str(n), font=F(36), fill=BRANCO, anchor='mm')
     while e.textlength(t, font=F(36, False)) > L // 2 - 220: t = t[:-2].rstrip() + '…'
     e.text((x + 90, y + 32), t, font=F(36, False), fill=BRANCO, anchor='lm')
 fim = Image.new('RGB', (L, base.size[1] + leg.size[1]), FUNDO); fim.paste(base, (0, 0)); fim.paste(leg, (0, base.size[1]))
