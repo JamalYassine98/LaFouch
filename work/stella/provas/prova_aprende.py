@@ -310,28 +310,37 @@ try:
     _q = _np.ones(4, dtype=_np.float32); _d = _mo.notas(_V, _q, 'argus', 'dono') > -9; _c = _mo.notas(_V, _q, 'argus', 'cliente') > -9
     v(list(_d) == [True, False, True, True] and list(_c) == [False, True, True, False], 'o CATÁLOGO do intelecto obedece à mesma regra: o dono não recebe gaveta de cliente, o cliente não recebe a do dono (%s · %s)' % (list(_d), list(_c)))
 except ImportError as _e: print('--  (sem o numpy aqui: a regra do catálogo não foi provada nesta máquina: %s)' % _e)
-# A DÚVIDA DELA NÃO É JOGADA FORA (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela"): o maior lê a CERTEZA com que
-# escreveu o número da ficha; abaixo da régua (maior.DUVIDA) o "sim" é dúvida — a memória não responde (a frase sobe) e as duas fichas vão ao Estuda
-import intelecto as _it
-_mm = _it.maior; _guarda = (_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou)
+# A DÚVIDA DELA NÃO É JOGADA FORA (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela") E NASCE DENTRO DO JUIZ (dono
+# 18/12: "a dúvida e a certeza vão para dentro do juiz, o juiz é parte do intelecto"): depois de ela escolher a ficha, o juiz olha o estado de
+# dentro dela e a certeza do número e dá UMA nota; abaixo da régua dele o "sim" é dúvida — a memória não responde (a frase sobe) e as fichas vão ao Estuda
+import intelecto as _it, tempfile as _tf
+_mm = _it.maior; _jz = _mm.juiz; _guarda = (_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou)
 _r1 = {'completion_probabilities': [{'token': '{"', 'logprob': 0.0, 'top_logprobs': []}, {'token': 'mais_proxima', 'logprob': 0.0, 'top_logprobs': []}, {'token': '": "', 'logprob': 0.0, 'top_logprobs': []},
        {'token': '2', 'logprob': -1.2039728, 'top_logprobs': [{'token': '0', 'logprob': -0.5108256}, {'token': '2', 'logprob': -1.2039728}]}]}
 _f1 = _mm.forca(_r1, 'mais_proxima', r'\d')
 v(_f1 and abs(_f1[0] - 0.3) < 0.01 and dict(_f1[1]).get('0', 0) > 0.59 and _mm.forca({}, 'mais_proxima', r'\d') is None and _mm.forca(_r1, 'bate', '[sn]') is None, 'a força do pedaço lida da resposta do servidor (e nada quando ela não veio) (%s)' % (_f1,))
 _cands = [('situacao-a', 'a'), ('situacao-b', 'b'), ('situacao-c', 'c')]
-def _leu(forca_=None, bate='sim', n='1'):
+def _leu(forca_=None, bate='sim', n='1', estado=(0.0, 0.0)):
     f = {'interpretacao': 'x', 'mais_proxima': n, 'bate': bate}
     if forca_: f['_forca'] = {'mais_proxima': forca_}
+    if estado: f['_estado'] = list(estado)
     _mm._entende = lambda frase, cands, porta: (f, 1.0); _mm._ULT.clear()
     return _mm.gaveta('uma frase qualquer %s' % id(f), _cands)
 _mm.vivo = lambda *a, **k: True
-v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None, 'com CERTEZA: a ficha escolhida responde (como sempre)')
-v(_leu() == 0 and _mm.hesitou() is None, 'a resposta veio SEM as forças (o caminho pelo chat, servidor antigo): vale como antes')
-v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou ("é esta ou nenhuma?") (%s)' % (_mm.hesitou(),))
-v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is False and _mm.hesitou() == (0, 1), 'SEM certeza entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
+os.environ['STELLA_CEREBRO_JUIZ'] = os.path.join(_tf.mkdtemp(), 'maior', 'juiz.json')   # o cérebro desta prova: ainda sem juiz
+v(_jz.entregue() is None and _jz.nota([0.0, 0.0], 0.2) is None and _leu((0.22, [('0', 0.6), ('1', 0.22)])) == 0 and 'o juiz não julgou' in _mm._ULT['ultima'], 'SEM juiz no cérebro (a nuvem, o PC antes da entrega): a escolha dela vale como veio, e fica dito')
+_jz.entrega(pesos=[-8.0, 0.0, 10.0], vies=-5.0, media=[0.0, 0.0, 0.0], desvio=[1.0, 1.0, 1.0], regua=0.5, prova={'com': 280, 'de': 300})   # um juiz de mentira: confia quando a certeza é alta e o 1º número do estado é baixo
+v(_jz.entregue()['prova']['com'] == 280 and abs(_jz.nota([0.0, 0.0], 0.5)[0] - 0.5) < 1e-9 and _jz.nota([0.0, 0.0], 0.5)[1] == 0.5 and _jz.nota([0.0], 0.5) is None and _jz.nota([0.0, 0.0], None) is None and _jz.nota(None, 0.5) is None,
+  'o juiz entregue ao cérebro dá a nota e a régua; estado de outro tamanho, sem estado ou sem certeza: não julga')
+v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None and 'o juiz: 0.99' in _mm._ULT['ultima'], 'o juiz confirma: a ficha escolhida responde (como sempre) (%s)' % _mm._ULT['ultima'][:60])
+v(_leu() == 0 and _mm.hesitou() is None and _leu((0.22, [('0', 0.6), ('1', 0.22)]), estado=None) == 0, 'a resposta veio SEM as forças ou SEM o estado (o caminho pelo chat, um servidor ligado do jeito antigo): o juiz não julga, vale como veio')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'o juiz NÃO confirma e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou ("é esta ou nenhuma?") (%s)' % (_mm.hesitou(),))
+v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is False and _mm.hesitou() == (0, 1), 'o juiz não confirma, entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
+v(_leu((0.99, [('1', 0.99), ('2', 0.01)]), estado=(1.0, 0.0)) is False and _mm.hesitou() == (0, 1), 'A CERTEZA ESTÁ DENTRO DO JUIZ: ela escreveu com certeza 0,99, mas por dentro o juiz viu que não — é DÚVIDA (a certeza sozinha não decide mais) (%s)' % _mm._ULT['ultima'][:90])
+v(_leu((0.40, [('1', 0.40), ('0', 0.3)]), estado=(-1.0, 0.0)) == 0 and not hasattr(_mm, 'DUVIDA'), 'e o contrário: certeza baixa (0,40) com o estado de dentro firme — o juiz confirma, a ficha responde (a régua de 0,5 da certeza saiu)')
 v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is False and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não" dele continua "nenhuma" (não é dúvida)')
 _leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
-v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida com certeza, não a herda')
+v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, que o juiz confirma, não a herda')
 _era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-pede-cafe', 'colhido': {'jeitos': ['quero um café'], 'respostas': ['Já levo, senhor.']}}])
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]

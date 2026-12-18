@@ -73,3 +73,14 @@ d) O tempo a mais por frase na conversa de verdade (medido à parte: 0,7 s).
 - O topo está na ESCOLA (`escola/intelecto/juiz/topo-conversa.pt`, 43 KB; as notas em `topo-conversa-notas.json`). NÃO está no cérebro.
 - NÃO medido: as 14 candidatas e o texto das fichas da conversa (o treino usou o formato da escola, 6 candidatas); o espanhol; o tempo a
   mais por frase na conversa; uma segunda prova guardada (300 é pouco: a diferença 273 → 280 são 7 perguntas).
+
+## O JUIZ DENTRO DO INTELECTO — IMPLEMENTADO (18/12 tarde; ordem do dono: "a dúvida e a certeza vão para dentro do juiz, o juiz é parte do intelecto")
+- **O uso** mora no Intelecto: `cerebro/intelecto/juiz.py` (a entrada = o estado de dentro + a certeza do número; `nota` → a nota e a régua;
+  `entrega`/`entregue` = o arquivo do cérebro do PC, `cerebro\maior\juiz.json`). Contas simples, sem o torch.
+- **A dúvida é a dele:** `maior.gaveta` pergunta ao juiz; abaixo da régua = dúvida, pelo MESMO caminho de antes (hesitou → o caso → o Estuda).
+  Saiu `maior.DUVIDA` (a certeza sozinha abaixo de 0,5). Sem juiz no cérebro, sem estado ou sem certeza: não julga, a escolha vale.
+- **O programa** nasce sempre entregando o estado (`maior.ESTADO`, em `maior.liga`); o plantão religa, com ninguém a usá-lo, o que estiver de pé
+  ligado do jeito antigo (a mesma regra que religava o que ainda carregava um LoRA).
+- **A escola** do juiz: `escola/juiz.py` (`le` = lê o que ela pensa, pela MESMA leitura da conversa; `treina [entrega]` = ensina, mede nas 300
+  guardadas, a trava, e entrega). O juiz à parte (bge) e as medidas que levaram a este foram para `work/obsoletos/` (cópia: ramo
+  backup-2026-12-18-antes-juiz-no-intelecto).

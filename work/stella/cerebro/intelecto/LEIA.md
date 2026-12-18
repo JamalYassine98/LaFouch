@@ -118,8 +118,12 @@ FALTA (parte 4, com o ciclo de aprender sozinha): a palavra que o dicionário n�
 QUEM LÊ por extenso hoje: a escada (central/vigia) e as chaves da memória. O catálogo (o menor) e o maior ainda leem a frase como o cliente
 escreveu — passar a ler por extenso muda a leitura da conversa e pede medida antes.
 
-**A DÚVIDA DO MAIOR (18/12; o dono: "A dúvida é jogada fora?" · "vocês têm que saciar as dúvidas dela"):** `maior.gaveta` pede ao servidor a
-CERTEZA com que ele escreveu o número da ficha (`maior.forca`, no mesmo pedido). Abaixo de `maior.DUVIDA` (0,5; a medida: escola/mede_dentro.py
-certeza), o "sim" dele é dúvida: devolve `None` (a memória não responde, a frase sobe para quem pensa) e `maior.hesitou()` volta a dizer as duas
-candidatas (as posições na mesa) — `aprende._do_intelecto` sabe que fichas são e as entrega ao caso; o Estuda pergunta "é a X ou a Y?" e a resposta
-volta pela `ensina_gaveta` (o caminho de 14/12, que estava sem a primeira peça desde 16/12). Sem as forças na resposta, vale como antes.
+**A DÚVIDA DO MAIOR NASCE NO JUIZ (18/12; o dono: "A dúvida é jogada fora?" · "vocês têm que saciar as dúvidas dela" · "a dúvida e a certeza vão
+para dentro do juiz, o juiz é parte do intelecto"):** `juiz.py` é uma camada pequena em cima do que o maior pensa por dentro. O programa é ligado
+entregando o estado de dentro (`maior.ESTADO`); `maior.gaveta`, depois de ele escolher a ficha, pede no mesmo passo a CERTEZA do número
+(`maior.forca`) e o ESTADO depois da resposta (`maior.le_estado`) e pergunta ao juiz (`juiz.nota` → a nota e a régua). Abaixo da régua o "sim" é
+dúvida: devolve `False` (a memória não responde, a frase sobe para quem pensa) e `maior.hesitou()` diz as candidatas (as posições na mesa) —
+`aprende._do_intelecto` sabe que fichas são e as entrega ao caso; o Estuda pergunta "é a X ou a Y?" e a resposta volta pela `ensina_gaveta`.
+Quem ENSINA o juiz é a escola (`escola/juiz.py`: `le` lê o que ela pensa nas lições, `treina` ensina, mede na prova guardada e, passando na
+trava, `entrega` ao cérebro do PC — `casa.pc_cerebro('maior', 'juiz.json')`). Sem juiz no cérebro, sem o estado ou sem a certeza, ele não julga
+e a escolha vale como veio. (Até 18/12 a dúvida era a certeza sozinha abaixo de 0,5 — `maior.DUVIDA`, que saiu.)

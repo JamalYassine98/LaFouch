@@ -5,6 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
 import os, re, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
+from . import juiz
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
@@ -16,21 +17,29 @@ PORTA = 8137
 INTEIRO, FORA = 99, 0        # camadas do modelo na placa
 PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
 SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
-# A DÚVIDA DELE (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela" · a memória é eficiência, não prisão): a
-# CERTEZA com que ele escreve o número da ficha escolhida (a força desse pedaço, de 0 a 1, que o servidor dá no mesmo pedido). Abaixo da
-# régua, o "sim" dele é DÚVIDA: a memória não responde, a frase sobe para quem pensa. A medida (escola/mede_dentro.py certeza, 18/12, 150
-# perguntas da prova da situação): quando acertou, a certeza do meio é 1,00; quando FORÇOU, 0,22. Com 0,5: viram dúvida 11 das 18 forçadas
-# e 8 das 92 certas — pende para subir de propósito (subir à toa custa um pouco do plano; forçar prende o Argus).
-DUVIDA = 0.5
-DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
+# O ESTADO DE DENTRO (dono 18/12: "esse juiz é parte do intelecto" · "a dúvida e a certeza vão para dentro do juiz"): o programa é ligado de um
+# jeito que, além de responder, ENTREGA o que ela pensa por dentro na última palavra de um texto (le_estado, abaixo) — é o que o JUIZ olha
+# (juiz.py). A medida (18/12 13:04, no PC): com estas opções ela responde igual e o estado vem cru em 0,7 s, sempre o mesmo para o mesmo texto;
+# sem elas o programa não o entrega.
+ESTADO = ('--embeddings', '--pooling', 'last')
+DE_PE = {'camadas': None, 'estado': None}    # o que está de pé: o tamanho e se entrega o estado de dentro (quem liga ou confere anota aqui; None = ainda não lido)
 USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
 
 
-def camadas(porta=PORTA):
-    """o tamanho do maior que está de pé, lido do próprio servidor (o comando com que foi ligado: -ngl N), ou None"""
-    try: o = subprocess.run(['powershell.exe', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % porta], capture_output=True, text=True, timeout=30).stdout
+def _comando(porta):
+    """o comando com que o maior desta porta foi ligado, lido do próprio servidor, ou None"""
+    try: return subprocess.run(['powershell.exe', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % porta], capture_output=True, text=True, timeout=30).stdout or None
     except Exception: return None
-    m = re.search(r'-ngl (\d+)', o); return int(m.group(1)) if m else None
+
+
+def camadas(porta=PORTA):
+    """o tamanho do maior que está de pé (-ngl N no comando), ou None"""
+    m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
+
+
+def entrega_estado(porta=PORTA):
+    """o maior que está de pé foi ligado entregando o estado de dentro (ESTADO)? None = não deu para ler o comando"""
+    c = _comando(porta); return None if c is None else all(o in c for o in ESTADO)
 
 
 def usado():
@@ -70,21 +79,30 @@ def forca(r, campo, valor):
     return None
 
 
+def le_estado(porta, texto, prazo=120):
+    """O ESTADO DE DENTRO dela na última palavra de um texto (o pedido + o que ela respondeu): a lista de números, crua, que o JUIZ olha"""
+    v = _pede(porta, '/embedding', {'content': texto, 'embd_normalize': -1}, prazo); x = v[0]['embedding'] if isinstance(v, list) else v['embedding']
+    while isinstance(x[0], list): x = x[-1]
+    return x
+
+
 def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
     forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: (a força, as alternativas)}
     — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora (quem lê trata como "sem certeza medida").
+    estado=True: o ESTADO DE DENTRO dela depois da resposta (le_estado, acima) vem no formulário em '_estado' — mais um pedido ao programa (0,7 s).
     lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, estado=False):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         C = carregados(porta); i = C.get(lora) if lora else None
         L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
-            r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo)
+            pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
+            r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
             F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
             if F: mais['_forca'] = F
@@ -95,6 +113,9 @@ def usa(porta=PORTA, prazo=120):
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
         except ValueError: f = {'ilegivel': txt[:200]}
+        if estado and 'pelo_chat' not in mais:   # a resposta já veio: o estado que não vem (um servidor ligado sem ESTADO) não a desfaz — fica dito e o juiz não julga
+            try: mais['_estado'] = le_estado(porta, pedido + txt, prazo)
+            except Exception as e: mais['sem_estado'] = '%s: %s' % (type(e).__name__, str(e)[:80])
         return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
     return anota
 
@@ -110,27 +131,27 @@ def carregados(porta=PORTA):
     except Exception: return {}
 
 
-def liga(porta=PORTA, camadas=INTEIRO, escola=None, mais=()):
+def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
     na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
-    nasce PURO. mais = opções a mais do programa, só para um servidor À PARTE da escola (a medida do estado de dentro: escola/mede_dentro.py servidor).
+    nasce PURO. Todo servidor nasce entregando o estado de dentro (ESTADO): o da conversa e o da escola são o mesmo programa, ligado igual.
     O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
     return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
-                            + (['--lora-init-without-apply'] + L if L else []) + list(mais), stdout=saida, stderr=subprocess.STDOUT), saida
+                            + list(ESTADO) + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida
 
 
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None, mais=()):
+def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
     """O MAIOR PARA UM TRABALHO (a aula, a medida): entrega o anota de usa(). Usa o servidor que já está ligado nesta porta e deixa como achou;
     sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` e `escola` (liga) só valem para quem liga: não mudam um já ligado."""
     if vivo(porta):
         log('o maior já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield usa(porta); return
-    antes = placa(); srv, saida = liga(porta, camadas, escola, mais)
+    antes = placa(); srv, saida = liga(porta, camadas, escola)
     try:
         fim = time.time() + 240
         while not vivo(porta):   # o modelo carregando na placa
@@ -194,14 +215,15 @@ def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas n�
     livro, forma = aula('situacao')
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
     corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
-    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'})
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     return f, seg
 
 
 def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
     que o CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). False = ele LEU e nenhuma bate, ou ficou em DÚVIDA (a
-    certeza do número abaixo de DUVIDA: as duas entre as quais ficou saem em hesitou()) — a frase SOBE (o mesmo False do monta). None = ele NÃO
+    nota do JUIZ para a escolha abaixo da régua dele — juiz.nota: o estado de dentro dela e a certeza do número; a escolhida e a outra que ela
+    pesou saem em hesitou()) — a frase SOBE (o mesmo False do monta). None = ele NÃO
     LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de quem chama (as palavras). O que aconteceu fica em ultima()."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]
     _nova(frase); _ULT.pop('hesitou', None)   # a dúvida é desta leitura: a de antes não fica
@@ -212,14 +234,15 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
-        c = (f.get('_forca') or {}).get('mais_proxima')   # (a certeza do número, as alternativas) — None: a resposta veio sem as forças (vale como antes)
-        if c and c[0] < DUVIDA:   # o "sim" sem certeza é DÚVIDA: a memória não responde com esta ficha
+        c = (f.get('_forca') or {}).get('mais_proxima')   # (a certeza do número, as alternativas que ela pesou) — None: a resposta veio sem as forças
+        j = juiz.nota(f.get('_estado'), c and c[0])        # (a nota, a régua) — None: o juiz não julgou (não há juiz no cérebro, ou faltou o estado ou a certeza): a escolha vale como veio
+        if j and j[0] < j[1]:   # o "sim" que o juiz não confirma é DÚVIDA: a memória não responde com esta ficha
             outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
             segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
             _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
-            _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s com certeza %.2f (a régua: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
+            _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s e o juiz deu %.2f (a régua: %.2f; a certeza dela: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, j[0], j[1], c[0], segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
             return False
-        _ULT['ultima'] = 'o maior leu %s em %.1f s%s ("%s")' % (perto, seg, ' (certeza %.2f)' % c[0] if c else '', str(f.get('interpretacao'))[:80]); return int(n) - 1
+        _ULT['ultima'] = 'o maior leu %s em %.1f s (%s) ("%s")' % (perto, seg, 'o juiz: %.2f' % j[0] if j else 'o juiz não julgou', str(f.get('interpretacao'))[:80]); return int(n) - 1
     _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) · sobe · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return False
 
