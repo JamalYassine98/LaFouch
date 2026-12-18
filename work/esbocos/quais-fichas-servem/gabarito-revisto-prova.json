@@ -1,0 +1,87 @@
+{
+ "de": "TRACO (o professor), 18/12/2026",
+ "lidas": 47,
+ "mudam": {
+  "32": {
+   "valem": [
+    "5",
+    "0"
+   ],
+   "porque": "vc tem retangular? × \"procura óculos quadrados\": retangular não é quadrado; a ficha de origem aceita, \"nenhuma\" também"
+  },
+  "49": {
+   "valem": [
+    "0",
+    "6"
+   ],
+   "porque": "desculpa por tomar seu tempo × \"se desculpa pela demora em responder\": pedido de desculpas, a resposta serve"
+  },
+  "50": {
+   "valem": [
+    "6",
+    "0"
+   ],
+   "porque": "posso pensar com calma? × \"a conversa tem limite de tempo\": ligação fraca; \"nenhuma\" também vale"
+  },
+  "111": {
+   "valem": [
+    "1",
+    "0"
+   ],
+   "porque": "idem 50"
+  },
+  "157": {
+   "valem": [
+    "3"
+   ],
+   "porque": "acho q gostei dos dois × \"gostou de muitas opções\": ELA ESTAVA CERTA, o gabarito dizia nenhuma"
+  },
+  "233": {
+   "valem": [
+    "1",
+    "0"
+   ],
+   "porque": "¿tienen armazones rectangulares? × \"procura óculos quadrados\": idem 32"
+  },
+  "239": {
+   "valem": [
+    "3",
+    "0"
+   ],
+   "porque": "vista cansada × \"ler no celular\": ligação fraca; \"nenhuma\" também vale"
+  },
+  "240": {
+   "valem": [
+    "0",
+    "5"
+   ],
+   "porque": "pedí por error, ayúdame × \"quer trocar ou devolver\": pediu por engano e quer desfazer; vale"
+  },
+  "283": {
+   "valem": [
+    "2",
+    "0"
+   ],
+   "porque": "como eu navego aqui × \"tem dificuldade com o aplicativo\": ELA ESTAVA CERTA; o gabarito dizia nenhuma"
+  },
+  "284": {
+   "valem": [
+    "1",
+    "4",
+    "0"
+   ],
+   "porque": "vista cansada × \"ler no celular\" ou \"a visão piorou\": as duas leituras cabem; \"nenhuma\" também"
+  }
+ },
+ "conta": {
+  "aula01": {
+   "antes": 260,
+   "revista": 268
+  },
+  "aula02": {
+   "antes": 265,
+   "revista": 273
+  },
+  "de": 300
+ }
+}

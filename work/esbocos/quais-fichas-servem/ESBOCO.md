@@ -80,3 +80,14 @@ UM juiz, UMA NOTA PARA CADA FICHA marcada. As possibilidades (do dono, mais a 4�
 - A LEITURA RODA (pedido traco-1218-aula02-le, 17:44): 2.800 perguntas (2.000 lições + 400 falas com dois assuntos feitas delas; 300
   guardadas + 100 falas com dois assuntos feitas delas), 3,3 s cada, ~2 h 30, no Intelecto que está de pé (a conversa segue atendida).
   Depois: `aula_02.py juiz` ensina e mede (minutos).
+
+## O GABARITO REVISTO PELO PROFESSOR (dono 18/12: "algumas respostas ela acertava e o sistema dava como errado" · "você é o gabarito, lembra?")
+Li uma a uma as 47 perguntas da prova guardada em que ela discordou do gabarito (aula 01 ou 02). Resultado (gabarito-revisto-prova.json):
+- 37 o gabarito está certo (quase todas: ela FORÇOU uma ficha quando nenhuma servia — "quero óculos de sol" → "quer mudar o visual").
+- 2 ELA estava certa e o gabarito errado (#157 "acho q gostei dos dois" → gostou de muitas opções · #283 "como eu navego aqui" → dificuldade
+  com o aplicativo) · 8 a fala aceita mais de uma leitura (retangular × quadrados; vista cansada; posso pensar com calma).
+- A nota revista nas 300: aula 01 = 268 (era 260) · aula 02 = 273 (era 265).
+- Nas falas com dois assuntos COLADAS por mim o defeito é maior (das 13 "erradas", ao menos 5 são da colagem): a colagem põe na lista uma
+  ficha melhor que a "certa", ou duas fichas do mesmo assunto.
+- FALTA: rever do mesmo jeito as lições em que ela discorda (309 das 2.000) antes de ensinar o juiz — é com elas que ele aprende; e o
+  gabarito passar a aceitar "as que valem" (um conjunto) na escola do juiz.
