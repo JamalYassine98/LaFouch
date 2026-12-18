@@ -50,3 +50,18 @@ Cabe sem rolar (simulador 407×832: o conteúdo acaba em 593 px durante a prova 
 `central-stella-quadro-e-boletim-hoje-x-proposta.jpg` (3 momentos + o quadro de perto) · `mudanca-quadro-e-boletim.patch` (sobre a v738) · `fotos-quadro-e-boletim.py`.
 **Como fazer (falta):** o boletim da prova sai do que o canal já conta (feitas, certas, total) · o boletim das matérias precisa de UM lugar — a escola junta a última nota de cada matéria (hoje espalhadas: `escola/intelecto/candidatos/<modelo>/aula-*.json` no PC e as notas do LoRA) e conta ao app (canal ao vivo, com a regra da nuvem); as notas do esboço são as reais de 15–16/12 (Português 99 · Espanhol 99 · Língua certa 95 · Língua real 74 · Contexto 85 · Montar a frase 99 · Limites 93 · Situação 79).
 **Não testado:** no celular do dono; a letra do quadro com o quarto inteiro é pequena (≈ 9 px na resposta) — só o celular diz se dá para ler.
+
+## Ajuste 18/12 13:4x — a resposta dela NÃO FICA no quadro (esboço — esperando o dono)
+Palavras do dono (18/12 13:33, vendo a prova do topo na Central v739): "Se ela ta fazendo prova pq não aparece as respostas que ela da e a
+pergunta/resposta que ela deu? Eu acho que ficaria massa também" · "Quero esboço".
+**O que a TRACO achou (lido, nada mudado):** a tela JÁ desenha a resposta no quadro (o ajuste de 17/12 17:27, no Teste desde a v739: "Ela
+respondeu · certo ✓ / errou" e, se errou, "O certo") — mas só enquanto o passo é `resposta` (`e.fase === 'resposta'`). O PC conta a resposta
+e, NO MESMO INSTANTE, a pergunta seguinte (lora.py:253 e mede_dentro.treina_topo: `vivo.resposta(...)` e logo `vivo.pergunta(...)`): a resposta
+fica na tela uma fração de segundo. O visual aprovado não muda; o que falta é TEMPO.
+**A proposta (o mesmo desenho de `central-stella-quadro-e-boletim-hoje-x-proposta.jpg`):**
+1. APP (um lugar só, vale para toda aula, prova e treino): o quadro SEGURA a resposta um tempo mínimo de leitura antes de começar a
+   escrever a pergunta seguinte (a pergunta que chegou espera na fila da tela; nada se perde, a conta do boletim anda na hora).
+   O tempo: a decidir com o dono (proposta: 1,5 s). O estudo no PC NÃO espera a tela (contar nunca atrasa o estudo).
+2. PC: o treino do topo passa a contar a resposta como a prova conta (o NOME do livro, não o número — `lora._na_tela`), num lugar só.
+**Não muda:** o desenho do quadro, o boletim, as cenas. **Não sei:** se 1,5 s basta com a letra pequena do quadro — só o celular do dono diz.
+**Como fazer (falta o montável):** o código do app não está neste ramo; a TRACO monta o `mudanca.patch` sobre a v739 quando o dono aprovar a ideia.
