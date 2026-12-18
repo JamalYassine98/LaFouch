@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797595144.3489773,
+   "r": "Guardou a explicação do dono (ser dono = o poder de mandar no desenvolvimento) e a interpretação a confirmar; conferiu o poder real do Argus no PC. Espera o dono"
+  },
+  {
    "t": 1797594736.1125305,
    "r": "Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797590312.7365308,
    "r": "Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido"
-  },
-  {
-   "t": 1797589671.803577,
-   "r": "Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono"
   }
  ],
- "leu": 1797594686.4619024,
+ "leu": 1797595126.048677,
  "bateria": {
-  "C": 433014,
+  "C": 439720,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1871469,
-  "E": 13842,
-  "N": 40.1,
+  "G": 1941870,
+  "E": 14177,
+  "N": 39.1,
   "F": 16,
-  "passos": 305,
+  "passos": 310,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +70,6 @@
    24,
    8
   ],
-  "em": 1797594736.1486523
+  "em": 1797595144.3876052
  }
 }

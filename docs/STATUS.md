@@ -382,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 08:59 — TRACO: Guardou a explicação do dono (ser dono = o poder de mandar no desenvolvimento) e a interpretação a confirmar; conferiu o poder real do Argus no PC. Espera o dono
 - 18/12 08:52 — TRACO: Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono
 - 18/12 08:47 — TRACO: Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir
 - 18/12 08:44 — TRACO: Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher
@@ -391,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 07:58 — TRACO: B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)
 - 18/12 07:47 — TRACO: Disse ao dono, de forma simples, qual deu melhor resultado (o juiz lendo o que ela entendeu, por pouco); nada mexido
 - 18/12 07:38 — TRACO: Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido
-- 18/12 07:27 — TRACO: Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
