@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Intelecto sai da placa (processador e memória) enquanto o estudo do B roda — dono 18/12",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797591515.9769561,
@@ -44,17 +47,17 @@
    "r": "Estudo do comportamento do juiz (só leitura): tudo ou nada, apoia-se na palavra em comum, ordena bem (93% em 1º) e dá nota mal; a prova é toda em português e quase sem ficha nova. Espera o dono"
   }
  ],
- "leu": 1797591503.9244018,
+ "leu": 1797591816.9129543,
  "bateria": {
-  "C": 311106,
+  "C": 314264,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 518009,
-  "E": 7746,
-  "N": 71.6,
+  "G": 572827,
+  "E": 7904,
+  "N": 70.2,
   "F": 15,
-  "passos": 175,
+  "passos": 182,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +68,6 @@
    10,
    28
   ],
-  "em": 1797591516.0044425
+  "em": 1797591817.5020554
  }
 }

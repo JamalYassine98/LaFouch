@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o Intelecto sai da placa (processador e memória) enquanto o estudo do B roda — dono 18/12 | work/stella/central/plantao.py, work/stella/escola/mede_dentro.py |
 
 ## Fila
 
