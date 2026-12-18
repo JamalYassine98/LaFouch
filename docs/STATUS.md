@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | atualizar o circuito.png (ordem do dono) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

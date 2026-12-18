@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "atualizar o circuito.png (ordem do dono)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797619962.3357847,
@@ -44,17 +46,17 @@
    "r": "esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono"
   }
  ],
- "leu": 1797618894.7364314,
+ "leu": 1797620171.2525978,
  "bateria": {
-  "C": 301501,
+  "C": 304019,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 465144,
-  "E": 8170,
-  "N": 51.8,
+  "G": 489987,
+  "E": 8296,
+  "N": 51.1,
   "F": 20,
-  "passos": 135,
+  "passos": 138,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +64,6 @@
    1,
    40
   ],
-  "em": 1797619962.3629014
+  "em": 1797620171.8235328
  }
 }
