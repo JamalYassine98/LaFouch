@@ -99,35 +99,25 @@ def usa(porta=PORTA, prazo=120):
     return anota
 
 
-# OS LoRAs (dono 16/12 22:45–23:08: "lora… aprende de verdade" · "vamos por sua recomendação"; estudo: work/esbocos/intelecto-maior-no-cerebro/
-# ESTUDO-APRENDER-SEM-ESQUECER.md). Um LoRA é o que ela aprendeu de UMA matéria, num arquivo AO LADO do modelo: o modelo não é mexido. O que
-# VALE mora no cérebro do PC — casa.pc_cerebro('intelecto', 'lora', '<matéria>.gguf'), um por matéria (a escola guarda o material; o cérebro,
-# o que ela usa). O servidor nasce com todos carregados; CADA PEDIDO diz quais valem nele — só o da matéria dele (anota(..., lora='<matéria>')), ou nenhum:
-# ligado em tudo, o da língua real derrubou "português ou espanhol" de 99 para 95 (medida da escola, 16/12).
-def loras():
-    """{a matéria: o arquivo} dos LoRAs que valem neste PC"""
-    return {os.path.basename(p)[:-5]: p for p in sorted(glob.glob(casa.pc_cerebro('intelecto', 'lora', '*.gguf')))}
-
-
+# O MAIOR DA CONVERSA É PURO: SEM LoRA (dono 17/12 21:47: "vamos com esse juiz, tira o lora" · 18/12: "pode tirar o lora"). O LoRA era um
+# arquivo ao lado do modelo com o que ela aprendia de uma matéria; saiu porque ela esquecia mais do que ganhava. Desde 18/12 a conversa nunca
+# liga o servidor com um (liga(), abaixo, não lê mais o que "valia" no cérebro) e quem o mantém de pé (central/plantao.maior_de_pe) desliga e
+# religa PURO o que ainda estiver de pé carregando um — é o que carregados() conta. Na escola, a medida antiga da nota de um LoRA ainda sabe
+# ligar um servidor À PARTE com o dela (liga(escola=…), anota(lora=…)): sai na parte 2 da arrumação (work/esbocos/tirar-o-lora/ESTUDO.md).
 def carregados(porta=PORTA):
-    """{a matéria: o número dele no servidor} dos LoRAs que o maior desta porta carrega; {} = nenhum (ou ele não respondeu)"""
+    """{a matéria: o número dele no servidor} dos LoRAs que o maior desta porta AINDA carrega; {} = nenhum, puro (ou ele não respondeu)"""
     try: return {os.path.basename(str(x['path']).replace('\\', '/'))[:-5]: x['id'] for x in _pede(porta, '/lora-adapters', prazo=5)}
     except Exception: return {}
-
-
-def falta(porta=PORTA):
-    """as matérias cujo LoRA vale e o maior desta porta NÃO carrega (ele foi ligado antes de o LoRA valer): quem o mantém de pé troca-o"""
-    return sorted(set(loras()) - set(carregados(porta)))
 
 
 def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
-    na placa). escola = {a matéria: o arquivo} de LoRAs que ainda estão na ESCOLA (a medida da nota deles, antes de o dono os aprovar para
-    o cérebro): carregados ao lado dos que valem, só neste servidor. O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
+    na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
+    nasce PURO. O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
-    L = [x for p in dict(loras(), **(escola or {})).values() for x in ('--lora', win(p))]   # os LoRAs que valem: carregados (cada pedido diz qual vale nele: usa.anota)
+    L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
     return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida

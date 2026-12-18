@@ -483,7 +483,7 @@ def por_motivo(log=print, motivos=None):
 # todo ele"; plano work/esbocos/intelecto-maior-no-cerebro, parte 1b): o ligar e o usar são do cérebro (cerebro/intelecto/maior.py) — aqui só
 # se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
 # com o plantão pausado nem com um estudo rodando que não seja dos que pedem a placa toda (PLACA_TODA) (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
-# código novo acha o mesmo de pé e segue com ele. O maior nasce com os LoRAs que valem (maior.loras); o que está de pé sem um deles é trocado
+# código novo acha o mesmo de pé e segue com ele. O maior da conversa nasce PURO, sem LoRA (18/12); o que está de pé ainda carregando um é religado sem ele
 # uma vez, com o plantão livre (sem estudo e sem trabalho do Argus) — se voltar sem ele, fica dito e segue.
 # ONDE ELE RODA (dono 17/12 07:20–07:25; os números: maior.INTEIRO/FORA/SILENCIO/PRAZO): com o TREINO de um LoRA rodando e a conversa
 # calada, ele fica FORA DA PLACA (roda no processador, mais devagar, e o treino usa a placa toda); a conversa o usou → volta a INTEIRO (o treino percebe pela placa e se encolhe
@@ -522,9 +522,9 @@ def maior_de_pe(log=print, cada=15):
     def diz(k, texto):   # cada novidade uma vez
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
     if maior.vivo(prazo=2):
-        f = maior.falta()   # o LoRA que vale e este servidor não carrega (ligado antes de o LoRA valer): troca-se o servidor, com ninguém a usá-lo
-        if f and MAIOR.get('trocou') != f and not (P.pausado() or E.rodando() or T._RODANDO):
-            MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
+        c = sorted(maior.carregados())   # O MAIOR DA CONVERSA É PURO (dono 17–18/12: "tira o lora"): o que está de pé ainda carregando um LoRA (ligado antes de 18/12) é religado sem ele — com ninguém a usá-lo, nunca no meio de uma conversa
+        if c and MAIOR.get('trocou') != c and not (P.pausado() or E.rodando() or T._RODANDO or conversa_em_curso()):
+            MAIOR['trocou'] = c; diz('troca', 'o Intelecto maior ligado ainda carrega o LoRA de %s: desligo e ligo PURO' % ', '.join(c))
             _desliga_maior(maior); return False
         if maior.DE_PE['camadas'] is None: maior.DE_PE['camadas'] = maior.camadas()
         treinando = estudo_pede_a_placa(); quer = camadas_do_maior(maior, treinando, maior.usado())
@@ -532,8 +532,7 @@ def maior_de_pe(log=print, cada=15):
             diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('FORA DA PLACA (um estudo que pede a placa toda está rodando e a conversa está calada)' if quer == maior.FORA
                                                                                               else 'INTEIRO (%s)' % ('a conversa o usou' if treinando else 'o treino acabou')))
             _desliga_maior(maior); return False
-        c = sorted(maior.carregados())
-        diz('vivo %s' % maior.DE_PE['camadas'], 'o Intelecto maior está ligado (porta %d)%s%s%s · a placa: %s MiB' % (maior.PORTA, ' FORA DA PLACA (roda no processador)' if maior.DE_PE['camadas'] == maior.FORA else '', c and ' com o LoRA de %s' % ', '.join(c) or '', f and ' · SEM o de %s (ver llama-server.log)' % ', '.join(f) or '', maior.placa())); return True
+        diz('vivo %s %s' % (maior.DE_PE['camadas'], c), 'o Intelecto maior está ligado (porta %d)%s%s · a placa: %s MiB' % (maior.PORTA, ' FORA DA PLACA (roda no processador)' if maior.DE_PE['camadas'] == maior.FORA else '', c and ' · AINDA com o LoRA de %s (sai quando ninguém o estiver usando)' % ', '.join(c) or ' · puro, sem LoRA', maior.placa())); return True
     p = MAIOR['proc']
     if p and p.poll() is None:   # o modelo carregando — ou de pé e fora do alcance do plantão
         if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)
