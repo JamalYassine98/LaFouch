@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | limpar as dúvidas 'para o dono' (ordem do dono 18/12) + esboço: quem pergunta ao dono | work/stella/memoria/estudo.py |
 
 ## Fila
 

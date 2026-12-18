@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpar as dúvidas 'para o dono' (ordem do dono 18/12) + esboço: quem pergunta ao dono",
+ "arquivos": [
+  "work/stella/memoria/estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1797616958.0311007,
@@ -46,18 +48,18 @@
  ],
  "leu": 1797616954.6582067,
  "bateria": {
-  "C": 137348,
+  "C": 138109,
   "B": 130072,
-  "P": 130072,
-  "R": 260144,
-  "G": 3482,
-  "E": 364,
-  "N": 715.1,
+  "P": 138109,
+  "R": 423558,
+  "G": 0,
+  "E": 0,
+  "N": null,
   "F": null,
-  "passos": 20,
+  "passos": 23,
   "renascer": false,
   "motivo": null,
   "tarefas": [],
-  "em": 1797616958.0399575
+  "em": 1797617354.491028
  }
 }
