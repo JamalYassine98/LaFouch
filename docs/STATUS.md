@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | implementar: ela pergunta 'esta ficha ou nenhuma?' a quem pensa e anota a resposta (as duas primeiras mudanças do esboço 2) | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 

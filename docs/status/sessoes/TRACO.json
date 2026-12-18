@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "implementar: ela pergunta 'esta ficha ou nenhuma?' a quem pensa e anota a resposta (as duas primeiras mudanças do esboço 2)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797600873.2355566,
@@ -44,17 +49,17 @@
    "r": "Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido"
   }
  ],
- "leu": 1797600642.3520374,
+ "leu": 1797602084.9743474,
  "bateria": {
-  "C": 690757,
+  "C": 696967,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6272890,
-  "E": 26729,
-  "N": 20.8,
+  "G": 6542204,
+  "E": 27039,
+  "N": 20.5,
   "F": 12,
-  "passos": 525,
+  "passos": 535,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,6 +86,6 @@
    8,
    8
   ],
-  "em": 1797600873.3053098
+  "em": 1797602085.5960264
  }
 }
