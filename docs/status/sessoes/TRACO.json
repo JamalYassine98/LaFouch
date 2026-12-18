@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "as ligações soltas marcadas no circuito",
- "arquivos": [
-  "work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797605158.102588,
+   "r": "circuito com as 14 ligações soltas marcadas (work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png)"
+  },
   {
    "t": 1797604937.8758593,
    "r": "estudo do cérebro inteiro + circuito: fluxograma das 14 ligações soltas (só leitura, nada mudado)"
@@ -40,10 +42,6 @@
   {
    "t": 1797600714.9146628,
    "r": "Esboço 2 pronto — esperando o dono: o último elo (a pergunta 'esta ficha ou nenhuma' + ela ler na conversa o que aprendeu a ler na escola)"
-  },
-  {
-   "t": 1797600512.3127851,
-   "r": "Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono"
   }
  ],
  "leu": 1797604584.7582998,
@@ -64,6 +62,6 @@
    25,
    0
   ],
-  "em": 1797605155.4034214
+  "em": 1797605158.1342962
  }
 }
