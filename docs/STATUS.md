@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a escola estuda da memória: partes 1 e 2 (o leitor único e a prova da situação montada como a conversa) — dono: Sim | work/stella/escola/medir.py, work/stella/escola/supergerar.py, work/stella/escola/juiz.py, work/stella/escola/treina.py |
 
 ## Fila
 
