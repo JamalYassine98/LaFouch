@@ -268,3 +268,58 @@ LEITURA: nem a companhia nem o dicionário aberto melhoram o achar; pelas palavr
 mesa das 14. Quem foi feito para isso é o catálogo pelo SENTIDO (intelecto.proximas, treinado) — a medir com ESTA MESMA prova no PC, para
 comparar. A biblioteca de palavras continua valendo para: guardar sem repetir · mostrar as gêmeas (parte 2) · o dicionário de gírias ·
 dar as peças ao montar. NÃO vale (medido) como o jeito de ACHAR a ficha. Nada disto foi posto no código.
+
+
+# QUEM FALA: DONO × CLIENTE NA MEMÓRIA (TRACO 18/12/2026 ~09:00 · só leitura, nada mudado)
+
+**Palavras do dono (18/12):** "ele trata dono como cliente, então não se descarta a possibilidade da futura lulinet tratar cliente como dono" ·
+"quando eu disse que podiam usar tudo, me referia às ferramentas que eles têm disponível, não às limitações que se dão aos clientes" ·
+"O Dono tem acesso a tudo, o cliente tem acesso a uma parte com as limitações" · "Estuda a memória antes de fazer errado ou propor algo errado".
+
+**LIDO PARA ISTO:** `memoria/aprende.py` — `_de_quem`, `_para`, `_mapa_licoes`, `_achados`, `_do_intelecto`, `segue`, `lida`, `do_assunto`,
+`_pedacos`, `fato`/`fatos`, `pronta` (inteira), `_so_faz`, `_crua`, `desaprende`, `licoes`, `exemplos`, `caso`/`casos`, `para_o_cerebro`;
+`memoria/conversa.py` (inteiro); `cerebro/intelecto/modelo.py` (`notas`, `proximas`) e `maior.py` (inteiro); `casa.VE_O_CLIENTE`, `casa.CORPOS`;
+quem chama a memória (`central/vigia.py` 320–340; a busca em todo o `work/stella` e em `functions/`); os dados do PC
+(`central/aprendizado/assuntos.jsonl`, `licoes.jsonl`, `central/memoria/argus.jsonl`) e o registro `ponte.log` de 18/12 07:34–07:35.
+**NÃO LIDO:** o resto do `vigia.py` e o `ponte_stella.py` (por onde uma ORDEM é reconhecida), as mãos, `estudo.py` desta vez, o app.
+
+## Como a memória guarda o "para quem"
+- **Só a FICHA diz para quem é** (`para`: dono 6.232 · cliente 2.686 · todos 353 · sem dizer 8 — os livros). Está até no NOME dela
+  (9.271 de 9.279: "ensinar-a-programar (todos · português · para cliente)").
+- **A resposta (a lição) não diz para quem é** (0 de 97.882 têm o campo): ela vale por estar presa à ficha pelo `assunto`.
+  As fichas de cliente têm 26.137 respostas.
+- As situações de cliente (1.413) e as do dono (3.294) **não têm nenhum nome em comum**: a colheita já as escreveu separadas.
+
+## Quem diz à memória QUEM está falando
+- As funções aceitam `quem` (`pronta`, `_achados`, `lida`, `proximas`) e **o padrão é 'dono'**.
+- **O único lugar da conversa que chama a memória não diz quem fala** (`vigia.py` 333: `ap.pronta(QUEM.lower(), texto)`) → vale o padrão.
+- **Não existe hoje caminho de cliente no código:** só o Argus tem corpo (`casa.CORPOS`); nada em `work/stella` nem em `functions/` chama a
+  memória com `quem='cliente'`; `_do_intelecto` devolve None para quem não é dono. A "parede do cliente" (`casa.VE_O_CLIENTE`) está escrita
+  e **nunca foi usada numa conversa de verdade**.
+- Consequência: no dia em que a Lulinet nascer, quem esquecer de dizer "é cliente" trata o cliente como DONO — o padrão está do lado perigoso.
+
+## O que não olha para quem fala (nem tem como, hoje)
+- **O que vai ao motor que pensa** (`para_o_cerebro`): "O QUE O DONO TE ENSINOU" (as lições aprovadas/provadas — 65 hoje: argus 44 · todos 21;
+  41 vêm dos livros), os fatos da loja (`fatos`: 0 fichas com fato hoje) e os "CASOS PARECIDOS QUE VOCÊ JÁ VIVEU" (as conversas do DONO com
+  o robô). Só o ofício filtra; o público não.
+- **A memória da conversa** (`conversa.py`): um arquivo por robô, toda fala de quem conversa é gravada como `de: dono`; `recente` devolve as
+  últimas falas "do robô com o dono". Não há lugar para a conversa de um cliente.
+- **A reclamação** (`desaprende`): aposenta a resposta para TODOS os robôs e públicos (a colhida de todos e a do robô).
+- **A ficha única** (`_crua`/`no_jeito`): a resposta colhida "para todos os robôs" é dita uma vez no jeito do robô e guardada como dele —
+  também quando a ficha era para cliente.
+
+## Quanto já aconteceu (os casos do Argus no PC)
+492 casos · 71 respondidos por uma ficha da memória: 53 de ficha para dono · 15 para todos · **3 de ficha para cliente**
+(16/12 "robô sabe que é robô" · 17/12 "está aí e é robô" — respondeu em espanhol · 18/12 "ensinar a programar" — a recusa do print).
+
+## O que o TRACO disse errado ao dono em 18/12, antes deste estudo
+- "O inverso (cliente tratado como dono) está fechado": **errado** — o filtro existe, mas ninguém o liga; o padrão é dono.
+- "Os fatos da loja estão nos livros e nas fichas para todos": **impreciso** — nenhuma ficha tem fato hoje; o saber que vai ao motor são as 65
+  lições (livros e as do robô), sem público.
+- As cinco propostas de 08:5x foram feitas olhando só a etiqueta da ficha; não viram que o resto da conversa (o motor, a memória da conversa,
+  a reclamação) não sabe quem fala.
+
+## Leitura (TRACO, a confirmar com o dono)
+O defeito não é uma ficha fora do lugar: é que **"quem está falando" não existe como coisa na conversa** — existe só como etiqueta na ficha e
+como um parâmetro que ninguém passa. O princípio do dono (o dono tem acesso a tudo; o cliente, a uma parte com as limitações) precisa de um
+lugar só onde se diz quem fala, e de cada peça da memória obedecer a esse lugar. Nenhuma proposta nova aqui: primeiro o dono confere o estudo.
