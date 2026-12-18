@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar a porta da cortesia repetida três vezes (ordem do dono: é inútil) | work/stella/memoria/aprende.py, work/stella/central/vigia.py |
 
 ## Fila
 

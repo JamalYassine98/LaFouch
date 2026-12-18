@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar a porta da cortesia repetida três vezes (ordem do dono: é inútil)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797633721.8934224,
@@ -44,17 +47,17 @@
    "r": "esboço quais-fichas-servem (só elaboração)"
   }
  ],
- "leu": 1797633664.3098893,
+ "leu": 1797634045.204031,
  "bateria": {
-  "C": 586216,
+  "C": 591674,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4184371,
-  "E": 22405,
-  "N": 18.9,
+  "G": 4432615,
+  "E": 22678,
+  "N": 18.7,
   "F": 13,
-  "passos": 370,
+  "passos": 381,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +75,6 @@
    2,
    2
   ],
-  "em": 1797633721.95644
+  "em": 1797634045.7789867
  }
 }
