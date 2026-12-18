@@ -384,6 +384,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 10:34 — TRACO: Esboço 2 corrigido: quem ensina a dúvida é decidido pela escada inteligente (o placar por tipo), não por lista fixa. Espera o dono
 - 18/12 10:31 — TRACO: Esboço 2 pronto — esperando o dono: o último elo (a pergunta 'esta ficha ou nenhuma' + ela ler na conversa o que aprendeu a ler na escola)
 - 18/12 10:28 — TRACO: Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono
 - 18/12 10:19 — TRACO: O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono
@@ -393,7 +394,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:40 — TRACO: Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram
 - 18/12 09:39 — TRACO: Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo
 - 18/12 09:38 — TRACO: Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido
-- 18/12 09:35 — TRACO: Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797600873.2355566,
+   "r": "Esboço 2 corrigido: quem ensina a dúvida é decidido pela escada inteligente (o placar por tipo), não por lista fixa. Espera o dono"
+  },
+  {
    "t": 1797600714.9146628,
    "r": "Esboço 2 pronto — esperando o dono: o último elo (a pergunta 'esta ficha ou nenhuma' + ela ler na conversa o que aprendeu a ler na escola)"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797597488.8111665,
    "r": "Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido"
-  },
-  {
-   "t": 1797597355.420124,
-   "r": "Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)"
   }
  ],
  "leu": 1797600642.3520374,
  "bateria": {
-  "C": 678021,
+  "C": 690757,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6113948,
-  "E": 26092,
-  "N": 21.3,
+  "G": 6272890,
+  "E": 26729,
+  "N": 20.8,
   "F": 12,
-  "passos": 519,
+  "passos": 525,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,6 +81,6 @@
    8,
    8
   ],
-  "em": 1797600714.974816
+  "em": 1797600873.3053098
  }
 }
