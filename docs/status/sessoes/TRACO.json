@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797597559.3147197,
+   "r": "Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo"
+  },
+  {
    "t": 1797597488.8111665,
    "r": "Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797596506.7138693,
    "r": "Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido"
-  },
-  {
-   "t": 1797596420.6989522,
-   "r": "O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono"
   }
  ],
- "leu": 1797597486.2203522,
+ "leu": 1797597556.8672588,
  "bateria": {
-  "C": 545446,
+  "C": 546536,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3574800,
-  "E": 19463,
-  "N": 28.5,
+  "G": 3633343,
+  "E": 19518,
+  "N": 28.4,
   "F": 13,
-  "passos": 407,
+  "passos": 410,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +75,6 @@
    6,
    2
   ],
-  "em": 1797597488.8667824
+  "em": 1797597559.3665924
  }
 }
