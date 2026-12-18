@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço em vídeo: o quadro com a resposta dela e ela escrevendo (app real v739)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-resposta-18-12.mp4"
+ ],
  "ultimas": [
   {
    "t": 1797612569.1018732,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797612456.801644,
  "bateria": {
-  "C": 665556,
+  "C": 673144,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 4525346,
-  "E": 25281,
-  "N": 18.9,
+  "G": 4806136,
+  "E": 25660,
+  "N": 18.6,
   "F": 14,
-  "passos": 359,
+  "passos": 370,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    15,
    5
   ],
-  "em": 1797612569.1724856
+  "em": 1797612785.39979
  }
 }

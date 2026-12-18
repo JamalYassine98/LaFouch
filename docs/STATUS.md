@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço em vídeo: o quadro com a resposta dela e ela escrevendo (app real v739) | work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-resposta-18-12.mp4 |
 
 ## Fila
 
