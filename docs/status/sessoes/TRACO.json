@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797590826.3922966,
+   "r": "Disse ao dono, de forma simples, qual deu melhor resultado (o juiz lendo o que ela entendeu, por pouco); nada mexido"
+  },
+  {
    "t": 1797590312.7365308,
    "r": "Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797585238.5106256,
    "r": "Por que o juiz derruba: 16 das 17 são falas novas e indiretas; achado: 330 das 1.000 da prova repetem falas das lições — em fala nova o ganho é 578 → 595 de 670. Espera o dono"
-  },
-  {
-   "t": 1797584021.3257585,
-   "r": "Boletim do juiz entregue ao dono na conversa (os mesmos números de 05:48); nada mexido"
   }
  ],
- "leu": 1797590310.016322,
+ "leu": 1797590823.7791722,
  "bateria": {
-  "C": 268079,
+  "C": 269412,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 277912,
-  "E": 5595,
-  "N": 99.2,
+  "G": 294865,
+  "E": 5662,
+  "N": 98.0,
   "F": 13,
-  "passos": 140,
+  "passos": 143,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +64,6 @@
    20,
    10
   ],
-  "em": 1797590312.7560422
+  "em": 1797590826.4130402
  }
 }
