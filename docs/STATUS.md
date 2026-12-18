@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: o juiz por dentro (B) no Intelecto da conversa | work/esbocos/juiz-por-dentro/ESBOCO.md |
 
 ## Fila
 
@@ -390,6 +389,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 13:00 — TRACO: esboço do juiz por dentro (B) na conversa; nada implementado
 - 18/12 12:51 — TRACO: elaborando com o dono (só conversa): o maior aprender pelo juiz; a memória sem briga entre quem grava
 - 18/12 12:43 — TRACO: estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado
 - 18/12 12:36 — TRACO: circuito marcado atualizado (7 verdes, 7 vermelhas)
@@ -399,7 +399,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 11:45 — TRACO: circuito com as 14 ligações soltas marcadas (work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png)
 - 18/12 11:42 — TRACO: estudo do cérebro inteiro + circuito: fluxograma das 14 ligações soltas (só leitura, nada mudado)
 - 18/12 11:25 — TRACO: esboço jeito-na-memoria escrito (estudo + medida nas colhidas do PC); nada implementado
-- 18/12 11:21 — TRACO: estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
