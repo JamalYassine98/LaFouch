@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: quem liga o estudo conta à Central (num lugar só)",
+ "arquivos": [
+  "work/esbocos/central-conta-sozinha/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797611170.6178076,
@@ -44,17 +46,17 @@
    "r": "ligações soltas: 1·2·3·8·9·14 consertadas no código e provadas; as 29 reescritas saíram da memória (com cópia); falta o Estuda (10–13), 4, 6 e 7"
   }
  ],
- "leu": 1797610234.5190647,
+ "leu": 1797611237.8749137,
  "bateria": {
-  "C": 608958,
+  "C": 611859,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 3497871,
-  "E": 22451,
-  "N": 21.3,
+  "G": 3610713,
+  "E": 22596,
+  "N": 21.1,
   "F": 15,
-  "passos": 316,
+  "passos": 321,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +72,6 @@
    11,
    4
   ],
-  "em": 1797611170.692977
+  "em": 1797611238.498277
  }
 }

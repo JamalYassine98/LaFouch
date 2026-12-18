@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: quem liga o estudo conta à Central (num lugar só) | work/esbocos/central-conta-sozinha/ESBOCO.md |
 
 ## Fila
 
