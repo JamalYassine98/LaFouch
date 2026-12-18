@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga da sobra)",
+ "arquivos": [
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/base/cotas.py",
+  "work/stella/central/plantao.py",
+  "work/stella/cerebro/escada.py"
+ ],
  "ultimas": [
   {
    "t": 1797606621.0847404,
@@ -44,17 +50,17 @@
    "r": "Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono"
   }
  ],
- "leu": 1797606502.059435,
+ "leu": 1797607220.1844478,
  "bateria": {
-  "C": 388093,
+  "C": 398179,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 842006,
-  "E": 11408,
-  "N": 41.8,
+  "G": 1076573,
+  "E": 11912,
+  "N": 40.1,
   "F": 24,
-  "passos": 161,
+  "passos": 181,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +69,6 @@
    0,
    66
   ],
-  "em": 1797606621.135008
+  "em": 1797607220.8113594
  }
 }

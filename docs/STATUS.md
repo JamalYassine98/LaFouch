@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga da sobra) | work/stella/cerebro/ciclo.py, work/stella/memoria/estudo.py, work/stella/base/cotas.py, work/stella/central/plantao.py, work/stella/cerebro/escada.py |
 
 ## Fila
 
