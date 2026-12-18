@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | análise: a colheita como fila de entrada e a escola estudando da memória (só estudo) | work/esbocos/quais-fichas-servem/ESBOCO.md |
 
 ## Fila
 

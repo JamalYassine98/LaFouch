@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "análise: a colheita como fila de entrada e a escola estudando da memória (só estudo)",
+ "arquivos": [
+  "work/esbocos/quais-fichas-servem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797627875.1161208,
@@ -44,17 +46,17 @@
    "r": "treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)"
   }
  ],
- "leu": 1797627870.3294804,
+ "leu": 1797630929.1033337,
  "bateria": {
-  "C": 441118,
+  "C": 470960,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 1683713,
-  "E": 15150,
-  "N": 28.0,
+  "G": 2201142,
+  "E": 16643,
+  "N": 25.5,
   "F": 14,
-  "passos": 239,
+  "passos": 271,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +69,6 @@
    22,
    0
   ],
-  "em": 1797627875.1524
+  "em": 1797630929.6222875
  }
 }
