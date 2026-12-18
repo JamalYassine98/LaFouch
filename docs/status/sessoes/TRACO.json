@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "análise: as portas de entrada da memória hoje × tudo pela colheita (só estudo)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797632742.4411647,
+   "r": "análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)"
+  },
   {
    "t": 1797632400.5292604,
    "r": "a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera"
@@ -40,23 +42,19 @@
   {
    "t": 1797620258.1840444,
    "r": "circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)"
-  },
-  {
-   "t": 1797619962.3357847,
-   "r": "o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)"
   }
  ],
  "leu": 1797632695.8168206,
  "bateria": {
-  "C": 572173,
+  "C": 573533,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 3807146,
-  "E": 21703,
+  "G": 3850688,
+  "E": 21771,
   "N": 19.5,
-  "F": 15,
-  "passos": 353,
+  "F": 14,
+  "passos": 355,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +68,9 @@
    0,
    4,
    26,
-   26
+   26,
+   2
   ],
-  "em": 1797632696.3779435
+  "em": 1797632742.4880483
  }
 }
