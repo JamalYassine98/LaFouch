@@ -17,6 +17,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #                            vale; aí o juiz final estuda as 2.000 com esse número de voltas. A RÉGUA: a de 05:12 saiu dura demais
 #                            (0,08 × 0,013) porque foi escolhida com a resposta dela NA AULA, e na prova (e na conversa) ela responde
 #                            PURA; a régua certa escolhe-se com a resposta pura — CRUZADA: a de cada metade da prova vale na outra.
+#   python3 juiz.py derruba  POR QUE ELE DERRUBA O QUE ELA ACERTOU (dono 18/12: "não devíamos primeiro ver pq o juiz derruba o q ela acertou?"):
+#                            só LÊ — o juiz guardado dá as notas das 1.000 da prova e mostra, uma a uma, as que ela acertou e ele passou
+#                            para "nenhuma" (a fala, a ficha certa e a nota dela, as outras cinco, se o par coube nas LETRAS).
 # As três leituras da medida: ela pura · ela pura + o juiz CONFERE (a ficha que ela escolheu tem nota abaixo da régua → "nenhuma") · o juiz
 # SOZINHO (a ficha de maior nota, se passa da régua; senão "nenhuma"). Pedido "estuda" (matéria intelecto).
 import os, re, json, glob, copy, random
@@ -72,7 +75,8 @@ def pronto():
     meio = len(N) // 2; conta(S, g, ela, [(range(meio), range(meio, len(N)))], 'na primeira metade')
 
 
-def treina():
+def liga():
+    """o juiz como veio, na placa → (torch, dev, tok, o juiz inteiro, K = onde começa o topo, base(), acima())"""
     import torch
     from transformers import AutoTokenizer, AutoModelForSequenceClassification
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'; p = pasta(); tok = AutoTokenizer.from_pretrained(p)
@@ -90,6 +94,11 @@ def treina():
         for l in topo:
             o = l(h, attention_mask=ext); h = o[0] if isinstance(o, (tuple, list)) else o
         return cab(h).squeeze(-1)
+    return torch, dev, tok, m, K, base, acima
+
+
+def treina():
+    torch, dev, tok, m, K, base, acima = liga()
     topo = copy.deepcopy(m.roberta.encoder.layer[K:]).float(); cab = copy.deepcopy(m.classifier).float()
     # a conferência: o topo à mão dá a mesma nota que o juiz inteiro? (se não der, a conta acima está errada para esta versão do programa)
     L = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-treino.jsonl', materia='intelecto'), encoding='utf-8')]
@@ -144,5 +153,33 @@ def treina():
     sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True)
     torch.save({'topo': topo.state_dict(), 'cab': cab.state_dict(), 'K': K, 'voltas': voltas, 'reguas': {'cruzada': rc, 'de_fora': rf}, 'base': JUIZ[1]}, os.path.join(sai, 'situacao.pt')); diz('o topo treinado ficou na ESCOLA: %s (não vai ao cérebro)' % os.path.join(sai, 'situacao.pt'))
 
+
+def derruba():
+    torch, dev, tok, m, K, base, acima = liga(); sai = casa.pc_escola('juiz', materia='intelecto'); G = torch.load(os.path.join(sai, 'situacao.pt'), map_location='cpu')
+    topo = copy.deepcopy(m.roberta.encoder.layer[K:]).float(); cab = copy.deepcopy(m.classifier).float(); topo.load_state_dict(G['topo']); cab.load_state_dict(G['cab']); topo.to(dev).eval(); cab.to(dev).eval()
+    N, g, ela = da_prova(); P = [pares(q) for q in N]; Pte = [(fala, t) for fala, C in P for _k, t in C]; H, M = base(Pte); out = []
+    with torch.no_grad():
+        for i in range(0, len(H), 128): out.append(torch.sigmoid(acima(H[i:i + 128], M[i:i + 128], topo, cab)).cpu())
+    s = torch.cat(out).tolist(); S = [s[6 * i:6 * i + 6] for i in range(len(N))]; meio = len(N) // 2; rg = G['reguas']['cruzada']['ela pura + o juiz confere']
+    regua = lambda i: rg[0] if i >= meio else rg[1]   # a cruzada: a régua da 1ª metade vale na 2ª e a da 2ª na 1ª
+    cabe = lambda fala, t: len(tok(fala, t)['input_ids'])
+    dela = lambda i: S[i][int(ela[i]) - 1]
+    certa = sorted(dela(i) for i in range(len(N)) if ela[i] != '0' and ela[i] == g[i]); errada = sorted(dela(i) for i in range(len(N)) if ela[i] != '0' and ela[i] != g[i])
+    q = lambda V, f: V[min(len(V) - 1, int(f * len(V)))]
+    diz('as réguas: %.4f e %.4f · a nota do juiz para a ficha que ELA escolheu — quando ela acertou (%d): a menor %.4f · 5%% %.4f · 10%% %.4f · meio %.4f · quando errou (%d): meio %.4f · 90%% %.4f · a maior %.4f' % (
+        rg[0], rg[1], len(certa), certa[0], q(certa, .05), q(certa, .10), q(certa, .5), len(errada), q(errada, .5), q(errada, .9), errada[-1]))
+    D = []
+    for i in range(len(N)):
+        if ela[i] == '0' or ela[i] != g[i] or dela(i) >= regua(i): continue
+        fala, C = P[i]; k = int(g[i]) - 1; ordem = sorted(range(6), key=lambda j: -S[i][j])
+        D.append({'pergunta': i + 1, 'fala': fala, 'certa': C[k][1], 'nota': S[i][k], 'regua': regua(i), 'lugar': ordem.index(k) + 1, 'tokens': cabe(fala, C[k][1]),
+                  'outras': [{'ficha': C[j][1], 'nota': S[i][j]} for j in ordem if j != k]})
+    diz('==== ELA ACERTOU E O JUIZ PASSOU PARA "NENHUMA": %d' % len(D))
+    for d in sorted(D, key=lambda d: d['nota']):
+        diz('\n#%d · cliente: %s\n   A CERTA (nota %.4f · régua %.4f · %dº lugar das 6 · o par tem %d de %d tokens): %s' % (d['pergunta'], d['fala'], d['nota'], d['regua'], d['lugar'], d['tokens'], LETRAS, d['certa']))
+        for o in d['outras']: diz('      %.4f  %s' % (o['nota'], o['ficha'][:150]))
+    json.dump(D, open(os.path.join(sai, 'derruba.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('\nguardado na ESCOLA: %s' % os.path.join(sai, 'derruba.json'))
+
+
 if __name__ == '__main__':
-    {'pronto': pronto, 'treina': treina}[(sys.argv[1:] or ['pronto'])[0]]()
+    {'pronto': pronto, 'treina': treina, 'derruba': derruba}[(sys.argv[1:] or ['pronto'])[0]]()
