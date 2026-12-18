@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "conserto por dentro: o dono nunca recebe ficha de cliente (a regra 'para quem' num lugar só) — dono 18/12: 'só resolve o problema do Argus me tratar como cliente'",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/modelo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797595837.414544,
+   "r": "Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono"
+  },
   {
    "t": 1797595371.889566,
    "r": "Guardou a decisão do dono (quem fala = a porta: site cliente · este app dono · réplica funcionário; biometria contra roubo) e a interpretação a confirmar"
@@ -42,23 +42,19 @@
   {
    "t": 1797592724.061723,
    "r": "Opção 1 feita: o plantão tira o Intelecto da placa para o estudo do B (PLACA_TODA); o estudo recomeçou e anda a 0,29 s por pergunta (~15 min). Falta o topo e o resultado"
-  },
-  {
-   "t": 1797591515.9769561,
-   "r": "B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)"
   }
  ],
  "leu": 1797595653.6223834,
  "bateria": {
-  "C": 447117,
+  "C": 467197,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2113276,
-  "E": 14547,
-  "N": 38.2,
+  "G": 2357587,
+  "E": 15551,
+  "N": 35.7,
   "F": 15,
-  "passos": 322,
+  "passos": 338,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +69,9 @@
    9,
    24,
    8,
-   4
+   4,
+   16
   ],
-  "em": 1797595654.2414334
+  "em": 1797595837.4568202
  }
 }
