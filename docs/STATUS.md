@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | as duas: prova rápida do A na escola (juiz lê o que ela entendeu) + estudo do código do Intelecto para o B (só leitura) | work/stella/escola/juiz.py |
 
 ## Fila
 

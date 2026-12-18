@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "as duas: prova rápida do A na escola (juiz lê o que ela entendeu) + estudo do código do Intelecto para o B (só leitura)",
+ "arquivos": [
+  "work/stella/escola/juiz.py"
+ ],
  "ultimas": [
   {
    "t": 1797586222.4385872,
@@ -44,17 +46,17 @@
    "r": "Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono"
   }
  ],
- "leu": 1797586210.2351964,
+ "leu": 1797586308.0988326,
  "bateria": {
-  "C": 217410,
+  "C": 219112,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 103373,
-  "E": 3062,
-  "N": 181.3,
+  "G": 115918,
+  "E": 3147,
+  "N": 176.4,
   "F": 11,
-  "passos": 101,
+  "passos": 105,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +64,6 @@
    10,
    5
   ],
-  "em": 1797586222.4542494
+  "em": 1797586308.5262923
  }
 }
