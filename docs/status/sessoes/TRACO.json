@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo 2 do cérebro: fonte, mãos, visão, ouvido, voz, escola, central e o resto da memória",
- "arquivos": [
-  "work/esbocos/ligacoes-soltas/ESTUDO-2.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797608626.0439353,
+   "r": "estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado"
+  },
   {
    "t": 1797608163.0928366,
    "r": "circuito marcado atualizado (7 verdes, 7 vermelhas)"
@@ -40,10 +42,6 @@
   {
    "t": 1797603189.960605,
    "r": "Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono"
-  },
-  {
-   "t": 1797602756.0030649,
-   "r": "Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono"
   }
  ],
  "leu": 1797607220.1844478,
@@ -68,6 +66,6 @@
    0,
    0
   ],
-  "em": 1797608623.4862797
+  "em": 1797608626.0934844
  }
 }

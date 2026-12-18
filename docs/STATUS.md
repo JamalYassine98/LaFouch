@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudo 2 do cérebro: fonte, mãos, visão, ouvido, voz, escola, central e o resto da memória | work/esbocos/ligacoes-soltas/ESTUDO-2.md |
 
 ## Fila
 
@@ -388,6 +387,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 12:43 — TRACO: estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado
 - 18/12 12:36 — TRACO: circuito marcado atualizado (7 verdes, 7 vermelhas)
 - 18/12 12:34 — TRACO: ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo
 - 18/12 12:10 — TRACO: li por dentro a hierarquia do plano × o Estuda e as ligações 6 e 7 (só leitura); proposta ao dono
@@ -397,7 +397,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 11:25 — TRACO: esboço jeito-na-memoria escrito (estudo + medida nas colhidas do PC); nada implementado
 - 18/12 11:21 — TRACO: estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele
 - 18/12 11:13 — TRACO: Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono
-- 18/12 11:05 — TRACO: Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
