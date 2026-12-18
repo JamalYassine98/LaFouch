@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "análise: as portas de entrada da memória hoje × tudo pela colheita (só estudo)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797632400.5292604,
@@ -44,17 +46,17 @@
    "r": "o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)"
   }
  ],
- "leu": 1797631897.9976933,
+ "leu": 1797632695.8168206,
  "bateria": {
-  "C": 567247,
+  "C": 572173,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 3655640,
-  "E": 21457,
-  "N": 19.7,
+  "G": 3807146,
+  "E": 21703,
+  "N": 19.5,
   "F": 15,
-  "passos": 346,
+  "passos": 353,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +72,6 @@
    26,
    26
   ],
-  "em": 1797632400.577443
+  "em": 1797632696.3779435
  }
 }

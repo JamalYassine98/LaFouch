@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | análise: as portas de entrada da memória hoje × tudo pela colheita (só estudo) | work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
