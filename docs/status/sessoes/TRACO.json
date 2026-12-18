@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797596576.4113555,
+   "r": "Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação"
+  },
+  {
    "t": 1797596527.176288,
    "r": "Parou para ouvir o dono explicar a raiz; nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797595144.3489773,
    "r": "Guardou a explicação do dono (ser dono = o poder de mandar no desenvolvimento) e a interpretação a confirmar; conferiu o poder real do Argus no PC. Espera o dono"
-  },
-  {
-   "t": 1797594736.1125305,
-   "r": "Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono"
   }
  ],
- "leu": 1797596524.8872628,
+ "leu": 1797596574.1242754,
  "bateria": {
-  "C": 513276,
+  "C": 514038,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2980612,
-  "E": 17855,
-  "N": 31.1,
+  "G": 3034284,
+  "E": 17893,
+  "N": 31.0,
   "F": 15,
-  "passos": 375,
+  "passos": 378,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +73,6 @@
    16,
    12
   ],
-  "em": 1797596527.2225754
+  "em": 1797596576.4561665
  }
 }
