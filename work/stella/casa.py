@@ -86,8 +86,14 @@ def fuso(z=None):
 CORPOS = {'argus': 'vigia'}   # QUEM TEM CORPO (12/12: estava em dois lugares — lugar.CORPOS e ponte_stella.CORPO): robô → o módulo do corpo
                               # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem; os outros robôs entram aqui quando nascerem
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
-VE_O_CLIENTE = ('cliente', TODOS)   # PARA QUEM, num lugar só (dono 12/12, falas 329 e visita): o dono vê tudo; o cliente (o site, o modo visita) só o
-                                    # que é para o cliente ou para os dois — sem 'para' = do dono. Usam: a memória (aprende._para) e o intelecto (escola/treina.notas)
+# PARA QUEM, num lugar só (dono 12/12, falas 329 e visita; CORRIGIDA 18/12: "quando eu disse que podiam usar tudo, me referia às ferramentas…
+# não às limitações que se dão aos clientes" · "o site é puros clientes · o app é meu, de dono"): QUEM FALA só recebe da memória o que foi
+# escrito PARA ELE ou para todos — o dono: o dele, o de todos e o que não diz para quem (None ou '': os livros e o que ele ensinou); o
+# cliente (o site, o modo visita): o do cliente e o de todos. Até 18/12 "o dono via tudo" e uma recusa feita para cliente foi dita a ele.
+# Quem não se sabe quem é recebe a parte do CLIENTE, a menor (ninguém vira dono por esquecimento). Usam: a memória (aprende._para) e o
+# catálogo do intelecto (cerebro/intelecto/modelo.notas).
+VE = {'dono': ('dono', TODOS, None, ''), 'cliente': ('cliente', TODOS)}
+def ve(quem): return VE.get(quem, VE['cliente'])
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
     return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)

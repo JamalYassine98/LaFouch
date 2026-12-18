@@ -166,7 +166,7 @@ def gavetas(modelo, tr):
     eF = _enc(modelo, F); cen = np.zeros((len(nomes), eF.shape[1]), dtype=np.float32); np.add.at(cen, np.array(dono), eF)
     cen /= np.linalg.norm(cen, axis=1, keepdims=True) + 1e-9
     return {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]),
-            'para': np.array([tr[g][0].get('para') or '' for g in nomes]),   # PARA QUEM (14/12): como veio da colheita ('' = sem: é do dono — casa.VE_O_CLIENTE)
+            'para': np.array([tr[g][0].get('para') or '' for g in nomes]),   # PARA QUEM (14/12): como veio da colheita ('' = sem: é do dono — casa.ve)
             'centro': cen, 'contexto': _enc(modelo, [contexto(tr[g][0]) for g in nomes])}
 
 

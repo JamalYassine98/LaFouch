@@ -68,12 +68,12 @@ def cl(t): return 'query: ' + (t or '').replace('{robo}', '').strip(' ,')   # co
 
 def notas(V, q, robo, quem='dono'):
     """A NOTA DE CADA GAVETA para uma frase lida (q), num lugar só (a conversa, o exame e a régua da escola): 0,7 · o centro + 0,3 · o
-    contexto; só as gavetas DE QUEM vai responder (o ofício dele e o de todos) e PARA QUEM fala (casa.VE_O_CLIENTE: o cliente só vê o que
-    é para ele ou para os dois; o dono vê tudo)."""
+    contexto; só as gavetas DE QUEM vai responder (o ofício dele e o de todos) e PARA QUEM fala (casa.ve: cada um só recebe o que foi
+    escrito para ele ou para todos; '' = sem dizer = do dono)."""
     import numpy as np
     s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
     if robo != casa.TODOS: s = np.where((V['oficio'] == robo) | (V['oficio'] == casa.TODOS), s, -9)
-    if quem != 'dono': s = np.where(np.isin(V['para'], casa.VE_O_CLIENTE), s, -9)
+    s = np.where(np.isin(V['para'], [p for p in casa.ve(quem) if p is not None]), s, -9)
     return s
 
 

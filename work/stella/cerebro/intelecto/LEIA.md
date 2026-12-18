@@ -67,8 +67,8 @@ escolhida numa metade e medida na outra, alvo errar ≤ 5%):** pt — nota míni
 (sem a régua: 67,0% × 33,0%) · es — mínimo 0,726, margem 0,05 → CERTO 37,5% · ERRADO 4,5% · DÚVIDA 58,0% (sem a régua: 65,7% × 34,3%).
 O "errado" conta pelo gabarito estrito (a nota real é ~73%: parte dos errados está certa). As palavras iguais de hoje (a memória): ~17% certo.
 **PARA QUEM NAS GAVETAS (14/12):** cada gaveta leva o `para` (dono · cliente · todos; sem = dono) e `treina.notas(V, q, robo, quem)` filtra pelos
-dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.VE_O_CLIENTE`, a mesma regra da memória, `aprende._para`): o
-cliente nunca vê uma gaveta do dono. `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
+dois — DE QUEM responde (o ofício e o de todos) e PARA QUEM fala (`casa.ve`, a mesma regra da memória, `aprende._para`): o
+cliente nunca vê uma gaveta do dono — nem o dono uma do cliente (18/12: quem fala só recebe o que foi escrito para ele ou para todos). `treina.py gavetas` refaz as gavetas do cérebro sem treinar (colheita nova; as de 14/12 nasceram sem `para`).
 **O INTELECTO NA CONVERSA — DESDE 16/12 É O MAIOR** (dono 16/12 19:15: "instalar o intelecto maior no lugar do intelecto menor"; plano
 `work/esbocos/intelecto-maior-no-cerebro/PLANO.md`). A ORDEM (dono 16/12 21:16 — a regra A: ele lê primeiro; a memória não fica na frente dele),
 em `memoria/aprende._do_intelecto`, dentro de `_achados`:

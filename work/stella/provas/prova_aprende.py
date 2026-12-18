@@ -299,6 +299,18 @@ v(saiu == {'Bom dia, senhor.', 'Bom dia, senhor. Às ordens.'} and A.no_jeito('a
 v(A.pronta('argus', 'Hola Argus', conta=False) is None and A.do_assunto('hola', 'argus') == [], 'a ficha da Lulinet não é achada para o Argus (o filtro do ofício nas fichas)')
 v((A.pronta('lulinet', 'hola', conta=False, quem='cliente') or {}).get('resposta') == '¡Hola! ¿En qué le ayudo?', 'a Lulinet com o cliente acha a dela')
 v(A.pronta('lulinet', 'bom dia', conta=False, quem='cliente') is None, 'o cliente não recebe o que é só para o dono')
+# O DONO NUNCA É TRATADO COMO CLIENTE (dono 18/12, o print do Google Flow: a recusa "Não ensino código", escrita para cliente, foi dita a ele —
+# a regra era "o dono vê tudo"): quem fala só recebe o que foi escrito PARA ELE ou para todos (casa.ve), nos dois sentidos e num lugar só
+v(A.pronta('lulinet', 'hola', conta=False) is None and A.do_assunto('hola', 'lulinet') == [], 'o DONO não recebe a ficha escrita para o cliente (nem como assunto achado)')
+v(A._para({'para': 'dono'}, 'dono') and A._para({'para': 'todos'}, 'dono') and A._para({}, 'dono') and not A._para({'para': 'cliente'}, 'dono'), 'para o dono: o dele, o de todos e o que não diz para quem — nunca o do cliente')
+v(A._para({'para': 'cliente'}, 'cliente') and A._para({'para': 'todos'}, 'cliente') and not A._para({'para': 'dono'}, 'cliente') and not A._para({}, 'cliente'), 'para o cliente: o dele e o de todos — nunca o do dono nem o que não diz para quem')
+v(not A._para({'para': 'dono'}, 'alguem') and not A._para({}, None) and A._para({'para': 'cliente'}, 'alguem'), 'quem não se sabe quem é recebe a parte do CLIENTE (ninguém vira dono por esquecimento)')
+try:
+    import numpy as _np; from intelecto import modelo as _mo
+    _V = {'centro': _np.eye(4, dtype=_np.float32), 'contexto': _np.eye(4, dtype=_np.float32), 'oficio': _np.array(['todos'] * 4), 'para': _np.array(['dono', 'cliente', 'todos', ''])}
+    _q = _np.ones(4, dtype=_np.float32); _d = _mo.notas(_V, _q, 'argus', 'dono') > -9; _c = _mo.notas(_V, _q, 'argus', 'cliente') > -9
+    v(list(_d) == [True, False, True, True] and list(_c) == [False, True, True, False], 'o CATÁLOGO do intelecto obedece à mesma regra: o dono não recebe gaveta de cliente, o cliente não recebe a do dono (%s · %s)' % (list(_d), list(_c)))
+except ImportError as _e: print('--  (sem o numpy aqui: a regra do catálogo não foi provada nesta máquina: %s)' % _e)
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
 r = A.pronta('argus', 'Bom dia Argus')['resposta']; A.desaprende('argus', 'Bom dia Argus')

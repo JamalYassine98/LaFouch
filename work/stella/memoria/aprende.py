@@ -76,8 +76,8 @@ def _de_quem(x, robo):
 
 
 def _para(x, quem):
-    """PARA QUEM: a regra é da casa (casa.VE_O_CLIENTE) — o dono vê tudo; o cliente, só o que é para ele ou para os dois."""
-    return quem == 'dono' or x.get('para') in casa.VE_O_CLIENTE
+    """PARA QUEM: a regra é da casa (casa.ve) — quem fala só recebe o que foi escrito para ele ou para todos (o dono nunca recebe a ficha do cliente)."""
+    return x.get('para') in casa.ve(quem)
 
 
 def _mapa_licoes(robo):
