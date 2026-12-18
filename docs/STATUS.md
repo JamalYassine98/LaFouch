@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | atualizar o circuito.png (ordem do dono) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
@@ -395,6 +394,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 15:57 — TRACO: circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)
 - 18/12 15:52 — TRACO: o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)
 - 18/12 15:29 — TRACO: topo da conversa medido (300 guardadas: pura 260 · +dúvida 273 · +topo 280 · os dois 275; trava passou; fica na escola); os 170 'para o dono' tirados do Estuda (4.683 → 4.513, cópia no PC); não-brigar: dono escolheu A
 - 18/12 15:10 — TRACO: esboço nao-brigar pronto; cópia de estudo.jsonl feita no PC (4.683, igual) e o programa da limpeza dos 170 'para o dono' pronto — roda quando o treino do topo acabar
@@ -404,7 +404,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 14:00 — TRACO: aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740
 - 18/12 13:59 — TRACO: vídeo da proposta do quadro refeito: só a tela do celular
 - 18/12 13:58 — TRACO: vídeo só da proposta do quadro enviado ao dono
-- 18/12 13:58 — TRACO: esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

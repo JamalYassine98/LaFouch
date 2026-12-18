@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "atualizar o circuito.png (ordem do dono)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797620258.1840444,
+   "r": "circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)"
+  },
   {
    "t": 1797619962.3357847,
    "r": "o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)"
@@ -40,30 +42,27 @@
   {
    "t": 1797613123.8451457,
    "r": "vídeo só da proposta do quadro enviado ao dono"
-  },
-  {
-   "t": 1797613086.49996,
-   "r": "esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono"
   }
  ],
  "leu": 1797620171.2525978,
  "bateria": {
-  "C": 304019,
+  "C": 328968,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 489987,
-  "E": 8296,
-  "N": 51.1,
-  "F": 20,
-  "passos": 138,
+  "G": 598971,
+  "E": 9543,
+  "N": 44.4,
+  "F": 18,
+  "passos": 150,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    20,
    1,
-   40
+   40,
+   11
   ],
-  "em": 1797620171.8235328
+  "em": 1797620258.2124865
  }
 }
