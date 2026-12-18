@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | os resultados do PC: o juiz por ficha, a escola com a memória de verdade, a contagem dos jeitos | work/esbocos/quais-fichas-servem/ESBOCO.md, work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 20:16 — TRACO: resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)
 - 18/12 20:10 — TRACO: entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)
 - 18/12 19:57 — TRACO: entradas da memória, parte A: o Estuda guarda a regra pelo aprende.ensina (prova_estudo 72/72); achado: 1.672 jeitos cortados em 60 letras na memória
 - 18/12 19:50 — TRACO: estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 19:20 — TRACO: a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera
 - 18/12 19:08 — TRACO: a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso
 - 18/12 18:56 — TRACO: análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC
-- 18/12 18:04 — TRACO: gabarito da prova guardada revisto pelo professor (47 lidas, 10 mudam: aula 01 268, aula 02 273); a leitura das 2.800 segue no PC
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

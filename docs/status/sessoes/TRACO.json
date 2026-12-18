@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "os resultados do PC: o juiz por ficha, a escola com a memória de verdade, a contagem dos jeitos",
- "arquivos": [
-  "work/esbocos/quais-fichas-servem/ESBOCO.md",
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797635804.544445,
+   "r": "resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)"
+  },
   {
    "t": 1797635455.4650214,
    "r": "entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)"
@@ -41,10 +42,6 @@
   {
    "t": 1797630986.9742513,
    "r": "análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC"
-  },
-  {
-   "t": 1797627875.1161208,
-   "r": "gabarito da prova guardada revisto pelo professor (47 lidas, 10 mudam: aula 01 268, aula 02 273); a leitura das 2.800 segue no PC"
   }
  ],
  "leu": 1797635799.0781097,
@@ -80,6 +77,6 @@
    12,
    0
   ],
-  "em": 1797635799.8406942
+  "em": 1797635804.6137981
  }
 }
