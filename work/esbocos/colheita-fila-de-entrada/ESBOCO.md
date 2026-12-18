@@ -1,0 +1,52 @@
+# A colheita como FILA DE ENTRADA; a escola estuda da MEMÓRIA — análise da TRACO, 18/12 (NADA implementado)
+
+## As palavras do dono (18/12)
+"você usa colheita ou a memória?" · "a colheita devia ser como uma lista que você (claude) olha antes de colocar na memória para ela ter mais
+fichas. O que acha? E depois de colocar ela fica limpa." · "Analize isso".
+
+## Como é hoje (lido no código em 18/12)
+- **A colheita** = 9.763 situações em arquivos do projeto (work/stella/escola/intelecto/colheita/<ofício>/<categoria>.jsonl, 21 MB): cada
+  linha tem o ofício, a categoria, o grupo, a língua, para quem, a situação, o assunto, os jeitos de dizer e as respostas.
+- **A entrada na memória** já é uma só: `estudo.junta_colheita(pasta)` → `aprende.colhe` (a situação vira a ficha, as respostas viram lições
+  "colhidas"; a mesma situação de novo SOMA o que é novo). O que a memória não decide sozinha vai ao Estuda: o jeito que serve a duas
+  situações (as 4.121 "dúvidas" que ninguém lê), a situação sem etiqueta e a marcada "para o dono".
+- **A memória** tem hoje 9.271 situações (vista no PC) — NÃO as 9.763 dos arquivos: as duas já são diferentes (não conferi linha a linha por quê;
+  parte é o que foi "para o dono"/sem etiqueta, parte são as junções feitas nos arquivos depois de entrar — juntar.py `mesmas`/`repetidas`
+  mexe nos ARQUIVOS, e entrar de novo só soma: o que foi juntado ou tirado nos arquivos não sai da memória).
+- **Quem lê os ARQUIVOS da colheita hoje (tudo da escola):** supergerar.py (as provas e lições de 5 matérias: montar, situação, limites, real,
+  língua) · medir.py (a separação da prova) · mede_achar.py · treina.py (as aulas do menor) · micro.py · lora.py · mede_um_intelecto.py ·
+  intelecto/ouvir.py · lingua_vocab.py (o vocabulário e os moldes). Nenhum programa da conversa lê os arquivos.
+- **O precedente:** em 17/12 o catálogo passou a ser feito "da própria memória" (`treina.da_memoria`) porque "as gavetas do cérebro eram
+  uma cópia da colheita de 14/12 e o livro novo ficava invisível". É o mesmo defeito, já consertado uma vez, numa peça só.
+
+## O que a proposta resolve
+1. Uma fonte só (a memória): acaba a segunda cópia que diverge.
+2. O que ela estuda é o que ela usa: a prova monta a mesa como a conversa (as fichas de quem fala e para quem fala), e a limpeza da memória
+   vale na prova na hora.
+3. O erro é pego na porta: o jeito na ficha errada é corrigido uma vez, na entrada.
+4. As 4.121 dúvidas ganham leitor: são exatamente "o que a memória não decidiu na entrada".
+
+## Os cuidados (o que pode dar errado)
+1. **A prova precisa de chão firme.** A memória muda todo dia; uma prova que muda junto não compara uma nota com a outra. A prova GUARDADA
+   tem de ser uma lista parada (a fala + as fichas que valem, revista pelo professor) presa à CHAVE da ficha; só a lista de candidatas vem
+   da memória viva.
+2. **A ordem.** Os 9 programas da escola leem os arquivos. Esvaziar antes de trocá-los quebra a escola. Primeiro UM leitor da memória para a
+   escola (o `da_memoria`, que já existe, vira o único) e cada programa passa a usá-lo — os que são medidas antigas vão para os obsoletos em
+   vez de serem trocados. Só depois os arquivos saem (com a cópia da regra 8 e a conferência "o que está nos arquivos está na memória").
+3. **O tamanho da leitura do professor.** 4.121 dúvidas não se leem de uma vez. Mas a maioria é "o jeito serve a duas situações" — e com a
+   aula "quais fichas servem" isso deixa de ser conflito (um jeito PODE ser de duas fichas). O que sobra para ler é o jeito na ficha ERRADA.
+   Medir antes: quantas das 4.121 somem com a regra nova.
+4. **Quem não tem PC.** A memória mora na nuvem e no PC; a sessão (o professor) só a lê pela pasta do PC. A leitura do professor precisa de
+   um jeito de ver a fila e a memória sem depender do PC ligado (ou aceitar que só se revisa com ele ligado — como o resto da escola).
+5. **O que é da memória mas não é de estudar.** As fichas que o dono ensinou e as lições de uso não têm situação/categoria: a escola continua
+   a usar só as da colheita (`aprende.na_escola`), como hoje.
+
+## O que eu não sei (medir/ler antes)
+- A diferença exata entre os arquivos (9.763) e a memória (9.271): quais situações e por quê.
+- Quantos dos 9 programas ainda são usados (alguns são medidas feitas uma vez).
+- Se o corpo da nuvem usa algo dos arquivos (li que não; não rodei).
+
+## A ordem que eu faria (cada passo com o sim do dono)
+1. A diferença arquivos × memória (só leitura). 2. O leitor único da memória para a escola + a prova guardada parada e revista.
+3. A prova da situação montada como a conversa (quem fala, 14 fichas) — o juiz reaprende aí. 4. A fila de entrada com a leitura do professor.
+5. Os arquivos saem (cópia antes).
