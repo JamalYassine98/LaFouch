@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudar como o app prova hoje quem é o dono (só leitura), antes de propor | work/stella/memoria/planos/argus.md |
+| TRACO | estudar como o app e a nuvem sabem hoje quem é o dono (identidade segura) — só leitura | work/stella/memoria/planos/argus.md |
 
 ## Fila
 

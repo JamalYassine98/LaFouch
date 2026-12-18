@@ -1,6 +1,6 @@
 {
  "nome": "TRACO",
- "agora": "estudar como o app prova hoje quem é o dono (só leitura), antes de propor",
+ "agora": "estudar como o app e a nuvem sabem hoje quem é o dono (identidade segura) — só leitura",
  "arquivos": [
   "work/stella/memoria/planos/argus.md"
  ],
@@ -46,17 +46,17 @@
    "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
   }
  ],
- "leu": 1797594664.8756526,
+ "leu": 1797594686.4619024,
  "bateria": {
-  "C": 419187,
+  "C": 419198,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1736481,
-  "E": 13150,
+  "G": 1762783,
+  "E": 13151,
   "N": 42.2,
   "F": 16,
-  "passos": 295,
+  "passos": 297,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +71,6 @@
    9,
    24
   ],
-  "em": 1797594665.3270555
+  "em": 1797594686.9160576
  }
 }
