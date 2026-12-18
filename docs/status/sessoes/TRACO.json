@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar as funções repetidas da entrada da memória — parte A: a REGRA (o Estuda usa o ensina)",
- "arquivos": [
-  "work/stella/memoria/estudo.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797634637.5863256,
+   "r": "entradas da memória, parte A: o Estuda guarda a regra pelo aprende.ensina (prova_estudo 72/72); achado: 1.672 jeitos cortados em 60 letras na memória"
+  },
   {
    "t": 1797634213.1986058,
    "r": "estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)"
@@ -41,23 +42,19 @@
   {
    "t": 1797627138.6756415,
    "r": "juiz das várias fichas: a escola do juiz arrumada (leitura e ensino num lugar só; 280 de 300 conferido) e a leitura das 2.800 perguntas rodando no PC (~2h30)"
-  },
-  {
-   "t": 1797625786.7021327,
-   "r": "quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa"
   }
  ],
  "leu": 1797634579.74501,
  "bateria": {
-  "C": 630344,
+  "C": 636761,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 5148030,
-  "E": 24612,
-  "N": 17.2,
-  "F": 13,
-  "passos": 411,
+  "G": 5297254,
+  "E": 24933,
+  "N": 17.0,
+  "F": 12,
+  "passos": 417,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +72,9 @@
    2,
    2,
    14,
+   6,
    6
   ],
-  "em": 1797634580.5128658
+  "em": 1797634637.653475
  }
 }
