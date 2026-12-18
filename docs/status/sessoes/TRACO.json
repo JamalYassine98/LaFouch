@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797596713.8739462,
+   "r": "Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha"
+  },
+  {
    "t": 1797596576.4113555,
    "r": "Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797595214.320567,
    "r": "Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher"
-  },
-  {
-   "t": 1797595144.3489773,
-   "r": "Guardou a explicação do dono (ser dono = o poder de mandar no desenvolvimento) e a interpretação a confirmar; conferiu o poder real do Argus no PC. Espera o dono"
   }
  ],
- "leu": 1797596574.1242754,
+ "leu": 1797596710.9502556,
  "bateria": {
-  "C": 514038,
+  "C": 514745,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3034284,
-  "E": 17893,
+  "G": 3088064,
+  "E": 17928,
   "N": 31.0,
   "F": 15,
-  "passos": 378,
+  "passos": 381,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +73,6 @@
    16,
    12
   ],
-  "em": 1797596576.4561665
+  "em": 1797596713.9264934
  }
 }
