@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: o jeito fica na memória (sai a reescrita do Groq)",
- "arquivos": [
-  "work/esbocos/jeito-na-memoria/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797603948.6434362,
+   "r": "esboço jeito-na-memoria escrito (estudo + medida nas colhidas do PC); nada implementado"
+  },
   {
    "t": 1797603690.8256476,
    "r": "estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele"
@@ -40,26 +42,24 @@
   {
    "t": 1797599961.9903147,
    "r": "O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono"
-  },
-  {
-   "t": 1797598341.6406882,
-   "r": "Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono"
   }
  ],
  "leu": 1797603896.7646575,
  "bateria": {
-  "C": 159942,
+  "C": 169716,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 22,
+  "G": 1984,
+  "E": 489,
+  "N": 976.6,
+  "F": 7,
+  "passos": 29,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797603897.229713
+  "tarefas": [
+   7
+  ],
+  "em": 1797603948.6526043
  }
 }
