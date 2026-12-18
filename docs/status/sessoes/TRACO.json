@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a escola estuda da memória: partes 3 a 5 e a mesa sorteada na prova (dono: continue as partes restantes)",
- "arquivos": [
-  "work/stella/escola/supergerar.py",
-  "work/stella/escola/medir.py",
-  "work/stella/escola/lingua_vocab.py",
-  "work/stella/escola/treina.py",
-  "work/stella/cerebro/ciclo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797632400.5292604,
+   "r": "a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera"
+  },
   {
    "t": 1797631714.5946515,
    "r": "a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso"
@@ -44,23 +42,19 @@
   {
    "t": 1797619962.3357847,
    "r": "o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)"
-  },
-  {
-   "t": 1797618559.5935647,
-   "r": "topo da conversa medido (300 guardadas: pura 260 · +dúvida 273 · +topo 280 · os dois 275; trava passou; fica na escola); os 170 'para o dono' tirados do Estuda (4.683 → 4.513, cópia no PC); não-brigar: dono escolheu A"
   }
  ],
  "leu": 1797631897.9976933,
  "bateria": {
-  "C": 531222,
+  "C": 567247,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 3112490,
-  "E": 19656,
-  "N": 21.5,
-  "F": 14,
-  "passos": 320,
+  "G": 3655640,
+  "E": 21457,
+  "N": 19.7,
+  "F": 15,
+  "passos": 346,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +67,9 @@
    22,
    0,
    4,
+   26,
    26
   ],
-  "em": 1797631898.5241258
+  "em": 1797632400.577443
  }
 }
