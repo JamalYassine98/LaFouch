@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "quais fichas servem: o juiz com uma nota por ficha — ensinar e medir na escola (dono: Concordo)",
- "arquivos": [
-  "work/esbocos/quais-fichas-servem/aula_02.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797627138.6756415,
+   "r": "juiz das várias fichas: a escola do juiz arrumada (leitura e ensino num lugar só; 280 de 300 conferido) e a leitura das 2.800 perguntas rodando no PC (~2h30)"
+  },
   {
    "t": 1797625786.7021327,
    "r": "quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa"
@@ -41,23 +42,19 @@
   {
    "t": 1797615219.9056187,
    "r": "o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera"
-  },
-  {
-   "t": 1797614671.6636531,
-   "r": "v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro"
   }
  ],
  "leu": 1797626298.0956597,
  "bateria": {
-  "C": 392737,
+  "C": 427506,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 1243535,
-  "E": 12731,
-  "N": 33.3,
-  "F": 15,
-  "passos": 208,
+  "G": 1550677,
+  "E": 14470,
+  "N": 29.3,
+  "F": 16,
+  "passos": 230,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +63,9 @@
    40,
    11,
    2,
-   17
+   17,
+   22
   ],
-  "em": 1797626298.6745386
+  "em": 1797627138.7182078
  }
 }
