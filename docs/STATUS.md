@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar a memória por inteiro antes de propor (problema Um do print) — só leitura | work/stella/memoria/planos/argus.md |
 
 ## Fila
 

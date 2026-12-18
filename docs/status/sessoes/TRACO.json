@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar a memória por inteiro antes de propor (problema Um do print) — só leitura",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797594242.4699378,
@@ -44,17 +46,17 @@
    "r": "Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido"
   }
  ],
- "leu": 1797594240.074487,
+ "leu": 1797594312.0053985,
  "bateria": {
-  "C": 371234,
+  "C": 374919,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1256239,
-  "E": 10753,
-  "N": 51.6,
+  "G": 1288996,
+  "E": 10937,
+  "N": 50.7,
   "F": 16,
-  "passos": 256,
+  "passos": 259,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +70,6 @@
    8,
    9
   ],
-  "em": 1797594242.506474
+  "em": 1797594312.4645762
  }
 }
