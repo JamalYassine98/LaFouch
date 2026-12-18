@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo das 5 portas automáticas da memória: há coisa repetida? (só estudo)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797634137.2957182,
@@ -44,17 +46,17 @@
    "r": "esboço quais-fichas-servem (só elaboração)"
   }
  ],
- "leu": 1797634045.204031,
+ "leu": 1797634158.0730069,
  "bateria": {
-  "C": 611662,
+  "C": 612977,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4759924,
-  "E": 23678,
-  "N": 17.9,
+  "G": 4831131,
+  "E": 23743,
+  "N": 17.8,
   "F": 13,
-  "passos": 395,
+  "passos": 398,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    2,
    14
   ],
-  "em": 1797634137.3581994
+  "em": 1797634158.7005227
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo das 5 portas automáticas da memória: há coisa repetida? (só estudo) | work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
