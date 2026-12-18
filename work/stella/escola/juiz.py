@@ -7,15 +7,22 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 juiz.py pronto   PASSO 1 (17/12, medido): o juiz como veio, sem treino, nas 1.000 perguntas da prova da lista em que ela pura
 #                            fez 860 — pura + o juiz confere 425 × 425 na 2ª metade (ganho zero); o juiz sozinho 376 (pior).
 #   python3 juiz.py treina   PASSO 2 (dono 18/12 05:06 "sim"): a BASE PARADA e só o TOPO aprende (as últimas TOPO camadas + a cabeça) — o
-#                            jeito que o menor já usa e que quase não esquece. Treina com as lições 1.001–2.800 (cada pergunta dá 6 pares
-#                            frase × ficha: a ficha certa vale 1, as outras 0; "nenhuma serve" = as seis valem 0), escolhe a época e a régua
-#                            nas 2.801–3.000 e MEDE nas 1.000 primeiras, que ele nunca viu (as mesmas do passo 1 e dos 860 dela pura).
+#                            jeito que o menor já usa e que quase não esquece. Cada pergunta dá 6 pares frase × ficha: a ficha certa
+#                            vale 1, as outras 0; "nenhuma serve" = as seis valem 0. MEDE nas 1.000 primeiras lições, que ele nunca vê
+#                            (as mesmas do passo 1 e dos 860 dela pura). Medido 18/12 05:12 com 3 voltas nas lições 1.001–2.800 e a
+#                            régua das 2.801–3.000: pura 860 → pura + o juiz confere 878 (2ª metade: 446 de 500).
+#                            MAIS VOLTAS + TODAS AS LIÇÕES + A RÉGUA (dono 18/12 05:24): as 2.000 lições fora da prova entram TODAS no
+#                            treino. Para saber quantas voltas dar sem gastar lição nenhuma, elas se dividem em DOBRAS partes: cada
+#                            parte é julgada por um juiz que estudou só as outras — a volta em que esses juízes mais acertam é a que
+#                            vale; aí o juiz final estuda as 2.000 com esse número de voltas. A RÉGUA: a de 05:12 saiu dura demais
+#                            (0,08 × 0,013) porque foi escolhida com a resposta dela NA AULA, e na prova (e na conversa) ela responde
+#                            PURA; a régua certa escolhe-se com a resposta pura — CRUZADA: a de cada metade da prova vale na outra.
 # As três leituras da medida: ela pura · ela pura + o juiz CONFERE (a ficha que ela escolheu tem nota abaixo da régua → "nenhuma") · o juiz
 # SOZINHO (a ficha de maior nota, se passa da régua; senão "nenhuma"). Pedido "estuda" (matéria intelecto).
 import os, re, json, glob, copy, random
 
 JUIZ = ('bge-reranker-v2-m3', 'BAAI/bge-reranker-v2-m3')   # a pasta dele na escola do PC (candidatos\) · de onde vem
-TOPO, LETRAS, EPOCAS, LOTE = 4, 96, 3, 32                  # as camadas de cima que aprendem · o tamanho do par (tokens) · as voltas · os pares por passo
+TOPO, LETRAS, EPOCAS, LOTE, DOBRAS = 4, 96, 8, 32, 4       # as camadas de cima que aprendem · o tamanho do par (tokens) · o máximo de voltas · os pares por passo · as partes das lições
 diz = lambda *a: print(*a, flush=True)
 
 
@@ -40,18 +47,21 @@ def da_prova():
     return N, [q['gabarito']['numero'] for q in N], [str(q['sem']['resposta'].get('mais_proxima')) if q['sem']['resposta'].get('bate') == 'sim' else '0' for q in N]
 
 
-def conta(S, g, ela, A, B, nome_da_regua):
-    """as três leituras em B, com a régua escolhida em A (escolher e contar nas mesmas perguntas seria enganar). S = as 6 notas de cada pergunta."""
+def conta(S, g, ela, AB, nome_da_regua):
+    """as três leituras. AB = [(A, B)…]: a régua escolhida em A conta em B (escolher e contar nas mesmas perguntas seria enganar); com os dois
+    pares cruzados [(A, B), (B, A)] a soma é a prova inteira. S = as 6 notas de cada pergunta. Devolve a régua de cada leitura (uma por par)."""
     confere = lambda i, t: ela[i] if ela[i] == '0' or S[i][int(ela[i]) - 1] >= t else '0'
     def sozinho(i, t): k = max(range(6), key=lambda j: S[i][j]); return str(k + 1) if S[i][k] >= t else '0'
     T = sorted({round(x, 4) for s in S for x in s}); T = T[::max(1, len(T) // 400)]
     certas = lambda d, I, t=None, tipo=None: sum((d(i, t) if t is not None else d[i]) == g[i] for i in I if tipo is None or (g[i] == '0') == tipo)
-    def linha(nome, d, t=None):
-        diz('   %-28s %3d de %d · a situação estava na lista: %3d de %d · não estava: %3d de %d%s' % (nome, certas(d, B, t), len(B), certas(d, B, t, False), sum(g[i] != '0' for i in B),
-            certas(d, B, t, True), sum(g[i] == '0' for i in B), '' if t is None else ' · régua %.4f' % t))
-    diz('%d perguntas (a régua escolhida %s):' % (len(B), nome_da_regua)); linha('ela pura', ela); R = {}
+    quantas = lambda tipo=None: sum(1 for _A, B in AB for i in B if tipo is None or (g[i] == '0') == tipo)
+    def linha(nome, d, R=None):
+        c = lambda tipo=None: sum(certas(d, B, None if R is None else R[k], tipo) for k, (_A, B) in enumerate(AB))
+        diz('   %-28s %3d de %d · a situação estava na lista: %3d de %d · não estava: %3d de %d%s' % (nome, c(), quantas(), c(False), quantas(False), c(True), quantas(True),
+            '' if R is None else ' · régua ' + ' e '.join('%.4f' % t for t in R)))
+    diz('%d perguntas (a régua escolhida %s):' % (quantas(), nome_da_regua)); linha('ela pura', ela); R = {}
     for nome, d in (('ela pura + o juiz confere', confere), ('o juiz sozinho', sozinho)):
-        R[nome] = max(T, key=lambda t: certas(d, A, t)); linha(nome, d, R[nome])
+        R[nome] = [max(T, key=lambda t: certas(d, A, t)) for A, _B in AB]; linha(nome, d, R[nome])
     return R
 
 
@@ -59,7 +69,7 @@ def pronto():
     from sentence_transformers import CrossEncoder
     m = CrossEncoder(pasta(), max_length=256); N, g, ela = da_prova(); P = [pares(q) for q in N]
     S = m.predict([(fala, t) for fala, C in P for _k, t in C], batch_size=64, show_progress_bar=False); S = [[float(x) for x in S[6 * i:6 * i + 6]] for i in range(len(N))]
-    meio = len(N) // 2; conta(S, g, ela, range(meio), range(meio, len(N)), 'na primeira metade')
+    meio = len(N) // 2; conta(S, g, ela, [(range(meio), range(meio, len(N)))], 'na primeira metade')
 
 
 def treina():
@@ -89,38 +99,50 @@ def treina():
     if dif > 0.6: sys.exit('o topo à mão não reproduz o juiz inteiro: paro antes de treinar')
     N, g, ela = da_prova(); assert [q['frase'] for q in N] == [q['frase'] for q in L[:len(N)]], 'a prova não são as primeiras lições'
     def monta(Q): P = [pares(q) for q in Q]; return [(fala, t) for fala, C in P for _k, t in C], [1.0 if k == q['gabarito']['numero'] else 0.0 for q, (_f, C) in zip(Q, P) for k, _t in C]
-    tr, va = L[len(N):2800], L[2800:]; Ptr, Ytr = monta(tr); Pva, _ = monta(va); Pte, _ = monta(N)
-    diz('lições do treino: %d (%d pares, %d certos) · da escolha da época: %d · da medida: %d' % (len(tr), len(Ptr), int(sum(Ytr)), len(va), len(N)))
-    Htr, Mtr = base(Ptr); Hva, Mva = base(Pva); Hte, Mte = base(Pte); del m; torch.cuda.empty_cache() if dev == 'cuda' else None
-    topo.to(dev); cab.to(dev); Y = torch.tensor(Ytr)
+    li = L[len(N):]; Pli, Yli = monta(li); Pte, _ = monta(N)
+    diz('lições do treino: TODAS as %d fora da prova (%d pares, %d certos), em %d partes · da medida: %d' % (len(li), len(Pli), int(sum(Yli)), DOBRAS, len(N)))
+    Hli, Mli = base(Pli); Hte, Mte = base(Pte); del m; torch.cuda.empty_cache() if dev == 'cuda' else None
+    como_veio = (copy.deepcopy(topo.state_dict()), copy.deepcopy(cab.state_dict())); topo.to(dev); cab.to(dev); Y = torch.tensor(Yli)
     def notas(H, M):
         topo.eval(); cab.eval(); out = []
         with torch.no_grad():
             for i in range(0, len(H), 128): out.append(torch.sigmoid(acima(H[i:i + 128], M[i:i + 128], topo, cab)).cpu())
         s = torch.cat(out).tolist(); return [s[6 * i:6 * i + 6] for i in range(len(s) // 6)]
-    gva = [q['gabarito']['numero'] for q in va]; ela_va = [str(q['resposta'].get('mais_proxima')) if q['resposta'].get('bate') == 'sim' else '0' for q in va]
-    def nota_va(S):   # a escolha da época: o juiz sozinho, na melhor régua, nas lições 2.801–3.000
+    dos_pares = lambda Q: [6 * q + j for q in Q for j in range(6)]   # as lições → os 6 pares de cada uma
+    gli = [q['gabarito']['numero'] for q in li]; ela_li = [str(q['resposta'].get('mais_proxima')) if q['resposta'].get('bate') == 'sim' else '0' for q in li]
+    def sozinho(S):   # o juiz sozinho, na melhor régua, nas lições → (as certas, a régua)
         T = sorted({round(x, 3) for s in S for x in s}); dec = lambda s, t: (lambda k: str(k + 1) if s[k] >= t else '0')(max(range(6), key=lambda j: s[j]))
-        return max((sum(dec(s, t) == gi for s, gi in zip(S, gva)), t) for t in T)
-    diz('antes de treinar · nas lições da escolha, o juiz sozinho: %d de %d' % (nota_va(notas(Hva, Mva))[0], len(va)))
-    opt = torch.optim.AdamW([{'params': topo.parameters(), 'lr': 2e-5}, {'params': cab.parameters(), 'lr': 1e-4}], weight_decay=0.01)
-    perda = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(3.0, device=dev)); R = random.Random(7); melhor = (-1, None, None)
-    for ep in range(1, EPOCAS + 1):
-        topo.train(); cab.train(); I = list(range(len(Ptr))); R.shuffle(I); soma = 0.0
-        for b in range(0, len(I), LOTE):
-            ix = torch.tensor(I[b:b + LOTE]); z = acima(Htr[ix], Mtr[ix], topo, cab); l = perda(z, Y[ix].to(dev)); opt.zero_grad(); l.backward()
-            torch.nn.utils.clip_grad_norm_(list(topo.parameters()) + list(cab.parameters()), 1.0); opt.step(); soma += float(l)
-        n, t = nota_va(notas(Hva, Mva)); diz('volta %d: perda %.4f · nas lições da escolha, o juiz sozinho: %d de %d (régua %.3f)' % (ep, soma / (len(I) / LOTE), n, len(va), t))
-        if n > melhor[0]: melhor = (n, copy.deepcopy(topo.state_dict()), copy.deepcopy(cab.state_dict()))
-    topo.load_state_dict(melhor[1]); cab.load_state_dict(melhor[2])
-    S = notas(Hte, Mte); Sva = notas(Hva, Mva); meio = len(N) // 2
-    diz('==== O JUIZ TREINADO, nas 1.000 perguntas que ele nunca viu (ela pura: 860)')
-    conta(S, g, ela, range(meio), range(meio, len(N)), 'na primeira metade — como no passo 1: pura 425 · confere 425 · sozinho 376')
-    # a régua vinda de FORA da prova (as lições 2.801–3.000, com a resposta dela na aula) e a nota nas 1.000 inteiras
-    Sj = Sva + S; gj = gva + g; ej = ela_va + ela; rg = conta(Sj, gj, ej, range(len(va)), range(len(va), len(Sj)), 'nas lições 2.801–3.000, fora da prova')
+        return max((sum(dec(s, t) == gi for s, gi in zip(S, gli)), t) for t in T)
+    perda = torch.nn.BCEWithLogitsLoss(pos_weight=torch.tensor(3.0, device=dev))
+    def aprende(Q, voltas, cada):   # o topo começa SEMPRE do juiz como veio e estuda as lições Q; cada(volta, perda) ao fim de cada volta
+        topo.load_state_dict(como_veio[0]); cab.load_state_dict(como_veio[1]); R = random.Random(7); I = dos_pares(Q)
+        opt = torch.optim.AdamW([{'params': topo.parameters(), 'lr': 2e-5}, {'params': cab.parameters(), 'lr': 1e-4}], weight_decay=0.01)
+        for ep in range(1, voltas + 1):
+            topo.train(); cab.train(); R.shuffle(I); soma = 0.0
+            for b in range(0, len(I), LOTE):
+                ix = torch.tensor(I[b:b + LOTE]); z = acima(Hli[ix], Mli[ix], topo, cab); l = perda(z, Y[ix].to(dev)); opt.zero_grad(); l.backward()
+                torch.nn.utils.clip_grad_norm_(list(topo.parameters()) + list(cab.parameters()), 1.0); opt.step(); soma += float(l)
+            cada(ep, soma / (len(I) / LOTE))
+    diz('antes de treinar · nas %d lições, o juiz sozinho: %d' % (len(li), sozinho(notas(Hli, Mli))[0]))
+    # QUANTAS VOLTAS: cada parte das lições julgada, volta a volta, por um juiz que estudou só as outras partes
+    de_fora = {ep: [None] * len(li) for ep in range(1, EPOCAS + 1)}
+    for d in range(DOBRAS):
+        fora = [q for q in range(len(li)) if q % DOBRAS == d]; ix = torch.tensor(dos_pares(fora)); Hf, Mf = Hli[ix], Mli[ix]
+        def cada(ep, p):
+            for q, s in zip(fora, notas(Hf, Mf)): de_fora[ep][q] = s
+            diz('parte %d de %d, volta %d: perda %.4f' % (d + 1, DOBRAS, ep, p))
+        aprende([q for q in range(len(li)) if q % DOBRAS != d], EPOCAS, cada)
+    V = {ep: sozinho(de_fora[ep]) for ep in de_fora}
+    for ep in V: diz('%d volta(s): nas %d lições, cada uma julgada por um juiz que NÃO a estudou, o juiz sozinho: %d (régua %.3f)' % (ep, len(li), V[ep][0], V[ep][1]))
+    voltas = max(V, key=lambda ep: (V[ep][0], -ep)); diz('as voltas que valem: %d · o juiz final estuda as %d lições' % (voltas, len(li)))
+    aprende(range(len(li)), voltas, lambda ep, p: diz('o juiz final, volta %d: perda %.4f' % (ep, p)))
+    S = notas(Hte, Mte); Sli = de_fora[voltas]; meio = len(N) // 2; A, B = range(meio), range(meio, len(N))
+    diz('==== O JUIZ TREINADO, nas 1.000 perguntas que ele nunca viu (ela pura: 860 · o juiz de 18/12 05:12: confere 446 de 500 e 878 de 1.000; sozinho 415 e 843)')
+    conta(S, g, ela, [(A, B)], 'na primeira metade — a mesma conta dos 446 de 500')
+    rc = conta(S, g, ela, [(A, B), (B, A)], 'CRUZADA, com a resposta dela PURA: a de cada metade vale na outra — a régua certa')
+    rf = conta(Sli + S, gli + g, ela_li + ela, [(range(len(li)), range(len(li), len(li) + len(N)))], 'nas %d lições fora da prova, com a resposta dela NA AULA — a mesma conta dos 878' % len(li))
     sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True)
-    torch.save({'topo': topo.state_dict(), 'cab': cab.state_dict(), 'K': K, 'reguas': rg, 'base': JUIZ[1]}, os.path.join(sai, 'situacao.pt')); diz('o topo treinado ficou na ESCOLA: %s (não vai ao cérebro)' % os.path.join(sai, 'situacao.pt'))
-
+    torch.save({'topo': topo.state_dict(), 'cab': cab.state_dict(), 'K': K, 'voltas': voltas, 'reguas': {'cruzada': rc, 'de_fora': rf}, 'base': JUIZ[1]}, os.path.join(sai, 'situacao.pt')); diz('o topo treinado ficou na ESCOLA: %s (não vai ao cérebro)' % os.path.join(sai, 'situacao.pt'))
 
 if __name__ == '__main__':
     {'pronto': pronto, 'treina': treina}[(sys.argv[1:] or ['pronto'])[0]]()
