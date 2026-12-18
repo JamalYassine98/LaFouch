@@ -1,8 +1,7 @@
 {
- "nome": "5.86.43",
+ "nome": "5.86.44",
  "notas": [
-  "Central Stella: o quadro mostra a pergunta e, embaixo, a resposta da Stella (verde = certo, amarelo = errou, com o certo em verde).",
-  "Durante a aula ou a prova aparece o boletim da prova (acertos, erros, faltam, nota até agora); quando o estudo acaba, o boletim de todas as matérias."
+  "Central Stella: o quadro escreve a resposta da Stella letra a letra, no mesmo ritmo da pergunta, e a deixa o tempo de ler antes da pergunta seguinte."
  ],
- "build": 739
+ "build": 740
 }
