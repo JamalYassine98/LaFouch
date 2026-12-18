@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juiz passo 1 do dono: mais voltas, todas as lições, a régua (só escola) | work/stella/escola/juiz.py, work/stella/memoria/planos/argus.md |
 
 ## Fila
 

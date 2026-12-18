@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juiz passo 1 do dono: mais voltas, todas as lições, a régua (só escola)",
+ "arquivos": [
+  "work/stella/escola/juiz.py",
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797582092.1640344,
@@ -44,20 +47,20 @@
    "r": "Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono"
   }
  ],
- "leu": 1797582053.615399,
+ "leu": 1797582174.438224,
  "bateria": {
-  "C": 136009,
+  "C": 156179,
   "B": 112713,
-  "P": 112713,
-  "R": 225426,
-  "G": 15396,
-  "E": 1165,
-  "N": 193.5,
+  "P": 156179,
+  "R": 554998,
+  "G": 0,
+  "E": 0,
+  "N": null,
   "F": null,
-  "passos": 21,
+  "passos": 37,
   "renascer": false,
   "motivo": null,
   "tarefas": [],
-  "em": 1797582092.1744037
+  "em": 1797582264.1330965
  }
 }
