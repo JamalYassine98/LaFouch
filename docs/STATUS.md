@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | revisão do gabarito da prova guardada pelo professor (dono: 'você é o gabarito') | work/esbocos/quais-fichas-servem/gabarito-revisto-prova.json |
 
 ## Fila
 

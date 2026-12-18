@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "revisão do gabarito da prova guardada pelo professor (dono: 'você é o gabarito')",
+ "arquivos": [
+  "work/esbocos/quais-fichas-servem/gabarito-revisto-prova.json"
+ ],
  "ultimas": [
   {
    "t": 1797627138.6756415,
@@ -44,17 +46,17 @@
    "r": "o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera"
   }
  ],
- "leu": 1797626298.0956597,
+ "leu": 1797627870.3294804,
  "bateria": {
-  "C": 427506,
+  "C": 441118,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 1550677,
-  "E": 14470,
-  "N": 29.3,
-  "F": 16,
-  "passos": 230,
+  "G": 1683713,
+  "E": 15150,
+  "N": 28.0,
+  "F": 14,
+  "passos": 239,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,8 +66,9 @@
    11,
    2,
    17,
-   22
+   22,
+   0
   ],
-  "em": 1797627138.7182078
+  "em": 1797627870.8931854
  }
 }
