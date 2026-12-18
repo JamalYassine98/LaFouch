@@ -1,2 +1,2 @@
-esboço MONTÁVEL pronto (vídeo Hoje × Proposta) — esperando o dono
-o quadro escreve a resposta dela no mesmo ritmo da pergunta e a segura o tempo de ler (work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora: quadro-no-mesmo-ritmo-*.mp4/.jpg/.patch)
+IMPLEMENTAR — APROVADO pelo dono 18/12 13:59 (v740 no Teste, a fazer)
+o quadro da Central escreve a resposta dela no mesmo ritmo da pergunta (work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora: mudanca-quadro-no-mesmo-ritmo.patch sobre a v739)
