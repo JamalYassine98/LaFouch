@@ -304,6 +304,7 @@
 - **stella-raciocinio** — FAZENDO (ESBOCO) — 1 prova ✓ · 2 pensar e conferir = exercício (ramo, esperando a nota da PC) · estudo automático APROVADO 07/12 (PC em passos pequenos + sobra do Groq) · 3 a ata ✓ no cérebro (tela na APP)
 - **stella-seis-robos** — APROVADO (ESBOCO) — dono 10/12 11:05: o plano dos seis robôs; o texto inteiro está na lista viva (docs/FALTA-APROVAR-15-11.md, 10/12/2026 11:05)
 - **stella-um-argus-so** — APROVADO (ESBOCO) — dono 10/12 08:51: UM Argus que vive no PC e na nuvem; PC ligado = mais forte, desligado = continua normal
+- **tirar-o-lora** — parte 1 FEITA 18/12 (a conversa sem LoRA; no PC o Intelecto está 'puro, sem LoRA' desde 11:13) — a parte 2 (a escola) espera o dono: work/esbocos/tirar-o-lora/ESTUDO.md
 - **titan-cambio** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titan-cerebro-nuvem** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **titulo-stella** — v699 publicado no Teste
