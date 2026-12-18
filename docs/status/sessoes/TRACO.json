@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar o último elo: como a resposta de quem pensa volta para ela e o que chega à mesa dela na vez seguinte (só leitura)",
+ "arquivos": [
+  "work/esbocos/a-duvida-dela/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797599961.9903147,
@@ -44,17 +46,17 @@
    "r": "Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo"
   }
  ],
- "leu": 1797599310.3888154,
+ "leu": 1797600457.2038243,
  "bateria": {
-  "C": 642584,
+  "C": 647716,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 5433879,
-  "E": 24320,
-  "N": 22.8,
+  "G": 5630015,
+  "E": 24577,
+  "N": 22.6,
   "F": 12,
-  "passos": 492,
+  "passos": 500,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +81,6 @@
    15,
    12
   ],
-  "em": 1797599962.0569117
+  "em": 1797600457.7660267
  }
 }

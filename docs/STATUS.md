@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar o último elo: como a resposta de quem pensa volta para ela e o que chega à mesa dela na vez seguinte (só leitura) | work/esbocos/a-duvida-dela/ESBOCO.md |
 
 ## Fila
 
