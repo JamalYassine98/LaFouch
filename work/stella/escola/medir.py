@@ -52,7 +52,7 @@ def mede(pasta=COLHEITA, guarda_pct=GUARDA, log=print):
         robo = 'argus' if x['oficio'] == casa.TODOS else x['oficio']
         for j in fora:
             r = aprende.pronta(robo, j.replace('{robo}', robo), conta=False)
-            k = 'nao_respondeu' if not r or not (r.get('resposta') or r.get('crua')) else 'certo' if r['licao'].get('assunto') == nome else 'errado'
+            k = 'nao_respondeu' if not r or not r.get('resposta') else 'certo' if r['licao'].get('assunto') == nome else 'errado'
             conta[k] += 1; por[(x.get('categoria'), x.get('lingua'))][k] += 1
             if k == 'errado' and len(erros) < 15: erros.append((j, nome, r['licao'].get('assunto')))
     n = sum(conta.values()) or 1

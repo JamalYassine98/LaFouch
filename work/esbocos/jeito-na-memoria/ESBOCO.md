@@ -42,3 +42,10 @@ As 29 lições `de: ficha` saem da memória (nuvem e cópia do PC); as originais
 A. Quando a memória NÃO sabe, o motor que pensa responde ao dono com a ficha de personalidade (`pede_stella._ficha`). Isso fica
    (alguém tem de falar quando a memória não sabe) ou a ideia "não passa pro Groq" vale aí também?
 B. A lição de "ensinar a programar": volta só para clientes, ou fica aposentada?
+
+## FEITO no código (TRACO 18/12, ordem do dono: "aplique as correções no código")
+- Saíram `vigia.no_jeito`, `aprende.no_jeito`, `aprende._crua`, o retorno `crua`/`texto_cru` da `pronta` e o `de_colhida` do mapa: a colhida é
+  peça como as outras (o Intelecto monta; sem ele, o sorteio). Backup: ramo `backup-2026-12-18-antes-ligacoes-soltas`.
+- A reclamação desfaz a lição que o CASO guardou (`caso['licao']`, `aprende.desaprende(robo, caso)`), não a lembrança do programa.
+- A limpeza das 29: `limpa_reescritas.py` (roda no PC, depois da cópia).
+- A pergunta A (a personalidade no motor que pensa) continua do dono; a B saiu (dono: é o limite de antes; as regras ficam para depois).

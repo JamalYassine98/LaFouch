@@ -202,24 +202,6 @@ def _ultima_do_intelecto():
     except Exception as e: return 'sem o intelecto (%s)' % type(e).__name__
 
 
-def no_jeito(ap, robo, texto, pr, log=print):
-    """A FICHA ÚNICA (0b, dono 14/12 14:00): a memória achou uma resposta COLHIDA PARA TODOS que este robô ainda não disse no jeito dele —
-    o motor a reescreve UMA vez com a ficha de personalidade dele (casa.personalidade) e ela vira lição dele (aprende.no_jeito): daí em
-    diante sai da memória, sem motor. Sem motor agora = None (a pergunta segue o caminho de sempre: o cérebro pensa)."""
-    sys.path.insert(0, casa.cerebro()); import escada
-    q = ('QUEM VOCÊ É (a sua ficha de personalidade):\n%s\n\nA memória tem esta resposta, escrita para TODOS os robôs: "%s". Diga a MESMA '
-         'ideia no SEU jeito, para quem fala com você (até 2 frases curtas, na mesma língua dela). Responda SÓ com JSON: {"resposta": "…"}.'
-         '\n\nA frase a que ela responde: "%s"' % (casa.personalidade(robo), pr['texto_cru'], texto[:300]))
-    try:
-        r = escada.soma(q, aceita=lambda j: isinstance(j.get('resposta'), str) and j['resposta'].strip(), prazo=30)
-        j = r.get('resposta') or {}
-        if not j.get('resposta'): return None
-        ap.no_jeito(robo, pr['crua'], j['resposta'])
-        log('a ficha única: a resposta colhida "%s" agora é do %s no jeito dele (%s)' % (pr['texto_cru'][:60], robo, r.get('degrau')))
-        return {'resposta': j['resposta'].strip(), 'licao': pr['crua']}
-    except Exception as e: log('a ficha única (segue para o cérebro): %s' % str(e)[:160]); return None
-
-
 def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), foto_de='dono', maos_de=None):
     """A ESCADA ESCOLHE O MOTOR DE PENSAR (parte 2; o fluxograma confirmado 13/12 14:16), DEPOIS DA MEMÓRIA (o atende só chega aqui quando
     ela não sabia — o circuito: comunica → guarda → escada) e IGUAL NOS DOIS LUGARES (dono 13/12 23:15: "as capacidades deviam ser atreladas
@@ -323,9 +305,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto); hes = ap.hesitou(QUEM.lower())   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
-            if pr and pr.get('crua'): pr = no_jeito(ap, QUEM.lower(), texto, pr, log)   # a ficha única: a colhida de todos sai no jeito dele (uma vez)
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
-                                                              'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
+                                                              'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')
         mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
@@ -371,7 +352,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(QUEM.lower(), texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'))   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém'
+                ap.caso(QUEM.lower(), texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'))   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém'
                 nova = ap.aprende_do_uso(QUEM.lower(), texto)   # respondi igual em 3 ocasiões e o dono não reclamou: da próxima vez sai da memória
                 if nova and nova.get('estado') == 'pendente':   # um fato que repeti: não guardo sozinho, pergunto (o silêncio não é aprovação)
                     diz('Senhor, a "%s" já respondi %d vezes "%s". Guardo essa resposta na memória? (sim ou não)' % (nova['pergunta'][:80], ap.APRENDE_EM, nova['resposta'][:200]))
