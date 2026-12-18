@@ -178,7 +178,7 @@ def derruba():
     for d in sorted(D, key=lambda d: d['nota']):
         diz('\n#%d · cliente: %s\n   A CERTA (nota %.4f · régua %.4f · %dº lugar das 6 · o par tem %d de %d tokens): %s' % (d['pergunta'], d['fala'], d['nota'], d['regua'], d['lugar'], d['tokens'], LETRAS, d['certa']))
         for o in d['outras']: diz('      %.4f  %s' % (o['nota'], o['ficha'][:150]))
-    json.dump(D, open(os.path.join(sai, 'derruba.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('\nguardado na ESCOLA: %s' % os.path.join(sai, 'derruba.json'))
+    json.dump({'derrubadas': D, 'reguas': rg, 'gabarito': g, 'ela': ela, 'notas': S}, open(os.path.join(sai, 'derruba.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('\nguardado na ESCOLA, com as notas das 1.000: %s' % os.path.join(sai, 'derruba.json'))
 
 
 if __name__ == '__main__':
