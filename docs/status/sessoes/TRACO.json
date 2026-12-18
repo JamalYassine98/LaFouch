@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "teste pequeno do B no PC: a certeza dela e o estado de dentro saem do servidor? (só leitura)",
- "arquivos": [
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797589671.803577,
+   "r": "Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono"
+  },
   {
    "t": 1797586922.0427563,
    "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
@@ -40,31 +42,28 @@
   {
    "t": 1797583739.4008737,
    "r": "Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2"
-  },
-  {
-   "t": 1797582092.1640344,
-   "r": "Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido."
   }
  ],
  "leu": 1797589349.9122045,
  "bateria": {
-  "C": 252574,
+  "C": 265354,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 208229,
-  "E": 4820,
-  "N": 115.2,
-  "F": 14,
-  "passos": 127,
+  "G": 261178,
+  "E": 5459,
+  "N": 101.7,
+  "F": 13,
+  "passos": 137,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    19,
    10,
    5,
-   20
+   20,
+   10
   ],
-  "em": 1797589350.4665916
+  "em": 1797589671.8252318
  }
 }
