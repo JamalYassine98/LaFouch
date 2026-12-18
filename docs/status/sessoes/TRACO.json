@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o print: confirmar no código os três problemas do dono (fichas misturadas dono×cliente · as mãos · o pedido), só leitura",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797592724.061723,
@@ -44,17 +46,17 @@
    "r": "Respondeu ao dono a leitura do juiz (ordena bem, a nota é o fraco); nada mexido"
   }
  ],
- "leu": 1797591905.5065253,
+ "leu": 1797593296.5187953,
  "bateria": {
-  "C": 336274,
+  "C": 342673,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 905119,
-  "E": 9005,
-  "N": 61.6,
+  "G": 960400,
+  "E": 9325,
+  "N": 59.5,
   "F": 18,
-  "passos": 221,
+  "passos": 227,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +68,6 @@
    28,
    31
   ],
-  "em": 1797592724.091948
+  "em": 1797593297.0411453
  }
 }

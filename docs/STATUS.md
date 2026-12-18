@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o print: confirmar no código os três problemas do dono (fichas misturadas dono×cliente · as mãos · o pedido), só leitura | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
