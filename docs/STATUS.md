@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | implementar: ela volta a dizer a dúvida (a certeza pedida e lida no Intelecto maior; na dúvida a frase sobe) — dono 18/12: Sim | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/escola/mede_dentro.py |
 
 ## Fila
 
