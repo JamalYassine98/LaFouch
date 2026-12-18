@@ -808,6 +808,9 @@
 - [ideia] proposta (18/12/2026 07:47 · traco) “Pode me dizer de forma simples qual deu melhor resultado?”
 - [aprovada] decisão (18/12/2026 07:49 · traco) “Vamos testar o B antes, e enquanto tiver rodando no PC, vamos elaborar este problema do print”
 - [ideia] correção (18/12/2026 07:58 · traco) “Primeiro pq continua ligado ao lado dela? (o Intelecto da conversa na placa enquanto o estudo do B roda)”
+- [aprovada] decisão (18/12/2026 08:03 · traco) “Tira o intelecto então e coloca no processador, memória (enquanto o estudo do B roda no PC; antes: "Primeiro - me mostre a divisão da placa que ta no limite")”
+- [ideia] proposta (18/12/2026 08:04 · traco) “Primeiro - me mostre a divisão da placa que ta no limite”
+- [aprovada] decisão (18/12/2026 08:04 · traco) “Tira o intelecto então e coloca no processador, memória, sua opção 1”
 
 ## o Argus recusa por regra o que não sabe fazer (o print do Google Flow)
 - [ideia] proposta (18/12/2026 07:49 · traco) “(print da conversa com o Argus, 18/12 07:34–07:35, mandado pelo dono à TRACO: "vamos elaborar este problema do print") Dono: "Eu quero fazer novas animações, você consegue abrir o google flow e mostrar em um dos seus olhos?" · Argus: "Não ensino código. Se precisar de ajuda com produto ou pedido, basta dizer." · Dono: "Como assim não ensina o código??" · Argus: "Anotei o meu erro, senhor. Lição para o senhor aprovar: \"Quando o dono pedir algo que eu não sei fazer agora (ex.: abrir o Google Flow), não recuse por regra; diga o que consigo fazer e ofereça o caminho possível.\" — diga \"Argus, aprova\" ou \"Argus, recusa\". Entendido. Onde o senhor tem dúvida?"”
