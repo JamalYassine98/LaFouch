@@ -61,3 +61,15 @@ O Intelecto da conversa saiu da placa durante a medida e voltou sozinho às 13:0
 c) Treinar o topo com ESSE estado (as 2.000 lições) e medir na prova guardada das 300: tem de passar dos 270 (ela pura + a dúvida).
    Ler o estado das 2.300 perguntas leva ~2 h (≈3 s cada: a resposta dela + o estado), com o Intelecto fora da placa enquanto roda.
 d) O tempo a mais por frase na conversa de verdade (medido à parte: 0,7 s).
+
+## O TOPO DA CONVERSA — TREINADO E MEDIDO (18/12 15:20, no PC; pedido traco-1218-topo-3; escola/mede_dentro.py treina_topo)
+- Lido o estado de dentro do Intelecto da conversa (o .gguf no llama-server, com `--embeddings --pooling last`): 2.300 × 2.560; 3,3 s por pergunta.
+- Nas 2.000 lições ela acertou 1.691. O topo (força 0,1) diz certo/errado igual ao gabarito em 1.819 de 2.000 (julgadas por quem não as estudou).
+- As réguas, escolhidas nas lições: o topo sozinho 0,42 · junto com a dúvida 0,15.
+- **A PROVA GUARDADA (300, nunca estudadas):** ela pura **260** · ela + a dúvida **273** · ela + o topo **280** · ela + a dúvida + o topo **275**.
+  A dúvida + o topo, em cima dela pura: derrubou 4 certas, consertou 19 erradas. A TRAVA (não ficar abaixo de ela + a dúvida): **PASSOU**.
+- O que chama a atenção: o topo SOZINHO (280) foi melhor que os dois juntos (275) — nas lições também (1.801 × 1.792). A dúvida de hoje (a
+  certeza do número) atrapalha um pouco o topo; o topo, sozinho, faz o papel dela e melhor.
+- O topo está na ESCOLA (`escola/intelecto/juiz/topo-conversa.pt`, 43 KB; as notas em `topo-conversa-notas.json`). NÃO está no cérebro.
+- NÃO medido: as 14 candidatas e o texto das fichas da conversa (o treino usou o formato da escola, 6 candidatas); o espanhol; o tempo a
+  mais por frase na conversa; uma segunda prova guardada (300 é pouco: a diferença 273 → 280 são 7 perguntas).

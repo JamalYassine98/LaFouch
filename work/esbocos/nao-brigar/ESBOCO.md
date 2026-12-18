@@ -42,3 +42,6 @@ e a leitura — e a leitura rápida da memória foi o que deu trabalho para acer
 
 ## A decisão do dono
 A (pela vez) ou B (cada um no seu)?
+
+## DECISÃO DO DONO — 18/12 15:27: "Então A" (pela vez)
+Fica a A. Ainda é elaboração (ele pediu "SOMENTE ELABORAR"): implementar espera a palavra dele e as medidas da lista acima.
