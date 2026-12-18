@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o treino do topo conta à Central o que ela faz (ao vivo)",
- "arquivos": [
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797611170.6178076,
+   "r": "o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)"
+  },
   {
    "t": 1797610639.8115246,
    "r": "juiz por dentro: o treino do topo está rodando no PC (pedido traco-1218-topo, ~2,5 h); o ensaio com 12 rodou inteiro"
@@ -40,23 +42,19 @@
   {
    "t": 1797606238.241197,
    "r": "ligações soltas: 1·2·3·8·9·14 consertadas no código e provadas; as 29 reescritas saíram da memória (com cópia); falta o Estuda (10–13), 4, 6 e 7"
-  },
-  {
-   "t": 1797605158.102588,
-   "r": "circuito com as 14 ligações soltas marcadas (work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png)"
   }
  ],
  "leu": 1797610234.5190647,
  "bateria": {
-  "C": 605643,
+  "C": 608958,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 3408118,
-  "E": 22285,
-  "N": 21.4,
-  "F": 16,
-  "passos": 312,
+  "G": 3497871,
+  "E": 22451,
+  "N": 21.3,
+  "F": 15,
+  "passos": 316,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +67,9 @@
    0,
    12,
    13,
-   11
+   11,
+   4
   ],
-  "em": 1797611003.2697847
+  "em": 1797611170.692977
  }
 }
