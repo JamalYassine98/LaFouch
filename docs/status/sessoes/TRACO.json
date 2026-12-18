@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: quais fichas servem (a frase pode tocar mais de uma) — só estudo",
- "arquivos": [
-  "work/esbocos/quais-fichas-servem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797624661.259083,
+   "r": "esboço quais-fichas-servem (só elaboração)"
+  },
   {
    "t": 1797620258.1840444,
    "r": "circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)"
@@ -40,31 +42,28 @@
   {
    "t": 1797613156.2913294,
    "r": "vídeo da proposta do quadro refeito: só a tela do celular"
-  },
-  {
-   "t": 1797613123.8451457,
-   "r": "vídeo só da proposta do quadro enviado ao dono"
   }
  ],
  "leu": 1797624618.3538144,
  "bateria": {
-  "C": 347432,
+  "C": 349807,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 832074,
-  "E": 10466,
-  "N": 40.5,
-  "F": 18,
-  "passos": 173,
+  "G": 853244,
+  "E": 10585,
+  "N": 40.0,
+  "F": 15,
+  "passos": 175,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    20,
    1,
    40,
-   11
+   11,
+   2
   ],
-  "em": 1797624618.7180915
+  "em": 1797624661.2886815
  }
 }
