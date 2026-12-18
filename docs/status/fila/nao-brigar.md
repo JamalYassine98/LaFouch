@@ -1,2 +1,2 @@
-ESCOLHIDO A pelo dono 18/12 15:27 — só elaboração, falta medir e o 'implementar'
-dois gravando a mesma memória: pela vez, com o carimbo que já existe — work/esbocos/nao-brigar/ESBOCO.md
+FEITO 18/12 a porta (guarda.muda) e o Estuda por ela; conferido na nuvem de verdade — faltam os outros que gravam o caderno inteiro
+dois gravando a mesma memória, pela vez — work/esbocos/nao-brigar/ESBOCO.md
