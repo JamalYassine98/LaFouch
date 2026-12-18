@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "tirar o LoRA do código e da conversa (dono 18/12): primeiro o estudo de tudo o que ele toca e o backup",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py",
-  "work/stella/escola/lora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797603189.960605,
+   "r": "Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono"
+  },
   {
    "t": 1797602756.0030649,
    "r": "Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono"
@@ -42,23 +42,19 @@
   {
    "t": 1797597968.2215028,
    "r": "Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono"
-  },
-  {
-   "t": 1797597899.2593832,
-   "r": "Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)"
   }
  ],
  "leu": 1797602899.7739587,
  "bateria": {
-  "C": 737992,
+  "C": 771303,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 7392888,
-  "E": 29091,
-  "N": 19.1,
-  "F": 11,
-  "passos": 565,
+  "G": 8146497,
+  "E": 30756,
+  "N": 18.0,
+  "F": 12,
+  "passos": 590,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -86,8 +82,9 @@
    8,
    6,
    3,
-   11
+   11,
+   25
   ],
-  "em": 1797602900.4552162
+  "em": 1797603190.027217
  }
 }
