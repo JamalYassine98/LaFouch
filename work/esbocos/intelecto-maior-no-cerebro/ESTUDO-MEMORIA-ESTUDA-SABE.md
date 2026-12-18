@@ -323,3 +323,19 @@ quem chama a memória (`central/vigia.py` 320–340; a busca em todo o `work/ste
 O defeito não é uma ficha fora do lugar: é que **"quem está falando" não existe como coisa na conversa** — existe só como etiqueta na ficha e
 como um parâmetro que ninguém passa. O princípio do dono (o dono tem acesso a tudo; o cliente, a uma parte com as limitações) precisa de um
 lugar só onde se diz quem fala, e de cada peça da memória obedecer a esse lugar. Nenhuma proposta nova aqui: primeiro o dono confere o estudo.
+
+## COMO O SISTEMA SABE HOJE QUEM É O DONO (TRACO 18/12 ~09:20 · só leitura)
+**Palavras do dono:** "o quem está falando precisa ser seguro" · "EU sou o dono. Mas temos que ver uma forma SEGURA para eu mostrar que sou o
+dono" · "Se algum cliente conseguir se passar por dono pode destruir tudo."
+**LIDO:** `firestore.rules` (dono(), cracha(), sessao(), digitalOk(), stellaPedidos, o cabeçalho) · `functions/stella.js` (inteiro) ·
+`functions/stellamesa.js` (o começo: decide) · os nomes das portas da segurança em `functions/index.js`/`seg.js`/`aplica.js`.
+**NÃO LIDO:** o lado do app (src/: como a digital é pedida e quando), a porta das sessões, como a VOZ chega, `ponte_stella.py` por inteiro.
+- **A porta da nuvem já é segura e tem uma regra escrita:** "Quem fala vem do LOGIN, nunca do que está escrito." O dono = UMA conta
+  (o uid e o e-mail fixos nas regras). Só ela (ou uma sessão com crachá) cria um pedido a um robô (`stellaPedidos`, `de: dono | sessao`);
+  os robôs entram com crachá do servidor (12 h); a mesa e as mensagens só o servidor grava.
+- **Já existe a prova forte:** a DIGITAL do dono (passkey), conferida pelo servidor, que vale 5 minutos — exigida hoje só nas 5 ações que
+  mexem na loja (preço, cupom, publicar, dinheiro, apagar). Existem também a entrada por passkey, o Google Authenticator e a lista de aparelhos.
+- **Onde a segurança acaba:** (a) passada a porta, a informação se perde — o PC atende todo pedido como "o dono" e a memória nem recebe o
+  `de`; (b) há um nível só: a conta logada = dono para TUDO que é conversa — ensinar ("aprende:", "fato:"), aprovar lição, aposentar uma
+  resposta reclamando, mandar trabalho às sessões — nada disso pede a digital; quem estiver com o celular aberto na mão é o dono;
+  (c) não existe identidade de cliente (o padrão é dono); (d) a sessão (`de: sessao`) parece ser atendida como dono — não conferido.
