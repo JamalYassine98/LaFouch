@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | IMPLEMENTAR v740: o quadro da Central escreve a resposta no mesmo ritmo (app, ramo app/atualiza-ao-vivo) + o treino conta o nome do livro | work/stella/escola/mede_dentro.py |
 
 ## Fila
 

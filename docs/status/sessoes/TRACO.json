@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "IMPLEMENTAR v740: o quadro da Central escreve a resposta no mesmo ritmo (app, ramo app/atualiza-ao-vivo) + o treino conta o nome do livro",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797613251.429185,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797613223.5392313,
  "bateria": {
-  "C": 723387,
+  "C": 732053,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 5758551,
-  "E": 28172,
-  "N": 16.9,
+  "G": 6014419,
+  "E": 28606,
+  "N": 16.7,
   "F": 12,
-  "passos": 405,
+  "passos": 414,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +79,6 @@
    0,
    2
   ],
-  "em": 1797613251.502393
+  "em": 1797613308.156461
  }
 }
