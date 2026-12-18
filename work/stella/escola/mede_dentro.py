@@ -257,7 +257,7 @@ def treina_topo(n=None):
         while isinstance(x[0], list): x = x[-1]
         return (str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'), (fn[0] if fn else None), torch.tensor(x, dtype=torch.float32), f
     t0 = time.time(); k0 = len(G['ela']); falhas = 0
-    import ao_vivo; vivo = ao_vivo.Aula('situacao', 'O juiz por dentro: qual é a situação', len(Q), diz, faz='prova'); vivo.e['feitas'] = k0   # QUEM FAZ DIZ O QUE FAZ (dono 17/12): a Central mostra, pergunta a pergunta
+    import ao_vivo; vivo = ao_vivo.Aula('situacao', 'O juiz por dentro: qual é a situação', len(Q), diz, faz='prova'); vivo.e['feitas'] = k0; vivo.e['certas'] = sum(G['ela'][i] == Q[i][1] for i in range(k0))   # a Central mostra, pergunta a pergunta (o detalhe; o começo e o fim são de quem liga) — retomando, a conta dos acertos também retoma (18/12: recomeçava do zero e a tela mostrava erros que não houve)
     def conta(passo, *a):   # contar nunca atrapalha o estudo
         try: passo(*a)
         except Exception: pass

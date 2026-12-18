@@ -126,10 +126,23 @@ def _fecha(pid, e, estado=None):
     reg = os.path.join(e['CX'], 'estudos', 'registro.jsonl'); os.makedirs(os.path.dirname(reg), exist_ok=True)
     with open(reg, 'a', encoding='utf-8') as f:
         f.write(json.dumps({k: info.get(k) for k in ('id', 'quem', 'porque', 'script', 'commit', 'comeco', 'fim', 'minutos', 'estado')}, ensure_ascii=False) + '\n')
-    _conta_o_fim()
+    conta_o_fim()
 
 
-def _conta_o_fim():
+def conta_o_comeco(materia, nome, faz=None, total=0):
+    """TODO ESTUDO QUE COMEÇA diz à tela o que é (dono 18/12, com um treino rodando e a Central em "tempo livre": "pq não vejo ela estudando?" ·
+    "pq não é automático?"): QUEM LIGA conta — no mesmo lugar do fim (conta_o_fim) e pela mesma peça da escola (ao_vivo.Aula: o passo 0).
+    O programa do estudo não precisa lembrar de nada; se tiver perguntas, acrescenta o detalhe depois. faz = uma linha da tabela da tela
+    (ao_vivo.FAZ); sem ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem."""
+    def vai():
+        try:
+            sys.path.insert(0, casa.escola()); import ao_vivo
+            a = ao_vivo.Aula(materia, nome, total, faz=faz if faz in ao_vivo.FAZ else 'treino'); a.passo(0); a.fila.put(None)
+        except Exception: pass
+    threading.Thread(target=vai, daemon=True).start()
+
+
+def conta_o_fim():
     """TODO ESTUDO QUE TERMINA — pronto, parado ou caído — diz à tela que acabou (dono 17/12 00:48: "quando a aula é parada ela devia
     justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
     o plantão não espera a nuvem."""
@@ -171,6 +184,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
                  'placa': pl and {'nome': pl[0], 'memoria_usada_mib': pl[2], 'memoria_total_mib': pl[3]}})
     info.pop('motivo', None)
     _RODANDO[pid] = {'proc': pr, 'log': log, 'info': info, 'CX': CX, 'marca': cam(cop)}
+    conta_o_comeco(str(d.get('materia')), str(d.get('nome') or d.get('porque') or '%s %s' % (os.path.basename(script), ' '.join(args))), d.get('faz'))   # a Central mostra TODO estudo que começa: o nome e o que ela faz vêm do pedido
     _grava(CX, pid, {k: v for k, v in info.items() if not k.startswith('_')})
     shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq)))
     if win:   # prioridade baixa no Windows: o dono usando o PC não sente o estudo
@@ -225,4 +239,4 @@ def arruma(CX, pasta=COPIAS):
         try: v = json.load(open(j, encoding='utf-8'))
         except Exception: continue
         if v.get('estado') == 'rodando' and v.get('id') not in _RODANDO:
-            v.update({'estado': 'erro', 'motivo': 'o plantão religou no meio do estudo', 'fim': _agora()}); _grava(CX, v['id'], v); _conta_o_fim()
+            v.update({'estado': 'erro', 'motivo': 'o plantão religou no meio do estudo', 'fim': _agora()}); _grava(CX, v['id'], v); conta_o_fim()

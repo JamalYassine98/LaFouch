@@ -454,7 +454,8 @@ def estudo_sozinho(log=print, passo=None, cada=60):
     sys.path.insert(0, casa.cerebro()); import dono
     if passo is None: import ciclo; passo = ciclo.passo
     def volta():
-        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada)
+        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada,   # e quem liga conta à Central: o Estuda começou · parou (o mesmo lugar dos estudos pedidos)
+                       conta=lambda fase: E.conta_o_comeco('estuda', 'O que ela não soube responder', 'aula') if fase == 'comeco' else E.conta_o_fim())
         except Exception as e: r = {'agiu': True, 'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
         if not r.get('agiu'): return
         r = {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()} | {'em': time.strftime('%Y-%m-%d %H:%M:%S')}

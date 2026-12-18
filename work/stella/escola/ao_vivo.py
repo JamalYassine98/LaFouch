@@ -5,6 +5,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, f, r, g, c, em}.
 # UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
 # (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
+# O COMEÇO E O FIM SÃO DE QUEM LIGA (dono 18/12: "pq não é automático?"): o plantão conta que um estudo começou (central/estuda.conta_o_comeco) e que
+# acabou (conta_o_fim) — TODO estudo aparece, sem o programa dele lembrar de nada; o programa que tem perguntas só acrescenta o detalhe (Aula).
 # O último passo fica também no PC (AGORA, abaixo): o plantão, que não lê a nuvem, diz o FIM do que parou ou caiu (fecha).
 #   f = a fala da pergunta · r = o que ela escreveu · g = o certo · c = acertou? — o GABARITO diz o que conta: r e g são os campos dele.
 # Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
@@ -12,6 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import glob, json, os, queue, re, threading, time, urllib.request
 
 LUGAR = 'escola/agora'
+FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
 # O BOLETIM (dono 17/12 17:26–17:44, aprovado: "no final de todo o estudo o boletim"): escola/boletim = [{n: a matéria, v: a nota}]. Não é um
 # caderno novo: é a LEITURA do que a escola já guarda — as matérias são as PASTAS dela (escola/intelecto/base/<matéria>/, cada uma com o seu
 # MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
@@ -76,7 +79,7 @@ def boletim(pasta=None, aulas=None):
 
 
 def conta_boletim(log=print, poe=_poe):
-    """o estudo acabou: o boletim vai ao app (o plantão chama junto com o fim — central/estuda._conta_o_fim)"""
+    """o estudo acabou: o boletim vai ao app (o plantão chama junto com o fim — central/estuda.conta_o_fim)"""
     try: B = boletim(); poe(BOLETIM, B); return B
     except Exception as x: log('ao vivo: não consegui contar o boletim ao app (%s)' % str(x)[:120]); return None
 

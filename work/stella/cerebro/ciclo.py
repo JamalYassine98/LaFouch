@@ -205,10 +205,11 @@ def tem_fila():
 _DISSE = [None]                       # o último motivo de NÃO estudar que foi ao registro (só vai de novo quando muda)
 
 
-def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, fazer=None, forca=False):
+def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, fazer=None, forca=False, conta=lambda fase: None):
     """O ESTUDO, QUANDO DÁ (o plantão olha de minuto em minuto, uma volta de cada vez): há item na fila, o dono parou, a placa está livre
     e o plano da semana está livre (estudo.aberto) — então estuda algumas rodadas e, continuando a dar, a volta seguinte segue dali (sem esperar 30 min entre elas).
-    'agiu' = estudou, ou o motivo de não estudar MUDOU (o registro não repete a mesma espera a cada minuto). forca = a prova."""
+    'agiu' = estudou, ou o motivo de não estudar MUDOU (o registro não repete a mesma espera a cada minuto). forca = a prova.
+    conta('comeco' | 'fim') = quem liga (o plantão) conta à Central que ela começou e parou de estudar a lista — só quando estuda de verdade."""
     agora = agora or time.time(); feito = {'agiu': False}
     def nao(m):
         feito['estudo'] = m; feito['agiu'] = bool(forca) or m != _DISSE[0]; _DISSE[0] = m; return feito
@@ -216,5 +217,7 @@ def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, f
     if not tem_fila(): return nao('a fila do estudo está vazia')
     pode, motivo = estudo.aberto()
     if not pode: return nao(motivo)   # a sessão de estudo é do Claude, só pelo plano da semana (18/12): cheio, espera
-    r = estudo.estuda(fazer or estudo.faz, agora, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS)
+    conta('comeco')
+    try: r = estudo.estuda(fazer or estudo.faz, agora, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS)
+    finally: conta('fim')
     feito['agiu'] = True; feito['estudo'] = r['fim']; _DISSE[0] = None; return feito

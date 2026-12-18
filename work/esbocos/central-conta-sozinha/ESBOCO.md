@@ -36,3 +36,17 @@ Metade no lugar certo (o fim: quem liga avisa) e metade espalhada (o começo: ca
 ## Não sei ainda
 - Como a tela mostra um estudo com total 0 (sem perguntas): o código do app não está neste ramo; conferir no celular do dono, na mesa.
 - Se o treino automático do Intelecto precisa de um nome melhor no pedido que o ciclo põe (ciclo.py:134).
+
+## FEITO (TRACO 18/12, dono: "Cara pq não é automático? Você dificulta atoa")
+- `central/estuda.conta_o_comeco(matéria, nome, faz)`: quem liga conta o começo, pela mesma `ao_vivo.Aula` (o passo 0); `estuda.comeca` chama
+  para TODO estudo pedido (o nome e o faz vêm do pedido: `dados.nome`, `dados.faz`; sem eles, o porquê do pedido e 'treino').
+- O Estuda: `ciclo.passo(conta=…)` avisa 'comeco' e 'fim' só quando estuda de verdade; o plantão passa o mesmo `conta_o_comeco` / `conta_o_fim`.
+- `ao_vivo.FAZ`: as linhas da tabela da tela, num lugar só. `_conta_o_fim` virou `conta_o_fim` (o plantão também usa).
+- Provas: estuda 19/19 (o estudo calado aparece e some) · plantao 153 com as 2 falhas antigas (o Estuda que estuda aparece; o que só espera não) · ciclo 22/22.
+- Vale no PC quando o plantão pegar o código novo (ele espera o treino do topo acabar). NÃO visto no celular do dono ainda.
+- No treino do topo, retomar zerava os acertos na tela (18/12 13:33: "Erros 130 · Nota 55" com ela acertando 84%): consertado para a próxima retomada.
+
+## PEDIDO NOVO DO DONO (18/12 13:33, vendo a prova na Central) — É TELA: esboço próprio, depois a sessão do APP
+"Se ela ta fazendo prova pq não aparece as respostas que ela da e a pergunta/resposta que ela deu? Eu acho que ficaria massa também"
+Os dados JÁ chegam ao app em cada pergunta (escola/agora: f = a pergunta · r = o que ela escreveu · g = o certo · c = acertou?). Na prova o
+quadro escreve só a pergunta. Falta a tela mostrar a resposta dela (e o certo/errado).

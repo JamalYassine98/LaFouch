@@ -511,14 +511,15 @@ cotas.usar(cotas.CadernoMemoria()); cotas.poe_plano('max', 12, 10)
 ciclo.memoria_do_dia = lambda agora=None: 'a prova não resume o dia'
 import escada; escada.plano_livre = lambda *a, **k: True   # o plano da semana (de mentira): livre
 PL.E.placa = lambda: None   # a placa de mentira: livre (a de verdade nunca é lida pela prova)
+CONTOU = []; PL.E.conta_o_comeco = lambda *a, **k: CONTOU.append('comeco'); PL.E.conta_o_fim = lambda: CONTOU.append('fim')   # a Central de mentira: o que o plantão conta
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); FEZ = []; VIU = {}
 def passo(**k):   # o ciclo DE VERDADE, de noite, com o que o plantão passou; guarda o que o plantão deu
     VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), passou=sorted(k))
     return ciclo.passo(NOITE, fazer=lambda it: FEZ.append(estudo.uso(it)) or {'estado': 'feito'}, forca=True, **k)
 def volta():
-    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear(); VIU.clear(); LOG = []
+    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear(); VIU.clear(); CONTOU.clear(); LOG = []
     t = PL.estudo_sozinho(LOG.append, passo, cada=0); t.join(30)
-    return {'fez': list(FEZ), 'viu': dict(VIU), 'log': LOG, 'ciclo': json.load(open(os.path.join(PL.CX, 'ciclo.json')))}
+    return {'fez': list(FEZ), 'viu': dict(VIU), 'log': LOG, 'ciclo': json.load(open(os.path.join(PL.CX, 'ciclo.json'))), 'contou': list(CONTOU)}
 R = {}
 dono.falou(PL.CX, 'mesa'); R['dono'] = volta()
 json.dump({'em': time.time() - 31 * 60, 'onde': 'mesa'}, open(os.path.join(PL.CX, 'dono.json'), 'w'))
@@ -540,7 +541,8 @@ print(json.dumps(R, default=str))
     caso('24 o ciclo respeita a PLACA OCUPADA (o gesto rodando agora)', esp(R24.get('placa_gesto')))
     caso('24 tudo livre e o plano da semana livre: ESTUDA sem pedir licença (18/12: a trava do sim saiu; a sessão de estudo é do Claude, só pelo plano)', bool(R24.get('livre')) and R24['livre']['fez'] == ['estudo difícil'])
     caso('24 a volta vai ao log do plantão e a <caixa>/ciclo.json', bool(R24.get('livre')) and any('ciclo do cérebro' in l for l in R24['livre']['log']) and R24['livre']['ciclo'].get('agiu') is True)
-    caso('24 o plantão passa ao ciclo só o dono e a placa (as pendências e a sobra das cotas saíram)', bool(R24.get('livre')) and R24['livre']['viu']['passou'] == ['dono_ocupado', 'placa_ocupada'])
+    caso('24 o plantão passa ao ciclo o dono, a placa e o contar à Central (as pendências e a sobra das cotas saíram)', bool(R24.get('livre')) and R24['livre']['viu']['passou'] == ['conta', 'dono_ocupado', 'placa_ocupada'])
+    caso('24 QUEM LIGA CONTA À CENTRAL (18/12): o Estuda que estuda de verdade aparece (começo e fim); o que só esperou não conta nada', bool(R24.get('livre')) and R24['livre']['contou'] == ['comeco', 'fim'] and R24['dono']['contou'] == [])
     caso('24 no máximo uma olhada por minuto', R24.get('de_minuto') is True)
 
 # 30 · ONDE O INTELECTO MAIOR RODA (dono 17/12 07:20–07:25: fora da placa quando ela estuda, volta quando para; antes, 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta

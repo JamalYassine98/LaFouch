@@ -52,7 +52,15 @@ for nome, script, commit in (('src/ recusado', 'src/x.py', C1), ('".." recusado'
     ok(nome, r == 'erro' and estado(pid)['estado'] == 'erro' and estado(pid).get('motivo') and not os.path.exists(os.path.join(CX, 'pedidos', pid + '.json')))
 
 # 2 · o caminho inteiro: roda na cópia do commit, os args e a pasta dos dados chegam, .log ao vivo, .json pronto, registro
-r = E.comeca(CX, pede('a', 'work/e/oi.py', ['1']), PY, PROJ, COP)
+# QUEM LIGA CONTA À CENTRAL (18/12): a escola de mentira anota o que o plantão conta — o programa oi.py não conta nada
+sys.path.insert(0, os.path.join(R, 'escola')); import ao_vivo; CONTOU = []
+class _Aula:
+    def __init__(s, materia, nome, total, log=print, grava=None, faz='aula'): s.x = (materia, nome, total, faz); s.fila = s
+    def passo(s, n): CONTOU.append(('comeco',) + s.x)
+    def put(s, v): pass
+ao_vivo.Aula = _Aula; ao_vivo.fecha = lambda *a, **k: CONTOU.append(('fim',)); ao_vivo.conta_boletim = lambda *a, **k: None
+r = E.comeca(CX, pede('a', 'work/e/oi.py', ['1']), PY, PROJ, COP); time.sleep(0.5)
+ok('TODO estudo que começa aparece na Central sozinho (o programa não conta nada): a matéria, o nome e o que ela faz', CONTOU == [('comeco', 'voz', 'oi.py 1', 0, 'treino')])
 ok('começa: rodando', r == 'rodando' and estado('a')['estado'] == 'rodando' and estado('a')['commit'] == C1)
 ok('roda na cópia dos estudos (não no projeto)', os.path.isfile(os.path.join(COP, C1[:12], 'work', 'e', 'oi.py')))
 # 3 · um por vez: o segundo espera na caixa
@@ -80,6 +88,7 @@ ok('"Stella, para os estudos" é a ordem; "para de falar" não', bool(E.PARA_ORD
 p = E.pede_parar(CX); ok('o pedido de parar vai para a caixa', json.load(open(os.path.join(CX, 'pedidos', p + '.json')))['acao'] == 'para_estudos')
 # 7 · religou no meio: o que ficou "rodando" vira erro com o motivo
 json.dump({'id': 'orfao', 'estado': 'rodando'}, open(os.path.join(CX, 'resultados', 'orfao.json'), 'w'))
+time.sleep(0.5); ok('e todo estudo que termina some da Central (o fim contado por quem liga)', ('fim',) in CONTOU and CONTOU[0][0] == 'comeco')
 E.arruma(CX, COP); ok('plantão religado: o estudo órfão conta por quê', estado('orfao')['estado'] == 'erro' and 'religou' in estado('orfao')['motivo'])
 
 for d in glob.glob(os.path.join(COP, '*')): g('-C', PROJ, 'worktree', 'remove', '--force', d)
