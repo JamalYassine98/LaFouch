@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "medir o B de verdade na escola (o topo em cima do estado dela) + elaborar o problema do print (Argus: 'Não ensino código')",
- "arquivos": [
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797591515.9769561,
+   "r": "B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)"
+  },
   {
    "t": 1797590826.3922966,
    "r": "Disse ao dono, de forma simples, qual deu melhor resultado (o juiz lendo o que ela entendeu, por pouco); nada mexido"
@@ -40,23 +42,19 @@
   {
    "t": 1797585482.6969569,
    "r": "Estudo do comportamento do juiz (só leitura): tudo ou nada, apoia-se na palavra em comum, ordena bem (93% em 1º) e dá nota mal; a prova é toda em português e quase sem ficha nova. Espera o dono"
-  },
-  {
-   "t": 1797585238.5106256,
-   "r": "Por que o juiz derruba: 16 das 17 são falas novas e indiretas; achado: 330 das 1.000 da prova repetem falas das lições — em fala nova o ganho é 578 → 595 de 670. Espera o dono"
   }
  ],
- "leu": 1797590968.9267719,
+ "leu": 1797591503.9244018,
  "bateria": {
-  "C": 272614,
+  "C": 311106,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 318021,
-  "E": 5822,
-  "N": 95.3,
-  "F": 13,
-  "passos": 147,
+  "G": 518009,
+  "E": 7746,
+  "N": 71.6,
+  "F": 15,
+  "passos": 175,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,8 +62,9 @@
    10,
    5,
    20,
-   10
+   10,
+   28
   ],
-  "em": 1797590969.5098083
+  "em": 1797591516.0044425
  }
 }
