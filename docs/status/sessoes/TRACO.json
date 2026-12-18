@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar o Intelecto e a memória por inteiro no caminho da dúvida, antes de o esboço valer (só leitura)",
- "arquivos": [
-  "work/esbocos/a-duvida-dela/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797597968.2215028,
+   "r": "Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono"
+  },
   {
    "t": 1797597899.2593832,
    "r": "Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)"
@@ -40,23 +42,19 @@
   {
    "t": 1797596713.8739462,
    "r": "Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha"
-  },
-  {
-   "t": 1797596576.4113555,
-   "r": "Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação"
   }
  ],
  "leu": 1797597915.3136678,
  "bateria": {
-  "C": 557876,
+  "C": 576110,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3989179,
-  "E": 20085,
-  "N": 27.6,
-  "F": 13,
-  "passos": 428,
+  "G": 4134319,
+  "E": 20997,
+  "N": 26.4,
+  "F": 12,
+  "passos": 435,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +74,9 @@
    12,
    6,
    2,
-   2
+   2,
+   7
   ],
-  "em": 1797597915.861645
+  "em": 1797597968.2751055
  }
 }
