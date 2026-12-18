@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "por que o juiz derruba o que ela acertou (só leitura, escola)",
- "arquivos": [
-  "work/stella/escola/juiz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797585238.5106256,
+   "r": "Por que o juiz derruba: 16 das 17 são falas novas e indiretas; achado: 330 das 1.000 da prova repetem falas das lições — em fala nova o ganho é 578 → 595 de 670. Espera o dono"
+  },
   {
    "t": 1797584021.3257585,
    "r": "Boletim do juiz entregue ao dono na conversa (os mesmos números de 05:48); nada mexido"
@@ -40,28 +42,25 @@
   {
    "t": 1797548784.0285013,
    "r": "Parte 3: medido o sentido pela companhia — não funcionou do jeito proposto; recomendação guardada, esperando o dono"
-  },
-  {
-   "t": 1797548113.017388,
-   "r": "Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono"
   }
  ],
  "leu": 1797585055.287121,
  "bateria": {
-  "C": 182002,
+  "C": 196429,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 25838,
-  "E": 1291,
-  "N": 429.8,
-  "F": 19,
-  "passos": 68,
+  "G": 43747,
+  "E": 2012,
+  "N": 275.8,
+  "F": 14,
+  "passos": 78,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   19
+   19,
+   10
   ],
-  "em": 1797585055.8237724
+  "em": 1797585238.5248919
  }
 }
