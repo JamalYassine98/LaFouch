@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o juiz à parte, passo 2: treinar o juiz com as lições e medir",
+ "arquivos": [
+  "work/stella/escola/mede_juiz.py",
+  "work/stella/escola/juiz.py"
+ ],
  "ultimas": [
   {
    "t": 1797555184.753637,
@@ -51,6 +54,6 @@
   "renascer": true,
   "sem_medida": true,
   "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797554977.1890075
+  "em": 1797581327.6590004
  }
 }

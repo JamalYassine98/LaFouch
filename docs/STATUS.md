@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o juiz à parte, passo 2: treinar o juiz com as lições e medir | work/stella/escola/mede_juiz.py, work/stella/escola/juiz.py |
 
 ## Fila
 
