@@ -152,3 +152,39 @@ Feito no código: a resposta dada igual 3 vezes não entra mais sozinha na memó
 (`aprende.aprende_do_uso` ficou só com o ELOGIO do dono; saíram `APRENDE_EM`, o "sim/não" do `decide` e a chamada do vigia). Cópia: ramo
 backup-2026-12-18-antes-tirar-tres-iguais. prova_aprende 176/176 (saíram os casos da porta; entraram os de que ela não existe mais).
 Das portas automáticas ficam CINCO: a colheita, os livros, o mapa das telas, a lição do Estuda e o "era esta ficha".
+
+## AS PORTAS QUE SOBRARAM, ESTUDADAS: HÁ COISA REPETIDA (dono 18/12 20:0x: "as outras 5 portas eu quero que estude pq sinto que é coisa repetida")
+**Correção minha:** a porta "o mapa das telas" NÃO existe — `robos/argus/motor/mapa_telas.colhe` é outra função com o mesmo nome (mede o
+código que roda nas telas; não grava na memória). As portas automáticas são QUATRO: a colheita, os livros, o Estuda (regra e frase) e a
+dúvida respondida.
+
+### O que ENTRA na memória são só DOIS tipos de coisa
+- **FRASE** = uma ficha + jeito(s) de dizer + resposta(s). · **REGRA** = uma lição em texto (vai aos motores como saber).
+
+### Quem ESCREVE cada tipo (lido em memoria/aprende.py e memoria/estudo.py)
+| O tipo | A função | Quem a chama | O que faz |
+|---|---|---|---|
+| FRASE | `colhe` | a colheita (o ciclo) · o Estuda de frases (`faz_frase`) | N jeitos + N respostas → a ficha (nomes) + lições "colhidas"; confere o jeito que está em DUAS fichas (vira dúvida) |
+| FRASE | `ensina_pronta` | o dono ("resposta: … = …") · o elogio dele | 1 pergunta + 1 resposta → a ficha (nomes) + 1 lição com a resposta; NÃO confere o jeito em duas fichas |
+| FRASE | `ensina_gaveta` | o veredito do dono · a dúvida respondida (`faz_escolha` e `pede_stella`) | 1 jeito → nome da ficha certa, e "não é" das outras; NÃO confere o jeito em duas fichas |
+| REGRA | `ensina` | o dono · o professor · os livros (`le_livros`) | 1 lição em texto, já valendo; a mesma de novo troca a anterior |
+| REGRA | `estudo.faz` | o Estuda | monta a lição À MÃO e grava direto (não passa pelo `ensina`), com o próprio "aprimora a parecida" e a prova antes/depois |
+
+### O que está repetido
+1. **Três funções guardam FRASE** (pôr um jeito e/ou uma resposta numa ficha), cada uma com o seu código. Só uma (`colhe`) confere se o
+   jeito já é de outra ficha — as outras duas podem criar exatamente o "jeito em duas fichas" que depois vira dúvida ou sujeira.
+2. **Duas funções guardam REGRA:** `ensina` e o `estudo.faz` (que refaz a lição à mão em vez de chamar o `ensina`).
+3. **A mesma dúvida ("é a X ou a Y?") é respondida de dois jeitos:** na hora, por quem pensou a resposta (1 resposta basta —
+   `pede_stella`) e no Estuda (3 respostas têm de concordar — `faz_escolha`). Mesma pergunta, dois rigores.
+4. **As travas de entrada estão espalhadas, cada porta com a sua:** "3 respostas concordam" (em `faz` e em `faz_escolha`, escritas duas
+   vezes) · a trava do fato/cortesia (em `faz_frase` e em `aprende_do_uso`) · o jeito em duas fichas (só no `colhe`).
+
+### O que isso muda na ideia da folha
+A folha não precisa de "cinco portas": precisa de DOIS tipos de linha (frase · regra), cada linha com o carimbo (de quem veio · para quem
+vale), e de UMA entrada por tipo, com as travas num lugar só. O natural: a FRASE entra por uma função (a `colhe`, que já sabe lidar com 1
+ou N jeitos e respostas e já confere o conflito) — `ensina_pronta` e `ensina_gaveta` passam a chamá-la; a REGRA entra pelo `ensina` — o
+Estuda passa a chamá-lo. A dúvida respondida fica com um rigor só.
+
+### NÃO conferido
+Rodar isso (é leitura do código); o detalhe de `aprimora`/`parecida` do Estuda e das contas de aulas (`aulas`, `nao_e`) que a função única
+teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
