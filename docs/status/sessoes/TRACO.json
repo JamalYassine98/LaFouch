@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o conserto dos jeitos cortados na memória (dono: sim)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/conserta_jeitos.py"
+ ],
  "ultimas": [
   {
    "t": 1797638145.3182354,
@@ -44,17 +46,17 @@
    "r": "a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso"
   }
  ],
- "leu": 1797638021.390967,
+ "leu": 1797638230.9552069,
  "bateria": {
-  "C": 708697,
+  "C": 710954,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7196005,
-  "E": 28529,
+  "G": 7310487,
+  "E": 28642,
   "N": 14.8,
   "F": 12,
-  "passos": 488,
+  "passos": 492,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,6 +80,6 @@
    0,
    23
   ],
-  "em": 1797638145.3920348
+  "em": 1797638231.57749
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o conserto dos jeitos cortados na memória (dono: sim) | work/esbocos/colheita-fila-de-entrada/conserta_jeitos.py |
 
 ## Fila
 
