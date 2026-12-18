@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: quais fichas servem (a frase pode tocar mais de uma) — só estudo",
+ "arquivos": [
+  "work/esbocos/quais-fichas-servem/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797620258.1840444,
@@ -44,17 +46,17 @@
    "r": "vídeo só da proposta do quadro enviado ao dono"
   }
  ],
- "leu": 1797620171.2525978,
+ "leu": 1797624618.3538144,
  "bateria": {
-  "C": 328968,
+  "C": 347432,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 598971,
-  "E": 9543,
-  "N": 44.4,
+  "G": 832074,
+  "E": 10466,
+  "N": 40.5,
   "F": 18,
-  "passos": 150,
+  "passos": 173,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +65,6 @@
    40,
    11
   ],
-  "em": 1797620258.2124865
+  "em": 1797624618.7180915
  }
 }

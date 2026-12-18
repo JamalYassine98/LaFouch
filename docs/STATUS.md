@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: quais fichas servem (a frase pode tocar mais de uma) — só estudo | work/esbocos/quais-fichas-servem/ESBOCO.md |
 
 ## Fila
 
