@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797615219.9056187,
+   "r": "o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera"
+  },
+  {
    "t": 1797614671.6636531,
    "r": "v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797611170.6178076,
    "r": "o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)"
-  },
-  {
-   "t": 1797610639.8115246,
-   "r": "juiz por dentro: o treino do topo está rodando no PC (pedido traco-1218-topo, ~2,5 h); o ensaio com 12 rodou inteiro"
   }
  ],
  "leu": 1797613223.5392313,
  "bateria": {
-  "C": 769326,
+  "C": 778504,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 7136612,
-  "E": 30469,
-  "N": 15.7,
+  "G": 7413833,
+  "E": 30928,
+  "N": 15.4,
   "F": 12,
-  "passos": 452,
+  "passos": 461,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,6 +78,6 @@
    2,
    7
   ],
-  "em": 1797614671.7606523
+  "em": 1797615219.9857795
  }
 }
