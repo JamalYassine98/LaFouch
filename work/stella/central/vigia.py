@@ -305,6 +305,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: pr = ap.pronta(QUEM.lower(), texto); hes = ap.hesitou(QUEM.lower())   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
+            if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')

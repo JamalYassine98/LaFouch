@@ -44,7 +44,7 @@ def _da_conversa(S):
     disse que NÃO são daquela gaveta (ficha.nao_e: "você entendeu errado"). Sem a memória: nada. → ({gaveta: [jeitos novos]}, {gaveta: [não é]})"""
     try:
         sys.path.insert(0, casa.memoria()); import aprende
-        F = {aprende._chave(f['assunto']): f for f in aprende.fichas() if f.get('de') == 'colheita' and f.get('situacao')}
+        F = {aprende._chave(f['assunto']): f for f in aprende.fichas() if aprende.na_escola(f)}
     except Exception: return {}, {}
     out, nao = {}, {}
     for x, J, fora in S:

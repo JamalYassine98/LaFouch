@@ -198,10 +198,10 @@ def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas n�
 
 
 def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
-    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)]: as que o
-    CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). None = nenhuma bate, ele está em DÚVIDA (a certeza do número
-    abaixo de DUVIDA: as duas entre as quais ficou saem em hesitou()), o maior não está ligado ou não respondeu a tempo: a frase segue o
-    caminho de sempre (as palavras, a escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
+    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
+    que o CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). False = ele LEU e nenhuma bate, ou ficou em DÚVIDA (a
+    certeza do número abaixo de DUVIDA: as duas entre as quais ficou saem em hesitou()) — a frase SOBE (o mesmo False do monta). None = ele NÃO
+    LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de quem chama (as palavras). O que aconteceu fica em ultima()."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]
     _nova(frase); _ULT.pop('hesitou', None)   # a dúvida é desta leitura: a de antes não fica
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
@@ -217,10 +217,10 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
             segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
             _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
             _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s com certeza %.2f (a régua: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
-            return None
+            return False
         _ULT['ultima'] = 'o maior leu %s em %.1f s%s ("%s")' % (perto, seg, ' (certeza %.2f)' % c[0] if c else '', str(f.get('interpretacao'))[:80]); return int(n) - 1
-    _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
-    return None
+    _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) · sobe · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
+    return False
 
 
 # O MONTAR (parte 3 do plano; dono 15/12 11:56 "montar a fala como um quebra-cabeça com as peças da memória" · 16:50 "só monta quando achou as

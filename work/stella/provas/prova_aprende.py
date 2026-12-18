@@ -327,22 +327,28 @@ def _leu(forca_=None, bate='sim', n='1'):
 _mm.vivo = lambda *a, **k: True
 v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None, 'com CERTEZA: a ficha escolhida responde (como sempre)')
 v(_leu() == 0 and _mm.hesitou() is None, 'a resposta veio SEM as forças (o caminho pelo chat, servidor antigo): vale como antes')
-v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is None and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou ("é esta ou nenhuma?") (%s)' % (_mm.hesitou(),))
-v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is None and _mm.hesitou() == (0, 1), 'SEM certeza entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
-v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is None and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não" dele continua "nenhuma" (não é dúvida)')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou ("é esta ou nenhuma?") (%s)' % (_mm.hesitou(),))
+v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is False and _mm.hesitou() == (0, 1), 'SEM certeza entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
+v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is False and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não" dele continua "nenhuma" (não é dúvida)')
 _leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
 v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida com certeza, não a herda')
 _era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-pede-cafe', 'colhido': {'jeitos': ['quero um café'], 'respostas': ['Já levo, senhor.']}}])
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
-_it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: None; _it.hesitou = lambda: (0, 1)
+_it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
 _viu = []; _it.gaveta = lambda frase, c, **k: (_viu.append(list(c)), None)[1]
 _Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._grava('assuntos.jsonl', _Fz); A.lida('o que ela lê', 'argus')
 v(len(_viu[-1]) == 2 and _viu[-1][0][1] == 'o dono cumprimenta de manhã' and '·' not in _viu[-1][0][1] and _viu[-1][1][1] and _viu[-1][1][1] != 'o dono cumprimenta de manhã', 'cada candidata chega ao Intelecto como na ESCOLA: o nome e o ASSUNTO EM PALAVRAS; a ficha sem ele mostra os jeitos, como antes (%s)' % (_viu[-1],))
-_it.gaveta = lambda frase, c, **k: None
+_it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: (1,)
 v(A.lida('pensei numa só', 'argus') is None and A.hesitou('argus') == [_nm[1]], 'a dúvida de UMA ficha ("é esta ou nenhuma?") também chega ao caso (%s)' % A.hesitou('argus'))
+# A DÚVIDA SOBE (18/12, a ligação solta 1): ele LEU e não escolheu → as palavras não escolhem no lugar dele (a memória não responde); ele NÃO LEU → a reserva das palavras vale
+_it.hesitou = lambda: None
+v(A.pronta('argus', 'quero um café', conta=False) is None, 'ele leu e disse "nenhuma": a memória NÃO responde pelas palavras, mesmo com o jeito igual ao da ficha — a frase sobe')
+_it.gaveta = lambda frase, c, **k: None
+v((A.pronta('argus', 'quero um café', conta=False) or {}).get('resposta') == 'Já levo, senhor.', 'ele NÃO leu (desligado, sem resposta): a reserva das palavras responde, como antes')
+_it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: None
 v(A.lida('outra frase', 'argus') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
 _mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
@@ -441,6 +447,18 @@ v(any(x.get('degrau') == 'Haiku' and x.get('tipo') == 'conta' and x.get('subiu')
 idm = A.caso('argus', 'bom dia argus', 'inicio', 'Bom dia, senhor.', degrau='Memória')
 A.veredito('argus', 'perfeito, obrigado')
 v(len(placar.linhas('escada')) == _n0 + len(L), 'G3: a resposta da memória não ensina a escada (não pensou)')
+# O "BOM" DO DONO ENSINA A RESPOSTA (18/12, a ligação solta 9): a frase que a memória nunca viu, respondida por um motor e elogiada, vira memória
+A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq')
+A.veredito('argus', 'perfeito, obrigado')
+v(A.pronta('argus', 'que dia comprido', conta=False) is None, 'o elogio lido só pelas PALAVRAS (sem o intelecto) não cria memória')
+A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq'); _lida = A.lida
+A.lida = lambda t, r=None, q='dono': {'assunto': 'elogio', 'veredito': 'bom'} if 'perfeito' in t else None
+A.veredito('argus', 'perfeito, era isso'); A.lida = _lida
+_l = [l for l in A._le('licoes.jsonl') if l.get('resposta') == 'Foi mesmo, senhor. Estou aqui.']
+v((A.pronta('argus', 'que dia comprido', conta=False) or {}).get('resposta') == 'Foi mesmo, senhor. Estou aqui.' and [(l['de'], l['estado']) for l in _l] == [('uso', 'provada')] and 'o dono disse que serviu' in _l[0].get('prova', ''), 'o elogio que o INTELECTO leu ensina a resposta do motor, de uma vez (com a prova escrita) (%s)' % _l)
+A.caso('argus', 'Argus, quanto deu o caixa', 'inicio', 'Deu 3 mil, senhor.', degrau='Groq'); A.lida = lambda t, r=None, q='dono': {'assunto': 'elogio', 'veredito': 'bom'} if 'perfeito' in t else None
+A.veredito('argus', 'perfeito'); A.lida = _lida
+v(A.pronta('argus', 'quanto deu o caixa', conta=False) is None, 'mesmo elogiada, a resposta com NÚMERO não vira memória (envelhece)')
 # A RECLAMAÇÃO DEPOIS DE RELIGAR (18/12): a lição que respondeu fica NO CASO; o programa religado (a lembrança dele vazia) ainda desfaz a que saiu
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-salve', 'colhido': {'jeitos': ['salve salve'], 'respostas': ['Salve, senhor.']}}])
 _p = A.pronta('argus', 'salve salve'); A.caso('argus', 'salve salve', 'inicio', _p['resposta'], degrau='Memória', gaveta=_p['licao']['assunto'], licao=_p['licao'])
