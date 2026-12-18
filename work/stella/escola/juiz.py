@@ -2,30 +2,44 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A ESCOLA DO JUIZ (dono 18/12: "esse juiz é parte do intelecto" · "eu sinto que o B é melhor" · "a dúvida e a certeza vão para dentro do juiz").
 # O juiz que a conversa USA mora no Intelecto (cerebro/intelecto/juiz.py): uma camada pequena que olha o estado de dentro dela e a certeza do
 # número e dá uma nota — "esta escolha está certa?". AQUI ele APRENDE, com as lições da situação, e é MEDIDO na prova guardada:
-#   python3 juiz.py le [N]             LÊ o que ela pensa em cada pergunta (as 2.000 lições + as 300 da PROVA GUARDADA, que nenhum estudo vê), do
-#                                      mesmo jeito que a conversa lê (maior.usa: o formulário, a certeza e o estado de dentro depois da resposta),
-#                                      no Intelecto que está de pé (o da conversa: o mesmo programa, ligado igual — a conversa continua a ser
-#                                      atendida entre uma pergunta e outra). Guarda aos poucos (juiz/estado-conversa.pt) e retoma.
-#                                      N = só as N primeiras de cada (um ensaio, noutro arquivo). ~3 s por pergunta.
+#   python3 juiz.py le [N]             LÊ o que ela pensa em cada pergunta (LICOES lições + a PROVA GUARDADA — perguntas(): tiradas da MEMÓRIA e
+#                                      montadas como a conversa, feitas uma vez e paradas na escola do PC), do mesmo jeito que a conversa lê
+#                                      (maior.usa: o formulário, a certeza e o estado de dentro depois da resposta), no Intelecto que está de
+#                                      pé (a conversa continua a ser atendida entre uma pergunta e outra). Guarda aos poucos e retoma
+#                                      (juiz/estado-memoria.pt). N = só as N primeiras de cada (um ensaio, noutro arquivo). ~3 s por pergunta.
 #   python3 juiz.py treina [entrega]   ENSINA o juiz com o que foi lido (sem a placa: minutos no processador) e MEDE nas 300: ela pura × ela com o
 #                                      juiz (a régua e a força escolhidas só nas lições, cada parte julgada por quem não a estudou). A TRAVA: com
 #                                      o juiz não pode ficar abaixo dela pura nem do juiz que já está no cérebro. Com "entrega", o que passou na
 #                                      trava vai ao CÉREBRO (intelecto.juiz.entrega) — a conversa passa a usá-lo na leitura seguinte.
 # (Até 18/12 havia aqui o JUIZ À PARTE, um leitor separado dela — work/obsoletos/juiz-a-parte-ate-18-12.py — e as medidas que levaram a este:
-# work/obsoletos/mede-dentro-ate-18-12.py. Os números: work/esbocos/juiz-por-dentro/ESBOCO.md.) Pedido "estuda" (matéria intelecto).
-import os, json, glob, time
+# work/obsoletos/mede-dentro-ate-18-12.py. Até 18/12 à noite as lições e a prova eram as do LoRA, feitas dos ARQUIVOS da colheita — só a
+# Lulinet, para cliente, 6 candidatas: juiz/estado-conversa.pt, o juiz dos 280 de 300. Os números: work/esbocos/juiz-por-dentro/ESBOCO.md.)
+# Pedido "estuda" (matéria intelecto).
+import os, re, json, zlib, time
 sys.path[:0] = [casa.cerebro(), casa.escola()]
 from intelecto import maior, juiz as do_intelecto
 diz = lambda *a: print(*a, flush=True)
 DOBRAS, FORCAS = 4, (1e-3, 1e-2, 1e-1, 1.0)   # as partes em que as lições se dividem para escolher a força e a régua · as forças tentadas (quanto o juiz é segurado para não decorar)
 
 
+LICOES, PROVA = 2000, 300   # quantas perguntas ensinam o juiz · quantas só medem (a prova guardada)
+
+
 def perguntas(n=None):
-    """→ (as perguntas, o gabarito de cada uma, quantas são lições): as lições da situação que não são da prova da lista (as 1.000 primeiras, a
-    medida antiga) e, depois delas, as 300 da PROVA GUARDADA. n = só as n primeiras de cada."""
-    le = lambda nome: [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', nome, materia='intelecto'), encoding='utf-8')]
-    lista = sorted(a for a in glob.glob(os.path.join(casa.pc_escola('lora', 'situacao', 'treino', materia='intelecto'), 'nota-treino-*.json')) if 'fechado' not in a)[-1]
-    licoes = le('rotulos-treino.jsonl')[len(json.load(open(lista, encoding='utf-8'))):]; prova = le('rotulos-prova.jsonl')
+    """→ (as perguntas, o gabarito de cada uma, quantas são lições): as lições do juiz e, depois delas, a PROVA GUARDADA — tiradas da MEMÓRIA e
+    montadas como a conversa (supergerar.gerar_situacao: quem fala, a mesa do catálogo; a prova = as fichas que nenhuma lição vê). São feitas
+    UMA vez e ficam paradas na escola do PC (juiz/perguntas-<parte>.jsonl): a memória muda todo dia, a prova guardada não — é com a mesma
+    lista que uma nota se compara com a outra. n = só as n primeiras de cada."""
+    import supergerar
+    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True)
+    def parte(p, quantas, semente):
+        arq = os.path.join(sai, 'perguntas-%s.jsonl' % p)
+        if not os.path.exists(arq):
+            P = supergerar.gerar_situacao(quantas, semente=semente, livro=maior.aula('situacao')[0], parte=p); diz('feitas da memória: %d perguntas de %s → %s' % (len(P), p, arq))
+            if len(P) < quantas: sys.exit('a memória só deu %d de %d perguntas de %s (sem o catálogo ligado nesta máquina?): nada guardado' % (len(P), quantas, p))
+            open(arq + '.novo', 'w', encoding='utf-8').write(''.join(json.dumps(q, ensure_ascii=False) + '\n' for q in P)); os.replace(arq + '.novo', arq)
+        return [json.loads(l) for l in open(arq, encoding='utf-8')]
+    licoes, prova = parte('treino', LICOES, 1), parte('prova', PROVA, 2)
     if n: licoes, prova = licoes[:int(n)], prova[:int(n)]
     Q = licoes + prova; return Q, [str(q['gabarito']['numero']) for q in Q], len(licoes)
 
@@ -65,7 +79,7 @@ def leitura(Q, arq, campos, uma, acertou, nome):
 
 
 def _arquivo(n=None):
-    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); return os.path.join(sai, 'estado-conversa%s.pt' % ('-ensaio' if n else ''))
+    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); return os.path.join(sai, 'estado-memoria%s.pt' % ('-ensaio' if n else ''))
 
 
 CAMPOS = ('X', 'ela', 'certeza')   # o que se guarda de cada pergunta: o estado de dentro depois da resposta, a decisão dela e a certeza do número
@@ -74,9 +88,9 @@ CAMPOS = ('X', 'ela', 'certeza')   # o que se guarda de cada pergunta: o estado 
 def le(n=None):
     import torch, lora
     Q, g, nl = perguntas(n); G = dict(zip((q['frase'] for q in Q), g)); livro, forma = maior.aula('situacao')
-    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(maior.CANDIDATAS)]}))
+    so = lambda q: dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': re.findall(r'^\[(\d+)\] ', q['frase'], re.M)}))   # só os números que existem na mesa desta pergunta (como a conversa: maior._entende)
     def uma(anota, q):
-        f = anota(livro, q['frase'], forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]   # a MESMA leitura da conversa (maior._entende)
+        f = anota(livro, q['frase'], so(q), 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]   # a MESMA leitura da conversa (maior._entende)
         if not f.get('_estado'): raise RuntimeError('o estado de dentro não veio (%s)' % (f.get('sem_estado') or f.get('pelo_chat')))
         c = (f.get('_forca') or {}).get('mais_proxima')
         return ({'X': torch.tensor(f['_estado'][0], dtype=torch.float32), 'ela': str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0', 'certeza': c[0][0] if c else None},
@@ -130,9 +144,10 @@ def treina(entrega=None):
     derrubou = sum(ela[i] == g[i] != decide(i, nota, regua) for i in te); consertou = sum(ela[i] != g[i] == decide(i, nota, regua) for i in te)
     diz('==== A PROVA GUARDADA (%d, nunca estudadas; a régua veio das lições)' % len(te))
     diz('   ela pura %d · ela com o juiz %d · o juiz derrubou %d certas e consertou %d erradas' % (pura, com, derrubou, consertou))
-    antes = do_intelecto.entregue(); a = ((antes or {}).get('prova') or {}); piso = max(pura, a.get('com', 0) if a.get('de') == len(te) else 0); passou = com >= piso
-    diz('   A TRAVA (não ficar abaixo dela pura%s): %s' % (' nem do juiz que está no cérebro, %d' % a['com'] if a.get('de') == len(te) else '', 'PASSOU' if passou else 'NÃO PASSOU — este juiz não serve'))
-    sai = os.path.dirname(arq); prova = {'pura': pura, 'com': com, 'derrubou': derrubou, 'consertou': consertou, 'de': len(te)}
+    qual = zlib.crc32(''.join(Q[i]['frase'] for i in te).encode())   # a prova guardada em que se mediu: só se compara nota da MESMA prova
+    antes = do_intelecto.entregue(); a = ((antes or {}).get('prova') or {}); mesma = a.get('qual') == qual; piso = max(pura, a.get('com', 0) if mesma else 0); passou = com >= piso
+    diz('   A TRAVA (não ficar abaixo dela pura%s): %s' % (' nem do juiz que está no cérebro, %d' % a['com'] if mesma else ' — o juiz que está no cérebro foi medido noutra prova: não se compara' if a else '', 'PASSOU' if passou else 'NÃO PASSOU — este juiz não serve'))
+    sai = os.path.dirname(arq); prova = {'pura': pura, 'com': com, 'derrubou': derrubou, 'consertou': consertou, 'de': len(te), 'qual': qual}
     json.dump({'gabarito': [g[i] for i in te], 'ela': [ela[i] for i in te], 'certeza': [G['certeza'][i] for i in te], 'nota': [nota.get(i) for i in te], 'regua': regua, 'forca': forca, 'prova': prova, 'passou': passou},
               open(os.path.join(sai, 'juiz-notas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     if entrega != 'entrega': diz('medido, nada entregue (as notas: %s). Para o que passou ir ao cérebro: python3 juiz.py treina entrega' % os.path.join(sai, 'juiz-notas.json')); return

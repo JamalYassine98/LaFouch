@@ -157,7 +157,7 @@ def _decisao(f):
 
 def _candidatas(q):
     """{o número: o assunto} das candidatas de uma pergunta da situação"""
-    return {n: t.strip() for n, t in re.findall(r'\[(\d)\] \S+ — ([^\n(]+)', q['frase'])}
+    return {n: t.strip() for n, t in re.findall(r'\[(\d+)\] \S+ — ([^\n(]+)', q['frase'])}
 
 
 def _alvo_situacao(q, f):
@@ -199,7 +199,7 @@ def rotula(a):
     log = Log(os.path.join(SAIDA, 'rotula.log')); n = MATERIAS[MATERIA].get('rotulos')
     if not n: log('a matéria %s não pede aula com correção: nada a fazer' % MATERIA); return
     livro, forma = maior.aula(MATERIA); au = _aula()
-    Q = {p: supergerar.gerar_situacao(n[p], COLHEITA, semente={'treino': 1, 'prova': 2}[p], livro=livro, parte=p) for p in ('treino', 'prova')}
+    Q = {p: supergerar.gerar_situacao(n[p], semente={'treino': 1, 'prova': 2}[p], livro=livro, parte=p) for p in ('treino', 'prova')}
     comum = {q['frase'].split('\n')[1] for q in Q['treino']} & {q['frase'].split('\n')[1] for q in Q['prova']}
     assert not comum, 'a prova vazou para o treino'
     with maior.ligado(log) as anota:
@@ -271,7 +271,7 @@ def nao_e(a):
     depois só nas perguntas em que alguma candidata ganhou "não é" (as outras não mudam: o maior responde igual a mesma pergunta)."""
     from intelecto import maior
     log = Log(os.path.join(a.saida, 'nao-e.log')); R = [json.loads(l) for l in open(_rotulos('treino'), encoding='utf-8')]; N = a.n or 500
-    cand = lambda q: dict(re.findall(r'\[(\d)\] (\S+) — ', q['frase'])); fala = lambda q: re.search(r'cliente: (.*)', q['frase']).group(1).strip(); G = {}
+    cand = lambda q: dict(re.findall(r'\[(\d+)\] (\S+) — ', q['frase'])); fala = lambda q: re.search(r'cliente: (.*)', q['frase']).group(1).strip(); G = {}
     for q in R[N:]:
         f = q['resposta']
         if f.get('bate') == 'sim' and _decisao(f) != q['gabarito']['numero']: G.setdefault(cand(q)[f['mais_proxima']], []).append((fala(q), q['certa']['situacao']))
@@ -279,7 +279,7 @@ def nao_e(a):
         """a pergunta com o "não é" das candidatas → (a pergunta nova, [(situação, a fala, é da mesma situação da pergunta?)])"""
         L = q['frase'].split('\n'); usou = []
         for i, l in enumerate(L):
-            m = re.match(r'\[(\d)\] (\S+) — ', l); ne = [x for x in G.get(m.group(2), []) if x[0].lower() != fala(q).lower()][-2:] if m else []
+            m = re.match(r'\[(\d+)\] (\S+) — ', l); ne = [x for x in G.get(m.group(2), []) if x[0].lower() != fala(q).lower()][-2:] if m else []
             if ne: L[i] = l + ' (NÃO é desta: %s)' % ' · '.join('"%s"' % x[0] for x in ne); usou += [(m.group(2), x[0], x[1] == q['certa']['situacao']) for x in ne]
         return '\n'.join(L) + ('\n\n("NÃO é desta" = falas parecidas que já foram conferidas e não são daquela situação.)' if usou else ''), usou
     Q = [(q, *com(q)) for q in R[:N]]; Q = [x for x in Q if x[2]]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)

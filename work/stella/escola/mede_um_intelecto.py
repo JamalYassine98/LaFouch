@@ -37,7 +37,7 @@ def solta_a_placa():
 
 def main(n=100, semente=17120013):
     livro, forma = maior.aula('situacao'); campos = forma['properties']
-    P = supergerar.gerar_situacao(n, COLHEITA, semente=semente, livro=livro)
+    P = supergerar.gerar_situacao(n, semente=semente, livro=livro)
     diz('MEDIDA: %d perguntas da situação · livro de %d letras · campos do formulário: %s · a placa: %s' % (len(P), len(livro), list(campos), placa()))
     # ── L · o Intelecto de hoje ──
     RL, TL = [], []

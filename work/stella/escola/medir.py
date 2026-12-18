@@ -14,6 +14,26 @@ COLHEITA = casa.escola('intelecto', 'colheita')   # o material da escola do inte
 GUARDA = 20   # % dos jeitos de cada situação que ficam GUARDADOS para a prova (o intelecto nunca os vê)
 
 
+def da_memoria(lingua=None):
+    """A MEMÓRIA COMO A ESCOLA A LÊ, um lugar só (dono 18/12: "a colheita é só nossa folha para alimentar em grande quantidade a memória, os
+    testes deviam ser da própria memória" — o catálogo já era feito dela desde 17/12: treina.da_memoria, que lê por aqui): cada ficha da
+    memória → uma linha no formato das situações da escola {ficha (a chave da memória), oficio, para, lingua, categoria, grupo, situacao,
+    assunto (em palavras), dito (o nome em palavras), jeitos, respostas (as que valem), da_escola (é gaveta da escola: aprende.na_escola)}.
+    lingua = só as fichas desta língua e as sem língua (as que o dono ensinou); None = todas."""
+    sys.path.insert(0, casa.memoria()); import aprende
+    R = {}
+    for l in aprende._le('licoes.jsonl'):
+        if l.get('resposta') and l.get('assunto') and l.get('estado') in ('aprovada', 'provada', 'colhida'): R.setdefault(aprende._chave(l['assunto']), []).append(l['resposta'])
+    S = []
+    for f in aprende.fichas():
+        if lingua and f.get('lingua') not in (None, lingua): continue
+        dito = str(f.get('situacao') or f['assunto']).replace('-', ' ')
+        S.append({'ficha': f['assunto'], 'oficio': f.get('oficio') or casa.TODOS, 'para': f.get('para') or '', 'lingua': f.get('lingua'), 'categoria': f.get('categoria'), 'grupo': f.get('grupo'),
+                  'situacao': f.get('situacao'), 'assunto': f.get('em_palavras') or dito, 'dito': dito, 'jeitos': [n for n in f.get('nomes') or [] if n.strip()],
+                  'respostas': R.get(aprende._chave(f['assunto']), []), 'da_escola': aprende.na_escola(f)})
+    return S
+
+
 def separa(pasta=COLHEITA, guarda_pct=GUARDA, lingua=None):
     """A SEPARAÇÃO DA PROVA, num lugar só (a medida e o treino usam esta; até 13/12 cada um tinha a sua cópia): cada situação da colheita →
     (registro, os jeitos do treino, os guardados que o intelecto NUNCA viu). lingua=None = todas. Volta também quantos guardados já vistos saíram."""

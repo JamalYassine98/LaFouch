@@ -4,6 +4,7 @@ Português do Brasil e espanhol da América Latina, metade de cada. O vocabulár
 Uso (treina.py): `aula 01 super` → gerar(5000, livros) devolve a prova; cada pergunta leva o molde, as classes e se o livro cita a palavra.
 NÃO é a fala dos clientes (essa é a colheita, o teste final de 40 frases): é a prova do CONCEITO — todas as formas de frase, todas as classes de
 nome, o que não é nome — com muito mais volume do que qualquer prova escrita à mão."""
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a prova da situação sai da memória)
 import random, re
 
 # ---------- vocabulário: (singular, plural, gênero) por classe de nome; m, f ou mf ----------
@@ -446,43 +447,39 @@ def _da_parte(r, parte):
 
 
 # ---------- O SUPER TESTE "QUAL É A SITUAÇÃO" (matéria situacao; ENTENDER nomeia a situação do pedido; dono 15/12) ----------
-# A frase do cliente é um JEITO REAL da colheita da Lulinet (cliente, pt). O programa mostra 6 situações candidatas (número, nome, assunto): a certa em 2/3 dos casos
-# (as outras 5 sorteadas de OUTROS grupos) ou nenhuma delas (1/3: a certa saiu da lista → o certo é "0" = nenhuma, sobe a escada). Gabarito certo por construção.
-_VAZIAS = {'cliente','clientes','quer','diz','pede','pergunta','procura','duvida','dúvida','para','como','sobre','chega','está','esta','óculos','oculos','pedido','loja','algo','pelo','pela','antes','depois','mais'}
-def gerar_situacao(n, colheita, provas=(), semente=1, livro='', dificil=True, parte=None):
-    """PARTE (o material do LoRA, _da_parte): a frase vem só das situações desta parte e nunca é um jeito que também existe do outro lado; no
-    'treino' as candidatas também são só do treino (ele nunca lê o nome de uma situação da prova); na 'prova' as candidatas são de toda a
-    memória, como na conversa. Sem parte: a aula de sempre. Cada pergunta leva a situação certa ('certa': o nome e o assunto)."""
-    import glob, json, os
-    R = random.Random(semente); rows = []
-    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') == 'pt' and r.get('para') == 'cliente' and r.get('jeitos') and r.get('assunto') and 'senhor' not in ' '.join(r.get('respostas') or []).lower(): rows.append(r)
-    norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
-    todas = rows; rows = [x for x in todas if _da_parte(x, parte)]; fora = {j.strip() for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
-    if parte == 'treino': todas = rows
-    de = {}   # A FRASE QUE SERVE A DUAS SITUAÇÕES (dono 17/12 19:48 "Sim", as gêmeas tipo B: "rápido, esqueci a data" é do Dia das Mães e do Dia dos Pais): a escola nunca cobra uma contra a outra — a outra dona da mesma frase não entra na lista como candidata errada
+# SAI DA MEMÓRIA, MONTADO COMO A CONVERSA (dono 18/12: "a colheita é só nossa folha para alimentar em grande quantidade a memória, os testes
+# deviam ser da própria memória"). A fala é um JEITO REAL de uma ficha da memória (medir.da_memoria: as que são gaveta da escola), de quem
+# fala (quem) ao robô que responde; a lista de candidatas é a MESA que a conversa põe na frente dela para essa fala (aprende.mesa: o catálogo
+# traz as mais próximas pelo sentido, até maior.DO_CATALOGO, a mais perto primeiro). Em 1/3 a ficha da fala sai da mesa (como se a memória
+# não a tivesse: o certo é "0" = nenhuma, sobe a escada). O gabarito é por construção — e por isso pode errar onde outra ficha da mesa também
+# serve: quem confere é o professor, lendo as discordâncias. (Até 18/12 saía dos ARQUIVOS da colheita: só a Lulinet, para cliente, em
+# português, 6 candidatas sorteadas de outros grupos — o que ela estudava não era o que ela usava.)
+def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
+    """PARTE (_da_parte): a frase vem só das fichas desta parte e nunca é um jeito que também existe do outro lado; no 'treino' as candidatas
+    também são só do treino (ela nunca lê o nome de uma situação da prova); na 'prova' a mesa é a da conversa, inteira. Sem parte: a aula de
+    sempre. Cada pergunta leva a ficha certa ('certa'), o robô e quem fala."""
+    import medir; sys.path.insert(0, casa.memoria()); import aprende; from intelecto import maior
+    R = random.Random(semente); M = aprende._mapa_fichas(); norm = lambda t: re.sub(r'\s+', ' ', t.lower()).strip()
+    todas = [x for x in medir.da_memoria() if x['da_escola'] and x['jeitos'] and x['respostas'] and aprende._para(x, quem) and aprende._le_o_maior(x)]
+    rows = [x for x in todas if _da_parte(x, parte)]; fora = {(x['lingua'], norm(j)) for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
+    de = {}   # A FRASE QUE SERVE A DUAS FICHAS (dono 17/12 19:48 "Sim", as gêmeas: a mesma frase guardada em duas): a escola nunca cobra uma contra a outra — a outra dona da mesma frase não fica na mesa como candidata errada
     for x in todas:
-        for j in x['jeitos']: de.setdefault(norm(j.strip()), set()).add(x['situacao'])
+        for j in x['jeitos']: de.setdefault((x['lingua'], norm(j)), set()).add(x['ficha'])
+    usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
-        r = R.choice(rows); cru = R.choice(r['jeitos']).strip(); jeito = cru.replace('{robo}', R.choice(['Luna', 'Lana'])); gemeas = de[norm(cru)]   # o nome da robô entra no lugar do {robo}
-        if len(re.sub(r'\{robo\}|\b(luna|lana)\b', '', jeito, flags=re.I).split()) < 3 or (fora and any(jeito == j.replace('{robo}', n_) for j in r['jeitos'] if j.strip() in fora for n_ in ('Luna', 'Lana'))): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12)
-        pal = lambda x: {w for w in re.findall(r'\w{4,}', (x['situacao'].replace('-', ' ') + ' ' + x['assunto']).lower())} - _VAZIAS
-        if livro and norm(re.sub(r'\{robo\}', '', jeito)).strip() in norm(livro): falhas += 1; continue   # frase que está no livro nunca cai na prova
-        if dificil and R.random() < .6: outras = [x for x in todas if x['situacao'] not in gemeas and (x['grupo'] == r['grupo'] or x['categoria'] == r['categoria']) and not (pal(x) & pal(r))]   # DIFÍCIL: candidatas da mesma família (mesmo grupo/categoria), de outro assunto
-        else: outras = [x for x in todas if x['grupo'] != r['grupo'] and x['situacao'] not in gemeas and x['categoria'] != r['categoria'] and not (pal(x) & pal(r))]
-        if len(outras) < 6: falhas += 1; continue   # candidata de outro assunto de verdade: sem palavra de assunto em comum
+        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip(); k = (r['lingua'], norm(jeito)); robo = r['oficio'] if r['oficio'] in casa.ROBOS else casa.ROBOS[0]
+        if len(jeito.split()) < 3 or (parte and k in fora) or (livro and norm(jeito) in norm(livro)): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12) · a frase do outro lado · a frase que está no livro nunca cai na prova
+        mesa = [f for f in aprende.mesa(jeito, robo, quem, M) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
+        if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]
         ach = R.random() < 2 / 3
-        cands = R.sample(outras, 5 if ach else 6)
-        if ach: cands.insert(R.randrange(6), r)
-        corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, c['situacao'], c['assunto']) for i, c in enumerate(cands))
-        k = norm(corpo)
-        if k in visto or k in usadas: falhas += 1; continue
-        visto.add(k)
-        num = str(1 + [c['situacao'] for c in cands].index(r['situacao'])) if ach else '0'
-        saida.append({'frase': corpo, 'lingua': 'pt', 'gabarito': {'numero': num}, 'pedido': 'achou' if ach else 'nenhuma', 'certa': {'situacao': r['situacao'], 'assunto': r['assunto']}})
+        if not ach: mesa = [f for f in mesa if f['assunto'] != r['ficha']]
+        mesa = mesa[:maior.DO_CATALOGO]
+        if len(mesa) < maior.CANDIDATAS: falhas += 1; continue   # mesa pequena demais para ser prova
+        corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % ((i + 1,) + aprende.candidata(f)) for i, f in enumerate(mesa))
+        if norm(corpo) in visto or norm(corpo) in usadas: falhas += 1; continue
+        visto.add(norm(corpo)); onde = [f['assunto'] for f in mesa]; num = str(1 + onde.index(r['ficha'])) if r['ficha'] in onde else '0'
+        saida.append({'frase': corpo, 'lingua': r['lingua'], 'robo': robo, 'quem': quem, 'gabarito': {'numero': num},
+                      'pedido': 'achou' if num != '0' else 'nenhuma' if not ach else 'o catálogo não trouxe', 'certa': {'ficha': r['ficha'], 'situacao': r['situacao'], 'assunto': r['assunto']}})
     return saida
 
 

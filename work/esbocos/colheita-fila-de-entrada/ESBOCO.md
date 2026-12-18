@@ -50,3 +50,21 @@ fichas. O que acha? E depois de colocar ela fica limpa." · "Analize isso".
 1. A diferença arquivos × memória (só leitura). 2. O leitor único da memória para a escola + a prova guardada parada e revista.
 3. A prova da situação montada como a conversa (quem fala, 14 fichas) — o juiz reaprende aí. 4. A fila de entrada com a leitura do professor.
 5. Os arquivos saem (cópia antes).
+
+## PARTES 1 E 2 — FEITAS NO CÓDIGO (18/12 noite; dono: "Ta errado, pq q colheita é só nossa folha para alimentar em grande quantidade a memória, os testes deviam ser da propia memoria" · "Sim" às partes 1 e 2)
+- **Quem usava a colheita (lido):** o ciclo (joga os arquivos na memória quando mudam — o papel certo) · o treino automático do menor · as
+  provas de 5 matérias do maior (supergerar) · as lições e a prova do juiz (feitas pelo LoRA, dos arquivos) · o vocabulário das línguas.
+- **Parte 1 — o leitor único:** `escola/medir.da_memoria` (cada ficha da memória no formato das situações da escola). O catálogo
+  (`treina.da_memoria`) lê por ele; saiu a leitura repetida.
+- **Parte 2 — a prova da situação sai da memória, montada como a conversa:** `supergerar.gerar_situacao` não recebe mais a pasta da
+  colheita: a fala é um jeito real de uma ficha da memória, de quem fala (o dono) ao robô que responde, e a lista é A MESA que a conversa
+  monta (`aprende.mesa` — extraída do `_do_intelecto`, um lugar só; `aprende.candidata` = como a ficha aparece na mesa): até 14, a mais
+  perto primeiro, sem as gêmeas. A escola do juiz (`juiz.perguntas`) faz as 2.000 lições e as 300 da prova guardada UMA vez e as deixa
+  paradas no PC (juiz/perguntas-*.jsonl); o que ela lê fica em juiz/estado-memoria.pt; a trava só compara notas da MESMA prova.
+- **O que a memória tem (visto no PC):** 9.271 situações, metade em português e metade em espanhol; a maioria "para o dono" (a escola
+  antiga só usava ~300 de cliente da Lulinet em português).
+- **Provado aqui:** o leitor e o gerador com uma memória de mentira (a mesa de 14, o treino × a prova, o "nenhuma"); prova_aprende 190/190.
+  **NÃO rodado ainda com a memória de verdade** (precisa do PC e do catálogo): vem depois da leitura que está rodando.
+- **Faltam:** as outras 4 matérias, o treino do menor (medir.separa) e o vocabulário (parte 3 e 4); a entrada com a leitura do professor (5).
+- **A ver:** na mesa da conversa a ficha certa costuma vir no começo da lista (o catálogo põe a mais perto primeiro) — a prova fica como a
+  conversa é; se isso facilitar demais, aparece na nota.

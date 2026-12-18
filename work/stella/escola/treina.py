@@ -364,10 +364,10 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
         prova = [dict(q, gabarito=dict(q['gabarito'], precisa='*', ja_disse='*')) for q in supergerar.gerar_contexto(super_n, livro, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (contexto): %d conversas' % len(prova))
-    elif super_n and materia == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da colheita da Lulinet; gabarito (número da situação, 0 = nenhuma) certo por construção
+    elif super_n and materia == 'situacao':   # ENTENDER nomeia a situação: jeitos reais da MEMÓRIA, a mesa montada como a conversa (18/12); gabarito (número da situação, 0 = nenhuma) por construção
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_situacao(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (situação): %d frases' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_situacao(super_n, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (situação): %d frases' % len(prova))
     elif super_n and materia == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
@@ -624,17 +624,7 @@ def da_memoria(lingua):
     """AS FICHAS DA MEMÓRIA COMO GAVETAS (dono 17/12 14:03–14:06: o catálogo é feito "da própria memória" — até aqui as gavetas do cérebro
     eram uma cópia da colheita de 14/12 e o livro novo ficava invisível) → tr {o assunto da ficha (a chave da memória): (registro, os jeitos
     de dizer)} das fichas desta língua e das sem língua (as que o dono ensinou). O registro traz o que gavetas() e contexto() leem."""
-    sys.path.insert(0, casa.memoria()); import aprende
-    R = {}
-    for l in aprende._le('licoes.jsonl'):
-        if l.get('resposta') and l.get('assunto') and l.get('estado') in ('aprovada', 'provada', 'colhida'): R.setdefault(aprende._chave(l['assunto']), []).append(l['resposta'])
-    tr = {}
-    for f in aprende.fichas():
-        if f.get('lingua') not in (None, lingua): continue
-        dito = str(f.get('situacao') or f['assunto']).replace('-', ' ')
-        tr[f['assunto']] = ({'oficio': f.get('oficio') or casa.TODOS, 'para': f.get('para') or '', 'situacao': dito, 'respostas': R.get(aprende._chave(f['assunto']), [])[:2]},
-                            [n for n in f.get('nomes') or [] if n.strip()] or [dito])
-    return tr
+    return {x['ficha']: ({'oficio': x['oficio'], 'para': x['para'], 'situacao': x['dito'], 'respostas': x['respostas'][:2]}, x['jeitos'] or [x['dito']]) for x in medir.da_memoria(lingua)}
 
 
 def todas_gavetas(modelo, antes=None):

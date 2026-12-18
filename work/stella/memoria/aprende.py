@@ -507,6 +507,22 @@ def _achados(pergunta, robo=None, quem='dono'):
     return sorted(out, key=lambda x: x[0])
 
 
+def mesa(pergunta, robo, quem, M=None):
+    """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
+    gerar_situacao): as fichas que o CATÁLOGO da memória acha mais próximas da frase pelo sentido (intelecto.proximas), só as que vão à mesa
+    do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
+    (quem chama corta). [] = sem o catálogo ou nenhuma por perto."""
+    import intelecto; M = M or _mapa_fichas()
+    return [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
+            if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem)]
+
+
+def candidata(f):
+    """a ficha como o Intelecto a lê na mesa, como a ESCOLA mostra: (o nome, o assunto em palavras) — a ficha sem ele (a que o dono ensinou)
+    mostra dois jeitos, como antes"""
+    return f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])
+
+
 def _do_intelecto(pergunta, robo, quem, M):
     """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), com
     A BIBLIOTECA GUIANDO (dono 17/12 13:48: "era para ser um guia para ela ir diretamente à resposta correta, e não uma trava"): 1 o
@@ -522,9 +538,8 @@ def _do_intelecto(pergunta, robo, quem, M):
     if quem != 'dono': return None
     try:
         import intelecto; n = intelecto.maior.DO_CATALOGO
-        C = [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * n) or ())
-             if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem)][:n]
-        i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)   # cada candidata como a ESCOLA mostra: o nome e o assunto em palavras (a ficha sem ele — a que o dono ensinou — mostra dois jeitos, como antes) · sem candidata (só trabalho por perto): ele diz que não leu
+        C = mesa(pergunta, robo, quem, M)[:n]
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], teto=n)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
