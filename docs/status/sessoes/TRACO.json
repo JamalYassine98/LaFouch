@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "circuito marcado: a 10 em verde",
- "arquivos": [
-  "work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797608163.0928366,
+   "r": "circuito marcado atualizado (7 verdes, 7 vermelhas)"
+  },
   {
    "t": 1797608068.0342171,
    "r": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo"
@@ -40,10 +42,6 @@
   {
    "t": 1797602756.0030649,
    "r": "Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono"
-  },
-  {
-   "t": 1797602306.1729448,
-   "r": "Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono"
   }
  ],
  "leu": 1797607220.1844478,
@@ -67,6 +65,6 @@
    27,
    0
   ],
-  "em": 1797608160.369794
+  "em": 1797608163.1379924
  }
 }
