@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "medir o juiz na prova guardada (300 perguntas, fichas nunca vistas): ela pura + a certeza + o juiz — só escola",
- "arquivos": [
-  "work/stella/escola/juiz.py",
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797599961.9903147,
+   "r": "O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono"
+  },
   {
    "t": 1797598341.6406882,
    "r": "Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797597094.4374585,
    "r": "Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo"
-  },
-  {
-   "t": 1797596906.4111595,
-   "r": "Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono"
   }
  ],
  "leu": 1797599310.3888154,
  "bateria": {
-  "C": 630864,
+  "C": 642584,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 5143597,
-  "E": 23734,
-  "N": 23.4,
+  "G": 5433879,
+  "E": 24320,
+  "N": 22.8,
   "F": 12,
-  "passos": 480,
+  "passos": 492,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +76,9 @@
    2,
    2,
    7,
-   15
+   15,
+   12
   ],
-  "em": 1797599310.9460056
+  "em": 1797599962.0569117
  }
 }
