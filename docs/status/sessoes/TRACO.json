@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar na memória o que já existe sobre conhecer o dono, antes de propor onde entram as 4 alternativas (só leitura)",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797596906.4111595,
+   "r": "Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono"
+  },
   {
    "t": 1797596713.8739462,
    "r": "Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha"
@@ -40,23 +42,19 @@
   {
    "t": 1797595371.889566,
    "r": "Guardou a decisão do dono (quem fala = a porta: site cliente · este app dono · réplica funcionário; biometria contra roubo) e a interpretação a confirmar"
-  },
-  {
-   "t": 1797595214.320567,
-   "r": "Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher"
   }
  ],
  "leu": 1797596861.309805,
  "bateria": {
-  "C": 516815,
+  "C": 527702,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3142137,
-  "E": 18032,
-  "N": 30.8,
-  "F": 15,
-  "passos": 384,
+  "G": 3252294,
+  "E": 18576,
+  "N": 29.9,
+  "F": 14,
+  "passos": 390,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    8,
    4,
    16,
-   12
+   12,
+   6
   ],
-  "em": 1797596861.9506495
+  "em": 1797596906.4587336
  }
 }
