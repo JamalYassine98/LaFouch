@@ -382,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:13 — TRACO: Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido
 - 18/12 09:10 — TRACO: Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono
 - 18/12 09:02 — TRACO: Guardou a decisão do dono (quem fala = a porta: site cliente · este app dono · réplica funcionário; biometria contra roubo) e a interpretação a confirmar
 - 18/12 09:00 — TRACO: Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher
@@ -391,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 08:44 — TRACO: Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher
 - 18/12 08:39 — TRACO: O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono
 - 18/12 08:29 — TRACO: O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono
-- 18/12 08:18 — TRACO: Opção 1 feita: o plantão tira o Intelecto da placa para o estudo do B (PLACA_TODA); o estudo recomeçou e anda a 0,29 s por pergunta (~15 min). Falta o topo e o resultado
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

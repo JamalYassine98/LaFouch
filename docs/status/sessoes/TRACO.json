@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797595995.1246748,
+   "r": "Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido"
+  },
+  {
    "t": 1797595837.414544,
    "r": "Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797593345.0052562,
    "r": "O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono"
-  },
-  {
-   "t": 1797592724.061723,
-   "r": "Opção 1 feita: o plantão tira o Intelecto da placa para o estudo do B (PLACA_TODA); o estudo recomeçou e anda a 0,29 s por pergunta (~15 min). Falta o topo e o resultado"
   }
  ],
- "leu": 1797595653.6223834,
+ "leu": 1797595992.362696,
  "bateria": {
-  "C": 467197,
+  "C": 469887,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2357587,
-  "E": 15551,
-  "N": 35.7,
+  "G": 2451489,
+  "E": 15685,
+  "N": 35.4,
   "F": 15,
-  "passos": 338,
+  "passos": 344,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +72,6 @@
    4,
    16
   ],
-  "em": 1797595837.4568202
+  "em": 1797595995.1703491
  }
 }
