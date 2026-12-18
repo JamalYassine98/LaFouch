@@ -233,9 +233,15 @@
   // a presença dos robôs (a Mesa) e a aula da Stella (a Central, familias/stella-agora.js). vivoAbre(caminho, chega, caiu) → a escuta (ou
   // null: sem o canal, sem o login da nuvem ou sem EventSource); chega(dado) recebe o caminho inteiro já com cada troca (put) e mistura
   // (patch); caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  // A VOLTA DO SEGUNDO PLANO (dono 18/12 14:16: "deixo o app em segundo plano, e depois volto, a tela da central trava"): o celular corta a
+  // escuta parada e ela não volta sozinha — ao voltar à frente (ou a internet voltar), toda escuta aberta abre de novo (caiu(true): o canal
+  // repete o último passo ao religar); a recusada de vez (não religa sozinha) também.
+  var VIVOS = [];
+  function vivoVolta() { if (!document.hidden) VIVOS.slice().forEach(function (o) { if (o.es) o.caiu(true); }); }
+  document.addEventListener('visibilitychange', vivoVolta); window.addEventListener('online', vivoVolta);
   function vivoAbre(caminho, chega, caiu) {
     if (!CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return null;
-    var o = { es: 1, dado: null };
+    var o = { es: 1, dado: null, caiu: caiu }; VIVOS.push(o);
     nvToken().then(function (t) {
       if (!o.es) return;   // fechou antes de o crachá chegar
       var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t));
@@ -248,10 +254,11 @@
       };
       es.addEventListener('put', poe); es.addEventListener('patch', poe);
       es.addEventListener('auth_revoked', function () { caiu(true); });
+      es.onerror = function () { if (es.readyState === 2 && o.es === es) caiu(true); };   // recusada de vez: quem escuta abre de novo
     }, function () { caiu(false); });
     return o;
   }
-  function vivoFecha(o) { if (o && o.es && o.es.close) o.es.close(); if (o) o.es = null; }
+  function vivoFecha(o) { if (o && o.es && o.es.close) o.es.close(); if (o) { o.es = null; VIVOS = VIVOS.filter(function (x) { return x !== o; }); } }
   PD_TELAS.forEach(function (v) { AO_ABRIR[v] = pdLiga; AO_SAIR[v] = function () { setTimeout(pdDesliga, 0); }; });
   // O TECLADO NA STELLA (aprovado 03/12 10:14; refeito 12/12 23:56): o tamanho de verdade do teclado (visualViewport) vai à cena — o
   // holograma se recolhe e a mesa sobe até ficar inteira acima da caixa de conversa, que já mora 16 px acima do teclado (conversa.js).

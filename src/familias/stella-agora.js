@@ -56,7 +56,10 @@
     var palco = z.querySelector('.stPalco'), v = palco.querySelector('video[data-cena="' + cena + '"]');
     var troca = function () {
       if (z._cena !== cena || !v.parentNode) return;   // já pediram outra cena, ou a tela fechou
-      [].forEach.call(palco.querySelectorAll('video'), function (x) { x.classList.toggle('on', x === v); if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); });
+      [].forEach.call(palco.querySelectorAll('video'), function (x) {   // só a cena à vista anda — e só ela leva a marca (autoplay) que o app usa para retomar os vídeos de laço na volta do segundo plano (18/12)
+        x.classList.toggle('on', x === v); x.autoplay = x === v;
+        if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause();
+      });
     };
     if (!v) {
       v = document.createElement('video'); v.setAttribute('data-cena', cena); v.muted = true; v.loop = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
