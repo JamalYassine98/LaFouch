@@ -96,3 +96,16 @@ Li uma a uma as 47 perguntas da prova guardada em que ela discordou do gabarito 
 Das 253 em que ela (aula 01 e 02) CONCORDA com o gabarito, li 50: 30 das 70 em que os dois dizem "nenhuma" (o risco maior: ninguém conferiu
 se havia ficha boa na lista) e 20 das 183 em que os dois apontam a mesma ficha. **As 50 estão certas** (nenhuma ficha da lista servia nas 30;
 a ficha apontada é a da fala nas 20). Não li as outras 203.
+
+## A COLHEITA × A MEMÓRIA (dono 18/12 18:2x: "você usa colheita ou a memória?" · "Concordo, a colheita devia ser como uma lista que você
+## (claude) olha antes de colocar na memória para ela ter mais fichas")
+- LIDO: a escola monta as perguntas da situação a partir dos ARQUIVOS da colheita (escola/supergerar.gerar_situacao: só Lulinet · cliente ·
+  português · 6 candidatas); a conversa usa a MEMÓRIA (as fichas de quem fala e para quem fala, 14 na mesa). O que ela estuda não é o que usa.
+- A DECISÃO DO DONO: a colheita é a LISTA DE ENTRADA — o professor (o Claude da sessão) olha antes de entrar na memória. A memória é a
+  única fonte do que ela usa E do que ela estuda.
+- O PRÓXIMO PASSO, depois do boletim do juiz das várias fichas (só elaboração por enquanto):
+  1. A escola monta as perguntas a partir da MEMÓRIA, como a conversa monta a mesa (o mesmo caminho: o catálogo, as fichas de quem fala).
+  2. A colheita nova passa pelo professor antes de entrar (o jeito na ficha certa; a ficha que repete outra não entra, soma-se a ela).
+  3. O que JÁ entrou (9.271 situações) é revisto por onde há sinal de defeito — onde ela discorda do gabarito, as 4.121 dúvidas "o jeito
+     serve a N situações" —, não tudo de uma vez.
+- NÃO sei: quanto do plano custa o professor ler cada lote; se a lista de sujeira (da colheita) está igual na memória.
