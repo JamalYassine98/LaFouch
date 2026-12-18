@@ -99,3 +99,50 @@ fichas. O que acha? E depois de colocar ela fica limpa." · "Analize isso".
   mais devagar que hoje; (4) o tamanho da leitura.
 - ACHADO À PARTE: provas/prova_ciclo.py travou aqui às 19:20 — a prova chama o resumo do dia, que chama um motor de verdade pelo plano
   (não é das mudanças de hoje: depende da hora em que roda). A ver.
+
+## ANÁLISE: COMO É AGORA × "TUDO VAI PARA A COLHEITA" (dono 18/12 19:3x: "Analiza primeiro o jeito que é agora, e o que propus?")
+### Como é agora — as portas por onde algo ENTRA na memória (lido em memoria/aprende.py e memoria/estudo.py: quem grava lições e fichas)
+| # | A porta | Quem origina | O que entra | Quem deixa entrar | Quando |
+|---|---|---|---|---|---|
+| 1 | `ensina` · `decide`/`comando` · `fato` · `ficha` | o DONO | o que ele ensina, aprova ou recusa | ele | na hora |
+| 2 | `veredito` (+ `ensina_pronta`) · `desaprende` | o DONO | o elogio ensina a resposta; a reclamação desfaz | ele (o Intelecto lê o veredito) | na hora |
+| 3 | `ensina_gaveta` pelo veredito | o DONO | "é esta ficha" / "não é esta" (aula) | ele | na hora |
+| 4 | `colhe` ← `estudo.junta_colheita` (o ciclo) | as SESSÕES (arquivos da colheita no projeto) | situações: jeitos + respostas, em quantidade | ninguém: o arquivo mudou, entra | sozinho |
+| 5 | `le_livros` (o ciclo) | as SESSÕES (os livros do projeto) | o saber dos livros | ninguém: o livro mudou, entra | sozinho |
+| 6 | `colhe` ← robos/argus/motor/mapa_telas | o ARGUS (o mapa das telas) | fichas das telas | ninguém | quando o mapa roda |
+| 7 | `aprende_do_uso` (+ `ensina_pronta`) | ELA, na conversa | a resposta de cortesia que o motor deu 3 vezes igual | uma regra de programa (3 iguais, sem número) | na hora |
+| 8 | `estudo.faz` / `faz_frase` | ELA, no Estuda | a lição (uma REGRA em texto) ou as frases de uma situação | uma regra de programa (3 respostas do motor concordam + a prova não piora) | no tempo livre |
+| 9 | `ensina_gaveta` ← `estudo.faz_escolha` e ← pede_stella | ELA (o motor diz "qual era") | "é esta ficha" (aula) | uma regra de programa (3 concordam; ou quem pensou disse) | no tempo livre / na hora |
+(Fora disso só há contas: os usos e as aulas estudadas.)
+
+### O que o dono propôs
+Tudo o que é novo cai primeiro na folha (a colheita); o professor (a sessão) lê; só então entra na memória; o que entrou sai da folha.
+
+### O que muda em cada porta
+- **1, 2, 3 (a palavra do dono): não mudam** — entram na hora (o professor não fica na frente do dono).
+- **4, 5, 6 (o que as sessões e o Argus mandam): já são "folha"** — falta a leitura antes de entrar (hoje o arquivo mudou, entrou) e
+  esvaziar depois.
+- **7, 8, 9 (o que ELA aprende sozinha): é aqui que a proposta muda de verdade.** Hoje três regras de programa diferentes deixam entrar,
+  direto na memória. Passam a ESCREVER NA FOLHA: a resposta que agradou, a lição do Estuda, o "era esta ficha". E as ligações que faltam
+  (5, 6, 7, 13 do ESTUDO: o que o motor acerta, a conferência que discorda, a resposta da sessão, o nunca visto) entram pela mesma folha.
+
+### O que se ganha
+1. De 6 portas automáticas para UMA entrada (mais a palavra do dono). 2. Um só "quem deixa entrar": a leitura com a memória na frente, no
+lugar de três regras de programa. 3. As ligações soltas ganham destino sem código novo de entrada em cada uma. 4. Menos gente gravando a
+memória (hoje: a conversa, o ciclo, o Estuda, o Argus). 5. A sujeira é pega antes (as reescritas, o jeito na ficha errada).
+
+### O que não cabe direto / precisa de decisão
+1. **Duas coisas diferentes entram hoje:** FRASES (jeito + resposta de uma situação — o formato da colheita) e REGRAS (a lição em texto do
+   Estuda: "se o dono repete a pergunta, não repita igual" — vai aos motores como saber, não é resposta de ficha). A folha precisa aceitar
+   os dois tipos, ou as regras continuam com a porta delas.
+2. **Onde a folha mora:** as portas 7–9 escrevem de dentro da conversa (o PC ou a nuvem), que não escreve no projeto; as 4–6 vêm de
+   arquivos do projeto. Uma folha só = um caderno da memória (a nuvem + a cópia do PC); os arquivos das sessões caem nele (o ciclo, que
+   hoje os joga na memória, passa a jogá-los na folha).
+3. **Como o professor lê e responde:** a sessão só alcança a folha pelo PC ligado (a pasta) — ler é fácil; o "pode entrar" volta como um
+   pedido. Sem PC, a folha espera (como a escola toda).
+4. **O que ela faz enquanto a folha espera:** nada muda na conversa — ela responde como hoje; só não usa ainda o que está na folha.
+5. **O tamanho:** hoje as portas 7–9 produzem pouco (o Estuda: 5 itens em 18/12); a colheita em quantidade é que pesa (milhares): aí a
+   leitura é por amostra + o que a memória marca como conflito.
+
+### O que eu NÃO conferi
+A porta 6 (mapa_telas) e a 5 (livros) em detalhe; quantas lições cada porta 7–9 já pôs na memória; o custo de ler a folha pelo PC.
