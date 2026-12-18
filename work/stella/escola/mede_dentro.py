@@ -238,7 +238,7 @@ def treina_topo(n=None):
     todas = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-treino.jsonl', materia='intelecto'), encoding='utf-8')]
     licoes = todas[len(juiz.da_prova()[0]):]; Np, gp, _e = juiz.da_prova('guardada')
     if n: licoes, Np, gp = licoes[:int(n)], Np[:int(n)], gp[:int(n)]
-    Q = [(q['frase'], str(q['gabarito']['numero'])) for q in licoes] + [(q['frase'], str(gp[i])) for i, q in enumerate(Np)]; nl = len(licoes)
+    Q = [(q['frase'], str(q['gabarito']['numero'])) for q in licoes] + [(q['frase'], str(gp[i])) for i, q in enumerate(Np)]; nl = len(licoes); Qo = list(licoes) + list(Np)
     sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); arq = os.path.join(sai, 'estado-conversa%s.pt' % ('-ensaio' if n else ''))
     G = torch.load(arq) if os.path.exists(arq) else None
     if not G or G.get('frases') != [f for f, _ in Q]: G = {'frases': [f for f, _ in Q], 'X': [], 'ela': [], 'certeza': []}
@@ -246,7 +246,7 @@ def treina_topo(n=None):
     livro, forma = maior.aula('situacao'); porta = maior.PORTA + 1
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(6)]}))
     fora = lambda: not maior.vivo() or maior.camadas() == maior.FORA   # o da conversa saiu da placa (ou está sendo religado)?
-    def um(frase):   # → (a decisão dela, a certeza do número, o estado depois da resposta) · None = o servidor não respondeu
+    def um(frase):   # → (a decisão dela, a certeza do número, o estado depois da resposta, o formulário que ela preencheu)
         pr = maior._pede(porta, '/apply-template', {'messages': [{'role': 'system', 'content': livro}, {'role': 'user', 'content': frase}]})['prompt']
         r = maior._pede(porta, '/completion', {'prompt': pr, 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True, 'n_probs': 5}, 180)
         txt = r.get('content') or ''
@@ -255,8 +255,12 @@ def treina_topo(n=None):
         fn = maior.forca(r, 'mais_proxima', r'\d'); v = maior._pede(porta, '/embedding', {'content': pr + txt, 'embd_normalize': -1}, 180)
         x = v[0]['embedding'] if isinstance(v, list) else v['embedding']
         while isinstance(x[0], list): x = x[-1]
-        return (str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'), (fn[0] if fn else None), torch.tensor(x, dtype=torch.float32)
+        return (str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'), (fn[0] if fn else None), torch.tensor(x, dtype=torch.float32), f
     t0 = time.time(); k0 = len(G['ela']); falhas = 0
+    import ao_vivo; vivo = ao_vivo.Aula('situacao', 'O juiz por dentro: qual é a situação', len(Q), diz, faz='prova'); vivo.e['feitas'] = k0   # QUEM FAZ DIZ O QUE FAZ (dono 17/12): a Central mostra, pergunta a pergunta
+    def conta(passo, *a):   # contar nunca atrapalha o estudo
+        try: passo(*a)
+        except Exception: pass
     while len(G['ela']) < len(Q):
         esperou = 0
         while not fora():   # os dois não cabem juntos na placa: a conversa vem primeiro
@@ -265,16 +269,18 @@ def treina_topo(n=None):
         with maior.ligado(diz, porta=porta, mais=OPCAO):
             while len(G['ela']) < len(Q):
                 k = len(G['ela'])
-                try: d, c, x = um(Q[k][0]); falhas = 0
+                conta(vivo.pergunta, Qo[k])
+                try: d, c, x, f_ = um(Q[k][0]); falhas = 0
                 except Exception as e:
                     falhas += 1; diz('   pergunta %d: %s: %s' % (k + 1, type(e).__name__, str(e)[:200]))
                     if falhas >= 5: torch.save(G, arq); sys.exit('5 falhas seguidas: paro (o que foi lido está guardado; rodar de novo retoma)')
                     time.sleep(5); continue
-                G['ela'].append(d); G['certeza'].append(c); G['X'].append(x)
+                G['ela'].append(d); G['certeza'].append(c); G['X'].append(x); conta(vivo.resposta, Qo[k], f_, d == Q[k][1])
                 k += 1
                 if k % 100 == 0 or k == len(Q):
                     torch.save(G, arq); seg = (time.time() - t0) / max(k - k0, 1); diz('   %d de %d · %.1f s cada · faltam ~%.0f min' % (k, len(Q), seg, (len(Q) - k) * seg / 60))
                 if k % 10 == 0 and not fora(): diz('   a conversa chamou o Intelecto de volta à placa: paro e espero (li %d)' % k); torch.save(G, arq); break
+    conta(vivo.fim)
     X = torch.stack(G['X']); g = [x for _, x in Q]; ela, cz = G['ela'], G['certeza']; li, te = list(range(nl)), list(range(nl, len(Q)))
     Y = torch.tensor([int(ela[i] == g[i]) for i in range(len(Q))])
     diz('==== o estado lido: %d × %d · nas lições ela acertou %d de %d · na prova guardada %d de %d' % (X.shape[0], X.shape[1], int(Y[li].sum()), nl, int(Y[te].sum()), len(te)))
