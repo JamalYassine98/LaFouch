@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juiz por dentro: treinar o topo com o estado do servidor da conversa (escola)",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797610048.1213546,
@@ -44,17 +47,17 @@
    "r": "estudo do cérebro inteiro + circuito: fluxograma das 14 ligações soltas (só leitura, nada mudado)"
   }
  ],
- "leu": 1797609724.6774926,
+ "leu": 1797610234.5190647,
  "bateria": {
-  "C": 570666,
+  "C": 573641,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 2699296,
-  "E": 20536,
-  "N": 23.2,
+  "G": 2802577,
+  "E": 20685,
+  "N": 23.1,
   "F": 17,
-  "passos": 279,
+  "passos": 284,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +71,6 @@
    12,
    13
   ],
-  "em": 1797610048.1949153
+  "em": 1797610235.1368134
  }
 }

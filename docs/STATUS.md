@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juiz por dentro: treinar o topo com o estado do servidor da conversa (escola) | work/stella/escola/mede_dentro.py, work/stella/central/plantao.py |
 
 ## Fila
 
