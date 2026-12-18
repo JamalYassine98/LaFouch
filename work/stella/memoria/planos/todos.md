@@ -136,3 +136,5 @@
 
 ## as animações da Stella por peças (2.5D / 3D)
 - [ideia] proposta (18/12/2026 07:29 · dono) “Bem vamos fazer animações do google flow, lembra que eu te falei da idéia de fazer tudo "2.5D" ou "3D"”
+- [ideia] proposta (18/12/2026 07:31 · dono) “Eu sei que você ta pesado, mas você consegue acessar o google flow, E ISSO ME DEU UMA IDÉIA, o Argus não pode acessar também? Assim nunca mais preciso ficar fazendo login?”
+- [vale] como-fazer (18/12/2026 07:35 · traco) “(conferido pelo TRACO 18/12 07:35) O Google Flow abre JÁ LOGADO ("Olá, Jamal!") no navegador de dentro do app Claude do PC do dono (flow.google.com), sem login nenhum: o login mora nesse navegador e vale para toda sessão ligada ao PC por ele. Quem alcança: as sessões (olhos) da nuvem ligadas ao PC pelo app Claude — todas, pelo mesmo navegador. NÃO conferido: o Argus que roda no PC sem janela (Claude Code) e o Argus do app (o Intelecto) — não têm esse navegador. Limites: senha ninguém digita pelo dono (se o Google derrubar o login, só ele entra de novo); o app Claude tem de estar aberto no PC; vídeo gasta crédito → só com o dono (regra 23); imagem não gasta.”
