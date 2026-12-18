@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797586222.4385872,
+   "r": "Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido"
+  },
+  {
    "t": 1797585883.9311004,
    "r": "Guardou a fala do dono (o juiz é parte do Intelecto, no lugar do LoRA) e a interpretação a confirmar; nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797581613.8005316,
    "r": "Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono"
-  },
-  {
-   "t": 1797555184.753637,
-   "r": "LoRA: treino parado (dono: tira o lora). Juiz pronto medido nas 1.000: sem treino não ajuda (425 × 425; sozinho 376); falta o passo 2 (treinar o juiz) e tirar o LoRA do código"
   }
  ],
- "leu": 1797585881.1422114,
+ "leu": 1797586210.2351964,
  "bateria": {
-  "C": 212445,
+  "C": 217410,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 88534,
-  "E": 2813,
-  "N": 197.3,
+  "G": 103373,
+  "E": 3062,
+  "N": 181.3,
   "F": 11,
-  "passos": 96,
+  "passos": 101,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +62,6 @@
    10,
    5
   ],
-  "em": 1797585883.9471307
+  "em": 1797586222.4542494
  }
 }
