@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: quem fala e quem é o dono num lugar só, lido pelos três passos da conversa",
- "arquivos": [
-  "work/esbocos/quem-fala/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797597355.420124,
+   "r": "Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)"
+  },
   {
    "t": 1797597268.2805822,
    "r": "Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele"
@@ -40,23 +42,19 @@
   {
    "t": 1797596291.964607,
    "r": "Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono"
-  },
-  {
-   "t": 1797595995.1246748,
-   "r": "Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido"
   }
  ],
  "leu": 1797597312.793186,
  "bateria": {
-  "C": 532552,
+  "C": 535610,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3421170,
-  "E": 18819,
-  "N": 29.5,
-  "F": 14,
-  "passos": 399,
+  "G": 3459113,
+  "E": 18972,
+  "N": 29.3,
+  "F": 13,
+  "passos": 401,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +72,9 @@
    4,
    16,
    12,
-   6
+   6,
+   2
   ],
-  "em": 1797597313.3456688
+  "em": 1797597355.467768
  }
 }

@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: quem fala e quem é o dono num lugar só, lido pelos três passos da conversa | work/esbocos/quem-fala/ESBOCO.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:35 — TRACO: Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)
 - 18/12 09:34 — TRACO: Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele
 - 18/12 09:31 — TRACO: Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo
 - 18/12 09:28 — TRACO: Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:21 — TRACO: Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido
 - 18/12 09:20 — TRACO: O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono
 - 18/12 09:18 — TRACO: Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono
-- 18/12 09:13 — TRACO: Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
