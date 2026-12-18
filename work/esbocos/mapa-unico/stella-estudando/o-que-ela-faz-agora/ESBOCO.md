@@ -65,3 +65,7 @@ fica na tela uma fração de segundo. O visual aprovado não muda; o que falta �
 2. PC: o treino do topo passa a contar a resposta como a prova conta (o NOME do livro, não o número — `lora._na_tela`), num lugar só.
 **Não muda:** o desenho do quadro, o boletim, as cenas. **Não sei:** se 1,5 s basta com a letra pequena do quadro — só o celular do dono diz.
 **Como fazer (falta o montável):** o código do app não está neste ramo; a TRACO monta o `mudanca.patch` sobre a v739 quando o dono aprovar a ideia.
+**Dono 18/12 (sobre o tempo):** "Eu proponho ser a mesma sincronia do que o quadro já é" — a resposta entra no MESMO ritmo com que o quadro já
+escreve a pergunta (letra a letra, o mesmo relógio), em vez de um tempo fixo de 1,5 s. E perguntou: "o que é a pergunta (imagino que seja o
+que tá no quadro) e o que realmente ela responde?" — a TRACO explicou com uma lição real (a pergunta inteira = o livro da aula + a fala do
+cliente + 6 situações candidatas; ela preenche 6 campos; o quadro mostra só a fala e o nome da situação escolhida).
