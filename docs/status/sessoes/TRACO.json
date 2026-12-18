@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "vídeo só da proposta do quadro (uma tela)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-no-mesmo-ritmo-so-a-proposta.mp4"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797613123.8451457,
+   "r": "vídeo só da proposta do quadro enviado ao dono"
+  },
   {
    "t": 1797613086.49996,
    "r": "esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797609064.7297935,
    "r": "elaborando com o dono (só conversa): o maior aprender pelo juiz; a memória sem briga entre quem grava"
-  },
-  {
-   "t": 1797608626.0439353,
-   "r": "estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado"
   }
  ],
  "leu": 1797612456.801644,
@@ -77,6 +75,6 @@
    21,
    0
   ],
-  "em": 1797613121.3450255
+  "em": 1797613123.9240174
  }
 }
