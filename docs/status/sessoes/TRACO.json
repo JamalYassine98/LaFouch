@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "os resultados do PC: o juiz por ficha, a escola com a memória de verdade, a contagem dos jeitos",
+ "arquivos": [
+  "work/esbocos/quais-fichas-servem/ESBOCO.md",
+  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797635455.4650214,
@@ -44,17 +47,17 @@
    "r": "gabarito da prova guardada revisto pelo professor (47 lidas, 10 mudam: aula 01 268, aula 02 273); a leitura das 2.800 segue no PC"
   }
  ],
- "leu": 1797635336.8073456,
+ "leu": 1797635799.0781097,
  "bateria": {
-  "C": 654421,
+  "C": 659435,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 5678849,
-  "E": 25816,
-  "N": 16.4,
+  "G": 5860394,
+  "E": 26066,
+  "N": 16.2,
   "F": 12,
-  "passos": 432,
+  "passos": 439,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +77,9 @@
    14,
    6,
    6,
-   12
+   12,
+   0
   ],
-  "em": 1797635455.530094
+  "em": 1797635799.8406942
  }
 }

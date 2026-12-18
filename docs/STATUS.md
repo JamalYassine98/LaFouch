@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | os resultados do PC: o juiz por ficha, a escola com a memória de verdade, a contagem dos jeitos | work/esbocos/quais-fichas-servem/ESBOCO.md, work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
