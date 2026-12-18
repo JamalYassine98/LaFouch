@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | por que o juiz derruba o que ela acertou (só leitura, escola) | work/stella/escola/juiz.py |
 
 ## Fila
 

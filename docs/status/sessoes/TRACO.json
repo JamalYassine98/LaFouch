@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "por que o juiz derruba o que ela acertou (só leitura, escola)",
+ "arquivos": [
+  "work/stella/escola/juiz.py"
+ ],
  "ultimas": [
   {
    "t": 1797584021.3257585,
@@ -44,22 +46,22 @@
    "r": "Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono"
   }
  ],
- "leu": 1797583967.1921387,
+ "leu": 1797585055.287121,
  "bateria": {
-  "C": 180880,
+  "C": 182002,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 20720,
-  "E": 1235,
-  "N": 449.4,
+  "G": 25838,
+  "E": 1291,
+  "N": 429.8,
   "F": 19,
-  "passos": 64,
+  "passos": 68,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    19
   ],
-  "em": 1797584021.337046
+  "em": 1797585055.8237724
  }
 }
