@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juiz por dentro: treinar o topo com o estado do servidor da conversa (escola)",
- "arquivos": [
-  "work/stella/escola/mede_dentro.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797610639.8115246,
+   "r": "juiz por dentro: o treino do topo está rodando no PC (pedido traco-1218-topo, ~2,5 h); o ensaio com 12 rodou inteiro"
+  },
   {
    "t": 1797610048.1213546,
    "r": "juiz por dentro: medidas 1 e 2 no PC deram SIM; o Estuda rodou pela 1ª vez às 12:56 (1 feito, 2 ao dono)"
@@ -41,23 +42,19 @@
   {
    "t": 1797605158.102588,
    "r": "circuito com as 14 ligações soltas marcadas (work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png)"
-  },
-  {
-   "t": 1797604937.8758593,
-   "r": "estudo do cérebro inteiro + circuito: fluxograma das 14 ligações soltas (só leitura, nada mudado)"
   }
  ],
  "leu": 1797610234.5190647,
  "bateria": {
-  "C": 573641,
+  "C": 589616,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 2802577,
-  "E": 20685,
-  "N": 23.1,
-  "F": 17,
-  "passos": 284,
+  "G": 3036924,
+  "E": 21484,
+  "N": 22.2,
+  "F": 16,
+  "passos": 295,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +66,9 @@
    0,
    0,
    12,
-   13
+   13,
+   11
   ],
-  "em": 1797610235.1368134
+  "em": 1797610639.8861418
  }
 }
