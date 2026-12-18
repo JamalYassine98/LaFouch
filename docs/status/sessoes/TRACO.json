@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797597268.2805822,
+   "r": "Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele"
+  },
+  {
    "t": 1797597094.4374585,
    "r": "Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797595995.1246748,
    "r": "Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido"
-  },
-  {
-   "t": 1797595837.414544,
-   "r": "Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono"
   }
  ],
- "leu": 1797597091.942883,
+ "leu": 1797597265.2939622,
  "bateria": {
-  "C": 530509,
+  "C": 531752,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3308405,
-  "E": 18716,
-  "N": 29.7,
+  "G": 3364724,
+  "E": 18779,
+  "N": 29.6,
   "F": 14,
-  "passos": 393,
+  "passos": 396,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +74,6 @@
    12,
    6
   ],
-  "em": 1797597094.4893434
+  "em": 1797597268.3301768
  }
 }
