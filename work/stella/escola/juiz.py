@@ -23,6 +23,12 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #                            resposta dela pura) vão junto com a fala. Só esses dois campos: os que falam da candidata que ela escolheu
 #                            ficam de fora (seria soprar a resposta). Com [voltas] dado, não reparte as lições para escolher as voltas.
 #                            Fica em situacao-entende.pt; o juiz de antes não é tocado. É prova de ESCOLA, não é para a conversa.
+#   python3 juiz.py guardada O JUIZ NA PROVA GUARDADA (dono 18/12: aperfeiçoar o juiz "para o intelecto poder avançar"; o passo 2 dele: fichas nunca
+#                            vistas): as 300 perguntas que a escola separou para ninguém estudar (lora/situacao/rotulos-prova.jsonl — nenhuma
+#                            fala das lições, nenhuma situação certa estudada). Precisa da resposta dela PURA com a certeza nessas 300
+#                            (mede_dentro.py certeza 300 guardada, antes). A régua do juiz vem de FORA: a melhor nas 1.000 da lista. Conta
+#                            quatro leituras: ela pura · pura + a DÚVIDA dela (a que a conversa usa desde 18/12, maior.DUVIDA) · pura + o juiz
+#                            · as duas juntas — o que o juiz ainda acrescenta por cima da dúvida é o que diz o que aperfeiçoar nele.
 #   python3 juiz.py derruba  POR QUE ELE DERRUBA O QUE ELA ACERTOU (dono 18/12: "não devíamos primeiro ver pq o juiz derruba o q ela acertou?"):
 #                            só LÊ — o juiz guardado dá as notas das 1.000 da prova e mostra, uma a uma, as que ela acertou e ele passou
 #                            para "nenhuma" (a fala, a ficha certa e a nota dela, as outras cinco, se o par coube nas LETRAS).
@@ -51,8 +57,13 @@ def pares(q, entendeu=None):
     return fala, [(k, '%s. %s' % (n.replace('-', ' '), a)) for k, n, a in C]
 
 
-def da_prova():
-    """as 1.000 perguntas da prova da lista com a resposta dela PURA (a régua consertada, 17/12 20:07) → (as perguntas, o gabarito, a decisão dela)"""
+def da_prova(qual='lista'):
+    """as 1.000 perguntas da prova da lista com a resposta dela PURA (a régua consertada, 17/12 20:07) → (as perguntas, o gabarito, a decisão dela).
+    qual='guardada': as 300 da PROVA GUARDADA (as situações que nenhum estudo vê) → (as perguntas, o gabarito, None em cada: a resposta
+    dela pura nelas é quem mede que tira — escola/mede_dentro.py certeza)."""
+    if qual == 'guardada':
+        N = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-prova.jsonl', materia='intelecto'), encoding='utf-8')]
+        diz('a prova GUARDADA: rotulos-prova.jsonl (%d perguntas)' % len(N)); return N, [q['gabarito']['numero'] for q in N], [None] * len(N)
     arq = sorted(a for a in glob.glob(os.path.join(casa.pc_escola('lora', 'situacao', 'treino', materia='intelecto'), 'nota-treino-*.json')) if 'fechado' not in a)[-1]
     N = json.load(open(arq, encoding='utf-8')); diz('a prova: %s (%d perguntas)' % (os.path.basename(arq), len(N)))
     return N, [q['gabarito']['numero'] for q in N], [str(q['sem']['resposta'].get('mais_proxima')) if q['sem']['resposta'].get('bate') == 'sim' else '0' for q in N]
@@ -171,13 +182,20 @@ def treina(modo=None, voltas=None):
     diz('o topo treinado e as notas das %d ficaram na ESCOLA: %s (.pt e -notas.json; não vão ao cérebro)' % (len(N), os.path.join(sai, nome)))
 
 
-def derruba():
+def _guardado():
+    """o juiz que está guardado na escola (situacao.pt), de pé → (o que foi guardado, a pasta, o leitor de pedaços, notas(perguntas) → as 6 notas de cada uma)"""
     torch, dev, tok, m, K, base, acima = liga(); sai = casa.pc_escola('juiz', materia='intelecto'); G = torch.load(os.path.join(sai, 'situacao.pt'), map_location='cpu')
     topo = copy.deepcopy(m.roberta.encoder.layer[K:]).float(); cab = copy.deepcopy(m.classifier).float(); topo.load_state_dict(G['topo']); cab.load_state_dict(G['cab']); topo.to(dev).eval(); cab.to(dev).eval()
-    N, g, ela = da_prova(); P = [pares(q) for q in N]; Pte = [(fala, t) for fala, C in P for _k, t in C]; H, M = base(Pte); out = []
-    with torch.no_grad():
-        for i in range(0, len(H), 128): out.append(torch.sigmoid(acima(H[i:i + 128], M[i:i + 128], topo, cab)).cpu())
-    s = torch.cat(out).tolist(); S = [s[6 * i:6 * i + 6] for i in range(len(N))]; meio = len(N) // 2; rg = G['reguas']['cruzada']['ela pura + o juiz confere']
+    def notas(Q):
+        P = [pares(q) for q in Q]; H, M = base([(fala, t) for fala, C in P for _k, t in C]); out = []
+        with torch.no_grad():
+            for i in range(0, len(H), 128): out.append(torch.sigmoid(acima(H[i:i + 128], M[i:i + 128], topo, cab)).cpu())
+        s = torch.cat(out).tolist(); return [s[6 * i:6 * i + 6] for i in range(len(Q))]
+    return G, sai, tok, notas
+
+
+def derruba():
+    G, sai, tok, notas = _guardado(); N, g, ela = da_prova(); P = [pares(q) for q in N]; S = notas(N); meio = len(N) // 2; rg = G['reguas']['cruzada']['ela pura + o juiz confere']
     regua = lambda i: rg[0] if i >= meio else rg[1]   # a cruzada: a régua da 1ª metade vale na 2ª e a da 2ª na 1ª
     cabe = lambda fala, t: len(tok(fala, t)['input_ids'])
     dela = lambda i: S[i][int(ela[i]) - 1]
@@ -198,5 +216,29 @@ def derruba():
     json.dump({'derrubadas': D, 'reguas': rg, 'gabarito': g, 'ela': ela, 'notas': S}, open(os.path.join(sai, 'derruba.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('\nguardado na ESCOLA, com as notas das 1.000: %s' % os.path.join(sai, 'derruba.json'))
 
 
+
+def guardada():
+    sys.path[:0] = [casa.cerebro()]; from intelecto import maior
+    G, sai, tok, notas = _guardado(); Q, g, _ = da_prova('guardada')
+    C = json.load(open(os.path.join(sai, 'certeza-guardada.json'), encoding='utf-8')); assert [x['pergunta'] for x in C] == list(range(1, len(Q) + 1)), 'falta a resposta dela pura nas %d (mede_dentro.py certeza %d guardada)' % (len(Q), len(Q))
+    ela = [x['ela_agora'] for x in C]; fn = [x['forca_numero'] for x in C]; S = notas(Q)
+    D = json.load(open(os.path.join(sai, 'derruba.json'), encoding='utf-8')); Sl, gl, el = D['notas'], D['gabarito'], D['ela']   # a régua do juiz vem de FORA: as 1.000 da lista
+    conf = lambda S_, e, i, t: e[i] if e[i] == '0' or S_[i][int(e[i]) - 1] >= t else '0'
+    T = sorted({round(x, 4) for s_ in Sl for x in s_}); T = T[::max(1, len(T) // 400)]; tj = max(T, key=lambda t: sum(conf(Sl, el, i, t) == gl[i] for i in range(len(gl))))
+    duv = lambda i: '0' if ela[i] != '0' and fn[i] is not None and fn[i] < maior.DUVIDA else ela[i]   # a dúvida dela: o "sim" sem certeza não responde
+    L = {'ela pura': lambda i: ela[i], 'pura + a DÚVIDA dela': duv, 'pura + o juiz': lambda i: conf(S, ela, i, tj), 'pura + a dúvida + o juiz': lambda i: '0' if duv(i) == '0' else conf(S, ela, i, tj)}
+    I = range(len(Q)); n1 = sum(g[i] != '0' for i in I); n0 = len(Q) - n1
+    diz('==== A PROVA GUARDADA: %d perguntas de situações que ninguém estudou · a régua do juiz %.4f (a melhor nas 1.000 da lista) · a régua da dúvida %.2f' % (len(Q), tj, maior.DUVIDA))
+    for nome, d in L.items():
+        diz('   %-26s %3d de %d · a situação estava na lista: %3d de %d · não estava: %3d de %d · derrubou %2d · consertou %2d' % (nome, sum(d(i) == g[i] for i in I), len(Q),
+            sum(d(i) == g[i] for i in I if g[i] != '0'), n1, sum(d(i) == g[i] for i in I if g[i] == '0'), n0, sum(ela[i] == g[i] != d(i) for i in I), sum(ela[i] != g[i] == d(i) for i in I)))
+    so_j = [i for i in I if duv(i) != '0' and conf(S, ela, i, tj) == '0']
+    diz('   o que SÓ o juiz barra (a dúvida deixou passar): %d — %d eram erro dela (consertos) e %d eram acerto (derrubadas)' % (len(so_j), sum(ela[i] != g[i] for i in so_j), sum(ela[i] == g[i] for i in so_j)))
+    top = lambda i: max(range(6), key=lambda j: S[i][j]) == int(g[i]) - 1; K1 = [i for i in I if g[i] != '0']
+    diz('   o juiz, na ficha que nunca estudou: põe a certa em 1º lugar das 6 em %d de %d · dá nota ≥ 0,5 à certa em %d · ela pura acerta %d' % (sum(top(i) for i in K1), len(K1), sum(S[i][int(g[i]) - 1] >= .5 for i in K1), sum(ela[i] == g[i] for i in K1)))
+    json.dump({'gabarito': g, 'ela': ela, 'forca_numero': fn, 'notas': S, 'regua_juiz': tj, 'regua_duvida': maior.DUVIDA}, open(os.path.join(sai, 'guardada-notas.json'), 'w', encoding='utf-8'))
+    diz('guardado na ESCOLA: %s' % os.path.join(sai, 'guardada-notas.json'))
+
+
 if __name__ == '__main__':
-    {'pronto': pronto, 'treina': treina, 'derruba': derruba}[(sys.argv[1:] or ['pronto'])[0]](*sys.argv[2:])
+    {'pronto': pronto, 'treina': treina, 'derruba': derruba, 'guardada': guardada}[(sys.argv[1:] or ['pronto'])[0]](*sys.argv[2:])

@@ -32,8 +32,8 @@ def pede(caminho, corpo=None, prazo=120):
     except Exception as e: return None, '%s: %s' % (type(e).__name__, str(e)[:300])
 
 
-def mede(n=150):
-    n = int(n)
+def mede(n=150, qual='lista'):
+    n = int(n)   # qual='guardada': as 300 da prova guardada (juiz.da_prova) — fica em certeza-guardada.json, para o juiz.py guardada
     if not maior.vivo(): sys.exit('o maior não está ligado: este teste não o liga (é só leitura do que está de pé)')
     props, e = pede('/props'); diz('o servidor: %s' % (json.dumps({k: props.get(k) for k in ('build_info', 'model_path', 'total_slots')}, ensure_ascii=False) if props else e))
     # 2) o estado de dentro, do jeito que ela está ligada
@@ -41,7 +41,7 @@ def mede(n=150):
         r, e = pede(caminho, corpo, 60)
         diz('O ESTADO DE DENTRO por %s: %s' % (caminho, e if e else 'VEIO — %s' % json.dumps(r, ensure_ascii=False)[:200]))
     # 1) a certeza dela
-    N, g, ela = juiz.da_prova(); N, g, ela = N[:n], g[:n], ela[:n]; livro, forma = maior.aula('situacao')
+    N, g, ela = juiz.da_prova(qual); N, g, ela = N[:n], g[:n], ela[:n]; livro, forma = maior.aula('situacao')
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(6)]}))
     C = maior.carregados(); L = {'lora': [{'id': j, 'scale': 0.0} for j in C.values()]} if C else {}; diz('LoRAs carregados no servidor (todos em dose 0 neste teste): %s' % (sorted(C) or 'nenhum'))
     R = []; t0 = time.time()
@@ -71,7 +71,8 @@ def mede(n=150):
     grupo('ela disse NÃO e de fato nenhuma servia', [x for x in V if x['ela_agora'] == '0' and x['gabarito'] == '0'])
     grupo('ela disse NÃO e HAVIA a ficha', [x for x in V if x['ela_agora'] == '0' and x['gabarito'] != '0'])
     sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True)
-    json.dump(R, open(os.path.join(sai, 'certeza.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('guardado na ESCOLA: %s' % os.path.join(sai, 'certeza.json'))
+    arq = os.path.join(sai, 'certeza%s.json' % ('' if qual == 'lista' else '-' + qual))
+    json.dump(R, open(arq, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); diz('guardado na ESCOLA: %s' % arq)
 
 
 def _todas():
@@ -166,4 +167,4 @@ def topo():
     json.dump(saida, open(os.path.join(sai, 'topo-notas.json'), 'w', encoding='utf-8')); diz('as notas do topo ficaram na ESCOLA: %s (o topo não foi guardado: é só a medida)' % os.path.join(sai, 'topo-notas.json'))
 
 
-if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:3])
+if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:4])
