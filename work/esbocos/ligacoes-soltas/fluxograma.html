@@ -1,0 +1,134 @@
+<title>Ligações soltas da Stella</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Fluxograma do caminho de uma frase no cérebro da Stella, do dono até a memória, com as 14 ligações soltas achadas no código em 18/12/2026. Mostra, etapa por etapa, o que funciona e o que está cortado: o Estuda parado, a resposta do motor que não ensina a memória, a reescrita pelo Groq.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* layout: uma coluna só, de cima para baixo, como a frase anda; cada etapa é uma caixa e as ligações soltas ficam penduradas nela */
+:root{
+  --bg:#f3f4f7; --card:#ffffff; --fg:#1b2030; --mute:#5d667a; --line:#cfd4df;
+  --ok:#1f7a4d; --ok-bg:#e4f3ea; --bad:#b3261e; --bad-bg:#fbe9e7; --warn:#8a5a00; --warn-bg:#fdf1d6; --acc:#8e2f55;
+  --disp:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151c; --card:#1b202b; --fg:#e9ecf3; --mute:#9aa3b6; --line:#333a49;
+  --ok:#6fd3a0; --ok-bg:#16302a; --bad:#ff8a80; --bad-bg:#3a1c1e; --warn:#f2c35b; --warn-bg:#3a2f14; --acc:#e58fb0; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151c; --card:#1b202b; --fg:#e9ecf3; --mute:#9aa3b6; --line:#333a49;
+  --ok:#6fd3a0; --ok-bg:#16302a; --bad:#ff8a80; --bad-bg:#3a1c1e; --warn:#f2c35b; --warn-bg:#3a2f14; --acc:#e58fb0; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--disp);font-size:28px;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--disp);font-size:18px;margin:0;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--mute);font-size:14px}
+.resumo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.resumo b{color:var(--acc)}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute)}
+.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.etapa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.n{font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.item{border-radius:8px;padding:8px 12px;font-size:15px;display:flex;gap:8px;min-width:0}
+.item > span:last-child{min-width:0}
+.ok{background:var(--ok-bg)} .ok .m{color:var(--ok)}
+.solta{background:var(--bad-bg)} .solta .m{color:var(--bad)}
+.grave{outline:2px solid var(--bad)}
+.m{font-family:var(--disp);font-weight:700;flex:none;min-width:24px;font-variant-numeric:tabular-nums}
+.item small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.seta{align-self:center;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.1}
+.seta::before{content:"";width:2px;height:16px;background:var(--line)}
+.seta::after{content:"▼";font-size:10px;color:var(--line)}
+.cortada{color:var(--bad);font-weight:600}
+.cortada::before{background:repeating-linear-gradient(var(--bad) 0 4px,transparent 4px 8px)}
+.cortada::after{content:"✕";color:var(--bad);font-size:14px}
+.ramos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.ramos{grid-template-columns:1fr}}
+.nota{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+<main>
+  <header>
+    <p class="n">Stella · estudo de 18/12/2026 · só leitura</p>
+    <h1>Onde o circuito está cortado</h1>
+    <p class="sub">O caminho de uma frase, do senhor até a memória, como o código faz hoje.</p>
+  </header>
+
+  <section class="resumo">
+    <p><b>A ida funciona. A volta está cortada.</b> A frase chega, é entendida e respondida. O que não acontece é o aprender: três cortes impedem que o que deu certo volte para a memória.</p>
+    <p>São <span class="num">14</span> ligações soltas. As três com contorno vermelho são as que seguram as outras.</p>
+    <div class="legenda">
+      <span><i class="pt" style="background:var(--ok)"></i>funciona</span>
+      <span><i class="pt" style="background:var(--bad)"></i>ligação solta</span>
+      <span>✕ fio cortado</span>
+    </div>
+  </section>
+
+  <section class="etapa">
+    <p class="n">Etapa 1</p>
+    <h2>O senhor fala e o Intelecto lê</h2>
+    <div class="item ok"><span class="m">✓</span><span>O menor aponta 14 fichas, o maior escolhe uma. Com certeza abaixo de 0,5 ele admite a dúvida.</span></div>
+    <div class="item solta"><span class="m">1</span><span>A dúvida nem sempre sobe. Quando o Intelecto diz "nenhuma" ou "não tenho certeza", as palavras soltas da frase ainda podem escolher uma ficha no lugar dele.<small>É a teimosia que sobrou: a busca antiga por palavras continua atrás dele.</small></span></div>
+  </section>
+
+  <div class="seta">a memória procura a resposta</div>
+
+  <div class="ramos">
+    <section class="etapa">
+      <p class="n">Etapa 2 · a memória sabe</p>
+      <h2>Responde sem motor</h2>
+      <div class="item ok"><span class="m">✓</span><span>O Intelecto monta a fala com as respostas da ficha.</span></div>
+      <div class="item solta grave"><span class="m">2</span><span>A resposta certa passa pelo Groq antes de sair ("no jeito do Argus").<small><span class="num">29</span> reescritas guardadas como provadas, pelo menos <span class="num">12</span> estragadas. Elas escondem a original. E a conversa fica marcada "Memória, sem pensar".</small></span></div>
+      <div class="item solta"><span class="m">3</span><span>Quando falta um dado da loja, a memória sabe o que faltou e essa informação é jogada fora.<small>A frase sobe a escada sem dizer por quê.</small></span></div>
+    </section>
+
+    <section class="etapa">
+      <p class="n">Etapa 3 · a memória não sabe</p>
+      <h2>Sobe a escada, um motor responde</h2>
+      <div class="item ok"><span class="m">✓</span><span>A escada escolhe o motor. A dúvida do Intelecto vai junto e a resposta vira aula.</span></div>
+      <div class="item solta"><span class="m">4</span><span>A ficha de personalidade vai ao Groq em toda conversa.<small>O contrário da ideia de hoje: o jeito ficar só na memória.</small></span></div>
+      <div class="item solta grave"><span class="m">5</span><span>A resposta boa do motor não ensina a memória.<small>Só fica se sair igual 3 vezes e for cortesia. Na próxima vez, ela não sabe de novo.</small></span></div>
+      <div class="item solta"><span class="m">6</span><span>Quando o Claude confere o Groq e discorda, só anota "errou". A resposta certa é jogada fora.</span></div>
+      <div class="item solta"><span class="m">7</span><span>A resposta final de um trabalho não vira caso. O que fica guardado é o "Recebido, senhor".</span></div>
+    </section>
+  </div>
+
+  <div class="seta">a conversa é guardada como caso</div>
+
+  <section class="etapa">
+    <p class="n">Etapa 4</p>
+    <h2>O senhor julga</h2>
+    <div class="item ok"><span class="m">✓</span><span>"Ruim" vai para a lista do Estuda. "Bom" ensina ao Intelecto o jeito de dizer e ensina a escada.</span></div>
+    <div class="item solta"><span class="m">8</span><span>A reclamação só desfaz a resposta errada se o programa não religou depois.<small>"Qual foi a última resposta" mora só na cabeça do programa, e o plantão religa a cada atualização.</small></span></div>
+    <div class="item solta"><span class="m">9</span><span>O "bom" guarda o jeito de perguntar, mas não a resposta que agradou.</span></div>
+  </section>
+
+  <div class="seta cortada">o que ela não sabe entra na lista, e para aqui</div>
+
+  <section class="etapa">
+    <p class="n">Etapa 5</p>
+    <h2>O Estuda (a lista do que ela não sabe)</h2>
+    <div class="item ok"><span class="m">✓</span><span>A lista enche sozinha: <span class="num">394</span> itens esperando (reclamação, repetição, dúvida, "não sei").</span></div>
+    <div class="item solta grave"><span class="m">10</span><span>Nunca rodou: <span class="num">0</span> estudados de <span class="num">4.683</span>.<small>A trava: só estuda nos 3 últimos dias do mês, com crédito sobrando e com o "sim" do senhor. E não existe lugar onde o senhor possa dar esse sim.</small></span></div>
+    <div class="item solta"><span class="m">11</span><span><span class="num">4.121</span> dúvidas da colheita estão guardadas e ninguém lê.</span></div>
+    <div class="item solta"><span class="m">12</span><span><span class="num">168</span> itens "para o dono decidir" e <span class="num">19</span> lições pendentes: nada disso é mostrado ao senhor.</span></div>
+    <div class="item solta"><span class="m">13</span><span>O "nunca viu, respondido bem" não entra na lista por nenhum caminho.</span></div>
+  </section>
+
+  <div class="seta cortada">quase nada chega à escola por aqui</div>
+
+  <section class="etapa">
+    <p class="n">Etapa 6</p>
+    <h2>A escola (treina o Intelecto)</h2>
+    <div class="item ok"><span class="m">✓</span><span>A dúvida tirada na hora da conversa vira aula. Com 30 aulas ele treina, e só entra se não esqueceu.</span></div>
+    <div class="item solta"><span class="m">14</span><span>Conta aula de qualquer ficha, mas o treino só lê as fichas da colheita.<small>Aula numa ficha do senhor dispara o treino e não entra nele.</small></span></div>
+    <div class="item solta"><span class="m">·</span><span>Tudo isto só roda no PC. Na nuvem, só a lista enche.</span></div>
+  </section>
+
+  <div class="seta">volta para a memória e o Intelecto</div>
+
+  <section class="nota">
+    <p><b>Como foi conferido.</b> Os itens 1, 2, 3, 5, 10, 11, 12 e 13 eu li no código e contei nos arquivos do PC. Os itens 4, 6, 7, 8, 9 e 14 foram lidos por ajudantes e eu conferi a linha de cada um no código.</p>
+    <p><b>O que não foi feito.</b> Nada foi testado ao vivo e nada foi mudado. Só o Argus foi olhado; os outros cinco robôs usam o mesmo caminho, mas não conferi os dados deles.</p>
+    <p>Os endereços no código estão em work/esbocos/ligacoes-soltas/ESTUDO.md.</p>
+  </section>
+</main>
