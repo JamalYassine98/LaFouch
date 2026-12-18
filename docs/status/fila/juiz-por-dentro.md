@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-o juiz por dentro (B) no Intelecto da conversa: é por ele que o maior aprende; falta medir se o servidor entrega o estado de dentro e ainda responde (work/esbocos/juiz-por-dentro)
+medidas 1 e 2 FEITAS (o servidor responde E entrega o estado, 0,7 s) — falta a 3 (treinar o topo e medir nas 300)
+o juiz por dentro (B) no Intelecto da conversa (work/esbocos/juiz-por-dentro)

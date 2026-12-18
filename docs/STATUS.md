@@ -255,7 +255,7 @@
 - **inicio-peca-no-modelo-folha** — aprovado 27/11 08:34 — conceito do redesenho do Início; implementar quando o redesenho entrar (depois do Semp)
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **jeito-na-memoria** — FEITO 18/12 (f5e696820): saiu a reescrita do Groq e as 29 saíram da memória — falta ver ao vivo
-- **juiz-por-dentro** — esboço pronto — esperando o dono
+- **juiz-por-dentro** — medidas 1 e 2 FEITAS (o servidor responde E entrega o estado, 0,7 s) — falta a 3 (treinar o topo e medir nas 300)
 - **ligacoes-soltas** — FAZENDO — 7 de 14 (1·2·3·8·9·10·14); faltam 4·5·6·7·11·12·13 e a caixa do spam dos clientes
 - **lista-viva-ultimo-aprovado** — APROVADO 28/11 22:10 — fazer depois do app de testes (Fase 3): regra 8 nova + setor lista viva no Argus + limpeza por assunto (só a ESBOCO)
 - **memoria-junta** — ESQUECIDO pelo dono (fala 340) — não vale; atualizar o que existe (stella-conhecimento-organizado, stella-limpeza-conhecimento, a reestruturação)
