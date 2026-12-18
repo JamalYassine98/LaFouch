@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "as duas: prova rápida do A na escola (juiz lê o que ela entendeu) + estudo do código do Intelecto para o B (só leitura)",
- "arquivos": [
-  "work/stella/escola/juiz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797586922.0427563,
+   "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
+  },
   {
    "t": 1797586222.4385872,
    "r": "Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido"
@@ -40,30 +42,27 @@
   {
    "t": 1797582092.1640344,
    "r": "Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido."
-  },
-  {
-   "t": 1797581613.8005316,
-   "r": "Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono"
   }
  ],
  "leu": 1797586308.0988326,
  "bateria": {
-  "C": 219112,
+  "C": 249598,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 115918,
-  "E": 3147,
-  "N": 176.4,
-  "F": 11,
-  "passos": 105,
+  "G": 193815,
+  "E": 4671,
+  "N": 118.8,
+  "F": 14,
+  "passos": 124,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    19,
    10,
-   5
+   5,
+   20
   ],
-  "em": 1797586308.5262923
+  "em": 1797586922.0611641
  }
 }
