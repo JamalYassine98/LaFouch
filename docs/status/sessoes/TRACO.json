@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar o Intelecto e a memória por inteiro no caminho da dúvida, antes de o esboço valer (só leitura)",
+ "arquivos": [
+  "work/esbocos/a-duvida-dela/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797597899.2593832,
@@ -44,17 +46,17 @@
    "r": "Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação"
   }
  ],
- "leu": 1797597863.2632282,
+ "leu": 1797597915.3136678,
  "bateria": {
-  "C": 554851,
+  "C": 557876,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3928924,
-  "E": 19934,
-  "N": 27.8,
+  "G": 3989179,
+  "E": 20085,
+  "N": 27.6,
   "F": 13,
-  "passos": 425,
+  "passos": 428,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +78,6 @@
    2,
    2
   ],
-  "em": 1797597899.3115206
+  "em": 1797597915.861645
  }
 }

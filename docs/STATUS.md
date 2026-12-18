@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar o Intelecto e a memória por inteiro no caminho da dúvida, antes de o esboço valer (só leitura) | work/esbocos/a-duvida-dela/ESBOCO.md |
 
 ## Fila
 
