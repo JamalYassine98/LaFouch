@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fechar a colheita, item 1: dois gravando a mesma memória — pela vez (A, escolhido pelo dono) | work/stella/base/guarda.py, work/stella/memoria/estudo.py, work/esbocos/nao-brigar/ESBOCO.md |
 
 ## Fila
 

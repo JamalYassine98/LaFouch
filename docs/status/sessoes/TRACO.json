@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fechar a colheita, item 1: dois gravando a mesma memória — pela vez (A, escolhido pelo dono)",
+ "arquivos": [
+  "work/stella/base/guarda.py",
+  "work/stella/memoria/estudo.py",
+  "work/esbocos/nao-brigar/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797635804.544445,
@@ -44,17 +48,17 @@
    "r": "análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC"
   }
  ],
- "leu": 1797635799.0781097,
+ "leu": 1797637627.046159,
  "bateria": {
-  "C": 659435,
+  "C": 676430,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 5860394,
-  "E": 26066,
-  "N": 16.2,
+  "G": 6551926,
+  "E": 26916,
+  "N": 15.7,
   "F": 12,
-  "passos": 439,
+  "passos": 465,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +81,6 @@
    12,
    0
   ],
-  "em": 1797635804.6137981
+  "em": 1797637627.7459912
  }
 }
