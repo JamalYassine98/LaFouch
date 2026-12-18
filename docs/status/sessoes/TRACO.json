@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "quais fichas servem: a aula nova e a medida na escola (dono: Concordo)",
- "arquivos": [
-  "work/stella/escola/intelecto/base/situacao",
-  "work/stella/escola/juiz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797625786.7021327,
+   "r": "quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa"
+  },
   {
    "t": 1797624689.5214937,
    "r": "esboço quais-fichas-servem (só elaboração)"
@@ -41,23 +42,19 @@
   {
    "t": 1797614671.6636531,
    "r": "v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro"
-  },
-  {
-   "t": 1797613251.429185,
-   "r": "aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740"
   }
  ],
  "leu": 1797624742.0992496,
  "bateria": {
-  "C": 354358,
+  "C": 379677,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 907185,
-  "E": 10812,
-  "N": 39.2,
+  "G": 1105564,
+  "E": 12078,
+  "N": 35.1,
   "F": 15,
-  "passos": 180,
+  "passos": 197,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,8 +62,9 @@
    1,
    40,
    11,
-   2
+   2,
+   17
   ],
-  "em": 1797624742.5849485
+  "em": 1797625786.74016
  }
 }

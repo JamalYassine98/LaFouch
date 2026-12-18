@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | quais fichas servem: a aula nova e a medida na escola (dono: Concordo) | work/stella/escola/intelecto/base/situacao, work/stella/escola/juiz.py |
 
 ## Fila
 
@@ -396,6 +395,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 17:29 — TRACO: quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa
 - 18/12 17:11 — TRACO: esboço quais-fichas-servem (só elaboração)
 - 18/12 17:11 — TRACO: esboço quais-fichas-servem (só elaboração)
 - 18/12 15:57 — TRACO: circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)
@@ -405,7 +405,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 15:02 — TRACO: treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)
 - 18/12 14:33 — TRACO: o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera
 - 18/12 14:24 — TRACO: v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro
-- 18/12 14:00 — TRACO: aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
