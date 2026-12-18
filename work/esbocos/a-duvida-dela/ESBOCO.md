@@ -130,3 +130,52 @@ O resto do caminho já está ligado.
 - A pergunta ao adulto valer também para "esta ficha ou nenhuma?" (o caso de 3 em cada 4 dúvidas).
 - Ela ver, de cada candidata, os jeitos MAIS PARECIDOS com a frase, e não os dois primeiros do alfabeto: aí o que o adulto ensinou aparece na
   mesa dela na vez seguinte, e a certeza tem de onde subir. (Não medido.)
+
+---
+
+# ESBOÇO 2 · O ÚLTIMO ELO: ELA PERGUNTA E GUARDA O QUE OUVIU (TRACO 18/12) — esperando o dono
+
+Conserto por dentro: nenhuma tela muda. Nada implementado. Os dois pontos trabalham em cima de ideias que JÁ existem.
+
+## OS FIOS LIDOS (para não duplicar)
+`maior.gaveta`/`hesitou`/`_entende` · `aprende._do_intelecto`, `hesitou`, `caso`, `ensina_gaveta`, `escolhas`, `colhe`, `DA_COLHEITA`, `_nome_colhido` ·
+`estudo.lista`, `ESCOLHA`, `faz_escolha`, `junta_colheita` · `pede_stella._o_que_pede`, `_segue_a_memoria`, a dúvida na mesma chamada (316–350) ·
+`escada.USO` · `escola/supergerar.gerar_situacao` (como a escola monta as candidatas) · o livro e o pedido da aula da situação · a colheita
+(`escola/intelecto/colheita`, contada: 9.613 linhas). **NÃO LIDO:** `junta_colhido` e por onde a junção roda no PC; `porta.semelhanca` por dentro.
+
+## PONTO 1 — a pergunta ao adulto vale também para "esta ficha ou nenhuma?"
+**A ideia que já existe:** "a dúvida na mesma chamada" (15/12): quem responde ao dono recebe as situações da dúvida numeradas e devolve "qual"
+(0 = nenhuma); a resposta ensina a ficha (`ensina_gaveta`). As opções já são uma lista numerada (`aprende.escolhas`) e o 0 já existe.
+**O que a prende a DUAS fichas** (os únicos lugares; é só deixar de exigir duas):
+- `maior.gaveta`: quando a outra opção é "nenhuma", não diz a dúvida (`hesitou` fica vazio) → passa a dizer a ficha da dúvida, sozinha.
+- `aprende.hesitou`: exige duas → as fichas da dúvida (uma ou duas).
+- `estudo.lista`: exige duas e pergunta "entre X e Y" → com uma, pergunta "é a X ou nenhuma?" (o `ESCOLHA` já aceita 0).
+- `pede_stella` (a frase ao motor e a aula): hoje o 0 não ensina nada → com 0, a frase vira "parece mas não é" daquela ficha (`ensina_gaveta(nao=…)`,
+  a aula que o veredito "você entendeu errado" já dá).
+**Decisão do dono (não é minha):** hoje só o Claude ensina; o Groq responde e não ensina (`escada.USO['estudo']`), e a conversa simples começa no
+Groq. Para a dúvida sempre encontrar "o adulto que ensina", a frase em dúvida teria de começar no Haiku (gasta o plano). Fica como está, ou muda?
+
+## PONTO 2 — ela lê na conversa o que aprendeu a ler na escola (o achado dos fios)
+**A ideia que já existe, e se perdeu no caminho:** o livro dela diz que cada candidata tem "um número, um nome e o ASSUNTO EM PALAVRAS".
+A escola monta assim (`gerar_situacao`: `[1] cliente-chega-animado — chega empolgado`), e TODAS as medidas dela (os 86%) foram com isso.
+A colheita tem esse assunto em palavras nas 9.613 linhas. Mas a memória não o guarda (a lista do que a colheita passa à ficha, `DA_COLHEITA`,
+não o inclui) e a conversa põe no lugar os dois primeiros JEITOS da ficha em ordem alfabética (`aprende._do_intelecto`: `nomes[:2]`).
+Exemplo real: a situação "abrir-aos-domingos" tem o assunto "abrir los domingos"; na conversa ela lê
+"Titan, ayúdame a pesar costo y ganancia del domingo · Titan, estoy pensando en abrir el domingo, ¿qué opinas?".
+Ou seja: na conversa ela lê outra coisa, que nunca foi medida.
+**A proposta, em duas partes:**
+- **2a — a fidelidade (sem comportamento novo):** a ficha guarda o assunto em palavras (mais um nome em `DA_COLHEITA`; a junção da colheita, que
+  só soma o que é novo, preenche as fichas que já existem) e a conversa mostra a ela "nome — assunto em palavras", igual à escola. A ficha que
+  o dono ensinou (sem colheita) continua como hoje.
+- **2b — o que o adulto ensinou chega aos olhos dela (MEDIR ANTES):** depois do assunto, o jeito da ficha mais parecido com a frase
+  ("como dizem: …"), pela semelhança que o Intelecto já tem. Muda o que ela lê em relação ao que estudou: mede-se na escola (a prova guardada
+  das 300, com o mesmo formato) e só entra se a nota não cair.
+
+## COMO FAZER (em partes, cada uma com a palavra do dono)
+1. O ponto 1 (quatro lugares, acima) + a trava na prova. 2. A parte 2a (a lista `DA_COLHEITA`, a junção, `_do_intelecto`) + a trava.
+3. A parte 2b: medir na escola; ligar só se não piorar. 4. A prova no celular do dono.
+
+## Não conferido
+- Por onde a junção da colheita roda no PC (quem grava na memória da nuvem): preciso ler antes de implementar a 2a.
+- Quantas fichas de hoje não vieram da colheita (ficam sem o assunto em palavras).
+- Nada disto foi medido nem testado: é esboço.
