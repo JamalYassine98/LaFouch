@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar o 'Argus, aprova / Argus, recusa' da lição que ele rascunha quando erra (dono 18/12) + a resposta de cliente voltar a valer",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797595995.1246748,
@@ -44,17 +47,17 @@
    "r": "O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono"
   }
  ],
- "leu": 1797595992.362696,
+ "leu": 1797596105.182107,
  "bateria": {
-  "C": 469887,
+  "C": 484344,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2451489,
-  "E": 15685,
-  "N": 35.4,
+  "G": 2547926,
+  "E": 16408,
+  "N": 33.8,
   "F": 15,
-  "passos": 344,
+  "passos": 350,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +75,6 @@
    4,
    16
   ],
-  "em": 1797595995.1703491
+  "em": 1797596130.6064453
  }
 }

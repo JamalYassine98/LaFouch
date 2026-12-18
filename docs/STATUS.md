@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar o 'Argus, aprova / Argus, recusa' da lição que ele rascunha quando erra (dono 18/12) + a resposta de cliente voltar a valer | work/stella/central/vigia.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
