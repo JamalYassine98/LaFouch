@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "elaborar o problema Um do print: o dono tratado como cliente (só leitura e elaboração)",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797593970.911614,
+   "r": "O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono"
+  },
   {
    "t": 1797593345.0052562,
    "r": "O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797585883.9311004,
    "r": "Guardou a fala do dono (o juiz é parte do Intelecto, no lugar do LoRA) e a interpretação a confirmar; nada mexido"
-  },
-  {
-   "t": 1797585702.3800445,
-   "r": "Guardou a fala do dono (juiz e Intelecto separados) e a interpretação a confirmar; nada mexido"
   }
  ],
  "leu": 1797593600.6114364,
  "bateria": {
-  "C": 356330,
+  "C": 364993,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1077632,
-  "E": 10008,
-  "N": 55.5,
+  "G": 1160006,
+  "E": 10441,
+  "N": 53.2,
   "F": 16,
-  "passos": 239,
+  "passos": 247,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +65,9 @@
    10,
    28,
    31,
-   8
+   8,
+   9
   ],
-  "em": 1797593601.1527863
+  "em": 1797593970.947724
  }
 }

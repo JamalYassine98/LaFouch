@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | elaborar o problema Um do print: o dono tratado como cliente (só leitura e elaboração) | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 08:39 — TRACO: O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono
 - 18/12 08:29 — TRACO: O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono
 - 18/12 08:18 — TRACO: Opção 1 feita: o plantão tira o Intelecto da placa para o estudo do B (PLACA_TODA); o estudo recomeçou e anda a 0,29 s por pergunta (~15 min). Falta o topo e o resultado
 - 18/12 07:58 — TRACO: B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 06:42 — TRACO: As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono
 - 18/12 06:30 — TRACO: Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido
 - 18/12 06:24 — TRACO: Guardou a fala do dono (o juiz é parte do Intelecto, no lugar do LoRA) e a interpretação a confirmar; nada mexido
-- 18/12 06:21 — TRACO: Guardou a fala do dono (juiz e Intelecto separados) e a interpretação a confirmar; nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
