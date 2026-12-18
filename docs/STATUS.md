@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | tirar a porta da cortesia repetida três vezes (ordem do dono: é inútil) | work/stella/memoria/aprende.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 19:48 — TRACO: saiu a porta das 3 vezes iguais (aprende_do_uso só com o elogio do dono; o Argus não pergunta mais 'Guardo essa resposta?'); prova_aprende 176/176
 - 18/12 19:42 — TRACO: a folha de entrada: aprovada pelo dono ('Concordo, pode fazer'); nada mexido ainda — ele avisou de um detalhe a analisar antes
 - 18/12 19:25 — TRACO: análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)
 - 18/12 19:20 — TRACO: a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera
@@ -405,7 +405,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 18:04 — TRACO: gabarito da prova guardada revisto pelo professor (47 lidas, 10 mudam: aula 01 268, aula 02 273); a leitura das 2.800 segue no PC
 - 18/12 17:52 — TRACO: juiz das várias fichas: a escola do juiz arrumada (leitura e ensino num lugar só; 280 de 300 conferido) e a leitura das 2.800 perguntas rodando no PC (~2h30)
 - 18/12 17:29 — TRACO: quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa
-- 18/12 17:11 — TRACO: esboço quais-fichas-servem (só elaboração)
 - 18/12 17:11 — TRACO: esboço quais-fichas-servem (só elaboração)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA

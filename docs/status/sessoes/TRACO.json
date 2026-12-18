@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "tirar a porta da cortesia repetida três vezes (ordem do dono: é inútil)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797634137.2957182,
+   "r": "saiu a porta das 3 vezes iguais (aprende_do_uso só com o elogio do dono; o Argus não pergunta mais 'Guardo essa resposta?'); prova_aprende 176/176"
+  },
   {
    "t": 1797633721.8934224,
    "r": "a folha de entrada: aprovada pelo dono ('Concordo, pode fazer'); nada mexido ainda — ele avisou de um detalhe a analisar antes"
@@ -41,23 +42,19 @@
   {
    "t": 1797624689.5214937,
    "r": "esboço quais-fichas-servem (só elaboração)"
-  },
-  {
-   "t": 1797624661.259083,
-   "r": "esboço quais-fichas-servem (só elaboração)"
   }
  ],
  "leu": 1797634045.204031,
  "bateria": {
-  "C": 591674,
+  "C": 611662,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4432615,
-  "E": 22678,
-  "N": 18.7,
+  "G": 4759924,
+  "E": 23678,
+  "N": 17.9,
   "F": 13,
-  "passos": 381,
+  "passos": 395,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +70,9 @@
    26,
    26,
    2,
-   2
+   2,
+   14
   ],
-  "em": 1797634045.7789867
+  "em": 1797634137.3581994
  }
 }
