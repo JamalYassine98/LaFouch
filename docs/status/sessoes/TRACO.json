@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a escola estuda da memória: partes 1 e 2 (o leitor único e a prova da situação montada como a conversa) — dono: Sim",
- "arquivos": [
-  "work/stella/escola/medir.py",
-  "work/stella/escola/supergerar.py",
-  "work/stella/escola/juiz.py",
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797631714.5946515,
+   "r": "a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso"
+  },
   {
    "t": 1797630986.9742513,
    "r": "análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC"
@@ -43,23 +42,19 @@
   {
    "t": 1797618559.5935647,
    "r": "topo da conversa medido (300 guardadas: pura 260 · +dúvida 273 · +topo 280 · os dois 275; trava passou; fica na escola); os 170 'para o dono' tirados do Estuda (4.683 → 4.513, cópia no PC); não-brigar: dono escolheu A"
-  },
-  {
-   "t": 1797617446.4554982,
-   "r": "esboço nao-brigar pronto; cópia de estudo.jsonl feita no PC (4.683, igual) e o programa da limpeza dos 170 'para o dono' pronto — roda quando o treino do topo acabar"
   }
  ],
  "leu": 1797631356.704927,
  "bateria": {
-  "C": 491836,
+  "C": 526213,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 2426608,
-  "E": 17686,
-  "N": 23.9,
-  "F": 13,
-  "passos": 284,
+  "G": 2916639,
+  "E": 19405,
+  "N": 21.8,
+  "F": 14,
+  "passos": 310,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,8 +66,9 @@
    17,
    22,
    0,
-   4
+   4,
+   26
   ],
-  "em": 1797631357.2339268
+  "em": 1797631714.6374786
  }
 }
