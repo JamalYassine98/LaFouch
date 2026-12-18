@@ -265,8 +265,7 @@ def faz(item, pensa=None, exame=None, fontes_=None):
         return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes'}
     licao = R[0]['licao'].strip()[:300]
     toca = [a for a in (R[0].get('toca') or []) if isinstance(a, str) and a in AREAS and a != item['area']][:3]   # outra área só se TOCA
-    nova = {'robo': item['area'], 'toca': toca, 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300],
-            'item': item['id'], 'assunto': item.get('assunto', ''), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    texto, fonte, mais = licao, R[0]['trecho'][:300], {}
     # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
     # área é juntada — fica o que a velha tinha de certo + o novo; sai só o que a fonte prova errado. A do DONO manda: nunca é trocada.
     L = aprende._le('licoes.jsonl')
@@ -277,15 +276,17 @@ def faz(item, pensa=None, exame=None, fontes_=None):
         j = pen(JUNTA % (velha['texto'], velha.get('fonte', ''), licao, R[0]['trecho']))
         j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
         if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida'}
-        nova['texto'] = j['licao'].strip()[:300]; nova['aprimora'] = velha['texto']; nova['fonte'] = (velha.get('fonte', '') + ' | ' + nova['fonte'])[:500]
+        texto = j['licao'].strip()[:300]; mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')   # a fonte nova primeiro (a lição guarda o começo: aprende.ensina)
+    # A LIÇÃO ENTRA PELO CAMINHO ÚNICO DE QUEM ENSINA UMA REGRA (aprende.ensina — o do dono, do professor e dos livros; até 18/12 o Estuda a
+    # montava à mão aqui): de='stella', com o item, o que ela toca e o estado que a prova der
+    guarda = lambda estado: aprende.ensina(item['area'], texto, de='stella', assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=toca, item=item['id'], estado=estado, **mais)
     ex = exame or exame_area
     areas = [item['area']] + toca
     antes_n = {a: ex(a) for a in areas}
     if all(v is None for v in antes_n.values()):        # nenhuma área tocada tem prova: fica pendente para o dono olhar de manhã
-        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova'}
-    nova['estado'] = 'provada'
+        nova = guarda('pendente'); aprende._grava('licoes.jsonl', L); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova'}
     if velha: velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
-    aprende._grava('licoes.jsonl', L + [nova])
+    nova = guarda('provada'); aprende._grava('licoes.jsonl', L)
     depois_n = {a: ex(a) for a in areas if antes_n[a] is not None}
     piorou = [a for a, d in depois_n.items() if d is None or d < antes_n[a]]
     if piorou:                                           # piorou a prova de ALGUMA área que ela toca: a lição sai e a velha volta

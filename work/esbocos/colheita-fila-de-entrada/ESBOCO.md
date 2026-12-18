@@ -188,3 +188,15 @@ Estuda passa a chamá-lo. A dúvida respondida fica com um rigor só.
 ### NÃO conferido
 Rodar isso (é leitura do código); o detalhe de `aprimora`/`parecida` do Estuda e das contas de aulas (`aulas`, `nao_e`) que a função única
 teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
+
+## JUNTAR AS FUNÇÕES REPETIDAS — PARTE A FEITA (a REGRA); ACHADO ANTES DA PARTE B (dono 18/12 20:0x: "Ok continue")
+- **Parte A (feita):** a lição do Estuda entra pelo `aprende.ensina` (o caminho de quem ensina uma regra: o dono, o professor, os livros);
+  o Estuda não a monta mais à mão. prova_estudo 72/72. Cópia: ramo backup-2026-12-18-antes-juntar-entradas.
+- **ACHADO (visto na memória do PC, 18/12 19:57):** dos 119.408 jeitos guardados, **1.672 têm exatamente 60 letras — foram CORTADOS na
+  entrada** ("ey , mira qué cambió entre la pantalla de antes y la de ahor"). E há jeitos com o resto do nome do robô tirado ("ey , …",
+  "oye , ¡buenos días!"). Vem de "pôr um jeito na ficha" estar escrito em QUATRO lugares, cada um com a sua regra: `colhe` corta em 60 ·
+  `ensina_gaveta` recusa o de 60 ou mais · `ficha()` (usada pelo `ensina_pronta`) tem a dela · e a limpeza do {robo} é só do `colhe`.
+  Importa MAIS agora: a prova passou a sair da memória, então a fala cortada vira pergunta de prova.
+- Os arquivos da colheita ainda têm as frases INTEIRAS (não foram esvaziados): dá para consertar a memória a partir deles.
+- **Parte B (a fazer, com o sim do dono — muda o que fica guardado):** UMA função põe o jeito na ficha (sem cortar frase; a mesma regra
+  para todos) e as três de FRASE passam por ela; depois, consertar os 1.672 cortados a partir dos arquivos (com cópia).
