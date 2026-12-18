@@ -385,6 +385,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 11:21 — TRACO: estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele
 - 18/12 11:13 — TRACO: Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono
 - 18/12 11:05 — TRACO: Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono
 - 18/12 10:58 — TRACO: Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono
@@ -394,7 +395,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 10:28 — TRACO: Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono
 - 18/12 10:19 — TRACO: O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono
 - 18/12 09:52 — TRACO: Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono
-- 18/12 09:46 — TRACO: Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

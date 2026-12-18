@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797603690.8256476,
+   "r": "estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele"
+  },
+  {
    "t": 1797603189.960605,
    "r": "Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono"
   },
@@ -38,53 +42,22 @@
   {
    "t": 1797598341.6406882,
    "r": "Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono"
-  },
-  {
-   "t": 1797597968.2215028,
-   "r": "Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono"
   }
  ],
- "leu": 1797602899.7739587,
+ "leu": 1797603642.3666012,
  "bateria": {
-  "C": 771303,
-  "B": 112713,
-  "P": 156179,
-  "R": 554998,
-  "G": 8146497,
-  "E": 30756,
-  "N": 18.0,
-  "F": 12,
-  "passos": 590,
+  "C": 158451,
+  "B": 131759,
+  "P": 131759,
+  "R": 263518,
+  "G": 10802,
+  "E": 1335,
+  "N": 197.5,
+  "F": null,
+  "passos": 15,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   19,
-   10,
-   5,
-   20,
-   10,
-   28,
-   31,
-   8,
-   9,
-   24,
-   8,
-   4,
-   16,
-   12,
-   6,
-   2,
-   2,
-   7,
-   15,
-   12,
-   8,
-   8,
-   6,
-   3,
-   11,
-   25
-  ],
-  "em": 1797603190.027217
+  "tarefas": [],
+  "em": 1797603690.8334594
  }
 }
