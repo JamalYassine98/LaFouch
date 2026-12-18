@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a 4ª mudança: a ficha guarda o assunto em palavras e a conversa mostra a ela o mesmo que a escola — primeiro ler por onde a colheita entra na memória | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py |
 
 ## Fila
 

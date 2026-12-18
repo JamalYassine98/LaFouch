@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a 4ª mudança: a ficha guarda o assunto em palavras e a conversa mostra a ela o mesmo que a escola — primeiro ler por onde a colheita entra na memória",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1797602306.1729448,
@@ -44,17 +47,17 @@
    "r": "Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram"
   }
  ],
- "leu": 1797602229.7380354,
+ "leu": 1797602527.1074898,
  "bateria": {
-  "C": 721802,
+  "C": 723485,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6874422,
-  "E": 28281,
+  "G": 6959490,
+  "E": 28365,
   "N": 19.6,
   "F": 11,
-  "passos": 547,
+  "passos": 550,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,6 +86,6 @@
    6,
    3
   ],
-  "em": 1797602306.2404072
+  "em": 1797602527.72323
  }
 }
