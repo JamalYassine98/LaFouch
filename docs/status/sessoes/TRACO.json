@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "medir o B de verdade na escola (o topo em cima do estado dela) + elaborar o problema do print (Argus: 'Não ensino código')",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797590826.3922966,
@@ -44,17 +46,17 @@
    "r": "Por que o juiz derruba: 16 das 17 são falas novas e indiretas; achado: 330 das 1.000 da prova repetem falas das lições — em fala nova o ganho é 578 → 595 de 670. Espera o dono"
   }
  ],
- "leu": 1797590823.7791722,
+ "leu": 1797590968.9267719,
  "bateria": {
-  "C": 269412,
+  "C": 272614,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 294865,
-  "E": 5662,
-  "N": 98.0,
+  "G": 318021,
+  "E": 5822,
+  "N": 95.3,
   "F": 13,
-  "passos": 143,
+  "passos": 147,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +66,6 @@
    20,
    10
   ],
-  "em": 1797590826.4130402
+  "em": 1797590969.5098083
  }
 }

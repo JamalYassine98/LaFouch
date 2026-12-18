@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | medir o B de verdade na escola (o topo em cima do estado dela) + elaborar o problema do print (Argus: 'Não ensino código') | work/stella/escola/mede_dentro.py |
 
 ## Fila
 
