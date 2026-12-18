@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "entradas da memória, parte B: uma função põe o jeito na ficha (sem cortar frase); depois o conserto dos cortados",
+ "arquivos": [
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797634637.5863256,
@@ -44,17 +46,17 @@
    "r": "juiz das várias fichas: a escola do juiz arrumada (leitura e ensino num lugar só; 280 de 300 conferido) e a leitura das 2.800 perguntas rodando no PC (~2h30)"
   }
  ],
- "leu": 1797634579.74501,
+ "leu": 1797635336.8073456,
  "bateria": {
-  "C": 636761,
+  "C": 640209,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 5297254,
-  "E": 24933,
-  "N": 17.0,
+  "G": 5372526,
+  "E": 25105,
+  "N": 16.9,
   "F": 12,
-  "passos": 417,
+  "passos": 420,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +77,6 @@
    6,
    6
   ],
-  "em": 1797634637.653475
+  "em": 1797635337.4086285
  }
 }

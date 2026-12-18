@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | entradas da memória, parte B: uma função põe o jeito na ficha (sem cortar frase); depois o conserto dos cortados | work/stella/memoria/aprende.py |
 
 ## Fila
 
