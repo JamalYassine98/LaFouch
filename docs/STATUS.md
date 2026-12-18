@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | implementar a 3ª mudança: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou; discordou, o Claude desempata) | work/stella/cerebro/escada.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
