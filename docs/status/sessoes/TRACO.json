@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o juiz à parte, passo 2: treinar o juiz com as lições e medir",
- "arquivos": [
-  "work/stella/escola/mede_juiz.py",
-  "work/stella/escola/juiz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797581613.8005316,
+   "r": "Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono"
+  },
   {
    "t": 1797555184.753637,
    "r": "LoRA: treino parado (dono: tira o lora). Juiz pronto medido nas 1.000: sem treino não ajuda (425 × 425; sozinho 376); falta o passo 2 (treinar o juiz) e tirar o LoRA do código"
@@ -41,10 +42,6 @@
   {
    "t": 1797547437.5704,
    "r": "Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações"
-  },
-  {
-   "t": 1797547147.398172,
-   "r": "Esboço da biblioteca de palavras (um grupo de verdade, hoje × proposta) — esperando o dono"
   }
  ],
  "leu": 1797581258.8389325,
