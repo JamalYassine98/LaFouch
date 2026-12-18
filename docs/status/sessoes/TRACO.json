@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar o último elo: como a resposta de quem pensa volta para ela e o que chega à mesa dela na vez seguinte (só leitura)",
- "arquivos": [
-  "work/esbocos/a-duvida-dela/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797600512.3127851,
+   "r": "Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono"
+  },
   {
    "t": 1797599961.9903147,
    "r": "O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797597268.2805822,
    "r": "Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele"
-  },
-  {
-   "t": 1797597094.4374585,
-   "r": "Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo"
   }
  ],
  "leu": 1797600457.2038243,
  "bateria": {
-  "C": 647716,
+  "C": 662430,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 5630015,
-  "E": 24577,
-  "N": 22.6,
+  "G": 5830541,
+  "E": 25313,
+  "N": 21.9,
   "F": 12,
-  "passos": 500,
+  "passos": 508,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +77,9 @@
    2,
    7,
    15,
-   12
+   12,
+   8
   ],
-  "em": 1797600457.7660267
+  "em": 1797600512.3748686
  }
 }
