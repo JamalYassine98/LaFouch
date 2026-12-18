@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a escola estuda da memória: partes 3 a 5 e a mesa sorteada na prova (dono: continue as partes restantes)",
+ "arquivos": [
+  "work/stella/escola/supergerar.py",
+  "work/stella/escola/medir.py",
+  "work/stella/escola/lingua_vocab.py",
+  "work/stella/escola/treina.py",
+  "work/stella/cerebro/ciclo.py"
+ ],
  "ultimas": [
   {
    "t": 1797631714.5946515,
@@ -44,17 +50,17 @@
    "r": "topo da conversa medido (300 guardadas: pura 260 · +dúvida 273 · +topo 280 · os dois 275; trava passou; fica na escola); os 170 'para o dono' tirados do Estuda (4.683 → 4.513, cópia no PC); não-brigar: dono escolheu A"
   }
  ],
- "leu": 1797631356.704927,
+ "leu": 1797631897.9976933,
  "bateria": {
-  "C": 526213,
+  "C": 531222,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 2916639,
-  "E": 19405,
-  "N": 21.8,
+  "G": 3112490,
+  "E": 19656,
+  "N": 21.5,
   "F": 14,
-  "passos": 310,
+  "passos": 320,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +75,6 @@
    4,
    26
   ],
-  "em": 1797631714.6374786
+  "em": 1797631898.5241258
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a escola estuda da memória: partes 3 a 5 e a mesa sorteada na prova (dono: continue as partes restantes) | work/stella/escola/supergerar.py, work/stella/escola/medir.py, work/stella/escola/lingua_vocab.py, work/stella/escola/treina.py, work/stella/cerebro/ciclo.py |
 
 ## Fila
 
