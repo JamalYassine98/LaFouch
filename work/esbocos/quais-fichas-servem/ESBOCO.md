@@ -67,3 +67,16 @@ Medido no Intelecto que estava de pé (só leitura; nada mudou na conversa):
   assunto). 2,5 s por fala.
 - NÃO medido: o juiz com a lista (a nota por ficha); as 14 fichas da conversa; falas reais do dono com dois assuntos (as 100 são coladas com
   "E outra coisa:"); o espanhol à parte; a aula 01 nas mesmas 100 duplas (para dizer quantas ela perdia).
+
+## O JUIZ DAS VÁRIAS FICHAS (dono 18/12 17:3x: "Pq não o juiz para várias fichas?" · as três possibilidades · "Concordo")
+UM juiz, UMA NOTA PARA CADA FICHA marcada. As possibilidades (do dono, mais a 4ª): 1 ela acerta as várias → a memória responde com elas ·
+2 dúvida em uma → as outras valem e só aquela parte sobe · 3 ela erra uma e o juiz barra só essa · 4 nenhuma serve → sobe tudo.
+- Hoje o juiz tem UMA régua (confirma ou não): não separa "dúvida" de "errado". Na prática as duas dão no mesmo (a parte sem ficha sobe).
+- LIDO NO CÓDIGO: `aprende.pronta` já responde por pedaços (uma ficha por pedaço, na ordem), mas "só responde se entendeu a frase TODA".
+  O caso MISTO (um pedaço da memória + um pedaço da escada na mesma resposta) NÃO existe hoje: faltando uma parte, a frase inteira sobe.
+- Para medir sem função repetida (dono: "tome cuidado para não usar funções repetidas"): a leitura e o ensino do juiz ficaram num lugar só
+  na escola (`juiz.leitura`, `juiz.ensina`), o estado e a certeza de CADA conferência saem da mesma leitura da conversa (`maior.usa`
+  estado=o ponto; `maior.forca` = uma força por vez que o campo foi escrito). Conferido: a escola arrumada dá os mesmos 280 de 300.
+- A LEITURA RODA (pedido traco-1218-aula02-le, 17:44): 2.800 perguntas (2.000 lições + 400 falas com dois assuntos feitas delas; 300
+  guardadas + 100 falas com dois assuntos feitas delas), 3,3 s cada, ~2 h 30, no Intelecto que está de pé (a conversa segue atendida).
+  Depois: `aula_02.py juiz` ensina e mede (minutos).
