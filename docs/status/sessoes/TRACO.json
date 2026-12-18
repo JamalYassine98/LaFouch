@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "vídeo da proposta do quadro sem o recorte de perto",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-no-mesmo-ritmo-so-a-proposta.mp4"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797613156.2913294,
+   "r": "vídeo da proposta do quadro refeito: só a tela do celular"
+  },
   {
    "t": 1797613123.8451457,
    "r": "vídeo só da proposta do quadro enviado ao dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797609659.7822356,
    "r": "esboço do juiz por dentro (B) na conversa; nada implementado"
-  },
-  {
-   "t": 1797609064.7297935,
-   "r": "elaborando com o dono (só conversa): o maior aprender pelo juiz; a memória sem briga entre quem grava"
   }
  ],
  "leu": 1797612456.801644,
@@ -78,6 +76,6 @@
    0,
    0
   ],
-  "em": 1797613153.67874
+  "em": 1797613156.367512
  }
 }
