@@ -1,5 +1,5 @@
 diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
-index ff24b8d04..c4c3c2e5f 100644
+index ff24b8d04..b5a50bf3a 100644
 --- a/src/familias/stella-agora.js
 +++ b/src/familias/stella-agora.js
 @@ -9,7 +9,7 @@
@@ -7,10 +7,19 @@ index ff24b8d04..c4c3c2e5f 100644
    //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
    //   escola/boletim      a última nota de cada matéria, contada pela escola a cada estudo que acaba (ao_vivo.conta_boletim): [{n, v}]
 -  // S.stella = {pc: null (sem notícia) | true | false, livre, boletim: [[matéria, nota]], estudo: {aula, faz, total, feitas, certas, fase, letras, q: {i, f, r, g, c} (a pergunta da vez)}}
-+  // S.stella = {pc: null (sem notícia) | true | false, livre, boletim: [[matéria, nota]], estudo: {aula, faz, total, feitas, certas, fase, letras, lido, q: {i, f, r, g, c, pronta} (a pergunta que o quadro escreve), vez (a que espera o quadro)}}
++  // S.stella = {pc: null (sem notícia) | true | false, livre, boletim: [[matéria, nota]], estudo: {aula, faz, total, feitas, certas, fase, letras, lido, q: {i, f, r, g, c, pronta, faz} (a pergunta que o quadro escreve), vez (a que espera o quadro)}}
    // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
    var ST_CENAS = { anotando: ['anotando a aula', 'lulinet'], olhando: ['lendo a correção', 'argus'], calculadora: ['fazendo as contas', 'titan'],
      rezando: ['rezando', 'elia'], biblia: ['lendo a Bíblia', 'elia'], lendo: ['lendo um livro', 'lulinet'], desenhando: ['desenhando', 'semp'],
+@@ -18,7 +18,7 @@
+     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
+   var ST_LIVRES = ['rezando', 'biblia', 'lendo', 'desenhando', 'planta', 'estrelas'], ST_VIVO = { aula: null, pc: null, bol: null, letra: 0 };
+   function stS() { return S.stella || (S.stella = { pc: null, livre: '', estudo: null }); }
+-  function stFaz(st) { var e = st.estudo; return st.pc && e && e.fase !== 'fim' && ST_FAZ[e.faz] ? e.faz : ''; }   // o que ela faz agora ('' = nada)
++  function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
+   function stCena(st) {
+     var f = stFaz(st);
+     if (!st.pc) return 'dormindo';
 @@ -28,10 +28,11 @@
      var e = st.estudo, u = e && e.q;
      if (cena === 'dormindo') return '';   // o PC desligado: o painel apagado
@@ -53,7 +62,7 @@ index ff24b8d04..c4c3c2e5f 100644
      }, 40);
    }
    // O PASSO DA AULA CHEGOU (escola/agora): a mesma aula continua; outra aula (ou a mesma recomeçada) começa de novo. A pergunta da vez
-@@ -87,17 +95,19 @@
+@@ -87,17 +95,20 @@
    function stChegou(d) {
      var st = stS(), e = st.estudo;
      if (!d || !d.aula) { stDesenha(); return; }
@@ -74,12 +83,13 @@ index ff24b8d04..c4c3c2e5f 100644
 -    if (d.fase === 'resposta') { u.r = String(d.r || ''); u.g = String(d.g || ''); u.c = !!d.c; e.letras = u.f.length; }
 -    else if (e.letras < u.f.length) stEscreve();
 -    stDesenha();
++    de.faz = e.faz;   // o que ela faz NESTA pergunta (a aula que errou vira 'correcao' na resposta): a cena troca quando o quadro chega nela
 +    if (d.fase === 'resposta') { de.r = String(d.r || ''); de.g = String(d.g || ''); de.c = !!d.c; de.pronta = true; }
 +    stEscreve(); stDesenha();
    }
    function stLiga() {
      var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && S.view === 'central') stLiga(); }; };
-@@ -115,4 +125,4 @@
+@@ -115,4 +126,4 @@
      AO_ABRIR.central = function () { setTimeout(stLiga, 0); };   // (o AO_ABRIR roda antes de o S.view mudar: liga com a tela já trocada)
      AO_SAIR.central = function () { setTimeout(function () { if (S.view !== 'central') stDesliga(); }, 0); };
    });

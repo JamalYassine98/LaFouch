@@ -275,7 +275,7 @@ def treina_topo(n=None):
                     falhas += 1; diz('   pergunta %d: %s: %s' % (k + 1, type(e).__name__, str(e)[:200]))
                     if falhas >= 5: torch.save(G, arq); sys.exit('5 falhas seguidas: paro (o que foi lido está guardado; rodar de novo retoma)')
                     time.sleep(5); continue
-                G['ela'].append(d); G['certeza'].append(c); G['X'].append(x); conta(vivo.resposta, Qo[k], f_, d == Q[k][1])
+                G['ela'].append(d); G['certeza'].append(c); G['X'].append(x); conta(lambda: vivo.resposta(*lora._na_tela(dict(Qo[k], gabarito={'numero': Q[k][1]}), f_), d == Q[k][1]))   # no quadro, o NOME do livro que ela escolheu e o do certo (como a prova conta: lora._na_tela)
                 k += 1
                 if k % 100 == 0 or k == len(Q):
                     torch.save(G, arq); seg = (time.time() - t0) / max(k - k0, 1); diz('   %d de %d · %.1f s cada · faltam ~%.0f min' % (k, len(Q), seg, (len(Q) - k) * seg / 60))
