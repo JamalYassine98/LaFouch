@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | elaborar o problema Um do print: o dono tratado como cliente (só leitura e elaboração) | work/stella/memoria/planos/argus.md |
 
 ## Fila
 

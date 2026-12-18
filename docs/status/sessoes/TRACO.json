@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "elaborar o problema Um do print: o dono tratado como cliente (só leitura e elaboração)",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797593345.0052562,
@@ -44,17 +46,17 @@
    "r": "Guardou a fala do dono (juiz e Intelecto separados) e a interpretação a confirmar; nada mexido"
   }
  ],
- "leu": 1797593296.5187953,
+ "leu": 1797593600.6114364,
  "bateria": {
-  "C": 352917,
+  "C": 356330,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1037652,
-  "E": 9837,
-  "N": 56.4,
+  "G": 1077632,
+  "E": 10008,
+  "N": 55.5,
   "F": 16,
-  "passos": 235,
+  "passos": 239,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +69,6 @@
    31,
    8
   ],
-  "em": 1797593345.037331
+  "em": 1797593601.1527863
  }
 }
