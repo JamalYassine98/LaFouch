@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar o LoRA do código e da conversa (dono 18/12): primeiro o estudo de tudo o que ele toca e o backup",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/plantao.py",
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1797602756.0030649,
@@ -44,17 +48,17 @@
    "r": "Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)"
   }
  ],
- "leu": 1797602527.1074898,
+ "leu": 1797602899.7739587,
  "bateria": {
-  "C": 736671,
+  "C": 737992,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 7276576,
-  "E": 29025,
+  "G": 7392888,
+  "E": 29091,
   "N": 19.1,
   "F": 11,
-  "passos": 561,
+  "passos": 565,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -84,6 +88,6 @@
    3,
    11
   ],
-  "em": 1797602756.070842
+  "em": 1797602900.4552162
  }
 }

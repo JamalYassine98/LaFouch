@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar o LoRA do código e da conversa (dono 18/12): primeiro o estudo de tudo o que ele toca e o backup | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py, work/stella/escola/lora.py |
 
 ## Fila
 
