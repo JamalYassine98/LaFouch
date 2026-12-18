@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-a resposta dela já é desenhada no quadro (v739) mas some na hora: o quadro segura a resposta um tempo mínimo (work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora, ajuste 18/12)
+esboço MONTÁVEL pronto (vídeo Hoje × Proposta) — esperando o dono
+o quadro escreve a resposta dela no mesmo ritmo da pergunta e a segura o tempo de ler (work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora: quadro-no-mesmo-ritmo-*.mp4/.jpg/.patch)
