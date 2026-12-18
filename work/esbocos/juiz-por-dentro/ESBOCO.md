@@ -45,3 +45,19 @@ o estado, ou o juiz POR FORA (o A: 273 na guardada, mas é outro modelo e pesa n
 
 ## Não sei ainda
 Se cabe no tempo da conversa; se o topo treinado no estado do .gguf mede igual ao do teste; o espanhol (nunca medido).
+
+## MEDIDAS 1 e 2 — FEITAS (18/12 13:04–13:06, no PC; pedido traco-1218-servidor; escola/mede_dentro.py servidor)
+Num servidor À PARTE (porta 8138), o mesmo programa (b13304) e o mesmo arquivo da conversa, 3 perguntas da prova guardada:
+- **SEM a opção** (como a conversa está): responde; o estado NÃO vem (HTTP 501).
+- **Com `--embeddings --pooling last`: (1) RESPONDE — SIM**, o /completion com o formulário e as forças, 3 de 3 iguais ao gabarito, 2,1–2,8 s.
+  **(2) O ESTADO VEM — SIM**, por /embedding com embd_normalize −1: um vetor de 2.560 números da última palavra, CRU (norma ~217; pelo
+  /v1/embeddings vem normalizado, norma 1,0), em **0,7 s**; o mesmo pedido duas vezes dá o mesmo estado; depois de pedir o estado ela responde igual.
+- Com `--pooling none`: responde, mas o estado não vem (o pedido de 3.200 palavras não cabe no lote de 512; e seria um vetor por palavra).
+**Conclusão:** o B cabe no programa que a conversa já usa: a opção `--embeddings --pooling last` e um pedido a mais de 0,7 s por frase.
+A frase "restrict to only support embedding use case" da documentação NÃO vale nesta versão para o que a conversa usa.
+O Intelecto da conversa saiu da placa durante a medida e voltou sozinho às 13:06 (4.235 MiB), puro, como estava.
+
+## O QUE FALTA MEDIR
+c) Treinar o topo com ESSE estado (as 2.000 lições) e medir na prova guardada das 300: tem de passar dos 270 (ela pura + a dúvida).
+   Ler o estado das 2.300 perguntas leva ~2 h (≈3 s cada: a resposta dela + o estado), com o Intelecto fora da placa enquanto roda.
+d) O tempo a mais por frase na conversa de verdade (medido à parte: 0,7 s).
