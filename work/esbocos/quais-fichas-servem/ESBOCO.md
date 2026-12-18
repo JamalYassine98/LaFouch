@@ -109,3 +109,15 @@ a ficha apontada é a da fala nas 20). Não li as outras 203.
   3. O que JÁ entrou (9.271 situações) é revisto por onde há sinal de defeito — onde ela discorda do gabarito, as 4.121 dúvidas "o jeito
      serve a N situações" —, não tudo de uma vez.
 - NÃO sei: quanto do plano custa o professor ler cada lote; se a lista de sujeira (da colheita) está igual na memória.
+
+## A ESCOLA ESTUDA DA MEMÓRIA; A COLHEITA É A FILA DE ENTRADA (dono 18/12 18:2x — proposta, a elaborar depois do boletim do juiz)
+As palavras do dono: "você usa colheita ou a memória?" · "Concordo, a colheita devia ser como uma lista que você (claude) olha antes de
+colocar na memória para ela ter mais fichas. O que acha? E depois de colocar ela fica limpa."
+- LIDO NO CÓDIGO: a prova e as lições da situação saem dos ARQUIVOS da colheita (escola/supergerar.gerar_situacao: só Lulinet, para
+  cliente, em português, 6 candidatas). A conversa usa a MEMÓRIA (o catálogo põe 14 fichas de quem fala, para quem fala). O que ela estuda
+  não é o que ela usa; o que muda na memória a escola não vê; o juiz aprendeu com falas de cliente e julga as do dono com o Argus.
+- A PROPOSTA: (1) a memória é a ÚNICA fonte — a escola monta as perguntas dela, como a conversa monta a mesa; (2) a colheita vira a FILA DE
+  ENTRADA: o que chega espera a leitura do professor (a sessão), que confere a ficha de cada jeito antes de entrar pela entrada única
+  (estudo.junta_colheita → aprende.colhe); (3) o que entrou sai da fila (com a cópia da regra 8) — não fica segunda cópia para divergir.
+- NÃO MEDIDO / A VER: o tamanho da leitura do professor numa colheita grande (a de 11/12 teve 10.909 situações); o que já entrou não é
+  relido inteiro — a revisão vem pelas discordâncias (SUJEIRA-DA-MEMORIA.md); quem mais lê os arquivos da colheita hoje (treina, juntar).
