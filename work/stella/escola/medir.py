@@ -10,7 +10,6 @@ sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]
 import aprende, guarda
 
 
-COLHEITA = casa.escola('intelecto', 'colheita')   # o material da escola do intelecto (o conteúdo não muda)
 GUARDA = 20   # % dos jeitos de cada situação que ficam GUARDADOS para a prova (o intelecto nunca os vê)
 
 
@@ -34,20 +33,24 @@ def da_memoria(lingua=None):
     return S
 
 
-def separa(pasta=COLHEITA, guarda_pct=GUARDA, lingua=None):
-    """A SEPARAÇÃO DA PROVA, num lugar só (a medida e o treino usam esta; até 13/12 cada um tinha a sua cópia): cada situação da colheita →
-    (registro, os jeitos do treino, os guardados que o intelecto NUNCA viu). lingua=None = todas. Volta também quantos guardados já vistos saíram."""
+def situacoes(oficios=None):
+    """AS SITUAÇÕES DA ESCOLA, DA MEMÓRIA — a fonte de todas as aulas e provas (dono 18/12: "a colheita é só nossa folha para alimentar em
+    grande quantidade a memória, os testes deviam ser da própria memória"; até 18/12 cada gerador lia os ARQUIVOS da colheita com um laço
+    seu): as fichas da memória que são gaveta da escola (da_memoria), no formato de sempre. oficios = só as destes ofícios."""
+    return [x for x in da_memoria() if x['da_escola'] and (not oficios or x['oficio'] in oficios)]
+
+
+def separa(guarda_pct=GUARDA, lingua=None):
+    """A SEPARAÇÃO DA PROVA, num lugar só (a medida e o treino usam esta; até 13/12 cada um tinha a sua cópia): cada situação da MEMÓRIA que é
+    gaveta da escola (da_memoria; até 18/12: os arquivos da colheita) → (registro, os jeitos do treino, os guardados que o intelecto NUNCA
+    viu). lingua=None = todas. Volta também quantos guardados já vistos saíram."""
     S = []
-    for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
-        if os.path.basename(os.path.dirname(p)) == 'estudo': continue
-        for l in open(p, encoding='utf-8'):
-            x = json.loads(l)
-            if x.get('ao_dono') or x.get('categoria') == 'sem-etiqueta' or not x.get('respostas'): continue
-            if lingua and x.get('lingua') != lingua: continue
-            J = x.get('jeitos') or []
-            fora = [j for j in J if zlib.crc32(j.encode()) % 100 < guarda_pct]
-            if len(fora) == len(J): fora = fora[1:]
-            S.append((x, [j for j in J if j not in fora], fora))
+    for x in situacoes():
+        if not x['respostas'] or (lingua and x['lingua'] != lingua): continue
+        J = x['jeitos']
+        fora = [j for j in J if zlib.crc32(j.encode()) % 100 < guarda_pct]
+        if len(fora) == len(J): fora = fora[1:]
+        S.append((x, [j for j in J if j not in fora], fora))
     # A PROVA JUSTA (dono 12/12, "Sim"): só conta a frase guardada que o intelecto NUNCA viu no treino — a mesma frase (as mesmas palavras, intelecto.chave)
     # em outra situação do treino era acerto de graça (no gabarito antes de juntar as repetidas: 19,7% das guardadas)
     from intelecto import chave
@@ -57,8 +60,8 @@ def separa(pasta=COLHEITA, guarda_pct=GUARDA, lingua=None):
     return S, tirou - sum(len(f) for _, _, f in S)
 
 
-def mede(pasta=COLHEITA, guarda_pct=GUARDA, log=print):
-    S, tirou = separa(pasta, guarda_pct)
+def mede(guarda_pct=GUARDA, log=print):
+    S, tirou = separa(guarda_pct)
     log('a prova justa: %d frases guardadas já vistas no treino não contam' % tirou)
     aprende.PASTA = tempfile.mkdtemp(prefix='intelecto_medir_'); guarda._VISTO.clear()
     aprende.colhe([{'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao'), 'categoria': x.get('categoria'),
@@ -94,4 +97,4 @@ def le(frases, robo='argus', log=print):
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['le']: le(sys.argv[2:])
-    else: mede(sys.argv[1] if len(sys.argv) > 1 else COLHEITA)
+    else: mede()

@@ -14,7 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, glob, zlib, random, collections, time, re
 sys.path[:0] = [casa.cerebro(), casa.escola()]; import intelecto, medir
 from intelecto.maior import GERADOR, ligado as _maior_ligado   # o maior, a ferramenta (o ligar e o usar moram no cérebro: um servidor só para o cérebro e a escola)
-COLHEITA, GUARDA = medir.COLHEITA, medir.GUARDA   # o material e os 20% guardados: os da medida (um lugar só)
+GUARDA = medir.GUARDA   # os 20% guardados: os da medida (um lugar só). O material é a MEMÓRIA (medir.situacoes, 18/12; antes: os arquivos da colheita)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
 SAIDA = os.environ.get('STELLA_INTELECTO') or casa.pc_escola(materia='intelecto')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
@@ -24,13 +24,13 @@ cl, notas = intelecto.cl, intelecto.notas   # como a base lê uma frase e a nota
 def material(lingua='pt'):
     """→ tr {gaveta: (registro, frases do treino)}, G {gaveta: {'certas', 'erradas'}}, prova [(registro, frase nunca vista)] — a separação é a
     da medida (medir.separa: os mesmos 20% guardados, a mesma prova justa)"""
-    S, _ = medir.separa(COLHEITA, GUARDA, lingua)
+    S, _ = medir.separa(lingua=lingua)
     nome = lambda x: '%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])
     tr = {nome(x): (x, J) for x, J, _ in S}
     sim, nao = _da_conversa(S)
     for g, J in sim.items(): tr[g][1].extend(J)   # F1: os jeitos que o dono aprovou na conversa (a memória viva)
     G = {}
-    for p in sorted(glob.glob(os.path.join(COLHEITA, '_gabarito-*.jsonl'))):
+    for p in sorted(glob.glob(casa.escola('intelecto', 'gabarito-das-gavetas-*.jsonl'))):   # as gavetas certas e erradas lidas uma a uma pelo professor (12/12; morava na pasta da colheita)
         for l in open(p, encoding='utf-8'):
             g = json.loads(l); G[g['situacao']] = g
     for g, N in nao.items(): G.setdefault(g, {'situacao': g, 'certas': [], 'erradas': []})['nao_e'] = N   # F2: as frases que o dono disse que NÃO são desta gaveta
@@ -64,7 +64,7 @@ def contexto(x):
 
 def tocadas(lingua):
     """as gavetas que a CONVERSA ensinou (o veredito do dono e as dúvidas respondidas: os jeitos novos e o "não é") → {gaveta}"""
-    S, _ = medir.separa(COLHEITA, GUARDA, lingua); sim, nao = _da_conversa(S); return set(sim) | set(nao)
+    S, _ = medir.separa(lingua=lingua); sim, nao = _da_conversa(S); return set(sim) | set(nao)
 
 
 def aulas(tr, G, n=None, semente=7, so=None):
@@ -371,19 +371,19 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     elif super_n and materia == 'limites':   # a camada 7: o cliente pede o que o robô se nega a fazer (sim/não); gabarito pela colheita
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_limites(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (limites): %d frases' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_limites(super_n, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (limites): %d frases' % len(prova))
     elif super_n and materia == 'lingua-real':   # a camada 2: a fala suja do cliente → a mesma fala limpa; gabarito = a frase limpa da colheita, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_real(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua real): %d frases' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_real(super_n, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua real): %d frases' % len(prova))
     elif super_n and materia == 'lingua-certa':   # a camada 1: português ou espanhol; gabarito pela colheita com o rótulo conferido pelo vocabulário
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_lingua(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua certa): %d frases' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_lingua(super_n, provas, semente=int(time.time()) % 100000, livro=livro)]; log('o super teste (língua certa): %d frases' % len(prova))
     elif super_n and materia == 'montar-frase':   # a fala montada: memória real da colheita; tipo (resposta/pergunta/subir) certo por construção, a fala é LIDA pelo professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
-        prova = [dict(q) for q in supergerar.gerar_montar(super_n, COLHEITA, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (montar a fala): %d conversas' % len(prova))
+        prova = [dict(q) for q in supergerar.gerar_montar(super_n, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (montar a fala): %d conversas' % len(prova))
     elif super_n:
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]

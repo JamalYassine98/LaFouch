@@ -11,8 +11,9 @@
              ao cérebro: a parte que liga o catálogo a eles vem depois, com o dono (as palavras por família também).
 Uso: python3 work/stella/escola/lingua_vocab.py           (rodar de novo quando o dicionário ou a colheita mudar)
      python3 work/stella/escola/lingua_vocab.py moldes [es|pt] ["o começo ou o molde, com _ na lacuna"]   (ver os moldes; só lê)"""
-import glob, json, os, re, collections
-AQUI = os.path.dirname(os.path.abspath(__file__)); COLHEITA = os.path.join(AQUI, 'intelecto', 'colheita'); DICIONARIO = os.path.join(AQUI, 'intelecto', 'palavras.jsonl')
+import sys, json, os, re, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import medir   # as situações vêm da MEMÓRIA (medir.situacoes; até 18/12: os arquivos da colheita)
+AQUI = os.path.dirname(os.path.abspath(__file__)); DICIONARIO = os.path.join(AQUI, 'intelecto', 'palavras.jsonl')
 SAIDA = os.path.join(AQUI, '..', 'cerebro', 'intelecto', 'lingua.json')
 
 
@@ -26,12 +27,9 @@ def dicionario():
 
 def monta():
     c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
-    for f in glob.glob(os.path.join(COLHEITA, '*', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') in c:
-                for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
+    for r in medir.situacoes():
+        if r.get('lingua') in c:
+            for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
     ou = lambda a, b: sorted(w for w, n in c[a].items() if n >= 8 and c[b][w] <= n * .03 and len(w) >= 2)
     pt, es = ou('pt', 'es'), ou('es', 'pt')
     D = dicionario(); so = lambda a, b: {w for w, p in D.items() if a in p and b not in p and len(w) >= 2 and c[b][w] <= c[a][w] * .03}   # a escrita que só uma língua tem é marca dela, pela mesma conta das outras palavras (quase nunca do outro lado)
@@ -43,14 +41,10 @@ def moldes(comeco=(5, 3), lacuna=3):
     o COMEÇO igual ("voy a _": as 2 ou 3 primeiras palavras, em comeco[0]+ jeitos de comeco[1]+ situações; cabe o resto da frase) e a
     LACUNA de uma palavra ("gracias por la _": a mesma frase com `lacuna`+ palavras diferentes num lugar; cabe a palavra). O {robo} sai."""
     J = []
-    for f in glob.glob(os.path.join(COLHEITA, '*', '*.jsonl')):
-        if os.path.basename(os.path.dirname(f)) == 'estudo': continue   # o estudo de frases não é situação colhida
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            for j in r.get('jeitos') or []:
-                w = tuple(re.findall(r'[^\W\d_]+', j.replace('{robo}', ' ').lower()))
-                if len(w) >= 3: J.append((r.get('lingua'), r.get('situacao'), w))
+    for r in medir.situacoes():
+        for j in r.get('jeitos') or []:
+            w = tuple(re.findall(r'[^\W\d_]+', j.replace('{robo}', ' ').lower()))
+            if len(w) >= 3: J.append((r.get('lingua'), r.get('situacao'), w))
     M = collections.defaultdict(lambda: collections.defaultdict(set))
     for lg, s, w in J:
         for n in (2, 3):

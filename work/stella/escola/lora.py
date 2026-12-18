@@ -27,7 +27,6 @@ import os, re, json, time, math, gc, glob, random, argparse, subprocess
 sys.path[:0] = [casa.cerebro(), casa.escola()]
 
 GEMMA = casa.pc_escola('candidatos', 'gemma-4-e4b-hf', materia='intelecto')   # o Gemma em precisão cheia (o do treino; o da conversa é o .gguf do maior)
-COLHEITA = casa.escola('intelecto', 'colheita')
 MATERIAS = {   # seq = o teto de tokens de um exemplo (maior é descartado: cortar tiraria a resposta) · micros = os degraus do micro-lote (LOTE é múltiplo de todos)
     'lingua-real': {'seq': 700, 'micros': (4, 8, 16)},
     'situacao': {'seq': 1000, 'micros': (2, 4, 8), 'rotulos': {'treino': 3000, 'prova': 300}},
@@ -186,7 +185,7 @@ def perguntas(parte):
     """→ [(a pergunta, a resposta certa no formulário)] desta parte ('treino' | 'prova') da matéria em curso"""
     import supergerar
     if MATERIA == 'lingua-real':
-        return [(x['frase'], {'frase_limpa': x['gabarito']['frase_limpa'], 'duvida': ''}) for x in supergerar.gerar_real(10 ** 6, COLHEITA, semente={'treino': 1, 'prova': 2}[parte], parte=parte)]
+        return [(x['frase'], {'frase_limpa': x['gabarito']['frase_limpa'], 'duvida': ''}) for x in supergerar.gerar_real(10 ** 6, semente={'treino': 1, 'prova': 2}[parte], parte=parte)]
     R = [json.loads(l) for l in open(_rotulos(parte), encoding='utf-8')]   # situacao: as perguntas respondidas por ela (rotula)
     return [(q['frase'], a) for q, a in ((q, _alvo_situacao(q, q['resposta'])) for q in R) if a]
 

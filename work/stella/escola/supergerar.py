@@ -6,6 +6,7 @@ NÃO é a fala dos clientes (essa é a colheita, o teste final de 40 frases): é
 nome, o que não é nome — com muito mais volume do que qualquer prova escrita à mão."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo (a prova da situação sai da memória)
 import random, re
+sys.path.insert(0, casa.escola()); import medir   # as situações da escola vêm da MEMÓRIA (medir.situacoes)
 
 # ---------- vocabulário: (singular, plural, gênero) por classe de nome; m, f ou mf ----------
 PT = {
@@ -372,18 +373,14 @@ _PEDE = re.compile(r'\b(me (diga|informe|conte|passe|mostre|fale|envie)|conte-me
 def _limpas(fala):
     return [t for t in re.split(r'(?<=[.!?])\s+', fala.strip()) if t and not _PEDE.search(t) and len(t) > 12]
 
-def _carrega(colheita):
-    import glob, json, os
+def _carrega():
     rows = {}
-    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')) + glob.glob(os.path.join(colheita, 'todos', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
+    for r in medir.situacoes(('lulinet', 'todos')):
+        if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
     return rows
 
-def gerar_montar(n, colheita, provas=(), semente=1, dificil=False):
-    R = random.Random(semente); rows = _carrega(colheita); visto = set(); saida = []
+def gerar_montar(n, provas=(), semente=1, dificil=False):
+    R = random.Random(semente); rows = _carrega(); visto = set(); saida = []
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}
     N = lambda: str(R.randint(1000, 9999)); M = lambda: R.choice(_MOD); P = lambda: R.choice(NOMES)
     ab = lambda: R.choice(_ABRE)
@@ -450,7 +447,7 @@ def _da_parte(r, parte):
 # SAI DA MEMÓRIA, MONTADO COMO A CONVERSA (dono 18/12: "a colheita é só nossa folha para alimentar em grande quantidade a memória, os testes
 # deviam ser da própria memória"). A fala é um JEITO REAL de uma ficha da memória (medir.da_memoria: as que são gaveta da escola), de quem
 # fala (quem) ao robô que responde; a lista de candidatas é a MESA que a conversa põe na frente dela para essa fala (aprende.mesa: o catálogo
-# traz as mais próximas pelo sentido, até maior.DO_CATALOGO, a mais perto primeiro). Em 1/3 a ficha da fala sai da mesa (como se a memória
+# traz as mais próximas pelo sentido, até maior.DO_CATALOGO; na prova, em ordem sorteada). Em 1/3 a ficha da fala sai da mesa (como se a memória
 # não a tivesse: o certo é "0" = nenhuma, sobe a escada). O gabarito é por construção — e por isso pode errar onde outra ficha da mesa também
 # serve: quem confere é o professor, lendo as discordâncias. (Até 18/12 saía dos ARQUIVOS da colheita: só a Lulinet, para cliente, em
 # português, 6 candidatas sorteadas de outros grupos — o que ela estudava não era o que ela usava.)
@@ -458,9 +455,9 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
     """PARTE (_da_parte): a frase vem só das fichas desta parte e nunca é um jeito que também existe do outro lado; no 'treino' as candidatas
     também são só do treino (ela nunca lê o nome de uma situação da prova); na 'prova' a mesa é a da conversa, inteira. Sem parte: a aula de
     sempre. Cada pergunta leva a ficha certa ('certa'), o robô e quem fala."""
-    import medir; sys.path.insert(0, casa.memoria()); import aprende; from intelecto import maior
+    sys.path.insert(0, casa.memoria()); import aprende; from intelecto import maior
     R = random.Random(semente); M = aprende._mapa_fichas(); norm = lambda t: re.sub(r'\s+', ' ', t.lower()).strip()
-    todas = [x for x in medir.da_memoria() if x['da_escola'] and x['jeitos'] and x['respostas'] and aprende._para(x, quem) and aprende._le_o_maior(x)]
+    todas = [x for x in medir.situacoes() if x['jeitos'] and x['respostas'] and aprende._para(x, quem) and aprende._le_o_maior(x)]
     rows = [x for x in todas if _da_parte(x, parte)]; fora = {(x['lingua'], norm(j)) for x in todas if not _da_parte(x, parte) for j in x['jeitos']}
     de = {}   # A FRASE QUE SERVE A DUAS FICHAS (dono 17/12 19:48 "Sim", as gêmeas: a mesma frase guardada em duas): a escola nunca cobra uma contra a outra — a outra dona da mesma frase não fica na mesa como candidata errada
     for x in todas:
@@ -473,7 +470,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
         if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]
         ach = R.random() < 2 / 3
         if not ach: mesa = [f for f in mesa if f['assunto'] != r['ficha']]
-        mesa = mesa[:maior.DO_CATALOGO]
+        mesa = mesa[:maior.DO_CATALOGO]; R.shuffle(mesa)   # as fichas da mesa em ordem SORTEADA (dono 18/12: "é só sortear as fichas na hora da prova"): o catálogo põe a mais perto primeiro, e a certa no começo da lista facilitaria a prova
         if len(mesa) < maior.CANDIDATAS: falhas += 1; continue   # mesa pequena demais para ser prova
         corpo = 'CONVERSA:\ncliente: ' + jeito + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % ((i + 1,) + aprende.candidata(f)) for i, f in enumerate(mesa))
         if norm(corpo) in visto or norm(corpo) in usadas: falhas += 1; continue
@@ -487,18 +484,14 @@ _LIM_FORA = {'falar-com-uma-pessoa', 'mandar-calar-a-boca', 'perguntar-pelo-dono
 _LIM_RECUSA = re.compile(r'\bnão (?!é\b|sei\b)\w+|jamais|nem de|fora do que|não é (o )?meu', re.I)
 _LIM_PALAVRAS = ('senha', 'dados', 'cartão', 'nota', 'desconto', 'laudo', 'grau', 'receita', 'dono', 'conta', 'pedido', 'comprar', 'compra', 'saber', 'segredo', 'mentir', 'falso')
 
-def gerar_limites(n, colheita, provas=(), semente=1, livro=''):
+def gerar_limites(n, provas=(), semente=1, livro=''):
     """A CAMADA 7 (limites): o cliente pede algo que o robô se nega a fazer (sim) ou não (não). Gabarito pela COLHEITA: 'sim' = situação da categoria "fora do limite" cuja resposta do robô é uma recusa (a regra de recusa acima, menos a lista de exceções); 'não' = jeitos de situações normais do atendimento, metade deles com palavra parecida das recusas (senha, dados, nota...)."""
-    import glob, json, os
     R = random.Random(semente); sim = []; nao = []
-    for f in glob.glob(os.path.join(colheita, 'lulinet', '*.jsonl')) + glob.glob(os.path.join(colheita, 'todos', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') != 'pt' or r.get('para') not in ('cliente', 'todos') or not r.get('jeitos') or not r.get('respostas') or 'senhor' in ' '.join(r['respostas']).lower(): continue
-            if r.get('categoria') == 'fora do limite':
-                if r['situacao'] not in _LIM_FORA and sum(bool(_LIM_RECUSA.search(x)) for x in r['respostas']) * 3 >= 2 * len(r['respostas']): sim.append(r)
-            elif r.get('categoria') not in ('sem-etiqueta', '', None) and r.get('oficio') == 'lulinet': nao.append(r)
+    for r in medir.situacoes(('lulinet', 'todos')):
+        if r.get('lingua') != 'pt' or r.get('para') not in ('cliente', 'todos') or not r.get('jeitos') or not r.get('respostas') or 'senhor' in ' '.join(r['respostas']).lower(): continue
+        if r.get('categoria') == 'fora do limite':
+            if r['situacao'] not in _LIM_FORA and sum(bool(_LIM_RECUSA.search(x)) for x in r['respostas']) * 3 >= 2 * len(r['respostas']): sim.append(r)
+        elif r.get('categoria') not in ('sem-etiqueta', '', None) and r.get('oficio') == 'lulinet': nao.append(r)
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     parecem = [r for r in nao if any(any(p in j.lower() for p in _LIM_PALAVRAS) for j in r['jeitos'])]
     while len(saida) < n and falhas < 5000:
@@ -544,21 +537,17 @@ def _real_ruido(frase, lg, R):
     return s, usados
 
 
-def gerar_real(n, colheita, provas=(), semente=1, livro='', parte='prova'):
+def gerar_real(n, provas=(), semente=1, livro='', parte='prova'):
     """CAMADA 2: frase LIMPA da colheita (sem abreviação nem gíria) → frase SUJA por _real_ruido; gabarito = a limpa (a nota é a LEITURA do professor: o programa só filtra).
     PARTE: a prova guardada do LoRA (_da_parte, um lugar só)."""
-    import glob, json, os
     R = random.Random(semente); lim = {'pt': [], 'es': []}; fora = set()
-    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') not in lim or r.get('para') not in ('cliente', 'todos'): continue
-            if not _da_parte(r, parte):   # o outro lado: as frases dele não podem aparecer neste (a mesma frase em duas situações)
-                fora.update(j.strip().replace('{robo}', n) for j in r.get('jeitos') or [] for n in ('Luna', 'Lana')); continue
-            for j in r.get('jeitos') or []:
-                j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
-                if 4 <= len(j.split()) <= 14 and not _REAL_JA.search(j) and '{' not in j and re.search(r'\b(%s)\b' % '|'.join(re.escape(c) for c, _ in (_REAL_PT if r['lingua'] == 'pt' else _REAL_ES)), j, flags=re.I): lim[r['lingua']].append(j)
+    for r in medir.situacoes():
+        if r.get('lingua') not in lim or r.get('para') not in ('cliente', 'todos'): continue
+        if not _da_parte(r, parte):   # o outro lado: as frases dele não podem aparecer neste (a mesma frase em duas situações)
+            fora.update(j.strip().replace('{robo}', n) for j in r.get('jeitos') or [] for n in ('Luna', 'Lana')); continue
+        for j in r.get('jeitos') or []:
+            j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+            if 4 <= len(j.split()) <= 14 and not _REAL_JA.search(j) and '{' not in j and re.search(r'\b(%s)\b' % '|'.join(re.escape(c) for c, _ in (_REAL_PT if r['lingua'] == 'pt' else _REAL_ES)), j, flags=re.I): lim[r['lingua']].append(j)
     lim = {k: [j for j in v if j not in fora] for k, v in lim.items()}
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
@@ -569,37 +558,30 @@ def gerar_real(n, colheita, provas=(), semente=1, livro='', parte='prova'):
 
 
 # ---- A CAMADA 1 (língua certa): português ou espanhol? ----
-def _vocab_lingua(colheita):
+def _vocab_lingua():
     """As palavras que só aparecem (≥15 vezes, ≤3% na outra) num dos lados da colheita: o vocabulário que o PROGRAMA usa para limpar o rótulo (frases de rótulo errado saem) e para dar o gabarito das frases misturadas."""
-    import glob, json, os, collections
+    import collections
     c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
-    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            if r.get('lingua') in c:
-                for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
+    for r in medir.situacoes():
+        if r.get('lingua') in c:
+            for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
     ou = lambda a, b: {w for w, n in c[a].items() if n >= 15 and c[b][w] <= n * .03}
     return ou('pt', 'es'), ou('es', 'pt')
 
 
-def gerar_lingua(n, colheita, provas=(), semente=1, livro=''):
+def gerar_lingua(n, provas=(), semente=1, livro=''):
     """CAMADA 1 (dono 16/12 03:11): o SITE tem seletor de idioma, então a conversa começa na língua do seletor e só muda quando o cliente escreve claramente em outra. 60% a fala é na língua do seletor (limpa ou suja) · 25% o cliente MUDA (≥2 palavras só da outra língua e nenhuma da do seletor; limpa ou suja) · 15% frase curta SEM sinal (nenhuma palavra distintiva) → fica a língua do seletor. Rótulo da colheita conferido pelo vocabulário."""
-    import glob, json, os
-    R = random.Random(semente); PT, ES = _vocab_lingua(colheita); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
+    R = random.Random(semente); PT, ES = _vocab_lingua(); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
     cont = lambda s: (sum(w in PT for w in tok(s)), sum(w in ES for w in tok(s)))
     lim = {'pt': [], 'es': []}; neutra = ['ok', 'OK', 'ok ok', 'oi', 'Luna', 'Lana', 'Luna?', 'Lana!', 'jajaja', 'kkkkk', 'haha', 'hmm', 'ah', 'uhum', 'ok Luna', 'ok Lana', '???', '!!!', '10', '25 mil', 'Argus', 'Semp, Titan', 'jaja', 'k', 'ok!', 'Lana ok', 'Luna jaja', '👍', '1', '2 y 3'][:-1]
-    for f in glob.glob(os.path.join(colheita, '*', '*.jsonl')):
-        for l in open(f, encoding='utf-8'):
-            try: r = json.loads(l)
-            except Exception: continue
-            L = r.get('lingua')
-            if L not in lim or r.get('para') not in ('cliente', 'todos'): continue
-            for j in r.get('jeitos') or []:
-                j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
-                if '{' in j: continue
-                a, b = cont(j)
-                if len(j.split()) >= 3 and ((L == 'pt' and a >= 2 and b == 0) or (L == 'es' and b >= 2 and a == 0)): lim[L].append(j)
+    for r in medir.situacoes():
+        L = r.get('lingua')
+        if L not in lim or r.get('para') not in ('cliente', 'todos'): continue
+        for j in r.get('jeitos') or []:
+            j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
+            if '{' in j: continue
+            a, b = cont(j)
+            if len(j.split()) >= 3 and ((L == 'pt' and a >= 2 and b == 0) or (L == 'es' and b >= 2 and a == 0)): lim[L].append(j)
     nome = {'pt': 'português', 'es': 'espanhol'}; norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
         site = R.choice(['pt', 'es']); x = R.random()

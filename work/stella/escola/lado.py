@@ -9,12 +9,8 @@ from treina import _maior_ligado
 def main(n=100, log=print):
     R = random.Random(int(time.time()) % 100000)
     rows = {}
-    for p in sorted(__import__('glob').glob(os.path.join(treina.COLHEITA, '*', '*.jsonl'))):
-        if os.path.basename(os.path.dirname(p)) == 'estudo': continue
-        for l in open(p, encoding='utf-8'):
-            x = json.loads(l)
-            if x.get('lingua') == 'pt' and x.get('respostas') and x.get('categoria') != 'sem-etiqueta' and x.get('para') in ('cliente', 'todos') and x.get('oficio') in ('lulinet', 'todos'):
-                rows.setdefault(x['situacao'], x)
+    for x in treina.medir.situacoes(('lulinet', 'todos')):   # da MEMÓRIA (18/12; antes: os arquivos da colheita)
+        if x['lingua'] == 'pt' and x['respostas'] and x['para'] in ('cliente', 'todos'): rows.setdefault(x['situacao'], x)
     # as frases guardadas (o crc da medida): nunca vistas no treino do menor; fora do livro do maior
     casos = []
     for s, x in rows.items():

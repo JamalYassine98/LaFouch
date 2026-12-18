@@ -68,3 +68,19 @@ fichas. O que acha? E depois de colocar ela fica limpa." · "Analize isso".
 - **Faltam:** as outras 4 matérias, o treino do menor (medir.separa) e o vocabulário (parte 3 e 4); a entrada com a leitura do professor (5).
 - **A ver:** na mesa da conversa a ficha certa costuma vir no começo da lista (o catálogo põe a mais perto primeiro) — a prova fica como a
   conversa é; se isso facilitar demais, aparece na nota.
+
+## PARTES 3 E 4 — FEITAS NO CÓDIGO; A MESA SORTEADA (18/12 noite; dono: "é só sortear as fichas na hora da prova" · "Continue as partes restantes e atualize a escola")
+- **A mesa sorteada:** na prova da situação as fichas da mesa vão em ordem sorteada (o catálogo põe a mais perto primeiro).
+- **Parte 3:** `medir.situacoes` = as situações da escola, da memória — a fonte de TODOS os geradores do supergerar (montar, limites, língua
+  real, língua certa: os 5 laços que liam os arquivos saíram) e da separação da prova do menor (`medir.separa`: o treino automático do
+  catálogo e o ouvido leem por ela). `lado.py` idem. As três medidas feitas uma vez (micro, mede_achar, mede_um_intelecto) → work/obsoletos.
+  O gabarito das gavetas (lido pelo professor em 12/12) saiu da pasta da colheita: escola/intelecto/gabarito-das-gavetas-1.jsonl.
+- **Parte 4:** o vocabulário das línguas e os moldes (`lingua_vocab.py`) leem `medir.situacoes`.
+- **Quem ainda lê os arquivos da colheita:** só a ENTRADA (`cerebro/ciclo.py` → `estudo.junta_colheita`) e a ferramenta dela (`colheita/juntar.py`).
+- **Provado aqui (memória de mentira):** o leitor, a separação, a prova da situação (mesa de 14 sorteada), a língua real, o vocabulário.
+  Limites, língua certa e montar pedem situações de verdade (ex.: 'comparar-pecas'): só no PC. **NADA rodou com a memória de verdade.**
+- **A CONFERIR NO PC (confere_escola.py, só lê):** o que a memória dá à escola; a diferença arquivos × memória; cada gerador; a separação;
+  o vocabulário. A separação da prova do menor MUDA uma vez (os jeitos da memória não têm o nome da robô: outros 20% guardados) — a nota do
+  menor de antes não se compara com a de depois.
+- **Parte 5 (a entrada com a leitura do professor; a folha limpa): NÃO feita.** Só depois de o PC confirmar as partes 1–4 — esvaziar antes
+  quebraria o que ainda não foi visto rodar. Cópia: ramo backup-2026-12-18-antes-escola-da-memoria.
