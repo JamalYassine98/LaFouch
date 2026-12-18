@@ -69,3 +69,21 @@ fica na tela uma fração de segundo. O visual aprovado não muda; o que falta �
 escreve a pergunta (letra a letra, o mesmo relógio), em vez de um tempo fixo de 1,5 s. E perguntou: "o que é a pergunta (imagino que seja o
 que tá no quadro) e o que realmente ela responde?" — a TRACO explicou com uma lição real (a pergunta inteira = o livro da aula + a fala do
 cliente + 6 situações candidatas; ela preenche 6 campos; o quadro mostra só a fala e o nome da situação escolhida).
+
+### O esboço montável do ajuste de 18/12 — "o quadro escreve tudo no mesmo ritmo" (esperando o dono)
+Dono 18/12: "Legal, Posso ver isso? E a animação dela escrevendo?"
+**Base:** o app REAL v739 (ramo app/atualiza-ao-vivo), com as perguntas e respostas reais da matéria "qual é a situação" (aulas de 15–18/12).
+**Hoje × Proposta:** `quadro-no-mesmo-ritmo-hoje-x-proposta.mp4` (17 s, lado a lado, o quadro de perto embaixo) · `quadro-no-mesmo-ritmo-quatro-momentos.jpg`.
+Os passos entram no tempo de verdade do PC (3,0 s por pergunta; a pergunta seguinte chega 0,05 s depois da resposta) pela mesma porta do canal.
+**Toda diferença (só o quadro):**
+1. A resposta dela e "O certo" aparecem LETRA A LETRA, no mesmo relógio da pergunta (40 ms por letra) — hoje aparecem de uma vez e somem na hora.
+2. A pergunta termina de ser escrita antes de a resposta entrar (hoje a resposta que chega completa a pergunta de um salto).
+3. A resposta escrita fica o tempo de lê-la: o mesmo relógio, uma batida por letra da resposta (sem número novo).
+4. A pergunta que chega com o quadro ocupado ESPERA (só a mais nova): o quadro fica um pouco atrás da conta ("64 de 300" com o quadro ainda na 63) e,
+   se o PC for mais rápido que o quadro, pula perguntas. O boletim e a conta andam na hora, como hoje.
+5. "Ela respondeu" ganha o "· certo ✓ / errou" quando a resposta termina de ser escrita.
+**Não muda:** as cenas (ela anotando), o desenho e as cores do quadro, o boletim, a aula (a correção continua igual).
+**Como fazer:** `mudanca-quadro-no-mesmo-ritmo.patch` (sobre a v739, só `src/familias/stella-agora.js`: `stEscreve` vira o único relógio do quadro;
+`stAlvo`; `stChegou` põe a pergunta no quadro ou na vez). Inclui uma linha de teste (`__stellaChegou`, só com #test) usada para filmar.
+No PC: o treino do topo passa a contar o NOME do livro (falta; `lora._na_tela`). `filma-quadro-ritmo.py` refaz o vídeo.
+**Não testado:** no celular do dono; o comparador Hoje × Proposta do kit não foi rodado (a diferença é de tempo, não de desenho); aula e treino com a mudança.
