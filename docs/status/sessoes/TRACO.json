@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha de entrada da memória (dono: Concordo, pode fazer): estudo do caminho de quem fala e parte A (o carimbo)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797632742.4411647,
@@ -44,17 +48,17 @@
    "r": "circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)"
   }
  ],
- "leu": 1797632695.8168206,
+ "leu": 1797633664.3098893,
  "bateria": {
-  "C": 573533,
+  "C": 585403,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 3850688,
-  "E": 21771,
-  "N": 19.5,
+  "G": 4139560,
+  "E": 22365,
+  "N": 18.9,
   "F": 14,
-  "passos": 355,
+  "passos": 368,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +75,6 @@
    26,
    2
   ],
-  "em": 1797632742.4880483
+  "em": 1797633713.869932
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha de entrada da memória (dono: Concordo, pode fazer): estudo do caminho de quem fala e parte A (o carimbo) | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
