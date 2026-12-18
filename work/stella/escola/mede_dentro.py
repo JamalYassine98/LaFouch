@@ -124,17 +124,23 @@ def estado(n=None):
     diz('o estado de dentro ficou na ESCOLA: %s (ANTES de escrever e DEPOIS da resposta dela; não vai ao cérebro)' % arq)
 
 
+def aprende_topo(X, Y, classes, forca, dev='cpu'):
+    """O TOPO: uma camada só (linear) em cima do estado de dentro, a entrada na mesma escala; forca = quanto ele é segurado (para não decorar).
+    → (a função que dá a aposta de cada classe, o que ele aprendeu: W, b e a escala — para guardar)"""
+    import torch
+    X = X.to(dev); mu, sd = X.mean(0, keepdim=True), X.std(0, keepdim=True) + 1e-6; Xn = (X - mu) / sd; Y = Y.to(dev)
+    W = torch.zeros((X.shape[1], classes), device=dev, requires_grad=True); b = torch.zeros(classes, device=dev, requires_grad=True); opt = torch.optim.LBFGS([W, b], max_iter=200, line_search_fn='strong_wolfe')
+    def passo(): opt.zero_grad(); l = torch.nn.functional.cross_entropy(Xn @ W + b, Y) + forca * (W ** 2).sum(); l.backward(); return l
+    opt.step(passo); W, b = W.detach(), b.detach()
+    return (lambda Z: torch.softmax(((Z.to(dev) - mu) / sd) @ W + b, 1).cpu()), {'W': W.cpu(), 'b': b.cpu(), 'mu': mu.cpu(), 'sd': sd.cpu()}
+
+
 def topo():
     import torch
     L, g, ela, _R, npv = _todas(); sai = casa.pc_escola('juiz', materia='intelecto'); G = torch.load(os.path.join(sai, 'estado.pt')); n = G['feitas']; assert n == len(L), 'o estado só tem %d de %d perguntas' % (n, len(L))
     E = G['estado'].float(); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; te, li = list(range(npv)), list(range(npv, len(L)))
     fala = lambda q: re.search(r'cliente: (.*)', q['frase']).group(1).strip().lower(); nas_licoes = {fala(L[i]) for i in li}; nova = [fala(L[i]) not in nas_licoes for i in te]
-    def aprende(X, Y, classes, forca):   # o topo: uma camada só (linear), a entrada na mesma escala; forca = quanto ele é segurado (para não decorar)
-        X = X.to(dev); mu, sd = X.mean(0, keepdim=True), X.std(0, keepdim=True) + 1e-6; Xn = (X - mu) / sd; Y = Y.to(dev)
-        W = torch.zeros((X.shape[1], classes), device=dev, requires_grad=True); b = torch.zeros(classes, device=dev, requires_grad=True); opt = torch.optim.LBFGS([W, b], max_iter=200, line_search_fn='strong_wolfe')
-        def passo(): opt.zero_grad(); l = torch.nn.functional.cross_entropy(Xn @ W + b, Y) + forca * (W ** 2).sum(); l.backward(); return l
-        opt.step(passo); W, b = W.detach(), b.detach()
-        return lambda Z: torch.softmax(((Z.to(dev) - mu) / sd) @ W + b, 1).cpu()
+    aprende = lambda X, Y, classes, forca: aprende_topo(X, Y, classes, forca, dev)[0]
     def escolhe(ponto, Y, classes):   # a camada e a força: as lições em 4 partes, cada parte julgada por um topo que estudou só as outras
         melhor = None
         for c in range(E.shape[2]):
@@ -217,4 +223,92 @@ def servidor(n=3):
     diz('\nFIM das medidas 1 e 2 (nada foi guardado nem mudado; o servidor à parte foi desligado).')
 
 
-if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo, 'servidor': servidor}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:4])
+OPCAO = ('--embeddings', '--pooling', 'last')   # o jeito de ligar o programa da conversa para ele entregar o estado da última palavra (medido em 18/12: responde igual e o estado vem em 0,7 s)
+
+
+def treina_topo(n=None):
+    """O TOPO DO JUIZ POR DENTRO, FEITO COM O PENSAMENTO DO INTELECTO DA CONVERSA (dono 18/12: "Sim" — work/esbocos/juiz-por-dentro). O topo do
+    teste (topo, acima) leu o modelo cheio da escola e não foi guardado; este lê o MESMO programa e o MESMO arquivo que a conversa usa, ligado
+    com OPCAO num servidor À PARTE (o da conversa não é mexido; sai da placa enquanto isto roda — PLACA_TODA — e, se a conversa o chamar de
+    volta, este PARA e espera). Em cada pergunta: ela responde (o pedido da conversa: o formulário e a certeza) e o estado é lido DEPOIS da
+    resposta dela. As 2.000 lições ensinam o topo ("essa resposta está certa?") e escolhem a força e a régua, julgadas por quem não as estudou;
+    as 300 da PROVA GUARDADA só medem — a trava: com o topo não pode ficar abaixo de ela pura + a dúvida. Guarda o estado aos poucos (retoma) e,
+    no fim, o topo na ESCOLA (topo-conversa.pt). NADA vai ao cérebro aqui. n = só as n primeiras lições e as n primeiras da prova (um ensaio)."""
+    import torch, lora
+    todas = [json.loads(l) for l in open(casa.pc_escola('lora', 'situacao', 'rotulos-treino.jsonl', materia='intelecto'), encoding='utf-8')]
+    licoes = todas[len(juiz.da_prova()[0]):]; Np, gp, _e = juiz.da_prova('guardada')
+    if n: licoes, Np, gp = licoes[:int(n)], Np[:int(n)], gp[:int(n)]
+    Q = [(q['frase'], str(q['gabarito']['numero'])) for q in licoes] + [(q['frase'], str(gp[i])) for i, q in enumerate(Np)]; nl = len(licoes)
+    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); arq = os.path.join(sai, 'estado-conversa%s.pt' % ('-ensaio' if n else ''))
+    G = torch.load(arq) if os.path.exists(arq) else None
+    if not G or G.get('frases') != [f for f, _ in Q]: G = {'frases': [f for f, _ in Q], 'X': [], 'ela': [], 'certeza': []}
+    diz('%d lições + %d da prova guardada · já lidas: %d · o estado fica em %s' % (nl, len(Q) - nl, len(G['ela']), arq))
+    livro, forma = maior.aula('situacao'); porta = maior.PORTA + 1
+    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(6)]}))
+    fora = lambda: not maior.vivo() or maior.camadas() == maior.FORA   # o da conversa saiu da placa (ou está sendo religado)?
+    def um(frase):   # → (a decisão dela, a certeza do número, o estado depois da resposta) · None = o servidor não respondeu
+        pr = maior._pede(porta, '/apply-template', {'messages': [{'role': 'system', 'content': livro}, {'role': 'user', 'content': frase}]})['prompt']
+        r = maior._pede(porta, '/completion', {'prompt': pr, 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True, 'n_probs': 5}, 180)
+        txt = r.get('content') or ''
+        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+        except ValueError: f = {}
+        fn = maior.forca(r, 'mais_proxima', r'\d'); v = maior._pede(porta, '/embedding', {'content': pr + txt, 'embd_normalize': -1}, 180)
+        x = v[0]['embedding'] if isinstance(v, list) else v['embedding']
+        while isinstance(x[0], list): x = x[-1]
+        return (str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'), (fn[0] if fn else None), torch.tensor(x, dtype=torch.float32)
+    t0 = time.time(); k0 = len(G['ela']); falhas = 0
+    while len(G['ela']) < len(Q):
+        esperou = 0
+        while not fora():   # os dois não cabem juntos na placa: a conversa vem primeiro
+            if esperou % 600 == 0: diz('   o Intelecto da conversa está na placa: espero ele sair (a conversa calada há %d s)' % maior.SILENCIO)
+            time.sleep(30); esperou += 30
+        with maior.ligado(diz, porta=porta, mais=OPCAO):
+            while len(G['ela']) < len(Q):
+                k = len(G['ela'])
+                try: d, c, x = um(Q[k][0]); falhas = 0
+                except Exception as e:
+                    falhas += 1; diz('   pergunta %d: %s: %s' % (k + 1, type(e).__name__, str(e)[:200]))
+                    if falhas >= 5: torch.save(G, arq); sys.exit('5 falhas seguidas: paro (o que foi lido está guardado; rodar de novo retoma)')
+                    time.sleep(5); continue
+                G['ela'].append(d); G['certeza'].append(c); G['X'].append(x)
+                k += 1
+                if k % 100 == 0 or k == len(Q):
+                    torch.save(G, arq); seg = (time.time() - t0) / max(k - k0, 1); diz('   %d de %d · %.1f s cada · faltam ~%.0f min' % (k, len(Q), seg, (len(Q) - k) * seg / 60))
+                if k % 10 == 0 and not fora(): diz('   a conversa chamou o Intelecto de volta à placa: paro e espero (li %d)' % k); torch.save(G, arq); break
+    X = torch.stack(G['X']); g = [x for _, x in Q]; ela, cz = G['ela'], G['certeza']; li, te = list(range(nl)), list(range(nl, len(Q)))
+    Y = torch.tensor([int(ela[i] == g[i]) for i in range(len(Q))])
+    diz('==== o estado lido: %d × %d · nas lições ela acertou %d de %d · na prova guardada %d de %d' % (X.shape[0], X.shape[1], int(Y[li].sum()), nl, int(Y[te].sum()), len(te)))
+    duvida = lambda i: ela[i] != '0' and cz[i] is not None and cz[i] < maior.DUVIDA   # a dúvida que a conversa já tem (a certeza do número)
+    def decide(i, nota=None, regua=None, com_duvida=False):   # o que sai: a ficha dela, ou "nenhuma" (0) quando a dúvida ou o topo a derrubam
+        if ela[i] == '0' or (com_duvida and duvida(i)) or (regua is not None and nota < regua): return '0'
+        return ela[i]
+    acertos = lambda I, N=None, regua=None, com_duvida=False: sum(decide(i, N and N[i], regua, com_duvida) == g[i] for i in I)
+    melhor = None; D = 4
+    for forca in (1e-3, 1e-2, 1e-1, 1.0):   # a força: as lições em 4 partes, cada parte julgada por um topo que estudou só as outras
+        N = {}
+        for d in range(D):
+            tr = [i for k, i in enumerate(li) if k % D != d]; fo = [i for k, i in enumerate(li) if k % D == d]
+            p = aprende_topo(X[tr], Y[tr], 2, forca)[0](X[fo])[:, 1].tolist(); N.update(zip(fo, p))
+        ok = sum((N[i] >= 0.5) == bool(Y[i]) for i in li); diz('   força %g: o topo diz certo/errado igual ao gabarito em %d de %d lições (julgadas por quem não as estudou)' % (forca, ok, nl))
+        if not melhor or ok > melhor[0]: melhor = (ok, forca, N)
+    _ok, forca, N = melhor
+    R = [r / 100 for r in range(0, 100)]   # a régua: a nota mínima do topo para a ficha dela valer, escolhida NAS LIÇÕES
+    r_so = max(R, key=lambda r: acertos(li, N, r)); r_dv = max(R, key=lambda r: acertos(li, N, r, True))
+    diz('   vale: a força %g · a régua do topo sozinho %.2f · com a dúvida %.2f (escolhidas nas lições: pura %d · + a dúvida %d · + o topo %d · + os dois %d de %d)'
+        % (forca, r_so, r_dv, acertos(li), acertos(li, com_duvida=True), acertos(li, N, r_so), acertos(li, N, r_dv, True), nl))
+    f, P = aprende_topo(X[li], Y[li], 2, forca); nota = dict(zip(te, f(X[te])[:, 1].tolist()))
+    pura, dv, tp, os2 = acertos(te), acertos(te, com_duvida=True), acertos(te, nota, r_so), acertos(te, nota, r_dv, True)
+    diz('==== A PROVA GUARDADA (%d, nunca estudadas; a régua veio das lições)' % len(te))
+    diz('   ela pura %d · ela + a dúvida %d · ela + o topo %d · ela + a dúvida + o topo %d' % (pura, dv, tp, os2))
+    muda = lambda a, b: (sum(a(i) == g[i] != b(i) for i in te), sum(a(i) != g[i] == b(i) for i in te))
+    der, con = muda(lambda i: decide(i, com_duvida=True), lambda i: decide(i, nota[i], r_dv, True)); diz('   o topo, em cima da dúvida: derrubou %d certas · consertou %d erradas' % (der, con))
+    der, con = muda(lambda i: ela[i], lambda i: decide(i, nota[i], r_dv, True)); diz('   a dúvida + o topo, em cima dela pura: derrubou %d certas · consertou %d erradas' % (der, con))
+    passou = os2 >= dv; diz('   A TRAVA (com o topo não pode ficar abaixo de ela + a dúvida): %s' % ('PASSOU' if passou else 'NÃO PASSOU — o topo não serve assim'))
+    if n: diz('(ensaio com %s: nada guardado além do estado do ensaio)' % n); return
+    json.dump({'gabarito': [g[i] for i in te], 'ela': [ela[i] for i in te], 'certeza': [cz[i] for i in te], 'nota': [nota[i] for i in te], 'regua': r_dv, 'regua_sozinho': r_so, 'forca': forca,
+               'acertos': {'pura': pura, 'duvida': dv, 'topo': tp, 'duvida+topo': os2, 'de': len(te)}, 'passou': passou}, open(os.path.join(sai, 'topo-conversa-notas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    torch.save(dict(P, regua=r_dv, regua_sozinho=r_so, forca=forca, licoes=nl, opcao=list(OPCAO), modelo=list(maior.GERADOR), passou=passou, em=time.strftime('%Y-%m-%d %H:%M')), os.path.join(sai, 'topo-conversa.pt'))
+    diz('o topo ficou na ESCOLA: %s (NÃO foi ao cérebro: isso é outro passo, com o sim do dono)' % os.path.join(sai, 'topo-conversa.pt'))
+
+
+if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo, 'servidor': servidor, 'treina_topo': treina_topo}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:4])
