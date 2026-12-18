@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Central mostra sozinha todo estudo (o plantão avisa o começo)",
+ "arquivos": [
+  "work/stella/central/estuda.py",
+  "work/stella/central/plantao.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/escola/ao_vivo.py",
+  "work/stella/provas/prova_estuda.py"
+ ],
  "ultimas": [
   {
    "t": 1797611297.6815193,
@@ -46,15 +52,15 @@
  ],
  "leu": 1797611237.8749137,
  "bateria": {
-  "C": 623884,
+  "C": 627729,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 3771731,
-  "E": 23197,
-  "N": 20.6,
+  "G": 3865260,
+  "E": 23389,
+  "N": 20.4,
   "F": 14,
-  "passos": 328,
+  "passos": 332,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +77,6 @@
    4,
    7
   ],
-  "em": 1797611297.7441404
+  "em": 1797611616.0003242
  }
 }

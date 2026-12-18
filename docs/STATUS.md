@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Central mostra sozinha todo estudo (o plantão avisa o começo) | work/stella/central/estuda.py, work/stella/central/plantao.py, work/stella/cerebro/ciclo.py, work/stella/escola/ao_vivo.py, work/stella/provas/prova_estuda.py |
 
 ## Fila
 
