@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo das 5 portas automáticas da memória: há coisa repetida? (só estudo)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797634213.1986058,
+   "r": "estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)"
+  },
   {
    "t": 1797634137.2957182,
    "r": "saiu a porta das 3 vezes iguais (aprende_do_uso só com o elogio do dono; o Argus não pergunta mais 'Guardo essa resposta?'); prova_aprende 176/176"
@@ -40,23 +42,19 @@
   {
    "t": 1797625786.7021327,
    "r": "quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa"
-  },
-  {
-   "t": 1797624689.5214937,
-   "r": "esboço quais-fichas-servem (só elaboração)"
   }
  ],
  "leu": 1797634158.0730069,
  "bateria": {
-  "C": 612977,
+  "C": 625544,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4831131,
-  "E": 23743,
-  "N": 17.8,
+  "G": 4976031,
+  "E": 24372,
+  "N": 17.4,
   "F": 13,
-  "passos": 398,
+  "passos": 404,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    26,
    2,
    2,
-   14
+   14,
+   6
   ],
-  "em": 1797634158.7005227
+  "em": 1797634213.2533684
  }
 }
