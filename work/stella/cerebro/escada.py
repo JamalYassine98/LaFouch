@@ -432,6 +432,15 @@ PENSAR = ('Groq',)
 #   estudo difícil  o item que o estudo marcou difícil: começa um degrau acima.
 # (O que o Groq e o Haiku respondem NA CONVERSA já é estudo — o caso fica guardado; isso não passa por aqui.)
 USO = {'conversa': PENSAR, 'dentro': ('Haiku', 'Groq'), 'estudo': ('Haiku', 'Sonnet', 'Opus'), 'estudo difícil': ('Sonnet', 'Opus')}
+def quem_ensina(degrau, qual, pensou=1):
+    """A RESPOSTA DESTE DEGRAU À DÚVIDA DO INTELECTO ENSINA? (dono 18/12: "o groq não tem como ensinar nada? Às vezes ele acerta" · "você
+    esqueceu que existe a escada inteligente?" — quem decide isto é a escada, num lugar só; até 18/12 era uma lista fixa na conversa).
+    qual = o número que o degrau respondeu (0 = nenhuma); pensou = o número em que o intelecto tinha pensado, sem certeza (a 1ª da dúvida).
+    O Claude (os degraus do estudo): vale. O de baixo (o Groq): vale quando CONCORDA com o que o intelecto pensou — dois que não se
+    combinaram dizendo o mesmo, sem gastar o Claude. Discordou: não ensina — a dúvida segue para o Estuda, onde o Claude decide (estudo.faz_escolha)."""
+    return degrau in USO['estudo'] or qual == pensou
+
+
 def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem=None, emergencia=False, uso=None):
     """A Stella pensa UMA pergunta. Volta {'resposta': o JSON do degrau que resolveu (ou None), 'degrau', 'caminho', 'ultima'} — 'caminho' conta
     por onde a escada passou. aceita(resposta) = True quando a resposta serve (senão sobe); ate = o degrau mais alto permitido

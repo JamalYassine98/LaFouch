@@ -198,3 +198,9 @@ Ou seja: na conversa ela lê outra coisa, que nunca foi medida.
 - **NÃO FEITO (espera o dono):** quem ensina continua a lista fixa (só o Claude; o Groq responde e não ensina) — a escada decidir, com a
   concordância, é a 3ª mudança; a ficha guardar o assunto em palavras (2a) é a 4ª; o jeito mais parecido (2b) fica para medir.
 - NÃO TESTADO no celular do dono.
+- **A 3ª MUDANÇA IMPLEMENTADA (18/12, o dono: "Já faça a mudança"):** quem ensina a dúvida é a escada que diz — `escada.quem_ensina(degrau, qual)`,
+  um lugar só, no lugar da lista fixa da conversa: o Claude sempre; o Groq quando CONCORDA com o que o intelecto pensou (ensina na hora, sem
+  gastar o Claude); o Groq que discorda não ensina e a dúvida segue para o Estuda (o caminho que já existia: lá o Claude decide).
+  DIFERENTE do que eu tinha explicado: o desempate do Claude não é na hora — fica com o Estuda, para não criar uma segunda chamada nem um
+  trabalho em segundo plano gravando na memória. Provas: prova_ferramentas 39/39 (+3), escada_inteligente 23/23, cérebro 35/35.
+  FALTA: a 4ª (o assunto em palavras) e o Estuda rodar de fato (nunca estudou um item).
