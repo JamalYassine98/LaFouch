@@ -392,6 +392,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 15:02 — TRACO: treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)
 - 18/12 14:33 — TRACO: o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera
 - 18/12 14:24 — TRACO: v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro
 - 18/12 14:00 — TRACO: aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740
@@ -401,7 +402,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 13:49 — TRACO: esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia
 - 18/12 13:45 — TRACO: a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova
 - 18/12 13:28 — TRACO: esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado
-- 18/12 13:26 — TRACO: o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

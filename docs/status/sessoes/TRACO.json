@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797616958.0311007,
+   "r": "treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)"
+  },
+  {
    "t": 1797615219.9056187,
    "r": "o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera"
   },
@@ -38,46 +42,22 @@
   {
    "t": 1797611297.6815193,
    "r": "esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado"
-  },
-  {
-   "t": 1797611170.6178076,
-   "r": "o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)"
   }
  ],
- "leu": 1797613223.5392313,
+ "leu": 1797616954.6582067,
  "bateria": {
-  "C": 778504,
-  "B": 131759,
-  "P": 159942,
-  "R": 477288,
-  "G": 7413833,
-  "E": 30928,
-  "N": 15.4,
-  "F": 12,
-  "passos": 461,
+  "C": 137348,
+  "B": 130072,
+  "P": 130072,
+  "R": 260144,
+  "G": 3482,
+  "E": 364,
+  "N": 715.1,
+  "F": null,
+  "passos": 20,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   7,
-   25,
-   0,
-   66,
-   27,
-   0,
-   0,
-   12,
-   13,
-   11,
-   4,
-   7,
-   15,
-   5,
-   21,
-   0,
-   0,
-   2,
-   7
-  ],
-  "em": 1797615219.9857795
+  "tarefas": [],
+  "em": 1797616958.0399575
  }
 }
