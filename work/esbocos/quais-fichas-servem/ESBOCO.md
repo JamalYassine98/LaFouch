@@ -121,3 +121,15 @@ colocar na memória para ela ter mais fichas. O que acha? E depois de colocar el
   (estudo.junta_colheita → aprende.colhe); (3) o que entrou sai da fila (com a cópia da regra 8) — não fica segunda cópia para divergir.
 - NÃO MEDIDO / A VER: o tamanho da leitura do professor numa colheita grande (a de 11/12 teve 10.909 situações); o que já entrou não é
   relido inteiro — a revisão vem pelas discordâncias (SUJEIRA-DA-MEMORIA.md); quem mais lê os arquivos da colheita hoje (treina, juntar).
+
+## O JUIZ COM UMA NOTA POR FICHA — MEDIDO (18/12 20:12, no PC; pedidos traco-1218-aula02-le e -juiz; lições ANTIGAS, da colheita)
+- Lidas as 2.800 perguntas (17:44–20:11, 3,1 s cada). Fichas marcadas: 2.198 de ensinar (1.996 certas) · 401 de medir (371 certas).
+- O juiz diz certo/errado igual ao gabarito em 2.041 de 2.198 (força 0,1; julgados por quem não os estudou). A régua: 0,45.
+- **As 300 da prova guardada** (gabarito sem revisão): a aula 02 pura 264 → **com o juiz 273** (estragou 2, consertou 11).
+  Para comparar: o que está instalado hoje (aula 01 + o juiz de uma nota) faz **280** na mesma prova. O novo NÃO passou o de hoje.
+- **As 100 falas com dois assuntos:** 87 → 87. O juiz não barrou nenhuma ficha ali (nem ajudou nem atrapalhou).
+- **Ficha a ficha (401 marcadas):** barrou 14 — 12 das 30 erradas e 2 das 371 certas. Quase nunca derruba uma certa, mas pega só 40% das
+  erradas (o juiz de hoje pega 21 das 28 forçadas).
+- Leituras possíveis (NÃO conferidas): as falas coladas ensinam com gabarito ruim; o estado lido no fim de cada conferência diz menos que
+  o lido no fim da resposta inteira; a aula 02 já erra menos sozinha e sobra menos para o juiz pegar.
+- Decisão: NADA disso vai à conversa. O próximo juiz se ensina com as perguntas da MEMÓRIA (depois do conserto dos jeitos).

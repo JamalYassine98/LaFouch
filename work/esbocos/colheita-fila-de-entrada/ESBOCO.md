@@ -211,3 +211,17 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - **O conserto da memória** (os 1.672 cortados e as vírgulas soltas): `conserta_jeitos.py` — troca, na ficha, a forma antiga de cada jeito
   pela inteira, a partir dos arquivos da colheita. A rodar no PC depois da fila, com cópia de assuntos.jsonl e a contagem antes/depois.
   Cuidado conhecido: outro programa pode gravar a memória antiga por cima (foi o que desfez a limpeza das 170) — conferir de novo depois.
+
+## A ESCOLA COM A MEMÓRIA DE VERDADE — CONFERIDA NO PC (18/12 20:12, confere_escola.py, só leitura)
+- A memória dá à escola **9.271 situações**: para o dono 3.112 pt + 3.120 es · para cliente 1.315 pt + 1.371 es · para todos 175 + 178.
+  Sem resposta valendo: 0 · **sem nenhum jeito: 16** · **sem o assunto em palavras: 833**.
+- **Arquivos × memória:** os arquivos têm 9.568 situações. Só nos arquivos: 323 = 164 "para o dono olhar" + 159 "sem etiqueta" (nunca
+  entraram, como desenhado). **Só na memória: 26** — situações que foram JUNTADAS nos arquivos depois de entrar (as gêmeas de 17/12:
+  "diz-ate-a-proxima", "cliente-diz-tchau-simples"…) e continuam separadas na memória: a junção feita na folha não chegou à memória.
+  Jeitos: 145.284 nos arquivos · 119.408 na memória (os que estão em duas situações não entram).
+- **Os 5 geradores rodam com a memória:** situação (a mesa de 14, sorteada), limites, língua real, língua certa, montar a fala.
+- A separação da prova do menor: pt 4.602 situações (46.675 jeitos de treino · 10.729 guardados) · es 4.669 (48.862 · 11.572).
+  O vocabulário das línguas: pt 1.089 · es 704.
+- **A contagem do conserto dos jeitos (conserta_jeitos.py, sem gravar):** hoje 119.408 jeitos, 1.672 com 60 letras exatas e 5.569 com a
+  vírgula solta. O conserto mexe em 3.557 fichas e troca 6.913 jeitos; ficam 118.701 jeitos (707 viram repetidos e somem), 205 com 60
+  letras (não vêm da colheita ou têm 60 de verdade) e 27 com vírgula solta.
