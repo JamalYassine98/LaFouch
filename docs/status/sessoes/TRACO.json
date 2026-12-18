@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga da sobra)",
- "arquivos": [
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/base/cotas.py",
-  "work/stella/central/plantao.py",
-  "work/stella/cerebro/escada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797608068.0342171,
+   "r": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo"
+  },
   {
    "t": 1797606621.0847404,
    "r": "li por dentro a hierarquia do plano × o Estuda e as ligações 6 e 7 (só leitura); proposta ao dono"
@@ -44,31 +42,28 @@
   {
    "t": 1797602306.1729448,
    "r": "Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono"
-  },
-  {
-   "t": 1797602173.4380076,
-   "r": "Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono"
   }
  ],
  "leu": 1797607220.1844478,
  "bateria": {
-  "C": 398179,
+  "C": 458956,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 1076573,
-  "E": 11912,
-  "N": 40.1,
-  "F": 24,
-  "passos": 181,
+  "G": 1447050,
+  "E": 14951,
+  "N": 31.9,
+  "F": 25,
+  "passos": 208,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7,
    25,
    0,
-   66
+   66,
+   27
   ],
-  "em": 1797607220.8113594
+  "em": 1797608068.080618
  }
 }
