@@ -8,8 +8,10 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 #             (e os que deram errado, para não repetir). O caso MORA NA CONVERSA (a gaveta CONVERSAS, dono 14/12: memoria/conversa.py —
 #             a fala do robô leva o caso); até 14/12 era o caderno stellaAprendizado/casos, que repetia o pedido e a resposta.
 #   PARTE 2 · "Argus, aprende: …" / "Argus, esquece: …" — o dono ensina e desensina direto (a lição dele já nasce aprovada).
-#   PARTE 3 · a lição DELE: um caso que deu errado vira um rascunho de lição escrito pelo próprio Argus (a Stella pensa), que fica
-#             PENDENTE — não vale nada até o dono dizer "Argus, aprova" (ou "recusa"). O que o dono aprova passa a valer sempre.
+#   PARTE 3 · SAIU em 18/12 (dono: "sabe esse argus aprova argus recusa? Tira isso"): o caso que dava errado virava um rascunho de lição
+#             do próprio Argus, que ele pedia ao dono para aprovar na hora. Agora o erro só fica no caso (o veredito "ruim") e vai ao
+#             Estuda sozinho. O decide() ficou para o que AINDA espera o dono: o "guardo?" do aprender com o uso e a lição do estudo
+#             numa área sem prova.
 # Prova: work/stella/provas/prova_aprende.py
 import json, os, re, time, random
 
@@ -420,26 +422,7 @@ def comando(robo, texto):
     return 'Esqueci, senhor: %s' % '; '.join(l['texto'][:120] for l in saiu)[:300]
 
 
-# ── parte 3 · a lição dele, pendente até o dono aprovar ──────────────────────────────────────────────────────────────────────
-def ultimo_ruim(robo):
-    C = [c for c in casos(robo) if c.get('veredito') == 'ruim']
-    return C[-1] if C else None
-
-
-def rascunha(robo, c, pensa):
-    """o Argus escreve a lição do caso que deu errado (pensa = a escada da Stella; volta o JSON {'licao': '…'}). Fica PENDENTE."""
-    p = ('Você é o Argus e ERROU. O dono pediu: "%s". Você estava na tela: %s. Você respondeu: "%s". O que aconteceu de verdade: %s. '
-         'O dono disse: "%s". Escreva UMA lição curta (no máximo 25 palavras), em português, como uma regra para você não repetir '
-         'esse erro — concreta (o que fazer da próxima vez), sem desculpa e sem inventar o que não está aqui. Responda só com JSON: '
-         '{"licao": "…"}') % (c.get('pedido'), c.get('tela'), c.get('resposta'), c.get('resultado') or '(nada)', c.get('porque', ''))
-    r = pensa(p)
-    t = ((r or {}).get('licao') or '').strip()
-    if not t: return None
-    L = _le('licoes.jsonl')
-    L.append({'robo': robo, 'texto': t[:300], 'de': robo, 'estado': 'pendente', 'caso': c.get('id'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')})
-    _grava('licoes.jsonl', L); return t[:300]
-
-
+# ── parte 3 · o que ainda espera a palavra do dono (o "guardo?" do aprender com o uso; a lição do estudo numa área sem prova) ─────────────
 DECIDE = re.compile(r'^\s*(?:argus[\s,:]+)?(aprova|aprovo|aprovada|recusa|recuso|recusada)\b', re.I)
 
 
@@ -447,7 +430,8 @@ SIM_NAO = re.compile(r'^\s*(?:argus[\s,:]+)?(sim|guarda|pode|isso|n[aã]o|nunca)
 
 
 def decide(robo, texto):
-    """'Argus, aprova' / 'Argus, recusa' → a lição pendente mais nova dele: aprovada passa a valer sempre; recusada sai."""
+    """a palavra do dono sobre a lição PENDENTE mais nova do robô (aprova / recusa; ou "sim" / "não" ao "guardo?" que ele acabou de fazer):
+    aprovada passa a valer sempre; recusada sai. Desde 18/12 o Argus não rascunha nem pede aprovação da lição do próprio erro."""
     m = DECIDE.match(texto or '')
     L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
     sim = None
