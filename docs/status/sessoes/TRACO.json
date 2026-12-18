@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o print: confirmar no código os três problemas do dono (fichas misturadas dono×cliente · as mãos · o pedido), só leitura",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797593345.0052562,
+   "r": "O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono"
+  },
   {
    "t": 1797592724.061723,
    "r": "Opção 1 feita: o plantão tira o Intelecto da placa para o estudo do B (PLACA_TODA); o estudo recomeçou e anda a 0,29 s por pergunta (~15 min). Falta o topo e o resultado"
@@ -40,23 +42,19 @@
   {
    "t": 1797585702.3800445,
    "r": "Guardou a fala do dono (juiz e Intelecto separados) e a interpretação a confirmar; nada mexido"
-  },
-  {
-   "t": 1797585623.241323,
-   "r": "Respondeu ao dono a leitura do juiz (ordena bem, a nota é o fraco); nada mexido"
   }
  ],
  "leu": 1797593296.5187953,
  "bateria": {
-  "C": 342673,
+  "C": 352917,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 960400,
-  "E": 9325,
-  "N": 59.5,
-  "F": 18,
-  "passos": 227,
+  "G": 1037652,
+  "E": 9837,
+  "N": 56.4,
+  "F": 16,
+  "passos": 235,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +64,9 @@
    20,
    10,
    28,
-   31
+   31,
+   8
   ],
-  "em": 1797593297.0411453
+  "em": 1797593345.037331
  }
 }
