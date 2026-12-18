@@ -167,4 +167,54 @@ def topo():
     json.dump(saida, open(os.path.join(sai, 'topo-notas.json'), 'w', encoding='utf-8')); diz('as notas do topo ficaram na ESCOLA: %s (o topo não foi guardado: é só a medida)' % os.path.join(sai, 'topo-notas.json'))
 
 
-if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:4])
+def servidor(n=3):
+    """O JUIZ POR DENTRO NA CONVERSA — as medidas 1 e 2 (dono 18/12 "Sim"; work/esbocos/juiz-por-dentro): o programa que roda o Intelecto da
+    conversa (llama-server), ligado com a opção de entregar o ESTADO DE DENTRO, (1) ainda RESPONDE o pedido da conversa (o /completion com o
+    formulário e as forças)? (2) entrega o estado da ÚLTIMA palavra, cru? Só MEDE, num servidor À PARTE (outra porta), que liga e desliga
+    aqui; o da conversa não é mexido (o plantão só o tira da placa enquanto isto roda: PLACA_TODA). Cada jeito de pedir o estado é uma ligada."""
+    import lora, math
+    n = int(n); lora.espera_o_maior(diz); N, g, _e = juiz.da_prova('guardada'); livro, forma = maior.aula('situacao'); porta = maior.PORTA + 1
+    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(6)]}))
+    def p(caminho, corpo=None, prazo=180):
+        t = time.time()
+        try: return maior._pede(porta, caminho, corpo, prazo), None, time.time() - t
+        except urllib.error.HTTPError as e: return None, 'HTTP %s: %s' % (e.code, e.read().decode('utf-8', 'replace')[:300]), time.time() - t
+        except Exception as e: return None, '%s: %s' % (type(e).__name__, str(e)[:300]), time.time() - t
+    def forma_de(v):   # o que veio: o tamanho de cada nível da lista e a "norma" do último vetor (1,0 = veio normalizado)
+        d = []; x = v
+        while isinstance(x, list) and x: d.append(len(x)); x = x[0]
+        u = v
+        while isinstance(u, list) and u and isinstance(u[0], list): u = u[-1]
+        return d, (math.sqrt(sum(float(y) ** 2 for y in u)) if isinstance(u, list) and u and isinstance(u[0], (int, float)) else None), (u[:4] if isinstance(u, list) else u)
+    for nome, mais in (('SEM a opção (como a conversa está hoje)', ()), ('--embeddings --pooling last', ('--embeddings', '--pooling', 'last')), ('--embeddings --pooling none', ('--embeddings', '--pooling', 'none'))):
+        diz('\n==== o servidor ligado %s' % nome)
+        try:
+            with maior.ligado(diz, porta=porta, mais=mais):
+                pr0 = None
+                for i, q in enumerate(N[:n]):
+                    pr, e, _t = p('/apply-template', {'messages': [{'role': 'system', 'content': livro}, {'role': 'user', 'content': q['frase']}]})
+                    if not pr: diz('   pergunta %d: o molde não veio: %s' % (i + 1, e)); continue
+                    r, e, t = p('/completion', {'prompt': pr['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True, 'n_probs': 5})
+                    if not r: diz('   (1) RESPONDE? pergunta %d: NÃO — %s' % (i + 1, e)); continue
+                    txt = r.get('content') or ''
+                    try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+                    except ValueError: f = {}
+                    fn = maior.forca(r, 'mais_proxima', r'\d')
+                    diz('   (1) RESPONDE? pergunta %d: SIM em %.1f s — a ficha %s, bate %s (o gabarito: %s) · a força do número: %s' % (i + 1, t, f.get('mais_proxima'), f.get('bate'), g[i], fn and round(fn[0], 3)))
+                    pr0 = pr0 or (pr['prompt'], txt)
+                    for caminho, corpo in (('/embedding', {'content': pr['prompt'] + txt, 'embd_normalize': -1}), ('/v1/embeddings', {'input': pr['prompt'] + txt})):
+                        v, e, t = p(caminho, corpo)
+                        if not v: diz('   (2) O ESTADO por %s: NÃO — %s' % (caminho, e)); continue
+                        x = v[0].get('embedding') if isinstance(v, list) and v and isinstance(v[0], dict) else (v.get('data') or [{}])[0].get('embedding') if isinstance(v, dict) and 'data' in v else v.get('embedding') if isinstance(v, dict) else v
+                        d, norma, comeco = forma_de(x)
+                        diz('   (2) O ESTADO por %s: VEIO em %.1f s — a forma %s · a norma do último vetor %s · começa %s · %d letras de resposta' % (caminho, t, d, norma and round(norma, 3), comeco, len(json.dumps(v))))
+                if pr0:   # o mesmo pedido duas vezes: o estado é sempre o mesmo? e depois de pedir o estado ela ainda responde?
+                    a, _e1, t1 = p('/embedding', {'content': pr0[0] + pr0[1], 'embd_normalize': -1}); b, _e2, t2 = p('/embedding', {'content': pr0[0] + pr0[1], 'embd_normalize': -1})
+                    if a and b: diz('   o mesmo pedido duas vezes dá o MESMO estado: %s (%.1f s e %.1f s)' % (json.dumps(a) == json.dumps(b), t1, t2))
+                    r, e, t = p('/completion', {'prompt': pr0[0], 'json_schema': forma, 'temperature': 0, 'n_predict': 300, 'cache_prompt': True, 'n_probs': 5})
+                    diz('   depois de pedir o estado, ela responde de novo: %s' % ('SIM em %.1f s, a mesma resposta: %s' % (t, (r.get('content') or '') == pr0[1]) if r else 'NÃO — %s' % e))
+        except Exception as e: diz('   o servidor não ligou ou caiu: %s: %s' % (type(e).__name__, str(e)[:300]))
+    diz('\nFIM das medidas 1 e 2 (nada foi guardado nem mudado; o servidor à parte foi desligado).')
+
+
+if __name__ == '__main__': {'certeza': mede, 'estado': estado, 'topo': topo, 'servidor': servidor}[(sys.argv[1:] or ['certeza'])[0]](*sys.argv[2:4])

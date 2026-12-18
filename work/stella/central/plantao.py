@@ -495,7 +495,7 @@ MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None} 
 # medido 18/12 — o estudo transborda para a memória comum e leva minutos por leitura). O treino de um LoRA e a nota dele (a nota liga um
 # segundo servidor com o LoRA da escola) e a leitura do estado de dentro dela (dono 18/12 08:02: "Tira o intelecto então e coloca no
 # processador, memória"). O script e o primeiro argumento.
-PLACA_TODA = {'escola/lora.py': ('treina', 'vigia', 'nota'), 'escola/mede_dentro.py': ('estado',)}
+PLACA_TODA = {'escola/lora.py': ('treina', 'vigia', 'nota'), 'escola/mede_dentro.py': ('estado', 'servidor')}
 
 
 def estudo_pede_a_placa():
