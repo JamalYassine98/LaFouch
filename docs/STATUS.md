@@ -240,6 +240,7 @@
 - **central-prova-respostas** — v741 publicado no Teste (18/12) — falta o celular do dono
 - **chat-novo** — v694 publicado no Teste (cenas, rosto, mesa liga do meio) — falta o teste na mesa do celular
 - **chat-swipe-imagens** — pedido 13/12 00:52 — esboço: responder com swipe + enviar imagens; conserto do arrastar das Conversas
+- **colheita-fila-de-entrada** — esboço pronto — esperando o dono
 - **colheita-valendo-1-peso** — feito por dentro (só simulação) — falta ver na nuvem de verdade e na mesa
 - **colheita-valendo-2-memoria** — estrutura feita (6aacd9e38, só simulação); a colheita NÃO entrou na nuvem (PC desligado) — achado: jeitos comuns em várias situações; espera o dono
 - **colheita-valendo-juncao** — feito por dentro (só simulação) — falta ver na mesa
