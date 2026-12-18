@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o juiz por dentro (B) no Intelecto da conversa",
+ "arquivos": [
+  "work/esbocos/juiz-por-dentro/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797609064.7297935,
@@ -44,17 +46,17 @@
    "r": "estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele"
   }
  ],
- "leu": 1797609018.2547228,
+ "leu": 1797609554.1695445,
  "bateria": {
-  "C": 497864,
+  "C": 511055,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 1880871,
-  "E": 16896,
-  "N": 28.2,
+  "G": 2154946,
+  "E": 17556,
+  "N": 27.2,
   "F": 18,
-  "passos": 235,
+  "passos": 251,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +68,6 @@
    0,
    0
   ],
-  "em": 1797609064.786715
+  "em": 1797609554.6741734
  }
 }
