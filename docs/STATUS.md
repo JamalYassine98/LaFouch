@@ -383,6 +383,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:40 — TRACO: Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram
 - 18/12 09:39 — TRACO: Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo
 - 18/12 09:38 — TRACO: Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido
 - 18/12 09:35 — TRACO: Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)
@@ -392,7 +393,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:25 — TRACO: Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha
 - 18/12 09:22 — TRACO: Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação
 - 18/12 09:22 — TRACO: Parou para ouvir o dono explicar a raiz; nada mexido
-- 18/12 09:21 — TRACO: Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

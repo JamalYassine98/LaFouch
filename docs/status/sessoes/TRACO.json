@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797597637.8553133,
+   "r": "Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram"
+  },
+  {
    "t": 1797597559.3147197,
    "r": "Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797596527.176288,
    "r": "Parou para ouvir o dono explicar a raiz; nada mexido"
-  },
-  {
-   "t": 1797596506.7138693,
-   "r": "Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido"
   }
  ],
- "leu": 1797597556.8672588,
+ "leu": 1797597635.4795225,
  "bateria": {
-  "C": 546536,
+  "C": 547663,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3633343,
-  "E": 19518,
+  "G": 3692049,
+  "E": 19574,
   "N": 28.4,
   "F": 13,
-  "passos": 410,
+  "passos": 413,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +75,6 @@
    6,
    2
   ],
-  "em": 1797597559.3665924
+  "em": 1797597637.9064467
  }
 }
