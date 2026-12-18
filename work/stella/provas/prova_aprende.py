@@ -313,6 +313,37 @@ try:
     _q = _np.ones(4, dtype=_np.float32); _d = _mo.notas(_V, _q, 'argus', 'dono') > -9; _c = _mo.notas(_V, _q, 'argus', 'cliente') > -9
     v(list(_d) == [True, False, True, True] and list(_c) == [False, True, True, False], 'o CATÁLOGO do intelecto obedece à mesma regra: o dono não recebe gaveta de cliente, o cliente não recebe a do dono (%s · %s)' % (list(_d), list(_c)))
 except ImportError as _e: print('--  (sem o numpy aqui: a regra do catálogo não foi provada nesta máquina: %s)' % _e)
+# A DÚVIDA DELA NÃO É JOGADA FORA (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela"): o maior lê a CERTEZA com que
+# escreveu o número da ficha; abaixo da régua (maior.DUVIDA) o "sim" é dúvida — a memória não responde (a frase sobe) e as duas fichas vão ao Estuda
+import intelecto as _it
+_mm = _it.maior; _guarda = (_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou)
+_r1 = {'completion_probabilities': [{'token': '{"', 'logprob': 0.0, 'top_logprobs': []}, {'token': 'mais_proxima', 'logprob': 0.0, 'top_logprobs': []}, {'token': '": "', 'logprob': 0.0, 'top_logprobs': []},
+       {'token': '2', 'logprob': -1.2039728, 'top_logprobs': [{'token': '0', 'logprob': -0.5108256}, {'token': '2', 'logprob': -1.2039728}]}]}
+_f1 = _mm.forca(_r1, 'mais_proxima', r'\d')
+v(_f1 and abs(_f1[0] - 0.3) < 0.01 and dict(_f1[1]).get('0', 0) > 0.59 and _mm.forca({}, 'mais_proxima', r'\d') is None and _mm.forca(_r1, 'bate', '[sn]') is None, 'a força do pedaço lida da resposta do servidor (e nada quando ela não veio) (%s)' % (_f1,))
+_cands = [('situacao-a', 'a'), ('situacao-b', 'b'), ('situacao-c', 'c')]
+def _leu(forca_=None, bate='sim', n='1'):
+    f = {'interpretacao': 'x', 'mais_proxima': n, 'bate': bate}
+    if forca_: f['_forca'] = {'mais_proxima': forca_}
+    _mm._entende = lambda frase, cands, porta: (f, 1.0); _mm._ULT.clear()
+    return _mm.gaveta('uma frase qualquer %s' % id(f), _cands)
+_mm.vivo = lambda *a, **k: True
+v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None, 'com CERTEZA: a ficha escolhida responde (como sempre)')
+v(_leu() == 0 and _mm.hesitou() is None, 'a resposta veio SEM as forças (o caminho pelo chat, servidor antigo): vale como antes')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is None and _mm.hesitou() is None and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe (sem par para o Estuda)')
+v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is None and _mm.hesitou() == (0, 1), 'SEM certeza entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
+v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is None and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não" dele continua "nenhuma" (não é dúvida)')
+_leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
+v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida com certeza, não a herda')
+_era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
+A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-pede-cafe', 'colhido': {'jeitos': ['quero um café'], 'respostas': ['Já levo, senhor.']}}])
+_nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
+_it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: None; _it.hesitou = lambda: (0, 1)
+v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
+_it.hesitou = lambda: None
+v(A.lida('outra frase', 'argus') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
+_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
+A._grava('licoes.jsonl', _era[0]); A._grava('assuntos.jsonl', _era[1]); A._HESITOU.clear()
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
 r = A.pronta('argus', 'Bom dia Argus')['resposta']; A.desaprende('argus', 'Bom dia Argus')

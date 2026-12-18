@@ -16,6 +16,12 @@ PORTA = 8137
 INTEIRO, FORA = 99, 0        # camadas do modelo na placa
 PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
 SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
+# A DÚVIDA DELE (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela" · a memória é eficiência, não prisão): a
+# CERTEZA com que ele escreve o número da ficha escolhida (a força desse pedaço, de 0 a 1, que o servidor dá no mesmo pedido). Abaixo da
+# régua, o "sim" dele é DÚVIDA: a memória não responde, a frase sobe para quem pensa. A medida (escola/mede_dentro.py certeza, 18/12, 150
+# perguntas da prova da situação): quando acertou, a certeza do meio é 1,00; quando FORÇOU, 0,22. Com 0,5: viram dúvida 11 das 18 forçadas
+# e 8 das 92 certas — pende para subir de propósito (subir à toa custa um pouco do plano; forçar prende o Argus).
+DUVIDA = 0.5
 DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
 USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
 
@@ -49,20 +55,39 @@ def vivo(porta=PORTA, prazo=5):
     except Exception: return False
 
 
+def forca(r, campo, valor):
+    """A FORÇA (0–1) com que o maior escreveu o VALOR de um campo do formulário — o pedaço em que o valor começa ("mais_proxima": "3…) — e as
+    alternativas que ele pesou ali: (a força, [(a alternativa, a força)]) · None = a resposta não trouxe as forças (o caminho pelo chat, um
+    servidor antigo) ou o campo não foi escrito. r = a resposta do /completion pedida com n_probs, em qualquer dos formatos do servidor."""
+    import math
+    acc = ''
+    for it in r.get('completion_probabilities') or []:
+        alt = it.get('top_probs') or it.get('top_logprobs') or it.get('probs') or []
+        A = [(a.get('token', a.get('tok_str')), a['prob'] if 'prob' in a else math.exp(a['logprob'])) for a in alt if 'prob' in a or 'logprob' in a]
+        t = it.get('token', it.get('content')); p = it['prob'] if 'prob' in it else math.exp(it['logprob']) if 'logprob' in it else dict(A).get(t)
+        antes = acc; acc += t or ''; alvo = r'"%s"\s*:\s*"%s' % (campo, valor)
+        if re.search(alvo, acc) and not re.search(alvo, antes): return (p, A) if p is not None else None
+    return None
+
+
 def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
+    forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: (a força, as alternativas)}
+    — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora (quem lê trata como "sem certeza medida").
     lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         C = carregados(porta); i = C.get(lora) if lora else None
         L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
-            r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **L), prazo)
+            r = _pede(porta, '/completion', dict({'prompt': _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt'], 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
+            F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
+            if F: mais['_forca'] = F
         except (urllib.error.URLError, KeyError, ValueError) as e:
             r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
                                                            'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
@@ -178,16 +203,17 @@ def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas n�
     livro, forma = aula('situacao')
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
     corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
-    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'})
     return f, seg
 
 
 def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) ou None. candidatas = [(o nome da situação, o assunto dela)]: as que o
-    CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). None = nenhuma bate, o maior não está ligado ou não respondeu
-    a tempo: a frase segue o caminho de sempre (as palavras, a escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
+    CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). None = nenhuma bate, ele está em DÚVIDA (a certeza do número
+    abaixo de DUVIDA: as duas entre as quais ficou saem em hesitou()), o maior não está ligado ou não respondeu a tempo: a frase segue o
+    caminho de sempre (as palavras, a escada). O que aconteceu fica em ultima() — o registro da conversa mostra."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]
-    _nova(frase)
+    _nova(frase); _ULT.pop('hesitou', None)   # a dúvida é desta leitura: a de antes não fica
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, porta)
@@ -195,7 +221,14 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
-        _ULT['ultima'] = 'o maior leu %s em %.1f s ("%s")' % (perto, seg, str(f.get('interpretacao'))[:80]); return int(n) - 1
+        c = (f.get('_forca') or {}).get('mais_proxima')   # (a certeza do número, as alternativas) — None: a resposta veio sem as forças (vale como antes)
+        if c and c[0] < DUVIDA:   # o "sim" sem certeza é DÚVIDA: a memória não responde com esta ficha
+            outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
+            segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
+            _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else None
+            _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s com certeza %.2f (a régua: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
+            return None
+        _ULT['ultima'] = 'o maior leu %s em %.1f s%s ("%s")' % (perto, seg, ' (certeza %.2f)' % c[0] if c else '', str(f.get('interpretacao'))[:80]); return int(n) - 1
     _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return None
 
@@ -236,8 +269,7 @@ def ultima():
 
 
 def hesitou():
-    """as duas situações entre as quais ele hesitou na última frase (memoria/aprende.hesitou → o Estuda pergunta "é a X ou a Y?"). O maior
-    escolhe UMA ou nenhuma (o formulário da aula não tem a segunda): por enquanto None — a frase que não bateu vira estudo pela parte 5 do
-    plano (work/esbocos/intelecto-maior-no-cerebro/PLANO.md)."""
-    return None
-
+    """as DUAS candidatas entre as quais ele hesitou na última frase — as posições delas na mesa da gaveta() (a escolhida, a outra mais forte)
+    — ou None: não houve dúvida, ou a outra opção era "nenhuma" (aí a frase só sobe). Quem sabe que fichas são é a memória, que pôs a mesa
+    (memoria/aprende._do_intelecto → aprende.hesitou → o Estuda pergunta "é a X ou a Y?")."""
+    return _ULT.get('hesitou')

@@ -259,16 +259,15 @@ def aulas_estudadas():
     if mexeu: _grava('assuntos.jsonl', A)
 
 
+_HESITOU = {}   # robô → as duas fichas entre as quais o intelecto hesitou na última frase que leu para ele (_do_intelecto anota)
+
+
 def hesitou(robo, quem='dono'):
-    """AS DUAS FICHAS ENTRE AS QUAIS O INTELECTO HESITOU na última frase que ele leu (intelecto.hesitou → a ficha da colheita de cada
-    gaveta: _nome_colhido), ou None (o maior, desde 16/12, ainda não diz a segunda: sempre None). A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?"."""
-    try: import intelecto; H = intelecto.hesitou()
-    except Exception: return None
-    if not H: return None
-    M = _mapa_fichas()
-    F = [M['chave'].get(_chave(_nome_colhido({'situacao': g['situacao'], 'area': g['oficio'], 'lingua': g['lingua'], 'para': g['para']}))) for g in H]
-    F = [f['assunto'] for f in F if f and _de_quem(f, robo) and _para(f, quem)]
-    return F if len(F) == 2 and F[0] != F[1] else None
+    """AS DUAS FICHAS ENTRE AS QUAIS O INTELECTO HESITOU na última frase que ele leu para este robô — a que escolheu sem certeza e a outra mais
+    forte (intelecto.hesitou dá as posições na mesa; quem pôs a mesa, _do_intelecto, sabe que fichas são) — ou None: não houve dúvida, ou a
+    outra opção era "nenhuma". A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?" (estudo.lista → faz_escolha)."""
+    F = _HESITOU.get(robo)
+    return list(F) if F and len(F) == 2 and F[0] != F[1] else None
 
 
 def fala_julgada(robo, caso_, v, texto_do_dono):
@@ -503,17 +502,21 @@ def _do_intelecto(pergunta, robo, quem, M):
     """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), com
     A BIBLIOTECA GUIANDO (dono 17/12 13:48: "era para ser um guia para ela ir diretamente à resposta correta, e não uma trava"): 1 o
     CATÁLOGO da memória põe na mesa, na hora e sem leitura, as fichas mais próximas da frase pelo sentido (intelecto.proximas: as de quem vai
-    responder, para quem fala, na língua dela) · 2 ele lê UMA vez e diz qual é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, sem o
+    responder, para quem fala, na língua dela) · 2 ele lê UMA vez e diz qual é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, ele ficou
+    em DÚVIDA (dono 18/12: a dúvida não se joga fora — a frase sobe para quem pensa e as duas fichas vão ao Estuda: hesitou), sem o
     catálogo ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a reserva, as palavras (o resto de _achados).
     AS ORDENS DE TRABALHO FICAM FORA ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"): os livros dele são de atendimento — "Toque em
     peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar; a ordem segue o caminho de antes (o cérebro
     escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
+    _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
         import intelecto; n = intelecto.maior.DO_CATALOGO
         C = [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * n) or ())
              if f and f.get('categoria') != TRABALHO and _de_quem(f, robo) and _para(f, quem)][:n]
         i = intelecto.gaveta(pergunta, [(f.get('situacao') or f['assunto'], ' · '.join(list(f.get('nomes') or [])[:2])) for f in C], teto=n)   # sem candidata (só trabalho por perto): ele diz que não leu
+        H = intelecto.hesitou() if i is None else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
+        if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
     return C[i] if i is not None else None
 

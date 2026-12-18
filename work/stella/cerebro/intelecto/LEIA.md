@@ -118,3 +118,8 @@ FALTA (parte 4, com o ciclo de aprender sozinha): a palavra que o dicionário n�
 QUEM LÊ por extenso hoje: a escada (central/vigia) e as chaves da memória. O catálogo (o menor) e o maior ainda leem a frase como o cliente
 escreveu — passar a ler por extenso muda a leitura da conversa e pede medida antes.
 
+**A DÚVIDA DO MAIOR (18/12; o dono: "A dúvida é jogada fora?" · "vocês têm que saciar as dúvidas dela"):** `maior.gaveta` pede ao servidor a
+CERTEZA com que ele escreveu o número da ficha (`maior.forca`, no mesmo pedido). Abaixo de `maior.DUVIDA` (0,5; a medida: escola/mede_dentro.py
+certeza), o "sim" dele é dúvida: devolve `None` (a memória não responde, a frase sobe para quem pensa) e `maior.hesitou()` volta a dizer as duas
+candidatas (as posições na mesa) — `aprende._do_intelecto` sabe que fichas são e as entrega ao caso; o Estuda pergunta "é a X ou a Y?" e a resposta
+volta pela `ensina_gaveta` (o caminho de 14/12, que estava sem a primeira peça desde 16/12). Sem as forças na resposta, vale como antes.

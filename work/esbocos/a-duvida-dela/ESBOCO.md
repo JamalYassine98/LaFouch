@@ -1,4 +1,4 @@
-# ESBOÇO · A DÚVIDA DELA NÃO É MAIS JOGADA FORA (TRACO, 18/12/2026) — esperando o dono
+# ESBOÇO · A DÚVIDA DELA NÃO É MAIS JOGADA FORA (TRACO, 18/12/2026) — IMPLEMENTADO em 18/12 (o dono: "Sim"); falta a prova no celular dele
 
 Conserto por dentro: **nenhuma tela, botão ou texto do app muda.** Nada foi implementado.
 
@@ -88,3 +88,12 @@ a lista do que ela não sabe) e `faz_escolha`; em `memoria/aprende.py`: `hesitou
 Fica só isto: **(1)** medir a régua da dúvida do maior nas 1.000 (programa que já existe); **(2)** `maior.py` pede e lê a certeza e volta a
 dizer a dúvida, com a régua guardada no lugar da régua que já existe; **(3)** a trava no Argus; **(4)** conferir no celular do dono.
 O resto do caminho já está ligado.
+
+## IMPLEMENTADO (18/12, depois do "Sim" do dono) — como ficou
+- `cerebro/intelecto/maior.py`: `DUVIDA = 0.5` (a régua, com os números da medida ao lado: ficou junto dos outros números do maior, e não no
+  `regua.json` — esse arquivo é reescrito pela escola do menor) · `forca()` (a leitura da certeza, um lugar só; a escola usa a mesma) ·
+  `usa().anota(forcas=…)` pede a certeza no mesmo pedido · `gaveta` devolve `None` na dúvida · `hesitou` diz as duas.
+- `memoria/aprende.py`: `_do_intelecto` anota as duas fichas da dúvida; `hesitou` as entrega (saiu o formato antigo, do menor).
+- A medida NÃO foi refeita (o dono: já foi feita): vale a das 150 de 18/12 — com 0,5 viram dúvida 11 das 18 forçadas e 8 das 92 certas.
+- A trava: 9 provas novas em `provas/prova_aprende.py` (com respostas simuladas do servidor). 178/178.
+- NÃO TESTADO: no celular do dono; o corpo da nuvem não tem o maior (lá nada muda).
