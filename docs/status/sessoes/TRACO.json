@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "as ligações soltas marcadas no circuito",
+ "arquivos": [
+  "work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png"
+ ],
  "ultimas": [
   {
    "t": 1797604937.8758593,
@@ -46,21 +48,22 @@
  ],
  "leu": 1797604584.7582998,
  "bateria": {
-  "C": 259712,
+  "C": 274943,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 89917,
-  "E": 4988,
-  "N": 95.7,
-  "F": 16,
-  "passos": 69,
+  "G": 159400,
+  "E": 5750,
+  "N": 83.0,
+  "F": 11,
+  "passos": 82,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7,
-   25
+   25,
+   0
   ],
-  "em": 1797604937.9041028
+  "em": 1797605155.4034214
  }
 }

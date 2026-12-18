@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | as ligações soltas marcadas no circuito | work/esbocos/ligacoes-soltas/circuito-ligacoes-soltas.png |
 
 ## Fila
 
