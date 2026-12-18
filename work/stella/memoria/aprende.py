@@ -400,7 +400,7 @@ def comando(robo, texto):
                 % (len(P), '; '.join('"%s"' % l['texto'][:90] for l in P[:8]) + (' … e mais %d' % (len(P) - 8) if len(P) > 8 else '')))[:900]
     if APRENDEU.match(texto or ''):
         U = aprendidas(robo)
-        if not U: return 'Sozinho, ainda nada, senhor: eu guardo o cumprimento ou a consulta que respondi igual %d vezes sem o senhor reclamar.' % APRENDE_EM
+        if not U: return 'Sozinho, ainda nada, senhor: eu guardo a resposta que o senhor diz que serviu.'
         return ('Aprendi sozinho, senhor, %d resposta(s): %s. Se alguma estiver errada, é só reclamar logo depois dela que eu desfaço.'
                 % (len(U), '; '.join('"%s" → "%s"' % (' / '.join(l.get('perguntas') or [])[:60], l['resposta'][:70]) for l in U[:8])))[:900]
     rpt = RESPOSTA.match(texto or '')
@@ -433,29 +433,16 @@ def comando(robo, texto):
 DECIDE = re.compile(r'^\s*(?:argus[\s,:]+)?(aprova|aprovo|aprovada|recusa|recuso|recusada)\b', re.I)
 
 
-SIM_NAO = re.compile(r'^\s*(?:argus[\s,:]+)?(sim|guarda|pode|isso|n[aã]o|nunca)\b[\s\w,]{0,25}[.!]*\s*$', re.I)
 
 
 def decide(robo, texto):
-    """a palavra do dono sobre a lição PENDENTE mais nova do robô (aprova / recusa; ou "sim" / "não" ao "guardo?" que ele acabou de fazer):
-    aprovada passa a valer sempre; recusada sai. Desde 18/12 o Argus não rascunha nem pede aprovação da lição do próprio erro."""
+    """a palavra do dono sobre a lição PENDENTE mais nova do robô (aprova / recusa): aprovada passa a valer sempre; recusada sai. Desde 18/12
+    o Argus não rascunha nem pede aprovação da lição do próprio erro, e não pergunta mais "guardo?" (a porta das 3 vezes iguais saiu)."""
     m = DECIDE.match(texto or '')
+    if not m: return None
     L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
-    sim = None
-    if not m and pend and pend[-1].get('de') == 'uso' and SIM_NAO.match(texto or ''):   # o "guardo?" que ACABEI de fazer: "sim"/"não" bastam
-        C = casos(robo)
-        if C and C[-1].get('id') == pend[-1].get('caso'): sim = not SIM_NAO.match(texto).group(1).lower().startswith('n')
-    if not m and sim is None: return None
     if not pend: return 'Não há lição minha esperando o senhor.'
-    l = pend[-1]
-    if sim is None: sim = m.group(1).lower().startswith('aprov')
-    if l.get('de') == 'uso' and l.get('pergunta'):   # a resposta repetida que perguntei se guardava (aprende_do_uso)
-        if not sim:
-            l['estado'], l['recusada_em'] = 'recusada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)   # fica anotada: não pergunto de novo
-            return 'Certo, senhor, não guardo.'
-        L.remove(l); _grava('licoes.jsonl', L)
-        n = ensina_pronta(robo, l['pergunta'], l['resposta'], de='uso', prova='respondi igual %d vezes e o dono mandou guardar' % APRENDE_EM)
-        return 'Guardado, senhor: a "%s" respondo "%s" direto da memória.' % (l['pergunta'][:80], n['resposta'][:160])
+    l = pend[-1]; sim = m.group(1).lower().startswith('aprov')
     if sim:
         l['estado'], l['aprovada_em'] = 'aprovada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)
         return 'Aprovada, senhor. Vale a partir de agora: %s' % l['texto'][:200]
@@ -824,17 +811,16 @@ def colhe(itens):
     return {'fichas': nf, 'licoes': nl, 'duvidas': duvidas}
 
 
-# APRENDER COM O USO (dono 10/12 11:30: "verificar por que ele não está 'aprendendo' e usando a própria memória" — o "bom dia argus" foi
-# respondido igual três vezes pela IA e nada ficou). A pergunta que o cérebro PENSOU e respondeu IGUAL nas últimas APRENDE_EM vezes vira
-# resposta da memória — pelo MESMO caminho do "resposta: … = …" (ensina_pronta: ficha + lição), só que de='uso' e com a prova escrita.
-# O SILÊNCIO DO DONO NÃO É APROVAÇÃO (os casos de 10/12: "Estou na Sala do Argus, na nuvem" saiu igual quatro vezes, estando no PC, e
-# ele reclamou comigo, não com o Argus). Por isso SOZINHA ela só guarda o que não pode estar errado:
+# APRENDER COM O USO = O ELOGIO DO DONO (dono 18/12: o "bom" que o Intelecto leu ensina a resposta — veredito()). A pergunta que o cérebro
+# PENSOU e o dono disse que serviu vira resposta da memória, pelo MESMO caminho do "resposta: … = …" (ensina_pronta: ficha + lição), de='uso'
+# e com a prova escrita. Guarda o que não envelhece:
 #   · CORTESIA — a resposta não afirma nada além do que a pergunta disse ("Bom dia Argus" → "Bom dia, senhor.");
-#   · RESPOSTA VIVA — a resposta é o que uma consulta do cérebro diz agora: guarda "{onde estou}", consultada na hora, nunca o texto parado.
-# Resposta que afirma um fato sem consulta (número, lugar, estado da loja) NÃO é guardada sozinha, por mais que se repita. Também não:
-# pergunta que pede consulta, gesto no app, "não sei", e pergunta que já levou um "errado" do dono (essa só ele ensina).
-# A reclamação logo depois de uma resposta da memória APOSENTA a lição aprendida sozinha (desaprende) — a do dono ninguém tira.
-APRENDE_EM = 3
+#   · RESPOSTA VIVA — a resposta é o que uma consulta do cérebro diz agora: guarda "{onde estou}", consultada na hora, nunca o texto parado;
+#   · o fato sem número que ele elogiou. Não: resposta com número, pergunta que pede consulta, gesto no app, "não sei", e pergunta que já
+#     levou um "errado" do dono (essa só ele ensina).
+# A reclamação logo depois de uma resposta da memória APOSENTA a lição aprendida assim (desaprende) — a do dono ninguém tira.
+# (Até 18/12 havia outra porta aqui: a resposta dada IGUAL 3 vezes sem o dono reclamar entrava sozinha, e o fato repetido virava a pergunta
+# "Guardo essa resposta?". Saiu — dono 18/12: "tira esse cortesia repetida três vezes, é inútil".)
 VIVAS_SEM_BUSCA = ('onde estou',)   # as consultas do cérebro (ferramentas.py) que respondem sem termo de busca
 _CORTESIA = set('senhor senhora ola oie bom boa dia tarde noite tudo bem como posso ajudar ajudo ajuda servir sirvo ordens disposicao disponha obrigado nada imagina aqui presente claro pois nao prazer '
                 # o espanhol (molde do estudo 1c, dono 12/12 05:32 "Sim": a lista era só português — uma das raízes achadas no teste de 11/12)
@@ -858,17 +844,15 @@ def _sem_numero(t): return re.sub(r'\S*\d\S*', '#', t or '').strip()
 
 
 def aprende_do_uso(robo, pedido):
-    """chamada depois de cada caso → a lição nova (dict) se ESTA pergunta acabou de virar resposta da memória; None se ainda não."""
+    """o dono disse que a resposta a ESTA pergunta serviu (veredito 'bom') → a lição nova (dict) se ela virou resposta da memória; None se não."""
     k = _pedido(pedido)
     if not k: return None
     C = casos(robo)
     if any(c.get('veredito') == 'ruim' and _pedido(c.get('pedido')) == k for c in C): return None
-    vezes = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') not in SEM_MOTOR]   # (sem motor = não pensou: nunca vira resposta)
-    B = [c for c in vezes if c.get('veredito') == 'bom'][-1:]   # O "BOM" DO DONO vale pelas APRENDE_EM vezes (18/12): ele disse que a resposta serviu
-    U = B or vezes[-APRENDE_EM:]
-    if not B and len(U) < APRENDE_EM: return None
+    U = [c for c in C if _pedido(c.get('pedido')) == k and c.get('degrau') not in SEM_MOTOR and c.get('veredito') == 'bom'][-1:]   # (sem motor = não pensou: nunca vira resposta)
+    if not U: return None
     r = (U[-1].get('resposta') or '').strip()
-    if not r or len(r) >= 300 or len({_sem_numero(c.get('resposta')) for c in U}) != 1: return None
+    if not r or len(r) >= 300: return None
     if any(c.get('acao') for c in U): return None
     import unicodedata
     cru = ''.join(x for x in unicodedata.normalize('NFD', r.lower()) if unicodedata.category(x) != 'Mn')
@@ -880,21 +864,14 @@ def aprende_do_uso(robo, pedido):
     if cortesia(r, pedido): resposta = r   # cortesia: nada além do que foi dito
     else:   # afirma alguma coisa: só se for o que uma consulta viva diz AGORA
         viva = next((n for n in VIVAS_SEM_BUSCA if confere.tem_fonte(_sem_numero(r), ferramentas.viva(n, robo) or '', 0.8)), None)
-        if not viva:   # um FATO sem consulta: não guardo sozinha — PERGUNTO ao dono, uma vez só (número parado nem pergunto: envelhece)
+        if not viva:   # um FATO sem consulta: o "bom" do dono é quem manda guardar (número parado, nem assim: envelhece)
             if re.search(r'\d', r) or pronta(robo, pedido, conta=False): return None
-            if not B:   # (o "bom" do dono já é o "sim" ao "guardo?": não pergunto de novo)
-                L = _le('licoes.jsonl')
-                if any(l.get('de') == 'uso' and l.get('chave') == k and l.get('robo') == robo for l in L): return None   # já perguntei (esperando, recusada)
-                l = {'robo': robo, 'texto': 'Quando disserem "%s", responda: %s' % (limpo, r), 'de': 'uso', 'estado': 'pendente', 'chave': k, 'pergunta': limpo,
-                     'resposta': r, 'caso': U[-1].get('id'), 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
-                L.append(l); _grava('licoes.jsonl', L); return l
             resposta = r
         else: resposta = '{%s}' % viva
     ja = pronta(robo, pedido, conta=False)
     if ja: return None   # a memória já responde (o dono ensinou, ou aprendi antes)
     return ensina_pronta(robo, limpo, resposta, de='uso', assunto=None if U[-1].get('herdou') else U[-1].get('gaveta'),   # a ficha que o intelecto leu na frase, se leu
-                         prova=('o dono disse que serviu: "%s" (%s)' % ((B[0].get('porque') or '')[:80], B[0].get('em', '')[:16])) if B else
-                         'respondi igual %d vezes (a última em %s) e o dono não reclamou' % (APRENDE_EM, U[-1].get('em', '')[:16]))
+                         prova='o dono disse que serviu: "%s" (%s)' % ((U[0].get('porque') or '')[:80], U[0].get('em', '')[:16]))
 
 
 def _chave_licao(l): return [str(l.get('assunto'))[:120], str(l.get('texto') or l.get('resposta') or '')[:400]]   # o nome de uma lição dentro do caso

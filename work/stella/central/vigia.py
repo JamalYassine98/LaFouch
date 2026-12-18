@@ -354,10 +354,6 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap:
             try:
                 ap.caso(QUEM.lower(), texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'))   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém'
-                nova = ap.aprende_do_uso(QUEM.lower(), texto)   # respondi igual em 3 ocasiões e o dono não reclamou: da próxima vez sai da memória
-                if nova and nova.get('estado') == 'pendente':   # um fato que repeti: não guardo sozinho, pergunto (o silêncio não é aprovação)
-                    diz('Senhor, a "%s" já respondi %d vezes "%s". Guardo essa resposta na memória? (sim ou não)' % (nova['pergunta'][:80], ap.APRENDE_EM, nova['resposta'][:200]))
-                elif nova: log('aprendi com o uso: "%s" → "%s"' % (' / '.join(nova.get('perguntas') or [])[:80], nova.get('resposta', '')[:80]))
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp

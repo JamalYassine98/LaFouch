@@ -146,3 +146,9 @@ memória (hoje: a conversa, o ciclo, o Estuda, o Argus). 5. A sujeira é pega an
 
 ### O que eu NÃO conferi
 A porta 6 (mapa_telas) e a 5 (livros) em detalhe; quantas lições cada porta 7–9 já pôs na memória; o custo de ler a folha pelo PC.
+
+## A PORTA 7 SAIU (dono 18/12 19:5x: "Tira esse cortesia repetida três vezes é inutil")
+Feito no código: a resposta dada igual 3 vezes não entra mais sozinha na memória, e o Argus não pergunta mais "Guardo essa resposta?"
+(`aprende.aprende_do_uso` ficou só com o ELOGIO do dono; saíram `APRENDE_EM`, o "sim/não" do `decide` e a chamada do vigia). Cópia: ramo
+backup-2026-12-18-antes-tirar-tres-iguais. prova_aprende 176/176 (saíram os casos da porta; entraram os de que ela não existe mais).
+Das portas automáticas ficam CINCO: a colheita, os livros, o mapa das telas, a lição do Estuda e o "era esta ficha".

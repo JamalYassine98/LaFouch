@@ -193,42 +193,16 @@ import itertools; _MOMENTO = itertools.count(1)   # cada mensagem tem o seu mome
 def conv(t, resp, deg='Groq', em=None):
     em = em or '2026-12-11T09:%02d:%02d.000Z' % divmod(next(_MOMENTO), 60); F = []; R = vigia.atende(t, em, [], F.append, CXu, lambda x: None, pensa=lambda *a: (pensou.append(t), {'texto': resp, 'degrau': deg})[1]); return ' '.join(F), R.get('degrau')
 ap = vigia._aprende(CXu); A3 = ap
-v(conv('Argus, boa noite', 'Boa noite, senhor.')[1] == 'Groq' and conv('Argus, abre as peças', 'Não achei.')[1] and conv('boa noite argus', 'Boa noite, senhor.')[1] == 'Groq', 'duas vezes: ainda pensa')
-v(not A3.aprendidas('argus'), 'com duas vezes nada foi aprendido')
-conv('Argus, como vai a loja', 'Vai bem, senhor.'); d3 = conv('Boa noite Argus', 'Boa noite, senhor.')
-v(d3[1] == 'Groq' and len(A3.aprendidas('argus')) == 1 and A3.aprendidas('argus')[0]['resposta'] == 'Boa noite, senhor.' and 'prova' in A3.aprendidas('argus')[0], 'na TERCEIRA vez igual e sem reclamação, a resposta vira lição da memória (de=uso, com a prova escrita)')
-n = len(pensou); d4 = conv('Argus, boa noite!', '(pensou de novo)')
-v(d4 == ('Boa noite, senhor.', 'Memória') and len(pensou) == n, 'a quarta vez sai da MEMÓRIA, sem pensar')
-v('boa noite' in A3.comando('argus', 'Argus, o que você aprendeu?').lower(), '"Argus, o que você aprendeu?" mostra o que ele aprendeu sozinho')
-conv('Argus, errado, não é isso', 'Desculpe, senhor.')
-v(not A3.aprendidas('argus') and any(l.get('estado') == 'aposentada' and l.get('de') == 'uso' for l in A3._le('licoes.jsonl')), 'o dono reclamou logo depois da resposta da memória: a lição aprendida sozinha é APOSENTADA (não apagada)')
-n = len(pensou); v(conv('Argus, boa noite', 'Boa noite, senhor.')[1] == 'Groq' and len(pensou) == n + 1, 'e a pergunta volta a ser pensada')
-for i in range(4): conv('Argus, recheio ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, boa noite', 'Boa noite, senhor.')
-v(not A3.aprendidas('argus'), 'pergunta que já levou um "errado" não é reaprendida sozinha (só o dono ensina)')
-F3 = [conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.')[0] for i in range(3)]
-v(not A3.aprendidas('argus') and 'Guardo essa resposta' not in F3[1] and 'Guardo essa resposta' in F3[2], 'O SILÊNCIO NÃO É APROVAÇÃO: o fato sem consulta repetido 3 vezes NÃO é guardado — ele PERGUNTA ao dono, uma vez só')
-n = len(pensou); rn = conv('Não', '(pensou)')
-v(rn[0] == 'Certo, senhor, não guardo.' and len(pensou) == n and not A3.aprendidas('argus'), '"Não" logo depois da pergunta: não guarda (e nem vai pensar)')
-F3 = [conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.') for i in range(3)]
-v(all('Guardo' not in f[0] and f[1] == 'Groq' for f in F3), 'recusada: continua pensando e não pergunta de novo')
-F3 = [conv('Argus, quem é o dono?', 'O senhor Jamal é o dono da LaFouch.')[0] for i in range(3)]
-conv('Argus, abre as peças', 'Não achei.'); n = len(pensou); r0 = conv('Sim', 'Sim o quê, senhor?')
-v('Guardo essa resposta' in F3[2] and len(pensou) == n + 1 and not A3.aprendidas('argus'), 'um "sim" dito depois de OUTRA conversa não vale como resposta à pergunta (vai ao cérebro)')
-rs = conv('Argus, aprova', 'x')
-v(rs[0].startswith('Guardado, senhor') and conv('quem é o dono', '(pensou)') == ('O senhor Jamal é o dono da LaFouch.', 'Memória'), '"Argus, aprova" (ou o "sim" na hora) guarda: a próxima sai da memória')
-A3.comando('argus', 'Argus, esquece: quem é o dono')
-for i in range(3): conv('Argus, outra ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, quanto vendi', 'Vendeu 3 óculos, senhor.')
-v(not A3.aprendidas('argus'), 'resposta com NÚMERO que não é consulta viva nunca é congelada')
-for i in range(3): conv('Argus, mais ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, quantas telas tem o mapa?', 'Muitas telas, senhor.')
-v(not A3.aprendidas('argus'), 'pergunta que pede consulta (o mapa, o que mudou hoje) não vira resposta pronta')
-for i in range(3): conv('Argus, essa ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); conv('Argus, qual o preço', 'Não sei, senhor.')
-v(not A3.aprendidas('argus'), '"não sei" não é aprendido')
-from fonte import ferramentas as Fm
-for i, ver in enumerate(('aaa111', 'bbb222', 'ccc333')):
-    conv('Argus, anda ' + 'abcdefghij'[i] * 5, 'resposta ' + 'klmnopqrst'[i] * 5); viva = Fm.viva('onde estou', 'argus'); conv('Argus, kd tu?', re.sub(r'Vers\S+ \S+', 'Versão %s.' % ver, viva) if 'Vers' in viva else viva)
-U = [l for l in A3.aprendidas('argus') if '{' in l['resposta']]
-v(len(U) == 1 and U[0]['resposta'] == '{onde estou}', '"kd tu?" respondido três vezes com o fato do corpo (versões diferentes) é aprendido como resposta VIVA {onde estou}, não como texto parado: %s' % [l['resposta'] for l in U])
-r5 = conv('Argus, cade tu', '(pensou)'); v(r5[1] == 'Memória' and r5[0] == Fm.viva('onde estou', 'argus'), 'e a próxima sai da memória com o fato DESTE instante')
+# A PORTA DAS 3 VEZES IGUAIS SAIU (dono 18/12: "tira esse cortesia repetida três vezes, é inútil"): responder igual, sem o dono dizer nada, não ensina
+# nada nem vira pergunta — o que ensina é o ELOGIO dele (mais abaixo: "o elogio que o INTELECTO leu ensina a resposta do motor")
+conv('Argus, boa noite', 'Boa noite, senhor.'); conv('Argus, abre as peças', 'Não achei.'); conv('boa noite argus', 'Boa noite, senhor.'); conv('Argus, como vai a loja', 'Vai bem, senhor.')
+n = len(pensou); d3 = conv('Boa noite Argus', 'Boa noite, senhor.'); d4 = conv('Argus, boa noite!', 'Boa noite, senhor.')
+v(d3[1] == 'Groq' and d4[1] == 'Groq' and len(pensou) == n + 2 and not A3.aprendidas('argus') and not [l for l in A3._le('licoes.jsonl') if l.get('de') == 'uso'],
+  'a mesma resposta dada 4 vezes sem o dono dizer nada: NADA é aprendido sozinho, continua pensando')
+v('ainda nada' in A3.comando('argus', 'Argus, o que você aprendeu?'), '"Argus, o que você aprendeu?": sozinho, nada — ele guarda a resposta que o dono diz que serviu')
+F3 = [conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.')[0] for i in range(4)]
+v(all('Guardo' not in f for f in F3) and not [l for l in A3._le('licoes.jsonl') if l.get('estado') == 'pendente'], 'o fato repetido não vira a pergunta "Guardo essa resposta?" nem lição pendente')
+n = len(pensou); v(conv('Sim', 'Sim o quê, senhor?')[1] == 'Groq' and len(pensou) == n + 1 and A3.decide('argus', 'sim') is None and not hasattr(A3, 'APRENDE_EM'), 'um "sim" solto vai ao cérebro como qualquer frase (não há mais o "sim/não" ao "guardo?")')
 v(all(c.get('degrau') for c in A3.casos('argus')[-3:]), 'o caso guarda quem respondeu (Memória · Groq…)')
 # O PROFESSOR (dono 10/12 11:58): a sessão ensina pelo MESMO caminho do dono, marcada de='professor', com a fonte
 A3.ficha('apresentação', 'argus', nomes=['apresentar', 'apresento'])
