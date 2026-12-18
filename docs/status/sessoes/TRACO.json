@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797585702.3800445,
+   "r": "Guardou a fala do dono (juiz e Intelecto separados) e a interpretação a confirmar; nada mexido"
+  },
+  {
    "t": 1797585623.241323,
    "r": "Respondeu ao dono a leitura do juiz (ordena bem, a nota é o fraco); nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797549787.3263817,
    "r": "Aula nova da situação rodando no PC desde 20:21 (as mesmas lições, só a correção muda); depois a nota e a contagem das 57"
-  },
-  {
-   "t": 1797549250.0900242,
-   "r": "Medido no PC: o catálogo acha a ficha em 96% (palavras 70%); a prova da lista com a régua certa: pura 860 × com o treino 815"
   }
  ],
- "leu": 1797585620.8449686,
+ "leu": 1797585699.998113,
  "bateria": {
-  "C": 209844,
+  "C": 210853,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 71932,
-  "E": 2683,
-  "N": 206.8,
+  "G": 80114,
+  "E": 2734,
+  "N": 203.0,
   "F": 11,
-  "passos": 90,
+  "passos": 93,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +62,6 @@
    10,
    5
   ],
-  "em": 1797585623.257649
+  "em": 1797585702.394917
  }
 }
