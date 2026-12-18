@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar as funções repetidas da entrada da memória — parte A: a REGRA (o Estuda usa o ensina)",
+ "arquivos": [
+  "work/stella/memoria/estudo.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797634213.1986058,
@@ -44,17 +47,17 @@
    "r": "quais fichas servem: o rascunho da aula 02 medido na escola (300 guardadas 265 × 260, sem marcar a mais; 100 falas com dois assuntos: as duas em 87); nada na conversa"
   }
  ],
- "leu": 1797634158.0730069,
+ "leu": 1797634579.74501,
  "bateria": {
-  "C": 625544,
+  "C": 630344,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4976031,
-  "E": 24372,
-  "N": 17.4,
+  "G": 5148030,
+  "E": 24612,
+  "N": 17.2,
   "F": 13,
-  "passos": 404,
+  "passos": 411,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +77,6 @@
    14,
    6
   ],
-  "em": 1797634213.2533684
+  "em": 1797634580.5128658
  }
 }

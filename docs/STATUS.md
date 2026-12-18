@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar as funções repetidas da entrada da memória — parte A: a REGRA (o Estuda usa o ensina) | work/stella/memoria/estudo.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
