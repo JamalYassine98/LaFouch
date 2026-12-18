@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo do cérebro inteiro + circuito: fluxograma das ligações soltas",
- "arquivos": [
-  "work/esbocos/ligacoes-soltas/ESTUDO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797604937.8758593,
+   "r": "estudo do cérebro inteiro + circuito: fluxograma das 14 ligações soltas (só leitura, nada mudado)"
+  },
   {
    "t": 1797603948.6434362,
    "r": "esboço jeito-na-memoria escrito (estudo + medida nas colhidas do PC); nada implementado"
@@ -40,28 +42,25 @@
   {
    "t": 1797600512.3127851,
    "r": "Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono"
-  },
-  {
-   "t": 1797599961.9903147,
-   "r": "O juiz medido na prova guardada (300, fichas nunca estudadas): pura 259 · + a dúvida dela 270 · + o juiz 270 · as duas 273. Espera o dono"
   }
  ],
  "leu": 1797604584.7582998,
  "bateria": {
-  "C": 183024,
+  "C": 259712,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 15318,
-  "E": 1154,
-  "N": 413.6,
-  "F": 7,
-  "passos": 44,
+  "G": 89917,
+  "E": 4988,
+  "N": 95.7,
+  "F": 16,
+  "passos": 69,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   7
+   7,
+   25
   ],
-  "em": 1797604585.339708
+  "em": 1797604937.9041028
  }
 }
