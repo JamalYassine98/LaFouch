@@ -382,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:31 — TRACO: Confirmou ao dono a raiz: o 'quem é o dono' existe num caminho só e se perde nos outros; ouvindo
 - 18/12 09:28 — TRACO: Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono
 - 18/12 09:25 — TRACO: Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha
 - 18/12 09:22 — TRACO: Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação
@@ -391,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:18 — TRACO: Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono
 - 18/12 09:13 — TRACO: Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido
 - 18/12 09:10 — TRACO: Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono
-- 18/12 09:02 — TRACO: Guardou a decisão do dono (quem fala = a porta: site cliente · este app dono · réplica funcionário; biometria contra roubo) e a interpretação a confirmar
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
