@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797594242.4699378,
+   "r": "Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher"
+  },
+  {
    "t": 1797593970.911614,
    "r": "O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797586222.4385872,
    "r": "Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido"
-  },
-  {
-   "t": 1797585883.9311004,
-   "r": "Guardou a fala do dono (o juiz é parte do Intelecto, no lugar do LoRA) e a interpretação a confirmar; nada mexido"
   }
  ],
- "leu": 1797593600.6114364,
+ "leu": 1797594240.074487,
  "bateria": {
-  "C": 364993,
+  "C": 371234,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1160006,
-  "E": 10441,
-  "N": 53.2,
+  "G": 1256239,
+  "E": 10753,
+  "N": 51.6,
   "F": 16,
-  "passos": 247,
+  "passos": 256,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +68,6 @@
    8,
    9
   ],
-  "em": 1797593970.947724
+  "em": 1797594242.506474
  }
 }
