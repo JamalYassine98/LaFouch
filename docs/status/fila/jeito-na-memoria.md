@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-o jeito fica na memória: sai a reescrita 'no jeito do Argus' pelo Groq; a colhida vira peça do Intelecto; limpar as 29 reescritas (work/esbocos/jeito-na-memoria)
+FEITO 18/12 (f5e696820): saiu a reescrita do Groq e as 29 saíram da memória — falta ver ao vivo
+o jeito fica na memória (work/esbocos/jeito-na-memoria)

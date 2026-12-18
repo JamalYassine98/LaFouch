@@ -254,7 +254,7 @@
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
 - **inicio-peca-no-modelo-folha** — aprovado 27/11 08:34 — conceito do redesenho do Início; implementar quando o redesenho entrar (depois do Semp)
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
-- **jeito-na-memoria** — esboço pronto — esperando o dono
+- **jeito-na-memoria** — FEITO 18/12 (f5e696820): saiu a reescrita do Groq e as 29 saíram da memória — falta ver ao vivo
 - **ligacoes-soltas** — FAZENDO — 6 de 14 consertadas (1·2·3·8·9·14); o Estuda (10–13) espera o dono (gasto e tela)
 - **lista-viva-ultimo-aprovado** — APROVADO 28/11 22:10 — fazer depois do app de testes (Fase 3): regra 8 nova + setor lista viva no Argus + limpeza por assunto (só a ESBOCO)
 - **memoria-junta** — ESQUECIDO pelo dono (fala 340) — não vale; atualizar o que existe (stella-conhecimento-organizado, stella-limpeza-conhecimento, a reestruturação)
