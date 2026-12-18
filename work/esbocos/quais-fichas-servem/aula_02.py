@@ -7,7 +7,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 aula_02.py          escreve o rascunho
 #   python3 aula_02.py mede [N] mede no Intelecto que ESTÁ de pé (o da conversa; só lê, não liga nem desliga) as N primeiras das 300 da prova
 #                               guardada (todas, sem N) com a aula 02 e compara, pergunta a pergunta, com a resposta dela pura com a aula 01
-#                               (escola/intelecto/juiz/juiz-notas.json). Pedido "estuda" (matéria intelecto). ~4 s por pergunta.
+#                               (escola/intelecto/juiz/juiz-notas.json). Pedido "estuda" (matéria intelecto). ~2 s por pergunta.
+#   python3 aula_02.py duplas [N]   mede N (100) falas com DOIS assuntos, certas por construção: ela marca as duas?
 import os, json, glob, time
 AQUI = os.path.dirname(os.path.abspath(__file__)); RASCUNHO = os.path.join(AQUI, 'aula-02-rascunho.json'); TETO = 3
 TROCAS = [
@@ -80,10 +81,41 @@ def mede(n=None):
     json.dump({'gabarito': g, 'aula01': ela, 'aula02': S, 'segundos': T, 'respostas': R}, open(os.path.join(casa.pc_escola('juiz', materia='intelecto'), 'aula02-rascunho-notas%s.json' % ('-ensaio' if n else '')), 'w', encoding='utf-8'), ensure_ascii=False)
 
 
+def duplas(n=100):
+    """FALAS COM DOIS ASSUNTOS, certas por construção: junta a fala de duas perguntas da prova guardada que têm ficha certa (A e a seguinte, B) e
+    põe a ficha certa de B no lugar de uma errada da lista de A → as DUAS são as certas. Mede se, com a aula 02, ela marca as duas."""
+    import re
+    sys.path[:0] = [casa.cerebro(), casa.escola()]; from intelecto import maior; import juiz
+    r = rascunho(); diz = juiz.diz
+    if not maior.vivo(): sys.exit('o maior não está ligado: esta medida não o liga (só lê o que está de pé)')
+    Q, g, nl = juiz.perguntas(); T = [(q, x) for q, x in zip(Q[nl:], g[nl:]) if x != '0']; D = []
+    for k in range(len(T)):
+        (qa, ga), (qb, gb) = T[k], T[(k + 1) % len(T)]; Ca = re.findall(r'\[(\d)\] (\S+) — ([^\n]+)', qa['frase']); Cb = dict((c[0], c) for c in re.findall(r'\[(\d)\] (\S+) — ([^\n]+)', qb['frase']))
+        if len(Ca) != maior.CANDIDATAS or gb not in Cb or Cb[gb][1] in [c[1] for c in Ca]: continue
+        sai = max(c[0] for c in Ca if c[0] != ga); fa, fb = (re.search(r'cliente: (.*)', q['frase']).group(1).strip() for q in (qa, qb))
+        lista = '\n'.join('[%s] %s — %s' % ((c[0],) + (Cb[gb][1:] if c[0] == sai else c[1:])) for c in Ca)
+        D.append({'frase': 'CONVERSA:\ncliente: %s. E outra coisa: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (fa.rstrip('.!'), fb, lista), 'certas': [ga, sai]})
+        if len(D) >= int(n): break
+    forma = json.loads(json.dumps(r['formulario'])); forma['properties']['confere']['items']['properties']['mais_proxima'] = {'type': 'string', 'enum': [str(i + 1) for i in range(maior.CANDIDATAS)]}
+    anota = maior.usa(prazo=180); S, T2, R = [], [], []
+    for i, q in enumerate(D):
+        try: f, seg, _n, _t = anota(r['livro'] + '\n\n' + r['pedido'], q['frase'], forma, 600)
+        except Exception as e: diz('   dupla %d: %s: %s' % (i + 1, type(e).__name__, str(e)[:160])); f, seg = {}, 0
+        S.append(servem(f)); T2.append(seg); R.append(f)
+        if (i + 1) % 25 == 0: diz('   %d de %d' % (i + 1, len(D)))
+    I = range(len(D)); as2 = [i for i in I if set(D[i]['certas']) <= set(S[i])]; mais = [i for i in I if set(S[i]) - set(D[i]['certas'])]
+    diz('==== %d falas com DOIS assuntos (certas por construção) · %.1f s cada' % (len(D), sum(T2) / max(len(T2), 1)))
+    diz('   marcou as DUAS certas: %d · só a 1ª: %d · só a 2ª: %d · nenhuma das duas: %d · marcou alguma que não era: %d'
+        % (len(as2), sum(D[i]['certas'][0] in S[i] and D[i]['certas'][1] not in S[i] for i in I), sum(D[i]['certas'][1] in S[i] and D[i]['certas'][0] not in S[i] for i in I), sum(not set(D[i]['certas']) & set(S[i]) for i in I), len(mais)))
+    for i in [i for i in I if i not in as2][:10]: diz('   NÃO AS DUAS · %s → certas %s · marcou %s · %s' % (q_fala(D[i])[:150], D[i]['certas'], S[i], ' | '.join('%s: %s (%s)' % (c.get('mais_proxima'), c.get('mesmo_assunto'), c.get('bate')) for c in R[i].get('confere') or [])[:240]))
+    json.dump({'duplas': D, 'aula02': S, 'segundos': T2, 'respostas': R}, open(os.path.join(casa.pc_escola('juiz', materia='intelecto'), 'aula02-rascunho-duplas.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
+
 def q_fala(q):
-    import re; m = re.search(r'cliente: (.*)', q['frase']); return '"%s"' % (m.group(1)[:70] if m else q['frase'][:70])
+    import re; m = re.search(r'cliente: (.*)', q['frase']); return '"%s"' % (m.group(1)[:150] if m else q['frase'][:70])
 
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['mede']: mede(*sys.argv[2:3])
+    elif sys.argv[1:2] == ['duplas']: duplas(*sys.argv[2:3])
     else: rascunho(); print('escrito: %s' % RASCUNHO)
