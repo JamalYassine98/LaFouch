@@ -77,6 +77,7 @@
 - [vale] princípio (11/12/2026 11:41 · sessão ESBOCO, no app do Claude · toca: todos) “Por isso que quero elaborar, você não está pegando a visão. / O que mais me da ódio é que perdemos todas as informações que passei, e agora tenho que explicar de novo, e além disso vocês estão intepretando completamente errado” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 141
 - [vale] princípio (11/12/2026 11:11 · sessão ESBOCO, no app do Claude · toca: todos) “Não tem problema, tudo será testado no final. Que melhorias você fez no ouvido? Pode me listar?” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 132
 - [espera] interpretação (11/12/2026 20:1x · sessão ESBOCO, a interpretação é da sessão) “Não perder o que o dono já explicou e não interpretar errado: guardar as palavras dele e elaborar com ele antes de fazer. Tudo é testado no final (na mesa).” · fonte: falas 141, 132
+- [aprovada] correção (18/12/2026 09:21 · traco) “Calma meu querido, você se desespera demais, faz 50 analizes por fora da raiz, e 100 respostas que não consertam a raiz. E eu vou te explicar direitinho”
 
 ## a memória no molde do escritório (os nomes que já existem)
 - [elaborada] proposta (11/12/2026 13:13 · sessão ESBOCO, no app do Claude · toca: todos) “Entendo, antes de iniciarmos proponho melhorarmos ainda mais esses conceitos, sinto que esta bagunçado” · fonte: work/esbocos/PROPOSTAS-DO-DONO-11-12.md, fala 180
