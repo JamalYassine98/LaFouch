@@ -225,3 +225,12 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - **A contagem do conserto dos jeitos (conserta_jeitos.py, sem gravar):** hoje 119.408 jeitos, 1.672 com 60 letras exatas e 5.569 com a
   vírgula solta. O conserto mexe em 3.557 fichas e troca 6.913 jeitos; ficam 118.701 jeitos (707 viram repetidos e somem), 205 com 60
   letras (não vêm da colheita ou têm 60 de verdade) e 27 com vírgula solta.
+
+## DECISÕES DO DONO (18/12 20:2x) — a ordem e a folha
+- "antes de mexermos o juiz proponho terminar a questão da colheita" → a colheita primeiro, o juiz depois (ele se ensina com a memória limpa).
+- A ordem: 1 a trava dos dois gravando (o A, "pela vez") · 2 o conserto dos jeitos · 3 a folha (o carimbo, as portas escrevem nela, a
+  entrada com as travas num lugar só) · 4 esvaziar os arquivos antigos.
+- As REGRAS do Estuda também passam pela folha: "1. Sim".
+- A leitura do professor: "proponho ele encher até certo ponto, e dali você faz" — a folha enche até **100 linhas** e aí o plantão do PC
+  abre sozinho o pedido da leitura para a sessão no PC ("Concordo" ao ponto e a autorizar o disparo; gasta do plano só na hora da leitura).
+  "essa revisão ou dúvida infelizmente não acho que tenha forma de fazer de forma automática."
