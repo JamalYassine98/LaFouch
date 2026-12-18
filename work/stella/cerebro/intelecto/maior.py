@@ -66,17 +66,18 @@ def vivo(porta=PORTA, prazo=5):
 
 def forca(r, campo, valor):
     """A FORÇA (0–1) com que o maior escreveu o VALOR de um campo do formulário — o pedaço em que o valor começa ("mais_proxima": "3…) — e as
-    alternativas que ele pesou ali: (a força, [(a alternativa, a força)]) · None = a resposta não trouxe as forças (o caminho pelo chat, um
+    alternativas que ele pesou ali, de CADA vez que o campo foi escrito, na ordem (o formulário de uma conferência escreve uma vez; o de
+    várias, uma por conferência): [(a força, [(a alternativa, a força)])] · [] = a resposta não trouxe as forças (o caminho pelo chat, um
     servidor antigo) ou o campo não foi escrito. r = a resposta do /completion pedida com n_probs, em qualquer dos formatos do servidor."""
     import math
-    acc = ''
+    acc, F = '', []; alvo = r'"%s"\s*:\s*"%s' % (campo, valor)
     for it in r.get('completion_probabilities') or []:
         alt = it.get('top_probs') or it.get('top_logprobs') or it.get('probs') or []
         A = [(a.get('token', a.get('tok_str')), a['prob'] if 'prob' in a else math.exp(a['logprob'])) for a in alt if 'prob' in a or 'logprob' in a]
         t = it.get('token', it.get('content')); p = it['prob'] if 'prob' in it else math.exp(it['logprob']) if 'logprob' in it else dict(A).get(t)
-        antes = acc; acc += t or ''; alvo = r'"%s"\s*:\s*"%s' % (campo, valor)
-        if re.search(alvo, acc) and not re.search(alvo, antes): return (p, A) if p is not None else None
-    return None
+        antes = len(re.findall(alvo, acc)); acc += t or ''
+        if len(re.findall(alvo, acc)) > antes and p is not None: F.append((p, A))
+    return F
 
 
 def le_estado(porta, texto, prazo=120):
@@ -88,9 +89,11 @@ def le_estado(porta, texto, prazo=120):
 
 def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
-    forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: (a força, as alternativas)}
-    — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora (quem lê trata como "sem certeza medida").
-    estado=True: o ESTADO DE DENTRO dela depois da resposta (le_estado, acima) vem no formulário em '_estado' — mais um pedido ao programa (0,7 s).
+    forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: [(a força, as
+    alternativas) de cada vez que o campo foi escrito]} — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora.
+    estado = os PONTOS da resposta em que se quer o ESTADO DE DENTRO dela (le_estado, acima): True = um só, o fim da resposta; um molde = o
+    fim de cada pedaço que casa com ele (o fim de cada conferência de um formulário com várias). Vêm no formulário em '_estado' = [o estado
+    de cada ponto, na ordem] — um pedido a mais ao programa por ponto (0,7 s).
     lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
@@ -114,7 +117,7 @@ def usa(porta=PORTA, prazo=120):
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
         except ValueError: f = {'ilegivel': txt[:200]}
         if estado and 'pelo_chat' not in mais:   # a resposta já veio: o estado que não vem (um servidor ligado sem ESTADO) não a desfaz — fica dito e o juiz não julga
-            try: mais['_estado'] = le_estado(porta, pedido + txt, prazo)
+            try: mais['_estado'] = [le_estado(porta, pedido + txt[:fim], prazo) for fim in ([len(txt)] if estado is True else [m.end() for m in re.finditer(estado, txt)])]
             except Exception as e: mais['sem_estado'] = '%s: %s' % (type(e).__name__, str(e)[:80])
         return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
     return anota
@@ -234,8 +237,8 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
-        c = (f.get('_forca') or {}).get('mais_proxima')   # (a certeza do número, as alternativas que ela pesou) — None: a resposta veio sem as forças
-        j = juiz.nota(f.get('_estado'), c and c[0])        # (a nota, a régua) — None: o juiz não julgou (não há juiz no cérebro, ou faltou o estado ou a certeza): a escolha vale como veio
+        c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]   # (a certeza do número, as alternativas que ela pesou) e o estado depois da resposta — None: não vieram
+        j = juiz.nota(e, c and c[0])        # (a nota, a régua) — None: o juiz não julgou (não há juiz no cérebro, ou faltou o estado ou a certeza): a escolha vale como veio
         if j and j[0] < j[1]:   # o "sim" que o juiz não confirma é DÚVIDA: a memória não responde com esta ficha
             outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
             segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None

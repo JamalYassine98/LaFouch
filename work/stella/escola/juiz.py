@@ -4,8 +4,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # número e dá uma nota — "esta escolha está certa?". AQUI ele APRENDE, com as lições da situação, e é MEDIDO na prova guardada:
 #   python3 juiz.py le [N]             LÊ o que ela pensa em cada pergunta (as 2.000 lições + as 300 da PROVA GUARDADA, que nenhum estudo vê), do
 #                                      mesmo jeito que a conversa lê (maior.usa: o formulário, a certeza e o estado de dentro depois da resposta),
-#                                      num servidor À PARTE — o da conversa sai da placa enquanto isto roda (central/plantao.PLACA_TODA) e, se a
-#                                      conversa o chamar de volta, isto PARA e espera. Guarda aos poucos (juiz/estado-conversa.pt) e retoma.
+#                                      no Intelecto que está de pé (o da conversa: o mesmo programa, ligado igual — a conversa continua a ser
+#                                      atendida entre uma pergunta e outra). Guarda aos poucos (juiz/estado-conversa.pt) e retoma.
 #                                      N = só as N primeiras de cada (um ensaio, noutro arquivo). ~3 s por pergunta.
 #   python3 juiz.py treina [entrega]   ENSINA o juiz com o que foi lido (sem a placa: minutos no processador) e MEDE nas 300: ela pura × ela com o
 #                                      juiz (a régua e a força escolhidas só nas lições, cada parte julgada por quem não a estudou). A TRAVA: com
@@ -30,48 +30,58 @@ def perguntas(n=None):
     Q = licoes + prova; return Q, [str(q['gabarito']['numero']) for q in Q], len(licoes)
 
 
-def _lido(Q, n=None):
-    """o que já foi lido destas perguntas (o arquivo e o que ele guarda): as frases, o estado, a decisão dela e a certeza — o que é de outras perguntas não serve"""
+def _lido(Q, arq, campos):
+    """o que já foi lido destas perguntas (o que o arquivo guarda: as frases e, de cada uma, os campos) — o que é de outras perguntas não serve"""
     import torch
-    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); arq = os.path.join(sai, 'estado-conversa%s.pt' % ('-ensaio' if n else ''))
     G = torch.load(arq) if os.path.exists(arq) else None; F = [q['frase'] for q in Q]
-    return arq, G if G and G.get('frases') == F else {'frases': F, 'X': [], 'ela': [], 'certeza': []}
+    return G if G and G.get('frases') == F and all(c in G for c in campos) else dict({'frases': F}, **{c: [] for c in campos})
 
 
-def le(n=None):
-    import torch, lora, ao_vivo
-    Q, g, nl = perguntas(n); arq, G = _lido(Q, n); diz('%d lições + %d da prova guardada · já lidas: %d · o estado fica em %s' % (nl, len(Q) - nl, len(G['ela']), arq))
-    livro, forma = maior.aula('situacao'); porta = maior.PORTA + 1
-    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(maior.CANDIDATAS)]}))
-    fora = lambda: not maior.vivo() or maior.camadas() == maior.FORA   # o da conversa saiu da placa (ou está sendo religado)?
-    t0 = time.time(); k0 = len(G['ela']); falhas = 0
-    vivo = ao_vivo.Aula('situacao', 'O juiz: o que ela pensa em cada pergunta', len(Q), diz, faz='prova'); vivo.e['feitas'] = k0; vivo.e['certas'] = sum(G['ela'][i] == g[i] for i in range(k0))   # a Central mostra, pergunta a pergunta — retomando, a conta dos acertos também retoma
+def leitura(Q, arq, campos, uma, acertou, nome):
+    """A LEITURA DO QUE ELA PENSA, um lugar só (o juiz de uma aula ou de outra lê por aqui): faz as perguntas Q ao Intelecto que está de pé (o
+    da conversa: o mesmo programa, ligado do mesmo jeito — maior.ESTADO; se não houver, liga um e desliga ao sair) e guarda, de cada uma, os
+    campos que uma(anota, q) devolve → ({o campo: o valor}, (a pergunta e a resposta como o quadro da Central mostra)). acertou(G, k) = ela
+    acertou a pergunta k? (a conta do quadro, que também retoma). Guarda aos poucos em arq e retoma de onde parou. → o que foi lido."""
+    import torch, ao_vivo
+    G = _lido(Q, arq, campos); feitas = lambda: len(G[campos[0]]); k0 = feitas(); t0 = time.time(); falhas = 0
+    diz('%d perguntas · já lidas: %d · o estado fica em %s' % (len(Q), k0, arq))
+    vivo = ao_vivo.Aula('situacao', nome, len(Q), diz, faz='prova'); vivo.e['feitas'] = k0; vivo.e['certas'] = sum(acertou(G, i) for i in range(k0))   # a Central mostra, pergunta a pergunta — retomando, a conta dos acertos também retoma
     def conta(passo, *a):   # contar nunca atrapalha o estudo
         try: passo(*a)
         except Exception: pass
-    while len(G['ela']) < len(Q):
-        esperou = 0
-        while not fora():   # os dois não cabem juntos na placa: a conversa vem primeiro
-            if esperou % 600 == 0: diz('   o Intelecto da conversa está na placa: espero ele sair (a conversa calada há %d s)' % maior.SILENCIO)
-            time.sleep(30); esperou += 30
-        with maior.ligado(diz, porta=porta) as anota:
-            while len(G['ela']) < len(Q):
-                k = len(G['ela']); conta(vivo.pergunta, Q[k])
-                try:
-                    f = anota(livro, Q[k]['frase'], forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]; falhas = 0   # a MESMA leitura da conversa (maior._entende)
-                    if '_estado' not in f: raise RuntimeError('o estado de dentro não veio (%s)' % (f.get('sem_estado') or f.get('pelo_chat')))
-                except Exception as e:
-                    falhas += 1; diz('   pergunta %d: %s: %s' % (k + 1, type(e).__name__, str(e)[:200]))
-                    if falhas >= 5: torch.save(G, arq); sys.exit('5 falhas seguidas: paro (o que foi lido está guardado; rodar de novo retoma)')
-                    time.sleep(5); continue
-                d = str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0'; c = (f.get('_forca') or {}).get('mais_proxima')
-                G['ela'].append(d); G['certeza'].append(c[0] if c else None); G['X'].append(torch.tensor(f['_estado'], dtype=torch.float32))
-                conta(lambda: vivo.resposta(*lora._na_tela(dict(Q[k], gabarito={'numero': g[k]}), f), d == g[k]))   # no quadro, o NOME do livro que ela escolheu e o do certo (como a prova conta: lora._na_tela)
-                k += 1
-                if k % 100 == 0 or k == len(Q):
-                    torch.save(G, arq); seg = (time.time() - t0) / max(k - k0, 1); diz('   %d de %d · %.1f s cada · faltam ~%.0f min' % (k, len(Q), seg, (len(Q) - k) * seg / 60))
-                if k % 10 == 0 and not fora(): diz('   a conversa chamou o Intelecto de volta à placa: paro e espero (li %d)' % k); torch.save(G, arq); break
-    conta(vivo.fim); diz('lido: %d perguntas. Agora: python3 juiz.py treina' % len(Q))
+    with maior.ligado(diz) as anota:
+        while feitas() < len(Q):
+            k = feitas(); conta(vivo.pergunta, Q[k])
+            try: lido, quadro = uma(anota, Q[k]); falhas = 0
+            except Exception as e:
+                falhas += 1; diz('   pergunta %d: %s: %s' % (k + 1, type(e).__name__, str(e)[:200]))
+                if falhas >= 5: torch.save(G, arq); sys.exit('5 falhas seguidas: paro (o que foi lido está guardado; rodar de novo retoma)')
+                time.sleep(5); continue
+            for c in campos: G[c].append(lido[c])
+            conta(lambda: vivo.resposta(*quadro, acertou(G, k))); k += 1
+            if k % 100 == 0 or k == len(Q):
+                torch.save(G, arq); seg = (time.time() - t0) / max(k - k0, 1); diz('   %d de %d · %.1f s cada · faltam ~%.0f min' % (k, len(Q), seg, (len(Q) - k) * seg / 60))
+    conta(vivo.fim); return G
+
+
+def _arquivo(n=None):
+    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); return os.path.join(sai, 'estado-conversa%s.pt' % ('-ensaio' if n else ''))
+
+
+CAMPOS = ('X', 'ela', 'certeza')   # o que se guarda de cada pergunta: o estado de dentro depois da resposta, a decisão dela e a certeza do número
+
+
+def le(n=None):
+    import torch, lora
+    Q, g, nl = perguntas(n); G = dict(zip((q['frase'] for q in Q), g)); livro, forma = maior.aula('situacao')
+    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(maior.CANDIDATAS)]}))
+    def uma(anota, q):
+        f = anota(livro, q['frase'], forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]   # a MESMA leitura da conversa (maior._entende)
+        if not f.get('_estado'): raise RuntimeError('o estado de dentro não veio (%s)' % (f.get('sem_estado') or f.get('pelo_chat')))
+        c = (f.get('_forca') or {}).get('mais_proxima')
+        return ({'X': torch.tensor(f['_estado'][0], dtype=torch.float32), 'ela': str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0', 'certeza': c[0][0] if c else None},
+                lora._na_tela(dict(q, gabarito={'numero': G[q['frase']]}), f))   # no quadro, o NOME do livro que ela escolheu e o do certo (como a prova conta: lora._na_tela)
+    leitura(Q, _arquivo(n), CAMPOS, uma, lambda L, k: L['ela'][k] == g[k], 'O juiz: o que ela pensa em cada pergunta'); diz('lido. Agora: python3 juiz.py treina')
 
 
 def aprende(X, Y, forca):
@@ -85,9 +95,24 @@ def aprende(X, Y, forca):
     return (lambda Z: torch.sigmoid(((Z - mu) / sd) @ w + v).tolist()), {'pesos': w.tolist(), 'vies': v, 'media': mu[0].tolist(), 'desvio': sd[0].tolist()}
 
 
+def ensina(X, Y):
+    """ENSINA O JUIZ com os exemplos (X = a entrada de cada um, Y = 1 certo · 0 errado), escolhendo a FORÇA sem gastar exemplo: eles se dividem
+    em DOBRAS partes e cada parte é julgada por um juiz que estudou só as outras — a força em que esses juízes mais acertam é a que vale.
+    → (a força, a nota CRUZADA de cada exemplo — a de quem não o estudou, para escolher a régua —, a função do juiz final, o que entregar)"""
+    melhor = None; I = range(len(Y))
+    for forca in FORCAS:
+        N = [None] * len(Y)
+        for d in range(DOBRAS):
+            tr = [i for i in I if i % DOBRAS != d]; fo = [i for i in I if i % DOBRAS == d]
+            for i, v in zip(fo, aprende(X[tr], Y[tr], forca)[0](X[fo])): N[i] = v
+        ok = sum((N[i] >= 0.5) == bool(Y[i]) for i in I); diz('   força %g: o juiz diz certo/errado igual ao gabarito em %d de %d exemplos (julgados por quem não os estudou)' % (forca, ok, len(Y)))
+        if not melhor or ok > melhor[0]: melhor = (ok, forca, N)
+    _ok, forca, N = melhor; f, P = aprende(X, Y, forca); return forca, N, f, P
+
+
 def treina(entrega=None):
     import torch
-    Q, g, nl = perguntas(); arq, G = _lido(Q)
+    Q, g, nl = perguntas(); arq = _arquivo(); G = _lido(Q, arq, CAMPOS)
     if len(G['ela']) < len(Q): sys.exit('só %d de %d perguntas lidas: antes, python3 juiz.py le' % (len(G['ela']), len(Q)))
     ela = G['ela']; E = [do_intelecto.entrada(x.tolist(), c) for x, c in zip(G['X'], G['certeza'])]   # o que o juiz olha: a mesma entrada da conversa
     tem = [i for i in range(len(Q)) if E[i]]; li = [i for i in tem if i < nl]; te = list(range(nl, len(Q)))
@@ -97,18 +122,10 @@ def treina(entrega=None):
     def decide(i, N, regua):   # o que sai: a ficha dela, ou "nenhuma" (0) quando o juiz não a confirma; sem nota, a escolha dela vale
         return '0' if ela[i] != '0' and i in N and N[i] < regua else ela[i]
     acertos = lambda I, N={}, regua=0: sum(decide(i, N, regua) == g[i] for i in I)
-    melhor = None
-    for forca in FORCAS:   # a força: as lições em DOBRAS partes, cada parte julgada por um juiz que estudou só as outras
-        N = {}
-        for d in range(DOBRAS):
-            tr = [i for k, i in enumerate(li) if k % DOBRAS != d]; fo = [i for k, i in enumerate(li) if k % DOBRAS == d]
-            N.update(zip(fo, aprende(*mont(tr), forca)[0](mont(fo)[0])))
-        ok = sum((N[i] >= 0.5) == bool(Y[i]) for i in li); diz('   força %g: o juiz diz certo/errado igual ao gabarito em %d de %d lições (julgadas por quem não as estudou)' % (forca, ok, len(li)))
-        if not melhor or ok > melhor[0]: melhor = (ok, forca, N)
-    _ok, forca, N = melhor; L = list(range(nl))
+    forca, Nc, f, P = ensina(*mont(li)); N = dict(zip(li, Nc)); L = list(range(nl))
     regua = max((r / 100 for r in range(100)), key=lambda r: acertos(L, N, r))   # a régua: a nota mínima para a ficha dela valer, escolhida NAS LIÇÕES
     diz('   vale: a força %g · a régua %.2f (nas lições: ela pura %d · com o juiz %d de %d)' % (forca, regua, acertos(L), acertos(L, N, regua), nl))
-    f, P = aprende(*mont(li), forca); T = [i for i in te if i in X]; nota = dict(zip(T, f(mont(T)[0])))
+    T = [i for i in te if i in X]; nota = dict(zip(T, f(mont(T)[0])))
     pura, com = acertos(te), acertos(te, nota, regua)
     derrubou = sum(ela[i] == g[i] != decide(i, nota, regua) for i in te); consertou = sum(ela[i] != g[i] == decide(i, nota, regua) for i in te)
     diz('==== A PROVA GUARDADA (%d, nunca estudadas; a régua veio das lições)' % len(te))

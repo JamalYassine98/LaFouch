@@ -318,12 +318,13 @@ _mm = _it.maior; _jz = _mm.juiz; _guarda = (_mm.vivo, _mm._entende, _it.proximas
 _r1 = {'completion_probabilities': [{'token': '{"', 'logprob': 0.0, 'top_logprobs': []}, {'token': 'mais_proxima', 'logprob': 0.0, 'top_logprobs': []}, {'token': '": "', 'logprob': 0.0, 'top_logprobs': []},
        {'token': '2', 'logprob': -1.2039728, 'top_logprobs': [{'token': '0', 'logprob': -0.5108256}, {'token': '2', 'logprob': -1.2039728}]}]}
 _f1 = _mm.forca(_r1, 'mais_proxima', r'\d')
-v(_f1 and abs(_f1[0] - 0.3) < 0.01 and dict(_f1[1]).get('0', 0) > 0.59 and _mm.forca({}, 'mais_proxima', r'\d') is None and _mm.forca(_r1, 'bate', '[sn]') is None, 'a força do pedaço lida da resposta do servidor (e nada quando ela não veio) (%s)' % (_f1,))
+_r2 = {'completion_probabilities': _r1['completion_probabilities'] * 2}   # o formulário com duas conferências escreve o campo duas vezes
+v(len(_f1) == 1 and abs(_f1[0][0] - 0.3) < 0.01 and dict(_f1[0][1]).get('0', 0) > 0.59 and _mm.forca({}, 'mais_proxima', r'\d') == [] and _mm.forca(_r1, 'bate', '[sn]') == [] and len(_mm.forca(_r2, 'mais_proxima', r'\d')) == 2, 'a força do pedaço lida da resposta do servidor, uma de cada vez que o campo foi escrito (e nada quando ela não veio) (%s)' % (_f1,))
 _cands = [('situacao-a', 'a'), ('situacao-b', 'b'), ('situacao-c', 'c')]
 def _leu(forca_=None, bate='sim', n='1', estado=(0.0, 0.0)):
     f = {'interpretacao': 'x', 'mais_proxima': n, 'bate': bate}
-    if forca_: f['_forca'] = {'mais_proxima': forca_}
-    if estado: f['_estado'] = list(estado)
+    if forca_: f['_forca'] = {'mais_proxima': [forca_]}
+    if estado: f['_estado'] = [list(estado)]
     _mm._entende = lambda frase, cands, porta: (f, 1.0); _mm._ULT.clear()
     return _mm.gaveta('uma frase qualquer %s' % id(f), _cands)
 _mm.vivo = lambda *a, **k: True
