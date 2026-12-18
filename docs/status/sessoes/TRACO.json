@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797584021.3257585,
+   "r": "Boletim do juiz entregue ao dono na conversa (os mesmos números de 05:48); nada mexido"
+  },
+  {
    "t": 1797583739.4008737,
    "r": "Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2"
   },
@@ -38,28 +42,24 @@
   {
    "t": 1797548113.017388,
    "r": "Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono"
-  },
-  {
-   "t": 1797547964.2645247,
-   "r": "Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas"
   }
  ],
- "leu": 1797582174.438224,
+ "leu": 1797583967.1921387,
  "bateria": {
-  "C": 173174,
+  "C": 180880,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 11911,
-  "E": 850,
-  "N": 653.1,
+  "G": 20720,
+  "E": 1235,
+  "N": 449.4,
   "F": 19,
-  "passos": 56,
+  "passos": 64,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    19
   ],
-  "em": 1797583739.4129708
+  "em": 1797584021.337046
  }
 }
