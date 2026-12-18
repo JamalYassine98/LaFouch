@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o quadro da prova: mandar o esboço que já existe e ver por que a resposta não aparece",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797612300.0397952,
@@ -44,17 +46,17 @@
    "r": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo"
   }
  ],
- "leu": 1797611237.8749137,
+ "leu": 1797612456.801644,
  "bateria": {
-  "C": 649455,
+  "C": 659279,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 4226174,
-  "E": 24476,
-  "N": 19.5,
+  "G": 4399329,
+  "E": 24967,
+  "N": 19.1,
   "F": 14,
-  "passos": 347,
+  "passos": 354,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +74,6 @@
    7,
    15
   ],
-  "em": 1797612300.10667
+  "em": 1797612523.6655557
  }
 }

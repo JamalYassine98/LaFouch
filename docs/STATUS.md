@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o quadro da prova: mandar o esboço que já existe e ver por que a resposta não aparece | work/stella/escola/mede_dentro.py |
 
 ## Fila
 
