@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Central mostra sozinha todo estudo (o plantão avisa o começo) | work/stella/central/estuda.py, work/stella/central/plantao.py, work/stella/cerebro/ciclo.py, work/stella/escola/ao_vivo.py, work/stella/provas/prova_estuda.py |
 
 ## Fila
 
@@ -392,6 +391,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 13:45 — TRACO: a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova
 - 18/12 13:28 — TRACO: esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado
 - 18/12 13:26 — TRACO: o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)
 - 18/12 13:17 — TRACO: juiz por dentro: o treino do topo está rodando no PC (pedido traco-1218-topo, ~2,5 h); o ensaio com 12 rodou inteiro
@@ -401,7 +401,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 12:43 — TRACO: estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado
 - 18/12 12:36 — TRACO: circuito marcado atualizado (7 verdes, 7 vermelhas)
 - 18/12 12:34 — TRACO: ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo
-- 18/12 12:10 — TRACO: li por dentro a hierarquia do plano × o Estuda e as ligações 6 e 7 (só leitura); proposta ao dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

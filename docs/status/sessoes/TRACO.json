@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Central mostra sozinha todo estudo (o plantão avisa o começo)",
- "arquivos": [
-  "work/stella/central/estuda.py",
-  "work/stella/central/plantao.py",
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/escola/ao_vivo.py",
-  "work/stella/provas/prova_estuda.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797612300.0397952,
+   "r": "a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova"
+  },
   {
    "t": 1797611297.6815193,
    "r": "esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado"
@@ -44,23 +42,19 @@
   {
    "t": 1797608068.0342171,
    "r": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo"
-  },
-  {
-   "t": 1797606621.0847404,
-   "r": "li por dentro a hierarquia do plano × o Estuda e as ligações 6 e 7 (só leitura); proposta ao dono"
   }
  ],
  "leu": 1797611237.8749137,
  "bateria": {
-  "C": 627729,
+  "C": 649455,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 3865260,
-  "E": 23389,
-  "N": 20.4,
+  "G": 4226174,
+  "E": 24476,
+  "N": 19.5,
   "F": 14,
-  "passos": 332,
+  "passos": 347,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +69,9 @@
    13,
    11,
    4,
-   7
+   7,
+   15
   ],
-  "em": 1797611616.0003242
+  "em": 1797612300.10667
  }
 }
