@@ -330,7 +330,7 @@ def _leu(forca_=None, bate='sim', n='1'):
 _mm.vivo = lambda *a, **k: True
 v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None, 'com CERTEZA: a ficha escolhida responde (como sempre)')
 v(_leu() == 0 and _mm.hesitou() is None, 'a resposta veio SEM as forças (o caminho pelo chat, servidor antigo): vale como antes')
-v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is None and _mm.hesitou() is None and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe (sem par para o Estuda)')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is None and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'SEM certeza e a outra opção era "nenhuma": DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou ("é esta ou nenhuma?") (%s)' % (_mm.hesitou(),))
 v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is None and _mm.hesitou() == (0, 1), 'SEM certeza entre duas fichas: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
 v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is None and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não" dele continua "nenhuma" (não é dúvida)')
 _leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
@@ -340,6 +340,8 @@ A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-ped
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
 _it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: None; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
+_it.hesitou = lambda: (1,)
+v(A.lida('pensei numa só', 'argus') is None and A.hesitou('argus') == [_nm[1]], 'a dúvida de UMA ficha ("é esta ou nenhuma?") também chega ao caso (%s)' % A.hesitou('argus'))
 _it.hesitou = lambda: None
 v(A.lida('outra frase', 'argus') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
 _mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()

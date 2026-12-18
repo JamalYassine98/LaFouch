@@ -235,4 +235,10 @@ _r = estudo.faz(_it, pensa=lambda t: {'certa': 1, 'porque': 'fala do Natal, não
 _A = aprende.fichas(); _fx, _fy = aprende._ficha(_A, _X), aprende._ficha(_A, _Y)
 caso('as 3 concordam: a frase vira jeito da certa e "não é" da outra — a aula volta ao intelecto', _r['estado'] == 'feito' and 'natalzinho chegando' in _fx['nomes'] and 'natalzinho chegando' in (_fy.get('nao_e') or []), _r)
 caso('as aulas da conversa contam (o motivo do estudo do Intelecto) e zeram quando ele estuda', aprende.aulas_pendentes() == _conta + 2 and (aprende.aulas_estudadas() or aprende.aulas_pendentes() == 0))
+# "É ESTA OU NENHUMA?" (dono 18/12): a dúvida de UMA ficha também vira item; o "nenhuma" (0) ensina o "parece mas não é"
+_FD = []; estudo.lista(_FD, [{'id': 'h2', 'robo': 'argus', 'pedido': 'Argus, que calor hoje', 'resposta': 'Pois é, senhor.', 'hesitou': [_X]}])
+_it = next((x for x in _FD if x.get('de') == 'caso:h2:hesitou'), None)
+caso('a dúvida de UMA ficha vira o item "é ela ou nenhuma?" do Estuda', bool(_it) and _it['fichas'] == [_X] and _it['jeito'] == 'que calor hoje' and 'nenhuma' in _it['pergunta'], _FD)
+_r = estudo.faz(_it, pensa=lambda t: {'certa': 0, 'porque': 'fala do tempo, não do Natal'})
+caso('as 3 dizem "nenhuma": a frase vira "parece mas não é" da ficha da dúvida', _r['estado'] == 'feito' and 'que calor hoje' in (aprende._ficha(aprende.fichas(), _X).get('nao_e') or []) and 'que calor hoje' not in aprende._ficha(aprende.fichas(), _X)['nomes'], _r)
 print('\n'.join(casos)); print('prova_estudo: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

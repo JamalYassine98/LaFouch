@@ -90,6 +90,15 @@ P.clear(); ROTEIRO[:] = [{'resposta': 'Certo, senhor: só por escrito.', 'certez
 r = pede_stella.conversa('Argus, prefiro ler, manda em texto', 'Início', ['Início'], [])
 _F = _A.fichas()
 ok('o Claude respondeu "qual": a aula entra NA HORA (jeito da certa, "não é" da outra) e o caso leva a gaveta', 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-por-escrito')['nomes'] and 'prefiro ler, manda em texto' in _A._ficha(_F, 'avisar-com-voz').get('nao_e', []) and r['gaveta'] == 'avisar-por-escrito' and r['hesitou'] is None and any('na hora' in c for c in r['caminho']), (r.get('gaveta'), r['caminho'][-2:]))
+# "É ESTA OU NENHUMA?" (dono 18/12: a criança pergunta ao adulto também quando só pensou em uma; e o "não" do adulto também ensina)
+_A.hesitou = lambda robo, quem='dono': ['avisar-com-voz']
+P.clear(); ROTEIRO[:] = [{'resposta': 'Anotado, senhor.', 'certeza': 0.9, 'qual': 0}]; escada.soma = _soma('Haiku')
+r = pede_stella.conversa('Argus, guarda isso pra depois', 'Início', ['Início'], [])
+ok('a dúvida de UMA ficha vai a quem pensa ("1) …", 0 = nenhuma) e o "não é" do Claude vira aula na hora', 'O SEU INTELECTO FICOU EM DÚVIDA' in P[0] and '1) avisar-com-voz' in P[0] and '2)' not in P[0].split('O SEU INTELECTO')[1]
+   and 'guarda isso pra depois' in _A._ficha(_A.fichas(), 'avisar-com-voz').get('nao_e', []) and r['hesitou'] is None and any('não é nenhuma' in c for c in r['caminho']), (P[0][-300:], r['caminho']))
+P.clear(); ROTEIRO[:] = [{'resposta': 'Falo sim, senhor.', 'certeza': 0.9, 'qual': 1}]; escada.soma = _soma('Haiku')
+r = pede_stella.conversa('Argus, me conta em voz alta', 'Início', ['Início'], [])
+ok('"é esta": a frase vira mais um jeito de dizer a ficha em que ele pensou', 'me conta em voz alta' in _A._ficha(_A.fichas(), 'avisar-com-voz')['nomes'] and r['gaveta'] == 'avisar-com-voz' and r['hesitou'] is None, r['caminho'])
 _A.lida, _A.hesitou, escada.soma = _lida, _hes, soma_mentira
 # JUNTAR O ARGUS, parte 1 (dono 15/12 01:07–01:14): A ESCADA SEGUE A MEMÓRIA — a situação diz o que a resolve: a ferramenta (o código, sem
 # motor), a sessão do Argus (o chama de sempre) ou a conversa (o motor); a dúvida entre situações que SÓ a sessão faz vai à sessão (15/12)

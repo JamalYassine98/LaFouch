@@ -321,8 +321,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
     if duvida:   # A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não
         # aproveitar para atender a dúvida?"): quem responde ao dono diz também qual das duas situações a mensagem é — a aula sai na hora
-        p += ('\n\nO SEU INTELECTO FICOU EM DÚVIDA sobre o que a mensagem pede, entre estas situações:\n%s\nJunto da resposta, ponha "qual": '
-              'o número da situação que a mensagem é (0 se nenhuma das duas). Isso ensina o seu intelecto; não comente na resposta.' % duvida)
+        p += ('\n\nO SEU INTELECTO FICOU EM DÚVIDA sobre o que a mensagem pede. Ele pensou nisto, sem certeza:\n%s\nJunto da resposta, ponha "qual": '
+              'o número da situação que a mensagem é (0 se não é nenhuma). Isso ensina o seu intelecto; não comente na resposta.' % duvida)
     while True:   # B3: o laço das consultas — pensa; pediu consulta (e ainda pode) = consulta e pensa de novo com o que achou
         t_ = time.time(); r = pensa_(p); caminho += r['caminho'] + ['⏱ %.1f s' % (time.time() - t_)]   # o cronômetro de cada motor
         for k in gasto: gasto[k] += (r.get('gasto') or {}).get(k, 0)
@@ -346,7 +346,9 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         if 1 <= k <= len(hesitou):
             gaveta = hesitou[k - 1]; n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), gaveta, [g for g in hesitou if g != gaveta])
             caminho.append('a dúvida do intelecto: %s respondeu "%s" — %d aula(s) na hora' % (r['degrau'], gaveta, n)); hesitou = None   # resolvida: não vai ao Estuda
-        elif k == 0: caminho.append('a dúvida do intelecto: %s disse que não é nenhuma das duas' % r['degrau']); hesitou = None
+        elif k == 0:   # "não é nenhuma" também ensina (18/12): a frase vira "parece mas não é" das fichas da dúvida
+            n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou))
+            caminho.append('a dúvida do intelecto: %s disse que não é nenhuma — %d aula(s) na hora' % (r['degrau'], n)); hesitou = None
     # O GESTO QUE VALE — um lugar só para o "acao" e os passos (dono 14/12: "vem a minha tela" respondia "peço a vez" e o {"faz": "vem"}
     # que o pedido ensina era jogado fora aqui: só toca e vai passavam). tocar (o texto) · ir (a tela) · vir à tela do dono · sair dela
     gesto = lambda x: isinstance(x, dict) and ((x.get('faz') == 'toca' and isinstance(x.get('texto'), str) and x['texto'].strip())

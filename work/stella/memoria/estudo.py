@@ -213,8 +213,9 @@ def lista(fila, casos=None):
                   'Se não tem fonte, era invenção: qual a regra para não repetir?' % (str(f.get('diz'))[:160], f.get('fonte'), pedido[:120]), 'medio', 2, '%s %s' % (pedido, f.get('diz')))
         H = c.get('hesitou') or []
         fr = aprende.sem_nome(c.get('robo'), pedido)
-        if len(H) == 2 and fr:   # A DÚVIDA DO INTELECTO (dono 14/12 23:56): "é a X ou a Y?" — a resposta volta a ele como aula (faz_escolha)
-            entra(c, 'hesitou', 'O dono disse "%s" e eu fiquei em dúvida entre "%s" e "%s". Qual das duas é?' % (fr[:160], H[0], H[1]), 'medio', 2, fr)
+        if H and fr:   # A DÚVIDA DO INTELECTO (dono 14/12 23:56): "é a X ou a Y?" — ou, com uma ficha só, "é a X ou nenhuma?" (18/12) — a resposta volta a ele como aula (faz_escolha)
+            entra(c, 'hesitou', ('O dono disse "%s" e eu fiquei em dúvida entre "%s" e "%s". Qual das duas é?' % (fr[:160], H[0], H[1])) if len(H) > 1
+                  else 'O dono disse "%s" e eu pensei em "%s", sem certeza. É ela ou nenhuma?' % (fr[:160], H[0]), 'medio', 2, fr)
             it = next((x for x in reversed(fila) if x.get('de') == 'caso:%s:hesitou' % c.get('id')), None)
             if it: it.update(tipo='frase', jeito=fr[:120], fichas=list(H))
         if any(n in resp.lower() for n in NAO_SEI):
@@ -389,7 +390,8 @@ def faz_escolha(item, pensa=None):
     """ESTUDA UMA DÚVIDA DO INTELECTO ("é a X ou a Y?" — dono 14/12 23:56–23:58: "quando ele diz dúvida, você atende as dúvidas dele?"; "é
     tudo um só sistema"): o motor que a escada dá ao estudo responde 3 VEZES (a mesma trava do faz: só vale se as 3 escolherem a mesma);
     a resposta volta ao intelecto como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
-    outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma das duas: nada ensina."""
+    outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma delas (0): a frase vira
+    "parece mas não é" das fichas da dúvida (18/12: a resposta do adulto também ensina quando é "não")."""
     import escada, aprende
     opcoes, F = aprende.escolhas(item['fichas'])
     if not opcoes: return {'estado': 'caiu', 'onde_parou': 'uma das fichas da dúvida não existe mais'}
@@ -402,7 +404,9 @@ def faz_escolha(item, pensa=None):
         R.append(j)
     k = int(R[0]['certa'])
     if any(int(x['certa']) != k for x in R[1:]): return {'estado': 'dono', 'onde_parou': 'as 3 respostas não escolheram a mesma: o dono decide'}
-    if not 1 <= k <= len(F): return {'estado': 'feito', 'onde_parou': 'nenhuma das duas (%s)' % (R[0].get('porque') or '')[:120]}
+    if not 1 <= k <= len(F):
+        n = aprende.ensina_gaveta(item['jeito'], None, [f['assunto'] for f in F])
+        return {'estado': 'feito', 'onde_parou': 'nenhuma delas (%s) — %d aula(s) ao intelecto' % ((R[0].get('porque') or '')[:120], n)}
     certa = F[k - 1]['assunto']
     n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa])
     return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao intelecto' % (certa, (R[0].get('porque') or '')[:120], n)}

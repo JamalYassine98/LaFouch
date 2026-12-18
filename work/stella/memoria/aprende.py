@@ -136,7 +136,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if tipo: c['tipo'] = str(tipo)[:20]   # o tipo que o motor disse (pessoas · conta · tela…): o veredito ensina a escada neste tipo (G3)
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
-    if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as duas fichas entre as quais o intelecto hesitou: vira o estudo "é a X ou a Y?" (estudo.lista)
+    if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
@@ -263,11 +263,12 @@ _HESITOU = {}   # robô → as duas fichas entre as quais o intelecto hesitou na
 
 
 def hesitou(robo, quem='dono'):
-    """AS DUAS FICHAS ENTRE AS QUAIS O INTELECTO HESITOU na última frase que ele leu para este robô — a que escolheu sem certeza e a outra mais
-    forte (intelecto.hesitou dá as posições na mesa; quem pôs a mesa, _do_intelecto, sabe que fichas são) — ou None: não houve dúvida, ou a
-    outra opção era "nenhuma". A conversa guarda no caso (caso(hesitou=…)); o Estuda pergunta "é a X ou a Y?" (estudo.lista → faz_escolha)."""
-    F = _HESITOU.get(robo)
-    return list(F) if F and len(F) == 2 and F[0] != F[1] else None
+    """AS FICHAS DA DÚVIDA DO INTELECTO na última frase que ele leu para este robô — a que escolheu sem certeza e, se houve, a outra mais
+    forte (intelecto.hesitou dá as posições na mesa; quem pôs a mesa, _do_intelecto, sabe que fichas são); uma só = "é esta ou nenhuma?"
+    (dono 18/12: a criança pergunta ao adulto também quando só pensou em uma) — ou None: não houve dúvida. A conversa guarda no caso
+    (caso(hesitou=…)); quem pensa responde "qual" na mesma chamada, ou o Estuda pergunta (estudo.lista → faz_escolha)."""
+    F = list(dict.fromkeys(_HESITOU.get(robo) or []))
+    return F[:2] or None
 
 
 def fala_julgada(robo, caso_, v, texto_do_dono):

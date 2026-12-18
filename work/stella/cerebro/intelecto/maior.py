@@ -225,7 +225,7 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
         if c and c[0] < DUVIDA:   # o "sim" sem certeza é DÚVIDA: a memória não responde com esta ficha
             outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
             segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
-            _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else None
+            _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
             _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s com certeza %.2f (a régua: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
             return None
         _ULT['ultima'] = 'o maior leu %s em %.1f s%s ("%s")' % (perto, seg, ' (certeza %.2f)' % c[0] if c else '', str(f.get('interpretacao'))[:80]); return int(n) - 1
@@ -269,7 +269,7 @@ def ultima():
 
 
 def hesitou():
-    """as DUAS candidatas entre as quais ele hesitou na última frase — as posições delas na mesa da gaveta() (a escolhida, a outra mais forte)
-    — ou None: não houve dúvida, ou a outra opção era "nenhuma" (aí a frase só sobe). Quem sabe que fichas são é a memória, que pôs a mesa
-    (memoria/aprende._do_intelecto → aprende.hesitou → o Estuda pergunta "é a X ou a Y?")."""
+    """as candidatas da DÚVIDA dele na última frase — as posições delas na mesa da gaveta(): (a escolhida, a outra mais forte), ou só
+    (a escolhida,) quando a outra opção era "nenhuma" ("é esta ou nenhuma?") — ou None: não houve dúvida. Quem sabe que fichas são é a
+    memória, que pôs a mesa (memoria/aprende._do_intelecto → aprende.hesitou → quem pensa responde "qual" na mesma chamada, ou o Estuda)."""
     return _ULT.get('hesitou')

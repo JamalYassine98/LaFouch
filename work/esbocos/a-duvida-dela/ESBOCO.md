@@ -188,3 +188,13 @@ Ou seja: na conversa ela lê outra coisa, que nunca foi medida.
 - Por onde a junção da colheita roda no PC (quem grava na memória da nuvem): preciso ler antes de implementar a 2a.
 - Quantas fichas de hoje não vieram da colheita (ficam sem o assunto em palavras).
 - Nada disto foi medido nem testado: é esboço.
+
+## IMPLEMENTADO DO ESBOÇO 2 (18/12, depois do "Gostei" do dono) — só as duas primeiras mudanças
+- **Ela pergunta "é esta ou nenhuma?":** `maior.gaveta`/`hesitou` dizem a ficha da dúvida mesmo quando a outra opção era "nenhuma"; `aprende.hesitou`
+  entrega uma ou duas; `pede_stella` leva a pergunta a quem pensa na mesma chamada; `estudo.lista` cria o item com uma ficha.
+- **Ela anota a resposta também quando é "não":** o 0 de quem pensa vira "parece mas não é" da(s) ficha(s) da dúvida (`pede_stella` na hora e
+  `estudo.faz_escolha`), pela mesma `ensina_gaveta` de sempre.
+- Provas: prova_aprende 179/179 · prova_ferramentas 37/37 · prova_estudo 73/73 (5 provas novas, 1 ajustada).
+- **NÃO FEITO (espera o dono):** quem ensina continua a lista fixa (só o Claude; o Groq responde e não ensina) — a escada decidir, com a
+  concordância, é a 3ª mudança; a ficha guardar o assunto em palavras (2a) é a 4ª; o jeito mais parecido (2b) fica para medir.
+- NÃO TESTADO no celular do dono.
