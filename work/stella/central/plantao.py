@@ -482,7 +482,7 @@ def por_motivo(log=print, motivos=None):
 # O INTELECTO MAIOR FICA LIGADO enquanto o plantão vive (dono 16/12 19:15–20:02: "instalar o intelecto maior no lugar do intelecto menor… instala
 # todo ele"; plano work/esbocos/intelecto-maior-no-cerebro, parte 1b): o ligar e o usar são do cérebro (cerebro/intelecto/maior.py) — aqui só
 # se mantém UM de pé, na placa de vídeo (a voz gera no processador desde 16/12: a placa é dele). A conversa e a aula usam esse mesmo. Não liga
-# com o plantão pausado nem com um estudo rodando que não seja o treino do LoRA (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
+# com o plantão pausado nem com um estudo rodando que não seja dos que pedem a placa toda (PLACA_TODA) (a aula que achar a porta vazia liga o dela e desliga ao sair). O plantão que recomeça com
 # código novo acha o mesmo de pé e segue com ele. O maior nasce com os LoRAs que valem (maior.loras); o que está de pé sem um deles é trocado
 # uma vez, com o plantão livre (sem estudo e sem trabalho do Argus) — se voltar sem ele, fica dito e segue.
 # ONDE ELE RODA (dono 17/12 07:20–07:25; os números: maior.INTEIRO/FORA/SILENCIO/PRAZO): com o TREINO de um LoRA rodando e a conversa
@@ -492,11 +492,17 @@ def por_motivo(log=print, motivos=None):
 MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa (o tamanho do que está de pé mora em maior.DE_PE)
 
 
-def treino_do_lora():
-    """o estudo que roda agora é o TREINO de um LoRA (escola/lora.py treina|vigia) ou a NOTA dele (nota: liga um segundo servidor com o LoRA da
-    escola)? Só com eles o maior sai da placa."""
+# OS ESTUDOS QUE PEDEM A PLACA TODA: os que carregam o modelo CHEIO dela na escola (não cabem dois dela na placa: 3.471 + ~3.400 de 8.188 MiB,
+# medido 18/12 — o estudo transborda para a memória comum e leva minutos por leitura). O treino de um LoRA e a nota dele (a nota liga um
+# segundo servidor com o LoRA da escola) e a leitura do estado de dentro dela (dono 18/12 08:02: "Tira o intelecto então e coloca no
+# processador, memória"). O script e o primeiro argumento.
+PLACA_TODA = {'escola/lora.py': ('treina', 'vigia', 'nota'), 'escola/mede_dentro.py': ('estado',)}
+
+
+def estudo_pede_a_placa():
+    """o estudo que roda agora é dos que pedem a placa toda (PLACA_TODA)? Só com eles o maior sai da placa."""
     script, args = E.o_que_roda()
-    return bool(script and script.endswith('escola/lora.py') and args[:1] in (['treina'], ['vigia'], ['nota']))
+    return any(script.endswith(s) and args[:1] and args[0] in A for s, A in PLACA_TODA.items()) if script else False
 
 
 def camadas_do_maior(maior, treinando, usado_ha):
@@ -521,9 +527,9 @@ def maior_de_pe(log=print, cada=15):
             MAIOR['trocou'] = f; diz('troca', 'o Intelecto maior ligado não carrega o LoRA de %s: desligo e ligo com ele' % ', '.join(f))
             _desliga_maior(maior); return False
         if maior.DE_PE['camadas'] is None: maior.DE_PE['camadas'] = maior.camadas()
-        treinando = treino_do_lora(); quer = camadas_do_maior(maior, treinando, maior.usado())
+        treinando = estudo_pede_a_placa(); quer = camadas_do_maior(maior, treinando, maior.usado())
         if maior.DE_PE['camadas'] not in (None, quer) and not (P.pausado() or conversa_em_curso() or (E.rodando() and not treinando)):
-            diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('FORA DA PLACA (o treino do LoRA está rodando e a conversa está calada)' if quer == maior.FORA
+            diz('tamanho %d' % quer, 'o Intelecto maior passa a %s: desligo e ligo nesse tamanho' % ('FORA DA PLACA (um estudo que pede a placa toda está rodando e a conversa está calada)' if quer == maior.FORA
                                                                                               else 'INTEIRO (%s)' % ('a conversa o usou' if treinando else 'o treino acabou')))
             _desliga_maior(maior); return False
         c = sorted(maior.carregados())
@@ -533,7 +539,7 @@ def maior_de_pe(log=print, cada=15):
         if time.time() - MAIOR['desde'] > 240: diz('longe', 'o Intelecto maior: o servidor está de pé há mais de 4 min e o plantão não o alcança na porta %d' % maior.PORTA)
         return False
     if p: diz('caiu', 'o Intelecto maior saiu (código %s): ligo de novo' % p.poll())
-    treinando = treino_do_lora()
+    treinando = estudo_pede_a_placa()
     if P.pausado() or (E.rodando() and not treinando): return False   # com outro estudo rodando não liga (a aula que achar a porta vazia liga o dela); com o treino do LoRA, liga fora da placa
     quer = camadas_do_maior(maior, treinando, maior.usado())
     MAIOR['proc'], _ = maior.liga(camadas=quer); maior.DE_PE['camadas'] = quer; MAIOR['desde'] = time.time()

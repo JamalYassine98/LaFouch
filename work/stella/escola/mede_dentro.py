@@ -107,6 +107,7 @@ def estado(n=None):
     import torch, copy, lora
     from transformers import AutoTokenizer
     L, _g, _ela, R, _np = _todas(); n = int(n) if n else len(L); sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); arq = os.path.join(sai, 'estado.pt')
+    lora.espera_o_maior(diz)   # o plantão tira o maior da placa para este estudo (central/plantao.PLACA_TODA): os dois não cabem juntos
     tok = AutoTokenizer.from_pretrained(lora.GEMMA); pm = lora.carregar(diz); pm.eval(); livro, _forma = maior.aula('situacao')
     def ids_de(i):
         p = tok.apply_chat_template([{'role': 'system', 'content': livro}, {'role': 'user', 'content': L[i]['frase']}], add_generation_prompt=True, tokenize=False)
