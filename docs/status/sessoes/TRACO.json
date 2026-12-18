@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: o caminho da dúvida dela (a certeza lida · a dúvida sobe para quem pensa · a resposta volta como lição)",
- "arquivos": [
-  "work/esbocos/a-duvida-dela/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797597899.2593832,
+   "r": "Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)"
+  },
   {
    "t": 1797597637.8553133,
    "r": "Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram"
@@ -40,23 +42,19 @@
   {
    "t": 1797596576.4113555,
    "r": "Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação"
-  },
-  {
-   "t": 1797596527.176288,
-   "r": "Parou para ouvir o dono explicar a raiz; nada mexido"
   }
  ],
  "leu": 1797597863.2632282,
  "bateria": {
-  "C": 551890,
+  "C": 554851,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3889057,
-  "E": 19786,
-  "N": 28.1,
+  "G": 3928924,
+  "E": 19934,
+  "N": 27.8,
   "F": 13,
-  "passos": 423,
+  "passos": 425,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +73,9 @@
    16,
    12,
    6,
+   2,
    2
   ],
-  "em": 1797597863.8483083
+  "em": 1797597899.3115206
  }
 }

@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: o caminho da dúvida dela (a certeza lida · a dúvida sobe para quem pensa · a resposta volta como lição) | work/esbocos/a-duvida-dela/ESBOCO.md |
 
 ## Fila
 
@@ -385,6 +384,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:44 — TRACO: Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)
 - 18/12 09:40 — TRACO: Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram
 - 18/12 09:39 — TRACO: Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo
 - 18/12 09:38 — TRACO: Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido
@@ -394,7 +394,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:28 — TRACO: Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono
 - 18/12 09:25 — TRACO: Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha
 - 18/12 09:22 — TRACO: Confirmou ao dono a raiz: não existe ficha de quem é o dono; ouvindo a explicação
-- 18/12 09:22 — TRACO: Parou para ouvir o dono explicar a raiz; nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
