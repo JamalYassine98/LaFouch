@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797595371.889566,
+   "r": "Guardou a decisão do dono (quem fala = a porta: site cliente · este app dono · réplica funcionário; biometria contra roubo) e a interpretação a confirmar"
+  },
+  {
    "t": 1797595214.320567,
    "r": "Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797591515.9769561,
    "r": "B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)"
-  },
-  {
-   "t": 1797590826.3922966,
-   "r": "Disse ao dono, de forma simples, qual deu melhor resultado (o juiz lendo o que ela entendeu, por pouco); nada mexido"
   }
  ],
- "leu": 1797595177.043486,
+ "leu": 1797595369.3504553,
  "bateria": {
-  "C": 440432,
+  "C": 444139,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2026548,
-  "E": 14213,
-  "N": 39.0,
+  "G": 2069679,
+  "E": 14398,
+  "N": 38.5,
   "F": 15,
-  "passos": 316,
+  "passos": 319,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +71,6 @@
    8,
    4
   ],
-  "em": 1797595214.359341
+  "em": 1797595371.9310265
  }
 }
