@@ -64,3 +64,17 @@ Sobrou no PC (não apaguei): `aprendizado\licoes.jsonl.novo-12552-20564` (31 MB)
 - **4** (a personalidade no motor que pensa): decisão do dono (quem dá o jeito quando a memória não sabe).
 - **5** pelo silêncio (sem elogio): entra pelo Estuda (13).
 - **6** (a conferência do de cima joga fora a resposta certa) e **7** (a resposta da sessão não vira caso): a estudar por dentro (escada 1–424 e trabalho.py não lidos).
+
+## A LIGAÇÃO 10 — O ESTUDA SEGUE A HIERARQUIA DO PLANO (TRACO 18/12 à tarde; as palavras do dono)
+"mas ela já não tem a hierarquia de plano do claude?" · "Vamos mudar por algo mais flexível" · "essa trava perdeu o sentido" ·
+"Quanto mais a stella estudar, MENOS eu gasto do claude" (sem marca no plano: decisão dele).
+- `escada.SO_PLANO`: o uso 'estudo' paga só pelo plano da semana (livre = estuda; cheio = o degrau é pulado; nunca os créditos nem a reserva).
+- `estudo.aberto()` = `escada.plano_livre()`. `ciclo.passo`: fila + dono parado + placa livre + plano livre.
+- Saíram: `cotas.sobra_estudo`, `resposta_sobra`, `pendencias_do_dono`, `_proximo_ciclo`, DIAS_FINAIS/FOLGA_RITMO/ULTIMO/ESPERA_H, a cota
+  `estudo_claude_usd`, `pendencias()` dos cadernos; `estudo.orcamento_claude`, `gasto_estudo_hoje`, `SEM_SIM`, `tudo`, `pagos`, `gasto_usd`;
+  `ciclo._SOBRA`. (tools/regras-teste.py ainda lista `estudo_claude_usd` nos campos das cotas: é da COFRE, não mexi.)
+- Provas: estudo 72/72 · ciclo 22/22 · cotas 38/38 · plantao 152 com as 2 falhas antigas · aprende 186/186 · cerebro 35/35 · escada 23/23.
+- NÃO visto ao vivo: o Estuda nunca rodou de verdade; no PC ele começa sozinho quando o dono para, a placa está livre e o plano está livre.
+  Parar: "Stella, para os estudos" no chat.
+- Combinado com o dono e AINDA NÃO FEITO: a caixa "SEM SENTIDO · SPAM" na porta dos clientes (no app do dono nada se corta); as 168
+  perguntas "para o dono" e as 19 pendentes (onde aparecem); 11 e 13; 6 e 7 (lidas, o como está acima nos relatórios).

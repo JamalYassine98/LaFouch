@@ -1,4 +1,4 @@
-# PROVA · O CICLO DO CÉREBRO (08/12): a lista nasce dos casos, o Titan confere e pergunta a sobra, o estudo só com a sobra liberada e nunca com o
+# PROVA · O CICLO DO CÉREBRO (08/12): a lista nasce dos casos, o Titan confere, o estudo só pelo plano da semana (18/12) e nunca com o
 # dono ou a placa ocupados; o período não deixa repetir. Sem rede: tudo de mentira.
 import sys as _sys, os as _os; _sys.path[:0] = [_os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), d) for d in ('memoria', 'base')]   # a memória mora em memoria/ (12/12); a base comum em base/ (13/12)
 import os, sys, time, tempfile
@@ -27,7 +27,7 @@ sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = 
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
 _c = aprende.caso('argus', 'Quero lhe apresentar a minha mãe', None, 'Não possuo dados sobre sua mãe.'); aprende._conversa().julgou('argus', _c, 'ruim', 'Você não entendeu')   # o caso mora na conversa (14/12)
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
-FEZ = []; SIM = lambda: ('sim', None, 0)   # o dono liberou a sobra (sem o sim dele a sessão de estudo não roda: é do Claude)
+FEZ = []; import escada; _livre = [True]; escada.plano_livre = lambda *a, **k: _livre[0]   # o plano da semana (de mentira): livre / cheio — o estudo só por ele (18/12)
 fazer = lambda it: FEZ.append((it['area'], estudo.uso(it))) or {'estado': 'feito'}
 # POR MOTIVO, NÃO POR TEMPO (dono 10/12 12:20): a lista nasce quando há caso novo; os livros, quando um livro muda
 LV = tempfile.mkdtemp(); ciclo.LIVROS = LV
@@ -49,37 +49,25 @@ def _quebra(a): raise IOError('sem internet')
 T0 = time.time(); qx = (('x', lambda a: 1, _quebra),); r_e = ciclo.motivos(T0, quais=qx); r_e2 = ciclo.motivos(T0 + 5, quais=qx); r_e2b = ciclo.motivos(T0 + 61, quais=qx); r_e2c = ciclo.motivos(T0 + 61 + 90, quais=qx)
 r_e3 = ciclo.motivos(T0 + 61 + 121, quais=(('x', lambda a: 1, lambda a: {'ok': 1}),))
 caso('a reação falhou (sem internet): avisa, não martela a cada batida, a espera DOBRA e depois se recupera', 'erro' in str(r_e.get('x')) and r_e2 == {} and 'erro' in str(r_e2b.get('x')) and r_e2c == {} and r_e3 == {'x': {'ok': 1}}, (r_e, r_e2, r_e2b, r_e2c, r_e3))
-r = ciclo.passo(NOITE, fazer=fazer, resposta_sobra=SIM)
-caso('com item na fila, a sobra liberada, o dono parado e a placa livre: ela estuda (sem forçar, sem período)', r['agiu'] and FEZ and FEZ[0][0] == 'argus', (r, FEZ))
-FEZ.clear(); r = ciclo.passo(NOITE + 60, fazer=fazer, resposta_sobra=SIM)
+r = ciclo.passo(NOITE, fazer=fazer)
+caso('com item na fila, o plano livre, o dono parado e a placa livre: ela estuda (sem forçar, sem período)', r['agiu'] and FEZ and FEZ[0][0] == 'argus', (r, FEZ))
+FEZ.clear(); r = ciclo.passo(NOITE + 60, fazer=fazer)
 caso('a fila acabou: a volta seguinte não estuda e diz por quê UMA vez', not FEZ and r['agiu'] and 'vazia' in r['estudo'], r)
-r = ciclo.passo(NOITE + 120, fazer=fazer, resposta_sobra=SIM)
+r = ciclo.passo(NOITE + 120, fazer=fazer)
 caso('o mesmo motivo de espera não vai ao registro de novo a cada minuto', not r['agiu'] and not FEZ, r)
 F = estudo.le(); estudo.poe(F, 'argus', 'mais uma', 'medio'); estudo.poe(F, 'argus', 'e outra', 'medio'); estudo.grava(F)
-r = ciclo.passo(NOITE + 180, fazer=fazer, resposta_sobra=SIM); r2 = ciclo.passo(NOITE + 240, fazer=fazer, resposta_sobra=SIM)
+r = ciclo.passo(NOITE + 180, fazer=fazer); r2 = ciclo.passo(NOITE + 240, fazer=fazer)
 caso('chegou item novo: estuda na volta seguinte (não espera 30 min)', r['agiu'] and len(FEZ) >= 2, (r, FEZ))
 estudo.grava([]); F = []; estudo.poe(F, 'argus', 'outra pergunta', 'medio'); estudo.grava(F); FEZ.clear()
-r = ciclo.passo(DIA, fazer=fazer, forca=True)
-caso('sem a sobra liberada (o sim do dono): não estuda, de dia', not FEZ and r['estudo'] == estudo.SEM_SIM, r)
-r = ciclo.passo(NOITE, fazer=fazer, forca=True, resposta_sobra=SIM, dono_ocupado=lambda: True)
+_livre[0] = False; r = ciclo.passo(DIA, fazer=fazer, forca=True); _livre[0] = True
+caso('o plano da semana cheio: não estuda e diz por quê (nunca os créditos pagos)', not FEZ and 'plano da semana' in r['estudo'], r)
+r = ciclo.passo(NOITE, fazer=fazer, forca=True, dono_ocupado=lambda: True)
 caso('o dono usando: espera (a placa e a voz dele primeiro)', not FEZ and 'ocupados' in r['estudo'], r)
-r = ciclo.passo(NOITE, fazer=fazer, forca=True, resposta_sobra=SIM, placa_ocupada=lambda: True)
+r = ciclo.passo(NOITE, fazer=fazer, forca=True, placa_ocupada=lambda: True)
 caso('a placa ocupada (a voz gerando): espera', not FEZ and 'ocupados' in r['estudo'], r)
 estudo.grava([]); F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear()
 r = ciclo.passo(NOITE, fazer=fazer, forca=True)
-caso('de noite SEM o sim do dono: também não estuda (a sessão de estudo é do Claude; o Groq é da conversa)', not FEZ and r['estudo'] == estudo.SEM_SIM, (r, FEZ))
-caso('o motivo de não estudar é o sim do dono', estudo.aberto(NOITE, pagos=0) == (False, estudo.SEM_SIM))
-QUINTA = time.mktime((2026, 12, 10, 15, 0, 0, 0, 0, -1))   # o Max renova no sábado 12/12
-C2 = cotas.CadernoMemoria(); cotas.usar(C2); cotas.poe_plano('max', 12, 10); cotas.gastou_claude(28.0, 'mes', QUINTA)
-F = estudo.le(); estudo.poe(F, 'argus', 'uma para a sobra', 'medio'); estudo.grava(F); FEZ.clear()
-r = ciclo.passo(QUINTA, fazer=fazer, forca=True, resposta_sobra=lambda: ('sim', None, 0))
-caso('de dia, perto da renovação e o dono disse SIM à sobra: estuda', FEZ and r['sobra']['pode'] > 0, (r, FEZ))
-caso('com o sim, o estudo abre só até o que o dono liberou', estudo.aberto(QUINTA, pagos=r['sobra']['pode'])[0], estudo.aberto(QUINTA, pagos=r['sobra']['pode']))
-caso('a resposta da sobra: sem a página no caderno = não respondeu e nunca libera sozinho', cotas.resposta_sobra(QUINTA) == (None, None, 0))
-C2.poe('sobra-' + cotas.periodo('claude_mes_usd', QUINTA), 'dono', 'sim'); C2.poe('sobra-' + cotas.periodo('claude_mes_usd', QUINTA), 'perguntou', QUINTA - 7200)
-caso('a resposta da sobra: o sim do dono e as horas desde a pergunta, lidos do caderno', cotas.resposta_sobra(QUINTA) == ('sim', None, 2.0), cotas.resposta_sobra(QUINTA))
-caso('as pendências do dono: contadas no caderno; sem conseguir ler = 1 (não libera sozinho)', cotas.pendencias_do_dono() == len(C2.pend) and (setattr(C2, 'fora', True) or cotas.pendencias_do_dono() == 1))
-C2.fora = False
+caso('sem pedir licença (18/12: a trava do sim saiu): com o plano livre, o dono parado e a placa livre, ela estuda — o difícil começa um degrau acima', FEZ == [('argus', 'estudo difícil')] and not hasattr(estudo, 'SEM_SIM'), (r, FEZ))
 # O MAPA VIVO (dono 16/12 02:05: "o Argus neste caso não precisa pensar, só roda o programa")
 def _fim(): ciclo._PASSEIO['linha'] and ciclo._PASSEIO['linha'].join(5)
 _fim(); ciclo.caminhos.grava_vivo('899', {'Ajustes': {'passos': [['aba', 4]], 'tocaveis': []}}, 'antes')   # o mapa guardado é de uma versão anterior

@@ -432,6 +432,11 @@ PENSAR = ('Groq',)
 #   estudo difícil  o item que o estudo marcou difícil: começa um degrau acima.
 # (O que o Groq e o Haiku respondem NA CONVERSA já é estudo — o caso fica guardado; isso não passa por aqui.)
 USO = {'conversa': PENSAR, 'dentro': ('Haiku', 'Groq'), 'estudo': ('Haiku', 'Sonnet', 'Opus'), 'estudo difícil': ('Sonnet', 'Opus')}
+SO_PLANO = ('estudo', 'estudo difícil')   # O ESTUDO SÓ PELO PLANO DA SEMANA (dono 18/12: "ela já não tem a hierarquia de plano do claude?" · "quanto mais a stella
+# estudar, MENOS eu gasto do claude"): a sessão de estudo segue a hierarquia até o 1º bolso e para ali — nunca os créditos pagos nem a reserva.
+# A trava antiga (a sobra dos créditos do mês com o "sim" do dono, 07–08/12, de antes da hierarquia) saiu: era uma segunda regra de gasto.
+
+
 def quem_ensina(degrau, qual, pensou=1):
     """A RESPOSTA DESTE DEGRAU À DÚVIDA DO INTELECTO ENSINA? (dono 18/12: "o groq não tem como ensinar nada? Às vezes ele acerta" · "você
     esqueceu que existe a escada inteligente?" — quem decide isto é a escada, num lugar só; até 18/12 era uma lista fixa na conversa).
@@ -449,14 +454,15 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
     do plano; acabaram, só com emergencia=True (a reserva, com teto); sem nenhum dos dois, são pulados. uso = o que este pensamento É
     (USO, acima): é ele que diz os motores; `ordem` é só da própria escada (soma, sobe) e de quem testa um degrau pelo nome."""
     if uso: ordem = USO[uso]
+    so_plano = uso in SO_PLANO
     c = cfg(); caminho = []; ultima = None; g = {'usd': 0.0, 'pedacos': 0}   # g = a CONTA desta pergunta (escada inteligente, peça 4)
     nomes = [d['nome'] for d in c['degraus']]
     fila_ = [d for n in ordem for d in c['degraus'] if d['nome'] == n] if ordem else c['degraus'][nomes.index(de) if de in nomes else 0:]
     if not ordem and not de: fila_ = [d for d in fila_ if d['tipo'] in ('openai', 'anthropic')]   # um degrau antigo que ficou no escada.json do PC (o modelo do PC, tirado em 11/12) não entra na escada
     for d in fila_:   # ordem = os degraus nesta ordem e só eles (os do USO); sem ordem, a escada de sempre
-        b = bolso(emergencia) if d.get('usd_mtok') else None   # o Claude: o plano primeiro, depois os créditos (a hierarquia da Stella)
+        b = (('plano' if plano_livre() else None) if so_plano else bolso(emergencia)) if d.get('usd_mtok') else None   # o Claude: o plano primeiro, depois os créditos (a hierarquia da Stella); o estudo, só o plano
         if d.get('usd_mtok') and not b:
-            caminho.append('%s: pulado (sem o plano, sem os créditos do mês%s, ou sem o caderno das cotas)' % (d['nome'], ' e sem reserva' if emergencia else ''))
+            caminho.append('%s: pulado (%s)' % (d['nome'], 'o estudo só usa o plano da semana, e ele não está livre' if so_plano else 'sem o plano, sem os créditos do mês%s, ou sem o caderno das cotas' % (' e sem reserva' if emergencia else '')))
         elif d['tipo'] == 'openai' and not cotas.pode('groq'):
             caminho.append('%s: pulado (a cota de hoje acabou)' % d['nome'])
         elif doente(d['nome']):
@@ -465,7 +471,7 @@ def pensa(texto, imagens=(), aceita=None, ate=GRATIS, de=None, prazo=None, ordem
             try:
                 try: txt, uso = _pergunta_degrau(d, texto, list(imagens), prazo, b=b)
                 except Pula as e:
-                    if b != 'plano': raise
+                    if b != 'plano' or so_plano: raise
                     b2 = cotas.bolso(0, emergencia)   # o plano não deu (limite ou falha): o MESMO degrau segue pelos créditos
                     if not b2: raise Pula('%s; e sem os créditos do mês' % e)
                     caminho.append('%s: o plano não deu (%s) — segue pelos créditos' % (d['nome'], e)); b = b2

@@ -451,11 +451,10 @@ def estudo_sozinho(log=print, passo=None, cada=60):
     """a cada minuto, se não há uma volta rodando: uma volta do ciclo, numa linha ao lado. passo = a prova troca o ciclo."""
     if time.time() - CICLO['olhou'] < cada or P.pausado('estudo') or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
     CICLO['olhou'] = time.time()
-    sys.path.insert(0, casa.cerebro()); import cotas, dono
+    sys.path.insert(0, casa.cerebro()); import dono
     if passo is None: import ciclo; passo = ciclo.passo
     def volta():
-        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada,
-                       pendencias_do_dono=cotas.pendencias_do_dono, resposta_sobra=cotas.resposta_sobra)
+        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada)
         except Exception as e: r = {'agiu': True, 'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
         if not r.get('agiu'): return
         r = {k: (len(v) if isinstance(v, list) else v) for k, v in r.items()} | {'em': time.strftime('%Y-%m-%d %H:%M:%S')}

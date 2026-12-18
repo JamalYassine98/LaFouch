@@ -509,10 +509,11 @@ class NuvemMentira:
 guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(); aprende.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado')
 cotas.usar(cotas.CadernoMemoria()); cotas.poe_plano('max', 12, 10)
 ciclo.memoria_do_dia = lambda agora=None: 'a prova não resume o dia'
+import escada; escada.plano_livre = lambda *a, **k: True   # o plano da semana (de mentira): livre
 PL.E.placa = lambda: None   # a placa de mentira: livre (a de verdade nunca é lida pela prova)
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); FEZ = []; VIU = {}
 def passo(**k):   # o ciclo DE VERDADE, de noite, com o que o plantão passou; guarda o que o plantão deu
-    VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), pend=k['pendencias_do_dono'](), sobra=k['resposta_sobra']())
+    VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), passou=sorted(k))
     return ciclo.passo(NOITE, fazer=lambda it: FEZ.append(estudo.uso(it)) or {'estado': 'feito'}, forca=True, **k)
 def volta():
     F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear(); VIU.clear(); LOG = []
@@ -537,10 +538,10 @@ print(json.dumps(R, default=str))
     caso('24 dono ocupado também pela memória da casa (o plantão religou: a última fala dele vale)', esp(R24.get('memoria')))
     caso('24 o ciclo respeita a PLACA OCUPADA (voz esperando na caixa)', esp(R24.get('placa_voz')) and R24['placa_voz']['viu']['placa'] is True)
     caso('24 o ciclo respeita a PLACA OCUPADA (o gesto rodando agora)', esp(R24.get('placa_gesto')))
-    caso('24 tudo livre mas SEM o sim do dono à sobra: não estuda (a sessão de estudo é do Claude; o Groq é da conversa)', bool(R24.get('livre')) and not R24['livre']['fez'] and 'sem o sim do dono' in R24['livre']['ciclo'].get('estudo', ''))
+    caso('24 tudo livre e o plano da semana livre: ESTUDA sem pedir licença (18/12: a trava do sim saiu; a sessão de estudo é do Claude, só pelo plano)', bool(R24.get('livre')) and R24['livre']['fez'] == ['estudo difícil'])
     caso('24 a volta vai ao log do plantão e a <caixa>/ciclo.json', bool(R24.get('livre')) and any('ciclo do cérebro' in l for l in R24['livre']['log']) and R24['livre']['ciclo'].get('agiu') is True)
-    caso('24 o plantão passa as funções de verdade (pendências e a resposta da sobra das cotas)', bool(R24.get('livre')) and R24['livre']['viu']['sobra'] == [None, None, 0] and isinstance(R24['livre']['viu']['pend'], int))
-    caso('24 no máximo uma olhada por minuto (o ciclo mesmo age de 30 em 30 min)', R24.get('de_minuto') is True)
+    caso('24 o plantão passa ao ciclo só o dono e a placa (as pendências e a sobra das cotas saíram)', bool(R24.get('livre')) and R24['livre']['viu']['passou'] == ['dono_ocupado', 'placa_ocupada'])
+    caso('24 no máximo uma olhada por minuto', R24.get('de_minuto') is True)
 
 # 30 · ONDE O INTELECTO MAIOR RODA (dono 17/12 07:20–07:25: fora da placa quando ela estuda, volta quando para; antes, 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta
 # treinando" · "treinar o máximo e compactar intelecto"): fora da placa só com o TREINO do LoRA rodando e a conversa calada; a conversa usou → inteiro;

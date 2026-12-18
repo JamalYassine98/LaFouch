@@ -8,7 +8,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 import os, time, datetime
 sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas, estudo   # o estudo da memória mora em memoria/ (13/12)
 
-PERIODO = 30 * 60          # só a pergunta da SOBRA ao Titan é de 30 em 30 min (a regra dela conta horas); o resto roda por MOTIVO (abaixo)
+PERIODO = 30 * 60          # o teto da espera de quem falhou (o passeio, um motivo): tenta de novo no máximo de 30 em 30 min
 RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam
 
 
@@ -33,7 +33,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → o menor lê de novo só as que mudaram (_catalogo);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
-#   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e é a hora (de noite, ou de dia com a sobra).
+#   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e o plano da semana está livre (18/12).
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
 # do dia e da semana, "o dono parou" (olhado de minuto em minuto pelo plantão) e a pergunta da SOBRA (a regra dela conta horas).
 _VISTO = {}      # motivo → a marca do estado já atendido
@@ -202,25 +202,19 @@ def tem_fila():
     except (OSError, ValueError, AttributeError): return True
 
 
-_SOBRA = {'quando': 0.0, 's': None}   # a pergunta da sobra ao Titan: no máximo de PERÍODO em PERÍODO (a regra dela conta horas de espera)
 _DISSE = [None]                       # o último motivo de NÃO estudar que foi ao registro (só vai de novo quando muda)
 
 
-def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, pendencias_do_dono=lambda: 0,
-          resposta_sobra=lambda: (None, None, 0), fazer=None, forca=False):
+def passo(agora=None, dono_ocupado=lambda: False, placa_ocupada=lambda: False, fazer=None, forca=False):
     """O ESTUDO, QUANDO DÁ (o plantão olha de minuto em minuto, uma volta de cada vez): há item na fila, o dono parou, a placa está livre
-    e é a hora — então estuda algumas rodadas e, continuando a dar, a volta seguinte segue dali (sem esperar 30 min entre elas).
+    e o plano da semana está livre (estudo.aberto) — então estuda algumas rodadas e, continuando a dar, a volta seguinte segue dali (sem esperar 30 min entre elas).
     'agiu' = estudou, ou o motivo de não estudar MUDOU (o registro não repete a mesma espera a cada minuto). forca = a prova."""
     agora = agora or time.time(); feito = {'agiu': False}
     def nao(m):
         feito['estudo'] = m; feito['agiu'] = bool(forca) or m != _DISSE[0]; _DISSE[0] = m; return feito
     if dono_ocupado() or placa_ocupada(): return nao('esperando: o dono ou a placa estão ocupados')
     if not tem_fila(): return nao('a fila do estudo está vazia')
-    if forca or _SOBRA['s'] is None or agora - _SOBRA['quando'] >= PERIODO:
-        dono, ultimo, esperou = resposta_sobra()
-        _SOBRA.update(quando=agora, s=cotas.sobra_estudo(agora, pendencias_do_dono(), dono, ultimo, esperou))
-    s = _SOBRA['s']; feito['sobra'] = s
-    if not s.get('pode', 0) > 0: return nao(estudo.SEM_SIM)   # a sessão de estudo é do Claude (11/12: sem Groq, sem o PC): a qualquer hora, mas só com a sobra liberada
-    r = estudo.estuda(fazer or estudo.faz, agora, tudo=False, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS,
-                      pagos=s.get('pode', 0))   # a sessão de estudo é do Claude e só com a sobra que o dono liberou (sem ela, não estuda)
+    pode, motivo = estudo.aberto()
+    if not pode: return nao(motivo)   # a sessão de estudo é do Claude, só pelo plano da semana (18/12): cheio, espera
+    r = estudo.estuda(fazer or estudo.faz, agora, dono_chamou=lambda: dono_ocupado() or placa_ocupada(), rodadas=RODADAS)
     feito['agiu'] = True; feito['estudo'] = r['fim']; _DISSE[0] = None; return feito

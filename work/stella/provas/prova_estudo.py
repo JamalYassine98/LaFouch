@@ -17,9 +17,9 @@ guarda.NUVEM = NuvemMentira(); estudo.PASTA = tempfile.mkdtemp(prefix='estudo_')
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
 T = time.mktime((2026, 12, 2, 12, 0, 0, 0, 0, -1))   # 02/12, ciclo de 12/11 a 12/12: 20 dias passados, 10 faltando
 cotas.gastou_claude(20.0, 'mes', T)                   # o dono usou US$ 20 em 20 dias (US$ 1/dia)
-o = estudo.orcamento_claude(T)
-caso('o Claude do estudo = a sobra (100 − 20 − ritmo 1/dia × 10 × 1,3 − 10 do dono) ÷ 10 dias', abs(o - (100 - 20 - 13 - 10) / 10) < 1e-9, o)
-caso('"usa tudo": a sobra inteira, sem dividir e com o último pedaço', abs(estudo.orcamento_claude(T, tudo=True) - (100 - 20 - 13)) < 1e-9)
+_livre = [True]; escada.plano_livre = lambda *a, **k: _livre[0]   # o plano da semana (de mentira): livre / cheio
+caso('O ESTUDO SÓ PELO PLANO DA SEMANA (18/12): livre = aberto; cheio = fechado, e diz por quê', estudo.aberto() == (True, 'pelo plano da semana') and (_livre.__setitem__(0, False) or estudo.aberto() == (False, 'o plano da semana não está livre')), estudo.aberto())
+_livre[0] = True
 F = []
 estudo.poe(F, 'argus', 'por que respondi "não possuo dados sobre sua mãe"?', 'dificil', 1, 'caso ruim do dono')
 estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?', 'medio', 2)
@@ -27,22 +27,22 @@ estudo.poe(F, 'argus', 'treinar: a tela Ajustes tem o botão Contas?', 'repetiti
 caso('o mesmo item não entra duas vezes', estudo.poe(F, 'titan', 'o câmbio vale o da Lamoneda ou o do banco?') is None and len(F) == 3)
 QUEM = []
 def fazer(it):
-    QUEM.append((it['area'] + ':' + it['dificuldade'], estudo.uso(it))); return {'estado': 'feito', 'gasto_usd': 0.5}
+    QUEM.append((it['area'] + ':' + it['dificuldade'], estudo.uso(it))); return {'estado': 'feito'}
 r = estudo.rodada(F, fazer, T); estudo.rodada(F, fazer, T); estudo.rodada(F, fazer, T)
 caso('um item por rodada, o de maior prioridade primeiro', [q for q, _ in QUEM] == ['argus:dificil', 'titan:medio', 'argus:repetitivo'] and r['rodou'] == F[0]['id'], QUEM)
 caso('o estudo só diz o USO à escada: o difícil = "estudo difícil", o resto = "estudo"', [u for _, u in QUEM] == ['estudo difícil', 'estudo', 'estudo'], QUEM)
 caso('A SESSÃO DE ESTUDO NUNCA USA O GROQ nem o PC (a cota do Groq é a do cliente): os motores do uso são só o Claude',
      all(set(escada.USO[u]) <= {'Haiku', 'Sonnet', 'Opus'} for u in ('estudo', 'estudo difícil')) and escada.USO['estudo difícil'][0] == 'Sonnet', escada.USO)
 caso('o estudo não tem mais faixas nem lista de motores (a escada é a única que escolhe)', not any(hasattr(estudo, n) for n in ('FAIXAS', 'PREFERE', 'DEGRAUS', 'abertas', 'pc_vivo')))
-caso('o gasto do Claude no estudo é contado (3 itens × US$ 0,50)', abs(estudo.gasto_estudo_hoje(T) - 1.5) < 1e-9)
+caso('a trava antiga saiu inteira (a sobra dos créditos do mês e o sim do dono): nem no estudo nem nas cotas', not any(hasattr(estudo, n) for n in ('orcamento_claude', 'gasto_estudo_hoje', 'SEM_SIM')) and not any(hasattr(cotas, n) for n in ('sobra_estudo', 'resposta_sobra', 'pendencias_do_dono')) and 'estudo_claude_usd' not in cotas.TABELA)
 F = []; estudo.poe(F, 'elia', 'o contexto de João 3', 'dificil', 2); QUEM.clear()
-cotas.gastou('estudo_claude_usd', 10, T)   # a parte de hoje do Claude acabou
-pode, motivo = estudo.aberto(T)
+_livre[0] = False   # o plano da semana encheu
+pode, motivo = estudo.aberto()
 r = estudo.rodada(F, fazer, T)
-caso('a parte de hoje do Claude acabou: não estuda, diz por quê e o item fica na fila (não vai ao Groq)', not pode and 'repartida pelos dias' in motivo and not QUEM and r['fechado'] == motivo and F[0]['estado'] == 'fila', (motivo, r))
-AMANHA = T + 86400
+caso('o plano da semana encheu: não estuda, diz por quê e o item fica na fila (não vai ao Groq nem aos créditos)', not pode and 'plano da semana' in motivo and not QUEM and r['fechado'] == motivo and F[0]['estado'] == 'fila', (motivo, r))
+AMANHA = T + 86400; _livre[0] = True   # o plano voltou
 estudo.rodada(F, fazer, AMANHA)
-caso('NADA FICA PRESO: no dia seguinte a parte do Claude voltou e o item estuda', [q for q, _ in QUEM] == ['elia:dificil'], QUEM)
+caso('NADA FICA PRESO: o plano voltou e o item estuda', [q for q, _ in QUEM] == ['elia:dificil'], QUEM)
 # o motor fecha no meio do item: volta à fila sem contar tentativa; o exame reprova: volta mais difícil; 3 vezes: fica para o dono
 F = []; it = estudo.poe(F, 'lulinet', 'o prazo de entrega para Encarnación', 'repetitivo', 2)
 estudo.rodada(F, lambda i: {'estado': 'pulou', 'onde_parou': 'achei a tabela de prazos'}, AMANHA)
@@ -59,16 +59,15 @@ caso('o rodízio: o Titan (que não estudou) vai antes do Argus (que acabou de e
 F = []; estudo.poe(F, 'argus', 'x', 'medio')
 r = estudo.rodada(F, fazer, AMANHA, dono_chamou=lambda: True)
 caso('o dono chamou: o estudo para na hora e nada roda', not r['rodou'] and F[0]['estado'] == 'fila')
-caso('sem o sim do dono à sobra (pagos = 0): não estuda, e o motivo é o sim', estudo.aberto(AMANHA, pagos=0) == (False, estudo.SEM_SIM))
-cotas.poe_plano('pro', 12, 10)
-caso('plano sem créditos do mês: o Claude não estuda (a reserva NUNCA estuda)', not estudo.aberto(AMANHA)[0])
+_livre[0] = False; _bolso = escada.bolso; _pagou = []; escada.bolso = lambda *a, **k: (_pagou.append(1), 'mes')[1]; _r = escada.pensa('{}', uso='estudo'); escada.bolso = _bolso; _livre[0] = True
+caso('na ESCADA o estudo paga só pelo plano: cheio, todo degrau é pulado e os créditos do mês nem são consultados (a reserva nunca)', _r['resposta'] is None and not _pagou and _r['caminho'] and all('o estudo só usa o plano da semana' in c for c in _r['caminho']), _r['caminho'])
 # estuda() inteiro: guarda a fila na nuvem a cada rodada e diz por que parou
 cotas.poe_plano('max', 12, 10); estudo.grava([]); F = estudo.le(); estudo.poe(F, 'argus', 'a', 'medio'); estudo.poe(F, 'titan', 'b', 'repetitivo'); estudo.grava(F)
 r = estudo.estuda(fazer, AMANHA + 86400)
 caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a fila acabou' and all(x['estado'] == 'feito' for x in guarda.NUVEM.d[('stellaAprendizado', 'estudo')]), r['fim'])
-F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); cotas.poe_plano('pro', 12, 10)
-r = estudo.estuda(fazer, AMANHA + 86400)
-caso('não pode estudar: para, guarda o item na fila e diz o porquê', r['fim'].startswith('o estudo não pode agora') and 'créditos do mês' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
+F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); _livre[0] = False
+r = estudo.estuda(fazer, AMANHA + 86400); _livre[0] = True
+caso('não pode estudar (o plano cheio): para, guarda o item na fila e diz o porquê', r['fim'].startswith('o estudo não pode agora') and 'plano da semana' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
 cotas.poe_plano('max', 12, 10)
 # P1 · a lista nasce sozinha dos casos (o print da mãe, 08/12 19:50)
 import aprende

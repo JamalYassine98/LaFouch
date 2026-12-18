@@ -9,14 +9,13 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # O ESTUDO DA MEMÓRIA mora na
 #     estudo só diz o USO — 'estudo', ou 'estudo difícil' para o item difícil (escada.USO) — e não tem mais faixas nem lista de motores.
 #     O que o Groq e o Haiku respondem NA CONVERSA já é estudo (o caso guardado: lista(), abaixo); a sessão de estudo é outra coisa.
 #   · UM ITEM POR VEZ, o de maior prioridade; no empate, o RODÍZIO DAS ÁREAS (a que estudou há mais tempo vai primeiro).
-#   · O CLAUDE REPARTIDO PELOS DIAS: o estudo só usa a SOBRA dos créditos do mês (o que o dono ainda deve usar fica guardado, pelo ritmo
-#     do ciclo, com folga; o último pedaço é dele), dividida pelos dias até renovar — não acaba na segunda e deixa a semana sem estudo.
-#     O dono mandou "usa tudo": a sobra inteira, sem dividir. A reserva NUNCA estuda. E só estuda com o SIM dele à sobra (pagos).
+#   · SÓ PELO PLANO DA SEMANA (dono 18/12): o estudo segue a hierarquia da escada e para no 1º bolso (escada.SO_PLANO) — o plano livre,
+#     estuda; cheio, espera. Nunca os créditos pagos nem a reserva. (Até 18/12: a sobra dos créditos do mês com o "sim" do dono, que não
+#     tinha onde ser dado — nunca rodou.)
 #   · O DONO CHAMOU: para na hora (o item volta à fila, guardando onde parou).
 #   · A LIÇÃO SÓ ENTRA SE A PROVA DA ÁREA NÃO PIORAR (quem faz o item devolve 'feito' só depois do exame; 'caiu' = volta mais difícil).
-# O plano do dono (a semana do Claude Code) estuda pelas SESSÕES DO PC (central/trabalho.py: o plano primeiro, depois os créditos) — não por aqui.
-import os, re, json, time, datetime, zlib
-sys.path.insert(0, casa.cerebro()); import cotas
+import os, re, json, time, zlib
+sys.path.insert(0, casa.cerebro())
 SOBE = {'repetitivo': 'medio', 'medio': 'dificil', 'dificil': 'dificil'}   # caiu no exame: na próxima vez, mais cabeça
 DIFICULDADES = tuple(SOBE)
 TENTATIVAS = 3
@@ -91,38 +90,11 @@ def mudou(assunto, nota=''):
     return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
 
 
-# ---- o CLAUDE no estudo: a sobra do mês repartida pelos dias -------------------------------------------------------------------------
-def orcamento_claude(agora=None, tudo=False):
-    """US$ do Claude que o ESTUDO pode usar HOJE: a sobra dos créditos do mês (sem o que o dono ainda deve usar pelo ritmo, com folga,
-    e sem o último pedaço dele), dividida pelos dias até renovar. tudo=True (o dono mandou "usa tudo"): a sobra inteira, sem dividir."""
-    p = cotas.plano(agora); lim = p['credito_mes']
-    if not lim or not cotas.pode('claude_mes_usd', 0, agora): return 0.0
-    hoje = datetime.datetime.utcfromtimestamp(agora or time.time()).date()
-    ini = datetime.date.fromisoformat(cotas._ciclo(agora, p['dia'])); fim = cotas._proximo_ciclo(agora, p['dia'])
-    faltam, passaram = max((fim - hoje).days, 1), max((hoje - ini).days, 1)
-    try: usado = cotas._cad().le(cotas.periodo('claude_mes_usd', agora)).get('claude_mes_usd', 0)
-    except IOError: return 0.0
-    livre = lim - usado - usado / passaram * faltam * cotas.FOLGA_RITMO
-    if tudo: return max(livre, 0.0)
-    return max(livre - lim * cotas.ULTIMO, 0.0) / faltam
-
-
-def gasto_estudo_hoje(agora=None):
-    try: return cotas._cad().le(cotas.periodo('estudo_claude_usd', agora)).get('estudo_claude_usd', 0)
-    except IOError: return None
-
-
 # ---- a sessão de estudo pode rodar AGORA? (perguntado de novo a cada item; nada fica decidido) --------------------------------------
-SEM_SIM = 'sem o sim do dono (os pagos só estudam com a sobra que ele liberou)'
-def aberto(agora=None, tudo=False, pagos=None):
-    """→ (True, quanto há para hoje) | (False, por que não). pagos = os US$ do Claude que o dono LIBEROU para o estudo (cotas.sobra_estudo
-    'pode'; 0 = sem o sim dele — os pagos NUNCA estudam sem o sim, dono 07–08/12); None = quem chama já decidiu (as provas)."""
-    if pagos is not None and pagos <= 0: return False, SEM_SIM
-    orc, gasto = orcamento_claude(agora, tudo), gasto_estudo_hoje(agora)
-    if pagos: orc = min(orc, pagos)
-    if gasto is None: return False, 'sem o caderno das cotas'
-    if orc <= gasto: return False, 'o Claude do estudo de hoje acabou (sobra do mês repartida pelos dias)' if orc else 'sem sobra dos créditos do mês'
-    return True, 'US$ %.2f para hoje' % (orc - gasto)
+def aberto():
+    """→ (True, por onde) | (False, por que não): o estudo usa só o PLANO DA SEMANA — livre, estuda; cheio, espera (escada.plano_livre)."""
+    sys.path.insert(0, casa.cerebro()); import escada
+    return (True, 'pelo plano da semana') if escada.plano_livre() else (False, 'o plano da semana não está livre')
 
 
 def uso(item):
@@ -138,11 +110,11 @@ def escolhe(fila):
     return min((x for x in fila if x['estado'] == 'fila'), key=lambda x: (x['prioridade'], ult.get(x['area'], 0), x['id']), default=None)
 
 
-def rodada(fila, fazer, agora=None, tudo=False, dono_chamou=lambda: False, pagos=None):
-    """UMA rodada = um item. fazer(item) → {'estado': 'feito' | 'caiu' | 'pulou' | 'dono', 'onde_parou': …, 'gasto_usd': …}.
+def rodada(fila, fazer, agora=None, dono_chamou=lambda: False):
+    """UMA rodada = um item. fazer(item) → {'estado': 'feito' | 'caiu' | 'pulou' | 'dono', 'onde_parou': …}.
     Volta {'rodou': o id do item (ou None), 'fechado': por que não rodou (ou None)}."""
     if dono_chamou(): return {'rodou': None, 'fechado': 'o dono chamou — o estudo para na hora'}
-    pode, motivo = aberto(agora, tudo, pagos)
+    pode, motivo = aberto()
     if not pode: return {'rodou': None, 'fechado': motivo}
     it = escolhe(fila)
     if not it: return {'rodou': None, 'fechado': None}
@@ -150,7 +122,6 @@ def rodada(fila, fazer, agora=None, tudo=False, dono_chamou=lambda: False, pagos
     try: r = fazer(it) or {'estado': 'pulou'}
     except Exception as e: r = {'estado': 'pulou', 'onde_parou': 'erro: %s' % str(e)[:120]}
     it['onde_parou'] = r.get('onde_parou', it.get('onde_parou'))
-    if r.get('gasto_usd'): cotas.gastou('estudo_claude_usd', r['gasto_usd'], agora)
     if r['estado'] in ('feito', 'dono'): it['estado'] = r['estado']; it['quando'] = agora or time.time()   # 'dono' = bate com uma lição dele: ele decide
     elif r['estado'] == 'caiu':   # a lição piorou a prova: volta com mais cabeça; 3 vezes = fica para o dono olhar
         it['tentativas'] += 1; it['dificuldade'] = SOBE[it['dificuldade']]; it['quando'] = agora or time.time()
@@ -159,12 +130,12 @@ def rodada(fila, fazer, agora=None, tudo=False, dono_chamou=lambda: False, pagos
     return {'rodou': it['id'], 'fechado': None}
 
 
-def estuda(fazer, agora=None, tudo=False, dono_chamou=lambda: False, rodadas=1000, pagos=None):
+def estuda(fazer, agora=None, dono_chamou=lambda: False, rodadas=1000):
     """estuda até acabar a fila ou até não poder (aí diz por quê) — guardando a fila a cada rodada."""
     fila = le()
     for _ in range(rodadas):
         if not any(x['estado'] == 'fila' for x in fila): grava(fila); return {'fim': 'a fila acabou', 'fila': fila}
-        r = rodada(fila, fazer, agora, tudo, dono_chamou, pagos); grava(fila)
+        r = rodada(fila, fazer, agora, dono_chamou); grava(fila)
         if r['fechado']: return {'fim': r['fechado'] if dono_chamou() else 'o estudo não pode agora: ' + r['fechado'], 'fila': fila}
     return {'fim': 'o teto de rodadas', 'fila': fila}
 
@@ -271,33 +242,27 @@ def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 
 
 def faz(item, pensa=None, exame=None, fontes_=None):
-    """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou', 'gasto_usd'}."""
+    """estuda UM item. Volta {'estado': 'feito' | 'caiu' | 'pulou', 'licao', 'onde_parou'}."""
     import escada, aprende
     if item.get('tipo') == 'frase': return faz_escolha(item, pensa) if item.get('jeito') and item.get('fichas') else faz_frase(item, pensa)
     F = (fontes_ or fontes)(item)
     if not F: return {'estado': 'caiu', 'onde_parou': 'nenhuma fonte de dentro responde'}
     pergunta = item['pergunta'] + (' (ATENÇÃO — isto MUDOU, o que valia antes não vale mais: %s)' % item['mudou'] if item.get('mudou') else '')
     texto = PERGUNTA_ESTUDO % (item['area'], pergunta, '\n---\n'.join(F))
-    try: antes = cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0)
-    except IOError: antes = None
     pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
     R = []
     for _ in range(VEZES):
         r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
         if not j: return {'estado': 'pulou', 'onde_parou': 'o motor não respondeu (%s)' % ' | '.join((r or {}).get('caminho', [])[-2:]) if isinstance(r, dict) else ''}
         R.append(j)
-    gasto = 0.0
-    if antes is not None:
-        try: gasto = max(cotas._cad().le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - antes, 0.0)
-        except IOError: pass
     juntas = ' '.join(_normal(f) for f in F)
     # AS 3 CONCORDAM = DIZEM A MESMA COISA (o molde 1b, dono 12/12 05:32 "Sim"): pela medida das palavras em comum (mesma_coisa), não letra
     # por letra — 108 de 109 itens caíam aqui porque um motor que escreve livre não repete a frase. A trava continua; só para de exigir o impossível.
     if not all((x.get('licao') or '').strip() for x in R) or not all(mesma_coisa(R[0]['licao'], x['licao']) for x in R[1:]):
-        return {'estado': 'caiu', 'onde_parou': 'as 3 respostas não disseram a mesma coisa', 'gasto_usd': gasto}
+        return {'estado': 'caiu', 'onde_parou': 'as 3 respostas não disseram a mesma coisa'}
     trecho = _normal(R[0].get('trecho'))
     if not trecho or trecho not in juntas:              # o trecho citado não existe nas fontes: inventou
-        return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes', 'gasto_usd': gasto}
+        return {'estado': 'caiu', 'onde_parou': 'o trecho citado não está nas fontes'}
     licao = R[0]['licao'].strip()[:300]
     toca = [a for a in (R[0].get('toca') or []) if isinstance(a, str) and a in AREAS and a != item['area']][:3]   # outra área só se TOCA
     nova = {'robo': item['area'], 'toca': toca, 'texto': licao, 'de': 'stella', 'estado': 'pendente', 'fonte': R[0]['trecho'][:300],
@@ -307,17 +272,17 @@ def faz(item, pensa=None, exame=None, fontes_=None):
     L = aprende._le('licoes.jsonl')
     velha = parecida(L, item['area'], licao)
     if velha and velha.get('de') == 'dono':
-        return {'estado': 'dono', 'onde_parou': 'parece com uma lição do dono ("%s") — ela manda; o dono decide' % velha['texto'][:80], 'gasto_usd': gasto}
+        return {'estado': 'dono', 'onde_parou': 'parece com uma lição do dono ("%s") — ela manda; o dono decide' % velha['texto'][:80]}
     if velha:
         j = pen(JUNTA % (velha['texto'], velha.get('fonte', ''), licao, R[0]['trecho']))
         j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
-        if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida', 'gasto_usd': gasto}
+        if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida'}
         nova['texto'] = j['licao'].strip()[:300]; nova['aprimora'] = velha['texto']; nova['fonte'] = (velha.get('fonte', '') + ' | ' + nova['fonte'])[:500]
     ex = exame or exame_area
     areas = [item['area']] + toca
     antes_n = {a: ex(a) for a in areas}
     if all(v is None for v in antes_n.values()):        # nenhuma área tocada tem prova: fica pendente para o dono olhar de manhã
-        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova', 'gasto_usd': gasto}
+        aprende._grava('licoes.jsonl', L + [nova]); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova'}
     nova['estado'] = 'provada'
     if velha: velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
     aprende._grava('licoes.jsonl', L + [nova])
@@ -328,8 +293,8 @@ def faz(item, pensa=None, exame=None, fontes_=None):
         for l in L2:
             if velha and l.get('texto') == velha['texto'] and l.get('estado') == 'aprimorada': l['estado'] = l.pop('estado_antes', 'provada')
         aprende._grava('licoes.jsonl', L2)
-        return {'estado': 'caiu', 'onde_parou': 'a prova piorou em %s' % ', '.join('%s (%s → %s)' % (a, antes_n[a], depois_n[a]) for a in piorou), 'gasto_usd': gasto}
-    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n), 'gasto_usd': gasto}
+        return {'estado': 'caiu', 'onde_parou': 'a prova piorou em %s' % ', '.join('%s (%s → %s)' % (a, antes_n[a], depois_n[a]) for a in piorou)}
+    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n)}
 
 
 # ---- O MOLDE 1c–1d · a FRASE estudada e a COLHEITA NA MEMÓRIA (dono 12/12 05:32 "Sim"; a memória: 12/12, "colocar a colheita na memória
