@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797590312.7365308,
+   "r": "Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido"
+  },
+  {
    "t": 1797589671.803577,
    "r": "Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797584021.3257585,
    "r": "Boletim do juiz entregue ao dono na conversa (os mesmos números de 05:48); nada mexido"
-  },
-  {
-   "t": 1797583739.4008737,
-   "r": "Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2"
   }
  ],
- "leu": 1797589808.8842647,
+ "leu": 1797590310.016322,
  "bateria": {
-  "C": 265354,
+  "C": 268079,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 261178,
-  "E": 5459,
-  "N": 101.7,
+  "G": 277912,
+  "E": 5595,
+  "N": 99.2,
   "F": 13,
-  "passos": 137,
+  "passos": 140,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +64,6 @@
    20,
    10
   ],
-  "em": 1797589671.8252318
+  "em": 1797590312.7560422
  }
 }

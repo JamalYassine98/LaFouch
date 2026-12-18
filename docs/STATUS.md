@@ -382,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 07:38 — TRACO: Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido
 - 18/12 07:27 — TRACO: Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono
 - 18/12 06:42 — TRACO: As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono
 - 18/12 06:30 — TRACO: Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido
@@ -391,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 06:18 — TRACO: Estudo do comportamento do juiz (só leitura): tudo ou nada, apoia-se na palavra em comum, ordena bem (93% em 1º) e dá nota mal; a prova é toda em português e quase sem ficha nova. Espera o dono
 - 18/12 06:13 — TRACO: Por que o juiz derruba: 16 das 17 são falas novas e indiretas; achado: 330 das 1.000 da prova repetem falas das lições — em fala nova o ganho é 578 → 595 de 670. Espera o dono
 - 18/12 05:53 — TRACO: Boletim do juiz entregue ao dono na conversa (os mesmos números de 05:48); nada mexido
-- 18/12 05:48 — TRACO: Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
