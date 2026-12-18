@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | ligações soltas parte 1: sai a reescrita do Groq (2) e a reclamação pelo caso (8) | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py |
 
 ## Fila
 
