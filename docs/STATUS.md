@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudar a memória por inteiro antes de propor (problema Um do print) — só leitura | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 08:47 — TRACO: Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir
 - 18/12 08:44 — TRACO: Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher
 - 18/12 08:39 — TRACO: O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono
 - 18/12 08:29 — TRACO: O print: os três problemas do dono conferidos no código e no registro do PC (só leitura). O estudo do B segue (2.250 de 3.000). Espera o dono
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 07:38 — TRACO: Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido
 - 18/12 07:27 — TRACO: Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono
 - 18/12 06:42 — TRACO: As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono
-- 18/12 06:30 — TRACO: Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

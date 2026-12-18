@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar a memória por inteiro antes de propor (problema Um do print) — só leitura",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797594424.9852567,
+   "r": "Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir"
+  },
   {
    "t": 1797594242.4699378,
    "r": "Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher"
@@ -40,23 +42,19 @@
   {
    "t": 1797586922.0427563,
    "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
-  },
-  {
-   "t": 1797586222.4385872,
-   "r": "Respondeu ao dono as vantagens e desvantagens de A (juiz lê o que ela entendeu) e B (o topo que aprende em cima do próprio Intelecto); nada mexido"
   }
  ],
  "leu": 1797594312.0053985,
  "bateria": {
-  "C": 374919,
+  "C": 410289,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1288996,
-  "E": 10937,
-  "N": 50.7,
+  "G": 1578690,
+  "E": 12706,
+  "N": 43.7,
   "F": 16,
-  "passos": 259,
+  "passos": 283,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,8 +66,9 @@
    28,
    31,
    8,
-   9
+   9,
+   24
   ],
-  "em": 1797594312.4645762
+  "em": 1797594425.0194767
  }
 }
