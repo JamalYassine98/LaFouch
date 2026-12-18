@@ -382,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 09:20 — TRACO: O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono
 - 18/12 09:18 — TRACO: Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono
 - 18/12 09:13 — TRACO: Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido
 - 18/12 09:10 — TRACO: Conserto por dentro: o dono nunca recebe ficha de cliente (casa.ve, um lugar só) + a trava (prova_aprende 170/170). Falta a prova no PC e no celular do dono
@@ -391,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 08:52 — TRACO: Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono
 - 18/12 08:47 — TRACO: Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir
 - 18/12 08:44 — TRACO: Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher
-- 18/12 08:39 — TRACO: O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

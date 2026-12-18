@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797596420.6989522,
+   "r": "O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono"
+  },
+  {
    "t": 1797596291.964607,
    "r": "Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797594242.4699378,
    "r": "Problema Um: o princípio do dono guardado e cinco propostas entregues (acesso × tratamento). Espera o dono escolher"
-  },
-  {
-   "t": 1797593970.911614,
-   "r": "O B medido (o topo em cima do estado dela: fala nova 578 → 598, empata com o juiz de fora; ela voltou à placa) e o problema Um do print elaborado (a regra 'para quem' simétrica). Espera o dono"
   }
  ],
- "leu": 1797596105.182107,
+ "leu": 1797596418.2562366,
  "bateria": {
-  "C": 497952,
+  "C": 510524,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2750873,
-  "E": 17089,
-  "N": 32.5,
+  "G": 2873504,
+  "E": 17717,
+  "N": 31.3,
   "F": 15,
-  "passos": 362,
+  "passos": 369,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +73,6 @@
    16,
    12
   ],
-  "em": 1797596292.0101645
+  "em": 1797596420.7480757
  }
 }
