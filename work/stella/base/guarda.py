@@ -306,6 +306,6 @@ def muda(col, doc, arq, mudanca, vezes=6):
 
 
 def acrescenta(col, doc, arq, *linhas):
-    """põe linhas no fim (uma ou várias, numa gravação só), lendo e gravando sob a mesma trava (ler, somar e gravar em dois passos perdia a
-    linha do outro)."""
-    with _TRAVA: grava(col, doc, arq, le(col, doc, arq) + list(linhas))
+    """põe linhas no fim (uma ou várias, numa gravação só), pela vez (muda): ler, somar e gravar em dois passos perdia a linha do outro —
+    do outro programa também, e não só da outra linha deste (até 18/12 a trava era só de dentro do programa)."""
+    return muda(col, doc, arq, lambda L: L + list(linhas))

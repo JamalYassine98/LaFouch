@@ -36,7 +36,7 @@ def _muda(nome, mudanca):
     import guarda; return guarda.muda('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), mudanca)
 
 
-def _soma(nome, x): _grava(nome, _le(nome) + [x])
+def _soma(nome, x): _muda(nome, lambda L: L + [x])   # pela vez: a linha de outro que entrou no meio não se perde
 
 
 # LER A FRASE é do INTELECTO (cerebro/intelecto — dono 12/12: "você pode fazer, esta livre"; as abreviações, o plural, o sem-acento, o erro de uma

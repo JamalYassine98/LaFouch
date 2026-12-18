@@ -61,3 +61,8 @@ Fica a A. Ainda é elaboração (ele pediu "SOMENTE ELABORAR"): implementar espe
   `mudou`): são leituras e gravações de milésimos, a janela é pequena, mas existem — passam para o `muda` aos poucos, começando pelos da fila.
   Sem internet, dois programas do PC ainda podem brigar na cópia. Se a vez falha no meio de um caderno de várias páginas, ele pode ficar
   com uma página de cada (raro; a ver).
+- **Sem função repetida (aviso do dono 18/12 20:5x):** `guarda.acrescenta` (pôr linhas no fim) já fazia "ler + somar + gravar" com a trava de
+  dentro do programa — passou a ser o `muda` (uma mudança: somar no fim); `aprende._soma` idem. Ficou UMA porta de mudar o caderno.
+- **A conferência na nuvem de verdade:** a página de rascunho deu 403 — as regras da nuvem só aceitam os cadernos da memória (casos, licoes,
+  assuntos, estudo, placar, saude, mapa). Refeita para regravar o MESMO conteúdo no caderno "casos" (parado desde 14/12), com a hora
+  velha e depois com a certa. **Consequência para a folha:** um caderno novo para ela pede mudar as regras da nuvem — é da COFRE, não da TRACO.
