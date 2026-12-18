@@ -152,8 +152,17 @@ Conserto por dentro: nenhuma tela muda. Nada implementado. Os dois pontos trabal
 - `estudo.lista`: exige duas e pergunta "entre X e Y" → com uma, pergunta "é a X ou nenhuma?" (o `ESCOLHA` já aceita 0).
 - `pede_stella` (a frase ao motor e a aula): hoje o 0 não ensina nada → com 0, a frase vira "parece mas não é" daquela ficha (`ensina_gaveta(nao=…)`,
   a aula que o veredito "você entendeu errado" já dá).
-**Decisão do dono (não é minha):** hoje só o Claude ensina; o Groq responde e não ensina (`escada.USO['estudo']`), e a conversa simples começa no
-Groq. Para a dúvida sempre encontrar "o adulto que ensina", a frase em dúvida teria de começar no Haiku (gasta o plano). Fica como está, ou muda?
+**QUEM ENSINA: a ESCADA INTELIGENTE decide — não uma lista fixa** (corrigido em 18/12: o dono lembrou que a escada existe e que o Groq às vezes
+acerta; a minha pergunta "a dúvida começa no Haiku?" estava errada — só a escada escolhe o motor, regra dele de 11/12).
+- Hoje, em `pede_stella`, só ensina quem está numa lista fixa (`escada.USO['estudo']`: Haiku, Sonnet, Opus). O Groq nunca ensina, acerte ou não.
+- A escada JÁ sabe quando o Groq é de confiança: tem o placar por TIPO de resposta (`escada.placar`), alimentado pela conferência do Claude numa
+  amostra das respostas do Groq (`_audita`) e pelo veredito do dono (`anota_dono`); o tipo em que o Groq erra com certeza é "arriscado" e sobe
+  sozinho para o Claude conferir (`arriscado`).
+- A proposta, na ideia que já existe: a resposta à dúvida é mais um TIPO do placar da escada. O Groq ensina quando o placar desse tipo diz que
+  ele acerta; enquanto não há experiência (ou se o tipo ficar arriscado), o Claude confere — e aí quem ensina é o Claude. A lista fixa sai;
+  a pergunta "este degrau pode ensinar este tipo?" fica na escada, num lugar só.
+- A decidir com o dono: no começo, o Claude confere TODAS as respostas do Groq às dúvidas, ou só a amostra de sempre (10%)? Todas = a escada
+  aprende depressa e gasta mais do plano; a amostra = barato e lento (10 conferências pedem ~100 dúvidas).
 
 ## PONTO 2 — ela lê na conversa o que aprendeu a ler na escola (o achado dos fios)
 **A ideia que já existe, e se perdeu no caminho:** o livro dela diz que cada candidata tem "um número, um nome e o ASSUNTO EM PALAVRAS".
