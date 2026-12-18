@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "vídeo só da proposta do quadro (uma tela)",
+ "arquivos": [
+  "work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-no-mesmo-ritmo-so-a-proposta.mp4"
+ ],
  "ultimas": [
   {
    "t": 1797613086.49996,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797612456.801644,
  "bateria": {
-  "C": 709822,
+  "C": 716863,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 5366916,
-  "E": 27494,
-  "N": 17.4,
-  "F": 14,
-  "passos": 391,
+  "G": 5478064,
+  "E": 27846,
+  "N": 17.1,
+  "F": 13,
+  "passos": 395,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +74,9 @@
    7,
    15,
    5,
-   21
+   21,
+   0
   ],
-  "em": 1797613086.579095
+  "em": 1797613121.3450255
  }
 }

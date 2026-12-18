@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | vídeo só da proposta do quadro (uma tela) | work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-no-mesmo-ritmo-so-a-proposta.mp4 |
 
 ## Fila
 
