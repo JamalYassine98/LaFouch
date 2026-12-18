@@ -54,3 +54,16 @@ As três dúvidas "entre duas" de hoje eram de grupos DIFERENTES da biblioteca (
 ## A ordem que eu faria (cada passo com medida; nada na conversa até passar)
 1. Medir o item 1 (só leitura). 2. Escrever a aula 02 e medir na escola com as lições de hoje (item 2). 3. O juiz por ficha (item 3).
 4. Só então a conversa.
+
+## A AULA 02 EM RASCUNHO, MEDIDA NA ESCOLA (18/12 17:13–17:30, no PC; aula_02.py; pedidos traco-1218-aula02-300 e -duplas)
+O rascunho (aula-02-rascunho.json, feito pelo aula_02.py a partir da aula 01) troca só o que obrigava a escolher UMA: o começo, as regras 3, 4, 6
+e 16, o pedido e o formulário (a conferência "a mais próxima + o assunto em comum + bate" vira uma LISTA de até 3, uma por assunto da fala).
+Medido no Intelecto que estava de pé (só leitura; nada mudou na conversa):
+- **As 300 da prova guardada (uma ficha certa ou nenhuma):** aula 01 = 260 · **aula 02 = 265**. Das 196 com ficha: só a certa 185 (a 01: 184) ·
+  nenhuma 8 · outra 3. Das 104 sem nenhuma: disse nenhuma 80 (a 01: 76) · forçou 24 (a 01: 28). **Marcou mais de uma: 0 vezes** (não marca
+  demais quando o assunto é um só). Consertou 12, estragou 7. 1,7 s por pergunta (sem o pedido do estado).
+- **100 falas com DOIS assuntos (certas por construção: a fala de duas perguntas juntas, a ficha certa da 2ª na lista da 1ª):** marcou as DUAS
+  87 · só uma 13 · nenhuma 0 · marcou alguma que não era 3 (ao menos 1 destas é defeito da construção: a lista já tinha outra ficha do mesmo
+  assunto). 2,5 s por fala.
+- NÃO medido: o juiz com a lista (a nota por ficha); as 14 fichas da conversa; falas reais do dono com dois assuntos (as 100 são coladas com
+  "E outra coisa:"); o espanhol à parte; a aula 01 nas mesmas 100 duplas (para dizer quantas ela perdia).
