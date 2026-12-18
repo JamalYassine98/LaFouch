@@ -84,3 +84,16 @@ d) O tempo a mais por frase na conversa de verdade (medido à parte: 0,7 s).
 - **A escola** do juiz: `escola/juiz.py` (`le` = lê o que ela pensa, pela MESMA leitura da conversa; `treina [entrega]` = ensina, mede nas 300
   guardadas, a trava, e entrega). O juiz à parte (bge) e as medidas que levaram a este foram para `work/obsoletos/` (cópia: ramo
   backup-2026-12-18-antes-juiz-no-intelecto).
+
+## MEDIDO E ENTREGUE (18/12 15:43–15:52, no PC)
+- **Com a certeza dentro do juiz** (pedido traco-1218-juiz-mede): os MESMOS números do juiz sem ela — nas lições 1.819 de 2.000; nas 300 guardadas
+  ela pura 260 → **com o juiz 280** (derrubou 1 certa, consertou 21 erradas); a régua 0,42. A certeza entrou e o juiz quase não a usa (o peso dela
+  é 0,0098, igual à média dos outros 2.560): o estado de dentro já diz o que a certeza diria. Não piorou nem melhorou; ficou um lugar só.
+- **Entregue ao cérebro** (traco-1218-juiz-entrega): `D:\LaFouch\Stella\cerebro\maior\juiz.json`; a 1ª nota lida de volta = a da escola (0,9800).
+- **O plantão religou o Intelecto da conversa** entregando o estado (15:48:54), sozinho, com ninguém a usá-lo.
+- **Na conversa** (traco-1218-juiz-confere, 15 frases pelo caminho da conversa, 14 fichas na mesa, só leitura): o juiz dá nota em todas as
+  escolhas; 2 viraram dúvida — "gracias, eso era todo" (o juiz 0,04; a certeza dela 0,51: a dúvida de antes NÃO pegava) e "tá mas e o negócio
+  lá de ontem" (o juiz 0,40; a certeza dela 1,00). **O que ele NÃO pegou:** "quem sou eu?" → ela leu "quem-e-o-robo" e o juiz deu 0,99.
+- **O tempo por frase:** antes 1,5–2,1 s (o registro da ponte); agora 2,6–2,8 s (a do meio 2,8 s): ~1 s a mais, o pedido do estado.
+- NÃO medido: uma prova com as 14 fichas da conversa e gabarito; o espanhol com gabarito (só 3 frases olhadas); o juiz foi ensinado com 6 fichas
+  por pergunta. Não visto na conversa real do dono (só nesta conferência).
