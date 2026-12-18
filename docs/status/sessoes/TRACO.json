@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: quem fala e quem é o dono num lugar só, lido pelos três passos da conversa",
+ "arquivos": [
+  "work/esbocos/quem-fala/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797597268.2805822,
@@ -44,17 +46,17 @@
    "r": "Explicou ao dono o que é a ficha 'ensinar a programar' (a que respondeu no print); nada mexido"
   }
  ],
- "leu": 1797597265.2939622,
+ "leu": 1797597312.793186,
  "bateria": {
-  "C": 531752,
+  "C": 532552,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3364724,
-  "E": 18779,
-  "N": 29.6,
+  "G": 3421170,
+  "E": 18819,
+  "N": 29.5,
   "F": 14,
-  "passos": 396,
+  "passos": 399,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +76,6 @@
    12,
    6
   ],
-  "em": 1797597268.3301768
+  "em": 1797597313.3456688
  }
 }

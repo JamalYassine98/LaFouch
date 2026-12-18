@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: quem fala e quem é o dono num lugar só, lido pelos três passos da conversa | work/esbocos/quem-fala/ESBOCO.md |
 
 ## Fila
 
