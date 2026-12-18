@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797597488.8111665,
+   "r": "Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido"
+  },
+  {
    "t": 1797597355.420124,
    "r": "Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797596420.6989522,
    "r": "O print 'quem eu sou?' estudado (só leitura): ela inverteu a pergunta, escolheu a ficha errada e o Argus não tem de onde saber quem é o dono. Elaborando com o dono"
-  },
-  {
-   "t": 1797596291.964607,
-   "r": "Saiu o 'Argus, aprova / Argus, recusa' da lição do erro (prova_aprende 169/169, com trava). Falta: recolocar a resposta de cliente na memória da nuvem e a prova no celular do dono"
   }
  ],
- "leu": 1797597312.793186,
+ "leu": 1797597486.2203522,
  "bateria": {
-  "C": 535610,
+  "C": 545446,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3459113,
-  "E": 18972,
-  "N": 29.3,
+  "G": 3574800,
+  "E": 19463,
+  "N": 28.5,
   "F": 13,
-  "passos": 401,
+  "passos": 407,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +75,6 @@
    6,
    2
   ],
-  "em": 1797597355.467768
+  "em": 1797597488.8667824
  }
 }
