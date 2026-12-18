@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar todos os fios dos dois pontos (a pergunta 'esta ficha ou nenhuma' e os jeitos que ela lê), antes do esboço — só leitura",
+ "arquivos": [
+  "work/esbocos/a-duvida-dela/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797600512.3127851,
@@ -44,17 +46,17 @@
    "r": "Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele"
   }
  ],
- "leu": 1797600457.2038243,
+ "leu": 1797600642.3520374,
  "bateria": {
-  "C": 662430,
+  "C": 665498,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 5830541,
-  "E": 25313,
-  "N": 21.9,
+  "G": 5906887,
+  "E": 25466,
+  "N": 21.8,
   "F": 12,
-  "passos": 508,
+  "passos": 511,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +82,6 @@
    12,
    8
   ],
-  "em": 1797600512.3748686
+  "em": 1797600643.0305483
  }
 }

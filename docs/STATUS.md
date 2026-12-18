@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar todos os fios dos dois pontos (a pergunta 'esta ficha ou nenhuma' e os jeitos que ela lê), antes do esboço — só leitura | work/esbocos/a-duvida-dela/ESBOCO.md |
 
 ## Fila
 
