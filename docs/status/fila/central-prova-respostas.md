@@ -1,2 +1,2 @@
-IMPLEMENTAR — APROVADO pelo dono 18/12 13:59 (v740 no Teste, a fazer)
-o quadro da Central escreve a resposta dela no mesmo ritmo da pergunta (work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora: mudanca-quadro-no-mesmo-ritmo.patch sobre a v739)
+v741 publicado no Teste (18/12) — falta o celular do dono
+v740: o quadro escreve a resposta no mesmo ritmo · v741: a Central não trava ao voltar do segundo plano (ramo app/atualiza-ao-vivo 1a5bc149e)
