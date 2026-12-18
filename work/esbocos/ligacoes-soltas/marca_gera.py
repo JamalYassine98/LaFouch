@@ -7,7 +7,7 @@ CIRC = os.path.join(A, '..', 'sessoes-potenciadas', 'circuito.png')
 TOPO = 2546                      # onde começa "o cérebro da Stella, um sistema" no circuito (3600 × 4712)
 F = lambda n, b=True: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if b else ''), n)
 VERM, BRANCO, FUNDO, CINZA, VERDE = (255, 82, 82), (255, 255, 255), (13, 16, 22), (170, 178, 195), (46, 160, 100)
-FEITO = {1, 2, 3, 8, 9, 14}   # consertadas no código em 18/12 (provas; falta ver ao vivo) — as outras esperam o dono (gasto, tela) ou a parte seguinte
+FEITO = {1, 2, 3, 8, 9, 10, 14}   # consertadas no código em 18/12 (provas; falta ver ao vivo) — as outras esperam o dono (gasto, tela) ou a parte seguinte
 # (número, x, y na parte de baixo em metade do tamanho, grave?, o texto da legenda)
 M = [(1, 1012, 242, 0, 'A dúvida nem sempre sobe: as palavras soltas ainda escolhem a ficha.'),
      (2, 776, 560, 1, 'A resposta certa passa pelo Groq antes de sair: 29 reescritas.'),
