@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | implementar a 3ª mudança: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou; discordou, o Claude desempata) | work/stella/cerebro/escada.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -385,6 +384,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 10:58 — TRACO: Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono
 - 18/12 10:56 — TRACO: Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono
 - 18/12 10:34 — TRACO: Esboço 2 corrigido: quem ensina a dúvida é decidido pela escada inteligente (o placar por tipo), não por lista fixa. Espera o dono
 - 18/12 10:31 — TRACO: Esboço 2 pronto — esperando o dono: o último elo (a pergunta 'esta ficha ou nenhuma' + ela ler na conversa o que aprendeu a ler na escola)
@@ -394,7 +394,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 09:46 — TRACO: Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono
 - 18/12 09:44 — TRACO: Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)
 - 18/12 09:40 — TRACO: Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram
-- 18/12 09:39 — TRACO: Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

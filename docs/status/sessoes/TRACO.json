@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "implementar a 3ª mudança: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou; discordou, o Claude desempata)",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797602306.1729448,
+   "r": "Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono"
+  },
   {
    "t": 1797602173.4380076,
    "r": "Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797597637.8553133,
    "r": "Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram"
-  },
-  {
-   "t": 1797597559.3147197,
-   "r": "Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo"
   }
  ],
  "leu": 1797602229.7380354,
  "bateria": {
-  "C": 711702,
+  "C": 721802,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6790159,
-  "E": 27776,
-  "N": 20.0,
-  "F": 12,
-  "passos": 544,
+  "G": 6874422,
+  "E": 28281,
+  "N": 19.6,
+  "F": 11,
+  "passos": 547,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,8 +80,9 @@
    12,
    8,
    8,
-   6
+   6,
+   3
   ],
-  "em": 1797602230.2944803
+  "em": 1797602306.2404072
  }
 }
