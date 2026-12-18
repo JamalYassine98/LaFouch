@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o juiz dentro do Intelecto: a dúvida e a certeza vão para dentro dele (ordem do dono 18/12 15:5x)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/intelecto/juiz.py",
-  "work/stella/escola/juiz.py",
-  "work/stella/escola/mede_dentro.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797619962.3357847,
+   "r": "o juiz dentro do Intelecto: código (juiz.py no cérebro e na escola, maior, plantão), medido (280/300, igual com a certeza dentro), entregue ao cérebro do PC, o plantão religou o maior entregando o estado, conferido em 15 frases (2 dúvidas; +1 s por frase)"
+  },
   {
    "t": 1797618559.5935647,
    "r": "topo da conversa medido (300 guardadas: pura 260 · +dúvida 273 · +topo 280 · os dois 275; trava passou; fica na escola); os 170 'para o dono' tirados do Estuda (4.683 → 4.513, cópia no PC); não-brigar: dono escolheu A"
@@ -44,29 +42,26 @@
   {
    "t": 1797613086.49996,
    "r": "esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono"
-  },
-  {
-   "t": 1797612569.1018732,
-   "r": "esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia"
   }
  ],
  "leu": 1797618894.7364314,
  "bateria": {
-  "C": 250094,
+  "C": 301501,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 178380,
-  "E": 5599,
-  "N": 75.6,
-  "F": 10,
-  "passos": 95,
+  "G": 465144,
+  "E": 8170,
+  "N": 51.8,
+  "F": 20,
+  "passos": 135,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    20,
-   1
+   1,
+   40
   ],
-  "em": 1797619022.0744038
+  "em": 1797619962.3629014
  }
 }
