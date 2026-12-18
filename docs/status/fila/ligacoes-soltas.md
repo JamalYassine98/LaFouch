@@ -1,2 +1,2 @@
-estudo pronto — esperando o dono
-fluxograma das 14 ligações soltas do cérebro (a ida funciona, a volta está cortada): work/esbocos/ligacoes-soltas
+FAZENDO — 6 de 14 consertadas (1·2·3·8·9·14); o Estuda (10–13) espera o dono (gasto e tela)
+as ligações soltas do cérebro: work/esbocos/ligacoes-soltas (ESTUDO.md: feito e o que falta)
