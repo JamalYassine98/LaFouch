@@ -1,8 +1,8 @@
 {
  "nome": "TRACO",
- "agora": "IMPLEMENTAR v740: o quadro da Central escreve a resposta no mesmo ritmo (app, ramo app/atualiza-ao-vivo) + o treino conta o nome do livro",
+ "agora": "v741: a Central não trava ao voltar do segundo plano (o vídeo e o canal ao vivo voltam)",
  "arquivos": [
-  "work/stella/escola/mede_dentro.py"
+  "docs/FALTA-APROVAR-15-11.md"
  ],
  "ultimas": [
   {
@@ -48,15 +48,15 @@
  ],
  "leu": 1797613223.5392313,
  "bateria": {
-  "C": 732053,
+  "C": 762669,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 6014419,
-  "E": 28606,
-  "N": 16.7,
+  "G": 6923840,
+  "E": 30136,
+  "N": 15.8,
   "F": 12,
-  "passos": 414,
+  "passos": 445,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +79,6 @@
    0,
    2
   ],
-  "em": 1797613308.156461
+  "em": 1797614454.8044996
  }
 }
