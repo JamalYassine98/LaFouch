@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fechar a colheita, item 1: dois gravando a mesma memória — pela vez (A, escolhido pelo dono)",
- "arquivos": [
-  "work/stella/base/guarda.py",
-  "work/stella/memoria/estudo.py",
-  "work/esbocos/nao-brigar/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797638145.3182354,
+   "r": "a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)"
+  },
   {
    "t": 1797635804.544445,
    "r": "resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)"
@@ -42,23 +42,19 @@
   {
    "t": 1797631714.5946515,
    "r": "a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso"
-  },
-  {
-   "t": 1797630986.9742513,
-   "r": "análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC"
   }
  ],
  "leu": 1797638021.390967,
  "bateria": {
-  "C": 676430,
+  "C": 708697,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 6551926,
-  "E": 26916,
-  "N": 15.7,
+  "G": 7196005,
+  "E": 28529,
+  "N": 14.8,
   "F": 12,
-  "passos": 465,
+  "passos": 488,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +75,9 @@
    6,
    6,
    12,
-   0
+   0,
+   23
   ],
-  "em": 1797637627.7459912
+  "em": 1797638145.3920348
  }
 }
