@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797609064.7297935,
+   "r": "elaborando com o dono (só conversa): o maior aprender pelo juiz; a memória sem briga entre quem grava"
+  },
+  {
    "t": 1797608626.0439353,
    "r": "estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797603690.8256476,
    "r": "estudo (só leitura) do 'jeito do Argus': as 29 reescritas do Groq, as originais continuam guardadas; proposta ao dono, esperando a palavra dele"
-  },
-  {
-   "t": 1797603189.960605,
-   "r": "Tirar o LoRA, parte 1 feita: a conversa não tem mais LoRA (conferido no PC às 11:13: 'puro, sem LoRA'); backup no ramo backup-2026-12-18-antes-tirar-lora; a parte 2 (a escola) espera o dono"
   }
  ],
- "leu": 1797607220.1844478,
+ "leu": 1797609018.2547228,
  "bateria": {
-  "C": 489216,
+  "C": 497864,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 1662032,
-  "E": 16464,
-  "N": 29.0,
+  "G": 1880871,
+  "E": 16896,
+  "N": 28.2,
   "F": 18,
-  "passos": 222,
+  "passos": 235,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +66,6 @@
    0,
    0
   ],
-  "em": 1797608626.0934844
+  "em": 1797609064.786715
  }
 }
