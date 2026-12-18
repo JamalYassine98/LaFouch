@@ -280,7 +280,7 @@
 - **modular-ultimas-unidades** — achado 28/11 08:04 — entra no plano de modularização
 - **modularizacao** — APROVADO como caminho 27/11 10:40 — começa amanhã pelo P0 (com o dono); nada de implementar hoje
 - **motores-semp-titan** — decidido 28/11 20:59: Groq grátis (volume) no lugar da Meta; Claude cérebro; Haiku reserva
-- **nao-brigar** — esboço pronto — esperando o dono
+- **nao-brigar** — ESCOLHIDO A pelo dono 18/12 15:27 — só elaboração, falta medir e o 'implementar'
 - **nomes-mesa** — esboço pronto — esperando o dono
 - **notif-lida-ao-abrir** — IMPLEMENTAR (APP) — aprovado pelo dono 02/12 15:24 (opção 1) — conserto do '12' do sino na v642: montável work/esbocos/notif-lida-ao-abrir/ (prova: 11 × 11; Câmbio 1·0·1); retrato já em 11; depois a rápida e a v642 só no Teste (com a autorização do dono)
 - **o ESTUDO no novo molde + o super estudo** — esboço pronto — esperando o dono (work/esbocos/stella-estudo/ESBOCO.md, a última parte)

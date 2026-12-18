@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-dois gravando a mesma memória: A (pela vez, com o carimbo que já existe) ou B (cada linha um documento) — work/esbocos/nao-brigar/ESBOCO.md
+ESCOLHIDO A pelo dono 18/12 15:27 — só elaboração, falta medir e o 'implementar'
+dois gravando a mesma memória: pela vez, com o carimbo que já existe — work/esbocos/nao-brigar/ESBOCO.md
