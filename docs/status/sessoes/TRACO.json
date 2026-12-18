@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar como o app e a nuvem sabem hoje quem é o dono (identidade segura) — só leitura",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797594736.1125305,
+   "r": "Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono"
+  },
   {
    "t": 1797594424.9852567,
    "r": "Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir"
@@ -40,23 +42,19 @@
   {
    "t": 1797589671.803577,
    "r": "Teste pequeno do B (só leitura, 4 min): a certeza dela sai do servidor e já separa parte do forçar (125 → 131 em 150, sem treino; o juiz de fora: 137); o estado de dentro não sai do jeito que ela está ligada. Espera o dono"
-  },
-  {
-   "t": 1797586922.0427563,
-   "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
   }
  ],
  "leu": 1797594686.4619024,
  "bateria": {
-  "C": 419198,
+  "C": 433014,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1762783,
-  "E": 13151,
-  "N": 42.2,
+  "G": 1871469,
+  "E": 13842,
+  "N": 40.1,
   "F": 16,
-  "passos": 297,
+  "passos": 305,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +67,9 @@
    31,
    8,
    9,
-   24
+   24,
+   8
   ],
-  "em": 1797594686.9160576
+  "em": 1797594736.1486523
  }
 }
