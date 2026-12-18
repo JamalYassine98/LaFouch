@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-quem liga o estudo conta à Central sozinho (estuda.comeca e o Estuda), sem cada programa lembrar: work/esbocos/central-conta-sozinha
+FEITO 18/12 (a Central mostra todo estudo sozinha) — falta ver no celular do dono
+quem liga o estudo conta à Central: work/esbocos/central-conta-sozinha
