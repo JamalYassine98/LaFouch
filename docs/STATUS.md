@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | v741: a Central não trava ao voltar do segundo plano (o vídeo e o canal ao vivo voltam) | docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
@@ -392,6 +391,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 14:24 — TRACO: v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro
 - 18/12 14:00 — TRACO: aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740
 - 18/12 13:59 — TRACO: vídeo da proposta do quadro refeito: só a tela do celular
 - 18/12 13:58 — TRACO: vídeo só da proposta do quadro enviado ao dono
@@ -401,7 +401,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 13:28 — TRACO: esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado
 - 18/12 13:26 — TRACO: o treino do topo religado contando à Central (pedido traco-1218-topo-2; retomou das 100 já lidas)
 - 18/12 13:17 — TRACO: juiz por dentro: o treino do topo está rodando no PC (pedido traco-1218-topo, ~2,5 h); o ensaio com 12 rodou inteiro
-- 18/12 13:07 — TRACO: juiz por dentro: medidas 1 e 2 no PC deram SIM; o Estuda rodou pela 1ª vez às 12:56 (1 feito, 2 ao dono)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
