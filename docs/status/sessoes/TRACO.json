@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "problema Um: como o 'quem fala' é provado hoje (a segurança) — só leitura",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797594424.9852567,
@@ -44,17 +46,17 @@
    "r": "As duas: a prova do A medida (o juiz lendo o que ela entendeu ajuda pouco: fala nova 595 → 602 de 670) e o estudo do código para o B (falta um teste pequeno no PC). Espera o dono"
   }
  ],
- "leu": 1797594312.0053985,
+ "leu": 1797594621.6096296,
  "bateria": {
-  "C": 410289,
+  "C": 419143,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1578690,
-  "E": 12706,
-  "N": 43.7,
+  "G": 1683224,
+  "E": 13148,
+  "N": 42.2,
   "F": 16,
-  "passos": 283,
+  "passos": 291,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +71,6 @@
    9,
    24
   ],
-  "em": 1797594425.0194767
+  "em": 1797594622.119328
  }
 }

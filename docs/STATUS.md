@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | problema Um: como o 'quem fala' é provado hoje (a segurança) — só leitura | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
