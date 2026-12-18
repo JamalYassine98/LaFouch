@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | juiz passo 1 do dono: mais voltas, todas as lições, a régua (só escola) | work/stella/escola/juiz.py, work/stella/memoria/planos/argus.md |
 
 ## Fila
 
@@ -383,6 +382,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 05:48 — TRACO: Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2
 - 18/12 05:21 — TRACO: Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido.
 - 18/12 05:13 — TRACO: Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono
 - 17/12 21:53 — TRACO: LoRA: treino parado (dono: tira o lora). Juiz pronto medido nas 1.000: sem treino não ajuda (425 × 425; sozinho 376); falta o passo 2 (treinar o juiz) e tirar o LoRA do código
@@ -392,7 +392,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 17/12 20:06 — TRACO: Parte 3: medido o sentido pela companhia — não funcionou do jeito proposto; recomendação guardada, esperando o dono
 - 17/12 19:55 — TRACO: Biblioteca de palavras, parte 3: esboço das famílias (o dicionário aberto que já existe cobre 75%) — esperando o dono
 - 17/12 19:52 — TRACO: Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas
-- 17/12 19:46 — TRACO: Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

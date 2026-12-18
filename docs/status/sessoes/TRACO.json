@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juiz passo 1 do dono: mais voltas, todas as lições, a régua (só escola)",
- "arquivos": [
-  "work/stella/escola/juiz.py",
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797583739.4008737,
+   "r": "Juiz com TODAS as 2.000 lições e 5 voltas (23 min no PC), medido nas 1.000 nunca vistas: pura 860 → pura + juiz confere 900 (as duas réguas). Só na escola; espera o dono para o passo 2"
+  },
   {
    "t": 1797582092.1640344,
    "r": "Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido."
@@ -41,26 +42,24 @@
   {
    "t": 1797547964.2645247,
    "r": "Colheita: 12 assuntos gêmeos juntados (9.640 → 9.613, com backup); a escola não cobra mais uma situação contra a outra quando a frase serve às duas"
-  },
-  {
-   "t": 1797547598.1309242,
-   "r": "Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono"
   }
  ],
  "leu": 1797582174.438224,
  "bateria": {
-  "C": 156179,
+  "C": 173174,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 37,
+  "G": 11911,
+  "E": 850,
+  "N": 653.1,
+  "F": 19,
+  "passos": 56,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797582264.1330965
+  "tarefas": [
+   19
+  ],
+  "em": 1797583739.4129708
  }
 }
