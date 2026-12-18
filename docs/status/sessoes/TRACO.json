@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço em vídeo: o quadro com a resposta dela e ela escrevendo (app real v739)",
- "arquivos": [
-  "work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-resposta-18-12.mp4"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797613086.49996,
+   "r": "esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono"
+  },
   {
    "t": 1797612569.1018732,
    "r": "esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia"
@@ -40,23 +42,19 @@
   {
    "t": 1797608626.0439353,
    "r": "estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado"
-  },
-  {
-   "t": 1797608163.0928366,
-   "r": "circuito marcado atualizado (7 verdes, 7 vermelhas)"
   }
  ],
  "leu": 1797612456.801644,
  "bateria": {
-  "C": 673144,
+  "C": 709822,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 4806136,
-  "E": 25660,
-  "N": 18.6,
+  "G": 5366916,
+  "E": 27494,
+  "N": 17.4,
   "F": 14,
-  "passos": 370,
+  "passos": 391,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    4,
    7,
    15,
-   5
+   5,
+   21
   ],
-  "em": 1797612785.39979
+  "em": 1797613086.579095
  }
 }

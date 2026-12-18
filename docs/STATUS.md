@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço em vídeo: o quadro com a resposta dela e ela escrevendo (app real v739) | work/esbocos/mapa-unico/stella-estudando/o-que-ela-faz-agora/quadro-resposta-18-12.mp4 |
 
 ## Fila
 
@@ -392,6 +391,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 13:58 — TRACO: esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono
 - 18/12 13:49 — TRACO: esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia
 - 18/12 13:45 — TRACO: a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova
 - 18/12 13:28 — TRACO: esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado
@@ -401,7 +401,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 13:00 — TRACO: esboço do juiz por dentro (B) na conversa; nada implementado
 - 18/12 12:51 — TRACO: elaborando com o dono (só conversa): o maior aprender pelo juiz; a memória sem briga entre quem grava
 - 18/12 12:43 — TRACO: estudo 2 do cérebro guardado (work/esbocos/ligacoes-soltas/ESTUDO-2.md); nada mudado
-- 18/12 12:36 — TRACO: circuito marcado atualizado (7 verdes, 7 vermelhas)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
