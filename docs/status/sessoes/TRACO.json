@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "APROVADO: o quadro escreve a resposta no mesmo ritmo — guardar no mapa, na lista viva e na Fila da APP",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1797613156.2913294,
@@ -44,17 +47,17 @@
    "r": "esboço do juiz por dentro (B) na conversa; nada implementado"
   }
  ],
- "leu": 1797612456.801644,
+ "leu": 1797613223.5392313,
  "bateria": {
-  "C": 719250,
+  "C": 720871,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 5589904,
-  "E": 27965,
-  "N": 17.1,
+  "G": 5674034,
+  "E": 28046,
+  "N": 17.0,
   "F": 13,
-  "passos": 399,
+  "passos": 402,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +79,6 @@
    0,
    0
   ],
-  "em": 1797613156.367512
+  "em": 1797613224.0908852
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | APROVADO: o quadro escreve a resposta no mesmo ritmo — guardar no mapa, na lista viva e na Fila da APP | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
