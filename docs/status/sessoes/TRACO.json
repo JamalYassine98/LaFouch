@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo 2 do cérebro: fonte, mãos, visão, ouvido, voz, escola, central e o resto da memória",
+ "arquivos": [
+  "work/esbocos/ligacoes-soltas/ESTUDO-2.md"
+ ],
  "ultimas": [
   {
    "t": 1797608163.0928366,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797607220.1844478,
  "bateria": {
-  "C": 462255,
+  "C": 489216,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 1507460,
-  "E": 15116,
-  "N": 31.6,
-  "F": 21,
-  "passos": 212,
+  "G": 1662032,
+  "E": 16464,
+  "N": 29.0,
+  "F": 18,
+  "passos": 222,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,8 +65,9 @@
    0,
    66,
    27,
+   0,
    0
   ],
-  "em": 1797608163.1379924
+  "em": 1797608623.4862797
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo 2 do cérebro: fonte, mãos, visão, ouvido, voz, escola, central e o resto da memória | work/esbocos/ligacoes-soltas/ESTUDO-2.md |
 
 ## Fila
 
