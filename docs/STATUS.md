@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | resultado do topo + decisão A do não-brigar | work/esbocos/juiz-por-dentro/ESBOCO.md, work/esbocos/nao-brigar/ESBOCO.md |
 
 ## Fila
 

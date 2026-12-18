@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "resultado do topo + decisão A do não-brigar",
+ "arquivos": [
+  "work/esbocos/juiz-por-dentro/ESBOCO.md",
+  "work/esbocos/nao-brigar/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797617446.4554982,
@@ -44,22 +47,22 @@
    "r": "a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova"
   }
  ],
- "leu": 1797616954.6582067,
+ "leu": 1797618455.3161333,
  "bateria": {
-  "C": 171047,
+  "C": 182880,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 19621,
-  "E": 1647,
-  "N": 257.2,
+  "G": 43660,
+  "E": 2239,
+  "N": 189.2,
   "F": 20,
-  "passos": 43,
+  "passos": 56,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    20
   ],
-  "em": 1797617446.4655392
+  "em": 1797618549.4920971
  }
 }
