@@ -1,0 +1,56 @@
+# "Quais fichas funcionam, e usar elas" — esboço da TRACO, 18/12 (NADA implementado)
+
+## As palavras do dono (18/12, depois de ver o juiz derrubar uma certa)
+"se tiver mais e mais fichas vai ter mais e mais divisões similares a essa" · "Nenhuma resolve a raiz" (às duas ideias de remendo: marcar
+fichas vizinhas, juntar fichas) · "O que resolveria é justamente quais fichas funcionam e usar elas".
+
+## O caso (registro do PC, 18/12 15:57:13)
+"Ta ficando esperto ein, que orgulho de você" → ela escolheu `orgulho-do-robo` (certa); o juiz deu 0,40 (a régua 0,42; a certeza dela 0,70);
+a outra que ela pesou: `brincar-que-robo-e-esperto` (também certa). Virou dúvida, subiu, o Haiku respondeu. As duas fichas serviam.
+As três dúvidas "entre duas" de hoje eram de grupos DIFERENTES da biblioteca (orgulho × esperto · as duas da surpresa · agradecer × só isso).
+
+## A raiz (lida no código e no livro)
+- O livro da aula `situacao` (escola/intelecto/base/situacao/01-qual-e-a-situacao.json) manda: "sempre escolha uma" · regra 3: "se duas
+  parecem servir, fica a que descreve mais de perto". O formulário só aceita UM número (`mais_proxima`) e um `bate` sim/não.
+- `maior.gaveta` devolve UMA posição; `aprende._do_intelecto` devolve UMA ficha; `aprende._achados`, quando o Intelecto leu, devolve uma só
+  (`if f: return [(0, f, q)]`).
+- Mas a memória, daí para a frente, JÁ trabalha com VÁRIAS: `_achados` foi feito para devolver "os PEDAÇOS da frase que a memória reconhece,
+  na ordem" (uma ficha por pedaço) e a junção monta a resposta com eles. O caminho das palavras sempre fez assim; foi a entrada pelo
+  Intelecto que estreitou para uma.
+- Com 9.271 situações em 205 grupos, quanto mais fichas, mais frases tocam duas. Obrigada a escolher uma entre certas, ela se divide por
+  dentro — e o juiz lê a divisão como erro.
+
+## A proposta (uma mudança, na raiz; usa o que já existe)
+1. **A pergunta muda:** "QUAIS destas situações a fala toca?" — nenhuma, uma ou mais (um teto pequeno, 3). O livro troca a regra 3
+   ("fica a mais de perto") por "marque cada situação de que a fala trata; a genérica só entra se nenhuma específica entra".
+2. **O formulário:** no lugar de `mais_proxima` + `bate`, a lista `servem` (os números; vazia = nenhuma). Os passos de pensar antes
+   (a interpretação, o assunto) ficam.
+3. **`maior.gaveta` devolve as posições** (lista; vazia = False, como hoje "nenhuma bate"); `_do_intelecto` devolve as fichas;
+   `_achados` devolve um pedaço por ficha — o formato que ele já tem. A junção e o montar seguem como estão (o montar recebe as peças
+   das fichas escolhidas).
+4. **O juiz** julga CADA ficha marcada ("esta serve?"), com o mesmo estado de dentro. A que ele não confirma sai; se não sobra nenhuma,
+   é dúvida e sobe (o mesmo caminho). Duas certas deixam de competir: não há mais "ou esta ou aquela".
+5. **O Estuda:** a pergunta "é a X ou a Y?" deixa de existir; fica só "a X serve a esta frase?".
+
+## O que muda e onde (um lugar cada)
+| O quê | Onde |
+|---|---|
+| o livro, o pedido e o formulário | escola/intelecto/base/situacao (uma aula nova, a 02; a 01 sai de uso) |
+| a leitura | cerebro/intelecto/maior.py (`_entende`, `gaveta`, `hesitou`) |
+| quem recebe | memoria/aprende.py (`_do_intelecto`, a linha do `_achados`) |
+| o juiz | escola/juiz.py (o gabarito vira conjunto) e cerebro/intelecto/juiz.py (a nota por ficha) |
+| a pergunta do Estuda | memoria/estudo.py (`lista`, `faz_escolha`) |
+| as lições | a escola: as 3.300 perguntas de hoje têm UMA certa cada; faltam lições de fala com dois assuntos |
+
+## O que eu NÃO sei (medir antes de implementar)
+1. Quantas frases de verdade tocam 2+ fichas (olhar os casos e as 4.121 dúvidas "o jeito serve a N situações": já são desse tipo).
+2. Se ela, com a pergunta nova, marca DEMAIS (põe fichas que não servem): medir nas lições de hoje (que têm uma certa só) — não pode
+   cair abaixo dos 260/280 de 300 da prova guardada.
+3. Como o estado de dentro se lê por ficha (hoje é um estado só, depois da resposta inteira): pode pedir uma leitura por ficha marcada
+   (0,7 s cada) ou um juiz que olha o estado no ponto em que ela escreve cada número. Só medindo.
+4. O tempo por frase com a lista (mais pedaços escritos).
+5. As lições novas (fala com dois assuntos): de onde vêm — a escola gera (supergerar) ou os casos reais.
+
+## A ordem que eu faria (cada passo com medida; nada na conversa até passar)
+1. Medir o item 1 (só leitura). 2. Escrever a aula 02 e medir na escola com as lições de hoje (item 2). 3. O juiz por ficha (item 3).
+4. Só então a conversa.
