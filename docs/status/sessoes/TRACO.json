@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797596527.176288,
+   "r": "Parou para ouvir o dono explicar a raiz; nada mexido"
+  },
+  {
    "t": 1797596506.7138693,
    "r": "Parou para ouvir a explicação do dono (ele disse que as análises estão por fora da raiz); nada mexido"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797594736.1125305,
    "r": "Estudo (só leitura): como o sistema sabe quem é o dono — a porta da nuvem é segura (conta + crachá + digital), mas depois dela tudo é atendido como dono. Espera o dono"
-  },
-  {
-   "t": 1797594424.9852567,
-   "r": "Estudo da memória para o problema Um (só leitura): quem fala não existe como coisa na conversa — só a ficha diz para quem é, ninguém passa quem fala e o padrão é dono. Espera o dono conferir"
   }
  ],
- "leu": 1797596504.5310318,
+ "leu": 1797596524.8872628,
  "bateria": {
-  "C": 513268,
+  "C": 513276,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2927014,
-  "E": 17854,
+  "G": 2980612,
+  "E": 17855,
   "N": 31.1,
   "F": 15,
-  "passos": 372,
+  "passos": 375,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +73,6 @@
    16,
    12
   ],
-  "em": 1797596506.759875
+  "em": 1797596527.2225754
  }
 }
