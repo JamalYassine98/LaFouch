@@ -235,6 +235,7 @@
 - **bateria-argus-novo** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A BATERIA NO ARGUS NOVO'); depende da elaboração do Argus
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
 - **central-conta-sozinha** — FEITO 18/12 (a Central mostra todo estudo sozinha) — falta ver no celular do dono
+- **central-diz-esperando** — PENDÊNCIA (anotada 18/12 14:30; sem esboço ainda)
 - **central-prova-respostas** — v741 publicado no Teste (18/12) — falta o celular do dono
 - **chat-novo** — v694 publicado no Teste (cenas, rosto, mesa liga do meio) — falta o teste na mesa do celular
 - **chat-swipe-imagens** — pedido 13/12 00:52 — esboço: responder com swipe + enviar imagens; conserto do arrastar das Conversas
