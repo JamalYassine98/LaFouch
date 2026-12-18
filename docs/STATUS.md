@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | medir o juiz na prova guardada (300 perguntas, fichas nunca vistas): ela pura + a certeza + o juiz — só escola | work/stella/escola/juiz.py, work/stella/escola/mede_dentro.py |
 
 ## Fila
 
