@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o treino do topo conta à Central o que ela faz (ao vivo)",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797610639.8115246,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797610234.5190647,
  "bateria": {
-  "C": 589616,
+  "C": 605643,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 3036924,
-  "E": 21484,
-  "N": 22.2,
+  "G": 3408118,
+  "E": 22285,
+  "N": 21.4,
   "F": 16,
-  "passos": 295,
+  "passos": 312,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +71,6 @@
    13,
    11
   ],
-  "em": 1797610639.8861418
+  "em": 1797611003.2697847
  }
 }

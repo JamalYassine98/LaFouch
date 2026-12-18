@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o treino do topo conta à Central o que ela faz (ao vivo) | work/stella/escola/mede_dentro.py |
 
 ## Fila
 
