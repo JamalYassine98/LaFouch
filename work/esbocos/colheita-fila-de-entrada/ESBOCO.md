@@ -84,3 +84,18 @@ fichas. O que acha? E depois de colocar ela fica limpa." · "Analize isso".
   menor de antes não se compara com a de depois.
 - **Parte 5 (a entrada com a leitura do professor; a folha limpa): NÃO feita.** Só depois de o PC confirmar as partes 1–4 — esvaziar antes
   quebraria o que ainda não foi visto rodar. Cópia: ramo backup-2026-12-18-antes-escola-da-memoria.
+
+## A "DICA DE OURO" DO DONO (18/12 19:1x) — a elaborar
+"Lembra que você falou que a stella pode estudar com outra entrada? E se tudo ir para a colheita?"
+- HOJE a memória tem várias portas: a colheita (em quantidade) · o aprender com o uso (o elogio que ela leu, as 3 iguais de cortesia) · as
+  lições do Estuda · o que o dono ensina · os livros · as aulas da conversa (é esta / não é esta).
+- A IDEIA: tudo o que é NOVO cai primeiro na folha (a colheita); o professor lê; só então entra. Uma porta só.
+- O QUE RESOLVE: as ligações que faltam (5, 6, 7, 13: o que o motor acerta, a conferência que discorda, a resposta da sessão, o nunca visto)
+  ganham destino simples — "vai para a folha"; nada entra sem leitura (a sujeira das 29 reescritas não teria entrado); menos gente
+  gravando a memória (a briga dos dois gravando diminui).
+- OS CUIDADOS: (1) a palavra do DONO não espera professor — o que ele ensina e o que ele julga entram na hora; (2) a folha precisa morar
+  onde o cérebro consegue escrever (a conversa roda no PC e na nuvem, não escreve no projeto): um caderno da memória, não arquivos do git —
+  aí "fica limpa" é natural (a linha sai quando entra); (3) a memória só aprende quando o professor lê (PC ligado e uma sessão acordada):
+  mais devagar que hoje; (4) o tamanho da leitura.
+- ACHADO À PARTE: provas/prova_ciclo.py travou aqui às 19:20 — a prova chama o resumo do dia, que chama um motor de verdade pelo plano
+  (não é das mudanças de hoje: depende da hora em que roda). A ver.
