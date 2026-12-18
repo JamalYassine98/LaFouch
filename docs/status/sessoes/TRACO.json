@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o quadro da prova: mandar o esboço que já existe e ver por que a resposta não aparece",
- "arquivos": [
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797612569.1018732,
+   "r": "esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia"
+  },
   {
    "t": 1797612300.0397952,
    "r": "a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova"
@@ -40,23 +42,19 @@
   {
    "t": 1797608163.0928366,
    "r": "circuito marcado atualizado (7 verdes, 7 vermelhas)"
-  },
-  {
-   "t": 1797608068.0342171,
-   "r": "ligação 10: o Estuda segue a hierarquia do plano (sai a trava antiga); provas passando; falta ver ao vivo"
   }
  ],
  "leu": 1797612456.801644,
  "bateria": {
-  "C": 659279,
+  "C": 665556,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 4399329,
-  "E": 24967,
-  "N": 19.1,
+  "G": 4525346,
+  "E": 25281,
+  "N": 18.9,
   "F": 14,
-  "passos": 354,
+  "passos": 359,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +70,9 @@
    11,
    4,
    7,
-   15
+   15,
+   5
   ],
-  "em": 1797612523.6655557
+  "em": 1797612569.1724856
  }
 }
