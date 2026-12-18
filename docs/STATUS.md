@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juiz por dentro: medidas 1 e 2 no PC (o servidor entrega o estado de dentro e ainda responde?) | work/stella/escola/mede_dentro.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py |
 
 ## Fila
 

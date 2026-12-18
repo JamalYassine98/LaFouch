@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juiz por dentro: medidas 1 e 2 no PC (o servidor entrega o estado de dentro e ainda responde?)",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797609659.7822356,
@@ -44,17 +48,17 @@
    "r": "esboço jeito-na-memoria escrito (estudo + medida nas colhidas do PC); nada implementado"
   }
  ],
- "leu": 1797609554.1695445,
+ "leu": 1797609724.6774926,
  "bateria": {
-  "C": 548517,
+  "C": 553017,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 2376827,
-  "E": 19429,
-  "N": 24.6,
+  "G": 2435746,
+  "E": 19654,
+  "N": 24.3,
   "F": 17,
-  "passos": 263,
+  "passos": 266,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +71,6 @@
    0,
    12
   ],
-  "em": 1797609659.833577
+  "em": 1797609725.2107682
  }
 }
