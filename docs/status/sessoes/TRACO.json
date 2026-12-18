@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o caminho da dúvida dela (a certeza lida · a dúvida sobe para quem pensa · a resposta volta como lição)",
+ "arquivos": [
+  "work/esbocos/a-duvida-dela/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797597637.8553133,
@@ -44,17 +46,17 @@
    "r": "Parou para ouvir o dono explicar a raiz; nada mexido"
   }
  ],
- "leu": 1797597635.4795225,
+ "leu": 1797597863.2632282,
  "bateria": {
-  "C": 547663,
+  "C": 551890,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3692049,
-  "E": 19574,
-  "N": 28.4,
+  "G": 3889057,
+  "E": 19786,
+  "N": 28.1,
   "F": 13,
-  "passos": 413,
+  "passos": 423,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +77,6 @@
    6,
    2
   ],
-  "em": 1797597637.9064467
+  "em": 1797597863.8483083
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o caminho da dúvida dela (a certeza lida · a dúvida sobe para quem pensa · a resposta volta como lição) | work/esbocos/a-duvida-dela/ESBOCO.md |
 
 ## Fila
 
