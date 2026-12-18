@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | teste pequeno do B no PC: a certeza dela e o estado de dentro saem do servidor? (só leitura) | work/stella/escola/mede_dentro.py |
 
 ## Fila
 

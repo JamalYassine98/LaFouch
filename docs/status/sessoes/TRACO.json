@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "teste pequeno do B no PC: a certeza dela e o estado de dentro saem do servidor? (só leitura)",
+ "arquivos": [
+  "work/stella/escola/mede_dentro.py"
+ ],
  "ultimas": [
   {
    "t": 1797586922.0427563,
@@ -44,17 +46,17 @@
    "r": "Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido."
   }
  ],
- "leu": 1797586308.0988326,
+ "leu": 1797589349.9122045,
  "bateria": {
-  "C": 249598,
+  "C": 252574,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 193815,
-  "E": 4671,
-  "N": 118.8,
+  "G": 208229,
+  "E": 4820,
+  "N": 115.2,
   "F": 14,
-  "passos": 124,
+  "passos": 127,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +65,6 @@
    5,
    20
   ],
-  "em": 1797586922.0611641
+  "em": 1797589350.4665916
  }
 }
