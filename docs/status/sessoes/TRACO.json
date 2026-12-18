@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797585623.241323,
+   "r": "Respondeu ao dono a leitura do juiz (ordena bem, a nota é o fraco); nada mexido"
+  },
+  {
    "t": 1797585482.6969569,
    "r": "Estudo do comportamento do juiz (só leitura): tudo ou nada, apoia-se na palavra em comum, ordena bem (93% em 1º) e dá nota mal; a prova é toda em português e quase sem ficha nova. Espera o dono"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797549250.0900242,
    "r": "Medido no PC: o catálogo acha a ficha em 96% (palavras 70%); a prova da lista com a régua certa: pura 860 × com o treino 815"
-  },
-  {
-   "t": 1797548925.008266,
-   "r": "Parte 3: medido — achar a ficha pelas palavras tem teto de ~70%; falta medir o catálogo com a mesma prova no PC"
   }
  ],
- "leu": 1797585422.2648025,
+ "leu": 1797585620.8449686,
  "bateria": {
-  "C": 206610,
+  "C": 209844,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 63935,
-  "E": 2522,
-  "N": 220.1,
+  "G": 71932,
+  "E": 2683,
+  "N": 206.8,
   "F": 11,
-  "passos": 87,
+  "passos": 90,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +62,6 @@
    10,
    5
   ],
-  "em": 1797585482.710318
+  "em": 1797585623.257649
  }
 }
