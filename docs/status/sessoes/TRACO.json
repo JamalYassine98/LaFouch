@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar o juiz e o comportamento dele (só leitura)",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797585238.5106256,
@@ -44,23 +46,23 @@
    "r": "Parte 3: medido o sentido pela companhia — não funcionou do jeito proposto; recomendação guardada, esperando o dono"
   }
  ],
- "leu": 1797585055.287121,
+ "leu": 1797585422.2648025,
  "bateria": {
-  "C": 196429,
+  "C": 199005,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 43747,
-  "E": 2012,
-  "N": 275.8,
+  "G": 54407,
+  "E": 2141,
+  "N": 259.2,
   "F": 14,
-  "passos": 78,
+  "passos": 83,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    19,
    10
   ],
-  "em": 1797585238.5248919
+  "em": 1797585422.877645
  }
 }

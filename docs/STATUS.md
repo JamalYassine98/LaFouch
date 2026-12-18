@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar o juiz e o comportamento dele (só leitura) | work/stella/memoria/planos/argus.md |
 
 ## Fila
 
