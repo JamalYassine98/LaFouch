@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a 4ª mudança: a ficha guarda o assunto em palavras e a conversa mostra a ela o mesmo que a escola — primeiro ler por onde a colheita entra na memória",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797602756.0030649,
+   "r": "Implementado: a ficha guarda o assunto em palavras e ela lê na conversa o mesmo que na escola (no PC: 9.245 de 9.279 fichas preenchidas às 11:04). Falta a prova no celular do dono"
+  },
   {
    "t": 1797602306.1729448,
    "r": "Implementado: a escada decide quem ensina a dúvida (o Groq vale quando concorda com o que ela pensou). Provas 39/39 · 23/23 · 35/35. Falta a prova no celular do dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797597899.2593832,
    "r": "Esboço pronto — esperando o dono: work/esbocos/a-duvida-dela/ESBOCO.md (religar o caminho da dúvida)"
-  },
-  {
-   "t": 1797597637.8553133,
-   "r": "Guardou a fala do dono: a raiz é o forçar; respondeu com o que as medidas de hoje mostram"
   }
  ],
  "leu": 1797602527.1074898,
  "bateria": {
-  "C": 723485,
+  "C": 736671,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6959490,
-  "E": 28365,
-  "N": 19.6,
+  "G": 7276576,
+  "E": 29025,
+  "N": 19.1,
   "F": 11,
-  "passos": 550,
+  "passos": 561,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -84,8 +81,9 @@
    8,
    8,
    6,
-   3
+   3,
+   11
   ],
-  "em": 1797602527.72323
+  "em": 1797602756.070842
  }
 }
