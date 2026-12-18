@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "análise: a colheita como fila de entrada e a escola estudando da memória (só estudo)",
- "arquivos": [
-  "work/esbocos/quais-fichas-servem/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797630986.9742513,
+   "r": "análise da colheita como fila de entrada (só estudo); a leitura das 2.800 segue no PC"
+  },
   {
    "t": 1797627875.1161208,
    "r": "gabarito da prova guardada revisto pelo professor (47 lidas, 10 mudam: aula 01 268, aula 02 273); a leitura das 2.800 segue no PC"
@@ -40,23 +42,19 @@
   {
    "t": 1797617446.4554982,
    "r": "esboço nao-brigar pronto; cópia de estudo.jsonl feita no PC (4.683, igual) e o programa da limpeza dos 170 'para o dono' pronto — roda quando o treino do topo acabar"
-  },
-  {
-   "t": 1797616958.0311007,
-   "r": "treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)"
   }
  ],
  "leu": 1797630929.1033337,
  "bateria": {
-  "C": 470960,
+  "C": 479317,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 2201142,
-  "E": 16643,
-  "N": 25.5,
-  "F": 14,
-  "passos": 271,
+  "G": 2268946,
+  "E": 17060,
+  "N": 24.8,
+  "F": 13,
+  "passos": 275,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +65,9 @@
    2,
    17,
    22,
-   0
+   0,
+   4
   ],
-  "em": 1797630929.6222875
+  "em": 1797630987.0153804
  }
 }
