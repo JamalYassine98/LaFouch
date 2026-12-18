@@ -8,29 +8,39 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 conserta_jeitos.py conserta   troca e grava (a nuvem e a cópia do PC, pela guarda)
 sys.path[:0] = [casa.memoria(), casa.cerebro()]; import os, re, json, glob, aprende
 antigo = lambda t: re.sub(r'\s+', ' ', re.sub(r'\{robo\}', ' ', t or '')).strip(' ,.').strip().lower()[:60]   # como a entrada guardava até 18/12
-A = aprende.fichas(); porchave = {aprende._chave(f['assunto']): f for f in A}
-conta = lambda: (sum(len(f.get('nomes') or []) for f in A), sum(len(n) == 60 for f in A for n in f.get('nomes') or []), sum(' ,' in n for f in A for n in f.get('nomes') or []))
-antes = conta(); print('ANTES: %d fichas · %d jeitos · com 60 letras exatas: %d · com a vírgula solta: %d' % ((len(A),) + antes))
-mudou = trocas = sem_ficha = 0; mostra = []
-for arq in sorted(glob.glob(casa.escola('intelecto', 'colheita', '*', '*.jsonl'))):
-    if os.path.basename(os.path.dirname(arq)) == 'estudo': continue
-    for l in open(arq, encoding='utf-8'):
-        x = json.loads(l); f = porchave.get(aprende._chave(aprende._nome_colhido({'situacao': x['situacao'], 'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para')})))
-        if not f: sem_ficha += 1; continue
-        N = list(f.get('nomes') or []); T = {}
-        for t in x.get('jeitos') or []:
-            v, n = antigo(t), aprende._jeito(t)
-            for velho in {v, v.strip()}:
-                if velho in N and velho != n: T[velho] = n
-        if not T: continue
-        N = [n for n in N if n not in T]; f['nomes'] = sorted(N); k = aprende._poe_jeitos(f, [n for n in T.values() if n])
-        mudou += 1; trocas += len(T)
-        if len(mostra) < 6: mostra.append((f['assunto'][:50],) + next(iter(T.items())))
-print('situações dos arquivos sem ficha na memória (não entraram): %d' % sem_ficha)
-print('fichas mexidas: %d · jeitos trocados: %d' % (mudou, trocas))
-for a, v, n in mostra: print('   %s\n      era: "%s"\n      fica: "%s"' % (a, v, n))
-depois = conta(); print('DEPOIS (nesta conta): %d jeitos · com 60 letras exatas: %d · com a vírgula solta: %d' % depois)
-if sys.argv[1:] == ['conserta'] and trocas:
-    aprende._grava('assuntos.jsonl', A); B = aprende.fichas()
-    print('GRAVADO. Relido: %d fichas · %d jeitos · com 60 letras exatas: %d' % (len(B), sum(len(f.get('nomes') or []) for f in B), sum(len(n) == 60 for f in B for n in f.get('nomes') or [])))
+conta = lambda A: (sum(len(f.get('nomes') or []) for f in A), sum(len(n) == 60 for f in A for n in f.get('nomes') or []), sum(' ,' in n for f in A for n in f.get('nomes') or []))
+
+
+def conserta(A):
+    """as fichas A com os jeitos da colheita na forma de hoje → (A, o que foi feito). Não grava."""
+    porchave = {aprende._chave(f['assunto']): f for f in A}; R = {'mudou': 0, 'trocas': 0, 'sem_ficha': 0, 'mostra': []}
+    for arq in sorted(glob.glob(casa.escola('intelecto', 'colheita', '*', '*.jsonl'))):
+        if os.path.basename(os.path.dirname(arq)) == 'estudo': continue
+        for l in open(arq, encoding='utf-8'):
+            x = json.loads(l); f = porchave.get(aprende._chave(aprende._nome_colhido({'situacao': x['situacao'], 'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para')})))
+            if not f: R['sem_ficha'] += 1; continue
+            N = list(f.get('nomes') or []); T = {}
+            for t in x.get('jeitos') or []:
+                v, n = antigo(t), aprende._jeito(t)
+                for velho in {v, v.strip()}:
+                    if velho in N and velho != n: T[velho] = n
+            if not T: continue
+            f['nomes'] = sorted(n for n in N if n not in T); aprende._poe_jeitos(f, [n for n in T.values() if n])
+            R['mudou'] += 1; R['trocas'] += len(T)
+            if len(R['mostra']) < 6: R['mostra'].append((f['assunto'][:50],) + next(iter(T.items())))
+    return A, R
+
+
+A = aprende.fichas(); print('ANTES: %d fichas · %d jeitos · com 60 letras exatas: %d · com a vírgula solta: %d' % ((len(A),) + conta(A)))
+if sys.argv[1:] == ['conserta']:
+    feito = {}
+    def vez(F): B, R = conserta(F); feito.update(R); return B if R['trocas'] else None   # pela vez (guarda.muda): em cima das fichas DE AGORA
+    B = aprende._muda('assuntos.jsonl', vez); R = feito
+else: B, R = conserta(A)
+print('situações dos arquivos sem ficha na memória (não entraram): %d' % R['sem_ficha'])
+print('fichas mexidas: %d · jeitos trocados: %d' % (R['mudou'], R['trocas']))
+for a, v, n in R['mostra']: print('   %s\n      era: "%s"\n      fica: "%s"' % (a, v, n))
+print('DEPOIS: %d fichas · %d jeitos · com 60 letras exatas: %d · com a vírgula solta: %d' % ((len(B),) + conta(B)))
+if sys.argv[1:] == ['conserta']:
+    C = aprende.fichas(); print('GRAVADO pela vez. Relido da memória: %d fichas · %d jeitos · com 60 letras exatas: %d · com a vírgula solta: %d' % ((len(C),) + conta(C)))
 else: print('nada gravado')
