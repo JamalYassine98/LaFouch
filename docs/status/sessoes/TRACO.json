@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797582092.1640344,
+   "r": "Renasceu (Fênix): leu o cartão, os planos e as ferramentas; avisou o dono onde está o juiz; espera a resposta dele. Nada mexido."
+  },
+  {
    "t": 1797581613.8005316,
    "r": "Juiz treinado (3 min, base parada) medido nas 1.000 que nunca viu: pura 860 → pura + juiz confere 878; forçar 234 → 301 de 334. Só na escola; espera o dono"
   },
@@ -38,19 +42,22 @@
   {
    "t": 1797547598.1309242,
    "r": "Biblioteca de palavras, parte 2: as gêmeas da colheita agrupadas (só leitura) — esperando o dono"
-  },
-  {
-   "t": 1797547437.5704,
-   "r": "Biblioteca de palavras, parte 1: os moldes tirados da colheita (lingua_vocab.moldes); medido: 55% das frases encaixam; 1.006 frases iguais em 2+ situações"
   }
  ],
- "leu": 1797581258.8389325,
+ "leu": 1797582053.615399,
  "bateria": {
-  "C": 0,
-  "N": null,
-  "renascer": true,
-  "sem_medida": true,
-  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
-  "em": 1797581327.6590004
+  "C": 136009,
+  "B": 112713,
+  "P": 112713,
+  "R": 225426,
+  "G": 15396,
+  "E": 1165,
+  "N": 193.5,
+  "F": null,
+  "passos": 21,
+  "renascer": false,
+  "motivo": null,
+  "tarefas": [],
+  "em": 1797582092.1744037
  }
 }
