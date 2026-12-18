@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "propostas para o dono provar que é o dono (segurança de quem fala) — estudo do lado do app e propostas",
- "arquivos": [
-  "work/stella/memoria/planos/argus.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797595214.320567,
+   "r": "Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher"
+  },
   {
    "t": 1797595144.3489773,
    "r": "Guardou a explicação do dono (ser dono = o poder de mandar no desenvolvimento) e a interpretação a confirmar; conferiu o poder real do Argus no PC. Espera o dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797590826.3922966,
    "r": "Disse ao dono, de forma simples, qual deu melhor resultado (o juiz lendo o que ela entendeu, por pouco); nada mexido"
-  },
-  {
-   "t": 1797590312.7365308,
-   "r": "Deu ao dono as notas da Stella no teste das 150 (os mesmos números de 07:27); nada mexido"
   }
  ],
  "leu": 1797595177.043486,
  "bateria": {
-  "C": 436892,
+  "C": 440432,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 1969941,
-  "E": 14036,
-  "N": 39.5,
-  "F": 16,
-  "passos": 312,
+  "G": 2026548,
+  "E": 14213,
+  "N": 39.0,
+  "F": 15,
+  "passos": 316,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +68,9 @@
    8,
    9,
    24,
-   8
+   8,
+   4
   ],
-  "em": 1797595177.5148633
+  "em": 1797595214.359341
  }
 }
