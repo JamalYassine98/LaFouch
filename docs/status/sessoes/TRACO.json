@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a folha de entrada da memória (dono: Concordo, pode fazer): estudo do caminho de quem fala e parte A (o carimbo)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797633721.8934224,
+   "r": "a folha de entrada: aprovada pelo dono ('Concordo, pode fazer'); nada mexido ainda — ele avisou de um detalhe a analisar antes"
+  },
   {
    "t": 1797632742.4411647,
    "r": "análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)"
@@ -42,23 +42,19 @@
   {
    "t": 1797624661.259083,
    "r": "esboço quais-fichas-servem (só elaboração)"
-  },
-  {
-   "t": 1797620258.1840444,
-   "r": "circuito.png atualizado (o juiz no Intelecto, a dúvida sobe, o Estuda)"
   }
  ],
  "leu": 1797633664.3098893,
  "bateria": {
-  "C": 585403,
+  "C": 586216,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 4139560,
-  "E": 22365,
+  "G": 4184371,
+  "E": 22405,
   "N": 18.9,
-  "F": 14,
-  "passos": 368,
+  "F": 13,
+  "passos": 370,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +69,9 @@
    4,
    26,
    26,
+   2,
    2
   ],
-  "em": 1797633713.869932
+  "em": 1797633721.95644
  }
 }
