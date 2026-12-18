@@ -220,6 +220,27 @@ def resolve_de(f):
     return (r['por'], None) if r.get('por') in ('sessao', 'conversa') else (None, None)
 
 
+JEITO = 200   # o tamanho máximo de um jeito de dizer: uma frase INTEIRA. O que passa disso não é jeito e não entra — frase nunca é cortada ao meio
+
+
+def _jeito(t):
+    """UM JEITO DE DIZER como a ficha o guarda — a regra num lugar só (até 18/12 cada entrada tinha a sua: a colheita cortava em 60 letras,
+    "ey {robo}, olha" virava "ey , olha", a aula recusava o de 60 ou mais): sem o lugar do nome do robô ({robo}, com a vírgula dele), os
+    espaços arrumados, em minúsculas. None = não serve de jeito (vazio, só o nome do robô, ou comprido demais)."""
+    t = re.sub(r'\s+', ' ', re.sub(r'\s*\{robo\}\s*[,:]?\s*', ' ', t or '')).strip(' ,.').lower()
+    return t if _chave(t) and len(t) <= JEITO else None
+
+
+def _poe_jeitos(f, jeitos):
+    """PÕE JEITOS DE DIZER NA FICHA — o lugar único (a colheita, o que o dono ensina, a aula do "é esta ficha") → quantos entraram. Não
+    entra o que a ficha já tem (as mesmas palavras) nem o que é o próprio nome dela."""
+    tem = {_chave(n) for n in f['nomes']} | {_chave(f['assunto'])}; novos = []
+    for j in map(_jeito, jeitos):
+        if j and _chave(j) not in tem: tem.add(_chave(j)); novos.append(j)
+    if novos: f['nomes'] = sorted({*f['nomes'], *novos})
+    return len(novos)
+
+
 def sem_nome(robo, texto):
     """a frase sem o nome do robô no começo ("Argus, confere a tela" → "confere a tela"): é ela que vira jeito de dizer a gaveta"""
     return re.sub(r'^\s*%s[\s,:]+' % re.escape(robo or ''), '', (texto or '').strip(), flags=re.I).strip(' ?!.') if robo else (texto or '').strip(' ?!.')
@@ -237,13 +258,12 @@ def ensina_gaveta(frase, certa=None, nao=()):
     """O CAMINHO ÚNICO QUE ENSINA AS GAVETAS DO INTELECTO (dono 14/12 23:58: "o meu próprio veredito seria um ensinamento, é tudo um só
     sistema"): a frase É da ficha certa (mais um jeito de dizê-la — o nome da ficha, F1) e NÃO É das fichas em nao (o "parece mas não é",
     F2). Quem ensina: o veredito do dono e a dúvida respondida no Estuda (estudo.faz_escolha). O próximo estudo do intelecto lê os dois
-    (escola/treina.material). Só fichas que existem; a frase vazia ou comprida demais (o corte do nome: 60) não ensina. → quantas mudaram"""
+    (escola/treina.material). Só fichas que existem; a frase vazia ou que não serve de jeito (_jeito) não ensina. → quantas mudaram"""
     fr = (frase or '').strip()[:120]
     if not fr: return 0
     A = fichas(); n = 0
     f = _ficha(A, certa) if certa else None
-    if f and len(fr) < 60 and _chave(fr) not in {_chave(x) for x in f['nomes']} and _chave(fr) != _chave(f['assunto']):
-        f['nomes'] = sorted({*f['nomes'], fr.lower()}); n += 1; f.update({'aulas': f.get('aulas', 0) + 1} if na_escola(f) else {})
+    if f and _poe_jeitos(f, [fr]): n += 1; f.update({'aulas': f.get('aulas', 0) + 1} if na_escola(f) else {})
     for g in nao:
         f = _ficha(A, g)
         if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; n += 1; f.update({'aulas': f.get('aulas', 0) + 1} if na_escola(f) else {})
@@ -473,7 +493,7 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
     if oficio is not None: f['oficio'] = oficio
     if muda is not None: f['muda'] = bool(muda)
     if fonte: f['fonte'] = fonte[:300]
-    f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + list(nomes) if _chave(n) and _chave(n) != _chave(nome)})
+    _poe_jeitos(f, nomes)
     _grava('assuntos.jsonl', A); return f
 
 
@@ -779,7 +799,7 @@ def colhe(itens):
     tem = {(l.get('robo'), _chave(l.get('assunto')), norma(l.get('resposta'))) for l in L if l.get('resposta')}
     S = []
     for x in itens:
-        J = [j for j in (re.sub(r'\s+', ' ', re.sub(r'\{robo\}', ' ', t or '')).strip(' ,.') for t in (x.get('colhido') or {}).get('jeitos') or []) if _chave(j)]
+        J = [j for j in map(_jeito, (x.get('colhido') or {}).get('jeitos') or []) if j]
         S.append((x, _nome_colhido(x), J))
     onde = {}
     for x, nome, J in S:
@@ -800,7 +820,7 @@ def colhe(itens):
             f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
             A.append(f); porchave[k] = f; nf += 1
         f.update({c: x[c] for c in DA_COLHEITA if x.get(c) and not (c == 'resolve' and (f.get('resolve') or {}).get('caso'))}); f['de'] = 'colheita'   # o que resolve: o que o veredito do dono ensinou (tem o caso) vale mais que a marca do professor
-        f['nomes'] = sorted({n.strip().lower()[:60] for n in list(f['nomes']) + [j for j in J if _chave(j) not in tira.get(nome, ())] if _chave(n) and _chave(n) != k})
+        _poe_jeitos(f, [j for j in J if _chave(j) not in tira.get(nome, ())])
         for r in (x.get('colhido') or {}).get('respostas') or []:
             t = (x['area'], k, norma(r))
             if not r.strip() or t in tem: continue

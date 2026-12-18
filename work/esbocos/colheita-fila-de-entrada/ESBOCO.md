@@ -200,3 +200,14 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - Os arquivos da colheita ainda têm as frases INTEIRAS (não foram esvaziados): dá para consertar a memória a partir deles.
 - **Parte B (a fazer, com o sim do dono — muda o que fica guardado):** UMA função põe o jeito na ficha (sem cortar frase; a mesma regra
   para todos) e as três de FRASE passam por ela; depois, consertar os 1.672 cortados a partir dos arquivos (com cópia).
+
+## PARTE B FEITA NO CÓDIGO (dono 18/12 20:1x: "Sim"): UM LUGAR PÕE O JEITO NA FICHA
+- `aprende._jeito` = a regra de um jeito de dizer (a frase INTEIRA, sem o lugar do nome do robô nem a vírgula dele, até 200 letras; comprido
+  demais ou só o nome: não é jeito) · `aprende._poe_jeitos` = o lugar único que o põe na ficha (não repete as mesmas palavras).
+  A colheita (`colhe`), a ficha que o dono ensina (`ficha`, usada pelo `ensina_pronta`) e a aula do "é esta" (`ensina_gaveta`) passam por ele;
+  saíram os três cortes em 60 e a recusa do "60 ou mais"; o Estuda de frases não corta mais em 200.
+- LIDO: o limite de 60 não servia a nada na busca (os nomes são lidos palavra a palavra): era só o tamanho de um "nome de assunto".
+- Provas: prova_aprende 180/180 (4 casos novos do lugar único) · estudo 72/72 · chat_pc 28/28 · casos 15/15 · cérebro 35/35 · uma_stella 13/13.
+- **O conserto da memória** (os 1.672 cortados e as vírgulas soltas): `conserta_jeitos.py` — troca, na ficha, a forma antiga de cada jeito
+  pela inteira, a partir dos arquivos da colheita. A rodar no PC depois da fila, com cópia de assuntos.jsonl e a contagem antes/depois.
+  Cuidado conhecido: outro programa pode gravar a memória antiga por cima (foi o que desfez a limpeza das 170) — conferir de novo depois.

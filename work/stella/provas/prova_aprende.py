@@ -459,4 +459,16 @@ PV = [json.load(open(os.path.join(CXv, 'pedidos', f))) for f in os.listdir(os.pa
 v(rv is None and len(PV) == 1 and PV[0]['ensina']['fala'] == 'ruim' and PV[0]['ensina']['texto'] == 'Fechei o caixa, senhor.' and PV[0]['setor'] == 'voz', 'item 7: "sua voz tá robótica" vira um pedido ensina da Voz (ruim), não veredito do que ele disse')
 v(next(c for c in A.casos('argus') if c['id'] == idv).get('veredito') is None, 'item 7: o caso fica sem veredito (a voz não é o conteúdo)')
 
+# UM JEITO DE DIZER ENTRA NA FICHA POR UM LUGAR SÓ (dono 18/12: "sinto que é coisa repetida" — eram quatro entradas, cada uma com a sua regra; na
+# memória de verdade, 1.672 jeitos cortados em 60 letras e "ey , mira…" com a vírgula do nome do robô solta)
+_lg = 'ey {robo}, mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor'
+v(A._jeito(_lg) == 'ey mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor' and A._jeito('{robo}, tudo bem?') == 'tudo bem?' and A._jeito('Gracias, {robo}.') == 'gracias'
+  and A._jeito('¡{robo}!') is None and A._jeito('x' * (A.JEITO + 1)) is None, 'o jeito: a frase INTEIRA (nunca cortada), sem o lugar do nome do robô nem a vírgula dele; só o nome ou comprido demais não é jeito')
+A.colhe([{'area': 'todos', 'lingua': 'es', 'para': 'dono', 'situacao': 'dono-pide-comparar-pantallas', 'colhido': {'jeitos': [_lg, 'Ey {robo}, mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor'], 'respostas': ['Ya lo miro, señor.']}}])
+_fj = next(f for f in A.fichas() if f.get('situacao') == 'dono-pide-comparar-pantallas')
+v(_fj['nomes'] == ['ey mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor'], 'a COLHEITA guarda o jeito inteiro, uma vez só (as mesmas palavras não entram duas vezes) (%s)' % _fj['nomes'])
+_n = A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto'])
+v(_n == 1 and any(len(x) > 60 for x in next(f for f in A.fichas() if f['assunto'] == _fj['assunto'])['nomes']) and A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto']) == 0,
+  'a AULA do "é esta ficha" ensina também a frase de mais de 60 letras (antes recusava), e a mesma frase de novo não muda nada')
+_fd = A.ficha('assunto do jeito comprido', nomes=['quando o senhor perguntar se a loja abriu hoje de manhã cedo antes do horário de sempre']); v(len(_fd['nomes'][0]) > 60, 'a ficha que o DONO ensina guarda o jeito inteiro, pelo mesmo lugar')
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

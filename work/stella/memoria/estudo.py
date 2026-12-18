@@ -339,7 +339,7 @@ def faz_frase(item, pensa=None):
     pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool(j.get('respostas')), prazo=90))
     r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
     if not j: return {'estado': 'pulou', 'onde_parou': 'o motor não respondeu'}
-    jeitos = [t.strip()[:200] for t in (j.get('jeitos') or []) if isinstance(t, str) and t.strip()][:15]
+    jeitos = [t.strip() for t in (j.get('jeitos') or []) if isinstance(t, str) and t.strip()][:15]   # inteiros: quem diz o que serve de jeito é a memória (aprende._jeito)
     pedido = item.get('assunto') or item['pergunta']
     respostas = [t.strip()[:300] for t in (j.get('respostas') or []) if isinstance(t, str) and aprende.cortesia(t, ' '.join([pedido] + jeitos))]
     if not respostas: return {'estado': 'caiu', 'onde_parou': 'nenhuma resposta passou na trava do fato'}
