@@ -91,3 +91,8 @@ Li uma a uma as 47 perguntas da prova guardada em que ela discordou do gabarito 
   ficha melhor que a "certa", ou duas fichas do mesmo assunto.
 - FALTA: rever do mesmo jeito as lições em que ela discorda (309 das 2.000) antes de ensinar o juiz — é com elas que ele aprende; e o
   gabarito passar a aceitar "as que valem" (um conjunto) na escola do juiz.
+
+## O OUTRO LADO: O GABARITO ERRAR E ELA "ACERTAR" (dono 18/12: "tem algum perigo do gabarito errar e ela acertar?" · "Sim" à amostra)
+Das 253 em que ela (aula 01 e 02) CONCORDA com o gabarito, li 50: 30 das 70 em que os dois dizem "nenhuma" (o risco maior: ninguém conferiu
+se havia ficha boa na lista) e 20 das 183 em que os dois apontam a mesma ficha. **As 50 estão certas** (nenhuma ficha da lista servia nas 30;
+a ficha apontada é a da fala nas 20). Não li as outras 203.
