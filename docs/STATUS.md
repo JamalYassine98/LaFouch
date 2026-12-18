@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | quais fichas servem: a aula nova e a medida na escola (dono: Concordo) | work/stella/escola/intelecto/base/situacao, work/stella/escola/juiz.py |
 
 ## Fila
 

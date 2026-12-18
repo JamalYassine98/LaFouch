@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "quais fichas servem: a aula nova e a medida na escola (dono: Concordo)",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/situacao",
+  "work/stella/escola/juiz.py"
+ ],
  "ultimas": [
   {
    "t": 1797624689.5214937,
@@ -44,17 +47,17 @@
    "r": "aprovado guardado (mapa, lista viva, Fila): o quadro no mesmo ritmo — a implementar na v740"
   }
  ],
- "leu": 1797624618.3538144,
+ "leu": 1797624742.0992496,
  "bateria": {
-  "C": 353478,
+  "C": 354358,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 874781,
-  "E": 10768,
-  "N": 39.3,
+  "G": 907185,
+  "E": 10812,
+  "N": 39.2,
   "F": 15,
-  "passos": 177,
+  "passos": 180,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +67,6 @@
    11,
    2
   ],
-  "em": 1797624689.5511887
+  "em": 1797624742.5849485
  }
 }
