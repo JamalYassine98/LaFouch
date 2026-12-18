@@ -30,6 +30,12 @@ def _grava(nome, linhas):
     import guarda; guarda.grava('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), linhas)
 
 
+def _muda(nome, mudanca):
+    """muda um caderno PELA VEZ (guarda.muda): mudanca(as linhas de agora) → as novas, ou None. Quem segura o caderno por muito tempo, ou
+    muda só uma parte dele, grava por aqui — o que outro mexeu no meio fica."""
+    import guarda; return guarda.muda('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), mudanca)
+
+
 def _soma(nome, x): _grava(nome, _le(nome) + [x])
 
 

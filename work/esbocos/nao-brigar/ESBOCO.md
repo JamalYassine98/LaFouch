@@ -45,3 +45,19 @@ A (pela vez) ou B (cada um no seu)?
 
 ## DECISÃO DO DONO — 18/12 15:27: "Então A" (pela vez)
 Fica a A. Ainda é elaboração (ele pediu "SOMENTE ELABORAR"): implementar espera a palavra dele e as medidas da lista acima.
+
+## IMPLEMENTADO — A PORTA E O PRIMEIRO QUE GRAVA POR ELA (18/12 20:4x; dono: a ordem "1 a trava dos dois gravando")
+- **A causa do que desfez a limpeza das 170 (lida no código):** `estudo.estuda` lia a fila UMA vez e a gravava INTEIRA a cada item, por
+  horas. A limpeza feita às 15:28 foi coberta pela fila velha que ele segurava.
+- **A porta:** `guarda.muda(col, doc, arq, mudanca)` — quem muda diz a MUDANÇA; a guarda lê o que há agora, aplica e grava dizendo à nuvem
+  "só aceite se a página ainda tiver a hora que eu li" (`Firestore.grava se=` → `currentDocument.updateTime`); se outro gravou
+  (`OutroGravou`), lê de novo e refaz. A hora usada é a da LEITURA (não depende de a mudança ser rápida). `aprende._muda` e `estudo.muda`.
+- **O primeiro a usar:** o Estuda — a cada rodada lê a fila de agora e devolve SÓ o item que estudou; o item que saiu no meio não volta.
+- **Provas:** prova_cerebro_nuvem 34/34 (4 casos novos: a limpeza de um e o item do outro ficam os dois; outro grava no meio da vez; a
+  mudança que não muda nada; sem a nuvem) · prova_estudo 72/72 · prova_aprende 180/180.
+- **NÃO conferido:** a nuvem de VERDADE recusar a hora velha com o aviso que a guarda espera (confere_vez.py, a rodar no PC numa página de
+  rascunho). Se o aviso vier diferente, a mudança cai no jeito antigo (grava por cima) — não quebra, mas não protege.
+- **Faltam:** os outros que leem e gravam o caderno inteiro (os ~46 lugares do `aprende._grava`; a fila no ciclo, no `junta_colhido` e no
+  `mudou`): são leituras e gravações de milésimos, a janela é pequena, mas existem — passam para o `muda` aos poucos, começando pelos da fila.
+  Sem internet, dois programas do PC ainda podem brigar na cópia. Se a vez falha no meio de um caderno de várias páginas, ele pode ficar
+  com uma página de cada (raro; a ver).

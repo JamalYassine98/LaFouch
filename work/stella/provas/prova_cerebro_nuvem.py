@@ -20,8 +20,9 @@ class NuvemFalsa:   # como a de verdade: cada página guarda a HORA em que mudou
     def le(s, col, doc):
         if s.fora: raise OSError('sem internet')
         s.lidas += 1; return list(s.docs[(col, doc)]) if (col, doc) in s.docs else guarda.NAO_EXISTE
-    def grava(s, col, doc, linhas):
+    def grava(s, col, doc, linhas, se=None):
         if s.fora: raise OSError('sem internet')
+        if se and s.h.get((col, doc)) != se: raise guarda.OutroGravou('%s/%s' % (col, doc))   # como a de verdade: só aceita se a página ainda for a que foi lida
         s.docs[(col, doc)] = list(linhas); s.escritas += 1; s.h[(col, doc)] = 'hora-%d' % next(s.HORA); return s.h[(col, doc)]
     def horas(s, col, docs):
         if s.fora: raise OSError('sem internet')
@@ -119,6 +120,25 @@ caso('o corpo que religa não baixa o caderno inteiro: pergunta as horas e usa a
 open(arqb, 'a', encoding='utf-8').write('{"robo": "argus", "licao": "mexida na cópia"}\n'); guarda._NA_NUVEM.clear(); guarda._VISTO.clear()
 caso('cópia mexida por fora: a hora da página não vale, a página desce da nuvem', aprende._le('licoes.jsonl') == X)
 guarda.PAGINA = 400000; guarda.FRESCO = 3
+# 4b · DOIS GRAVANDO A MESMA MEMÓRIA, PELA VEZ (dono 18/12: "é só uma não brigar com a outra"; guarda.muda): quem muda diz a MUDANÇA; se outro
+# gravou no meio, lê de novo e refaz em cima do que está lá — nada some
+guarda.FRESCO = 0; N6 = NuvemFalsa(); guarda.NUVEM = N6; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
+corpo(A); aprende._grava('estudo.jsonl', [{'id': i, 'estado': 'fila'} for i in range(6)])
+corpo(B); velha = aprende._le('estudo.jsonl')                                  # o corpo B leu a fila e segura (o Estuda no meio de um item)
+corpo(A); aprende._muda('estudo.jsonl', lambda F: [x for x in F if x['id'] not in (1, 2)])   # enquanto isso A tira dois itens (a limpeza)
+corpo(B); aprende._muda('estudo.jsonl', lambda F: [dict(x, estado='feito') if x['id'] == 4 else x for x in F])   # B devolve SÓ o item que estudou
+corpo(A); F6 = aprende._le('estudo.jsonl')
+caso('4b a limpeza de A fica e o item que B estudou também (antes: B gravava a fila velha inteira por cima)', [x['id'] for x in F6] == [0, 3, 4, 5] and F6[2]['estado'] == 'feito' and len(velha) == 6, F6)
+corpo(B); _ja = aprende._le('estudo.jsonl'); _h = N6.h[('stellaAprendizado', 'estudo')]; _vez = []
+def _no_meio(F):   # outro corpo grava ENTRE a leitura e a gravação de B, uma vez: B tem de refazer em cima do novo
+    if not _vez: _vez.append(1); N6.grava('stellaAprendizado', 'estudo', [x for x in N6.docs[('stellaAprendizado', 'estudo')] if x['id'] != 0])
+    return F + [{'id': 9, 'estado': 'fila'}]
+F7 = aprende._muda('estudo.jsonl', _no_meio)
+caso('4b outro gravou no meio da vez: a mudança é refeita em cima do que ele gravou (o item 0 saiu E o 9 entrou)', [x['id'] for x in F7] == [3, 4, 5, 9] and N6.docs[('stellaAprendizado', 'estudo')] == F7, F7)
+caso('4b mudança que não muda nada (None) não grava', aprende._muda('estudo.jsonl', lambda F: None) == F7 and N6.h[('stellaAprendizado', 'estudo')] != _h)
+N6.fora = True; F8 = aprende._muda('estudo.jsonl', lambda F: F + [{'id': 10, 'estado': 'fila'}])
+caso('4b sem a nuvem a mudança fica na cópia, por mandar (como sempre)', F8[-1]['id'] == 10 and os.path.exists(aprende.pasta('estudo.jsonl') + '.por-mandar'))
+guarda.FRESCO = 3
 # 5 · prova nunca escreve na nuvem de verdade
 guarda.NUVEM = None
 caso('uma caixa de prova (fora do cérebro de verdade) não fala com a nuvem', isinstance(guarda._nuvem(os.path.join(PC, 'x.jsonl')), guarda.SoCopia))

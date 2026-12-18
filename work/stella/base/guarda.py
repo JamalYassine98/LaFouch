@@ -8,7 +8,7 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 # enche uma página (PAGINA), continua na seguinte — <documento>, <documento>-p2, <documento>-p3… —, e só a página que mudou é mandada. A máquina onde ela está guarda uma CÓPIA no arquivo de sempre: lê rápido e, se a internet cair, nada se
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
-import json, os, time, threading, itertools, zlib, urllib.request, urllib.error
+import io, json, os, time, threading, itertools, zlib, urllib.request, urllib.error, urllib.parse
 _TRAVA = threading.RLock()   # duas linhas ao mesmo tempo (a conversa e a conferência em segundo plano) não se atropelam
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
@@ -19,6 +19,10 @@ _NA_NUVEM = {}        # (coleção, documento) → (hora, páginas, as HORAS da 
 _CONTA = itertools.count(1)
 FRESCO = 3            # segundos
 NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
+
+
+class OutroGravou(Exception):
+    """a página mudou na nuvem depois de lida por quem ia gravar: ele lê de novo e refaz a mudança em cima do que está lá (muda)"""
 
 
 class Firestore:
@@ -37,11 +41,18 @@ class Firestore:
             if e.code == 404: return NAO_EXISTE
             raise
         return [json.loads(l) for l in ((d.get('fields') or {}).get('linhas') or {}).get('stringValue', '').splitlines() if l.strip()]
-    def grava(s, col, doc, linhas):
+    def grava(s, col, doc, linhas, se=None):
+        """se = a hora da página que quem grava LEU (o carimbo): a nuvem só aceita se ela ainda for essa — senão OutroGravou (a vez é de quem
+        chegou primeiro; dono 18/12, "pela vez"). Sem `se`, grava como sempre."""
         corpo = {'fields': {'robo': {'stringValue': s.robo}, 'linhas': {'stringValue': '\n'.join(json.dumps(x, ensure_ascii=False) for x in linhas)}}}
-        r = urllib.request.Request('%s/%s/%s?updateMask.fieldPaths=robo&updateMask.fieldPaths=linhas' % (FS, col, doc), data=json.dumps(corpo).encode(),
-                                   headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'}, method='PATCH')
-        d = json.loads(urllib.request.urlopen(r, timeout=15).read() or b'{}'); return d.get('updateTime') or True   # a hora da página na nuvem (o carimbo)
+        r = urllib.request.Request('%s/%s/%s?updateMask.fieldPaths=robo&updateMask.fieldPaths=linhas%s' % (FS, col, doc, '&currentDocument.updateTime=' + urllib.parse.quote(se) if se else ''),
+                                   data=json.dumps(corpo).encode(), headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'}, method='PATCH')
+        try: d = json.loads(urllib.request.urlopen(r, timeout=15).read() or b'{}')
+        except urllib.error.HTTPError as e:
+            t = e.read() or b''; e.fp = io.BytesIO(t)   # o motivo continua legível para quem registra o erro (_motivo)
+            if se and e.code in (400, 409, 412) and any(m in t for m in (b'FAILED_PRECONDITION', b'ABORTED')): raise OutroGravou('%s/%s' % (col, doc))
+            raise
+        return d.get('updateTime') or True   # a hora da página na nuvem (o carimbo)
     def horas(s, col, docs):
         """O CARIMBO (dono 12/12, a colheita valendo — parte 1, o peso): a hora em que a nuvem mudou cada página, numa pergunta só e sem
         o conteúdo (a máscara pede só o campo 'robo'). None = a página não existe."""
@@ -203,18 +214,23 @@ def _tem(nv, col, doc, arq=''):   # as páginas da nuvem vistas agora há pouco 
     P = _olha(nv, col, doc, arq); return [] if P is None or P is NAO_EXISTE else P
 
 
-def _manda(col, doc, linhas, arq=''):
-    """manda o caderno INTEIRO, página por página, só as que mudaram; a página que sobrou de um caderno que encolheu fica vazia"""
+def _manda(col, doc, linhas, arq='', lido=None):
+    """manda o caderno INTEIRO, página por página, só as que mudaram; a página que sobrou de um caderno que encolheu fica vazia.
+    lido = (as páginas, as horas delas) como quem vai gravar as LEU (muda): cada página que muda só é aceita se a nuvem ainda tiver essa
+    hora (Firestore.grava se=) — senão OutroGravou. Sem ele, grava por cima do que a nuvem tem agora, como sempre."""
     try:
-        nv = _nuvem(arq); tem = _tem(nv, col, doc, arq); v = _NA_NUVEM.pop((col, doc), None); H = list((v[2] or []) if v and v[1] is tem else [])
-        novas = _paginas(linhas); H = (H + [None] * len(novas))[:len(novas)]
+        nv = _nuvem(arq)
+        if lido: tem, H = lido[0], list(lido[1]); _NA_NUVEM.pop((col, doc), None)
+        else: tem = _tem(nv, col, doc, arq); v = _NA_NUVEM.pop((col, doc), None); H = list((v[2] or []) if v and v[1] is tem else [])
+        lidas = list(H) if lido else []; novas = _paginas(linhas); H = (H + [None] * len(novas))[:len(novas)]
         for i in range(max(len(novas), len(tem))):
             p = novas[i] if i < len(novas) else []
             if i >= len(tem) or tem[i] != p:
-                r = nv.grava(col, _nome(doc, i + 1), p)
+                r = nv.grava(col, _nome(doc, i + 1), p, **({'se': lidas[i]} if i < len(lidas) and lidas[i] else {}))
                 if not r: return False
                 if i < len(novas): H[i] = r if isinstance(r, str) else None   # a hora nova da página (a nuvem de mentira não diz: None = baixa da próxima vez)
         _NA_NUVEM[(col, doc)] = (time.time(), novas, H); return True
+    except OutroGravou: raise
     except Exception as e: _avisa('mandou', col, doc, arq, e); return False   # fica "por mandar" na cópia (a Stella enfraquece, não perde)
 
 
@@ -266,6 +282,27 @@ def grava(col, doc, arq, linhas):
         linhas = list(linhas); _guarda_copia(arq, linhas, True)
         if _manda(col, doc, linhas, arq): _guarda_copia(arq, linhas, False, _NA_NUVEM.get((col, doc))); _visto((col, doc, arq), linhas, _sinal_nuvem(col, doc))
         else: _visto((col, doc, arq), linhas, _marca(arq))
+
+
+def muda(col, doc, arq, mudanca, vezes=6):
+    """A VEZ DE GRAVAR (dono 18/12: dois gravando a mesma memória — "é só uma não brigar com a outra"; o jeito A, "pela vez"). Quem muda o
+    caderno diz A MUDANÇA, não o caderno inteiro: mudanca(as linhas de AGORA) → as linhas novas (ou None = nada a mudar). A guarda lê o que
+    a nuvem tem neste instante, aplica e grava dizendo à nuvem "só aceite se ninguém mexeu desde que li" (o carimbo de cada página). Se outro
+    gravou no meio (OutroGravou), lê de novo e refaz a mudança em cima do que está lá — ninguém espera ninguém, só repete quem chegou
+    depois. Sem a nuvem, fica na cópia desta máquina, por mandar, como o grava. → as linhas que ficaram.
+    (18/12: o Estuda lia a fila uma vez e a gravava inteira a cada item, por horas; a limpeza de 170 itens feita no meio foi desfeita.)"""
+    k = (col, doc, arq)
+    with _TRAVA:
+        for _ in range(vezes):
+            _VISTO.pop(k, None); _NA_NUVEM.pop((col, doc), None)   # o que há AGORA, não o de 3 segundos atrás
+            L = le(col, doc, arq); v = _NA_NUVEM.get((col, doc)); N = mudanca(list(L))   # v = o que a nuvem tinha quando li (as páginas e as horas): é contra ISSO que gravo, demore a mudança o que demorar
+            if N is None: return L
+            N = list(N)
+            try: foi = _manda(col, doc, N, arq, lido=(v[1], v[2] or []) if v else None)
+            except OutroGravou: continue
+            _guarda_copia(arq, N, not foi, _NA_NUVEM.get((col, doc)) if foi else None)
+            return _visto(k, N, _sinal_nuvem(col, doc) if foi else _marca(arq))
+    raise OutroGravou('%s/%s: outro gravou %d vezes seguidas no meio da minha vez' % (col, doc, vezes))
 
 
 def acrescenta(col, doc, arq, *linhas):

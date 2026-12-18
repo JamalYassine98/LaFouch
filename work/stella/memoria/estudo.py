@@ -44,6 +44,11 @@ def grava(fila):
     import guarda; guarda.grava('stellaAprendizado', 'estudo', _arq(), fila)
 
 
+def muda(mudanca):
+    """muda a fila PELA VEZ (guarda.muda): mudanca(a fila de agora) → a nova, ou None — o que outro mexeu no meio fica"""
+    import guarda; return guarda.muda('stellaAprendizado', 'estudo', _arq(), mudanca)
+
+
 TIPOS = ('regra', 'frase')   # O MOLDE DO ESTUDO (1b, dono 12/12 05:32 "Sim"): 'regra' = uma regra/fato, com as travas de 07/12 (item sem tipo =
 # 'regra': os de antes continuam valendo) · 'frase' = uma SITUAÇÃO de conversa num ofício e numa língua — aqui respostas DIFERENTES são o
 # que se quer (fala 162: "eu gosto quando geram algumas frases variadas"): o motor devolve os jeitos de dizer e as respostas, e isso fica
@@ -131,12 +136,18 @@ def rodada(fila, fazer, agora=None, dono_chamou=lambda: False):
 
 
 def estuda(fazer, agora=None, dono_chamou=lambda: False, rodadas=1000):
-    """estuda até acabar a fila ou até não poder (aí diz por quê) — guardando a fila a cada rodada."""
+    """estuda até acabar a fila ou até não poder (aí diz por quê). A cada rodada lê a fila DE AGORA e devolve à memória SÓ o item que
+    estudou, pela vez (muda): o que outro mexeu enquanto ela estudava fica, e o item que saiu da fila no meio não volta. (Até 18/12 a fila
+    era lida uma vez no começo e gravada inteira a cada item, por horas: desfez uma limpeza de 170 itens feita no meio.)"""
     fila = le()
     for _ in range(rodadas):
-        if not any(x['estado'] == 'fila' for x in fila): grava(fila); return {'fim': 'a fila acabou', 'fila': fila}
-        r = rodada(fila, fazer, agora, dono_chamou); grava(fila)
+        if not any(x['estado'] == 'fila' for x in fila): return {'fim': 'a fila acabou', 'fila': fila}
+        r = rodada(fila, fazer, agora, dono_chamou)
+        if r['rodou']:
+            it = next(x for x in fila if x['id'] == r['rodou'])
+            fila = muda(lambda F: [it if x.get('id') == it['id'] else x for x in F] if any(x.get('id') == it['id'] for x in F) else None)
         if r['fechado']: return {'fim': r['fechado'] if dono_chamou() else 'o estudo não pode agora: ' + r['fechado'], 'fila': fila}
+        if not r['rodou']: fila = le()
     return {'fim': 'o teto de rodadas', 'fila': fila}
 
 
