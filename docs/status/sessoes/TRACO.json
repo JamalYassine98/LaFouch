@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudar todos os fios dos dois pontos (a pergunta 'esta ficha ou nenhuma' e os jeitos que ela lê), antes do esboço — só leitura",
- "arquivos": [
-  "work/esbocos/a-duvida-dela/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797600714.9146628,
+   "r": "Esboço 2 pronto — esperando o dono: o último elo (a pergunta 'esta ficha ou nenhuma' + ela ler na conversa o que aprendeu a ler na escola)"
+  },
   {
    "t": 1797600512.3127851,
    "r": "Estudo do último elo (só leitura): perguntar ao adulto na hora já existe; três pontos fracos achados. Espera o dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797597355.420124,
    "r": "Esboço pronto — esperando o dono: work/esbocos/quem-fala/ESBOCO.md (quem fala e quem é o dono num lugar só, em 4 partes)"
-  },
-  {
-   "t": 1797597268.2805822,
-   "r": "Concordou com o dono: a raiz é desorganização (o 'quem é o dono' num caminho só). Espera a palavra dele"
   }
  ],
  "leu": 1797600642.3520374,
  "bateria": {
-  "C": 665498,
+  "C": 678021,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 5906887,
-  "E": 25466,
-  "N": 21.8,
+  "G": 6113948,
+  "E": 26092,
+  "N": 21.3,
   "F": 12,
-  "passos": 511,
+  "passos": 519,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,8 +78,9 @@
    7,
    15,
    12,
+   8,
    8
   ],
-  "em": 1797600643.0305483
+  "em": 1797600714.974816
  }
 }
