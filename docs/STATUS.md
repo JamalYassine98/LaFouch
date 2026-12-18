@@ -279,6 +279,7 @@
 - **orcamento-por-valor-atacado** — NA GAVETA (ideia do dono 30/11 14:42) — não esboçar nem implementar até o dono tirar da gaveta
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
+- **quem-fala** — esboço pronto — esperando o dono (work/esbocos/quem-fala/ESBOCO.md)
 - **reuniao-atas** — IMPLEMENTAR — aprovado pelo dono 07/12 (APP: a tela · ESBOCO: a ata no cérebro da Stella)
 - **reuniao-unica** — implementar — APROVADO 08/12 (uma reunião só + cada olho é uma sessão); ESBOCO monta o montável sobre o chat único, depois a prova no celular na mesa
 - **reuniao-voltar-e-esboco-no-app** — IMPLEMENTAR — aprovado pelo dono 07/12 00:34–00:36 (APP: '‹ INÍCIO' na Reunião + esboço abre no app pelo pacote · NUVEM: mesa nova fecha as anteriores · ESBOCO: pacote dos esboços feito, f14d35608)
