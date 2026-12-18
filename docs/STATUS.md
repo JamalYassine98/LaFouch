@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudar na memória o que já existe sobre conhecer o dono, antes de propor onde entram as 4 alternativas (só leitura) | work/stella/memoria/planos/argus.md |
 
 ## Fila
 

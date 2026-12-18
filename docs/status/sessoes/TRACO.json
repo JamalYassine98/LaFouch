@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar na memória o que já existe sobre conhecer o dono, antes de propor onde entram as 4 alternativas (só leitura)",
+ "arquivos": [
+  "work/stella/memoria/planos/argus.md"
+ ],
  "ultimas": [
   {
    "t": 1797596713.8739462,
@@ -44,17 +46,17 @@
    "r": "Propostas entregues ao dono para provar que é o dono (três níveis; a chave de acesso conferida no servidor). Espera o dono escolher"
   }
  ],
- "leu": 1797596710.9502556,
+ "leu": 1797596861.309805,
  "bateria": {
-  "C": 514745,
+  "C": 516815,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 3088064,
-  "E": 17928,
-  "N": 31.0,
+  "G": 3142137,
+  "E": 18032,
+  "N": 30.8,
   "F": 15,
-  "passos": 381,
+  "passos": 384,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    16,
    12
   ],
-  "em": 1797596713.9264934
+  "em": 1797596861.9506495
  }
 }
