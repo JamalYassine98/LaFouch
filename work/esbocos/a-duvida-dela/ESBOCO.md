@@ -97,3 +97,36 @@ O resto do caminho já está ligado.
 - A medida NÃO foi refeita (o dono: já foi feita): vale a das 150 de 18/12 — com 0,5 viram dúvida 11 das 18 forçadas e 8 das 92 certas.
 - A trava: 9 provas novas em `provas/prova_aprende.py` (com respostas simuladas do servidor). 178/178.
 - NÃO TESTADO: no celular do dono; o corpo da nuvem não tem o maior (lá nada muda).
+
+---
+
+# O ÚLTIMO ELO: ELA PERGUNTA AO ADULTO E APRENDE? (estudo, TRACO 18/12 — só leitura, nada mudado)
+
+**LIDO:** `memoria/aprende.py` (`julga`, `veredito`, `ensina_gaveta`, `escolhas`, `_achados`, `_do_intelecto`); `robos/argus/motor/pede_stella.py`
+(`_o_que_pede` e as linhas 316–350: a dúvida na mesma chamada); `memoria/estudo.py` (`lista`, `faz_escolha`); `cerebro/ciclo.py` 148–155 e
+`escola/treina.refaz_gavetas` (o catálogo); `maior._entende` (o que ela lê de cada candidata).
+**NÃO LIDO:** o resto de `pede_stella.py` e de `ciclo.py`; `escola/treina.material` (o estudo do menor).
+
+## O que já existe (não se cria)
+- **Perguntar ao adulto NA HORA** já está escrito (15/12, ideia do dono: aproveitar a ida ao Claude para atender a dúvida): quando ela hesita entre
+  duas fichas, quem pensa recebe as duas opções junto com a mensagem e devolve "qual" (1, 2 ou 0 = nenhuma). Se a resposta for de uma das duas,
+  `ensina_gaveta`: a frase vira mais um jeito de dizer da ficha certa e "parece mas não é" da outra — "aula na hora".
+  Esteve morto de 16/12 até hoje (a dúvida nunca nascia) e voltou com o conserto de hoje.
+- **O catálogo acompanha:** o ciclo do cérebro refaz as gavetas da ficha que mudou (`refaz_gavetas`), então a ficha que ganhou o jeito novo
+  passa a chegar mais fácil à mesa dela.
+- **A frase IDÊNTICA na vez seguinte** é pega pela reserva das palavras (`_achados`: o jeito inteiro está na frase), mesmo que ela duvide de novo.
+
+## Onde o elo é fraco (as medidas e o código)
+1. **Em 3 de cada 4 dúvidas ela não pergunta nada.** A pergunta ao adulto só existe quando a dúvida é entre DUAS fichas. Na medida de hoje, em
+   15 de 20 dúvidas a outra opção era "nenhuma" — aí a frase sobe, o adulto responde ao dono, mas ninguém pergunta "a ficha que eu pensei
+   serve ou não?", e nada é aprendido.
+2. **Só o Claude ensina; o Groq não** (de propósito, no código). Na conversa de hoje (09:58) a dúvida subiu e quem respondeu foi o Groq: sem aula.
+3. **O que ela aprende não chega aos olhos dela.** Na hora de escolher, ela lê de cada candidata o nome e os DOIS PRIMEIROS jeitos da ficha — em
+   ordem alfabética (`nomes[:2]`, e os nomes são guardados ordenados). O jeito que o adulto acabou de ensinar só aparece se cair entre os dois
+   primeiros do alfabeto. Por isso a certeza dela naquele caso não sobe: ela continua vendo a mesma coisa.
+4. **As aulas juntadas treinam o menor** (o catálogo), não ela (já sabido).
+
+## Onde dá para avançar (a decidir com o dono; nada proposto como feito)
+- A pergunta ao adulto valer também para "esta ficha ou nenhuma?" (o caso de 3 em cada 4 dúvidas).
+- Ela ver, de cada candidata, os jeitos MAIS PARECIDOS com a frase, e não os dois primeiros do alfabeto: aí o que o adulto ensinou aparece na
+  mesa dela na vez seguinte, e a certeza tem de onde subir. (Não medido.)
