@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "implementar: ela volta a dizer a dúvida (a certeza pedida e lida no Intelecto maior; na dúvida a frase sobe) — dono 18/12: Sim",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/escola/mede_dentro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797598341.6406882,
+   "r": "Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono"
+  },
   {
    "t": 1797597968.2215028,
    "r": "Estudo do Intelecto e da memória no caminho da dúvida (só leitura): quase tudo já existe; o esboço encolheu para uma função só. Espera o dono"
@@ -42,23 +42,19 @@
   {
    "t": 1797596906.4111595,
    "r": "Estudo (só leitura): o lugar de 'quem é o dono' já existe na memória (caderno/BASE.md, uma linha); a entrevista e a convivência não existem. Espera o dono"
-  },
-  {
-   "t": 1797596713.8739462,
-   "r": "Deu ao dono as alternativas para a Stella conhecer o dono; espera a escolha"
   }
  ],
  "leu": 1797598149.0425441,
  "bateria": {
-  "C": 581472,
+  "C": 600699,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 4261655,
-  "E": 21265,
-  "N": 26.1,
+  "G": 4568213,
+  "E": 22226,
+  "N": 25.0,
   "F": 12,
-  "passos": 441,
+  "passos": 455,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +75,9 @@
    6,
    2,
    2,
-   7
+   7,
+   15
   ],
-  "em": 1797598149.73616
+  "em": 1797598341.696881
  }
 }
