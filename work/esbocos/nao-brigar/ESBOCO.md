@@ -66,3 +66,5 @@ Fica a A. Ainda é elaboração (ele pediu "SOMENTE ELABORAR"): implementar espe
 - **A conferência na nuvem de verdade:** a página de rascunho deu 403 — as regras da nuvem só aceitam os cadernos da memória (casos, licoes,
   assuntos, estudo, placar, saude, mapa). Refeita para regravar o MESMO conteúdo no caderno "casos" (parado desde 14/12), com a hora
   velha e depois com a certa. **Consequência para a folha:** um caderno novo para ela pede mudar as regras da nuvem — é da COFRE, não da TRACO.
+- **CONFERIDO NA NUVEM DE VERDADE (18/12 20:54, pedido traco-1218-confere-vez-2):** com uma hora velha a nuvem RECUSOU e a guarda entendeu
+  (OutroGravou); com a hora certa aceitou; o caderno "casos" ficou igual (307 linhas). A vez protege de verdade.
