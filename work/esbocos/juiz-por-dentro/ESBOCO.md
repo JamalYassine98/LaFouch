@@ -1,0 +1,47 @@
+# O juiz POR DENTRO do Intelecto (o "B") na conversa — esboço da TRACO, 18/12 (nada implementado)
+
+## O pedido do dono (as palavras dele)
+"o juiz substitui o lora, esse 'juiz' é parte do intelecto" · "eu sinto que o B é melhor" · "vamos testar o B antes" ·
+18/12 à tarde: "Eu TE PEDI no começo para ligar o juiz no intelecto por dentro, você inclusive FEZ TESTES" · "o maior também deveria aprender
+graças ao novo modelo que instalamos nele, o juiz (MAS devemos ver se funciona ainda)".
+**O que a TRACO fez e não fez:** fez os testes do B na ESCOLA e parou ali; NÃO ligou na conversa e não avisou com clareza. Conferido em 18/12:
+nenhuma linha de cerebro/, central/ ou memoria/ chama o juiz ou o topo; no PC o Intelecto da conversa está "puro, sem LoRA", só com a DÚVIDA.
+
+## O que o teste do B mediu (escola/mede_dentro.py; registro b-topo-1218.log no PC)
+- O "topo" = UMA camada pequena (linear) em cima do pensamento de dentro dela, lido DEPOIS da resposta dela: "essa resposta está certa?".
+- Prova das 1.000: ela pura 860 → **com o topo conferindo 896** (fala nova: 578 → 598; derrubou 22, consertou 42).
+- A camada: 35, 41 e 42 dão praticamente o mesmo (1.821 · 1.822 · 1.821 de 2.000 nas lições). **A 42 é a ÚLTIMA camada.**
+- O topo SOZINHO, antes de ela escrever: 768 (pior que ela). O que vale é o topo CONFERINDO a resposta dela.
+- O topo não foi guardado (o teste só mediu). O teste usou o modelo cheio de 4 bits da escola, 6 candidatas e o texto antigo das fichas.
+
+## Por que não é só "ligar"
+O Intelecto da conversa roda no llama-server (b13304), ligado SEM a opção de entregar o estado de dentro (hoje o caminho /embedding responde 501).
+A documentação do llama-server diz da opção: "--embedding, --embeddings: restrict to only support embedding use case; use only with dedicated
+embedding models" — ou seja, pode ser que, ligada, ela deixe de RESPONDER (o /completion com o formulário, que é o que a conversa usa).
+A documentação lida não diz se as duas coisas funcionam juntas nesta versão: **só medindo no PC**. E o servidor só entrega a ÚLTIMA camada
+(não há escolha de camada) — o que serve, porque a 42 mede igual à 41.
+(fonte: https://manpages.debian.org/unstable/llama.cpp-tools/llama-server.1.en.html — a página do README do servidor não abriu.)
+
+## A proposta (usando o que já existe, sem caminho novo)
+1. **O Intelecto da conversa passa a entregar o pensamento de dentro** (o mesmo servidor, a mesma leitura: o pedido já lido fica guardado
+   por ele, então ler o estado depois da resposta custa pouco). Um lugar só: `maior.liga` e `maior.usa`.
+2. **O topo mora no cérebro, ao lado do maior** (um arquivo pequeno em cerebro/intelecto). `maior.gaveta`, depois de ela escolher a ficha,
+   pergunta ao topo "está certa?". Abaixo da régua = **DÚVIDA** — exatamente o caminho que já existe (gaveta devolve False, hesitou guarda as
+   fichas, a frase sobe, quem pensa responde, vira aula). O topo não cria caminho: melhora a dúvida que hoje só olha a certeza do número.
+3. **É aqui que o maior APRENDE** (a ligação solta E1): o topo é treinado na escola com as lições — as da colheita e as DA CONVERSA (o "é esta"
+   e o "parece mas não é" de `ensina_gaveta`, que hoje só chegam ao menor). A cabeça dela fica parada (não esquece); só o topo muda.
+   A trava "só entra se não esqueceu": a prova guardada das 300 não pode cair.
+4. O topo é treinado com o estado que o servidor DA CONVERSA entrega (o mesmo arquivo .gguf, as 14 candidatas, o texto de hoje das fichas) —
+   não com o do teste.
+
+## O que precisa ser medido ANTES de implementar (nesta ordem; cada um é um estudo pequeno no PC)
+a) O llama-server b13304 ligado com a opção do estado de dentro ainda RESPONDE o /completion com o formulário e as forças (n_probs)?
+   (para medir, o Intelecto sai e volta: uns minutos sem ele na conversa.)
+b) Ele entrega o estado da última palavra, cru (sem média, sem normalizar), de um modelo que gera?
+c) Treinar o topo com ESSE estado e medir na prova guardada das 300: tem de passar dos 270 de hoje (ela pura + a dúvida).
+d) Quanto tempo a mais por frase.
+**Se (a) der "não":** não há caminho pronto para o B com este servidor. As saídas a estudar então: outro jeito de rodar o modelo que entregue
+o estado, ou o juiz POR FORA (o A: 273 na guardada, mas é outro modelo e pesa na placa). Isso volta ao dono antes de qualquer passo.
+
+## Não sei ainda
+Se cabe no tempo da conversa; se o topo treinado no estado do .gguf mede igual ao do teste; o espanhol (nunca medido).
