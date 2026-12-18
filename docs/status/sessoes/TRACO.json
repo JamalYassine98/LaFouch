@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o juiz dentro do Intelecto: a dúvida e a certeza vão para dentro dele (ordem do dono 18/12 15:5x)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/juiz.py",
+  "work/stella/escola/juiz.py",
+  "work/stella/escola/mede_dentro.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797618559.5935647,
@@ -44,23 +50,23 @@
    "r": "esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia"
   }
  ],
- "leu": 1797618455.3161333,
+ "leu": 1797618894.7364314,
  "bateria": {
-  "C": 185474,
+  "C": 250094,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 46028,
-  "E": 2368,
-  "N": 178.8,
+  "G": 178380,
+  "E": 5599,
+  "N": 75.6,
   "F": 10,
-  "passos": 57,
+  "passos": 95,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    20,
    1
   ],
-  "em": 1797618559.605113
+  "em": 1797619022.0744038
  }
 }

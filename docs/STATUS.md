@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o juiz dentro do Intelecto: a dúvida e a certeza vão para dentro dele (ordem do dono 18/12 15:5x) | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/juiz.py, work/stella/escola/juiz.py, work/stella/escola/mede_dentro.py, work/stella/central/plantao.py |
 
 ## Fila
 
