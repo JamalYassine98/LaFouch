@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o juiz à parte: medir o juiz pronto nas mesmas 1.000 perguntas | work/stella/escola/mede_juiz.py |
 
 ## Fila
 
