@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto por dentro: o dono nunca recebe ficha de cliente (a regra 'para quem' num lugar só) — dono 18/12: 'só resolve o problema do Argus me tratar como cliente'",
+ "arquivos": [
+  "work/stella/casa.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/modelo.py"
+ ],
  "ultimas": [
   {
    "t": 1797595371.889566,
@@ -44,17 +48,17 @@
    "r": "B rodando no PC (lento: ela continua na placa ao lado); o print: achados iniciais guardados. Espera o dono escolher (ela sai da placa · deixar · reduzir)"
   }
  ],
- "leu": 1797595369.3504553,
+ "leu": 1797595653.6223834,
  "bateria": {
-  "C": 444139,
+  "C": 447117,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 2069679,
-  "E": 14398,
-  "N": 38.5,
+  "G": 2113276,
+  "E": 14547,
+  "N": 38.2,
   "F": 15,
-  "passos": 319,
+  "passos": 322,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +75,6 @@
    8,
    4
   ],
-  "em": 1797595371.9310265
+  "em": 1797595654.2414334
  }
 }

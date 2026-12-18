@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | conserto por dentro: o dono nunca recebe ficha de cliente (a regra 'para quem' num lugar só) — dono 18/12: 'só resolve o problema do Argus me tratar como cliente' | work/stella/casa.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/modelo.py |
 
 ## Fila
 
