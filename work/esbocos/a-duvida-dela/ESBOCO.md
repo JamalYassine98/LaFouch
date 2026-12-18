@@ -50,3 +50,41 @@ As telas · a memória e as fichas · o que ela responde quando tem certeza · o
 - Não li `estudo.py` inteiro nem a tela do Estuda no app.
 - O corpo da nuvem (PC desligado) não tem o maior: lá a memória continua pelas palavras; este esboço não muda isso.
 - Nada disto foi testado: é esboço.
+
+---
+
+# O ESTUDO ANTES DE VALER (TRACO 18/12 — o dono: estudar a memória e o Intelecto para não repetir erro, função duplicada nem remendo)
+
+**LIDO POR INTEIRO:** `cerebro/intelecto/__init__.py`, `maior.py`, `regua.py`, `modelo.py`; `memoria/estudo.py` linhas 1–250 (a fila, a rodada,
+a lista do que ela não sabe) e `faz_escolha`; em `memoria/aprende.py`: `hesitou`, `ensina_gaveta`, `_do_intelecto`, `pronta`; quem chama
+(`central/vigia.py` 324, `robos/argus/motor/pede_stella.py` 177); `escola/treina.py` 191–217 (a régua do menor).
+**NÃO LIDO:** `intelecto/porta.py` e `juncao.py` (as palavras e a junção: não tocam a dúvida), `estudo.py` 250–454 fora do `faz_escolha`,
+`escola/treina.py` por inteiro, a tela do Estuda no app.
+
+## O que já existe — e por isso NÃO se cria
+1. **A dúvida já tem nome, forma e lugar.** A escola mede uma régua de três resultados — CERTO · ERRADO · DÚVIDA — e a guarda junto do
+   Intelecto (`regua.json`: a nota mínima e a margem entre a 1ª e a 2ª; `escola/treina.py`). Foi feita para o menor. Desde que o maior
+   lê a conversa, ela continua sendo carregada (`modelo.ligado`) e ninguém mais decide com ela.
+   → A régua da dúvida do maior é ESSA MESMA ideia, medida pela escola e guardada no mesmo lugar. Não se inventa outra régua nem outro arquivo.
+2. **O caminho da dúvida está inteiro e ligado, ponta a ponta:** `maior.hesitou` → `aprende.hesitou` → o corpo guarda no caso (`vigia.py`,
+   `pede_stella.py`) → `estudo.lista` cria o item "é a X ou a Y?" → `estudo.faz_escolha` (quem pensa responde 3 vezes) → `aprende.ensina_gaveta`.
+   Só a PRIMEIRA peça devolve "nada". → O conserto é numa função só (`maior.py`: a certeza pedida em `usa`, lida em `gaveta`, dita em `hesitou`).
+   Nenhuma função nova fora dali.
+3. **"Na dúvida, não responde" também já existe:** `gaveta` devolver `None` já faz a frase seguir para quem pensa. Dúvida = o mesmo `None`.
+   Não é preciso mexer em `aprende._do_intelecto` (o esboço acima dizia que sim: corrigido).
+4. **Quem responde as dúvidas já está decidido no código:** o estudo pago só roda com o sim do dono; o plano dele estuda pelas sessões do PC.
+
+## Onde este esboço podia virar remendo ou repetição
+- **Três peças para o mesmo serviço.** Hoje nasceram na escola o juiz de fora (`escola/juiz.py`) e o topo do B (`escola/mede_dentro.py`), e
+  agora a régua da dúvida. As três respondem "esta ficha serve ou não?". Na conversa só pode entrar UMA de cada vez, com medida:
+  primeiro a dúvida dela (é a raiz e não tem modelo a mais); as outras ficam na escola até se provar que ainda falta algo.
+- **A medida da Parte 1 não precisa de programa novo:** `mede_dentro.py certeza` já pede a certeza; falta só rodar as 1.000.
+- **O último elo é fraco para o maior.** A resposta da dúvida volta como "mais um jeito de dizer" da ficha certa e "parece mas não é" da outra.
+  O catálogo (o menor) usa os jeitos; o maior só lê o nome da ficha e dois jeitos dela, e o "não é" mostrado a ele não deu ganho (medido 17/12).
+  Ou seja: a dúvida respondida melhora o que chega à mesa dela, mas ainda não a faz DEIXAR de duvidar daquele caso. Não resolvido aqui.
+- **As 3.964 dúvidas paradas** são de outro tipo (jeito repetido em duas situações, da colheita), não dúvidas dela numa conversa. Não misturar.
+
+## O esboço, corrigido pelo estudo
+Fica só isto: **(1)** medir a régua da dúvida do maior nas 1.000 (programa que já existe); **(2)** `maior.py` pede e lê a certeza e volta a
+dizer a dúvida, com a régua guardada no lugar da régua que já existe; **(3)** a trava no Argus; **(4)** conferir no celular do dono.
+O resto do caminho já está ligado.
