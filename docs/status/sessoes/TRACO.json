@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "implementar: ela pergunta 'esta ficha ou nenhuma?' a quem pensa e anota a resposta (as duas primeiras mudanças do esboço 2)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797602173.4380076,
+   "r": "Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono"
+  },
   {
    "t": 1797600873.2355566,
    "r": "Esboço 2 corrigido: quem ensina a dúvida é decidido pela escada inteligente (o placar por tipo), não por lista fixa. Espera o dono"
@@ -43,23 +42,19 @@
   {
    "t": 1797597559.3147197,
    "r": "Guardou o princípio do dono: a memória é eficiência, não prisão; ouvindo"
-  },
-  {
-   "t": 1797597488.8111665,
-   "r": "Parou o esboço para ouvir o dono (o Argus preso × a sessão livre); nada mexido"
   }
  ],
  "leu": 1797602084.9743474,
  "bateria": {
-  "C": 696967,
+  "C": 709825,
   "B": 112713,
   "P": 156179,
   "R": 554998,
-  "G": 6542204,
-  "E": 27039,
-  "N": 20.5,
+  "G": 6706858,
+  "E": 27682,
+  "N": 20.0,
   "F": 12,
-  "passos": 535,
+  "passos": 541,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -84,8 +79,9 @@
    15,
    12,
    8,
-   8
+   8,
+   6
   ],
-  "em": 1797602085.5960264
+  "em": 1797602173.5039327
  }
 }
