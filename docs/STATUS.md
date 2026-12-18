@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | quais fichas servem: o juiz com uma nota por ficha — ensinar e medir na escola (dono: Concordo) | work/esbocos/quais-fichas-servem/aula_02.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

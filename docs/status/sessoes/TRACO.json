@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "quais fichas servem: o juiz com uma nota por ficha — ensinar e medir na escola (dono: Concordo)",
+ "arquivos": [
+  "work/esbocos/quais-fichas-servem/aula_02.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797625786.7021327,
@@ -44,17 +47,17 @@
    "r": "v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro"
   }
  ],
- "leu": 1797624742.0992496,
+ "leu": 1797626298.0956597,
  "bateria": {
-  "C": 379677,
+  "C": 392737,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 1105564,
-  "E": 12078,
-  "N": 35.1,
+  "G": 1243535,
+  "E": 12731,
+  "N": 33.3,
   "F": 15,
-  "passos": 197,
+  "passos": 208,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +68,6 @@
    2,
    17
   ],
-  "em": 1797625786.74016
+  "em": 1797626298.6745386
  }
 }
