@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | limpar as dúvidas 'para o dono' (ordem do dono 18/12) + esboço: quem pergunta ao dono | work/stella/memoria/estudo.py |
 
 ## Fila
 
@@ -394,6 +393,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 18/12 15:10 — TRACO: esboço nao-brigar pronto; cópia de estudo.jsonl feita no PC (4.683, igual) e o programa da limpeza dos 170 'para o dono' pronto — roda quando o treino do topo acabar
 - 18/12 15:02 — TRACO: treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)
 - 18/12 14:33 — TRACO: o treino do topo retomou às 14:29 (1.249 de 2.300 às 14:30); o dono viu o quadro como aprovado na v741; pendência anotada: a Central dizer que ela espera
 - 18/12 14:24 — TRACO: v740 e v741 publicadas no Teste (o quadro no mesmo ritmo; a volta do segundo plano); o treino do topo religado mandando o nome do livro
@@ -403,7 +403,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 13:58 — TRACO: esboço montável do quadro no mesmo ritmo (vídeo sobre a v739); enviado ao dono
 - 18/12 13:49 — TRACO: esboço do quadro da prova: a tela já desenha a resposta (v739), falta tempo na tela; enviado o esboço que já existia
 - 18/12 13:45 — TRACO: a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova
-- 18/12 13:28 — TRACO: esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

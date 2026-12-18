@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "limpar as dúvidas 'para o dono' (ordem do dono 18/12) + esboço: quem pergunta ao dono",
- "arquivos": [
-  "work/stella/memoria/estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797617446.4554982,
+   "r": "esboço nao-brigar pronto; cópia de estudo.jsonl feita no PC (4.683, igual) e o programa da limpeza dos 170 'para o dono' pronto — roda quando o treino do topo acabar"
+  },
   {
    "t": 1797616958.0311007,
    "r": "treino do topo no PC: 1.900 de 2.300 às 15:00; ofereci ao dono o que fazer em paralelo (sem placa)"
@@ -40,26 +42,24 @@
   {
    "t": 1797612300.0397952,
    "r": "a Central mostra sozinha todo estudo (quem liga conta o começo); pedido novo do dono na Fila: as respostas dela no quadro da prova"
-  },
-  {
-   "t": 1797611297.6815193,
-   "r": "esboço central-conta-sozinha (li o código: o fim já é automático, o começo é manual em 5 pontos); nada implementado"
   }
  ],
  "leu": 1797616954.6582067,
  "bateria": {
-  "C": 138109,
+  "C": 171047,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 23,
+  "G": 19621,
+  "E": 1647,
+  "N": 257.2,
+  "F": 20,
+  "passos": 43,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797617354.491028
+  "tarefas": [
+   20
+  ],
+  "em": 1797617446.4655392
  }
 }
