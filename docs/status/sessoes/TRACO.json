@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o jeito fica na memória (sai a reescrita do Groq)",
+ "arquivos": [
+  "work/esbocos/jeito-na-memoria/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797603690.8256476,
@@ -44,20 +46,20 @@
    "r": "Implementado: a dúvida dela sobe em vez de responder da memória (maior.forca, DUVIDA 0,5; 178/178; a leitura da certeza conferida no servidor de verdade). Falta a prova no celular do dono"
   }
  ],
- "leu": 1797603642.3666012,
+ "leu": 1797603896.7646575,
  "bateria": {
-  "C": 158451,
+  "C": 159942,
   "B": 131759,
-  "P": 131759,
-  "R": 263518,
-  "G": 10802,
-  "E": 1335,
-  "N": 197.5,
+  "P": 159942,
+  "R": 477288,
+  "G": 0,
+  "E": 0,
+  "N": null,
   "F": null,
-  "passos": 15,
+  "passos": 22,
   "renascer": false,
   "motivo": null,
   "tarefas": [],
-  "em": 1797603690.8334594
+  "em": 1797603897.229713
  }
 }

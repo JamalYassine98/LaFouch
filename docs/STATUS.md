@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o jeito fica na memória (sai a reescrita do Groq) | work/esbocos/jeito-na-memoria/ESBOCO.md |
 
 ## Fila
 
