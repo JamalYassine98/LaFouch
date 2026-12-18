@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797606621.0847404,
+   "r": "li por dentro a hierarquia do plano × o Estuda e as ligações 6 e 7 (só leitura); proposta ao dono"
+  },
+  {
    "t": 1797606238.241197,
    "r": "ligações soltas: 1·2·3·8·9·14 consertadas no código e provadas; as 29 reescritas saíram da memória (com cópia); falta o Estuda (10–13), 4, 6 e 7"
   },
@@ -38,23 +42,19 @@
   {
    "t": 1797602173.4380076,
    "r": "Implementado: ela pergunta 'é esta ou nenhuma?' a quem pensa e anota também o 'não' (provas 179/179 · 37/37 · 73/73). Falta a prova no celular do dono"
-  },
-  {
-   "t": 1797600873.2355566,
-   "r": "Esboço 2 corrigido: quem ensina a dúvida é decidido pela escada inteligente (o placar por tipo), não por lista fixa. Espera o dono"
   }
  ],
- "leu": 1797605367.3295848,
+ "leu": 1797606502.059435,
  "bateria": {
-  "C": 369364,
+  "C": 388093,
   "B": 131759,
   "P": 159942,
   "R": 477288,
-  "G": 754645,
-  "E": 10471,
-  "N": 45.6,
+  "G": 842006,
+  "E": 11408,
+  "N": 41.8,
   "F": 24,
-  "passos": 153,
+  "passos": 161,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +63,6 @@
    0,
    66
   ],
-  "em": 1797606238.2855515
+  "em": 1797606621.135008
  }
 }
