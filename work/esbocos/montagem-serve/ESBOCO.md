@@ -50,6 +50,12 @@ Lido (só leitura) em `cerebro/intelecto/juiz.py`, `maior.gaveta`/`_monta` e `wo
 - Logo: o juiz da montagem é a MESMA camada e a MESMA escola, com OUTRAS lições e a nota dele guardada ao lado da outra (não é outro programa). Como guardar duas notas no mesmo lugar: NÃO desenhado.
 - **As lições que faltam** (pedido + peças → "cobre tudo" / "falta o detalhe"), com gabarito por construção, como as da leitura: a frase de uma ficha com as respostas DELA = cobre · a frase de uma ficha com as respostas de uma VIZINHA do mesmo tema (as que o catálogo põe ao lado) = falta o detalhe. É o mesmo truque que `supergerar.gerar_situacao` já usa para a leitura. NÃO feito, NÃO medido.
 - **Uma coisa que preciso dizer:** nas 4 frases de hoje o juiz que existe OLHOU a escolha da ficha e deu nota de passar (0,71 · 0,97 · 0,75 · 0,93; a régua 0,42). Ele deixou passar a ficha vizinha. O juiz da montagem seria um segundo olhar, noutro momento e vendo as respostas — não sei se o estado de dentro, nesse momento, mostra a falta. Só um ENSAIO pequeno diz (umas 200 lições, ~10 min de leitura na placa, ensinado e medido na escola, sem entregar nada ao cérebro).
+### E SE O DETALHE JÁ ESTÁ NA MEMÓRIA? (pergunta do dono 19/12 ~11:35; respondido pelo código já lido, sem medida nova)
+Hoje a montagem NÃO o acharia em dois casos:
+1. **O detalhe mora em OUTRA ficha.** Quando o Intelecto lê a frase inteira, a leitura escolhe UMA ficha e a montagem recebe só as respostas dela (`_achados` → `[(0, f, q)]`; `_intelecto_monta(pergunta, lido, suas)`). O livro da montagem ensina com várias situações na MEMÓRIA ([1], [2]); o código entrega uma. É o conflito 10 do fluxograma ("uma ficha por frase").
+2. **O detalhe mora na MESMA ficha, mas não foi sorteado.** As respostas são embaralhadas e só 3 vão à montagem (`PECAS = 3`); a ficha das gírias tem 9.
+Onde JÁ funciona: o fato da loja ou a resposta viva dentro da resposta (`{nome}` → `fatos`/`ferramentas.viva`): a resposta pronta é completada com o que a memória sabe.
+Logo, "completar" tem uma ordem natural: primeiro procurar o detalhe NA MEMÓRIA; só o que ela não tem vai ao motor (e volta para ela). NÃO desenhado.
 ## Achado de passagem
 - A parte B da medida (a prova da escola) QUEBROU: `gerar_montar` pede a situação `cliente-se-despede-dizendo-que-gostou-de-conversar`, que não existe mais na memória (KeyError). A prova da fala montada não roda com a memória de hoje.
 ## O que NÃO foi feito
