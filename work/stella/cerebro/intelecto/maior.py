@@ -192,6 +192,12 @@ def _nova(frase):
     if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase
 
 
+def na_mesa(quem_fala):
+    """A FICHA DO ROBÔ QUE VAI RESPONDER, na frente da mesa do Intelecto (dono 19/12: "a bibliotecária traz a ficha completinha" — o
+    fluxograma: ela chega ANTES de ele ler): o mesmo começo para a leitura (_entende) e para a montagem (_monta). '' = sem ficha, nada."""
+    return 'QUEM FALA:\n%s\n\n' % quem_fala if quem_fala else ''
+
+
 @functools.lru_cache(maxsize=256)
 def _interpreta(frase, porta):
     livro, forma = aula('limites')
@@ -214,17 +220,19 @@ def interpreta(frase, porta=PORTA):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, quem_fala, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
-    corpo = 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    corpo = na_mesa(quem_fala) + 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     return f, seg
 
 
-def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
+def gaveta(frase, candidatas, quem_fala='', porta=PORTA, teto=CANDIDATAS):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
-    que o CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). False = ele LEU e nenhuma bate, ou ficou em DÚVIDA (a
+    que o CATÁLOGO da memória pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_fala = a ficha do robô que vai responder, que a
+    bibliotecária traz completa (memoria/bibliotecaria.quem): ele lê a frase já sabendo quem é (19/12; o JUIZ foi ensinado sem ela na mesa —
+    o dono: "podemos treinar pro juiz se adaptar"). False = ele LEU e nenhuma bate, ou ficou em DÚVIDA (a
     nota do JUIZ para a escolha abaixo da régua dele — juiz.nota: o estado de dentro dela e a certeza do número; a escolhida e a outra que ela
     pesou saem em hesitou()) — a frase SOBE (o mesmo False do monta). None = ele NÃO
     LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de quem chama (as palavras). O que aconteceu fica em ultima()."""
@@ -232,7 +240,7 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
     _nova(frase); _ULT.pop('hesitou', None)   # a dúvida é desta leitura: a de antes não fica
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, porta)
+    try: f, seg = _entende(frase or '', cands, str(quem_fala or ''), porta)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
@@ -245,7 +253,7 @@ def gaveta(frase, candidatas, porta=PORTA, teto=CANDIDATAS):
             _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
             _ULT['ultima'] = 'o maior ficou em DÚVIDA: escolheu %s e o juiz deu %.2f (a régua: %.2f; a certeza dela: %.2f) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, j[0], j[1], c[0], segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
             return False
-        _ULT['ultima'] = 'o maior leu %s em %.1f s (%s) ("%s")' % (perto, seg, 'o juiz: %.2f' % j[0] if j else 'o juiz não julgou', str(f.get('interpretacao'))[:80]); return int(n) - 1
+        _ULT['ultima'] = 'o maior leu %s%s em %.1f s (%s) ("%s")' % (perto, ', sabendo quem fala,' if quem_fala else '', seg, 'o juiz: %.2f' % j[0] if j else 'o juiz não julgou', str(f.get('interpretacao'))[:80]); return int(n) - 1
     _ULT['ultima'] = 'o maior: nenhuma das %d candidatas bate (a mais perto: %s) · sobe · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return False
 
@@ -257,17 +265,17 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, quem, porta):
+def _monta(frase, situacao, pecas, mais, quem_fala, porta):
     livro, forma = aula('montar-frase')
-    corpo = ('QUEM FALA:\n%s\n\n' % quem if quem else '') + 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
+    corpo = na_mesa(quem_fala) + 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), quem='', traz=None, porta=PORTA):
+def monta(frase, situacao, respostas, mais=(), quem_fala='', traz=None, porta=PORTA):
     """A FALA MONTADA com as respostas da situação (até PECAS), com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
-    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) e sabendo QUEM FALA (quem = a ficha do robô que vai responder,
+    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) e sabendo QUEM FALA (quem_fala = a ficha do robô que vai responder,
     as regras dele, completa: memoria/bibliotecaria.quem; '' = sem ficha, monta como "o robô"). É ELE quem determina a FERRAMENTA (dono 19/12): se
     o formulário volta com uma que ainda não está na mesa, traz(o nome) busca o saber dela ([(o nome, [as peças])] — a bibliotecária) e ele
     monta de novo com ele, uma vez só → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
@@ -276,16 +284,16 @@ def monta(frase, situacao, respostas, mais=(), quem='', traz=None, porta=PORTA):
     if not pecas or not vivo(porta, prazo=2): return None
     try:
         mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
-        mais, quem = mesa(mais), str(quem or ''); g, seg = _monta(frase or '', situacao, pecas, mais, quem, porta)
+        mais, quem_fala = mesa(mais), str(quem_fala or ''); g, seg = _monta(frase or '', situacao, pecas, mais, quem_fala, porta)
         pediu = str(g.get('ferramenta') or '').strip().lower()
         novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
-        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem, porta); seg += s2
+        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_fala, porta); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
-    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
+    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem_fala else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
     return fala, tipo
 
 
