@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma da ficha do robô na lógica original: ela traz a ficha completa, o Intelecto pega só o que precisa (só desenho) | work/esbocos/bibliotecaria/ficha-do-robo_gera.py |
 
 ## Fila
 
