@@ -21,7 +21,12 @@ elaboradas, que nunca foi ensinada) e a escola prova antes de entrar.
    para ele confirmar); ela como destinatária da conversa, pelo mesmo caminho do Argus (a bibliotecária traz a ficha e o livro, o Intelecto monta).
 3. **O botão da Central** — muda tela: esboço montável da TRACO, aprovação do dono, a Obra implementa. Antes, dizer o que cada opção liga no PC.
 
-## Dúvidas para o dono
-- Quem é a Stella, nas palavras dele.
-- "Iniciar o estudo" inicia qual: o Estuda (o que ela não soube, pelo plano da semana), o estudo do leitor (5 minutos de placa), ou os dois.
-- A segunda opção do botão são as vozes?
+## O que o dono respondeu (19/12 noite)
+- O botão abre uma janela com três opções: ligar/desligar as ANIMAÇÕES · ligar/desligar as VOZES ("Isso") · INICIAR / PAUSAR / CANCELAR o estudo.
+- "Iniciar o estudo" = a escola estudar o que espera na FOLHA ("Ué, a folha, lembra?"): o dono dá a partida.
+- Quem é a Stella: "eu já falei quem é a Stella" — as falas dele estão juntas em `FICHA-DA-STELLA.md`. A personalidade: "Ela é uma criança doce
+  e neutra, não costuma mostrar muitas emoções."
+
+## O que ainda falta saber
+- As ferramentas da Stella; como ela chama o dono; o que ela nunca faz.
+- No app: como se chama a Stella na conversa (o campo diz "Chame pelo nome…") — é da Obra; a TRACO ainda não leu esse código.
