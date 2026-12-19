@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "app v744: tirar a lista inventada da janela da Mesa (opção A do dono)",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797675741.0584576,
+   "r": "app v744 no Teste: saiu a lista inventada da janela da Mesa (repetia o chamar que já existe); a janela sem o código só diz que a mesa abriu"
+  },
   {
    "t": 1797675199.9563456,
    "r": "app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797666231.1006312,
    "r": "o estudo da memória (LEIA.md §5b): as 55 regras lidas, os jeitos por palavra um a um, o veredito e o contador — só leitura"
-  },
-  {
-   "t": 1797665995.6022346,
-   "r": "o estudo da memória da Stella num lugar só (work/stella/memoria/LEIA.md): o que guarda, o caminho da frase, as entradas, o veredito, 7 achados — só leitura e medida, nada de código mexido"
   }
  ],
  "leu": 1797675449.0224848,
  "bateria": {
-  "C": 689999,
+  "C": 696130,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 6383154,
-  "E": 26795,
-  "N": 18.8,
+  "G": 6572136,
+  "E": 27101,
+  "N": 18.6,
   "F": 8,
-  "passos": 502,
+  "passos": 509,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +76,9 @@
    7,
    11,
    25,
-   19
+   19,
+   7
   ],
-  "em": 1797675449.7815902
+  "em": 1797675741.1496282
  }
 }
