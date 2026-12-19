@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma da ficha do robô na lógica original (sem a analogia): ela traz a ficha completa, o Intelecto pega só o que precisa",
- "arquivos": [
-  "work/esbocos/bibliotecaria/ficha-do-robo_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797700560.3295336,
+   "r": "fluxograma da ficha do robô na lógica original (só desenho)"
+  },
   {
    "t": 1797700336.159652,
    "r": "fluxograma da ficha do robô atualizado: a estante de livros e a caixa de ferramentas (só desenho)"
@@ -40,30 +42,27 @@
   {
    "t": 1797692556.9413965,
    "r": "a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)"
-  },
-  {
-   "t": 1797691384.2103817,
-   "r": "bibliotecária montada inteira no ramo 'bibliotecaria' e reanalisada (LEIA §9.11–9.12 no ramo) — nada testado; o main não mudou"
   }
  ],
  "leu": 1797700541.9207783,
  "bateria": {
-  "C": 280111,
+  "C": 289354,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 141058,
-  "E": 3797,
-  "N": 313.2,
+  "G": 173479,
+  "E": 4259,
+  "N": 279.2,
   "F": 9,
-  "passos": 153,
+  "passos": 161,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7,
    13,
+   8,
    8
   ],
-  "em": 1797700542.5135093
+  "em": 1797700560.3752637
  }
 }
