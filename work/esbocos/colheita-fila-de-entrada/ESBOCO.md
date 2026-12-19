@@ -366,3 +366,17 @@ a frase também passa) e sai do `faz` no mesmo passo — não se escreve um segu
   hoje roda inteira 2× por lição (ver a seção acima). O Estuda sozinho está PAUSADO desde 19/12 03:20 (`pausa-estuda.json` na caixa).
 - **Não existem ainda:** a folha · a limpeza automática num lugar só · o disparo do professor aos 100 · a entrada da escola.
 O fluxograma (fluxograma.mmd/.png) foi refeito com isso: verde = existe · laranja tracejado = falta · vermelho = sai.
+
+## A FOLHA, PARTE 1 — FEITA NO CÓDIGO (19/12 03:5x; dono: "Sim"): a regra do Estuda espera na folha
+- **Onde a folha mora:** na fila do estudo, sem caderno novo nem regra da nuvem: o item estudado fica no estado `'folha'` levando o `novo`
+  (`{'tipo': 'regra', 'de': 'stella', 'texto', 'fonte', 'toca'}`). O Estuda só pega `'fila'`; `estudo.folha()` mostra o que espera.
+  (Uma linha solta, sem `pergunta`, não serviria: o `estudo.le` a tiraria da fila — por isso a linha da folha é o próprio item.)
+- **`estudo.faz` (regra)** agora só ACHA a lição (3 respostas concordam + o trecho existe nas fontes) e devolve `'folha'`. NÃO grava na
+  memória e NÃO roda a prova do Argus. **`estudo.entra(item)`** recebeu, sem mudar, o que o `faz` fazia depois: aprimora a parecida, a do
+  dono manda, `aprende.ensina` com o carimbo, a prova antes/depois (piorou: sai). Ainda ninguém a chama: é a entrada da escola (parte seguinte).
+- `rodada` aceita `'folha'`; `mudou(assunto)` devolve à fila o que esperava na folha (o novo era do assunto velho).
+- **Efeito:** com o Estuda solto, cada item gasta 3 chamadas (antes ~50) e a regra fica esperando; nada entra na memória sem a escola.
+- Backup: `backup-2026-12-19-antes-folha-parte1`. Provas: prova_estudo 75/75 (3 casos novos da folha; os 10 da regra passam pelo caminho
+  inteiro faz → entra) · prova_cerebro_nuvem 34/34. NÃO testado no PC (o Estuda está pausado).
+- **Falta:** as outras entradas (a frase do Estuda, a dúvida respondida, a colheita, os livros) · a limpeza automática · o disparo do
+  professor aos 100 · a entrada da escola (o ensaio, a prova do que toca, o banco uma vez por folha).
