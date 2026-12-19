@@ -290,6 +290,18 @@ A proposta em estudo: o Intelecto ler a fala do dono JUNTO com a resposta de ant
 - Só a frase → escolheu `testar-se-o-robo-e-esperto`, bate sim, o juiz 0,82. Com a fala de antes → a MESMA ficha, o mesmo 0,82. (Em 17/12 ele tinha lido `robo-sabe-que-e-robo`: a memória mudou desde então.)
 - CONCLUSÃO, para ESTA frase: a minha proposta (pôr a fala de antes na leitura) NÃO muda nada. A bronca nem estava na mesa — a causa aqui é a (a): quem escolhe as fichas olha só a frase. E mesmo lendo as duas falas, ele entendeu "o cliente questiona a capacidade do robô", não "o dono cobra a resposta de antes". É UMA frase: não vale como regra.
 
+**"É só ele pegar a conversa" — analisado com calma (19/12 ~09:50, só leitura; dono: "Analisa com calma"):**
+O Intelecto são DUAS peças em fila, e elas não são iguais:
+- **A 1ª (o catálogo — `modelo.proximas`, o menor)** não LÊ: ela MEDE a semelhança da frase com cada ficha (0,7 · o centro dos jeitos da ficha + 0,3 · a descrição e as respostas dela). Foi ensinada na escola com frases SOLTAS. Se receber duas falas, por desenho ela é puxada para as palavras do ARGUS (a fala de antes), não para o que o dono quis — não testado, é o que o desenho diz.
+- **A 2ª (o maior — `maior._entende`)** lê de verdade, e sabe ler conversa. Mas só escolhe entre as 14 fichas que a 1ª pôs na mesa (medido: sem a bronca na mesa, a fala de antes não mudou nada).
+- Logo, "pegar a conversa" só funciona se quem LÊ ler ANTES de quem mede.
+
+**Isso JÁ EXISTE e foi ordem do dono:** `maior.interpreta` — "o Intelecto LÊ PRIMEIRO… a memória é procurada com o que ele entendeu" (dono 16/12 21:10–21:16, commit 1d5beec1c). Em 17/12 saiu da linha por VELOCIDADE (dono 13:18: "a organização era para subir a velocidade" → 094eb0105 e 75a09d1b9: o catálogo procura pela frase crua, o maior lê UMA vez). A função continua no código, DESLIGADA (ninguém a chama), e o texto dela ainda diz que a memória é procurada com a interpretação — hoje não é verdade.
+
+**O caminho natural (sem peça nova):** o maior lê a CONVERSA (a fala de antes + a frase) e diz em uma frase o que o dono quer; o catálogo procura com ISSO; o maior escolhe. É religar o `interpreta`, agora com a conversa.
+**O preço:** uma leitura a mais por frase (cada leitura mediu 2,8–3,0 s hoje). É a troca que o dono já fez uma vez no sentido contrário (velocidade). A decisão é dele.
+**O que NÃO sei:** se, procurando com a interpretação, o catálogo põe a bronca na mesa (ele foi ensinado com frases do dono, não com frases do tipo "o dono cobra…"); se o livro `limites` (o do `interpreta`) lê bem duas falas. Nada disto foi medido.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
