@@ -40,6 +40,18 @@ Lidas as diretrizes da Apple (Human Interface Guidelines: toggles, sheets, layou
 - Fontes: developer.apple.com/design/human-interface-guidelines/ (toggles · sheets · layout · buttons) ·
   github.com/material-components/material-components-android (docs/components/BottomSheet.md).
 
+## A confirmação do cancelar: o que o padrão diz (dono 19/12: "Qual é o padrão dos designers de alto luxo?")
+Lidas também as páginas da Apple sobre alertas, folhas de ação e janelas modais. O padrão é a **A**, e eu tinha errado ao chamar a B de "a regra
+da Apple": a regra "uma janela de cada vez" é sobre janelas de tarefa; a confirmação é outra peça, curta, e a Apple diz que ela pode aparecer por
+cima de uma janela aberta. O que as páginas dizem:
+- Confirmar só a ação destrutiva incomum e que não tem volta (não a comum e desfazível) — cancelar o estudo é desse tipo.
+- A confirmação é uma peça separada e curta, com um jeito claro e seguro de desistir; nunca duas confirmações ao mesmo tempo.
+- A escolha que destrói fica em destaque, no alto da pilha; o desistir, embaixo. O botão diz o verbo certo, nunca "Sim" / "Não" / "OK".
+- Nenhuma das páginas recomenda confirmar dentro da mesma tela (a B).
+A peça de confirmação do app já é assim: o vermelho em cima, o "Voltar" embaixo.
+- O dono (19/12): o nome "Controles da Stella" — "Sim" · o ícone de ferramenta — "Sim".
+- Fontes: developer.apple.com/design/human-interface-guidelines/ (alerts · action-sheets · modality).
+
 ## As diferenças Hoje × Proposta na tela (medidas nas fotos)
 - O botão novo, à direita do título.
 - **O título e tudo abaixo dele descem 17 px.** Motivo: a linha do título passa a ter a altura do botão (44 px), como em toda tela do app com
