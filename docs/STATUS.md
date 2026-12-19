@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar ao main: a escola lê como a conversa; pôr a escola do juiz para reler com a ficha (dono: 'Sim, pode') | work/stella/escola/juiz.py |
 
 ## Fila
 
