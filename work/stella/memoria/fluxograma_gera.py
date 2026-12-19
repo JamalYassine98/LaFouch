@@ -43,11 +43,11 @@ h = caixa(CX, y, CW, OURO, 'O INTELECTO MAIOR ENTENDE', ('diz o que o dono pede,
 conflito(y, OURO, '10', 'UMA FICHA POR FRASE', ('dois assuntos na mesma frase: só um era atendido', '→ a parte 1: ela traz o que CADA detalhe precisa'))
 y1 = y + h; y += h + 34; seta(MEIO, y1, MEIO, y, rot='os detalhes')
 yb = y
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: o catálogo traz 14 fichas parecidas com a frase)'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: ela traz 14 fichas parecidas com a frase inteira)'))
 g1 = caixa(GX, y - 96, GW, VERDE, 'AS FICHAS · 9.279', ('as situações, com 118.703 jeitos de dizer',))
 g2 = caixa(GX, y - 96 + g1 + 14, GW, VERDE, 'AS ESTANTES (o endereço)', ('13 categorias › 205 grupos', 'feitas de fora · hoje ninguém as usa'))
 yi = y - 96 + g1 + 14 + g2 + 14
-g3 = caixa(GX, yi, GW, OURO, 'O ÍNDICE DELA (um só)', ('o catálogo: o sentido de cada ficha', '+ a estante onde ela mora', '(hoje: duas arrumações que não se falam)'))
+g3 = caixa(GX, yi, GW, AZUL, 'O ÍNDICE DELA (um só)', ('o sentido de cada ficha', '+ a estante onde ela mora', '(parte A, 19/12: juntos — memoria/bibliotecaria.py)'))
 seta(GX + GW, yi + 40, CX, y + 50, OURO)
 conflito(y, OURO, '11', 'RESPONDIA O TEMA, NÃO O PEDIDO (medido na mesa, 19/12)', ('"o que significa kd vc?" → "A gíria não me assusta." (5 vezes)', 'ele entende; a mesa é que chegava pobre', '→ as partes 1 e 2'))
 y1 = y + h; y += max(h, yi + g3 - y) + 34; seta(MEIO, y1, MEIO, y, rot='a mesa: cada detalhe com o que há dele')
@@ -91,14 +91,14 @@ h = caixa(CX, y, CW, AZUL, 'A ESCOLA prova antes de entrar', ('pergunta só os c
 k = conflito(y - 6, VERM, '9', 'A FRASE NÃO TEM PROVA — ABERTO', ('a escola só prova REGRA; a frase e o detalhe novo esperam na folha', '(pesa na parte 3: sem prova, ela não tem o que guardar)'))
 y1 = y + h; y += max(h, k - 6) + 34; seta(MEIO, y1, MEIO, y, rot='passou')
 yg = y
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA GUARDA (as 4 regras do dono)', ('1 diz o mesmo  →  não entra', '2 é outra ideia  →  ficha nova, já com endereço', '3 mesma ideia + detalhe  →  a ficha CRESCE (uma só)', '4 corrige ou contradiz  →  fica a certa, nunca as duas', 'o que é do dono ou de livro ela nunca reescreve', '(hoje: entra pela ficha que as palavras acham; sem endereço)'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA GUARDA (as 4 regras do dono)', ('1 diz o mesmo  →  não entra', '2 é outra ideia  →  ficha nova, já com endereço', '3 mesma ideia + detalhe  →  a ficha CRESCE (uma só)', '4 corrige ou contradiz  →  fica a certa, nunca as duas', 'o que é do dono ou de livro ela nunca reescreve', '(montado em 19/12, sem motor; NÃO testado)'))
 g = caixa(GX, y, GW, VERDE, 'ENTRA NA BIBLIOTECA E NO ÍNDICE', ('da próxima vez ela mesma traz', 'e precisa menos do motor')); seta(CX, y + 30, GX + GW, y + 30, OURO)
-k = conflito(y - 6, OURO, '6', 'O "JUNTAR" DO ESTUDA', ('um motor reescrevia regra que já vale, escolhida por palavra', '→ a parte 3: as 4 regras, no lugar onde a folha entra'))
+k = conflito(y - 6, OURO, '6', 'O "JUNTAR" DO ESTUDA', ('um motor reescrevia regra que já vale, escolhida por palavra', '→ saiu o motor: quem guarda é ela; o que pede leitura é do professor'))
 k2 = caixa(XX, y - 6 + k + 14, XW, VERM, 'ONDE PODE DAR ERRO GRAVE (analisar ANTES do código)', ('pendurar na ficha errada · a ficha crescer e atrair outras frases ·', 'guardar em dobro · não dar para desfazer'), trac=True)
 y += max(h, g, k + k2 + 8) + 60
 
 faixa(y - 22, '5 · FORA DA CONVERSA: ELA ARRUMA')
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA ARRUMA', ('dá endereço à ficha que nasce do uso', 'propõe dividir ou abrir estante — o dono vê antes', 'nada disto atrasa a fala'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA ARRUMA', ('dá estante à ficha que nasce do uso (nunca a do trabalho)', 'mostra as estantes grandes demais — o dono vê antes de mexer', '(montado em 19/12; NÃO testado) · nada disto atrasa a fala'))
 g = caixa(GX, y, GW, VERDE, 'AS CAPAS DOS LIVROS · 7', ('onde moram as 41 regras · sem endereço', 'o dono: "nem mexe nisso"'))
 y += max(h, g) + 40
 h = caixa(GX, y, W - 80, CINZA, 'AS OUTRAS ENTRADAS · AS PARTES, NA ORDEM (uma por vez, cada uma testada na mesa antes da próxima)',

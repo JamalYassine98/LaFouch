@@ -30,7 +30,7 @@ def na(pasta):
         aprende._conversa().PASTA = os.path.join(os.path.dirname(antes), 'memoria') if antes else None
 
 
-def ensaio(linhas, pensa=None):
+def ensaio(linhas):
     """1 · uma cópia da memória (as lições, as fichas e os casos vividos) + as linhas da folha ENTRADAS nela (estudo.entra, o mesmo caminho
     de entrar de verdade). → (a pasta da cópia, {id do item: o que o entra devolveu})"""
     raiz = tempfile.mkdtemp(prefix='escola_ensaio_'); p = os.path.join(raiz, 'aprendizado'); os.makedirs(p)
@@ -39,7 +39,7 @@ def ensaio(linhas, pensa=None):
     copia(os.path.join(p, 'estudo.jsonl'), estudo.le())
     C = aprende._conversa(); os.makedirs(os.path.join(raiz, 'memoria'))
     for robo in casa.CORPOS: copia(os.path.join(raiz, 'memoria', robo + '.jsonl'), C._todas(robo))   # os casos vividos (os exemplos que o motor lê)
-    with na(p): R = {it['id']: estudo.entra(it, pensa, estado=estado_de(it)) for it in linhas}
+    with na(p): R = {it['id']: estudo.entra(it, estado=estado_de(it)) for it in linhas}
     return p, R
 
 
@@ -63,11 +63,11 @@ def guardado():
     return {(x.get('robo'), x.get('caso')): x for x in placar.linhas('entrada')}
 
 
-def prova(linhas, pensa=None, responde=responde, log=print):
+def prova(linhas, responde=responde, log=print):
     """2–4 · → {'entram': [itens], 'voltam': {id: [o que ela errou]}, 'ficam': {id: por quê}, 'ensaio': {id: o entra}, 'tocados', 'perguntas'}"""
     B = {a: banco(a) for a in sorted({a for it in linhas for a in areas_de(it)})}
     antes = {(a, c['id']): escolhidas(a, c) for a in B for c in B[a]}
-    pasta, R = ensaio(linhas, pensa)
+    pasta, R = ensaio(linhas)
     try:
         with na(pasta): depois = {(a, c['id']): escolhidas(a, c) for a in B for c in B[a]}
         tocados = [k for k in antes if antes[k] != depois[k]]
@@ -97,21 +97,17 @@ def prova(linhas, pensa=None, responde=responde, log=print):
     finally: shutil.rmtree(os.path.dirname(pasta), ignore_errors=True)
 
 
-def entrada(pensa=None, responde=responde, log=print, so_ver=False):
+def entrada(responde=responde, log=print, so_ver=False):
     """A FOLHA LIDA PELO PROFESSOR → a prova → A MEMÓRIA. Passou: entra (pelo mesmo estudo.entra do ensaio) e sai da folha. Não passou:
     fica na folha, com o que ela errou, esperando o professor de novo. so_ver = só conta, não grava nada."""
     linhas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'regra']
     if not linhas: return {'linhas': 0}
-    visto = {}
-    def lembra(t):   # o que o motor disse no ensaio (juntar com a parecida) é o que entra de verdade: não se pergunta de novo
-        if t not in visto: visto[t] = (pensa or _pensa_estudo)(t)
-        return visto[t]
-    r = prova(linhas, lembra, responde, log)
+    r = prova(linhas, responde, log)   # (até 19/12 passava por aqui o motor que juntava a regra nova com a parecida: quem guarda agora é a bibliotecária, sem motor)
     resumo = {'linhas': len(linhas), 'entram': len(r['entram']), 'voltam': len(r['voltam']), 'ficam': len(r['ficam']), 'tocados': r['tocados'], 'perguntas': r['perguntas']}
     if so_ver: return resumo
     fim = {}
     for it in r['entram']:
-        e = estudo.entra(it, lembra, estado=estado_de(it)); fim[it['id']] = ('feito' if e['estado'] == 'feito' else 'folha', e.get('onde_parou'), None)
+        e = estudo.entra(it, estado=estado_de(it)); fim[it['id']] = ({'pulou': 'folha'}.get(e['estado'], e['estado']), e.get('onde_parou'), None)   # feito · recusada (a memória já diz isso) · dono — ou volta ao professor (a bibliotecária precisa da leitura dele)
     for i, errou in r['voltam'].items(): fim[i] = ('folha', 'a escola: piorou em %s' % ', '.join(x['caso'] for x in errou), errou)
     for i, porque in r['ficam'].items(): fim[i] = ('dono' if 'dono' in (porque or '') else 'folha', porque, None)
     def muda(F):
@@ -123,10 +119,6 @@ def entrada(pensa=None, responde=responde, log=print, so_ver=False):
         return F
     estudo.muda(muda)
     return resumo
-
-
-def _pensa_estudo(t):
-    import escada; return escada.pensa(t, (), uso='estudo', aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90)
 
 
 if __name__ == '__main__':

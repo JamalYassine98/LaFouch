@@ -481,15 +481,17 @@ def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) an
 def _ficha(A, nome): return next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
 
 
-def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
+def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
     """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam; o que
-    não foi dito fica como estava). Nova: de todos, fixa."""
+    não foi dito fica como estava). Nova: de todos, fixa. endereco = (a categoria, o grupo): a ESTANTE que a bibliotecária deu à ficha que
+    nasceu do uso (memoria/bibliotecaria.arruma, 19/12) — fica dito que foi ela ('estante_de'), para se poder rever."""
     if not _chave(nome): raise ValueError('o assunto precisa de um nome')
     A = fichas(); f = _ficha(A, nome)
     if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
     if oficio is not None: f['oficio'] = oficio
     if muda is not None: f['muda'] = bool(muda)
     if fonte: f['fonte'] = fonte[:300]
+    if endereco: f['categoria'], f['grupo'], f['estante_de'] = endereco[0], endereco[1], 'bibliotecaria'
     _poe_jeitos(f, nomes)
     _grava('assuntos.jsonl', A); return f
 
@@ -513,11 +515,11 @@ def _achados(pergunta, robo=None, quem='dono'):
 
 def mesa(pergunta, robo, quem, M=None):
     """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
-    gerar_situacao): as fichas que o CATÁLOGO da memória acha mais próximas da frase pelo sentido (intelecto.proximas), só as que vão à mesa
+    gerar_situacao): as fichas que a BIBLIOTECÁRIA traz, as mais próximas da frase pelo sentido (bibliotecaria.proximas), só as que vão à mesa
     do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
-    (quem chama corta). [] = sem o catálogo ou nenhuma por perto."""
-    import intelecto; M = M or _mapa_fichas()
-    return [f for f in (M['chave'].get(_chave(a)) for a in intelecto.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
+    (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto."""
+    import intelecto, bibliotecaria; M = M or _mapa_fichas()
+    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
             if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem)]
 
 
@@ -530,7 +532,7 @@ def candidata(f):
 def _do_intelecto(pergunta, robo, quem, M):
     """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), com
     A BIBLIOTECA GUIANDO (dono 17/12 13:48: "era para ser um guia para ela ir diretamente à resposta correta, e não uma trava"): 1 o
-    CATÁLOGO da memória põe na mesa, na hora e sem leitura, as fichas mais próximas da frase pelo sentido (intelecto.proximas: as de quem vai
+    A BIBLIOTECÁRIA põe na mesa, na hora e sem leitura, as fichas mais próximas da frase pelo sentido (bibliotecaria.proximas: as de quem vai
     responder, para quem fala, na língua dela) · 2 ele lê UMA vez e diz qual é a da frase (intelecto.gaveta) → a ficha. Nenhuma bate, ele ficou
     em DÚVIDA (dono 18/12: a dúvida não se joga fora — a frase sobe para quem pensa e as duas fichas vão ao Estuda: hesitou) → False: as
     palavras não escolhem no lugar dele o que ele leu. Sem o catálogo ou sem o maior (a nuvem, o PC com ele desligado) → None: vale a

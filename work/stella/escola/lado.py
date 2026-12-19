@@ -3,7 +3,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # dois viu), lidas pelo intelecto MENOR (as gavetas da base e5: só diz a situação) e pelo MAIOR (o gerador: entende a situação entre as 6 mais perto
 # e monta a fala com as respostas da memória). Nada é nota automática: o professor LÊ cada linha. Uso: treina.py não — direto: python3 work/stella/escola/lado.py [N]
 import os, json, random, re, time
-import treina, supergerar, intelecto
+import treina, supergerar, intelecto, bibliotecaria   # (o treina põe a memória no caminho: a bibliotecária mora lá)
 from treina import _maior_ligado
 
 def main(n=100, log=print):
@@ -18,7 +18,7 @@ def main(n=100, log=print):
         for j in J: casos.append((s, re.sub(r'\{robo\}', 'Luna', j)))
     R.shuffle(casos); casos = casos[:n]
     pasta = casa.pc_cerebro('intelecto'); import numpy as np
-    regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); _, m = intelecto.carrega(pasta, 'cpu')
+    regua = json.load(open(os.path.join(pasta, 'regua.json'), encoding='utf-8')); _, m = bibliotecaria.carrega(pasta, 'cpu')
     z = np.load(os.path.join(pasta, 'gavetas-pt.npz')); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
     nomes = [str(v).split('|')[0] for v in V['nomes']]
     from sentence_transformers import SentenceTransformer
@@ -29,11 +29,11 @@ def main(n=100, log=print):
     out = []
     with _maior_ligado(log) as anota:
         for s, frase in casos:
-            q = m.encode([intelecto.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
+            q = m.encode([bibliotecaria.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
             # AS MESMAS 6 CANDIDATAS PARA OS DOIS (dono 15/12 23:51): fonte NEUTRA = a base e5 sem treino (5 vizinhas) + a certa sempre presente; cada um escolhe entre elas
             qb = base.encode(['query: ' + re.sub(r'\{robo\}', '', frase)], normalize_embeddings=True, show_progress_bar=False)[0]
             viz = [rows_n[i] for i in np.argsort(-(E @ qb)) if rows_n[i] != s][:5]; top = viz + [s]; R.shuffle(top)
-            sc = intelecto.notas(V, q, 'lulinet', 'cliente'); pos = {}
+            sc = bibliotecaria.notas(V, q, 'lulinet', 'cliente'); pos = {}
             for i in np.argsort(-sc):
                 if nomes[i] not in pos: pos[nomes[i]] = float(sc[i])
             menor_ord = sorted(top, key=lambda c: -pos.get(c, -9))

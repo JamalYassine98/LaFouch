@@ -442,6 +442,36 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 - As 8 fichas sem endereço: o dono, "nem mexe nisso".
 - CONTINUA SENDO DESENHO: nenhum código da conversa mudou.
 
+### 9.11 A BIBLIOTECÁRIA DA STELLA — PARTE A MONTADA (19/12 ~16:00): o menor + o catálogo + o endereço numa peça só · NÃO TESTADO (o dono: "sem testes, nós vamos testar juntos")
+- **Onde:** `memoria/bibliotecaria.py` (um arquivo, 249 linhas, feito dos trechos que já existiam — nenhuma função foi escrita de novo): ela LÊ a biblioteca (`da_memoria`, que morava em `escola/medir.py`) · o LEITOR dela (`cl` · `notas` · `carrega` · `cresce` · `guarda`, que eram "o Intelecto menor" em `cerebro/intelecto/modelo.py`) · ela ORGANIZA o índice (`contexto` · `gavetas` · `todas_gavetas` · `grava_gavetas` · `refaz_gavetas`, que moravam em `escola/treina.py`, no meio do treino) · ela TRAZ (`ligado` · `proximas` · `ultima`).
+- **O que mudou de verdade (pouco, de propósito):** o índice passa a guardar a ESTANTE de cada ficha (`categoria`, `grupo`) junto do sentido — é gravado de novo uma vez, sem reler nenhuma ficha · o registro da conversa diz "a bibliotecária trouxe N" (era "o catálogo trouxe N"). O QUE ELA TRAZ É O MESMO de antes (as fichas mais próximas da frase).
+- **Quem passou a chamar por ela:** `aprende.mesa` · `cerebro/ciclo._catalogo` (não importa mais a escola inteira para refazer o índice) · `maior.ultima` · `escola/treina.py`, `escola/lado.py`, `escola/medir.py` · `provas/prova_aprende.py` (os nomes; NÃO rodada).
+- **O que sobrou do arquivo antigo:** as formas e os sentidos das palavras (só a colheita usa) → `cerebro/intelecto/formas.py` (era `modelo.py`). O nome "menor" saiu do código (ficou só nas frases do dono citadas).
+- **Sobra conhecida, NÃO mexida:** a régua da dúvida (`regua.json`) — eu disse ao dono que sairia na parte A e NÃO tirei: ela passa pelo treino e pela entrega da escola, que não tenho como testar agora. Sai num passo próprio.
+- **Onde está:** no ramo `bibliotecaria` (o `main` NÃO mudou; o Argus do dono é o de antes). Entra no `main` quando o dono disser que vamos testar. Conferência feita: só "os arquivos abrem" e "não sobrou chamada ao nome antigo" (leitura do código) — nenhum teste de comportamento.
+- **Falta dela:** dar endereço ao que nasce do uso · guardar o saber novo (as 4 regras) · arrumar as estantes · e, junto com o Intelecto maior e o juiz, trazer por detalhe.
+
+### 9.12 A BIBLIOTECÁRIA — O RESTO MONTADO E A MONTAGEM REANALISADA (19/12 ~17:30; dono: "Montar tudo, e depois… reanalise sua própria montagem para certificar que não tem função duplicada, remendo e está respeitando o fluxograma planejado") · NADA TESTADO
+**O que foi montado (tudo em `memoria/bibliotecaria.py`, 375 linhas, seis partes):**
+- **Ela GUARDA** (`vizinha` · `guarda_regra` · `guarda_frase` · `lugar`), chamada no ponto onde a folha entra (`estudo.entra`): pelas 4 regras. SOZINHA ela só decide o que não pede leitura (não há regra vizinha → entra separada). Havendo vizinha, quem diz se é o mesmo (1), outra ideia (2), a mesma com um detalhe (3, com a regra única) ou uma correção (4, e qual vale) é o PROFESSOR ao ler a folha (`estudo.leu(..., guarda={id: …})`); sem a decisão, volta para ele. A do dono e a de livro nunca são trocadas. NENHUM MOTOR JUNTA MAIS: saíram `estudo.parecida`, `estudo.JUNTA` e o motor da `escola/entrada.py` (`lembra`, `_pensa_estudo`).
+- **Ela dá ESTANTE ao que nasce do uso** (`estante` · `arruma`): pelas vizinhas no índice, só se a maioria concorda (3 de 5 por jeito); nunca a do TRABALHO; nunca as capas dos livros nem ficha sem jeito de dizer. Roda depois de o índice ser refeito (`cerebro/ciclo._catalogo`). A ficha diz que foi ela (`estante_de`). `aprende.ficha` ganhou o `endereco` (não há função nova de escrever ficha).
+- **Ela MOSTRA as estantes** (`estantes`): as grandes demais (> 120), as de uma ficha só, o que ficou sem lugar. Só mostra.
+**A REANÁLISE (o que achei na minha própria montagem e corrigi antes de entregar):**
+1. Eu tinha posto ela decidindo "diz o mesmo" por PALAVRAS PARECIDAS (80%). Erro grave: "troca em 7 dias" e "troca em 30 dias" têm as mesmas palavras — uma correção seria recusada como repetida. SAIU: havendo vizinha, é sempre o professor.
+2. Eu tinha posto um palpite escondido para a regra 4 ("vale a que tem fonte"). SAIU: o professor diz qual vale.
+3. A escola importava uma função de nome escondido (`_enc`) → virou `sentido`, com nome de verdade.
+4. `guarda` (gravar o modelo) ao lado de "guardar o saber" → `grava_leitor`.
+5. O índice não gravaria a estante nova de uma ficha (a condição só olhava jeitos) → corrigido.
+6. A entrada da escola ficava com um motor que não servia mais a nada → tirado.
+**O que NÃO está limpo, dito às claras:**
+- `guarda_frase` está PRONTA E NÃO LIGADA de verdade: a escola só prova REGRA (conflito 9), então a frase nova nunca chega a `estudo.entra`. Fica esperando a prova da frase.
+- A régua da dúvida (sobra do menor) continua.
+- Duas provas antigas (`provas/prova_entrada.py`, `provas/prova_estudo.py`) ainda descrevem o juntar por motor: precisam ser refeitas para as 4 regras. NÃO mexi (não posso rodá-las: o dono não quer testes agora).
+- `estantes()` mostra, não propõe a divisão (propor exige ler as fichas da estante: é do professor).
+- Trazer por DETALHE não foi feito (combinado: com o Intelecto maior e o juiz).
+**Contra o fluxograma:** "ela guarda (as 4 regras)" ✔ · "entra na biblioteca e no índice" ✔ · "ela arruma: dá endereço ao que nasce do uso; o dono vê antes de mexer em estante" ✔ · "o índice dela (um só)" ✔ · "ela traz por detalhe" ✗ (adiado) · "o juiz confere a resposta" ✗ (não é dela).
+**Onde está:** o ramo `bibliotecaria`. O `main` não mudou.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

@@ -293,53 +293,50 @@ def folha(fila=None, lidas=None):
     return F if lidas is None else [x for x in F if (x['novo'].get('lido') == 'serve') == lidas]
 
 
-def leu(ids, serve=True):
+def leu(ids, serve=True, guarda=None):
     """O PROFESSOR LEU a folha (dono 18/12: "ele encher até certo ponto, e dali você faz"): os itens que SERVEM ficam marcados (só eles vão à
-    entrada da escola); o que não serve sai da folha ('recusada': fica guardado, não entra). → quantos marcou"""
+    entrada da escola); o que não serve sai da folha ('recusada': fica guardado, não entra). guarda = {o id do item: o que o professor
+    decidiu sobre o LUGAR dele} — o que a bibliotecária precisa de quem lê para guardar pelas 4 regras do dono (bibliotecaria.guarda_regra:
+    {'regra': 1–4, 'texto': a regra única, 'vale': 'nova' | 'velha'} · guarda_frase: {'ficha': a ficha que cresce}); o que ela mostra a
+    quem lê: bibliotecaria.lugar(item). → quantos marcou"""
     ids = set(ids); n = [0]
     def marca(F):
         for x in F:
             if x.get('id') in ids and x.get('estado') == 'folha' and x.get('novo'):
                 n[0] += 1
-                if serve: x['novo'] = dict(x['novo'], lido='serve'); x['novo'].pop('errou', None)
+                if serve: x['novo'] = dict(x['novo'], lido='serve', **({'guarda': guarda[x['id']]} if guarda and x.get('id') in guarda else {})); x['novo'].pop('errou', None)
                 else: x['estado'] = 'recusada'; x['onde_parou'] = 'o professor leu: não serve'
         return F if n[0] else None
     muda(marca); return n[0]
 
 
-def entra(item, pensa=None, estado='provada'):
+def entra(item, estado='provada'):
     """O QUE ESPERAVA NA FOLHA (item['novo']: uma regra, uma frase ou uma dúvida respondida) ENTRA NA MEMÓRIA — a que estiver valendo (a de
-    verdade, ou a de ENSAIO da escola). A REGRA:
-    Volta {'estado': 'feito' | 'pulou' | 'dono', 'licao', 'onde_parou'}. Aprimora a parecida, a do dono manda, e grava pelo caminho único
-    de quem ensina uma regra (aprende.ensina), com o carimbo da folha. NÃO prova nada: quem prova, antes, é a entrada da escola
-    (escola/entrada.py) — até 19/12 a prova do Argus inteira rodava aqui, antes e depois de cada lição. estado = 'provada' (a escola
-    provou) ou 'pendente' (a área não tem prova: o dono olha)."""
-    import escada, aprende
+    verdade, ou a de ENSAIO da escola). Quem diz ONDE e COMO é a BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12), pelas 4 regras do
+    dono: diz o mesmo → não entra · outra ideia → separada · a mesma ideia com um detalhe → uma só (a regra única é do professor:
+    novo['guarda']) · corrige → fica a certa. A do dono e a de livro nunca são trocadas. (Até 19/12 um motor juntava sozinho a regra nova com
+    a "parecida" por palavra — saiu.) Volta {'estado': 'feito' | 'recusada' (não entra: a memória já diz isso) | 'pulou' (volta ao
+    professor) | 'dono', 'licao', 'onde_parou'}. NÃO prova nada: quem prova, antes, é a entrada da escola (escola/entrada.py).
+    estado = 'provada' (a escola provou) ou 'pendente' (a área não tem prova: o dono olha)."""
+    import aprende, bibliotecaria
     novo = item['novo']
-    if novo.get('tipo') == 'frase':     # a situação de conversa: pela entrada única da frase (aprende.colhe); o que ela não decide vira dúvida do Estuda
-        r = junta_colhido([dict({k: v for k, v in item.items() if k != 'novo'}, colhido=novo['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
-        return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(novo['colhido'].get('jeitos') or []), r['licoes'])}
+    if novo.get('tipo') == 'frase':     # a situação de conversa: pela entrada única da frase (aprende.colhe), no lugar que a bibliotecária deu; o que ela não decide vira dúvida do Estuda
+        x = bibliotecaria.guarda_frase(dict({k: v for k, v in item.items() if k != 'novo'}, colhido=novo['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S')), novo.get('guarda'))
+        r = junta_colhido([x])
+        return {'estado': 'feito', 'onde_parou': 'na memória%s: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (' (%s › %s)' % (x['categoria'], x['grupo']) if x.get('grupo') else '', len(novo['colhido'].get('jeitos') or []), r['licoes'])}
     if novo.get('tipo') == 'gaveta':    # a dúvida respondida: a aula ao intelecto (a frase É da certa e NÃO É das outras)
         n = aprende.ensina_gaveta(novo['jeito'], novo.get('certa'), list(novo.get('nao') or []), de=novo['de'])
         return {'estado': 'feito', 'onde_parou': '%s — %d aula(s) ao intelecto' % ('é "%s"' % novo['certa'] if novo.get('certa') else 'nenhuma delas', n)}
-    licao, toca = novo['texto'], list(novo.get('toca') or [])
-    pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
-    texto, fonte, mais = licao, novo.get('fonte', ''), {}
-    # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
-    # área é juntada — fica o que a velha tinha de certo + o novo; sai só o que a fonte prova errado. A do DONO manda: nunca é trocada.
     L = aprende._le('licoes.jsonl')
-    velha = parecida(L, item['area'], licao)
-    if velha and velha.get('de') == 'dono':
-        return {'estado': 'dono', 'onde_parou': 'parece com uma lição do dono ("%s") — ela manda; o dono decide' % velha['texto'][:80]}
-    if velha:
-        j = pen(JUNTA % (velha['texto'], velha.get('fonte', ''), licao, fonte))
-        j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
-        if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida'}
-        texto = j['licao'].strip()[:300]; mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')   # a fonte nova primeiro (a lição guarda o começo: aprende.ensina)
-        if estado == 'provada': L[:] = [l for l in L if l is not velha]   # a nova SUBSTITUI a velha: a velha é apagada (dono 19/12 — até aí ficava como 'aprimorada', sem ninguém ler; o texto dela segue na nova, em 'aprimora')
-    nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=toca, item=item['id'], estado=estado, **mais)
+    faz, velha, texto, porque = bibliotecaria.guarda_regra(L, item['area'], novo['texto'], novo.get('guarda'))
+    if faz != 'entra' and faz != 'troca': return {'estado': {'fica': 'recusada', 'dono': 'dono'}.get(faz, 'pulou'), 'onde_parou': porque}
+    fonte, mais = novo.get('fonte', ''), {}
+    if faz == 'troca':   # a nova entra no lugar da velha: o texto da velha segue na nova ('aprimora' — dá para desfazer) e a fonte nova vem primeiro
+        mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')
+        if estado == 'provada': L[:] = [l for l in L if l is not velha]
+    nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=list(novo.get('toca') or []), item=item['id'], estado=estado, **mais)
     aprende._grava('licoes.jsonl', L)
-    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola'}
+    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': ('pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola') + ' · ' + porque}
 
 
 # ---- O MOLDE 1c–1d · a FRASE estudada e a COLHEITA NA MEMÓRIA (dono 12/12 05:32 "Sim"; a memória: 12/12, "colocar a colheita na memória
@@ -441,16 +438,4 @@ def junta_colheita(pasta):
 
 
 AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
-JUNTA = ('Junte as duas lições numa só (no máximo 30 palavras): fique com TUDO o que a velha tinha de certo e com o novo; tire só o que a fonte '
-         'nova prova errado.\nVELHA: %s (fonte: %s)\nNOVA: %s (fonte: %s)\nResponda SÓ com JSON: {"licao": "…"}')
-
-
-sys.path.insert(0, casa.cerebro()); from intelecto import MESMA, semelhanca, mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui)
-
-
-def parecida(L, area, texto, minimo=MESMA):
-    """a lição VALENDO da mesma área que fala da mesma coisa (palavras em comum) — a candidata a ser aprimorada."""
-    cands = [(semelhanca(texto, l.get('texto')), l) for l in L
-             if l.get('robo') == area and l.get('estado') in ('aprovada', 'provada', 'pendente')]
-    cands = [c for c in cands if c[0] >= minimo]
-    return max(cands, key=lambda c: c[0])[1] if cands else None
+sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra

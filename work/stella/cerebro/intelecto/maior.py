@@ -175,7 +175,7 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
 # sozinho e diz o que ela quer (interpreta, a aula 'limites') · 2 a memória é procurada com o que ele entendeu · 3 ele diz qual das situações
 # que a memória trouxe é a da frase (gaveta, a aula 'situacao') — ou nenhuma (a frase sobe a escada). O intelecto não guarda nada.
 CANDIDATAS = 6   # o formulário da aula escolhe entre 6
-DO_CATALOGO = 14 # quantas situações o CATÁLOGO da memória põe na mesa dele a cada frase (modelo.proximas; dono 17/12 14:06)
+DO_CATALOGO = 14 # quantas situações a BIBLIOTECÁRIA põe na mesa dele a cada frase (memoria/bibliotecaria.proximas; dono 17/12 14:06)
 _AULA, _ULT = {}, {}
 
 
@@ -281,8 +281,8 @@ def monta(frase, situacao, respostas, porta=PORTA):
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    from . import modelo
-    return modelo.catalogo() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
+    sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
+    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
 
 
 def hesitou():
