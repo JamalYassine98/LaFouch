@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | pausar o Estuda sozinho (dono: 'Pausa ele') | work/stella/central/plantao.py, work/stella/robos/argus/motor/plantao.py, work/stella/provas/prova_plantao.py |
 
 ## Fila
 

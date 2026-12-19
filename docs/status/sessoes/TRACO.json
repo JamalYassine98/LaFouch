@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "pausar o Estuda sozinho (dono: 'Pausa ele')",
+ "arquivos": [
+  "work/stella/central/plantao.py",
+  "work/stella/robos/argus/motor/plantao.py",
+  "work/stella/provas/prova_plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1797660888.6526756,
@@ -44,22 +48,22 @@
    "r": "entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)"
   }
  ],
- "leu": 1797660625.2095907,
+ "leu": 1797660934.64429,
  "bateria": {
-  "C": 160080,
+  "C": 173368,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1199,
-  "E": 299,
-  "N": 1683.1,
+  "G": 10371,
+  "E": 963,
+  "N": 522.2,
   "F": 5,
-  "passos": 33,
+  "passos": 47,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    5
   ],
-  "em": 1797660888.662573
+  "em": 1797660978.2781837
  }
 }
