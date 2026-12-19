@@ -335,6 +335,16 @@ Três tipos de apoio: CÓDIGO (está escrito assim hoje — vale, mude ou não a
 | 10 | uma ficha por frase | código; nunca medido numa conversa | o código SIM; o tamanho do problema NÃO SEI |
 O desenho (`fluxograma.png`) ainda mostra os 10 como iguais: falta marcar nele o que é firme e o que não é (não mexido — esperando o dono).
 
+### 9.4 O TESTE DE VERDADE NA MESA (19/12 08:49–09:00 do PC; o dono conversou com o Argus, o Claudinho só leu o registro — `central/ponte.log` e os casos)
+17 frases do dono, com a memória e o Intelecto de HOJE. O dono avisou o assunto do teste: "verificar se você está conseguindo entender o contexto das frases, e da nossa conversa".
+- 14 respondidas pela MEMÓRIA, 3 subiram (Sonnet 1, Haiku 2). O Groq estava com a cota do dia acabada.
+- **O que ele ENTENDEU está quase sempre certo** (a interpretação escrita no registro): "O cliente quer saber o significado de uma gíria" · "O cliente está cobrando uma resposta anterior sobre o significado de uma gíria" · "quer saber se o robô entende a gíria 'kd vc'".
+- **O que ele RESPONDEU quase nunca responde a pergunta**: entende a pergunta, escolhe a ficha do TEMA mais perto ("robô entende gírias") e diz uma frase dela ("Entendo, senhor. A gíria não me assusta." · "Sim. O senhor fala, eu acompanho." · "Entendo, senhor. Só não uso."). A pergunta "o que significa kd vc?" foi feita 5 vezes e nunca respondida: a memória não TEM essa resposta, e mesmo assim respondeu (bate "sim", o juiz 0,71–0,97).
+- Onde o CONTEXTO fez falta (a frase só se entende com a de antes): "O que você acompanha?" (era sobre o "eu acompanho" que ele mesmo acabara de dizer → lida como "o que você pode fazer") · "E poderia me dizer o que significa então?" (→ `o-que-quis-dizer`) · "Tem razão, ficou incompleto:" (o dono ia continuar → respondida como reclamação).
+- Onde foi BEM: "Não foi bem a resposta que eu esperava, consegue ou não…" → leu a crítica e SUBIU (o Sonnet respondeu direito) · "Mas e a conversa que estamos tendo agora?" → o Intelecto não teve certeza e SUBIU (o Haiku respondeu direito).
+- Tempo: 8,6–10,7 s por frase da memória (veredito ~3 s + resposta pronta ~6 s), uma de 23 s.
+- LIDO POR MIM, não conferido com o dono frase a frase.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
