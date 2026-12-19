@@ -497,6 +497,16 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 **O que NÃO muda:** a leitura (a ficha escolhida, o juiz), a bibliotecária trazendo as 14 fichas, a conversa (ele ainda recebe só a última frase).
 **O que eu não vi:** nada disto rodou de verdade na conversa. O nome do bloco na mesa ("saber-da-memoria-sobre-girias") é diferente do que usei na olhada. "Kd vc" sozinho ainda é lido como "mensagem pela metade" (a leitura não mudou).
 
+### 9.15 A MONTAGEM DE PALAVRAS NO AR — O TESTE COM O DONO NA MESA (19/12 12:51–12:57 do PC; commit 4b6ca2fd0 no `main`; cópia: `backup-2026-12-19-antes-montagem-de-palavras`) · o dono: "Estou emocionado, resultados MARAVILHOSOS"
+- O PC se atualizou sozinho e religou sem erro; o ciclo levou as 3 fichas de gírias à memória com o saber apontado (`resolve → girias`).
+- 4 frases do dono, lidas no registro:
+  1. "Argus, o que significa kd vc?" → a leitura escolheu `palavra-dificil` (o juiz 0,61), que NÃO aponta para o dicionário → a memória disse "Pois não, senhor. Em palavras simples, quer dizer o seguinte." (prometeu e não disse). FALHOU aqui: a ficha escolhida foi outra.
+  2. "O seguinte que?" → subiu (Haiku): "Faltou a frase, senhor, eu parei antes de dizer. Kd quer dizer cadê, e vc quer dizer você."
+  3. **"poderia me dizer algumas gírias e abreviações que você conhece?" → a MEMÓRIA, sem motor** (`robo-entende-girias`, o juiz 0,84; montou em 2,2 s): **"Senhor, fale do seu jeito. Aqui estão algumas abreviações que eu conheço: vc = você, vcs = vocês, ce = você, q = que, pq = porque, ta = está, to = estou, tava = estava…"** — a informação veio do dicionário da memória; a frase de ligação é dele. De manhã, a mesma pergunta dava "A gíria não me assusta."
+  4. "E que tal algumas gírias populares?" → subiu (Haiku), que separou o que é da casa do que ele sabe por conta própria.
+- O que ficou imperfeito, visto: a 1 (outra ficha, sem o saber) · na 3 sobrou uma frase pronta que não cabia ("Senhor, fale do seu jeito.") e a lista saiu no formato cru ("vc = você") em vez de "vc significa você".
+- VISTO de verdade: a bibliotecária levando o saber à mesa e o Intelecto maior montando com as palavras da memória. Nenhum erro no registro. Nada inventado.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
