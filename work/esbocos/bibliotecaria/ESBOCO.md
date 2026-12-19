@@ -81,5 +81,11 @@ O plantão do PC se atualiza sozinho do `main` quando está parado; o estudo do 
 2. "Vamos primeiro terminar a melhoria da bibliotecária, depois vamos melhorar o juiz" — e: "a gente tá tratando o juiz como se fosse separado do Intelecto maior, e isso tá errado" (assunto da vez seguinte).
 3. As provas que já existem: "Não, sem testes, nós vamos testar juntos quando chegar o momento." → NÃO rodo nenhuma `prova_*.py`.
 
+### PARTE A — MONTADA NO RAMO `bibliotecaria` (19/12 ~16:00) · NÃO TESTADA · o `main` não mudou
+O dono (19/12 ~15:20): "SÓ VAMOS FAZER A BIBLIOTECÁRIA AGORA". Feito no ramo (commit 604da9151): `memoria/bibliotecaria.py` com os trechos que já existiam (nenhuma função escrita de novo); o índice passa a guardar a estante; quem chamava o menor chama por ela; `modelo.py` → `formas.py` (só as formas das palavras). O que ela TRAZ é o mesmo de antes. O relato inteiro: `LEIA.md` §9.11 (no ramo).
+- Conferência feita: os arquivos abrem · não sobrou chamada ao nome antigo. NENHUM teste (o dono: "sem testes").
+- NÃO feito, e eu tinha dito que faria: tirar a régua da dúvida — passa pelo treino e pela entrega da escola; fica para um passo próprio.
+- Para testar juntos: o dono diz "pode" → o ramo entra no `main` → o PC se atualiza sozinho → na mesa: ele conversa com o Argus (deve responder como antes) e o registro deve dizer "a bibliotecária trouxe N". Desfazer = reverter o commit.
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
