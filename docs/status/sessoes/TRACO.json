@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar ao main a parte 1 do Intelecto um só e rodar a olhada da régua (só leitura)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/juiz.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797704320.555186,
@@ -44,17 +47,17 @@
    "r": "fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)"
   }
  ],
- "leu": 1797704204.4500058,
+ "leu": 1797704700.0431108,
  "bateria": {
-  "C": 450917,
+  "C": 453159,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1342418,
-  "E": 12337,
-  "N": 96.4,
+  "G": 1379723,
+  "E": 12449,
+  "N": 95.5,
   "F": 7,
-  "passos": 298,
+  "passos": 301,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +71,6 @@
    4,
    13
   ],
-  "em": 1797704320.6207023
+  "em": 1797704700.714599
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar ao main a parte 1 do Intelecto um só e rodar a olhada da régua (só leitura) | work/stella/cerebro/intelecto/juiz.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
