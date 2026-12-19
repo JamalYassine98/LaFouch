@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar ao main: a escola lê como a conversa; pôr a escola do juiz para reler com a ficha (dono: 'Sim, pode')",
+ "arquivos": [
+  "work/stella/escola/juiz.py"
+ ],
  "ultimas": [
   {
    "t": 1797704952.035356,
@@ -44,17 +46,17 @@
    "r": "fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)"
   }
  ],
- "leu": 1797704700.0431108,
+ "leu": 1797705307.3402433,
  "bateria": {
-  "C": 462248,
+  "C": 484698,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1481586,
-  "E": 12904,
-  "N": 92.1,
+  "G": 1765824,
+  "E": 14026,
+  "N": 84.8,
   "F": 7,
-  "passos": 309,
+  "passos": 330,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +71,6 @@
    13,
    8
   ],
-  "em": 1797704952.1314692
+  "em": 1797705307.943938
  }
 }
