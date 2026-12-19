@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a dúvida é do Intelecto: sai a nota treinada à parte (dono: 'junta sem medo, confia em mim') | work/stella/cerebro/intelecto/maior.py, work/stella/escola/duvida.py, work/stella/provas/prova_aprende.py |
 
 ## Fila
 

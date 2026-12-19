@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a dúvida é do Intelecto: sai a nota treinada à parte (dono: 'junta sem medo, confia em mim')",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/escola/duvida.py",
+  "work/stella/provas/prova_aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797709784.4408658,
@@ -44,17 +48,17 @@
    "r": "a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa"
   }
  ],
- "leu": 1797709782.8163733,
+ "leu": 1797710220.8922844,
  "bateria": {
-  "C": 519525,
+  "C": 525882,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 2164397,
-  "E": 15768,
-  "N": 75.4,
+  "G": 2308192,
+  "E": 16085,
+  "N": 73.9,
   "F": 9,
-  "passos": 357,
+  "passos": 366,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +74,6 @@
    8,
    27
   ],
-  "em": 1797709784.540863
+  "em": 1797710221.542462
  }
 }
