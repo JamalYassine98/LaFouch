@@ -1,15 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a ficha do robô, parte A (ramo ficha-do-robo, fora do main): a ficha do Argus organizada, a bibliotecária a leva à montagem",
- "arquivos": [
-  "work/stella/robos/argus/identidade/PERSONALIDADE-ARGUS.md",
-  "work/stella/casa.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797699967.7864892,
+   "r": "a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa"
+  },
   {
    "t": 1797699472.5153542,
    "r": "fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)"
@@ -45,28 +42,25 @@
   {
    "t": 1797690964.0434916,
    "r": "bibliotecária, parte A montada no ramo 'bibliotecaria' (o main não mudou; não testada — o dono testa junto)"
-  },
-  {
-   "t": 1797689961.2825086,
-   "r": "bibliotecária: código analisado, o como fazer no esboço — nenhum código mexido ainda"
   }
  ],
  "leu": 1797699739.1130505,
  "bateria": {
-  "C": 241904,
+  "C": 262042,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 19168,
-  "E": 1886,
-  "N": 630.3,
-  "F": 7,
-  "passos": 114,
+  "G": 51904,
+  "E": 2893,
+  "N": 410.9,
+  "F": 10,
+  "passos": 127,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   7
+   7,
+   13
   ],
-  "em": 1797699865.470291
+  "em": 1797699967.8201663
  }
 }

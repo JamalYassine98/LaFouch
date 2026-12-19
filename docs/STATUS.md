@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a ficha do robô, parte A (ramo ficha-do-robo, fora do main): a ficha do Argus organizada, a bibliotecária a leva à montagem | work/stella/robos/argus/identidade/PERSONALIDADE-ARGUS.md, work/stella/casa.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json |
 
 ## Fila
 
@@ -403,6 +402,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 14:06 — TRACO: a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa
 - 19/12 13:57 — TRACO: fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)
 - 19/12 13:24 — TRACO: fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)
 - 19/12 13:20 — TRACO: fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária
@@ -412,7 +412,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 12:02 — TRACO: a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)
 - 19/12 11:43 — TRACO: bibliotecária montada inteira no ramo 'bibliotecaria' e reanalisada (LEIA §9.11–9.12 no ramo) — nada testado; o main não mudou
 - 19/12 11:36 — TRACO: bibliotecária, parte A montada no ramo 'bibliotecaria' (o main não mudou; não testada — o dono testa junto)
-- 19/12 11:19 — TRACO: bibliotecária: código analisado, o como fazer no esboço — nenhum código mexido ainda
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
