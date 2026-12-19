@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço dos controles da Stella: os ajustes do estudo das regras (mesma altura, 'Iniciando…', a linha fina; a confirmação na mesma janela como alternativa) | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 
@@ -405,6 +404,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 19:18 — TRACO: esboço dos controles da Stella com os ajustes do estudo das regras: esperando o dono
 - 19/12 19:05 — TRACO: esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono
 - 19/12 19:02 — TRACO: esboço montável dos controles da Stella (Central): pronto, esperando o dono
 - 19/12 18:53 — TRACO: esboço stella-fala: a ficha da Stella e as respostas do dono (só documentos)
@@ -414,7 +414,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 15:29 — TRACO: a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21
 - 19/12 15:18 — TRACO: o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main
 - 19/12 15:14 — TRACO: fluxograma do Intelecto um só (só desenho)
-- 19/12 14:55 — TRACO: a ficha do robô também na leitura, no main para o teste na mesa (juiz a reensinar)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
