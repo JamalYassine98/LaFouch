@@ -507,6 +507,12 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - O que ficou imperfeito, visto: a 1 (outra ficha, sem o saber) · na 3 sobrou uma frase pronta que não cabia ("Senhor, fale do seu jeito.") e a lista saiu no formato cru ("vc = você") em vez de "vc significa você".
 - VISTO de verdade: a bibliotecária levando o saber à mesa e o Intelecto maior montando com as palavras da memória. Nenhum erro no registro. Nada inventado.
 
+### 9.16 APROVADO E O CIRCUITO ATUALIZADO (19/12 ~19:35)
+- O dono: "Sim, aprovado" (a bibliotecária + a montagem de palavras; o livro de palavras fica ligado). Na lista viva (`docs/FALTA-APROVAR-15-11.md`) e na Fila.
+- O que ele decidiu sobre o resto: **trazer por detalhe — "devíamos testar mais antes"** (nesta conversa não faltou detalhe; só construir em cima de um caso real) · **o juiz** — na conversa ele JÁ é a dúvida do Intelecto maior na hora de escolher a ficha; conferir a fala fica para os testes mostrarem se faz falta.
+- O circuito (`work/esbocos/sessoes-potenciadas/circuito.png`) mostra o que está NO AR: o maior lê → o juiz confere → monta com palavras (a aula 02); a bibliotecária (cheia) traz as fichas e o saber; a Fonte tem as gírias. Saiu do desenho o que ficou para depois dos testes. Tracejado: ela guardar o que a escola aprova.
+- Arestas vistas e NÃO mexidas: "o que significa kd vc?" lido como `palavra-dificil` (ficha sem o saber) · uma frase pronta que sobra na fala · a lista de gírias no formato cru.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
