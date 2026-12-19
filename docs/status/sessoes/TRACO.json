@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o estudo da memória, parte 3 (só leitura): as 43 regras, como são formuladas e se há conflito",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797669669.9887555,
@@ -44,17 +46,17 @@
    "r": "a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75"
   }
  ],
- "leu": 1797669766.713867,
+ "leu": 1797670740.7001395,
  "bateria": {
-  "C": 485662,
+  "C": 506424,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 2475316,
-  "E": 16578,
-  "N": 30.3,
+  "G": 2905198,
+  "E": 17616,
+  "N": 28.6,
   "F": 7,
-  "passos": 323,
+  "passos": 348,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    0,
    10
   ],
-  "em": 1797669670.0435824
+  "em": 1797670741.301214
  }
 }

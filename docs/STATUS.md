@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o estudo da memória, parte 3 (só leitura): as 43 regras, como são formuladas e se há conflito | work/stella/memoria/LEIA.md |
 
 ## Fila
 
