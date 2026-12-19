@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o conserto da mesa: o Argus não entrava na sala (dois arquivos com o nome ao_vivo) | work/stella/escola/ao_vivo.py, work/stella/central/estuda.py, work/stella/escola/lora.py, work/stella/escola/juiz.py, work/stella/escola/treina.py, work/stella/provas/prova_estuda.py |
 
 ## Fila
 
