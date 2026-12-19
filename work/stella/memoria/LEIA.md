@@ -371,6 +371,17 @@ O caminho (lido em `aprende.pronta` → `aprende._intelecto_monta` → `maior.mo
 - Sobra no livro uma nota velha: "REGRA DE PROGRAMA (proposta do professor, ainda não aprovada pelo dono)".
 **O que NÃO sei:** o que a montagem escreveu por dentro em cada uma das 16 falas de hoje (não fica registrado); quanto do erro é da leitura (escolher a ficha do tema) e quanto da montagem (não subir). Só uma medida de uma frase mostra.
 
+**Uma frase de hoje pela montagem, o formulário inteiro (19/12 09:22 do PC; `ve_montagem.py`, pedido traco-1219-ve-montagem, só leitura):**
+- A frase: "Muito bem, poderia me dizer o que significa essa giria" · a ficha `robo-entende-girias` ("perguntar se ele entende gírias") tem 9 respostas, TODAS do tipo "Entendo a maioria, senhor." / "Sim. O senhor fala, eu acompanho." — nenhuma explica gíria nenhuma.
+| | interpretação | assunto do pedido | serve? | a fala |
+|---|---|---|---|---|
+| só a última frase (hoje) | "O cliente está pedindo a definição de uma gíria." | "entender girias" | sim | "Sim. O senhor fala, eu acompanho." |
+| com a troca de antes (cliente · robô · cliente) | a mesma | "entender gíria" | sim | "Pego, senhor. Se não pegar, pergunto." |
+- Ela ENTENDE certo ("pedindo a definição") e, um campo depois, resume o assunto como "entender gírias" — o tema da ficha — e marca "serve: sim". O erro está entre o 1º e o 3º campo do formulário DELA: a pergunta "é o mesmo assunto?" em vez de "estas peças respondem o que ele pediu?".
+- Dar a conversa de antes NÃO mudou a decisão (só a peça escolhida). Para ESTA frase o que falta não é contexto: é o critério do "serve".
+- De passagem: no 2º jeito ela disse que usou a peça [1] e a fala é a peça [3].
+- Uma frase só.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
