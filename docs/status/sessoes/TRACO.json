@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar o ramo ficha-do-robo ao main para o teste na mesa (com backup)",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/casa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797701013.05227,
+   "r": "a ficha do robô (partes A e B) no main para o teste na mesa — commit 005a99f9b; o PC atualizou e religou sem erro; backup-2026-12-19-antes-ficha-do-robo"
+  },
   {
    "t": 1797700908.3592083,
    "r": "a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa"
@@ -42,23 +42,19 @@
   {
    "t": 1797695914.369067,
    "r": "a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)"
-  },
-  {
-   "t": 1797693351.6599834,
-   "r": "montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou"
   }
  ],
  "leu": 1797700971.9745004,
  "bateria": {
-  "C": 320114,
+  "C": 322607,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 261401,
-  "E": 5797,
-  "N": 205.1,
-  "F": 9,
-  "passos": 178,
+  "G": 290832,
+  "E": 5922,
+  "N": 200.8,
+  "F": 8,
+  "passos": 183,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +62,9 @@
    13,
    8,
    8,
-   8
+   8,
+   5
   ],
-  "em": 1797700972.5025592
+  "em": 1797701013.100666
  }
 }

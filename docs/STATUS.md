@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | juntar o ramo ficha-do-robo ao main para o teste na mesa (com backup) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py, work/stella/casa.py |
 
 ## Fila
 
@@ -403,6 +402,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 14:23 — TRACO: a ficha do robô (partes A e B) no main para o teste na mesa — commit 005a99f9b; o PC atualizou e religou sem erro; backup-2026-12-19-antes-ficha-do-robo
 - 19/12 14:21 — TRACO: a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa
 - 19/12 14:16 — TRACO: fluxograma da ficha do robô na lógica original (só desenho)
 - 19/12 14:12 — TRACO: fluxograma da ficha do robô atualizado: a estante de livros e a caixa de ferramentas (só desenho)
@@ -412,7 +412,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 13:20 — TRACO: fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária
 - 19/12 13:09 — TRACO: circuito atualizado: a bibliotecária e a montagem de palavras no ar (LEIA §9.16)
 - 19/12 12:58 — TRACO: a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)
-- 19/12 12:15 — TRACO: montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
