@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a folha: a frase e a dúvida respondida do Estuda também esperam nela",
- "arquivos": [
-  "work/stella/memoria/estudo.py",
-  "work/stella/escola/entrada.py",
-  "work/stella/provas/prova_estudo.py",
-  "work/stella/provas/prova_entrada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797663499.9375634,
+   "r": "a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita"
+  },
   {
    "t": 1797663057.849301,
    "r": "a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC"
@@ -43,23 +42,19 @@
   {
    "t": 1797638756.125042,
    "r": "a folha, parte 2: estudo de onde ela mora (as regras da casa da Stella não têm robô que publique) — nada mexido; decisão do dono"
-  },
-  {
-   "t": 1797638675.1265583,
-   "r": "a folha, parte 1: o carimbo no código (de obrigatório; o caso guarda a porta; a aula leva quem ensinou); prova_aprende 183/183"
   }
  ],
  "leu": 1797663407.6804001,
  "bateria": {
-  "C": 306821,
+  "C": 314867,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 509504,
-  "E": 7636,
-  "N": 65.9,
-  "F": 10,
-  "passos": 166,
+  "G": 564995,
+  "E": 8038,
+  "N": 62.6,
+  "F": 9,
+  "passos": 173,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,8 +63,9 @@
    3,
    10,
    6,
-   24
+   24,
+   7
   ],
-  "em": 1797663457.9325104
+  "em": 1797663499.9796
  }
 }
