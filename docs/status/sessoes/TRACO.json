@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a memória, parte 2: apagar as 12 regras repetidas/tortas do Estuda e as 35 que já não valem; o que deixa de valer é apagado, não marcado",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/provas/prova_aprende.py",
+  "work/stella/provas/prova_estudo.py",
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797668525.9116447,
@@ -44,17 +50,17 @@
    "r": "circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado"
   }
  ],
- "leu": 1797668806.4767172,
+ "leu": 1797669392.6048684,
  "bateria": {
-  "C": 448003,
+  "C": 475687,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1813376,
-  "E": 14695,
-  "N": 34.2,
+  "G": 2311291,
+  "E": 16079,
+  "N": 31.3,
   "F": 6,
-  "passos": 281,
+  "passos": 313,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +78,6 @@
    10,
    0
   ],
-  "em": 1797668525.9570382
+  "em": 1797669393.2373803
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a memória, parte 2: apagar as 12 regras repetidas/tortas do Estuda e as 35 que já não valem; o que deixa de valer é apagado, não marcado | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/provas/prova_aprende.py, work/stella/provas/prova_estudo.py, work/stella/memoria/LEIA.md |
 
 ## Fila
 
