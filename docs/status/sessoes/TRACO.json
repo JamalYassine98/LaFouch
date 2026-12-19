@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha: a frase e a dúvida respondida do Estuda também esperam nela",
+ "arquivos": [
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/entrada.py",
+  "work/stella/provas/prova_estudo.py",
+  "work/stella/provas/prova_entrada.py"
+ ],
  "ultimas": [
   {
    "t": 1797663057.849301,
@@ -44,17 +49,17 @@
    "r": "a folha, parte 1: o carimbo no código (de obrigatório; o caso guarda a porta; a aula leva quem ensinou); prova_aprende 183/183"
   }
  ],
- "leu": 1797662740.1988456,
+ "leu": 1797663407.6804001,
  "bateria": {
-  "C": 295487,
+  "C": 306821,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 428318,
-  "E": 7069,
-  "N": 71.2,
+  "G": 509504,
+  "E": 7636,
+  "N": 65.9,
   "F": 10,
-  "passos": 155,
+  "passos": 166,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +70,6 @@
    6,
    24
   ],
-  "em": 1797663057.8782907
+  "em": 1797663457.9325104
  }
 }

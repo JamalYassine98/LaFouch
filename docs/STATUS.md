@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha: a frase e a dúvida respondida do Estuda também esperam nela | work/stella/memoria/estudo.py, work/stella/escola/entrada.py, work/stella/provas/prova_estudo.py, work/stella/provas/prova_entrada.py |
 
 ## Fila
 
