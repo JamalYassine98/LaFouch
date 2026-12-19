@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar ao main: a ficha do robô também na leitura (teste na mesa) | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
