@@ -91,7 +91,7 @@ TODOS = 'todos'                                                           # o qu
 # escrito PARA ELE ou para todos — o dono: o dele, o de todos e o que não diz para quem (None ou '': os livros e o que ele ensinou); o
 # cliente (o site, o modo visita): o do cliente e o de todos. Até 18/12 "o dono via tudo" e uma recusa feita para cliente foi dita a ele.
 # Quem não se sabe quem é recebe a parte do CLIENTE, a menor (ninguém vira dono por esquecimento). Usam: a memória (aprende._para) e o
-# catálogo do intelecto (cerebro/intelecto/modelo.notas).
+# índice da bibliotecária (memoria/bibliotecaria.notas).
 VE = {'dono': ('dono', TODOS, None, ''), 'cliente': ('cliente', TODOS)}
 def ve(quem): return VE.get(quem, VE['cliente'])
 def oficios(olhos=False):

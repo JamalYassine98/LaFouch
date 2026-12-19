@@ -30,7 +30,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · OS LIVROS (aprende.le_livros): quando um livro mudou no disco (o código novo chegou) — e uma vez quando o corpo nasce;
 #   · A COLHEITA (estudo.junta_colheita): do mesmo jeito dos livros — um arquivo dela mudou no disco → entra na memória (15/12: as
 #     situações novas e a marca "o que resolve" ficavam no projeto esperando alguém rodar à mão no PC);
-#   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → o menor lê de novo só as que mudaram (_catalogo);
+#   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → a bibliotecária lê de novo só as que mudaram (_catalogo);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e o plano da semana está livre (18/12).
@@ -144,18 +144,18 @@ def _marca_catalogo(agora=None):
 
 
 def _catalogo(agora=None):
-    """O CATÁLOGO ACOMPANHA A MEMÓRIA (dono 17/12 14:03: feito "da própria memória", sozinho): as fichas mudaram → o menor lê de novo só as
-    que mudaram (escola/treina.refaz_gavetas), numa linha ao lado e uma de cada vez; a conversa relê o catálogo sozinha (modelo.ligado).
-    Sem o menor nesta máquina (a nuvem, o PC sem o torch): nada."""
+    """O CATÁLOGO ACOMPANHA A MEMÓRIA (dono 17/12 14:03: feito "da própria memória", sozinho): as fichas mudaram → a BIBLIOTECÁRIA lê de novo só as
+    que mudaram (memoria/bibliotecaria.refaz_gavetas), numa linha ao lado e uma de cada vez; a conversa relê o índice sozinha (bibliotecaria.ligado).
+    Sem ela nesta máquina (a nuvem, o PC sem o torch): nada."""
     import threading
-    sys.path.insert(0, casa.cerebro()); import intelecto
-    L = intelecto.ligado()
+    sys.path.insert(0, casa.memoria()); import bibliotecaria
+    L = bibliotecaria.ligado()
     if not L or (_CATALOGO['linha'] and _CATALOGO['linha'].is_alive()): return None
     def refaz():
-        try: sys.path.insert(0, casa.escola()); import treina; treina.refaz_gavetas(ligado=L, log=lambda t: print(t, flush=True))
-        except Exception as e: print('o catálogo da memória: %s: %s' % (type(e).__name__, str(e)[:160]), flush=True)
+        try: bibliotecaria.refaz_gavetas(ligado=L, log=lambda t: print(t, flush=True))
+        except Exception as e: print('o índice da bibliotecária: %s: %s' % (type(e).__name__, str(e)[:160]), flush=True)
     _CATALOGO['linha'] = threading.Thread(target=refaz, daemon=True); _CATALOGO['linha'].start()
-    return 'o catálogo da memória está sendo conferido'
+    return 'a bibliotecária está conferindo o índice'
 
 
 MOTIVOS = (('livros', _marca_livros, _livros),

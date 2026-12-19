@@ -12,13 +12,13 @@
 # Uso: python3 work/stella/escola/treina.py [piloto|completo] [lingua=pt]   ·   treina.py tudo (pt → es → a prova contra o intelecto de hoje → a entrega e a régua)   ·   treina.py duvida (a régua da dúvida do intelecto do cérebro)   ·   treina.py gavetas (refaz as gavetas do cérebro, sem treinar)   ·   treina.py professor (a escolha do professor)   ·   treina.py gerador (a medida do gerador pequeno, o candidato a Intelecto maior: só mede)   ·   treina.py aula [nome] (a rodada pequena da base linguística: o livro aberto, a prova da aula com o gabarito e as dúvidas)   ·   treina.py destila (o método novo: absorve o professor sem esquecer)   ·   treina.py teste [minutos] [cresce] [claude] (o teste curto: o método antigo + o material novo, antes × depois; cresce = com as camadas novas; claude = estuda só as aulas do Claude)   ·   treina.py aprende [minutos] (o estudo por motivo: juntou aulas da conversa → cresce por dentro, estuda e só vai ao cérebro se a prova de sempre não cair)     (piloto = poucas aulas, para provar o caminho; completo = na placa do PC)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, glob, zlib, random, collections, time, re
-sys.path[:0] = [casa.cerebro(), casa.escola()]; import intelecto, medir
+sys.path[:0] = [casa.cerebro(), casa.escola(), casa.memoria()]; import intelecto, medir, bibliotecaria
 from intelecto.maior import GERADOR, ligado as _maior_ligado   # o maior, a ferramenta (o ligar e o usar moram no cérebro: um servidor só para o cérebro e a escola)
 GUARDA = medir.GUARDA   # os 20% guardados: os da medida (um lugar só). O material é a MEMÓRIA (medir.situacoes, 18/12; antes: os arquivos da colheita)
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
 SAIDA = os.environ.get('STELLA_INTELECTO') or casa.pc_escola(materia='intelecto')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
-cl, notas = intelecto.cl, intelecto.notas   # como a base lê uma frase e a nota de cada gaveta: do intelecto (cerebro/intelecto/modelo.py), um lugar só
+from bibliotecaria import cl, notas, contexto, _enc, gavetas, todas_gavetas, grava_gavetas, refaz_gavetas   # como ela lê uma frase, a nota de cada ficha e o ÍNDICE: da BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12 — o índice morava aqui, misturado com o treino), um lugar só. AQUI é a escola dela: o treino do leitor
 
 
 def material(lingua='pt'):
@@ -55,11 +55,6 @@ def _da_conversa(S):
         novos = [n for n in f.get('nomes') or [] if len(n) < 60 and aprende._chave(n) not in tem]   # 60 = o corte do nome (o cortado não ensina)
         if novos: out['%s|%s|%s' % (x['situacao'], x['oficio'], x['lingua'])] = novos
     return out, nao
-
-
-def contexto(x):
-    """o que explica a gaveta: a descrição + as respostas (o que a frase pede)"""
-    return cl('%s. %s' % (x.get('assunto') or x['situacao'].replace('-', ' '), ' '.join(x['respostas'][:2])))
 
 
 def tocadas(lingua):
@@ -152,24 +147,6 @@ def conversa_e_frase(conversa, frase):
     return ' · '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else 'robô', m.get('texto', '')) for m in (conversa or [])[-4:]) + ' · agora: ' + frase
 
 
-def _enc(modelo, T): return modelo.encode(T, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
-
-
-def gavetas(modelo, tr):
-    """AS GAVETAS LIDAS PELO INTELECTO, num lugar só (o exame mede com elas; a entrega as grava no cérebro — 14/12, a parte C1: antes a conta
-    morava só dentro do exame e a entrega não gravava as gavetas) → {'nomes', 'oficio', 'para', 'centro', 'contexto'}: de cada gaveta, o centro
-    das frases do treino e o contexto (a descrição + as respostas), já normalizados."""
-    import numpy as np
-    nomes = list(tr); ix = {g: i for i, g in enumerate(nomes)}; F, dono = [], []
-    for g in nomes:
-        for j in tr[g][1]: F.append(cl(j)); dono.append(ix[g])
-    eF = _enc(modelo, F); cen = np.zeros((len(nomes), eF.shape[1]), dtype=np.float32); np.add.at(cen, np.array(dono), eF)
-    cen /= np.linalg.norm(cen, axis=1, keepdims=True) + 1e-9
-    return {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]),
-            'para': np.array([tr[g][0].get('para') or '' for g in nomes]),   # PARA QUEM (14/12): como veio da colheita ('' = sem: é do dono — casa.ve)
-            'centro': cen, 'contexto': _enc(modelo, [contexto(tr[g][0]) for g in nomes])}
-
-
 def exame(modelo, tr, G, prova, n=4000, log=print):
     """a mesma prova: frases nunca vistas; vale qualquer gaveta certa; a nota = as gavetas (centro + contexto)"""
     import numpy as np
@@ -191,7 +168,7 @@ def duvida(pasta=None, linguas=None, log=print):
     Grava regua.json ao lado das gavetas (a conversa lê dali: cerebro/intelecto/modelo.py).
     → {língua: {'minimo', 'margem', 'certo', 'errado', 'duvida', 'sempre'}} (em %)."""
     import numpy as np
-    pasta, m = intelecto.carrega(pasta); R = {}
+    pasta, m = bibliotecaria.carrega(pasta); R = {}
     for lg in linguas or sorted(x[len('gavetas-'):-len('.npz')] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
         z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         nomes = list(V['nomes']); _, G, prova = material(lg)
@@ -257,7 +234,7 @@ def tudo(log=print):
     _, _, m = treina('completo', 'pt', log, entregar=False)
     if m is None: log('o português não melhorou sobre a base: nada muda no cérebro'); return None
     BASE = m; _, _, m2 = treina('completo', 'es', log, entregar=False); novo = m2 or m
-    _, hoje = intelecto.carrega()
+    _, hoje = bibliotecaria.carrega()
     for lg in ('pt', 'es'):
         tr, G, prova = material(lg)
         a = exame(hoje, tr, G, prova, log=lambda t: log('HOJE (%s) %s' % (lg, t))); b = exame(novo, tr, G, prova, log=lambda t: log('NOVO (%s) %s' % (lg, t)))
@@ -282,7 +259,7 @@ def ensaio(log=print, passos=50, lote=64):
     def mede(m, nome):
         a = exame(m, tr, G, prova, log=lambda t: None); b = exame(m, tr, G, pn, n=len(pn), log=lambda t: None)
         log('%-22s prova antiga %.1f%% · continuação %.1f%%' % (nome, a, b)); return a, b
-    _, hoje = intelecto.carrega(); hoje.float(); R = {'hoje': mede(hoje, 'o intelecto de hoje')}
+    _, hoje = bibliotecaria.carrega(); hoje.float(); R = {'hoje': mede(hoje, 'o intelecto de hoje')}
     An = aulas({g: tr[g] for g in novo}, G); Av = aulas({g: v for g, v in tr.items() if g not in novo}, G, semente=11)
     total = passos * lote; rnd = random.Random(5)
     so_novo = (An * (total // max(1, len(An)) + 1))[:total]
@@ -290,7 +267,7 @@ def ensaio(log=print, passos=50, lote=64):
     rnd.shuffle(so_novo); rnd.shuffle(com_rev)
     sn = set(An)
     for nome, aul in (('1) só o novo', so_novo), ('2) novo + revisão', com_rev)):
-        _, m = intelecto.carrega(); m.float(); m.max_seq_length = 64
+        _, m = bibliotecaria.carrega(); m.float(); m.max_seq_length = 64
         for p_ in m[0].auto_model.embeddings.parameters(): p_.requires_grad = False
         ds = Dataset.from_dict({'anchor': [a for a, _, _ in aul], 'positive': [p for _, p, _ in aul], 'negative': [r for _, _, r in aul]})
         args = SentenceTransformerTrainingArguments(output_dir=os.path.join(SAIDA, 'ensaio'), num_train_epochs=1, per_device_train_batch_size=lote, dataloader_pin_memory=False,
@@ -312,7 +289,7 @@ def professor(log=print, n=2000):
     from sentence_transformers import SentenceTransformer
     import gc
     R = {}
-    _, hoje = intelecto.carrega(); hoje.float()
+    _, hoje = bibliotecaria.carrega(); hoje.float()
     for nome in ('hoje',) + PROFESSORES:
         m = hoje if nome == 'hoje' else SentenceTransformer(nome, device=None)
         if nome != 'hoje':
@@ -472,7 +449,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
         'peso': {'type': 'string', 'enum': list(PESOS)}}}
     pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'); R = []
     with _maior_ligado(log, porta) as anota:
-        L = intelecto.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
+        L = bibliotecaria.ligado(); V, Rg = (L['gavetas'].get('pt'), L['regua'].get('pt')) if L else (None, None)
         anota(sistema, 'bom dia', forma)   # a 1ª leitura esquenta
         reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
         for g, of, j, *q in [(g, of, j) for g, of, j in P] + reais:
@@ -530,7 +507,7 @@ def destila(log=print, maximo=40000, professor_=None):
     pr.max_seq_length = 64; mP = margens(pr); del pr; gc.collect()
     try: import torch; torch.cuda.empty_cache()
     except Exception: pass
-    _, aluno = intelecto.carrega(); aluno.float(); aluno.max_seq_length = 64; mH = margens(aluno)
+    _, aluno = bibliotecaria.carrega(); aluno.float(); aluno.max_seq_length = 64; mH = margens(aluno)
     escala = float(np.std(mH) / (np.std(mP) + 1e-9))   # as duas réguas na mesma escala (cada motor espalha as notas do seu jeito)
     alvo = np.where(mP > 0, mP * escala, np.where(mH > 0, mH, 0.2 * float(np.std(mH) + 1e-3)))
     log('o professor acerta o lado em %.1f%% das aulas, o de hoje em %.1f%%; a escala %.2f' % (100 * (mP > 0).mean(), 100 * (mH > 0).mean(), escala))
@@ -541,7 +518,7 @@ def destila(log=print, maximo=40000, professor_=None):
                                                 learning_rate=2e-5, warmup_ratio=0.1, logging_steps=50, save_strategy='no', report_to=[])
     t0 = time.time(); SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MarginMSELoss(aluno)).train()
     log('treino: %.1f min' % ((time.time() - t0) / 60))
-    _, hoje = intelecto.carrega(); hoje.float(); ok = True; R = {}
+    _, hoje = bibliotecaria.carrega(); hoje.float(); ok = True; R = {}
     for lg in ('pt', 'es'):
         tr, G, prova = material(lg)
         a = exame(hoje, tr, G, prova, log=lambda t: log('HOJE (%s) %s' % (lg, t))); b = exame(aluno, tr, G, prova, log=lambda t: log('NOVO (%s) %s' % (lg, t)))
@@ -585,11 +562,11 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
     for k in range(max(len(N), 10000)): A += [N[k % len(N)], R[k % len(R)]]   # metade material, metade revisão, alternados (o material repete até o tempo acabar)
     A = A[:20000]
     log('%d aulas do material + revisão (%d do material); a prova do material: %s' % (len(A), len(N), {lg: len(P[lg][3]) for lg in P}))
-    _, hoje = intelecto.carrega(); hoje.float(); hoje.max_seq_length = 64
+    _, hoje = bibliotecaria.carrega(); hoje.float(); hoje.max_seq_length = 64
     mede = lambda m: {lg: (round(exame(m, *P[lg][:3], log=lambda t: None), 1), round(prova_material(m, P[lg][3]), 1), round(prova_material(m, P[lg][4]), 1)) for lg in P}
     ANTES = mede(hoje); log('ANTES (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % ANTES)
-    _, aluno = intelecto.carrega(); aluno.float(); aluno.max_seq_length = 64
-    camadas = intelecto.cresce(aluno) if crescer else None
+    _, aluno = bibliotecaria.carrega(); aluno.float(); aluno.max_seq_length = 64
+    camadas = bibliotecaria.cresce(aluno) if crescer else None
     if camadas is None:
         for p_ in aluno[0].auto_model.embeddings.parameters(): p_.requires_grad = False
     else: log('cresceu por dentro: %d números novos (o que ele já sabia fica parado)' % sum(p_.numel() for p_ in camadas.parameters() if p_.requires_grad))
@@ -608,7 +585,7 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
     tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
     t0 = time.time(); tr_.train(); passos = tr_.state.global_step
     log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
-    intelecto.guarda(aluno, out)   # o modelo + as camadas novas à parte
+    bibliotecaria.guarda(aluno, out)   # o modelo + as camadas novas à parte
     log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
     DEPOIS = mede(aluno); log('DEPOIS (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % DEPOIS)
     R_ = {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
@@ -620,57 +597,6 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
     return R_
 
 
-def da_memoria(lingua):
-    """AS FICHAS DA MEMÓRIA COMO GAVETAS (dono 17/12 14:03–14:06: o catálogo é feito "da própria memória" — até aqui as gavetas do cérebro
-    eram uma cópia da colheita de 14/12 e o livro novo ficava invisível) → tr {o assunto da ficha (a chave da memória): (registro, os jeitos
-    de dizer)} das fichas desta língua e das sem língua (as que o dono ensinou). O registro traz o que gavetas() e contexto() leem."""
-    return {x['ficha']: ({'oficio': x['oficio'], 'para': x['para'], 'situacao': x['dito'], 'respostas': x['respostas'][:2]}, x['jeitos'] or [x['dito']]) for x in medir.da_memoria(lingua)}
-
-
-def todas_gavetas(modelo, antes=None):
-    """O CATÁLOGO DA MEMÓRIA, lido por este intelecto → {língua: gavetas}, cada uma com a 'marca' do que foi lido (os jeitos e o contexto).
-    antes = o catálogo que já existe, lido pelo MESMO intelecto: só a ficha nova ou mudada é lida de novo (a memória muda a cada conversa;
-    o resto é copiado). Sem ele (o intelecto novo, a entrega): tudo."""
-    import numpy as np
-    sys.path.insert(0, casa.memoria()); import aprende
-    G = {}
-    for lg in sorted(aprende.LINGUAS):
-        tr = da_memoria(lg); nomes = list(tr); mk = np.array([zlib.crc32(json.dumps([tr[g][1], contexto(tr[g][0])], ensure_ascii=False).encode()) for g in nomes], dtype=np.int64)
-        V = (antes or {}).get(lg); V = V if V is not None and 'marca' in V else None
-        pos = {str(n): i for i, n in enumerate(V['nomes'])} if V else {}
-        muda = [g for g, k in zip(nomes, mk) if g not in pos or int(V['marca'][pos[g]]) != int(k)]
-        N = gavetas(modelo, {g: tr[g] for g in muda}) if muda else None; novo = {g: i for i, g in enumerate(muda)}
-        lin = lambda campo: np.stack([np.asarray(N[campo][novo[g]] if g in novo else V[campo][pos[g]], dtype=np.float32) for g in nomes]) if nomes else np.zeros((0, 1), dtype=np.float32)
-        G[lg] = {'nomes': np.array(nomes), 'oficio': np.array([tr[g][0]['oficio'] for g in nomes]), 'para': np.array([tr[g][0]['para'] for g in nomes]),
-                 'centro': lin('centro'), 'contexto': lin('contexto'), 'marca': mk, 'mudaram': len(muda)}
-    return G
-
-
-def grava_gavetas(pasta, G):
-    """grava gavetas-<língua>.npz (em meia) na pasta do intelecto; cada arquivo troca o anterior de uma vez (quem lê nunca pega um pela metade)."""
-    import numpy as np
-    for lg, V in G.items():
-        f = os.path.join(pasta, 'gavetas-%s.npz' % lg); t = f + '.novo.npz'
-        np.savez(t, nomes=V['nomes'], oficio=V['oficio'], para=V['para'], marca=V['marca'],
-                 centro=V['centro'].astype(np.float16), contexto=np.asarray(V['contexto']).astype(np.float16))
-        os.replace(t, f)
-
-
-def refaz_gavetas(pasta=None, log=print, ligado=None):
-    """REFAZ O CATÁLOGO do intelecto do cérebro, sem treinar: a MEMÓRIA mudou (uma ficha nova, um jeito novo) e o intelecto é o mesmo — só
-    o que mudou é lido de novo; o que não mudou nada, nada grava. ligado = o menor já ligado na conversa (intelecto.ligado(): o ciclo do
-    cérebro usa o mesmo, sem carregar outro). → {língua: (quantas gavetas, quantas lidas de novo)}"""
-    import numpy as np
-    pasta = pasta or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
-    antes = {}
-    for f in glob.glob(os.path.join(pasta, 'gavetas-*.npz')):
-        with np.load(f) as z: antes[os.path.basename(f)[len('gavetas-'):-len('.npz')]] = {k: z[k] for k in z.files}   # fechado: o arquivo aberto não deixa trocar (Windows)
-    m = ligado['m'] if ligado else intelecto.carrega(pasta)[1]
-    G = todas_gavetas(m, antes); R = {lg: (len(V['nomes']), V['mudaram']) for lg, V in G.items()}
-    if any(V['mudaram'] or len(V['nomes']) != len((antes.get(lg) or {}).get('nomes', ())) for lg, V in G.items()): grava_gavetas(pasta, G)
-    log('o catálogo da memória em %s (gavetas, lidas de novo): %s' % (pasta, R)); return R
-
-
 def entrega(modelo, destino=None):
     """O TREINO QUE MELHOROU VAI AO CÉREBRO (dono 14/12 02:26): em MEIA precisão (a mesma nota, metade do tamanho), no lugar do cérebro
     (casa.pc_cerebro('intelecto')). Só a última versão vale: a nova é gravada ao lado e troca a anterior de uma vez (quem lê nunca pega
@@ -680,7 +606,7 @@ def entrega(modelo, destino=None):
     destino = destino or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
     G = todas_gavetas(modelo)   # lidas ANTES da meia (a meia no processador não lê)
-    modelo.half(); intelecto.guarda(modelo, novo); grava_gavetas(novo, G)   # o modelo + as camadas novas, se ele cresceu
+    modelo.half(); bibliotecaria.guarda(modelo, novo); grava_gavetas(novo, G)   # o modelo + as camadas novas, se ele cresceu
     velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
     if os.path.isdir(destino): os.replace(destino, velho)
     os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)

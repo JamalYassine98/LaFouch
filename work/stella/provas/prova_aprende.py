@@ -277,16 +277,16 @@ v(A._para({'para': 'dono'}, 'dono') and A._para({'para': 'todos'}, 'dono') and A
 v(A._para({'para': 'cliente'}, 'cliente') and A._para({'para': 'todos'}, 'cliente') and not A._para({'para': 'dono'}, 'cliente') and not A._para({}, 'cliente'), 'para o cliente: o dele e o de todos — nunca o do dono nem o que não diz para quem')
 v(not A._para({'para': 'dono'}, 'alguem') and not A._para({}, None) and A._para({'para': 'cliente'}, 'alguem'), 'quem não se sabe quem é recebe a parte do CLIENTE (ninguém vira dono por esquecimento)')
 try:
-    import numpy as _np; from intelecto import modelo as _mo
+    import numpy as _np; import bibliotecaria as _mo
     _V = {'centro': _np.eye(4, dtype=_np.float32), 'contexto': _np.eye(4, dtype=_np.float32), 'oficio': _np.array(['todos'] * 4), 'para': _np.array(['dono', 'cliente', 'todos', ''])}
     _q = _np.ones(4, dtype=_np.float32); _d = _mo.notas(_V, _q, 'argus', 'dono') > -9; _c = _mo.notas(_V, _q, 'argus', 'cliente') > -9
-    v(list(_d) == [True, False, True, True] and list(_c) == [False, True, True, False], 'o CATÁLOGO do intelecto obedece à mesma regra: o dono não recebe gaveta de cliente, o cliente não recebe a do dono (%s · %s)' % (list(_d), list(_c)))
+    v(list(_d) == [True, False, True, True] and list(_c) == [False, True, True, False], 'o índice da BIBLIOTECÁRIA obedece à mesma regra: o dono não recebe gaveta de cliente, o cliente não recebe a do dono (%s · %s)' % (list(_d), list(_c)))
 except ImportError as _e: print('--  (sem o numpy aqui: a regra do catálogo não foi provada nesta máquina: %s)' % _e)
 # A DÚVIDA DELA NÃO É JOGADA FORA (dono 18/12: "A DÚVIDA É JOGADA FORA?" · "vocês têm que saciar as dúvidas dela") E NASCE DENTRO DO JUIZ (dono
 # 18/12: "a dúvida e a certeza vão para dentro do juiz, o juiz é parte do intelecto"): depois de ela escolher a ficha, o juiz olha o estado de
 # dentro dela e a certeza do número e dá UMA nota; abaixo da régua dele o "sim" é dúvida — a memória não responde (a frase sobe) e as fichas vão ao Estuda
 import intelecto as _it, tempfile as _tf
-_mm = _it.maior; _jz = _mm.juiz; _guarda = (_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou)
+_mm = _it.maior; _jz = _mm.juiz; import bibliotecaria as _bib; _guarda = (_mm.vivo, _mm._entende, _bib.proximas, _it.gaveta, _it.hesitou)   # quem traz as fichas é a bibliotecária (19/12)
 _r1 = {'completion_probabilities': [{'token': '{"', 'logprob': 0.0, 'top_logprobs': []}, {'token': 'mais_proxima', 'logprob': 0.0, 'top_logprobs': []}, {'token': '": "', 'logprob': 0.0, 'top_logprobs': []},
        {'token': '2', 'logprob': -1.2039728, 'top_logprobs': [{'token': '0', 'logprob': -0.5108256}, {'token': '2', 'logprob': -1.2039728}]}]}
 _f1 = _mm.forca(_r1, 'mais_proxima', r'\d')
@@ -317,7 +317,7 @@ v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, que o j
 _era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-pede-cafe', 'colhido': {'jeitos': ['quero um café'], 'respostas': ['Já levo, senhor.']}}])
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
-_it.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
+_bib.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
 _viu = []; _it.gaveta = lambda frase, c, **k: (_viu.append(list(c)), None)[1]
 _Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._grava('assuntos.jsonl', _Fz); A.lida('o que ela lê', 'argus')
@@ -333,7 +333,7 @@ v((A.pronta('argus', 'quero um café', conta=False) or {}).get('resposta') == 'J
 _it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: None
 v(A.lida('outra frase', 'argus') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
-_mm.vivo, _mm._entende, _it.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
+_mm.vivo, _mm._entende, _bib.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
 A._grava('licoes.jsonl', _era[0]); A._grava('assuntos.jsonl', _era[1]); A._HESITOU.clear()
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
@@ -399,7 +399,7 @@ A.lida = _lida
 # prendia "espera eu voltar da janta" a uma conferência de ontem): o caso herdado (herdou) aprovado não vira jeito de dizer o trabalho
 A.lida = lambda t, robo, quem='dono': None
 _F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
-_lig = intelecto.ligado; intelecto.ligado = lambda: True
+_lig = _bib.ligado; _bib.ligado = lambda: True
 v(not hasattr(A, 'em_aberto'), 'a ponte F3 saiu: na dúvida do intelecto, nada é herdado sozinho (a dúvida vai à escada)')
 A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20), quem='dono')
 A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22), quem='dono')
@@ -411,7 +411,7 @@ A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wo
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
 _t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
 v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo intelecto')
-intelecto.ligado = _lig; A.lida = _lida
+_bib.ligado = _lig; A.lida = _lida
 # JUNTAR O ARGUS, parte 1: a marca do professor (o que resolve a situação) chega à ficha pela colheita; o que o veredito do dono ensinou vale mais
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
 _fm = next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))
