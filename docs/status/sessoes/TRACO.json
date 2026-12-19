@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "atualizar o circuito: a bibliotecária e a montagem de palavras no ar (o que funciona hoje × o que ficou para depois dos testes)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797695914.369067,
@@ -44,17 +46,17 @@
    "r": "montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve"
   }
  ],
- "leu": 1797696087.6188931,
+ "leu": 1797696538.8531694,
  "bateria": {
-  "C": 727639,
+  "C": 734975,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5616460,
-  "E": 27372,
-  "N": 22.7,
+  "G": 5865033,
+  "E": 27738,
+  "N": 22.4,
   "F": 9,
-  "passos": 484,
+  "passos": 493,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,6 +80,6 @@
    7,
    6
   ],
-  "em": 1797695914.4448981
+  "em": 1797696539.6139286
  }
 }

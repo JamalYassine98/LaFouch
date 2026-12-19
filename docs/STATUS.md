@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | atualizar o circuito: a bibliotecária e a montagem de palavras no ar (o que funciona hoje × o que ficou para depois dos testes) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
