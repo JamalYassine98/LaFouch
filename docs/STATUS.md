@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | circuito atualizado com a folha e a escola antes da memória | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.png |
 
 ## Fila
 

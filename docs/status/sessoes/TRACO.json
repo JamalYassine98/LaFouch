@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito atualizado com a folha e a escola antes da memória",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.png"
+ ],
  "ultimas": [
   {
    "t": 1797661819.093384,
@@ -44,17 +47,17 @@
    "r": "a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)"
   }
  ],
- "leu": 1797661751.813419,
+ "leu": 1797661983.5722106,
  "bateria": {
-  "C": 207011,
+  "C": 209134,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 79679,
-  "E": 2645,
-  "N": 190.1,
+  "G": 87911,
+  "E": 2752,
+  "N": 182.8,
   "F": 6,
-  "passos": 88,
+  "passos": 91,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +65,6 @@
    11,
    3
   ],
-  "em": 1797661819.1144063
+  "em": 1797661984.2425008
  }
 }
