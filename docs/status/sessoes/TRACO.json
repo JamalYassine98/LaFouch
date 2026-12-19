@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "medir no PC (só leitura) por que a memória repete a mesma resposta",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/mede_variacao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797671196.7433908,
+   "r": "medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado"
+  },
   {
    "t": 1797670803.442085,
    "r": "o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)"
@@ -40,23 +42,19 @@
   {
    "t": 1797663499.9375634,
    "r": "a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita"
-  },
-  {
-   "t": 1797663057.849301,
-   "r": "a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC"
   }
  ],
  "leu": 1797670974.8519156,
  "bateria": {
-  "C": 525843,
+  "C": 535361,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 3142806,
-  "E": 18587,
-  "N": 27.1,
+  "G": 3275007,
+  "E": 19063,
+  "N": 26.4,
   "F": 7,
-  "passos": 361,
+  "passos": 368,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +72,9 @@
    10,
    0,
    10,
-   4
+   4,
+   7
   ],
-  "em": 1797671017.151887
+  "em": 1797671196.8000348
  }
 }
