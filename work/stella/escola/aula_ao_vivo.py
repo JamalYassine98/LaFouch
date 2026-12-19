@@ -1,4 +1,8 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# O NOME DESTE ARQUIVO é aula_ao_vivo (19/12): até aí chamava-se ao_vivo.py, o MESMO nome da porta do laboratório (robos/argus/setor_app/
+# ao_vivo.py, a SalaNuvem). Desde 18/12 13:44 o plantão importava ESTE (central/estuda.conta_o_comeco) e o Argus, no mesmo programa, pedia
+# `import ao_vivo` para entrar na mesa e recebia este — "module 'ao_vivo' has no attribute 'SalaNuvem'", de 30 em 30 s: a mesa abria no
+# celular do dono e ninguém entrava. Dois arquivos da casa nunca levam o mesmo nome de módulo.
 # A ESCOLA CONTA A AULA AO VIVO (dono 16/12 18:38–18:54; estudo: work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md).
 # A tela "Central Stella" do app mostra a Stella estudando: para o painel escrever a aula de VERDADE, a aula (treina.aula) conta aqui cada
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
@@ -131,5 +135,5 @@ class Aula:
         t = threading.Thread(target=self.fila.join, daemon=True); t.start(); t.join(8)   # espera o último recado sair, sem prender a aula
 
 
-if __name__ == '__main__':   # python3 ao_vivo.py boletim: conta o boletim de agora ao app (a primeira vez; depois o plantão conta a cada estudo que acaba)
+if __name__ == '__main__':   # python3 aula_ao_vivo.py boletim: conta o boletim de agora ao app (a primeira vez; depois o plantão conta a cada estudo que acaba)
     if sys.argv[1:] == ['boletim']: print(conta_boletim())

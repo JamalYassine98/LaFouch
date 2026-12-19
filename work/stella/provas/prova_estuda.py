@@ -53,14 +53,19 @@ for nome, script, commit in (('src/ recusado', 'src/x.py', C1), ('".." recusado'
 
 # 2 · o caminho inteiro: roda na cópia do commit, os args e a pasta dos dados chegam, .log ao vivo, .json pronto, registro
 # QUEM LIGA CONTA À CENTRAL (18/12): a escola de mentira anota o que o plantão conta — o programa oi.py não conta nada
-sys.path.insert(0, os.path.join(R, 'escola')); import ao_vivo; CONTOU = []
+sys.path.insert(0, os.path.join(R, 'escola')); import aula_ao_vivo; CONTOU = []
+# A TRAVA DO NOME (19/12): com o módulo da escola já carregado NESTE programa, a porta do laboratório continua sendo a porta — o Argus pede
+# `import ao_vivo` (central/vigia.abre_sala) e tem de receber a SalaNuvem (até 19/12 os dois arquivos chamavam-se ao_vivo e ele recebia o da escola)
+sys.path.insert(0, os.path.join(R, 'robos', 'argus', 'setor_app')); import ao_vivo as _porta
+_TRAVA_NOME = hasattr(_porta, 'SalaNuvem') and not hasattr(aula_ao_vivo, 'SalaNuvem') and hasattr(aula_ao_vivo, 'Aula')
 class _Aula:
     def __init__(s, materia, nome, total, log=print, grava=None, faz='aula'): s.x = (materia, nome, total, faz); s.fila = s
     def passo(s, n): CONTOU.append(('comeco',) + s.x)
     def put(s, v): pass
-ao_vivo.Aula = _Aula; ao_vivo.fecha = lambda *a, **k: CONTOU.append(('fim',)); ao_vivo.conta_boletim = lambda *a, **k: None
+aula_ao_vivo.Aula = _Aula; aula_ao_vivo.fecha = lambda *a, **k: CONTOU.append(('fim',)); aula_ao_vivo.conta_boletim = lambda *a, **k: None
 r = E.comeca(CX, pede('a', 'work/e/oi.py', ['1']), PY, PROJ, COP); time.sleep(0.5)
 ok('TODO estudo que começa aparece na Central sozinho (o programa não conta nada): a matéria, o nome e o que ela faz', CONTOU == [('comeco', 'voz', 'oi.py 1', 0, 'treino')])
+ok('A TRAVA DO NOME (19/12): com a peça da escola carregada, a porta do laboratório continua tendo a SalaNuvem (o Argus entra na mesa)', _TRAVA_NOME)
 ok('começa: rodando', r == 'rodando' and estado('a')['estado'] == 'rodando' and estado('a')['commit'] == C1)
 ok('roda na cópia dos estudos (não no projeto)', os.path.isfile(os.path.join(COP, C1[:12], 'work', 'e', 'oi.py')))
 # 3 · um por vez: o segundo espera na caixa

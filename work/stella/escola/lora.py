@@ -172,7 +172,7 @@ def _alvo_situacao(q, f):
 
 
 def _na_tela(q, f):
-    """a pergunta e a resposta como a Central Stella mostra (ao_vivo; aprovado 17/12 17:44): nesta matéria a resposta é um LIVRO — o assunto da
+    """a pergunta e a resposta como a Central Stella mostra (aula_ao_vivo; aprovado 17/12 17:44): nesta matéria a resposta é um LIVRO — o assunto da
     candidata escolhida, ou "nenhum livro serve" —, não o número dele"""
     C = _candidatas(q); nome = lambda n: C.get(n) or 'nenhum livro serve'
     return dict(q, gabarito={'livro': nome(q['gabarito']['numero'])}), {'livro': nome(_decisao(f))}
@@ -192,8 +192,8 @@ def perguntas(parte):
 
 def rotula(a):
     """A AULA COM CORREÇÃO (matérias com 'rotulos'): o maior responde, com o livro e o formulário da aula (os mesmos da conversa), as perguntas
-    do treino e da prova guardada; cada resposta fica em rotulos-<parte>.jsonl com o gabarito. Retoma de onde parou. Contada ao app (ao_vivo)."""
-    import supergerar, ao_vivo
+    do treino e da prova guardada; cada resposta fica em rotulos-<parte>.jsonl com o gabarito. Retoma de onde parou. Contada ao app (aula_ao_vivo)."""
+    import supergerar, aula_ao_vivo
     from intelecto import maior
     log = Log(os.path.join(SAIDA, 'rotula.log')); n = MATERIAS[MATERIA].get('rotulos')
     if not n: log('a matéria %s não pede aula com correção: nada a fazer' % MATERIA); return
@@ -208,7 +208,7 @@ def rotula(a):
             log('==== aula com correção (%s, %s): %d perguntas, %d já respondidas, faltam %d' % (MATERIA, p, len(Q[p]), len(feitas), len(falta)))
             if not falta: continue
             if os.path.exists(os.path.join(SAIDA, 'exemplos.pt')): os.replace(os.path.join(SAIDA, 'exemplos.pt'), os.path.join(SAIDA, 'exemplos-antes-%s.pt' % time.strftime('%Y%m%d-%H%M%S')))   # o material mudou: os exemplos são refeitos
-            vivo = ao_vivo.Aula(MATERIA, au.get('aula'), len(falta), log); certas = 0
+            vivo = aula_ao_vivo.Aula(MATERIA, au.get('aula'), len(falta), log); certas = 0
             try:
                 with open(_rotulos(p), 'a', encoding='utf-8') as sai:
                     for k, q in enumerate(falta):
@@ -241,7 +241,7 @@ def nota(a):
     if a.livro == 'fechado': livro = _aula()['pedido']
     log('==== a nota do LoRA nas perguntas de: %s (%d), livro %s%s' % (a.parte, len(Q), a.livro, ' — A LISTA DO QUE ELA ESTUDOU: o que ela já acertava tem de continuar certo (dono 17/12 14:34: a memória guarda o que ela sabe; o treino novo não pode esquecer a lista)' if a.parte == 'treino' else ''))
     doses = [float(x) for x in (a.doses or '1').split(',')]; vezes = [('sem', 0.0)] + [('dose %g' % d, d) for d in doses]; R = {v: [] for v, _ in vezes}
-    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: ' + str(_aula().get('aula') or MATERIA), len(Q) * len(vezes), log, faz='prova')   # a tela mostra o que ela faz, pergunta a pergunta (17/12)
+    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(MATERIA, 'Prova: ' + str(_aula().get('aula') or MATERIA), len(Q) * len(vezes), log, faz='prova')   # a tela mostra o que ela faz, pergunta a pergunta (17/12)
     with maior.ligado(log, porta=maior.PORTA + 1, escola={MATERIA: gg}) as anota:
         c = maior.carregados(maior.PORTA + 1); log('LoRAs neste servidor: %s' % c)
         if MATERIA not in c: sys.exit('o servidor não carregou o LoRA da matéria')
@@ -284,7 +284,7 @@ def nao_e(a):
     Q = [(q, *com(q)) for q in R[:N]]; Q = [x for x in Q if x[2]]; livro, forma = maior.aula(MATERIA); espera_o_maior(log)
     log('==== a experiência do "não é": a gaveta tem %d fichas (%d falas) vindas de %d perguntas · das %d primeiras, %d têm candidata com "não é"' % (len(G), sum(len(v) for v in G.values()), len(R) - N, N, len(Q)))
     log('uma pergunta como ela vai ler:\n' + Q[0][1])
-    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, 'Prova: o que não é', 2 * len(Q), log, faz='prova'); S = []
+    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(MATERIA, 'Prova: o que não é', 2 * len(Q), log, faz='prova'); S = []
     with maior.ligado(log, porta=maior.PORTA + 1) as anota:
         for vez in (0, 1):
             for q, nova, usou in Q:
@@ -593,7 +593,7 @@ def treina(a):
     if a.comeca_leve: vai_leve(log, 'pedido --comeca-leve (só para medir)')
     acum = [torch.zeros_like(p, dtype=torch.float32) for p in params]
     ult_salva = time.time(); feitos = 0
-    import ao_vivo; vivo = ao_vivo.Aula(MATERIA, ('Recuperação: ' if a.recupera else 'Treino: ') + str(_aula().get('aula') or MATERIA), total, log, faz='recuperacao' if a.recupera else 'treino'); vivo.passo(est['passo'])   # a tela mostra o que ela faz (17/12)
+    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(MATERIA, ('Recuperação: ' if a.recupera else 'Treino: ') + str(_aula().get('aula') or MATERIA), total, log, faz='recuperacao' if a.recupera else 'treino'); vivo.passo(est['passo'])   # a tela mostra o que ela faz (17/12)
     while est['passo'] < total and est['sem_melhora'] < PACIENCIA and feitos < a.max_passos:
         passo = est['passo']; ep, i0 = divmod(passo, por_epoca)
         ordem = random.Random(1000 + ep).sample(range(len(tr)), len(tr))

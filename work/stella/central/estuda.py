@@ -131,13 +131,13 @@ def _fecha(pid, e, estado=None):
 
 def conta_o_comeco(materia, nome, faz=None, total=0):
     """TODO ESTUDO QUE COMEÇA diz à tela o que é (dono 18/12, com um treino rodando e a Central em "tempo livre": "pq não vejo ela estudando?" ·
-    "pq não é automático?"): QUEM LIGA conta — no mesmo lugar do fim (conta_o_fim) e pela mesma peça da escola (ao_vivo.Aula: o passo 0).
+    "pq não é automático?"): QUEM LIGA conta — no mesmo lugar do fim (conta_o_fim) e pela mesma peça da escola (aula_ao_vivo.Aula: o passo 0).
     O programa do estudo não precisa lembrar de nada; se tiver perguntas, acrescenta o detalhe depois. faz = uma linha da tabela da tela
-    (ao_vivo.FAZ); sem ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem."""
+    (aula_ao_vivo.FAZ); sem ela, 'treino'. Numa linha ao lado: quem liga não espera a nuvem."""
     def vai():
         try:
-            sys.path.insert(0, casa.escola()); import ao_vivo
-            a = ao_vivo.Aula(materia, nome, total, faz=faz if faz in ao_vivo.FAZ else 'treino'); a.passo(0); a.fila.put(None)
+            sys.path.insert(0, casa.escola()); import aula_ao_vivo
+            a = aula_ao_vivo.Aula(materia, nome, total, faz=faz if faz in aula_ao_vivo.FAZ else 'treino'); a.passo(0); a.fila.put(None)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 
@@ -147,7 +147,7 @@ def conta_o_fim():
     justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
     o plantão não espera a nuvem."""
     def vai():
-        try: sys.path.insert(0, casa.escola()); import ao_vivo; ao_vivo.fecha(); ao_vivo.conta_boletim()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
+        try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_boletim()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 

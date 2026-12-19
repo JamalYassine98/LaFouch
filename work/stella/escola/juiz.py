@@ -56,10 +56,10 @@ def leitura(Q, arq, campos, uma, acertou, nome):
     da conversa: o mesmo programa, ligado do mesmo jeito — maior.ESTADO; se não houver, liga um e desliga ao sair) e guarda, de cada uma, os
     campos que uma(anota, q) devolve → ({o campo: o valor}, (a pergunta e a resposta como o quadro da Central mostra)). acertou(G, k) = ela
     acertou a pergunta k? (a conta do quadro, que também retoma). Guarda aos poucos em arq e retoma de onde parou. → o que foi lido."""
-    import torch, ao_vivo
+    import torch, aula_ao_vivo
     G = _lido(Q, arq, campos); feitas = lambda: len(G[campos[0]]); k0 = feitas(); t0 = time.time(); falhas = 0
     diz('%d perguntas · já lidas: %d · o estado fica em %s' % (len(Q), k0, arq))
-    vivo = ao_vivo.Aula('situacao', nome, len(Q), diz, faz='prova'); vivo.e['feitas'] = k0; vivo.e['certas'] = sum(acertou(G, i) for i in range(k0))   # a Central mostra, pergunta a pergunta — retomando, a conta dos acertos também retoma
+    vivo = aula_ao_vivo.Aula('situacao', nome, len(Q), diz, faz='prova'); vivo.e['feitas'] = k0; vivo.e['certas'] = sum(acertou(G, i) for i in range(k0))   # a Central mostra, pergunta a pergunta — retomando, a conta dos acertos também retoma
     def conta(passo, *a):   # contar nunca atrapalha o estudo
         try: passo(*a)
         except Exception: pass

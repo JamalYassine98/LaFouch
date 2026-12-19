@@ -392,7 +392,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     R = []
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
-    import ao_vivo; vivo = ao_vivo.Aula(materia, a.get('aula'), len(prova), log)   # a aula contada ao app (escola/ao_vivo.py): contar nunca muda a nota nem para a aula
+    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log)   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
     with _maior_ligado(log) as anota:
         for q in prova:
             vivo.pergunta(q)
