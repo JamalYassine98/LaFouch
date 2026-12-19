@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o estudo da memória: os 4 achados analisados (o que é obsoleto e o que não se usa)",
- "arquivos": [
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797666231.1006312,
+   "r": "o estudo da memória (LEIA.md §5b): as 55 regras lidas, os jeitos por palavra um a um, o veredito e o contador — só leitura"
+  },
   {
    "t": 1797665995.6022346,
    "r": "o estudo da memória da Stella num lugar só (work/stella/memoria/LEIA.md): o que guarda, o caminho da frase, as entradas, o veredito, 7 achados — só leitura e medida, nada de código mexido"
@@ -40,10 +42,6 @@
   {
    "t": 1797661030.04998,
    "r": "a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono"
-  },
-  {
-   "t": 1797660888.6526756,
-   "r": "esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)"
   }
  ],
  "leu": 1797666160.1205056,
@@ -72,6 +70,6 @@
    4,
    0
   ],
-  "em": 1797666228.651643
+  "em": 1797666231.1430087
  }
 }
