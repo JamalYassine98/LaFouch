@@ -42,5 +42,10 @@ O Intelecto maior continua lendo e montando · a folha e a escola · não invent
 2. **O que conta como "o dono aprovou"** para o detalhe do motor ir à folha: só o elogio (como já é), ou toda resposta de que ele não reclamou?
 3. **As 8 fichas do dono sem endereço:** ela dá o endereço e mostra, ou ele diz?
 
+### As respostas do dono (19/12 ~13:40)
+1. Quem separa os detalhes é o Intelecto maior — "Concordo".
+2. O que conta como aprovado — "Do mesmo jeito que eu interajo com você, você já me conhece": lê-se da conversa, sem palavra mágica (o princípio "como eu interajo com você?", LEIA §7).
+3. As 8 fichas — "limpa essas 8 fichas". **NÃO FEITO: há uma dúvida antes** (conferido no PC, só leitura): 7 das 8 NÃO são fichas soltas — são as capas dos LIVROS, onde moram as 41 regras que valem ("o jeito de pensar" 10 · "o que cada botão faz" 3 · "como cada tela deve ser" 6 · "as regras de design" 6 · "as regras da loja" 5 · "quem conserta o quê" 5 · "o vocabulário do dono" 6). A 8ª é "Bom dia" (do Argus, uma resposta só, "Bom dia, senhor.", aprendida do uso, sem jeito de dizer). Eu as descrevi mal ao dono ("as suas fichas"). Apagar as 7 deixaria as 41 regras sem lugar (e a leitura dos livros as criaria de novo).
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
