@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma pequeno da ficha do robô atualizado: a estante com livros e a caixa de ferramentas (só desenho) | work/esbocos/bibliotecaria/ficha-do-robo_gera.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma pequeno da ficha do robô atualizado: a estante com livros e a caixa de ferramentas (só desenho)",
+ "arquivos": [
+  "work/esbocos/bibliotecaria/ficha-do-robo_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797699967.7864892,
@@ -44,23 +46,23 @@
    "r": "bibliotecária, parte A montada no ramo 'bibliotecaria' (o main não mudou; não testada — o dono testa junto)"
   }
  ],
- "leu": 1797699739.1130505,
+ "leu": 1797700289.9024394,
  "bateria": {
-  "C": 262042,
+  "C": 265611,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 51904,
-  "E": 2893,
-  "N": 410.9,
+  "G": 76089,
+  "E": 3072,
+  "N": 387.1,
   "F": 10,
-  "passos": 127,
+  "passos": 135,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7,
    13
   ],
-  "em": 1797699967.8201663
+  "em": 1797700290.6242106
  }
 }
