@@ -1,7 +1,7 @@
 {
- "nome": "5.86.48",
+ "nome": "5.86.49",
  "notas": [
-  "Mesa: tocar na faixa TESTE abre a mesa, sem número de código. Chamar alguém continua onde já era: na sala do Argus e no chat."
+  "Mesa: chamar alguém pelo chat com a mesa já aberta volta a funcionar (a lista de chamados trazia nomes de mesas antigas e a nuvem recusava o pedido)."
  ],
- "build": 744
+ "build": 745
 }

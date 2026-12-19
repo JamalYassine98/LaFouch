@@ -87,14 +87,17 @@
     var nova = ses.filter(function (x) { return REU_CHAMAVEIS.indexOf(x) >= 0; });
     if (!nova.length) return;
     if (TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando')) {   // a mesa já está aberta: chama mais
-      S.reuChama = (S.reuChama || []).concat(nova.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
+      // SÓ NOMES QUE EXISTEM (19/12, achado no celular do dono: "Claudinho vem" dizia "a mesa abriu" e a porta não o deixava entrar): a
+      // lista guardada trazia quem foi chamado em mesas ANTIGAS, com os nomes de antes de 16/12 (ESBOCO, APP…); a nuvem recusa o pedido
+      // com um nome que não conhece, calada, e o chamado novo nunca chegava
+      var ja = (S.reuChama || []).filter(function (m) { return REU_CHAMAVEIS.indexOf(m) >= 0; });
+      S.reuChama = ja.concat(nova.filter(function (m) { return ja.indexOf(m) < 0; })); saveSoon();
       tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render(); return;
     }
     reuAbre(nova);
   }
   function reuAbre(marca) {
-    S.reuChama = marca.slice(); saveSoon();
-    tvNovaSala(marca);
+    tvNovaSala(marca);   // a lista de chamados nasce com a mesa (tvNovaSala), por qualquer porta que ela abra
     render();
   }
   function reuChamado(id) {   // o texto que o dono cola na conversa da sessão (sem código: a sessão tem a chave dela)

@@ -1875,6 +1875,9 @@
   function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
     tvPara(); tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
+    // OS CHAMADOS SÃO DESTA MESA (19/12): a lista nasce com quem a abriu — vazia pela faixa. Até a v744 só o pedido do chat a escrevia
+    // (reuAbre) e ninguém a limpava: a mesa aberta pela faixa herdava os chamados de mesas de dias atrás
+    S.reuChama = (chama || []).slice(); saveSoon();
     tvMuda({ estado: 'esperando', codigo: cod, vence: vence, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
     return tvCriaSala(cod).then(function (x) { tvAvisaArgus(cod, vence, chama); return tvAnda(x); }, function (e) {
       var m = relMotivo(e, 'a mesa não abriu');
@@ -3126,9 +3129,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 744;
+  var APP_BUILD = 745;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.48'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.49'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -43353,14 +43356,17 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var nova = ses.filter(function (x) { return REU_CHAMAVEIS.indexOf(x) >= 0; });
     if (!nova.length) return;
     if (TV.codigo && (TV.estado === 'esperando' || TV.estado === 'testando')) {   // a mesa já está aberta: chama mais
-      S.reuChama = (S.reuChama || []).concat(nova.filter(function (m) { return (S.reuChama || []).indexOf(m) < 0; })); saveSoon();
+      // SÓ NOMES QUE EXISTEM (19/12, achado no celular do dono: "Claudinho vem" dizia "a mesa abriu" e a porta não o deixava entrar): a
+      // lista guardada trazia quem foi chamado em mesas ANTIGAS, com os nomes de antes de 16/12 (ESBOCO, APP…); a nuvem recusa o pedido
+      // com um nome que não conhece, calada, e o chamado novo nunca chegava
+      var ja = (S.reuChama || []).filter(function (m) { return REU_CHAMAVEIS.indexOf(m) >= 0; });
+      S.reuChama = ja.concat(nova.filter(function (m) { return ja.indexOf(m) < 0; })); saveSoon();
       tvAvisaArgus(TV.codigo, TV.vence, S.reuChama); render(); return;
     }
     reuAbre(nova);
   }
   function reuAbre(marca) {
-    S.reuChama = marca.slice(); saveSoon();
-    tvNovaSala(marca);
+    tvNovaSala(marca);   // a lista de chamados nasce com a mesa (tvNovaSala), por qualquer porta que ela abra
     render();
   }
   function reuChamado(id) {   // o texto que o dono cola na conversa da sessão (sem código: a sessão tem a chave dela)

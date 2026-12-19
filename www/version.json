@@ -1,1 +1,1 @@
-{"v":744,"nat":2,"nome":"5.86.48","notas":["Mesa: tocar na faixa TESTE abre a mesa, sem número de código. Chamar alguém continua onde já era: na sala do Argus e no chat."]}
+{"v":745,"nat":2,"nome":"5.86.49","notas":["Mesa: chamar alguém pelo chat com a mesa já aberta volta a funcionar (a lista de chamados trazia nomes de mesas antigas e a nuvem recusava o pedido)."]}
