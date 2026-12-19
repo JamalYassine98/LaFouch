@@ -44,7 +44,7 @@ seta(EX + EW, fy + hf / 2, MX, alvo, OURO)
 hm = caixa(DX, fy, DW, AZUL, 'A MEMÓRIA DA STELLA', ('as situações e as respostas (9.279 fichas)', 'o saber: as gírias e o que vier', '', 'cresce com o uso, a folha e a escola', 'nenhuma palavra mora na ficha do robô'))
 seta(DX, fy + hm / 2, MX + MW, alvo, AZUL)
 he = caixa(DX, fy + hm + 24, DW, CINZA, 'EMERGÊNCIA: O PC DESLIGADO', ('sem o Intelecto, o motor fala sozinho', 'com a ficha e os freios (crédito de API:', 'só com a autorização do dono)', 'o que ele responde alimenta a memória'), trac=True)
-hj = caixa(DX, fy + hm + 24 + he + 24, DW, AZUL, 'JÁ MONTADO (ramo, não testado)', ('a ficha do Argus organizada em partes', 'ela a traz completa, com as ferramentas', 'o Intelecto diz a ferramenta; a que', 'consulta, ela busca e ele monta com ela'))
+hj = caixa(DX, fy + hm + 24 + he + 24, DW, AZUL, 'JÁ NO AR (19/12 · falta testar mais)', ('a ficha do Argus organizada em partes', 'ela a traz completa, antes de ele ler', 'ele diz a ferramenta ao montar; a que', 'consulta, ela busca · falta: reensinar o juiz'))
 
 y = max(y, fy + hf + 24 + ht + 36, fy + hm + 24 + he + 24 + hj + 36)
 h = caixa(40, y, W - 80, CINZA, 'O QUE AINDA NÃO SEI (nada disto rodou)', (
