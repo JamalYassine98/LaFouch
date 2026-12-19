@@ -116,6 +116,24 @@ tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memóri
   "aprova / recusa" (`aprende.decide`, `DECIDE`, a chamada no `vigia`): era palavra solta que aprovava às cegas a pendente mais nova.
   Backup: `backup-2026-12-19-antes-tirar-aprova-recusa`. Provas: prova_aprende 182/182 · prova_estudo 74/74 · prova_casos 15/15 ·
   prova_pensa_confere 6/6. NÃO conferido numa conversa de verdade no PC.
+- **PARTE 2 (19/12 ~05:10) — ESTUDADA, nada mexido ainda (as regras repetidas e velhas):**
+  - **Correção minha:** "62 telas" no livro NÃO é dado velho por natureza — o `conhecimentos/gera.py` (`telas_pagina`) CONTA o mapa a cada
+    geração e o `le_livros` aposenta a linha antiga (a de "59" está `aposentada` desde 13/12). O livro funciona como deve. (Não conferi se
+    62 é a conta de hoje: o gera roda na conferência completa do Argus, que está suspensa.)
+  - **As 8 `aposentada` e as 27 `aprimorada` são HISTÓRIA guardada de propósito** ("o bruto fica inteiro"): nenhuma função as lê para
+    responder (`_mapa_licoes` só pega aprovada/provada; `parecida` também). Não atrapalham. Ficam.
+  - **As 14 regras do Estuda que VALEM, lidas uma a uma:**
+    · 3 são a MESMA regra em três redações, e é a torta (#1, #6, #7: "se o dono repete a saudação… não repita 'Bom dia, senhor.'") — o
+      `estudo.parecida` não as reconheceu como a mesma, então as três valem juntas;
+    · 3 são "o dono repetiu o pedido" com um caso preso dentro: o caminho de Vendas (#2), "não prometa chamar a ESBOCO… 62 telas" (#3, nome e
+      número de um dia), "mentira uma dúvida = me tira uma dúvida" (#8 — isto é um JEITO DE DIZER, saber de ficha, guardado como regra);
+    · 5 redizem o livro "Os FATOS só com fonte" (#9, #11, #12, #13, #14: tela, versão, causa);
+    · 3 têm conteúdo próprio: o saldo do Ultra "US$ 200" (#4 — um FATO que eu não sei conferir, dentro de uma regra), o Google Flow e a
+      conta (#5), "'Tela*' é correção de digitação" (#10).
+  - **O efeito de verdade das repetidas:** só 6 regras vão ao motor por pergunta (`_escolhe`, por palavra em comum). Com 5 dizendo "fato só
+    com fonte" e 3 dizendo "não repita", o motor recebe o mesmo conselho várias vezes e as outras regras ficam de fora.
+  - **O que isto mostra do Estuda (para a vez dele):** ele guarda como REGRA o que é de outro tipo — um jeito de dizer (#8, #10), um fato
+    (#4, #5), um caminho do app (#2) — porque regra é a única coisa que ele sabe escrever para esses itens.
 - **Fica para a vez dele (anotado, não feito):** a lição que o Estuda deixa `pendente` (área sem prova) não tem quem a mostre ao dono —
   "ela mostra e pergunta" (junto com a ideia do dono de 18/12: "cada robô pode me perguntar e a Stella também").
 
