@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha de entrada, parte 1: o carimbo (de que porta veio) — estudo do caminho de quem fala",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797638428.0368528,
@@ -44,17 +48,17 @@
    "r": "a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera"
   }
  ],
- "leu": 1797638230.9552069,
+ "leu": 1797638513.1207993,
  "bateria": {
-  "C": 714892,
+  "C": 716588,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7454504,
-  "E": 28839,
-  "N": 14.7,
+  "G": 7541243,
+  "E": 28924,
+  "N": 14.6,
   "F": 12,
-  "passos": 497,
+  "passos": 500,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +83,6 @@
    23,
    5
   ],
-  "em": 1797638428.1307473
+  "em": 1797638513.805773
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha de entrada, parte 1: o carimbo (de que porta veio) — estudo do caminho de quem fala | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
