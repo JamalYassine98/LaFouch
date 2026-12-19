@@ -261,6 +261,7 @@
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
 - **inicio-peca-no-modelo-folha** — aprovado 27/11 08:34 — conceito do redesenho do Início; implementar quando o redesenho entrar (depois do Semp)
 - **inicio-vitrine-cartao-folha** — aprovado 27/11 09:56 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
+- **intelecto-um-so** — APROVADO 19/12 — implementar em partes (TRACO)
 - **jeito-na-memoria** — FEITO 18/12 (f5e696820): saiu a reescrita do Groq e as 29 saíram da memória — falta ver ao vivo
 - **juiz-no-intelecto** — FEITO 18/12 (commit e6288f014) — no PC, conferido; falta o dono ver na conversa
 - **juiz-por-dentro** — medidas 1 e 2 FEITAS (o servidor responde E entrega o estado, 0,7 s) — falta a 3 (treinar o topo e medir nas 300)
