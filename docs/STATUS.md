@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o estudo da memória, parte 2 (só leitura): as regras repetidas e velhas | work/stella/memoria/LEIA.md |
 
 ## Fila
 

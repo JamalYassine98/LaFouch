@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o estudo da memória, parte 2 (só leitura): as regras repetidas e velhas",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797666992.7715878,
@@ -44,17 +46,17 @@
    "r": "fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido"
   }
  ],
- "leu": 1797666736.5991867,
+ "leu": 1797668484.2403853,
  "bateria": {
-  "C": 440069,
+  "C": 448003,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1726282,
-  "E": 14298,
-  "N": 35.2,
-  "F": 7,
-  "passos": 275,
+  "G": 1813376,
+  "E": 14695,
+  "N": 34.2,
+  "F": 6,
+  "passos": 281,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +71,9 @@
    0,
    4,
    0,
-   10
+   10,
+   0
   ],
-  "em": 1797666992.8424697
+  "em": 1797668523.2440598
  }
 }
