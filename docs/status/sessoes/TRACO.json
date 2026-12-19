@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "montagem: completar a resposta — ler o que já existe (só leitura)",
- "arquivos": [
-  "work/esbocos/montagem-serve/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797685277.4172564,
+   "r": "completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve"
+  },
   {
    "t": 1797684921.9861588,
    "r": "montagem: tentativas 2 e 3 do 'serve' medidas (só leitura) — não resolveram; nada do que vale foi mexido"
@@ -40,23 +42,19 @@
   {
    "t": 1797677411.7540019,
    "r": "app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista"
-  },
-  {
-   "t": 1797676437.0221636,
-   "r": "o conserto da mesa: o Argus não entrava na sala desde 18/12 13:44 (dois arquivos ao_vivo); renomeado o da escola + a trava na prova_estuda; no PC 'vigia: entrou na sala' às 07:32"
   }
  ],
  "leu": 1797685239.0472906,
  "bateria": {
-  "C": 366056,
+  "C": 372345,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 903642,
-  "E": 9292,
-  "N": 66.9,
+  "G": 951042,
+  "E": 9607,
+  "N": 64.7,
   "F": 6,
-  "passos": 228,
+  "passos": 233,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +64,9 @@
    3,
    7,
    8,
+   5,
    5
   ],
-  "em": 1797685239.681283
+  "em": 1797685277.4468923
  }
 }
