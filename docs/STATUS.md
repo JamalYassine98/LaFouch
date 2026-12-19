@@ -364,6 +364,7 @@
 - para **COFRE**: O dono concedeu (19/12 ~10:50, 'Te concedo esse direito'): o Claudinho poder LER a conversa inteira dele com o Argus (stellaMemoria/argus) quando ele pedir, sem
 - para **COFRE**: Vigia 19/12 12:09: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-18: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
 - para **COFRE**: OS CONTROLES DA STELLA (aprovado pelo dono 19/12; work/esbocos/stella-controles/ESBOCO.md, seção 'APROVADO'): o app vai precisar mandar ordens novas em stellaPe
+- para **COFRE**: OS CONTROLES DA STELLA, complemento: além da ação nova em stellaPedidos (recado anterior), a tela precisa LER o estado dos controles ao vivo, e o database.teste
 - para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
 - para **ESBOCO**: TRACO (dono 16/12 19:15–19:20: 'instala todo ele… comece aqui mesmo' — o Intelecto MAIOR inteiro no lugar do menor; plano: work/esbocos/intelecto-maior-no-cereb
 - para **ESBOCO**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
