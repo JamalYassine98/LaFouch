@@ -225,6 +225,7 @@ def _entende(frase, cands, quem_fala, porta):   # a mesma frase com as mesmas ca
     forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
     corpo = na_mesa(quem_fala) + 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
+    juiz.lembra(frase, cands, f, quem_fala)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
 
