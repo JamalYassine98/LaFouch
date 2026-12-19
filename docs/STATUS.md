@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o estudo da memória da Stella e de como o Intelecto a usa (um lugar só: work/stella/memoria/LEIA.md) | work/stella/memoria/LEIA.md, work/esbocos/FENIX-TRACO.md |
 
 ## Fila
 
