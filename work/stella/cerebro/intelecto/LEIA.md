@@ -119,11 +119,11 @@ QUEM LÊ por extenso hoje: a escada (central/vigia) e as chaves da memória. O c
 escreveu — passar a ler por extenso muda a leitura da conversa e pede medida antes.
 
 **A DÚVIDA DO MAIOR NASCE NO JUIZ (18/12; o dono: "A dúvida é jogada fora?" · "vocês têm que saciar as dúvidas dela" · "a dúvida e a certeza vão
-para dentro do juiz, o juiz é parte do intelecto"):** `juiz.py` é uma camada pequena em cima do que o maior pensa por dentro. O programa é ligado
+para dentro do juiz, o juiz é parte do intelecto"):** **Desde 19/12 à noite é UM SÓ (dono: "o juiz e o intelecto são um só"): o `juiz.py` saiu e a dúvida mora no próprio Intelecto, em `maior.py` (`duvida_nota`, `duvida_entrega`, `duvida_lembra`…).** É uma camada pequena em cima do que ele pensa por dentro. O programa é ligado
 entregando o estado de dentro (`maior.ESTADO`); `maior.gaveta`, depois de ele escolher a ficha, pede no mesmo passo a CERTEZA do número
-(`maior.forca`) e o ESTADO depois da resposta (`maior.le_estado`) e pergunta ao juiz (`juiz.nota` → a nota e a régua). Abaixo da régua o "sim" é
+(`maior.forca`) e o ESTADO depois da resposta (`maior.le_estado`) e tira a nota de dentro (`maior.duvida_nota` → a nota e a régua). Abaixo da régua o "sim" é
 dúvida: devolve `False` (a memória não responde, a frase sobe para quem pensa) e `maior.hesitou()` diz as candidatas (as posições na mesa) —
 `aprende._do_intelecto` sabe que fichas são e as entrega ao caso; o Estuda pergunta "é a X ou a Y?" e a resposta volta pela `ensina_gaveta`.
-Quem ENSINA o juiz é a escola (`escola/juiz.py`: `le` lê o que ela pensa nas lições, `treina` ensina, mede na prova guardada e, passando na
+Quem ENSINA o juiz é a escola (`escola/duvida.py`, que era `escola/juiz.py`: `le` lê o que ela pensa nas lições, `treina` ensina, mede na prova guardada e, passando na
 trava, `entrega` ao cérebro do PC — `casa.pc_cerebro('maior', 'juiz.json')`). Sem juiz no cérebro, sem o estado ou sem a certeza, ele não julga
 e a escolha vale como veio. (Até 18/12 a dúvida era a certeza sozinha abaixo de 0,5 — `maior.DUVIDA`, que saiu.)
