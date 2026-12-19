@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar ao main a parte 1 do Intelecto um só e rodar a olhada da régua (só leitura)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/juiz.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797704952.035356,
+   "r": "a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21"
+  },
   {
    "t": 1797704320.555186,
    "r": "o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main"
@@ -41,23 +42,19 @@
   {
    "t": 1797699472.5153542,
    "r": "fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)"
-  },
-  {
-   "t": 1797697483.070762,
-   "r": "fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)"
   }
  ],
  "leu": 1797704700.0431108,
  "bateria": {
-  "C": 453159,
+  "C": 462248,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1379723,
-  "E": 12449,
-  "N": 95.5,
+  "G": 1481586,
+  "E": 12904,
+  "N": 92.1,
   "F": 7,
-  "passos": 301,
+  "passos": 309,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +66,9 @@
    5,
    0,
    4,
-   13
+   13,
+   8
   ],
-  "em": 1797704700.714599
+  "em": 1797704952.1314692
  }
 }
