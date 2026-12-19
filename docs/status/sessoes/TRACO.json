@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma pequeno: as fichas misturadas — onde o dono da fala se perde e a solução possível (só desenho)",
- "arquivos": [
-  "work/esbocos/bibliotecaria/fichas-misturadas_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797697483.070762,
+   "r": "fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)"
+  },
   {
    "t": 1797697207.0152771,
    "r": "fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária"
@@ -40,48 +42,22 @@
   {
    "t": 1797689582.7526355,
    "r": "um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código"
-  },
-  {
-   "t": 1797689091.4508927,
-   "r": "esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria"
   }
  ],
  "leu": 1797697311.1953132,
  "bateria": {
-  "C": 779554,
-  "B": 133057,
-  "P": 180207,
-  "R": 621786,
-  "G": 7139262,
-  "E": 29967,
-  "N": 20.7,
-  "F": 8,
-  "passos": 537,
+  "C": 136346,
+  "B": 136346,
+  "P": 136346,
+  "R": 272692,
+  "G": 0,
+  "E": 0,
+  "N": null,
+  "F": null,
+  "passos": 3,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   1,
-   14,
-   3,
-   3,
-   7,
-   8,
-   5,
-   5,
-   3,
-   3,
-   10,
-   10,
-   19,
-   5,
-   24,
-   24,
-   11,
-   7,
-   6,
-   3,
-   6
-  ],
-  "em": 1797697337.185278
+  "tarefas": [],
+  "em": 1797697483.0802658
  }
 }

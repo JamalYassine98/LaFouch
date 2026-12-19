@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | fluxograma pequeno: as fichas misturadas — onde o dono da fala se perde e a solução possível (só desenho) | work/esbocos/bibliotecaria/fichas-misturadas_gera.py |
 
 ## Fila
 
@@ -403,6 +402,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 13:24 — TRACO: fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)
 - 19/12 13:20 — TRACO: fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária
 - 19/12 13:09 — TRACO: circuito atualizado: a bibliotecária e a montagem de palavras no ar (LEIA §9.16)
 - 19/12 12:58 — TRACO: a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)
@@ -412,7 +412,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 11:36 — TRACO: bibliotecária, parte A montada no ramo 'bibliotecaria' (o main não mudou; não testada — o dono testa junto)
 - 19/12 11:19 — TRACO: bibliotecária: código analisado, o como fazer no esboço — nenhum código mexido ainda
 - 19/12 11:13 — TRACO: um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código
-- 19/12 11:04 — TRACO: esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
