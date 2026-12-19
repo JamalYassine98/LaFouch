@@ -357,6 +357,20 @@ O desenho (`fluxograma.png`) ainda mostra os 10 como iguais: falta marcar nele o
 - O motor de cima também tinha pouca conversa na 21: disse só 3 frases e "o começo da conversa não está comigo" (não conferi quantas falas ele recebe).
 - LEITURA MINHA; o dono ainda não conferiu frase a frase.
 
+### 9.5 A MONTAGEM DA RESPOSTA, estudada sozinha (19/12 ~11:20, só leitura; dono: "ele entende todo o flow, mas na hora de responder monta sem colocar todo o contexto?")
+O caminho (lido em `aprende.pronta` → `aprende._intelecto_monta` → `maior.monta`/`_monta` + o livro `escola/intelecto/base/montar-frase/01`):
+1. A leitura escolheu UMA ficha. A memória pega as respostas dela, tira a que foi dita da última vez, EMBARALHA e manda as 3 primeiras (`PECAS = 3`).
+2. A montagem recebe só isto: `CONVERSA: cliente: <a última frase>` + `MEMÓRIA: [1] situação: <o nome da ficha> · respostas: a | b | c`.
+3. Ela devolve: a fala (resposta ou pergunta) ou SUBIR (a memória não responde → a escada gera).
+**O que achei:**
+- **O LIVRO foi escrito para CONVERSA; o código entrega UMA frase.** O livro diz "quem diz a última fala da CONVERSA é a pessoa" e o exemplo dele tem dois turnos (cliente · robô · cliente: "A pessoa já disse o modelo: não se pergunta de novo"). O `_monta` só escreve `cliente: <frase>`. A conversa de antes nunca chega.
+- **O que a leitura ENTENDEU não é passado.** A montagem interpreta a frase de novo, sozinha (o campo "interpretacao" do formulário dela). São duas leituras da mesma frase (~2,7 s + ~1,2 s), e a segunda não sabe o que a primeira concluiu. O que ela interpretou só vai ao registro quando ela SOBE; quando monta, não fica escrito.
+- **O "serve?" do livro pergunta pelo TEMA, não se as peças RESPONDEM.** O passo 3 do pedido: "'sim' se alguma situação da memória tem O MESMO assunto do pedido (leia o nome da situação)". "O que significa essa gíria?" + a ficha `robo-entende-girias` → o assunto é "gíria" nos dois → serve "sim" → monta com "A gíria não me assusta". A regra 5 do livro ("não força uma peça que não responde") existe, mas a pergunta do formulário é a do tema.
+- **A leitura empurra para o mesmo lado:** o livro `situacao`, regra 7: "Dizer 0 por excesso de cuidado é erro tanto quanto forçar". Os dois livros foram afinados (15–17/12) para NÃO subir à toa; hoje, na conversa do dono, o erro é o contrário.
+- As peças são frases prontas: a montagem pode usar uma, uma frase de uma, juntar duas ou trocar uma palavra — não pode pôr informação que não está nelas. Para "o que significa kd vc" a ficha não TEM a resposta; o certo era subir.
+- Sobra no livro uma nota velha: "REGRA DE PROGRAMA (proposta do professor, ainda não aprovada pelo dono)".
+**O que NÃO sei:** o que a montagem escreveu por dentro em cada uma das 16 falas de hoje (não fica registrado); quanto do erro é da leitura (escolher a ficha do tema) e quanto da montagem (não subir). Só uma medida de uma frase mostra.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
