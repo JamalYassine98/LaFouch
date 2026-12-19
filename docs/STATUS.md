@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a entrada da escola para a regra: prova só o que a regra toca | work/stella/escola/entrada.py, work/stella/memoria/estudo.py, work/stella/provas/prova_raciocinio.py, work/stella/provas/prova_estudo.py, work/stella/provas/prova_entrada.py |
 
 ## Fila
 
