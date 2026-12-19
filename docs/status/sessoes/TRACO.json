@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o conserto dos jeitos cortados na memória (dono: sim)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/conserta_jeitos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797638428.0368528,
+   "r": "os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou"
+  },
   {
    "t": 1797638145.3182354,
    "r": "a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)"
@@ -40,23 +42,19 @@
   {
    "t": 1797632400.5292604,
    "r": "a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera"
-  },
-  {
-   "t": 1797631714.5946515,
-   "r": "a escola estuda da memória, partes 1 e 2 no código (leitor único; a prova da situação e as perguntas do juiz saem da memória, montadas como a conversa); falta rodar no PC depois da leitura em curso"
   }
  ],
  "leu": 1797638230.9552069,
  "bateria": {
-  "C": 710954,
+  "C": 714892,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7310487,
-  "E": 28642,
-  "N": 14.8,
+  "G": 7454504,
+  "E": 28839,
+  "N": 14.7,
   "F": 12,
-  "passos": 492,
+  "passos": 497,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +76,9 @@
    6,
    12,
    0,
-   23
+   23,
+   5
   ],
-  "em": 1797638231.57749
+  "em": 1797638428.1307473
  }
 }
