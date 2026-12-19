@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o conserto dos sinais fracos do Estuda (estranho e repetiu)",
+ "arquivos": [
+  "work/esbocos/sinais-do-estuda/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797664732.514871,
@@ -44,17 +46,17 @@
    "r": "medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%"
   }
  ],
- "leu": 1797664085.9068587,
+ "leu": 1797664911.100812,
  "bateria": {
-  "C": 361950,
+  "C": 367824,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 903427,
-  "E": 10392,
-  "N": 48.4,
-  "F": 9,
-  "passos": 210,
+  "G": 956287,
+  "E": 10686,
+  "N": 47.1,
+  "F": 8,
+  "passos": 215,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,8 +67,9 @@
    6,
    24,
    7,
-   4
+   4,
+   0
   ],
-  "em": 1797664732.5574303
+  "em": 1797664943.6612651
  }
 }

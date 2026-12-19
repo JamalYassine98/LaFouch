@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o conserto dos sinais fracos do Estuda (estranho e repetiu) | work/esbocos/sinais-do-estuda/ESBOCO.md |
 
 ## Fila
 
