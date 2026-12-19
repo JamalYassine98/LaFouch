@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a entrada da escola para a regra: prova só o que a regra toca | work/stella/escola/entrada.py, work/stella/memoria/estudo.py, work/stella/provas/prova_raciocinio.py, work/stella/provas/prova_estudo.py, work/stella/provas/prova_entrada.py |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 03:50 — TRACO: a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC
 - 19/12 03:40 — TRACO: a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75
 - 19/12 03:34 — TRACO: circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado
 - 19/12 03:30 — TRACO: fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 02:57 — TRACO: medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%
 - 18/12 21:05 — TRACO: a folha, parte 2: estudo de onde ela mora (as regras da casa da Stella não têm robô que publique) — nada mexido; decisão do dono
 - 18/12 21:04 — TRACO: a folha, parte 1: o carimbo no código (de obrigatório; o caso guarda a porta; a aula leva quem ensinou); prova_aprende 183/183
-- 18/12 21:02 — TRACO: a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

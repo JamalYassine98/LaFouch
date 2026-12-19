@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a entrada da escola para a regra: prova só o que a regra toca",
- "arquivos": [
-  "work/stella/escola/entrada.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/provas/prova_raciocinio.py",
-  "work/stella/provas/prova_estudo.py",
-  "work/stella/provas/prova_entrada.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797663057.849301,
+   "r": "a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC"
+  },
   {
    "t": 1797662417.5388844,
    "r": "a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75"
@@ -44,23 +42,19 @@
   {
    "t": 1797638675.1265583,
    "r": "a folha, parte 1: o carimbo no código (de obrigatório; o caso guarda a porta; a aula leva quem ensinou); prova_aprende 183/183"
-  },
-  {
-   "t": 1797638541.8102057,
-   "r": "a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido"
   }
  ],
  "leu": 1797662740.1988456,
  "bateria": {
-  "C": 274429,
+  "C": 295487,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 267986,
-  "E": 6016,
-  "N": 83.6,
-  "F": 7,
-  "passos": 131,
+  "G": 428318,
+  "E": 7069,
+  "N": 71.2,
+  "F": 10,
+  "passos": 155,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,8 +62,9 @@
    11,
    3,
    10,
-   6
+   6,
+   24
   ],
-  "em": 1797662873.1578798
+  "em": 1797663057.8782907
  }
 }
