@@ -253,6 +253,27 @@ Li as 110 primeiras (07–11/12) e as 120 últimas (14–18/12) e julguei, lendo
   de uso "a que respondeu" — que pode ser a errada (conflito 1).
 - NÃO conferido: as 97 trocas do meio (11–14/12) e as 178 com mais de 3 minutos; a minha leitura é a de quem leu o par, sem ouvir o dono.
 
+### 9.2 Conflito 4 — a análise do código antes do conserto (19/12 ~09:00, só leitura; dono: "Faça análise do código primeiro")
+A proposta em estudo: o Intelecto ler a fala do dono JUNTO com a resposta de antes (como o dono conversa com o Claude). O dono: "isso condiz com a minha ideia de analisar o flow da conversa". Não é ideia nova — está nos planos desde 14/12 e ficou em [espera]: `planos/argus.md` "continue os estudos do leitor… próximos: (1) a conversa de antes (contexto das frases curtas)".
+
+**O que o código faz hoje (lido):**
+- O Intelecto recebe a conversa com UMA linha: `maior._entende` monta `CONVERSA:\ncliente: <a frase>` + as candidatas. O mesmo texto está escrito em três lugares (`maior.py` 220, `escola/supergerar.py` 475, `escola/lado.py` 42).
+- Quem pede essa leitura, sempre só com a frase: `aprende.lida` ← `julga`, `veredito` (2×), `pronta`, `pede_stella` (176) e `escola/medir`. É UMA leitura por frase (guardada), usada por todos. Logo: pôr a fala de antes muda como TODA frase é lida, não só a reação.
+- O catálogo (`modelo.proximas`) escolhe as 14 fichas da mesa só pela frase, pelo sentido.
+- A conversa de antes já é usada, mas DEPOIS da leitura: `veredito` (leva o veredito ao último caso; `cita` = a fala que o dono citou), `segue` (a frase lida como "continua" herda o assunto do caso anterior), e o motor de cima (`vigia` entrega as últimas falas: `conversa.recente`). Só o Intelecto e a memória leem a frase sozinha.
+- A escola já tem aula de conversa com várias falas (`base/contexto`: "cliente: … / robô: … / cliente: …"). O livro da aula `situacao` (a que o `_entende` usa) fala só de "a fala do cliente".
+- As fichas de reação EXISTEM na colheita (dono, pt): 46 de elogio, 66 de bronca, 8 mistas, 12 de "entendeu errado", 11 de "continua". Frases como "Argus, não foi isso que eu pedi" estão lá como jeito de dizer.
+
+**O que isto muda na proposta (honesto):**
+1. Há DUAS causas possíveis para as 25 reações perdidas, e o código sozinho não diz qual pesa mais: (a) a ficha de bronca nem chega à mesa (o catálogo olha só a frase: "Tá, MAS QUAL CÂMERA?" não parece bronca nenhuma); (b) chega e o Intelecto diz "não bate" ou hesita. Pôr a fala de antes só conserta (b). Para (a) seria preciso o catálogo também olhar a conversa — outra mudança.
+2. A reação que é CONTEÚDO ("Tá, MAS QUAL CÂMERA?") talvez não caiba em ficha nenhuma: não é "bronca", é o pedido repetido com irritação. O que ela ensina é o pedido de antes mal respondido — isso é o caso anterior + esta fala, não uma ficha.
+3. O que entra como "a fala de antes": o último caso do robô (`casos(robo)[-1]['resposta']`), a fala citada quando há `cita`; falta decidir até quando ela vale (um caso de ontem não é a conversa de agora — não achei no código uma medida de "mesma conversa" além de `recente(lugar, n=12)`).
+4. Um lugar só: o texto da conversa (hoje em três cópias) teria de ter UM dono, e a escola montar a prova pelo mesmo.
+5. O livro `situacao` precisaria dizer o que é a linha do robô; sem isso ele pode tomar a fala do Argus como pedido.
+6. A reserva das palavras (`BOM`/`RUIM`) continua para a nuvem (sem Intelecto): não mexe.
+
+**O que falta ver antes de propor o conserto (só leitura, no PC):** o registro da conversa guarda o que o Intelecto fez com cada frase ("nenhuma das N candidatas bate (a mais perto: X)" / "ficou em DÚVIDA" / "leu X"). Lendo isso para as 25 reações perdidas sabe-se qual das causas é: (a) ou (b). NÃO lido ainda.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
