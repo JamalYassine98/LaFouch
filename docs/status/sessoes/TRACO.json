@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: o conserto dos sinais fracos do Estuda (estranho e repetiu)",
- "arquivos": [
-  "work/esbocos/sinais-do-estuda/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797664945.9477262,
+   "r": "esboço (nada mexido): os sinais fracos do Estuda — estranho e repetiu esperam o professor; o conferidor conhece o que o motor leu (work/esbocos/sinais-do-estuda)"
+  },
   {
    "t": 1797664732.514871,
    "r": "o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos recusados (cópia antes), 13 ficam; a fila 339 → 77; a lógica que os cria está viva e em conflito (ESBOCO)"
@@ -40,10 +42,6 @@
   {
    "t": 1797660320.0207555,
    "r": "o teto do catálogo medido: a situação certa chega à mesa em 93,9% (ficha exata 80,7% + irmãs 13,2%); 3,9% das frases na ficha da outra língua"
-  },
-  {
-   "t": 1797659853.8874786,
-   "r": "medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%"
   }
  ],
  "leu": 1797664911.100812,
@@ -70,6 +68,6 @@
    4,
    0
   ],
-  "em": 1797664943.6612651
+  "em": 1797664945.9840107
  }
 }
