@@ -36,6 +36,14 @@ Dono: "Tecnicamente ele não tá respondendo errado, só não considerou todos o
 - **B. A resposta completa não entraria na memória.** `aprende_do_uso` desiste quando a memória já responde àquela frase (`ja = pronta(...)` → None). Como hoje ela "responde" (com o "Sim, senhor"), a resposta completa nunca é aprendida.
 ### A pergunta em aberto (não decidida)
 - QUEM percebe que falta o detalhe? Medido: ele nunca diz que as peças não servem; mas diz com precisão O QUE a pessoa pede ("saber se o robô entende gírias" × "saber o significado de gírias"). E a ficha tem a descrição dela ("perguntar se ele entende gírias"). O detalhe que falta é a diferença entre as duas. Não medido ainda.
+### QUEM PERCEBE: O JUIZ (dono 19/12 ~11:00: "não construímos quem percebe se respondeu analisando todos os detalhes, e isso é trabalho do juiz")
+Lido (só leitura) em `cerebro/intelecto/juiz.py`, `maior.gaveta`/`_monta` e `work/esbocos/juiz-por-dentro/ESBOCO.md`:
+- O juiz JÁ EXISTE e é parte do Intelecto: uma camada pequena que olha o ESTADO DE DENTRO dela e a certeza, e dá uma nota de 0 a 1. Abaixo da régua (0,42) = dúvida. Quem o ensina é a escola (`escola/juiz.py`), com lições de gabarito.
+- Hoje ele julga UMA coisa só: a ESCOLHA DA FICHA, na leitura (`maior.gaveta`). Foi feito porque ela escrevia "bate: sim" mesmo forçando a ficha — e o juiz via por dentro o que o texto não dizia (pegou 21 das 28 fichas forçadas na prova guardada).
+- A MONTAGEM não tem juiz: `_monta` chama o Intelecto sem pedir o estado nem a certeza (a leitura pede: `forcas=…, estado=True`). Ali ninguém olha por dentro.
+- É o MESMO desenho da leitura: na montagem ela escreve "serve: sim" sempre (medido 3 vezes hoje) — mudar o texto não adianta, como não adiantava na leitura. O que falta é o juiz olhar também esse passo.
+- Para isso o juiz precisa de LIÇÕES deste caso (pedido + peças → "cobre tudo" / "falta o detalhe"), que a escola ainda não tem: a prova da fala montada nunca teve o caso "mesmo tema, falta o detalhe".
+- NÃO lido ainda: `escola/juiz.py` (como se ensina e se entrega um juiz; se o mesmo juiz pode julgar duas coisas ou são duas réguas).
 ## Achado de passagem
 - A parte B da medida (a prova da escola) QUEBROU: `gerar_montar` pede a situação `cliente-se-despede-dizendo-que-gostou-de-conversar`, que não existe mais na memória (KeyError). A prova da fala montada não roda com a memória de hoje.
 ## O que NÃO foi feito
