@@ -299,3 +299,14 @@ O plano (a elaborar com a medida):
 3. **Um termômetro de tamanho fixo:** a prova guardada (300), que não cresce.
 A MEDIR PRIMEIRO (mede_mesas.py, só leitura): em quantas mesas uma ficha aparece — o que diz quanto custa uma folha de 100 linhas.
 Conta de cabeça (não medida): cada mesa tem 14 fichas; numa prova de P perguntas sobre F fichas, uma ficha aparece em ~14·P/F mesas.
+
+### MEDIDO (19/12 ~00:00 local, no PC; mede_mesas.py, 1.500 frases sorteadas, só leitura)
+- A memória que o dono vê (sem as ordens de trabalho): 4.486 fichas · 57.780 frases · 12,9 por ficha. Montar uma mesa: 0,064 s.
+- Uma ficha aparece, em média, em 4,9 das 1.500 mesas (a do meio 4 · 9 em 10 até 9 · a que mais aparece 25).
+- **Quanto uma ficha NOVA mexe:** 0,9 pergunta da prova guardada (300) · 7,2 das 2.300 do juiz · 180 de TODAS as 57.780 frases.
+  → 100 fichas novas: 5 min na prova guardada · 36 min nas 2.300 · 15 HORAS se a prova fosse a memória inteira.
+  Conclusão: a prova tem de ser um banco de tamanho FIXO + só o que mudou; nunca a memória inteira.
+- **ACHADO À PARTE, que pesa:** a ficha da própria frase está na mesa em só **80%** das vezes (1.199 de 1.500). Em 1 de cada 5 frases que
+  a memória JÁ TEM, o catálogo não põe a ficha certa entre as 14 — e aí ela não tem como escolher certo (só "nenhuma" → sobe à escada).
+  É um teto para a memória responder sozinha. NÃO conferido: quantas dessas são frases repetidas em duas fichas (aí outra ficha serve), nem
+  quanto sobe com as 28 que o catálogo traz antes do corte.
