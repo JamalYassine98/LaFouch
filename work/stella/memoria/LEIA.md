@@ -9,8 +9,8 @@ Lido no código e medido no PC em **19/12/2026 ~05:00** (a TRACO). O desenho do 
 | O quê | Onde | Quanto | Para que serve |
 |---|---|---|---|
 | **FICHAS** (as situações: "o dono diz bom dia") com os JEITOS de dizer | `assuntos` | 9.279 fichas · 118.703 jeitos | reconhecer o que a frase quer dizer |
-| **RESPOSTAS PRONTAS** (lição com `resposta`, presa a uma ficha) | `licoes` | 97.790 (todas menos 2 vêm da colheita) | responder na hora, sem motor |
-| **REGRAS** (lição só com texto: um conselho) | `licoes` | 90 · **valendo 55** (41 dos livros, 14 do Estuda) · 27 aprimoradas · 8 aposentadas | vão escritas na pergunta ao motor |
+| **RESPOSTAS PRONTAS** (lição com `resposta`, presa a uma ficha) | `licoes` | 97.790 (todas menos 2 vêm da colheita; 1 está `aposentada`: o dono reclamou dela) | responder na hora, sem motor |
+| **REGRAS** (lição só com texto: um conselho) | `licoes` | **43, todas valendo** (41 dos livros, 2 do Estuda) — desde 19/12 a regra que deixa de valer é APAGADA | vão escritas na pergunta ao motor |
 | **CASOS** (cada frase vivida: o pedido, a resposta, quem respondeu, o veredito) | `conversa` (memoria/argus.jsonl) | 505 do Argus | exemplos para o motor; de onde o Estuda tira os itens |
 | **A FILA DO ESTUDO** (o que ela não soube; a folha) | `estudo` | 6.249 linhas · 77 na fila | o Estuda e o professor |
 | os fatos da loja (`fatos` na ficha) | `assuntos` | **0 fichas com fato** | o mecanismo existe e está vazio |
@@ -116,12 +116,21 @@ tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memóri
   "aprova / recusa" (`aprende.decide`, `DECIDE`, a chamada no `vigia`): era palavra solta que aprovava às cegas a pendente mais nova.
   Backup: `backup-2026-12-19-antes-tirar-aprova-recusa`. Provas: prova_aprende 182/182 · prova_estudo 74/74 · prova_casos 15/15 ·
   prova_pensa_confere 6/6. NÃO conferido numa conversa de verdade no PC.
-- **PARTE 2 (19/12 ~05:10) — ESTUDADA, nada mexido ainda (as regras repetidas e velhas):**
+- **PARTE 2 (19/12 05:39 local) — FEITA (dono: "se essas 12 deixam de valer, por que não apagar elas?" · "pode eliminar esses 35 e 12"):**
+  APAGADAS 47 regras — as 12 do Estuda que valiam (as 3 gêmeas tortas, as 8 que rediziam os livros, a do Ultra) e 35 que já não valiam
+  (27 `aprimorada`, 8 `aposentada` dos livros). Ficaram do Estuda: "'Tela*' é correção de digitação" e a do Google Flow. As lições
+  97.880 → 97.833; as regras são 43 (41 livros + 2). A cópia: aprendizado/copias/licoes-antes-apagar-regras-2026-12-19.jsonl; pelo pedido
+  traco-1219-apaga-regras-faz. **E o código parou de guardar o que não vale:** `aprende.le_livros` APAGA a linha que saiu do livro
+  (`lidas` ainda a lembra: não volta) e `estudo.entra` APAGA a velha que a nova substitui (o texto dela segue em `aprimora`). Os estados
+  `aprimorada` e a `aposentada` dos livros não nascem mais. Continuam (têm função): a `aposentada` do `desaprende` (o dono reclamou da
+  resposta: marcada para a colheita não a trazer de volta) e a do `estudo.mudou` (o assunto mudou). Backup:
+  `backup-2026-12-19-antes-apagar-regras-sem-valer`. Provas: prova_aprende 182/182 · prova_estudo 74/74 · prova_entrada 18/18.
+  NÃO conferido numa conversa de verdade. **O que foi estudado antes de mexer:**
   - **Correção minha:** "62 telas" no livro NÃO é dado velho por natureza — o `conhecimentos/gera.py` (`telas_pagina`) CONTA o mapa a cada
     geração e o `le_livros` aposenta a linha antiga (a de "59" está `aposentada` desde 13/12). O livro funciona como deve. (Não conferi se
     62 é a conta de hoje: o gera roda na conferência completa do Argus, que está suspensa.)
-  - **As 8 `aposentada` e as 27 `aprimorada` são HISTÓRIA guardada de propósito** ("o bruto fica inteiro"): nenhuma função as lê para
-    responder (`_mapa_licoes` só pega aprovada/provada; `parecida` também). Não atrapalham. Ficam.
+  - As 8 `aposentada` dos livros e as 27 `aprimorada` eram história que nenhuma função lia (`_mapa_licoes` e `parecida` só pegam
+    aprovada/provada) — eu ia deixá-las; o dono mandou apagar (acima).
   - **As 14 regras do Estuda que VALEM, lidas uma a uma:**
     · 3 são a MESMA regra em três redações, e é a torta (#1, #6, #7: "se o dono repete a saudação… não repita 'Bom dia, senhor.'") — o
       `estudo.parecida` não as reconheceu como a mesma, então as três valem juntas;
@@ -134,6 +143,16 @@ tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memóri
     com fonte" e 3 dizendo "não repita", o motor recebe o mesmo conselho várias vezes e as outras regras ficam de fora.
   - **O que isto mostra do Estuda (para a vez dele):** ele guarda como REGRA o que é de outro tipo — um jeito de dizer (#8, #10), um fato
     (#4, #5), um caminho do app (#2) — porque regra é a única coisa que ele sabe escrever para esses itens.
+- **OS CRÉDITOS DO CLAUDE — consultado, NADA mexido (dono 19/12: "ela não sabe REALMENTE quanto tem" · "eu saber quanto ela tá gastando é
+  MUITO útil"):** a Stella não lê saldo nenhum: `base/cotas.py` tem o número fixo do plano (`PLANOS`: ultra = US$ 200) e desconta o que ela
+  mesma conta (`gastou_claude`); a realidade só entra pela recusa da Anthropic ("credit balance" → `sem_credito` fecha o bolso) e pela
+  conferência semanal que o Titan pede ao dono (`semanal`/`confere_real`). O Groq é lido de verdade (`cotas.regua`: o serviço diz quanto
+  sobra). Lido na documentação (19/12): os créditos do plano só existem depois de VINCULAR uma organização do Console; o saldo aparece na
+  página de cobrança do Console ("Promotional credits"); não achei jeito de um programa ler o saldo restante — só o relatório de custo
+  (chave de administrador, custo por dia); esses créditos não cobrem o Claude Code pelo plano (outro bolso: os limites do plano). Os "US$
+  298,06" de 16/12: nenhuma conta do código dá esse número; origem desconhecida. O gasto PELO PLANO ela já anota chamada a chamada (o
+  placar da escada: foi ali que apareceram as 3.531 ao Haiku) e guarda o retrato que o Claude Code manda (`escada.anota_plano`) — falta
+  MOSTRAR isso ao dono. Fica para a vez dele.
 - **Fica para a vez dele (anotado, não feito):** a lição que o Estuda deixa `pendente` (área sem prova) não tem quem a mostre ao dono —
   "ela mostra e pergunta" (junto com a ideia do dono de 18/12: "cada robô pode me perguntar e a Stella também").
 
