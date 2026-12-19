@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a folha, parte 1: a lição do Estuda espera na folha (não entra direto)",
- "arquivos": [
-  "work/stella/memoria/estudo.py",
-  "work/stella/provas/prova_estudo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797662417.5388844,
+   "r": "a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75"
+  },
   {
    "t": 1797662050.4015872,
    "r": "circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado"
@@ -41,31 +42,28 @@
   {
    "t": 1797638541.8102057,
    "r": "a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido"
-  },
-  {
-   "t": 1797638428.0368528,
-   "r": "os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou"
   }
  ],
  "leu": 1797662325.9796898,
  "bateria": {
-  "C": 243092,
+  "C": 250033,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 152474,
-  "E": 4449,
-  "N": 113.0,
+  "G": 181010,
+  "E": 4796,
+  "N": 104.9,
   "F": 7,
-  "passos": 109,
+  "passos": 115,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    5,
    11,
    3,
-   10
+   10,
+   6
   ],
-  "em": 1797662378.4563348
+  "em": 1797662417.566329
  }
 }
