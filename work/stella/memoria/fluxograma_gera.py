@@ -43,7 +43,7 @@ h = caixa(CX, y, CW, OURO, 'O INTELECTO MAIOR ENTENDE', ('diz o que o dono pede,
 conflito(y, OURO, '10', 'UMA FICHA POR FRASE', ('dois assuntos na mesma frase: só um era atendido', '→ a parte 1: ela traz o que CADA detalhe precisa'))
 y1 = y + h; y += h + 34; seta(MEIO, y1, MEIO, y, rot='os detalhes')
 yb = y
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: ela traz 14 fichas parecidas com a frase inteira)'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: 14 fichas parecidas com a frase + o SABER que a ficha aponta — as gírias da casa)'))
 g1 = caixa(GX, y - 96, GW, VERDE, 'AS FICHAS · 9.279', ('as situações, com 118.703 jeitos de dizer',))
 g2 = caixa(GX, y - 96 + g1 + 14, GW, VERDE, 'AS ESTANTES (o endereço)', ('13 categorias › 205 grupos', 'feitas de fora · hoje ninguém as usa'))
 yi = y - 96 + g1 + 14 + g2 + 14
@@ -51,7 +51,7 @@ g3 = caixa(GX, yi, GW, AZUL, 'O ÍNDICE DELA (um só)', ('o sentido de cada fich
 seta(GX + GW, yi + 40, CX, y + 50, OURO)
 conflito(y, OURO, '11', 'RESPONDIA O TEMA, NÃO O PEDIDO (medido na mesa, 19/12)', ('"o que significa kd vc?" → "A gíria não me assusta." (5 vezes)', 'ele entende; a mesa é que chegava pobre', '→ as partes 1 e 2'))
 y1 = y + h; y += max(h, yi + g3 - y) + 34; seta(MEIO, y1, MEIO, y, rot='a mesa: cada detalhe com o que há dele')
-h = caixa(CX, y, CW, AZUL, 'ELE MONTA A FALA', ('a INFORMAÇÃO vem da mesa · as PALAVRAS são dele', 'fato da casa: só da memória ou da conversa', '(hoje: sorteia 3 respostas de 1 ficha e diz uma)'))
+h = caixa(CX, y, CW, AZUL, 'ELE MONTA A FALA COM PALAVRAS', ('a INFORMAÇÃO vem da mesa · as PALAVRAS são dele', 'fato da casa: só da memória ou da conversa', '(no ar desde 19/12, aprovado: a aula 02 · a mesa: 1 ficha + o saber que ela aponta)'))
 g = caixa(GX, y, GW, VERDE, 'AS RESPOSTAS · 97.790', ('quase todas da colheita',)); seta(GX + GW, y + 30, CX, y + 30, VERDE, trac=True)
 k = conflito(y - 6, VERM, '1', 'A NOTA ERRADA — ABERTO', ('a memória anota como "dita" a 1ª das 3 sorteadas, não a que saiu:', 'repete a frase, conta o uso errado, e a reclamação pode', 'tirar uma resposta que o dono nunca ouviu'))
 y1 = y + h; y += max(h, g, k - 6) + 34; seta(MEIO, y1, MEIO, y)
