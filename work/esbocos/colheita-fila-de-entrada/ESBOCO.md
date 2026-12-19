@@ -415,3 +415,20 @@ O fluxograma (fluxograma.mmd/.png) foi refeito com isso: verde = existe · laran
   Intelecto maior, na placa: (1) cada jeito novo cai na ficha certa? (2) as frases guardadas das fichas vizinhas (as que dividem a mesa
   com o que entrou) continuam certas? A conferir no PC: como apontar a conversa para o catálogo de ensaio sem copiar o modelo inteiro
   (`STELLA_CEREBRO_INTELECTO`, `modelo.ligado`), e o tempo de uma folha de 100.
+
+## A FILA DO ESTUDA: OS 275 "ESTRANHO" SÃO LÓGICA TORTA E FICADA PARA TRÁS (19/12 05:xx; dono: "talvez seja uma lógica antiga que ficou para trás ou lógica torta, vale a pena conferir") — só leitura
+Medido no PC (estudo.jsonl e memoria/argus.jsonl): fila 339 = 275 "estranho" · 41 "não sei" · 23 "hesitou". Repetidos de verdade (a mesma
+resposta dela): só 15. Dos 505 casos do Argus, 235 (47%) trazem "estudar"; por dia: 08–16/12 cerca de metade dos casos; 17–18/12 só 5 de 49
+(a memória e o Intelecto respondem sem motor: não há "fatos").
+**De onde nasce** (`pede_stella.sem_fonte` → `aprende.caso(estranhos=)` → `estudo.lista`, sinal `estranho-N`): o motor devolve "fatos" com
+a "fonte"; o conferidor diz que é estranho se menos de 60% das PALAVRAS do fato estão no texto daquela fonte.
+1. **Fonte que o conferidor não conhece = sempre estranho.** Ele só tem 5 textos (tela · conversa · mensagem · ficha · consulta); o motor
+   responde também "memoria" (38 dos 300), "foto" (5), "casos", "onde_estou", "status" — coisas que ele passou a LER depois (a memória, onde
+   está) e ninguém pôs nem na lista da pergunta nem no conferidor. `if not txt: ruins.append(f)` marca todos. Ficou para trás.
+2. **Palavra igual não mede paráfrase.** "o dono cumprimentou em espanhol" (fonte: mensagem) × "Buen dia Argus": verdade, 0% das palavras.
+   "mensagem" 88 e "conversa" 58 dos 300 são quase todos isso. Torta por natureza.
+3. **Cada fato vira um item e todos pedem a mesma regra** ("só afirmo com fonte"), que ela já tem.
+**O sinal "repetiu"** (`estudo.lista`): a mesma resposta duas vezes seguidas = "o dono repetiu porque não foi entendido" — mas a mesma
+saudação em dois momentos (ou um teste) dá a mesma resposta certa. Gerou a regra torta "não repita 'Bom dia, senhor.' igual" (provada, valendo).
+**A fazer (dono: "2. Concordo" · "3. Concordo"):** o professor lê os 275 de uma vez (cópia antes; os de invenção de verdade ficam) · consertar
+os dois sinais · reler as 14 regras do Estuda que valem · os 41 "não sei" e os 23 "hesitou" ficam.
