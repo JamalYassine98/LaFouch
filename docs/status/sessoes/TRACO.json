@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a montagem de palavras entra no main para o teste com o dono na mesa (o ramo 'montagem')",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1797693351.6599834,
@@ -44,17 +49,17 @@
    "r": "juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve"
   }
  ],
- "leu": 1797693037.9158864,
+ "leu": 1797695468.3942018,
  "bateria": {
-  "C": 721902,
+  "C": 723781,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5398350,
-  "E": 27085,
-  "N": 23.0,
+  "G": 5452664,
+  "E": 27179,
+  "N": 22.9,
   "F": 9,
-  "passos": 476,
+  "passos": 478,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +82,6 @@
    11,
    7
   ],
-  "em": 1797693351.7372818
+  "em": 1797695469.099997
  }
 }

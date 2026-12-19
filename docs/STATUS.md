@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a montagem de palavras entra no main para o teste com o dono na mesa (o ramo 'montagem') | work/stella/cerebro/fonte/ferramentas.py, work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
