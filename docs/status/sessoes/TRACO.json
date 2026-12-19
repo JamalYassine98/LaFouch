@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a bibliotecária da Stella: o esboço e o fluxograma (sem código)",
- "arquivos": [
-  "work/esbocos/bibliotecaria/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797689091.4508927,
+   "r": "esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria"
+  },
   {
    "t": 1797688192.4384217,
    "r": "bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8"
@@ -40,23 +42,19 @@
   {
    "t": 1797680586.8885496,
    "r": "conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2"
-  },
-  {
-   "t": 1797679963.7105916,
-   "r": "conflito 4: uma frase medida no PC (só leitura) — a fala de antes não mudou a leitura; guardado no LEIA §9.2"
   }
  ],
  "leu": 1797688957.2359903,
  "bateria": {
-  "C": 450204,
+  "C": 468784,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1803969,
-  "E": 13500,
-  "N": 46.1,
+  "G": 1943438,
+  "E": 14429,
+  "N": 43.1,
   "F": 6,
-  "passos": 306,
+  "passos": 316,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +68,9 @@
    5,
    3,
    3,
+   10,
    10
   ],
-  "em": 1797688958.0523508
+  "em": 1797689091.4937115
  }
 }
