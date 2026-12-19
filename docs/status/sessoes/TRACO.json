@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "memória: uma frase de hoje pela montagem, o formulário inteiro (só leitura)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/ve_montagem.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797683051.1032822,
+   "r": "uma frase de hoje medida na montagem (só leitura) — guardado no LEIA §9.5"
+  },
   {
    "t": 1797682493.4643579,
    "r": "a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5"
@@ -40,31 +42,28 @@
   {
    "t": 1797675199.9563456,
    "r": "app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono"
-  },
-  {
-   "t": 1797673181.8629246,
-   "r": "app v742 no Teste: a faixa TESTE abre a Mesa sempre (o Hosting tem a v742, conferido; a conferência do robô falhou por ler cedo demais); só filtro no navegador — falta o celular do dono"
   }
  ],
  "leu": 1797682907.453414,
  "bateria": {
-  "C": 304921,
+  "C": 309578,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 419613,
-  "E": 6236,
-  "N": 99.7,
-  "F": 5,
-  "passos": 166,
+  "G": 464456,
+  "E": 6469,
+  "N": 96.1,
+  "F": 6,
+  "passos": 173,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    1,
    14,
    3,
-   3
+   3,
+   7
   ],
-  "em": 1797682908.180644
+  "em": 1797683051.1406226
  }
 }
