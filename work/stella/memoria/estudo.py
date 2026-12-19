@@ -382,10 +382,10 @@ def faz_escolha(item, pensa=None):
     k = int(R[0]['certa'])
     if any(int(x['certa']) != k for x in R[1:]): return {'estado': 'dono', 'onde_parou': 'as 3 respostas não escolheram a mesma: o dono decide'}
     if not 1 <= k <= len(F):
-        n = aprende.ensina_gaveta(item['jeito'], None, [f['assunto'] for f in F])
+        n = aprende.ensina_gaveta(item['jeito'], None, [f['assunto'] for f in F], de='stella')
         return {'estado': 'feito', 'onde_parou': 'nenhuma delas (%s) — %d aula(s) ao intelecto' % ((R[0].get('porque') or '')[:120], n)}
     certa = F[k - 1]['assunto']
-    n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa])
+    n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa], de='stella')
     return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao intelecto' % (certa, (R[0].get('porque') or '')[:120], n)}
 
 

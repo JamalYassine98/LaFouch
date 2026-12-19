@@ -346,10 +346,10 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     elif duvida and j and str(j.get('qual', '')).isdigit():
         k = int(j['qual'])
         if 1 <= k <= len(hesitou):
-            gaveta = hesitou[k - 1]; n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), gaveta, [g for g in hesitou if g != gaveta])
+            gaveta = hesitou[k - 1]; n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), gaveta, [g for g in hesitou if g != gaveta], de='motor')
             caminho.append('a dúvida do intelecto: %s respondeu "%s"%s — %d aula(s) na hora' % (r['degrau'], gaveta, '' if r['degrau'] in escada.USO['estudo'] else ' (o mesmo que ele pensou)', n)); hesitou = None   # resolvida: não vai ao Estuda
         elif k == 0:   # "não é nenhuma" também ensina (18/12): a frase vira "parece mas não é" das fichas da dúvida
-            n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou))
+            n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou), de='motor')
             caminho.append('a dúvida do intelecto: %s disse que não é nenhuma — %d aula(s) na hora' % (r['degrau'], n)); hesitou = None
     # O GESTO QUE VALE — um lugar só para o "acao" e os passos (dono 14/12: "vem a minha tela" respondia "peço a vez" e o {"faz": "vem"}
     # que o pedido ensina era jogado fora aqui: só toca e vai passavam). tocar (o texto) · ir (a tela) · vir à tela do dono · sair dela

@@ -130,7 +130,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, *, quem):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -142,6 +142,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if consultas: c['consultas'] = [str(x)[:40] for x in consultas][:6]   # as consultas que a resposta usou (G1): resposta que muda com o dia
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
+    c['quem'] = str(quem)[:20]   # O CARIMBO DA PORTA (dono 18/12): por onde a fala chegou ('dono' = o app dele; 'cliente' = o site) — dito por quem recebeu a mensagem, nunca tirado do texto
     if licao: c['licao'] = _chave_licao(licao)   # a lição que RESPONDEU (a memória): a reclamação do dono desfaz ESTA (desaprende) — fica no caso, vale depois de religar e nos dois corpos
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
@@ -196,7 +197,7 @@ def veredito(robo, texto_do_dono, cita=None):
         _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c)   # a reclamação desfaz o que aprendi sozinha
         if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido'):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO
-            ensina_gaveta(sem_nome(robo, c['pedido']), c['gaveta'])
+            ensina_gaveta(sem_nome(robo, c['pedido']), c['gaveta'], de='dono')
         if v == 'bom' and (f_ or {}).get('veredito') == 'bom' and c.get('pedido') and c.get('degrau') not in (None,) + SEM_MOTOR:
             # E A RESPOSTA QUE AGRADOU VIRA MEMÓRIA (dono 18/12: o que a memória nunca viu "devia alimentar caso responder corretamente") — só com o
             # elogio que o INTELECTO leu (a ficha do elogio): a reserva das palavras ("Argus, tudo certo?" tem "certo") não cria memória
@@ -204,7 +205,7 @@ def veredito(robo, texto_do_dono, cita=None):
         if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do intelecto. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
-            ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']])
+            ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']], de='dono')
         if v in ('bom', 'ruim') and c.get('degrau') not in (None,) + SEM_MOTOR:   # G3 (dono 14/12: "uma lição da ESCOLA ensina toda a stella"):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
             try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
@@ -260,19 +261,27 @@ def escolhas(nomes):
     return '\n'.join('%d) %s — como dizem: %s' % (k + 1, f['assunto'], '; '.join(f.get('nomes', [])[:4]) or '—') for k, f in enumerate(F)), F
 
 
-def ensina_gaveta(frase, certa=None, nao=()):
+def _aula(f, de):
+    """a ficha recebeu uma aula: conta de quem (o carimbo) e, se é gaveta da escola, a aula pendente que o próximo estudo do intelecto lê"""
+    f['aulas_de'] = dict(f.get('aulas_de') or {}, **{de: (f.get('aulas_de') or {}).get(de, 0) + 1})
+    if na_escola(f): f['aulas'] = f.get('aulas', 0) + 1
+
+
+def ensina_gaveta(frase, certa=None, nao=(), *, de):
     """O CAMINHO ÚNICO QUE ENSINA AS GAVETAS DO INTELECTO (dono 14/12 23:58: "o meu próprio veredito seria um ensinamento, é tudo um só
     sistema"): a frase É da ficha certa (mais um jeito de dizê-la — o nome da ficha, F1) e NÃO É das fichas em nao (o "parece mas não é",
     F2). Quem ensina: o veredito do dono e a dúvida respondida no Estuda (estudo.faz_escolha). O próximo estudo do intelecto lê os dois
-    (escola/treina.material). Só fichas que existem; a frase vazia ou que não serve de jeito (_jeito) não ensina. → quantas mudaram"""
+    (escola/treina.material). Só fichas que existem; a frase vazia ou que não serve de jeito (_jeito) não ensina. de = O CARIMBO de quem deu a
+    aula ('dono' = o veredito dele · 'stella' = o Estuda · 'motor' = quem pensou a resposta na conversa): a ficha conta as aulas de cada um
+    (aulas_de). → quantas mudaram"""
     fr = (frase or '').strip()[:120]
     if not fr: return 0
     A = fichas(); n = 0
     f = _ficha(A, certa) if certa else None
-    if f and _poe_jeitos(f, [fr]): n += 1; f.update({'aulas': f.get('aulas', 0) + 1} if na_escola(f) else {})
+    if f and _poe_jeitos(f, [fr]): n += 1; _aula(f, de)
     for g in nao:
         f = _ficha(A, g)
-        if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; n += 1; f.update({'aulas': f.get('aulas', 0) + 1} if na_escola(f) else {})
+        if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; n += 1; _aula(f, de)
     if n: _grava('assuntos.jsonl', A)
     return n
 
@@ -358,10 +367,11 @@ def _mudou(o_que):
             + (' O que o senhor mesmo me ensinou continua valendo: %s — diga "esquece: …" se também mudou.' % '; '.join(suas)[:300] if suas else ''))
 
 
-def ensina(robo, texto, de='dono', assunto='', fonte='', L=None, **mais):
+def ensina(robo, texto, *, de, assunto='', fonte='', L=None, **mais):
     """UMA LIÇÃO ENSINADA, já valendo — o caminho único de quem ensina: o DONO ("Argus, aprende: …") e o PROFESSOR (dono 10/12 11:58:
     "seus conhecimentos de IA… você ser como uma espécie de professor para ele" — a sessão escreve a lição a partir de um caso real da
-    fila do estudo e o dono aprova o texto antes: de='professor', com a fonte). A mesma lição ensinada de novo troca a anterior."""
+    fila do estudo e o dono aprova o texto antes: de='professor', com a fonte). A mesma lição ensinada de novo troca a anterior.
+    de = O CARIMBO de quem ensina (dono · professor · livro · stella…): obrigatório — até 18/12 quem esquecia de dizer virava 'dono'."""
     texto = (texto or '').strip()[:400]; junto = L is not None   # L dado = várias de uma vez: quem chamou grava no fim
     if not junto: L = _le('licoes.jsonl')
     L[:] = [l for l in L if not (l.get('robo') == robo and l.get('texto', '').lower() == texto.lower())]
@@ -431,7 +441,7 @@ def comando(robo, texto):
                 % (len(U), '; '.join('"%s" → "%s"' % (' / '.join(l.get('perguntas') or [])[:60], l['resposta'][:70]) for l in U[:8])))[:900]
     rpt = RESPOSTA.match(texto or '')
     if rpt:
-        l = ensina_pronta(robo, rpt.group(1), rpt.group(2))
+        l = ensina_pronta(robo, rpt.group(1), rpt.group(2), de='dono')   # o comando é do dono: só ele chega aqui (a porta do app)
         return 'Aprendi, senhor: a "%s" respondo "%s" — direto da memória, sem pensar.' % (l['perguntas'][-1][:80], l['resposta'][:160])
     fa = FATO.match(texto or '')
     if fa:
@@ -444,7 +454,7 @@ def comando(robo, texto):
     if not m or len(m.group(2).strip()) < 3: return None
     verbo, o_que = m.group(1).lower(), m.group(2).strip()[:400]
     if verbo.startswith('aprend'):
-        ensina(robo, o_que); return 'Aprendi, senhor: %s' % o_que[:200]
+        ensina(robo, o_que, de='dono'); return 'Aprendi, senhor: %s' % o_que[:200]
     q = palavras(o_que); L = _le('licoes.jsonl'); fica, saiu = [], []
     for l in L:
         p = palavras(l.get('texto'))
@@ -760,7 +770,7 @@ def _escolhe(robo, pergunta='', n=6):
 RESPOSTA = re.compile(r'^\s*(?:argus[\s,:]+)?resposta\s*[:\-–]\s*([^=]{2,120}?)\s*=\s*(.+)$', re.I | re.S)
 
 
-def ensina_pronta(robo, pergunta, resposta, oficio=None, de='dono', prova=None, assunto=None):
+def ensina_pronta(robo, pergunta, resposta, oficio=None, *, de, prova=None, assunto=None):
     """O DONO ENSINA A RESPOSTA PRONTA ("Argus, resposta: bom dia = Bom dia, senhor."): a lição dele, já valendo, com a pergunta e a
     resposta escritas; a mesma resposta ensinada de novo com outra pergunta soma a pergunta. O assunto é o que a pergunta acha — ou a
     própria pergunta vira o assunto (a ficha nasce com ela). assunto = a ficha que já se sabe qual é (a que o intelecto leu no caso)."""

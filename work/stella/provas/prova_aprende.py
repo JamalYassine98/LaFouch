@@ -18,12 +18,12 @@ v('nunca diga' in A.licoes('argus', 'qualquer coisa'), 'a outra lição continua
 v(A.comando('argus', 'Argus, esquece: zebra azul voadora').startswith('Não achei'), 'esquecer o que não existe: diz que não achou (nada some por engano)')
 v(A.comando('argus', 'Argus, aperte Ajustes') is None, 'ordem comum não é aula')
 # parte 1 · o diário de casos e o veredito
-A.caso('argus', 'Argus, aperte o botão ajuste', 'inicio', 'Abrindo Ajustes, senhor.', {'faz': 'toca', 'texto': 'Ajustes'}, 'Feito: toquei em "Ajustes".')
+A.caso('argus', 'Argus, aperte o botão ajuste', 'inicio', 'Abrindo Ajustes, senhor.', {'faz': 'toca', 'texto': 'Ajustes'}, 'Feito: toquei em "Ajustes".', quem='dono')
 v(A.veredito('argus', 'Exatamente, muito bem') == 'bom', '"Exatamente, muito bem" = o caso deu certo')
 v(A.veredito('argus', 'Excelente') is None, 'o veredito vale uma vez só (para o último caso)')
-A.caso('argus', 'Argus, abre o câmbio', 'inicio', 'Abrindo o câmbio.', None, 'Não toquei, senhor: não achei "Câmbio" na minha tela.')
+A.caso('argus', 'Argus, abre o câmbio', 'inicio', 'Abrindo o câmbio.', None, 'Não toquei, senhor: não achei "Câmbio" na minha tela.', quem='dono')
 v(A.veredito('argus', 'Você não fez nada, está errado') == 'ruim', 'bronca = o caso deu errado')
-A.caso('argus', 'Argus, me responda', 'inicio', 'Conferido.', None, None)
+A.caso('argus', 'Argus, me responda', 'inicio', 'Conferido.', None, None, quem='dono')
 v(A.veredito('argus', 'Ok') is None, 'fala neutra não julga')
 e = A.exemplos('argus', 'Argus aperte ajustes de novo')
 v('DEU CERTO' in e and 'Ajustes' in e, 'o caso parecido que deu certo vira exemplo (%s)' % e[:80])
@@ -235,7 +235,7 @@ for r in ('Boa tarde, senhor.', 'Boa tarde! Às ordens.', 'Boa tarde, senhor. Po
 saiu = [A.pronta('argus', 'Boa tarde Argus')['resposta'] for _ in range(40)]
 v(all(a != b for a, b in zip(saiu, saiu[1:])), 'a memória nunca repete a resposta da última vez')
 v(len(set(saiu)) == 3, 'e usa as três respostas que servem (%d)' % len(set(saiu)))
-A.ensina_pronta('argus', 'tudo certo', 'Tudo certo, senhor.')
+A.ensina_pronta('argus', 'tudo certo', 'Tudo certo, senhor.', de='dono')
 v([A.pronta('argus', 'tudo certo')['resposta'] for _ in range(3)] == ['Tudo certo, senhor.'] * 3, 'com uma resposta só, ela (sem sortear o que não existe)')
 A.guarda_usos(); u0 = sum(l.get('usos', 0) for l in A._le('licoes.jsonl')); A.pronta('argus', 'Boa tarde Argus', conta=False); A.guarda_usos()
 v(sum(l.get('usos', 0) for l in A._le('licoes.jsonl')) == u0, 'conferir (aprender com o uso) não conta um uso que não houve')
@@ -252,18 +252,18 @@ v(J(['Olá, senhor.', 'Bom dia, senhor.'], {}) == 'Olá, senhor.', 'pedaço que 
 v(J(['Hola, señor.', 'Estou no PC, senhor.'], {}) is None and J(['Bom dia, senhor.'], {'lingua': 'es'}) is None, 'línguas misturadas: a memória não responde (vai pensar)')
 v(J(['¡Hola, señor!', 'aquí estoy, señor'], {'lingua': 'es'}) == '¡Hola, señor! Aquí estoy.', 'em espanhol também; cada pedaço uma frase inteira')
 v(J(['Pois não, senhor, estou aqui.', 'Senhor, o pedido saiu.'], {}) == 'Pois não, senhor, estou aqui. O pedido saiu.' and J('O senhor quer o relatório?') == 'O senhor quer o relatório?', 'só o "senhor" que CHAMA sai; o "o senhor" da frase fica')
-A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear(); A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.'); A.ensina_pronta('argus', 'tudo bem', 'Tudo bem, senhor. E o senhor?')
+A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear(); A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.', de='dono'); A.ensina_pronta('argus', 'tudo bem', 'Tudo bem, senhor. E o senhor?', de='dono')
 r = A.pronta('argus', 'Bom dia, tudo bem?')
 v(r and r['resposta'] == 'Bom dia, senhor. Tudo bem. E o senhor?' and r['juntou'] == ['Bom dia, senhor.', 'Tudo bem, senhor. E o senhor?'], 'a memória responde juntando (%s)' % (r or {}).get('resposta'))
 v(A.pronta('argus', 'Hola, tudo bem?') is None, 'pergunta em espanhol não leva resposta pronta em português')
-A.caso('argus', 'Bom dia, tudo bem?', 'inicio', r['resposta'], degrau='Memória', juntou=r['juntou'])
+A.caso('argus', 'Bom dia, tudo bem?', 'inicio', r['resposta'], degrau='Memória', juntou=r['juntou'], quem='dono')
 v(A.casos('argus')[-1].get('juntou') == r['juntou'], 'o caso guarda os pedaços juntados (o veredito do dono vira o gabarito da junção)')
 F = []; vigia.atende('Argus, tudo certo?', '2026-12-12T14:00:00Z', [], F.append, CXm, lambda t: None, pensa=lambda *a: {'texto': 'Tudo certo, senhor. Pode contar comigo, senhor.', 'degrau': 'Groq'})
 v(F == ['Tudo certo, senhor. Pode contar comigo.'], 'a fala do MOTOR também passa pela junção (%s)' % F)
 # A COLHEITA NA MEMÓRIA (dono 12/12): o filtro "de quem é" (o ofício, aprovado 10/12) agora também nas FICHAS; o "para quem"; e duas fichas que
 # casam as MESMAS palavras são um pedaço só — a resposta do dono entra no sorteio com as colhidas (fala 330), nunca duas respostas coladas
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear()
-A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.')
+A.ensina_pronta('argus', 'bom dia', 'Bom dia, senhor.', de='dono')
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia', 'bom dia, {robo}'], 'respostas': ['Bom dia! Às ordens, senhor.']}},
          {'area': 'lulinet', 'lingua': 'es', 'para': 'cliente', 'situacao': 'cliente-saluda', 'colhido': {'jeitos': ['hola'], 'respostas': ['¡Hola! ¿En qué le ayudo?']}}])
 saiu = {A.pronta('argus', 'Bom dia Argus')['resposta'] for _ in range(30)}
@@ -345,17 +345,17 @@ v((r == 'Bom dia, senhor.' and not fora) or [l['resposta'] for l in fora] == [r]
 # G1 (dono 14/12 07:44): o PEDIDO DE TRABALHO não se responde com texto colhido ("resume os avisos de hoje" → "Certo, senhor. Desde onde?")
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'para': 'dono', 'situacao': 'olhar-uma-tela', 'categoria': 'trabalho', 'colhido': {'jeitos': ['confere essa tela'], 'respostas': ['Vou olhar, senhor.']}}])
 v(A.pronta('argus', 'confere essa tela', conta=False) is None, 'a ficha colhida de TRABALHO não responde com texto pronto: vai ao cérebro (a ferramenta)')
-A.ensina_pronta('argus', 'confere essa tela', 'Abrindo a conferência, senhor.') if hasattr(A, 'ensina_pronta') else None
+A.ensina_pronta('argus', 'confere essa tela', 'Abrindo a conferência, senhor.', de='dono') if hasattr(A, 'ensina_pronta') else None
 v(not hasattr(A, 'ensina_pronta') or (A.pronta('argus', 'confere essa tela', conta=False) or {}).get('resposta') == 'Abrindo a conferência, senhor.', 'o que o DONO ensinou nessa ficha continua valendo')
 # C, o fim (dono 14/12 08:11): o veredito do dono ensina à ficha o JEITO QUE RESOLVEU (a ferramenta); a bronca a faz esquecer
 nome = A.fichas()[-1]['assunto']   # a ficha de trabalho colhida acima (olhar-uma-tela)
-A.caso('argus', 'confere essa tela', 'Início', 'Ajustes: 6 diferenças.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome)
+A.caso('argus', 'confere essa tela', 'Início', 'Ajustes: 6 diferenças.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome, quem='dono')
 A.veredito('argus', 'Exatamente, Argus!')
 v((A._ficha(A.fichas(), nome) or {}).get('resolve', {}).get('ferramenta') == 'confere_tela', 'aprovou: a ficha guarda "resolve com confere_tela"')
-A.caso('argus', 'olha essa tela', 'Início', 'Ajustes: igual.', degrau='Groq', consultas=['confere_tela'], gaveta=nome)
+A.caso('argus', 'olha essa tela', 'Início', 'Ajustes: igual.', degrau='Groq', consultas=['confere_tela'], gaveta=nome, quem='dono')
 A.veredito('argus', 'errado, não é isso')
 v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'errou com ela: a ficha esquece a ferramenta')
-A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Memória')
+A.caso('argus', 'bom dia', 'Início', 'Bom dia, senhor.', degrau='Memória', quem='dono')
 A.veredito('argus', 'perfeito')
 v('resolve' not in (A._ficha(A.fichas(), nome) or {}), 'caso sem gaveta nem consulta não mexe em ficha nenhuma')
 # O VEREDITO PELO INTELECTO (dono 14/12 08:32–08:37): a ficha que o intelecto leu diz bom/ruim/misto; ficha sem veredito = nenhum; sem o intelecto = as palavras
@@ -365,25 +365,25 @@ v(A.julga('nossa, você não errou nada dessa vez', 'argus') == 'bom', 'pelo int
 A.lida = lambda t, robo, quem='dono': {'assunto': 'dono-diz-bom-dia'}
 v(A.julga('certo, bom dia', 'argus') is None, 'o intelecto leu uma ficha sem veredito: nenhum (a palavra "certo" não vira aprovação)')
 A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'misto'}
-A.caso('argus', 'resume os avisos', 'Início', 'Resumi.', degrau='Haiku', consultas=['mudou_hoje'], gaveta=nome)
+A.caso('argus', 'resume os avisos', 'Início', 'Resumi.', degrau='Haiku', consultas=['mudou_hoje'], gaveta=nome, quem='dono')
 v(A.veredito('argus', 'obrigado, mas ainda não resolveu') == 'misto' and A.casos('argus')[-1].get('veredito') == 'misto', 'o misto fica no caso (para estudo) e não ensina nada')
 A.lida = lambda t, robo, quem='dono': None
 v(A.julga('errado, não é isso', 'argus') == 'ruim' and A.julga('perfeito', 'argus') == 'bom', 'sem o intelecto (ou na dúvida dele): a reserva, as palavras')
 A.lida = _lida
 # F1 (dono 14/12 09:03): a frase entendida e APROVADA vira mais um jeito da gaveta; a reprovada não
-A.caso('argus', 'Argus, bota o olho na tela de configurações', 'Início', 'Ajustes: 6 sobras.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome)
+A.caso('argus', 'Argus, bota o olho na tela de configurações', 'Início', 'Ajustes: 6 sobras.', degrau='Haiku', consultas=['confere_tela'], gaveta=nome, quem='dono')
 A.veredito('argus', 'perfeito')
 v('bota o olho na tela de configurações' in (A._ficha(A.fichas(), nome) or {}).get('nomes', []), 'aprovou: a frase do dono (sem o nome do robô) virou jeito da gaveta')
-A.caso('argus', 'Argus, me faz um café', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome)
+A.caso('argus', 'Argus, me faz um café', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome, quem='dono')
 A.veredito('argus', 'errado, não é isso')
 v('me faz um café' not in (A._ficha(A.fichas(), nome) or {}).get('nomes', []), 'reprovou: a frase não entra como jeito')
 # F2 (dono 14/12 09:05): "você entendeu errado" (a ficha da bronca: erro='entendeu') = a frase NÃO É desta gaveta; "você inventou" não mexe
 _lida = A.lida
-A.caso('argus', 'Argus, olha o caixa de hoje', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome)
+A.caso('argus', 'Argus, olha o caixa de hoje', 'Início', 'Ajustes: igual.', degrau='Groq', gaveta=nome, quem='dono')
 A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'ruim', 'erro': 'entendeu'}
 A.veredito('argus', 'não foi isso que eu pedi, você entendeu errado')
 v('olha o caixa de hoje' in (A._ficha(A.fichas(), nome) or {}).get('nao_e', []), 'entendeu errado: a frase vai para o "não é" da gaveta')
-A.caso('argus', 'Argus, confere de novo essa tela', 'Início', 'Tem 9 sobras.', degrau='Groq', gaveta=nome)
+A.caso('argus', 'Argus, confere de novo essa tela', 'Início', 'Tem 9 sobras.', degrau='Groq', gaveta=nome, quem='dono')
 A.lida = lambda t, robo, quem='dono': {'assunto': 'x', 'veredito': 'ruim'}
 A.veredito('argus', 'você inventou isso')
 v('confere de novo essa tela' not in (A._ficha(A.fichas(), nome) or {}).get('nao_e', []), 'inventou (a resposta errou, a gaveta não): nada vai para o "não é"')
@@ -391,8 +391,8 @@ A.lida = _lida
 # A CITAÇÃO (dono 14/12 09:12): o veredito vai à fala CITADA, não à última
 _lida = A.lida; A.lida = lambda t, robo, quem='dono': None
 import time as _t; _B = _t.time(); _em = lambda ms: _t.strftime('%Y-%m-%dT%H:%M:%S', _t.localtime(_B + ms / 1000)) + '.%03d' % (int(_B * 1000 + ms) % 1000)   # os casos destas provas em milésimos a partir de AGORA: depois dos de antes, antes dos de depois (com hora fixa, a prova falhava quando o relógio passava dela)
-A.caso('argus', 'pedido um', 'Início', 'resposta um', degrau='Groq', em=_em(0))
-A.caso('argus', 'pedido dois', 'Início', 'resposta dois', degrau='Groq', em=_em(10))
+A.caso('argus', 'pedido um', 'Início', 'resposta um', degrau='Groq', em=_em(0), quem='dono')
+A.caso('argus', 'pedido dois', 'Início', 'resposta dois', degrau='Groq', em=_em(10), quem='dono')
 A.veredito('argus', 'perfeito', cita=_em(1))
 _C = {c['pedido']: c.get('veredito') for c in A.casos('argus') if c['pedido'] in ('pedido um', 'pedido dois')}
 v(_C == {'pedido um': 'bom', 'pedido dois': None}, 'citou a fala de 12:00: o veredito foi a ela, não à última (%s)' % _C)
@@ -403,13 +403,13 @@ A.lida = lambda t, robo, quem='dono': None
 _F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
 _lig = intelecto.ligado; intelecto.ligado = lambda: True
 v(not hasattr(A, 'em_aberto'), 'a ponte F3 saiu: na dúvida do intelecto, nada é herdado sozinho (a dúvida vai à escada)')
-A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20))
-A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22))
+A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20), quem='dono')
+A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças.', degrau='Groq', gaveta='conferir-uma-tela-f3', herdou=True, em=_em(22), quem='dono')
 A.veredito('argus', 'muito bem')
 v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o intelecto leu)')
 # F4 parte 1 (dono 14/12 11:04): a frase que o INTELECTO leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
 _F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
-A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28))
+A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28), quem='dono')
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}) or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
 _t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
 v(A.segue('argus', {'assunto': 'oi-simples'}) is None and A.segue('argus', None) is None, 'a frase que não continua (ou a dúvida) não segue nada pelo intelecto')
@@ -424,35 +424,35 @@ v(A.resolve_de(next(f for f in A.fichas() if f['assunto'].startswith('publicar-m
 v('Escada' in A.SEM_MOTOR and 'Ferramenta' in A.SEM_MOTOR, 'a escada que manda à sessão e o código de uma ferramenta não pensaram: não viram resposta pronta nem ensinam motor')
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
 _n0 = len(placar.linhas('escada'))
-idg = A.caso('argus', 'quanto vendeu hoje o caixa', 'inicio', 'Vendeu G$ 100.000.', degrau='Haiku', tipo='conta')
+idg = A.caso('argus', 'quanto vendeu hoje o caixa', 'inicio', 'Vendeu G$ 100.000.', degrau='Haiku', tipo='conta', quem='dono')
 A.veredito('argus', 'errado, não foi isso')
 L = placar.linhas('escada')[_n0:]
 v(any(x.get('degrau') == 'Haiku' and x.get('tipo') == 'conta' and x.get('subiu') and x.get('por') == 'dono' for x in L), 'G3: a bronca do dono ensina a escada (o Haiku errou no tipo conta)')
-idm = A.caso('argus', 'bom dia argus', 'inicio', 'Bom dia, senhor.', degrau='Memória')
+idm = A.caso('argus', 'bom dia argus', 'inicio', 'Bom dia, senhor.', degrau='Memória', quem='dono')
 A.veredito('argus', 'perfeito, obrigado')
 v(len(placar.linhas('escada')) == _n0 + len(L), 'G3: a resposta da memória não ensina a escada (não pensou)')
 # O "BOM" DO DONO ENSINA A RESPOSTA (18/12, a ligação solta 9): a frase que a memória nunca viu, respondida por um motor e elogiada, vira memória
-A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq')
+A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq', quem='dono')
 A.veredito('argus', 'perfeito, obrigado')
 v(A.pronta('argus', 'que dia comprido', conta=False) is None, 'o elogio lido só pelas PALAVRAS (sem o intelecto) não cria memória')
-A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq'); _lida = A.lida
+A.caso('argus', 'Argus, que dia comprido', 'inicio', 'Foi mesmo, senhor. Estou aqui.', degrau='Groq', quem='dono'); _lida = A.lida
 A.lida = lambda t, r=None, q='dono': {'assunto': 'elogio', 'veredito': 'bom'} if 'perfeito' in t else None
 A.veredito('argus', 'perfeito, era isso'); A.lida = _lida
 _l = [l for l in A._le('licoes.jsonl') if l.get('resposta') == 'Foi mesmo, senhor. Estou aqui.']
 v((A.pronta('argus', 'que dia comprido', conta=False) or {}).get('resposta') == 'Foi mesmo, senhor. Estou aqui.' and [(l['de'], l['estado']) for l in _l] == [('uso', 'provada')] and 'o dono disse que serviu' in _l[0].get('prova', ''), 'o elogio que o INTELECTO leu ensina a resposta do motor, de uma vez (com a prova escrita) (%s)' % _l)
-A.caso('argus', 'Argus, quanto deu o caixa', 'inicio', 'Deu 3 mil, senhor.', degrau='Groq'); A.lida = lambda t, r=None, q='dono': {'assunto': 'elogio', 'veredito': 'bom'} if 'perfeito' in t else None
+A.caso('argus', 'Argus, quanto deu o caixa', 'inicio', 'Deu 3 mil, senhor.', degrau='Groq', quem='dono'); A.lida = lambda t, r=None, q='dono': {'assunto': 'elogio', 'veredito': 'bom'} if 'perfeito' in t else None
 A.veredito('argus', 'perfeito'); A.lida = _lida
 v(A.pronta('argus', 'quanto deu o caixa', conta=False) is None, 'mesmo elogiada, a resposta com NÚMERO não vira memória (envelhece)')
 # A RECLAMAÇÃO DEPOIS DE RELIGAR (18/12): a lição que respondeu fica NO CASO; o programa religado (a lembrança dele vazia) ainda desfaz a que saiu
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-salve', 'colhido': {'jeitos': ['salve salve'], 'respostas': ['Salve, senhor.']}}])
-_p = A.pronta('argus', 'salve salve'); A.caso('argus', 'salve salve', 'inicio', _p['resposta'], degrau='Memória', gaveta=_p['licao']['assunto'], licao=_p['licao'])
+_p = A.pronta('argus', 'salve salve'); A.caso('argus', 'salve salve', 'inicio', _p['resposta'], degrau='Memória', gaveta=_p['licao']['assunto'], licao=_p['licao'], quem='dono')
 A._ULTIMA.clear(); A.veredito('argus', 'errado, não foi isso')
 v([l['estado'] for l in A._le('licoes.jsonl') if l.get('resposta') == 'Salve, senhor.'] == ['aposentada'] and A.pronta('argus', 'salve salve', conta=False) is None, 'a reclamação desfaz a lição que o CASO guardou, mesmo com o programa religado (sem a lembrança dele)')
 # O ITEM 7 (dono 14/12): a reclamação da VOZ vai ao banco de erros da Voz (um pedido 'ensina' por frase do banco), e não é veredito do que ele disse
 CXv = os.path.dirname(A.PASTA); os.makedirs(os.path.join(CXv, 'voz'), exist_ok=True); os.makedirs(os.path.join(CXv, 'resultados', 'fala-x1'), exist_ok=True)
 open(os.path.join(CXv, 'resultados', 'fala-x1', 'fala.wav'), 'wb').write(b'RIFF')
 json.dump({'etx1': {'robo': 'argus', 'frase': 'Fechei o caixa, senhor.', 'lingua': 'pt', 'pedido': 'fala-x1'}}, open(os.path.join(CXv, 'voz', 'banco-falas.json'), 'w'))
-idv = A.caso('argus', 'fecha o caixa', 'caixa', 'Fechei o caixa, senhor.', degrau='Haiku', tipo='conta')
+idv = A.caso('argus', 'fecha o caixa', 'caixa', 'Fechei o caixa, senhor.', degrau='Haiku', tipo='conta', quem='dono')
 _lida = A.lida; A.lida = lambda t, r, quem='dono': {'da_voz': 'ruim'} if 'voz' in t else None
 rv = A.veredito('argus', 'sua voz tá robótica'); A.lida = _lida
 PV = [json.load(open(os.path.join(CXv, 'pedidos', f))) for f in os.listdir(os.path.join(CXv, 'pedidos')) if f.startswith('voz-ensina-')] if os.path.isdir(os.path.join(CXv, 'pedidos')) else []
@@ -467,8 +467,20 @@ v(A._jeito(_lg) == 'ey mira qué cambió entre la pantalla de antes y la de ahor
 A.colhe([{'area': 'todos', 'lingua': 'es', 'para': 'dono', 'situacao': 'dono-pide-comparar-pantallas', 'colhido': {'jeitos': [_lg, 'Ey {robo}, mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor'], 'respostas': ['Ya lo miro, señor.']}}])
 _fj = next(f for f in A.fichas() if f.get('situacao') == 'dono-pide-comparar-pantallas')
 v(_fj['nomes'] == ['ey mira qué cambió entre la pantalla de antes y la de ahora mismo, por favor'], 'a COLHEITA guarda o jeito inteiro, uma vez só (as mesmas palavras não entram duas vezes) (%s)' % _fj['nomes'])
-_n = A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto'])
-v(_n == 1 and any(len(x) > 60 for x in next(f for f in A.fichas() if f['assunto'] == _fj['assunto'])['nomes']) and A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto']) == 0,
+_n = A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto'], de='dono')
+v(_n == 1 and any(len(x) > 60 for x in next(f for f in A.fichas() if f['assunto'] == _fj['assunto'])['nomes']) and A.ensina_gaveta('olha só o que mudou entre a tela de antes e a tela de agora, me diz o que você vê de diferente', _fj['assunto'], de='dono') == 0,
   'a AULA do "é esta ficha" ensina também a frase de mais de 60 letras (antes recusava), e a mesma frase de novo não muda nada')
 _fd = A.ficha('assunto do jeito comprido', nomes=['quando o senhor perguntar se a loja abriu hoje de manhã cedo antes do horário de sempre']); v(len(_fd['nomes'][0]) > 60, 'a ficha que o DONO ensina guarda o jeito inteiro, pelo mesmo lugar')
+# O CARIMBO (dono 18/12: cada coisa que entra diz de que porta veio — posto por quem recebe, nunca tirado do texto): já existia em parte (o 'de'
+# da lição), com três buracos — o padrão 'dono' para quem esquecia de dizer, o caso sem dizer quem falou, e a aula sem dizer de quem
+def _recusa(f):
+    try: f(); return False
+    except TypeError: return True
+v(_recusa(lambda: A.ensina('argus', 'uma regra sem dizer de quem')) and _recusa(lambda: A.ensina_pronta('argus', 'pergunta sem carimbo', 'Resposta.')) and _recusa(lambda: A.ensina_gaveta('frase sem carimbo', _fj['assunto']))
+  and _recusa(lambda: A.caso('argus', 'pedido sem porta', 'inicio', 'Resposta.')), 'sem o carimbo ninguém grava: ensinar uma regra, uma resposta, uma aula ou guardar um caso sem dizer de quem veio é erro (não vira "dono" de graça)')
+_idc = A.caso('argus', 'Argus, o carimbo da porta', 'inicio', 'Entendido, senhor.', quem='dono'); _cc = next(c for c in A.casos('argus') if c['id'] == _idc)
+v(_cc.get('quem') == 'dono', 'o CASO guarda a porta por onde a fala chegou (%s)' % _cc.get('quem'))
+A.ensina_gaveta('compara as duas telas pra mim agora', _fj['assunto'], de='motor'); A.ensina_gaveta('me mostra o que mudou nas telas', _fj['assunto'], de='dono')
+_fa = next(f for f in A.fichas() if f['assunto'] == _fj['assunto'])
+v((_fa.get('aulas_de') or {}).get('motor') == 1 and (_fa.get('aulas_de') or {}).get('dono', 0) >= 2, 'a ficha conta as AULAS de cada um: a do dono e a do motor não ficam iguais (%s)' % _fa.get('aulas_de'))
 print('RESULTADO: %d/%d' % (ok, tot)); sys.exit(ok != tot)

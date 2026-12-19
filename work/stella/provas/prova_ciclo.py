@@ -25,7 +25,7 @@ def _passeio_de_mentira(rc=0):
 ciclo._versao_teste = lambda agora=None: V_TESTE[0]; ciclo._passeia = _passeio_de_mentira()
 sys.path.insert(0, L + '/work/stella/memoria'); import camadas; camadas.PASTA = tempfile.mkdtemp()   # a camada do dia vai para uma pasta de mentira
 C = cotas.CadernoMemoria(); cotas.usar(C); cotas.poe_plano('max', 12, 10)
-_c = aprende.caso('argus', 'Quero lhe apresentar a minha mãe', None, 'Não possuo dados sobre sua mãe.'); aprende._conversa().julgou('argus', _c, 'ruim', 'Você não entendeu')   # o caso mora na conversa (14/12)
+_c = aprende.caso('argus', 'Quero lhe apresentar a minha mãe', None, 'Não possuo dados sobre sua mãe.', quem='dono'); aprende._conversa().julgou('argus', _c, 'ruim', 'Você não entendeu')   # o caso mora na conversa (14/12)
 NOITE = time.mktime((2026, 12, 9, 2, 0, 0, 0, 0, -1)); DIA = time.mktime((2026, 12, 9, 15, 0, 0, 0, 0, -1))
 FEZ = []; import escada; _livre = [True]; escada.plano_livre = lambda *a, **k: _livre[0]   # o plano da semana (de mentira): livre / cheio — o estudo só por ele (18/12)
 fazer = lambda it: FEZ.append((it['area'], estudo.uso(it))) or {'estado': 'feito'}

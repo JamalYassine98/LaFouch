@@ -255,3 +255,14 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - **A proposta (melhorar o que existe, sem campo novo):** o carimbo é o `de`; deixa de ter padrão (quem grava diz quem é); o caso passa a
   guardar a porta (`quem`); a aula do "é esta ficha" leva o `de` de quem ensinou. Precisa ler um a um os que chamam `ensina`,
   `ensina_pronta` e `ensina_gaveta` antes de mexer.
+
+## A FOLHA, PARTE 1 — O CARIMBO: FEITO NO CÓDIGO (18/12 21:2x; dono: "segue aqui")
+Lidos um a um os que chamam as três funções (são 10 chamadas, mais as das provas). Melhorado o que existia, sem campo novo de carimbo:
+- `ensina` e `ensina_pronta`: o `de` é OBRIGATÓRIO (saiu o padrão 'dono'). Os comandos do dono dizem `de='dono'`; o Estuda `stella`; os
+  livros `livro`; o elogio `uso`.
+- `caso(…, quem=)`: o caso guarda a PORTA por onde a fala chegou; o vigia (o app do dono) diz `quem='dono'`.
+- `ensina_gaveta(…, de=)`: a aula leva quem ensinou — o veredito do dono (`dono`), o Estuda (`stella`), quem pensou a resposta na conversa
+  (`motor`); a ficha conta as aulas de cada um (`aulas_de`, pela função única `_aula`).
+- Provas: prova_aprende 183/183 (3 casos novos: sem carimbo ninguém grava; o caso guarda a porta; a aula do dono e a do motor ficam
+  diferentes) · estudo 72/72 · cérebro-nuvem 34/34 · chat_pc 28/28 · casos 15/15 · uma_stella 13/13 · cérebro 35/35 · pensa_confere 6/6.
+- NÃO conferido: no PC, numa conversa de verdade (o caso com `quem`); os casos e as aulas de ANTES ficam sem a marca (não há como saber).
