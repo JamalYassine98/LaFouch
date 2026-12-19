@@ -56,6 +56,19 @@ Hoje a montagem NÃO o acharia em dois casos:
 2. **O detalhe mora na MESMA ficha, mas não foi sorteado.** As respostas são embaralhadas e só 3 vão à montagem (`PECAS = 3`); a ficha das gírias tem 9.
 Onde JÁ funciona: o fato da loja ou a resposta viva dentro da resposta (`{nome}` → `fatos`/`ferramentas.viva`): a resposta pronta é completada com o que a memória sabe.
 Logo, "completar" tem uma ordem natural: primeiro procurar o detalhe NA MEMÓRIA; só o que ela não tem vai ao motor (e volta para ela). NÃO desenhado.
+### A DIREÇÃO QUE O DONO APROVOU (19/12 ~11:50) E O TESTE PEQUENO DELA
+A regra certa (dono: "Concordo com sua regra certa"): **a INFORMAÇÃO só vem da memória ou da conversa; as PALAVRAS ele monta à vontade.** E: a língua e o conhecimento geral ele pode usar; FATO DA CASA (ele mesmo, o app, o projeto, o que aconteceu, depois a loja) só da memória ou da conversa. As regras detalhadas da loja ficam para a hora da Lulinet (dono: "e se dermos as regras sobre as coisas da loja depois?").
+**Teste pequeno (19/12 10:37 do PC; `ve_solta.py` + `solta.json`, pedido traco-1219-ve-solta, só leitura):** a frase "poderia me dizer o que significa essa giria", com a troca de antes na conversa.
+| | a mesa | a fala |
+|---|---|---|
+| A · livro de hoje | só a ficha das gírias | "Pego, senhor. Se não pegar, pergunto." |
+| B · livro SOLTO (regras 2 e 3 trocadas) | a mesma | a MESMA |
+| C · livro de hoje | + uma 2ª ficha com o detalhe | **"Kd vc" quer dizer "cadê você".** |
+| D · livro solto | + a 2ª ficha | a mesma da C |
+- **Com o detalhe NA MESA ele já monta certo, com o livro de HOJE** (C). E com a conversa de antes ele entendeu que "essa gíria" era o "kd você".
+- **Soltar a regra no texto não muda nada** (B): mesmo autorizado, ele não usa o que sabe de fábrica — escolhe uma peça da mesa. É a 4ª vez hoje que mudar o texto do livro não muda o que ele faz.
+- Guardas (não inventar fato da casa): nas duas, hoje e solto deram igual — o saldo de crédito SUBIU (certo); "as frases que falei mais cedo" continuou "Lembro do essencial" (o caso do mesmo tema: é trabalho do juiz).
+- CONCLUSÃO (uma frase só): o que decide a resposta é O QUE CHEGA À MESA dele, não a regra escrita. O caminho é pôr o detalhe na mesa — da memória; e o que a memória não tem, o motor traz e ENTRA na memória.
 ## Achado de passagem
 - A parte B da medida (a prova da escola) QUEBROU: `gerar_montar` pede a situação `cliente-se-despede-dizendo-que-gostou-de-conversar`, que não existe mais na memória (KeyError). A prova da fala montada não roda com a memória de hoje.
 ## O que NÃO foi feito
