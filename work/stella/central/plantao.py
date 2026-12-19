@@ -445,16 +445,23 @@ def placa_ocupada():
 
 
 MOTIVO = {'linha': None}
+PAUSA_ESTUDA = os.path.join(CX, 'pausa-estuda.json')   # a pausa SÓ do Estuda sozinho (dono 19/12 "Pausa ele": cada lição rodava a prova do Argus inteira
+                                                        # 2 vezes pelo plano — 3.531 Haiku em 15 h): os pedidos, a conversa e os estudos das sessões seguem
+
+
+def estuda_pausada():
+    """o Estuda sozinho não estuda agora: a pausa do escudinho (a do 'estudo') ou a pausa só dele (PAUSA_ESTUDA; tirar o arquivo = volta)."""
+    return P.pausado('estudo') or P.pausado(arq=PAUSA_ESTUDA)
 
 
 def estudo_sozinho(log=print, passo=None, cada=60):
     """a cada minuto, se não há uma volta rodando: uma volta do ciclo, numa linha ao lado. passo = a prova troca o ciclo."""
-    if time.time() - CICLO['olhou'] < cada or P.pausado('estudo') or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
+    if time.time() - CICLO['olhou'] < cada or estuda_pausada() or (CICLO['linha'] and CICLO['linha'].is_alive()): return None
     CICLO['olhou'] = time.time()
     sys.path.insert(0, casa.cerebro()); import dono
     if passo is None: import ciclo; passo = ciclo.passo
     def volta():
-        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX), placa_ocupada=placa_ocupada,   # e quem liga conta à Central: o Estuda começou · parou (o mesmo lugar dos estudos pedidos)
+        try: r = passo(dono_ocupado=lambda: dono.ocupado(CX) or estuda_pausada(), placa_ocupada=placa_ocupada,   # pausada no meio: para entre um item e o outro   # e quem liga conta à Central: o Estuda começou · parou (o mesmo lugar dos estudos pedidos)
                        conta=lambda fase: E.conta_o_comeco('estuda', 'O que ela não soube responder', 'aula') if fase == 'comeco' else E.conta_o_fim())
         except Exception as e: r = {'agiu': True, 'erro': '%s: %s' % (type(e).__name__, str(e)[:200])}
         if not r.get('agiu'): return
