@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte 1 da memória: saem as 19 regras pendentes e o comando aprovo/recusa | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py, work/stella/memoria/LEIA.md |
 
 ## Fila
 

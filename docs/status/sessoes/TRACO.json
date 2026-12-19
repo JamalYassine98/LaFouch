@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte 1 da memória: saem as 19 regras pendentes e o comando aprovo/recusa",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/provas/prova_aprende.py",
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797666231.1006312,
@@ -44,17 +49,17 @@
    "r": "a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono"
   }
  ],
- "leu": 1797666372.9772758,
+ "leu": 1797666736.5991867,
  "bateria": {
-  "C": 419363,
+  "C": 432102,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1351286,
-  "E": 13263,
-  "N": 37.9,
+  "G": 1584396,
+  "E": 13900,
+  "N": 36.2,
   "F": 7,
-  "passos": 248,
+  "passos": 265,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +75,6 @@
    4,
    0
   ],
-  "em": 1797666231.1430087
+  "em": 1797666737.2073364
  }
 }
