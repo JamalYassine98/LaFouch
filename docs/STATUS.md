@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o fluxograma da memória como ela é hoje, com os conflitos (ao lado do LEIA) | work/stella/memoria/fluxograma.mmd, work/stella/memoria/fluxograma.png, work/stella/memoria/LEIA.md |
 
 ## Fila
 

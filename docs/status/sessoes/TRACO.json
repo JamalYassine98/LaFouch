@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o fluxograma da memória como ela é hoje, com os conflitos (ao lado do LEIA)",
+ "arquivos": [
+  "work/stella/memoria/fluxograma.mmd",
+  "work/stella/memoria/fluxograma.png",
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797671196.7433908,
@@ -44,17 +48,17 @@
    "r": "a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita"
   }
  ],
- "leu": 1797671575.0628002,
+ "leu": 1797671835.0601542,
  "bateria": {
-  "C": 535361,
+  "C": 552984,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 3275007,
-  "E": 19063,
-  "N": 26.4,
+  "G": 3645984,
+  "E": 19944,
+  "N": 25.2,
   "F": 7,
-  "passos": 368,
+  "passos": 387,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +79,6 @@
    4,
    7
   ],
-  "em": 1797671196.8000348
+  "em": 1797671874.0812342
  }
 }
