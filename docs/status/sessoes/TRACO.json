@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte 1 da memória: saem as 19 regras pendentes e o comando aprovo/recusa",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/provas/prova_aprende.py",
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797666992.7715878,
+   "r": "a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182"
+  },
   {
    "t": 1797666231.1006312,
    "r": "o estudo da memória (LEIA.md §5b): as 55 regras lidas, os jeitos por palavra um a um, o veredito e o contador — só leitura"
@@ -43,23 +42,19 @@
   {
    "t": 1797661819.093384,
    "r": "fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido"
-  },
-  {
-   "t": 1797661030.04998,
-   "r": "a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono"
   }
  ],
  "leu": 1797666736.5991867,
  "bateria": {
-  "C": 432102,
+  "C": 440069,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1584396,
-  "E": 13900,
-  "N": 36.2,
+  "G": 1726282,
+  "E": 14298,
+  "N": 35.2,
   "F": 7,
-  "passos": 265,
+  "passos": 275,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +68,9 @@
    4,
    0,
    4,
-   0
+   0,
+   10
   ],
-  "em": 1797666737.2073364
+  "em": 1797666992.8424697
  }
 }

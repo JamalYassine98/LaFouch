@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | parte 1 da memória: saem as 19 regras pendentes e o comando aprovo/recusa | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/provas/prova_aprende.py, work/stella/memoria/LEIA.md |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 04:56 — TRACO: a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182
 - 19/12 04:43 — TRACO: o estudo da memória (LEIA.md §5b): as 55 regras lidas, os jeitos por palavra um a um, o veredito e o contador — só leitura
 - 19/12 04:39 — TRACO: o estudo da memória da Stella num lugar só (work/stella/memoria/LEIA.md): o que guarda, o caminho da frase, as entradas, o veredito, 7 achados — só leitura e medida, nada de código mexido
 - 19/12 04:22 — TRACO: esboço (nada mexido): os sinais fracos do Estuda — estranho e repetiu esperam o professor; o conferidor conhece o que o motor leu (work/esbocos/sinais-do-estuda)
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 03:40 — TRACO: a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75
 - 19/12 03:34 — TRACO: circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado
 - 19/12 03:30 — TRACO: fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido
-- 19/12 03:17 — TRACO: a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
