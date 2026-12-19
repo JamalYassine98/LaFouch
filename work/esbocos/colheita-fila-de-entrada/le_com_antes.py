@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 le_com_antes.py "um pedaço da frase do dono"
 import json, os
 sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto
-from intelecto import maior, juiz
+from intelecto import maior
 pedaco = (sys.argv[1] if len(sys.argv) > 1 else 'suas próprias ferramentas').lower()
 arq = os.path.join(casa.pc_central('memoria'), 'argus.jsonl')   # só lido
 L = sorted((json.loads(l) for l in open(arq, encoding='utf-8') if l.strip()), key=lambda x: x.get('em', ''))
@@ -23,7 +23,7 @@ def le(nome, conversa, cands):
     lista = '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (k + 1, a, b) for k, (a, b) in enumerate(cands))
     f, seg, _n, _t = maior.usa(maior.PORTA)(livro, 'CONVERSA:\n' + conversa + lista, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     m = str(f.get('mais_proxima') or ''); c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
-    j = juiz.nota(e, c and c[0])
+    j = maior.duvida_nota(e, c and c[0])
     print('== %s (%.1f s)\n   entendeu: %s\n   assunto: %s\n   escolheu: [%s] %s · bate: %s · o juiz: %s' % (nome, seg, f.get('interpretacao'), f.get('assunto_do_pedido'), m,
           cands[int(m) - 1][0] if m.isdigit() else '?', f.get('bate'), ('%.2f (a régua %.2f)' % j) if j else 'não julgou'))
 if not maior.vivo(): print('O MAIOR NÃO ESTÁ LIGADO — nada lido'); sys.exit(0)
