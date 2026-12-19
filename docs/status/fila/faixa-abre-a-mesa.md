@@ -1,2 +1,2 @@
-v744 publicado no Teste (19/12) — a v742 vista no celular do dono; falta ele ver a janela sem o código
-a faixa TESTE é o botão do laboratório; a janela da Mesa sem o número; chamar continua onde já existia (dono 19/12)
+v745 publicado no Teste — o Argus entra sozinho (visto no celular); falta o Claudinho entrar: o dono chama de novo pelo chat
+a faixa abre a Mesa, sem o número; a lista de chamados nasce limpa a cada mesa (dono 19/12)
