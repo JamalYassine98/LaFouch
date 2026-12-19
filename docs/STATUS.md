@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | app v742: a faixa TESTE abre a Mesa sempre (dono: 'Pode') | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 

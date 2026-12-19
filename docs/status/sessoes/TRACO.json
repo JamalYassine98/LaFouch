@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "app v742: a faixa TESTE abre a Mesa sempre (dono: 'Pode')",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1797671991.2607355,
@@ -44,17 +47,17 @@
    "r": "o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos recusados (cópia antes), 13 ficam; a fila 339 → 77; a lógica que os cria está viva e em conflito (ESBOCO)"
   }
  ],
- "leu": 1797672392.6003172,
+ "leu": 1797672773.6907887,
  "bateria": {
-  "C": 579924,
+  "C": 627363,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 3895817,
-  "E": 21291,
-  "N": 23.6,
+  "G": 4820016,
+  "E": 23663,
+  "N": 21.3,
   "F": 7,
-  "passos": 399,
+  "passos": 440,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +79,6 @@
    7,
    11
   ],
-  "em": 1797671991.3260381
+  "em": 1797672813.067744
  }
 }
