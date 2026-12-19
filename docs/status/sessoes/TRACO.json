@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "memória: conflito 4 — uma frase lida sem e com a fala de antes (só leitura)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/le_com_antes.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797679963.7105916,
+   "r": "conflito 4: uma frase medida no PC (só leitura) — a fala de antes não mudou a leitura; guardado no LEIA §9.2"
+  },
   {
    "t": 1797679009.2354994,
    "r": "conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)"
@@ -40,28 +42,25 @@
   {
    "t": 1797671196.7433908,
    "r": "medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado"
-  },
-  {
-   "t": 1797670803.442085,
-   "r": "o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)"
   }
  ],
  "leu": 1797679681.3264809,
  "bateria": {
-  "C": 212327,
+  "C": 222101,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 17866,
-  "E": 1606,
-  "N": 387.2,
-  "F": 1,
-  "passos": 59,
+  "G": 44662,
+  "E": 2095,
+  "N": 296.8,
+  "F": 8,
+  "passos": 73,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   1
+   1,
+   14
   ],
-  "em": 1797679698.782408
+  "em": 1797679963.7284489
  }
 }
