@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar ao main: a ficha do robô também na leitura (teste na mesa)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797702907.6103454,
+   "r": "a ficha do robô também na leitura, no main para o teste na mesa (juiz a reensinar)"
+  },
   {
    "t": 1797701013.05227,
    "r": "a ficha do robô (partes A e B) no main para o teste na mesa — commit 005a99f9b; o PC atualizou e religou sem erro; backup-2026-12-19-antes-ficha-do-robo"
@@ -41,10 +42,6 @@
   {
    "t": 1797696565.2633498,
    "r": "circuito atualizado: a bibliotecária e a montagem de palavras no ar (LEIA §9.16)"
-  },
-  {
-   "t": 1797695914.369067,
-   "r": "a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)"
   }
  ],
  "leu": 1797702903.0201392,
@@ -69,6 +66,6 @@
    5,
    0
   ],
-  "em": 1797702903.6875432
+  "em": 1797702907.665177
  }
 }
