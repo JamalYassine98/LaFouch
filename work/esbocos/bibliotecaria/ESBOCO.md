@@ -47,5 +47,28 @@ O Intelecto maior continua lendo e montando · a folha e a escola · não invent
 2. O que conta como aprovado — "Do mesmo jeito que eu interajo com você, você já me conhece": lê-se da conversa, sem palavra mágica (o princípio "como eu interajo com você?", LEIA §7).
 3. As 8 fichas — o dono, depois de saber o que são: **"nem mexe nisso"** (ele achava que eram dúvidas da Stella). NÃO se mexe. O que achei (conferido no PC, só leitura): 7 das 8 NÃO são fichas soltas — são as capas dos LIVROS, onde moram as 41 regras que valem ("o jeito de pensar" 10 · "o que cada botão faz" 3 · "como cada tela deve ser" 6 · "as regras de design" 6 · "as regras da loja" 5 · "quem conserta o quê" 5 · "o vocabulário do dono" 6). A 8ª é "Bom dia" (do Argus, uma resposta só, "Bom dia, senhor.", aprendida do uso, sem jeito de dizer). Eu as descrevi mal ao dono ("as suas fichas"). Apagar as 7 deixaria as 41 regras sem lugar (e a leitura dos livros as criaria de novo).
 
+## COMO FAZER (o código analisado em 19/12 ~14:40; dono: "vamos montar essa bibliotecária… não faça funções repetidas nem duplicadas… mudar o 'intelecto menor' e juntar ele para ser APENAS 'bibliotecária da Stella', termine de montar… os testes JUNTOS, não quero testes simulados")
+### O que o código tem hoje, e de quem passa a ser
+| hoje | onde | passa a ser |
+|---|---|---|
+| "o Intelecto menor": o leitor treinado (e5) + ligar + a nota de cada ficha + `proximas` + `catalogo` | `cerebro/intelecto/modelo.py` (parte 1) | **a bibliotecária** — o arquivo dela (um só) |
+| o catálogo feito da memória: `gavetas` · `todas_gavetas` · `grava_gavetas` · `refaz_gavetas` · `contexto` · `da_memoria` | `escola/treina.py` (misturado com o treino) | **a bibliotecária** (é o "organiza o índice" dela); o treino fica na escola e passa a chamar por ela |
+| o endereço das fichas (categoria › grupo) | na ficha (`aprende.DA_COLHEITA`); `medir.da_memoria` já o lê | entra no ÍNDICE dela (hoje o catálogo recebe e joga fora) |
+| as formas e os sentidos das palavras (`unidades` · `forma` · `sentidos`) | `cerebro/intelecto/modelo.py` (parte 2; só a colheita usa) | fica no Intelecto, num arquivo com o nome do que é (não é do menor) |
+| quem chama: `aprende.mesa`/`_do_intelecto` · `cerebro/ciclo._catalogo` · `maior.ultima` · `escola/treina` · `escola/lado` · `intelecto/__init__` | | passam a chamar a bibliotecária; o nome "menor" sai do código, dos registros e do circuito |
+| a pasta do modelo no PC (`cerebro\intelecto`) | o cérebro do PC | **fica onde está** (é um endereço; mudar de pasta no PC é mexer no PC do dono) |
+### A ORDEM DA MONTAGEM (cada parte: backup → código → o filtro de erro bobo (as provas que já existem) → o dono e eu testamos na MESA → o LEIA, o fluxograma e o circuito atualizados)
+- **PARTE A — JUNTAR E MUDAR O NOME (o comportamento NÃO muda).** O menor + o catálogo + o endereço viram a bibliotecária, num lugar só. Teste na mesa: a conversa responde IGUAL a antes (nada quebrou) e o registro passa a dizer "a bibliotecária trouxe N".
+- **PARTE 1 — ELA TRAZ POR DETALHE** (o maior diz os detalhes; a conversa chega; a mesa com mais de uma ficha).
+- **PARTE 2 — O JUIZ CONFERE A RESPOSTA** · o que faltou sobe (só isso) e a junção faz uma fala.
+- **PARTE 3 — ELA GUARDA O SABER NOVO** (as 4 regras, no lugar onde a folha entra; antes: a prova da frase — conflito 9 — e os erros graves).
+- **PARTE 4 — ELA ARRUMA** (endereço ao que nasce do uso; propor estantes).
+### O RISCO DE MONTAR: o PC só roda o que está no `main` — e o Argus que o dono usa é o `main`
+O plantão do PC se atualiza sozinho do `main` quando está parado; o estudo do PC só aceita commit do `main`. Não há como provar no PC a partir de um ramo. Logo cada parte, ao entrar no `main`, JÁ muda o Argus de verdade. Proteção: o ramo de backup antes · as provas que já existem como filtro · um pedido de leitura ao PC logo depois do envio (o índice abre? ela traz?) · desfazer = reverter o commit.
+### DÚVIDAS PARA O DONO (antes da parte A e da parte 1)
+1. **A hora de mexer no `main`:** como cada parte muda o Argus de verdade, só envio quando ele disser que podemos testar juntos em seguida (para ele não pegar o Argus quebrado no meio de outra coisa)?
+2. **Quem escolhe a ficha de cada detalhe** (parte 1): hoje o maior escolhe 1 entre 14 e o juiz confere ESSA escolha (medido: 280 de 300). Com ele dizendo os detalhes, a bibliotecária traz as poucas mais próximas de cada detalhe e ele escolhe ao MONTAR. Então o juiz da ficha, como está, fica sem o que conferir e passa a conferir no fim (a resposta) — precisa de lições novas e de escola (horas de placa). Ele aceita trocar o juiz medido por esse?
+3. **Sem teste simulado:** as provas que já existem (as `prova_*.py`) eu continuo rodando só como filtro de erro bobo antes de enviar (não como prova de que funciona) — pode?
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
