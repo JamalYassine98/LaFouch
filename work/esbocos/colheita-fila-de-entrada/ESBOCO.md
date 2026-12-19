@@ -322,3 +322,30 @@ Conta de cabeça (não medida): cada mesa tem 14 fichas; numa prova de P pergunt
 - O que isso muda na PROVA: a ficha irmã na mesa não pode contar como erro (como as gêmeas): sai da mesa ou vale como certa.
 - Dos exemplos que "não vieram", vários o catálogo trouxe coisa melhor que a ficha de origem ("vaya, genial, otra vez el mismo error":
   guardada em "robô entende sarcasmo"; o catálogo trouxe "reclamar que errou de novo").
+
+## A PROVA DAS REGRAS ENTRA NA ESCOLA ÚNICA (dono 19/12 03:xx: "Lembra da questão dos estudos da memória… Isso condiz também com os planos" · "Sim") — ESBOÇO, nada mexido
+**De onde veio:** o dono pediu de onde vinha o gasto do plano. Lido no placar do PC (aprendizado/placar.jsonl, linhas de 'escada'):
+de 18/12 12h a 19/12 03h, 3.531 chamadas ao Haiku e 45 ao Sonnet (~350 por hora); nos dias antes, 30 a 140 por dia.
+**A causa (lida em memoria/estudo.py `faz` + `exame_area` e provas/prova_raciocinio.py):** cada lição do Estuda roda a prova de raciocínio
+do Argus INTEIRA (21 casos, pela conversa de verdade: `vigia.pensa_argus`) duas vezes — antes e depois. A prova foi escrita para a escada
+grátis (Groq); com o Groq sem cota, cada caso sobe ao Haiku, pelo plano. 3 chamadas para estudar + ~40–60 para se provar.
+**Achado pior que o gasto — a nota BALANÇA sozinha** (lido em estudo.jsonl, os 40 itens provados em 18–19/12): a nota "antes" foi 0,76 ·
+0,81 · 0,86 · 0,90 de item para item, sem nada sair da memória (16 a 19 de 21). "0,86 → 0,90" (9 vezes) e "0,81 → 0,86" (5) cabem no
+balanço. Barrou 2 de 40. Ou seja: a trava de hoje mede em boa parte a sorte do motor — pode deixar passar lição ruim e barrar lição boa.
+(NÃO conferido: quais casos balançam; quanto pesa cada chamada no medidor do claude.ai.)
+
+**O que proponho (é o mesmo plano da escola, valendo para a REGRA):**
+1. A lição do Estuda cai na FOLHA (já decidido: "1. Sim"), com o carimbo 'stella', em vez de entrar provada uma a uma.
+2. **A prova do novo = só o que a regra toca:** os casos do banco cujo assunto bate com a lição (pela mesma busca que já existe —
+   `estudo.parecida`/o catálogo; nada novo). Poucos casos, antes e depois.
+3. **O banco fixo (os 21 do Argus; depois o de cada robô) roda UMA vez por folha**, não por lição — com todas as regras da folha na memória
+   de ensaio. Compara-se CASO A CASO com a última rodada guardada (não a nota somada).
+4. **Contra o balanço:** só o caso que MUDOU de certo para errado é perguntado de novo (2 de 3 decide). Se confirmar, acha-se a regra
+   culpada tirando metade das regras da folha por vez; essa volta ao professor com o que ela errou; as outras entram.
+5. A rodada guardada do banco serve de "antes" da folha seguinte — ninguém paga a mesma prova duas vezes.
+**A conta (de cabeça, NÃO medida):** hoje ~50 chamadas por lição → folha de 100 lições = ~5.000. Proposto: 100 × (poucos casos tocados,
+digamos 2 × 2) + 21 + as repetidas ≈ 450. Uns 10× menos, e a trava passa a medir a regra, não a sorte.
+**O que NÃO muda:** a prova continua sendo a conversa de verdade (um motor que pensa) — a regra não se prova na placa; o gasto cai, não zera.
+**Função repetida a evitar:** o "antes/depois, piorou sai" já existe em `estudo.faz`; ele MUDA de lugar (vai para a entrada da escola, onde
+a frase também passa) e sai do `faz` no mesmo passo — não se escreve um segundo.
+**A decidir com o dono:** enquanto a folha não fica pronta, o Estuda segue como está (gastando) ou espera.
