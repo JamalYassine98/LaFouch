@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "atualizar o circuito: a bibliotecária e a montagem de palavras no ar (o que funciona hoje × o que ficou para depois dos testes)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797696565.2633498,
+   "r": "circuito atualizado: a bibliotecária e a montagem de palavras no ar (LEIA §9.16)"
+  },
   {
    "t": 1797695914.369067,
    "r": "a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)"
@@ -40,23 +42,19 @@
   {
    "t": 1797688192.4384217,
    "r": "bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8"
-  },
-  {
-   "t": 1797687558.9160464,
-   "r": "montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve"
   }
  ],
  "leu": 1797696538.8531694,
  "bateria": {
-  "C": 734975,
+  "C": 741664,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5865033,
-  "E": 27738,
-  "N": 22.4,
+  "G": 5949156,
+  "E": 28073,
+  "N": 22.1,
   "F": 9,
-  "passos": 493,
+  "passos": 496,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +76,9 @@
    24,
    11,
    7,
-   6
+   6,
+   3
   ],
-  "em": 1797696539.6139286
+  "em": 1797696565.3369262
  }
 }
