@@ -108,5 +108,14 @@ Dono: "por que você não pega algo que tá na própria memória?" → "EXATAMEN
 - A montagem (commit 3c5d8d796, 8 arquivos, 52 linhas): a consulta `girias` na Fonte · 3 fichas de gírias do dono apontam esse saber (o campo `resolve` que já existia) · a bibliotecária o leva à mesa (`sabe`) · o Intelecto maior monta com mais de um bloco · a aula 02 (palavras) ao lado da 01 — voltar ao método de frases = tirar o arquivo. O relato: `LEIA.md` §9.14, no ramo.
 - Para testar juntos: o dono diz "pode" → o ramo entra no `main` → o PC se atualiza → na mesa: "o que significa kd vc?" e "me diga algumas gírias que você conhece".
 
+### AS FICHAS MISTURADAS (mais de um robô falando na mesma ficha) — conferido em 19/12 ~20:30, só leitura
+O caso (mesa, 13:11): "Que tal testarmos suas ferramentas?" → o Argus: "Sou o marketing, senhor… Ajudo quem quer encontrar um jeito mais confortável de ler… Cuido para a LaFouch aparecer bonita". A leitura escolheu `o-que-o-robo-faz` (o juiz 0,48); as 3 peças sorteadas eram 2 do Semp e 1 da Laulinet; o livro de palavras costurou as três. Não foi invenção: a memória tem as falas de vários robôs na mesma ficha, todas como "de todos".
+- **A bibliotecária NÃO tem função para isto** (dizer de quem é uma resposta, dividir uma ficha).
+- **A origem JÁ ESTÁ ANOTADA e ninguém a usa:** a ferramenta que juntou as gêmeas (`escola/intelecto/colheita/juntar.py`, `_registros`) guarda em cada ficha da colheita `robo_que_falou`, `de_onde` (o arquivo e a linha de cada robô) e `respostas_de`. Ao entrar na memória (`aprende.colhe`) isso fica para trás: toda resposta vira lição "de todos".
+- **O tamanho:** 404 fichas da colheita têm mais de um robô falando (193 pt · 211 es), em todas as categorias. Na estante "quem é, nome e papel": 10 (em `nome-do-robo` estão juntos "Sou o Argus, senhor." e "Sou o Titan, senhor."). Numa contagem GROSSEIRA por palavras ("Sou o…", "meu ofício…"): 49 fichas com alguma resposta que se apresenta. As outras são jeitos que servem a qualquer um — não li uma a uma.
+- **A origem é recuperável com certeza:** os 30 ramos citados em `de_onde` existem todos no remoto; conferido num exemplo — `o-que-o-robo-faz` (pt): laulinet-pt linha 74, titan-pt linha 32, semp-pt linha 33, cada uma com as 10 respostas e o ofício verdadeiro (o `#N` anotado conta do zero). Nessa ficha `respostas_de` diz só "todos · dono/cliente": o robô exato vem do arquivo de origem.
+- **De passagem:** na ficha `o-que-o-robo-faz` em português NÃO há nenhuma resposta do Argus (só Laulinet, Semp e Titan) — para ele, qualquer sorteio ali sai errado.
+- O princípio que já cobre isto (dono 17/12, a visão da biblioteca): "o ofício é a regra do repasse — a Stella entrega a cada robô só os livros do papel dele + os de todos". NADA mexido.
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
