@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | app: a janela da Mesa sem o código — abrir a mesa e chamar quem vem (dono 19/12) | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 
@@ -398,6 +397,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 07:13 — TRACO: app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono
 - 19/12 06:39 — TRACO: app v742 no Teste: a faixa TESTE abre a Mesa sempre (o Hosting tem a v742, conferido; a conferência do robô falhou por ler cedo demais); só filtro no navegador — falta o celular do dono
 - 19/12 06:19 — TRACO: o fluxograma da memória como ela está hoje, com os 10 conflitos (work/stella/memoria/fluxograma.png + fluxograma_gera.py), ao lado do LEIA
 - 19/12 06:06 — TRACO: medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado
@@ -407,7 +407,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 04:56 — TRACO: a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182
 - 19/12 04:43 — TRACO: o estudo da memória (LEIA.md §5b): as 55 regras lidas, os jeitos por palavra um a um, o veredito e o contador — só leitura
 - 19/12 04:39 — TRACO: o estudo da memória da Stella num lugar só (work/stella/memoria/LEIA.md): o que guarda, o caminho da frase, as entradas, o veredito, 7 achados — só leitura e medida, nada de código mexido
-- 19/12 04:22 — TRACO: esboço (nada mexido): os sinais fracos do Estuda — estranho e repetiu esperam o professor; o conferidor conhece o que o motor leu (work/esbocos/sinais-do-estuda)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

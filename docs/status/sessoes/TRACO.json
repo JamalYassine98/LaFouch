@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "app: a janela da Mesa sem o código — abrir a mesa e chamar quem vem (dono 19/12)",
- "arquivos": [
-  "src/nucleo/teste-ao-vivo.js",
-  "www/style.css"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797675199.9563456,
+   "r": "app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono"
+  },
   {
    "t": 1797673181.8629246,
    "r": "app v742 no Teste: a faixa TESTE abre a Mesa sempre (o Hosting tem a v742, conferido; a conferência do robô falhou por ler cedo demais); só filtro no navegador — falta o celular do dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797665995.6022346,
    "r": "o estudo da memória da Stella num lugar só (work/stella/memoria/LEIA.md): o que guarda, o caminho da frase, as entradas, o veredito, 7 achados — só leitura e medida, nada de código mexido"
-  },
-  {
-   "t": 1797664945.9477262,
-   "r": "esboço (nada mexido): os sinais fracos do Estuda — estranho e repetiu esperam o professor; o conferidor conhece o que o motor leu (work/esbocos/sinais-do-estuda)"
   }
  ],
  "leu": 1797674778.782205,
  "bateria": {
-  "C": 658851,
+  "C": 684993,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 5648364,
-  "E": 25237,
-  "N": 19.9,
+  "G": 6169509,
+  "E": 26544,
+  "N": 18.9,
   "F": 8,
-  "passos": 474,
+  "passos": 494,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +75,9 @@
    4,
    7,
    11,
-   25
+   25,
+   19
   ],
-  "em": 1797674779.472695
+  "em": 1797675200.0537355
  }
 }
