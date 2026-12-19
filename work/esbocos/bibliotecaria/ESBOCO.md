@@ -93,5 +93,14 @@ Dono: "Montar tudo, e depois de montar tudo, quero que reanalise sua própria mo
 - A reanálise achou e corrigiu 6 coisas minhas (a mais grave: ela decidia "diz o mesmo" por palavras parecidas — uma correção com as mesmas palavras seria recusada).
 - NÃO está limpo: guardar a FRASE está pronto e não ligado (a escola só prova regra — conflito 9) · a régua da dúvida continua · duas provas antigas descrevem o juntar por motor e precisam ser refeitas · trazer por detalhe ficou para o Intelecto maior e o juiz.
 
+### O QUE VEM DEPOIS DA BIBLIOTECÁRIA — combinado com o dono em 19/12 ~18:00 ("Concordo plenamente")
+O dono: "agora acho que eles têm a plena capacidade de montar a frase com palavras, justamente para a frase ficar completa e com todos os detalhes" · "quero que o juiz e o Intelecto maior seja apenas o Intelecto maior, com todas as capacidades do juiz" · "vale a pena tentar, SE SAIR errado, a gente volta pro método de frases".
+A ordem, uma coisa por vez, cada uma testada JUNTOS na mesa:
+1. Testar a bibliotecária como está montada (o ramo `bibliotecaria` → o `main`, quando ele disser "pode").
+2. O Intelecto maior diz os DETALHES do pedido e ela traz o que há de cada um (sem a mesa completa, o teste das palavras não é justo).
+3. O formulário novo: ele ESCREVE com as próprias palavras (a informação só da mesa e da conversa) — num arquivo de aula novo, ao lado do de hoje: voltar ao método de frases = tirar esse arquivo. E a dúvida dele (o juiz) passa a ser do próprio Intelecto maior: a leitura por dentro continua (perguntar em texto "cobriu tudo?" não funciona — medido 3 vezes), mas como um sentido dele em tudo o que faz, não uma peça vizinha.
+4. Testar juntos; piorou, volta o arquivo antigo.
+O que os dados de hoje dizem (para não esquecer): o Intelecto maior NÃO inventou nenhuma vez (as invenções vistas eram de um motor de fora e de uma frase pronta); ele sempre esteve ESCOLHENDO peças — escrevendo livre ainda não foi visto. No ENTENDER a melhoria é grande; no RESPONDER, na mesa de hoje, as 5 que subiram vieram certas e das 16 da memória poucas serviram — é o método de frases que a segura.
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
