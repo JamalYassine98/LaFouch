@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a folha, parte 1: o carimbo (o 'de' sem padrão; o caso guarda a porta; a aula leva quem ensinou)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797638675.1265583,
+   "r": "a folha, parte 1: o carimbo no código (de obrigatório; o caso guarda a porta; a aula leva quem ensinou); prova_aprende 183/183"
+  },
   {
    "t": 1797638541.8102057,
    "r": "a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido"
@@ -43,23 +42,19 @@
   {
    "t": 1797633721.8934224,
    "r": "a folha de entrada: aprovada pelo dono ('Concordo, pode fazer'); nada mexido ainda — ele avisou de um detalhe a analisar antes"
-  },
-  {
-   "t": 1797632742.4411647,
-   "r": "análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)"
   }
  ],
  "leu": 1797638584.096795,
  "bateria": {
-  "C": 722002,
+  "C": 732441,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7686885,
-  "E": 29195,
-  "N": 14.5,
+  "G": 8011417,
+  "E": 29717,
+  "N": 14.3,
   "F": 11,
-  "passos": 505,
+  "passos": 516,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,8 +78,9 @@
    0,
    23,
    5,
-   2
+   2,
+   11
   ],
-  "em": 1797638584.6703045
+  "em": 1797638675.19396
  }
 }
