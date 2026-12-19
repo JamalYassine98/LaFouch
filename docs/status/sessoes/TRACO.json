@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a escola antes da memória: o plano e a medida de quantas mesas mudam quando entra uma ficha",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797659853.8874786,
+   "r": "medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%"
+  },
   {
    "t": 1797638756.125042,
    "r": "a folha, parte 2: estudo de onde ela mora (as regras da casa da Stella não têm robô que publique) — nada mexido; decisão do dono"
@@ -40,23 +42,19 @@
   {
    "t": 1797634213.1986058,
    "r": "estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)"
-  },
-  {
-   "t": 1797634137.2957182,
-   "r": "saiu a porta das 3 vezes iguais (aprende_do_uso só com o elogio do dono; o Argus não pergunta mais 'Guardo essa resposta?'); prova_aprende 176/176"
   }
  ],
  "leu": 1797659629.8626297,
  "bateria": {
-  "C": 760304,
+  "C": 764916,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 8925816,
-  "E": 31110,
-  "N": 13.6,
+  "G": 9019789,
+  "E": 31340,
+  "N": 13.5,
   "F": 11,
-  "passos": 546,
+  "passos": 549,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,8 +80,9 @@
    5,
    2,
    11,
-   6
+   6,
+   3
   ],
-  "em": 1797659673.6875112
+  "em": 1797659853.9646676
  }
 }
