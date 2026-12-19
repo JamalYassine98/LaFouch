@@ -199,6 +199,15 @@ O único cuidado contra repetição ao guardar: `ensina` troca a regra de texto 
   frase dita nunca é evitada; uma que não foi dita é. Com ficha grande (29, 46 respostas) varia pela sorte do sorteio (6 diferentes em 6);
   com ficha pequena (7–8) o maior tem uma preferida que volta ao sorteio: "Imagino, senhor, vai ficar mais leve." 5 vezes em 6.
   (É também por isso que o contador de uso das respostas não diz nada: conta a peça errada.) E a "última" mora só no processo: some a cada religada.
+  **O ESCOPO (dono 19/12 ~07:00):** "Vamos trabalhar somente com a Memória que trata comigo por enquanto até ficar pronta" — a Lulinet nem está
+  pronta; por isso ele separou DONO e CLIENTE. Nada se desenha para o cliente agora.
+  **O CÓDIGO DESSA PARTE, LIDO (nada mexido):** a nota errada é UMA (`aprende.pronta`: `l = suas[0] if m else …`) e serve a TRÊS coisas:
+  (1) a variação (`_ULTIMA`) · (2) o contador de uso (`_usou`) · (3) "a lição que respondeu", que vai ao CASO (`pronta` devolve
+  `licao: usadas[0]` → `vigia` → `aprende.caso(licao=)`) e é a que o `desaprende` tira de uso quando o dono reclama — ou seja, uma reclamação
+  pode tirar da memória uma resposta que ele NUNCA ouviu. Medido: só 3 casos têm essa nota (ela nasceu em 18/12); em 1 dos 3 a anotada não
+  é a dita (DISSE "Vamos lá, estou pronta. Só não prometo saber de tudo." · ANOTOU "Passei, senhor? Se não, me dê outra chance.").
+  Correção minha: o maior NÃO diz qual resposta usou (o campo `pecas` dele é o número da SITUAÇÃO, sempre [1]); o que se sabe é a FALA —
+  e nas 30 medidas ela foi sempre uma das respostas, inteira.
   **Visto de passagem na mesma medida (não mexido, para a vez deles):** "Boa noite Argus" recebeu uma vez "Boa noite, seja bem-vindo à
   LaFouch. O que gostaria de ver?" (resposta de CLIENTE dada ao dono — como no caso do Google Flow) · "Argus, tudo bem?" caiu numa ficha de
   cumprimento ("Opa, senhor. Pois não.") e não na de perguntar-se-está-bem.
