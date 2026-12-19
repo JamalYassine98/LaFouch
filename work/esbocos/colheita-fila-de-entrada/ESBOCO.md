@@ -277,3 +277,16 @@ acrescentar os casos na prova da casa, e o DONO publicar as regras da casa à m�
 caderno à parte `colhido` SAIU ("a memória é uma só", "você não vai criar função duplicada"). O Estuda só pega os itens em 'fila': o que
 estiver em outro estado ele não toca. Sem regra nova, sem publicar nada.
 A decidir com o dono.
+
+## A ESCOLA ANTES DA MEMÓRIA (dono 19/12 — viu no fluxograma "uma falha grave": "se ela errar por conta do novo conhecimento?")
+As palavras dele: "ONDE TEM ENTRADA: em vez de ele pôr diretamente na memória → ele passa pela escola → ela pega aulas e estuda; se ela
+passar entra na memória e esvazia a folha; DAÍ a MESMA escola que dá memória, para testar o conhecimento total. A ESCOLA É UMA SÓ."
+- O desenho (fluxograma.png, refeito): … o professor confere → **A ESCOLA** (1 ela estuda o que é novo · 2 a prova do novo: ela acerta? ·
+  3 a prova de tudo: piorou em algo?) → passou: entra na memória e a linha sai da folha · não passou: não entra, volta ao professor com o
+  que ela errou. A escola é a MESMA que já tira as aulas e as provas da memória (feito em 18/12): recebe o novo de um lado e o que ela já
+  sabe do outro.
+- O que JÁ EXISTE desse desenho: o Estuda já faz isso para a REGRA (`estudo.faz`: a prova antes e depois; piorou, a lição sai) — "a escola
+  só deixa entrar o que não fez esquecer". Falta fazer igual para a FRASE e num lugar só.
+- A elaborar (NÃO medido): a prova do novo precisa de uma memória DE ENSAIO (a de verdade + as linhas novas) para a escola montar as
+  perguntas e o catálogo sem ainda ter entrado; o tempo no PC por folha de 100 linhas (a prova do novo + a prova guardada); quem "estuda":
+  o Intelecto maior não treina — quem aprende é o catálogo e o juiz.
