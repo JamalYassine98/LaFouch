@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a bibliotecária da Stella: analisar o código antes de montar (o Intelecto menor + o catálogo + o endereço) | work/stella/cerebro/intelecto/modelo.py |
 
 ## Fila
 
@@ -402,6 +401,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 11:19 — TRACO: bibliotecária: código analisado, o como fazer no esboço — nenhum código mexido ainda
 - 19/12 11:13 — TRACO: um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código
 - 19/12 11:04 — TRACO: esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria
 - 19/12 10:49 — TRACO: bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8
@@ -411,7 +411,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 09:55 — TRACO: montagem: tentativas 2 e 3 do 'serve' medidas (só leitura) — não resolveram; nada do que vale foi mexido
 - 19/12 09:44 — TRACO: montagem: tentativa 1 do critério do 'serve' medida (só leitura) — não resolveu; nada do que vale foi mexido
 - 19/12 09:24 — TRACO: uma frase de hoje medida na montagem (só leitura) — guardado no LEIA §9.5
-- 19/12 09:14 — TRACO: a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

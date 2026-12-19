@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a bibliotecária da Stella: analisar o código antes de montar (o Intelecto menor + o catálogo + o endereço)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/modelo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797689961.2825086,
+   "r": "bibliotecária: código analisado, o como fazer no esboço — nenhum código mexido ainda"
+  },
   {
    "t": 1797689582.7526355,
    "r": "um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código"
@@ -40,23 +42,19 @@
   {
    "t": 1797683051.1032822,
    "r": "uma frase de hoje medida na montagem (só leitura) — guardado no LEIA §9.5"
-  },
-  {
-   "t": 1797682493.4643579,
-   "r": "a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5"
   }
  ],
  "leu": 1797689873.0923727,
  "bateria": {
-  "C": 538646,
+  "C": 549473,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 2491711,
-  "E": 17922,
-  "N": 34.7,
+  "G": 2582932,
+  "E": 18463,
+  "N": 33.7,
   "F": 7,
-  "passos": 350,
+  "passos": 355,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +70,9 @@
    3,
    10,
    10,
-   19
+   19,
+   5
   ],
-  "em": 1797689873.8148518
+  "em": 1797689961.3398328
  }
 }
