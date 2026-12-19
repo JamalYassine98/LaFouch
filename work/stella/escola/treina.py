@@ -18,7 +18,7 @@ GUARDA = medir.GUARDA   # os 20% guardados: os da medida (um lugar só). O mater
 BASE = os.environ.get('STELLA_BASE') or 'intfloat/multilingual-e5-base'   # STELLA_BASE = um treino anterior (o espanhol continua o português: um intelecto só)
 SAIDA = os.environ.get('STELLA_INTELECTO') or casa.pc_escola(materia='intelecto')
 if os.name == 'nt' and os.path.isdir(casa.PC_MODELOS): os.environ.setdefault('HF_HOME', casa.PC_MODELOS)   # a base: onde moram os modelos abertos do PC (o mesmo da voz)
-from bibliotecaria import cl, notas, contexto, _enc, gavetas, todas_gavetas, grava_gavetas, refaz_gavetas   # como ela lê uma frase, a nota de cada ficha e o ÍNDICE: da BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12 — o índice morava aqui, misturado com o treino), um lugar só. AQUI é a escola dela: o treino do leitor
+from bibliotecaria import cl, notas, contexto, sentido, gavetas, todas_gavetas, grava_gavetas, refaz_gavetas   # como ela lê uma frase, a nota de cada ficha e o ÍNDICE: da BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12 — o índice morava aqui, misturado com o treino), um lugar só. AQUI é a escola dela: o treino do leitor
 
 
 def material(lingua='pt'):
@@ -152,7 +152,7 @@ def exame(modelo, tr, G, prova, n=4000, log=print):
     import numpy as np
     rnd = random.Random(7); P = rnd.sample(prova, min(n, len(prova)))
     V = gavetas(modelo, tr); nomes = list(V['nomes']); certo = 0
-    for q, (g, robo, j) in zip(_enc(modelo, [cl(j) for _, _, j in P]), P):
+    for q, (g, robo, j) in zip(sentido(modelo, [cl(j) for _, _, j in P]), P):
         certo += nomes[int(np.argmax(notas(V, q, robo)))] in {g, *(G.get(g) or {}).get('certas', [])}
     nota = 100 * certo / len(P); log('exame: %.1f%% (%d frases nunca vistas)' % (nota, len(P))); return nota
 
@@ -172,7 +172,7 @@ def duvida(pasta=None, linguas=None, log=print):
     for lg in linguas or sorted(x[len('gavetas-'):-len('.npz')] for x in os.listdir(pasta) if x.startswith('gavetas-') and x.endswith('.npz')):
         z = np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)); V = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}
         nomes = list(V['nomes']); _, G, prova = material(lg)
-        Q = _enc(m, [cl(j) for _, _, j in prova]); L = []
+        Q = sentido(m, [cl(j) for _, _, j in prova]); L = []
         for q, (g, robo, j) in zip(Q, prova):
             s = notas(V, q, robo); i = np.argsort(-s)[:2]
             L.append((float(s[i[0]]), float(s[i[0]] - s[i[1]]), nomes[i[0]] in {g, *(G.get(g) or {}).get('certas', [])}, zlib.crc32(j.encode()) % 2))
@@ -585,7 +585,7 @@ def estudo_curto(minutos=3, log=print, crescer=False, so_claude=False, entregar=
     tr_ = SentenceTransformerTrainer(model=aluno, args=args, train_dataset=ds, loss=losses.MultipleNegativesRankingLoss(aluno), callbacks=[Relogio()])
     t0 = time.time(); tr_.train(); passos = tr_.state.global_step
     log('treino: %.1f min, %d passos de %d aulas (%d aulas estudadas; o lote %d)' % ((time.time() - t0) / 60, passos, lote, passos * lote, lote))
-    bibliotecaria.guarda(aluno, out)   # o modelo + as camadas novas à parte
+    bibliotecaria.grava_leitor(aluno, out)   # o modelo + as camadas novas à parte
     log('guardado na escola antes da medição (parar a medição não perde o treino; o cérebro não muda): %s' % out)
     DEPOIS = mede(aluno); log('DEPOIS (a prova de sempre · a prova do material · a prova das aulas do Claude): %s' % DEPOIS)
     R_ = {'antes': ANTES, 'depois': DEPOIS, 'lote': lote, 'passos': passos}
@@ -606,7 +606,7 @@ def entrega(modelo, destino=None):
     destino = destino or os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto')
     novo = destino + '.novo'; shutil.rmtree(novo, ignore_errors=True)
     G = todas_gavetas(modelo)   # lidas ANTES da meia (a meia no processador não lê)
-    modelo.half(); bibliotecaria.guarda(modelo, novo); grava_gavetas(novo, G)   # o modelo + as camadas novas, se ele cresceu
+    modelo.half(); bibliotecaria.grava_leitor(modelo, novo); grava_gavetas(novo, G)   # o modelo + as camadas novas, se ele cresceu
     velho = destino + '.velho'; shutil.rmtree(velho, ignore_errors=True)
     if os.path.isdir(destino): os.replace(destino, velho)
     os.replace(novo, destino); shutil.rmtree(velho, ignore_errors=True)

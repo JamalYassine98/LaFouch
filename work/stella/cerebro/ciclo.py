@@ -152,7 +152,7 @@ def _catalogo(agora=None):
     L = bibliotecaria.ligado()
     if not L or (_CATALOGO['linha'] and _CATALOGO['linha'].is_alive()): return None
     def refaz():
-        try: bibliotecaria.refaz_gavetas(ligado=L, log=lambda t: print(t, flush=True))
+        try: bibliotecaria.refaz_gavetas(ligado=L, log=lambda t: print(t, flush=True)); bibliotecaria.arruma(log=lambda t: print(t, flush=True))   # e dá estante ao que nasceu do uso (19/12)
         except Exception as e: print('o índice da bibliotecária: %s: %s' % (type(e).__name__, str(e)[:160]), flush=True)
     _CATALOGO['linha'] = threading.Thread(target=refaz, daemon=True); _CATALOGO['linha'].start()
     return 'a bibliotecária está conferindo o índice'

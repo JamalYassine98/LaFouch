@@ -481,15 +481,17 @@ def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) an
 def _ficha(A, nome): return next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
 
 
-def ficha(nome, oficio=None, nomes=(), muda=None, fonte=''):
+def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
     """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam; o que
-    não foi dito fica como estava). Nova: de todos, fixa."""
+    não foi dito fica como estava). Nova: de todos, fixa. endereco = (a categoria, o grupo): a ESTANTE que a bibliotecária deu à ficha que
+    nasceu do uso (memoria/bibliotecaria.arruma, 19/12) — fica dito que foi ela ('estante_de'), para se poder rever."""
     if not _chave(nome): raise ValueError('o assunto precisa de um nome')
     A = fichas(); f = _ficha(A, nome)
     if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
     if oficio is not None: f['oficio'] = oficio
     if muda is not None: f['muda'] = bool(muda)
     if fonte: f['fonte'] = fonte[:300]
+    if endereco: f['categoria'], f['grupo'], f['estante_de'] = endereco[0], endereco[1], 'bibliotecaria'
     _poe_jeitos(f, nomes)
     _grava('assuntos.jsonl', A); return f
 
