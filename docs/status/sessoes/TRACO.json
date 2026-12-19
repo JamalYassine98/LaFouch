@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: a ficha da Stella (as palavras do dono) e as respostas dele sobre o botão",
- "arquivos": [
-  "work/esbocos/stella-fala/FICHA-DA-STELLA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797717234.745128,
+   "r": "esboço stella-fala: a ficha da Stella e as respostas do dono (só documentos)"
+  },
   {
    "t": 1797716205.6843204,
    "r": "esboço stella-fala: a proposta do dono e o rascunho do livro da escola (só documentos; esperando o dono ler)"
@@ -40,10 +42,6 @@
   {
    "t": 1797700908.3592083,
    "r": "a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa"
-  },
-  {
-   "t": 1797700560.3295336,
-   "r": "fluxograma da ficha do robô na lógica original (só desenho)"
   }
  ],
  "leu": 1797717229.671038,
@@ -75,6 +73,6 @@
    0,
    0
   ],
-  "em": 1797717230.4399421
+  "em": 1797717234.8405318
  }
 }
