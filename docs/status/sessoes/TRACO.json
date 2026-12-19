@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar ao main: a escola lê como a conversa; pôr a escola do juiz para reler com a ficha (dono: 'Sim, pode')",
- "arquivos": [
-  "work/stella/escola/juiz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797709784.4408658,
+   "r": "o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23"
+  },
   {
    "t": 1797704952.035356,
    "r": "a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21"
@@ -40,23 +42,19 @@
   {
    "t": 1797699967.7864892,
    "r": "a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa"
-  },
-  {
-   "t": 1797699472.5153542,
-   "r": "fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)"
   }
  ],
  "leu": 1797709782.8163733,
  "bateria": {
-  "C": 484698,
+  "C": 519525,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1765824,
-  "E": 14026,
-  "N": 84.8,
-  "F": 7,
-  "passos": 330,
+  "G": 2164397,
+  "E": 15768,
+  "N": 75.4,
+  "F": 9,
+  "passos": 357,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +67,9 @@
    0,
    4,
    13,
-   8
+   8,
+   27
   ],
-  "em": 1797705307.943938
+  "em": 1797709784.540863
  }
 }
