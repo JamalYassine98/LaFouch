@@ -86,9 +86,9 @@ _FM = []; estudo.lista(_FM, [{'id': 'm1', 'robo': 'argus', 'pedido': 'Argus, res
                              {'id': 'm2', 'robo': 'argus', 'pedido': 'Argus, bom dia', 'resposta': 'Bom dia, senhor.'}])
 caso('o misto vai ao estudo (o que faltou), o caso sem veredito não', [x.get('de') for x in _FM] == ['caso:m1:misto'] and 'o que faltou' in _FM[0]['pergunta'])
 # P3 · estudar UM item: 3 respostas iguais, o trecho existe nas fontes, o exame da área não piora
-def faz_e_entra(it, pensa=None, exame=None, fontes_=None):   # o caminho inteiro da REGRA (19/12): o Estuda acha (fica na folha) e a entrada a põe na memória
+def faz_e_entra(it, pensa=None, exame=None, fontes_=None):   # o caminho inteiro da REGRA (19/12): o Estuda acha (fica na folha) e o entra a põe na memória — a PROVA antes de entrar é da escola (prova_entrada.py)
     r = estudo.faz(it, pensa=pensa, fontes_=fontes_)
-    return estudo.entra(dict(it, novo=r['novo']), pensa=pensa, exame=exame) if r['estado'] == 'folha' else r
+    return estudo.entra(dict(it, novo=r['novo']), pensa=pensa) if r['estado'] == 'folha' else r
 import aprende; aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_'), 'aprendizado')
 IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o que fazer?', 'dificuldade': 'dificil'}
 FON = lambda it: ['Ficha do Argus: quando o dono apresenta alguém da família, cumprimente com educação e calor; não peça tela nem dados.']
@@ -102,7 +102,7 @@ estudo.grava(_FF); _m = estudo.mudou('a mãe', 'mudou'); _FF = estudo.le()
 caso('A FOLHA: o assunto mudou — o que esperava na folha volta à fila sem o novo', [x['id'] for x in _m['voltam']] == ['argus-x'] and _FF[0]['estado'] == 'fila' and 'novo' not in _FF[0] and not estudo.folha(_FF), _FF)
 estudo.grava([])
 r = faz_e_entra(IT, pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
-caso('a lição com fonte, 3 vezes igual e a prova melhorou (10 → 12): entra VALENDO', r['estado'] == 'feito' and any(l.get('estado') == 'provada' and 'família' in l['texto'] for l in aprende._le('licoes.jsonl')), r)
+caso('a lição com fonte e 3 vezes igual: pelo entra, fica VALENDO (a prova antes de entrar é da escola: prova_entrada)', r['estado'] == 'feito' and any(l.get('estado') == 'provada' and 'família' in l['texto'] for l in aprende._le('licoes.jsonl')), r)
 caso('a lição guarda a FONTE (o trecho) e de qual item veio', any(l.get('fonte', '').startswith('quando o dono apresenta') and l.get('item') == 'argus-x' for l in aprende._le('licoes.jsonl')))
 DIF = iter([{'resposta': BOA}, {'resposta': dict(BOA, licao='Peça a tela correspondente.')}, {'resposta': BOA}])
 r = faz_e_entra(dict(IT, id='argus-y'), pensa=lambda t: next(DIF), exame=lambda a: 1, fontes_=FON)
@@ -115,11 +115,6 @@ r = faz_e_entra(dict(IT, id='argus-z'), pensa=lambda t: next(OUT), exame=lambda 
 caso('as 3 dizem a mesma coisa com outras palavras: concordam (o molde 1b)', 'mesma coisa' not in (r.get('onde_parou') or ''), r)
 r = faz_e_entra(dict(IT, id='argus-z'), pensa=lambda t: {'resposta': dict(BOA, trecho='o senhor sempre quer ver a tela')}, exame=lambda a: 1, fontes_=FON)
 caso('o trecho citado NÃO está nas fontes (inventou): não vira lição', r['estado'] == 'caiu' and 'não está nas fontes' in r['onde_parou'])
-NOTAS = iter([12 / 12, 9 / 12])
-r = faz_e_entra(dict(IT, id='argus-w'), pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
-caso('a prova PIOROU (12 → 9): a lição sai e o item cai', r['estado'] == 'caiu' and not any(l.get('item') == 'argus-w' for l in aprende._le('licoes.jsonl')), r)
-r = faz_e_entra(dict(IT, id='titan-1', area='titan'), pensa=lambda t: {'resposta': BOA}, exame=lambda a: None, fontes_=FON)
-caso('a área sem prova (Titan): a lição fica PENDENTE para o dono', r['estado'] == 'feito' and any(l.get('item') == 'titan-1' and l['estado'] == 'pendente' for l in aprende._le('licoes.jsonl')))
 caso('sem fonte de dentro nenhuma: nem pergunta (não inventa)', estudo.faz(IT, pensa=lambda t: 1 / 0, fontes_=lambda it: [])['estado'] == 'caiu')
 r = estudo.faz(dict(IT, id='argus-v'), pensa=lambda t: {'resposta': None, 'caminho': ['Groq: pulado (a cota de hoje acabou)']}, fontes_=FON)
 caso('o motor não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
@@ -145,10 +140,6 @@ aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, cortes
 caso('AS ÁREAS NÃO SE MISTURAM: a lição do atendimento não aparece para o código do app', 'cortesia' not in aprende.licoes('app', 'o botão Salvar') and 'cortesia' in aprende.licoes('lulinet', 'cliente'))
 caso('a lição que TOCA outra área (o preço na tela: conferência E finanças) vale para as duas', 'Titan' in aprende.licoes('titan', 'preço') and 'Titan' in aprende.licoes('argus', 'preço'))
 aprende._grava('licoes.jsonl', [])
-NOT = {'argus': iter([12 / 12, 12 / 12]), 'titan': iter([10 / 12, 8 / 12])}
-RESP = iter([{'resposta': dict(BOA, toca=['titan'])}] * 3)
-r = faz_e_entra(dict(IT, id='argus-t'), pensa=lambda t: next(RESP), exame=lambda a: next(NOT[a]), fontes_=FON)
-caso('a lição que toca o Titan piorou a prova DELE (10 → 8): sai, mesmo sem piorar a do Argus', r['estado'] == 'caiu' and 'titan' in r['onde_parou'] and not aprende._le('licoes.jsonl'), r)
 # 08/12 (achado do PC): as notas dos exercícios do Argus caíam na fila (os dois usavam estudo.jsonl na mesma pasta) e o ciclo
 # quebrava (KeyError 'area' em estudo.poe). A fila só aceita itens dela; as notas voltam ao placar deles, sem perder nenhuma.
 import json as _j

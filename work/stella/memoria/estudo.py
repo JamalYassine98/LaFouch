@@ -285,16 +285,34 @@ def faz(item, pensa=None, fontes_=None):
             'novo': {'tipo': 'regra', 'de': 'stella', 'texto': R[0]['licao'].strip()[:300], 'fonte': R[0]['trecho'][:300], 'toca': toca}}
 
 
-def folha(fila=None):
+def folha(fila=None, lidas=None):
     """A FOLHA: o que é novo e espera a escola antes de entrar na memória — os itens em 'folha', cada um com o 'novo' dele
-    ({'tipo': 'regra', 'de': o carimbo, …}). Mora na fila do estudo: o Estuda só pega 'fila', então o que espera aqui ele não toca."""
-    return [x for x in (le() if fila is None else fila) if x.get('estado') == 'folha' and x.get('novo')]
+    ({'tipo': 'regra', 'de': o carimbo, …, 'lido': 'serve' depois de o professor ler). Mora na fila do estudo: o Estuda só pega 'fila',
+    então o que espera aqui ele não toca. lidas = True: só as que o professor leu e servem · False: só as que ele ainda não leu."""
+    F = [x for x in (le() if fila is None else fila) if x.get('estado') == 'folha' and x.get('novo')]
+    return F if lidas is None else [x for x in F if (x['novo'].get('lido') == 'serve') == lidas]
 
 
-def entra(item, pensa=None, exame=None):
-    """a REGRA que esperava na folha (item['novo']) ENTRA NA MEMÓRIA. Volta {'estado': 'feito' | 'caiu' | 'pulou' | 'dono', 'licao',
-    'onde_parou'}. É o que o faz() fazia na hora até 19/12, sem mudar: aprimora a parecida, a do dono manda, a prova da área antes e
-    depois (piorou: sai). Quem chama é a entrada da escola (a fazer: a prova só do que a regra toca + o banco uma vez por folha)."""
+def leu(ids, serve=True):
+    """O PROFESSOR LEU a folha (dono 18/12: "ele encher até certo ponto, e dali você faz"): os itens que SERVEM ficam marcados (só eles vão à
+    entrada da escola); o que não serve sai da folha ('recusada': fica guardado, não entra). → quantos marcou"""
+    ids = set(ids); n = [0]
+    def marca(F):
+        for x in F:
+            if x.get('id') in ids and x.get('estado') == 'folha' and x.get('novo'):
+                n[0] += 1
+                if serve: x['novo'] = dict(x['novo'], lido='serve'); x['novo'].pop('errou', None)
+                else: x['estado'] = 'recusada'; x['onde_parou'] = 'o professor leu: não serve'
+        return F if n[0] else None
+    muda(marca); return n[0]
+
+
+def entra(item, pensa=None, estado='provada'):
+    """a REGRA que esperava na folha (item['novo']) ENTRA NA MEMÓRIA — a que estiver valendo (a de verdade, ou a de ENSAIO da escola).
+    Volta {'estado': 'feito' | 'pulou' | 'dono', 'licao', 'onde_parou'}. Aprimora a parecida, a do dono manda, e grava pelo caminho único
+    de quem ensina uma regra (aprende.ensina), com o carimbo da folha. NÃO prova nada: quem prova, antes, é a entrada da escola
+    (escola/entrada.py) — até 19/12 a prova do Argus inteira rodava aqui, antes e depois de cada lição. estado = 'provada' (a escola
+    provou) ou 'pendente' (a área não tem prova: o dono olha)."""
     import escada, aprende
     novo = item['novo']; licao, toca = novo['texto'], list(novo.get('toca') or [])
     pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
@@ -310,24 +328,10 @@ def entra(item, pensa=None, exame=None):
         j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
         if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida'}
         texto = j['licao'].strip()[:300]; mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')   # a fonte nova primeiro (a lição guarda o começo: aprende.ensina)
-    # A LIÇÃO ENTRA PELO CAMINHO ÚNICO DE QUEM ENSINA UMA REGRA (aprende.ensina — o do dono, do professor e dos livros), com o carimbo da folha
-    guarda = lambda estado: aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=toca, item=item['id'], estado=estado, **mais)
-    ex = exame or exame_area
-    areas = [item['area']] + toca
-    antes_n = {a: ex(a) for a in areas}
-    if all(v is None for v in antes_n.values()):        # nenhuma área tocada tem prova: fica pendente para o dono olhar de manhã
-        nova = guarda('pendente'); aprende._grava('licoes.jsonl', L); return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova'}
-    if velha: velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
-    nova = guarda('provada'); aprende._grava('licoes.jsonl', L)
-    depois_n = {a: ex(a) for a in areas if antes_n[a] is not None}
-    piorou = [a for a, d in depois_n.items() if d is None or d < antes_n[a]]
-    if piorou:                                           # piorou a prova de ALGUMA área que ela toca: a lição sai e a velha volta
-        L2 = [l for l in aprende._le('licoes.jsonl') if l.get('item') != item['id'] or l.get('texto') != nova['texto']]
-        for l in L2:
-            if velha and l.get('texto') == velha['texto'] and l.get('estado') == 'aprimorada': l['estado'] = l.pop('estado_antes', 'provada')
-        aprende._grava('licoes.jsonl', L2)
-        return {'estado': 'caiu', 'onde_parou': 'a prova piorou em %s' % ', '.join('%s (%s → %s)' % (a, antes_n[a], depois_n[a]) for a in piorou)}
-    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'provada (%s)' % ', '.join('%s %s → %s' % (a, antes_n[a], depois_n[a]) for a in depois_n)}
+        if estado == 'provada': velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
+    nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=toca, item=item['id'], estado=estado, **mais)
+    aprende._grava('licoes.jsonl', L)
+    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola'}
 
 
 # ---- O MOLDE 1c–1d · a FRASE estudada e a COLHEITA NA MEMÓRIA (dono 12/12 05:32 "Sim"; a memória: 12/12, "colocar a colheita na memória
@@ -444,14 +448,3 @@ def parecida(L, area, texto, minimo=MESMA):
              if l.get('robo') == area and l.get('estado') in ('aprovada', 'provada', 'pendente')]
     cands = [c for c in cands if c[0] >= minimo]
     return max(cands, key=lambda c: c[0])[1] if cands else None
-
-
-def exame_area(area):
-    """a nota da prova da área (a prova de raciocínio — só existe a do Argus, e só roda com o cérebro de verdade: o PC ou a nuvem).
-    None = a área não tem prova ou não deu para rodar aqui."""
-    import subprocess
-    if not os.path.exists(os.path.join(casa.cerebro('prova'), area + '.json')): return None
-    try: s = subprocess.run([sys.executable, casa.provas('prova_raciocinio.py'), area], capture_output=True, text=True, timeout=900).stdout
-    except Exception: return None
-    m = re.search(r'NOTA: (\d+) de (\d+)', s)
-    return int(m.group(1)) / int(m.group(2)) if m else None

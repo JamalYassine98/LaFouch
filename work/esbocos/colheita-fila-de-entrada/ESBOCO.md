@@ -380,3 +380,24 @@ O fluxograma (fluxograma.mmd/.png) foi refeito com isso: verde = existe · laran
   inteiro faz → entra) · prova_cerebro_nuvem 34/34. NÃO testado no PC (o Estuda está pausado).
 - **Falta:** as outras entradas (a frase do Estuda, a dúvida respondida, a colheita, os livros) · a limpeza automática · o disparo do
   professor aos 100 · a entrada da escola (o ensaio, a prova do que toca, o banco uma vez por folha).
+
+## A ENTRADA DA ESCOLA PARA A REGRA — FEITA NO CÓDIGO (19/12 04:xx; dono: "Vamos deixar a escola pronta")
+`escola/entrada.py` (novo) — o que a folha tem lido pelo professor passa por aqui antes da memória:
+1. **O ensaio** (`ensaio`): cópia das lições, das fichas e dos casos vividos numa pasta desta máquina (nunca a nuvem: `guarda._de_verdade`)
+   + as linhas entradas nela pelo MESMO `estudo.entra` que as põe de verdade. O interruptor é o que a escola já usava (`aprende.PASTA`).
+2. **Só o que a regra toca — exato, não palpite:** uma regra só muda a resposta de um caso se passa a ir no que o motor lê para ele
+   (`aprende._escolhe`, as até 6 lições escolhidas para a pergunta). Compara-se as escolhidas antes × no ensaio, caso a caso do banco
+   (conta sem motor); só o caso em que mudaram é perguntado.
+3. **O antes não se paga duas vezes:** a resposta de cada caso fica no placar da escola (linhas de `'entrada'`, pela porta única
+   `placar.anota`) com a MARCA das escolhidas; a mesma marca = já se sabe.
+4. **2 de 3** no caso que mudou de certo para errado; confirmado, a regra que passou a ir naquele caso fica na folha sem o "lido", com
+   `novo['errou']` (volta ao professor); as outras entram e saem da folha. A área sem banco: entra `pendente` (como sempre foi).
+- **O professor:** `estudo.leu(ids, serve=True|False)` — serve: marca `lido`; não serve: `'recusada'` (sai da folha, não entra).
+- **Saiu (12d):** a prova antes/depois de dentro do `estudo.faz`/`entra` e o `estudo.exame_area` (rodava a prova inteira por subprocesso).
+  `provas/prova_raciocinio.py` ficou importável (`casos`, `responde`, `julga`); rodada à mão dá o mesmo (20 de 21 com --falso, igual a antes).
+- Backup: `backup-2026-12-19-antes-entrada-da-escola`. Provas: prova_entrada 18/18 (nova) · prova_estudo 72/72 (os 3 casos da prova
+  antes/depois mudaram para a prova_entrada) · prova_aprende 183/183 · prova_cerebro_nuvem 34/34 · prova_placar 5/5.
+- **NÃO testado:** no PC com o cérebro de verdade (a folha de lá está vazia: o Estuda está pausado). A conta "10× menos" continua de cabeça.
+- **Falta para a escola ficar pronta:** a FRASE pela folha (o ensaio + as mesas que mudaram, na placa) · as outras entradas escreverem na
+  folha (a dúvida respondida, a colheita, os livros) · a limpeza automática · o plantão chamar o professor aos 100 · a prova de tudo
+  (o banco fixo) rodando de tempos em tempos.
