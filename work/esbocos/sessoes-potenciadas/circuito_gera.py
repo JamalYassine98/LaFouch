@@ -1,4 +1,9 @@
 # O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
+# 19/12/2026 noite (dono: "Aprovado, atualiza o circuito" — "o juiz e o intelecto são um só… a certeza, dúvida e julgamento provêm do intelecto" ·
+# "se eles virarem um só: o juiz aprende junto com o intelecto" · a analogia: a consciência, "verificar os fatos primeiro antes do próprio achismo"):
+# a faixa de baixo diz INTELECTO · lê → INTELECTO · confere → INTELECTO · monta — a caixa "o juiz confere" deixa de existir como peça. Tracejado
+# o "confere": aprovado e a fazer (hoje a nota ainda vem da camada à parte). A bibliotecária traz também A FICHA DO ROBÔ que fala (no ar desde
+# 19/12 14:55: a leitura e a montagem a recebem). O desenho da ideia: work/esbocos/juiz-por-dentro/intelecto-um-so.png.
 # Fontes de cada ligação: work/stella/robos/COMO-SAO-OS-ROBOS.md · docs/APP-MAPA.md §3 "Comunicação entre os robôs" e "Argus na colmeia"
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
 # (a escada que soma) · cotas.py (o Titan) · guarda.py (uma porta) · work/nuvem/ESBOCO-STELLA-CENTRAL-02-12.md (central, crachá, digital)
@@ -139,7 +144,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 19/12/2026 19:35</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 19/12/2026 (noite)</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -327,9 +332,9 @@ chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',),
 # 17/12 14:5x (dono 14:49: "atualiza o fluxograma do circuito de acordo como ta funcionando agora"): dentro do mesmo Intelecto, as DUAS peças na
 # ordem em que a frase passa — o MENOR aponta (o catálogo da memória: as fichas mais próximas, na hora) e o MAIOR lê uma vez e escolhe (ou diz
 # "nenhuma serve": a escada). O menor funciona (cheio); o maior ainda só na conversa do dono, no PC (tracejado).
-chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · o maior lê', ('uma leitura: escolhe a ficha',), 13, tracejado=True)   # 19/12: hoje ele escolhe 1 ficha entre 14, só com a última frase
-chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · o juiz confere', ('olha por dentro: certo ou dúvida',), 13)
-chip(cx(3), YB, CW, 56, ROXO, 'INTELECTO · monta com palavras', ('a informação da mesa · a aula 02',), 12, tracejado=True)   # 19/12: no ar na conversa do dono, no PC (como o maior)   # 18/12: no PC, na conversa do dono (como o maior)
+chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · lê', ('sabendo quem fala: "o que eu acho"',), 13, tracejado=True)   # 19/12: hoje ele escolhe 1 ficha entre 14, só com a última frase
+chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · confere', ('os fatos sustentam? a dúvida é dele',), 13, tracejado=True)   # 19/12 (dono: "o juiz e o intelecto são um só"): aprovado; hoje a nota ainda vem da camada à parte (cerebro/intelecto/juiz.py)
+chip(cx(3), YB, CW, 56, ROXO, 'INTELECTO · monta com palavras', ('a mesa + a ficha do robô · a aula 03',), 12, tracejado=True)   # 19/12: no ar na conversa do dono, no PC (como o maior)   # 18/12: no PC, na conversa do dono (como o maior)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'A ESCADA SEGUE A MEMÓRIA (juntar o Argus · 15/12)', ('a memória diz o que resolve cada situação: a resposta · a ferramenta · a conversa · a sessão',), 14, tracejado=True)
@@ -360,7 +365,7 @@ for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis 
                         'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'a bibliotecária organiza,', 'guarda e traz (fichas e saber)', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'a escola ensina sem esquecer', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
                         'JUNTAR O ARGUS (15/12)', '1 a memória diz o que', 'resolve cada situação', '2 a escada segue a memória', '3 o corpo vira ferramenta', '4 a sala do Argus sempre viva', '5 a resposta da sessão no chat', '6 sai o que sobra', '',
-                        'UM INTELECTO SÓ (15/12)', 'o maior, na placa:', 'lê a frase, escolhe a ficha', 'o juiz confere a escolha', 'e ele monta com palavras:', 'a informação só da mesa', '(a aula 02, 19/12)', '',
+                        'UM INTELECTO SÓ (19/12)', 'na placa, sabendo quem fala:', 'lê a frase, escolhe a ficha', 'confere contra os fatos', '(a dúvida é dele: um só)', 'e monta com palavras:', 'a informação só da mesa', '',
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
                         'A FOLHA (19/12 · A FAZER)', 'o novo espera na folha', 'aos 100 o professor lê', 'a escola prova ANTES', 'passou: ela guarda', 'a palavra do dono: na hora')):
     a(f'<text x="54" y="{1360 + i_ * 16.1}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
