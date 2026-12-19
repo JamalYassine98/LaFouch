@@ -312,6 +312,13 @@ O Intelecto são DUAS peças em fila, e elas não são iguais:
 - O maior, com a conversa, entendeu um pouco melhor ("duvidando se ele realmente conhece suas próprias ferramentas") e ficou MENOS certo (0,82 → 0,54 → 0,30).
 - DÚVIDA MINHA sobre o exemplo: esta frase talvez nem seja "bronca" — é uma PERGUNTA de verdade ("o que usa?") com irritação. O certo talvez fosse ela SUBIR e ser respondida, não virar veredito. Escolhi mal o exemplo. Uma frase só: não vale como regra.
 
+**O DONO DISSE O QUE QUIS DIZER (19/12 ~10:10) — o conflito 4 é MENOR do que eu desenhei:**
+- "Ué você não sabe suas próprias ferramentas? O que usa?" → dono: "perguntei genuinamente… queria saber o que ele usa, ou pode usar". NÃO era bronca.
+- "Eu não entendi Argus, eu posso ou não posso falar com ela?" → dono: "Foi pergunta". NÃO era bronca.
+- Logo: a minha contagem de "reações perdidas" (9.1 e acima) foi feita por MIM, lendo, e errou nos dois exemplos que o dono conferiu. Só ele sabe o que quis dizer. Com o leitor de hoje, do que eu chamei de perdido sobra de certo, no máximo, o elogio "Tá ficando esperto ein, que orgulho de você" (não conferido com ele).
+- O que os dois exemplos mostram de verdade é OUTRA coisa: uma PERGUNTA SÉRIA do dono respondida pela memória com conversa fiada ("essa frase você usou sua memória agora? Ou o groq" → "Digo o que sei e admito o que desconheço"; a ficha `robo-e-honesto`). Isso não é o conflito 4.
+- Da medida fica: com a conversa, o maior fica menos certo da ficha de conversa fiada e, num dos jeitos, a pergunta SUBIRIA (o lado certo para pergunta de verdade). Uma frase só.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
