@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a ficha do robô, parte B (ramo ficha-do-robo, fora do main): ela traz a ficha completa com as ferramentas; o Intelecto determina a ferramenta",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797700908.3592083,
+   "r": "a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa"
+  },
   {
    "t": 1797700560.3295336,
    "r": "fluxograma da ficha do robô na lógica original (só desenho)"
@@ -44,31 +42,28 @@
   {
    "t": 1797693351.6599834,
    "r": "montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou"
-  },
-  {
-   "t": 1797692556.9413965,
-   "r": "a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)"
   }
  ],
  "leu": 1797700741.304281,
  "bateria": {
-  "C": 298807,
+  "C": 317799,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 200385,
-  "E": 4732,
-  "N": 251.3,
+  "G": 244053,
+  "E": 5681,
+  "N": 209.3,
   "F": 9,
-  "passos": 167,
+  "passos": 175,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    7,
    13,
    8,
+   8,
    8
   ],
-  "em": 1797700822.9220886
+  "em": 1797700908.4089818
  }
 }
