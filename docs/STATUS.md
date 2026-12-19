@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a ficha do robô, parte A (ramo ficha-do-robo, fora do main): a ficha do Argus organizada, a bibliotecária a leva à montagem | work/stella/robos/argus/identidade/PERSONALIDADE-ARGUS.md, work/stella/casa.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json |
 
 ## Fila
 
