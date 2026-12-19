@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a bibliotecária entra no main para o teste com o dono na mesa (o ramo 'bibliotecaria')",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/escola/treina.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797692556.9413965,
+   "r": "a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)"
+  },
   {
    "t": 1797691384.2103817,
    "r": "bibliotecária montada inteira no ramo 'bibliotecaria' e reanalisada (LEIA §9.11–9.12 no ramo) — nada testado; o main não mudou"
@@ -44,23 +42,19 @@
   {
    "t": 1797685277.4172564,
    "r": "completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve"
-  },
-  {
-   "t": 1797684921.9861588,
-   "r": "montagem: tentativas 2 e 3 do 'serve' medidas (só leitura) — não resolveram; nada do que vale foi mexido"
   }
  ],
  "leu": 1797692553.974206,
  "bateria": {
-  "C": 668430,
+  "C": 675282,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 4176866,
-  "E": 24411,
-  "N": 25.5,
+  "G": 4447337,
+  "E": 24754,
+  "N": 25.1,
   "F": 9,
-  "passos": 428,
+  "passos": 439,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +73,9 @@
    19,
    5,
    24,
-   24
+   24,
+   11
   ],
-  "em": 1797691965.0830362
+  "em": 1797692557.0113738
  }
 }
