@@ -7,7 +7,7 @@ import json, os
 sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto
 from intelecto import maior, juiz
 pedaco = (sys.argv[1] if len(sys.argv) > 1 else 'suas próprias ferramentas').lower()
-arq = os.path.join(casa.central(), 'memoria', 'argus.jsonl')
+arq = os.path.join(casa.pc_central('memoria'), 'argus.jsonl')   # só lido
 L = sorted((json.loads(l) for l in open(arq, encoding='utf-8') if l.strip()), key=lambda x: x.get('em', ''))
 i = next(k for k, x in enumerate(L) if x.get('de') == 'dono' and pedaco in (x.get('texto') or '').lower())
 frase = L[i]['texto']; antes = next(x['texto'] for x in reversed(L[:i]) if x.get('de') == 'argus')
