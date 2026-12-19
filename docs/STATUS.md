@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | montagem: teste pequeno — a regra solta (língua livre, fatos da casa só da memória) e o detalhe na mesa; só leitura, o livro que vale não muda | work/esbocos/montagem-serve/solta.json |
 
 ## Fila
 

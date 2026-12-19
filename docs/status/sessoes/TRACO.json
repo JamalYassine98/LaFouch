@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "montagem: teste pequeno — a regra solta (língua livre, fatos da casa só da memória) e o detalhe na mesa; só leitura, o livro que vale não muda",
+ "arquivos": [
+  "work/esbocos/montagem-serve/solta.json"
+ ],
  "ultimas": [
   {
    "t": 1797685529.4147727,
@@ -44,17 +46,17 @@
    "r": "a memória, conflito 4 estudado (LEIA §9.1, só leitura): das 33 reações de verdade do dono em 14–18/12, 8 chegaram; a raiz é procurar o veredito na frase sozinha"
   }
  ],
- "leu": 1797685762.7805378,
+ "leu": 1797687431.3121397,
  "bateria": {
-  "C": 389323,
+  "C": 402833,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1051505,
-  "E": 10456,
-  "N": 59.5,
+  "G": 1247573,
+  "E": 11131,
+  "N": 55.9,
   "F": 5,
-  "passos": 243,
+  "passos": 261,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +70,6 @@
    5,
    3
   ],
-  "em": 1797685529.4458241
+  "em": 1797687431.9173303
  }
 }
