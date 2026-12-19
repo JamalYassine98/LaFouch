@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a memória, conflito 4 (só leitura): a reação do dono que não chega | work/stella/memoria/LEIA.md |
 
 ## Fila
 

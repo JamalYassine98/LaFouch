@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a memória, conflito 4 (só leitura): a reação do dono que não chega",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797677411.7540019,
@@ -44,17 +46,17 @@
    "r": "o estudo da memória, parte 2 (só leitura, LEIA §7): as 14 regras do Estuda lidas — 3 gêmeas tortas, 3 com caso preso, 5 redizem o livro, 3 próprias; a história (aposentada/aprimorada) fica"
   }
  ],
- "leu": 1797677867.1219835,
+ "leu": 1797677998.9637942,
  "bateria": {
-  "C": 757344,
+  "C": 761579,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 8547627,
-  "E": 30162,
-  "N": 16.7,
+  "G": 8971787,
+  "E": 30374,
+  "N": 16.6,
   "F": 8,
-  "passos": 578,
+  "passos": 592,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,6 +83,6 @@
    10,
    4
   ],
-  "em": 1797677411.8572795
+  "em": 1797677999.6991975
  }
 }
