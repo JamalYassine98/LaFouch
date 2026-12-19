@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço montável: os controles da Stella na Central (animações · vozes · estudo) | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 
@@ -405,6 +404,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 19:02 — TRACO: esboço montável dos controles da Stella (Central): pronto, esperando o dono
 - 19/12 18:53 — TRACO: esboço stella-fala: a ficha da Stella e as respostas do dono (só documentos)
 - 19/12 18:36 — TRACO: esboço stella-fala: a proposta do dono e o rascunho do livro da escola (só documentos; esperando o dono ler)
 - 19/12 16:59 — TRACO: a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24
@@ -414,7 +414,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 15:14 — TRACO: fluxograma do Intelecto um só (só desenho)
 - 19/12 14:55 — TRACO: a ficha do robô também na leitura, no main para o teste na mesa (juiz a reensinar)
 - 19/12 14:23 — TRACO: a ficha do robô (partes A e B) no main para o teste na mesa — commit 005a99f9b; o PC atualizou e religou sem erro; backup-2026-12-19-antes-ficha-do-robo
-- 19/12 14:21 — TRACO: a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
