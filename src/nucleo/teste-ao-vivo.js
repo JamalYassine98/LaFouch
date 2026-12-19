@@ -18,20 +18,12 @@
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
-  // QUEM O DONO CHAMA À MESA (dono 19/12: "Remova o sistema de código, ele está obsoleto… abrir mesa e dali aparecem as opções para eu te
-  // chamar"): as cadeiras da casa (REU_CADEIRAS, 97-reuniao-teste.js — o Argus, os olhos e o Claudinho), uma linha por pessoa: quem já
-  // está · quem foi chamado e vem · "Chamar". O toque é o mesmo pedido de sempre (reuChamaNaTela: a NUVEM só deixa entrar quem está no
-  // 'chama'; a sessão entra com a própria chave) e, para uma conversa do Claude, o chamado pronto para colar (ACT.reuChama).
-  function tvChama() {
-    var ch = S.reuChama || [], na = TV.sessoes || [];
-    return '<div class="tvLst">' + REU_CADEIRAS.map(function (c) {
-      return na.indexOf(c[0]) >= 0 ? '<p><span>' + esc(c[1]) + '</span><small class="on">na mesa</small></p>'
-        : ch.indexOf(c[0]) >= 0 ? '<p><span>' + esc(c[1]) + '</span><small>chamado · vindo</small></p>'
-        : '<button type="button" data-act="tvChamaMesa" data-id="' + esc(c[0]) + '"><span>' + esc(c[1]) + '</span><b>Chamar</b></button>';
-    }).join('') + '</div>';
-  }
   function tvCorpo() {
-    if (TV.estado === 'esperando') return '<div class="tvEst on"><i class="tvPt"></i>A mesa está aberta</div><p class="tvTx">Quem você chama?</p>' + tvChama() +
+    // SEM O CÓDIGO NA TELA (dono 19/12: "Remova o sistema de código, ele está obsoleto e não devia ter aqui"): a janela só diz que a mesa
+    // abriu e espera. CHAMAR alguém continua onde já existia — o "Chamar ›" do cartão de cada olho na sala do Argus, o pedido no chat
+    // ("fulano, vem na minha tela") e, com a pessoa na mesa, o "Chamar … à minha tela" daqui (abaixo). (A v743 pôs aqui uma segunda lista
+    // de "Chamar": era repetição do que já existe e saiu na v744.)
+    if (TV.estado === 'esperando') return '<p class="tvTx">A mesa está aberta.</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
       '<button type="button" class="go pri" data-act="tvParar">Fechar a mesa</button>';
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
@@ -565,10 +557,6 @@
     ACT.tvNovo = function () { tvNovaSala(); };
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
-    ACT.tvChamaMesa = function (id) {   // "Chamar" na janela da Mesa: marca quem vem; a conversa do Claude recebe o chamado pronto (o Argus entra sozinho)
-      reuChamaNaTela([id]); if (id !== 'ARGUS') ACT.reuChama(id);
-      if (tvJn) tvJanela();
-    };
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
     ACT.tvParar = function () { tvPara(); tvMuda({ estado: 'terminado' }); tvPainel({ estado: 'parada' }); }; // a sessão vê "parada" e para no passo em que está

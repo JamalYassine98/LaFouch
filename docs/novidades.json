@@ -1,7 +1,7 @@
 {
- "nome": "5.86.47",
+ "nome": "5.86.48",
  "notas": [
-  "Mesa: sai o número de 6 dígitos. Tocar na faixa TESTE abre a mesa e mostra quem você pode chamar — um toque em \"Chamar\"."
+  "Mesa: tocar na faixa TESTE abre a mesa, sem número de código. Chamar alguém continua onde já era: na sala do Argus e no chat."
  ],
- "build": 743
+ "build": 744
 }
