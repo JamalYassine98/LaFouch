@@ -16,6 +16,14 @@ Medida (`mede_serve.py`, pedido traco-1219-mede-serve): as 17 frases que a memó
 - "E poderia me dizer o que significa então?" → os dois: resposta.
 - Em 14 das 17 a decisão foi IGUAL; nas 3 que mudaram, mudou a peça ou o lado sem ganho (uma até deixou de subir).
 - CONCLUSÃO: uma regra a mais num livro de 7 mil letras não muda a decisão dele. O texto não basta.
+## Tentativa 2 — a regra REESCRITA, sem contradição (as 4 regras do juntar do dono) · MEDIDA 19/12 ~10:20 do PC · NÃO RESOLVEU
+A regra 5, a conferência A e os passos 2 e 3 do pedido reescritos numa regra só (o mesmo assunto E a peça diz o que foi pedido); saiu o "decide pelo nome". O formulário igual.
+- As mesmas 17 frases: a decisão não mudou em nenhuma das que importavam ("o que significa essa giria" → "Sim. O senhor fala, eu acompanho.").
+## Tentativa 3 — a 2 + UM campo no formulário antes do "serve": "entrega" (copiar a resposta que entrega o que foi pedido, ou "nenhuma") · MEDIDA 19/12 ~10:30 · NÃO RESOLVEU
+- Ele SABE dizer o que a pessoa pede: na 10 escreveu "saber se o robô entende gírias"; na 11, "saber-o-significado-de-girias". Distingue as duas.
+- E mesmo assim, na 11, no campo "entrega" copiou "Sim. O senhor fala, eu acompanho." — nunca escreveu "nenhuma", em nenhuma das 17.
+- CONCLUSÃO DAS TRÊS: com este Intelecto, dada uma ficha do mesmo tema e as peças dela, ele SEMPRE acha que uma peça serve. Mudar o texto ou o formulário da montagem não o faz subir. O conserto não é neste passo, ou não é deste jeito. PAREI de tentar redação.
+- O que a medida mostrou de BOM: ele separa "quer saber SE o robô sabe" de "quer a informação". Esse saber existe; hoje ninguém o usa.
 ## Achado de passagem
 - A parte B da medida (a prova da escola) QUEBROU: `gerar_montar` pede a situação `cliente-se-despede-dizendo-que-gostou-de-conversar`, que não existe mais na memória (KeyError). A prova da fala montada não roda com a memória de hoje.
 ## O que NÃO foi feito
