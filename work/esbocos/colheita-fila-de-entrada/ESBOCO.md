@@ -432,3 +432,21 @@ a "fonte"; o conferidor diz que é estranho se menos de 60% das PALAVRAS do fato
 saudação em dois momentos (ou um teste) dá a mesma resposta certa. Gerou a regra torta "não repita 'Bom dia, senhor.' igual" (provada, valendo).
 **A fazer (dono: "2. Concordo" · "3. Concordo"):** o professor lê os 275 de uma vez (cópia antes; os de invenção de verdade ficam) · consertar
 os dois sinais · reler as 14 regras do Estuda que valem · os 41 "não sei" e os 23 "hesitou" ficam.
+
+## O PROFESSOR LEU OS 275 "ESTRANHO" — FEITO NA FILA (19/12 04:17 local, pedido traco-1219-le-estranhos-faz; dono: "Pode começar")
+Lidos um a um (a lista em aprendizado/copias/_estranhos-para-ler.json; a cópia da fila em copias/estudo-antes-ler-os-estranhos-2026-12-19.jsonl).
+- **262 alarmes falsos → 'recusada'** (ficam guardados: apagados, o `estudo.lista` os recriaria dos casos). Por fonte dita: mensagem 83 (todos
+  paráfrase verdadeira: "o dono pediu…", "cumprimentou em espanhol") · conversa 52 · consulta 37 (o relato do que a consulta achou) · tela 29
+  · memoria 27 · ficha 25 · foto 5 · casos 2 · onde_estou 1 · conta 1.
+- **13 ficam** (causa, número ou capacidade sem fonte nenhuma): "o Salvar só aparece quando há alterações" e "ausência de peças" (causa
+  inventada) · "tenho acesso ao estoque, vendas e margens" e "conheço os modelos de óculos cadastrados" (capacidade que não tem) · "o plano
+  tem limite de 5 horas por semana" · os óculos de leitura "com especificações de segurança"/"sem registro de falha" · os US$ 298,06 / 98,06
+  (o dono mesmo perguntou "de onde você tirou?") · "Stella é referida como colaboradora" · "a lista é igual à das sobras de Ajustes" (pediu Dinheiro).
+- A fila: 339 → **77** (13 + 41 "não sei" + 23 "hesitou"); o caderno continua com 6.249 linhas. Feito pela vez (`estudo.muda`).
+**A LÓGICA QUE OS CRIOU (dono: "busque a lógica que os criou para ver se ela saiu ou se está tendo conflito") — NÃO saiu, está viva e em conflito:**
+os três elos existem e rodam a cada resposta de motor: `pede_stella.conversa` pede os "fatos" e chama `sem_fonte` → `vigia` passa `estranhos`
+ao `aprende.caso` (`estudar`) → `estudo.lista` cria o item. O conflito é dentro do mesmo arquivo (`pede_stella.py`): a pergunta ao motor foi
+ganhando blocos (a memória, onde estou, o status das sessões, a foto, os casos parecidos) e o motor os cita como fonte; a lista de fontes
+da própria pergunta e o dicionário do conferidor (`fontes = {tela, conversa, mensagem, ficha, consulta}`) ficaram com os 5 de 07/12. Dispara
+menos hoje só porque o motor responde menos (17–18/12: 5 de 49 casos). Outros que usam: prova_pensa_confere e prova_ferramentas (a fonte "consulta").
+**A fazer (esboço antes de mexer):** o conserto dos sinais "estranho" e "repetiu"; reler as 14 regras do Estuda que valem.
