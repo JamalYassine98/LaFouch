@@ -168,6 +168,42 @@ tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memóri
 - **Fica para a vez dele (anotado, não feito):** a lição que o Estuda deixa `pendente` (área sem prova) não tem quem a mostre ao dono —
   "ela mostra e pergunta" (junto com a ideia do dono de 18/12: "cada robô pode me perguntar e a Stella também").
 
+## 8. AS 43 REGRAS: COMO SÃO FORMULADAS E OS CONFLITOS QUE AINDA HÁ (19/12 ~06:20; dono: "analise de novo as regras da Stella, e como elas são formuladas… se ainda existem conflitos") — só leitura
+### 8.1 De onde nasce uma regra (quatro portas no código; duas nunca usadas)
+| Quem escreve | Como | Quantas hoje | O que achei |
+|---|---|---|---|
+| **Os livros** (`conhecimentos/*.md` → `aprende.le_livros`) | uma sessão escreve as linhas à mão no `gera.py` (`FIXAS`), cada uma com a FONTE; a conta do mapa (04) é tirada do mapa a cada geração | 41 | o lugar é um só (o livro) e a fonte é dita — o melhor formulado. Mas são resumos de outros documentos (CLAUDE.md, COMO-SAO-OS-ROBOS), escritos em dias diferentes: repetem-se entre si |
+| **O Estuda** (`PERGUNTA_ESTUDO`) | um motor escreve "uma regra curta (no máximo 30 palavras), concreta", de UM caso, citando um trecho; 3 respostas concordam por palavra em comum; a parecida era juntada por outro motor (`JUNTA`) | 2 | nasce de um caso só e carrega o caso dentro; ao juntar, cresce (as duas que sobraram passam de 30 palavras) |
+| **O dono** ("Argus, aprende: …") | o texto dele, como veio (`ensina`, de='dono') | **0** | ele nunca ensinou regra por comando: ele ensina conversando |
+| **O professor** (`ensina`, de='professor') | a sessão escreve de um caso da fila, o dono aprova o texto | **0** | nunca usada |
+O único cuidado contra repetição ao guardar: `ensina` troca a regra de texto IDÊNTICO; o resto era o `parecida`/`JUNTA` do Estuda (§7).
+### 8.2 Os conflitos nas 43 (lidas uma a uma)
+**Repetidas entre os livros (a mesma coisa em duas linhas):**
+- "nunca diz que fez sem ter feito": 01 linha 11 e 01 linha 12 (no MESMO livro) — e de novo dentro da regra do Estuda ("Tela*").
+- "senhor para o dono": 01 linha 13 e 09 linha 10.
+- "os olhos são as ferramentas do Argus; a sessão é o Argus, uma só": 07 linha 8 e 09 linha 8.
+- o fato precisa de fonte, dito de três jeitos: 01 linha 5 (só com fonte) · linha 6 (não inventar causa) · linha 9 (consultar antes).
+**Regra que briga com o jeito de a memória funcionar:**
+- 01 linha 8: "o dono… repetiu: REPENSA e responde diferente — **nunca a mesma resposta**". A memória, por desenho, dá a mesma resposta pronta à
+  mesma pergunta. Foi esta linha, levada ao pé da letra, que gerou a regra torta do "Bom dia". (O "você não entendeu" é outra coisa: é reclamação.)
+**Regra com lista que ficou para trás:**
+- 01 linha 5 lista as fontes ("a tela, a conversa, a ficha, a conta da mensagem ou o que a consulta achou") e a linha 9 lista as consultas
+  ("memoria, casos, mudou_hoje, tela, botao"): as duas listas são cópia à mão do código de 07–08/12.
+**Regra que não é regra de conversar:**
+- Os livros 03, 04, 05 e parte do 09 (20 linhas do Argus: alinhamento 8/16/24, cores, "uma tela um título", as palavras ESBOÇO/APROVADO) são as
+  regras de FAZER o app (do CLAUDE.md, para as sessões). Vão ao motor do Argus na conversa quando uma palavra coincide (2 a 82 usos cada).
+**As 2 do Estuda que ficaram (reli as duas inteiras — eu as tinha chamado de "conteúdo próprio"):**
+- "Só afirmo que o dono pediu algo se a mensagem tiver verbo de pedido **e eu copiar o trecho**; 'Tela*' é correção de digitação, não pedido.
+  Toco só com ordem… nunca digo que fiz sem fazer; selo vem da conferência." — três ideias numa: a 1ª ensina o motor a COPIAR palavras para
+  passar no conferidor de fontes (nasceu de um alarme falso dele); a 3ª repete o livro 01 linha 12; só "'Tela*' é correção" é nova — e é
+  um jeito de LER a frase (saber de ficha/Intelecto), não um conselho.
+- "Pedido de abrir o Google Flow… Não recuse com frase pronta: diga que o Flow faz as animações e que a conta é a lafouch.eyewear…" — um caso
+  de um dia, com um dado dentro. A "frase pronta" é a resposta "Não ensino código…" (a `aposentada` de §7): o mesmo incidente de 18/12 07:35
+  — a memória escolheu para o DONO a ficha "ensinar-a-programar (… para cliente)". A raiz foi a ficha errada; a regra e a marca são os dois
+  remendos que ficaram dela. (NÃO conferi a conversa nem por que uma ficha "para cliente" chegou ao dono.)
+**Contradição direta entre duas regras:** não achei nenhuma.
+**A conferir com o dono (não sei):** 09 linha 7 "A MESA = o escritório do Argus (a Reunião)" — o mapa diz que a tela Reunião está superada.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
