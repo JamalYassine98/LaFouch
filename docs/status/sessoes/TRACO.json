@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a montagem de palavras entra no main para o teste com o dono na mesa (o ramo 'montagem')",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797695914.369067,
+   "r": "a montagem de palavras está no main e foi testada com o dono na mesa: a memória respondeu as gírias com o dicionário dela, sem motor (LEIA §9.15)"
+  },
   {
    "t": 1797693351.6599834,
    "r": "montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou"
@@ -43,23 +42,19 @@
   {
    "t": 1797687558.9160464,
    "r": "montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve"
-  },
-  {
-   "t": 1797685529.4147727,
-   "r": "juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve"
   }
  ],
  "leu": 1797695911.552015,
  "bateria": {
-  "C": 723781,
+  "C": 727639,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5452664,
-  "E": 27179,
-  "N": 22.9,
+  "G": 5616460,
+  "E": 27372,
+  "N": 22.7,
   "F": 9,
-  "passos": 478,
+  "passos": 484,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,8 +75,9 @@
    24,
    24,
    11,
-   7
+   7,
+   6
   ],
-  "em": 1797695469.099997
+  "em": 1797695914.4448981
  }
 }
