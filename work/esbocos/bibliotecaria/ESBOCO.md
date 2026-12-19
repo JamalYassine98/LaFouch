@@ -70,5 +70,16 @@ O plantão do PC se atualiza sozinho do `main` quando está parado; o estudo do 
 2. **Quem escolhe a ficha de cada detalhe** (parte 1): hoje o maior escolhe 1 entre 14 e o juiz confere ESSA escolha (medido: 280 de 300). Com ele dizendo os detalhes, a bibliotecária traz as poucas mais próximas de cada detalhe e ele escolhe ao MONTAR. Então o juiz da ficha, como está, fica sem o que conferir e passa a conferir no fim (a resposta) — precisa de lições novas e de escola (horas de placa). Ele aceita trocar o juiz medido por esse?
 3. **Sem teste simulado:** as provas que já existem (as `prova_*.py`) eu continuo rodando só como filtro de erro bobo antes de enviar (não como prova de que funciona) — pode?
 
+### O CATÁLOGO E O MENOR SÃO A MESMA COISA? (o dono desconfiou, 19/12 ~15:00; conferido no código)
+- São a MESMA PEÇA vista de dois lados, não duas funções repetidas: o "menor" é o leitor que mede o sentido (o motor); o "catálogo" é o índice que ele faz de cada ficha + a busca nele. Um não existe sem o outro.
+- Na CONVERSA o menor não faz mais NADA além do catálogo (`proximas`): desde 16/12 quem lê e escolhe é o maior.
+- O que sobrou do papel antigo dele (escolher a ficha sozinho) e ninguém usa na conversa: a RÉGUA DA DÚVIDA (`regua.json`, feita por `treina.duvida`) — o índice ainda só liga se ela existir (`modelo.ligado`), e só uma medida velha a lê (`treina.gerador`, `lado.py`). Sai na parte A, com backup.
+- O que NÃO é sobra: ele ainda ESTUDA (o motivo "intelecto" do ciclo → `treina.py aprende`): é a bibliotecária aprendendo a ler melhor com os jeitos que a conversa ensina. Fica, como a escola dela.
+- Conclusão: juntar os três (o menor, o catálogo, a arrumação) numa peça só — a bibliotecária da Stella — é o certo; o nome "menor" some.
+### As respostas do dono (19/12 ~15:00)
+1. Só envio ao `main` quando ele disser que vamos testar — "Sim".
+2. "Vamos primeiro terminar a melhoria da bibliotecária, depois vamos melhorar o juiz" — e: "a gente tá tratando o juiz como se fosse separado do Intelecto maior, e isso tá errado" (assunto da vez seguinte).
+3. As provas que já existem: "Não, sem testes, nós vamos testar juntos quando chegar o momento." → NÃO rodo nenhuma `prova_*.py`.
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
