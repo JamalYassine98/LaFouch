@@ -391,6 +391,14 @@ O caminho (lido em `aprende.pronta` → `aprende._intelecto_monta` → `maior.mo
 4. A nova CORRIGE ou CONTRADIZ a velha → decide-se qual vale: fica a certa, sai a errada; NUNCA as duas.
 **Onde eu errei em 19/12 (a tentativa 1 do "serve"):** pus no livro a regra 6 ("as peças têm de dizer o que foi pedido") e deixei as que mandam decidir pelo NOME da ficha (Conferência A, "COMO LER O NOME DA SITUAÇÃO", o passo 3). Era a regra 4 (contradiz) tratada como a 2 (entra separada): ficaram duas ordens contrárias e ele seguiu as velhas. E a regra 6 com a regra 5 do livro era a 3 (a mesma ideia com detalhe): devia ser UMA regra.
 
+### 9.7 O CATÁLOGO E A BIBLIOTECÁRIA SÃO UM SÓ (princípio do dono, 19/12 ~12:10: "a mesma que organiza é a mesma que traz, é o mais lógico")
+O que existe hoje (lido no código e nos planos — `planos/todos.md` "a biblioteca única", 17/12):
+- **Quem TRAZ — o catálogo** (`modelo.proximas`, o Intelecto menor): de cada ficha guarda a impressão do sentido (o centro dos jeitos + a descrição e as respostas) e traz as mais próximas da frase. Refaz-se sozinho quando a memória muda. NÃO usa o endereço.
+- **Quem ORGANIZA — "a Stella bibliotecária"** (fase 2 do plano da biblioteca, aprovada 17/12 12:27): feita só a arrumação de uma vez, pelo Claude de fora (6.053 fichas com categoria › grupo). A ficha que nasce do uso nasce SEM endereço; ela arrumar sozinha o que chega não foi construído.
+- São DUAS organizações paralelas: o endereço (etiqueta) e a impressão do sentido (catálogo). A busca só usa a segunda — o "portão do endereço" saiu em 17/12 14:10, quando o catálogo entrou.
+- O que o dia de hoje mostrou e liga as duas: a resposta depende do que CHEGA À MESA (o detalhe pode estar noutra ficha); e o detalhe novo precisa de um LUGAR para se pendurar ("o livro que cresce"). Trazer junto o que anda junto e guardar o novo no lugar certo são o MESMO saber.
+- NADA desenhado nem mexido.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
