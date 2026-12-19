@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | pausar o Estuda sozinho (dono: 'Pausa ele') | work/stella/central/plantao.py, work/stella/robos/argus/motor/plantao.py, work/stella/provas/prova_plantao.py |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 03:17 — TRACO: a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono
 - 19/12 03:14 — TRACO: esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)
 - 19/12 03:05 — TRACO: o teto do catálogo medido: a situação certa chega à mesa em 93,9% (ficha exata 80,7% + irmãs 13,2%); 3,9% das frases na ficha da outra língua
 - 19/12 02:57 — TRACO: medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 21:00 — TRACO: os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou
 - 18/12 20:55 — TRACO: a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)
 - 18/12 20:16 — TRACO: resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)
-- 18/12 20:10 — TRACO: entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

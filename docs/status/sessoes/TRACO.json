@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "pausar o Estuda sozinho (dono: 'Pausa ele')",
- "arquivos": [
-  "work/stella/central/plantao.py",
-  "work/stella/robos/argus/motor/plantao.py",
-  "work/stella/provas/prova_plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797661030.04998,
+   "r": "a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono"
+  },
   {
    "t": 1797660888.6526756,
    "r": "esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)"
@@ -42,28 +42,25 @@
   {
    "t": 1797635804.544445,
    "r": "resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)"
-  },
-  {
-   "t": 1797635455.4650214,
-   "r": "entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)"
   }
  ],
  "leu": 1797660934.64429,
  "bateria": {
-  "C": 173368,
+  "C": 181043,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 10371,
-  "E": 963,
-  "N": 522.2,
-  "F": 5,
-  "passos": 47,
+  "G": 24114,
+  "E": 1347,
+  "N": 373.4,
+  "F": 8,
+  "passos": 58,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   5
+   5,
+   11
   ],
-  "em": 1797660978.2781837
+  "em": 1797661030.0619857
  }
 }
