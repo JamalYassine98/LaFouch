@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos saem, 13 ficam | work/esbocos/colheita-fila-de-entrada/le_estranhos.py |
 
 ## Fila
 
