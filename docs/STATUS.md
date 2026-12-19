@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | memória: uma frase de hoje pela montagem, o formulário inteiro (só leitura) | work/esbocos/colheita-fila-de-entrada/ve_montagem.py |
 
 ## Fila
 

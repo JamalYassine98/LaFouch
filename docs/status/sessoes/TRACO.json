@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "memória: uma frase de hoje pela montagem, o formulário inteiro (só leitura)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/ve_montagem.py"
+ ],
  "ultimas": [
   {
    "t": 1797682493.4643579,
@@ -44,17 +46,17 @@
    "r": "app v742 no Teste: a faixa TESTE abre a Mesa sempre (o Hosting tem a v742, conferido; a conferência do robô falhou por ler cedo demais); só filtro no navegador — falta o celular do dono"
   }
  ],
- "leu": 1797682455.3122122,
+ "leu": 1797682907.453414,
  "bateria": {
-  "C": 301211,
+  "C": 304921,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 400946,
-  "E": 6050,
-  "N": 102.8,
+  "G": 419613,
+  "E": 6236,
+  "N": 99.7,
   "F": 5,
-  "passos": 163,
+  "passos": 166,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +65,6 @@
    3,
    3
   ],
-  "em": 1797682493.4894538
+  "em": 1797682908.180644
  }
 }
