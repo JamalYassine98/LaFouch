@@ -403,3 +403,9 @@ NÃO está ligado. Perguntar ao dono se essa diferença é aceitável ANTES de l
 - O estúdio ficou um pouco mais lento com a conferência da língua (uma passada a mais no processador) — não medido.
 - A faixa de estudo do PC ainda usa o modelo de pensar do PC? (pergunta sem resposta).
     · FEITO (14/12 tarde, "Excelente faça tudo"): 1 a tela ao vivo do jeito aprovado (app v715 + regras do vídeo publicados; o APK novo só quando o dono pedir) · 2 F4 pontuação (pontuacao.jsonl) · 3 G3 (o veredito ensina a escada; a voz no placar único; falta a situação 'reclama da voz' para o treino). A SEGUIR: o treino do intelecto (teste 2, professor, destilação com nomes/antônimos/pontuação) → tirar a ponte do F3 → os testes do dono.
+
+O ESTUDO DA MEMÓRIA TEM UM LUGAR SÓ (dono 19/12 ~05:00): work/stella/memoria/LEIA.md — "de agora em diante você vai guardar NO MESMO local,
+atualizar o seu estudo ali mesmo, quando você muda algo, você atualiza ali, do mesmo jeito que atualiza o circuito. Assim não preciso ficar
+pedindo tantas vezes." Mudou a memória, o jeito de o Intelecto usá-la, ou mediu algo → atualizar o LEIA no MESMO commit. O dono recusou as
+4 propostas dos sinais do Estuda ("são todas emendo, de um problema maior, se a memória funcionasse da forma correta desde um princípio,
+não seria necessário… mais regras que podem gerar ainda mais conflitos"): estudar a memória por dentro ANTES de propor qualquer coisa.
