@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | memória: estudar só a montagem da resposta (só leitura) | work/stella/memoria/LEIA.md |
 
 ## Fila
 

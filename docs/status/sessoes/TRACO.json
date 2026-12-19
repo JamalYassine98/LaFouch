@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "memória: estudar só a montagem da resposta (só leitura)",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797680586.8885496,
@@ -44,17 +46,17 @@
    "r": "o fluxograma da memória como ela está hoje, com os 10 conflitos (work/stella/memoria/fluxograma.png + fluxograma_gera.py), ao lado do LEIA"
   }
  ],
- "leu": 1797682150.091199,
+ "leu": 1797682455.3122122,
  "bateria": {
-  "C": 241350,
+  "C": 292418,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 100767,
-  "E": 3057,
-  "N": 203.4,
+  "G": 383131,
+  "E": 5611,
+  "N": 110.8,
   "F": 6,
-  "passos": 95,
+  "passos": 160,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +64,6 @@
    14,
    3
   ],
-  "em": 1797680586.9085364
+  "em": 1797682456.029216
  }
 }
