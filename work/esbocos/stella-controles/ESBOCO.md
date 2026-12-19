@@ -4,9 +4,9 @@
 "Iniciar/pausar/cancelar estudo" — "Tem o botão para iniciar. E ao iniciar, ele vira o botão pausa/resumir — e o botão de cancelar."
 "Iniciar o estudo" = a escola estudar o que espera na FOLHA. O lugar: o botão redondo ao lado do título, a janela de baixo ("Isso").
 
-**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (71 linhas; 3 arquivos). As fotos:
+**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (78 linhas; 3 arquivos). As fotos:
 `fotos.py` monta as duas cópias (hoje e hoje + a mudança) com o `build.js` do app e fotografa no aparelho do dono, escuro, letra 1×.
-- `1-central-hoje-x-proposta.jpg` · `2-o-estudo-nos-tres-momentos.jpg` · `3-quando-nao-da-para-iniciar.jpg`
+- `1-central-hoje-x-proposta.jpg` · `2-o-estudo-nos-tres-momentos.jpg` · `3-quando-nao-da-ou-espera.jpg` · `4-cancelar-A-ou-B.jpg`
 
 ## O que muda na tela
 1. **Central Stella:** um botão redondo (a família `.ic`, o ícone de ferramenta que o app já tem) ao lado do título. Abre a janela.
@@ -22,6 +22,24 @@
      memória. O que espera na folha continua lá."
    - Não dá para iniciar: o PC desligado ("O estudo espera por ele.") ou nada na folha — o botão fica apagado.
 
+## O estudo das regras dos designers (dono 19/12: "estudar os grandes designers… janela, espaçamento e design do botão")
+Lidas as diretrizes da Apple (Human Interface Guidelines: toggles, sheets, layout, buttons) e a página das janelas de baixo do Material
+(Google). As do Material sobre o interruptor e os espaços não abriram: nenhum número delas foi usado.
+- O que o esboço já cumpria: o interruptor numa linha (o nome à esquerda, ele à direita) · o estado não só pela cor (a bolinha muda de lado) ·
+  a janela para uma tarefa simples, que fecha arrastando ou tocando fora · toda área de toque ≥ 44 × 44 · um só botão de destaque, e ele não
+  destrói · o texto do botão começa com verbo.
+- O que mudou por causa do estudo:
+  1. **"Pausar" e "Cancelar estudo" com a mesma altura** (52): o preferido se marca pelo estilo, não pelo tamanho.
+  2. **Quem espera diz que espera:** tocou "Iniciar" → o botão diz "Iniciando…" até o PC confirmar ("Pausando…", "Continuando…",
+     "Cancelando…"); o interruptor fica apagado enquanto o PC não confirma. A tela só muda de estado quando o PC confirma.
+  3. **Uma linha fina** separa os dois interruptores do bloco do Estudo (16 acima, 16 abaixo).
+- O que fica para o dono escolher — **a confirmação do cancelar** (`4-cancelar-A-ou-B.jpg`): A = a peça de sempre do app, outra janela por
+  cima · B = a regra da Apple ("uma janela de cada vez"), a pergunta dentro da mesma janela. Escolher B só aqui deixaria esta tela diferente
+  do resto do app; mudar a peça para todos é outro trabalho.
+- A Apple não dá medidas de margem nem de espaço para o celular (manda seguir as do sistema): os espaços continuam os da regra do projeto.
+- Fontes: developer.apple.com/design/human-interface-guidelines/ (toggles · sheets · layout · buttons) ·
+  github.com/material-components/material-components-android (docs/components/BottomSheet.md).
+
 ## As diferenças Hoje × Proposta na tela (medidas nas fotos)
 - O botão novo, à direita do título.
 - **O título e tudo abaixo dele descem 17 px.** Motivo: a linha do título passa a ter a altura do botão (44 px), como em toda tela do app com
@@ -30,7 +48,7 @@
 ## Como fazer (o jeito natural — regra 12)
 - `src/89-notificacoes.js`, `renderCentral`: o botão entra no cabeçalho que já existe.
 - `src/familias/stella-agora.js`: a janela é da família da Stella — `stCtl` (o estado, em `S.stella.ctl`), `stChave` (o interruptor com as classes que já
-  existem: `.swrow .sw`), `stCtlHtml`, e as ações `stCtl · stEstuda · stCancela`.
+  existem: `.swrow .sw`), `stCtlHtml`, e as ações `stCtl · stEstuda · stCancela` (e `stCancelaSim · stCancelaNao`, só se o dono escolher a confirmação B).
 - `www/style.css`: uma linha (`.stCtl`), só os espaços 8 / 16 / 24.
 - Nada novo de família: `lfJanela`, `lfConfirma`, `.ic`, `.swrow`/`.sw`, `.go`, `.mini`, `.hint` já existem.
 

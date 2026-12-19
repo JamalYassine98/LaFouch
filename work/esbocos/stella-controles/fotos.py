@@ -35,4 +35,7 @@ hoje = esboco._monta('/tmp/stctl_hoje', BASE); prop = esboco._monta('/tmp/stctl_
 B = '[data-act="stCtl"]'
 roda('hoje', hoje, 8871, [('1-central', est(), [])])
 roda('prop', prop, 8872, [('1-central', est(), []), ('2-parado', est(), [B]), ('3-estudando', est(estudo='estudando', feitas=5, total=12), [B]), ('4-pausado', est(estudo='pausado', feitas=5, total=12, anim=False), [B]),
-                          ('5-pc-desligado', est(pc=False), [B]), ('6-cancelar', est(estudo='estudando', feitas=5, total=12), [B, '[data-act="stCancela"]']), ('7-nada-na-folha', est(folha=0), [B])])
+                          ('5-pc-desligado', est(pc=False), [B]), ('6-cancelar', est(estudo='estudando', feitas=5, total=12), [B, '[data-act="stCancela"]']), ('7-nada-na-folha', est(folha=0), [B]),
+                          ('8-iniciando', est(pede='iniciar'), [B]), ('9-ligando-as-vozes', est(pede='voz'), [B])])
+# a ALTERNATIVA da confirmação (uma janela de cada vez: a pergunta dentro da mesma janela) — só para o dono escolher vendo
+roda('alt', prop, 8873, [('6-cancelar-na-mesma-janela', est(estudo='estudando', feitas=5, total=12, confirma=True), [B])])
