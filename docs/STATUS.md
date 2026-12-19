@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a ficha do robô, parte B (ramo ficha-do-robo, fora do main): ela traz a ficha completa com as ferramentas; o Intelecto determina a ferramenta | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json |
 
 ## Fila
 

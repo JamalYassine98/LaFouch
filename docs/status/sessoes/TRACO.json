@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a ficha do robô, parte B (ramo ficha-do-robo, fora do main): ela traz a ficha completa com as ferramentas; o Intelecto determina a ferramenta",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/escola/intelecto/base/montar-frase/03-quem-fala.json"
+ ],
  "ultimas": [
   {
    "t": 1797700560.3295336,
@@ -44,17 +50,17 @@
    "r": "a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)"
   }
  ],
- "leu": 1797700541.9207783,
+ "leu": 1797700741.304281,
  "bateria": {
-  "C": 289354,
+  "C": 298807,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 173479,
-  "E": 4259,
-  "N": 279.2,
+  "G": 200385,
+  "E": 4732,
+  "N": 251.3,
   "F": 9,
-  "passos": 161,
+  "passos": 167,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +69,6 @@
    8,
    8
   ],
-  "em": 1797700560.3752637
+  "em": 1797700822.9220886
  }
 }
