@@ -73,6 +73,38 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
 7. **A lógica do conferidor de fontes está viva e em conflito** com a pergunta ao motor (os blocos novos que ele não conhece) —
    work/esbocos/sinais-do-estuda/ESBOCO.md e colheita-fila-de-entrada/ESBOCO.md (as 4 propostas de lá o dono recusou: "são todas emendo").
 
+## 5b. OS 4 ACHADOS PRINCIPAIS, ANALISADOS (19/12 ~05:30; dono: "provavelmente tem regra obsoleta e jeito de entender que nem se usa mais") — lido e medido, nada mexido
+**A · As 55 regras valendo, lidas uma a uma (com os usos de cada uma):**
+- **O Estuda reescreveu o que os livros já diziam.** Das 14 regras dele, 5 são "se o dono repete… responda diferente" (o livro já tem: "O dono
+  disse 'você não entendeu' ou repetiu: REPENSA", 132 usos) e 5 são "fato/tela/versão só com fonte" (o livro já tem: "Os FATOS só com
+  fonte", 117 usos). Sobram 4 de conteúdo próprio (o Google Flow, o saldo do Ultra, "Tela*" é correção, o caminho de Vendas).
+- **Regra com dado que envelhece:** "Quantas telas aprovadas tem o mapa: 62" (livro; os motores já disseram 59, 60 e 62 em dias diferentes) ·
+  "não prometa chamar a ESBOCO" (o nome virou TRACO) · "Os FATOS só com fonte: a tela, a conversa, a ficha, a conta, a consulta" (a mesma
+  lista de 5 fontes de 07/12 que ficou para trás no conferidor) · "A certeza é dita… e o caso vira estudo" (de antes do juiz).
+- **7 regras dos livros nunca foram usadas** (0 usos: os nomes dos robôs, quem é Obra/Vitrine/Cofre, a Fênix, as cores, "uma tela, um título").
+- **19 regras `pendente` são resto de duas lógicas que SAÍRAM:** 14 "a sessão ensina" (08–13/12: notas técnicas de Firebase, Cloud Run,
+  eSpeak — nenhum código hoje cria lição pendente de sessão) e 5 "o Argus rascunha a lição do próprio erro" (tirada em 18/12).
+  **CONFLITO VIVO:** o `aprende.decide` ainda atende — se o dono começar a frase com "aprovo"/"aprova"/"recusa", ele APROVA (passa a valer)
+  ou apaga a pendente mais nova do Argus, um resto de 18/12 ("Quando o dono pedir algo que eu não sei fazer agora (ex.: abrir o Google Flow)…").
+- **27 `aprimorada`:** versões velhas das mesmas duas regras acima.
+**B · Os jeitos de entender POR PALAVRA, um por um — o que ainda roda:**
+| O jeito | Para quê | Roda hoje? (PC, o dono) |
+|---|---|---|
+| `_achados` (o nome da ficha inteiro na frase) | a reserva do Intelecto | só nas 3.274 fichas de "trabalho" (o maior não as lê) e na nuvem sem o PC |
+| `_escolhe` (palavras em comum) | quais regras vão ao motor | SIM, em toda pergunta ao motor — o ramo "do assunto" nunca dispara (o assunto das regras dos livros é o nome do livro: "o jeito de pensar") e o ramo "do dono" está vazio (0 lições do dono): sobra só a palavra em comum |
+| `exemplos` (casos parecidos com veredito) | exemplos para o motor | QUASE NUNCA: só 12 dos 505 casos têm veredito |
+| `fatos` · `fato` · o comando "fato: x = y" | os fatos da loja | NUNCA foi usado: 0 fichas com fato |
+| `julga` (as listas BOM/RUIM) | o veredito, quando o Intelecto não lê | raro — e é a que erra ("Argus, tudo certo?" tem "certo") |
+| `decide` | aprovar a lição pendente | obsoleto e com conflito (acima) |
+| `aprende_do_uso` | o elogio vira resposta pronta | 1 lição em toda a memória |
+| `sem_fonte` · "repetiu" · `NAO_SEI` · `parecida` | os sinais e o juntar do Estuda | SIM — de onde vieram os alarmes falsos |
+**C · A reação do dono (§4):** 12 vereditos em 505 casos (7 bom, 5 ruim; 7 deles num dia só, 14/12, de teste). As SEIS consequências do
+veredito no código (o jeito novo, a resposta que agradou, desaprender, o "parece mas não é", ensinar a escada, a ferramenta que resolveu)
+quase não têm o que as dispare: "parece mas não é" em 5 fichas, 1 resposta aprendida do uso. O dono não julga: ele CONTINUA, REPETE ou
+REFORMULA — e para isso a memória não tem entrada nenhuma (o "repetiu" do Estuda foi a tentativa de adivinhar isso pelo texto).
+**D · O contador de uso das respostas prontas parece não contar:** 9 de 97.790 com uso, com a Memória respondendo 38 de 49 só em dois dias
+(o contador guarda por (ofício, texto) — a conferir se a resposta colhida tem essa chave). As listas que dependem dele (`paradas`) não dizem nada.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
