@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "app v745: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho não chegava à nuvem",
- "arquivos": [
-  "src/97-reuniao-teste.js",
-  "src/nucleo/teste-ao-vivo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797677411.7540019,
+   "r": "app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista"
+  },
   {
    "t": 1797676437.0221636,
    "r": "o conserto da mesa: o Argus não entrava na sala desde 18/12 13:44 (dois arquivos ao_vivo); renomeado o da escola + a trava na prova_estuda; no PC 'vigia: entrou na sala' às 07:32"
@@ -41,23 +42,19 @@
   {
    "t": 1797668525.9116447,
    "r": "o estudo da memória, parte 2 (só leitura, LEIA §7): as 14 regras do Estuda lidas — 3 gêmeas tortas, 3 com caso preso, 5 redizem o livro, 3 próprias; a história (aposentada/aprimorada) fica"
-  },
-  {
-   "t": 1797666992.7715878,
-   "r": "a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182"
   }
  ],
  "leu": 1797677087.0281048,
  "bateria": {
-  "C": 752059,
+  "C": 757344,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 8427083,
-  "E": 29898,
-  "N": 16.8,
+  "G": 8547627,
+  "E": 30162,
+  "N": 16.7,
   "F": 8,
-  "passos": 574,
+  "passos": 578,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,8 +78,9 @@
    25,
    19,
    7,
-   10
+   10,
+   4
   ],
-  "em": 1797677171.956248
+  "em": 1797677411.8572795
  }
 }
