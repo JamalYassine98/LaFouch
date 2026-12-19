@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a bibliotecária, o resto: endereço ao que nasce do uso · guardar o saber novo (as 4 regras) · arrumar as estantes — no ramo à parte",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797691384.2103817,
+   "r": "bibliotecária montada inteira no ramo 'bibliotecaria' e reanalisada (LEIA §9.11–9.12 no ramo) — nada testado; o main não mudou"
+  },
   {
    "t": 1797690964.0434916,
    "r": "bibliotecária, parte A montada no ramo 'bibliotecaria' (o main não mudou; não testada — o dono testa junto)"
@@ -42,23 +42,19 @@
   {
    "t": 1797684921.9861588,
    "r": "montagem: tentativas 2 e 3 do 'serve' medidas (só leitura) — não resolveram; nada do que vale foi mexido"
-  },
-  {
-   "t": 1797684249.322099,
-   "r": "montagem: tentativa 1 do critério do 'serve' medida (só leitura) — não resolveu; nada do que vale foi mexido"
   }
  ],
  "leu": 1797691071.12484,
  "bateria": {
-  "C": 608590,
+  "C": 658187,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 3288717,
-  "E": 21419,
-  "N": 29.0,
-  "F": 8,
-  "passos": 390,
+  "G": 3837794,
+  "E": 23899,
+  "N": 26.0,
+  "F": 9,
+  "passos": 414,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +72,9 @@
    10,
    19,
    5,
+   24,
    24
   ],
-  "em": 1797691071.6679013
+  "em": 1797691384.2833283
  }
 }
