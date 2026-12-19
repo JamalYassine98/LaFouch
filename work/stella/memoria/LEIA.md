@@ -472,6 +472,13 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 **Contra o fluxograma:** "ela guarda (as 4 regras)" ✔ · "entra na biblioteca e no índice" ✔ · "ela arruma: dá endereço ao que nasce do uso; o dono vê antes de mexer em estante" ✔ · "o índice dela (um só)" ✔ · "ela traz por detalhe" ✗ (adiado) · "o juiz confere a resposta" ✗ (não é dela).
 **Onde está:** o ramo `bibliotecaria`. O `main` não mudou.
 
+### 9.13 A BIBLIOTECÁRIA NO AR — O TESTE COM O DONO NA MESA (19/12 11:53–12:02 do PC; commit 9cb7619c3 no `main`; cópia: `backup-2026-12-19-antes-bibliotecaria`)
+- O dono disse "Sim"; o ramo entrou no `main`; o PC se atualizou sozinho (11:53) e religou sem erro no registro; o Argus voltou à mesa sozinho.
+- **O índice foi gravado de novo com a estante:** `gavetas-pt.npz` com `categoria` e `grupo` — 4.610 fichas, 4.602 com estante.
+- **O dono conversou 7 frases; todas respondidas.** O registro diz "a bibliotecária trouxe 28 em 0,06 s" (era "o catálogo trouxe"). 4 pela memória, 3 subiram (Haiku; o Groq sem cota). Nenhum erro no registro.
+- **O comportamento é o de antes, como esperado** — inclusive o defeito conhecido: "me dizer algumas gírias que você conhece" → a ficha `robo-entende-girias` → "Senhor, se eu errar, me corrija." / "Senhor, fale do seu jeito." / "A gíria não me assusta." (ele entende — "quer saber quais gírias e abreviações ele conhece" — e escolhe uma frase pronta do tema). A que subiu respondeu: "conheço algumas, como rolê, saca, mano e treta".
+- VISTO: ela liga, traz e o índice novo abre. NÃO visto ainda: ela dar estante a uma ficha nova (não nasceu nenhuma), ela guardar uma regra (a folha não rodou), as `estantes()`.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
