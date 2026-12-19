@@ -399,6 +399,33 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 - O que o dia de hoje mostrou e liga as duas: a resposta depende do que CHEGA À MESA (o detalhe pode estar noutra ficha); e o detalhe novo precisa de um LUGAR para se pendurar ("o livro que cresce"). Trazer junto o que anda junto e guardar o novo no lugar certo são o MESMO saber.
 - NADA desenhado nem mexido.
 
+### 9.8 A BIBLIOTECÁRIA + O CATÁLOGO: O QUE EXISTE, PEÇA POR PEÇA (19/12 ~12:40, só leitura; dono: "a bibliotecária vai ser melhorada com o catálogo… sem emendos, sem funções duplicadas, devidamente ligado e vamos testar, primeiro estude")
+**A. Quem TRAZ (o catálogo) — funciona, sozinho**
+- Onde: `cerebro/intelecto/modelo.py` (`ligado` · `proximas` · `notas`) + `escola/treina.py` (`gavetas` · `todas_gavetas` · `refaz_gavetas`) + `cerebro/ciclo.py` (`_catalogo`: a memória mudou → relê só a ficha que mudou).
+- O que guarda de cada ficha: o CENTRO (a média dos jeitos de dizer dela) e o CONTEXTO (a descrição + 2 respostas). A nota de uma ficha para uma frase = 0,7 · centro + 0,3 · contexto. Filtra por quem responde (ofício) e para quem fala. Traz 28, a leitura fica com 14.
+- Lê a memória por UM lugar: `escola/medir.da_memoria` (cada ficha → ofício, para, língua, **categoria, grupo**, situação, jeitos, respostas). Ou seja: o catálogo RECEBE o endereço de cada ficha e não faz nada com ele.
+**B. Quem ORGANIZA (a bibliotecária) — feito só o começo**
+- O endereço mora na ficha: `categoria` › `grupo` (`aprende.DA_COLHEITA`; chega pela colheita, `aprende.colhe`).
+- Medido hoje na memória do PC: 9.279 fichas · **9.271 com endereço, todas da colheita** · 13 categorias, 205 grupos (em média 45 fichas por grupo; o maior 311, o menor 1) · **8 sem endereço: as do dono e dos livros** ("Bom dia", "as regras da loja", "o vocabulário do dono", "o que cada botão faz"…).
+- Quem pôs os endereços: o Claude, de fora, uma vez (17/12). Não há função que dê endereço a uma ficha.
+- Quem USA o endereço na conversa: NINGUÉM. `grupo` não é lido por nenhum passo; `categoria` só serve para tirar o "trabalho" da mesa do Intelecto (`_le_o_maior`, `_so_faz`). A busca pelo endereço (`_pelo_endereco`) saiu em 17/12 14:10.
+**C. Onde o saber NOVO é pendurado hoje (três portas, nenhuma passa pela organização)**
+- Resposta nova (`aprende.ensina_pronta`; é por aqui que a resposta que agradou entra — `aprende_do_uso`): vai para a ficha que o Intelecto leu; se não há, para a que as PALAVRAS da pergunta acham; se não há, **a própria pergunta vira uma ficha nova** — sem endereço, sem descrição.
+- Jeito novo de dizer (`aprende.ensina_gaveta`): só em ficha que já existe.
+- Ficha nova (`aprende.ficha`): nasce "de todos, fixa", sem categoria nem grupo.
+- Ela entra no catálogo (ele relê o que mudou), mas com um jeito só e sem contexto — fica mal desenhada para quem busca.
+**D. O que já foi medido para "ela aprender a arrumar"**
+- `escola/treina.gerador` (15/12): o Intelecto lê uma frase nunca vista e preenche a ficha dela (os pedaços, a CATEGORIA de cada um, sobre o quê). É a peça do "etiquetar" — medida, nunca ligada. Os números não reli.
+**E. Como as duas se desencontram (os fatos, sem proposta)**
+1. O catálogo mede a frase contra cada ficha SOZINHA; não sabe quais fichas andam juntas (o grupo sabe, e não é consultado). Por isso a mesa traz 14 parecidas com a FRASE, e não "a ficha e as vizinhas que a completam".
+2. A ficha "robo-entende-girias" mora em `sobre o robo › ouvir, entender e falar`. Se existisse a ficha do significado de uma gíria, o grupo é que diria que as duas são da mesma estante.
+3. O que nasce do uso entra para quem busca e fica de fora de quem organiza — o contrário do "livro que cresce".
+4. As 8 fichas do dono — as mais importantes — são as únicas sem endereço.
+**F. O que NÃO sei**
+- Os números do `gerador` (se o Intelecto etiqueta bem a categoria; o grupo nunca foi medido).
+- Se os 205 grupos servem como "estante" para trazer vizinhas (grupos de 311 fichas são grandes demais para pôr na mesa).
+- Como o catálogo se comportaria olhando o grupo junto (nunca medido).
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
