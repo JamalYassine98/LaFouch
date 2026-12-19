@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "circuito atualizado com a folha e a escola antes da memória",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797662050.4015872,
+   "r": "circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado"
+  },
   {
    "t": 1797661819.093384,
    "r": "fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido"
@@ -41,30 +42,27 @@
   {
    "t": 1797638428.0368528,
    "r": "os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou"
-  },
-  {
-   "t": 1797638145.3182354,
-   "r": "a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)"
   }
  ],
  "leu": 1797661983.5722106,
  "bateria": {
-  "C": 209134,
+  "C": 226985,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 87911,
-  "E": 2752,
-  "N": 182.8,
-  "F": 6,
-  "passos": 91,
+  "G": 124572,
+  "E": 3644,
+  "N": 138.0,
+  "F": 7,
+  "passos": 102,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    5,
    11,
-   3
+   3,
+   10
   ],
-  "em": 1797661984.2425008
+  "em": 1797662050.426649
  }
 }
