@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | o estudo da memória, parte 3 (só leitura): as 43 regras, como são formuladas e se há conflito | work/stella/memoria/LEIA.md |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 06:00 — TRACO: o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)
 - 19/12 05:41 — TRACO: a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado
 - 19/12 05:22 — TRACO: o estudo da memória, parte 2 (só leitura, LEIA §7): as 14 regras do Estuda lidas — 3 gêmeas tortas, 3 com caso preso, 5 redizem o livro, 3 próprias; a história (aposentada/aprimorada) fica
 - 19/12 04:56 — TRACO: a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 04:18 — TRACO: o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos recusados (cópia antes), 13 ficam; a fila 339 → 77; a lógica que os cria está viva e em conflito (ESBOCO)
 - 19/12 03:58 — TRACO: a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita
 - 19/12 03:50 — TRACO: a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC
-- 19/12 03:40 — TRACO: a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

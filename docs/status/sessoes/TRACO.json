@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o estudo da memória, parte 3 (só leitura): as 43 regras, como são formuladas e se há conflito",
- "arquivos": [
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797670803.442085,
+   "r": "o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)"
+  },
   {
    "t": 1797669669.9887555,
    "r": "a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado"
@@ -40,23 +42,19 @@
   {
    "t": 1797663057.849301,
    "r": "a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC"
-  },
-  {
-   "t": 1797662417.5388844,
-   "r": "a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75"
   }
  ],
  "leu": 1797670740.7001395,
  "bateria": {
-  "C": 506424,
+  "C": 515602,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 2905198,
-  "E": 17616,
-  "N": 28.6,
+  "G": 2977054,
+  "E": 18075,
+  "N": 27.8,
   "F": 7,
-  "passos": 348,
+  "passos": 352,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    0,
    10,
    0,
-   10
+   10,
+   4
   ],
-  "em": 1797670741.301214
+  "em": 1797670803.4948068
  }
 }
