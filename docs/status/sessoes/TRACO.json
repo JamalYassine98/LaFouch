@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a memória, parte 2: apagar as 12 regras repetidas/tortas do Estuda e as 35 que já não valem; o que deixa de valer é apagado, não marcado",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/provas/prova_aprende.py",
-  "work/stella/provas/prova_estudo.py",
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797669669.9887555,
+   "r": "a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado"
+  },
   {
    "t": 1797668525.9116447,
    "r": "o estudo da memória, parte 2 (só leitura, LEIA §7): as 14 regras do Estuda lidas — 3 gêmeas tortas, 3 com caso preso, 5 redizem o livro, 3 próprias; a história (aposentada/aprimorada) fica"
@@ -44,23 +42,19 @@
   {
    "t": 1797662417.5388844,
    "r": "a folha, parte 1: a regra do Estuda espera na folha (item em 'folha' com o novo); estudo.entra guarda o caminho de entrar; prova_estudo 75/75"
-  },
-  {
-   "t": 1797662050.4015872,
-   "r": "circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado"
   }
  ],
  "leu": 1797669392.6048684,
  "bateria": {
-  "C": 475687,
+  "C": 485662,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 2311291,
-  "E": 16079,
-  "N": 31.3,
-  "F": 6,
-  "passos": 313,
+  "G": 2475316,
+  "E": 16578,
+  "N": 30.3,
+  "F": 7,
+  "passos": 323,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +70,9 @@
    4,
    0,
    10,
-   0
+   0,
+   10
   ],
-  "em": 1797669393.2373803
+  "em": 1797669670.0435824
  }
 }
