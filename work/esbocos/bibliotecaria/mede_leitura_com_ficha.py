@@ -7,7 +7,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   python3 mede_leitura_com_ficha.py [quantas frases, do fim para trás: 28]
 import json, os
 sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, bibliotecaria
-from intelecto import maior, juiz
+from intelecto import maior
 n = int(sys.argv[1]) if len(sys.argv) > 1 else 28
 arq = os.path.join(casa.pc_central('memoria'), 'argus.jsonl')   # só lido
 L = sorted((json.loads(l) for l in open(arq, encoding='utf-8') if l.strip()), key=lambda x: x.get('em', ''))
@@ -25,7 +25,7 @@ for frase, caso in D:
     corpo = maior.na_mesa(quem) + 'CONVERSA:\ncliente: ' + frase + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (k + 1, a, b) for k, (a, b) in enumerate(cands))
     f, seg, _n, _t = maior.usa(maior.PORTA)(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     m = str(f.get('mais_proxima') or ''); c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
-    j = juiz.nota(e, c and c[0]); nome = cands[int(m) - 1][0] if m.isdigit() else '?'; cz = c[0] if c else None
+    j = maior.duvida_nota(e, c and c[0]); nome = cands[int(m) - 1][0] if m.isdigit() else '?'; cz = c[0] if c else None
     igual = 'IGUAL' if verdade and nome == verdade else ('OUTRA' if verdade else 'sem ficha no caso')
     print('   agora: %-46s bate: %-3s · a certeza: %s · o juiz de antes: %s · %.1f s · %s\n' % (nome[:46], f.get('bate'), ('%.2f' % cz) if cz is not None else '?', ('%.2f' % j[0]) if j else '?', seg, igual))
     T.append((cz, f.get('bate'), igual, j and j[0]))

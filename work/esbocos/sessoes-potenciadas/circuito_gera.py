@@ -2,7 +2,7 @@
 # 19/12/2026 noite (dono: "Aprovado, atualiza o circuito" — "o juiz e o intelecto são um só… a certeza, dúvida e julgamento provêm do intelecto" ·
 # "se eles virarem um só: o juiz aprende junto com o intelecto" · a analogia: a consciência, "verificar os fatos primeiro antes do próprio achismo"):
 # a faixa de baixo diz INTELECTO · lê → INTELECTO · confere → INTELECTO · monta — a caixa "o juiz confere" deixa de existir como peça. Tracejado
-# o "confere": aprovado e a fazer (hoje a nota ainda vem da camada à parte). A bibliotecária traz também A FICHA DO ROBÔ que fala (no ar desde
+# o "confere": cheio desde a noite de 19/12 — o juiz.py saiu, a dúvida mora no Intelecto (maior.py). A fazer: ele aprender com o uso, pela folha e pela escola. A bibliotecária traz também A FICHA DO ROBÔ que fala (no ar desde
 # 19/12 14:55: a leitura e a montagem a recebem). O desenho da ideia: work/esbocos/juiz-por-dentro/intelecto-um-so.png.
 # Fontes de cada ligação: work/stella/robos/COMO-SAO-OS-ROBOS.md · docs/APP-MAPA.md §3 "Comunicação entre os robôs" e "Argus na colmeia"
 # · work/stella/central/lugar.py (onde o robô trabalha) · ponte_stella.py / vigia.py / plantao.py · work/stella/cerebro/escada.py
@@ -333,7 +333,7 @@ chip(cx(0), YB, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',),
 # ordem em que a frase passa — o MENOR aponta (o catálogo da memória: as fichas mais próximas, na hora) e o MAIOR lê uma vez e escolhe (ou diz
 # "nenhuma serve": a escada). O menor funciona (cheio); o maior ainda só na conversa do dono, no PC (tracejado).
 chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · lê', ('sabendo quem fala: "o que eu acho"',), 13, tracejado=True)   # 19/12: hoje ele escolhe 1 ficha entre 14, só com a última frase
-chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · confere', ('os fatos sustentam? a dúvida é dele',), 13, tracejado=True)   # 19/12 (dono: "o juiz e o intelecto são um só"): aprovado; hoje a nota ainda vem da camada à parte (cerebro/intelecto/juiz.py)
+chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · confere', ('os fatos sustentam? a dúvida é dele',), 13)   # 19/12 (dono: "o juiz e o intelecto são um só"): UM SÓ no código desde 19/12 noite — a dúvida mora no próprio Intelecto (maior.duvida_nota); a peça à parte (juiz.py) saiu
 chip(cx(3), YB, CW, 56, ROXO, 'INTELECTO · monta com palavras', ('a mesa + a ficha do robô · a aula 03',), 12, tracejado=True)   # 19/12: no ar na conversa do dono, no PC (como o maior)   # 18/12: no PC, na conversa do dono (como o maior)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
