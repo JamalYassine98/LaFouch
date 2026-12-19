@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | juntar ao main: a escola lê como a conversa; pôr a escola do juiz para reler com a ficha (dono: 'Sim, pode') | work/stella/escola/juiz.py |
+| TRACO | a dúvida é do Intelecto: sai a nota treinada à parte (dono: 'junta sem medo, confia em mim') | work/stella/cerebro/intelecto/maior.py, work/stella/escola/duvida.py, work/stella/provas/prova_aprende.py |
 
 ## Fila
 
@@ -404,6 +404,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 16:49 — TRACO: o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23
 - 19/12 15:29 — TRACO: a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21
 - 19/12 15:18 — TRACO: o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main
 - 19/12 15:14 — TRACO: fluxograma do Intelecto um só (só desenho)
@@ -413,7 +414,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 14:16 — TRACO: fluxograma da ficha do robô na lógica original (só desenho)
 - 19/12 14:12 — TRACO: fluxograma da ficha do robô atualizado: a estante de livros e a caixa de ferramentas (só desenho)
 - 19/12 14:06 — TRACO: a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa
-- 19/12 13:57 — TRACO: fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
