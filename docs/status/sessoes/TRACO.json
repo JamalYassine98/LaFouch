@@ -1,6 +1,6 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma da ficha do robô na lógica original: ela traz a ficha completa, o Intelecto pega só o que precisa (só desenho)",
+ "agora": "fluxograma da ficha do robô na lógica original (sem a analogia): ela traz a ficha completa, o Intelecto pega só o que precisa",
  "arquivos": [
   "work/esbocos/bibliotecaria/ficha-do-robo_gera.py"
  ],
@@ -46,17 +46,17 @@
    "r": "bibliotecária montada inteira no ramo 'bibliotecaria' e reanalisada (LEIA §9.11–9.12 no ramo) — nada testado; o main não mudou"
   }
  ],
- "leu": 1797700523.6890533,
+ "leu": 1797700541.9207783,
  "bateria": {
-  "C": 280048,
+  "C": 280111,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 129668,
-  "E": 3794,
-  "N": 313.4,
+  "G": 141058,
+  "E": 3797,
+  "N": 313.2,
   "F": 9,
-  "passos": 150,
+  "passos": 153,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +64,6 @@
    13,
    8
   ],
-  "em": 1797700524.293132
+  "em": 1797700542.5135093
  }
 }
