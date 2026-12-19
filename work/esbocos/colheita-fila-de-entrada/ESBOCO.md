@@ -290,3 +290,12 @@ passar entra na memória e esvazia a folha; DAÍ a MESMA escola que dá memória
 - A elaborar (NÃO medido): a prova do novo precisa de uma memória DE ENSAIO (a de verdade + as linhas novas) para a escola montar as
   perguntas e o catálogo sem ainda ter entrado; o tempo no PC por folha de 100 linhas (a prova do novo + a prova guardada); quem "estuda":
   o Intelecto maior não treina — quem aprende é o catálogo e o juiz.
+
+## A PROVA NÃO PODE CRESCER COM A MEMÓRIA (dono 19/12: "se a memória dela ficar gigantesca, ela demoraria uma eternidade… mais eficiência" · "sim")
+O plano (a elaborar com a medida):
+1. **Não perguntar de novo o que não pode ter mudado.** Ela é exata (a mesma pergunta com a mesma mesa dá a mesma resposta): a escola guarda,
+   de cada pergunta feita, a mesa e a resposta, e só pergunta de novo onde a mesa mudou. A prova custa o tamanho do que ENTROU.
+2. **A prova do novo é a da vizinhança:** as frases das fichas que o catálogo põe na mesma mesa do que entrou.
+3. **Um termômetro de tamanho fixo:** a prova guardada (300), que não cresce.
+A MEDIR PRIMEIRO (mede_mesas.py, só leitura): em quantas mesas uma ficha aparece — o que diz quanto custa uma folha de 100 linhas.
+Conta de cabeça (não medida): cada mesa tem 14 fichas; numa prova de P perguntas sobre F fichas, uma ficha aparece em ~14·P/F mesas.
