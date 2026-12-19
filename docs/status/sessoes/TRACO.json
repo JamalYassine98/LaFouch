@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos saem, 13 ficam",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/le_estranhos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797664732.514871,
+   "r": "o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos recusados (cópia antes), 13 ficam; a fila 339 → 77; a lógica que os cria está viva e em conflito (ESBOCO)"
+  },
   {
    "t": 1797663499.9375634,
    "r": "a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita"
@@ -40,23 +42,19 @@
   {
    "t": 1797659853.8874786,
    "r": "medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%"
-  },
-  {
-   "t": 1797638756.125042,
-   "r": "a folha, parte 2: estudo de onde ela mora (as regras da casa da Stella não têm robô que publique) — nada mexido; decisão do dono"
   }
  ],
  "leu": 1797664085.9068587,
  "bateria": {
-  "C": 359046,
+  "C": 361950,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 861965,
-  "E": 10247,
-  "N": 49.1,
+  "G": 903427,
+  "E": 10392,
+  "N": 48.4,
   "F": 9,
-  "passos": 206,
+  "passos": 210,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +64,9 @@
    10,
    6,
    24,
-   7
+   7,
+   4
   ],
-  "em": 1797664545.0310342
+  "em": 1797664732.5574303
  }
 }
