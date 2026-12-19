@@ -384,13 +384,12 @@ O caminho (lido em `aprende.pronta` → `aprende._intelecto_monta` → `maior.mo
 
 **O conserto do critério do "serve": tentativa 1 medida e NÃO resolveu (19/12 09:41 do PC)** — o esboço e a medida estão em `work/esbocos/montagem-serve/ESBOCO.md`. Uma regra a mais no texto do livro não mudou a decisão em nenhuma das frases que importavam; a prova da escola da fala montada quebra com a memória de hoje (pede uma situação que não existe mais). O livro que vale não foi mexido.
 
-### 9.6 AS 5 REGRAS SIMPLES DO "JUNTAR" (dono 19/12, na conversa das 47 regras apagadas) — VALEM PARA QUALQUER REGRA NOVA, TAMBÉM NUM LIVRO DE AULA
+### 9.6 AS 4 REGRAS SIMPLES DO "JUNTAR" (dono 19/12; eram 5 — ele confirmou: "a 4 e a 5 são a mesma coisa") — VALEM PARA QUALQUER REGRA NOVA, TAMBÉM NUM LIVRO DE AULA
 1. A nova DIZ O MESMO que uma que já existe → a nova não entra.
 2. A nova é OUTRA IDEIA → entra separada.
 3. A nova é a MESMA IDEIA COM UM DETALHE NOVO → UMA regra só, limpa e curta, cada coisa dita uma vez (a bola é azul + com pontinhos vermelhos = a bola é azul com pontinhos vermelhos). Se não cabe numa frase curta, é a 2.
-4. A nova CORRIGE a velha → fica a certa, sai a errada.
-5. A nova CONTRADIZ a velha → decide-se qual vale; NUNCA as duas. (dono: "a 4 e 5 são praticamente a mesma coisa")
-**Onde eu errei em 19/12 (a tentativa 1 do "serve"):** pus no livro a regra 6 ("as peças têm de dizer o que foi pedido") e deixei as que mandam decidir pelo NOME da ficha (Conferência A, "COMO LER O NOME DA SITUAÇÃO", o passo 3). Era o caso 5 (contradiz) tratado como o caso 2 (entra separada): ficaram duas ordens contrárias e ele seguiu as velhas. E a regra 6 com a regra 5 do livro era o caso 3 (a mesma ideia com detalhe): devia ser UMA regra.
+4. A nova CORRIGE ou CONTRADIZ a velha → decide-se qual vale: fica a certa, sai a errada; NUNCA as duas.
+**Onde eu errei em 19/12 (a tentativa 1 do "serve"):** pus no livro a regra 6 ("as peças têm de dizer o que foi pedido") e deixei as que mandam decidir pelo NOME da ficha (Conferência A, "COMO LER O NOME DA SITUAÇÃO", o passo 3). Era a regra 4 (contradiz) tratada como a 2 (entra separada): ficaram duas ordens contrárias e ele seguiu as velhas. E a regra 6 com a regra 5 do livro era a 3 (a mesma ideia com detalhe): devia ser UMA regra.
 
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
