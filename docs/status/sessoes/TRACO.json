@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma: o Intelecto um só (o juiz deixa de ser peça à parte) — só desenho",
+ "arquivos": [
+  "work/esbocos/juiz-por-dentro/intelecto-um-so_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797702907.6103454,
@@ -44,17 +46,17 @@
    "r": "circuito atualizado: a bibliotecária e a montagem de palavras no ar (LEIA §9.16)"
   }
  ],
- "leu": 1797702903.0201392,
+ "leu": 1797704067.8907022,
  "bateria": {
-  "C": 398977,
+  "C": 416778,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 772089,
-  "E": 9740,
-  "N": 122.1,
+  "G": 1087979,
+  "E": 10630,
+  "N": 111.9,
   "F": 7,
-  "passos": 245,
+  "passos": 276,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +68,6 @@
    5,
    0
   ],
-  "em": 1797702907.665177
+  "em": 1797704068.683672
  }
 }

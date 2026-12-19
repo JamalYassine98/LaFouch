@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma: o Intelecto um só (o juiz deixa de ser peça à parte) — só desenho | work/esbocos/juiz-por-dentro/intelecto-um-so_gera.py |
 
 ## Fila
 
