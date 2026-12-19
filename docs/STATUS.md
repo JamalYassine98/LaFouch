@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar o fluxograma da memória e o da bibliotecária num só e atualizar o circuito para como deve ficar (desenho, sem código) | work/stella/memoria/fluxograma_gera.py, work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

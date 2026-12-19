@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar o fluxograma da memória e o da bibliotecária num só e atualizar o circuito para como deve ficar (desenho, sem código)",
+ "arquivos": [
+  "work/stella/memoria/fluxograma_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797689091.4508927,
@@ -44,17 +47,17 @@
    "r": "conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2"
   }
  ],
- "leu": 1797689221.0658996,
+ "leu": 1797689342.1871634,
  "bateria": {
-  "C": 468784,
+  "C": 478256,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1943438,
-  "E": 14429,
-  "N": 43.1,
+  "G": 2105939,
+  "E": 14902,
+  "N": 41.7,
   "F": 6,
-  "passos": 316,
+  "passos": 327,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +74,6 @@
    10,
    10
   ],
-  "em": 1797689091.4937115
+  "em": 1797689342.7549317
  }
 }
