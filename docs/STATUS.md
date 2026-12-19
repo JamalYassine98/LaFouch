@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço dos controles da Stella: os ajustes do estudo das regras (mesma altura, 'Iniciando…', a linha fina; a confirmação na mesma janela como alternativa) | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 

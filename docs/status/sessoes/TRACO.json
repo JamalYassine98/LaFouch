@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço dos controles da Stella: os ajustes do estudo das regras (mesma altura, 'Iniciando…', a linha fina; a confirmação na mesma janela como alternativa)",
+ "arquivos": [
+  "work/esbocos/stella-controles/mudanca.patch"
+ ],
  "ultimas": [
   {
    "t": 1797717925.411885,
@@ -44,17 +46,17 @@
    "r": "a ficha do robô também na leitura, no main para o teste na mesa (juiz a reensinar)"
   }
  ],
- "leu": 1797717494.3486464,
+ "leu": 1797718607.3179693,
  "bateria": {
-  "C": 666420,
+  "C": 682668,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 4574177,
-  "E": 23112,
-  "N": 51.4,
+  "G": 4903321,
+  "E": 23925,
+  "N": 49.7,
   "F": 8,
-  "passos": 480,
+  "passos": 494,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +77,6 @@
    17,
    4
   ],
-  "em": 1797717925.5030994
+  "em": 1797718607.9918525
  }
 }
