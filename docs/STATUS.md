@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juiz da montagem: ler como a escola ensina e entrega o juiz (só leitura) | work/esbocos/montagem-serve/ESBOCO.md |
 
 ## Fila
 

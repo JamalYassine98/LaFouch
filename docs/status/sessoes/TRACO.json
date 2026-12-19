@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juiz da montagem: ler como a escola ensina e entrega o juiz (só leitura)",
+ "arquivos": [
+  "work/esbocos/montagem-serve/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797685277.4172564,
@@ -44,17 +46,17 @@
    "r": "app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista"
   }
  ],
- "leu": 1797685400.7005713,
+ "leu": 1797685489.2873907,
  "bateria": {
-  "C": 372345,
+  "C": 381809,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 951042,
-  "E": 9607,
-  "N": 64.7,
+  "G": 1020393,
+  "E": 10080,
+  "N": 61.7,
   "F": 6,
-  "passos": 233,
+  "passos": 240,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +69,6 @@
    5,
    5
   ],
-  "em": 1797685277.4468923
+  "em": 1797685489.8596244
  }
 }
