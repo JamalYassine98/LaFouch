@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "montagem de palavras: a olhada (o que ele monta com as palavras que a memória tem) — só leitura",
+ "arquivos": [
+  "work/esbocos/bibliotecaria/ve_palavras.py"
+ ],
  "ultimas": [
   {
    "t": 1797692556.9413965,
@@ -44,17 +46,17 @@
    "r": "completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve"
   }
  ],
- "leu": 1797692849.3604424,
+ "leu": 1797693037.9158864,
  "bateria": {
-  "C": 675282,
+  "C": 690525,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 4447337,
-  "E": 24754,
-  "N": 25.1,
+  "G": 4976567,
+  "E": 25516,
+  "N": 24.4,
   "F": 9,
-  "passos": 439,
+  "passos": 460,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +78,6 @@
    24,
    11
   ],
-  "em": 1797692557.0113738
+  "em": 1797693038.521976
  }
 }
