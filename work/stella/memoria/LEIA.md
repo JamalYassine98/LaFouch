@@ -319,6 +319,22 @@ O Intelecto são DUAS peças em fila, e elas não são iguais:
 - O que os dois exemplos mostram de verdade é OUTRA coisa: uma PERGUNTA SÉRIA do dono respondida pela memória com conversa fiada ("essa frase você usou sua memória agora? Ou o groq" → "Digo o que sei e admito o que desconheço"; a ficha `robo-e-honesto`). Isso não é o conflito 4.
 - Da medida fica: com a conversa, o maior fica menos certo da ficha de conversa fiada e, num dos jeitos, a pergunta SUBIRIA (o lado certo para pergunta de verdade). Uma frase só.
 
+### 9.3 EM QUE SE APOIA CADA UM DOS 10 CONFLITOS DO FLUXOGRAMA (19/12 ~10:30; dono: "esse fluxograma que você fez então teve análises incorretas")
+Três tipos de apoio: CÓDIGO (está escrito assim hoje — vale, mude ou não a memória) · MEDIDO HOJE (na memória de agora) · DADO VELHO / LEITURA MINHA (conversas de 07–18/12, com a memória de antes das reformas, ou o que EU achei que o dono quis dizer — não confiável).
+| nº | o conflito | o apoio | firme? |
+|---|---|---|---|
+| 1 | a nota errada | código (`l = suas[0]`) + medido hoje (a mesma frase 5 de 6) · o "51 de 64" é dado velho | SIM (o número grande não) |
+| 2 | dois saberes que não se falam | código | SIM |
+| 3 | regras por palavra em comum | código + as 43 regras contadas hoje | SIM |
+| 4 | a reação quase nunca chega | "12 vereditos em 505" é conta certa, mas o "por quê" foi leitura minha em dado velho; os 2 exemplos que o dono conferiu eram PERGUNTAS | NÃO — menor do que desenhei |
+| 5 | sinais fracos | código (o conferidor só conhece 5 fontes) + os 262 alarmes lidos hoje · o "repetiu" eram testes do dono | o conferidor SIM; o "repetiu" NÃO |
+| 6 | o "juntar" do Estuda | código + teste local | SIM (hoje nada o dispara) |
+| 7 | resposta de cliente dada ao dono | dois exemplos de conversa velha, não refeitos com a memória de hoje | NÃO SEI — falta ver hoje |
+| 8 | peças vazias | contas certas (0 regra por comando, 0 fato), mas chamar isso de "conflito" foi opinião minha | é um FATO, não um defeito provado |
+| 9 | a frase não tem prova | código (a escola só prova regra) | SIM |
+| 10 | uma ficha por frase | código; nunca medido numa conversa | o código SIM; o tamanho do problema NÃO SEI |
+O desenho (`fluxograma.png`) ainda mostra os 10 como iguais: falta marcar nele o que é firme e o que não é (não mexido — esperando o dono).
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
