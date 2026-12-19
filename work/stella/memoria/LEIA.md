@@ -274,6 +274,16 @@ A proposta em estudo: o Intelecto ler a fala do dono JUNTO com a resposta de ant
 
 **O que falta ver antes de propor o conserto (só leitura, no PC):** o registro da conversa guarda o que o Intelecto fez com cada frase ("nenhuma das N candidatas bate (a mais perto: X)" / "ficou em DÚVIDA" / "leu X"). Lendo isso para as 25 reações perdidas sabe-se qual das causas é: (a) ou (b). NÃO lido ainda.
 
+**O registro do PC, lido (19/12 ~09:20, só leitura):**
+- O registro por frase ("nenhuma bate", "ficou em dúvida", "leu X") NÃO existe para trás: `central/ponte.log` só tem o dia de hoje; `vigia.log` e `trabalho.log` não guardam essa linha. Não dá para saber, pelo registro, se a ficha de bronca chegou à mesa.
+- O que os CASOS guardam (`central/memoria/argus.jsonl`: o degrau e a ficha que respondeu a cada fala): 133 trocas de 14–18/12 relidas com isso.
+- CORREÇÃO do 9.1: os "8 de 33" misturam DOIS leitores. O Intelecto maior só lê a conversa desde 16/12 19:15; antes era o menor. Das reações perdidas, a maior parte é de 14–16/12 (o leitor antigo) e não diz nada do código de hoje.
+- Com o leitor de HOJE (16/12 22:11 em diante, ~50 trocas) as reações foram poucas: 3 registradas (2 pelas palavras "não é isso"/"errado", 1 pelo Intelecto: "Como assim não ensina o código??" → `reclamar-que-nao-explicou`) e ~6 perdidas, de três jeitos:
+  1. subiu ao motor sem veredito (não se sabe se por (a) ou (b)): "E então? Cadê a previsão do tempo?", "Eu não entendi Argus, eu posso ou não posso falar com ela?";
+  2. **o Intelecto leu OUTRA ficha, com certeza** (causa que eu não tinha listado): "Ué você não sabe suas próprias ferramentas?" → `robo-sabe-que-e-robo`; "Dejaras de usar que exactamente?" → `esta-ai-e-e-robo` (para cliente); "essa frase você usou sua memória agora?… precisa ser honesto" → `robo-e-honesto`. A frase sozinha parece conversa fiada; com a resposta de antes é cobrança;
+  3. elogio lido como brincadeira: "Tá ficando esperto ein, que orgulho de você" → `brincar-que-robo-e-esperto` (ficha sem veredito).
+- A amostra de hoje é pequena demais para concluir. O que decide é a MEDIDA: passar as reações reais pelo Intelecto de hoje, anotando o que o catálogo trouxe e o que ele leu, sem e com a fala de antes (só leitura, na placa, sem gasto). NÃO feita.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
