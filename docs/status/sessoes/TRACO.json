@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha, parte 1: o carimbo (o 'de' sem padrão; o caso guarda a porta; a aula leva quem ensinou)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797638541.8102057,
@@ -44,17 +49,17 @@
    "r": "análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)"
   }
  ],
- "leu": 1797638513.1207993,
+ "leu": 1797638584.096795,
  "bateria": {
-  "C": 719101,
+  "C": 722002,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7599342,
-  "E": 29050,
-  "N": 14.6,
+  "G": 7686885,
+  "E": 29195,
+  "N": 14.5,
   "F": 11,
-  "passos": 502,
+  "passos": 505,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +85,6 @@
    5,
    2
   ],
-  "em": 1797638541.893997
+  "em": 1797638584.6703045
  }
 }

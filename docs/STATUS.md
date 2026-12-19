@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha, parte 1: o carimbo (o 'de' sem padrão; o caso guarda a porta; a aula leva quem ensinou) | work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/memoria/estudo.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
