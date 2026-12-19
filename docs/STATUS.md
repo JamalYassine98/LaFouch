@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | memória: conflito 4 — a mesma frase, a conversa dada também à 1ª peça (só leitura) | work/esbocos/colheita-fila-de-entrada/le_com_antes.py |
 
 ## Fila
 
