@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | medir no PC (só leitura) por que a memória repete a mesma resposta | work/esbocos/colheita-fila-de-entrada/mede_variacao.py |
 
 ## Fila
 

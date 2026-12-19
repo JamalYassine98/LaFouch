@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "medir no PC (só leitura) por que a memória repete a mesma resposta",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/mede_variacao.py"
+ ],
  "ultimas": [
   {
    "t": 1797670803.442085,
@@ -44,17 +46,17 @@
    "r": "a entrada da escola para a regra (escola/entrada.py): ensaio + só os casos que a regra toca + o antes guardado + 2 de 3; prova_entrada 18/18; não testado no PC"
   }
  ],
- "leu": 1797670740.7001395,
+ "leu": 1797670974.8519156,
  "bateria": {
-  "C": 515602,
+  "C": 525843,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 2977054,
-  "E": 18075,
-  "N": 27.8,
+  "G": 3142806,
+  "E": 18587,
+  "N": 27.1,
   "F": 7,
-  "passos": 352,
+  "passos": 361,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +76,6 @@
    10,
    4
   ],
-  "em": 1797670803.4948068
+  "em": 1797671017.151887
  }
 }
