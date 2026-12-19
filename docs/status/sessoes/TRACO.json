@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "memória: conflito 4 — a mesma frase, a conversa dada também à 1ª peça (só leitura)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/le_com_antes.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797680586.8885496,
+   "r": "conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2"
+  },
   {
    "t": 1797679963.7105916,
    "r": "conflito 4: uma frase medida no PC (só leitura) — a fala de antes não mudou a leitura; guardado no LEIA §9.2"
@@ -40,29 +42,26 @@
   {
    "t": 1797671991.2607355,
    "r": "o fluxograma da memória como ela está hoje, com os 10 conflitos (work/stella/memoria/fluxograma.png + fluxograma_gera.py), ao lado do LEIA"
-  },
-  {
-   "t": 1797671196.7433908,
-   "r": "medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado"
   }
  ],
  "leu": 1797680442.3144686,
  "bateria": {
-  "C": 236935,
+  "C": 241350,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 91712,
-  "E": 2836,
-  "N": 219.2,
-  "F": 8,
-  "passos": 92,
+  "G": 100767,
+  "E": 3057,
+  "N": 203.4,
+  "F": 6,
+  "passos": 95,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    1,
-   14
+   14,
+   3
   ],
-  "em": 1797680443.1886768
+  "em": 1797680586.9085364
  }
 }
