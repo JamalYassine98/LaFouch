@@ -186,6 +186,22 @@ O único cuidado contra repetição ao guardar: `ensina` troca a regra de texto 
 **Regra que briga com o jeito de a memória funcionar:**
 - 01 linha 8: "o dono… repetiu: REPENSA e responde diferente — **nunca a mesma resposta**". A memória, por desenho, dá a mesma resposta pronta à
   mesma pergunta. Foi esta linha, levada ao pé da letra, que gerou a regra torta do "Bom dia". (O "você não entendeu" é outra coisa: é reclamação.)
+  **CORREÇÃO (19/12 ~06:50; dono: "analise a ANALOGIA por trás dessa regra, e como resolver o conflito mas mantendo a analogia" · "exato"):**
+  eu disse errado — o desenho da memória é VARIAR (dono 12/12 e 16/12: "ele repete demais as frases em vez de variar"; cada ficha tem muitas
+  respostas para isso). A regra e a memória querem a MESMA coisa: não ser uma gravação. Não há conflito de ideia; o defeito é de execução:
+  · a ideia, na MEMÓRIA, é a VARIAÇÃO (a mesma pergunta de novo → outra frase da ficha) — e ela não está funcionando;
+  · a ideia, no MOTOR, é a linha do livro como está (ele recebe a conversa de antes, vê que o dono repetiu e repensa);
+  · o "repetiu" como sinal de ESTUDO deixa de ter razão: repetição se resolve na hora, na conversa.
+  **MEDIDO no PC (pedido traco-1219-mede-variacao, só leitura: a mesma frase 6 vezes seguidas, 5 frases):** nos casos guardados, de 64
+  vezes seguidas na mesma ficha, 51 saíram iguais. A CAUSA, confirmada: `aprende.pronta` manda ao maior 3 respostas SORTEADAS da ficha
+  (`maior.PECAS = 3`); o maior escolhe UMA delas (nas 30 medidas, a fala foi sempre uma peça inteira); mas a memória anota como "a última"
+  (`_ULTIMA`, a que ela evita na vez seguinte) e como "usada" (`_usou`) a PRIMEIRA peça do sorteio (`l = suas[0]`), não a que ele disse. A
+  frase dita nunca é evitada; uma que não foi dita é. Com ficha grande (29, 46 respostas) varia pela sorte do sorteio (6 diferentes em 6);
+  com ficha pequena (7–8) o maior tem uma preferida que volta ao sorteio: "Imagino, senhor, vai ficar mais leve." 5 vezes em 6.
+  (É também por isso que o contador de uso das respostas não diz nada: conta a peça errada.) E a "última" mora só no processo: some a cada religada.
+  **Visto de passagem na mesma medida (não mexido, para a vez deles):** "Boa noite Argus" recebeu uma vez "Boa noite, seja bem-vindo à
+  LaFouch. O que gostaria de ver?" (resposta de CLIENTE dada ao dono — como no caso do Google Flow) · "Argus, tudo bem?" caiu numa ficha de
+  cumprimento ("Opa, senhor. Pois não.") e não na de perguntar-se-está-bem.
 **Regra com lista que ficou para trás:**
 - 01 linha 5 lista as fontes ("a tela, a conversa, a ficha, a conta da mensagem ou o que a consulta achou") e a linha 9 lista as consultas
   ("memoria, casos, mudou_hoje, tela, botao"): as duas listas são cópia à mão do código de 07–08/12.
