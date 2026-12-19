@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: a escola antes da memória (com a prova das regras dentro)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797660888.6526756,
+   "r": "esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)"
+  },
   {
    "t": 1797660320.0207555,
    "r": "o teto do catálogo medido: a situação certa chega à mesa em 93,9% (ficha exata 80,7% + irmãs 13,2%); 3,9% das frases na ficha da outra língua"
@@ -40,26 +42,24 @@
   {
    "t": 1797635455.4650214,
    "r": "entradas da memória, parte B no código: um lugar põe o jeito na ficha (aprende._jeito/_poe_jeitos), sem cortar; prova_aprende 180/180; a contagem do conserto dos jeitos cortados está na fila do PC (só conta)"
-  },
-  {
-   "t": 1797634637.5863256,
-   "r": "entradas da memória, parte A: o Estuda guarda a regra pelo aprende.ensina (prova_estudo 72/72); achado: 1.672 jeitos cortados em 60 letras na memória"
   }
  ],
  "leu": 1797660625.2095907,
  "bateria": {
-  "C": 154103,
+  "C": 160080,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 28,
+  "G": 1199,
+  "E": 299,
+  "N": 1683.1,
+  "F": 5,
+  "passos": 33,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797660852.9281774
+  "tarefas": [
+   5
+  ],
+  "em": 1797660888.662573
  }
 }
