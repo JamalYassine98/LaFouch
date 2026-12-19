@@ -1364,14 +1364,21 @@
     if (TV.estado === 'terminado') return TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença' : ' diferenças') : 'Tudo igual';
     return 'Desligado';
   }
-  // o ícone de COPIAR (dono 03/12 21:46): ao lado do número; copia a mensagem pronta para o Claude (traço 1,6, a família dos ícones)
-  var TV_COPIA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  // QUEM O DONO CHAMA À MESA (dono 19/12: "Remova o sistema de código, ele está obsoleto… abrir mesa e dali aparecem as opções para eu te
+  // chamar"): as cadeiras da casa (REU_CADEIRAS, 97-reuniao-teste.js — o Argus, os olhos e o Claudinho), uma linha por pessoa: quem já
+  // está · quem foi chamado e vem · "Chamar". O toque é o mesmo pedido de sempre (reuChamaNaTela: a NUVEM só deixa entrar quem está no
+  // 'chama'; a sessão entra com a própria chave) e, para uma conversa do Claude, o chamado pronto para colar (ACT.reuChama).
+  function tvChama() {
+    var ch = S.reuChama || [], na = TV.sessoes || [];
+    return '<div class="tvLst">' + REU_CADEIRAS.map(function (c) {
+      return na.indexOf(c[0]) >= 0 ? '<p><span>' + esc(c[1]) + '</span><small class="on">na mesa</small></p>'
+        : ch.indexOf(c[0]) >= 0 ? '<p><span>' + esc(c[1]) + '</span><small>chamado · vindo</small></p>'
+        : '<button type="button" data-act="tvChamaMesa" data-id="' + esc(c[0]) + '"><span>' + esc(c[1]) + '</span><b>Chamar</b></button>';
+    }).join('') + '</div>';
+  }
   function tvCorpo() {
-    var cod = TV.codigo.slice(0, 3) + ' ' + TV.codigo.slice(3);
-    if (TV.estado === 'esperando') return '<p class="tvTx">Mande este número na conversa com o Claude.</p><div class="tvCodL"><div class="tvCod">' + cod + '</div>' +
-      '<button type="button" class="tvCp" data-act="tvCopia" aria-label="Copiar para o Claude">' + TV_COPIA + '</button></div>' +
-      '<p class="tvSub">Só este aparelho de teste</p><div class="tvEst"><i class="tvPt"></i>Esperando a conversa</div>' +
-      '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
+    if (TV.estado === 'esperando') return '<div class="tvEst on"><i class="tvPt"></i>A mesa está aberta</div><p class="tvTx">Quem você chama?</p>' + tvChama() +
+      '<button type="button" class="go pri" data-act="tvParar">Fechar a mesa</button>';
     if (TV.estado === 'testando') return '<div class="tvEst on"><i class="tvPt"></i>O Claude está testando</div>' +
       '<div class="tvCod tvPasso">' + TV.passo + '<small> de ' + TV.total + '</small></div><p class="tvSub">Agora: ' + esc(TV.agora) + '</p>' +
       // QUEM ESTÁ NA MESA, e a tela do dono (dono 15/12 15:15: "eu te chamo ali mesmo"): cada um com o seu botão — "Chamar" traz à tela
@@ -1381,8 +1388,8 @@
           : '<button type="button" class="go" data-act="tvVezChama" data-id="' + esc(s) + '">Chamar ' + esc(tvOlhoNome(s)) + ' à minha tela</button>';
       }).join('') +
       '<button type="button" class="go pri" data-act="tvParar">Parar o teste</button>';
-    if (TV.estado === 'desligado') return '<p class="tvTx">' + esc(TV.erro || 'O código ainda não nasceu.') + '</p>' + // o código não nasceu: diz o porquê e o mesmo verbo
-      '<button type="button" class="go" data-act="tvNovo">Novo código</button>';
+    if (TV.estado === 'desligado') return '<p class="tvTx">' + esc(TV.erro || 'A mesa ainda não abriu.') + '</p>' + // a mesa não abriu: diz o porquê e o mesmo verbo
+      '<button type="button" class="go" data-act="tvNovo">Abrir a mesa</button>';
     return '<div class="tvEst fim"><i class="tvPt"></i>Teste terminado</div><p class="tvTx">' +
       (TV.difs ? TV.difs + (TV.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto.' : 'Tudo igual ao aprovado.') + '</p>' +
       '<button type="button" class="go pri" data-act="tvNovo">Novo teste</button>';
@@ -1875,10 +1882,10 @@
   function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
   function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
-    tvPara(); tvLido = {}; tvApaga(velho); // "Novo código" apaga a sala velha: o código antigo morre na hora
+    tvPara(); tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
     tvMuda({ estado: 'esperando', codigo: cod, vence: vence, passo: 0, total: 0, agora: '', difs: 0, erro: '' });
     return tvCriaSala(cod).then(function (x) { tvAvisaArgus(cod, vence, chama); return tvAnda(x); }, function (e) {
-      var m = relMotivo(e, 'o código não nasceu');
+      var m = relMotivo(e, 'a mesa não abriu');
       if (cod === TV.codigo) tvMuda({ estado: 'desligado', codigo: '', erro: m });
       lfToast(m, 'erro');
     });
@@ -1897,9 +1904,6 @@
         body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
     }).then(function (r) { return !!(r && r.ok); }, function () { return false; });
   }
-  function tvCopiaVelho(txt) { // o jeito antigo (WebView sem a área de transferência nova)
-    try { var c = document.createElement('textarea'); c.value = txt; c.setAttribute('readonly', ''); c.style.position = 'fixed'; c.style.opacity = '0'; document.body.appendChild(c); c.select(); var r = document.execCommand('copy'); c.remove(); return r; } catch (e) { return false; }
-  }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
     ACT.tvParaVer = function () { tvOlharPara(); lfToast('Pronto: ninguém vê mais a sua tela', 'ok'); };
@@ -1907,13 +1911,9 @@
     ACT.tvNovo = function () { tvNovaSala(); };
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
-    // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
-    // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
-    ACT.tvCopia = function () {
-      var txt = 'Claude, entra no Teste ao vivo do LaFouch Teste (v' + APP_BUILD + ') com o código ' + TV.codigo + '. Vale para todas as sessões.',
-        ok = function () { lfToast('Copiado: cole para o Claude', 'ok'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, function () { tvCopiaVelho(txt) ? ok() : lfToast('Não deu para copiar: anote o número', 'erro'); });
-      else if (tvCopiaVelho(txt)) ok(); else lfToast('Não deu para copiar: anote o número', 'erro');
+    ACT.tvChamaMesa = function (id) {   // "Chamar" na janela da Mesa: marca quem vem; a conversa do Claude recebe o chamado pronto (o Argus entra sozinho)
+      reuChamaNaTela([id]); if (id !== 'ARGUS') ACT.reuChama(id);
+      if (tvJn) tvJanela();
     };
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
@@ -3138,9 +3138,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 742;
+  var APP_BUILD = 743;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.46'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.47'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

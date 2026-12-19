@@ -3247,8 +3247,9 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
 .tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* ação em texto, sem caixa (ex.: "Fechar mesa") */
 
-.tvCodL{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}   /* o número no eixo da janela (L1); o ícone na coluna da direita, centro com centro (L2) */
-.tvCodL .tvCod{grid-column:2}.tvCp{grid-column:3;justify-self:start;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tvLst{width:100%;display:flex;flex-direction:column;text-align:left;border-top:1px solid var(--line)}   /* quem o dono chama à mesa (v743): uma linha fina por pessoa, o nome à esquerda e o que se faz à direita */
+.tvLst button,.tvLst p{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;margin:0;padding:0 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:15px;text-align:left;-webkit-tap-highlight-color:transparent}
+.tvLst button{cursor:pointer}.tvLst b{font-weight:600;color:var(--accent-fg)}.tvLst small{font-size:13px;color:var(--mute)}.tvLst small.on{color:var(--ok)}
 /* O OLHO de cada sessão (Fila 145, aprovada 08/12 noite; work/esbocos/camera-construindo v2 + v3.1) — só no LaFouch Teste, só com a
    sala ligada. UM elemento, três jeitos: o olho (olhando) ⇄ a seta do navegador (tocando) ⇄ a barrinha I (escrevendo). Os olhos são os
    do ARO do Argus, iguais para todas as sessões: o contorno prata-azulado e a íris de luz (branco → azul) com o brilho. O ponto

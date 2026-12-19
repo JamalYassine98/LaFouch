@@ -2660,7 +2660,7 @@ async def main():
 
             # 03/12 21:18 (aparelho do dono): "Sem internet" quando era a NUVEM recusando o login anônimo (400 ADMIN_ONLY_OPERATION).
             # Teste ao vivo: sem rede de verdade → "Sem internet…"; a nuvem recusou → "A nuvem de teste recusou: <motivo> (<código>)";
-            # nos dois a janela oferece "Novo código" (o mesmo verbo); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).
+            # nos dois a janela oferece "Abrir a mesa" (o mesmo verbo; até a v742 "Novo código"); a frase vem de um lugar só (relResposta/relMotivo do relatorio.js).
             bt = await p.chromium.launch(args=['--no-sandbox', '--host-resolver-rules=MAP lafouch-teste 127.0.0.1'], env=LETRAS_ENV)
             tv_res = {}
             for caso in ('recusa', 'semrede'):
@@ -2678,11 +2678,11 @@ async def main():
                     return [(j.querySelector('.tvTx') || {}).textContent || '', [...j.querySelectorAll('[data-act=tvNovo]')].map(b => b.textContent), !!j.querySelector('.tvCod')]; }""") + [er2[:2]]
                 await ctx_r.close()
             await bt.close()
-            tv_ok = (tv_res['recusa'][0] == 'A nuvem de teste recusou: ADMIN_ONLY_OPERATION (400).' and tv_res['recusa'][1] == ['Novo código'] and not tv_res['recusa'][2]
-                     and tv_res['semrede'][0] == 'Sem internet: o código não nasceu. Tente de novo.' and tv_res['semrede'][1] == ['Novo código'] and not tv_res['semrede'][2]
+            tv_ok = (tv_res['recusa'][0] == 'A nuvem de teste recusou: ADMIN_ONLY_OPERATION (400).' and tv_res['recusa'][1] == ['Abrir a mesa'] and not tv_res['recusa'][2]
+                     and tv_res['semrede'][0] == 'Sem internet: a mesa não abriu. Tente de novo.' and tv_res['semrede'][1] == ['Abrir a mesa'] and not tv_res['semrede'][2]
                      and not tv_res['recusa'][3] and not tv_res['semrede'][3])
             total += 1
-            print(('  ok  ' if tv_ok else ' FALHA ') + 'teste ao vivo: a nuvem recusou ≠ sem internet (frase honesta, com o motivo e o código) e o mesmo "Novo código" nos dois')
+            print(('  ok  ' if tv_ok else ' FALHA ') + 'teste ao vivo: a nuvem recusou ≠ sem internet (frase honesta, com o motivo e o código) e o mesmo "Abrir a mesa" nos dois')
             if not tv_ok: falhas.append('teste ao vivo: recusa × sem internet'); print('        veio', tv_res)
             # 03/12 21:43 (aparelho do dono): a janela do laboratório ABRIA E FECHAVA no mesmo toque — a linha abria no pointerup e o
             # clique automático do mesmo toque caía no fundo da janela recém-aberta. Tocar fora = toque que COMEÇA no fundo (src/97-janela.js,
