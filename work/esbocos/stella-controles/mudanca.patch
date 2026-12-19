@@ -12,39 +12,38 @@ index 7e79cbfee..f1eb87698 100644
    }
    // A MESA DE COMANDO (v15, dono 02/12 11:20): o laboratório 3D num arquivo à parte, que só carrega ao abrir a Stella (dono 12:52).
 diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
-index 434765ec8..9e7366d6f 100644
+index 434765ec8..35ff6e61d 100644
 --- a/src/familias/stella-agora.js
 +++ b/src/familias/stella-agora.js
-@@ -125,6 +125,38 @@
+@@ -125,6 +125,37 @@
      clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0;
      var el = $('v-central'); if (el) el.innerHTML = '';
    }
 +  // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
-+  // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Duas escolhas de dois lados (ligadas · desligadas) e o estudo da
++  // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o estudo da
 +  // FOLHA: parado = "Iniciar estudo"; ao iniciar, o MESMO botão vira Pausar / Continuar e aparece o Cancelar (que pergunta antes: lfConfirma).
 +  // S.stella.ctl = {anim, voz, estudo: 'parado' | 'estudando' | 'pausado', folha: quantas coisas esperam, feitas, total} — vem do PC, ao vivo.
 +  var ST_JAN = null;
 +  function stCtl() { var st = stS(); return st.ctl || (st.ctl = { anim: true, voz: false, estudo: 'parado', folha: 0, feitas: 0, total: 0 }); }
-+  function stLados(k, on) {
-+    return '<div class="ctLados" role="tablist">' + [[1, 'Ligadas'], [0, 'Desligadas']].map(function (x) {
-+      var eu = !!on === !!x[0];
-+      return '<button type="button" class="seg' + (eu ? ' on' : '') + '" role="tab" aria-selected="' + eu + '" data-act="stCtlPoe" data-id="' + k + x[0] + '">' + x[1] + '</button>';
-+    }).join('') + '</div>';
++  function stChave(k, nome, diz, on) {   // ligar e desligar = o interruptor que o app já tem (Ajustes › Usar biometria: .swrow .sw)
++    return '<label class="swrow"><span>' + nome + '<small class="hint">' + diz + '</small></span><span class="sw"><input type="checkbox" role="switch" data-k="' + k + '"' + (on ? ' checked' : '') + ' aria-label="' + nome + '"><i></i></span></label>';
 +  }
 +  function stCtlHtml() {
 +    var c = stCtl(), pc = stS().pc, e = c.estudo;
 +    var diz = !pc ? 'O PC está desligado. O estudo espera por ele.' : e === 'estudando' ? 'Estudando: ' + c.feitas + ' de ' + c.total + '.' : e === 'pausado' ? 'Pausado em ' + c.feitas + ' de ' + c.total + '.' :
 +      c.folha ? c.folha + (c.folha === 1 ? ' coisa espera na folha.' : ' coisas esperam na folha.') : 'Nada espera na folha.';
-+    return '<div class="stCtl"><b>Animações</b><p class="hint">Desligadas, as cenas ficam paradas.</p>' + stLados('anim', c.anim) +
-+      '<b>Vozes</b><p class="hint">Ligadas, o PC gera a voz de quem fala.</p>' + stLados('voz', c.voz) +
++    return '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim) + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz) +
 +      '<b>Estudo</b><p class="hint">' + diz + '</p>' +
 +      (e === 'parado' ? '<button type="button" class="go" data-act="stEstuda"' + (pc && c.folha ? '' : ' disabled') + '>Iniciar estudo</button>' :
 +        '<button type="button" class="go" data-act="stEstuda"' + (pc ? '' : ' disabled') + '>' + (e === 'estudando' ? 'Pausar' : 'Continuar') + '</button><button type="button" class="mini stCtlX" data-act="stCancela">Cancelar estudo</button>') + '</div>';
 +  }
-+  function stCtlDesenha() { if (ST_JAN) ST_JAN.corpo.innerHTML = stCtlHtml(); }
++  function stCtlDesenha() {
++    if (!ST_JAN) return;
++    ST_JAN.corpo.innerHTML = stCtlHtml();
++    [].forEach.call(ST_JAN.corpo.querySelectorAll('.sw input'), function (i) { i.onchange = function () { stCtl()[i.getAttribute('data-k')] = i.checked; }; });   // (a implementar: a ordem vai ao PC e a tela mostra o que ele confirmar)
++  }
 +  document.addEventListener('DOMContentLoaded', function () {
-+    ACT.stCtl = function () { ST_JAN = lfJanela({ titulo: 'Controles da Stella', cls: 'stCtlJn', monta: function (c) { c.innerHTML = stCtlHtml(); }, aoFechar: function () { ST_JAN = null; } }); };
-+    ACT.stCtlPoe = function (id) { var c = stCtl(); c[id.slice(0, -1)] = id.slice(-1) === '1'; stCtlDesenha(); };   // (a implementar: a ordem vai ao PC e a tela mostra o que ele confirmar)
++    ACT.stCtl = function () { ST_JAN = lfJanela({ titulo: 'Controles da Stella', cls: 'stCtlJn', monta: function (c, api) { ST_JAN = api; stCtlDesenha(); }, aoFechar: function () { ST_JAN = null; } }); };
 +    ACT.stEstuda = function () { var c = stCtl(); c.estudo = c.estudo === 'estudando' ? 'pausado' : 'estudando'; if (!c.total) { c.total = c.folha; c.feitas = 0; } stCtlDesenha(); };
 +    ACT.stCancela = function () {
 +      var c = stCtl();
@@ -55,7 +54,7 @@ index 434765ec8..9e7366d6f 100644
      AO_ABRIR.central = function () { setTimeout(stLiga, 0); };   // (o AO_ABRIR roda antes de o S.view mudar: liga com a tela já trocada)
      AO_SAIR.central = function () { setTimeout(function () { if (S.view !== 'central') stDesliga(); }, 0); };
 diff --git a/www/style.css b/www/style.css
-index f902249ad..0a3516573 100644
+index f902249ad..14cef054d 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3152,7 +3152,10 @@ html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima d
@@ -65,7 +64,7 @@ index f902249ad..0a3516573 100644
 -.ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
 +.ctLados{display:flex;gap:8px;margin:16px 0 8px}
 +/* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
-+.stCtl>b{display:block;font-size:16px;margin-top:24px}.stCtl>b:first-child{margin-top:8px}.stCtl>.hint{margin:4px 0 0}.stCtl .ctLados{margin:8px 0 0}.stCtl>.go{margin-top:16px}.stCtl>.stCtlX{width:100%;min-height:44px;margin-top:8px}
++.stCtl>.swrow{min-height:44px;font-size:16px;margin-top:16px}.stCtl>.swrow:first-child{margin-top:8px}.stCtl>.swrow .hint{display:block;font-weight:400;margin:4px 0 0}.stCtl>b{display:block;font-size:16px;margin-top:24px}.stCtl>.hint{margin:4px 0 0}.stCtl>.go{margin-top:16px}.stCtl>.stCtlX{width:100%;min-height:44px;margin-top:8px}
 +.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
  #v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
  .msSub{margin:2px 0 0;font-size:12px;color:var(--mute)}

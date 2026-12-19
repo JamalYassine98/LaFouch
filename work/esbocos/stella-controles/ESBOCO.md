@@ -4,15 +4,17 @@
 "Iniciar/pausar/cancelar estudo" — "Tem o botão para iniciar. E ao iniciar, ele vira o botão pausa/resumir — e o botão de cancelar."
 "Iniciar o estudo" = a escola estudar o que espera na FOLHA. O lugar: o botão redondo ao lado do título, a janela de baixo ("Isso").
 
-**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (72 linhas; 3 arquivos). As fotos:
+**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (71 linhas; 3 arquivos). As fotos:
 `fotos.py` monta as duas cópias (hoje e hoje + a mudança) com o `build.js` do app e fotografa no aparelho do dono, escuro, letra 1×.
 - `1-central-hoje-x-proposta.jpg` · `2-o-estudo-nos-tres-momentos.jpg` · `3-quando-nao-da-para-iniciar.jpg`
 
 ## O que muda na tela
 1. **Central Stella:** um botão redondo (a família `.ic`, o ícone de ferramenta que o app já tem) ao lado do título. Abre a janela.
 2. **A janela de baixo "Controles da Stella"** (a `lfJanela` de sempre: fecha arrastando, tocando fora ou Esc; sem × nem "Fechar"):
-   - **Animações** — escolha de dois lados: Ligadas · Desligadas ("Desligadas, as cenas ficam paradas.").
-   - **Vozes** — escolha de dois lados: Ligadas · Desligadas ("Ligadas, o PC gera a voz de quem fala.").
+   - **Animações** — um interruptor (ligar · desligar), com a frase "Desligadas, as cenas ficam paradas."
+   - **Vozes** — um interruptor, com a frase "Ligadas, o PC gera a voz de quem fala."
+     (ajuste do dono, 19/12: "E se colocamos um único botão de switch? Para cada um?" — é a peça que o app já tem em Ajustes › Usar biometria:
+     `.swrow .sw`. A 1ª versão usava a escolha de dois lados; a janela ficou mais curta.)
    - **Estudo** — uma frase diz o estado e o botão é o do momento:
      parado → "12 coisas esperam na folha." + **Iniciar estudo** · estudando → "Estudando: 5 de 12." + **Pausar** + Cancelar estudo ·
      pausado → "Pausado em 5 de 12." + **Continuar** + Cancelar estudo.
@@ -27,10 +29,10 @@
 
 ## Como fazer (o jeito natural — regra 12)
 - `src/89-notificacoes.js`, `renderCentral`: o botão entra no cabeçalho que já existe.
-- `src/familias/stella-agora.js`: a janela é da família da Stella — `stCtl` (o estado, em `S.stella.ctl`), `stLados` (a escolha de dois
-  lados com as classes que já existem: `.ctLados .seg`), `stCtlHtml`, e as ações `stCtl · stCtlPoe · stEstuda · stCancela`.
+- `src/familias/stella-agora.js`: a janela é da família da Stella — `stCtl` (o estado, em `S.stella.ctl`), `stChave` (o interruptor com as classes que já
+  existem: `.swrow .sw`), `stCtlHtml`, e as ações `stCtl · stEstuda · stCancela`.
 - `www/style.css`: uma linha (`.stCtl`), só os espaços 8 / 16 / 24.
-- Nada novo de família: `lfJanela`, `lfConfirma`, `.ic`, `.seg`, `.go`, `.mini`, `.hint` já existem.
+- Nada novo de família: `lfJanela`, `lfConfirma`, `.ic`, `.swrow`/`.sw`, `.go`, `.mini`, `.hint` já existem.
 
 ## O que o esboço NÃO faz (falta para funcionar de verdade)
 - **As ordens não vão ao PC.** No esboço os botões só mudam a tela. Para valer: o app manda a ordem (como já manda "para os estudos"), o PC
@@ -44,6 +46,10 @@
   diferença Hoje × Proposta da tela foi medida nas fotos.
 - NÃO conferido: o comparador do Argus (todas as peças, todos os aparelhos); tablet e PC; a letra; o toque de verdade no celular do dono.
   Antes de ir à implementadora o esboço passa pelo comparador.
+
+## Uma regra a combinar
+- A regra 15 do projeto diz "2–3 opções = escolha de dois lados". Ligar/desligar passa a ser o interruptor (aqui e, pela regra da família,
+  onde mais houver ligar/desligar): se o dono aprovar, a regra ganha essa linha.
 
 ## Para o dono decidir
 - O nome da janela ("Controles da Stella" é o meu palpite).
