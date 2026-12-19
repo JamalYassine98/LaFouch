@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "montagem: o livro candidato refeito pelas 5 regras do juntar (uma regra só, sem contradição) + medida — o livro que vale não muda",
+ "arquivos": [
+  "work/esbocos/montagem-serve/candidata.json"
+ ],
  "ultimas": [
   {
    "t": 1797684249.322099,
@@ -44,17 +46,17 @@
    "r": "app v744 no Teste: saiu a lista inventada da janela da Mesa (repetia o chamar que já existe); a janela sem o código só diz que a mesa abriu"
   }
  ],
- "leu": 1797683950.7664335,
+ "leu": 1797684577.443545,
  "bateria": {
-  "C": 337896,
+  "C": 346953,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 635385,
-  "E": 7884,
-  "N": 78.9,
+  "G": 733382,
+  "E": 8337,
+  "N": 74.6,
   "F": 6,
-  "passos": 197,
+  "passos": 209,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +67,6 @@
    7,
    8
   ],
-  "em": 1797684249.3507783
+  "em": 1797684578.0125387
  }
 }
