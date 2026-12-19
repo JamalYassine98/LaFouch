@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | APROVADO: os controles da Stella — guardar (lista viva, mapa, Fila) e analisar cada função antes de implementar | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "APROVADO: os controles da Stella — guardar (lista viva, mapa, Fila) e analisar cada função antes de implementar",
+ "arquivos": [
+  "docs/APP-MAPA.md",
+  "docs/FALTA-APROVAR-15-11.md"
+ ],
  "ultimas": [
   {
    "t": 1797719168.441631,
@@ -44,17 +47,17 @@
    "r": "o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main"
   }
  ],
- "leu": 1797718967.8295784,
+ "leu": 1797719550.61114,
  "bateria": {
-  "C": 708832,
+  "C": 716054,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 5348416,
-  "E": 25233,
-  "N": 47.1,
+  "G": 5526876,
+  "E": 25594,
+  "N": 46.5,
   "F": 8,
-  "passos": 512,
+  "passos": 519,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +80,6 @@
    8,
    0
   ],
-  "em": 1797719168.5402021
+  "em": 1797719569.7410028
  }
 }
