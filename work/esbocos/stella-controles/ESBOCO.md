@@ -4,9 +4,9 @@
 "Iniciar/pausar/cancelar estudo" — "Tem o botão para iniciar. E ao iniciar, ele vira o botão pausa/resumir — e o botão de cancelar."
 "Iniciar o estudo" = a escola estudar o que espera na FOLHA. O lugar: o botão redondo ao lado do título, a janela de baixo ("Isso").
 
-**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (78 linhas; 3 arquivos). As fotos:
+**A base:** o app de verdade, v745 (ramo `app/atualiza-ao-vivo`, `base.txt`). A mudança: `mudanca.patch` (3 arquivos). As fotos:
 `fotos.py` monta as duas cópias (hoje e hoje + a mudança) com o `build.js` do app e fotografa no aparelho do dono, escuro, letra 1×.
-- `1-central-hoje-x-proposta.jpg` · `2-o-estudo-nos-tres-momentos.jpg` · `3-quando-nao-da-ou-espera.jpg` · `4-cancelar-A-ou-B.jpg`
+- `1-central-hoje-x-proposta.jpg` · `2-o-estudo-nos-tres-momentos.jpg` · `3-cancelar-e-quando-nao-da.jpg`
 
 ## O que muda na tela
 1. **Central Stella:** um botão redondo (a família `.ic`, o ícone de ferramenta que o app já tem) ao lado do título. Abre a janela.
@@ -33,9 +33,8 @@ Lidas as diretrizes da Apple (Human Interface Guidelines: toggles, sheets, layou
   2. **Quem espera diz que espera:** tocou "Iniciar" → o botão diz "Iniciando…" até o PC confirmar ("Pausando…", "Continuando…",
      "Cancelando…"); o interruptor fica apagado enquanto o PC não confirma. A tela só muda de estado quando o PC confirma.
   3. **Uma linha fina** separa os dois interruptores do bloco do Estudo (16 acima, 16 abaixo).
-- O que fica para o dono escolher — **a confirmação do cancelar** (`4-cancelar-A-ou-B.jpg`): A = a peça de sempre do app, outra janela por
-  cima · B = a regra da Apple ("uma janela de cada vez"), a pergunta dentro da mesma janela. Escolher B só aqui deixaria esta tela diferente
-  do resto do app; mudar a peça para todos é outro trabalho.
+- **A confirmação do cancelar** é a peça de sempre do app (a A): ver a seção seguinte. A alternativa B (a pergunta dentro da mesma janela)
+  saiu do esboço — dono 19/12: "Como você recomende".
 - A Apple não dá medidas de margem nem de espaço para o celular (manda seguir as do sistema): os espaços continuam os da regra do projeto.
 - Fontes: developer.apple.com/design/human-interface-guidelines/ (toggles · sheets · layout · buttons) ·
   github.com/material-components/material-components-android (docs/components/BottomSheet.md).
@@ -60,7 +59,7 @@ A peça de confirmação do app já é assim: o vermelho em cima, o "Voltar" emb
 ## Como fazer (o jeito natural — regra 12)
 - `src/89-notificacoes.js`, `renderCentral`: o botão entra no cabeçalho que já existe.
 - `src/familias/stella-agora.js`: a janela é da família da Stella — `stCtl` (o estado, em `S.stella.ctl`), `stChave` (o interruptor com as classes que já
-  existem: `.swrow .sw`), `stCtlHtml`, e as ações `stCtl · stEstuda · stCancela` (e `stCancelaSim · stCancelaNao`, só se o dono escolher a confirmação B).
+  existem: `.swrow .sw`), `stCtlHtml`, e as ações `stCtl · stEstuda · stCancela`.
 - `www/style.css`: uma linha (`.stCtl`), só os espaços 8 / 16 / 24.
 - Nada novo de família: `lfJanela`, `lfConfirma`, `.ic`, `.swrow`/`.sw`, `.go`, `.mini`, `.hint` já existem.
 

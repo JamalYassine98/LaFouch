@@ -12,20 +12,20 @@ index 7e79cbfee..f1eb87698 100644
    }
    // A MESA DE COMANDO (v15, dono 02/12 11:20): o laboratório 3D num arquivo à parte, que só carrega ao abrir a Stella (dono 12:52).
 diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
-index 434765ec8..d319d2efc 100644
+index 434765ec8..675e536b6 100644
 --- a/src/familias/stella-agora.js
 +++ b/src/familias/stella-agora.js
-@@ -125,6 +125,44 @@
+@@ -125,6 +125,40 @@
      clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0;
      var el = $('v-central'); if (el) el.innerHTML = '';
    }
 +  // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
 +  // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o estudo da
-+  // FOLHA: parado = "Iniciar estudo"; ao iniciar, o MESMO botão vira Pausar / Continuar e aparece o Cancelar (que pergunta antes).
++  // FOLHA: parado = "Iniciar estudo"; ao iniciar, o MESMO botão vira Pausar / Continuar e aparece o Cancelar (que pergunta antes, com a peça de sempre: lfConfirma).
 +  // S.stella.ctl = {anim, voz, estudo: 'parado' | 'estudando' | 'pausado', folha: quantas coisas esperam, feitas, total, pede} — vem do PC, ao vivo.
 +  // pede = a ordem que o dono deu e o PC ainda não confirmou ('anim' · 'voz' · 'iniciar' · 'pausar' · 'continuar' · 'cancelar'): quem espera
 +  // mostra que espera (o interruptor apagado; o botão diz "Iniciando…") — a tela só muda de estado quando o PC confirma.
-+  var ST_JAN = null, ST_CF_NA_JANELA = false;   // a confirmação do cancelar: false = a peça de sempre do app (lfConfirma) · true = dentro desta janela (a alternativa do esboço)
++  var ST_JAN = null;
 +  var ST_PEDE = { iniciar: 'Iniciando…', pausar: 'Pausando…', continuar: 'Continuando…', cancelar: 'Cancelando…' };
 +  function stCtl() { var st = stS(); return st.ctl || (st.ctl = { anim: true, voz: false, estudo: 'parado', folha: 0, feitas: 0, total: 0, pede: '' }); }
 +  function stChave(k, nome, diz, on, espera) {   // ligar e desligar = o interruptor que o app já tem (Ajustes › Usar biometria: .swrow .sw)
@@ -36,7 +36,6 @@ index 434765ec8..d319d2efc 100644
 +    var diz = !pc ? 'O PC está desligado. O estudo espera por ele.' : e === 'estudando' ? 'Estudando: ' + c.feitas + ' de ' + c.total + '.' : e === 'pausado' ? 'Pausado em ' + c.feitas + ' de ' + c.total + '.' :
 +      c.folha ? c.folha + (c.folha === 1 ? ' coisa espera na folha.' : ' coisas esperam na folha.') : 'Nada espera na folha.';
 +    var topo = '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim, p === 'anim') + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz, p === 'voz') + '<b>Estudo</b>';
-+    if (c.confirma) return topo + '<p class="hint">O que ela estudou nesta vez não entra na memória. O que espera na folha continua lá.</p><button type="button" class="cf418B" data-act="stCancelaSim">Cancelar estudo</button><button type="button" class="cf418V" data-act="stCancelaNao">Voltar</button></div>';
 +    return topo + '<p class="hint">' + diz + '</p>' +
 +      (e === 'parado' ? '<button type="button" class="go" data-act="stEstuda"' + (pc && c.folha && !esp ? '' : ' disabled') + '>' + (esp || 'Iniciar estudo') + '</button>' :
 +        '<button type="button" class="go" data-act="stEstuda"' + (pc && !esp ? '' : ' disabled') + '>' + (esp || (e === 'estudando' ? 'Pausar' : 'Continuar')) + '</button><button type="button" class="mini stCtlX" data-act="stCancela"' + (esp ? ' disabled' : '') + '>Cancelar estudo</button>') + '</div>';
@@ -48,20 +47,17 @@ index 434765ec8..d319d2efc 100644
 +  }
 +  function stCtlPede(o) { stCtl().pede = o; stCtlDesenha(); }   // a ordem vai ao PC (a implementar: stellaPedidos, como o "para os estudos"); a tela espera a confirmação dele
 +  document.addEventListener('DOMContentLoaded', function () {
-+    ACT.stCtl = function () { lfJanela({ titulo: 'Controles da Stella', cls: 'stCtlJn', monta: function (c, api) { ST_JAN = api; stCtlDesenha(); }, aoFechar: function () { ST_JAN = null; stCtl().confirma = false; } }); };
++    ACT.stCtl = function () { lfJanela({ titulo: 'Controles da Stella', cls: 'stCtlJn', monta: function (c, api) { ST_JAN = api; stCtlDesenha(); }, aoFechar: function () { ST_JAN = null; } }); };
 +    ACT.stEstuda = function () { var e = stCtl().estudo; stCtlPede(e === 'parado' ? 'iniciar' : e === 'estudando' ? 'pausar' : 'continuar'); };
 +    ACT.stCancela = function () {
-+      if (ST_CF_NA_JANELA) { stCtl().confirma = true; return stCtlDesenha(); }
 +      lfConfirma({ t: 'Cancelar o estudo?', f: 'O que ela estudou nesta vez não entra na memória. O que espera na folha continua lá.', b: 'Cancelar estudo', fn: function () { stCtlPede('cancelar'); } });
 +    };
-+    ACT.stCancelaSim = function () { stCtl().confirma = false; stCtlPede('cancelar'); };
-+    ACT.stCancelaNao = function () { stCtl().confirma = false; stCtlDesenha(); };
 +  });
    document.addEventListener('DOMContentLoaded', function () {
      AO_ABRIR.central = function () { setTimeout(stLiga, 0); };   // (o AO_ABRIR roda antes de o S.view mudar: liga com a tela já trocada)
      AO_SAIR.central = function () { setTimeout(function () { if (S.view !== 'central') stDesliga(); }, 0); };
 diff --git a/www/style.css b/www/style.css
-index f902249ad..754a9ed23 100644
+index f902249ad..4f9ca6b88 100644
 --- a/www/style.css
 +++ b/www/style.css
 @@ -3152,7 +3152,10 @@ html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima d
@@ -71,7 +67,7 @@ index f902249ad..754a9ed23 100644
 -.ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
 +.ctLados{display:flex;gap:8px;margin:16px 0 8px}
 +/* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
-+.stCtl>.swrow{min-height:44px;font-size:16px;margin-top:16px}.stCtl>.swrow:first-child{margin-top:8px}.stCtl>.swrow .hint{display:block;font-weight:400;margin:4px 0 0}.stCtl>b{display:block;font-size:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.stCtl>.hint{margin:4px 0 0}.stCtl>.go,.stCtl>.cf418B{margin-top:16px}.stCtl>.stCtlX{width:100%;min-height:52px;font-size:16px;margin-top:8px}   /* o grupo do estudo separado por uma linha fina; os dois botões com a mesma altura (o estilo diz qual é o preferido) */
++.stCtl>.swrow{min-height:44px;font-size:16px;margin-top:16px}.stCtl>.swrow:first-child{margin-top:8px}.stCtl>.swrow .hint{display:block;font-weight:400;margin:4px 0 0}.stCtl>b{display:block;font-size:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.stCtl>.hint{margin:4px 0 0}.stCtl>.go{margin-top:16px}.stCtl>.stCtlX{width:100%;min-height:52px;font-size:16px;margin-top:8px}   /* o grupo do estudo separado por uma linha fina; os dois botões com a mesma altura (o estilo diz qual é o preferido) */
 +.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
  #v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
  .msSub{margin:2px 0 0;font-size:12px;color:var(--mute)}
