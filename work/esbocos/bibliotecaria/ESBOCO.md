@@ -1,6 +1,6 @@
 # A BIBLIOTECÁRIA DA STELLA — esboço da TRACO, 19/12/2026 (NADA disto é código ainda)
 
-O desenho: `fluxograma.png` (fonte `fluxograma_gera.py --png`; o lápis é o da memória, `work/stella/memoria/desenho.py`). O estudo de onde isto saiu: `work/stella/memoria/LEIA.md` §9.4–9.9 e `work/esbocos/montagem-serve/ESBOCO.md`.
+O desenho: **um só, com o da memória** — `work/stella/memoria/fluxograma.png` (fonte `work/stella/memoria/fluxograma_gera.py --png`; dono 19/12: "junte em um único fluxograma… sem coisa duplicada"). O desenho só da bibliotecária, de antes de juntar, foi para `work/obsoletos/bibliotecaria-fluxograma-ate-19-12/`. O circuito (`work/esbocos/sessoes-potenciadas/circuito.png`) mostra o mesmo, de longe. O estudo de onde isto saiu: `work/stella/memoria/LEIA.md` §9.4–9.9 e `work/esbocos/montagem-serve/ESBOCO.md`.
 
 ## O que o dono definiu (19/12)
 - "A bibliotecária da Stella vai ser a melhoria da bibliotecária atual e do Intelecto menor: ela organiza a biblioteca, sabe onde fica cada coisa, e traz para o Intelecto maior." · "a mesma que organiza é a mesma que traz, é o mais lógico."
@@ -45,7 +45,7 @@ O Intelecto maior continua lendo e montando · a folha e a escola · não invent
 ### As respostas do dono (19/12 ~13:40)
 1. Quem separa os detalhes é o Intelecto maior — "Concordo".
 2. O que conta como aprovado — "Do mesmo jeito que eu interajo com você, você já me conhece": lê-se da conversa, sem palavra mágica (o princípio "como eu interajo com você?", LEIA §7).
-3. As 8 fichas — "limpa essas 8 fichas". **NÃO FEITO: há uma dúvida antes** (conferido no PC, só leitura): 7 das 8 NÃO são fichas soltas — são as capas dos LIVROS, onde moram as 41 regras que valem ("o jeito de pensar" 10 · "o que cada botão faz" 3 · "como cada tela deve ser" 6 · "as regras de design" 6 · "as regras da loja" 5 · "quem conserta o quê" 5 · "o vocabulário do dono" 6). A 8ª é "Bom dia" (do Argus, uma resposta só, "Bom dia, senhor.", aprendida do uso, sem jeito de dizer). Eu as descrevi mal ao dono ("as suas fichas"). Apagar as 7 deixaria as 41 regras sem lugar (e a leitura dos livros as criaria de novo).
+3. As 8 fichas — o dono, depois de saber o que são: **"nem mexe nisso"** (ele achava que eram dúvidas da Stella). NÃO se mexe. O que achei (conferido no PC, só leitura): 7 das 8 NÃO são fichas soltas — são as capas dos LIVROS, onde moram as 41 regras que valem ("o jeito de pensar" 10 · "o que cada botão faz" 3 · "como cada tela deve ser" 6 · "as regras de design" 6 · "as regras da loja" 5 · "quem conserta o quê" 5 · "o vocabulário do dono" 6). A 8ª é "Bom dia" (do Argus, uma resposta só, "Bom dia, senhor.", aprendida do uso, sem jeito de dizer). Eu as descrevi mal ao dono ("as suas fichas"). Apagar as 7 deixaria as 41 regras sem lugar (e a leitura dos livros as criaria de novo).
 
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.

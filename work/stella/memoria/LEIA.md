@@ -435,6 +435,13 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 5. (As 8 fichas do dono sem endereço: sem resposta ainda — fico com "mostrar a ele antes".)
 **Os erros graves possíveis no ponto 3 (lista do TRACO, a analisar um a um antes de qualquer código):** pendurar na ficha errada (uma ficha boa passa a responder errado com certeza) · aumentar a ficha muda a impressão dela no catálogo e ela passa a puxar outras frases · guardar duas vezes a mesma coisa · trocar o que é do dono ou de livro pelo que um motor escreveu (o risco do `estudo.entra`, §7) · não dar para desfazer. As 4 regras do juntar (§9.6) são as regras dela para guardar.
 
+### 9.10 UM FLUXOGRAMA SÓ, E O CIRCUITO COMO DEVE FICAR (19/12 ~14:15; dono: "junte em um único fluxograma. E dali atualiza o circuito para como ele deve ficar. Sem coisa duplicada")
+- `memoria/fluxograma.png` passou a ser O desenho da memória COM a bibliotecária: o caminho uma vez só; cada passo diz o que já existe (azul) e o que muda (ouro, com "hoje: …"); à esquerda a biblioteca; à direita os conflitos com o destino de cada um (resolvido por qual parte · ABERTO · não era defeito). Entraram dois achados de hoje: 11 (respondia o tema, não o pedido) e 12 (a conversa não chegava). O desenho de "como está hoje", de antes: o ramo `backup-2026-12-19-antes-juntar-fluxogramas`.
+- O que estava repetido e saiu: o desenho só da bibliotecária (→ `work/obsoletos/bibliotecaria-fluxograma-ate-19-12/`) · no circuito, as DUAS caixas que diziam a mesma coisa ("o menor aponta" e "o catálogo aponta") viraram UMA (a bibliotecária · a memória) · as funções de desenhar em dois arquivos viraram `memoria/desenho.py`.
+- No circuito (faixa de baixo): o maior ENTENDE → a bibliotecária traz → o maior MONTA → o juiz confere (a ficha · cobriu tudo) → faltou: sobe só isso → a junção faz uma fala; a escola aprova → ela guarda. Tracejado = a fazer.
+- As 8 fichas sem endereço: o dono, "nem mexe nisso".
+- CONTINUA SENDO DESENHO: nenhum código da conversa mudou.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
