@@ -409,3 +409,8 @@ atualizar o seu estudo ali mesmo, quando você muda algo, você atualiza ali, do
 pedindo tantas vezes." Mudou a memória, o jeito de o Intelecto usá-la, ou mediu algo → atualizar o LEIA no MESMO commit. O dono recusou as
 4 propostas dos sinais do Estuda ("são todas emendo, de um problema maior, se a memória funcionasse da forma correta desde um princípio,
 não seria necessário… mais regras que podem gerar ainda mais conflitos"): estudar a memória por dentro ANTES de propor qualquer coisa.
+
+A MANIA A EVITAR (dono 19/12 ~07:20: "pq você sempre tem a mania de inventar quando já existe algo?"): antes de pôr QUALQUER coisa nova numa
+tela ou no código, procurar onde aquilo JÁ EXISTE (grep da ação e do texto) e ligar o que existe; se o pedido cita "as opções", são as que
+já existem. Caso: na v743 pus na janela da Mesa uma lista "Quem você chama?" — o "Chamar ›" já existia na sala do Argus, no chat e na
+própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a mais, feita calada, não é "correção".
