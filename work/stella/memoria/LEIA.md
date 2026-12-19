@@ -527,6 +527,17 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O que NÃO entrou:** a parte das ferramentas (a lista da Fonte, `ferramentas.lista()`, tem 2.184 letras e foi escrita para o motor chamar ferramenta: falta decidir a forma curta) · o motor só trazer a informação (o caminho 2 continua como estava) · as fichas dos outros robôs.
 - **O que NÃO sei:** se o Intelecto, sabendo quem é, deixa de fora as falas de tarefa dos outros; se o tom se mantém com 701 letras; o tempo a mais por fala. Nenhuma prova foi rodada (ordem do dono); só conferi que os arquivos abrem e o que a função entrega.
 
+### 9.18 A FICHA DO ROBÔ, PARTE B — ELA TRAZ A FICHA COMPLETA; O INTELECTO DETERMINA A FERRAMENTA (19/12 noite) · MONTADA no ramo `ficha-do-robo` · NADA TESTADO
+- **O que o dono decidiu:** "A bibliotecária traz a ficha completinha. Ela é instantânea. Quem determina qual ferramenta usar é o intelecto maior." · ele só pega o que precisa, não lê tudo (a caixa de ferramentas e o martelo foram a analogia dele para passar a ideia; não são nomes de nada). O desenho: `work/esbocos/bibliotecaria/ficha-do-robo.png`.
+- **A análise (lido em `maior.usa`):** o pedido ao modelo é o livro da aula + a mesa (a conversa e as peças), com a escrita travada no formulário. Ter a ficha completa na mesa não é um passo a mais: ele lê a mesa numa leitura só e usa dela o que a frase pede — é o "pegar só o que precisa". Não precisa de máquina nova para escolher a parte; o que faltava era ele DIZER a ferramenta. O tempo a mais de ler ~2.900 letras de ficha NÃO foi medido.
+- **O que foi montado (sem função repetida; cada coisa no lugar que já existia):**
+  1. `bibliotecaria.quem(robo)` leva a ficha COMPLETA: a parte de falar + "Quais ferramentas pode usar", que não é escrita na ficha — vem da Fonte, `ferramentas.lista` (a mesma lista de sempre, agora podendo vir uma por linha).
+  2. O formulário da aula 03 ganhou UM campo, "ferramenta": o Intelecto escreve o nome da que a frase pede, ou nada.
+  3. `maior.monta(…, traz=)`: se ele nomeou uma ferramenta que ainda não está na mesa, a bibliotecária busca o saber dela e ele monta de novo com ele, uma vez só. O registro diz "ele pediu a ferramenta X".
+  4. `bibliotecaria.sabe(…, nome=)`: a MESMA função que já trazia o saber apontado pela ficha da situação traz o da ferramenta que ele determinou. A que FAZ (tocar, conferir) e a que é da sessão continuam fora: só o que se consulta vai à mesa.
+- **O caso real que isto alcança:** "o que significa kd vc?" foi lido hoje como `palavra-dificil`, ficha sem o saber, e saiu "quer dizer o seguinte." sem dizer nada. Agora ele pode pedir "girias" sozinho, sem a ficha precisar apontar.
+- **O que NÃO sei:** se ele nomeia a ferramenta certa (o campo é texto livre; nome que não existe = nada a buscar); o tempo das duas leituras quando ele pede uma; se a lista das 16, escrita para o motor, o confunde. Continua fora: o motor só trazer a informação; as fichas dos outros robôs.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

@@ -265,20 +265,27 @@ def _monta(frase, situacao, pecas, mais, quem, porta):
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), quem='', porta=PORTA):
+def monta(frase, situacao, respostas, mais=(), quem='', traz=None, porta=PORTA):
     """A FALA MONTADA com as respostas da situação (até PECAS), com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
     [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) e sabendo QUEM FALA (quem = a ficha do robô que vai responder,
-    as regras dele: memoria/bibliotecaria.quem; '' = sem ficha, monta como "o robô") → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
+    as regras dele, completa: memoria/bibliotecaria.quem; '' = sem ficha, monta como "o robô"). É ELE quem determina a FERRAMENTA (dono 19/12): se
+    o formulário volta com uma que ainda não está na mesa, traz(o nome) busca o saber dela ([(o nome, [as peças])] — a bibliotecária) e ele
+    monta de novo com ele, uma vez só → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
     memória não responde, a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
     pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
     if not pecas or not vivo(porta, prazo=2): return None
-    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem or ''), porta)
+    try:
+        mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
+        mais, quem = mesa(mais), str(quem or ''); g, seg = _monta(frase or '', situacao, pecas, mais, quem, porta)
+        pediu = str(g.get('ferramenta') or '').strip().lower()
+        novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
+        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem, porta); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
-    _ULT['montar'] = ' · montou (%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem else '', seg)
+    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
     return fala, tipo
 
 

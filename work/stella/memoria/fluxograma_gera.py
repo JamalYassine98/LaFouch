@@ -43,7 +43,7 @@ h = caixa(CX, y, CW, OURO, 'O INTELECTO MAIOR ENTENDE', ('diz o que o dono pede,
 conflito(y, OURO, '10', 'UMA FICHA POR FRASE', ('dois assuntos na mesma frase: só um era atendido', '→ a parte 1: ela traz o que CADA detalhe precisa'))
 y1 = y + h; y += h + 34; seta(MEIO, y1, MEIO, y, rot='os detalhes')
 yb = y
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: 14 fichas parecidas com a frase + o SABER que a ficha aponta — as gírias da casa)', '+ a FICHA DO ROBÔ que fala (montado 19/12 · NÃO testado)'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: 14 fichas parecidas com a frase + o SABER que a ficha aponta — as gírias da casa)', '+ a FICHA DO ROBÔ que fala, completa (montado 19/12 · NÃO testado)'))
 g1 = caixa(GX, y - 96, GW, VERDE, 'AS FICHAS · 9.279', ('as situações, com 118.703 jeitos de dizer',))
 g2 = caixa(GX, y - 96 + g1 + 14, GW, VERDE, 'AS ESTANTES (o endereço)', ('13 categorias › 205 grupos', 'feitas de fora · hoje ninguém as usa'))
 yi = y - 96 + g1 + 14 + g2 + 14

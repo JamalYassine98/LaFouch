@@ -76,6 +76,7 @@ Masculina, 45–55 anos, grave e baixa, ritmo lento e regular, sem sorriso na vo
 Consequências: o alerta do aro ganha 2 degraus (amarelo suspeita → vermelho confirmada; regra 17) — ajuste em código, sem custo. Vídeos novos no Flow: Negando (refazer), Virando-direita (refazer), Desculpar-se (novo). Comemorar = reaproveitado (prévia: work/esbocos/argus-aro-3d/saida/reaproveitar_comemorar_desculpar.mp4).
 
 ## Como esta ficha está organizada (dono 19/12: a memória tem as palavras, a ficha fica com as regras dos robôs)
-- Para falar: quem ele é, o que ele faz e a personalidade — é o que a bibliotecária leva ao Intelecto em toda fala (casa.personalidade, falar=True). As palavras moram na memória, não aqui.
+- Para falar: quem ele é, o que ele faz e a personalidade — é o que a bibliotecária leva ao Intelecto em toda fala (casa.personalidade, falar=True), completa; ele pega só o que a frase pede. As palavras moram na memória, não aqui.
 - Freios do motor: vai junto só quando um motor fala sozinho (casa.personalidade, inteira).
-- Em 19/12 nenhuma palavra mudou, só o lugar. Falta a parte das ferramentas (a lista mora na Fonte: cerebro/fonte/ferramentas.py).
+- Quais ferramentas pode usar: não se escreve aqui. Cada ferramenta mora separada na Fonte (cerebro/fonte/ferramentas.py) e a bibliotecária junta a lista à parte de falar (bibliotecaria.quem); quem determina qual usar é o Intelecto maior.
+- Em 19/12 nenhuma palavra mudou, só o lugar.
