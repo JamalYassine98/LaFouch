@@ -126,15 +126,21 @@ def robos(): return list(ROBOS)
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
-def personalidade(nome):
+def personalidade(nome, falar=False):
     """A FICHA DE PERSONALIDADE do robô (identidade/PERSONALIDADE-<NOME>.md — aprovada pelo dono), UMA para tudo o que ele diz: o motor,
     a memória e a fala sem motor (a ficha única, 0b, dono 14/12 14:00). Volta o JEITO: até os "Exemplos de fala" (o modelo pequeno
     repetia os exemplos como fato, 06/12 20:36), sem a voz, e as frases compridas entre aspas trocadas por "(um exemplo do jeito de falar)"
-    (OFICINA 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha."""
+    (OFICINA 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha.
+    falar=True (dono 19/12: "a memória tem as palavras, a ficha fica com as regras dos robôs"): só a parte "## Para falar" — quem ele é, o
+    que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem); os freios do motor ficam de
+    fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes)."""
     import re
     try: t = open(robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()), encoding='utf-8').read()
     except (OSError, KeyError): return ''
-    return re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])
+    t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])
+    if not falar: return t
+    m = re.search(r'^## Para falar\n(.*?)(?=^## |\Z)', t, re.M | re.S)
+    return m.group(1).strip() if m else ''
 
 
 def sem_motor(nome):

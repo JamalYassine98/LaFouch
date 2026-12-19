@@ -257,27 +257,28 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, porta):
+def _monta(frase, situacao, pecas, mais, quem, porta):
     livro, forma = aula('montar-frase')
-    corpo = 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
+    corpo = ('QUEM FALA:\n%s\n\n' % quem if quem else '') + 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (frase, situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300)
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), porta=PORTA):
-    """A FALA MONTADA com as respostas da situação (até PECAS) e com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
-    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
+def monta(frase, situacao, respostas, mais=(), quem='', porta=PORTA):
+    """A FALA MONTADA com as respostas da situação (até PECAS), com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
+    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) e sabendo QUEM FALA (quem = a ficha do robô que vai responder,
+    as regras dele: memoria/bibliotecaria.quem; '' = sem ficha, monta como "o robô") → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
     memória não responde, a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
     pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
     if not pecas or not vivo(porta, prazo=2): return None
-    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), porta)
+    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem or ''), porta)
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
-    _ULT['montar'] = ' · montou (%s) em %.1f s' % (tipo, seg)
+    _ULT['montar'] = ' · montou (%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem else '', seg)
     return fala, tipo
 
 

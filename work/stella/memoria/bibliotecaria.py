@@ -265,6 +265,15 @@ def sabe(frase, f, robo):
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
+def quem(robo):
+    """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
+    com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
+    mesa do Intelecto maior em TODA fala, com o nome dele na frente. As palavras continuam vindo da memória. → o texto, ou '' (o robô ainda
+    não tem essa parte na ficha: a montagem segue como antes)."""
+    t = casa.personalidade(robo, falar=True) if robo else ''
+    return '%s\n%s' % (robo.upper(), t) if t else ''
+
+
 def ultima():
     """o que ela fez com a última frase (vai ao registro da conversa, na frente do que o Intelecto maior leu: maior.ultima)"""
     return _VIVO.get('ultima') or ''
