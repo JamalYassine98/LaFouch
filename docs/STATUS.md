@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | montagem de palavras: a olhada (o que ele monta com as palavras que a memória tem) — só leitura | work/esbocos/bibliotecaria/ve_palavras.py |
+| TRACO | montagem de palavras, de verdade (num ramo à parte): a consulta das gírias na Fonte · a bibliotecária traz o saber que a ficha aponta · o maior monta com palavras (aula 02) | work/stella/cerebro/fonte/ferramentas.py, work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
