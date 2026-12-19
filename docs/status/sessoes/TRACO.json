@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "memória: conflito 4 — análise do código (só leitura)",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797678055.9322364,
@@ -44,44 +46,20 @@
    "r": "a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado"
   }
  ],
- "leu": 1797678543.6075802,
+ "leu": 1797678941.525966,
  "bateria": {
-  "C": 778962,
-  "B": 133494,
-  "P": 154103,
-  "R": 502984,
-  "G": 9095909,
-  "E": 31243,
-  "N": 16.1,
-  "F": 8,
-  "passos": 596,
+  "C": 180207,
+  "B": 133057,
+  "P": 180207,
+  "R": 621786,
+  "G": 0,
+  "E": 0,
+  "N": null,
+  "F": null,
+  "passos": 35,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   5,
-   11,
-   3,
-   10,
-   6,
-   24,
-   7,
-   4,
-   0,
-   4,
-   0,
-   10,
-   0,
-   10,
-   4,
-   7,
-   11,
-   25,
-   19,
-   7,
-   10,
-   4,
-   5
-  ],
-  "em": 1797678056.0206723
+  "tarefas": [],
+  "em": 1797678983.9244053
  }
 }

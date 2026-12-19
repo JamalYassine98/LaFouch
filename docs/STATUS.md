@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | memória: conflito 4 — análise do código (só leitura) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
