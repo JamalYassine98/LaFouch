@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "montagem: teste pequeno — a regra solta (língua livre, fatos da casa só da memória) e o detalhe na mesa; só leitura, o livro que vale não muda",
- "arquivos": [
-  "work/esbocos/montagem-serve/solta.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797687558.9160464,
+   "r": "montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve"
+  },
   {
    "t": 1797685529.4147727,
    "r": "juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve"
@@ -40,23 +42,19 @@
   {
    "t": 1797679009.2354994,
    "r": "conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)"
-  },
-  {
-   "t": 1797678055.9322364,
-   "r": "a memória, conflito 4 estudado (LEIA §9.1, só leitura): das 33 reações de verdade do dono em 14–18/12, 8 chegaram; a raiz é procurar o veredito na frase sozinha"
   }
  ],
  "leu": 1797687431.3121397,
  "bateria": {
-  "C": 402833,
+  "C": 409091,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1247573,
-  "E": 11131,
-  "N": 55.9,
+  "G": 1281840,
+  "E": 11444,
+  "N": 54.3,
   "F": 5,
-  "passos": 261,
+  "passos": 264,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,8 +66,9 @@
    8,
    5,
    5,
+   3,
    3
   ],
-  "em": 1797687431.9173303
+  "em": 1797687558.9494083
  }
 }
