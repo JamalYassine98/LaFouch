@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: a ficha da Stella (as palavras do dono) e as respostas dele sobre o botão | work/esbocos/stella-fala/FICHA-DA-STELLA.md |
 
 ## Fila
 

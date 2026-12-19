@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a ficha da Stella (as palavras do dono) e as respostas dele sobre o botão",
+ "arquivos": [
+  "work/esbocos/stella-fala/FICHA-DA-STELLA.md"
+ ],
  "ultimas": [
   {
    "t": 1797716205.6843204,
@@ -44,17 +46,17 @@
    "r": "fluxograma da ficha do robô na lógica original (só desenho)"
   }
  ],
- "leu": 1797717055.6069806,
+ "leu": 1797717229.671038,
  "bateria": {
-  "C": 584465,
+  "C": 596532,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 3069445,
-  "E": 19015,
-  "N": 62.5,
+  "G": 3225331,
+  "E": 19618,
+  "N": 60.6,
   "F": 8,
-  "passos": 409,
+  "passos": 417,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +72,9 @@
    8,
    27,
    6,
+   0,
    0
   ],
-  "em": 1797716205.7690709
+  "em": 1797717230.4399421
  }
 }
