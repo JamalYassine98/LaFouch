@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fichas misturadas (mais de um robô falando): conferir a origem e o tamanho — só leitura | work/esbocos/bibliotecaria/ESBOCO.md |
 
 ## Fila
 

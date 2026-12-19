@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fichas misturadas (mais de um robô falando): conferir a origem e o tamanho — só leitura",
+ "arquivos": [
+  "work/esbocos/bibliotecaria/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797696565.2633498,
@@ -44,17 +46,17 @@
    "r": "bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8"
   }
  ],
- "leu": 1797697079.9616907,
+ "leu": 1797697165.4318457,
  "bateria": {
-  "C": 741664,
+  "C": 768570,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5949156,
-  "E": 28073,
-  "N": 22.1,
+  "G": 6811464,
+  "E": 29418,
+  "N": 21.1,
   "F": 9,
-  "passos": 496,
+  "passos": 526,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +81,6 @@
    6,
    3
   ],
-  "em": 1797696565.3369262
+  "em": 1797697166.0600986
  }
 }
