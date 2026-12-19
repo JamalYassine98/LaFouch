@@ -100,6 +100,12 @@ def _vocabulario():
 _VOC = None
 
 
+def girias(lg='pt'):
+    """O DICIONÁRIO DE GÍRIAS E ABREVIAÇÕES como a memória o guarda → {a escrita rápida: a palavra inteira}, nesta língua (o mesmo que
+    inteira() e por_extenso() usam para ENTENDER; a Fonte o entrega para RESPONDER: fonte/ferramentas, a consulta "girias" — 19/12)."""
+    return {w: v[lg] for w, v in _vocabulario()[2].items() if v.get(lg)}
+
+
 def lingua_marcas(frase):
     """(as marcas do espanhol, as do português) na frase"""
     f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f)); VE, VP = _vocabulario()[:2]; E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua

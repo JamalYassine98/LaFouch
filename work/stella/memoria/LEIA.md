@@ -479,6 +479,24 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 - **O comportamento é o de antes, como esperado** — inclusive o defeito conhecido: "me dizer algumas gírias que você conhece" → a ficha `robo-entende-girias` → "Senhor, se eu errar, me corrija." / "Senhor, fale do seu jeito." / "A gíria não me assusta." (ele entende — "quer saber quais gírias e abreviações ele conhece" — e escolhe uma frase pronta do tema). A que subiu respondeu: "conheço algumas, como rolê, saca, mano e treta".
 - VISTO: ela liga, traz e o índice novo abre. NÃO visto ainda: ela dar estante a uma ficha nova (não nasceu nenhuma), ela guardar uma regra (a folha não rodou), as `estantes()`.
 
+### 9.14 A MONTAGEM DE PALAVRAS — A OLHADA E A MONTAGEM DE VERDADE (19/12 ~12:10–19:00) · a montagem NÃO TESTADA (o dono testa junto, na mesa)
+O dono: "por que você não pega algo que tá na própria memória?" — a montagem de palavras que ele quer é com as palavras que a MEMÓRIA tem, não com o que o modelo traz de fábrica.
+**O que a memória já tinha e ninguém levava à mesa:** o dicionário de gírias e abreviações (90 entradas: kd = cadê, vc = você, blz = beleza…; `cerebro/intelecto/lingua.json`), usado só para ENTENDER a frase. O dono perguntou 5 vezes "o que significa kd vc?" com a resposta a dois passos.
+**A olhada (12:11 do PC, `work/esbocos/bibliotecaria/ve_palavras.py`, só leitura):** com as palavras do dicionário na mesa —
+| a frase | o livro de hoje (01) | o livro de palavras |
+|---|---|---|
+| "O que significa kd vc?" | "kd = cadê \| vc = você" (copiou a peça) | **"kd significa cadê e vc significa você."** |
+| "Poderia me dizer algumas gírias e abreviações que você conhece?" | as peças coladas + a lista crua | **"Sim. O senhor fala, eu acompanho. Por exemplo, vc significa você, e qto significa quanto."** |
+Não inventou nada: toda a informação veio da mesa; as palavras de ligação são dele.
+**A montagem de verdade (no ramo `montagem`; o que foi mexido, tudo ligando o que já existia):**
+1. **A Fonte** ganhou a consulta `girias` (`cerebro/fonte/ferramentas._girias`; "o novo entra dentro": um saber → uma consulta), lendo o dicionário por `intelecto.girias()` (o leitor com nome do mesmo dicionário de `inteira`/`por_extenso`).
+2. **A ficha diz qual saber a completa**, pelo campo que já existia (`resolve`, a marca do professor na colheita): 3 fichas de gírias DO DONO marcadas (`robo-entende-girias` pt · `reclamar-que-nao-entende-giria` pt e es). Vão à memória sozinhas pelo ciclo (o motivo "colheita").
+3. **A bibliotecária TRAZ esse saber** (`bibliotecaria.sabe`: `aprende.resolve_de` → `ferramentas.viva`, que passou a aceitar a frase na busca) para a mesa do Intelecto maior.
+4. **O Intelecto maior monta com mais de um bloco na mesa** (`maior.monta(..., mais=)`; `aprende._intelecto_monta` entrega o que ela trouxe).
+5. **A aula 02** (`escola/intelecto/base/montar-frase/02-a-fala-com-palavras.json`): a informação vem da memória e da conversa, as palavras são dele. VALE PARA TODA resposta da memória, não só gírias. **Voltar ao método de frases = tirar este arquivo.**
+**O que NÃO muda:** a leitura (a ficha escolhida, o juiz), a bibliotecária trazendo as 14 fichas, a conversa (ele ainda recebe só a última frase).
+**O que eu não vi:** nada disto rodou de verdade na conversa. O nome do bloco na mesa ("saber-da-memoria-sobre-girias") é diferente do que usei na olhada. "Kd vc" sozinho ainda é lido como "mensagem pela metade" (a leitura não mudou).
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

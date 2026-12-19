@@ -10,7 +10,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   2 · ORGANIZA O ÍNDICE — todas_gavetas / refaz_gavetas: de cada ficha, a impressão do sentido (o centro dos jeitos + o contexto) E a
 #       estante onde ela mora; refeito sozinho quando a memória muda (cerebro/ciclo.py, o motivo "catálogo"), relendo só a ficha que mudou.
 #   3 · TRAZ — proximas(): as fichas que a biblioteca tem mais perto da frase, na hora (0,02–0,07 s, no processador), para a mesa do Intelecto
-#       maior (memoria/aprende.mesa). Ela não decide nada: quem lê e escolhe é ele.
+#       maior (memoria/aprende.mesa). Ela não decide nada: quem lê e escolhe é ele. E sabe(): o SABER que a ficha escolhida aponta (uma
+#       consulta da Fonte — as gírias da casa), para ele MONTAR a fala com as palavras que a memória tem (19/12).
 # O LEITOR dela é a base aberta multilingual-e5 treinada na ESCOLA (escola/treina.py: é lá que ela aprende a ler melhor, com os jeitos que a
 # conversa ensina). A versão que vale mora no cérebro do PC — casa.pc_cerebro('intelecto'): a pasta é a mesma de antes (é um endereço no PC do
 # dono; mudar de pasta lá não é coisa de código). Sem ela (a nuvem por enquanto, o PC sem o torch), quem acha a ficha são as palavras
@@ -250,6 +251,18 @@ def proximas(frase, robo, quem='dono', n=14):
     N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'))
     _VIVO['ultima'] = 'a bibliotecária trouxe %d em %.2f s · ' % (len(N), seg)
     return list(N)
+
+
+def sabe(frase, f, robo):
+    """O QUE A MEMÓRIA SABE ALÉM DAS RESPOSTAS DA FICHA (dono 19/12: "por que você não pega algo que tá na própria memória?"): a ficha diz
+    qual SABER a completa (aprende.resolve_de: a consulta da Fonte que ela aponta — hoje as gírias; amanhã o prazo, o frete) e ela o leva à
+    mesa do Intelecto maior, feito na hora com a frase do dono (a mesma resposta viva de sempre: ferramentas.viva). Só o que se CONSULTA: a
+    ferramenta que FAZ (tocar, conferir) e a que é da sessão não são saber de mesa. → [(o nome do saber, [as peças])] ou []."""
+    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende; from fonte import ferramentas
+    por, nome = aprende.resolve_de(f)
+    if por != 'ferramenta' or nome in ferramentas.FAZEM or ferramentas.da_sessao(nome): return []
+    t = ferramentas.viva(nome, robo, frase)
+    return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
 def ultima():
