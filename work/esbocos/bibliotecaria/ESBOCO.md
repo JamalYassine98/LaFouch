@@ -87,5 +87,11 @@ O dono (19/12 ~15:20): "SÓ VAMOS FAZER A BIBLIOTECÁRIA AGORA". Feito no ramo (
 - NÃO feito, e eu tinha dito que faria: tirar a régua da dúvida — passa pelo treino e pela entrega da escola; fica para um passo próprio.
 - Para testar juntos: o dono diz "pode" → o ramo entra no `main` → o PC se atualiza sozinho → na mesa: ele conversa com o Argus (deve responder como antes) e o registro deve dizer "a bibliotecária trouxe N". Desfazer = reverter o commit.
 
+### O RESTO MONTADO NO RAMO `bibliotecaria` E A MONTAGEM REANALISADA (19/12 ~17:30) · NADA TESTADO · o `main` não mudou
+Dono: "Montar tudo, e depois de montar tudo, quero que reanalise sua própria montagem para certificar que não tem função duplicada, remendo e está respeitando o fluxograma planejado." Commits 604da9151 (parte A) e 88f108b33 (o resto). O relato inteiro e a reanálise: `LEIA.md` §9.11–9.12, no ramo.
+- Montado: ela GUARDA pelas 4 regras, sem motor (o que pede leitura é do professor) · dá ESTANTE ao que nasce do uso (nunca a do trabalho, nunca as capas dos livros) · MOSTRA as estantes.
+- A reanálise achou e corrigiu 6 coisas minhas (a mais grave: ela decidia "diz o mesmo" por palavras parecidas — uma correção com as mesmas palavras seria recusada).
+- NÃO está limpo: guardar a FRASE está pronto e não ligado (a escola só prova regra — conflito 9) · a régua da dúvida continua · duas provas antigas descrevem o juntar por motor e precisam ser refeitas · trazer por detalhe ficou para o Intelecto maior e o juiz.
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
