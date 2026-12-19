@@ -83,3 +83,33 @@ A peça de confirmação do app já é assim: o vermelho em cima, o "Voltar" emb
 ## Para o dono decidir
 - O nome da janela ("Controles da Stella" é o meu palpite).
 - O ícone do botão (usei o de ferramenta, que já existe no app).
+
+## APROVADO (dono 19/12 noite) — a análise antes de implementar ("Analise cada função que será mexida")
+"Aprovado e pode implementar de pouco em pouco, com calma, sem simulações, cuidado para não criar funções repetidas, ideias duplicadas.
+Analise cada função que será mexida, e iremos testar no laboratório."
+
+### Como uma ordem vai do app ao PC hoje (lido no código, só leitura)
+- O app escreve um documento em `stellaPedidos/<id>` (`para · de · acao · ordem · quando · estado · dados`). Dois lugares fazem isso, cada um
+  com o seu código: `src/nucleo/chat-unico.js` (a conversa) e `src/nucleo/teste-ao-vivo.js` (entrar na sala).
+- A NUVEM só aceita as ações da lista `acoes()` de `firestore.rules`: conversar · lembrar · marcar_visto · conferir · android · pausar · retomar ·
+  conferir_vozes · saude · preco · cupom · publicar · dinheiro · apagar · voz_gera · voz_ensina · sala_entra · religar · conversa.
+  **`estuda` e `para_estudos` NÃO estão na lista**: a ponte do PC sabe obedecê-las (`ponte_stella.py`, ~linha 392), mas o app não consegue pedi-las.
+  Hoje "parar os estudos" só chega pelo texto da conversa ("Stella, para os estudos": `vigia.py`, PARA_ORDEM).
+- O PC obedece em `central/ponte_stella.py` (a função que despacha por `acao`): `pausar` / `retomar` escrevem a pausa GERAL do PC (`pausa.json`,
+  a do escudinho); `para_estudos` → `estuda.pede_parar`; `estuda` → `estuda.valida` + `estuda.pede` (um pedido de estudo com commit, matéria e script).
+- O estado volta ao app AO VIVO por `vivoAbre(caminho, função)` (`src/89-notificacoes.js`): a Central já escuta `presenca/argus/pc`, `escola/agora`
+  e `escola/boletim` (`stLiga`, em `src/familias/stella-agora.js`); no PC quem conta é `escola/aula_ao_vivo.py`.
+
+### O que cada parte mexe
+1. **O PC (TRACO, work/stella):** a ponte ganhar as ordens dos controles no MESMO despacho (sem função ao lado); o PC contar ao vivo o estado
+   dos controles (animações, vozes, o estudo: parado / estudando / pausado, quantas coisas esperam na folha) pelo mesmo canal ao vivo que já
+   existe; e o estudo da folha (hoje a folha só guarda: `estudo.folha`, `estudo.leu` e `escola/entrada.py` existem e nada os chama).
+2. **A nuvem (COFRE, firestore.rules):** a lista `acoes()` aceitar as ordens novas (e a forma dos dados em `dadosOk`). A TRACO não mexe na regra.
+3. **O app (src/, ramo app/atualiza-ao-vivo):** a mudança aprovada (`mudanca.patch`) + mandar a ordem (`stCtlPede`) + ler o estado ao vivo
+   (mais um `vivoAbre` em `stLiga`). Para não repetir pela 3ª vez o código que escreve em `stellaPedidos`, a escrita sai para uma função só.
+4. **Animações e vozes:** falta ler como cada uma liga e desliga (as vozes estão desligadas desde 17/12; as cenas da Central são vídeos do app).
+
+### A ordem das partes (cada uma testada na mesa antes da seguinte)
+A · o PC conta o estado ao vivo e obedece às ordens do estudo que já sabe (cancelar) → B · a regra da nuvem (COFRE) → C · a tela no app,
+lendo o estado de verdade → D · o estudo da folha (iniciar / pausar / continuar) → E · animações e vozes.
+
