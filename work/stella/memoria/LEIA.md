@@ -284,6 +284,12 @@ A proposta em estudo: o Intelecto ler a fala do dono JUNTO com a resposta de ant
   3. elogio lido como brincadeira: "Tá ficando esperto ein, que orgulho de você" → `brincar-que-robo-e-esperto` (ficha sem veredito).
 - A amostra de hoje é pequena demais para concluir. O que decide é a MEDIDA: passar as reações reais pelo Intelecto de hoje, anotando o que o catálogo trouxe e o que ele leu, sem e com a fala de antes (só leitura, na placa, sem gasto). NÃO feita.
 
+**O passo pequeno: UMA frase lida duas vezes (19/12 08:30 do PC; `work/esbocos/colheita-fila-de-entrada/le_com_antes.py`, só leitura, pedido traco-1219-le-com-antes-2):**
+- A frase: "Ué você não sabe suas próprias ferramentas? O que usa?" · a fala de antes: "Digo o que sei e admito o que desconheço, senhor. Assim mantenho sua confiança."
+- A MESA que o catálogo trouxe (só pela frase): 14 fichas, TODAS de conversa sobre o robô (sabe tudo, o que faz, aprende, é esperto…). NENHUMA de bronca, nenhuma com veredito.
+- Só a frase → escolheu `testar-se-o-robo-e-esperto`, bate sim, o juiz 0,82. Com a fala de antes → a MESMA ficha, o mesmo 0,82. (Em 17/12 ele tinha lido `robo-sabe-que-e-robo`: a memória mudou desde então.)
+- CONCLUSÃO, para ESTA frase: a minha proposta (pôr a fala de antes na leitura) NÃO muda nada. A bronca nem estava na mesa — a causa aqui é a (a): quem escolhe as fichas olha só a frase. E mesmo lendo as duas falas, ele entendeu "o cliente questiona a capacidade do robô", não "o dono cobra a resposta de antes". É UMA frase: não vale como regra.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
