@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço dos controles da Stella: fica a confirmação A (o padrão e a peça do app); sai a B | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 

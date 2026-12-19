@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço dos controles da Stella: fica a confirmação A (o padrão e a peça do app); sai a B",
+ "arquivos": [
+  "work/esbocos/stella-controles/mudanca.patch"
+ ],
  "ultimas": [
   {
    "t": 1797718724.7234666,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797718967.8295784,
  "bateria": {
-  "C": 698367,
+  "C": 708832,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 5122910,
-  "E": 24710,
-  "N": 48.1,
+  "G": 5348416,
+  "E": 25233,
+  "N": 47.1,
   "F": 8,
-  "passos": 503,
+  "passos": 512,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +76,9 @@
    0,
    17,
    4,
-   8
+   8,
+   0
   ],
-  "em": 1797718724.816749
+  "em": 1797719121.4125113
  }
 }
