@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o estudo da memória, parte 2 (só leitura): as regras repetidas e velhas",
- "arquivos": [
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797668525.9116447,
+   "r": "o estudo da memória, parte 2 (só leitura, LEIA §7): as 14 regras do Estuda lidas — 3 gêmeas tortas, 3 com caso preso, 5 redizem o livro, 3 próprias; a história (aposentada/aprimorada) fica"
+  },
   {
    "t": 1797666992.7715878,
    "r": "a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182"
@@ -40,10 +42,6 @@
   {
    "t": 1797662050.4015872,
    "r": "circuito atualizado: a FOLHA (a fazer), a escola prova antes de entrar, o Estuda pausado"
-  },
-  {
-   "t": 1797661819.093384,
-   "r": "fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido"
   }
  ],
  "leu": 1797668484.2403853,
@@ -74,6 +72,6 @@
    10,
    0
   ],
-  "em": 1797668523.2440598
+  "em": 1797668525.9570382
  }
 }
