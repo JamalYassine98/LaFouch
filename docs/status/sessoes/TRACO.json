@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha, parte 1: a lição do Estuda espera na folha (não entra direto)",
+ "arquivos": [
+  "work/stella/memoria/estudo.py",
+  "work/stella/provas/prova_estudo.py"
+ ],
  "ultimas": [
   {
    "t": 1797662050.4015872,
@@ -44,17 +47,17 @@
    "r": "os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou"
   }
  ],
- "leu": 1797661983.5722106,
+ "leu": 1797662325.9796898,
  "bateria": {
-  "C": 226985,
+  "C": 243092,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 124572,
-  "E": 3644,
-  "N": 138.0,
+  "G": 152474,
+  "E": 4449,
+  "N": 113.0,
   "F": 7,
-  "passos": 102,
+  "passos": 109,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +66,6 @@
    3,
    10
   ],
-  "em": 1797662050.426649
+  "em": 1797662378.4563348
  }
 }

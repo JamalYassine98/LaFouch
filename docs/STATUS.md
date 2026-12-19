@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha, parte 1: a lição do Estuda espera na folha (não entra direto) | work/stella/memoria/estudo.py, work/stella/provas/prova_estudo.py |
 
 ## Fila
 
