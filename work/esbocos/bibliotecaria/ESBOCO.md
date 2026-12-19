@@ -102,5 +102,11 @@ A ordem, uma coisa por vez, cada uma testada JUNTOS na mesa:
 4. Testar juntos; piorou, volta o arquivo antigo.
 O que os dados de hoje dizem (para não esquecer): o Intelecto maior NÃO inventou nenhuma vez (as invenções vistas eram de um motor de fora e de uma frase pronta); ele sempre esteve ESCOLHENDO peças — escrevendo livre ainda não foi visto. No ENTENDER a melhoria é grande; no RESPONDER, na mesa de hoje, as 5 que subiram vieram certas e das 16 da memória poucas serviram — é o método de frases que a segura.
 
+### A MONTAGEM DE PALAVRAS — a olhada feita e a montagem pronta no ramo `montagem` (19/12 ~19:00) · NÃO TESTADA · o `main` não mudou
+Dono: "por que você não pega algo que tá na própria memória?" → "EXATAMENTE" · "Pode fazer a leitura, e dali montar de verdade… e aí faremos os testes juntos na mesa".
+- A olhada (só leitura, 12:11 do PC): com o dicionário de gírias da memória na mesa, o livro de palavras deu "kd significa cadê e vc significa você." (o de hoje copiava "kd = cadê | vc = você"). Nada inventado.
+- A montagem (commit 3c5d8d796, 8 arquivos, 52 linhas): a consulta `girias` na Fonte · 3 fichas de gírias do dono apontam esse saber (o campo `resolve` que já existia) · a bibliotecária o leva à mesa (`sabe`) · o Intelecto maior monta com mais de um bloco · a aula 02 (palavras) ao lado da 01 — voltar ao método de frases = tirar o arquivo. O relato: `LEIA.md` §9.14, no ramo.
+- Para testar juntos: o dono diz "pode" → o ramo entra no `main` → o PC se atualiza → na mesa: "o que significa kd vc?" e "me diga algumas gírias que você conhece".
+
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
