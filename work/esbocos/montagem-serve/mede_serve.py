@@ -34,7 +34,7 @@ for i, x in enumerate(L):
     (t1, g1), (t2, g2) = roda('CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (d['texto'], sit, ' | '.join(pecas)))
     print('\n%d) %s DONO: %s\n   a ficha: %s · na mesa ele disse: %s' % (k, d['em'][11:16], d['texto'], sit, x['texto'][:90]))
     print('   HOJE      → %-8s %s' % (t1, (g1.get('fala') or '')[:80]))
-    print('   CANDIDATO → %-8s %s   [entendeu: %s]' % (t2, (g2.get('fala') or '')[:80], str(g2.get('interpretacao'))[:90]))
+    print('   CANDIDATO → %-8s %s   [pede: %s · entrega: %s]' % (t2, (g2.get('fala') or '')[:80], str(g2.get('situacao_do_pedido'))[:50], str(g2.get('entrega'))[:60]))
 
 print('\n\n#### B) O SUPER TESTE DA ESCOLA (%d perguntas, difícil; o tipo certo por construção)' % N)
 P = supergerar.gerar_montar(N, semente=1912, dificil=True); ac = [0, 0]; por = {}
