@@ -401,3 +401,17 @@ O fluxograma (fluxograma.mmd/.png) foi refeito com isso: verde = existe · laran
 - **Falta para a escola ficar pronta:** a FRASE pela folha (o ensaio + as mesas que mudaram, na placa) · as outras entradas escreverem na
   folha (a dúvida respondida, a colheita, os livros) · a limpeza automática · o plantão chamar o professor aos 100 · a prova de tudo
   (o banco fixo) rodando de tempos em tempos.
+
+## A FRASE E A DÚVIDA RESPONDIDA DO ESTUDA TAMBÉM ESPERAM NA FOLHA — FEITO NO CÓDIGO (19/12 04:3x; dono: "Sim")
+- `estudo.faz_frase` devolve `'folha'` com `novo = {'tipo': 'frase', 'de': 'stella', 'colhido': {jeitos, respostas}}`; `estudo.faz_escolha`
+  devolve `'folha'` com `novo = {'tipo': 'gaveta', 'de': 'stella', 'jeito', 'certa' (ou None = nenhuma delas), 'nao'}`. Nenhum grava mais.
+- `estudo.entra` reparte pelo tipo: frase → `junta_colhido` (a entrada única da frase, `aprende.colhe`) · gaveta → `aprende.ensina_gaveta`
+  · regra → como estava. O ensaio da escola troca também a pasta da fila do estudo (a dúvida que nasce no ensaio fica nele).
+- A entrada da escola (`escola/entrada.py`) continua só pegando a REGRA: **a frase e a gaveta ficam esperando na folha até a prova delas existir**.
+- Backup: `backup-2026-12-19-antes-frase-na-folha`. Provas: prova_estudo 74/74 (2 casos novos) · prova_entrada 18/18 · prova_cerebro_nuvem 34/34.
+- **A PROVA DA FRASE — lido, NÃO feito (precisa do PC, com o torch e a placa):** o que "estuda" uma frase nova é o CATÁLOGO (o menor relê só
+  as fichas que mudaram: `escola/treina.refaz_gavetas(pasta=…)`, que já aceita outra pasta, e `todas_gavetas` lê a memória que estiver
+  valendo). O ensaio da frase = a memória de ensaio + um catálogo de ensaio (as gavetas copiadas e relidas só no que mudou) → perguntar ao
+  Intelecto maior, na placa: (1) cada jeito novo cai na ficha certa? (2) as frases guardadas das fichas vizinhas (as que dividem a mesa
+  com o que entrou) continuam certas? A conferir no PC: como apontar a conversa para o catálogo de ensaio sem copiar o modelo inteiro
+  (`STELLA_CEREBRO_INTELECTO`, `modelo.ligado`), e o tempo de uma folha de 100.

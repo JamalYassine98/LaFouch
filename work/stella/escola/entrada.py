@@ -23,10 +23,10 @@ REPETE = 2   # o caso que mudou de certo para errado: mais estas perguntas (com 
 @contextlib.contextmanager
 def na(pasta):
     """a memória que VALE enquanto dura: a de ensaio (pasta) — e, ao sair, a de antes. Os casos vividos (conversa) moram ao lado dela."""
-    antes = aprende.PASTA; aprende.PASTA = pasta
+    antes = aprende.PASTA, estudo.PASTA; aprende.PASTA = estudo.PASTA = pasta   # a fila do estudo mora na mesma pasta (a dúvida que nasce no ensaio fica nele)
     try: yield
     finally:
-        aprende.PASTA = antes
+        aprende.PASTA, estudo.PASTA = antes; antes = antes[0]
         aprende._conversa().PASTA = os.path.join(os.path.dirname(antes), 'memoria') if antes else None
 
 
@@ -36,6 +36,7 @@ def ensaio(linhas, pensa=None):
     raiz = tempfile.mkdtemp(prefix='escola_ensaio_'); p = os.path.join(raiz, 'aprendizado'); os.makedirs(p)
     copia = lambda arq, L: open(arq, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in L)
     for nome in ('licoes.jsonl', 'assuntos.jsonl'): copia(os.path.join(p, nome), aprende._le(nome))
+    copia(os.path.join(p, 'estudo.jsonl'), estudo.le())
     C = aprende._conversa(); os.makedirs(os.path.join(raiz, 'memoria'))
     for robo in casa.CORPOS: copia(os.path.join(raiz, 'memoria', robo + '.jsonl'), C._todas(robo))   # os casos vividos (os exemplos que o motor lê)
     with na(p): R = {it['id']: estudo.entra(it, pensa, estado=estado_de(it)) for it in linhas}

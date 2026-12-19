@@ -256,8 +256,8 @@ def _normal(t): return ' '.join(re.findall(r'\w+', (t or '').lower()))
 
 
 def faz(item, pensa=None, fontes_=None):
-    """estuda UM item. Volta {'estado': 'folha' (a regra achada, em 'novo') | 'feito' (a frase) | 'caiu' | 'pulou', 'onde_parou'}.
-    A REGRA QUE ELA ACHA NÃO ENTRA NA MEMÓRIA AQUI: ESPERA NA FOLHA (dono 18/12 "1. Sim" · 19/12: "em vez de ele pôr diretamente na memória
+    """estuda UM item. Volta {'estado': 'folha' (o que ela achou, em 'novo') | 'caiu' | 'pulou' | 'dono', 'onde_parou'}.
+    O QUE ELA ACHA (a regra, a frase, a resposta da dúvida) NÃO ENTRA NA MEMÓRIA AQUI: ESPERA NA FOLHA (dono 18/12 "1. Sim" · 19/12: "em vez de ele pôr diretamente na memória
     → ele passa pela escola… se ela passar entra na memória e esvazia a folha"). Até 19/12 cada lição entrava na hora e rodava a prova do
     Argus inteira antes e depois (2 × 21 conversas pelo plano: 3.531 chamadas ao Haiku em 15 h). Quem a põe na memória é entra()."""
     import escada
@@ -308,13 +308,21 @@ def leu(ids, serve=True):
 
 
 def entra(item, pensa=None, estado='provada'):
-    """a REGRA que esperava na folha (item['novo']) ENTRA NA MEMÓRIA — a que estiver valendo (a de verdade, ou a de ENSAIO da escola).
+    """O QUE ESPERAVA NA FOLHA (item['novo']: uma regra, uma frase ou uma dúvida respondida) ENTRA NA MEMÓRIA — a que estiver valendo (a de
+    verdade, ou a de ENSAIO da escola). A REGRA:
     Volta {'estado': 'feito' | 'pulou' | 'dono', 'licao', 'onde_parou'}. Aprimora a parecida, a do dono manda, e grava pelo caminho único
     de quem ensina uma regra (aprende.ensina), com o carimbo da folha. NÃO prova nada: quem prova, antes, é a entrada da escola
     (escola/entrada.py) — até 19/12 a prova do Argus inteira rodava aqui, antes e depois de cada lição. estado = 'provada' (a escola
     provou) ou 'pendente' (a área não tem prova: o dono olha)."""
     import escada, aprende
-    novo = item['novo']; licao, toca = novo['texto'], list(novo.get('toca') or [])
+    novo = item['novo']
+    if novo.get('tipo') == 'frase':     # a situação de conversa: pela entrada única da frase (aprende.colhe); o que ela não decide vira dúvida do Estuda
+        r = junta_colhido([dict({k: v for k, v in item.items() if k != 'novo'}, colhido=novo['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
+        return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(novo['colhido'].get('jeitos') or []), r['licoes'])}
+    if novo.get('tipo') == 'gaveta':    # a dúvida respondida: a aula ao intelecto (a frase É da certa e NÃO É das outras)
+        n = aprende.ensina_gaveta(novo['jeito'], novo.get('certa'), list(novo.get('nao') or []), de=novo['de'])
+        return {'estado': 'feito', 'onde_parou': '%s — %d aula(s) ao intelecto' % ('é "%s"' % novo['certa'] if novo.get('certa') else 'nenhuma delas', n)}
+    licao, toca = novo['texto'], list(novo.get('toca') or [])
     pen = pensa or (lambda t: escada.pensa(t, (), uso=uso(item), aceita=lambda j: bool((j.get('licao') or '').strip()), prazo=90))
     texto, fonte, mais = licao, novo.get('fonte', ''), {}
     # (c) A LIÇÃO NOVA APRIMORA A VELHA (dono 07/12: "é aprimorar o conhecimento, e remover informações incorretas"): a parecida da MESMA
@@ -368,7 +376,8 @@ def junta_colhido(novos):
 
 
 def faz_frase(item, pensa=None):
-    """estuda UM item 'frase': o motor devolve jeitos e respostas; a trava do fato filtra; o que sobra entra na memória como COLHIDO."""
+    """estuda UM item 'frase': o motor devolve jeitos e respostas; a trava do fato filtra; o que sobra ESPERA NA FOLHA (19/12) — o entra()
+    o põe na memória como COLHIDO."""
     import escada, aprende
     lingua = item.get('lingua') or 'pt'
     texto = PERGUNTA_FRASE % (item['area'], 'espanhol' if lingua == 'es' else 'português', item.get('assunto') or item['pergunta'], FRASE_N)
@@ -379,8 +388,8 @@ def faz_frase(item, pensa=None):
     pedido = item.get('assunto') or item['pergunta']
     respostas = [t.strip()[:300] for t in (j.get('respostas') or []) if isinstance(t, str) and aprende.cortesia(t, ' '.join([pedido] + jeitos))]
     if not respostas: return {'estado': 'caiu', 'onde_parou': 'nenhuma resposta passou na trava do fato'}
-    r = junta_colhido([dict(item, colhido={'jeitos': jeitos, 'respostas': respostas}, de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S'))])
-    return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(jeitos), r['licoes'])}
+    return {'estado': 'folha', 'onde_parou': 'na folha: %d jeitos, %d respostas esperam a escola' % (len(jeitos), len(respostas)),
+            'novo': {'tipo': 'frase', 'de': 'stella', 'colhido': {'jeitos': jeitos, 'respostas': respostas}}}
 
 
 ESCOLHA = ('Você é a Stella, o cérebro de seis robôs. Na conversa (ofício "%s") a pessoa disse: "%s"\nO seu entendedor ficou em dúvida entre estas '
@@ -391,8 +400,8 @@ ESCOLHA = ('Você é a Stella, o cérebro de seis robôs. Na conversa (ofício "
 def faz_escolha(item, pensa=None):
     """ESTUDA UMA DÚVIDA DO INTELECTO ("é a X ou a Y?" — dono 14/12 23:56–23:58: "quando ele diz dúvida, você atende as dúvidas dele?"; "é
     tudo um só sistema"): o motor que a escada dá ao estudo responde 3 VEZES (a mesma trava do faz: só vale se as 3 escolherem a mesma);
-    a resposta volta ao intelecto como aula pelo mesmo caminho do veredito do dono (aprende.ensina_gaveta): a frase É da certa e NÃO É da
-    outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma delas (0): a frase vira
+    a resposta ESPERA NA FOLHA (19/12) e o entra() a leva ao intelecto como aula, pelo mesmo caminho do veredito do dono
+    (aprende.ensina_gaveta): a frase É da certa e NÃO É da outra — o próximo estudo dele lê (escola/treina.material). As 3 discordaram: o dono decide ('dono'). Nenhuma delas (0): a frase vira
     "parece mas não é" das fichas da dúvida (18/12: a resposta do adulto também ensina quando é "não")."""
     import escada, aprende
     opcoes, F = aprende.escolhas(item['fichas'])
@@ -406,12 +415,9 @@ def faz_escolha(item, pensa=None):
         R.append(j)
     k = int(R[0]['certa'])
     if any(int(x['certa']) != k for x in R[1:]): return {'estado': 'dono', 'onde_parou': 'as 3 respostas não escolheram a mesma: o dono decide'}
-    if not 1 <= k <= len(F):
-        n = aprende.ensina_gaveta(item['jeito'], None, [f['assunto'] for f in F], de='stella')
-        return {'estado': 'feito', 'onde_parou': 'nenhuma delas (%s) — %d aula(s) ao intelecto' % ((R[0].get('porque') or '')[:120], n)}
-    certa = F[k - 1]['assunto']
-    n = aprende.ensina_gaveta(item['jeito'], certa, [f['assunto'] for f in F if f['assunto'] != certa], de='stella')
-    return {'estado': 'feito', 'onde_parou': 'é "%s" (%s) — %d aula(s) ao intelecto' % (certa, (R[0].get('porque') or '')[:120], n)}
+    certa = F[k - 1]['assunto'] if 1 <= k <= len(F) else None   # nenhuma delas (0): a frase vira "parece mas não é" das fichas da dúvida
+    return {'estado': 'folha', 'onde_parou': 'na folha: %s (%s)' % ('é "%s"' % certa if certa else 'nenhuma delas', (R[0].get('porque') or '')[:120]),
+            'novo': {'tipo': 'gaveta', 'de': 'stella', 'jeito': item['jeito'], 'certa': certa, 'nao': [f['assunto'] for f in F if f['assunto'] != certa]}}
 
 
 def junta_colheita(pasta):
