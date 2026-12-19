@@ -1,2 +1,2 @@
-v742 visto no celular do dono (a faixa abre a Mesa) · v743 publicando: a janela sem o código, com 'Chamar'
+v743 publicado no Teste (19/12) — a v742 vista no celular do dono; falta ele ver a janela nova e chamar
 a faixa TESTE é o botão do laboratório; a janela da Mesa chama quem vem, sem o número (dono 19/12)
