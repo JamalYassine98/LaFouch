@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o teto do catálogo: por que a ficha da frase não chega à mesa em 1 de cada 5 (só medida) | work/esbocos/colheita-fila-de-entrada/mede_catalogo.py |
 
 ## Fila
 

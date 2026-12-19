@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o teto do catálogo: por que a ficha da frase não chega à mesa em 1 de cada 5 (só medida)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/mede_catalogo.py"
+ ],
  "ultimas": [
   {
    "t": 1797659853.8874786,
@@ -44,17 +46,17 @@
    "r": "estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)"
   }
  ],
- "leu": 1797659629.8626297,
+ "leu": 1797659936.9551597,
  "bateria": {
-  "C": 764916,
+  "C": 767242,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 9019789,
-  "E": 31340,
+  "G": 9114116,
+  "E": 31457,
   "N": 13.5,
   "F": 11,
-  "passos": 549,
+  "passos": 552,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,6 +85,6 @@
    6,
    3
   ],
-  "em": 1797659853.9646676
+  "em": 1797659937.5572507
  }
 }
