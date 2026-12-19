@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço dos controles da Stella: fica a confirmação A (o padrão e a peça do app); sai a B",
- "arquivos": [
-  "work/esbocos/stella-controles/mudanca.patch"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797719168.441631,
+   "r": "esboço dos controles da Stella fechado com as escolhas do dono (nome, ícone, confirmação A): esperando o 'aprovado'"
+  },
   {
    "t": 1797718724.7234666,
    "r": "esboço dos controles da Stella com os ajustes do estudo das regras: esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797704320.555186,
    "r": "o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main"
-  },
-  {
-   "t": 1797704099.878443,
-   "r": "fluxograma do Intelecto um só (só desenho)"
   }
  ],
  "leu": 1797718967.8295784,
@@ -79,6 +77,6 @@
    8,
    0
   ],
-  "em": 1797719121.4125113
+  "em": 1797719168.5402021
  }
 }
