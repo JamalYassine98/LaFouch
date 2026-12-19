@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | APROVADO: o Intelecto um só — guardar a aprovação, atualizar o circuito e a parte 1 (ramo intelecto-um-so) | work/esbocos/sessoes-potenciadas/circuito_gera.py, docs/FALTA-APROVAR-15-11.md, work/stella/memoria/LEIA.md, work/stella/cerebro/intelecto/juiz.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

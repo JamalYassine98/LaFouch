@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "APROVADO: o Intelecto um só — guardar a aprovação, atualizar o circuito e a parte 1 (ramo intelecto-um-so)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "docs/FALTA-APROVAR-15-11.md",
+  "work/stella/memoria/LEIA.md",
+  "work/stella/cerebro/intelecto/juiz.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797704099.878443,
@@ -44,17 +50,17 @@
    "r": "fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária"
   }
  ],
- "leu": 1797704067.8907022,
+ "leu": 1797704204.4500058,
  "bateria": {
-  "C": 424397,
+  "C": 425935,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1142110,
-  "E": 11011,
-  "N": 108.0,
+  "G": 1175336,
+  "E": 11088,
+  "N": 107.2,
   "F": 7,
-  "passos": 281,
+  "passos": 284,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +73,6 @@
    0,
    4
   ],
-  "em": 1797704099.939097
+  "em": 1797704205.1333704
  }
 }
