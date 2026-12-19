@@ -1,14 +1,15 @@
 {
  "nome": "TRACO",
- "agora": "APROVADO: o Intelecto um só — guardar a aprovação, atualizar o circuito e a parte 1 (ramo intelecto-um-so)",
+ "agora": "juntar ao main a parte 1 do Intelecto um só e rodar a olhada da régua (só leitura)",
  "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "docs/FALTA-APROVAR-15-11.md",
-  "work/stella/memoria/LEIA.md",
   "work/stella/cerebro/intelecto/juiz.py",
   "work/stella/cerebro/intelecto/maior.py"
  ],
  "ultimas": [
+  {
+   "t": 1797704320.555186,
+   "r": "o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main"
+  },
   {
    "t": 1797704099.878443,
    "r": "fluxograma do Intelecto um só (só desenho)"
@@ -44,23 +45,19 @@
   {
    "t": 1797697483.070762,
    "r": "fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)"
-  },
-  {
-   "t": 1797697207.0152771,
-   "r": "fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária"
   }
  ],
- "leu": 1797704204.4500058,
+ "leu": 1797704700.0431108,
  "bateria": {
-  "C": 425935,
+  "C": 453159,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 1175336,
-  "E": 11088,
-  "N": 107.2,
+  "G": 1379723,
+  "E": 12449,
+  "N": 95.5,
   "F": 7,
-  "passos": 284,
+  "passos": 301,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,8 +68,9 @@
    8,
    5,
    0,
-   4
+   4,
+   13
   ],
-  "em": 1797704205.1333704
+  "em": 1797704700.714599
  }
 }

@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | APROVADO: o Intelecto um só — guardar a aprovação, atualizar o circuito e a parte 1 (ramo intelecto-um-so) | work/esbocos/sessoes-potenciadas/circuito_gera.py, docs/FALTA-APROVAR-15-11.md, work/stella/memoria/LEIA.md, work/stella/cerebro/intelecto/juiz.py, work/stella/cerebro/intelecto/maior.py |
+| TRACO | juntar ao main a parte 1 do Intelecto um só e rodar a olhada da régua (só leitura) | work/stella/cerebro/intelecto/juiz.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -404,6 +404,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 15:18 — TRACO: o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main
 - 19/12 15:14 — TRACO: fluxograma do Intelecto um só (só desenho)
 - 19/12 14:55 — TRACO: a ficha do robô também na leitura, no main para o teste na mesa (juiz a reensinar)
 - 19/12 14:23 — TRACO: a ficha do robô (partes A e B) no main para o teste na mesa — commit 005a99f9b; o PC atualizou e religou sem erro; backup-2026-12-19-antes-ficha-do-robo
@@ -413,7 +414,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 14:06 — TRACO: a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa
 - 19/12 13:57 — TRACO: fluxograma pequeno da ficha do robô (só desenho; nada mexido nem testado)
 - 19/12 13:24 — TRACO: fluxograma pequeno das fichas misturadas (só desenho; nada da memória mexido)
-- 19/12 13:20 — TRACO: fichas misturadas conferidas (só leitura): 404, a origem anotada e recuperável — no esboço da bibliotecária
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
