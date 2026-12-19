@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juiz da montagem: ler como a escola ensina e entrega o juiz (só leitura)",
- "arquivos": [
-  "work/esbocos/montagem-serve/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797685529.4147727,
+   "r": "juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve"
+  },
   {
    "t": 1797685277.4172564,
    "r": "completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve"
@@ -40,23 +42,19 @@
   {
    "t": 1797678055.9322364,
    "r": "a memória, conflito 4 estudado (LEIA §9.1, só leitura): das 33 reações de verdade do dono em 14–18/12, 8 chegaram; a raiz é procurar o veredito na frase sozinha"
-  },
-  {
-   "t": 1797677411.7540019,
-   "r": "app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista"
   }
  ],
  "leu": 1797685489.2873907,
  "bateria": {
-  "C": 381809,
+  "C": 389323,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1020393,
-  "E": 10080,
-  "N": 61.7,
-  "F": 6,
-  "passos": 240,
+  "G": 1051505,
+  "E": 10456,
+  "N": 59.5,
+  "F": 5,
+  "passos": 243,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +65,9 @@
    7,
    8,
    5,
-   5
+   5,
+   3
   ],
-  "em": 1797685489.8596244
+  "em": 1797685529.4458241
  }
 }
