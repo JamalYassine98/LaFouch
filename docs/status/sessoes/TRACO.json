@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a bibliotecária + o catálogo: estudar o que existe (só leitura)",
- "arquivos": [
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797688192.4384217,
+   "r": "bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8"
+  },
   {
    "t": 1797687558.9160464,
    "r": "montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve"
@@ -40,23 +42,19 @@
   {
    "t": 1797679963.7105916,
    "r": "conflito 4: uma frase medida no PC (só leitura) — a fala de antes não mudou a leitura; guardado no LEIA §9.2"
-  },
-  {
-   "t": 1797679009.2354994,
-   "r": "conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)"
   }
  ],
  "leu": 1797688143.5436952,
  "bateria": {
-  "C": 428297,
+  "C": 441655,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1568593,
-  "E": 12404,
-  "N": 50.1,
-  "F": 5,
-  "passos": 288,
+  "G": 1697140,
+  "E": 13072,
+  "N": 47.6,
+  "F": 6,
+  "passos": 298,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +67,9 @@
    5,
    5,
    3,
-   3
+   3,
+   10
   ],
-  "em": 1797688144.1553807
+  "em": 1797688192.4727008
  }
 }

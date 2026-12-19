@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a bibliotecária + o catálogo: estudar o que existe (só leitura) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
@@ -401,6 +400,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 10:49 — TRACO: bibliotecária + catálogo: estudado o que existe (só leitura) — guardado no LEIA §9.8
 - 19/12 10:39 — TRACO: montagem: teste pequeno da regra solta e do detalhe na mesa (só leitura) — guardado no esboço montagem-serve
 - 19/12 10:05 — TRACO: juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve
 - 19/12 10:01 — TRACO: completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve
@@ -410,7 +410,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 09:14 — TRACO: a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5
 - 19/12 08:43 — TRACO: conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2
 - 19/12 08:32 — TRACO: conflito 4: uma frase medida no PC (só leitura) — a fala de antes não mudou a leitura; guardado no LEIA §9.2
-- 19/12 08:16 — TRACO: conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
