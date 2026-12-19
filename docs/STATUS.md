@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária da Stella: analisar o código antes de montar (o Intelecto menor + o catálogo + o endereço) | work/stella/cerebro/intelecto/modelo.py |
 
 ## Fila
 
