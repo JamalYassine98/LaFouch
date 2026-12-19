@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a escola antes da memória: o plano e a medida de quantas mesas mudam quando entra uma ficha | work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 

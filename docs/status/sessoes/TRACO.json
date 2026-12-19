@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a escola antes da memória: o plano e a medida de quantas mesas mudam quando entra uma ficha",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797638756.125042,
@@ -44,17 +46,17 @@
    "r": "saiu a porta das 3 vezes iguais (aprende_do_uso só com o elogio do dono; o Argus não pergunta mais 'Guardo essa resposta?'); prova_aprende 176/176"
   }
  ],
- "leu": 1797638712.957752,
+ "leu": 1797659629.8626297,
  "bateria": {
-  "C": 741179,
+  "C": 760304,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 8281010,
-  "E": 30154,
-  "N": 14.0,
+  "G": 8925816,
+  "E": 31110,
+  "N": 13.6,
   "F": 11,
-  "passos": 525,
+  "passos": 546,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,6 +84,6 @@
    11,
    6
   ],
-  "em": 1797638756.2028232
+  "em": 1797659673.6875112
  }
 }
