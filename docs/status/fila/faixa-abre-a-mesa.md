@@ -1,2 +1,2 @@
-v742 publicado no Teste (19/12) — falta o teste no celular do dono
-a faixa TESTE é o botão do laboratório sempre: tocar abre a Mesa (dono 19/12: Pode)
+v742 visto no celular do dono (a faixa abre a Mesa) · v743 publicando: a janela sem o código, com 'Chamar'
+a faixa TESTE é o botão do laboratório; a janela da Mesa chama quem vem, sem o número (dono 19/12)
