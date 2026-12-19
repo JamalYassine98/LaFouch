@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar o ramo ficha-do-robo ao main para o teste na mesa (com backup)",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/casa.py"
+ ],
  "ultimas": [
   {
    "t": 1797700908.3592083,
@@ -44,17 +48,17 @@
    "r": "montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou"
   }
  ],
- "leu": 1797700741.304281,
+ "leu": 1797700971.9745004,
  "bateria": {
-  "C": 317799,
+  "C": 320114,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 244053,
-  "E": 5681,
-  "N": 209.3,
+  "G": 261401,
+  "E": 5797,
+  "N": 205.1,
   "F": 9,
-  "passos": 175,
+  "passos": 178,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +68,6 @@
    8,
    8
   ],
-  "em": 1797700908.4089818
+  "em": 1797700972.5025592
  }
 }

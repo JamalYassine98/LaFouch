@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | juntar o ramo ficha-do-robo ao main para o teste na mesa (com backup) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py, work/stella/casa.py |
 
 ## Fila
 
