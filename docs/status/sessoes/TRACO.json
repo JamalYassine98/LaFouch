@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço montável: os controles da Stella na Central (animações · vozes · estudo)",
+ "arquivos": [
+  "work/esbocos/stella-controles/mudanca.patch"
+ ],
  "ultimas": [
   {
    "t": 1797717234.745128,
@@ -44,17 +46,17 @@
    "r": "a ficha do robô, partes A e B, montadas no ramo ficha-do-robo (fora do main; não testadas): espera o 'pode' do dono para ir ao teste na mesa"
   }
  ],
- "leu": 1797717333.5931237,
+ "leu": 1797717494.3486464,
  "bateria": {
-  "C": 596532,
+  "C": 628085,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 3225331,
-  "E": 19618,
-  "N": 60.6,
+  "G": 3838448,
+  "E": 21196,
+  "N": 56.1,
   "F": 8,
-  "passos": 417,
+  "passos": 447,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    0,
    0
   ],
-  "em": 1797717234.8405318
+  "em": 1797717587.2088134
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço montável: os controles da Stella na Central (animações · vozes · estudo) | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 
