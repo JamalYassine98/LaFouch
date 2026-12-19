@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a dúvida é do Intelecto: sai a nota treinada à parte (dono: 'junta sem medo, confia em mim')",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/duvida.py",
-  "work/stella/provas/prova_aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797710363.2409306,
+   "r": "a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24"
+  },
   {
    "t": 1797709784.4408658,
    "r": "o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23"
@@ -42,23 +42,19 @@
   {
    "t": 1797700336.159652,
    "r": "fluxograma da ficha do robô atualizado: a estante de livros e a caixa de ferramentas (só desenho)"
-  },
-  {
-   "t": 1797699967.7864892,
-   "r": "a ficha do robô, parte A, montada no ramo ficha-do-robo (fora do main; não testada): espera o 'pode' do dono para ir ao teste na mesa"
   }
  ],
  "leu": 1797710220.8922844,
  "bateria": {
-  "C": 525882,
+  "C": 548201,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 2308192,
-  "E": 16085,
-  "N": 73.9,
+  "G": 2527471,
+  "E": 17201,
+  "N": 69.1,
   "F": 9,
-  "passos": 366,
+  "passos": 379,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +68,9 @@
    4,
    13,
    8,
-   27
+   27,
+   6
   ],
-  "em": 1797710221.542462
+  "em": 1797710363.353544
  }
 }
