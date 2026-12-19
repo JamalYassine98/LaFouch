@@ -1399,7 +1399,7 @@
     if (tvJn) { tvJn.corpo.innerHTML = tvCorpo(); return; }
     tvJn = lfJanela({ titulo: 'Mesa', cls: 'tvJn', monta: function (c) { c.innerHTML = tvCorpo(); }, aoFechar: function () { tvJn = null; } });
   }
-  // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela, durante o teste, abre a janela (para parar)
+  // a MESMA faixa do canal (canal.js) diz o que está acontecendo; tocar nela abre a janela da Mesa (fechada: abre a sala; em teste: para parar)
   function tvFaixa() {
     var f = document.getElementById('canalFaixa'); if (!f) return;
     if (CANAL.comodo) {   // a réplica mostra a faixa da casa como ela está (o mesmo texto e a mesma cor); tocar nela é só na tela de verdade
@@ -1408,13 +1408,16 @@
     }
     var b = 'TESTE · v' + APP_BUILD;
     if (TV_OLHAR.laco) {   // A SUA TELA AO VIVO: a faixa de sempre fica verde e para na hora (o mesmo verde da mesa ligada — regra 17)
-      f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn'); f.classList.remove('tvFim');
+      f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn', 'tvBt'); f.classList.remove('tvFim');
       f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvParaVer'); cmdFaixa(); return;
     }
     f.textContent = TV.estado === 'testando' ? b + (TV_VEZ.de ? ' · ' + tvOlhoNome(TV_VEZ.de).toUpperCase() + ' NA SUA TELA' : ' · ' + tvOlhoNome(TV.quem).toUpperCase() + ' TESTANDO ' + TV.passo + '/' + TV.total) : TV.estado === 'terminado' ? b + ' · TESTE TERMINADO' : b;
     f.classList.toggle('tvOn', TV.estado === 'testando'); f.classList.toggle('tvFim', TV.estado === 'terminado');
-    f.setAttribute('aria-hidden', TV.estado === 'testando' ? 'false' : 'true');
-    if (TV.estado === 'testando') { f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); } else { f.removeAttribute('role'); f.removeAttribute('data-act'); }
+    // A FAIXA É O BOTÃO DO LABORATÓRIO, SEMPRE (dono 19/12: "não consigo abrir a sala de testes, ou chamar ninguém no app ao apertar a faixa
+    // de teste" · "Pode"): até a v741 ela só era botão DURANTE o teste; os outros lugares de abrir a sala saíram ("Ligar laboratório" em
+    // Ajustes; o cartão "Abrir mesa", 12/12) e sobrou só o pedido no chat. O toque chama o mesmo tvTeste de sempre: sala fechada ou
+    // terminada → abre a sala e a janela da Mesa; esperando ou testando → a janela.
+    f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvTeste'); f.classList.add('tvBt');
     cmdFaixa();
   }
   // A MESA SOBREVIVE AO REINÍCIO (dono 06/12 22:06: "toda vez que meu celular reinicia o app, a mesa fecha, isso não pode acontecer"):
@@ -1903,6 +1906,7 @@
     ACT.tvTeste = function () { if (TV.estado === 'desligado' || TV.estado === 'terminado') tvNovaSala(); tvJanela(); };
     ACT.tvNovo = function () { tvNovaSala(); };
     tvVolta();   // reiniciou com uma mesa aberta: volta para ela (dono 22:06)
+    tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     // COPIAR PARA O CLAUDE (dono 03/12 21:43–21:45): a MENSAGEM pronta vai para a área de transferência — o pedido de conexão com o
     // código e até quando ele vale; o dono só cola na conversa com o Claude e envia
     ACT.tvCopia = function () {
@@ -3134,9 +3138,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 741;
+  var APP_BUILD = 742;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.45'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.46'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
