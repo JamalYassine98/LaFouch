@@ -113,3 +113,14 @@ Analise cada função que será mexida, e iremos testar no laboratório."
 A · o PC conta o estado ao vivo e obedece às ordens do estudo que já sabe (cancelar) → B · a regra da nuvem (COFRE) → C · a tela no app,
 lendo o estado de verdade → D · o estudo da folha (iniciar / pausar / continuar) → E · animações e vozes.
 
+### O que a análise achou depois (19/12, ainda sem mexer em código)
+- **O canal ao vivo também tem regra fechada** (`database.teste.rules.json`): o PC só pode escrever `presenca`, `conversas`, `escola/agora` e
+  `escola/boletim`. O estado dos controles precisa de um lugar novo (proposto à COFRE: `escola/controles`). Sem as DUAS regras (a ação e o
+  lugar ao vivo), nada dos controles chega à tela: a parte A também depende da COFRE.
+- **A folha está VAZIA no PC** (medido, só leitura, `central/aprendizado/estudo.jsonl`, 6.278 itens): na folha 0 · na FILA para estudar 106 ·
+  dúvidas da colheita guardadas 5.687 · para o dono decidir 184 · recusadas 262 · feitas 38 · estudando 1. No código, o que espera para ser
+  estudado chama-se "fila"; "folha" é a etapa seguinte (o que o Estuda já estudou e espera a escola). O Estuda está pausado, por isso a folha
+  não enche. Então "N coisas esperam" e "Iniciar estudo" precisam de uma definição do dono: o número é o da fila (106) e iniciar = o Estuda
+  estudar a fila (pelo plano da semana) → a folha → a escola prova → entra.
+- **A câmera dos olhos não liga** (o dono viu; anotado na Fila, "vamos resolver isso depois"): não é desta tela.
+
