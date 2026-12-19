@@ -310,3 +310,15 @@ Conta de cabeça (não medida): cada mesa tem 14 fichas; numa prova de P pergunt
   a memória JÁ TEM, o catálogo não põe a ficha certa entre as 14 — e aí ela não tem como escolher certo (só "nenhuma" → sobe à escada).
   É um teto para a memória responder sozinha. NÃO conferido: quantas dessas são frases repetidas em duas fichas (aí outra ficha serve), nem
   quanto sobe com as 28 que o catálogo traz antes do corte.
+
+### O TETO DO CATÁLOGO, OLHADO (19/12 00:0x local, mede_catalogo.py, 1.500 frases, só leitura) — os "80%" estavam mal contados
+- A ficha EXATA da frase está nas 14 em 80,7% (em 1º: 57,5% · do 2º ao 5º: 19,5% · do 6º ao 14º: 3,7%).
+- Mas em mais **13,2%** a MESMA SITUAÇÃO está na mesa, noutra ficha: 9,3% numa ficha irmã (a mesma situação "para o dono" e "para todos",
+  ou de outro robô) e **3,9% porque a frase está guardada na ficha da OUTRA LÍNGUA** (frase em espanhol dentro da ficha em português).
+- **A situação certa chega à mesa em 93,9%** (95,2% se a mesa lesse as 28). Não chega: 4,8% nem nas 28 · 1,3% do 15º ao 28º.
+- Por língua (a ficha exata): português 90,7% · espanhol 71,8% — a diferença é quase toda das frases em espanhol guardadas em ficha portuguesa.
+- O que isso mostra da MEMÓRIA: (1) ~3,9% das frases (umas 2.200) estão na ficha da língua errada; (2) a mesma situação existe em fichas
+  irmãs (para o dono × para todos) que competem na mesa. Entra na lista da sujeira (SUJEIRA-DA-MEMORIA.md).
+- O que isso muda na PROVA: a ficha irmã na mesa não pode contar como erro (como as gêmeas): sai da mesa ou vale como certa.
+- Dos exemplos que "não vieram", vários o catálogo trouxe coisa melhor que a ficha de origem ("vaya, genial, otra vez el mismo error":
+  guardada em "robô entende sarcasmo"; o catálogo trouxe "reclamar que errou de novo").

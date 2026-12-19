@@ -20,3 +20,10 @@ Só lista: NADA foi mexido na memória. Cresce a cada revisão (a prova guardada
 
 ## De onde vem
 A prova guardada (300): as 47 em que ela discordou do gabarito, lidas uma a uma (gabarito-revisto-prova.json), e as 13 falas coladas "erradas".
+
+## 3 · Frases na ficha da OUTRA LÍNGUA (medido 19/12 numa amostra de 1.500: 3,9% — umas 2.200 das 57.780 frases que o dono vê)
+Ex.: "ya te lo dije, ¿no oyes?" está em reclamar-de-ter-que-repetir (todos · PORTUGUÊS · para dono); "terminaste y no avisaste" em
+reclamar-que-nao-avisa-quando-termina (todos · PORTUGUÊS). O catálogo procura na língua da frase e acha a ficha irmã em espanhol.
+
+## 4 · A mesma situação em fichas IRMÃS (9,3% das frases: a ficha de origem fica fora da mesa e a irmã entra)
+A mesma situação existe "para o dono" e "para todos" (e por robô): "so-manda", "elogiar-o-robo", "falar-mais-alto"…
