@@ -266,3 +266,14 @@ Lidos um a um os que chamam as três funções (são 10 chamadas, mais as das pr
 - Provas: prova_aprende 183/183 (3 casos novos: sem carimbo ninguém grava; o caso guarda a porta; a aula do dono e a do motor ficam
   diferentes) · estudo 72/72 · cérebro-nuvem 34/34 · chat_pc 28/28 · casos 15/15 · uma_stella 13/13 · cérebro 35/35 · pensa_confere 6/6.
 - NÃO conferido: no PC, numa conversa de verdade (o caso com `quem`); os casos e as aulas de ANTES ficam sem a marca (não há como saber).
+
+## A FOLHA, PARTE 2 — ONDE ELA MORA: ESTUDO ANTES DE MEXER NAS REGRAS (18/12 21:3x; nada mexido)
+Lido: o cérebro mora na CASA DA STELLA (projeto lafouch-stella); as regras dela (firestore.stella.rules) são MONTADAS do firestore.rules pelo
+tools/regras-teste.py, provadas pelo Argus da nuvem (setor_nuvem/casa_vivo.mjs: a lista dos cadernos permitidos, com as travas) — e NENHUM
+robô as publica: o `publicar-nuvem.yml` só publica na loja e no teste. Um caderno novo ('folha') pede: mudar o firestore.rules, remontar,
+acrescentar os casos na prova da casa, e o DONO publicar as regras da casa à mão.
+**A alternativa, sem caderno novo:** a folha morar no caderno que já existe para "o que espera antes de entrar" — a fila do Estuda
+(`stellaAprendizado/estudo`), com um estado próprio. É lá que já estão as 4.121 dúvidas da entrada da colheita. Precedente: em 12/12 o
+caderno à parte `colhido` SAIU ("a memória é uma só", "você não vai criar função duplicada"). O Estuda só pega os itens em 'fila': o que
+estiver em outro estado ele não toca. Sem regra nova, sem publicar nada.
+A decidir com o dono.
