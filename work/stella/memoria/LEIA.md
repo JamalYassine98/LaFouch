@@ -10,7 +10,7 @@ Lido no código e medido no PC em **19/12/2026 ~05:00** (a TRACO). O desenho do 
 |---|---|---|---|
 | **FICHAS** (as situações: "o dono diz bom dia") com os JEITOS de dizer | `assuntos` | 9.279 fichas · 118.703 jeitos | reconhecer o que a frase quer dizer |
 | **RESPOSTAS PRONTAS** (lição com `resposta`, presa a uma ficha) | `licoes` | 97.790 (todas menos 2 vêm da colheita) | responder na hora, sem motor |
-| **REGRAS** (lição só com texto: um conselho) | `licoes` | 109 · **valendo 55** (41 dos livros, 14 do Estuda) | vão escritas na pergunta ao motor |
+| **REGRAS** (lição só com texto: um conselho) | `licoes` | 90 · **valendo 55** (41 dos livros, 14 do Estuda) · 27 aprimoradas · 8 aposentadas | vão escritas na pergunta ao motor |
 | **CASOS** (cada frase vivida: o pedido, a resposta, quem respondeu, o veredito) | `conversa` (memoria/argus.jsonl) | 505 do Argus | exemplos para o motor; de onde o Estuda tira os itens |
 | **A FILA DO ESTUDO** (o que ela não soube; a folha) | `estudo` | 6.249 linhas · 77 na fila | o Estuda e o professor |
 | os fatos da loja (`fatos` na ficha) | `assuntos` | **0 fichas com fato** | o mecanismo existe e está vazio |
@@ -19,7 +19,8 @@ Marcas da ficha: `categoria` (3.274 são "trabalho"), `para` (dono · cliente ·
 conversa 325 · sessão 257 · ferramenta 75), `nao_e` (o "parece mas não é": 5 fichas), `aulas`/`aulas_de` (o carimbo).
 
 ## 2. O caminho de uma frase (quem decide o quê) — `central/vigia` → `aprende.pronta` → `pede_stella.conversa`
-1. **O comando do dono** ("Argus, aprende: …", "resposta: … = …", "fato: …", "mudou: …") — `aprende.comando`: entra na hora.
+1. **O comando do dono** ("Argus, aprende: …", "esquece: …", "resposta: … = …", "fato: …", "mudou: …") — `aprende.comando`: entra na hora.
+   (O "aprova / recusa" saiu em 19/12: ninguém aprova o que não viu.)
 2. **O veredito:** a frase é reação à resposta anterior? (`aprende.veredito`, pelo Intelecto: a ficha do elogio/da reclamação) → §4.
 3. **A MEMÓRIA RESPONDE** (`aprende.pronta`), sem motor:
    a) **o CATÁLOGO** (o Intelecto menor, `intelecto.proximas`) põe na mesa as fichas mais perto da frase PELO SENTIDO (até 14; só as de
@@ -68,8 +69,8 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
    projeto não mora nela: mora nos livros (41 regras) e nas consultas.
 5. **Uma ficha por frase.** O maior escolhe UMA; a frase com dois assuntos só é respondida por pedaços na reserva das palavras (medido em
    18/12 na escola: a aula 02 "quais fichas servem" ficou em rascunho).
-6. **Regras paradas no meio:** 14 `pendente` de "sessão" e 5 de "argus" (ninguém aprova: o Argus não pede mais aprovação desde 18/12);
-   27 `aprimorada` do Estuda (versões velhas da mesma regra, reescritas a cada item).
+6. **Regras paradas no meio:** ~~14 `pendente` de "sessão" e 5 de "argus"~~ (SAÍRAM em 19/12 — ver §7) · 27 `aprimorada` do Estuda
+   (versões velhas da mesma regra, reescritas a cada item) — ainda lá.
 7. **A lógica do conferidor de fontes está viva e em conflito** com a pergunta ao motor (os blocos novos que ele não conhece) —
    work/esbocos/sinais-do-estuda/ESBOCO.md e colheita-fila-de-entrada/ESBOCO.md (as 4 propostas de lá o dono recusou: "são todas emendo").
 
@@ -95,7 +96,7 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
 | `exemplos` (casos parecidos com veredito) | exemplos para o motor | QUASE NUNCA: só 12 dos 505 casos têm veredito |
 | `fatos` · `fato` · o comando "fato: x = y" | os fatos da loja | NUNCA foi usado: 0 fichas com fato |
 | `julga` (as listas BOM/RUIM) | o veredito, quando o Intelecto não lê | raro — e é a que erra ("Argus, tudo certo?" tem "certo") |
-| `decide` | aprovar a lição pendente | obsoleto e com conflito (acima) |
+| ~~`decide`~~ | aprovar a lição pendente | SAIU em 19/12 (§7) |
 | `aprende_do_uso` | o elogio vira resposta pronta | 1 lição em toda a memória |
 | `sem_fonte` · "repetiu" · `NAO_SEI` · `parecida` | os sinais e o juntar do Estuda | SIM — de onde vieram os alarmes falsos |
 **C · A reação do dono (§4):** 12 vereditos em 505 casos (7 bom, 5 ruim; 7 deles num dia só, 14/12, de teste). As SEIS consequências do
@@ -104,6 +105,19 @@ quase não têm o que as dispare: "parece mas não é" em 5 fichas, 1 resposta a
 REFORMULA — e para isso a memória não tem entrada nenhuma (o "repetiu" do Estuda foi a tentativa de adivinhar isso pelo texto).
 **D · O contador de uso das respostas prontas parece não contar:** 9 de 97.790 com uso, com a Memória respondendo 38 de 49 só em dois dias
 (o contador guarda por (ofício, texto) — a conferir se a resposta colhida tem essa chave). As listas que dependem dele (`paradas`) não dizem nada.
+
+## 7. O QUE JÁ FOI MEXIDO (em partes, aos poucos — dono 19/12: "proponho fazermos em partes de a pouco e com calma")
+O princípio que guia cada parte (dono 19/12): **"como eu interajo com você?"** — conversar com a Stella deve ser como conversar com o Claude:
+natural, sem palavra mágica; ela mostra, pergunta, e a resposta dele vale para o que ela acabou de mostrar. A meta: a memória tão boa e
+tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memória infinita" é a IMAGEM da experiência, não uma peça a construir).
+- **PARTE 1 (19/12 04:54 local) — FEITA:** saíram as 19 regras `pendente` (14 "a sessão ensina", 5 rascunhos do Argus: resto de duas
+  lógicas que já tinham saído do código; nunca valeram, o dono nunca as viu) — as lições 97.899 → 97.880, 0 pendentes; a cópia em
+  aprendizado/copias/licoes-antes-tirar-pendentes-2026-12-19.jsonl; pelo pedido traco-1219-tira-pendentes-faz. E saiu o comando
+  "aprova / recusa" (`aprende.decide`, `DECIDE`, a chamada no `vigia`): era palavra solta que aprovava às cegas a pendente mais nova.
+  Backup: `backup-2026-12-19-antes-tirar-aprova-recusa`. Provas: prova_aprende 182/182 · prova_estudo 74/74 · prova_casos 15/15 ·
+  prova_pensa_confere 6/6. NÃO conferido numa conversa de verdade no PC.
+- **Fica para a vez dele (anotado, não feito):** a lição que o Estuda deixa `pendente` (área sem prova) não tem quem a mostre ao dono —
+  "ela mostra e pergunta" (junto com a ideia do dono de 18/12: "cada robô pode me perguntar e a Stella também").
 
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
