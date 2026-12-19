@@ -345,6 +345,18 @@ O desenho (`fluxograma.png`) ainda mostra os 10 como iguais: falta marcar nele o
 - Tempo: 8,6–10,7 s por frase da memória (veredito ~3 s + resposta pronta ~6 s), uma de 23 s.
 - LIDO POR MIM, não conferido com o dono frase a frase.
 
+**A conversa INTEIRA da mesa, lida a pedido do dono (19/12 08:49–09:05 do PC; 21 trocas; dono: "a interação de hoje na mesa é valiosa, leia") — lida no PC (`central/memoria/argus.jsonl` + `ponte.log`):**
+- 16 respondidas pela MEMÓRIA, 5 SUBIRAM (Haiku 3, Sonnet 2; o Groq sem cota).
+- **As 5 que subiram responderam direito** (5 "consegue ou não consegue…", 6 "quando vem da memória ou de um motor", 14 "e a conversa de agora?", 19 "Me responda então por favor" → enfim "Kd vc quer dizer cadê você… antes eu disse que esclareceria e não respondi", 21 "poderia me dizer as frases então?").
+- **Das 16 da memória, o Intelecto entendeu certo quase todas** (a interpretação escrita), e a resposta serviu em poucas (1, 3, 7, 8). O desenho que se repete — **"você consegue X?" → a memória diz "sim" com uma frase de conversa; "então faça X" → outra frase de conversa**:
+  - 4 "Você consegue utilizar suas ferramentas?" → "Confiro, aconselho e espero o sim do senhor."
+  - 11/12/17/18 a gíria: "A gíria não me assusta." · "Sim. O senhor fala, eu acompanho." · "Só não uso." · "Entendido, senhor, esclareço o sentido." (promete e não faz)
+  - 20 "poderia me dizer algumas frases que eu falei mais cedo?" → "Lembro do essencial. O resto, pergunto." (e o Sonnet, na 21: "eu não devia ter dito que lembrava")
+- **"Kd você" / "Kd vc" (9 e 16) lidas como "mensagem pela metade"** — e a interpretação dele dizia "abreviação… pode significar 'cadê você'". FATO DO CÓDIGO: `vigia` passa a frase por extenso (`intelecto.por_extenso`: "kd vc" → "cade voce") só ao motor de cima; a memória (`ap.pronta`) recebe a frase crua, antes.
+- **Onde a conversa de antes fez falta:** 10 "Tem razão, ficou incompleto:" (ia continuar) · 13 "O que você acompanha?" (era o "eu acompanho" dele mesmo) · 15 "você ainda não me respondeu… lembra?" (entendeu "cobrando uma resposta anterior", juiz 0,50 — respondeu "a expressão me escapou") · 18 "E poderia me dizer o que significa então?".
+- O motor de cima também tinha pouca conversa na 21: disse só 3 frases e "o começo da conversa não está comigo" (não conferi quantas falas ele recebe).
+- LEITURA MINHA; o dono ainda não conferiu frase a frase.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
