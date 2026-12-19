@@ -242,3 +242,16 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - Mexidas 3.557 fichas, trocados 6.913 jeitos, gravado PELA VEZ (guarda.muda).
 - DEPOIS, relido da memória: 9.279 fichas · **118.702 jeitos · 205 com 60 letras · 27 com a vírgula solta** · o jeito mais comprido: 98 letras.
 - Conferido de novo 2 min depois na cópia do PC: igual (ninguém gravou a memória velha por cima). A conferir outra vez mais tarde.
+
+## A FOLHA, PARTE 1 — O CARIMBO: O QUE JÁ EXISTE (lido 18/12 21:0x; nada mexido)
+- O dono (18/12 21:0x): a sessão da nuvem ("cofre") se chama Claudinho "e é você" — as regras da nuvem para o caderno da folha são trabalho
+  desta sessão, pelas regras desse papel (a prova das regras; publicar só pelo caminho aprovado).
+- **Quem chega à memória hoje:** só a conversa do DONO (o app: central/vigia.py, ponte_stella.py, robos/argus/motor/pede_stella.py). Nenhum
+  deles passa `quem='cliente'`; o `quem` que aparece no pede_stella é "de quem são as mãos". O site dos clientes não usa esta memória hoje
+  (lido; não segui as funções da nuvem).
+- **O carimbo já existe em parte: o campo `de` da lição** (dono · professor · livro · stella · uso · colheita) e `fonte`/`de` da ficha.
+  Os buracos: (1) `ensina` e `ensina_pronta` têm `de='dono'` como PADRÃO — quem esquece de dizer vira "o dono"; (2) o CASO não guarda quem
+  falou; (3) o JEITO posto numa ficha não diz de onde veio (a aula do dono e a do motor ficam iguais).
+- **A proposta (melhorar o que existe, sem campo novo):** o carimbo é o `de`; deixa de ter padrão (quem grava diz quem é); o caso passa a
+  guardar a porta (`quem`); a aula do "é esta ficha" leva o `de` de quem ensinou. Precisa ler um a um os que chamam `ensina`,
+  `ensina_pronta` e `ensina_gaveta` antes de mexer.
