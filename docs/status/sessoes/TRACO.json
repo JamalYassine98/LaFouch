@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "juntar o fluxograma da memória e o da bibliotecária num só e atualizar o circuito para como deve ficar (desenho, sem código)",
- "arquivos": [
-  "work/stella/memoria/fluxograma_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797689582.7526355,
+   "r": "um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código"
+  },
   {
    "t": 1797689091.4508927,
    "r": "esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria"
@@ -41,23 +42,19 @@
   {
    "t": 1797682493.4643579,
    "r": "a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5"
-  },
-  {
-   "t": 1797680586.8885496,
-   "r": "conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2"
   }
  ],
  "leu": 1797689342.1871634,
  "bateria": {
-  "C": 478256,
+  "C": 535023,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 2105939,
-  "E": 14902,
-  "N": 41.7,
-  "F": 6,
-  "passos": 327,
+  "G": 2420147,
+  "E": 17741,
+  "N": 35.0,
+  "F": 7,
+  "passos": 346,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +69,9 @@
    3,
    3,
    10,
-   10
+   10,
+   19
   ],
-  "em": 1797689342.7549317
+  "em": 1797689582.8164616
  }
 }
