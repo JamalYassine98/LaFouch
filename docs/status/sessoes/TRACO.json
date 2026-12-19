@@ -1,7 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a bibliotecária da Stella, parte A: juntar o menor + o catálogo + o endereço numa peça só (num ramo à parte; o main não muda)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/modelo.py",
+  "work/stella/escola/treina.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/ciclo.py"
+ ],
  "ultimas": [
   {
    "t": 1797689961.2825086,
@@ -44,17 +49,17 @@
    "r": "uma frase de hoje medida na montagem (só leitura) — guardado no LEIA §9.5"
   }
  ],
- "leu": 1797690524.6687934,
+ "leu": 1797690696.1116445,
  "bateria": {
-  "C": 549473,
+  "C": 560801,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 2582932,
-  "E": 18463,
-  "N": 33.7,
+  "G": 2733586,
+  "E": 19030,
+  "N": 32.7,
   "F": 7,
-  "passos": 355,
+  "passos": 363,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +78,6 @@
    19,
    5
   ],
-  "em": 1797689961.3398328
+  "em": 1797690696.7712817
  }
 }

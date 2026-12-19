@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária da Stella, parte A: juntar o menor + o catálogo + o endereço numa peça só (num ramo à parte; o main não muda) | work/stella/cerebro/intelecto/modelo.py, work/stella/escola/treina.py, work/stella/memoria/aprende.py, work/stella/cerebro/ciclo.py |
 
 ## Fila
 
