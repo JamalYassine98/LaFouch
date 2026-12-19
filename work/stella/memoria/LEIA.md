@@ -426,6 +426,15 @@ O que existe hoje (lido no código e nos planos — `planos/todos.md` "a bibliot
 - Se os 205 grupos servem como "estante" para trazer vizinhas (grupos de 311 fichas são grandes demais para pôr na mesa).
 - Como o catálogo se comportaria olhando o grupo junto (nunca medido).
 
+### 9.9 A BIBLIOTECÁRIA DA STELLA — O QUE O DONO DEFINIU (19/12 ~13:00; ainda SEM desenho e SEM código)
+"A bibliotecária da Stella vai ser a melhoria da bibliotecária atual e do Intelecto menor: ela organiza a biblioteca, sabe onde fica cada coisa, e traz para o Intelecto maior."
+1. **O que ela traz:** não só a ficha parecida nem só as vizinhas — o que faltou hoje foi "considerar todos os detalhes para que o Intelecto maior desse a resposta completa". Ela traz o que CADA detalhe do pedido precisa.
+2. **As estantes (13 categorias › 205 grupos, feitas de fora):** ela pode mexer nelas — "se ela é a que organiza talvez seja uma boa ideia, teríamos que testar".
+3. **O saber novo:** entra como no fluxograma da folha — depois de passar nos testes, a folha vai para a memória; É AÍ que a bibliotecária pega a informação nova e organiza, "podendo aumentar a ficha, ou arrumar, de acordo com o que precisa". O dono avisou: "precisa de análise porque você pode cometer erros graves aqui".
+4. **O tempo:** ela é instantânea na conversa (o dono: "nem esquenta").
+5. (As 8 fichas do dono sem endereço: sem resposta ainda — fico com "mostrar a ele antes".)
+**Os erros graves possíveis no ponto 3 (lista do TRACO, a analisar um a um antes de qualquer código):** pendurar na ficha errada (uma ficha boa passa a responder errado com certeza) · aumentar a ficha muda a impressão dela no catálogo e ela passa a puxar outras frases · guardar duas vezes a mesma coisa · trocar o que é do dono ou de livro pelo que um motor escreveu (o risco do `estudo.entra`, §7) · não dar para desfazer. As 4 regras do juntar (§9.6) são as regras dela para guardar.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
