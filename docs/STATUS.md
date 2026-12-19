@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: a Stella conversa e conhece a escola (o livro da escola, rascunho) + o botão da Central | work/esbocos/stella-fala/ESBOCO.md |
 
 ## Fila
 

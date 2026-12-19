@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a Stella conversa e conhece a escola (o livro da escola, rascunho) + o botão da Central",
+ "arquivos": [
+  "work/esbocos/stella-fala/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797710363.2409306,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797715021.2659612,
  "bateria": {
-  "C": 548201,
+  "C": 584465,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 2527471,
-  "E": 17201,
-  "N": 69.1,
-  "F": 9,
-  "passos": 379,
+  "G": 3069445,
+  "E": 19015,
+  "N": 62.5,
+  "F": 8,
+  "passos": 409,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +71,9 @@
    13,
    8,
    27,
-   6
+   6,
+   0
   ],
-  "em": 1797710363.353544
+  "em": 1797716200.6331751
  }
 }
