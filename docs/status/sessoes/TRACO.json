@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "memória: conflito 4 — uma frase lida sem e com a fala de antes (só leitura)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/le_com_antes.py"
+ ],
  "ultimas": [
   {
    "t": 1797679009.2354994,
@@ -44,22 +46,22 @@
    "r": "o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)"
   }
  ],
- "leu": 1797679349.0303755,
+ "leu": 1797679681.3264809,
  "bateria": {
-  "C": 182417,
+  "C": 212327,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 110,
-  "E": 110,
-  "N": 5627.0,
+  "G": 17866,
+  "E": 1606,
+  "N": 387.2,
   "F": 1,
-  "passos": 36,
+  "passos": 59,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    1
   ],
-  "em": 1797679009.2473974
+  "em": 1797679698.782408
  }
 }

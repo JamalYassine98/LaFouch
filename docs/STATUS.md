@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | memória: conflito 4 — uma frase lida sem e com a fala de antes (só leitura) | work/esbocos/colheita-fila-de-entrada/le_com_antes.py |
 
 ## Fila
 
