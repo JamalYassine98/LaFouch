@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | montagem: o critério do 'serve' — livro candidato + medida antes×depois (só leitura; o livro que vale NÃO muda) | work/esbocos/montagem-serve/ESBOCO.md |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "montagem: o critério do 'serve' — livro candidato + medida antes×depois (só leitura; o livro que vale NÃO muda)",
+ "arquivos": [
+  "work/esbocos/montagem-serve/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797683051.1032822,
@@ -44,17 +46,17 @@
    "r": "app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono"
   }
  ],
- "leu": 1797682907.453414,
+ "leu": 1797683950.7664335,
  "bateria": {
-  "C": 309578,
+  "C": 327236,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 464456,
-  "E": 6469,
-  "N": 96.1,
+  "G": 573927,
+  "E": 7351,
+  "N": 84.6,
   "F": 6,
-  "passos": 173,
+  "passos": 189,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +66,6 @@
    3,
    7
   ],
-  "em": 1797683051.1406226
+  "em": 1797684008.2388377
  }
 }
