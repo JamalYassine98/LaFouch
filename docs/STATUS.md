@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma pequeno: as fichas misturadas — onde o dono da fala se perde e a solução possível (só desenho) | work/esbocos/bibliotecaria/fichas-misturadas_gera.py |
 
 ## Fila
 

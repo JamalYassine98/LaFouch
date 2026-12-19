@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma pequeno: as fichas misturadas — onde o dono da fala se perde e a solução possível (só desenho)",
+ "arquivos": [
+  "work/esbocos/bibliotecaria/fichas-misturadas_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797697207.0152771,
@@ -44,17 +46,17 @@
    "r": "esboço e fluxograma da bibliotecária da Stella (sem código) — work/esbocos/bibliotecaria"
   }
  ],
- "leu": 1797697165.4318457,
+ "leu": 1797697311.1953132,
  "bateria": {
-  "C": 775122,
+  "C": 779554,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 6989672,
-  "E": 29746,
-  "N": 20.9,
+  "G": 7139262,
+  "E": 29967,
+  "N": 20.7,
   "F": 8,
-  "passos": 532,
+  "passos": 537,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +82,6 @@
    3,
    6
   ],
-  "em": 1797697207.1243103
+  "em": 1797697337.185278
  }
 }
