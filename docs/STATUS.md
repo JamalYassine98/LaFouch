@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária, o resto: endereço ao que nasce do uso · guardar o saber novo (as 4 regras) · arrumar as estantes — no ramo à parte | work/stella/memoria/bibliotecaria.py, work/stella/memoria/estudo.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
