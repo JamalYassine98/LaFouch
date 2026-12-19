@@ -1,6 +1,6 @@
 {
  "nome": "TRACO",
- "agora": "montagem: o livro candidato refeito pelas 5 regras do juntar (uma regra só, sem contradição) + medida — o livro que vale não muda",
+ "agora": "montagem: candidata 3 — o formulário faz olhar as peças antes do 'serve' + medida (o livro que vale não muda)",
  "arquivos": [
   "work/esbocos/montagem-serve/candidata.json"
  ],
@@ -48,15 +48,15 @@
  ],
  "leu": 1797684731.714084,
  "bateria": {
-  "C": 346953,
+  "C": 356049,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 733382,
-  "E": 8337,
-  "N": 74.6,
+  "G": 793873,
+  "E": 8792,
+  "N": 70.7,
   "F": 6,
-  "passos": 209,
+  "passos": 216,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +67,6 @@
    7,
    8
   ],
-  "em": 1797684578.0125387
+  "em": 1797684758.916346
  }
 }

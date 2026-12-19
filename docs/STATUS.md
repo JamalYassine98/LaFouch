@@ -19,7 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | montagem: o livro candidato refeito pelas 5 regras do juntar (uma regra só, sem contradição) + medida — o livro que vale não muda | work/esbocos/montagem-serve/candidata.json |
+| TRACO | montagem: candidata 3 — o formulário faz olhar as peças antes do 'serve' + medida (o livro que vale não muda) | work/esbocos/montagem-serve/candidata.json |
 
 ## Fila
 
