@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | montagem: o critério do 'serve' — livro candidato + medida antes×depois (só leitura; o livro que vale NÃO muda) | work/esbocos/montagem-serve/ESBOCO.md |
 
 ## Fila
 
@@ -401,6 +400,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 09:44 — TRACO: montagem: tentativa 1 do critério do 'serve' medida (só leitura) — não resolveu; nada do que vale foi mexido
 - 19/12 09:24 — TRACO: uma frase de hoje medida na montagem (só leitura) — guardado no LEIA §9.5
 - 19/12 09:14 — TRACO: a montagem da resposta estudada (só leitura) — guardado no LEIA §9.5
 - 19/12 08:43 — TRACO: conflito 4: a conversa dada às duas peças, uma frase (só leitura) — guardado no LEIA §9.2
@@ -410,7 +410,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 07:50 — TRACO: app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista
 - 19/12 07:33 — TRACO: o conserto da mesa: o Argus não entrava na sala desde 18/12 13:44 (dois arquivos ao_vivo); renomeado o da escola + a trava na prova_estuda; no PC 'vigia: entrou na sala' às 07:32
 - 19/12 07:22 — TRACO: app v744 no Teste: saiu a lista inventada da janela da Mesa (repetia o chamar que já existe); a janela sem o código só diz que a mesa abriu
-- 19/12 07:13 — TRACO: app v743 no Teste: a janela da Mesa sem o código — 'Quem você chama?' com Chamar por pessoa e Fechar a mesa; a v742 (a faixa abre a Mesa) foi vista no celular do dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
