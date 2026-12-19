@@ -357,6 +357,7 @@
 - para **COFRE**: Vigia 16/12 16:37: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
 - para **COFRE**: Vigia 17/12 13:01: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-16: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
 - para **COFRE**: Vigia 18/12 12:57: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-17: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
+- para **COFRE**: O dono concedeu (19/12 ~10:50, 'Te concedo esse direito'): o Claudinho poder LER a conversa inteira dele com o Argus (stellaMemoria/argus) quando ele pedir, sem
 - para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
 - para **ESBOCO**: TRACO (dono 16/12 19:15–19:20: 'instala todo ele… comece aqui mesmo' — o Intelecto MAIOR inteiro no lugar do menor; plano: work/esbocos/intelecto-maior-no-cereb
 - para **ESBOCO**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
