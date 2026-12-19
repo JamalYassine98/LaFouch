@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | memória: conflito 4 — análise do código (só leitura) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
@@ -399,6 +398,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 08:16 — TRACO: conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)
 - 19/12 08:00 — TRACO: a memória, conflito 4 estudado (LEIA §9.1, só leitura): das 33 reações de verdade do dono em 14–18/12, 8 chegaram; a raiz é procurar o veredito na frase sozinha
 - 19/12 07:50 — TRACO: app v745 no Teste: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho era recusado calado pela nuvem por nomes antigos na lista
 - 19/12 07:33 — TRACO: o conserto da mesa: o Argus não entrava na sala desde 18/12 13:44 (dois arquivos ao_vivo); renomeado o da escola + a trava na prova_estuda; no PC 'vigia: entrou na sala' às 07:32
@@ -408,7 +408,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 06:19 — TRACO: o fluxograma da memória como ela está hoje, com os 10 conflitos (work/stella/memoria/fluxograma.png + fluxograma_gera.py), ao lado do LEIA
 - 19/12 06:06 — TRACO: medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado
 - 19/12 06:00 — TRACO: o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)
-- 19/12 05:41 — TRACO: a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

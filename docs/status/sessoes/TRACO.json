@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "memória: conflito 4 — análise do código (só leitura)",
- "arquivos": [
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797679009.2354994,
+   "r": "conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)"
+  },
   {
    "t": 1797678055.9322364,
    "r": "a memória, conflito 4 estudado (LEIA §9.1, só leitura): das 33 reações de verdade do dono em 14–18/12, 8 chegaram; a raiz é procurar o veredito na frase sozinha"
@@ -40,26 +42,24 @@
   {
    "t": 1797670803.442085,
    "r": "o estudo da memória, parte 3 (só leitura, LEIA §8): as 4 portas de uma regra e os conflitos nas 43 (repetidas entre livros, a linha 'nunca a mesma resposta', listas velhas, regras de fazer o app; as 2 do Estuda relidas)"
-  },
-  {
-   "t": 1797669669.9887555,
-   "r": "a memória, parte 2: apagadas 47 regras (12 repetidas/tortas do Estuda + 35 sem valer; cópia antes; 97.880 → 97.833; regras = 43); o código apaga o que deixa de valer (livros e a aprimorada); LEIA atualizado"
   }
  ],
  "leu": 1797678941.525966,
  "bateria": {
-  "C": 180207,
+  "C": 182417,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 0,
-  "E": 0,
-  "N": null,
-  "F": null,
-  "passos": 35,
+  "G": 110,
+  "E": 110,
+  "N": 5627.0,
+  "F": 1,
+  "passos": 36,
   "renascer": false,
   "motivo": null,
-  "tarefas": [],
-  "em": 1797678983.9244053
+  "tarefas": [
+   1
+  ],
+  "em": 1797679009.2473974
  }
 }
