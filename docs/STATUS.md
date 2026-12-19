@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária da Stella: o esboço e o fluxograma (sem código) | work/esbocos/bibliotecaria/ESBOCO.md |
 
 ## Fila
 
