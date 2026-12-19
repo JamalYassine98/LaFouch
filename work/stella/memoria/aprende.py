@@ -389,7 +389,8 @@ def ensina(robo, texto, *, de, assunto='', fonte='', L=None, **mais):
 # escrita sem ser usada). O LIVRO é a página que diz o OFÍCIO (conhecimentos/gera.py OFICIO; amanhã, os livros do professor): o cérebro
 # lê e guarda cada linha como LIÇÃO daquele ofício — de='livro', com a fonte da linha, no assunto da página (a ficha nasce junto).
 # Uma vez só: a ficha do assunto anota as linhas já lidas (`lidas`) — a lição que o dono mandar esquecer NÃO volta. A linha que mudou
-# no livro é lição nova, e a que saiu do livro sai de uso (aposentada). Quem chama: o ciclo do cérebro (ciclo.passo), no corpo de verdade.
+# no livro é lição nova, e a que saiu do livro é APAGADA (dono 19/12: "se deixam de valer, por que não apagar?" — até aí ficava guardada
+# como 'aposentada', sem ninguém ler; `lidas` continua lembrando a linha, então ela não volta). Quem chama: o ciclo do cérebro, no corpo de verdade.
 LIVRO_OFICIO = re.compile(r'^_Of[ií]cio:\s*([a-z]+)', re.I | re.M)
 LIVRO_LINHA = re.compile(r'^- (.*?)\s*(?:_\(fonte: (.*)\)_)?\s*$')
 
@@ -417,9 +418,8 @@ def le_livros(pasta_=None):
             if h in lidas: continue
             ensina(oficio, txt, de='livro', assunto=assunto, fonte=('%s — %s' % (nome, fonte)).strip(' —'), L=L, livro=nome, linha=h)
             lidas.add(h); feito['novas'] += 1
-        for l in L:
-            if l.get('livro') == nome and l.get('linha') not in linhas and l.get('estado') in ('aprovada', 'provada'):
-                l['estado'], l['aposentada_em'], l['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'a linha saiu do livro'; feito['sairam'] += 1
+        fora = [l for l in L if l.get('livro') == nome and l.get('linha') not in linhas and l.get('estado') in ('aprovada', 'provada')]
+        if fora: L[:] = [l for l in L if not any(l is x for x in fora)]; feito['sairam'] += len(fora)   # a linha que saiu do livro é APAGADA (19/12)
         f['lidas'] = sorted(lidas)
     if feito['novas'] or feito['sairam']: _grava('assuntos.jsonl', A); _grava('licoes.jsonl', L)
     return feito

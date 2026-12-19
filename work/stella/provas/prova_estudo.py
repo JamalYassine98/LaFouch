@@ -127,7 +127,7 @@ JUNTADA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega 
 RESP = iter([{'resposta': NOVA}] * 3 + [{'resposta': JUNTADA}])
 r = faz_e_entra({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2)
 L = aprende._le('licoes.jsonl')
-caso('a parecida da mesma área é APRIMORADA: a nova junta a velha + o novo, a velha sai de uso mas fica guardada', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and any(l['estado'] == 'aprimorada' for l in L), [(l['texto'][:40], l['estado']) for l in L])
+caso('a parecida da mesma área é APRIMORADA: a nova junta a velha + o novo e SUBSTITUI a velha (apagada: 19/12)', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and len(L) == 1, [(l['texto'][:40], l['estado']) for l in L])
 aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, diga o prazo de entrega só depois de conferir o estoque.', 'de': 'dono', 'estado': 'aprovada'}])
 RESP = iter([{'resposta': dict(NOVA, licao='Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.', trecho='diga o prazo de entrega na hora')}] * 3)
 r = faz_e_entra({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'])

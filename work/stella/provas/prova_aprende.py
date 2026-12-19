@@ -225,7 +225,7 @@ A.comando('todos', 'esquece: quem reclama quer ser ouvido'); n0 = len(A._le('lic
 v(A.le_livros(LV)['novas'] == 0 and len(A._le('licoes.jsonl')) == n0 and not any('reclama' in l['texto'] for l in A._le('licoes.jsonl')), 'a lição do livro que o dono mandou ESQUECER não volta na leitura seguinte')
 open(os.path.join(LV, '01-gente.md'), 'w', encoding='utf-8').write('# O JEITO COM GENTE (de todos)\n_Ofício: todos — livro._\n\n- Com PESSOAS: educado, caloroso e breve.  _(fonte: caso mae)_\n')
 r3 = A.le_livros(LV); Lv = A._le('licoes.jsonl')
-v(r3['novas'] == 1 and r3['sairam'] == 1 and any(l['texto'].endswith('caloroso e breve.') and l['estado'] == 'aprovada' for l in Lv) and any('sem pedir dados' in l['texto'] and l['estado'] == 'aposentada' for l in Lv), 'a linha MUDOU no livro: entra a nova e a velha sai de uso (guardada como aposentada)')
+v(r3['novas'] == 1 and r3['sairam'] == 1 and any(l['texto'].endswith('caloroso e breve.') and l['estado'] == 'aprovada' for l in Lv) and not any('sem pedir dados' in l['texto'] for l in Lv), 'a linha MUDOU no livro: entra a nova e a velha sai de uso (guardada como aposentada)')
 # A VARIAÇÃO E O PESO (dono 12/12 05:48 "Concordo", a colheita valendo — parte 1): várias respostas que servem → sorteia, nunca a mesma da
 # última vez; conferir não conta uso; a reclamação desfaz a que SAIU de verdade; e o mapa da memória só se refaz quando o caderno muda
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); A._ULTIMA.clear()

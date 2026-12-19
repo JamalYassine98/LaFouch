@@ -336,7 +336,7 @@ def entra(item, pensa=None, estado='provada'):
         j = j.get('resposta') if isinstance(j, dict) and 'resposta' in j else j
         if not (j and (j.get('licao') or '').strip()): return {'estado': 'pulou', 'onde_parou': 'não consegui juntar com a lição parecida'}
         texto = j['licao'].strip()[:300]; mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')   # a fonte nova primeiro (a lição guarda o começo: aprende.ensina)
-        if estado == 'provada': velha['estado_antes'], velha['estado'] = velha.get('estado'), 'aprimorada'   # a velha sai de uso, mas fica guardada (o bruto)
+        if estado == 'provada': L[:] = [l for l in L if l is not velha]   # a nova SUBSTITUI a velha: a velha é apagada (dono 19/12 — até aí ficava como 'aprimorada', sem ninguém ler; o texto dela segue na nova, em 'aprimora')
     nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=toca, item=item['id'], estado=estado, **mais)
     aprende._grava('licoes.jsonl', L)
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': 'pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola'}
