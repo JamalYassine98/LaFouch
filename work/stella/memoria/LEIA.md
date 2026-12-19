@@ -143,6 +143,18 @@ tão cheia que o Claude seja chamado cada vez menos ("um Claude Code com memóri
     com fonte" e 3 dizendo "não repita", o motor recebe o mesmo conselho várias vezes e as outras regras ficam de fora.
   - **O que isto mostra do Estuda (para a vez dele):** ele guarda como REGRA o que é de outro tipo — um jeito de dizer (#8, #10), um fato
     (#4, #5), um caminho do app (#2) — porque regra é a única coisa que ele sabe escrever para esses itens.
+- **A PARTE 2 CONFERIDA DE NOVO (19/12 ~05:50; dono: "suas correções me parecem suspeitas, o resto também, quero que analise") — só leitura:**
+  - **"62 telas" confere:** o mapa de hoje tem 62 linhas em §2 (1 superada). Os livros têm 41 linhas e a memória 41 regras de livro: nenhuma perdida.
+  - **A mudança no `estudo.entra` (apagar a velha que a nova substitui) eu fiz SEM ter dito antes** — o dono aprovou apagar as 47 e eu avisei
+    só da mudança nos livros. E ela encosta num perigo que já existia: `estudo.parecida` aceita como "a velha" QUALQUER regra valendo da
+    área, inclusive a de LIVRO (só a do dono é protegida). Se uma regra nova parecer com uma de livro, um MOTOR reescreve as duas numa só e
+    a de livro sai — antes ficava marcada (recuperável), agora é apagada, e o livro não a ensina de novo (`lidas`). Nunca aconteceu (as 27
+    aprimoradas eram todas do Estuda; 0 de livro), e hoje nada chama esse caminho (o Estuda pausado; a entrada da escola sem uso). A decidir.
+  - **A resposta `aposentada` que ficou:** "Não ensino código. Se tiver dúvida sobre produto ou pedido, é só dizer." (ficha ensinar-a-programar,
+    PARA CLIENTE), aposentada em 18/12 07:35, motivo "o dono reclamou da resposta" (`desaprende`). A marca de fato impede a colheita de
+    trazê-la de volta (`colhe` olha todas as respostas, valendo ou não). MAS é uma exceção à regra nova ("o que não vale é apagado"), a
+    colheita não está rodando, e eu NÃO conferi na conversa se a reclamação era dessa resposta ou de a ficha (de cliente) ter sido escolhida.
+  - **Um defeito antigo visto de passagem (não mexido):** a linha que sai de um livro e depois VOLTA igual não vira regra de novo (`lidas`).
 - **OS CRÉDITOS DO CLAUDE — consultado, NADA mexido (dono 19/12: "ela não sabe REALMENTE quanto tem" · "eu saber quanto ela tá gastando é
   MUITO útil"):** a Stella não lê saldo nenhum: `base/cotas.py` tem o número fixo do plano (`PLANOS`: ultra = US$ 200) e desconta o que ela
   mesma conta (`gastou_claude`); a realidade só entra pela recusa da Anthropic ("credit balance" → `sem_credito` fecha o bolso) e pela
