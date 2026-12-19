@@ -234,3 +234,11 @@ teria de carregar; quantas vezes cada porta já gravou na memória de verdade.
 - A leitura do professor: "proponho ele encher até certo ponto, e dali você faz" — a folha enche até **100 linhas** e aí o plantão do PC
   abre sozinho o pedido da leitura para a sessão no PC ("Concordo" ao ponto e a autorizar o disparo; gasta do plano só na hora da leitura).
   "essa revisão ou dúvida infelizmente não acho que tenha forma de fazer de forma automática."
+
+## O CONSERTO DOS JEITOS — FEITO NA MEMÓRIA (18/12 20:57, pedido traco-1218-jeitos-conserta; dono: "sim")
+- Cópia antes: central/aprendizado/copias/assuntos-antes-consertar-jeitos-2026-12-18.jsonl (9.279 linhas, conferida igual).
+- ANTES: 9.279 fichas · 120.535 jeitos · 1.691 com 60 letras exatas · 5.569 com a vírgula solta.
+  (Eram 119.408 às 20:14: a entrada nova, sem o corte, já tinha somado as frases inteiras ao lado das cortadas.)
+- Mexidas 3.557 fichas, trocados 6.913 jeitos, gravado PELA VEZ (guarda.muda).
+- DEPOIS, relido da memória: 9.279 fichas · **118.702 jeitos · 205 com 60 letras · 27 com a vírgula solta** · o jeito mais comprido: 98 letras.
+- Conferido de novo 2 min depois na cópia do PC: igual (ninguém gravou a memória velha por cima). A conferir outra vez mais tarde.
