@@ -302,6 +302,16 @@ O Intelecto são DUAS peças em fila, e elas não são iguais:
 **O preço:** uma leitura a mais por frase (cada leitura mediu 2,8–3,0 s hoje). É a troca que o dono já fez uma vez no sentido contrário (velocidade). A decisão é dele.
 **O que NÃO sei:** se, procurando com a interpretação, o catálogo põe a bronca na mesa (ele foi ensinado com frases do dono, não com frases do tipo "o dono cobra…"); se o livro `limites` (o do `interpreta`) lê bem duas falas. Nada disto foi medido.
 
+**A conversa dada TAMBÉM à 1ª peça — a mesma frase (19/12 08:41 do PC, pedido traco-1219-le-com-antes-3, só leitura):**
+| o que a 1ª peça recebeu | a mesa | o que o maior leu (com a conversa) | o juiz |
+|---|---|---|---|
+| só a frase (hoje) | 14 fichas "sobre o robô"; 0 de bronca | `testar-se-o-robo-e-esperto` | 0,82 |
+| "robô: … / cliente: …" | entraram `robo-admite-que-nao-sabe`, `robo-e-honesto`, `dizer-que-nao-sabe`, `robo-se-engana` (as palavras do ARGUS); 0 de bronca | `testar-se-o-robo-e-esperto` | 0,54 |
+| a frase do dono primeiro + "(em resposta a: …)" | parecida com a de hoje; 0 de bronca | `o-que-o-robo-faz` | 0,30 → abaixo da régua 0,42 = DÚVIDA, a frase SUBIRIA ao motor |
+- A 1ª peça aguenta a conversa (não quebrou), mas é puxada para o que o Argus disse, como o desenho sugeria. Nenhuma ficha de bronca chegou à mesa em nenhum dos três jeitos.
+- O maior, com a conversa, entendeu um pouco melhor ("duvidando se ele realmente conhece suas próprias ferramentas") e ficou MENOS certo (0,82 → 0,54 → 0,30).
+- DÚVIDA MINHA sobre o exemplo: esta frase talvez nem seja "bronca" — é uma PERGUNTA de verdade ("o que usa?") com irritação. O certo talvez fosse ela SUBIR e ser respondida, não virar veredito. Escolhi mal o exemplo. Uma frase só: não vale como regra.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
