@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o estudo da memória: os 4 achados analisados (o que é obsoleto e o que não se usa)",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797665995.6022346,
@@ -44,17 +46,17 @@
    "r": "esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)"
   }
  ],
- "leu": 1797665880.4816,
+ "leu": 1797666160.1205056,
  "bateria": {
-  "C": 404568,
+  "C": 419363,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 1235150,
-  "E": 12523,
-  "N": 40.2,
+  "G": 1351286,
+  "E": 13263,
+  "N": 37.9,
   "F": 7,
-  "passos": 239,
+  "passos": 248,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +69,9 @@
    7,
    4,
    0,
-   4
+   4,
+   0
   ],
-  "em": 1797665995.6404972
+  "em": 1797666228.651643
  }
 }

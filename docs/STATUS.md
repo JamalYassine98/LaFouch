@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o estudo da memória: os 4 achados analisados (o que é obsoleto e o que não se usa) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
