@@ -349,3 +349,20 @@ digamos 2 × 2) + 21 + as repetidas ≈ 450. Uns 10× menos, e a trava passa a m
 **Função repetida a evitar:** o "antes/depois, piorou sai" já existe em `estudo.faz`; ele MUDA de lugar (vai para a entrada da escola, onde
 a frase também passa) e sai do `faz` no mesmo passo — não se escreve um segundo.
 **A decidir com o dono:** enquanto a folha não fica pronta, o Estuda segue como está (gastando) ou espera.
+
+## O CÓDIGO POR DENTRO, RELIDO PARA O FLUXOGRAMA (19/12 03:3x; dono: "estude o código por dentro, atualize o fluxograma") — só leitura
+(A conversa de antes do resumo não existe mais palavra por palavra nesta máquina: o registro são as frases do dono guardadas acima.)
+- **Quem entra direto na memória hoje, sem ser o dono** — tudo passa por TRÊS funções do `memoria/aprende.py`:
+  `colhe` (a colheita: `ciclo` → `estudo.junta_colheita` → `junta_colhido`; o Estuda de frases: `faz_frase`) · `ensina` (os livros:
+  `le_livros`, de='livro'; a regra do Estuda: `estudo.faz`, de='stella') · `ensina_gaveta` (a dúvida respondida: `estudo.faz_escolha`
+  de='stella' e `pede_stella` de='motor'). O carimbo (`de`) já vem em todas. **O corte natural da folha é nessas três**: com o carimbo
+  que não é do dono, a linha vai à folha em vez de gravar.
+- **O ENSAIO já tem o jeito pronto na escola:** `escola/medir.mede` monta uma memória à parte (`aprende.PASTA` = pasta nova + `colhe`) e a
+  escola lê tudo por `aprende._le`/`aprende.fichas` (`medir.da_memoria`). A memória de ensaio é o mesmo jeito: a cópia + as linhas da folha.
+  Não se escreve outro.
+- **A prova guardada** (os 20% dos jeitos, `medir.GUARDA`/`separa`) existe; **"só repetir o que mudou" NÃO existe** (nenhuma prova guarda
+  a mesa e a resposta de cada pergunta).
+- **A prova das regras** (`estudo.exame_area` → `provas/prova_raciocinio.py`, 21 casos do Argus) é a única prova por conversa de verdade;
+  hoje roda inteira 2× por lição (ver a seção acima). O Estuda sozinho está PAUSADO desde 19/12 03:20 (`pausa-estuda.json` na caixa).
+- **Não existem ainda:** a folha · a limpeza automática num lugar só · o disparo do professor aos 100 · a entrada da escola.
+O fluxograma (fluxograma.mmd/.png) foi refeito com isso: verde = existe · laranja tracejado = falta · vermelho = sai.
