@@ -382,6 +382,8 @@ O caminho (lido em `aprende.pronta` → `aprende._intelecto_monta` → `maior.mo
 - De passagem: no 2º jeito ela disse que usou a peça [1] e a fala é a peça [3].
 - Uma frase só.
 
+**O conserto do critério do "serve": tentativa 1 medida e NÃO resolveu (19/12 09:41 do PC)** — o esboço e a medida estão em `work/esbocos/montagem-serve/ESBOCO.md`. Uma regra a mais no texto do livro não mudou a decisão em nenhuma das frases que importavam; a prova da escola da fala montada quebra com a memória de hoje (pede uma situação que não existe mais). O livro que vale não foi mexido.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
