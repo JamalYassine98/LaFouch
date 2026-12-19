@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "app: a janela da Mesa sem o código — abrir a mesa e chamar quem vem (dono 19/12)",
+ "arquivos": [
+  "src/nucleo/teste-ao-vivo.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1797673181.8629246,
@@ -44,17 +47,17 @@
    "r": "esboço (nada mexido): os sinais fracos do Estuda — estranho e repetiu esperam o professor; o conferidor conhece o que o motor leu (work/esbocos/sinais-do-estuda)"
   }
  ],
- "leu": 1797672773.6907887,
+ "leu": 1797674778.782205,
  "bateria": {
-  "C": 644069,
+  "C": 658851,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 5423844,
-  "E": 24498,
-  "N": 20.5,
+  "G": 5648364,
+  "E": 25237,
+  "N": 19.9,
   "F": 8,
-  "passos": 465,
+  "passos": 474,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +80,6 @@
    11,
    25
   ],
-  "em": 1797673181.9372683
+  "em": 1797674779.472695
  }
 }

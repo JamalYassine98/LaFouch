@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | app: a janela da Mesa sem o código — abrir a mesa e chamar quem vem (dono 19/12) | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 
