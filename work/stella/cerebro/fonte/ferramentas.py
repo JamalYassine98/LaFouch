@@ -17,6 +17,17 @@ def _memoria(busca, robo):
     return '\n'.join('- %s:%s — %s%s' % (x['arq'], x['linha'], re.sub(r'\s+', ' ', x['texto'])[:330], ' (%s)' % x['aviso'] if x.get('aviso') else '') for x in A)
 
 
+GIRIAS = 12   # quantas gírias a consulta entrega de uma vez (as da frase primeiro)
+
+
+def _girias(busca, robo):
+    """AS GÍRIAS E ABREVIAÇÕES QUE A CASA CONHECE (o dicionário da memória: intelecto.girias — até 19/12 só servia para ENTENDER a frase; o
+    dono perguntou 5 vezes "o que significa kd vc?" e a resposta estava aqui): as que estão na frase primeiro, depois outras, até GIRIAS."""
+    import intelecto
+    D = intelecto.girias(intelecto.lingua(busca) or 'pt'); W = [w for w in dict.fromkeys(re.findall(r'[^\W\d_]+', (busca or '').lower())) if w in D]
+    return ' | '.join('%s = %s' % (w, D[w]) for w in (W + [w for w in D if w not in W])[:max(GIRIAS, len(W))])
+
+
 def _casos(busca, robo):
     import aprende; return aprende.para_o_cerebro(robo, busca or '')
 
@@ -170,6 +181,7 @@ FERRAMENTAS = {
     'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'onde_estou'),
     'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria,
                 'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
+    'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
     'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
@@ -194,12 +206,13 @@ FAZEM = ('maos', 'confere_tela')   # as que FAZEM: o que devolvem já é a respo
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 
-def viva(nome, robo='argus'):
-    """A RESPOSTA VIVA da memória (aprende.pronta: "{onde estou}" numa resposta pronta): a consulta com esse nome, feita na hora — o
-    MESMO lugar das consultas do cérebro (um mecanismo só; aqui entrará o prazo/frete das transportadoras). None = não há essa consulta."""
+def viva(nome, robo='argus', busca=''):
+    """A RESPOSTA VIVA da memória (aprende.pronta: "{onde estou}" numa resposta pronta; e o SABER que a bibliotecária leva à mesa do
+    Intelecto maior — bibliotecaria.sabe, 19/12 — com a frase do dono na busca): a consulta com esse nome, feita na hora — o MESMO lugar das
+    consultas do cérebro (um mecanismo só; aqui entrará o prazo/frete das transportadoras). None = não há essa consulta, ou ela não achou."""
     k = re.sub(r'[\s_]+', '_', (nome or '').strip().lower())
     if k not in FERRAMENTAS: return None
-    try: return (FERRAMENTAS[k][1]('', robo) or '').strip()[:TAM] or None
+    try: return (FERRAMENTAS[k][1](busca, robo) or '').strip()[:TAM] or None
     except Exception: return None
 
 
