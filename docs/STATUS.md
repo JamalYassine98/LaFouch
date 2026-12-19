@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | montagem: completar a resposta — ler o que já existe (só leitura) | work/esbocos/montagem-serve/ESBOCO.md |
 
 ## Fila
 
