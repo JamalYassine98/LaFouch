@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a folha de entrada, parte 1: o carimbo (de que porta veio) — estudo do caminho de quem fala",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797638541.8102057,
+   "r": "a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido"
+  },
   {
    "t": 1797638428.0368528,
    "r": "os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou"
@@ -42,23 +42,19 @@
   {
    "t": 1797632742.4411647,
    "r": "análise das portas de entrada da memória × tudo pela colheita (só estudo, no esboço)"
-  },
-  {
-   "t": 1797632400.5292604,
-   "r": "a escola estuda da memória: partes 3 e 4 no código (todos os geradores, a separação do menor e o vocabulário leem medir.situacoes) e a mesa sorteada; a conferência com a memória de verdade está na fila do PC; parte 5 espera"
   }
  ],
  "leu": 1797638513.1207993,
  "bateria": {
-  "C": 716588,
+  "C": 719101,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 7541243,
-  "E": 28924,
+  "G": 7599342,
+  "E": 29050,
   "N": 14.6,
-  "F": 12,
-  "passos": 500,
+  "F": 11,
+  "passos": 502,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,8 +77,9 @@
    12,
    0,
    23,
-   5
+   5,
+   2
   ],
-  "em": 1797638513.805773
+  "em": 1797638541.893997
  }
 }
