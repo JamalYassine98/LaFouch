@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: a escola antes da memória (com a prova das regras dentro) | work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
