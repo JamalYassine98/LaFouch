@@ -501,8 +501,8 @@ MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None} 
 
 # OS ESTUDOS QUE PEDEM A PLACA TODA: os que carregam o modelo CHEIO dela na escola (não cabem dois dela na placa: 3.471 + ~3.400 de 8.188 MiB,
 # medido 18/12 — o estudo transborda para a memória comum e leva minutos por leitura). O treino de um LoRA e a nota dele (a nota liga um
-# segundo servidor com o LoRA da escola; dono 18/12 08:02: "Tira o intelecto então e coloca no processador, memória"). A escola da dúvida
-# (escola/duvida.py; era escola/juiz.py) não entra: lê no Intelecto que está de pé, sem um segundo. O script e o primeiro argumento.
+# segundo servidor com o LoRA da escola; dono 18/12 08:02: "Tira o intelecto então e coloca no processador, memória"). (A escola do juiz, que lia no
+# Intelecto de pé, saiu em 19/12 com a nota à parte: work/obsoletos/juiz-a-parte-ate-19-12.) O script e o primeiro argumento.
 PLACA_TODA = {'escola/lora.py': ('treina', 'vigia', 'nota')}
 
 
