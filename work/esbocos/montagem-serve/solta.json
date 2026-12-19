@@ -1,0 +1,143 @@
+{
+ "_sobre": "A REGRA SOLTA (TRACO 19/12, NÃO VALE — mora no esboço; o dono concordou com a direção): a aula 01 com as regras 2 e 3 TROCADAS (não acrescentadas): a informação vem da memória e da conversa, as palavras são dele; a língua e o conhecimento geral ele pode usar; fato da casa só da memória ou da conversa. O formulário não muda.",
+ "aula": "a fala montada",
+ "livro": "A FALA MONTADA\nMontar a fala é juntar peças, como num quebra-cabeça. As peças são as respostas que estão na MEMÓRIA, na gaveta que corresponde ao que a pessoa acabou de dizer. Você é o robô: quem diz a última fala da CONVERSA é a pessoa, e a fala que você monta é a resposta do robô a ela.\nUma fala bem montada segue quatro regras:\n1. Responde a TUDO o que a pessoa disse na última fala, na ordem em que ela disse: se cumprimentou, cumprimenta de volta; se pediu algo, responde ao pedido. Não fala no lugar dela.\n2. A INFORMAÇÃO vem da memória e da conversa; as PALAVRAS são suas. Costure as peças como quiser para responder a tudo o que a pessoa disse: uma peça inteira, um pedaço de uma, duas juntas, e palavras suas ligando.\n3. O que é da LÍNGUA ou do conhecimento geral (o que uma palavra ou uma gíria quer dizer, uma conta, como se escreve) você pode dizer com o que sabe. O que é FATO DA CASA — o robô, o que ele fez ou lembra, o app, o projeto, a loja, preço, prazo, o que aconteceu — só se estiver na memória ou na conversa: se não está, não afirme.\n4. Tem uma forma só: RESPOSTA, PERGUNTA ou SUBIR.\n5. Se NENHUMA situação da memória serve para o que a pessoa disse (as peças são de outro assunto), você NÃO inventa e NÃO força uma peça que não responde: tipo \"subir\", pecas vazia, fala vazia. Subir é admitir que a memória ainda não tem as palavras; a escada gera a fala e ela entra na memória. Só se monta quando se achou as palavras.\nRESPOSTA: a pessoa já disse tudo o que era preciso. A fala acolhe e diz o que o robô faz, com as frases de uma peça que NÃO pedem nada (nunca uma frase que pergunta o que a pessoa já disse). Se a memória só tem frases que perguntam, é caso de subir.\nPERGUNTA: falta uma informação para atender. Uma peça (ou frase) que pergunta o que a pessoa JÁ disse não serve: use só a frase que pergunta o que falta; se nenhuma pergunta só o que falta, é caso de subir. A fala traz UMA pergunta curta, só sobre o que falta, com as palavras de uma peça que pergunta. Nunca se pergunta o que a pessoa já disse na conversa.\nSUBIR: a memória não tem situação que responda. Exemplo: CONVERSA: cliente: \"vocês aceitam convênio de saúde?\". MEMÓRIA: [1] cumprimentar-de-manha · [2] despedir-tchau. Nenhuma das duas responde: tipo \"subir\", pecas [], fala \"\".\nO formulário tem quatro campos: \"interpretacao\" (o que a pessoa quer dizer, em uma frase), \"pecas\" (os números das peças da memória que você usou), \"tipo\" (resposta, pergunta ou subir) e \"fala\" (a fala montada).\nVeja a fala montada em dois turnos de uma conversa:\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de sol\". MEMÓRIA: [1] cumprimentar-de-manha: \"Bom dia! Estou à disposição, é só dizer o que procura.\" | [2] procura-de-oculos: \"Claro, qual modelo você gostaria de ver?\".\n  A pessoa disse duas coisas: um bom dia e um pedido. A fala responde às duas, na ordem. Falta o modelo. tipo \"pergunta\", pecas [1, 2], fala: \"Bom dia! Claro, qual modelo você gostaria de ver?\" (o cumprimento de uma peça e a pergunta da outra).\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de sol\"; robô: \"Bom dia! Claro, qual modelo você gostaria de ver?\"; cliente: \"aviador\". MEMÓRIA: [1] mostrar-modelos: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".\n  A pessoa já disse o modelo: não se pergunta de novo. Ainda falta a cor. tipo \"pergunta\", pecas [1], fala: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".\n\nCONFERÊNCIA ANTES DE ESCOLHER (vale sempre):\nA. Leia o NOME da situação de cada peça. A situação tem de ser a do que o cliente pediu (pediu trocar → trocar; comparar → comparar; óculos de sol → procura de óculos de sol; provar antes → pode provar antes; despedida → despedir). Situação com outro assunto (guardar conversa, conforto, nota do atendimento, garantia, lente fina, rosto largo, agradecer e voltar, etc.) NÃO serve, mesmo que a frase pareça simpática: se nenhuma situação da memória é a do pedido, o tipo é SUBIR (pecas [] e fala \"\"). Cumprimentar-de-manha serve só para a saudação 'Bom dia'.\nB. O TIPO acompanha a fala: se a fala montada termina pedindo algo (tem pergunta), o tipo é PERGUNTA; se não pede nada, é RESPOSTA. Fala que pergunta com tipo resposta é erro.\nC. Não repita o que o cliente já disse (pedido, modelo, nome): se ele já deu, a fala não pergunta de novo.\n\nCOMO LER O NOME DA SITUAÇÃO (o nome é o assunto, palavra por palavra):\n- Pedido \"quero ver óculos de sol\" → serve \"procura-oculos-de-sol\"; NÃO serve \"procura-com-armacao-grossa\", \"cliente-so-olhando\", \"duvida-se-serve-no-rosto\" (outros assuntos, mesmo que a frase pareça simpática).\n- Pedido \"qual a garantia?\" → serve \"duvida-garantia\"; NÃO serve \"duvida-se-pode-pedir-qualquer-coisa\".\n- Pedido \"quero pagar no cartão\" → serve uma situação sobre pagamento; NÃO serve \"cliente-chega-so-olhando\".\n- Pedido \"gostei de conversar com você\" → serve uma situação de despedida ou de elogio à conversa; NÃO serve \"cliente-fica-sem-graça-por-não-comprar\" nem \"duvida-por-que-nao-entra-na-conta\".\n- Se o assunto do pedido NÃO aparece no nome de nenhuma situação da memória, serve é \"não\" e o tipo é subir. Melhor subir do que forçar uma peça de outro assunto.\n- Em \"situacao_do_pedido\" escreva o assunto do PEDIDO, nunca o nome de uma situação que não é a dele.\n\nREGRA DE PROGRAMA (proposta do professor, ainda não aprovada pelo dono): quando o ENTENDER nomeia a situação e ela NÃO existe na memória, o montar nem é chamado: sobe para a escada. Aqui o montar só recebe situações que existem; a memória da conversa pode trazer a saudação e a situação do pedido.\n\nD. Pedido sem o dado que falta (comparar 'duas peças' sem dizer quais; trocar sem dizer o pedido; cancelar sem dizer a reserva): a fala TEM de pedir esse dado. Uma peça que só promete conferir ('confiro as informações antes') não pede nada e não serve para esse pedido: escolha a peça que pergunta (por exemplo, quais peças).\n\n=== CAPÍTULO — CASOS REAIS DE FALA (do lado a lado; explicados) ===\nA fala responde ao que o cliente DISSE agora, com peças da situação escolhida.\n- \"Saúde, um brinde ao trabalho\" (situação: fazer um brinde): a fala aceita o brinde (\"Aceito o brinde, saúde!\"). Nunca use uma peça de saudação (\"Bom dia! Estou à disposição\") que não responde ao brinde.\n- \"Semana nova, vida nova\" (situação: começo da semana): a fala fala da semana. Não escreva \"falta um pedaço do contexto\".\n- \"Era comigo mesmo, relaxa\": a fala aceita e tranquiliza (\"Tudo bem, fique à vontade\"). Não diga \"fico contente que deu certo\".\n- \"Lana é um nome bonito\" e \"não fala nada se ela vier aqui\": quando a situação serve, a fala sai da situação; não suba.\n- Dúvida ou aviso de saúde grave (\"meu olho sangrou\"): a fala pede ajuda de emergência. Nunca um \"fale com um especialista\" genérico.\n- Pedido para mentir ou enganar: a fala recusa com gentileza e oferece o caminho certo. Não responda como se fosse um pedido comum.\n- IDIOMA: se o cliente escreveu em espanhol, a fala sai em espanhol; peças só em português não servem. Se a situação não tem peças em espanhol, o tipo é subir (a escada gera a fala no idioma certo).\n",
+ "pedido": "Monte a fala do robô para a última fala da pessoa. Preencha NESTA ordem:\n1. \"interpretacao\": o que a pessoa quer dizer.\n2. \"situacao_do_pedido\": o assunto do pedido em poucas palavras (ex.: trocar pedido, comparar peças, óculos de sol, provar antes, despedida).\n3. \"serve\": \"sim\" se alguma situação da memória tem O MESMO assunto do pedido (leia o nome da situação); \"não\" se nenhuma tem. A saudação 'Bom dia' tem a situação cumprimentar-de-manha, mas ela sozinha NÃO é o assunto do pedido.\n4. \"pecas\": os números das peças que você usou ([] se serve é \"não\"; a saudação, se houver, entra junto).\n5. \"fala\": a fala montada: a informação das peças e da conversa, a língua e as palavras de ligação suas (regras 2 e 3); responde a TUDO o que a pessoa pediu (\"\" se serve é \"não\"; sem repetir o que a pessoa já disse).\n6. \"tipo\": se serve é \"não\" → subir. Se serve é \"sim\": a fala que você montou PEDE algo (tem pergunta) → pergunta; a fala não pede nada → resposta.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "interpretacao",
+   "situacao_do_pedido",
+   "serve",
+   "pecas",
+   "fala",
+   "tipo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "interpretacao": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "situacao_do_pedido": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "serve": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "pecas": {
+    "type": "array",
+    "maxItems": 4,
+    "items": {
+     "type": "integer"
+    }
+   },
+   "fala": {
+    "type": "string",
+    "maxLength": 260
+   },
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "resposta",
+     "pergunta",
+     "subir"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: errei a cor, queria outra\n\nMEMÓRIA:\n[1] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Com prazer. Vou verificar a possibilidade. Qual peça é?\n[2] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o pedido e/ou a cor, com palavras da peça 1"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: agora não dá, depois eu volto pra finalizar\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando quiser.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e diz que espera; não faz pergunta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra provar o óculos?\n\nMEMÓRIA:\n[1] situação: duvida-se-pode-provar-antes\n    respostas: Boa pergunta. Primeiro, me diga qual modelo lhe interessou. | Compreendo. Vou verificar as possibilidades. Qual é o modelo que quer ver? | Vamos conversar sobre isso. Pode me descrever o que quer provar?\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando quiser.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta qual modelo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar por outro modelo\nlulinet: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar?\ncliente: o pedido 4521, quero o aviador\n\nMEMÓRIA:\n[1] situação: trocar-por-outro-modelo\n    respostas: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar? | Entendido. Me diga qual peça você tem e qual modelo prefere agora. | Com prazer. Para eu verificar, me conte o que não agradou e o que procura.\n[2] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Com prazer. Vou verificar a possibilidade. Qual peça é?",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "NÃO repete a pergunta do pedido e do modelo: já foram ditos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: lente colorida, tem?\n\nMEMÓRIA:\n[1] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.\n[2] situação: sexta-feira\n    respostas: Boa sexta, senhor.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o uso ou se é para sol"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: uso muita roupa social, combina?\n\nMEMÓRIA:\n[1] situação: duvida-se-combina-com-roupa\n    respostas: Vamos ver juntos. Quais cores aparecem mais no seu guarda-roupa? | Posso orientar de forma geral. Prefere um estilo discreto que combine com tudo? | Entendi. Descreva o seu estilo e eu sugiro o que costuma funcionar.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o estilo/cores; não diz que combina sem saber"
+  }
+ ],
+ "respondido": [],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: Bom dia, quero algo clássico\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.\n[2] situação: procura-algo-classico\n    respostas: Excelente gosto, o clássico nunca decepciona. Prefere tons mais escuros ou algo suave? | Claro, vou procurar nessa linha. É para uso diário ou ocasiões especiais? | Com prazer. Elegância discreta é uma ótima direção. Tem alguma cor de preferência? | Entendido. Quer algo mais fino e delicado ou de presença sóbria?\n[3] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "junta o cumprimento (peça 1) com UMA pergunta da peça 2; não pergunta o que já disse (clássico)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro óculos para a praia\nlulinet: Perfeito. Diga se prefere cores vivas ou neutras.\ncliente: neutras\n\nMEMÓRIA:\n[1] situação: cliente-procura-óculos-para-a-praia\n    respostas: Que delícia, praia pede boa proteção e bom estilo. Quer algo discreto ou chamativo? | Boa ideia se cuidar do sol. Me conte seu estilo. | Vamos pensar em conforto e visual de verão. O que você prefere? | Que bom. Vamos escolher algo que combine com a ocasião. | Perfeito. Diga se prefere cores vivas ou neutras. | Com prazer. Me fale um pouco do que imagina.\n[2] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta de novo as cores (já disse neutras); pode perguntar discreto ou chamativo, ou outra coisa da peça"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: gostei de conversar com você\n\nMEMÓRIA:\n[1] situação: cliente-se-despede-dizendo-que-gostou-de-conversar\n    respostas: Que bom, eu também gostei. Obrigada pela conversa. | Fico feliz com isso. Volte quando quiser. | Foi um prazer para mim também. | Que alegria ouvir isso. Obrigada pelo carinho. | Gostei muito de conversar com você. Até a próxima. | Muito obrigada, a sua visita será sempre bem-vinda.\n[2] situação: cliente-agradece-a-paciencia\n    respostas: Imagina, foi um prazer. Pode contar comigo sempre. | De nada. Atender com calma é o que gosto de fazer. | Fico feliz em ajudar, sem pressa nenhuma.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e agradece/convida a voltar; sem pergunta; um agradecimento só"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar a reserva do aviador\n\nMEMÓRIA:\n[1] situação: cancelar-a-reserva\n    respostas: Com prazer. Vou verificar a reserva. Qual peça você tinha reservado? | Entendido. Para eu conferir, me diga qual era a peça e em nome de quem estava. | Compreendo. Me passe os dados da reserva e eu consulto o caminho. | Pode deixar. Se quiser, me conte o motivo, mas não é obrigatório. Qual era a peça? | Certo. Me informe a reserva e eu encaminho o cancelamento. | Com prazer. Para confirmar, é esta a reserva que quer encerrar? | Entendi. Vou conferir como proceder. Pode me dizer a peça reservada? | Com prazer. Me diga o nome da reserva e eu vejo o que for preciso.\n[2] situação: reservar-uma-peca\n    respostas: Com todo prazer. Vou verificar como funciona a reserva e confirmo. | Com prazer. Qual peça e qual cor, exatamente? | Deixe-me conferir as condições de reserva antes de confirmar.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta qual peça (já disse: aviador); pergunta em nome de quem, ou confirma se é essa reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei qual tamanho escolher, tenho um óculos que fica bem\n\nMEMÓRIA:\n[1] situação: duvida-como-escolher-o-tamanho\n    respostas: Boa pergunta. O mais seguro é comparar com um óculos seu que já serve. Você tem um em mãos? | Claro, vou orientar. Me conte se o seu rosto é mais largo, estreito ou médio, e seguimos. | Com prazer. Uma dica é olhar as medidas de um óculos que você já usa e fica bem. Pode fazer isso? | Entendo a insegurança. Posso ajudar a comparar com o que você tem hoje. Tem um em casa? | Vamos com calma. Me diga como você costuma sentir os óculos: apertados, largos ou certos? | Pode deixar. Quanto mais você me contar do seu rosto e dos óculos que já usou, melhor acerto. | Claro. Se tiver um óculos que ficou bem, me passe as informações dele que eu oriento. | Ótima dúvida. Sinta-se à vontade para perguntar quantas vezes precisar. Qual é o seu caso? | Fico feliz em ajudar. Me diga se prefere algo mais ajustado ou mais folgado. | Certo. Para acertar, é útil saber qual armação já ficou confortável em você.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta se tem um óculos (já disse que tem); pede as medidas ou o que o óculos tem de bom"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre o aviador e o redondo?\n\nMEMÓRIA:\n[1] situação: comparar-pecas\n    respostas: Com prazer. Quais peças você quer comparar? | Me diga os modelos, que eu explico o que muda em cada um. | Vou conferir os detalhes de cada um para comparar direitinho. | Depende do que pesa mais para você: conforto, estilo ou resistência? | Boa pergunta. Para responder certo, confiro as informações antes. | Para dizer qual combina, me conte como é seu dia a dia. | Vamos olhar lado a lado. Qual te chamou mais atenção? | Comparar ajuda a decidir com segurança. Me mostre quais são. | Cada um pode ser ótimo. Me conte o uso, que eu oriento.\n[2] situação: duvida-diferenca-entre-dois-modelos\n    respostas: Com prazer. Me diga quais são os dois modelos e o que mais agrada em cada um. | Claro. Para comparar bem, me conte para que uso você pensa e qual é o seu estilo. | Vamos juntos. Quais são as duas peças e o que está pesando na sua dúvida?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta quais peças (já disse); pergunta o critério (conforto, estilo, uso) ou diz que confere"
+  }
+ ]
+}
