@@ -216,9 +216,10 @@ def viva(nome, robo='argus', busca=''):
     except Exception: return None
 
 
-def lista():
-    """a frase das ferramentas para a pergunta: TODAS, sempre (dono 15/12)."""
-    return '; '.join('"%s" = %s' % (n, f[0]) for n, f in FERRAMENTAS.items())
+def lista(entre='; '):
+    """a frase das ferramentas para a pergunta: TODAS, sempre (dono 15/12). entre = o que separa uma da outra (a ficha do robô que a
+    bibliotecária leva ao Intelecto traz cada ferramenta na sua linha: bibliotecaria.quem)."""
+    return entre.join('"%s" = %s' % (n, f[0]) for n, f in FERRAMENTAS.items())
 
 
 def da_sessao(nome):

@@ -513,6 +513,31 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - O circuito (`work/esbocos/sessoes-potenciadas/circuito.png`) mostra o que está NO AR: o maior lê → o juiz confere → monta com palavras (a aula 02); a bibliotecária (cheia) traz as fichas e o saber; a Fonte tem as gírias. Saiu do desenho o que ficou para depois dos testes. Tracejado: ela guardar o que a escola aprova.
 - Arestas vistas e NÃO mexidas: "o que significa kd vc?" lido como `palavra-dificil` (ficha sem o saber) · uma frase pronta que sobra na fala · a lista de gírias no formato cru.
 
+### 9.17 A FICHA DO ROBÔ — AS REGRAS NA FICHA, AS PALAVRAS NA MEMÓRIA (19/12 noite) · parte A MONTADA no ramo `ficha-do-robo` · NADA TESTADO
+- **O caso (13:11 do PC):** "Que tal testarmos suas ferramentas?" → o Argus: "Sou o marketing, senhor…". A ficha lida (`o-que-o-robo-faz`, de todos) só tinha falas do Semp, do Titan e da Laulinet; ele montou com o que a memória deu, sem inventar. O desenho do caso: `work/esbocos/bibliotecaria/fichas-misturadas.png`.
+- **O que se viu no código (só leitura):** a montagem não sabia quem fala — nem o nome do robô chegava a ela; a ficha de personalidade (`robos/<robô>/identidade/PERSONALIDADE-*.md`, aprovada pelo dono; a Elia não tem) só ia ao motor que pensa. Livro de ofício só o Argus tem (20 linhas, todas de como trabalhar).
+- **A ideia do dono:** "a memória tem as palavras… A ficha fica com as regras dos robôs" · a ficha diz quem é o robô, o que ele faz, quais ferramentas pode usar e a personalidade · "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo com o que a ficha diz" · "só o Argus, porque é o único robô que temos agora". O desenho: `work/esbocos/bibliotecaria/ficha-do-robo.png`.
+- **O plano maior, dito por ele e NÃO construído:** quem atende é a memória; o motor só traz a informação e ensina (o que falta vai à folha; aos 100 o professor ensina pela escola); com o PC desligado, o motor fala sozinho por crédito de API (gasto: só com a autorização dele) e isso alimenta a memória.
+- **A parte A, montada (5 mudanças, nenhuma função repetida):**
+  1. A ficha do Argus ORGANIZADA: nenhuma palavra mudou, só o lugar (conferido linha a linha: 59 de antes, as 59 lá). "## Para falar" (quem ele é · o que ele faz · a personalidade: 701 letras) · "## Freios do motor" (a base, como fala, o que nunca faz, com os colegas) · o resto igual.
+  2. `casa.personalidade(nome, falar=True)`: o mesmo lugar de sempre entrega só a parte de falar. Sem `falar`, o motor recebe o mesmo conteúdo de antes.
+  3. `bibliotecaria.quem(robo)`: ela leva essa parte à mesa em toda fala ('' = o robô não tem a parte: monta como antes — hoje os outros quatro).
+  4. `maior.monta(…, quem=)`: a mesa ganha "QUEM FALA:" antes da conversa; o registro diz "com a ficha de quem fala".
+  5. A aula 03 de montar (`03-quem-fala.json`): a 02 com DUAS frases trocadas — "Você é o robô" aponta para QUEM FALA; a regra 3 diz que quem ele é e o que faz só vêm de lá, e a fala em que outro se apresenta fica de fora. Voltar = tirar o arquivo.
+- **O que NÃO entrou:** a parte das ferramentas (a lista da Fonte, `ferramentas.lista()`, tem 2.184 letras e foi escrita para o motor chamar ferramenta: falta decidir a forma curta) · o motor só trazer a informação (o caminho 2 continua como estava) · as fichas dos outros robôs.
+- **O que NÃO sei:** se o Intelecto, sabendo quem é, deixa de fora as falas de tarefa dos outros; se o tom se mantém com 701 letras; o tempo a mais por fala. Nenhuma prova foi rodada (ordem do dono); só conferi que os arquivos abrem e o que a função entrega.
+
+### 9.18 A FICHA DO ROBÔ, PARTE B — ELA TRAZ A FICHA COMPLETA; O INTELECTO DETERMINA A FERRAMENTA (19/12 noite) · MONTADA no ramo `ficha-do-robo` · NADA TESTADO
+- **O que o dono decidiu:** "A bibliotecária traz a ficha completinha. Ela é instantânea. Quem determina qual ferramenta usar é o intelecto maior." · ele só pega o que precisa, não lê tudo (a caixa de ferramentas e o martelo foram a analogia dele para passar a ideia; não são nomes de nada). O desenho: `work/esbocos/bibliotecaria/ficha-do-robo.png`.
+- **A análise (lido em `maior.usa`):** o pedido ao modelo é o livro da aula + a mesa (a conversa e as peças), com a escrita travada no formulário. Ter a ficha completa na mesa não é um passo a mais: ele lê a mesa numa leitura só e usa dela o que a frase pede — é o "pegar só o que precisa". Não precisa de máquina nova para escolher a parte; o que faltava era ele DIZER a ferramenta. O tempo a mais de ler ~2.900 letras de ficha NÃO foi medido.
+- **O que foi montado (sem função repetida; cada coisa no lugar que já existia):**
+  1. `bibliotecaria.quem(robo)` leva a ficha COMPLETA: a parte de falar + "Quais ferramentas pode usar", que não é escrita na ficha — vem da Fonte, `ferramentas.lista` (a mesma lista de sempre, agora podendo vir uma por linha).
+  2. O formulário da aula 03 ganhou UM campo, "ferramenta": o Intelecto escreve o nome da que a frase pede, ou nada.
+  3. `maior.monta(…, traz=)`: se ele nomeou uma ferramenta que ainda não está na mesa, a bibliotecária busca o saber dela e ele monta de novo com ele, uma vez só. O registro diz "ele pediu a ferramenta X".
+  4. `bibliotecaria.sabe(…, nome=)`: a MESMA função que já trazia o saber apontado pela ficha da situação traz o da ferramenta que ele determinou. A que FAZ (tocar, conferir) e a que é da sessão continuam fora: só o que se consulta vai à mesa.
+- **O caso real que isto alcança:** "o que significa kd vc?" foi lido hoje como `palavra-dificil`, ficha sem o saber, e saiu "quer dizer o seguinte." sem dizer nada. Agora ele pode pedir "girias" sozinho, sem a ficha precisar apontar.
+- **O que NÃO sei:** se ele nomeia a ferramenta certa (o campo é texto livre; nome que não existe = nada a buscar); o tempo das duas leituras quando ele pede uma; se a lista das 16, escrita para o motor, o confunde. Continua fora: o motor só trazer a informação; as fichas dos outros robôs.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

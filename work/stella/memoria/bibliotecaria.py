@@ -253,16 +253,31 @@ def proximas(frase, robo, quem='dono', n=14):
     return list(N)
 
 
-def sabe(frase, f, robo):
+def sabe(frase, f, robo, nome=None):
     """O QUE A MEMÓRIA SABE ALÉM DAS RESPOSTAS DA FICHA (dono 19/12: "por que você não pega algo que tá na própria memória?"): a ficha diz
     qual SABER a completa (aprende.resolve_de: a consulta da Fonte que ela aponta — hoje as gírias; amanhã o prazo, o frete) e ela o leva à
     mesa do Intelecto maior, feito na hora com a frase do dono (a mesma resposta viva de sempre: ferramentas.viva). Só o que se CONSULTA: a
-    ferramenta que FAZ (tocar, conferir) e a que é da sessão não são saber de mesa. → [(o nome do saber, [as peças])] ou []."""
+    ferramenta que FAZ (tocar, conferir) e a que é da sessão não são saber de mesa. nome = a ferramenta que o INTELECTO MAIOR determinou ao
+    ler a ficha do robô (dono 19/12: "quem determina qual ferramenta usar é o intelecto maior"); sem ele, a que a ficha da situação aponta.
+    → [(o nome do saber, [as peças])] ou []."""
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende; from fonte import ferramentas
-    por, nome = aprende.resolve_de(f)
-    if por != 'ferramenta' or nome in ferramentas.FAZEM or ferramentas.da_sessao(nome): return []
+    nome = str(nome).strip().lower() if nome else aprende.resolve_de(f)[1]
+    if not nome or nome in ferramentas.FAZEM or ferramentas.da_sessao(nome): return []
     t = ferramentas.viva(nome, robo, frase)
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
+
+
+def quem(robo):
+    """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
+    com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
+    mesa do Intelecto maior em TODA fala, com o nome dele na frente — COMPLETA (dono 19/12: "a bibliotecária traz a ficha completinha. Ela
+    é instantânea"): ela não lê nem escolhe; quem pega só o que precisa, e determina a ferramenta, é o Intelecto. As ferramentas não são
+    escritas na ficha: vêm da Fonte, cada uma separada (ferramentas.lista — o lugar delas). As palavras continuam vindo da memória.
+    → o texto, ou '' (o robô ainda não tem essa parte na ficha: a montagem segue como antes)."""
+    t = casa.personalidade(robo, falar=True) if robo else ''
+    if not t: return ''
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
+    return '%s\n%s\n\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s' % (robo.upper(), t, ferramentas.lista('\n'))
 
 
 def ultima():

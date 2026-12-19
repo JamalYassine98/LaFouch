@@ -636,9 +636,13 @@ def _so_faz(f, l):
 
 
 def _intelecto_monta(pergunta, f, licoes, robo=None):
-    """a fala que o INTELECTO monta com as respostas da ficha que ele leu E com o saber que a bibliotecária traz para ela (bibliotecaria.sabe:
-    as palavras que a memória tem — 19/12) → (a fala, o tipo) · False (subir) · None (sem o maior)"""
-    try: import intelecto, bibliotecaria; return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo))
+    """a fala que o INTELECTO monta com as respostas da ficha que ele leu, com o saber que a bibliotecária traz para ela (bibliotecaria.sabe:
+    as palavras que a memória tem — 19/12) E sabendo quem ele é (bibliotecaria.quem: a ficha completa do robô que vai responder — 19/12);
+    a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior)"""
+    try:
+        import intelecto, bibliotecaria; quem = bibliotecaria.quem(robo)
+        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem=quem,
+                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if quem else None)
     except Exception: return None
 
 

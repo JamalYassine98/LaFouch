@@ -119,3 +119,7 @@ O caso (mesa, 13:11): "Que tal testarmos suas ferramentas?" → o Argus: "Sou o 
 
 ## O que NÃO sei
 Se a busca por detalhe acha as peças certas (nunca medido) · se o juiz vê a falta (o ensaio dirá) · se as estantes de hoje servem · quanto o índice único muda o que o catálogo traz.
+
+## A FICHA DO ROBÔ (dono 19/12 noite) — parte A montada no ramo `ficha-do-robo`, não testada
+A resposta do dono às fichas misturadas: não marcar fala por fala; "a memória tem as palavras, a ficha fica com as regras dos robôs". O desenho:
+`ficha-do-robo.png` (fonte `ficha-do-robo_gera.py`). O que foi montado, o que não entrou e o que não sei: `work/stella/memoria/LEIA.md` §9.17 (um lugar só).
