@@ -32,16 +32,14 @@ v('DEU ERRADO' in e2 and 'errado' in e2, 'o que deu errado também volta, com o 
 v(A.julga('Excelente mas você não apertou') == 'ruim', 'elogio com bronca = bronca')
 # parte 3 · O ARGUS NÃO PEDE MAIS "aprova / recusa" DA LIÇÃO DO PRÓPRIO ERRO (dono 18/12: "sabe esse argus aprova argus recusa? Tira isso"):
 # o rascunho saiu do aprendizado e do corpo dele; o erro fica no caso (o veredito) e vai ao Estuda. O decide() ficou para a lição que o
-# ESTUDO deixa pendente (área sem prova) e para o "guardo?" do aprender com o uso.
+# ESTUDO deixa pendente (área sem prova) e para o "guardo?" — e saiu de vez em 19/12 (ninguém aprova o que não viu).
 _vg = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(A.__file__))), 'central', 'vigia.py'), encoding='utf-8').read()
 v(not hasattr(A, 'rascunha') and 'Argus, aprova' not in _vg and 'rascunha(' not in _vg and 'Anotei o meu erro' not in _vg, 'o Argus não rascunha lição do erro nem pede "Argus, aprova / Argus, recusa"')
 _pend = lambda t: A._grava('licoes.jsonl', A._le('licoes.jsonl') + [{'robo': 'argus', 'texto': t, 'de': 'stella', 'estado': 'pendente', 'em': '2026-12-18T10:00:00'}])
 _pend('Quando não achar o botão, diga o nome que eu vejo e pergunte.')
 v('Quando não achar' not in A.licoes('argus', 'botão câmbio'), 'a lição PENDENTE (a do estudo numa área sem prova) não vale nada ainda')
-v(A.decide('argus', 'Argus, aprova').startswith('Aprovada') and 'Quando não achar' in A.licoes('argus', 'botão'), 'a palavra do dono sobre a pendente → passa a valer')
-_pend('Lição ruim de propósito.')
-v(A.decide('argus', 'Argus, recusa') == 'Recusada, senhor. Não vale.' and 'ruim de propósito' not in A.licoes('argus', 'lição ruim'), 'recusada → some')
-v(A.decide('argus', 'Argus, aprova').startswith('Não há'), 'sem lição esperando: diz que não há (nada aprovado por engano)')
+v(not hasattr(A, 'decide') and not hasattr(A, 'DECIDE') and 'decide(' not in _vg.replace('escada.decide(', ''), 'o comando "aprova / recusa" saiu de vez (19/12): ninguém aprova o que não viu')
+v(A.comando('argus', 'Argus, aprova') is None and 'Quando não achar' not in A.licoes('argus', 'botão'), '"Argus, aprova" é uma frase como outra qualquer: a pendente continua sem valer')
 # o vigia usa o aprendizado (sem ele, segue como antes)
 # parte 4 · os TRÊS ANDARES (dono 10/12 08:07): ofício → assunto (com ficha) → lição; a busca acha primeiro o assunto
 import time
@@ -202,7 +200,7 @@ v(d3[1] == 'Groq' and d4[1] == 'Groq' and len(pensou) == n + 2 and not A3.aprend
 v('ainda nada' in A3.comando('argus', 'Argus, o que você aprendeu?'), '"Argus, o que você aprendeu?": sozinho, nada — ele guarda a resposta que o dono diz que serviu')
 F3 = [conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.')[0] for i in range(4)]
 v(all('Guardo' not in f for f in F3) and not [l for l in A3._le('licoes.jsonl') if l.get('estado') == 'pendente'], 'o fato repetido não vira a pergunta "Guardo essa resposta?" nem lição pendente')
-n = len(pensou); v(conv('Sim', 'Sim o quê, senhor?')[1] == 'Groq' and len(pensou) == n + 1 and A3.decide('argus', 'sim') is None and not hasattr(A3, 'APRENDE_EM'), 'um "sim" solto vai ao cérebro como qualquer frase (não há mais o "sim/não" ao "guardo?")')
+n = len(pensou); v(conv('Sim', 'Sim o quê, senhor?')[1] == 'Groq' and len(pensou) == n + 1 and not hasattr(A3, 'APRENDE_EM'), 'um "sim" solto vai ao cérebro como qualquer frase (não há mais o "sim/não" ao "guardo?")')
 v(all(c.get('degrau') for c in A3.casos('argus')[-3:]), 'o caso guarda quem respondeu (Memória · Groq…)')
 # O PROFESSOR (dono 10/12 11:58): a sessão ensina pelo MESMO caminho do dono, marcada de='professor', com a fonte
 A3.ficha('apresentação', 'argus', nomes=['apresentar', 'apresento'])

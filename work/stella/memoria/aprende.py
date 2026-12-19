@@ -10,8 +10,9 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 #   PARTE 2 · "Argus, aprende: …" / "Argus, esquece: …" — o dono ensina e desensina direto (a lição dele já nasce aprovada).
 #   PARTE 3 · SAIU em 18/12 (dono: "sabe esse argus aprova argus recusa? Tira isso"): o caso que dava errado virava um rascunho de lição
 #             do próprio Argus, que ele pedia ao dono para aprovar na hora. Agora o erro só fica no caso (o veredito "ruim") e vai ao
-#             Estuda sozinho. O decide() ficou para o que AINDA espera o dono: o "guardo?" do aprender com o uso e a lição do estudo
-#             numa área sem prova.
+#             Estuda sozinho. O comando "aprova / recusa" (decide) saiu de vez em 19/12 (dono: "como eu interajo com você?" — ninguém
+#             aprova o que não viu; aprovar é responder ao que acabou de ser mostrado, não uma palavra solta). A lição que o Estuda
+#             deixa 'pendente' (área sem prova) fica guardada sem valer; mostrá-la ao dono e ouvir a resposta dele é parte a fazer.
 # Prova: work/stella/provas/prova_aprende.py
 import json, os, re, time, random
 
@@ -463,26 +464,6 @@ def comando(robo, texto):
     if not saiu: return 'Não achei essa lição, senhor. Diga com as palavras dela.'
     _grava('licoes.jsonl', fica)
     return 'Esqueci, senhor: %s' % '; '.join(l['texto'][:120] for l in saiu)[:300]
-
-
-# ── parte 3 · o que ainda espera a palavra do dono (o "guardo?" do aprender com o uso; a lição do estudo numa área sem prova) ─────────────
-DECIDE = re.compile(r'^\s*(?:argus[\s,:]+)?(aprova|aprovo|aprovada|recusa|recuso|recusada)\b', re.I)
-
-
-
-
-def decide(robo, texto):
-    """a palavra do dono sobre a lição PENDENTE mais nova do robô (aprova / recusa): aprovada passa a valer sempre; recusada sai. Desde 18/12
-    o Argus não rascunha nem pede aprovação da lição do próprio erro, e não pergunta mais "guardo?" (a porta das 3 vezes iguais saiu)."""
-    m = DECIDE.match(texto or '')
-    if not m: return None
-    L = _le('licoes.jsonl'); pend = [l for l in L if l.get('robo') == robo and l.get('estado') == 'pendente']
-    if not pend: return 'Não há lição minha esperando o senhor.'
-    l = pend[-1]; sim = m.group(1).lower().startswith('aprov')
-    if sim:
-        l['estado'], l['aprovada_em'] = 'aprovada', time.strftime('%Y-%m-%dT%H:%M:%S'); _grava('licoes.jsonl', L)
-        return 'Aprovada, senhor. Vale a partir de agora: %s' % l['texto'][:200]
-    L.remove(l); _grava('licoes.jsonl', L); return 'Recusada, senhor. Não vale.'
 
 
 # ── parte 4 · OS TRÊS ANDARES DO CONHECIMENTO (aprovado pelo dono 10/12 08:07): OFÍCIO (de quem é; 'todos' = saber comum, como óculos e

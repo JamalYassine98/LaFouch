@@ -290,7 +290,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if ap:
             try:
                 ruim = ap.veredito(QUEM.lower(), texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
-                marca('veredito'); ensinou = ap.comando(QUEM.lower(), texto) or ap.decide(QUEM.lower(), texto)
+                marca('veredito'); ensinou = ap.comando(QUEM.lower(), texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
         marca('veredito e comandos')
