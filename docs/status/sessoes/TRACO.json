@@ -1,13 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "montagem de palavras, de verdade (num ramo à parte): a consulta das gírias na Fonte · a bibliotecária traz o saber que a ficha aponta · o maior monta com palavras (aula 02)",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797693351.6599834,
+   "r": "montagem de palavras: a olhada feita (deu certo) e a montagem pronta no ramo 'montagem' — não testada; o main não mudou"
+  },
   {
    "t": 1797692556.9413965,
    "r": "a bibliotecária da Stella está no main e foi testada com o dono na mesa: nada quebrou (LEIA §9.13)"
@@ -43,23 +42,19 @@
   {
    "t": 1797685529.4147727,
    "r": "juiz da montagem: lida a escola do juiz (só leitura) — guardado no esboço montagem-serve"
-  },
-  {
-   "t": 1797685277.4172564,
-   "r": "completar a resposta: lido o que já existe (só leitura) — guardado no esboço montagem-serve"
   }
  ],
  "leu": 1797693037.9158864,
  "bateria": {
-  "C": 707038,
+  "C": 721902,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 5210774,
-  "E": 26342,
-  "N": 23.6,
+  "G": 5398350,
+  "E": 27085,
+  "N": 23.0,
   "F": 9,
-  "passos": 469,
+  "passos": 476,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +74,9 @@
    5,
    24,
    24,
-   11
+   11,
+   7
   ],
-  "em": 1797693248.6296241
+  "em": 1797693351.7372818
  }
 }
