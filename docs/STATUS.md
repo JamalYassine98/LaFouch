@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária entra no main para o teste com o dono na mesa (o ramo 'bibliotecaria') | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/cerebro/ciclo.py, work/stella/escola/treina.py |
 
 ## Fila
 

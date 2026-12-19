@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a bibliotecária entra no main para o teste com o dono na mesa (o ramo 'bibliotecaria')",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/escola/treina.py"
+ ],
  "ultimas": [
   {
    "t": 1797691384.2103817,
@@ -44,17 +50,17 @@
    "r": "montagem: tentativas 2 e 3 do 'serve' medidas (só leitura) — não resolveram; nada do que vale foi mexido"
   }
  ],
- "leu": 1797691935.5367548,
+ "leu": 1797691964.320152,
  "bateria": {
-  "C": 658187,
+  "C": 668430,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 3837794,
-  "E": 23899,
-  "N": 26.0,
+  "G": 4176866,
+  "E": 24411,
+  "N": 25.5,
   "F": 9,
-  "passos": 414,
+  "passos": 428,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +81,6 @@
    24,
    24
   ],
-  "em": 1797691384.2833283
+  "em": 1797691965.0830362
  }
 }
