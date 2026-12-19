@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço dos controles da Stella: o interruptor (switch) no lugar da escolha de dois lados (ideia do dono) | work/esbocos/stella-controles/mudanca.patch |
 
 ## Fila
 

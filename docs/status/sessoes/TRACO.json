@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço dos controles da Stella: o interruptor (switch) no lugar da escolha de dois lados (ideia do dono)",
+ "arquivos": [
+  "work/esbocos/stella-controles/mudanca.patch"
+ ],
  "ultimas": [
   {
    "t": 1797717750.5932858,
@@ -46,15 +48,15 @@
  ],
  "leu": 1797717494.3486464,
  "bateria": {
-  "C": 650711,
+  "C": 659078,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 4210264,
-  "E": 22327,
-  "N": 53.3,
+  "G": 4459142,
+  "E": 22745,
+  "N": 52.3,
   "F": 8,
-  "passos": 464,
+  "passos": 475,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +76,6 @@
    0,
    17
   ],
-  "em": 1797717750.6929777
+  "em": 1797717865.9233274
  }
 }
