@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | app v744: tirar a lista inventada da janela da Mesa (opção A do dono) | src/nucleo/teste-ao-vivo.js, www/style.css |
 
 ## Fila
 
