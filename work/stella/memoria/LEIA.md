@@ -230,6 +230,29 @@ O único cuidado contra repetição ao guardar: `ensina` troca a regra de texto 
 **Contradição direta entre duas regras:** não achei nenhuma.
 **A conferir com o dono (não sei):** 09 linha 7 "A MESA = o escritório do Argus (a Reunião)" — o mapa diz que a tela Reunião está superada.
 
+## 9. OS CONFLITOS, UM A UM, DE CIMA PARA BAIXO NO FLUXOGRAMA (dono 19/12 ~08:10: "pode ser de cima para baixo, e você irá testar cada alteração")
+A ordem do desenho: 4 · 8 · 10 · 1 · 2 · 7 · 3 · 5 · 6 · 9. Cada um: estudar só ele → mostrar → o dono decide → mexer → TESTAR DE VERDADE
+(a mesa do laboratório funciona desde 19/12 07:57: o Argus entra sozinho, o Claudinho entra chamado) → atualizar aqui e o fluxograma.
+### 9.1 Conflito 4 — a reação do dono quase nunca chega · ESTUDADO (19/12 ~08:20, só leitura; o professor leu 230 trocas)
+Lido no PC (memoria/argus.jsonl): cada resposta do Argus com a fala SEGUINTE do dono, quando ela veio em até 3 minutos (327 das 505).
+Li as 110 primeiras (07–11/12) e as 120 últimas (14–18/12) e julguei, lendo o par, se a fala seguinte era REAÇÃO à resposta:
+| | elogio | correção / reclamação | repetiu o mesmo pedido | seguiu a conversa | o sistema registrou |
+|---|---|---|---|---|---|
+| 07–11/12 (110) | 3 | 14 | ~30 (muitos são teste) | ~63 | 0 (o veredito pelo Intelecto só nasce em 14/12) |
+| 14–18/12 (120) | 6 | 27 | ~20 (7 são o teste do "dia puxado") | ~67 | 8: 4 bom · 4 ruim |
+- **Do período de hoje: 33 reações de verdade, 8 registradas (24%).** O elogio chega melhor (4 de 6); a correção quase não (4 de 27).
+- **As que chegaram** são frases de elogio ou bronca "de dicionário": "Exatamente Argus!", "Muito bem", "Excelente, muito bem", "Errado
+  Argus", "não é isso que eu me refiro", "Como assim…??".
+- **As que NÃO chegaram** só se entendem lendo a resposta de antes: "Mas foi isso que te pedi" · "E desta vez por que não foi?" · "Tá MAS
+  QUAL CÂMERA?" · "Recebido o quê? Eu só te dei um elogio" · "Eu sei, eu tô tentando falar com ela" · "Dejarás de usar qué exactamente?"
+  (depois de uma resposta pronta sem sentido) · "Vou te explicar: …" · "E então? Cadê a previsão do tempo?" · "Tá ficando esperto, hein".
+- **A raiz:** o veredito é procurado NA FRASE do dono, sozinha (o Intelecto lê a frase e vê se cai numa ficha de elogio ou de reclamação —
+  `aprende.julga` → `lida`). A reação do dono não mora na frase: mora na RELAÇÃO entre a frase e a resposta de antes. Mais fichas não
+  resolvem (cada correção é única). É o mesmo "como eu interajo com você": ele não dá nota; ele responde ao que foi dito.
+- **O que cada reação registrada faz hoje** (§4): a maioria das 8 foi a resposta de MOTOR → só ensina a escada; quando é da Memória, tira
+  de uso "a que respondeu" — que pode ser a errada (conflito 1).
+- NÃO conferido: as 97 trocas do meio (11–14/12) e as 178 com mais de 3 minutos; a minha leitura é a de quem leu o par, sem ouvir o dono.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).
