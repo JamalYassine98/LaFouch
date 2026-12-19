@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono
-A bibliotecária da Stella (dono 19/12): uma peça que organiza a biblioteca, sabe onde fica cada coisa e traz ao Intelecto maior o que CADA detalhe do pedido precisa; o juiz confere se a resposta cobriu tudo; o que falta o motor completa e, aprovado, entra pela folha e ela guarda. work/esbocos/bibliotecaria/ESBOCO.md + fluxograma.png. 4 partes, uma por vez. Nenhum código.
+APROVADO e NO AR (19/12) — a bibliotecária + a montagem de palavras; falta: trazer por detalhe e o juiz dentro do Intelecto maior
+Dono 19/12: 'Sim, aprovado'. No main: a bibliotecária (9cb7619c3) e a montagem de palavras (4b6ca2fd0, a aula 02), testadas com ele na mesa. O estudo: work/stella/memoria/LEIA.md §9; o esboço: work/esbocos/bibliotecaria/ESBOCO.md. A seguir (combinado): o Intelecto maior diz os detalhes e ela traz por detalhe; o juiz vira a dúvida do próprio Intelecto maior.
