@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o fluxograma da memória como ela é hoje, com os conflitos (ao lado do LEIA)",
- "arquivos": [
-  "work/stella/memoria/fluxograma.mmd",
-  "work/stella/memoria/fluxograma.png",
-  "work/stella/memoria/LEIA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797671991.2607355,
+   "r": "o fluxograma da memória como ela está hoje, com os 10 conflitos (work/stella/memoria/fluxograma.png + fluxograma_gera.py), ao lado do LEIA"
+  },
   {
    "t": 1797671196.7433908,
    "r": "medido no PC (só leitura): a memória repete porque anota como 'a última' a 1ª peça do sorteio e não a que o maior disse; LEIA §8 atualizado"
@@ -42,23 +42,19 @@
   {
    "t": 1797664732.514871,
    "r": "o professor leu os 275 'estranho' da fila do Estuda: 262 alarmes falsos recusados (cópia antes), 13 ficam; a fila 339 → 77; a lógica que os cria está viva e em conflito (ESBOCO)"
-  },
-  {
-   "t": 1797663499.9375634,
-   "r": "a frase e a dúvida respondida do Estuda esperam na folha (estudo.entra reparte pelo tipo); prova_estudo 74/74; a prova da frase precisa do PC — lida, não feita"
   }
  ],
  "leu": 1797671835.0601542,
  "bateria": {
-  "C": 552984,
+  "C": 579924,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 3645984,
-  "E": 19944,
-  "N": 25.2,
+  "G": 3895817,
+  "E": 21291,
+  "N": 23.6,
   "F": 7,
-  "passos": 387,
+  "passos": 399,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,8 +73,9 @@
    0,
    10,
    4,
-   7
+   7,
+   11
   ],
-  "em": 1797671874.0812342
+  "em": 1797671991.3260381
  }
 }
