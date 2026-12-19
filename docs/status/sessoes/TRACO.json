@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "app v745: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho não chegava à nuvem",
+ "arquivos": [
+  "src/97-reuniao-teste.js",
+  "src/nucleo/teste-ao-vivo.js"
+ ],
  "ultimas": [
   {
    "t": 1797676437.0221636,
@@ -44,17 +47,17 @@
    "r": "a memória, parte 1: saíram as 19 regras pendentes (cópia antes; 97.899 → 97.880) e o comando aprova/recusa; LEIA atualizado; prova_aprende 182/182"
   }
  ],
- "leu": 1797676972.5419478,
+ "leu": 1797677087.0281048,
  "bateria": {
-  "C": 722150,
+  "C": 752059,
   "B": 133494,
   "P": 154103,
   "R": 502984,
-  "G": 7436790,
-  "E": 28402,
-  "N": 17.7,
+  "G": 8427083,
+  "E": 29898,
+  "N": 16.8,
   "F": 8,
-  "passos": 540,
+  "passos": 574,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +83,6 @@
    7,
    10
   ],
-  "em": 1797676437.1170137
+  "em": 1797677171.956248
  }
 }

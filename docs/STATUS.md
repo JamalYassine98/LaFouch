@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | app v745: a lista de chamados é da mesa (nasce limpa, só nomes que existem) — o chamado do Claudinho não chegava à nuvem | src/97-reuniao-teste.js, src/nucleo/teste-ao-vivo.js |
 
 ## Fila
 
