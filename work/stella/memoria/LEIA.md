@@ -564,6 +564,11 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O juiz de antes, com a ficha na mesa, piorou:** barra 5 leituras que parecem certas (0,41 "kd vc" · 0,40 · 0,36 · 0,14 · 0,14) e deixa passar a da foto (0,70) e "vou analizar" (0,44).
 - **Consequência para as partes:** a parte 2 (a dúvida decidida por ele) NÃO pode ser só a certeza; o que distingue é o que ele pensa por dentro, e esse sentido precisa aprender a mesa de hoje — é a parte 3 (reajustar com o uso), que passa à frente. A verdade confiável é o veredito do dono; a do motor vem em seguida; "a memória respondeu e ninguém reclamou" é fraca.
 
+### 9.22 A ESCOLA LÊ COMO A CONVERSA (19/12 noite; ramo `intelecto-um-so`; NÃO testado)
+- A olhada de §9.21 foi SIMULAÇÃO (as frases relidas fora da conversa, com a memória já mudada por 31 aulas): vale como indício, não como prova. O dono não quer testes simulados; o que conta é a mesa.
+- `escola/juiz.py`: a escola passa a ler as lições e a prova guardada com a MESMA mesa da conversa (`_mesa`: a ficha do robô na frente, `maior.na_mesa` + `bibliotecaria.quem`). O que foi lido com outra mesa ou outro livro não serve: a marca da mesa vai no nome do arquivo do que se leu (`estado-memoria-<marca>.pt`; o de antes fica onde está, nada é apagado) e na prova em que ele é medido (a nota do juiz de antes, tirada sem a ficha, não se compara).
+- Falta (as partes 2–4 de §9.20): os casos do USO entrarem como lições (as leituras de `leituras.jsonl` com a verdade do caso); o reajuste rodar sozinho no ciclo; o nome "juiz" sair.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

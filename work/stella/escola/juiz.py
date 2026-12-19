@@ -78,8 +78,17 @@ def leitura(Q, arq, campos, uma, acertou, nome):
     conta(vivo.fim); return G
 
 
+def _mesa():
+    """A MESA COM QUE A CONVERSA LÊ HOJE → (o que vai na frente de cada pergunta, a marca dela). Desde 19/12 a bibliotecária põe a ficha do
+    robô na mesa antes de ele ler (maior.na_mesa, bibliotecaria.quem) e o juiz, ensinado com leituras SEM ela, ficou para trás: barrou leituras
+    certas. Por isso a escola lê do MESMO jeito que a conversa, e o que foi lido com outra mesa ou outro livro NÃO SERVE: a marca (do livro +
+    da frente) vai no nome do arquivo do que se leu e na prova em que o juiz é medido — mudou a mesa, lê-se de novo; o de antes fica onde está."""
+    sys.path.insert(0, casa.memoria()); import bibliotecaria
+    frente = maior.na_mesa(bibliotecaria.quem('argus')); return frente, '%08x' % zlib.crc32((maior.aula('situacao')[0] + frente).encode())
+
+
 def _arquivo(n=None):
-    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); return os.path.join(sai, 'estado-memoria%s.pt' % ('-ensaio' if n else ''))
+    sai = casa.pc_escola('juiz', materia='intelecto'); os.makedirs(sai, exist_ok=True); return os.path.join(sai, 'estado-memoria-%s%s.pt' % (_mesa()[1], '-ensaio' if n else ''))
 
 
 CAMPOS = ('X', 'ela', 'certeza')   # o que se guarda de cada pergunta: o estado de dentro depois da resposta, a decisão dela e a certeza do número
@@ -87,10 +96,10 @@ CAMPOS = ('X', 'ela', 'certeza')   # o que se guarda de cada pergunta: o estado 
 
 def le(n=None):
     import torch, lora
-    Q, g, nl = perguntas(n); G = dict(zip((q['frase'] for q in Q), g)); livro, forma = maior.aula('situacao')
+    Q, g, nl = perguntas(n); G = dict(zip((q['frase'] for q in Q), g)); livro, forma = maior.aula('situacao'); frente = _mesa()[0]
     so = lambda q: dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': re.findall(r'^\[(\d+)\] ', q['frase'], re.M)}))   # só os números que existem na mesa desta pergunta (como a conversa: maior._entende)
     def uma(anota, q):
-        f = anota(livro, q['frase'], so(q), 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]   # a MESMA leitura da conversa (maior._entende)
+        f = anota(livro, frente + q['frase'], so(q), 300, forcas={'mais_proxima': r'\d'}, estado=True)[0]   # a MESMA leitura da conversa (maior._entende), com a mesma mesa (_mesa)
         if not f.get('_estado'): raise RuntimeError('o estado de dentro não veio (%s)' % (f.get('sem_estado') or f.get('pelo_chat')))
         c = (f.get('_forca') or {}).get('mais_proxima')
         return ({'X': torch.tensor(f['_estado'][0], dtype=torch.float32), 'ela': str(f.get('mais_proxima')) if f.get('bate') == 'sim' else '0', 'certeza': c[0][0] if c else None},
@@ -144,7 +153,7 @@ def treina(entrega=None):
     derrubou = sum(ela[i] == g[i] != decide(i, nota, regua) for i in te); consertou = sum(ela[i] != g[i] == decide(i, nota, regua) for i in te)
     diz('==== A PROVA GUARDADA (%d, nunca estudadas; a régua veio das lições)' % len(te))
     diz('   ela pura %d · ela com o juiz %d · o juiz derrubou %d certas e consertou %d erradas' % (pura, com, derrubou, consertou))
-    qual = zlib.crc32(''.join(Q[i]['frase'] for i in te).encode())   # a prova guardada em que se mediu: só se compara nota da MESMA prova
+    qual = zlib.crc32((''.join(Q[i]['frase'] for i in te) + _mesa()[1]).encode())   # a prova guardada em que se mediu, lida com ESTA mesa: só se compara nota da MESMA prova, lida do mesmo jeito
     antes = do_intelecto.entregue(); a = ((antes or {}).get('prova') or {}); mesma = a.get('qual') == qual; piso = max(pura, a.get('com', 0) if mesma else 0); passou = com >= piso
     diz('   A TRAVA (não ficar abaixo dela pura%s): %s' % (' nem do juiz que está no cérebro, %d' % a['com'] if mesma else ' — o juiz que está no cérebro foi medido noutra prova: não se compara' if a else '', 'PASSOU' if passou else 'NÃO PASSOU — este juiz não serve'))
     sai = os.path.dirname(arq); prova = {'pura': pura, 'com': com, 'derrubou': derrubou, 'consertou': consertou, 'de': len(te), 'qual': qual}
