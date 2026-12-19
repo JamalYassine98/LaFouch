@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a bibliotecária + o catálogo: estudar o que existe (só leitura) | work/stella/memoria/LEIA.md |
 
 ## Fila
 

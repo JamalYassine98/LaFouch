@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a bibliotecária + o catálogo: estudar o que existe (só leitura)",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1797687558.9160464,
@@ -44,17 +46,17 @@
    "r": "conflito 4: análise do código guardada no LEIA §9.2 (só leitura, nada mexido)"
   }
  ],
- "leu": 1797688068.4671466,
+ "leu": 1797688143.5436952,
  "bateria": {
-  "C": 409091,
+  "C": 428297,
   "B": 133057,
   "P": 180207,
   "R": 621786,
-  "G": 1281840,
-  "E": 11444,
-  "N": 54.3,
+  "G": 1568593,
+  "E": 12404,
+  "N": 50.1,
   "F": 5,
-  "passos": 264,
+  "passos": 288,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +71,6 @@
    3,
    3
   ],
-  "em": 1797687558.9494083
+  "em": 1797688144.1553807
  }
 }
