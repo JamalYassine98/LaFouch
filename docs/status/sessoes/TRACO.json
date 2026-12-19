@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o teto do catálogo: por que a ficha da frase não chega à mesa em 1 de cada 5 (só medida)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/mede_catalogo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797660320.0207555,
+   "r": "o teto do catálogo medido: a situação certa chega à mesa em 93,9% (ficha exata 80,7% + irmãs 13,2%); 3,9% das frases na ficha da outra língua"
+  },
   {
    "t": 1797659853.8874786,
    "r": "medido no PC: uma ficha nova mexe em 0,9 pergunta da prova guardada (100 novas: 5 min); achado: o catálogo põe a ficha da frase na mesa em só 80%"
@@ -40,23 +42,19 @@
   {
    "t": 1797634637.5863256,
    "r": "entradas da memória, parte A: o Estuda guarda a regra pelo aprende.ensina (prova_estudo 72/72); achado: 1.672 jeitos cortados em 60 letras na memória"
-  },
-  {
-   "t": 1797634213.1986058,
-   "r": "estudo das portas de entrada da memória: 2 tipos (frase · regra) escritos por 5 funções; o repetido anotado no esboço (só estudo)"
   }
  ],
  "leu": 1797659936.9551597,
  "bateria": {
-  "C": 767242,
+  "C": 776344,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 9114116,
-  "E": 31457,
-  "N": 13.5,
+  "G": 9368465,
+  "E": 31912,
+  "N": 13.3,
   "F": 11,
-  "passos": 552,
+  "passos": 560,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,8 +81,9 @@
    2,
    11,
    6,
-   3
+   3,
+   8
   ],
-  "em": 1797659937.5572507
+  "em": 1797660320.0974092
  }
 }
