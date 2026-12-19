@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | fluxograma da folha atualizado pelo código de hoje | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd, work/esbocos/colheita-fila-de-entrada/ESBOCO.md |
 
 ## Fila
 
@@ -397,6 +396,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 03:30 — TRACO: fluxograma da folha refeito pelo código de hoje (verde = existe · laranja = falta) + a leitura do código no ESBOCO; nada de código mexido
 - 19/12 03:17 — TRACO: a pausa só do Estuda sozinho (pausa-estuda.json na caixa; plantão fa8191af4; prova_plantao 155/157 com as 2 antigas) — posta no PC a pedido do dono
 - 19/12 03:14 — TRACO: esboço (nada mexido no código): achado o gasto do plano — o Estuda roda a prova do Argus inteira 2× por lição (3.531 Haiku em 15 h) e a nota balança sozinha; a prova das regras entra no plano da escola única (ESBOCO da colheita)
 - 19/12 03:05 — TRACO: o teto do catálogo medido: a situação certa chega à mesa em 93,9% (ficha exata 80,7% + irmãs 13,2%); 3,9% das frases na ficha da outra língua
@@ -406,7 +406,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 18/12 21:02 — TRACO: a folha, parte 1: estudo do carimbo (o campo 'de' já existe; três buracos anotados) — nada mexido
 - 18/12 21:00 — TRACO: os jeitos cortados da memória consertados no PC (6.913 trocados; cortados 1.691 → 205; vírgula solta 5.569 → 27), com cópia e gravado pela vez; conferido que ficou
 - 18/12 20:55 — TRACO: a vez de gravar (guarda.muda com o carimbo da nuvem): o Estuda devolve só o item estudado; acrescenta e _soma passam por ela; conferido na nuvem de verdade (hora velha recusada)
-- 18/12 20:16 — TRACO: resultados do PC anotados: juiz por ficha 273 (hoje 280) — não vai à conversa; a escola roda com a memória de verdade; o conserto dos jeitos mexeria em 6.913 (não gravado)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
