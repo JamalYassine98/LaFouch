@@ -44,11 +44,11 @@ seta(EX + EW, fy + hf / 2, MX, alvo, OURO)
 hm = caixa(DX, fy, DW, AZUL, 'A MEMÓRIA DA STELLA', ('as situações e as respostas (9.279 fichas)', 'o saber: as gírias e o que vier', '', 'cresce com o uso, a folha e a escola', 'nenhuma palavra mora na ficha do robô'))
 seta(DX, fy + hm / 2, MX + MW, alvo, AZUL)
 he = caixa(DX, fy + hm + 24, DW, CINZA, 'EMERGÊNCIA: O PC DESLIGADO', ('sem o Intelecto, o motor fala sozinho', 'com a ficha e os freios (crédito de API:', 'só com a autorização do dono)', 'o que ele responde alimenta a memória'), trac=True)
-hj = caixa(DX, fy + hm + 24 + he + 24, DW, AZUL, 'JÁ MONTADO (ramo, não testado)', ('a parte A: a ficha do Argus organizada', 'e levada à montagem — hoje a parte', 'de falar vai INTEIRA (701 letras)', 'falta: a parte 3 e ele pegar só o que precisa'))
+hj = caixa(DX, fy + hm + 24 + he + 24, DW, AZUL, 'JÁ MONTADO (ramo, não testado)', ('a ficha do Argus organizada em partes', 'ela a traz completa, com as ferramentas', 'o Intelecto diz a ferramenta; a que', 'consulta, ela busca e ele monta com ela'))
 
 y = max(y, fy + hf + 24 + ht + 36, fy + hm + 24 + he + 24 + hj + 36)
 h = caixa(40, y, W - 80, CINZA, 'O QUE AINDA NÃO SEI (nada disto rodou)', (
-    'como fazer, no código, o Intelecto pegar só a parte que precisa: hoje ele lê tudo o que está na mesa dele — preciso analisar antes de mexer',
+    'se ele nomeia a ferramenta certa, e o tempo a mais de ter a ficha completa na mesa (cerca de 2.900 letras) — não medido',
     'se o Intelecto, sabendo quem é, deixa mesmo de fora as falas de tarefa dos outros robôs — só o teste na mesa mostra',
     'decidido pelo dono (19/12): ela traz a ficha completa; quem determina a ferramenta é o Intelecto maior'))
 grava(AQUI, 'ficha-do-robo', 'A ficha do robô', W, y + h + 30, '--png' in sys.argv)
