@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma pequeno: a ficha limpa do robô e como a bibliotecária a traz ao Intelecto (só desenho)",
+ "arquivos": [
+  "work/esbocos/bibliotecaria/ficha-do-robo_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1797697483.070762,
@@ -44,20 +46,20 @@
    "r": "um fluxograma só (memória + bibliotecária) e o circuito como deve ficar — só desenho, nenhum código"
   }
  ],
- "leu": 1797698392.9495287,
+ "leu": 1797699421.8704052,
  "bateria": {
-  "C": 136346,
+  "C": 204174,
   "B": 136346,
-  "P": 136346,
-  "R": 272692,
+  "P": 204174,
+  "R": 1189006,
   "G": 0,
   "E": 0,
   "N": null,
   "F": null,
-  "passos": 3,
+  "passos": 93,
   "renascer": false,
   "motivo": null,
   "tarefas": [],
-  "em": 1797697483.0802658
+  "em": 1797699422.5813518
  }
 }

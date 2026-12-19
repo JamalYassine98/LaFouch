@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma pequeno: a ficha limpa do robô e como a bibliotecária a traz ao Intelecto (só desenho) | work/esbocos/bibliotecaria/ficha-do-robo_gera.py |
 
 ## Fila
 
