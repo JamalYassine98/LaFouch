@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a folha, parte 2: o caderno 'folha' nas regras da nuvem (papel da nuvem, dono 18/12: 'é você') | firestore.rules, tools/regras-teste.py |
 
 ## Fila
 

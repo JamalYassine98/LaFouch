@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a folha, parte 2: o caderno 'folha' nas regras da nuvem (papel da nuvem, dono 18/12: 'é você')",
+ "arquivos": [
+  "firestore.rules",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797638675.1265583,
@@ -44,17 +47,17 @@
    "r": "a folha de entrada: aprovada pelo dono ('Concordo, pode fazer'); nada mexido ainda — ele avisou de um detalhe a analisar antes"
   }
  ],
- "leu": 1797638584.096795,
+ "leu": 1797638712.957752,
  "bateria": {
-  "C": 732441,
+  "C": 734348,
   "B": 130072,
   "P": 138109,
   "R": 423558,
-  "G": 8011417,
-  "E": 29717,
-  "N": 14.3,
+  "G": 8100814,
+  "E": 29812,
+  "N": 14.2,
   "F": 11,
-  "passos": 516,
+  "passos": 519,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,6 +84,6 @@
    2,
    11
   ],
-  "em": 1797638675.19396
+  "em": 1797638713.5497115
  }
 }
