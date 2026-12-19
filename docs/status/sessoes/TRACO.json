@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "APROVADO: os controles da Stella — guardar (lista viva, mapa, Fila) e analisar cada função antes de implementar",
- "arquivos": [
-  "docs/APP-MAPA.md",
-  "docs/FALTA-APROVAR-15-11.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797719636.6845717,
+   "r": "os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem"
+  },
   {
    "t": 1797719168.441631,
    "r": "esboço dos controles da Stella fechado com as escolhas do dono (nome, ícone, confirmação A): esperando o 'aprovado'"
@@ -41,23 +42,19 @@
   {
    "t": 1797704952.035356,
    "r": "a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21"
-  },
-  {
-   "t": 1797704320.555186,
-   "r": "o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main"
   }
  ],
  "leu": 1797719550.61114,
  "bateria": {
-  "C": 716054,
+  "C": 724741,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 5526876,
-  "E": 25594,
-  "N": 46.5,
+  "G": 5733943,
+  "E": 26028,
+  "N": 45.7,
   "F": 8,
-  "passos": 519,
+  "passos": 527,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +75,9 @@
    17,
    4,
    8,
-   0
+   0,
+   8
   ],
-  "em": 1797719569.7410028
+  "em": 1797719636.7826426
  }
 }

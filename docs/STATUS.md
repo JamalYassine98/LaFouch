@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | APROVADO: os controles da Stella — guardar (lista viva, mapa, Fila) e analisar cada função antes de implementar | docs/APP-MAPA.md, docs/FALTA-APROVAR-15-11.md |
 
 ## Fila
 
@@ -406,6 +405,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 19:33 — TRACO: os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem
 - 19/12 19:26 — TRACO: esboço dos controles da Stella fechado com as escolhas do dono (nome, ícone, confirmação A): esperando o 'aprovado'
 - 19/12 19:18 — TRACO: esboço dos controles da Stella com os ajustes do estudo das regras: esperando o dono
 - 19/12 19:05 — TRACO: esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono
@@ -415,7 +415,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 16:59 — TRACO: a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24
 - 19/12 16:49 — TRACO: o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23
 - 19/12 15:29 — TRACO: a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21
-- 19/12 15:18 — TRACO: o Intelecto um só: aprovação guardada, circuito atualizado; a parte 1 (cada leitura guarda o que ele pensou) montada no ramo intelecto-um-so, fora do main
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
