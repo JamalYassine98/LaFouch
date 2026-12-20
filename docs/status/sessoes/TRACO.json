@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a Stella pelo circuito: o atendimento diz quem responde, o caderno dela, o que a memória não sabe sobe à cabeça dela",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "firestore.rules",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797784020.1999667,
+   "r": "a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa"
+  },
   {
    "t": 1797783560.7551105,
    "r": "o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito"
@@ -44,23 +42,19 @@
   {
    "t": 1797730982.967894,
    "r": "v746 (os Controles da Stella) enviada ao Teste; o PC conta o estado e liga/desliga as vozes — nada rodado; faltam 2 regras da nuvem (COFRE)"
-  },
-  {
-   "t": 1797730573.9233477,
-   "r": "o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)"
   }
  ],
  "leu": 1797783892.5848377,
  "bateria": {
-  "C": 610595,
+  "C": 622172,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 3334844,
-  "E": 20236,
-  "N": 27.7,
+  "G": 3479449,
+  "E": 20815,
+  "N": 26.9,
   "F": 8,
-  "passos": 342,
+  "passos": 349,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +68,9 @@
    2,
    10,
    13,
-   2
+   2,
+   7
   ],
-  "em": 1797783931.2583272
+  "em": 1797784020.2634022
  }
 }

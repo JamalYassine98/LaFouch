@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a Stella pelo circuito: o atendimento diz quem responde, o caderno dela, o que a memória não sabe sobe à cabeça dela | work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, firestore.rules, tools/regras-teste.py |
 
 ## Fila
 
@@ -412,6 +411,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 13:27 — TRACO: a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa
 - 20/12 13:19 — TRACO: o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito
 - 20/12 13:01 — TRACO: parte A da Stella na conversa: v747 no Teste + o PC no main — nada rodado; o dono testa
 - 20/12 12:27 — TRACO: o circuito atualizado (a escola + a Stella na conversa), o fluxograma da proposta e a ficha dela fechada — nada implementado
@@ -421,7 +421,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 23:17 — TRACO: o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa
 - 19/12 22:59 — TRACO: as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular
 - 19/12 22:43 — TRACO: v746 (os Controles da Stella) enviada ao Teste; o PC conta o estado e liga/desliga as vozes — nada rodado; faltam 2 regras da nuvem (COFRE)
-- 19/12 22:36 — TRACO: o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
