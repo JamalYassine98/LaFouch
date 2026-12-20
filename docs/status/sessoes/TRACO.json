@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o poder de refazer uma prova da escola: estuda.py prova/nota + a regra na cabeça + a ficha (esboço H, dono: Sim)",
+ "arquivos": [
+  "work/stella/central/estuda.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797793701.4144464,
@@ -44,17 +47,17 @@
    "r": "a trava da conferência só conta olho de verdade (a web por leitor de páginas não voltava como erro)"
   }
  ],
- "leu": 1797793656.231041,
+ "leu": 1797793973.8146765,
  "bateria": {
-  "C": 301243,
+  "C": 304581,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 701702,
-  "E": 8144,
-  "N": 34.0,
+  "G": 726605,
+  "E": 8310,
+  "N": 33.3,
   "F": 10,
-  "passos": 167,
+  "passos": 170,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +69,6 @@
    0,
    7
   ],
-  "em": 1797793701.4378345
+  "em": 1797793974.5198581
  }
 }

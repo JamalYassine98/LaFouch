@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o poder de refazer uma prova da escola: estuda.py prova/nota + a regra na cabeça + a ficha (esboço H, dono: Sim) | work/stella/central/estuda.py, work/stella/central/trabalho.py |
 
 ## Fila
 
