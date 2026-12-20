@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a trava da conferência só vale quando um OLHO foi chamado (o leitor de páginas da web não é olho)",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797788779.4954166,
+   "r": "a trava da conferência só conta olho de verdade (a web por leitor de páginas não voltava como erro)"
+  },
   {
    "t": 1797788487.2424715,
    "r": "as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes"
@@ -40,10 +42,6 @@
   {
    "t": 1797785627.1048384,
    "r": "guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)"
-  },
-  {
-   "t": 1797785043.527004,
-   "r": "o registro do PC passa a dizer quem respondeu (Stella ou Argus)"
   }
  ],
  "leu": 1797788774.3201933,
@@ -84,6 +82,6 @@
    13,
    0
   ],
-  "em": 1797788774.934133
+  "em": 1797788779.5681689
  }
 }
