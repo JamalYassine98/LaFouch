@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "os poderes valem para todos: as 2 fichas da web passam a 'de todos' (as da Stella saem, com cópia antes)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/escola/intelecto/colheita"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797788487.2424715,
+   "r": "as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes"
+  },
   {
    "t": 1797787679.1805077,
    "r": "a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram"
@@ -42,23 +42,19 @@
   {
    "t": 1797785043.527004,
    "r": "o registro do PC passa a dizer quem respondeu (Stella ou Argus)"
-  },
-  {
-   "t": 1797784020.1999667,
-   "r": "a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa"
   }
  ],
  "leu": 1797787991.581038,
  "bateria": {
-  "C": 728131,
+  "C": 738022,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 6133848,
-  "E": 26112,
-  "N": 21.5,
-  "F": 5,
-  "passos": 463,
+  "G": 6477496,
+  "E": 26607,
+  "N": 21.1,
+  "F": 6,
+  "passos": 476,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,8 +78,9 @@
    0,
    1,
    4,
-   1
+   1,
+   13
   ],
-  "em": 1797787992.254054
+  "em": 1797788487.396021
  }
 }
