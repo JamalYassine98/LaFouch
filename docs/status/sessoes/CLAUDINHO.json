@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a lista de tudo o que o Claude faz aqui × o que a Stella já faz lá (ideia do dono)",
+ "arquivos": [
+  "work/esbocos/stella-fala/PODERES.md"
+ ],
  "ultimas": [
   {
    "t": 1797801640.9596503,
@@ -45,15 +47,15 @@
   }
  ],
  "bateria": {
-  "C": 633780,
+  "C": 636077,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 5222211,
-  "E": 24770,
-  "N": 11.2,
-  "F": 9,
-  "passos": 445,
+  "G": 5346485,
+  "E": 24885,
+  "N": 11.1,
+  "F": 8,
+  "passos": 450,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +81,9 @@
    0,
    5,
    0,
+   0,
    0
   ],
-  "em": 1797801641.0127726
+  "em": 1797801807.9028099
  }
 }

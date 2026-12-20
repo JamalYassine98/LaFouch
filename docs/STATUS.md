@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a lista de tudo o que o Claude faz aqui × o que a Stella já faz lá (ideia do dono) | work/esbocos/stella-fala/PODERES.md |
 
 ## Fila
 
