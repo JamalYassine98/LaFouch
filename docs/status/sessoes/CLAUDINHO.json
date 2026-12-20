@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o endereço da conversa do Claudinho voltar ao botão 'Chamar ›' (a lista ficou vazia depois da troca de nome)",
- "arquivos": [
-  "tools/status.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797800901.1004922,
+   "r": "o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'"
+  },
   {
    "t": 1797800876.403999,
    "r": "uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)"
@@ -40,10 +42,6 @@
   {
    "t": 1797796283.9573047,
    "r": "conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa"
-  },
-  {
-   "t": 1797795131.1813836,
-   "r": "esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono"
   }
  ],
  "bateria": {
@@ -80,6 +78,6 @@
    0,
    0
   ],
-  "em": 1797800896.60164
+  "em": 1797800901.1549184
  }
 }

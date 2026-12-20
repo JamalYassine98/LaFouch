@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o endereço da conversa do Claudinho voltar ao botão 'Chamar ›' (a lista ficou vazia depois da troca de nome) | tools/status.py |
 
 ## Fila
 
@@ -332,6 +331,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 18:08 — CLAUDINHO: o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'
 - 20/12 18:07 — CLAUDINHO: uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)
 - 20/12 18:03 — CLAUDINHO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
 - 20/12 17:56 — CLAUDINHO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
@@ -341,4 +341,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 16:59 — CLAUDINHO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono
 - 20/12 16:55 — CLAUDINHO: conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa
 - 20/12 16:51 — CLAUDINHO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa
-- 20/12 16:32 — CLAUDINHO: esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono
