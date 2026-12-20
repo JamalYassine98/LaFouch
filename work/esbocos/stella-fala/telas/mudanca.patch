@@ -1,0 +1,100 @@
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 418c58e03..f3c1bbc94 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -9,7 +9,7 @@
+   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+   var CHAT = null, CHAT_DESDE = Date.now(), CHAT_VIU = {}, CHAT_TELA = null;
+   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
+-  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
++  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet', stella: 'A Stella' };
+   // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
+   // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela).
+   // Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
+@@ -29,7 +29,7 @@
+     var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
+     var um = function (p) {
+       if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
+-      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa)
++      if (p === 'stella') { if (R.indexOf('stella') < 0) R.push('stella'); return true; }   // a Stella responde por ela mesma (esboço 20/12; até aqui falava pela boca do Argus)
+       var N = chatSessoes(); if (Object.prototype.hasOwnProperty.call(N, p)) { if (SS.indexOf(N[p]) < 0) SS.push(N[p]); return true; }
+       return false;
+     };
+@@ -49,6 +49,19 @@
+     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+   }
+   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
++  // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
++  // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
++  function chatAula(m) {
++    var a = m.aula, li = function (L) { return '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
++    CHAT.abre(false);   // a ordem das camadas é uma só: a conversa sai, a janela de baixo abre; fechou a janela, a conversa volta ao mesmo ponto
++    lfJanela({ titulo: 'Aula da Stella', cls: 'cvAulaJn', aoFechar: function () { CHAT.abre(true); chatDesenha(); }, monta: function (c, api) {
++      api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>Jeitos de dizer</b>' + li(a.jeitos) + '<b>Respostas</b>' + li(a.respostas) +
++        (a.estado === 'aprovada' ? '<p class="hint">Aprovada. Está na memória.</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
++      var b = api.corpo.querySelector('[data-aprova]');
++      if (b) b.onclick = function () { a.estado = 'aprovada'; api.fecha(true); lfToast('Aula aprovada', 'ok'); };   // (a implementar: a ordem vai ao PC; a tela só muda quando ele confirmar)
++    } });
++  }
++  if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };
+   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
+   function chatConversa() {
+     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
+@@ -58,7 +71,7 @@
+     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+       quem: chatQuem,
+       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+-      fala: chatFala,
++      fala: chatFala, aula: chatAula,
+       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
+       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
+         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index 4fc535751..a2b4f9293 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -124,6 +124,12 @@
+       var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono' && k.de !== 'sistema'; })[0] || r, q = o.quem ? o.quem(x) : '';
+       return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(String(x.texto || '').replace(/```/g, '').split('\n')[0]) + '</span>';
+     };
++    // A AULA QUE A STELLA PREPAROU (esboço 20/12; dono: "você prepara as aulas da Stella agora, solicitado e ajustado por mim aqui… eu quero a
++    // mesma coisa mas lá na central"): um cartão dentro do balão dela — o nome da aula e o que tem; tocar abre a janela de ler e aprovar (o.aula)
++    var cvAula = function (m) {
++      var a = m.aula, ok = a.estado === 'aprovada';
++      return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
++    };
+     var fala = function (m) {
+       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
+       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
+@@ -134,7 +140,7 @@
+         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
+         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
+         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + rubrica(m)) + '</p>' +
++        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
+     };
+     api.desenha = function (lista) {
+@@ -207,6 +213,8 @@
+     c.addEventListener('click', function (e) {   // o Copiar de cada bloco, o alto-falante de cada fala e a chave de som (um ouvinte só para a conversa inteira)
+       var z = e.target.closest && e.target.closest('.cvVoz, .cvSom');
+       if (z) { e.stopPropagation(); if (z.classList.contains('cvSom')) o.somMuda(); else if (api.msgs[z.dataset.i]) o.vozToque(api.msgs[z.dataset.i]); return; }
++      var au = e.target.closest && e.target.closest('.cvAula');
++      if (au) { e.stopPropagation(); if (o.aula && api.msgs[au.dataset.aula]) o.aula(api.msgs[au.dataset.aula]); return; }
+       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
+       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
+       var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
+diff --git a/www/style.css b/www/style.css
+index 4f9ca6b88..1f6d36fb7 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3471,6 +3471,9 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .saMon .saEt{z-index:6}   /* a etiqueta ("Esboço · em Ajustes") por cima do cômodo */
+ .saFila[data-cabe='1'] .saEt{font-size:11px}.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
+ /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
++/* a aula que a Stella preparou (esboço 20/12): o cartão dentro do balão e a janela de ler e aprovar — os espaços de sempre (8/16) */
++.cvAula{display:block;width:100%;min-height:44px;margin-top:8px;padding:12px;text-align:left;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg)}.cvAula b{display:block;font-size:15px}.cvAula small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}.cvAula.ok{border-color:var(--ok)}.cvAula.ok small{color:var(--ok)}
++.cvAulaC>b{display:block;font-size:16px;margin-top:16px}.cvAulaC>b:first-child{margin-top:8px}.cvAulaC>.hint{margin:4px 0 0}.cvAulaC ul{margin:8px 0 0;padding-left:16px}.cvAulaC li{margin-top:4px;font-size:14px;line-height:20px}.cvAulaC>.go{margin-top:16px}
+ .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+ .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
+ .cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}

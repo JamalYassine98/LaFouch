@@ -30,3 +30,18 @@ elaboradas, que nunca foi ensinada) e a escola prova antes de entrar.
 ## O que ainda falta saber
 - As ferramentas da Stella; como ela chama o dono; o que ela nunca faz.
 - No app: como se chama a Stella na conversa (o campo diz "Chame pelo nome…") — é da Obra; a TRACO ainda não leu esse código.
+
+## 20/12 — A STELLA PREPARA A AULA NA CONVERSA (esboço das telas: `telas/`)
+Dono 20/12: "você prepara as aulas da Stella agora, solicitado e ajustados por mim aqui, correto? Eu quero a mesma coisa mas lá na central" — e
+confirmou: uma conversa com a Stella, onde ela prepara a aula, ele ajusta e aprova. As duas suposições que ele aceitou ("Sim"): a aula aprovada
+entra DIRETO na memória, com o carimbo dele (o fio "entra NA HORA" do fluxograma da escola) · com o PC desligado ela não responde (só o plano da
+semana; nada de crédito pago sem ele mandar).
+- **Imagem:** `telas/1-a-stella-prepara-a-aula.jpg` (4 momentos: ele pede → o rascunho num cartão · tocar no cartão = a janela de ler e aprovar ·
+  o ajuste pedido na conversa → rascunho novo · aprovada). Montável: `telas/mudanca.patch` (99 linhas sobre a v746, `telas/base.txt`), `telas/fotos.py`.
+- **O que muda na tela:** "Stella, …" passa a ser respondido por ELA (hoje vai ao Argus: `chatPara`) · o balão dela pode trazer um CARTÃO da aula
+  (`cvAula`, no componente da conversa) · tocar no cartão abre a janela de baixo "Aula da Stella" com UM botão, "Aprovar aula" (`chatAula`; a
+  conversa sai enquanto a janela está aberta e volta ao mesmo ponto — uma ordem de camadas só) · mudar = pedir a ela na conversa.
+- **Incluídos (aprovados):** o chat único (08/12), a janela de baixo (regra 15/16), o cartão no balão no jeito do bloco "Copiar".
+- **Falta decidir/fazer (não está no esboço):** o retrato dela (hoje aparece a letra "S") · a aula tipo 2 (regra do Intelecto) no cartão · o lado
+  do PC (ela responder pelo plano, com a ficha e o livro da escola; guardar a aula aprovada pela entrada única da frase) · a regra da nuvem para
+  a ordem de aprovar · o comparador do Argus e os outros aparelhos (só o celular do dono foi fotografado; "hoje" não foi fotografado).
