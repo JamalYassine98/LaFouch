@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "os Controles da Stella: a tela no Teste (v746) e o estado que o PC conta",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/estuda.py"
+ ],
  "ultimas": [
   {
    "t": 1797730573.9233477,
@@ -44,23 +47,23 @@
    "r": "esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono"
   }
  ],
- "leu": 1797730566.834852,
+ "leu": 1797730762.3852565,
  "bateria": {
-  "C": 247286,
+  "C": 284612,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 26246,
-  "E": 2070,
-  "N": 270.6,
+  "G": 92112,
+  "E": 3937,
+  "N": 142.3,
   "F": 4,
-  "passos": 39,
+  "passos": 61,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    8,
    0
   ],
-  "em": 1797730573.945093
+  "em": 1797730880.0083246
  }
 }

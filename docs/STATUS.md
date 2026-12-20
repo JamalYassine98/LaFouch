@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | os Controles da Stella: a tela no Teste (v746) e o estado que o PC conta | work/stella/central/ponte_stella.py, work/stella/central/estuda.py |
 
 ## Fila
 
