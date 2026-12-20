@@ -3471,6 +3471,9 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .saMon .saEt{z-index:6}   /* a etiqueta ("Esboço · em Ajustes") por cima do cômodo */
 .saFila[data-cabe='1'] .saEt{font-size:11px}.saFila[data-cabe='2'] .saEt,.saFila[data-cabe='3'] .saEt{font-size:10px;gap:4px}.saFila[data-cabe='3'] .saEt{padding:4px}   /* L4: a etiqueta da câmera nunca é cortada */
 /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
+/* a aula que a Stella preparou (esboço 20/12): o cartão dentro do balão e a janela de ler e aprovar — os espaços de sempre (8/16) */
+.cvAula{display:block;width:100%;min-height:44px;margin-top:8px;padding:12px;text-align:left;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg)}.cvAula b{display:block;font-size:15px}.cvAula small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}.cvAula.ok{border-color:var(--ok)}.cvAula.ok small{color:var(--ok)}
+.cvAulaC>b{display:block;font-size:16px;margin-top:16px}.cvAulaC>b:first-child{margin-top:8px}.cvAulaC>.hint{margin:4px 0 0}.cvAulaC ul{margin:8px 0 0;padding-left:16px}.cvAulaC li{margin-top:4px;font-size:14px;line-height:20px}.cvAulaC>.go{margin-top:16px}
 .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
 .cvCp code{flex:1;min-width:0;font:13px/18px ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
 .cvCpB{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--accent);background:none;color:var(--fg);font:inherit;font-size:13px;font-weight:600}

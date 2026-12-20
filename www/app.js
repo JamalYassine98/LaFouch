@@ -54,7 +54,7 @@
   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
   var CHAT = null, CHAT_DESDE = Date.now(), CHAT_VIU = {}, CHAT_TELA = null;
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
-  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet' };
+  var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet', stella: 'A Stella' };
   // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
   // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela).
   // Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
@@ -74,7 +74,7 @@
     var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
     var um = function (p) {
       if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
-      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa)
+      if (p === 'stella') { if (R.indexOf('stella') < 0) R.push('stella'); return true; }   // a Stella responde por ela mesma (esboço 20/12; até aqui falava pela boca do Argus)
       var N = chatSessoes(); if (Object.prototype.hasOwnProperty.call(N, p)) { if (SS.indexOf(N[p]) < 0) SS.push(N[p]); return true; }
       return false;
     };
@@ -94,6 +94,19 @@
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
+  // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
+  function chatAula(m) {
+    var a = m.aula, li = function (L) { return '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    CHAT.abre(false);   // a ordem das camadas é uma só: a conversa sai, a janela de baixo abre; fechou a janela, a conversa volta ao mesmo ponto
+    lfJanela({ titulo: 'Aula da Stella', cls: 'cvAulaJn', aoFechar: function () { CHAT.abre(true); chatDesenha(); }, monta: function (c, api) {
+      api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>Jeitos de dizer</b>' + li(a.jeitos) + '<b>Respostas</b>' + li(a.respostas) +
+        (a.estado === 'aprovada' ? '<p class="hint">Aprovada. Está na memória.</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
+      var b = api.corpo.querySelector('[data-aprova]');
+      if (b) b.onclick = function () { a.estado = 'aprovada'; api.fecha(true); lfToast('Aula aprovada', 'ok'); };   // (a implementar: a ordem vai ao PC; a tela só muda quando ele confirmar)
+    } });
+  }
+  if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
   function chatConversa() {
     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
@@ -103,7 +116,7 @@
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
-      fala: chatFala,
+      fala: chatFala, aula: chatAula,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
@@ -255,7 +268,7 @@
     if (cit && !jaDisse) eu.responde = cit;
     if (foto && !jaDisse) eu.foto = chatMini(foto);
     if (!jaDisse) L.push(eu); L.push(ele);
-    if (para !== 'argus') { chatDesenha(); return chatOuveRobo(ele, eu, RB_NOME[para] + ' ainda não conversa: só o Argus, até a Stella virar IA.'); }   // a 112b; a regra da NUVEM só aceita o Argus
+    if (para !== 'argus' && para !== 'stella') { chatDesenha(); return chatOuveRobo(ele, eu, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = ele.pedido = eu.pedido = chatNovoId(); CHAT_INDO[meu] = 1; ele.desde = new Date().toISOString(); saveSoon(); chatDesenha();
     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu).then(function (id) {
@@ -293,7 +306,7 @@
     if (!erro && CHAT_INDO[id]) return;   // ainda enviando: quem envia (chatRobo) começa a espera quando o envio acabar
     if (!erro && CHAT_OLHANDO[id]) return;
     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
-    var cena = typeof mesaCena === 'function' ? mesaCena : function () {};
+    var cena = typeof mesaCena === 'function' && CHAT_ROBOS.indexOf(para) >= 0 ? mesaCena : function () {};   // as cenas são dos robôs da mesa (a Stella não tem corpo nela)
     cena(para, 'pensando', ['ouvindo']);
     // ESCREVENDO RAPIDÃO (dono 14/12 13:35: "não faz do jeito que você e outras ias fazem de escrever rapidão"): o pedaço novo chega da
     // nuvem aos saltos (a cada ~0,5 s); aqui ele é DIGITADO letra a letra até alcançar o que já chegou — só o texto do balão muda (.cvEscr)
@@ -816,6 +829,12 @@
       var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono' && k.de !== 'sistema'; })[0] || r, q = o.quem ? o.quem(x) : '';
       return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(String(x.texto || '').replace(/```/g, '').split('\n')[0]) + '</span>';
     };
+    // A AULA QUE A STELLA PREPAROU (esboço 20/12; dono: "você prepara as aulas da Stella agora, solicitado e ajustado por mim aqui… eu quero a
+    // mesma coisa mas lá na central"): um cartão dentro do balão dela — o nome da aula e o que tem; tocar abre a janela de ler e aprovar (o.aula)
+    var cvAula = function (m) {
+      var a = m.aula, ok = a.estado === 'aprovada';
+      return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
+    };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
@@ -826,7 +845,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -899,6 +918,8 @@
     c.addEventListener('click', function (e) {   // o Copiar de cada bloco, o alto-falante de cada fala e a chave de som (um ouvinte só para a conversa inteira)
       var z = e.target.closest && e.target.closest('.cvVoz, .cvSom');
       if (z) { e.stopPropagation(); if (z.classList.contains('cvSom')) o.somMuda(); else if (api.msgs[z.dataset.i]) o.vozToque(api.msgs[z.dataset.i]); return; }
+      var au = e.target.closest && e.target.closest('.cvAula');
+      if (au) { e.stopPropagation(); if (o.aula && api.msgs[au.dataset.aula]) o.aula(api.msgs[au.dataset.aula]); return; }
       var b = e.target.closest && e.target.closest('.cvCpB'); if (!b) return;
       e.stopPropagation(); var t = b.dataset.cp, ok = function () { lfToast('Copiado', 'ok'); };
       var velho = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (x) {} a.remove(); r ? ok() : lfToast('Não deu para copiar', 'erro'); };
@@ -3194,9 +3215,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 746;
+  var APP_BUILD = 747;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.50'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.51'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
