@@ -454,3 +454,9 @@ própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a ma
 - **A espera por lógica** (dono: "todas as 3 têm um defeito grave… é por tempo e não por lógica"): PC `sinal` para todo pedido + `em-curso/` + `retoma_curso`; app v752 `pedidoEspera`. work/esbocos/espera-por-logica/ESBOCO.md.
 - Nada disso foi rodado de ponta a ponta: o dono testa (sem testes simulados).
 - Lição minha: antes de dizer "as três são X", ler as três (a conversa com o robô já era por sinal desde 15/12).
+
+## 20/12 fim da tarde — os poderes da escola e a conversa de mesa
+- **A prova da escola pela conversa** (dono: "eu posso pedir isso a ela agora?"): `estuda.py notas · prova · nota` + a regra na cabeça + a ficha de todos. VISTO NO CELULAR DO DONO: "Stella, refaça a prova de língua real" → "74 → 76".
+- **A conversa de mesa** (dono: "imagina uma reunião de mesa, ou uma conversa de whatsapp em grupo" · "isso vai reduzir MASSIVAMENTE o custo"): work/esbocos/conversa-de-mesa/ESBOCO.md. Partes 1–4 feitas (app v754, regra de teste, PC): para quem é (o app diz) · o fio da conversa com nomes · o assunto diz quem responde (uma leitura) · a vontade lida na ficha de personalidade ("existe literalmente a personalidade de cada robô") · "Todos, …". Decisões: responde direto · sem ninguém, a Stella · a ordem S.T.E.L.L.A.
+- NADA das partes 2–4 rodou no PC nem no celular: "depois iremos testar juntos".
+- A regra repetida pelo dono o dia todo: nada de função duplicada, ideia repetida ou código morto — só melhorar o que já existe.
