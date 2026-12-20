@@ -477,3 +477,5 @@ O desenho é o mesmo (`fluxograma.mmd` / `.png`; o de antes está em `work/obsol
   tela do app; quem escreve as orientações (a Stella na conversa); a prova de frase e de dúvida respondida (ficam na folha, lidas, sem caminho); tirar
   as entradas diretas (a colheita, os livros, a dúvida respondida na conversa) — só depois de a prova de frase existir, senão a conversa para de
   aprender; parar o spam.
+- **O FIO "ENTRA NA HORA" VOLTOU (dono 19/12 noite: "Ah, então pode colocar o fio de volta no fluxograma"):** ele é o que o dono ENSINA de propósito
+  (entra na memória na hora, com o carimbo dele); as dúvidas que ela mesma anota das conversas são outra coisa (a caixa ELA MESMA → a folha).
