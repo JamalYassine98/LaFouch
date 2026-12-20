@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo + esboço: a espera do pedido ao PC por lógica (aviso e estado), uma função só no app | work/esbocos/espera-por-logica/ESBOCO.md |
 
 ## Fila
 

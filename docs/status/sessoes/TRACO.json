@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo + esboço: a espera do pedido ao PC por lógica (aviso e estado), uma função só no app",
+ "arquivos": [
+  "work/esbocos/espera-por-logica/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797791230.031605,
@@ -44,17 +46,17 @@
    "r": "as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono"
   }
  ],
- "leu": 1797790873.3221304,
+ "leu": 1797791516.5879323,
  "bateria": {
-  "C": 181202,
+  "C": 185925,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 50236,
-  "E": 2142,
-  "N": 129.2,
+  "G": 68802,
+  "E": 2378,
+  "N": 116.4,
   "F": 4,
-  "passos": 49,
+  "passos": 57,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +64,6 @@
    0,
    8
   ],
-  "em": 1797791230.045493
+  "em": 1797791517.2593253
  }
 }
