@@ -835,6 +835,24 @@ def colhe(itens):
     return {'fichas': nf, 'licoes': nl, 'duvidas': duvidas}
 
 
+def tira_colhida(nomes):
+    """UMA FICHA COLHIDA SAI DA MEMÓRIA, com as respostas colhidas dela (20/12: as fichas dos PODERES entraram "da Stella" e o dono quer os
+    poderes para todos — a mesma situação passou a ser "de todos"; ficar com as duas era a mesma ideia duas vezes). nomes = os nomes inteiros
+    das fichas ("situação (ofício · língua · para quem)"). Só o que veio da COLHEITA sai: a ficha e a lição do dono nunca saem por aqui. Antes
+    de mexer, os dois cadernos são copiados ao lado (backup-<caderno>-<a hora>.jsonl, só nesta máquina).
+    → {'fichas': (antes, depois), 'licoes': (antes, depois), 'copias': [...]}"""
+    K = {_chave(n) for n in nomes}; hora = time.strftime('%Y-%m-%d-%H%M%S'); copias = []
+    A = fichas(); L = _le('licoes.jsonl')
+    for nome, X in (('assuntos', A), ('licoes', L)):
+        c = os.path.join(os.path.dirname(pasta('licoes.jsonl')), 'backup-%s-%s.jsonl' % (nome, hora)); copias.append(c)
+        open(c, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in X)
+    A2 = [f for f in A if not (_chave(f.get('assunto')) in K and f.get('de') == 'colheita')]
+    L2 = [l for l in L if not (_chave(l.get('assunto')) in K and l.get('de') == 'colheita')]
+    if len(A2) != len(A): _grava('assuntos.jsonl', A2)
+    if len(L2) != len(L): _grava('licoes.jsonl', L2)
+    return {'fichas': (len(A), len(A2)), 'licoes': (len(L), len(L2)), 'copias': copias}
+
+
 # APRENDER COM O USO = O ELOGIO DO DONO (dono 18/12: o "bom" que o Intelecto leu ensina a resposta — veredito()). A pergunta que o cérebro
 # PENSOU e o dono disse que serviu vira resposta da memória, pelo MESMO caminho do "resposta: … = …" (ensina_pronta: ficha + lição), de='uso'
 # e com a prova escrita. Guarda o que não envelhece:

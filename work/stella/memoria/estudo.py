@@ -495,4 +495,6 @@ sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem
 
 if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda no PC, como pedido 'estuda')
     if sys.argv[1:2] == ['limpa-fila'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2]), ensure_ascii=False))
-    else: print('uso: estudo.py limpa-fila "o porquê"')
+    elif sys.argv[1:2] == ['tira-fichas'] and len(sys.argv) > 2:   # as fichas COLHIDAS de nome <…> saem da memória, com cópia antes (aprende.tira_colhida)
+        import aprende; print(json.dumps(aprende.tira_colhida(sys.argv[2:]), ensure_ascii=False))
+    else: print('uso: estudo.py limpa-fila "o porquê"  |  estudo.py tira-fichas "<o nome inteiro da ficha>" …')
