@@ -1,16 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade (da ficha de personalidade) e 'Todos' — PC, regra de teste e app",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "firestore.rules"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797797756.885515,
+   "r": "conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa"
+  },
   {
    "t": 1797796745.1710482,
    "r": "esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono"
@@ -46,23 +42,19 @@
   {
    "t": 1797791581.302439,
    "r": "esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono"
-  },
-  {
-   "t": 1797791230.031605,
-   "r": "no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa"
   }
  ],
  "leu": 1797797028.406736,
  "bateria": {
-  "C": 402891,
+  "C": 471985,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1816729,
-  "E": 13226,
-  "N": 20.9,
-  "F": 9,
-  "passos": 270,
+  "G": 2495998,
+  "E": 16681,
+  "N": 16.6,
+  "F": 12,
+  "passos": 314,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,8 +69,9 @@
    3,
    20,
    4,
-   6
+   6,
+   43
   ],
-  "em": 1797797030.7407484
+  "em": 1797797756.9292412
  }
 }
