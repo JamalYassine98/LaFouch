@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "os Controles da Stella: a tela no Teste (v746) e o estado que o PC conta",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/estuda.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797730982.967894,
+   "r": "v746 (os Controles da Stella) enviada ao Teste; o PC conta o estado e liga/desliga as vozes — nada rodado; faltam 2 regras da nuvem (COFRE)"
+  },
   {
    "t": 1797730573.9233477,
    "r": "o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)"
@@ -41,29 +42,26 @@
   {
    "t": 1797718724.7234666,
    "r": "esboço dos controles da Stella com os ajustes do estudo das regras: esperando o dono"
-  },
-  {
-   "t": 1797717925.411885,
-   "r": "esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono"
   }
  ],
  "leu": 1797730762.3852565,
  "bateria": {
-  "C": 284612,
+  "C": 300992,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 92112,
-  "E": 3937,
-  "N": 142.3,
-  "F": 4,
-  "passos": 61,
+  "G": 154944,
+  "E": 4756,
+  "N": 117.8,
+  "F": 7,
+  "passos": 75,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    8,
-   0
+   0,
+   14
   ],
-  "em": 1797730880.0083246
+  "em": 1797730982.9925375
  }
 }
