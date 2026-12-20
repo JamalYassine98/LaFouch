@@ -666,7 +666,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # UMA CABEÇA SÓ, PARA TODOS (dono 20/12, esboço G: "quando a memória não sabe responder, a fala vai direto para a Stella de verdade"): o que
     # a memória de QUEM RESPONDE não sabe sobe à cabeça — a regra que era só dela vale para o Argus também; o degrau que só conversa (a escada,
     # p4) fica apenas com o que só ele tem (abaixo: fica_na_escada).
-    stella = trabalho.com_a_stella(texto)
+    stella = d.get('com') == casa.STELLA   # PARA QUEM É: o app decide uma vez (o nome, a fala arrastada, quem estava falando) e DIZ no pedido — aqui se obedece, sem adivinhar pelo texto (a conversa de mesa, parte 1, dono 20/12: "às vezes tô falando com a Stella e o Argus responde")
     sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Stella' if stella else 'Argus', 'chama': {'sessao': trabalho.STELLA if stella else 'ARGUS', 'tarefa': texto},
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)

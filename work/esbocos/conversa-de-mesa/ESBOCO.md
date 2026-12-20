@@ -22,7 +22,7 @@ O custo não cresce com a mesa: uma leitura por frase, com 2 ou com 7.
 
 ## As partes (uma de cada vez, cada uma testada com o dono)
 **1 — Para quem é: decidido UMA vez e DITO ao PC.** O app decide (a regra dele, agora com a Stella no "quem estava falando") e o pedido leva
-escrito para quem é; o PC obedece. Sai a decisão repetida do PC pelo texto (`com_a_stella` fica só para quem não manda o campo: a Reunião por voz).
+escrito para quem é; o PC obedece. Sai a decisão repetida do PC pelo texto (`com_a_stella`: apagada — só a conversa do chat a usava).
 Mexe: app (`chatPara`, `chatPede`), a regra da nuvem de teste (o campo novo no pedido de conversa), `ponte_stella._conversa`. Conserta já o defeito da foto.
 **2 — O fio é da CONVERSA, com os nomes.** `bibliotecaria.fio` passa a ler as últimas falas da conversa (os cadernos juntos pela hora — nada
 muda de lugar, nada é copiado), cada uma com quem disse: "o dono: … | a Stella: … | o Argus: …". O mesmo tamanho de hoje (4 falas, 10 min).
@@ -46,3 +46,10 @@ e) "respeitando sempre a regra de não criar ideia repetida, funções duplicada
 
 ## Não conferido
 Nada foi rodado: é leitura do código. A regra da nuvem para o campo novo e o tamanho do fio com 7 na mesa só se veem ao fazer.
+
+## Parte 1 — FEITA em 20/12 (só compilado e construído; o dono testa)
+- **Nuvem (teste):** o pedido de conversa aceita `dados.com` (argus|stella) — `firestore.rules`, publicado no teste.
+- **App v753:** `CHAT_VOZES` + `chatDe` (um lugar só diz de quem é uma fala: o nome, a fala arrastada e "quem estava falando" — os três esqueciam a
+  Stella); "quem estava falando" = a conversa de HOJE (`cvDia`), inclusive quem ainda pensa; ninguém = a Stella; `chatPede(…, com)` manda o campo.
+- **PC:** `ponte_stella._conversa` obedece `dados.com`; `trabalho.com_a_stella` APAGADA. (O app antigo, sem o campo, fala com o Argus.)
+- **Fica para depois (a mesma repetição, nas SESSÕES):** "APP, …" ainda é decidido no app (`chatPara`) e de novo no PC pelo texto (`trabalho.chamadas`).

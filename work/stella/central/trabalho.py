@@ -194,11 +194,6 @@ def chamadas(texto):
     return out
 
 
-def com_a_stella(texto):
-    """a fala é PARA A STELLA? — o nome dela abre a mensagem ("Stella, …", "stella me diz…"): a mesma regra do nome no começo (chamadas)."""
-    return (re.match(r'^[^a-z]*([a-z]+)', casa.sem_acento(texto).lower()) or [None, ''])[1] == casa.STELLA
-
-
 def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):
     """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo` = já escolhido por quem pede (o ouvido
     da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa."""
