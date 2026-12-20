@@ -64,3 +64,16 @@ virou "a conferência das telas (1b)"). `docs/status/cabecalho.md` e `.claude/ag
 - O trecho de `central/sala.py` que acorda outras sessões (`dormindo`): não li ainda com calma; não mexi.
 **Fica para o dono dizer:** quem dá a conferência das telas antes de publicar (era o "OK TRACO" de outra sessão): escrevi na regra 1b que ele
 ainda vai dizer e que, até lá, vale o teste de verdade no celular dele.
+
+## A conferência das telas JÁ EXISTE (dono 20/12, quando perguntei "quem confere agora?": "Já existe: o olho do Argus já faz isso e também existem FERRAMENTAS, que fazem essa conferência. E também EU estou olhando pela câmera. Analize isto")
+Lido no código (só leitura): 
+- `cerebro/maos/olho.py <OLHO> confere "<tela>"` → `aparelho.confere`: abre a tela no aparelho do olho, a câmera dele a segue, o comparador do
+  selo (`robos/argus/motor/compara.py`: peça por peça — posição, tamanho, cor, letra, ícone) aponta cada diferença e o olho fica parado na 1ª.
+- A ferramenta `confere_tela` da Fonte (`cerebro/fonte/ferramentas.py`): a mesma conferência, pedida pela conversa ("confere a tela de Ajustes").
+- `confere_app` (a rápida · a inteligente · a completa, com o selo), `confere_site`, `confere_parte` (obrigatória para o que um olho devolve).
+- 35 retratos aprovados das telas do app (`robos/argus/retratos/app/`).
+A pergunta era ideia repetida minha: o "OK TRACO" era um recado de sessão sobre uma conferência que a máquina já faz. A regra 1b do CLAUDE.md
+foi corrigida com as palavras do dono.
+**Não conferido:** como o retrato aprovado de uma tela passa a ser o da PROPOSTA quando um esboço novo é aprovado (a conferência compara com o
+retrato; se ele ainda for o de antes, apontaria a mudança aprovada como diferença). E a regra 20b diz "até o Argus ter a conferência
+inteligente" — a ferramenta `confere_app` já lista "a inteligente": a regra pode estar atrasada (é do dono).
