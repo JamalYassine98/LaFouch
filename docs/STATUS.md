@@ -248,7 +248,7 @@
 - **colheita-valendo-2-memoria** — estrutura feita (6aacd9e38, só simulação); a colheita NÃO entrou na nuvem (PC desligado) — achado: jeitos comuns em várias situações; espera o dono
 - **colheita-valendo-juncao** — feito por dentro (só simulação) — falta ver na mesa
 - **colmeia-stella** — APROVADO 05/12 06:47 — parte 1 em construção (ESBOCO: índice da memória + Argus na sala; app: esboço montável à parte)
-- **conversa-de-mesa** — esboço pronto — esperando o dono
+- **conversa-de-mesa** — parte 1 feita (regra de teste + app v753 + PC) — o dono testa; partes 2–5 a fazer
 - **conversa-grupo** — IMPLEMENTAR — aprovado pelo dono 07/12 04:16 (APP + ESBOCO)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
 - **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
