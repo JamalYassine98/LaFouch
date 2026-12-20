@@ -45,3 +45,25 @@ semana; nada de crédito pago sem ele mandar).
 - **Falta decidir/fazer (não está no esboço):** o retrato dela (hoje aparece a letra "S") · a aula tipo 2 (regra do Intelecto) no cartão · o lado
   do PC (ela responder pelo plano, com a ficha e o livro da escola; guardar a aula aprovada pela entrada única da frase) · a regra da nuvem para
   a ordem de aprovar · o comparador do Argus e os outros aparelhos (só o celular do dono foi fotografado; "hoje" não foi fotografado).
+
+## 20/12 — A STELLA É O CLAUDE DO PLANO NO PC (o desenho por dentro; o dono: "Concordo com tudo, faça com calma")
+As palavras dele: "resumindo tudo que você consegue fazer aqui, eu quero poder fazer lá também" · "ela não passa o pedido, ela é literalmente um
+claude, ela devia poder fazer desde o princípio" · "os robôs poderão usar o que ela possui". Decidido por ele (20/12): a web fica LIBERADA para
+ela (hoje `WebFetch` está no NUNCA do trabalho) · a ficha parte do rascunho de 19/12 (FICHA-DA-STELLA.md, revista) para ele corrigir.
+**O que o código tem hoje (estudo de 20/12):** o Claude do plano roda no PC de dois jeitos — o PENSAMENTO (`cerebro/escada._pelo_plano`: só texto,
+só a ferramenta Read, pasta neutra, sessão aquecida, 25 s) e o TRABALHO (`central/trabalho._lanca`: Claude Code com arquivos, programas, git e
+publicar no Teste; as listas PODE e NUNCA; conversa aberta com `--resume`; o andamento e o resumo voltam) — e nenhum é a Stella: na conversa
+do PC "só o Argus conversa por enquanto" (`ponte_stella._conversa`), `casa.py` não tem a Stella como alguém, e no app "Stella, …" vai ao Argus.
+**AS PARTES (uma por vez, cada uma testada com o dono na conversa):**
+- **A · ELA EXISTE E CONVERSA.** A ficha dela vale (o lugar: decidir ao ler `casa.personalidade` — ela não é um robô). "Stella, …" na conversa →
+  a ponte do PC entrega a ELA: uma conversa ABERTA do Claude do plano com ferramentas — pelo MESMO lançador do trabalho (não um terceiro jeito de
+  ligar o Claude): o papel STELLA, com a instrução dela (a ficha + o livro da escola + as travas) no lugar da do Argus. O andamento e o
+  "escrevendo" pelo caminho que a conversa já tem (`andamento`). O pedido continua indo `para: argus` (a caixa do PC): nenhuma regra da nuvem muda.
+  No app: `chatPara` ('stella' → ela) e o nome "Stella" no balão — a parte de tela já aprovada (telas/mudanca.patch).
+- **B · O CARTÃO DA AULA E O APROVAR** (aprovado 20/12): ela devolve a aula num formato que a conversa desenha como cartão; aprovar = a ordem ao PC,
+  e a aula entra pela entrada única da frase (`estudo.junta_colhido`/`aprende.colhe`), com o carimbo do dono.
+- **C · A WEB:** buscar e ler, só para ela. O que vem da web é consulta, não vai para a memória.
+- **D · IMAGEM DE VOLTA NA CONVERSA** (os esboços que ela monta).
+- **E · O NAVEGADOR E O FLOW** (o login é do dono, no navegador do PC; cada vídeo só com a ordem dele).
+**Não conferido por mim:** o estudo do código foi lido por um ajudante (as linhas estão no relato dele), não relido linha por linha.
+

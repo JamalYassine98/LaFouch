@@ -414,3 +414,23 @@ A MANIA A EVITAR (dono 19/12 ~07:20: "pq você sempre tem a mania de inventar qu
 tela ou no código, procurar onde aquilo JÁ EXISTE (grep da ação e do texto) e ligar o que existe; se o pedido cita "as opções", são as que
 já existem. Caso: na v743 pus na janela da Mesa uma lista "Quem você chama?" — o "Chamar ›" já existia na sala do Argus, no chat e na
 própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a mais, feita calada, não é "correção".
+
+## 19–20/12 (noite e manhã) — O QUE FICOU DECIDIDO E FEITO (as palavras do dono entre aspas)
+- O FLUXOGRAMA DA ESCOLA é `work/esbocos/colheita-fila-de-entrada/fluxograma.mmd/.png` — o fio "entra NA HORA" (dono → memória) FICA (ele mandou
+  tirar, depois "pode colocar o fio de volta": é o que ele ENSINA de propósito; as dúvidas dela são a caixa ELA MESMA).
+- O ESTUDO DA FOLHA montado no PC (limpeza, 100, `escola/professor.py`, `plantao.estudo_da_folha`, o pedido `controle`) — nunca visto funcionando.
+  Os 106 itens do Estuda foram LIMPOS ("vou fazer um novo material para ela"); o Estuda segue pausado.
+- OS CONTROLES DA STELLA: v746 no Teste; as 2 regras da nuvem de TESTE publicadas por mim com a autorização dele ("Tem minha autorização" — "não
+  existe cofre, é claudinho"). Animações visto no celular; Vozes e Estudo ainda não vistos depois da regra. O aviso de erro tampa o título "Estudo".
+- O FIO DA CONVERSA na mesa do Intelecto (`bibliotecaria.fio` → `maior.a_conversa`; aulas situacao/03 e montar-frase/04): a leitura pegou o fio.
+- AS DUAS RAÍZES (dono): "ele entende perfeitamente a frase, mas não entende que as palavras que ele tem disponível podem não servir para formar a
+  frase correta" · "ele não sabe como fazer uma frase elaborada" · "a cura: ensinar ao intelecto isso, com aulas" · "as aulas precisam explicar o
+  por quê" · "ensinar a simplificar quando solicitado". Entrou a aula `montar-frase/05`. RECUSADO: medir certeza no "serve" e o campo "a fala
+  responde?" ("Nenhuma das suas propostas está aprovada").
+- "Muito melhor assim, porque daí ele não inventa coisa errada, então tudo que precisamos fazer agora é alimentar a memória."
+- A STELLA NA CONVERSA: esboço das telas APROVADO 20/12 (`work/esbocos/stella-fala/telas`). E mais: "tudo que você consegue fazer aqui, eu quero
+  poder fazer lá também" · "ela não passa o pedido, ela é literalmente um claude, ela devia poder fazer desde o princípio" · a web liberada para
+  ela · "Concordo com tudo, faça com calma". O desenho e as partes A–E: `work/esbocos/stella-fala/ESBOCO.md`. Nada implementado ainda.
+- Anotado: a piada repetida (8 piadas, todas de tesoureiro; ele não lembra o que já contou) · ele pede a ferramenta "girias" sem motivo ·
+  algumas frases são lidas duas vezes (~13 s por resposta).
+
