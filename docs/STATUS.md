@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o ciclo: subiu porque a memória não tinha → a cabeça faz e propõe a ficha (com ou sem explicação) | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 

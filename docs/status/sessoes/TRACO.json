@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o ciclo: subiu porque a memória não tinha → a cabeça faz e propõe a ficha (com ou sem explicação)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797792150.3607147,
@@ -44,17 +47,17 @@
    "r": "a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram"
   }
  ],
- "leu": 1797791730.7640674,
+ "leu": 1797792825.391793,
  "bateria": {
-  "C": 260985,
+  "C": 275169,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 319196,
-  "E": 6131,
-  "N": 45.1,
-  "F": 13,
-  "passos": 113,
+  "G": 476685,
+  "E": 6840,
+  "N": 40.5,
+  "F": 10,
+  "passos": 137,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,8 +65,9 @@
    0,
    8,
    10,
-   42
+   42,
+   0
   ],
-  "em": 1797792150.3820555
+  "em": 1797792826.1893876
  }
 }
