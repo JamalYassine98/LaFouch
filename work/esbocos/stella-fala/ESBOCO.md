@@ -137,3 +137,21 @@ vivo, o olho chamado pelo nome, a prova, e o corpo da NUVEM (lá a cabeça é pa
 sobra do atalho nem da trava antiga. ACHADO: no app, a espera "o PC terminou o pedido?" está escrita 3 vezes em `chat-unico.js` (2 de 08/12 e a do
 "Aprovar aula", v750) — ideia repetida, a juntar numa função só (mexe no app: esboço e publicação; esperando o dono). `estudo.tira_da_fila` e
 `aprende.tira_colhida` são ferramentas de limpeza usadas uma vez cada (ficam para a próxima limpeza, ou saem se o dono disser).
+
+## H. ESBOÇO — o poder de refazer uma prova da escola (dono 20/12: "eu posso pedir isso a ela agora?" · opção B) — esperando o dono
+**O defeito:** o boletim é de 15–17/12 (Contexto 01: 69 · Língua real: 74 · Situação 01: 79) e o dono não sabe se ainda vale. Pedir a ela pela
+conversa hoje sobe à cabeça, mas a cabeça não sabe como a escola roda uma prova — ia adivinhar.
+**O que já existe (não se inventa nada):** o pedido "estuda" (`central/estuda.py`: `pede` põe o pedido na caixa; o plantão roda na placa, um por
+vez, mostra ao vivo na Central e, no fim, manda o boletim ao app — `conta_o_fim`); a prova de uma aula (`escola/treina.py aula <matéria> <NN> super 100`:
+100 perguntas novas, gabarito certo por construção, cada resposta e cada dúvida guardadas na pasta do candidato).
+**O que falta — duas peças, o padrão dos outros poderes:**
+1. **Na cabeça, uma vez (vale para todos):** uma entrada de linha de comando no próprio `estuda.py` — `prova <matéria> <NN>` (faz o pedido com o que
+   já existe e diz o id) e `nota <id>` (o estado e, pronta, a nota e quantas errou) — e um parágrafo na regra geral da conversa
+   (`trabalho.instrucao`): como pedir, esperar e responder ("Contexto, aula 1: 69 → NN, em 100 perguntas", e onde mais errou, em uma frase).
+2. **Na memória:** a ficha `FICHA-refazer-a-prova.md` (de todos, resolve = a sessão).
+**O que o dono vê:** o "recebido" na hora; a prova ao vivo na Central (como hoje); a nota no balão e no boletim.
+**Limites (ditos antes):** uma prova por vez (2–4 min cada); a placa ocupada (jogo, vídeo) = a prova espera; durante a prova a conversa fica mais
+lenta; "Stella, para os estudos" para na hora. A prova de CONTEXTO usa a leitura do professor (o Claude do plano) para dar a nota — gasta plano.
+**Não entra agora:** consertar a aula onde ela errou (o passo seguinte do "estudar os pontos fracos": ela lê os erros, propõe o conserto num
+cartão, o dono aprova, refaz a prova).
+**Não conferido:** se a prova roda com o código de hoje (o Intelecto um só, as aulas novas) — a primeira prova dirá.
