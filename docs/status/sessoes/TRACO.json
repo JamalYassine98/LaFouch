@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "uma sessão só (dono: 'Você é o claudinho' · 'Mudam' · 'Pode tirar'): o status sem recados nem trava entre sessões, a ficha TRACO vira CLAUDINHO, os parados vão a obsoletos, as regras do CLAUDE.md",
+ "arquivos": [
+  "tools/status.py",
+  "CLAUDE.md"
+ ],
  "ultimas": [
   {
    "t": 1797800622.39134,
@@ -44,17 +47,17 @@
    "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
   }
  ],
- "leu": 1797800580.2414181,
+ "leu": 1797800717.6566558,
  "bateria": {
-  "C": 575288,
+  "C": 577891,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4161598,
-  "E": 21846,
-  "N": 12.7,
+  "G": 4227491,
+  "E": 21976,
+  "N": 12.6,
   "F": 12,
-  "passos": 400,
+  "passos": 403,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,6 +79,6 @@
    13,
    7
   ],
-  "em": 1797800622.4405732
+  "em": 1797800718.1797159
  }
 }

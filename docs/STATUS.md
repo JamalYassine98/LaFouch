@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | uma sessão só (dono: 'Você é o claudinho' · 'Mudam' · 'Pode tirar'): o status sem recados nem trava entre sessões, a ficha TRACO vira CLAUDINHO, os parados vão a obsoletos, as regras do CLAUDE.md | tools/status.py, CLAUDE.md |
 
 ## Fila
 
