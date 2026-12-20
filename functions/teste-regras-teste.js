@@ -26,11 +26,13 @@ ok((stSala.match(/allow /g) || []).length === 3 && /allow create:/.test(stSala) 
   && /firestore\.get\(/.test(stSala) && /token\.get\('sala', ''\) == c/.test(stSala) && /400 \* 1024/.test(stSala) && /image\/jpeg/.test(stSala), 'fotos da sala: só o aparelho dono da sala grava (até 400 KB, JPEG; por cima, só a TELA dele — o quadro dono-tela.jpg e os 20 s dono-video.mp4 até 8 MB, 14/12), só a sessão da marca lê; ninguém apaga nem lista outra sala');
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stArg) && /token\.get\('robo', ''\) == 'argus'/.test(stArg)
   && /token\.get\('ate', 0\) > request\.time\.toMillis\(\)/.test(stArg) && /400 \* 1024/.test(stArg) && /image\/jpeg/.test(stArg)
-  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 11, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 3 + Argus 2 + vozes 3 + fotos do chat 2; a câmera da Reunião saiu em 14/12)');
+  && (st.match(/allow (read|write|create|update|delete)/g) || []).length === 12, 'fotos do Argus ao vivo: só o crachá do Argus grava (até 400 KB, JPEG), só o dono do teste lê; nada mais aberto (relatório 1 + sala 3 + Argus 2 + vozes 3 + fotos do chat 3 — a imagem da Stella entrou em 20/12; a câmera da Reunião saiu em 14/12)');
 const stFt = st.slice(st.indexOf('match /stellaFotos/'));
-ok(st.indexOf('match /stellaFotos/') > 0 && (stFt.slice(0, stFt.indexOf('\n    }')).match(/allow /g) || []).length === 2 && /allow create: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'/.test(stFt)
+ok(st.indexOf('match /stellaFotos/') > 0 && (stFt.slice(0, stFt.indexOf('\n    }')).match(/allow /g) || []).length === 3 && /allow create: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2'/.test(stFt)
   && /\^conv\[0-9\]\{10,24\}\[\.\]jpg\$/.test(stFt) && /1600 \* 1024/.test(stFt) && /image\/jpeg/.test(stFt) && /token\.get\('robo', ''\) == 'argus'/.test(stFt) && !/allow (write|update|delete)/.test(stFt.slice(0, stFt.indexOf('\n    }'))),
   'a foto do chat (13/12): só o dono do teste sobe (conv<n>.jpg, até 1,6 MB, JPEG); leem o dono e o crachá do Argus; ninguém troca nem apaga');
+ok(/allow create: if request\.auth != null && request\.auth\.token\.get\('robo', ''\) == 'argus' && request\.auth\.token\.get\('onde', ''\) in \['pc', 'nuvem'\]/.test(stFt) && /\^r-\[a-z0-9\]\[a-z0-9-\]\{3,60\}\[\.\]jpg\$/.test(stFt),
+  'a imagem que a Stella manda na conversa (20/12): só o crachá do Argus (PC ou nuvem), ainda válido, CRIA r-<pedido>.jpg (até 1,6 MB, JPEG); o dono lê; ninguém troca nem apaga');
 ok(/\^dono-\[0-9\]\{10,16\}\[\.\]jpg\$/.test(stSala) && /1600 \* 1024/.test(stSala), 'a foto do chat na sala (13/12): o aparelho dono da sala sobe dono-<hora>.jpg (até 1,6 MB); as sessões da sala leem');
 const stVoz = st.slice(st.indexOf('match /stellaVozes/'));
 ok(/allow read: if request\.auth != null && request\.auth\.uid == 'uvYpqxPJZjTsSE9SACouW0nZH4d2';/.test(stVoz) && /token\.get\('robo', ''\) == robo/.test(stVoz)

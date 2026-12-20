@@ -836,7 +836,9 @@ def imagem_da_fala(txt, pid, CX, ff, log=print):
         subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1600,iw)':-2", '-q:v', '4', jpg], check=True, timeout=120)
         if os.path.getsize(jpg) > 1600 * 1024: subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1100,iw)':-2", '-q:v', '8', jpg], check=True, timeout=120)
         cam = 'stellaFotos/r-%s.jpg' % pid
+        if os.path.exists(jpg + '.subiu'): return fala or 'Aqui está, senhor.', cam   # já subiu (a resposta é que não foi, e a volta tenta de novo): a nuvem não deixa trocar a imagem
         _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')), tok=cracha('argus'), cab={'Content-Type': 'image/jpeg'}, cru=open(jpg, 'rb').read())
+        open(jpg + '.subiu', 'w').close()
         return fala or 'Aqui está, senhor.', cam
     except Exception as e:
         log('a imagem da Stella (segue sem ela): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar a imagem, senhor.)').strip(), None

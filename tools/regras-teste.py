@@ -281,7 +281,7 @@ service firebase.storage {
         && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
       // A IMAGEM QUE A STELLA MANDA NA CONVERSA (20/12; dono: "você acabou de gerar uma imagem de um esboço aqui, eu quero também poder fazer
       // lá"): a ponte do PC sobe stellaFotos/r-<o pedido>.jpg com o crachá do Argus (ponte_stella.imagem_da_fala); o dono lê (abaixo)
-      allow create, update: if request.auth != null && request.auth.token.get('robo', '') == 'argus' && request.auth.token.get('onde', '') in ['pc', 'nuvem']
+      allow create: if request.auth != null && request.auth.token.get('robo', '') == 'argus' && request.auth.token.get('onde', '') in ['pc', 'nuvem']
         && request.auth.token.get('ate', 0) > request.time.toMillis()
         && arq.matches('^r-[a-z0-9][a-z0-9-]{3,60}[.]jpg$')
         && request.resource.size <= 1600 * 1024 && request.resource.contentType == 'image/jpeg';
