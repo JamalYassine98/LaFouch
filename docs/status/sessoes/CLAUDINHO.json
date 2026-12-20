@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "anotar o teste no celular do dono: 'Bom dia Stella' respondido pela Stella, o balão trocou",
+ "arquivos": [
+  "work/esbocos/conversa-de-mesa/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797801396.3560796,
@@ -45,15 +47,15 @@
   }
  ],
  "bateria": {
-  "C": 626647,
+  "C": 633780,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 5000102,
-  "E": 24414,
-  "N": 11.3,
+  "G": 5222211,
+  "E": 24770,
+  "N": 11.2,
   "F": 9,
-  "passos": 436,
+  "passos": 445,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +80,9 @@
    0,
    0,
    5,
+   0,
    0
   ],
-  "em": 1797801396.4074178
+  "em": 1797801636.3196385
  }
 }

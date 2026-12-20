@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | anotar o teste no celular do dono: 'Bom dia Stella' respondido pela Stella, o balão trocou | work/esbocos/conversa-de-mesa/ESBOCO.md |
 
 ## Fila
 
