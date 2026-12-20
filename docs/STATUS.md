@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o robô manda uma imagem na conversa (faltou o esboço antes de implementar) | work/esbocos/imagem-na-conversa |
 
 ## Fila
 
