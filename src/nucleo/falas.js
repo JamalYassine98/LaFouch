@@ -6,7 +6,8 @@
   // A versão da voz faz parte da etiqueta: voz melhorada pela escola = etiqueta nova = o banco regrava sozinho; aqui nada muda.
   // UMA chave de som para tudo o que fala na conversa (S.somRobos; a voz do aparelho do modo conversa obedece à mesma — conversa.js).
   var BF = { st: {}, som: {}, vindo: {}, el: null, tocando: '', vez: 0 }, BF_PRAZO = 90000;
-  // UM jeito de baixar um som das vozes (o banco de falas e a tela Voz): o arquivo do Storage, com o login do dono → o endereço para tocar
+  // UM jeito de baixar um arquivo do Storage com o login do dono → o endereço para usar: o som das vozes (o banco de falas e a tela Voz) e a
+  // imagem que a Stella manda na conversa (chatFotoDe, nucleo/chat-unico.js)
   function bfBaixa(cam) {
     return nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
       .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); }).then(function (b) { return URL.createObjectURL(b); });

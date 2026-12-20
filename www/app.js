@@ -94,6 +94,16 @@
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  // A IMAGEM QUE A STELLA MANDA (parte D, 20/12): a fala guarda só o endereço na nuvem (m.fotoNuvem); a imagem é baixada UMA vez por abertura do
+  // app, pelo jeito único (bfBaixa), e o balão a mostra quando chega → o endereço para o <img>, '' enquanto baixa, null se não veio
+  var CHAT_FOTOS = {};
+  function chatFotoDe(m) {
+    var c = m.fotoNuvem, f = CHAT_FOTOS[c];
+    if (f) return f.url;
+    f = CHAT_FOTOS[c] = { url: '' };
+    bfBaixa(c).then(function (u) { f.url = u; chatDesenha(); }, function () { f.url = null; chatDesenha(); });
+    return '';
+  }
   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
   function chatAula(m) {
@@ -135,7 +145,7 @@
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
-      fala: chatFala, aula: chatAula,
+      fala: chatFala, aula: chatAula, fotoDe: chatFotoDe,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
@@ -365,6 +375,7 @@
           var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
           // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
           if (r.junto) { if (tic) clearInterval(tic); clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo(); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
+          if (/^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.jpg$/.test(r.foto || '')) ele.fotoNuvem = r.foto;   // a imagem que ela mandou (o PC subiu: ponte_stella.imagem_da_fala): o balão a mostra (chatFotoDe)
           if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
           return fim(r.texto || '…', false, r.falas, r.lingua);
         }
@@ -855,6 +866,12 @@
       var a = m.aula, ok = a.estado === 'aprovada';
       return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
     };
+    // a imagem que quem responde mandou (m.fotoNuvem; o.fotoDe a baixa): a MESMA peça da foto do dono (.cvFt: tocar amplia)
+    var cvFoto = function (m) {
+      if (!m.fotoNuvem || !o.fotoDe) return '';
+      var u = o.fotoDe(m);
+      return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
+    };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
@@ -865,7 +882,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvFoto(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -1107,7 +1124,8 @@
   // A versão da voz faz parte da etiqueta: voz melhorada pela escola = etiqueta nova = o banco regrava sozinho; aqui nada muda.
   // UMA chave de som para tudo o que fala na conversa (S.somRobos; a voz do aparelho do modo conversa obedece à mesma — conversa.js).
   var BF = { st: {}, som: {}, vindo: {}, el: null, tocando: '', vez: 0 }, BF_PRAZO = 90000;
-  // UM jeito de baixar um som das vozes (o banco de falas e a tela Voz): o arquivo do Storage, com o login do dono → o endereço para tocar
+  // UM jeito de baixar um arquivo do Storage com o login do dono → o endereço para usar: o som das vozes (o banco de falas e a tela Voz) e a
+  // imagem que a Stella manda na conversa (chatFotoDe, nucleo/chat-unico.js)
   function bfBaixa(cam) {
     return nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
       .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); }).then(function (b) { return URL.createObjectURL(b); });
@@ -3235,9 +3253,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 750;
+  var APP_BUILD = 751;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.54'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.55'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

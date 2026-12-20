@@ -130,6 +130,12 @@
       var a = m.aula, ok = a.estado === 'aprovada';
       return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
     };
+    // a imagem que quem responde mandou (m.fotoNuvem; o.fotoDe a baixa): a MESMA peça da foto do dono (.cvFt: tocar amplia)
+    var cvFoto = function (m) {
+      if (!m.fotoNuvem || !o.fotoDe) return '';
+      var u = o.fotoDe(m);
+      return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
+    };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
@@ -140,7 +146,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvFoto(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
