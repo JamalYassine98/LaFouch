@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo + esboço: a conversa de mesa — um caderno só, uma leitura por frase, a ficha diz quem responde, a Stella conduz",
- "arquivos": [
-  "work/esbocos/conversa-de-mesa/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797795131.1813836,
+   "r": "esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono"
+  },
   {
    "t": 1797794067.3312993,
    "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
@@ -40,23 +42,19 @@
   {
    "t": 1797789938.524802,
    "r": "o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono"
-  },
-  {
-   "t": 1797789596.7832732,
-   "r": "a imagem na conversa vale para o Argus também (um lugar só) — só compila"
   }
  ],
  "leu": 1797795085.888609,
  "bateria": {
-  "C": 330438,
+  "C": 334779,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 938294,
-  "E": 9603,
-  "N": 28.8,
-  "F": 10,
-  "passos": 193,
+  "G": 967605,
+  "E": 9820,
+  "N": 28.2,
+  "F": 9,
+  "passos": 196,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +65,9 @@
    42,
    0,
    7,
-   6
+   6,
+   3
   ],
-  "em": 1797795086.4851115
+  "em": 1797795131.2106347
  }
 }
