@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "as 2 fichas da web entram (aprovadas) e a cabeça recebe o fuso do celular do dono (a cidade)",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/escola/intelecto/colheita/stella"
+ ],
  "ultimas": [
   {
    "t": 1797786828.8251827,
@@ -44,17 +47,17 @@
    "r": "o circuito atualizado (a escola + a Stella na conversa), o fluxograma da proposta e a ficha dela fechada — nada implementado"
   }
  ],
- "leu": 1797786788.8730214,
+ "leu": 1797786960.274269,
  "bateria": {
-  "C": 688216,
+  "C": 692368,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5198415,
-  "E": 24117,
-  "N": 23.2,
+  "G": 5271328,
+  "E": 24324,
+  "N": 23.0,
   "F": 6,
-  "passos": 426,
+  "passos": 429,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,6 +80,6 @@
    6,
    0
   ],
-  "em": 1797786828.905262
+  "em": 1797786960.9925978
  }
 }

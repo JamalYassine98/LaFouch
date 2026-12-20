@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | as 2 fichas da web entram (aprovadas) e a cabeça recebe o fuso do celular do dono (a cidade) | work/stella/central/vigia.py, work/stella/escola/intelecto/colheita/stella |
 
 ## Fila
 
