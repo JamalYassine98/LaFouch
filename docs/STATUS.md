@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a regra do Storage da imagem da Stella: só criar (ninguém troca nem apaga) e os testes da nuvem no retrato novo | tools/regras-teste.py, functions/teste-regras-teste.js, work/stella/central/ponte_stella.py |
 
 ## Fila
 

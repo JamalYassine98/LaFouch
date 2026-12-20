@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a regra do Storage da imagem da Stella: só criar (ninguém troca nem apaga) e os testes da nuvem no retrato novo",
+ "arquivos": [
+  "tools/regras-teste.py",
+  "functions/teste-regras-teste.js",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797787200.448431,
@@ -46,15 +50,15 @@
  ],
  "leu": 1797787087.5896988,
  "bateria": {
-  "C": 708920,
+  "C": 715711,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5593616,
-  "E": 25152,
-  "N": 22.3,
+  "G": 5746141,
+  "E": 25492,
+  "N": 22.0,
   "F": 5,
-  "passos": 442,
+  "passos": 448,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +83,6 @@
    1,
    4
   ],
-  "em": 1797787200.5243683
+  "em": 1797787494.4665897
  }
 }
