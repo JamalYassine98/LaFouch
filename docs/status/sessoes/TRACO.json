@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço da parte 3 da conversa de mesa: o assunto diz quem responde + a vontade (estudo do código)",
- "arquivos": [
-  "work/esbocos/conversa-de-mesa/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797796745.1710482,
+   "r": "esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono"
+  },
   {
    "t": 1797796521.9376538,
    "r": "conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa"
@@ -40,23 +42,19 @@
   {
    "t": 1797791230.031605,
    "r": "no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa"
-  },
-  {
-   "t": 1797790915.3102608,
-   "r": "esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono"
   }
  ],
  "leu": 1797796682.456311,
  "bateria": {
-  "C": 385239,
+  "C": 393974,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1622963,
-  "E": 12343,
-  "N": 22.4,
+  "G": 1698801,
+  "E": 12780,
+  "N": 21.7,
   "F": 9,
-  "passos": 255,
+  "passos": 261,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +68,9 @@
    6,
    3,
    20,
-   4
+   4,
+   6
   ],
-  "em": 1797796683.0203385
+  "em": 1797796745.2054071
  }
 }

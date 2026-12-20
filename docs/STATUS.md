@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço da parte 3 da conversa de mesa: o assunto diz quem responde + a vontade (estudo do código) | work/esbocos/conversa-de-mesa/ESBOCO.md |
 
 ## Fila
 
@@ -415,6 +414,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 16:59 — TRACO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono
 - 20/12 16:55 — TRACO: conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa
 - 20/12 16:51 — TRACO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa
 - 20/12 16:32 — TRACO: esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono
@@ -424,7 +424,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 15:42 — TRACO: espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa
 - 20/12 15:33 — TRACO: esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono
 - 20/12 15:27 — TRACO: no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa
-- 20/12 15:21 — TRACO: esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
