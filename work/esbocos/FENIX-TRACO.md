@@ -433,4 +433,9 @@ própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a ma
   ela · "Concordo com tudo, faça com calma". O desenho e as partes A–E: `work/esbocos/stella-fala/ESBOCO.md`. Nada implementado ainda.
 - Anotado: a piada repetida (8 piadas, todas de tesoureiro; ele não lembra o que já contou) · ele pede a ferramenta "girias" sem motivo ·
   algumas frases são lidas duas vezes (~13 s por resposta).
+- 20/12 tarde — A STELLA: "Opção 1" (UMA CABEÇA SÓ: a conversa do Claude no PC é a dela; o Argus é o pedaço que executa). Eu fiz um ATALHO (a fala
+  direto ao Claude, sem memória) e ele mandou tirar: "Era para ela usar a própria memória, lembra do circuito dela?" · "Esse atalho nem devia
+  existir, eu quero que respeite o circuito dela" · "Caderno dela é melhor". Feito: `vigia.atende(quem=)`, o caderno `stellaMemoria/stella`
+  (regra por publicar na casa da Stella — só o dono), app v749. Nada rodado; o dono testa "Stella, …" na conversa. Faltam as partes B–E.
+  A ficha dela: `work/stella/identidade/PERSONALIDADE-STELLA.md` ("senhor", feminino, nunca grosseria; "um claude com mais eficiência, no sistema já existente").
 

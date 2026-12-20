@@ -660,6 +660,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # vai direto ao Claude; a conversa simples, ao Groq. O que FAZER o cérebro escolhe pelas ferramentas; a última é a sessão do Argus no PC
     # (o "chama" ARGUS, 14/12: faz, confere e a resposta chega quando terminar — fecha_pendentes).
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
+    # QUEM RESPONDE (20/12; dono: "era para ela usar a própria memória, lembra do circuito dela?" · "esse atalho nem devia existir, eu quero que
+    # respeite o circuito dela"): "Stella, …" passa pelo MESMO atendimento (vigia.atende, quem=a Stella) — a memória dela responde primeiro; o
+    # que a memória não sabe SOBE À CABEÇA DELA, a conversa do Claude no PC (uma só, a mesma do Argus), pelo "chama" que o atendimento já tem.
+    stella = trabalho.com_a_stella(texto)
+    sobe_a_ela = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Stella', 'chama': {'sessao': trabalho.STELLA, 'tarefa': texto},
+                                       'caminho': ['a memória dela não tem as palavras desta fala: sobe à cabeça dela (a conversa do Claude no PC)']}
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
     maos_de = [None]   # de quem são as mãos da ferramenta (abaixo: o olho chamado, o que o dono olha, ou o Argus)
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
@@ -703,7 +709,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=maos)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=sobe_a_ela if stella else p4, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=casa.STELLA if stella else None)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
@@ -723,16 +729,16 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T, argus=True); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
+            _pendente(CX, doc, T, argus=True, stella={'em': em, 'lugar': lugar, 'texto': texto} if ch and ch['sessao'] == trabalho.STELLA else False); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
             return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui passar o pedido a %s agora (%s).' % (vigia.quem_faz(pedir[0][0]), str(e)[:120]))
-    o = {'texto': ' '.join(falas) or casa.sem_motor(robo), 'degrau': r.get('degrau')}
+    o = {'texto': ' '.join(falas) or casa.sem_motor(casa.STELLA if stella else robo), 'degrau': r.get('degrau'), **({'de': casa.STELLA} if stella else {})}
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
     o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
-    E = etiquetas(robo, o['texto'], o['lingua'])
+    E = None if stella else etiquetas(robo, o['texto'], o['lingua'])   # a Stella ainda não tem voz
     if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
     return json.dumps(o, ensure_ascii=False)
 
@@ -772,7 +778,7 @@ def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=Fals
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': True} if stella else {})})   # ja = as falas de quem a ferramenta já resolve · stella = quem responde é a Stella, na bolha dela (o app espera 'texto')u (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': stella} if stella else {})})   # ja = as falas de quem a ferramenta já resolve · stella = {em, lugar, texto}: a fala subiu à cabeça da Stella — a resposta dela volta inteira e fica guardada no caderno dela, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -820,8 +826,11 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt[:1700 if c.get('stella') else 640]})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
-        res = ({'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else
-               {'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else {'falas': (c.get('ja') or []) + falas})   # a Stella responde na bolha dela: o texto inteiro dela
+        res = ({'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
+               {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas})
+        if c.get('stella'):   # e o que ela disse fica no caderno dela, no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora)
+            try: s_ = c['stella']; vigia._memoria(CX).lembra(casa.STELLA, s_['lugar'], s_['em'], s_['texto'], res['texto'])
+            except Exception as e: log('a memória da Stella (segue): %s' % str(e)[:160])
         try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)

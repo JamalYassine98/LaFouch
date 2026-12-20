@@ -223,7 +223,7 @@ service cloud.firestore {
     }
     match /stellaMemoria/{r} {
       allow read: if dono() || cracha();
-      allow create, update: if cracha() && (caderno(r) in robos() || caderno(r) == 'atas') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12)
+      allow create, update: if cracha() && (caderno(r) in robos() || caderno(r) == 'atas' || caderno(r) == 'stella') && cerebro();   // atas = as atas da reunião (cerebro/ata.py, 07/12) · stella = o caderno das conversas da própria Stella (dono 20/12: "Caderno dela é melhor")
       allow delete: if dono();
     }
     // máquinas (fatia 2): um documento por máquina (pc | nuvem), sempre substituído; quem escreve tem o crachá DAQUELA máquina

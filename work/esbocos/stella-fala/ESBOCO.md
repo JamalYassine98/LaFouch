@@ -84,4 +84,12 @@ STELLA no trabalho, `_pendente(stella=…)`, e no app o nome, o cartão e a jane
 lugares (o veredito, os comandos, a resposta pronta, a conversa lembrada, o caso, a fala sem motor): vira um parâmetro. (2) a memória das
 conversas na nuvem só aceita o caderno de um dos seis robôs (`stellaMemoria/<robô>`, firestore.rules): o caderno dela precisa de uma decisão do
 dono. (3) o que a memória não sabe sobe à cabeça dela — a conversa do Claude no PC — pelo "chama" que o atendimento já tem.
+**A STELLA PELO CIRCUITO (20/12; dono: "Caderno dela é melhor"):** `vigia.atende(…, quem=)` — o atendimento único diz QUEM RESPONDE (o Argus, o
+padrão, ou a Stella): a ficha, a resposta pronta, o veredito, o caso e o caderno das conversas são os de quem responde. `ponte_stella._conversa`:
+"Stella, …" (`trabalho.com_a_stella`) → o MESMO atendimento com `quem=a Stella`; a memória dela responde primeiro; o que não sabe SOBE À CABEÇA
+DELA pelo "chama" que já existia (`vigia.pedido_do_olho` → `trabalho.pede_local('STELLA')` → a conversa do Claude no PC, uma só) e a resposta
+volta inteira e fica guardada no caderno dela, no mesmo momento (`fecha_pendentes`). O caderno: `stellaMemoria/stella` (a regra em
+firestore.rules → firestore.stella.rules; FALTA PUBLICAR na casa da Stella — só o dono tem o login: `firebase deploy --config firebase.stella.json
+--project lafouch-stella --only firestore:rules`; até lá o caderno dela vive na cópia do PC, "por mandar"). App v749. NADA RODADO.
+Não feito: o caso do que subiu fica como "ninguém respondeu" (a resposta da cabeça não entra no caso); ela ainda não tem voz; partes B–E.
 

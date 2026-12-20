@@ -272,7 +272,11 @@ def quem_sou():
                else 'Todo o meu código em uso é o do disco.'))
 
 
-def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None):
+def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None, quem=None):
+    """O ATENDIMENTO ÚNICO — o circuito de toda fala: os comandos → A MEMÓRIA RESPONDE PRIMEIRO → só o que ela não sabe sobe (pensa) → o caso e a
+    conversa ficam guardados. quem = QUEM RESPONDE (20/12, dono: "eu quero que respeite o circuito dela"): o Argus (o padrão) ou a STELLA
+    (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde."""
+    q = (quem or QUEM).lower()
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': []}
@@ -289,8 +293,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         ruim = False
         if ap:
             try:
-                ruim = ap.veredito(QUEM.lower(), texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
-                marca('veredito'); ensinou = ap.comando(QUEM.lower(), texto)
+                ruim = ap.veredito(q, texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
+                marca('veredito'); ensinou = ap.comando(q, texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
         marca('veredito e comandos')
@@ -303,13 +307,13 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
-            try: pr = ap.pronta(QUEM.lower(), texto); hes = ap.hesitou(QUEM.lower())   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
+            try: pr = ap.pronta(q, texto); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')
-        mem = _memoria(CX).recente(QUEM.lower(), lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
+        mem = _memoria(CX).recente(q, lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         sys.path.insert(0, casa.cerebro()); import intelecto; dito = intelecto.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
         try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log, maos_de=QUEM if pedidos is not None else None)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12); na mesa, a ferramenta das mãos usa as dele (15/12)
@@ -330,7 +334,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp.get('texto'): diz(rp['texto'])
         elif rp.get('acao'): pass   # o anúncio do gesto saiu: o resultado das mãos é a fala (abaixo)
         elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
-        else: diz(casa.sem_motor(QUEM.lower())); rp['espera_motor'] = True   # A FICHA ÚNICA (14/12): sem motor, ele diz o da ficha; no chat a pergunta espera um motor (ponte_stella)
+        elif rp.get('chama') and S is None: pass   # no CHAT, quem responde é a sessão chamada (a ponte pede e a resposta chega pelas pendentes): não é falta de motor
+        else: diz(casa.sem_motor(q)); rp['espera_motor'] = True   # A FICHA ÚNICA (14/12): sem motor, ele diz o da ficha; no chat a pergunta espera um motor (ponte_stella)
         if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
             diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))   # no CHAT, quem entrega é a ponte (ponte_stella.responde)
         if rp.get('chama') and S is not None:   # na MESA: o Argus chamou o olho certo e a resposta chega na mesa quando a sessão conferir
@@ -353,12 +358,12 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(QUEM.lower(), texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), quem='dono')   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem='dono': a porta desta conversa é o app do dono (o carimbo, 18/12)
+                ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), quem='dono')   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem='dono': a porta desta conversa é o app do dono (o carimbo, 18/12)
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
-        try: _memoria(CX).lembra(QUEM.lower(), lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
+        try: _memoria(CX).lembra(q, lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
         except Exception as e: log('memória: %s' % str(e)[:160])
         marca('guardou'); log('tempos (s, somados desde a chegada): ' + ' · '.join(TT))
 
@@ -373,6 +378,7 @@ def pedido_do_olho(ch, pergunta, lugar, junto=''):
     """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), num lugar só — a mesa (chama_olho) e o chat (a ponte):
     a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = a parte que o Argus lhe passou.
     junto = a foto do chat (o caminho do arquivo), que a sessão lê."""
+    if ch['sessao'] == casa.STELLA.upper(): return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s' % (pergunta, junto)   # a memória dela não tinha as palavras: a fala sobe à cabeça dela (trabalho._pedidos_txt diz "a Stella é você", com a ficha)
     if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', pergunta, junto)
     return OLHO_TAREFA % (ch['tarefa'], str(pergunta)[:300])
 
