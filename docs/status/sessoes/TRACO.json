@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a 1ª ficha da Stella entra na memória (aprovada pelo dono)",
- "arquivos": [
-  "work/stella/escola/intelecto/colheita/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797786128.2397451,
+   "r": "a 1ª ficha da Stella entrou pela colheita (aprovada); falta conferir no PC que a memória a pegou"
+  },
   {
    "t": 1797786036.5359979,
    "r": "parte B pedaço 1 no main (o ofício da Stella + a ficha que sobe); o rascunho da 1ª ficha dela espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797779346.98778,
    "r": "esboço das telas: a Stella prepara a aula na conversa (cartão + janela de aprovar) — espera o dono"
-  },
-  {
-   "t": 1797777970.365255,
-   "r": "a aula 05 de montar frase entrou (as palavras podem não servir · a frase bem elaborada · simplificar) — nada rodado; o dono testa na conversa"
   }
  ],
  "leu": 1797786122.9677541,
@@ -77,6 +75,6 @@
    2,
    0
   ],
-  "em": 1797786123.5177002
+  "em": 1797786128.3171136
  }
 }
