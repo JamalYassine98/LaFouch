@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a imagem na conversa vale para quem a cabeça responde (o Argus também), num lugar só",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797788779.4954166,
@@ -44,17 +47,17 @@
    "r": "guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)"
   }
  ],
- "leu": 1797788774.3201933,
+ "leu": 1797789574.1125934,
  "bateria": {
-  "C": 746609,
+  "C": 759460,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 6773022,
-  "E": 27036,
-  "N": 20.7,
+  "G": 7211724,
+  "E": 27679,
+  "N": 20.2,
   "F": 5,
-  "passos": 487,
+  "passos": 503,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,6 +85,6 @@
    13,
    0
   ],
-  "em": 1797788779.5681689
+  "em": 1797789587.0707705
  }
 }

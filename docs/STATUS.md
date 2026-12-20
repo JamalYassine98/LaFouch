@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a imagem na conversa vale para quem a cabeça responde (o Argus também), num lugar só | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
