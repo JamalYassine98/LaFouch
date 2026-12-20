@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | análise (só leitura): a conferência das telas que JÁ existe — o olho do Argus, as ferramentas e a câmera do dono | work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md |
 
 ## Fila
 
@@ -332,6 +331,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 18:14 — CLAUDINHO: análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida
 - 20/12 18:08 — CLAUDINHO: o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'
 - 20/12 18:07 — CLAUDINHO: uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)
 - 20/12 18:03 — CLAUDINHO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
@@ -341,4 +341,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 17:15 — CLAUDINHO: conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa
 - 20/12 16:59 — CLAUDINHO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono
 - 20/12 16:55 — CLAUDINHO: conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa
-- 20/12 16:51 — CLAUDINHO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa

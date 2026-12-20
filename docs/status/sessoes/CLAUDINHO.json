@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "análise (só leitura): a conferência das telas que JÁ existe — o olho do Argus, as ferramentas e a câmera do dono",
- "arquivos": [
-  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797801260.433308,
+   "r": "análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida"
+  },
   {
    "t": 1797800901.1004922,
    "r": "o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'"
@@ -40,22 +42,18 @@
   {
    "t": 1797796521.9376538,
    "r": "conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa"
-  },
-  {
-   "t": 1797796283.9573047,
-   "r": "conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa"
   }
  ],
  "bateria": {
-  "C": 615040,
+  "C": 621966,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4782276,
-  "E": 23833,
-  "N": 11.6,
+  "G": 4902703,
+  "E": 24180,
+  "N": 11.4,
   "F": 10,
-  "passos": 427,
+  "passos": 432,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +76,9 @@
    7,
    0,
    0,
-   0
+   0,
+   5
   ],
-  "em": 1797801215.136477
+  "em": 1797801260.485695
  }
 }
