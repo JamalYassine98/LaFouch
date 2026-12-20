@@ -1,0 +1,179 @@
+diff --git a/src/10-estoque-detalhe.js b/src/10-estoque-detalhe.js
+index 6f75df330..1ccc5cb71 100644
+--- a/src/10-estoque-detalhe.js
++++ b/src/10-estoque-detalhe.js
+@@ -44,12 +44,13 @@
+     return [i.tipo === 'pre' ? i.grau : i.vr, i.cor !== 'Sem cor' ? i.cor : ''].filter(Boolean).join(' · ');
+   }
+   // Foto ampliada em tela cheia; tocar fecha.
+-  function zoomFoto(src) {
++  function zoomFoto(src, video) {   // video = o que amplia é um VÍDEO (o que quem responde mandou na conversa): toca ali, com os comandos do aparelho
+     var ov = mk('div', 'modal fotoGrande'),   // a foto ampliada fica acima de tudo (também da conversa aberta, esboço 13/12)
+-      im = mk('img');
++      im = mk(video ? 'video' : 'img');
+     ov.style.cursor = 'zoom-out';
+     im.src = src;
+-    im.alt = 'Foto ampliada';
++    if (video) { im.controls = true; im.autoplay = true; im.playsInline = true; im.onclick = function (e) { e.stopPropagation(); }; }   // tocar no vídeo é dos comandos dele; fora dele, fecha
++    else im.alt = 'Foto ampliada';
+     im.style.cssText = 'max-width:100%;max-height:92vh;background:#fff;border-radius:12px;object-fit:contain';
+     ov.appendChild(im);
+     ov.onclick = function () {
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 9079d06e0..14c50961b 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -56,15 +56,31 @@
+     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+   }
+   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+-  // A IMAGEM QUE A STELLA MANDA (parte D, 20/12): a fala guarda só o endereço na nuvem (m.fotoNuvem); a imagem é baixada UMA vez por abertura do
+-  // app, pelo jeito único (bfBaixa), e o balão a mostra quando chega → o endereço para o <img>, '' enquanto baixa, null se não veio
+-  var CHAT_FOTOS = {};
+-  function chatFotoDe(m) {
+-    var c = m.fotoNuvem, f = CHAT_FOTOS[c];
+-    if (f) return f.url;
+-    f = CHAT_FOTOS[c] = { url: '' };
+-    bfBaixa(c).then(function (u) { f.url = u; chatDesenha(); }, function () { f.url = null; chatDesenha(); });
+-    return '';
++  // O ARQUIVO QUE QUEM RESPONDE MANDA — A ENTREGA ÚNICA (a imagem, o vídeo, o PDF, a planilha, a página, o texto longo: a fala guarda só o
++  // endereço na nuvem, m.arquivo.cam). A IMAGEM é baixada sozinha, UMA vez por abertura do app, e o balão a mostra; os OUTROS só quando o dono
++  // toca (podem ser grandes) — pelo jeito único (bfBaixa). → o endereço local, '' (a imagem baixando), 0 (o arquivo baixando), null (não veio),
++  // undefined (ainda não pedido)
++  var CHAT_ARQS = {};
++  function chatArquivoDe(m) {
++    var a = m.arquivo, f = CHAT_ARQS[a.cam];
++    if (f || a.tipo !== 'imagem') return f ? f.url : undefined;
++    chatArquivoBaixa(a, ''); return '';
++  }
++  function chatArquivoBaixa(a, esperando) {
++    var f = CHAT_ARQS[a.cam] = { url: esperando };
++    return bfBaixa(a.cam).then(function (u) { f.url = u; chatDesenha(); return u; }, function () { f.url = null; chatDesenha(); return null; });
++  }
++  // tocar no cartão: baixa (se ainda não baixou) e ABRE — o vídeo toca onde a foto amplia (zoomFoto); o resto vai ao aparelho, que abre com
++  // o programa dele ou guarda (o mesmo link de baixar de sempre)
++  function chatArquivoAbre(m) {
++    var a = m.arquivo, f = CHAT_ARQS[a.cam], abre = function (u) {
++      if (!u) return;
++      if (a.tipo === 'video') return zoomFoto(u, true);
++      var l = document.createElement('a'); l.href = u; l.download = a.nome; l.target = '_blank'; l.click();
++    };
++    if (f && f.url) return abre(f.url);
++    if (f && f.url === 0) return;   // já está baixando
++    chatArquivoBaixa(a, 0).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
+   }
+   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
+   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
+@@ -104,6 +120,7 @@
+     });
+   }
+   if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
++  if (/#test/.test(location.hash)) window.__chatArqEsboco = function (c, u) { CHAT_ARQS[c] = { url: u }; chatDesenha(); };   // só no esboço: o arquivo que viria da nuvem
+   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
+   function chatConversa() {
+     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
+@@ -113,7 +130,7 @@
+     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+       quem: chatQuem,
+       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
+-      fala: chatFala, aula: chatAula, fotoDe: chatFotoDe,
++      fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
+       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
+       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
+         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
+@@ -127,6 +144,7 @@
+     // FECHAR O APP NÃO PERDE A RESPOSTA (dono 14/12 15:31): cada fala guarda o pedido dela (m.pedido) — e a
+     // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatOuveRobo · chatAulaEspera — as duas pela espera única, pedidoEspera)
+     if (!rep) (S.chat || []).forEach(function (m) {
++      if (m.fotoNuvem) { m.arquivo = { cam: m.fotoNuvem, tipo: 'imagem', nome: 'imagem.jpg', tam: 0, seg: 0 }; delete m.fotoNuvem; }   // as imagens guardadas antes da entrega única (v751–v756) passam ao formato de agora, uma vez
+       if (m.aula && m.aula.pedido) chatAulaEspera(m.aula);
+       if (m.pedido && m.pensando && m.de !== 'dono') chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === m.pedido; })[0] || {});
+     });
+@@ -308,7 +326,8 @@
+         var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+         // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
+         if (r.junto) { if (tic) clearInterval(tic); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
+-        if (/^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.jpg$/.test(r.foto || '')) ele.fotoNuvem = r.foto;   // a imagem que ela mandou (o PC subiu: ponte_stella.imagem_da_fala): o balão a mostra (chatFotoDe)
++        // o arquivo que ela mandou (o PC subiu: ponte_stella.arquivo_da_fala): {cam, tipo, nome, tam, seg} — o balão o mostra conforme o tipo (conversa.js cvArq)
++        var qa = r.arquivo; if (qa && /^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.[a-z0-9]{2,5}$/.test(qa.cam || '') && ['imagem', 'video', 'doc'].indexOf(qa.tipo) >= 0) ele.arquivo = { cam: qa.cam, tipo: qa.tipo, nome: String(qa.nome || '').slice(0, 80), tam: +qa.tam || 0, seg: +qa.seg || 0 };
+         if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
+         // A CONVERSA DE MESA (v754–v755): `de` = QUEM RESPONDEU — a leitura do Intelecto pode ter dito outro da mesa: o balão passa a ser dele;
+         // `mais` = quem MAIS respondeu à mesma fala (os outros a quem o dono falou, ou quem entrou por vontade): um balão de cada, logo depois
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index 71ee9f940..237feec65 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -16,6 +16,8 @@
+   //      lingua() (a língua em que o microfone ouve: a da conversa) }
+   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
+   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
++  var CV_TOCA = 'M8 5.5v13l11-6.5z';   // TOCAR (o vídeo que quem responde mandou)
++  var CV_ARQ = { pdf: 'PDF', docx: 'Word', xlsx: 'Excel', csv: 'Tabela', pptx: 'PowerPoint', txt: 'Texto', md: 'Texto', html: 'Página', zip: 'Pacote' };   // o que cada arquivo é, na língua do dono
+   var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
+   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
+   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
+@@ -130,11 +132,17 @@
+       var a = m.aula, ok = a.estado === 'aprovada';
+       return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
+     };
+-    // a imagem que quem responde mandou (m.fotoNuvem; o.fotoDe a baixa): a MESMA peça da foto do dono (.cvFt: tocar amplia)
+-    var cvFoto = function (m) {
+-      if (!m.fotoNuvem || !o.fotoDe) return '';
+-      var u = o.fotoDe(m);
+-      return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
++    // O ARQUIVO QUE QUEM RESPONDE MANDOU (a entrega única; m.arquivo = {cam, tipo, nome, tam, seg}; o.arquivoDe o baixa, o.arquivoAbre o abre):
++    // a IMAGEM é a MESMA peça da foto do dono (.cvFt: tocar amplia); o VÍDEO e qualquer outro arquivo são o mesmo cartão do balão (a família
++    // do cartão da aula): o que é, o nome, o tamanho — tocar abre (o vídeo toca no lugar da foto ampliada; o resto vai ao aparelho)
++    var cvArq = function (m) {
++      var a = m.arquivo; if (!a || !o.arquivoDe) return '';
++      var u = o.arquivoDe(m);
++      if (a.tipo === 'imagem') return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
++      var ext = String(a.nome || '').split('.').pop().toLowerCase(), q = a.tipo === 'video' ? 'Vídeo' : CV_ARQ[ext] || 'Arquivo';
++      var det = [q, a.seg ? Math.floor(a.seg / 60) + ':' + ('0' + Math.round(a.seg % 60)).slice(-2) : '', a.tam ? (a.tam >= 1048576 ? (a.tam / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(a.tam / 1024)) + ' KB') : ''].filter(Boolean).join(' · ');
++      return '<button type="button" class="cvAula cvArq" data-arq="' + api.msgs.indexOf(m) + '" aria-label="' + (a.tipo === 'video' ? 'Tocar o vídeo' : 'Abrir o arquivo') + '"><span class="cvArqI">' + (a.tipo === 'video' ? CV_ICO(CV_TOCA) : esc(ext.slice(0, 4).toUpperCase())) + '</span><span class="cvArqT"><b>' + esc(String(a.nome || '').replace(/\.[a-z0-9]{2,5}$/i, '')) + '</b><small>' +
++        esc(u === null ? 'Não carregou. Toque de novo.' : u === 0 ? 'Baixando…' : det) + '</small></span><em aria-hidden="true">›</em></button>';   // o nome sem a extensão (o que ele é já está na linha de baixo); "›" = sai daqui (regra 16)
+     };
+     var fala = function (m) {
+       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
+@@ -146,7 +154,7 @@
+         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
+         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
+         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvFoto(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
++        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
+     };
+     api.desenha = function (lista) {
+@@ -317,6 +325,7 @@
+     });
+     c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada; numa foto, ela abre grande
+       var ft = e.target.closest && e.target.closest('.cvFt'); if (ft && typeof zoomFoto === 'function') { e.stopPropagation(); return zoomFoto(ft.src); }
++      var aq = e.target.closest && e.target.closest('[data-arq]'); if (aq && o.arquivoAbre) { e.stopPropagation(); return o.arquivoAbre(api.msgs[+aq.getAttribute('data-arq')]); }
+       var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
+       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+     });
+diff --git a/src/nucleo/falas.js b/src/nucleo/falas.js
+index a3620954a..e4b2eb139 100644
+--- a/src/nucleo/falas.js
++++ b/src/nucleo/falas.js
+@@ -7,7 +7,7 @@
+   // UMA chave de som para tudo o que fala na conversa (S.somRobos; a voz do aparelho do modo conversa obedece à mesma — conversa.js).
+   var BF = { st: {}, som: {}, vindo: {}, el: null, tocando: '', vez: 0 }, BF_PRAZO = 90000;
+   // UM jeito de baixar um arquivo do Storage com o login do dono → o endereço para usar: o som das vozes (o banco de falas e a tela Voz) e a
+-  // imagem que a Stella manda na conversa (chatFotoDe, nucleo/chat-unico.js)
++  // arquivo que quem responde manda na conversa (chatArquivoBaixa, nucleo/chat-unico.js)
+   function bfBaixa(cam) {
+     return nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
+       .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); }).then(function (b) { return URL.createObjectURL(b); });
+diff --git a/www/style.css b/www/style.css
+index c87404f56..46e53f70a 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3473,6 +3473,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ /* o BOTÃO COPIAR na conversa (dono 06/12 22:28): o recado entre ``` vira um bloco com "Copiar" ao lado */
+ /* a aula que a Stella preparou (esboço 20/12): o cartão dentro do balão e a janela de ler e aprovar — os espaços de sempre (8/16) */
+ .cvFtE{display:block;margin:0 0 4px;font-size:12px;color:var(--mute)}
++.cvAula.cvArq{display:flex;align-items:center;gap:8px;margin:0 0 8px;max-width:100%;box-sizing:border-box;overflow:hidden}.cvArqI{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:rgba(255,255,255,.08);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--mute)}.cvArqT{flex:1;min-width:0}.cvArqT b,.cvArqT small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvArq em{flex:none;font-style:normal;font-size:20px;line-height:1;color:var(--mute)}
+ .cvAula{display:block;width:100%;min-height:44px;margin-top:8px;padding:12px;text-align:left;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg)}.cvAula b{display:block;font-size:15px}.cvAula small{display:block;margin-top:4px;font-size:12px;color:var(--mute)}.cvAula.ok{border-color:var(--ok)}.cvAula.ok small{color:var(--ok)}
+ .cvAulaC>b{display:block;font-size:16px;margin-top:16px}.cvAulaC>b:first-child{margin-top:8px}.cvAulaC>.hint{margin:4px 0 0}.cvAulaC ul{margin:8px 0 0;padding-left:16px}.cvAulaC li{margin-top:4px;font-size:14px;line-height:20px}.cvAulaC>.go{margin-top:16px}
+ .cvCp{display:flex;align-items:center;gap:8px;margin-top:8px;padding:4px 4px 4px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
