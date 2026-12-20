@@ -272,17 +272,24 @@ FIO_MIN = 10     # minutos: fala mais velha que isto já não é o fio desta con
 
 
 def fio(robo, agora=None):
-    """O FIO DA CONVERSA (dono 19/12: "quero que ele aprenda a pegar o fio da conversa primeiro"): as últimas falas do dono com este robô,
-    de agora há pouco (até FIO, dos últimos FIO_MIN minutos), na ordem em que foram ditas — a fala que chega agora ainda não está guardada
-    (a conversa a lembra depois de responder: conversa.lembra). Ela só traz; quem lê é o Intelecto (maior.a_conversa).
-    → (('cliente' | 'robô', o texto), …) ou ()."""
+    """O FIO DA CONVERSA (dono 19/12: "quero que ele aprenda a pegar o fio da conversa primeiro" · 20/12, a conversa de mesa: "imagina uma
+    reunião de mesa, ou uma conversa de whatsapp em grupo"): as últimas falas DA CONVERSA — a mesa inteira, não só as deste robô —, de agora
+    há pouco (até FIO, dos últimos FIO_MIN minutos), na ordem em que foram ditas, cada uma com QUEM disse. A conversa é uma só: os cadernos
+    de quem já conversou (conversa._todas — cada linha já diz quem e quando) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
+    A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder: conversa.lembra). Ela só traz; quem lê é o
+    Intelecto (maior.a_conversa).
+    → ((quem, o texto), …) ou () — quem = 'cliente' (o dono) · 'robô' (quem vai responder: `robo`) · o NOME de outro da mesa ('Stella', 'Argus')."""
     import calendar, time
     try:
         sys.path.insert(0, casa.memoria()); import conversa
-        agora = agora or time.time(); out = []
-        for x in conversa._todas(robo)[-FIO:]:
-            em = calendar.timegm(time.strptime(str(x.get('em'))[:19], '%Y-%m-%dT%H:%M:%S'))
-            if agora - em <= FIO_MIN * 60 and (x.get('texto') or '').strip(): out.append(('cliente' if x.get('de') == 'dono' else 'robô', ' '.join(x['texto'].split())[:200]))
+        agora = agora or time.time(); L = []
+        for r in casa.oficios():
+            if r == casa.TODOS or not os.path.exists(conversa._arq(r)): continue   # só quem já conversou tem caderno
+            for x in conversa._todas(r)[-FIO:]:
+                if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, 'cliente' if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(), ' '.join(x['texto'].split())[:200]))
+        out = []
+        for em, _, q, tx in sorted(L)[-FIO:]:   # pela hora; no mesmo momento, a fala do dono antes da resposta
+            if agora - calendar.timegm(time.strptime(em[:19], '%Y-%m-%dT%H:%M:%S')) <= FIO_MIN * 60: out.append((q, tx))
         return tuple(out)
     except Exception: return ()
 

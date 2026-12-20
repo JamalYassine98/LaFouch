@@ -53,3 +53,14 @@ Nada foi rodado: é leitura do código. A regra da nuvem para o campo novo e o t
   Stella); "quem estava falando" = a conversa de HOJE (`cvDia`), inclusive quem ainda pensa; ninguém = a Stella; `chatPede(…, com)` manda o campo.
 - **PC:** `ponte_stella._conversa` obedece `dados.com`; `trabalho.com_a_stella` APAGADA. (O app antigo, sem o campo, fala com o Argus.)
 - **Fica para depois (a mesma repetição, nas SESSÕES):** "APP, …" ainda é decidido no app (`chatPara`) e de novo no PC pelo texto (`trabalho.chamadas`).
+
+## Parte 2 — FEITA em 20/12 (só compilado + a função chamada com cadernos inventados; o dono testa)
+- `bibliotecaria.fio(robo)`: as últimas 4 falas DA CONVERSA (os cadernos de quem já conversou, lidos juntos pela hora), cada uma com quem disse:
+  'cliente' (o dono) · 'robô' (quem vai responder) · o NOME de outro ('Stella', 'Argus'). Nada mudou de lugar. Com cadernos inventados, a Stella
+  recebe a fala do Argus como "Argus: …" e o Argus a dela como "Stella: …".
+- As duas aulas do fio (situacao/03 e montar-frase/05) ganharam a explicação da linha com NOME, com o porquê. Voltar: o ramo
+  `backup-2026-12-20-antes-conversa-de-mesa-parte-1`.
+- O fio que sobe à cabeça leva os nomes ("o dono: … | a Stella… | você: …").
+- A resposta da CABEÇA passa a ficar no caderno de QUEM respondeu (`_pendente(fala=…)` → `fecha_pendentes`): antes só a da Stella ficava; a do
+  Argus pela cabeça ficava vazia e o fio não a via.
+- Não rodado no PC: se o Intelecto lê bem a linha com nome, só a conversa de verdade diz.
