@@ -1,14 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o Intelecto diz PARA QUEM é a fala (na mesma leitura); saem os comandos por palavra (nome no começo, 'Todos,', chamou) do app, do PC e da regra",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "firestore.rules"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797798651.5907803,
+   "r": "o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa"
+  },
   {
    "t": 1797797756.885515,
    "r": "conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa"
@@ -44,23 +42,19 @@
   {
    "t": 1797792150.3607147,
    "r": "espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa"
-  },
-  {
-   "t": 1797791581.302439,
-   "r": "esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono"
   }
  ],
  "leu": 1797798246.7683163,
  "bateria": {
-  "C": 494099,
+  "C": 522716,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 2839949,
-  "E": 17786,
-  "N": 15.6,
+  "G": 3215752,
+  "E": 19217,
+  "N": 14.4,
   "F": 12,
-  "passos": 334,
+  "passos": 354,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +70,9 @@
    20,
    4,
    6,
-   43
+   43,
+   20
   ],
-  "em": 1797798316.3043296
+  "em": 1797798651.636154
  }
 }
