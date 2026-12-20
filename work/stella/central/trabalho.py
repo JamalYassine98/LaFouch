@@ -188,7 +188,7 @@ def chamadas(texto):
     for parte in _SEP.split(n):
         w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
         p = casa.olho(w)   # o nome dito → o papel (a regra única da casa: acento e o apelido "Ideias")
-        if p not in PAPEIS or p == 'ARGUS': break   # o Argus não se chama pelo nome como sessão: falar com ele passa pela escada (decide)
+        if p not in PAPEIS or p in ('ARGUS', STELLA): break   # o Argus não se chama pelo nome como sessão: falar com ele passa pela escada (decide) — e a STELLA também não (dono 20/12: "esse atalho nem devia existir, eu quero que respeite o circuito dela"): a fala para ela entra pelo circuito, como toda fala
         if p not in out: out.append(p)
         if ',' not in n: break
     return out

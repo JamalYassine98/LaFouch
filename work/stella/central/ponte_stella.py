@@ -635,11 +635,6 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # O NOME NÃO PULA O CIRCUITO (dono 15/12 02:50: "para que a sessão em si se tem a ferramenta?"): "Retratos, toque em…" passa pela
     # MESMA escada de toda mensagem (memória → ferramenta → conversa → a sessão só quando não há ferramenta); o nome diz de QUEM são as
     # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
-    if trabalho.STELLA in ses:   # "Stella, …" (dono 20/12: "ela é literalmente um claude, ela devia poder fazer desde o princípio"): a fala vai DIRETO
-        # à conversa do Claude no PC — uma cabeça só, a mesma do Argus —, sem passar pela memória nem pela escada; a resposta dela volta quando terminar
-        T = [{'sessao': trabalho.STELLA, 'id': trabalho.pede_local(trabalho.STELLA, 'O dono falou com a Stella no chat do app LaFouch: "%s".%s' % (texto, junto), 'chat')}]
-        _pendente(CX, doc, T, stella=True); log('conversa → a Stella (a conversa do Claude no PC): %s' % T[0]['id'])
-        return None
     olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS_DE_TRABALHO else None
     if olho_: ses = []
     if ses:   # "APP e Esboço, …" (o chat único, P4) — VÁRIOS NOMES TAMBÉM NÃO PULAM O CIRCUITO (dono 15/12 03:42): cada nome passa pelo

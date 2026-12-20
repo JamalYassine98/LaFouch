@@ -75,4 +75,13 @@ a ficha de qualquer um) · `trabalho.PAPEIS` ganhou STELLA e `_pedidos_txt` diz 
 "Stella, …" → `pede_local('STELLA', …)` direto (sem memória nem escada), a resposta volta inteira na bolha dela (`_pendente(stella=True)` →
 `fecha_pendentes`: `{'texto', 'de': 'stella'}`, até 1.500 letras) · o app v747 (`chatPara`, `chatRobo`). NADA RODADO: o dono testa na conversa.
 Não feito: a fala com ela não é guardada na memória da conversa; a web continua no NUNCA (parte C); ela não manda o cartão da aula (parte B).
+**O ATALHO SAIU (20/12, no mesmo dia; dono: "Era para ela usar a própria memória, lembra do circuito dela?" · "Esse atalho nem devia existir, eu
+quero que respeite o circuito dela"):** a parte A acima punha "Stella, …" DIRETO na conversa do Claude no PC, sem o Intelecto, sem a memória e sem
+guardar a conversa — contra o circuito (e contra "o nome não pula o circuito", dono 15/12). Tirado da ponte (`_conversa`) e do app (v748: "Stella, …"
+volta ao Argus, pelo circuito de toda fala). FICOU PREPARADO, sem ligar: a ficha dela (`identidade/PERSONALIDADE-STELLA.md`, `casa.ficha`), o papel
+STELLA no trabalho, `_pendente(stella=…)`, e no app o nome, o cartão e a janela da aula.
+**PARA ELA ENTRAR PELO CIRCUITO (estudado, não feito):** (1) o atendimento único (`vigia.atende`) diz "quem responde" numa constante, o Argus, em 8
+lugares (o veredito, os comandos, a resposta pronta, a conversa lembrada, o caso, a fala sem motor): vira um parâmetro. (2) a memória das
+conversas na nuvem só aceita o caderno de um dos seis robôs (`stellaMemoria/<robô>`, firestore.rules): o caderno dela precisa de uma decisão do
+dono. (3) o que a memória não sabe sobe à cabeça dela — a conversa do Claude no PC — pelo "chama" que o atendimento já tem.
 
