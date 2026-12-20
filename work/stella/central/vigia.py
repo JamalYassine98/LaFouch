@@ -322,7 +322,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         rp.update(r or {})
         # O CAMINHO VAI AO REGISTRO EM TODA CONVERSA (dono 09/12: a falha diz o motivo; 11/12: "talvez a cota do groq acabou, temos que
         # verificar" — um "bom dia" saía pelo Haiku e o registro só dizia QUEM respondeu, não por quê): quem foi pulado, quem subiu, quem resolveu
-        log('cérebro %s a "%s": %s' % ('respondeu (%s)' % rp.get('degrau') if rp.get('texto') else 'sem resposta', str(texto)[:60],
+        log('cérebro %s a "%s": quem respondeu: %s · %s' % ('respondeu (%s)' % rp.get('degrau') if rp.get('texto') else 'sem resposta', str(texto)[:60], q.upper(),   # QUEM RESPONDEU vai ao registro (dono 20/12: "vale você ter a informação de quem falou")
                                        ' | '.join(str(x)[:420] for x in (rp.get('caminho') or ['(a escada não disse o caminho)']))[:1600]))
         acoes = rp.pop('acoes', None) or []   # B2: vários passos — a ORDEM do dono e o 1º alvo passam pela trava; os outros, o aparelho confere
         quis = rp.get('acao') or (acoes[0] if acoes else None)
