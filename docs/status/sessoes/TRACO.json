@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o fluxograma original da folha ajustado ao código de hoje e com os pedidos do dono (a Stella na conversa, o botão)",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797725851.803317,
+   "r": "o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)"
+  },
   {
    "t": 1797725452.7882285,
    "r": "fluxograma pequeno do estudo pela folha (só desenho)"
@@ -40,23 +42,19 @@
   {
    "t": 1797710363.2409306,
    "r": "a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24"
-  },
-  {
-   "t": 1797709784.4408658,
-   "r": "o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23"
   }
  ],
  "leu": 1797725798.0353959,
  "bateria": {
-  "C": 759827,
+  "C": 768882,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 6759373,
-  "E": 27783,
-  "N": 42.8,
+  "G": 7012042,
+  "E": 28235,
+  "N": 42.1,
   "F": 7,
-  "passos": 565,
+  "passos": 574,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +77,9 @@
    8,
    0,
    8,
-   3
+   3,
+   8
   ],
-  "em": 1797725798.7806432
+  "em": 1797725851.9199526
  }
 }
