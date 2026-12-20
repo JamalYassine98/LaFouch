@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar o atalho da Stella (ela tem de entrar pelo circuito) | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
