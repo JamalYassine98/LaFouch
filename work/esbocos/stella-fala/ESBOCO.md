@@ -119,3 +119,15 @@ ficha de PODER = "de todos"; ficha do JEITO de alguém = dele.
 - O bloco vira o cartão no balão de quem respondeu; "Aprovar" entra na memória com o `resolve` (a ficha faz o pedido subir na próxima vez). Nada entra sem o dono aprovar.
 - FALTA: a ficha "o dono explica o que quis dizer" (para a explicação subir à cabeça em vez de o Haiku responder) — esperando o dono aprovar. O título da janela do cartão no app ainda diz "Aula da Stella".
 - NÃO rodado de ponta a ponta: só compilado e conferido com valores inventados.
+
+## G. ESBOÇO — o que a memória não sabe sobe à cabeça, para todos (dono 20/12 "Sim"; esperando o "pode fazer")
+**O defeito:** no chat, "Stella, …" que a memória não sabe JÁ sobe à cabeça (`ponte_stella._conversa`: `sobe_a_ela`). O Argus não: a fala cai no
+degrau de conversa da escada (`vigia.pela_escada` → Groq/Haiku ligado só para falar, `escada._pelo_plano`), que respondeu "daqui eu não consigo
+mostrar essa imagem". É uma sobra de antes de "uma cabeça só". A ficha "o dono explica" (proposta e RETIRADA) era remendo.
+**O jeito natural (um lugar só):** a regra da Stella vira a regra de quem responde — `sobe_a_ela` deixa de ser "dela" e vale para o Argus também
+(a sessão `ARGUS`), com o fio da conversa (parte F). Uma linha em `_conversa`; nada novo em `vigia`, na escada nem no app.
+**O que fica no degrau antigo (porque só ele tem):** (1) a fala que manda MEXER no celular (as mãos na sala: `vigia.mandou_mexer`) e (2) "olha a
+minha tela" (a tela ao vivo do dono). A foto mandada no chat já vai à cabeça (ela lê com Read).
+**Só no chat.** Na Reunião (voz, ao vivo) nada muda: lá 1 minuto de espera não serve.
+**O preço:** fala nova do dono sem ficha = ~1 min (e gasto do plano) até a memória aprender; depois, segundos.
+**Volta:** desfazer a linha.
