@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: o que a memória não sabe responder ao dono sobe à cabeça (para o Argus, como já é para a Stella)",
- "arquivos": [
-  "work/esbocos/stella-fala/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797790915.3102608,
+   "r": "esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono"
+  },
   {
    "t": 1797790520.6651564,
    "r": "o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)"
@@ -40,10 +42,6 @@
   {
    "t": 1797786828.8251827,
    "r": "parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono"
-  },
-  {
-   "t": 1797786567.8375123,
-   "r": "parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta"
   }
  ],
  "leu": 1797790873.3221304,
@@ -63,6 +61,6 @@
    3,
    0
   ],
-  "em": 1797790912.5758767
+  "em": 1797790915.3274362
  }
 }
