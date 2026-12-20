@@ -1,5 +1,5 @@
 # ESBOÇO — a espera do pedido ao PC: por LÓGICA, uma função só (dono 20/12)
-O dono: "todas as 3 têm um defeito grave" · "é por tempo e não por lógica". Estado: **esboço pronto — esperando o dono**. Nada foi mexido.
+O dono: "todas as 3 têm um defeito grave" · "é por tempo e não por lógica". Estado: **IMPLEMENTADO em 20/12** (dono: "Sim, e remova funções velhas e código morto, certifique de não criar funções repetidas, ou ideias duplicadas") — PC no main (ab0a48c65) e app v752. NÃO rodado de ponta a ponta: o dono testa.
 É conserto por dentro (nenhuma tela muda de desenho; só QUANDO cada aviso aparece).
 
 ## O que o código tem hoje (estudado em 20/12, app v751 e main 5c6be3656)
@@ -38,3 +38,15 @@ O que se PERDE hoje: o pedido que o PC já tinha pego (`recebido`) quando religo
 ## Como testar (com o dono, no celular)
 1. "APP, …" com o PC ligado: o passo aparece na hora em que muda, sem atraso. 2. Aprovar aula: confirma na hora. 3. PC desligado: o aviso sai já;
 ligar o PC: a resposta chega sozinha. 4. Mandar uma fala e atualizar o PC no meio: a resposta chega depois de ele religar.
+
+## O que foi feito (20/12)
+**PC (`work/stella/central/ponte_stella.py`):** `sinal` avisa para todo pedido (saiu a linha "só conversa"); `_curso` guarda cada pedido pego em
+`<caixa>/em-curso/<id>.json` até terminar; `retoma_curso` (ao ligar, uma vez): a conversa do meio é atendida de novo pelo MESMO `atende_pedido`
+(uma vez só); a ordem da máquina e a conversa que caiu duas vezes respondem `falhou` com o motivo (repetir uma ordem sozinha poderia fazê-la
+duas vezes). `_do_pedido` = o que se guarda de um pedido, um lugar só (as pendentes usam o mesmo).
+**App v752 (`src/nucleo/chat-unico.js`):** `pedidoEspera` / `pedidoSolta` / `pedidoTodos` / `pedidoVivo`; as três esperas por ela.
+**Saiu (código velho):** os dois relógios, `chatVivo`, `CHAT_VIVO`, `chatTodos`, `chatEsperam`, `CHAT_OLHANDO`, `CHAT_PC_PRAZO`, a marca `desde`
+das falas. A nuvem não mudou (a regra do canal já aceitava o sinal: todo pedido é "para argus").
+**Mudou do esboço:** o PC não retoma a ORDEM da máquina (avisa que falhou) — retomar só a conversa. A presença CAI quando o PC religa (o
+"ao desconectar" do presenca.mjs): nesses 30–60 s o pedido novo às sessões mostra "O PC está desligado agora… leio quando ele ligar" e segue sozinho.
+**Não coberto:** o pedido pego pelo corpo da NUVEM que cai no meio (lá não há caixa que sobreviva).
