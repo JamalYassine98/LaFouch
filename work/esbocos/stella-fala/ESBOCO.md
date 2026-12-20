@@ -105,4 +105,10 @@ fuso do celular do dono (a cidade para o tempo). D — A IMAGEM NA CONVERSA: a f
 `ponte_stella.imagem_da_fala` (só arquivo de DENTRO da pasta; vira JPEG pelo ffmpeg; sobe `stellaFotos/r-<pedido>.jpg` com o crachá do Argus — a
 regra do Storage de teste em tools/regras-teste.py) → a resposta leva `foto` → o app v751 mostra no balão (`cvFoto`, `chatFotoDe`, `bfBaixa`).
 NADA RODADO de ponta a ponta. A fazer: E (o navegador e o Flow).
+**OS PODERES SÃO DE TODOS NA MEMÓRIA TAMBÉM (20/12; dono: "eu literalmente te perguntei se todas as melhorias da Stella se aplicam para todos os
+robôs e você falou que sim"):** o erro foi meu — a cabeça é uma só, mas eu tinha posto as fichas que fazem o pedido subir só "da Stella", e o
+Argus respondeu "não tenho a previsão". As duas fichas da web passaram a "de todos" (`escola/intelecto/colheita/todos/pedido-ao-robo.jsonl`) e as
+duas "da Stella" repetidas saíram da memória no PC (`aprende.tira_colhida`, com cópia dos dois cadernos antes; a 1ª retirada foi desfeita por
+uma gravação da colheita no mesmo instante, a 2ª ficou). A ficha da aula continua da Stella (preparar aula é dela). REGRA PARA AS PRÓXIMAS:
+ficha de PODER = "de todos"; ficha do JEITO de alguém = dele.
 
