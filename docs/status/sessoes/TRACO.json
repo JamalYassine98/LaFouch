@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o fio 'entra na hora' volta ao fluxograma da folha",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797730573.9233477,
+   "r": "o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)"
+  },
   {
    "t": 1797729100.2813554,
    "r": "o estudo da folha montado no PC (limpeza, 100, professor, controle) — nada rodado; falta a regra da nuvem e a tela"
@@ -40,10 +42,6 @@
   {
    "t": 1797717925.411885,
    "r": "esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono"
-  },
-  {
-   "t": 1797717750.5932858,
-   "r": "esboço montável dos controles da Stella (Central): pronto, esperando o dono"
   }
  ],
  "leu": 1797730566.834852,
@@ -63,6 +61,6 @@
    8,
    0
   ],
-  "em": 1797730567.4748633
+  "em": 1797730573.945093
  }
 }
