@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a aula nova de montar frase entra (as duas raízes do dono) | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

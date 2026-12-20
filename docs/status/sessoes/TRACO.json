@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula nova de montar frase entra (as duas raízes do dono)",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797733052.5090873,
@@ -44,17 +46,17 @@
    "r": "os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem"
   }
  ],
- "leu": 1797777759.2354398,
+ "leu": 1797777895.1766245,
  "bateria": {
-  "C": 370656,
+  "C": 405485,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 603018,
-  "E": 8239,
-  "N": 68.0,
+  "G": 903404,
+  "E": 9980,
+  "N": 56.1,
   "F": 8,
-  "passos": 146,
+  "passos": 179,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,6 +66,6 @@
    11,
    5
   ],
-  "em": 1797733052.5403647
+  "em": 1797777942.3231997
  }
 }
