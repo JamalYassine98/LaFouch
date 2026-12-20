@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o fluxograma original da folha ajustado ao código de hoje e com os pedidos do dono (a Stella na conversa, o botão)",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
+ ],
  "ultimas": [
   {
    "t": 1797725452.7882285,
@@ -44,17 +46,17 @@
    "r": "o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23"
   }
  ],
- "leu": 1797725608.4003105,
+ "leu": 1797725798.0353959,
  "bateria": {
-  "C": 755067,
+  "C": 759827,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 6537683,
-  "E": 27545,
-  "N": 43.2,
+  "G": 6759373,
+  "E": 27783,
+  "N": 42.8,
   "F": 7,
-  "passos": 557,
+  "passos": 565,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,6 +81,6 @@
    8,
    3
   ],
-  "em": 1797725452.8940842
+  "em": 1797725798.7806432
  }
 }

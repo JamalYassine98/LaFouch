@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o fluxograma original da folha ajustado ao código de hoje e com os pedidos do dono (a Stella na conversa, o botão) | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 
