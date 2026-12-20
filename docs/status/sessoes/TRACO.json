@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte B: a Stella prepara a aula (estudo do que já existe)",
- "arquivos": [
-  "work/esbocos/stella-fala"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797785627.1048384,
+   "r": "guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)"
+  },
   {
    "t": 1797785043.527004,
    "r": "o registro do PC passa a dizer quem respondeu (Stella ou Argus)"
@@ -40,23 +42,19 @@
   {
    "t": 1797733052.5090873,
    "r": "o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa"
-  },
-  {
-   "t": 1797731991.7520366,
-   "r": "as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular"
   }
  ],
  "leu": 1797785599.6342318,
  "bateria": {
-  "C": 645640,
+  "C": 649057,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 4275742,
-  "E": 21988,
-  "N": 25.5,
+  "G": 4364111,
+  "E": 22159,
+  "N": 25.3,
   "F": 7,
-  "passos": 386,
+  "passos": 390,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,8 +70,9 @@
    13,
    2,
    7,
-   0
+   0,
+   4
   ],
-  "em": 1797785600.384025
+  "em": 1797785627.1736376
  }
 }
