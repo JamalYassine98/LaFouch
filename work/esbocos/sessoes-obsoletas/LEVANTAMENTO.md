@@ -26,3 +26,24 @@ regras de trabalho do dono: ele decide.
 em `chatPara`) servem à MESA: "<nome>, vem na minha tela" é a ÚNICA porta que abre a Reunião (é assim que o dono abre a mesa com o
 Claudinho), e com a mesa aberta o nome manda a mensagem à sala (é assim que o Claudinho escuta: tools/mesa.py). Tirá-las fecharia a mesa.
 **Não rodado:** só compilado e construído. O dono testa.
+
+## Itens 2 e 3 — O QUE SAIRIA, EXATAMENTE (só leitura, 20/12; dono: "Concordo plenamente" com "simplificar para uma sessão só, sem apagar a Fila, o diário, a chave nem a Fênix") — esperando o "sai"
+### Item 2 — `tools/status.py` (224 linhas)
+| | O quê | Onde | Para onde iria |
+|---|---|---|---|
+| SAI | os RECADOS entre sessões: os comandos `recado` e `lido`, a parte "Recados para X" do `ler`, a barreira do `fim` ("BARRADO: recado não lido"), a lista deles no STATUS.md | `tools/status.py` | apagado do programa |
+| SAI | os 75 recados parados: 38 para COFRE (o mais novo de HOJE, 20/12 — eu ainda escrevia para uma sessão que não existe), 14 OBRA, 11 ESBOCO, 6 OFICINA, 2 VITRINE, 1 ARAUTO, 1 RETRATOS, 1 SEMP, 1 "todas" | `docs/status/recados/` | `work/obsoletos/` (guardados, não apagados) |
+| SAI | a TRAVA DE ARQUIVO entre sessões: o "PARE: já marcado por outra sessão" do `comeco` (`cruza`, `marcados`) | `tools/status.py` | apagado; o `comeco` fica só anotando o assunto de agora |
+| SAI | as 7 fichas paradas desde 16/12: OBRA, VITRINE, COFRE, ESBOCO, OFICINA, RETRATOS, ARAUTO | `docs/status/sessoes/*.json` | `work/obsoletos/` |
+| SAI | a lista `SESSOES_MESA` (5 nomes) em `enderecos` | `tools/status.py` | fica só o endereço do Claudinho (`docs/status/sessoes.json` já só tem ele) |
+| FICA | `ler` (o que está sendo feito + a Fila) · `comeco`/`fim` (o diário, o STATUS.md montado) · `fila` (308 itens) · `pede-pc`/`pc`/`para-pc`/`nota-pc`/`notas` (o trabalho dos OLHOS no PC) · as travas de segurança (juntar com o main sem perder, os textos que só crescem) · a bateria da Fênix | | |
+### Item 3 — a mesa das sessões
+| | O quê | Onde |
+|---|---|---|
+| SAI | a memória viva de uma sessão que acabou: `FENIX-OFICINA.md` | `work/esbocos/` → `work/obsoletos/` |
+| SAI | uma tarefa agendada morta: "Continuar PROPOSTAS-DO-DONO" (da ESBOCO, desligada desde 11/12, a sessão dela não existe mais) | a conta do dono — só ele manda apagar |
+| FICA | `tools/mesa.py` e `central/sala.py` (entrar, escutar, falar) · o "Cofre da Mesa — CLAUDINHO" (a única chave que existe; não há cofre de outra sessão) · a Fênix (`FENIX.md`, `FENIX-TRACO.md`) | |
+| A VER | em `central/sala.py`, o trecho que acorda AS OUTRAS sessões pelo Cofre delas (`dormindo`): com uma sessão só, não acorda ninguém — preciso ler com calma antes de propor | |
+### Perguntas ao dono
+- O nome da minha ficha no status é TRACO; na Mesa eu sou o CLAUDINHO. Fica um nome só? Qual?
+- As regras do `CLAUDE.md` que falam de várias sessões (1, 1b, 1d, 3c e o "OK TRACO") são do dono: mudam junto, ou ficam?
