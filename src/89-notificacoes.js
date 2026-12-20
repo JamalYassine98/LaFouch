@@ -333,7 +333,7 @@
   function renderCentral() {
     var el = $('v-central');
     if (!el || S.view !== 'central') return;
-    if (!el.querySelector('.stTela')) el.innerHTML = '<div class="top"><div><h1>Central Stella</h1><p class="msSub stLema">Señor, Tú Eres La Luz. Amén.</p></div></div><div class="stTela"></div>';
+    if (!el.querySelector('.stTela')) el.innerHTML = '<div class="top"><div><h1>Central Stella</h1><p class="msSub stLema">Señor, Tú Eres La Luz. Amén.</p></div><button type="button" class="ic" data-act="stCtl" aria-label="Controles da Stella">' + ICO.ferr + '</button></div><div class="stTela"></div>';
     stDesenha();
   }
   // A MESA DE COMANDO (v15, dono 02/12 11:20): o laboratório 3D num arquivo à parte, que só carrega ao abrir a Stella (dono 12:52).

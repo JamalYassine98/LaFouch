@@ -544,14 +544,10 @@
   // a sala vence; ele entra sozinho como ARGUS e responde na hora. O código só vai ao pedido (lido pelo crachá do Argus e pelo dono).
   // Sem o login da nuvem do app, nada muda: o laboratório segue como antes; só o Argus não entra sozinho.
   function tvAvisaArgus(cod, vence, chama) {
-    if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(false);
-    var id = 'sala' + Date.now() + Math.floor(Math.random() * 1e6), nome = 'projects/' + CANAL.nuvem.p + '/databases/(default)/documents/stellaPedidos/' + id;
+    var id = 'sala' + Date.now() + Math.floor(Math.random() * 1e6);
     var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'sala_entra' }, ordem: { stringValue: 'o laboratório ligou: entre na sala' },
       estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { codigo: { stringValue: cod }, vence: { timestampValue: new Date(vence).toISOString() }, chama: { arrayValue: { values: (chama || []).map(function (s) { return { stringValue: s }; }) } } } } } };   // chama: as sessões que o Argus acorda com uma mensagem (Mesa, dono 05/12 18:31)
-    return nvToken().then(function (t) {
-      return fetch(nvDb().replace(/\/$/, '') + ':commit', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t },
-        body: JSON.stringify({ writes: [{ update: { name: nome, fields: f }, currentDocument: { exists: false }, updateTransforms: [{ fieldPath: 'quando', setToServerValue: 'REQUEST_TIME' }] }] }) });
-    }).then(function (r) { return !!(r && r.ok); }, function () { return false; });
+    return stellaPede(id, f);   // a caixa de pedidos da Stella, pelo jeito único (nucleo/chat-unico.js)
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;

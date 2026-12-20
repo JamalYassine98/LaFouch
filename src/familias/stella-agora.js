@@ -57,8 +57,9 @@
     var troca = function () {
       if (z._cena !== cena || !v.parentNode) return;   // já pediram outra cena, ou a tela fechou
       [].forEach.call(palco.querySelectorAll('video'), function (x) {   // só a cena à vista anda — e só ela leva a marca (autoplay) que o app usa para retomar os vídeos de laço na volta do segundo plano (18/12)
-        x.classList.toggle('on', x === v); x.autoplay = x === v;
-        if (x === v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause();
+        var anda = x === v && stAnim();   // as animações desligadas (os Controles da Stella): a cena aparece, parada
+        x.classList.toggle('on', x === v); x.autoplay = anda;
+        if (anda) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause();
       });
     };
     if (!v) {
@@ -118,13 +119,74 @@
     if (!st.livre) stSorteia();
     if (!ST_VIVO.pc) ST_VIVO.pc = vivoAbre('presenca/argus/pc', function (p) { stS().pc = !!(p && p.on); stDesenha(); }, caiu('pc'));
     if (!ST_VIVO.aula) ST_VIVO.aula = vivoAbre('escola/agora', stChegou, caiu('aula'));
+    if (!ST_VIVO.ctl) ST_VIVO.ctl = vivoAbre('escola/controles', stCtlChegou, caiu('ctl'));
     if (!ST_VIVO.bol) ST_VIVO.bol = vivoAbre('escola/boletim', function (b) { stS().boletim = (b || []).map(function (x) { return [String(x.n || ''), +x.v || 0]; }); stDesenha(); }, caiu('bol'));
   }
   function stDesliga() {   // saiu da Central: o canal fecha e a câmera se desfaz (nenhum vídeo rodando escondido)
-    ['pc', 'aula', 'bol'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
+    ['pc', 'aula', 'bol', 'ctl'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
     clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0;
     var el = $('v-central'); if (el) el.innerHTML = '';
   }
+  // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
+  // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o estudo da
+  // FOLHA: parado = "Iniciar estudo"; ao iniciar, o MESMO botão vira Pausar / Continuar e aparece o Cancelar (que pergunta antes, com a peça de sempre: lfConfirma).
+  // S.stella.ctl = {anim, voz, estudo: 'parado' | 'estudando' | 'pausado', folha: quantas coisas esperam, pede, quer}.
+  //   · as ANIMAÇÕES são deste aparelho (as cenas da câmera andam ou ficam paradas: lf_stAnim) — mudam na hora;
+  //   · as VOZES e o ESTUDO são do PC: o estado vem dele, ao vivo (escola/controles: stCtlChegou) e a ordem vai a ele pela caixa de pedidos
+  //     da Stella (stellaPede, acao 'controle': {que, faz}).
+  // pede = a ordem que o dono deu e o PC ainda não confirmou ('voz' · 'iniciar' · 'pausar' · 'continuar' · 'cancelar'); quer = o estado que a
+  // confirma. Quem espera mostra que espera (o interruptor apagado; o botão diz "Iniciando…") — a tela só muda de estado quando o PC confirma;
+  // a nuvem recusou ou o PC não confirmou em 30 s: o aviso de erro de sempre (lfToast) e a tela volta ao que o PC diz.
+  var ST_JAN = null, ST_ESPERA = 0;
+  var ST_PEDE = { iniciar: 'Iniciando…', pausar: 'Pausando…', continuar: 'Continuando…', cancelar: 'Cancelando…' };
+  var ST_ORDEM = { iniciar: ['inicia', 'estudando'], pausar: ['pausa', 'pausado'], continuar: ['continua', 'estudando'], cancelar: ['cancela', 'parado'] };   // a ordem → o que o PC faz e o estado que a confirma
+  function stAnim() { try { return localStorage.getItem('lf_stAnim') !== '0'; } catch (e) { return true; } }
+  function stCtl() { var st = stS(); return st.ctl || (st.ctl = { anim: stAnim(), voz: true, estudo: 'parado', folha: 0, pede: '', quer: null }); }
+  function stCtlChegou(d) {   // o PC contou (escola/controles): o estudo da folha, quantas coisas esperam e se as vozes são geradas
+    var c = stCtl(); d = d || {};
+    c.estudo = d.estudo === 'estudando' || d.estudo === 'pausado' ? d.estudo : 'parado'; c.folha = +d.folha || 0; c.voz = d.voz !== false;
+    if (c.pede && (c.pede === 'voz' ? c.voz : c.estudo) === c.quer) { c.pede = ''; clearTimeout(ST_ESPERA); }
+    stCtlDesenha();
+  }
+  function stChave(k, nome, diz, on, espera) {   // ligar e desligar = o interruptor que o app já tem (Ajustes › Usar biometria: .swrow .sw)
+    return '<label class="swrow"><span>' + nome + '<small class="hint">' + diz + '</small></span><span class="sw"><input type="checkbox" role="switch" data-k="' + k + '"' + (on ? ' checked' : '') + (espera ? ' disabled' : '') + ' aria-label="' + nome + '"><i></i></span></label>';
+  }
+  function stCtlHtml() {
+    var c = stCtl(), pc = stS().pc, e = c.estudo, p = c.pede, esp = ST_PEDE[p];
+    var diz = !pc ? 'O PC está desligado. O estudo espera por ele.' : e === 'estudando' ? 'Estudando o que esperava na folha.' : e === 'pausado' ? 'Pausado. Continua de onde parou.' :
+      c.folha ? c.folha + (c.folha === 1 ? ' coisa espera na folha.' : ' coisas esperam na folha.') : 'Nada espera na folha.';
+    var topo = '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim, false) + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz, p === 'voz' || !pc) + '<b>Estudo</b>';
+    return topo + '<p class="hint">' + diz + '</p>' +
+      (e === 'parado' ? '<button type="button" class="go" data-act="stEstuda"' + (pc && c.folha && !esp ? '' : ' disabled') + '>' + (esp || 'Iniciar estudo') + '</button>' :
+        '<button type="button" class="go" data-act="stEstuda"' + (pc && !esp ? '' : ' disabled') + '>' + (esp || (e === 'estudando' ? 'Pausar' : 'Continuar')) + '</button><button type="button" class="mini stCtlX" data-act="stCancela"' + (esp ? ' disabled' : '') + '>Cancelar estudo</button>') + '</div>';
+  }
+  function stCtlDesenha() {
+    if (!ST_JAN) return;
+    ST_JAN.corpo.innerHTML = stCtlHtml();
+    [].forEach.call(ST_JAN.corpo.querySelectorAll('.sw input'), function (i) { i.onchange = function () { stCtlPede(i.getAttribute('data-k'), i.checked); }; });
+  }
+  function stCtlPede(o, liga) {
+    var c = stCtl();
+    if (o === 'anim') {   // deste aparelho: guarda e a cena à vista anda ou para na hora
+      try { localStorage.setItem('lf_stAnim', liga ? '1' : '0'); } catch (e) {}
+      c.anim = !!liga; var z = document.querySelector('#v-central .stTela'); if (z && z._cena) stMostra(z, z._cena);
+      stCtlDesenha(); return;
+    }
+    var m = o === 'voz' ? [liga ? 'liga' : 'desliga', !!liga] : ST_ORDEM[o];
+    var nao = function (t) { if (c.pede !== o) return; c.pede = ''; clearTimeout(ST_ESPERA); stCtlDesenha(); lfToast(t, 'erro'); };
+    c.pede = o; c.quer = m[1]; stCtlDesenha();
+    clearTimeout(ST_ESPERA); ST_ESPERA = setTimeout(function () { nao('O PC não confirmou. Tente de novo.'); }, 30000);
+    stellaPede('ctl' + Date.now() + Math.floor(Math.random() * 1e6), { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'os controles da Stella' },
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: o === 'voz' ? 'voz' : 'estudo' }, faz: { stringValue: m[0] } } } } })
+      .then(function (ok) { if (!ok) nao('Não deu para mandar a ordem ao PC.'); });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    ACT.stCtl = function () { lfJanela({ titulo: 'Controles da Stella', cls: 'stCtlJn', monta: function (c, api) { ST_JAN = api; stCtlDesenha(); }, aoFechar: function () { ST_JAN = null; } }); };
+    ACT.stEstuda = function () { var e = stCtl().estudo; stCtlPede(e === 'parado' ? 'iniciar' : e === 'estudando' ? 'pausar' : 'continuar'); };
+    ACT.stCancela = function () {
+      lfConfirma({ t: 'Cancelar o estudo?', f: 'O que ela estudou nesta vez não entra na memória. O que espera na folha continua lá.', b: 'Cancelar estudo', fn: function () { stCtlPede('cancelar'); } });
+    };
+  });
   document.addEventListener('DOMContentLoaded', function () {
     AO_ABRIR.central = function () { setTimeout(stLiga, 0); };   // (o AO_ABRIR roda antes de o S.view mudar: liga com a tela já trocada)
     AO_SAIR.central = function () { setTimeout(function () { if (S.view !== 'central') stDesliga(); }, 0); };

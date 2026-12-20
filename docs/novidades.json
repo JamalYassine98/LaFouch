@@ -1,7 +1,7 @@
 {
- "nome": "5.86.49",
+ "nome": "5.86.50",
  "notas": [
-  "Mesa: chamar alguém pelo chat com a mesa já aberta volta a funcionar (a lista de chamados trazia nomes de mesas antigas e a nuvem recusava o pedido)."
+  "Central Stella: o botão dos Controles (ao lado do título) abre a janela com as Animações, as Vozes e o Estudo da folha — iniciar, pausar, continuar e cancelar."
  ],
- "build": 745
+ "build": 746
 }

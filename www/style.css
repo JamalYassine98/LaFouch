@@ -3152,7 +3152,10 @@ html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima d
 html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
 html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
 .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
-.ctLados{display:flex;gap:8px;margin:16px 0 8px}.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
+.ctLados{display:flex;gap:8px;margin:16px 0 8px}
+/* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
+.stCtl>.swrow{min-height:44px;font-size:16px;margin-top:16px}.stCtl>.swrow:first-child{margin-top:8px}.stCtl>.swrow .hint{display:block;font-weight:400;margin:4px 0 0}.stCtl>b{display:block;font-size:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.stCtl>.hint{margin:4px 0 0}.stCtl>.go{margin-top:16px}.stCtl>.stCtlX{width:100%;min-height:52px;font-size:16px;margin-top:8px}   /* o grupo do estudo separado por uma linha fina; os dois botões com a mesma altura (o estilo diz qual é o preferido) */
+.ctLados .seg{min-height:44px;flex-direction:row;gap:6px}
 #v-mesa{position:relative}#v-mesa>*:not(.msLab){position:relative}
 .msSub{margin:2px 0 0;font-size:12px;color:var(--mute)}
 #v-mesa>.top h1{font-size:20px!important}   /* O CABEÇALHO COMPACTO DA STELLA (dono 13/12 01:07–01:10: "o Stella com a descrição está muito grande… deixa o Início também menor"): */
