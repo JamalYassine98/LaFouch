@@ -120,7 +120,7 @@ ficha de PODER = "de todos"; ficha do JEITO de alguém = dele.
 - FALTA: a ficha "o dono explica o que quis dizer" (para a explicação subir à cabeça em vez de o Haiku responder) — esperando o dono aprovar. O título da janela do cartão no app ainda diz "Aula da Stella".
 - NÃO rodado de ponta a ponta: só compilado e conferido com valores inventados.
 
-## G. ESBOÇO — o que a memória não sabe sobe à cabeça, para todos (dono 20/12 "Sim"; esperando o "pode fazer")
+## G. ESBOÇO — o que a memória não sabe sobe à cabeça, para todos (dono 20/12 "Sim" · "Sim, mas antes verifique se não foram criadas funções duplicadas, e código morto" — FEITO 20/12, só compilado)
 **O defeito:** no chat, "Stella, …" que a memória não sabe JÁ sobe à cabeça (`ponte_stella._conversa`: `sobe_a_ela`). O Argus não: a fala cai no
 degrau de conversa da escada (`vigia.pela_escada` → Groq/Haiku ligado só para falar, `escada._pelo_plano`), que respondeu "daqui eu não consigo
 mostrar essa imagem". É uma sobra de antes de "uma cabeça só". A ficha "o dono explica" (proposta e RETIRADA) era remendo.
@@ -131,3 +131,9 @@ minha tela" (a tela ao vivo do dono). A foto mandada no chat já vai à cabeça 
 **Só no chat.** Na Reunião (voz, ao vivo) nada muda: lá 1 minuto de espera não serve.
 **O preço:** fala nova do dono sem ficha = ~1 min (e gasto do plano) até a memória aprender; depois, segundos.
 **Volta:** desfazer a linha.
+**Feito (ponte_stella._conversa):** `sobe_a_ela` virou `sobe` (de quem responde) e `fica_na_escada` diz o que continua no degrau antigo: as mãos, a tela ao
+vivo, o olho chamado pelo nome, a prova, e o corpo da NUVEM (lá a cabeça é paga: regra 23 — o dono decide depois).
+**A conferência pedida (funções duplicadas e código morto, no que foi feito em 19–20/12):** nenhuma função definida duas vezes; nenhuma sem uso; nenhuma
+sobra do atalho nem da trava antiga. ACHADO: no app, a espera "o PC terminou o pedido?" está escrita 3 vezes em `chat-unico.js` (2 de 08/12 e a do
+"Aprovar aula", v750) — ideia repetida, a juntar numa função só (mexe no app: esboço e publicação; esperando o dono). `estudo.tira_da_fila` e
+`aprende.tira_colhida` são ferramentas de limpeza usadas uma vez cada (ficam para a próxima limpeza, ou saem se o dono disser).

@@ -664,9 +664,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # QUEM RESPONDE (20/12; dono: "era para ela usar a própria memória, lembra do circuito dela?" · "esse atalho nem devia existir, eu quero que
     # respeite o circuito dela"): "Stella, …" passa pelo MESMO atendimento (vigia.atende, quem=a Stella) — a memória dela responde primeiro; o
     # que a memória não sabe SOBE À CABEÇA DELA, a conversa do Claude no PC (uma só, a mesma do Argus), pelo "chama" que o atendimento já tem.
+    # UMA CABEÇA SÓ, PARA TODOS (dono 20/12, esboço G: "quando a memória não sabe responder, a fala vai direto para a Stella de verdade"): o que
+    # a memória de QUEM RESPONDE não sabe sobe à cabeça — a regra que era só dela vale para o Argus também; o degrau que só conversa (a escada,
+    # p4) fica apenas com o que só ele tem (abaixo: fica_na_escada).
     stella = trabalho.com_a_stella(texto)
-    sobe_a_ela = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Stella', 'chama': {'sessao': trabalho.STELLA, 'tarefa': texto},
-                                       'caminho': ['a memória dela não tem as palavras desta fala: sobe à cabeça dela (a conversa do Claude no PC)']}
+    sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Stella' if stella else 'Argus', 'chama': {'sessao': trabalho.STELLA if stella else 'ARGUS', 'tarefa': texto},
+                                 'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
     maos_de = [None]   # de quem são as mãos da ferramenta (abaixo: o olho chamado, o que o dono olha, ou o Argus)
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
@@ -708,9 +711,13 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         ult[0] = time.time()
         try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
+    # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela"), o olho chamado
+    # pelo nome (o circuito dele: a ferramenta com as mãos DELE) e o cérebro que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
+    # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)
+    fica_na_escada = not stella and bool(olho_ or pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=sobe_a_ela if stella else p4, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=casa.STELLA if stella else None)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=casa.STELLA if stella else None)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
