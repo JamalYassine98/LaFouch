@@ -315,6 +315,7 @@
 - **stella-conhecimento-organizado** — APROVADO (ESBOCO) — partes 1, 2 e 3 FEITAS e provadas em simulação (10/12); faltam 4 (a fonte do conhecimento de fora) e 5 (o estudo pesado); nada visto ainda com o Argus na mesa
 - **stella-controles** — v746 no Teste + PC no main (19/12 noite) — falta a regra da nuvem (COFRE) e o celular do dono
 - **stella-entender-o-cliente** — APROVADO (ESBOCO) — dono 10/12 09:05: a busca não pode depender de palavra escrita igual (o 'tá' do dono: 'exemplo PERFEITO de como o atendimento da Lulinet pode facilmente ser quebrado'); FAZENDO o passo 1
+- **stella-fala** — esboço pronto — esperando o dono (20/12)
 - **stella-limpeza-conhecimento** — FAZENDO (ESBOCO) — passo 1 feito; o livro dos vereditos FICA (dono 10/12 10:18: 'vai ser útil pro futuro, vai ser nossa ferramenta para construirmos o app; agora estamos construindo o Argus porque ele precisa dessa inteligência e eficiência')
 - **stella-passo3-argus-na-sala** — IMPLEMENTAR — APROVADO pelo dono 05/12 12:00 — NA FRENTE da Fila da APP (dono 11:46)
 - **stella-quadro-boletim** — v739 publicado no Teste (17/12) — falta o celular do dono
