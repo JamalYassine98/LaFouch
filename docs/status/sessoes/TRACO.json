@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Stella pelo circuito: o atendimento diz quem responde, o caderno dela, o que a memória não sabe sobe à cabeça dela",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "firestore.rules",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797783560.7551105,
@@ -44,17 +50,17 @@
    "r": "o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)"
   }
  ],
- "leu": 1797783472.1701932,
+ "leu": 1797783892.5848377,
  "bateria": {
-  "C": 603711,
+  "C": 610595,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 3133869,
-  "E": 19892,
-  "N": 28.2,
+  "G": 3334844,
+  "E": 20236,
+  "N": 27.7,
   "F": 8,
-  "passos": 332,
+  "passos": 342,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +76,6 @@
    13,
    2
   ],
-  "em": 1797783560.8119478
+  "em": 1797783931.2583272
  }
 }

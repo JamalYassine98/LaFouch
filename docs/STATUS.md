@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella pelo circuito: o atendimento diz quem responde, o caderno dela, o que a memória não sabe sobe à cabeça dela | work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, firestore.rules, tools/regras-teste.py |
 
 ## Fila
 
