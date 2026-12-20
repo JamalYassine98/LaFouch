@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | espera por lógica, parte 1 (PC): o sinal para todo pedido + retomar o que pegou e não terminou | work/stella/central/ponte_stella.py |
 
 ## Fila
 

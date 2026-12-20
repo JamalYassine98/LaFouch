@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "espera por lógica, parte 1 (PC): o sinal para todo pedido + retomar o que pegou e não terminou",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797791581.302439,
@@ -44,17 +46,17 @@
    "r": "parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta"
   }
  ],
- "leu": 1797791516.5879323,
+ "leu": 1797791730.7640674,
  "bateria": {
-  "C": 197058,
+  "C": 201270,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 96292,
-  "E": 2934,
-  "N": 94.3,
+  "G": 108814,
+  "E": 3145,
+  "N": 88.0,
   "F": 5,
-  "passos": 67,
+  "passos": 71,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -63,6 +65,6 @@
    8,
    10
   ],
-  "em": 1797791581.3198853
+  "em": 1797791733.2792666
  }
 }
