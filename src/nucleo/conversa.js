@@ -84,11 +84,11 @@
       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
       '<form class="tvCx"><div class="cvJunto"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div>' +
       '<div class="cvFotoCx" hidden><img class="cvMini" alt=""><span class="cvFotoTx"><b>Foto</b><small></small></span><button type="button" class="cvFotoX" aria-label="Não mandar esta foto">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
+      '<textarea rows="1" maxlength="500" enterkeyhint="enter" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></textarea>' +
       (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
     var api = { el: c, msgs: [], nAnt: 0 };
-    var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
+    var inp = c.querySelector('textarea'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
     try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
     // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
     api.abre = function (sim, ja) {   // ja = já saiu da tela (o dedo levou a janela embora): fecha sem o encolher
@@ -330,6 +330,12 @@
       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
     });
     inp.addEventListener('input', function () { api.botao(); });
+    // A CAIXA DE ESCREVER TEM VÁRIAS LINHAS (dono 20/12: "como por exemplo / desta forma — e eu não consigo fazer isso no app"): ela cresce com o
+    // texto (o estilo: field-sizing) até 5 linhas e a lista sobe junto — a altura dela é medida UMA vez aqui (--cvCampo) e quem reserva o
+    // espaço embaixo da lista a lê. No celular o Enter do teclado é linha nova (envia o botão redondo); no teclado de mesa, Enter envia e
+    // Shift+Enter é linha nova (como era o Enter até aqui).
+    if (window.ResizeObserver) new ResizeObserver(function () { c.style.setProperty('--cvCampo', inp.offsetHeight + 'px'); }).observe(inp);
+    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && window.matchMedia && matchMedia('(pointer:fine)').matches) { ev.preventDefault(); c.querySelector('form').requestSubmit(); } });
     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio

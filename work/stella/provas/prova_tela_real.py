@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     pg.locator('.lfTopo button').first.click(); pg.wait_for_timeout(400)   # o dono dá a vez à APP também: ela entra quando a ESBOCO soltar
     fx = pg.evaluate("()=>{const a=document.getElementById('canalFaixa'),d=document.querySelector('#comodos iframe').contentWindow.document.getElementById('canalFaixa');return [a&&a.textContent,d&&d.textContent,a&&a.className,d&&d.className]}")
     prova('a réplica tem a faixa do canal, com o mesmo texto e a mesma cor da casa', fx[0] and fx[0] == fx[1] and fx[2] == fx[3], json.dumps(fx, ensure_ascii=False))
-    rb = pg.evaluate("""()=>{const q=d=>{const e=d.querySelector('.cvz .tvCx'),i=e&&e.querySelector('input');if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),i&&i.placeholder]};
+    rb = pg.evaluate("""()=>{const q=d=>{const e=d.querySelector('.cvz .tvCx'),i=e&&e.querySelector('textarea');if(!e)return null;const r=e.getBoundingClientRect();return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),i&&i.placeholder]};
       const f=document.querySelector('#comodos iframe');return {casa:q(document),rep:q(f.contentWindow.document),tam:[parseFloat(f.style.width),parseFloat(f.style.height)],tela:[innerWidth,innerHeight]}}""")
     prova('a réplica tem o tamanho inteiro da tela do dono e a barra da conversa no mesmo lugar', rb['rep'] and rb['rep'] == rb['casa'] and rb['tam'] == rb['tela'], json.dumps(rb, ensure_ascii=False))
     antes = pg.evaluate(COMODOS)
@@ -105,7 +105,7 @@ with sync_playwright() as pw:
         prova('%s = %s (a casa e o aparelho)' % (faz, 'o ponto' if alvo is PONTO else 'o depois'), r.get('ok') and pg.evaluate(CASA) == alvo and pg.evaluate(GUARDADO) == alvo, r.get('erro', '') or 'ok')
     # 4c. digita solta o campo ao terminar (o teclado do dono não fica chamado) · a aba numa tela sem a barra: o olho não vai ao canto
     rd = pg.evaluate(ORDEM, {'n': 30, 'faz': 'digita', 'campo': 'Chame pelo nome…', 'texto': 'oi', 'sessao': 'ESBOCO'})
-    prova('digita: escreve e solta o campo', rd.get('ok') and pg.evaluate("()=>{const i=document.querySelector('.cvz .tvCx input');const r=[i.value,document.activeElement===i];i.value='';return r}") == ['oi', False], json.dumps(rd))
+    prova('digita: escreve e solta o campo', rd.get('ok') and pg.evaluate("()=>{const i=document.querySelector('.cvz .tvCx textarea');const r=[i.value,document.activeElement===i];i.value='';return r}") == ['oi', False], json.dumps(rd))
     pg.evaluate(ORDEM, {'n': 31, 'faz': 'view', 'id': 'mesa', 'sessao': 'ESBOCO'}); pg.evaluate(ORDEM, {'n': 32, 'faz': 'aba', 'aba': 2, 'sessao': 'ESBOCO'}); pg.wait_for_timeout(700)
     oc = pg.evaluate("()=>{const e=document.querySelector('body > .tvOlho');return e?e.style.transform:''}")
     prova('aba numa tela sem a barra: a tela troca e o olho não vai ao canto (0,0)', pg.evaluate("()=>window.__LF.S.view") != 'mesa' and 'translate(0px' not in oc.replace(' ', ''), oc)
