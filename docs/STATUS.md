@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o poder de pedir uma prova da escola (a cabeça aprende a pedir o estudo ao PC + a ficha) | work/esbocos/stella-fala/ESBOCO.md |
 
 ## Fila
 

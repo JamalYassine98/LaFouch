@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o poder de pedir uma prova da escola (a cabeça aprende a pedir o estudo ao PC + a ficha)",
+ "arquivos": [
+  "work/esbocos/stella-fala/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797792845.1520672,
@@ -44,17 +46,17 @@
    "r": "as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes"
   }
  ],
- "leu": 1797792825.391793,
+ "leu": 1797793656.231041,
  "bateria": {
-  "C": 278722,
+  "C": 293085,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 504637,
-  "E": 7018,
-  "N": 39.4,
+  "G": 645866,
+  "E": 7736,
+  "N": 35.8,
   "F": 10,
-  "passos": 141,
+  "passos": 160,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +67,6 @@
    42,
    0
   ],
-  "em": 1797792845.175643
+  "em": 1797793656.9072754
  }
 }
