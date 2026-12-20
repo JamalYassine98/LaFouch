@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o ciclo: subiu porque a memória não tinha → a cabeça faz e propõe a ficha (com ou sem explicação)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797792845.1520672,
+   "r": "o ciclo: o pedido que sobe porque a memória não tinha avisa a cabeça, que faz e propõe a ficha. Só compilado — o dono testa"
+  },
   {
    "t": 1797792150.3607147,
    "r": "espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa"
@@ -41,23 +42,19 @@
   {
    "t": 1797788487.2424715,
    "r": "as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes"
-  },
-  {
-   "t": 1797787679.1805077,
-   "r": "a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram"
   }
  ],
  "leu": 1797792825.391793,
  "bateria": {
-  "C": 275169,
+  "C": 278722,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 476685,
-  "E": 6840,
-  "N": 40.5,
+  "G": 504637,
+  "E": 7018,
+  "N": 39.4,
   "F": 10,
-  "passos": 137,
+  "passos": 141,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +65,6 @@
    42,
    0
   ],
-  "em": 1797792826.1893876
+  "em": 1797792845.175643
  }
 }
