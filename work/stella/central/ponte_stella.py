@@ -723,8 +723,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     fica_na_escada = not stella and bool(olho_ or pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca,
-                           mesa=casa.mesa() if 'com' in d and not d.get('chamou') and not ordem and not fica_na_escada else None)
+    na_mesa = casa.mesa() if 'com' in d and not d.get('chamou') and not ordem and not fica_na_escada else None   # o dono NÃO chamou ninguém: a mesa ouve — o assunto diz quem responde e quem tem vontade pode entrar
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca, mesa=na_mesa)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
@@ -742,7 +742,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # "Todos, …", ou quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
     mais = []
     try:
-        outros = [v for v in ordem if v != eu] if ordem else vigia.com_vontade(eu, casa.mesa(), vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v)) if 'com' in d and not d.get('chamou') and not fica_na_escada and r.get('degrau') == 'Memória' and not ch else []
+        outros = [v for v in ordem if v != eu] if ordem else vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v)) if na_mesa and r.get('degrau') == 'Memória' and not ch else []
         for v in outros:
             t_ = vigia.tambem(v, texto, em, lugar, CX, log)
             if t_: mais.append(_fala_de(v, t_))
