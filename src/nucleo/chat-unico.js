@@ -29,7 +29,7 @@
     var n = chatSemAcento(t), virgula = n.indexOf(','), R = [], SS = [];
     var um = function (p) {
       if (CHAT_ROBOS.indexOf(p) >= 0) { if (R.indexOf(p) < 0) R.push(p); return true; }
-      if (p === 'stella') { if (R.indexOf('stella') < 0) R.push('stella'); return true; }   // a Stella responde por ela mesma (esboço 20/12; até aqui falava pela boca do Argus)
+      if (p === 'stella') { if (R.indexOf('argus') < 0) R.push('argus'); return true; }   // a Stella fala pela boca do Argus (o gerente da mesa) — ela responder por ela mesma (esboço aprovado 20/12) espera o PC ligá-la PELO CIRCUITO (dono 20/12: "esse atalho nem devia existir")
       var N = chatSessoes(); if (Object.prototype.hasOwnProperty.call(N, p)) { if (SS.indexOf(N[p]) < 0) SS.push(N[p]); return true; }
       return false;
     };

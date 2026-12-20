@@ -1,7 +1,7 @@
 {
- "nome": "5.86.51",
+ "nome": "5.86.52",
  "notas": [
-  "Conversa: chamar \"Stella, …\" agora fala com a Stella (antes ia ao Argus). O balão dela pode trazer o cartão de uma aula, para ler e aprovar."
+  "Conversa: \"Stella, …\" volta a ser atendido pelo Argus, pelo circuito (a memória primeiro), até a Stella ser ligada do jeito certo."
  ],
- "build": 747
+ "build": 748
 }
