@@ -1,7 +1,7 @@
 {
- "nome": "5.86.56",
+ "nome": "5.86.57",
  "notas": [
-  "Conversa: a espera da resposta do PC agora é por aviso, sem relógio — o PC desligado é avisado na hora, a mensagem fica guardada e nada se perde quando ele religa."
+  "Conversa: sem nome, a mensagem vai para quem estava falando com você hoje — inclusive a Stella (antes caía sempre no Argus). Ninguém falando: a Stella atende."
  ],
- "build": 752
+ "build": 753
 }
