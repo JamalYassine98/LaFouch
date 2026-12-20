@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | a regra do Storage da imagem da Stella: só criar (ninguém troca nem apaga) e os testes da nuvem no retrato novo | tools/regras-teste.py, functions/teste-regras-teste.js, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -412,6 +411,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 14:27 — TRACO: a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram
 - 20/12 14:20 — TRACO: parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta
 - 20/12 14:16 — TRACO: as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono
 - 20/12 14:13 — TRACO: parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono
@@ -421,7 +421,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 13:53 — TRACO: guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)
 - 20/12 13:44 — TRACO: o registro do PC passa a dizer quem respondeu (Stella ou Argus)
 - 20/12 13:27 — TRACO: a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa
-- 20/12 13:19 — TRACO: o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

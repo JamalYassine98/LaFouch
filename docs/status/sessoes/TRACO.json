@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a regra do Storage da imagem da Stella: só criar (ninguém troca nem apaga) e os testes da nuvem no retrato novo",
- "arquivos": [
-  "tools/regras-teste.py",
-  "functions/teste-regras-teste.js",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797787679.1805077,
+   "r": "a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram"
+  },
   {
    "t": 1797787200.448431,
    "r": "parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta"
@@ -42,23 +42,19 @@
   {
    "t": 1797784020.1999667,
    "r": "a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa"
-  },
-  {
-   "t": 1797783560.7551105,
-   "r": "o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito"
   }
  ],
  "leu": 1797787087.5896988,
  "bateria": {
-  "C": 715711,
+  "C": 718817,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5746141,
-  "E": 25492,
-  "N": 22.0,
+  "G": 5797435,
+  "E": 25647,
+  "N": 21.8,
   "F": 5,
-  "passos": 448,
+  "passos": 450,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,8 +77,9 @@
    6,
    0,
    1,
-   4
+   4,
+   1
   ],
-  "em": 1797787494.4665897
+  "em": 1797787679.2646117
  }
 }
