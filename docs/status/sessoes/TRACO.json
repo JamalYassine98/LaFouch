@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "tirar o 'chamar um olho pelo nome' do chat (item 1 do levantamento; dono: Sim) — app e PC; a porta da Mesa ('vem na minha tela') fica",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797800208.649581,
+   "r": "o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa"
+  },
   {
    "t": 1797799204.217554,
    "r": "levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797793701.4144464,
    "r": "esboço H (stella-fala): o poder de refazer uma prova da escola — esperando o dono"
-  },
-  {
-   "t": 1797792845.1520672,
-   "r": "o ciclo: o pedido que sobe porque a memória não tinha avisa a cabeça, que faz e propõe a ficha. Só compilado — o dono testa"
   }
  ],
  "leu": 1797800078.0524662,
  "bateria": {
-  "C": 539689,
+  "C": 561129,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 3549322,
-  "E": 20066,
-  "N": 13.8,
+  "G": 3818386,
+  "E": 21138,
+  "N": 13.1,
   "F": 12,
-  "passos": 371,
+  "passos": 384,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +72,9 @@
    6,
    43,
    20,
-   4
+   4,
+   13
   ],
-  "em": 1797800110.214682
+  "em": 1797800208.6956089
  }
 }
