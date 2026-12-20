@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a aula nova de montar frase entra (as duas raízes do dono)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797777970.365255,
+   "r": "a aula 05 de montar frase entrou (as palavras podem não servir · a frase bem elaborada · simplificar) — nada rodado; o dono testa na conversa"
+  },
   {
    "t": 1797733052.5090873,
    "r": "o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa"
@@ -40,23 +42,19 @@
   {
    "t": 1797725452.7882285,
    "r": "fluxograma pequeno do estudo pela folha (só desenho)"
-  },
-  {
-   "t": 1797719636.6845717,
-   "r": "os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem"
   }
  ],
  "leu": 1797777895.1766245,
  "bateria": {
-  "C": 405485,
+  "C": 408441,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 903404,
-  "E": 9980,
-  "N": 56.1,
-  "F": 8,
-  "passos": 179,
+  "G": 953944,
+  "E": 10128,
+  "N": 55.3,
+  "F": 7,
+  "passos": 184,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -64,8 +62,9 @@
    0,
    14,
    11,
+   5,
    5
   ],
-  "em": 1797777942.3231997
+  "em": 1797777970.4168327
  }
 }
