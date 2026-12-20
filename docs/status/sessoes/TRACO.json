@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o que a memória não sabe responder ao dono sobe à cabeça também para o Argus (esboço G, dono: Sim)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797790915.3102608,
@@ -46,21 +48,21 @@
  ],
  "leu": 1797790873.3221304,
  "bateria": {
-  "C": 159301,
+  "C": 174089,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 9165,
-  "E": 1046,
-  "N": 264.4,
+  "G": 31637,
+  "E": 1786,
+  "N": 155.0,
   "F": 2,
-  "passos": 24,
+  "passos": 40,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    3,
    0
   ],
-  "em": 1797790915.3274362
+  "em": 1797791184.2617927
  }
 }

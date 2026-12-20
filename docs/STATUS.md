@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o que a memória não sabe responder ao dono sobe à cabeça também para o Argus (esboço G, dono: Sim) | work/stella/central/ponte_stella.py |
 
 ## Fila
 
