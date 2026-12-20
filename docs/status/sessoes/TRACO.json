@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o ciclo: o dono explica → sobe à cabeça com o fio → ela faz e PROPÕE a ficha do que aprendeu (o cartão) → ele aprova → a memória cresce",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797789938.524802,
@@ -46,15 +49,15 @@
  ],
  "leu": 1797790023.4504988,
  "bateria": {
-  "C": 776377,
+  "C": 780327,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 7661384,
-  "E": 28525,
-  "N": 19.6,
+  "G": 7833431,
+  "E": 28722,
+  "N": 19.5,
   "F": 5,
-  "passos": 519,
+  "passos": 525,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -84,6 +87,6 @@
    2,
    6
   ],
-  "em": 1797789938.6070826
+  "em": 1797790343.991344
  }
 }

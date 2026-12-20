@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o ciclo: o dono explica → sobe à cabeça com o fio → ela faz e PROPÕE a ficha do que aprendeu (o cartão) → ele aprova → a memória cresce | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
