@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma da folha: sai a seta 'entra na hora' do dono (dono: 'até mesmo eu cometo erros') — o que ele ensina também passa pela folha",
- "arquivos": [
-  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797725999.5678523,
+   "r": "fluxograma da folha: a seta 'entra na hora' do dono saiu (só desenho)"
+  },
   {
    "t": 1797725851.803317,
    "r": "o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)"
@@ -40,23 +42,19 @@
   {
    "t": 1797716205.6843204,
    "r": "esboço stella-fala: a proposta do dono e o rascunho do livro da escola (só documentos; esperando o dono ler)"
-  },
-  {
-   "t": 1797710363.2409306,
-   "r": "a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24"
   }
  ],
  "leu": 1797725975.343486,
  "bateria": {
-  "C": 771962,
+  "C": 776352,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 7153860,
-  "E": 28389,
-  "N": 41.9,
+  "G": 7296576,
+  "E": 28609,
+  "N": 41.6,
   "F": 7,
-  "passos": 579,
+  "passos": 584,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,8 +78,9 @@
    0,
    8,
    3,
-   8
+   8,
+   4
   ],
-  "em": 1797725975.9619634
+  "em": 1797725999.6960676
  }
 }
