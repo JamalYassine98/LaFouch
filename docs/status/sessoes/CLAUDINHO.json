@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "análise (só leitura): a conferência das telas que JÁ existe — o olho do Argus, as ferramentas e a câmera do dono",
+ "arquivos": [
+  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
+ ],
  "ultimas": [
   {
    "t": 1797800901.1004922,
@@ -45,15 +47,15 @@
   }
  ],
  "bateria": {
-  "C": 603912,
+  "C": 615040,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4593107,
-  "E": 23277,
-  "N": 11.9,
+  "G": 4782276,
+  "E": 23833,
+  "N": 11.6,
   "F": 10,
-  "passos": 419,
+  "passos": 427,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,6 +80,6 @@
    0,
    0
   ],
-  "em": 1797800901.1549184
+  "em": 1797801215.136477
  }
 }

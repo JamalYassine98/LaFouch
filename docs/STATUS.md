@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | análise (só leitura): a conferência das telas que JÁ existe — o olho do Argus, as ferramentas e a câmera do dono | work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md |
 
 ## Fila
 
