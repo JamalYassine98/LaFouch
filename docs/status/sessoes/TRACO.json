@@ -1,7 +1,15 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade (da ficha de personalidade) e 'Todos' — PC, regra de teste e app",
+ "arquivos": [
+  "work/stella/casa.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "firestore.rules"
+ ],
  "ultimas": [
   {
    "t": 1797796745.1710482,
@@ -44,17 +52,17 @@
    "r": "no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa"
   }
  ],
- "leu": 1797796682.456311,
+ "leu": 1797797028.406736,
  "bateria": {
-  "C": 393974,
+  "C": 402891,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1698801,
-  "E": 12780,
-  "N": 21.7,
+  "G": 1816729,
+  "E": 13226,
+  "N": 20.9,
   "F": 9,
-  "passos": 261,
+  "passos": 270,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -71,6 +79,6 @@
    4,
    6
   ],
-  "em": 1797796745.2054071
+  "em": 1797797030.7407484
  }
 }

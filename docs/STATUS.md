@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade (da ficha de personalidade) e 'Todos' — PC, regra de teste e app | work/stella/casa.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/cerebro/intelecto/maior.py, firestore.rules |
 
 ## Fila
 
