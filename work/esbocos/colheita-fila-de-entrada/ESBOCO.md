@@ -450,3 +450,18 @@ ganhando blocos (a memória, onde estou, o status das sessões, a foto, os casos
 da própria pergunta e o dicionário do conferidor (`fontes = {tela, conversa, mensagem, ficha, consulta}`) ficaram com os 5 de 07/12. Dispara
 menos hoje só porque o motor responde menos (17–18/12: 5 de 49 casos). Outros que usam: prova_pensa_confere e prova_ferramentas (a fonte "consulta").
 **A fazer (esboço antes de mexer):** o conserto dos sinais "estranho" e "repetiu"; reler as 14 regras do Estuda que valem.
+
+## O FLUXOGRAMA AJUSTADO AO CÓDIGO DE 19/12 À NOITE, COM OS PEDIDOS DO DONO (dono: "pegue o fluxograma original, quero que ajuste para o código atual, e com os ajustes solicitados")
+O desenho é o mesmo (`fluxograma.mmd` / `.png`; o de antes está em `work/obsoletos/colheita-fluxograma-ate-19-12-noite/`). O que mudou nele:
+- **As cores dizem o estado de hoje:** verde = existe e funciona · azul = existe, mas nada o chama sozinho · laranja = falta · roxo = pedido
+  novo do dono (19/12), a fazer · vermelho = sai.
+- **O que passou de "falta" para "existe" (azul: parado):** o professor ler (`estudo.leu`), a escola para REGRA (`escola/entrada.py`: o ensaio,
+  a prova do novo, a prova de tudo), o "passou?", o entrar pela bibliotecária (as 4 regras) e o "não entra: volta à folha".
+- **O que continua faltando:** a limpeza automática · o disparo aos 100 · a prova de FRASE e de escolha de ficha.
+- **O que ainda entra direto (vermelho):** a colheita, os livros e a dúvida respondida na conversa. A lição do Estuda já espera na folha.
+- **Os números de hoje (medidos no PC, só leitura):** a folha com 0 linhas; 106 coisas esperando o Estuda, que está pausado.
+- **Os dois pedidos novos (roxo):** A STELLA NA CONVERSA (o dono orienta a escola: o material, a lógica, a pedagogia, a didática; ela conhece a
+  escola pelo livro da escola — `work/esbocos/stella-fala/`) e O BOTÃO DA CENTRAL (aprovado: iniciar · pausar · cancelar o estudo —
+  `work/esbocos/stella-controles/`), que é um segundo jeito de chamar o professor, além das 100 linhas.
+- **A conversa, no fim:** o Intelecto, um só (lê sabendo quem fala, duvida sozinho, monta com palavras).
+

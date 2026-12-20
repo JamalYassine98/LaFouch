@@ -1,47 +1,53 @@
 flowchart TD
   classDef dono fill:#3a2a12,stroke:#d4a843,color:#f4f1e8,stroke-width:2px
   classDef porta fill:#1b232e,stroke:#8fa0b6,color:#f4f1e8
-  classDef folha fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
+  classDef folha fill:#12331f,stroke:#5fdc7a,color:#f4f1e8,stroke-width:3px
   classDef mem fill:#12331f,stroke:#5fdc7a,color:#f4f1e8,stroke-width:3px
   classDef feito fill:#12331f,stroke:#5fdc7a,color:#f4f1e8
-  classDef escola fill:#2b2410,stroke:#f0c040,color:#f4f1e8,stroke-width:3px
+  classDef parado fill:#10202a,stroke:#3fd0e6,color:#f4f1e8,stroke-width:2px
   classDef falta fill:#10202a,stroke:#ff8a65,color:#f4f1e8,stroke-dasharray:6 4
+  classDef novo fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
   classDef sai fill:#2e1414,stroke:#ff5c5c,color:#f4f1e8,stroke-dasharray:3 3
 
-  LEG["<b>COMO LER</b><br/>verde = já existe no código<br/>laranja tracejado = falta fazer<br/>vermelho = sai"]:::porta
+  LEG["<b>COMO LER</b> (ajustado ao código de 19/12 à noite)<br/>verde = existe e funciona<br/>azul = existe, mas nada o chama sozinho<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
 
   D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
+  ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/><i>hoje: a ficha dela e o livro estão no papel</i>"]:::novo
   S["<b>AS SESSÕES</b><br/>a colheita em quantidade<br/>os livros"]:::porta
-  E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12)<br/>a dúvida que ela mesma respondeu"]:::porta
+  E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12;<br/>106 coisas esperam por ele)<br/>a dúvida que um motor respondeu"]:::porta
   C["<b>O CLIENTE</b> (o site, no futuro)<br/>só o jeito de perguntar"]:::porta
 
   K{{"<b>O CARIMBO</b><br/>cada coisa diz de quem veio"}}:::feito
 
-  HOJE["<b>HOJE</b>: entram direto na memória<br/>e cada lição do Estuda roda<br/>a prova inteira 2 vezes<br/>(era o gasto do plano)"]:::sai
+  HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>a colheita · os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
 
-  F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo"]]:::folha
+  F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo<br/><i>hoje: só o Estuda escreve nela — 0 linhas</i>"]]:::folha
 
   R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai · spam para<br/>fato inventado não entra"]:::falta
   N{"<b>encheu?</b><br/>100 linhas"}:::falta
-  P["<b>O PROFESSOR</b> (Claude)<br/>o PC chama sozinho<br/>lê tudo de uma vez"]:::falta
+  BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>falta: as regras da nuvem e o lado do PC</i>"]:::novo
+  P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/><i>hoje: a leitura existe, ninguém a chama</i>"]:::parado
 
   subgraph ESC["A ESCOLA — UMA SÓ"]
     direction TB
-    E1["<b>1 · O ENSAIO</b><br/>uma cópia da memória + o novo<br/>(a de verdade não é tocada)"]:::falta
-    E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?"]:::falta
-    E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/>piorou em algo?"]:::falta
+    E1["<b>1 · O ENSAIO</b><br/>uma cópia da memória + o novo<br/>(a de verdade não é tocada)<br/><i>existe para REGRA</i>"]:::parado
+    E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?<br/><i>existe para REGRA</i>"]:::parado
+    E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/><i>existe para REGRA</i>"]:::parado
+    EF["<b>PARA FRASE E ESCOLHA DE FICHA</b><br/>ainda não há prova:<br/>ficam na folha sem caminho"]:::falta
     E1 --> E2 --> E3
   end
 
-  Q{"<b>passou?</b>"}:::falta
-  X["<b>ENTRA NA MEMÓRIA</b><br/>por um lugar só<br/>e a folha fica limpa"]:::falta
-  V["<b>não entra</b><br/>volta ao professor<br/>com o que ela errou"]:::falta
-  J["não serve: sai"]:::falta
+  Q{"<b>passou?</b>"}:::parado
+  X["<b>ENTRA NA MEMÓRIA</b><br/>por um lugar só: a bibliotecária<br/>(as 4 regras) · a folha fica limpa<br/><i>montado 19/12, nunca visto funcionando</i>"]:::parado
+  V["<b>não entra</b><br/>volta à folha com o que ela errou<br/>para o professor"]:::parado
+  J["não serve: sai"]:::parado
 
   M[("<b>A MEMÓRIA</b><br/>a única fonte")]:::mem
-  U1["<b>A CONVERSA</b><br/>cada um só recebe<br/>o que é para ele"]:::feito
+  U1["<b>A CONVERSA</b><br/>o Intelecto, um só: lê sabendo quem fala,<br/>duvida sozinho e monta com palavras"]:::feito
 
   D ==>|"entra NA HORA"| M
+  D -.->|"conversa"| ST
+  ST -.->|"as orientações<br/>(falta o lugar onde<br/>o professor as lê)"| P
   S --> K
   E --> K
   C -.-> K
@@ -50,6 +56,8 @@ flowchart TD
   F --> R --> N
   N -->|"ainda não"| F
   N -->|"sim"| P
+  D -.->|"toca"| BT
+  BT -.->|"inicia quando ELE quiser"| P
   P -->|"serve"| E1
   P -.-> J
   E3 --> Q

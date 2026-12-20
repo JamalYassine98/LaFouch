@@ -1,0 +1,60 @@
+flowchart TD
+  classDef dono fill:#3a2a12,stroke:#d4a843,color:#f4f1e8,stroke-width:2px
+  classDef porta fill:#1b232e,stroke:#8fa0b6,color:#f4f1e8
+  classDef folha fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
+  classDef mem fill:#12331f,stroke:#5fdc7a,color:#f4f1e8,stroke-width:3px
+  classDef feito fill:#12331f,stroke:#5fdc7a,color:#f4f1e8
+  classDef escola fill:#2b2410,stroke:#f0c040,color:#f4f1e8,stroke-width:3px
+  classDef falta fill:#10202a,stroke:#ff8a65,color:#f4f1e8,stroke-dasharray:6 4
+  classDef sai fill:#2e1414,stroke:#ff5c5c,color:#f4f1e8,stroke-dasharray:3 3
+
+  LEG["<b>COMO LER</b><br/>verde = já existe no código<br/>laranja tracejado = falta fazer<br/>vermelho = sai"]:::porta
+
+  D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
+  S["<b>AS SESSÕES</b><br/>a colheita em quantidade<br/>os livros"]:::porta
+  E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12)<br/>a dúvida que ela mesma respondeu"]:::porta
+  C["<b>O CLIENTE</b> (o site, no futuro)<br/>só o jeito de perguntar"]:::porta
+
+  K{{"<b>O CARIMBO</b><br/>cada coisa diz de quem veio"}}:::feito
+
+  HOJE["<b>HOJE</b>: entram direto na memória<br/>e cada lição do Estuda roda<br/>a prova inteira 2 vezes<br/>(era o gasto do plano)"]:::sai
+
+  F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo"]]:::folha
+
+  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai · spam para<br/>fato inventado não entra"]:::falta
+  N{"<b>encheu?</b><br/>100 linhas"}:::falta
+  P["<b>O PROFESSOR</b> (Claude)<br/>o PC chama sozinho<br/>lê tudo de uma vez"]:::falta
+
+  subgraph ESC["A ESCOLA — UMA SÓ"]
+    direction TB
+    E1["<b>1 · O ENSAIO</b><br/>uma cópia da memória + o novo<br/>(a de verdade não é tocada)"]:::falta
+    E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?"]:::falta
+    E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/>piorou em algo?"]:::falta
+    E1 --> E2 --> E3
+  end
+
+  Q{"<b>passou?</b>"}:::falta
+  X["<b>ENTRA NA MEMÓRIA</b><br/>por um lugar só<br/>e a folha fica limpa"]:::falta
+  V["<b>não entra</b><br/>volta ao professor<br/>com o que ela errou"]:::falta
+  J["não serve: sai"]:::falta
+
+  M[("<b>A MEMÓRIA</b><br/>a única fonte")]:::mem
+  U1["<b>A CONVERSA</b><br/>cada um só recebe<br/>o que é para ele"]:::feito
+
+  D ==>|"entra NA HORA"| M
+  S --> K
+  E --> K
+  C -.-> K
+  K -.->|"hoje"| HOJE
+  K --> F
+  F --> R --> N
+  N -->|"ainda não"| F
+  N -->|"sim"| P
+  P -->|"serve"| E1
+  P -.-> J
+  E3 --> Q
+  Q -->|"sim"| X
+  Q -.->|"não"| V
+  X --> M
+  M ==>|"as aulas e as provas<br/>saem da memória (feito 18/12)"| E3
+  M --> U1
