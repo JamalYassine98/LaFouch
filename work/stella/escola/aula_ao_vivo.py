@@ -61,18 +61,26 @@ def _grava(valor):
     _poe(LUGAR, valor)
 
 
-def boletim(pasta=None, aulas=None):
-    """a última nota de cada matéria → [{n, v}]: de cada AULA que a matéria tem hoje (escola/intelecto/base/<matéria>/NN-*.json), a prova mais
-    nova que ela fez (50 perguntas ou mais; o arquivo do resultado em `pasta`: os candidatos da escola do PC); a nota da matéria é a média das
-    aulas dela. Matéria sem prova feita não entra. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras, pelo nome."""
-    pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto'); aulas = aulas or casa.escola('intelecto', 'base'); N = {}
-    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):   # da mais nova para a mais velha: a primeira de cada aula vale
+def provas(pasta=None):
+    """as PROVAS DE AULA FEITAS, da mais nova para a mais velha → (a matéria, o arquivo da aula, a nota, o caminho do resultado): só as de 50
+    perguntas ou mais (o arquivo do resultado em `pasta`: os candidatos da escola do PC). Um lugar só: o boletim e a nota da prova pedida pela
+    conversa (central/estuda.nota) leem por aqui."""
+    pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto')
+    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):
         try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
         except OSError: continue
         d = {k: (re.search(r'"%s": ("[^"]*"|[\d.]+)' % re.escape(k), c) or [None, 'null'])[1] for k in ('materia', 'arquivo', 'perguntas', 'tudo_certo_%')}
         try: d = {k: json.loads(v) for k, v in d.items()}
         except ValueError: continue
-        if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: N.setdefault((d['materia'], d['arquivo']), d['tudo_certo_%'])
+        if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: yield d['materia'], d['arquivo'], d['tudo_certo_%'], a
+
+
+def boletim(pasta=None, aulas=None):
+    """a última nota de cada matéria → [{n, v}]: de cada AULA que a matéria tem hoje (escola/intelecto/base/<matéria>/NN-*.json), a prova mais
+    nova que ela fez (50 perguntas ou mais; o arquivo do resultado em `pasta`: os candidatos da escola do PC); a nota da matéria é a média das
+    aulas dela. Matéria sem prova feita não entra. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras, pelo nome."""
+    aulas = aulas or casa.escola('intelecto', 'base'); N = {}
+    for m, arq, nota_, _ in provas(pasta): N.setdefault((m, arq), nota_)   # da mais nova para a mais velha: a primeira de cada aula vale
     B = []
     for d in sorted(x for x in glob.glob(os.path.join(aulas, '*')) if os.path.isdir(x)):
         m = os.path.basename(d); v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(d, '*.json'))) if (m, os.path.basename(x)) in N]

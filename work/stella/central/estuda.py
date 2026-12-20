@@ -230,6 +230,60 @@ def pede(CX, dados, pid=None):
     return pid
 
 
+# A PROVA DA ESCOLA PELA CONVERSA (dono 20/12: "eu posso pedir isso a ela agora?" — o boletim era de 15–17/12 e ele não sabia se ainda valia;
+# work/esbocos/stella-fala/ESBOCO.md §H): a cabeça (a Stella, o Argus, quem nascer) PEDE a prova de uma aula à escola e lê a nota — pelo que já
+# existe: o pedido "estuda" (acima: a placa, um por vez, ao vivo na Central, o boletim no fim) e a prova da aula (escola/treina.py aula … super N:
+# perguntas novas, gabarito certo por construção). Na linha de comando: estuda.py notas · prova <matéria> <NN> · nota <id>.
+def _aula_de(materia, nn):
+    A = sorted(glob.glob(casa.escola('intelecto', 'base', str(materia), '%s-*.json' % str(nn).zfill(2))))
+    if not A: raise ValueError('não há a aula %s de "%s". As matérias e as aulas: %s' % (nn, materia, ' · '.join('%s (%s)' % (os.path.basename(d), ', '.join(sorted(os.path.basename(x)[:2] for x in glob.glob(os.path.join(d, '*.json'))))) for d in sorted(glob.glob(casa.escola('intelecto', 'base', '*'))) if os.path.isdir(d))))
+    return A[0]
+
+
+def notas():
+    """a última nota de cada AULA (o boletim mostra a média da matéria) → [{materia, aula, nota, em}]; a aula sem prova feita vem com nota None."""
+    sys.path.insert(0, casa.escola()); import aula_ao_vivo
+    N = {}
+    for m, arq, v, cam in aula_ao_vivo.provas(): N.setdefault((m, arq), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
+    return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), os.path.basename(x)), (None, None))[0],
+             'em': N.get((os.path.basename(os.path.dirname(x)), os.path.basename(x)), (None, None))[1]} for x in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')))]
+
+
+def prova(materia, nn, n=100, quem='a cabeça (conversa)', CX=None):
+    """pede à escola a prova da aula NN da matéria (n perguntas novas). Devolve o id do pedido — a nota: nota(id)."""
+    arq = _aula_de(materia, nn); raiz = casa.raiz()
+    subprocess.run(['git', '-C', raiz, 'fetch', '-q', 'origin'], capture_output=True)
+    commit = subprocess.run(['git', '-C', raiz, 'rev-parse', 'origin/main'], capture_output=True, text=True).stdout.strip()
+    return pede(CX or casa.pc_central(), {'commit': commit, 'materia': 'intelecto', 'script': 'work/stella/escola/treina.py', 'args': ['aula', str(materia), os.path.basename(arq)[:2], 'super', str(int(n))],
+                                         'nome': 'a prova de %s, aula %s' % (materia, os.path.basename(arq)[:2]), 'faz': 'prova', 'quem': quem, 'porque': 'o dono pediu refazer a prova (a nota do boletim ainda vale?)'},
+                'prova-%s-%s-%s' % (materia, os.path.basename(arq)[:2], time.strftime('%m%d-%H%M%S')))
+
+
+def nota(pid, CX=None, espera=100):
+    """a prova pedida: espera até `espera` s por ela e devolve {estado, motivo?} — e, pronta: a nota, as perguntas, a nota de ANTES (a prova
+    anterior da mesma aula) e onde ela mais errou (os 3 piores moldes) e as dúvidas que declarou (até 3)."""
+    CX = CX or casa.pc_central(); m = re.fullmatch(r'prova-(.+)-(\d\d)-\d{4}-\d{6}', str(pid))
+    if not m: raise ValueError('"%s" não é o id de uma prova pedida (estuda.py prova …)' % pid)
+    fim = time.time() + espera; info = {}
+    while True:
+        try: info = json.load(open(_arq(CX, pid, '.json'), encoding='utf-8'))
+        except (OSError, ValueError): info = {'estado': 'na caixa', 'motivo': 'o plantão ainda não pegou o pedido'}
+        if info.get('estado') in ESTADOS_FIM or time.time() >= fim: break
+        time.sleep(5)
+    r = {k: info.get(k) for k in ('estado', 'motivo') if info.get(k)}
+    if info.get('estado') != 'pronto': return r
+    sys.path.insert(0, casa.escola()); import aula_ao_vivo
+    arq = os.path.basename(_aula_de(m.group(1), m.group(2)))
+    P = [(v, cam) for mt, a, v, cam in aula_ao_vivo.provas() if (mt, a) == (m.group(1), arq)]
+    try: desde = time.mktime(time.strptime(str(info.get('comeco')), '%Y-%m-%d %H:%M:%S'))
+    except ValueError: desde = 0
+    if not P or os.path.getmtime(P[0][1]) < desde: return dict(r, motivo='a prova terminou mas não achei o resultado dela (veja %s)' % _arq(CX, pid, '.log'))   # o resultado mais novo é de ANTES desta prova: ela não gravou a nota
+    res = json.load(open(P[0][1], encoding='utf-8'))
+    pior = sorted(((int(x.split('/')[0]) / max(1, int(x.split('/')[1])), k, x) for k, x in (res.get('por_molde_%') or {}).items()))[:3]
+    return dict(r, materia=m.group(1), aula=m.group(2), nota=res.get('tudo_certo_%'), perguntas=res.get('perguntas'), antes=P[1][0] if len(P) > 1 else None,
+                onde_mais_errou=['%s: %s certas' % (k, x) for f, k, x in pior if f < 1], duvidas=[d for d in (res.get('duvidas') or [])[:3]])
+
+
 CONTROLE = {'inicia': 'estudando', 'continua': 'estudando', 'pausa': 'pausado', 'cancela': 'parado'}   # o que o dono toca nos Controles da Stella → o estado do estudo da folha
 
 
@@ -255,3 +309,13 @@ def arruma(CX, pasta=COPIAS):
         except Exception: continue
         if v.get('estado') == 'rodando' and v.get('id') not in _RODANDO:
             v.update({'estado': 'erro', 'motivo': 'o plantão religou no meio do estudo', 'fim': _agora()}); _grava(CX, v['id'], v); conta_o_fim()
+
+
+if __name__ == '__main__':   # a prova da escola pela conversa (acima): estuda.py notas · prova <matéria> <NN> · nota <id>
+    a = sys.argv[1:]
+    try:
+        if a == ['notas']: print(json.dumps(notas(), ensure_ascii=False))
+        elif a[:1] == ['prova'] and len(a) == 3: print(prova(a[1], a[2]))
+        elif a[:1] == ['nota'] and len(a) == 2: print(json.dumps(nota(a[1]), ensure_ascii=False))
+        else: sys.exit('uso: estuda.py notas | prova <matéria> <NN> | nota <id>')
+    except ValueError as e: sys.exit(str(e))

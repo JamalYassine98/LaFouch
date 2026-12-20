@@ -138,7 +138,7 @@ sobra do atalho nem da trava antiga. ACHADO: no app, a espera "o PC terminou o p
 "Aprovar aula", v750) — ideia repetida, a juntar numa função só (mexe no app: esboço e publicação; esperando o dono). `estudo.tira_da_fila` e
 `aprende.tira_colhida` são ferramentas de limpeza usadas uma vez cada (ficam para a próxima limpeza, ou saem se o dono disser).
 
-## H. ESBOÇO — o poder de refazer uma prova da escola (dono 20/12: "eu posso pedir isso a ela agora?" · opção B) — esperando o dono
+## H. ESBOÇO — o poder de refazer uma prova da escola (dono 20/12: "eu posso pedir isso a ela agora?" · opção B · "Sim") — IMPLEMENTADO 20/12, só compilado
 **O defeito:** o boletim é de 15–17/12 (Contexto 01: 69 · Língua real: 74 · Situação 01: 79) e o dono não sabe se ainda vale. Pedir a ela pela
 conversa hoje sobe à cabeça, mas a cabeça não sabe como a escola roda uma prova — ia adivinhar.
 **O que já existe (não se inventa nada):** o pedido "estuda" (`central/estuda.py`: `pede` põe o pedido na caixa; o plantão roda na placa, um por
@@ -155,3 +155,6 @@ lenta; "Stella, para os estudos" para na hora. A prova de CONTEXTO usa a leitura
 **Não entra agora:** consertar a aula onde ela errou (o passo seguinte do "estudar os pontos fracos": ela lê os erros, propõe o conserto num
 cartão, o dono aprova, refaz a prova).
 **Não conferido:** se a prova roda com o código de hoje (o Intelecto um só, as aulas novas) — a primeira prova dirá.
+**Feito:** `escola/aula_ao_vivo.provas` (a leitura das provas feitas, um lugar só: o boletim e a nota leem por ela); `central/estuda.py` `notas` ·
+`prova` · `nota` (+ a linha de comando); o parágrafo A PROVA DA ESCOLA em `trabalho.instrucao`; a ficha na colheita (`todos/pedido-ao-robo.jsonl`).
+Conferido só: compila; `notas` lista as 23 aulas; matéria e id inválidos dão o motivo. Nenhuma prova foi pedida nem rodada.
