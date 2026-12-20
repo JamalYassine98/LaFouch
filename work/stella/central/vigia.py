@@ -386,7 +386,8 @@ def pedido_do_olho(ch, pergunta, lugar, junto=''):
     """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), num lugar só — a mesa (chama_olho) e o chat (a ponte):
     a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = a parte que o Argus lhe passou.
     junto = a foto do chat (o caminho do arquivo), que a sessão lê."""
-    if ch['sessao'] == casa.STELLA.upper(): return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s' % (pergunta, junto)   # a memória dela não tinha as palavras: a fala sobe à cabeça dela (trabalho._pedidos_txt diz "a Stella é você", com a ficha)
+    if ch['sessao'] == casa.STELLA.upper():   # ONDE O DONO ESTÁ vai junto (20/12, "ele não consegue pegar automaticamente?"): o fuso que o celular dele manda em cada fala (casa.fuso) — a cidade de referência da região; ele acompanha se o dono viajar
+        return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s%s' % (pergunta, junto, (' (Onde ele está, pelo celular: o fuso %s — use a cidade desse fuso quando o pedido depender do lugar, como o tempo, e DIGA qual cidade usou; se ele disser outra, vale a dele.)' % casa.fuso()) if casa.fuso() else '')   # a memória dela não tinha as palavras: a fala sobe à cabeça dela (trabalho._pedidos_txt diz "a Stella é você", com a ficha)
     if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', pergunta, junto)
     return OLHO_TAREFA % (ch['tarefa'], str(pergunta)[:300])
 
