@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "conversa de mesa, parte 1: para quem é — o app decide uma vez e diz ao PC (regra de teste + app + ponte)",
- "arquivos": [
-  "firestore.rules",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797796283.9573047,
+   "r": "conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa"
+  },
   {
    "t": 1797795131.1813836,
    "r": "esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono"
@@ -42,23 +42,19 @@
   {
    "t": 1797790520.6651564,
    "r": "o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)"
-  },
-  {
-   "t": 1797789938.524802,
-   "r": "o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono"
   }
  ],
  "leu": 1797795659.0997024,
  "bateria": {
-  "C": 347763,
+  "C": 361625,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1120700,
-  "E": 10470,
-  "N": 26.4,
-  "F": 9,
-  "passos": 211,
+  "G": 1351319,
+  "E": 11163,
+  "N": 24.8,
+  "F": 10,
+  "passos": 232,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +66,9 @@
    0,
    7,
    6,
-   3
+   3,
+   20
   ],
-  "em": 1797795705.866582
+  "em": 1797796283.9958205
  }
 }
