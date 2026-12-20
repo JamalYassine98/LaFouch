@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: a Stella na conversa prepara a aula, o dono ajusta e aprova (telas + fluxograma) | work/esbocos/stella-fala, work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 
@@ -411,6 +410,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 12:09 — TRACO: esboço das telas: a Stella prepara a aula na conversa (cartão + janela de aprovar) — espera o dono
 - 20/12 11:46 — TRACO: a aula 05 de montar frase entrou (as palavras podem não servir · a frase bem elaborada · simplificar) — nada rodado; o dono testa na conversa
 - 19/12 23:17 — TRACO: o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa
 - 19/12 22:59 — TRACO: as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular
@@ -420,7 +420,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 21:24 — TRACO: fluxograma da folha: saiu só o fio 'entra na hora' (só desenho)
 - 19/12 21:19 — TRACO: fluxograma da folha: a seta 'entra na hora' do dono saiu (só desenho)
 - 19/12 21:17 — TRACO: o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)
-- 19/12 21:10 — TRACO: fluxograma pequeno do estudo pela folha (só desenho)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

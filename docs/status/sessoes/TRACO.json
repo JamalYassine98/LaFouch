@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: a Stella na conversa prepara a aula, o dono ajusta e aprova (telas + fluxograma)",
- "arquivos": [
-  "work/esbocos/stella-fala",
-  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797779346.98778,
+   "r": "esboço das telas: a Stella prepara a aula na conversa (cartão + janela de aprovar) — espera o dono"
+  },
   {
    "t": 1797777970.365255,
    "r": "a aula 05 de montar frase entrou (as palavras podem não servir · a frase bem elaborada · simplificar) — nada rodado; o dono testa na conversa"
@@ -41,23 +42,19 @@
   {
    "t": 1797725851.803317,
    "r": "o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)"
-  },
-  {
-   "t": 1797725452.7882285,
-   "r": "fluxograma pequeno do estudo pela folha (só desenho)"
   }
  ],
  "leu": 1797779134.3430462,
  "bateria": {
-  "C": 443980,
+  "C": 459161,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 1378269,
-  "E": 11905,
-  "N": 47.1,
-  "F": 7,
-  "passos": 223,
+  "G": 1552383,
+  "E": 12664,
+  "N": 44.2,
+  "F": 8,
+  "passos": 237,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,8 +63,9 @@
    14,
    11,
    5,
-   5
+   5,
+   13
   ],
-  "em": 1797779213.8667488
+  "em": 1797779347.0311189
  }
 }
