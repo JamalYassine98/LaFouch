@@ -92,4 +92,11 @@ volta inteira e fica guardada no caderno dela, no mesmo momento (`fecha_pendente
 firestore.rules → firestore.stella.rules; FALTA PUBLICAR na casa da Stella — só o dono tem o login: `firebase deploy --config firebase.stella.json
 --project lafouch-stella --only firestore:rules`; até lá o caderno dela vive na cópia do PC, "por mandar"). App v749. NADA RODADO.
 Não feito: o caso do que subiu fica como "ninguém respondeu" (a resposta da cabeça não entra no caso); ela ainda não tem voz; partes B–E.
+**PARTE B FEITA (20/12; "Vamos continuar, depois vou testar tudo"):** (1) a memória sabe que "quero uma aula" é com a cabeça dela: a Stella tem o
+OFÍCIO dela na memória (`casa.oficios`), a 1ª ficha dela entrou pela colheita (`escola/intelecto/colheita/stella/pedido-a-ela.jsonl`, aprovada
+pelo dono) com `resolve: sessao`, e `vigia.atende` faz subir o que a ficha diz que é da sessão, depois do "recebido" (que aparece no balão como
+andamento). (2) a cabeça devolve a aula no bloco `AULA{…}` (`trabalho._pedidos_txt`) → `ponte_stella.aula_da_fala` guarda o rascunho no PC
+(`<caixa>/aulas/<id>.json`) e manda o cartão na resposta. (3) "Aprovar aula" no app → acao `controle` `{que: 'aula', faz: <id>}` (a regra da nuvem
+de teste) → `ponte_stella.aprova_aula`: entra pela entrada única da frase (`estudo.junta_colhido`), no lugar que a bibliotecária dá. App v750.
+NADA RODADO de ponta a ponta. A fazer: C (a web), D (a imagem na conversa), E (o navegador e o Flow), a previsão do tempo.
 

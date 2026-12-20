@@ -201,7 +201,7 @@ ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o
 # estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
 # diz o id; o andamento fica em resultados/<id>.json e .log
 ACOES_MAQUINA += ('estuda', 'para_estudos')
-ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'} ou {que: 'voz', faz: 'liga' | 'desliga'}
+ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'} ou {que: 'voz', faz: 'liga' | 'desliga'} ou {que: 'aula', faz: <o id do rascunho>} (aprovar a aula que a Stella preparou)
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
@@ -431,6 +431,7 @@ def atende(CX, doc, liga=None):
                 if os.path.exists(pausa_voz(CX)): os.remove(pausa_voz(CX))
             else: json.dump({'desde': int(time.time()), 'por': 'dono (Central)'}, open(pausa_voz(CX), 'w', encoding='utf-8'))
             return json.dumps({'voz': voz_ligada(CX)})
+        if d.get('que') == 'aula': return json.dumps(aprova_aula(CX, d.get('faz')), ensure_ascii=False)   # "Aprovar aula": o rascunho da Stella entra na memória
         if d.get('que') != 'estudo' or d.get('faz') not in estuda.CONTROLE: raise ValueError('controle fora do combinado: %s %s' % (d.get('que'), d.get('faz')))
         if d['faz'] == 'cancela':   # cancelar = parar e desfazer a leitura que ainda não entrou (pausar só para: continua de onde ficou)
             sys.path.insert(0, casa.memoria()); import estudo; estudo.desle()
@@ -794,6 +795,51 @@ def motor_livre():
     except Exception: return False
 
 
+AULAS = 'aulas'   # <caixa>/aulas/<id do pedido>.json: o rascunho da aula que a Stella preparou e o dono ainda vai ler (os Controles: aprovar)
+
+
+def aula_da_fala(txt, pid, CX):
+    """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
+    (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
+    PC como RASCUNHO (<caixa>/aulas/<id>.json) até o dono aprovar: é dali que ela entra na memória (atende 'controle' que 'aula'). O bloco
+    torto ou incompleto = não há cartão: a fala vai como veio."""
+    m = re.search(r'AULA\s*(\{.*\})', txt or '', re.S)
+    if not m: return txt, None
+    try: j = json.loads(m.group(1))
+    except ValueError: return txt, None
+    frases = lambda L, n, t: [' '.join(str(x).split())[:t] for x in (L if isinstance(L, list) else []) if isinstance(x, str) and x.strip()][:n]
+    a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
+         'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
+         'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
+         'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300)}
+    if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
+    nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
+    os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']]),
+              'jeitos': a['jeitos'], 'respostas': a['respostas']}
+    return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
+
+
+def aprova_aula(CX, pid):
+    """O DONO APROVOU A AULA no app (o botão "Aprovar aula"): o rascunho guardado entra na MEMÓRIA pela entrada única da frase
+    (estudo.junta_colhido → aprende.colhe: a situação vira a ficha, as respostas viram lições colhidas), no lugar que a bibliotecária dá
+    (guarda_frase: a estante pelas vizinhas) — é o fio "entra NA HORA" do fluxograma da escola: a palavra do dono, sem prova. → o resumo."""
+    if not re.fullmatch(r'[a-z0-9][a-z0-9-]{3,60}', str(pid or '')): raise ValueError('aula: id inválido')
+    arq = os.path.join(CX, AULAS, pid + '.json')
+    try: a = json.load(open(arq, encoding='utf-8'))
+    except (OSError, ValueError): raise ValueError('não achei o rascunho desta aula no PC')
+    if a.get('estado') == 'aprovada': return {'aula': 'aprovada', 'ja': True}
+    for p_ in (casa.memoria(), casa.cerebro()):
+        if p_ not in sys.path: sys.path.insert(0, p_)
+    import estudo, bibliotecaria, zlib
+    x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
+         'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
+         'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+    r = estudo.junta_colhido([bibliotecaria.guarda_frase(x)])
+    a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
+    return {'aula': 'aprovada', 'fichas': r.get('fichas'), 'licoes': r.get('licoes')}
+
+
 def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
     """a conversa que virou pedido ao PC: quando TODOS os olhos dela terminaram, a resposta vai ao app — a fala de cada sessão (o resumo
     dela) e, se mexeu em arquivos, "esperando a <SESSÃO> conferir" (o código só entra no projeto quando a sessão confere, regra 1b)."""
@@ -832,6 +878,14 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
         res = ({'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
                {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas})
+        if c.get('stella'):   # a aula que ela preparou vira o cartão (o rascunho fica guardado no PC até o dono aprovar)
+            try:
+                res['texto'], cartao = aula_da_fala(res['texto'], R[0][0]['id'], CX)
+                if cartao:
+                    res['aula'] = cartao
+                    while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
+                        (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
+            except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         if c.get('stella'):   # e o que ela disse fica no caderno dela, no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora)
             try: s_ = c['stella']; vigia._memoria(CX).lembra(casa.STELLA, s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a memória da Stella (segue): %s' % str(e)[:160])

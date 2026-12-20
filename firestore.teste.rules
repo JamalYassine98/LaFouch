@@ -141,7 +141,8 @@ service cloud.firestore {
         : p.acao == 'controle'  // os Controles da Stella na Central (dono 19/12): o estudo da folha e a geração das vozes, no PC do Argus
           ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['que', 'faz']) && p.dados.keys().hasAll(['que', 'faz'])
              && ((p.dados.que == 'estudo' && p.dados.faz in ['inicia', 'pausa', 'continua', 'cancela'])
-                 || (p.dados.que == 'voz' && p.dados.faz in ['liga', 'desliga'])))
+                 || (p.dados.que == 'voz' && p.dados.faz in ['liga', 'desliga'])
+                 || (p.dados.que == 'aula' && p.dados.faz is string && p.dados.faz.matches('^[a-z0-9][a-z0-9-]{3,60}$'))))   // aprovar a aula que a Stella preparou: o id do rascunho (20/12)
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
