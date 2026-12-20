@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: o que a memória não sabe responder ao dono sobe à cabeça (para o Argus, como já é para a Stella) | work/esbocos/stella-fala/ESBOCO.md |
 
 ## Fila
 

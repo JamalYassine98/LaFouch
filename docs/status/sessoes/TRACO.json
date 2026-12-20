@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: o que a memória não sabe responder ao dono sobe à cabeça (para o Argus, como já é para a Stella)",
+ "arquivos": [
+  "work/esbocos/stella-fala/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797790520.6651564,
@@ -44,22 +46,23 @@
    "r": "parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta"
   }
  ],
- "leu": 1797790023.4504988,
+ "leu": 1797790873.3221304,
  "bateria": {
-  "C": 138846,
+  "C": 159301,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 48,
-  "E": 24,
-  "N": 11652.3,
-  "F": 3,
-  "passos": 4,
+  "G": 9165,
+  "E": 1046,
+  "N": 264.4,
+  "F": 2,
+  "passos": 24,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   3
+   3,
+   0
   ],
-  "em": 1797790520.6754384
+  "em": 1797790912.5758767
  }
 }
