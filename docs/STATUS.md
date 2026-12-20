@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a regra 20b saiu do CLAUDE.md (dono: 'já está obsoleta, o Argus já possui essa ferramenta') | CLAUDE.md |
 
 ## Fila
 

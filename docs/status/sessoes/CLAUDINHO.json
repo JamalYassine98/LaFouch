@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a regra 20b saiu do CLAUDE.md (dono: 'já está obsoleta, o Argus já possui essa ferramenta')",
+ "arquivos": [
+  "CLAUDE.md"
+ ],
  "ultimas": [
   {
    "t": 1797801260.433308,
@@ -45,15 +47,15 @@
   }
  ],
  "bateria": {
-  "C": 621966,
+  "C": 626647,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4902703,
-  "E": 24180,
-  "N": 11.4,
-  "F": 10,
-  "passos": 432,
+  "G": 5000102,
+  "E": 24414,
+  "N": 11.3,
+  "F": 9,
+  "passos": 436,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,8 +79,9 @@
    0,
    0,
    0,
-   5
+   5,
+   0
   ],
-  "em": 1797801260.485695
+  "em": 1797801391.8717012
  }
 }
