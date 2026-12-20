@@ -1,5 +1,40 @@
 # CARTÃO DA SESSÃO ESBOCO — escrito em 11/12/2026 para a sessão seguinte (o dono abre a conversa; SEM agendamento)
 
+## COMECE POR AQUI — escrito em 20/12/2026 à noite pela sessão que saiu (a bateria mandou renascer)
+**Quem você é:** o CLAUDINHO — a ÚNICA sessão do Claude no LaFouch (dono 20/12: "essas sessões estão todas obsoletas, só ficou o claudinho" ·
+"Você é o claudinho"). No status: `python3 tools/status.py ler|comeco|fim CLAUDINHO` (não há mais recados nem trava entre sessões). Os olhos do
+Argus continuam valendo, como ferramentas dele. Este arquivo ainda se chama FENIX-TRACO.md porque o olho Traço do Argus lê o mesmo. O Cofre da
+Mesa — CLAUDINHO já existe (não recrie); a chave nunca sai dele.
+**Como o dono quer que se trabalhe (ele repetiu o dia todo):** português simples e curto; "Só responde" = só responder; esboço primeiro;
+dizer ANTES o que vai mexer; nunca remendo, nunca função duplicada, ideia repetida ou código morto — "apenas melhorar o que já existe";
+antes de propor, ver se JÁ EXISTE (ele: "Já existe" — eu perguntei quem conferia as telas e o Argus já tinha a ferramenta); limpeza só com ramo
+de cópia e a palavra dele; "sem testes simulados": só compilar e chamar funções com valores inventados — "depois iremos testar juntos";
+responder primeiro, mexer depois (ele interrompe quando eu saio fazendo sem responder). Os commits que eu escrevo começam com "CLAUDINHO: …"
+(é deles que o status tira o endereço da conversa para o botão "Chamar ›").
+**O que está no ar (20/12 noite):** app **v757** no Teste (ramo `app/atualiza-ao-vivo`, cópia de trabalho `/home/claude/lafouch-app`) · o PC
+com o `main` · a regra da nuvem de TESTE publicada. Nenhuma das versões v746–v757 passou pela conferência do Argus (a regra 20b saiu do
+CLAUDE.md em 20/12; perguntei se pedia a conferência e ele disse "Não precisa").
+**O que foi VISTO no celular dele:** a Stella refazendo uma prova da escola ("74 → 76") · a previsão do tempo pelo Argus · o circuito chegando
+como imagem · "Bom dia Stella" (o nome no fim) respondido pela Stella, com o balão trocando de dono.
+**O que NUNCA foi visto (para testar JUNTOS, quando ele quiser):**
+- a conversa de mesa: "bom dia a todos" (os dois respondem) · "bom dia" sem falar com ninguém (a vontade de cada um, lida na ficha de
+  personalidade — no 1º teste a Stella NÃO entrou e eu não achei por quê; o registro do PC agora diz a vontade lida e quem entrou) · falando com
+  a Stella, um assunto do Argus (ele responde) · "pede ao Esboço para desenhar…" (o Argus chama o olho);
+- a entrega única (v757): pedir um VÍDEO, um PDF, uma planilha, uma resposta longa — não sei se o ffmpeg do PC grava MP4 nem se o documento
+  abre bem no celular;
+- o ciclo "a memória cresce com o uso": o pedido que sobe porque a memória não tinha deve voltar com o cartão da ficha para aprovar;
+- "Aprovar aula" e os Controles da Stella (Vozes, Estudo) depois da espera por lógica; o PC religando no meio de uma conversa.
+**Onde está cada coisa de hoje (ler antes de mexer):** `work/esbocos/conversa-de-mesa/ESBOCO.md` (quem responde: o Intelecto diz para quem é a
+fala; SEM comando por palavra — "hey siri" é lixo) · `work/esbocos/entrega-na-conversa/ESBOCO.md` · `work/esbocos/espera-por-logica/ESBOCO.md` ·
+`work/esbocos/stella-fala/ESBOCO.md` e `PODERES.md` (a lista das 22 coisas: o que ainda falta dar à Stella) ·
+`work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md` (o que saiu das sessões antigas e o que ficou).
+**Aberto, esperando a palavra dele:** das 22 coisas, faltam: ler arquivos que ele manda · navegar num site com o login dele (a parte E) · mexer
+em programas do PC · gerar por IA (gasto: só com a ordem dele) · tarefas agendadas · avisar no celular · o cartão de escolha · publicar uma
+página · o trecho de `central/sala.py` que "acorda outras sessões" (não li) · a porta da Mesa ainda é a palavra "vem na minha tela" · o texto
+"Chame pelo nome…" na caixa de escrever (texto de tela).
+**Ver a conversa dele pelo PC (só leitura, ele concedeu):** `D:\LaFouch\Stella\central\ponte.log` e `central\memoria\<quem>.jsonl`; as chaves em
+`D:\LaFouch\chaves` nunca se abrem.
+
 O cartão antigo (longo) está em `work/obsoletos/FENIX-ESBOCO-ate-11-12.md` — só consulta. ESTE é curto de propósito.
 
 ## 15/12 07:30 — O NOVO INTELECTO: ONDE PAROU (o gargalo é o Intelecto; o dono: "sem ele totalmente desenvolvido, não adianta testarmos o Argus agora")
@@ -344,7 +379,7 @@ Ler as duas por inteiro ANTES de propor qualquer coisa.
 - O acesso desta sessão: a pasta `D:\LaFouch\Stella` com escrita e `~/LaFouch` só leitura; a mesa pela chave do Cofre.
 
 ## PARA SE LIGAR
-- `CLAUDE.md` inteiro; `python3 tools/status.py ler ESBOCO` a cada pedido; `comeco` antes de mexer; `fim` ao terminar.
+- `CLAUDE.md` inteiro; `python3 tools/status.py ler CLAUDINHO` a cada pedido; `comeco` antes de mexer; `fim` ao terminar.
 - A chave da mesa está só na tarefa agendada "Cofre da Mesa — ESBOCO" (nunca no projeto, no chat ou em arquivo). A do ElevenLabs não foi
   herdada: se precisar, pedir ao dono, com o teto que ele disser.
 - O PC: a sessão de 11/12 só tinha `D:\LaFouch\Stella\central`, e só para LEITURA (por isso foi lenta: pedia tudo por `status.py pede-pc`).
