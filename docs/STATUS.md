@@ -256,7 +256,7 @@
 - **faixa-abre-a-mesa** — v745: o Claudinho ENTROU na mesa (19/12 07:57), chamado pelo chat; o Argus entra sozinho — falta o dono chamá-lo à tela e ver o cursor
 - **foto-perfil-cliente** — NA GAVETA (ideia do dono 30/11 13:47) — não esboçar nem implementar até o dono tirar da gaveta
 - **gravador-de-bordo** — IMPLEMENTAR (APP + NUVEM + ESBOCO) — aprovado 06/12 00:32 — ENTRA ANTES do teste único (dono 00:33), junto com B2, B8 e cotas: APP o registro (relatorio.js, nos dois canais) e a tela do caso (mudanca.patch sobre 41dbf070e); NUVEM a entrega do oficial na nuvem de teste e os casos; ESBOCO a leitura do Argus
-- **imagem-na-conversa** — esboço pronto — esperando o dono (a v751 já está assim: o esboço chegou depois)
+- **imagem-na-conversa** — APROVADO 20/12 — v751 publicado no Teste; falta ver uma imagem chegar no celular do dono
 - **inicio-consertos** — PAUSADO pelo dono 27/11 10:37 (antes vem o plano de modularização)
 - **inicio-feminino-masculino** — aprovado 27/11 09:08 — conceito do redesenho do Início; implementar com o redesenho (depois do Semp)
 - **inicio-ferramentas-icones** — aprovado 27/11 09:42 (v48: faixa com ferramentas + serviços; WhatsApp sempre no canto) — implementar com o redesenho (depois do Semp)
