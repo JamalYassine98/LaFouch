@@ -64,31 +64,37 @@
   function chatAula(m) {
     var a = m.aula, li = function (L) { return '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
     CHAT.abre(false);   // a ordem das camadas é uma só: a conversa sai, a janela de baixo abre; fechou a janela, a conversa volta ao mesmo ponto
-    lfJanela({ titulo: 'Aula da Stella', cls: 'cvAulaJn', aoFechar: function () { CHAT.abre(true); chatDesenha(); }, monta: function (c, api) {
+    lfJanela({ titulo: 'Aula da Stella', cls: 'cvAulaJn', aoFechar: function () { CHAT_AULA_JN = null; CHAT.abre(true); chatDesenha(); }, monta: function (c, api) {
       api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>Jeitos de dizer</b>' + li(a.jeitos) + '<b>Respostas</b>' + li(a.respostas) +
         (a.estado === 'aprovada' ? '<p class="hint">Aprovada. Está na memória.</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
       var b = api.corpo.querySelector('[data-aprova]');
       // APROVAR = a ordem vai ao PC (a caixa da Stella: acao 'controle', {que: 'aula', faz: o id do rascunho}) e a tela só muda quando ELE confirma
-      // que a aula entrou na memória (o pedido "feito"); a nuvem recusou, o PC falhou ou não respondeu em 60 s = o aviso de erro e o cartão fica rascunho
+      // que a aula entrou na memória (o pedido "feito" — chatAulaEspera); a nuvem recusou ou o PC falhou = o aviso de erro e o cartão fica rascunho
+      CHAT_AULA_JN = { a: a, api: api, b: b };
+      if (b && a.pedido) { b.disabled = true; b.textContent = 'Aprovando…'; }   // a ordem já foi (a janela reaberta enquanto o PC não confirmou)
       if (b) b.onclick = function () {
-        var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6), n = 0;
-        var nao = function (t) { b.disabled = false; b.textContent = 'Aprovar aula'; lfToast(t, 'erro'); };
-        var olha = function () {
-          nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
-            var est = (((d && d.fields) || {}).estado || {}).stringValue;
-            if (est === 'feito') { a.estado = 'aprovada'; saveSoon(); api.fecha(true); lfToast('Aula aprovada: está na memória', 'ok'); return; }
-            if (est === 'falhou') return nao('O PC não conseguiu guardar a aula.');
-            if (++n >= 20) return nao('O PC não confirmou. Tente de novo.');
-            setTimeout(olha, 3000);
-          }, function () { if (++n >= 20) return nao('O PC não confirmou. Tente de novo.'); setTimeout(olha, 3000); });
-        };
-        if (!a.id) return nao('Este rascunho não tem como ser aprovado: peça a aula de novo à Stella.');
+        if (!a.id) return lfToast('Este rascunho não tem como ser aprovado: peça a aula de novo à Stella.', 'erro');
+        var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6);
         b.disabled = true; b.textContent = 'Aprovando…';
         stellaPede(id, { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'aprovar a aula da Stella' },
           estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: 'aula' }, faz: { stringValue: String(a.id) } } } } })
-          .then(function (ok) { if (ok) setTimeout(olha, 2000); else nao('Não deu para mandar a ordem ao PC.'); });
+          .then(function (ok) {
+            if (!ok) { b.disabled = false; b.textContent = 'Aprovar aula'; return lfToast('Não deu para mandar a ordem ao PC.', 'erro'); }
+            a.pedido = id; saveSoon(); chatAulaEspera(a);   // a aula guarda o pedido dela: fechar a janela ou o app não perde a confirmação
+          });
       };
     } });
+  }
+  // a confirmação do PC para a aula aprovada — pela espera única (pedidoEspera): ao aprovar e ao reabrir o app
+  var CHAT_AULA_JN = null;
+  function chatAulaEspera(a) {
+    var disse = false, jn = function () { return CHAT_AULA_JN && CHAT_AULA_JN.a === a ? CHAT_AULA_JN : null; };
+    pedidoEspera(a.pedido, function (p) {
+      var J = jn();
+      if (p.est === 'feito') { a.estado = 'aprovada'; delete a.pedido; saveSoon(); if (J) J.api.fecha(true); else chatDesenha(); return lfToast('Aula aprovada: está na memória', 'ok'); }
+      if (p.est === 'falhou' || p.est === 'sumiu') { delete a.pedido; saveSoon(); if (J && J.b) { J.b.disabled = false; J.b.textContent = 'Aprovar aula'; } return lfToast('O PC não conseguiu guardar a aula.', 'erro'); }
+      if (p.est === 'novo' && p.pc === false && !disse) { disse = true; lfToast('O PC está desligado: a aula entra quando ele ligar.'); }
+    });
   }
   if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
@@ -112,9 +118,10 @@
       envia: rep ? function () {} : chatEnvia });
     if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
     // FECHAR O APP NÃO PERDE A RESPOSTA (dono 14/12 15:31): cada fala guarda o pedido dela — a do PC (m.pc) e a do robô (m.pedido) — e a
-    // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatAcompanha · chatOuveRobo)
+    // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatAcompanha · chatOuveRobo · chatAulaEspera — as três pela espera única, pedidoEspera)
     if (!rep) (S.chat || []).forEach(function (m) {
       if (m.pc) chatAcompanha(m.pc);
+      if (m.aula && m.aula.pedido) chatAulaEspera(m.aula);
       if (m.pedido && m.pensando && m.de !== 'dono') chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === m.pedido; })[0] || {});
     });
     chatDesenha();
@@ -200,7 +207,7 @@
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
   // começa quando o envio acaba — com foto ele leva segundos (a foto sobe antes do pedido), e a conversa aberta de novo nesse meio
   // perguntava pelo pedido que ainda não existia (404) e dizia "não chegou à nuvem" de uma mensagem que chegou.
-  var CHAT_PC_PRAZO = 75 * 60000, CHAT_OLHANDO = {}, CHAT_INDO = {};
+  var CHAT_INDO = {};
   function chatSessaoPC(ses, t, foto) {
     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
     var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
@@ -210,43 +217,37 @@
     chatPede(t, 'sala', foto).then(function (id) {
       delete eu.indo;
       if (!id) { falas.forEach(function (f) { delete f.pensando; f.erro = 1; f.em = new Date().toISOString(); f.texto = 'Não consegui mandar agora: entre na nuvem em Ajustes.'; }); saveSoon(); return chatDesenha(); }
-      falas.forEach(function (f) { f.pc = id; f.desde = eu.em; }); saveSoon(); chatDesenha(); chatAcompanha(id);
+      falas.forEach(function (f) { f.pc = id; }); saveSoon(); chatDesenha(); chatAcompanha(id);
     });
     return eu;
   }
-  function chatAcompanha(id) {   // olha o pedido até a resposta do PC: a cada 3 s no 1º minuto, depois a cada 20 s (até 75 min)
-    if (CHAT_OLHANDO[id]) return; CHAT_OLHANDO[id] = 1;
+  function chatAcompanha(id) {   // o pedido às sessões até a resposta do PC — pela espera única (pedidoEspera): o estado manda, sem relógio
     var minhas = function () { return (S.chat || []).filter(function (m) { return m.pc === id; }); };
     var diz = function (txt, fim, erro) {
       minhas().forEach(function (m) { if (m.texto === txt && !fim) return; delete m.pensando; m.texto = txt; m.em = new Date().toISOString(); if (fim) { delete m.pc; delete m.aguarda; } else m.aguarda = 1; if (erro) m.erro = 1; });
       saveSoon(); chatDesenha();
     };
-    (function olha() {
-      var M = minhas(); if (!M.length) { delete CHAT_OLHANDO[id]; return; }
-      var t0 = Date.parse(M[0].desde) || Date.now(), passou = Date.now() - t0, quem = M.map(function (m) { return m.sessao; }).join(' e ');
-      var de_novo = function () { if (passou > CHAT_PC_PRAZO) { delete CHAT_OLHANDO[id]; return diz('O PC não respondeu a tempo, senhor. A mensagem fica com ' + quem + '.', true, true); } setTimeout(olha, passou < 60000 ? 3000 : 20000); };
-      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
-        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-        if (est === 'feito') {
-          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
-          delete CHAT_OLHANDO[id];
-          var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
-          minhas().forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
-          saveSoon(); return chatDesenha();
-        }
-        if (est === 'falhou') { delete CHAT_OLHANDO[id]; return diz(quem + ' não conseguiu agora, senhor.', true, true); }
-        // O AVISO DIZ O QUE ESTÁ ACONTECENDO (dono 15/12 03:13: "Recebi pelo PC… estou trabalhando nisso" saía sempre que o pedido era pego,
-        // mesmo quando a memória ou uma ferramenta resolviam sem sessão): o passo de verdade é o que a ponte escreve no pedido (andamento,
-        // só quando virou trabalho de uma sessão); sem ele, quem foi chamado continua "pensando…"
-        var pa = (f.andamento || {}).stringValue || '';
-        if (est === 'recebido' && pa) diz(pa);
-        else if (passou > 120000) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
-        de_novo();
-      }, de_novo);
-    })();
+    pedidoEspera(id, function (p) {
+      var M = minhas(), f = p.f; if (!M.length) return pedidoSolta(id);
+      var quem = M.map(function (m) { return m.sessao; }).join(' e ');
+      if (p.est === 'sumiu') return diz('A mensagem não chegou à nuvem (o app fechou enquanto enviava). Mande de novo, senhor.', true, true);
+      if (p.est === 'feito') {
+        var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+        var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
+        M.forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
+        saveSoon(); return chatDesenha();
+      }
+      if (p.est === 'falhou') return diz(quem + ' não conseguiu agora, senhor.', true, true);
+      // O AVISO DIZ O QUE ESTÁ ACONTECENDO (dono 15/12 03:13): o passo de verdade é o que a ponte escreve no pedido (andamento, só quando virou
+      // trabalho de uma sessão); sem ele, quem foi chamado continua "pensando…". O PC DESLIGADO é a PRESENÇA quem diz, na hora (20/12) — a
+      // mensagem fica guardada e a espera continua: o sinal chega quando ele ligar
+      var pa = (f.andamento || {}).stringValue || '';
+      if (p.est === 'recebido' && pa) diz(pa);
+      else if (p.est === 'novo' && p.pc === false) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
+    });
   }
-  // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app olha a cada 1,5 s — 0,7 s enquanto ele escreve —,
-  // até 1 min). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
+  // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app lê quando o sinal avisa:
+  // chatOuveRobo). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
   function chatRobo(para, t, jaDisse, cit, foto) {   // jaDisse = a sua mensagem já está na conversa (vários chamados, ou foi à sala); cit = a citação
     var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 }, ele = { de: para, texto: '', pensando: 1 };
     if (cit && !jaDisse) eu.responde = cit;
@@ -254,41 +255,60 @@
     if (!jaDisse) L.push(eu); L.push(ele);
     if (para !== 'argus' && para !== 'stella') { chatDesenha(); return chatOuveRobo(ele, eu, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
-    var meu = ele.pedido = eu.pedido = chatNovoId(); CHAT_INDO[meu] = 1; ele.desde = new Date().toISOString(); saveSoon(); chatDesenha();
+    var meu = ele.pedido = eu.pedido = chatNovoId(); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu).then(function (id) {
       delete CHAT_INDO[meu];
       if (!id) return chatOuveRobo(ele, eu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu);
     });
   }
-  // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app: a resposta que quem atende grava no pedido.
-  // SEM RELÓGIO (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?"): o app lê o pedido UMA vez ao começar
-  // e depois SÓ quando algo acontece — o SINAL DA CONVERSA chegou (chatVivo: quem atende marca conversas/<robô> no canal ao vivo a cada
-  // mudança do pedido — pegou, o passo, escrevendo, respondeu), o app voltou à frente ou a internet voltou. O único prazo é o teto das
-  // sessões (uma vez, para dizer "está fora agora"). erro = acabou antes de começar (o texto do aviso).
-  var CHAT_VIVO = { es: null };
-  function chatEsperam() { return Object.keys(CHAT_OLHANDO).map(function (k) { return CHAT_OLHANDO[k]; }).filter(function (f) { return typeof f === 'function'; }); }
-  function chatTodos() { chatEsperam().forEach(function (f) { f(); }); }
-  // o canal ao vivo (o mesmo jeito da presença, 89-notificacoes.js): aberto enquanto algum balão espera um robô; ninguém espera, fecha
-  function chatVivo() {
-    if (!chatEsperam().length) { if (CHAT_VIVO.es && CHAT_VIVO.es.close) CHAT_VIVO.es.close(); CHAT_VIVO.es = null; return; }
-    if (CHAT_VIVO.es || typeof EventSource !== 'function' || typeof nvToken !== 'function') return;
-    CHAT_VIVO.es = 1;
-    nvToken().then(function (t) {
-      if (!chatEsperam().length) { CHAT_VIVO.es = null; return; }
-      var es = CHAT_VIVO.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/conversas.json?auth=' + encodeURIComponent(t));
-      var solta = function () { es.close(); if (CHAT_VIVO.es === es) CHAT_VIVO.es = null; };
-      es.addEventListener('put', chatTodos); es.addEventListener('patch', chatTodos);
-      es.addEventListener('auth_revoked', function () { solta(); chatVivo(); });   // o login venceu (1 h): abre de novo com o novo
-      es.onerror = function () { if (es.readyState === 2) solta(); };   // recusado de vez (não religa sozinho): a próxima volta à frente abre de novo
-    }, function () { CHAT_VIVO.es = null; });
+  // A ESPERA DE UM PEDIDO AO PC — UMA SÓ, POR LÓGICA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12:
+  // "todas as 3 têm um defeito grave… é por tempo e não por lógica"): a conversa com um robô (chatOuveRobo), o pedido às sessões
+  // (chatAcompanha) e o Aprovar aula (chatAulaEspera) esperam por AQUI. O app lê o pedido UMA vez ao começar e depois SÓ quando algo
+  // acontece — o SINAL chegou (quem atende marca conversas/<robô> no canal ao vivo a cada mudança de qualquer pedido: pegou, o passo,
+  // escrevendo, respondeu), o app voltou à frente ou a internet voltou. Não há prazo: acaba pelo ESTADO (feito · falhou · sumiu = o pedido
+  // não existe na nuvem). O PC ligado ou não é a PRESENÇA quem diz (presenca/argus/pc, ao vivo). As duas escutas são as da casa (vivoAbre,
+  // 89-notificacoes.js), abertas só enquanto alguém espera.
+  // muda({est, f, pc}) — est = o estado · f = os campos do pedido · pc = true/false (null = ainda não se sabe); chamada a cada leitura e
+  // quando a presença do PC muda (com o último estado lido).
+  var PED = { quem: {}, sinal: null, pres: null, pc: null };
+  function pedidoEspera(id, muda) {
+    if (!id || PED.quem[id]) return;
+    var o = PED.quem[id] = { lendo: false, denovo: false, ult: null };
+    o.conta = function () { if (PED.quem[id] === o && o.ult) muda({ est: o.ult.est, f: o.ult.f, pc: PED.pc }); };
+    o.olha = function () {   // UMA leitura do pedido; chegou outro sinal no meio = mais uma ao terminar (nunca duas ao mesmo tempo)
+      if (PED.quem[id] !== o) return;
+      if (o.lendo) { o.denovo = true; return; }
+      o.lendo = true;
+      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+        o.lendo = false; if (PED.quem[id] !== o) return;
+        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
+        o.ult = { est: est, f: f };
+        if (est === 'feito' || est === 'falhou') pedidoSolta(id);
+        muda({ est: est, f: f, pc: PED.pc });
+        if (o.denovo) { o.denovo = false; o.olha(); }
+      }, function (e) {   // sem internet: a leitura volta quando ela voltar ('online') ou com o próximo sinal
+        o.lendo = false; o.denovo = false;
+        if (e && e.status === 404 && PED.quem[id] === o) { pedidoSolta(id); muda({ est: 'sumiu', f: {}, pc: PED.pc }); }
+      });
+    };
+    o.olha(); pedidoVivo();
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { chatVivo(); chatTodos(); } });
-  window.addEventListener('online', function () { chatVivo(); chatTodos(); });
+  function pedidoSolta(id) { delete PED.quem[id]; pedidoVivo(); }
+  function pedidoTodos(k) { Object.keys(PED.quem).forEach(function (i) { PED.quem[i][k || 'olha'](); }); }
+  function pedidoVivo() {   // as escutas abertas enquanto alguém espera; ninguém espera, fecham
+    if (!Object.keys(PED.quem).length) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
+    var caiu = function (k) { return function (revogado) { vivoFecha(PED[k]); PED[k] = null; if (revogado) pedidoVivo(); }; };   // o crachá venceu: abre de novo
+    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); }, caiu('sinal'));
+    if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
+  window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); });
+  // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app. erro = acabou antes de começar (o texto do aviso).
   function chatOuveRobo(ele, eu, erro) {
     var para = ele.de, id = ele.pedido;
     if (!erro && CHAT_INDO[id]) return;   // ainda enviando: quem envia (chatRobo) começa a espera quando o envio acabar
-    if (!erro && CHAT_OLHANDO[id]) return;
+    if (!erro && PED.quem[id]) return;
     // AS CENAS (dono 12/12 21:20): ao receber, ele OUVE e depois PENSA até responder; respondeu = CONTENTE e os outros OUVEM (regras 29/11)
     var cena = typeof mesaCena === 'function' && CHAT_ROBOS.indexOf(para) >= 0 ? mesaCena : function () {};   // as cenas são dos robôs da mesa (a Stella não tem corpo nela)
     cena(para, 'pensando', ['ouvindo']);
@@ -308,51 +328,34 @@
     };
     var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
       if (tic) { clearInterval(tic); tic = null; }
-      clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo();
+      pedidoSolta(id);
       cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
-      delete eu.indo; delete ele.pensando; delete ele.passo; delete ele.escrevendo; delete ele.pedido; delete ele.desde; delete eu.pedido;
+      delete eu.indo; delete ele.pensando; delete ele.passo; delete ele.escrevendo; delete ele.pedido; delete eu.pedido;
       ele.texto = texto; ele.em = new Date().toISOString(); if (erro) ele.erro = 1;
       if (Array.isArray(falas) && falas.length) ele.falas = falas;
       if (lingua) ele.lingua = lingua;
       saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
     };
     if (erro) return fim(erro, true);
-    var t0 = Date.parse(ele.desde) || Date.now(), teto = 0, lendo = false, denovo = false;
-    var olha = function () {   // UMA leitura do pedido; chegou outro sinal no meio = mais uma ao terminar (nunca duas ao mesmo tempo)
-      if (CHAT_OLHANDO[id] !== olha) return;
-      if (lendo) { denovo = true; return; }
-      lendo = true;
-      nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
-        lendo = false;
-        var f = (d && d.fields) || {}, est = (f.estado || {}).stringValue;
-        delete eu.indo;   // o pedido existe na nuvem: a mensagem foi (o app que fechou no meio do envio fica sabendo aqui)
-        if (est === 'feito') {
-          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
-          // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
-          if (r.junto) { if (tic) clearInterval(tic); clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo(); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
-          if (/^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.jpg$/.test(r.foto || '')) ele.fotoNuvem = r.foto;   // a imagem que ela mandou (o PC subiu: ponte_stella.imagem_da_fala): o balão a mostra (chatFotoDe)
-          if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
-          return fim(r.texto || '…', false, r.falas, r.lingua);
-        }
-        if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
-        var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
-        if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
-        // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
-        var es = (f.escrevendo || {}).stringValue || '';
-        if (es && es !== alvo) chega(es);
-        // B14 (dono 12/12 17:00): a espera acaba pelo ESTADO do pedido (feito/falhou), não por 1 minuto — a máquina da nuvem leva mais que isso
-        // para acordar, e o olho que o Argus chama leva minutos (o pedido fica "recebido"). O teto é o mesmo das sessões (CHAT_PC_PRAZO).
-        if (Date.now() - t0 > CHAT_PC_PRAZO) return fim(RB_NOME[para] + ' está fora agora (o PC pode estar desligado). A mensagem fica com ele.', true);
-        if (denovo) { denovo = false; olha(); }
-      }, function (e) {
-        lendo = false; denovo = false;
-        if (e && e.status === 404) { eu.erro = 1; return fim('A mensagem não chegou à nuvem (o app fechou enquanto enviava). Mande de novo, senhor.', true); }
-        if (Date.now() - t0 > CHAT_PC_PRAZO) fim(RB_NOME[para] + ' está fora agora.', true);   // sem internet: a leitura volta quando ela voltar ('online')
-      });
-    };
-    CHAT_OLHANDO[id] = olha;
-    teto = setTimeout(olha, Math.max(0, t0 + CHAT_PC_PRAZO - Date.now()) + 1000);   // o teto, uma vez: quem não respondeu até lá "está fora agora"
-    olha(); chatVivo();
+    pedidoEspera(id, function (p) {
+      var f = p.f, est = p.est;
+      delete eu.indo;   // o pedido existe na nuvem: a mensagem foi (o app que fechou no meio do envio fica sabendo aqui)
+      if (est === 'sumiu') { eu.erro = 1; return fim('A mensagem não chegou à nuvem (o app fechou enquanto enviava). Mande de novo, senhor.', true); }
+      if (est === 'feito') {
+        var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
+        // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
+        if (r.junto) { if (tic) clearInterval(tic); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
+        if (/^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.jpg$/.test(r.foto || '')) ele.fotoNuvem = r.foto;   // a imagem que ela mandou (o PC subiu: ponte_stella.imagem_da_fala): o balão a mostra (chatFotoDe)
+        if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
+        return fim(r.texto || '…', false, r.falas, r.lingua);
+      }
+      if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+      var pa = (f.andamento || {}).stringValue || '';   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
+      if (pa !== (ele.passo || '')) { ele.passo = pa; chatDesenha(); }
+      // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
+      var es = (f.escrevendo || {}).stringValue || '';
+      if (es && es !== alvo) chega(es);
+    });
   }
   // a miniatura que mora na conversa (localStorage é pequeno): a foto reduzida a 480 px; a grande vai só à nuvem
   function chatMini(f) {
