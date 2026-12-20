@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | fluxograma da folha: só o fio 'entra na hora' sai; o resto volta como estava | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 
@@ -408,6 +407,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 19/12 21:24 — TRACO: fluxograma da folha: saiu só o fio 'entra na hora' (só desenho)
 - 19/12 21:19 — TRACO: fluxograma da folha: a seta 'entra na hora' do dono saiu (só desenho)
 - 19/12 21:17 — TRACO: o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)
 - 19/12 21:10 — TRACO: fluxograma pequeno do estudo pela folha (só desenho)
@@ -417,7 +417,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 19/12 19:05 — TRACO: esboço dos controles da Stella com o interruptor (ideia do dono): esperando o dono
 - 19/12 19:02 — TRACO: esboço montável dos controles da Stella (Central): pronto, esperando o dono
 - 19/12 18:53 — TRACO: esboço stella-fala: a ficha da Stella e as respostas do dono (só documentos)
-- 19/12 18:36 — TRACO: esboço stella-fala: a proposta do dono e o rascunho do livro da escola (só documentos; esperando o dono ler)
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
