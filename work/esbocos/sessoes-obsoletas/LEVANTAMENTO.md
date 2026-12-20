@@ -77,3 +77,10 @@ foi corrigida com as palavras do dono.
 **Não conferido:** como o retrato aprovado de uma tela passa a ser o da PROPOSTA quando um esboço novo é aprovado (a conferência compara com o
 retrato; se ele ainda for o de antes, apontaria a mudança aprovada como diferença). E a regra 20b diz "até o Argus ter a conferência
 inteligente" — a ferramenta `confere_app` já lista "a inteligente": a regra pode estar atrasada (é do dono).
+
+## As duas dúvidas, respondidas pelo dono (20/12)
+- "O sistema já atualiza o meu esboço aprovado, e o anterior vai para obsoletos." → a conferência compara com o aprovado mais novo; nada a fazer.
+- "A regra 20b já está obsoleta, o Argus já possui essa ferramenta." → a regra 20b SAIU do CLAUDE.md (a de antes está em
+  work/obsoletos/CLAUDE-antigo-20-12.md) e a regra 21 passou a citar a conferência inteligente (`porta.py inteligente --pedido <item>`).
+  CONSEQUÊNCIA: publicar o app no Teste volta a pedir a conferência do Argus e o selo (regra 21). As versões v746–v756 de 19–20/12 saíram
+  sem ela, pela 20b que valia.
