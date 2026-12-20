@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a bateria mandou renascer: o cartão da memória viva em dia para a sessão nova | work/esbocos/FENIX-TRACO.md |
 
 ## Fila
 
