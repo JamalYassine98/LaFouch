@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o Intelecto diz PARA QUEM é a fala (na mesma leitura); saem os comandos por palavra (nome no começo, 'Todos,', chamou) do app, do PC e da regra | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/central/ponte_stella.py, firestore.rules |
 
 ## Fila
 

@@ -1,7 +1,13 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o Intelecto diz PARA QUEM é a fala (na mesma leitura); saem os comandos por palavra (nome no começo, 'Todos,', chamou) do app, do PC e da regra",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "firestore.rules"
+ ],
  "ultimas": [
   {
    "t": 1797797756.885515,
@@ -44,17 +50,17 @@
    "r": "esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono"
   }
  ],
- "leu": 1797797028.406736,
+ "leu": 1797798246.7683163,
  "bateria": {
-  "C": 471985,
+  "C": 494099,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 2495998,
-  "E": 16681,
-  "N": 16.6,
+  "G": 2839949,
+  "E": 17786,
+  "N": 15.6,
   "F": 12,
-  "passos": 314,
+  "passos": 334,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +78,6 @@
    6,
    43
   ],
-  "em": 1797797756.9292412
+  "em": 1797798316.3043296
  }
 }
