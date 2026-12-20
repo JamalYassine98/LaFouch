@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "as 2 fichas da web entram (aprovadas) e a cabeça recebe o fuso do celular do dono (a cidade)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/escola/intelecto/colheita/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797786978.4993052,
+   "r": "as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono"
+  },
   {
    "t": 1797786828.8251827,
    "r": "parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797782470.262934,
    "r": "parte A da Stella na conversa: v747 no Teste + o PC no main — nada rodado; o dono testa"
-  },
-  {
-   "t": 1797780427.6570632,
-   "r": "o circuito atualizado (a escola + a Stella na conversa), o fluxograma da proposta e a ficha dela fechada — nada implementado"
   }
  ],
  "leu": 1797786960.274269,
  "bateria": {
-  "C": 692368,
+  "C": 694446,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5271328,
-  "E": 24324,
-  "N": 23.0,
-  "F": 6,
-  "passos": 429,
+  "G": 5295756,
+  "E": 24428,
+  "N": 22.9,
+  "F": 5,
+  "passos": 430,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +75,9 @@
    2,
    0,
    6,
-   0
+   0,
+   1
   ],
-  "em": 1797786960.9925978
+  "em": 1797786978.5655422
  }
 }
