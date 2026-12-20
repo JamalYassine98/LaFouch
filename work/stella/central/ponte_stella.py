@@ -910,7 +910,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                     while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
                         (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
             except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
-        if c.get('stella'):   # a imagem que ela mandou sobe à nuvem e vai no balão (a marca sai da fala)
+        if 'texto' in res and R:   # A IMAGEM QUE A CABEÇA MANDOU sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
             res['texto'], foto_ = imagem_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if foto_: res['foto'] = foto_
         if c.get('stella'):   # e o que ela disse fica no caderno dela, no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora)
