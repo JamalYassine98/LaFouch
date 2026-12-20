@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o endereço da conversa do Claudinho voltar ao botão 'Chamar ›' (a lista ficou vazia depois da troca de nome)",
+ "arquivos": [
+  "tools/status.py"
+ ],
  "ultimas": [
   {
    "t": 1797800876.403999,
@@ -45,15 +47,15 @@
   }
  ],
  "bateria": {
-  "C": 600674,
+  "C": 603912,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4546553,
-  "E": 23115,
-  "N": 12.0,
+  "G": 4593107,
+  "E": 23277,
+  "N": 11.9,
   "F": 10,
-  "passos": 417,
+  "passos": 419,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +77,9 @@
    13,
    7,
    0,
+   0,
    0
   ],
-  "em": 1797800876.4590204
+  "em": 1797800896.60164
  }
 }

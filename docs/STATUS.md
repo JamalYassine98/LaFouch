@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o endereço da conversa do Claudinho voltar ao botão 'Chamar ›' (a lista ficou vazia depois da troca de nome) | tools/status.py |
 
 ## Fila
 
