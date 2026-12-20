@@ -144,3 +144,9 @@ os textos da tela "Chame pelo nome…" (texto de tela: espera o dono).
 **Não achado:** por que a Stella não entrou por vontade no 1º teste — o registro novo dirá na próxima fala.
 **Não rodado:** só compilado; o formulário e a mesa do Intelecto conferidos com uma resposta inventada no lugar do modelo. O formulário da
 leitura mudou (um campo a mais): a prova de Situação deve ser refeita ("Stella, refaz a prova de situação").
+
+## VISTO NO CELULAR DO DONO (20/12 18:17, app v756)
+"Bom dia Stella" (o nome no fim, sem vírgula) → o registro do PC: "a fala é para: Stella" · quem respondeu: STELLA ("Bom dia, senhor. Estou
+aqui, como sempre.") · o balão nasceu "Argus pensando…" e TROCOU para a Stella quando a resposta chegou (o dono: "Sim apareceu").
+Propus o balão de espera sem dono (enquanto ninguém sabe quem responde); o dono: "Não precisa" — fica como está.
+Ainda não visto no celular: "bom dia a todos", a vontade, o assunto de outro, o pedido a um olho sem o nome no começo.
