@@ -247,7 +247,7 @@
 - **conversa-grupo** — IMPLEMENTAR — aprovado pelo dono 07/12 04:16 (APP + ESBOCO)
 - **conversas-padrao** — IMPLEMENTAR (APP) — partes 1, 2 e 3 aprovadas (22:38, 22:50, 22:53), depois da v655 e da câmera
 - **cotas-trava** — IMPLEMENTAR (ESBOCO + NUVEM) — aprovado 06/12 00:12 — um caderno só na nuvem; ESBOCO cotas.py + escada; NUVEM regra stella/cotas
-- **entrega-na-conversa** — implementar — aprovado pelo dono 20/12; em curso (PC e regra enviados; app v757 a publicar)
+- **entrega-na-conversa** — implementado — v757 no Teste + PC + regra de teste; o dono testa
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **escada-nova** — IMPLEMENTAR — APROVADO pelo dono 10/12 21:18 (por dentro; em 3 partes: soma sem o PC e escolhendo antes · piso e teto por robô · cota do Haiku do dia)
 - **escritorio-argus** — esboço pronto — esperando o dono
