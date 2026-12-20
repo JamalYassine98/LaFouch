@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte B, pedaços 2 e 3: a cabeça devolve a aula como cartão; aprovar manda ao PC e a aula entra na memória",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "firestore.rules"
+ ],
  "ultimas": [
   {
    "t": 1797786128.2397451,
@@ -44,17 +48,17 @@
    "r": "esboço das telas: a Stella prepara a aula na conversa (cartão + janela de aprovar) — espera o dono"
   }
  ],
- "leu": 1797786122.9677541,
+ "leu": 1797786439.7862582,
  "bateria": {
-  "C": 666659,
+  "C": 674767,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 4749002,
-  "E": 23039,
-  "N": 24.3,
+  "G": 4935151,
+  "E": 23444,
+  "N": 23.9,
   "F": 6,
-  "passos": 407,
+  "passos": 415,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +79,6 @@
    2,
    0
   ],
-  "em": 1797786128.3171136
+  "em": 1797786493.8545406
  }
 }

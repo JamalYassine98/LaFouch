@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte B, pedaços 2 e 3: a cabeça devolve a aula como cartão; aprovar manda ao PC e a aula entra na memória | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, firestore.rules |
 
 ## Fila
 
