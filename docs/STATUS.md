@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | os poderes valem para todos: as 2 fichas da web passam a 'de todos' (as da Stella saem, com cópia antes) | work/stella/memoria/aprende.py, work/stella/memoria/estudo.py, work/stella/escola/intelecto/colheita |
 
 ## Fila
 

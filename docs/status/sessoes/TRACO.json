@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "os poderes valem para todos: as 2 fichas da web passam a 'de todos' (as da Stella saem, com cópia antes)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/intelecto/colheita"
+ ],
  "ultimas": [
   {
    "t": 1797787679.1805077,
@@ -44,17 +48,17 @@
    "r": "a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa"
   }
  ],
- "leu": 1797787087.5896988,
+ "leu": 1797787991.581038,
  "bateria": {
-  "C": 718817,
+  "C": 728131,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5797435,
-  "E": 25647,
-  "N": 21.8,
+  "G": 6133848,
+  "E": 26112,
+  "N": 21.5,
   "F": 5,
-  "passos": 450,
+  "passos": 463,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +84,6 @@
    4,
    1
   ],
-  "em": 1797787679.2646117
+  "em": 1797787992.254054
  }
 }
