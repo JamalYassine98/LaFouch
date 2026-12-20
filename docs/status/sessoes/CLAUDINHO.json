@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço: a entrega única de arquivos na conversa (vídeo, PDF, planilha, página, texto longo) — a imagem vira um caso dela",
- "arquivos": [
-  "work/esbocos/entrega-na-conversa/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797802184.7654688,
+   "r": "esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono"
+  },
   {
    "t": 1797801812.5789094,
    "r": "a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)"
@@ -40,22 +42,18 @@
   {
    "t": 1797799204.217554,
    "r": "levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono"
-  },
-  {
-   "t": 1797798651.5907803,
-   "r": "o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa"
   }
  ],
  "bateria": {
-  "C": 639896,
+  "C": 678964,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 5421680,
-  "E": 25076,
-  "N": 11.0,
-  "F": 8,
-  "passos": 453,
+  "G": 6180204,
+  "E": 27030,
+  "N": 10.2,
+  "F": 9,
+  "passos": 482,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -82,8 +80,9 @@
    5,
    0,
    0,
-   0
+   0,
+   29
   ],
-  "em": 1797801905.9107976
+  "em": 1797802184.8235052
  }
 }

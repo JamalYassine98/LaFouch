@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a entrega única de arquivos na conversa (vídeo, PDF, planilha, página, texto longo) — a imagem vira um caso dela | work/esbocos/entrega-na-conversa/ESBOCO.md |
 
 ## Fila
 
@@ -333,6 +332,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 18:29 — CLAUDINHO: esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono
 - 20/12 18:23 — CLAUDINHO: a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)
 - 20/12 18:20 — CLAUDINHO: anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está
 - 20/12 18:16 — CLAUDINHO: a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus
@@ -342,4 +342,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 18:03 — CLAUDINHO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
 - 20/12 17:56 — CLAUDINHO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
 - 20/12 17:40 — CLAUDINHO: levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono
-- 20/12 17:30 — CLAUDINHO: o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa
