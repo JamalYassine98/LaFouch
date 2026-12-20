@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a regra 20b saiu do CLAUDE.md (dono: 'já está obsoleta, o Argus já possui essa ferramenta')",
- "arquivos": [
-  "CLAUDE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797801396.3560796,
+   "r": "a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus"
+  },
   {
    "t": 1797801260.433308,
    "r": "análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida"
@@ -40,10 +42,6 @@
   {
    "t": 1797796745.1710482,
    "r": "esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono"
-  },
-  {
-   "t": 1797796521.9376538,
-   "r": "conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa"
   }
  ],
  "bateria": {
@@ -82,6 +80,6 @@
    5,
    0
   ],
-  "em": 1797801391.8717012
+  "em": 1797801396.4074178
  }
 }
