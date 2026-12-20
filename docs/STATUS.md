@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o fio da conversa na mesa do Intelecto (leitura e montagem) + as aulas novas | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
