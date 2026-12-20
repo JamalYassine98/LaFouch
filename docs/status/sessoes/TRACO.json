@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o ciclo: o dono explica → sobe à cabeça com o fio → ela faz e PROPÕE a ficha do que aprendeu (o cartão) → ele aprova → a memória cresce",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797790520.6651564,
+   "r": "o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)"
+  },
   {
    "t": 1797789938.524802,
    "r": "o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono"
@@ -41,52 +42,24 @@
   {
    "t": 1797786567.8375123,
    "r": "parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta"
-  },
-  {
-   "t": 1797786128.2397451,
-   "r": "a 1ª ficha da Stella entrou pela colheita (aprovada); falta conferir no PC que a memória a pegou"
   }
  ],
  "leu": 1797790023.4504988,
  "bateria": {
-  "C": 780327,
-  "B": 138762,
-  "P": 205881,
-  "R": 560134,
-  "G": 7833431,
-  "E": 28722,
-  "N": 19.5,
-  "F": 5,
-  "passos": 525,
+  "C": 138846,
+  "B": 138371,
+  "P": 138371,
+  "R": 276742,
+  "G": 48,
+  "E": 24,
+  "N": 11652.3,
+  "F": 3,
+  "passos": 4,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   8,
-   0,
-   14,
-   11,
-   5,
-   5,
-   13,
-   2,
-   10,
-   13,
-   2,
-   7,
-   0,
-   4,
-   2,
-   0,
-   6,
-   0,
-   1,
-   4,
-   1,
-   13,
-   0,
-   2,
-   6
+   3
   ],
-  "em": 1797790343.991344
+  "em": 1797790520.6754384
  }
 }
