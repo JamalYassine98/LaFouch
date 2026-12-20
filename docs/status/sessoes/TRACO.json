@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte D: a imagem de volta na conversa (a cabeça manda, o PC sobe, o app mostra no balão)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797786978.4993052,
@@ -44,17 +48,17 @@
    "r": "parte A da Stella na conversa: v747 no Teste + o PC no main — nada rodado; o dono testa"
   }
  ],
- "leu": 1797786960.274269,
+ "leu": 1797787087.5896988,
  "bateria": {
-  "C": 694446,
+  "C": 703986,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5295756,
-  "E": 24428,
-  "N": 22.9,
+  "G": 5493183,
+  "E": 24905,
+  "N": 22.5,
   "F": 5,
-  "passos": 430,
+  "passos": 438,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,6 +82,6 @@
    0,
    1
   ],
-  "em": 1797786978.5655422
+  "em": 1797787142.2851667
  }
 }

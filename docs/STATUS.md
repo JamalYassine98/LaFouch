@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte D: a imagem de volta na conversa (a cabeça manda, o PC sobe, o app mostra no balão) | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, tools/regras-teste.py |
 
 ## Fila
 
