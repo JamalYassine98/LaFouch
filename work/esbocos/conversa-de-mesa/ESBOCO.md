@@ -1,4 +1,4 @@
-# ESBOÇO — a conversa de mesa: quem responde (dono 20/12) — esperando o dono
+# ESBOÇO — a conversa de mesa: quem responde (dono 20/12) — aprovado em partes; parte 1 em curso
 O dono: "às vezes tô falando com a Stella e o Argus responde, precisamos elaborar bem, pq quando os 6 robôs estiverem prontos [é] para justamente
 ter uma conversa organizada" · "já existe o sistema de conversa, só temos que melhorar como eles recebem" · "esse ler tudo também é complicado" ·
 "imagina uma reunião de mesa, ou uma conversa de whatsapp em grupo" · "Exato, isso vai reduzir MASSIVAMENTE o custo".
@@ -33,10 +33,16 @@ Nenhuma bate → a Stella. Mexe: `aprende.pronta`/`vigia.atende` (quem responde 
 **4 — "Todos, …".** Um de cada vez, na ordem da mesa (S.T.E.L.L.A), cada um com o fio que já inclui o que o anterior disse.
 **5 — Os outros robôs entram na conversa** (Semp, Titan, Elia, Lulinet, Laulinet): quando cada um nascer — a regra já estará pronta para eles.
 
-## O que o dono decide
-a) Na parte 3, quando o assunto é de OUTRO: ele responde direto (como numa mesa), ou quem estava falando avisa antes ("Isso é com o Semp, senhor")?
-b) Quando nenhuma ficha bate e não há nome: a Stella pega (proposto) — hoje é o Argus.
-c) A ordem do "Todos": a da mesa (S.T.E.L.L.A)?
+## O que o dono decidiu (20/12)
+a) O assunto é de OUTRO → ele **responde direto** ("A) responde direto").
+b) Sem nome, sem fala arrastada, sem assunto de alguém e ninguém falando hoje → **a Stella** pega ("Pode ser a Stella").
+c) A ordem do "Todos": **a da mesa, S.T.E.L.L.A** ("sim").
+d) **A VONTADE** ("pense como se eles tivessem vontade de responder, imagina eu chego no trabalho e dou bom dia, geralmente responde quem
+   quer" · "Excelente, continue"): na conversa (cumprimento, comentário, brincadeira) responde quem TEM VONTADE — ela sai do que já existe: o jeito
+   de cada um (a ficha de personalidade), o que ele está fazendo (quem trabalha fica quieto), se o assunto é dele, se acabou de falar (dá a vez).
+   Dois limites: vontade é para CONVERSA (pedido de trabalho é do dono do assunto) e quem responde por vontade usa SÓ a memória (nunca sobe à
+   cabeça). Chamou pelo nome → só esse. Entra com a parte 3.
+e) "respeitando sempre a regra de não criar ideia repetida, funções duplicadas, ou código morto, apenas melhorar o que já existe".
 
 ## Não conferido
 Nada foi rodado: é leitura do código. A regra da nuvem para o campo novo e o tamanho do fio com 7 na mesa só se veem ao fazer.
