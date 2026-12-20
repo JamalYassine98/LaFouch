@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o fio 'entra na hora' volta ao fluxograma da folha",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
+ ],
  "ultimas": [
   {
    "t": 1797729100.2813554,
@@ -44,22 +46,23 @@
    "r": "esboço montável dos controles da Stella (Central): pronto, esperando o dono"
   }
  ],
- "leu": 1797729313.2900534,
+ "leu": 1797730566.834852,
  "bateria": {
-  "C": 226640,
+  "C": 247286,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 7354,
-  "E": 1038,
-  "N": 539.7,
-  "F": 8,
-  "passos": 28,
+  "G": 26246,
+  "E": 2070,
+  "N": 270.6,
+  "F": 4,
+  "passos": 39,
   "renascer": false,
   "motivo": null,
   "tarefas": [
-   8
+   8,
+   0
   ],
-  "em": 1797729100.2936401
+  "em": 1797730567.4748633
  }
 }

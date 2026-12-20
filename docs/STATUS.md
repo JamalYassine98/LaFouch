@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o fio 'entra na hora' volta ao fluxograma da folha | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 
