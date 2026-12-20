@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: a entrega única de arquivos na conversa (vídeo, PDF, planilha, página, texto longo) — a imagem vira um caso dela | work/esbocos/entrega-na-conversa/ESBOCO.md |
 
 ## Fila
 
