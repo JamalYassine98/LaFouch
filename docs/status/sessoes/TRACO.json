@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "levantamento (só leitura): o que ainda serve às sessões obsoletas (só ficou o Claudinho; os olhos do Argus continuam)",
- "arquivos": [
-  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797799204.217554,
+   "r": "levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono"
+  },
   {
    "t": 1797798651.5907803,
    "r": "o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa"
@@ -40,23 +42,19 @@
   {
    "t": 1797792845.1520672,
    "r": "o ciclo: o pedido que sobe porque a memória não tinha avisa a cabeça, que faz e propõe a ficha. Só compilado — o dono testa"
-  },
-  {
-   "t": 1797792150.3607147,
-   "r": "espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa"
   }
  ],
  "leu": 1797799164.554195,
  "bateria": {
-  "C": 526252,
+  "C": 531381,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 3331797,
-  "E": 19394,
-  "N": 14.3,
+  "G": 3410189,
+  "E": 19650,
+  "N": 14.1,
   "F": 12,
-  "passos": 360,
+  "passos": 364,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,8 +71,9 @@
    4,
    6,
    43,
-   20
+   20,
+   4
   ],
-  "em": 1797799165.243712
+  "em": 1797799204.2871017
  }
 }
