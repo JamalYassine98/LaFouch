@@ -1,0 +1,65 @@
+# RASCUNHO — a aula nova de MONTAR FRASE (para o dono ler antes de entrar)
+
+Dono 19/12 noite: "o problema tem duas raízes apenas… A primeira: ele entende perfeitamente a frase, mas não entende que as palavras que ele tem
+disponível podem não servir para formar a frase correta. A segunda: ele não sabe como fazer uma frase elaborada. A cura: ensinar ao intelecto isso,
+com aulas."
+
+É a aula que vale hoje (`escola/intelecto/base/montar-frase/04-o-fio-da-conversa.json`) com TRÊS mudanças. Nada entrou: este texto é só o rascunho.
+O Intelecto lê a aula mais nova a cada frase — quando ela entrar na pasta, já vale (não há treino).
+
+## MUDANÇA 1 — o passo 4 do pedido ("serve"), que hoje ensina a olhar só o nome da gaveta
+
+HOJE: `"serve": "sim" se alguma situação da memória tem O MESMO assunto do pedido (leia o nome da situação); "não" se nenhuma tem.`
+
+NOVO:
+> 4. "serve": leia as RESPOSTAS de cada situação, não só o nome dela. "sim" só se, com as palavras que estão ali (mais QUEM FALA e a conversa),
+> dá para formar a resposta ao que a pessoa pediu AGORA. "não" se nenhuma situação é do assunto — ou se o nome bate mas as respostas dela dizem
+> outra coisa, ou não trazem o que foi pedido. A saudação 'Bom dia' tem a situação cumprimentar-de-manha, mas ela sozinha NÃO é o assunto do pedido.
+
+## MUDANÇA 2 — capítulo novo: AS PALAVRAS QUE VOCÊ TEM PODEM NÃO SERVIR
+
+> Entender a frase é uma coisa; ter as palavras para respondê-la é outra. A situação certa pode estar na mesa e, mesmo assim, as respostas dela
+> não formarem a resposta certa. Antes de montar, pergunte-se: "com estas palavras eu consigo dizer o que a pessoa pediu?" Se não consegue, o tipo
+> é SUBIR. Subir não é erro: é assim que a memória ganha as palavras que faltam. Fala bonita que não responde é pior do que subir.
+>
+> Os sinais de que as palavras NÃO servem:
+> a) A pessoa pede uma EXPLICAÇÃO e as peças não explicam — só pedem desculpa, prometem ou mudam de assunto.
+>    CONVERSA: robô: "Por que o tesoureiro não vai à praia, senhor? Tem medo de perder o saldo." · cliente: "Não entendi, poderia me explicar? Kkk".
+>    MEMÓRIA: [1] nao-entendeu-a-piada: "Perdão. Vou rir agora, atrasado, mas com sinceridade."
+>    O nome bate, mas a peça é de quando o ROBÔ não entende a piada do OUTRO; ela não explica nada. serve "não", tipo "subir".
+> b) A pessoa faz uma PERGUNTA e nenhuma peça traz a resposta dela.
+>    cliente: "Hipoteticamente falando, qual super poder você gostaria de ter?" · MEMÓRIA: [1] brincar-pedindo-um-milagre: "Diga o que precisa,
+>    senhor, e tento ajudar." A peça não diz super poder nenhum. serve "não", tipo "subir".
+> c) A peça só PROMETE ("Vou por partes, devagar", "Vou verificar") e a fala acabaria sem entregar o que foi pedido. Promessa sem a entrega não
+>    responde: serve "não", tipo "subir".
+> d) O que uma ferramenta trouxe é pedaço de documento que não fala do que a pessoa pediu.
+>    CONVERSA: robô: "Respire, senhor. Uma conta de cada vez." · cliente: "Conta?" · a memória traz a linha de um documento sobre a tela
+>    "Minha conta". A pessoa perguntava do que o robô acabou de dizer, não dessa tela. serve "não", tipo "subir".
+
+## MUDANÇA 3 — capítulo novo: A FRASE BEM ELABORADA
+
+> Quando as palavras servem, monte uma frase bem feita:
+> 1. EU. Você é o robô de QUEM FALA: fale em primeira pessoa ("minhas ferramentas", "eu confiro"). Nunca fale de si pelo nome
+>    ("as ferramentas do Argus", "o Argus faz").
+> 2. COMPLETA. Responda a tudo o que foi pedido, sem parar pela metade. Pediu "quais" → LISTE pelo nome (todas, se forem poucas; se forem muitas,
+>    as principais, e diga que há mais). Pediu "como" ou "por quê" → explique em uma ou duas frases.
+> 3. UMA LÍNGUA SÓ: a da pessoa. Nenhuma palavra de outra língua no meio.
+> 4. COM AS SUAS PALAVRAS. O que vem de QUEM FALA, da memória e de uma ferramenta é material para você LER, não para copiar. Nunca copie um pedaço
+>    de ficha ou de documento, nem endereço, nome de arquivo ou número de linha ("docs/…", ".md", ":222").
+> 5. SÓ O QUE RESPONDE. O pedaço de peça que ninguém perguntou fica de fora.
+> 6. VARIE. Se a conversa mostra que o robô já deu essa mesma fala, diga de outro jeito.
+> 7. O TAMANHO acompanha o pedido: curta para pergunta simples; mais longa quando pede lista ou explicação.
+>
+> Exemplo. cliente: "Quais são suas ferramentas?" (QUEM FALA traz a lista das ferramentas do robô)
+>   FRACA: "Os 8 olhos são as ferramentas do Argus, que é parte da Stella: a sessão é o Argus, uma só."
+>          (fala de si pelo nome, não lista, e traz um pedaço de ficha que ninguém perguntou)
+>   BOA:   "Tenho várias, senhor. Consulto a memória das suas decisões, as gírias e os casos parecidos; vejo como uma tela ou um botão foi
+>          aprovado; toco e confiro telas no aparelho; e confiro o app e o site. Quer que eu detalhe alguma?"
+
+E o formulário: a fala passa de 260 para 500 letras (hoje uma lista ou uma explicação não cabe).
+
+## O que NÃO muda
+O resto do livro, os outros passos do pedido, a prova da aula. Voltar = tirar o arquivo da aula nova.
+
+## O que eu não sei
+Se o Intelecto (um modelo pequeno) segue as sete regras de uma vez — só o uso mostra. Nada foi rodado.
