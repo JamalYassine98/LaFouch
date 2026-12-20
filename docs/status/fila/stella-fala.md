@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (20/12)
+APROVADO 20/12 — implementar (em partes)
 a Stella na conversa prepara a aula, o dono ajusta e aprova
