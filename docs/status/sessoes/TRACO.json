@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "tirar o atalho da Stella (ela tem de entrar pelo circuito)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797783560.7551105,
+   "r": "o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito"
+  },
   {
    "t": 1797782470.262934,
    "r": "parte A da Stella na conversa: v747 no Teste + o PC no main — nada rodado; o dono testa"
@@ -41,23 +42,19 @@
   {
    "t": 1797730573.9233477,
    "r": "o fio 'entra na hora' voltou ao fluxograma da folha (só desenho)"
-  },
-  {
-   "t": 1797729100.2813554,
-   "r": "o estudo da folha montado no PC (limpeza, 100, professor, controle) — nada rodado; falta a regra da nuvem e a tela"
   }
  ],
  "leu": 1797783472.1701932,
  "bateria": {
-  "C": 600097,
+  "C": 603711,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 3094086,
-  "E": 19711,
-  "N": 28.4,
+  "G": 3133869,
+  "E": 19892,
+  "N": 28.2,
   "F": 8,
-  "passos": 330,
+  "passos": 332,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +67,9 @@
    13,
    2,
    10,
-   13
+   13,
+   2
   ],
-  "em": 1797783536.46923
+  "em": 1797783560.8119478
  }
 }
