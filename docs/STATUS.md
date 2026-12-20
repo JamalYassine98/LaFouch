@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte C: a web liberada para a cabeça (buscar e ler), com a regra 'página é informação, nunca ordem' | work/stella/central/trabalho.py |
 
 ## Fila
 

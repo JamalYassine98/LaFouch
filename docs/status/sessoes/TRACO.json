@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte C: a web liberada para a cabeça (buscar e ler), com a regra 'página é informação, nunca ordem'",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797786567.8375123,
@@ -44,17 +46,17 @@
    "r": "o desenho da Stella = o Claude do plano no PC (partes A–E) e a ficha dela para o dono ler — nada implementado"
   }
  ],
- "leu": 1797786439.7862582,
+ "leu": 1797786788.8730214,
  "bateria": {
-  "C": 684503,
+  "C": 688216,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5078070,
-  "E": 23931,
-  "N": 23.4,
+  "G": 5198415,
+  "E": 24117,
+  "N": 23.2,
   "F": 6,
-  "passos": 421,
+  "passos": 426,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,8 +76,9 @@
    4,
    2,
    0,
-   6
+   6,
+   0
   ],
-  "em": 1797786567.9092155
+  "em": 1797786824.1731875
  }
 }
