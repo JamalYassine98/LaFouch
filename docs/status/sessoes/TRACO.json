@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "fluxograma pequeno: o estudo pela folha (o desenho do dono × o que existe hoje) e o dono orientando a escola pela conversa com a Stella",
- "arquivos": [
-  "work/esbocos/stella-fala/estudo-pela-folha_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797725452.7882285,
+   "r": "fluxograma pequeno do estudo pela folha (só desenho)"
+  },
   {
    "t": 1797719636.6845717,
    "r": "os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem"
@@ -40,23 +42,19 @@
   {
    "t": 1797709784.4408658,
    "r": "o juiz e o Intelecto, um só no código (juiz.py saiu; a dúvida mora no maior.py); a rodada errada da escola parada e desfeita — LEIA §9.23"
-  },
-  {
-   "t": 1797704952.035356,
-   "r": "a parte 1 do Intelecto um só no main; a olhada da régua rodou (só leitura): a certeza sozinha não serve de régua — LEIA §9.21"
   }
  ],
  "leu": 1797725435.5878932,
  "bateria": {
-  "C": 748202,
+  "C": 755067,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 6455049,
-  "E": 27201,
-  "N": 43.7,
-  "F": 8,
-  "passos": 554,
+  "G": 6537683,
+  "E": 27545,
+  "N": 43.2,
+  "F": 7,
+  "passos": 557,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -78,8 +76,9 @@
    4,
    8,
    0,
-   8
+   8,
+   3
   ],
-  "em": 1797725436.4033885
+  "em": 1797725452.8940842
  }
 }
