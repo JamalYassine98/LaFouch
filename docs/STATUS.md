@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma pequeno: o estudo pela folha (o desenho do dono × o que existe hoje) e o dono orientando a escola pela conversa com a Stella | work/esbocos/stella-fala/estudo-pela-folha_gera.py |
 
 ## Fila
 
