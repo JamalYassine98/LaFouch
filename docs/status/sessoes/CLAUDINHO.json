@@ -1,5 +1,5 @@
 {
- "nome": "TRACO",
+ "nome": "CLAUDINHO",
  "agora": "uma sessão só (dono: 'Você é o claudinho' · 'Mudam' · 'Pode tirar'): o status sem recados nem trava entre sessões, a ficha TRACO vira CLAUDINHO, os parados vão a obsoletos, as regras do CLAUDE.md",
  "arquivos": [
   "tools/status.py",
@@ -47,7 +47,6 @@
    "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
   }
  ],
- "leu": 1797800717.6566558,
  "bateria": {
   "C": 577891,
   "B": 138371,

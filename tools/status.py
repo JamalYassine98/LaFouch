@@ -1,25 +1,23 @@
 #!/usr/bin/env python3
-"""Status entre sessões sem conflito (aprovado pelo dono 19/11 23:28; em uso desde 19/11 23:50).
+"""O status do trabalho (aprovado pelo dono 19/11 23:28; em uso desde 19/11 23:50). UMA SESSÃO SÓ desde 20/12/2026 (dono: "essas sessões
+estão todas obsoletas, só ficou o claudinho" · "Você é o claudinho"): saíram os recados entre sessões e a trava "outra sessão marcou este
+arquivo"; o que estava parado foi para work/obsoletos/status-das-sessoes-20-12/.
 Estrutura (dentro de docs/status/):
-  sessoes/<SESSAO>.md        só a própria sessão escreve (linha "agora" + arquivos marcados + últimas)
+  sessoes/CLAUDINHO.json     o que está sendo feito agora + as últimas mudanças
   fila/<NN>-<assunto>.md     um item da Fila por arquivo (estado na 1ª linha)
-  recados/para-<SESSAO>/<data>-<de>.md   recado; quem LÊ apaga (ou marca lido)
+  pc/<id>.json               os pedidos de trabalho aos olhos do Argus no PC
   ../STATUS.md               MONTADO por este comando (ninguém edita à mão)
 Comandos:
-  status.py ler   <SESSAO>                       mostra quem está em quê, a fila e os SEUS recados
-  status.py comeco <SESSAO> "assunto" arq1 arq2  marca o que vai mexer (avisa se outra sessão marcou)
-  status.py fim   <SESSAO> "resumo"              tira a marca, anota em 'últimas', monta o STATUS.md
-  status.py recado <DE> <PARA> "texto"           deixa recado
-  status.py lido  <SESSAO>                       apaga os recados lidos
-  status.py fila  <SESSAO> <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
-  status.py pede-pc <PAPEL> "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho (sessões potenciadas, aprovado 08/12)
+  status.py ler   CLAUDINHO                      mostra o que está em andamento e a Fila
+  status.py comeco CLAUDINHO "assunto" arq1 arq2 anota o que vai mexer
+  status.py fim   CLAUDINHO "resumo"             anota em 'últimas' e monta o STATUS.md
+  status.py fila  CLAUDINHO <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
+  status.py pede-pc <OLHO> "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho com esse olho (aprovado 08/12)
   status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
   status.py para-pc <id>                         para o pedido no PC
   status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)
   status.py notas                                quantos resultados de olho saíram certos e quantos foram corrigidos
-SESSÕES: OBRA (o app) · VITRINE (o site) · COFRE (a nuvem) · TRACO (esboço); 'todas' = recado para todas.
-Cada comando: git fetch + rebase antes; commit + push depois (tenta de novo se der conflito).\nSe não der para juntar ou enviar, PARA com 'PAROU:' e sai com código 2 (nunca fica pela metade nem em silêncio).
-O 'fim' é BARRADO se houver recado para a sessão que ela não leu, ou se um arquivo dela estiver marcado por outra."""
+Cada comando: git fetch + rebase antes; commit + push depois (tenta de novo se der conflito).\nSe não der para juntar ou enviar, PARA com 'PAROU:' e sai com código 2 (nunca fica pela metade nem em silêncio)."""
 import sys,os,glob,time,json,subprocess
 RAIZ=os.environ.get('LF_RAIZ','/home/claude/lafouch');GIT=os.environ.get('LF_GIT','1')=='1'
 def _raiz_do_status(r):
@@ -94,49 +92,31 @@ def bateria(o):
     return m and B.linha(m)
   except Exception: return None
 def todas(): return [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(D,'sessoes','*.json')))]
-def recados(n): return sorted(glob.glob(os.path.join(D,'recados','para-'+n,'*.md')))+sorted(p for p in glob.glob(os.path.join(D,'recados','para-todas','*.md')) if n not in le(p+'.lido').split())
-def _caminho(x):
-  x=os.path.normpath(x.strip()) if x.strip() else '.'
-  return '' if x=='.' else x
-def cruza(x,y):
-  """Dois caminhos se acusam se são o mesmo, ou se um está dentro do outro (pasta × subpasta/arquivo; conserto 30/11, recado
-  RETRATOS 10:52: 'retratos' e 'retratos/site' passavam). A raiz ('.' ou vazio) cruza com tudo."""
-  x,y=_caminho(x),_caminho(y)
-  return x==y or not x or not y or y.startswith(x+'/') or x.startswith(y+'/')
-def marcados(menos):
-  m={}
-  for s in todas():
-    if s==menos: continue
-    for a in sess(s)['arquivos']: m[a]=s
-  return m
-SESSOES_MESA=('OBRA','TRACO','COFRE','VITRINE','OFICINA')
 def enderecos(dias=30):
-  """o endereço MAIS NOVO da conversa de cada sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas
-  Claude-Session dos commits dela ('status: APP …' / 'APP: …'). A sessão que renasce assina com o endereço novo no 1º commit."""
+  """o endereço MAIS NOVO da conversa da sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas Claude-Session dos
+  commits dela ('status: CLAUDINHO …'). A sessão que renasce assina com o endereço novo no 1º commit."""
   import re
   try: out=subprocess.run(['git','-C',RAIZ,'log','--since=%d days ago'%dias,'--format=%x1e%s%x1f%b'],capture_output=True,text=True).stdout
   except Exception: return {}
-  e={}
+  e={};S=todas()
   for r in out.split('\x1e')[1:]:
     s,b=(r.split('\x1f',1)+[''])[:2]
     m=re.search(r'Claude-Session: (https://claude\.ai/code/session_[A-Za-z0-9]+)',b)
-    q=re.match(r'status: (?:recado de )?([A-Z]+)\b',s) or re.match(r'([A-Z]+):',s)
-    if m and q and q.group(1) in SESSOES_MESA and q.group(1) not in e: e[q.group(1)]=m.group(1)
+    q=re.match(r'status: ([A-Z]+)\b',s) or re.match(r'([A-Z]+):',s)
+    if m and q and q.group(1) in S and q.group(1) not in e: e[q.group(1)]=m.group(1)
   return e
 def monta():
   json.dump(enderecos(),open(os.path.join(D,'sessoes.json'),'w'),indent=1,sort_keys=True)
-  L=['# STATUS — MONTADO AUTOMATICAMENTE por tools/status.py (NÃO editar à mão)','',le(os.path.join(D,'cabecalho.md')).strip(),'','## Em andamento','','| Sessão | Agora | Arquivos marcados |','|---|---|---|']
+  L=['# STATUS — MONTADO AUTOMATICAMENTE por tools/status.py (NÃO editar à mão)','',le(os.path.join(D,'cabecalho.md')).strip(),'','## Em andamento','','| Sessão | Agora | Arquivos |','|---|---|---|']
   for s in todas():
     o=sess(s)
     if o['agora']: L.append('| %s | %s | %s |'%(s,o['agora'],', '.join(o['arquivos']) or '—'))
   L+=['','## Fila','']
   for p in sorted(glob.glob(os.path.join(D,'fila','*.md'))): L.append('- **%s** — %s'%(os.path.basename(p)[:-3],le(p).split('\n')[0]))
-  L+=['','## Recados esperando','']
-  for p in sorted(glob.glob(os.path.join(D,'recados','para-*','*.md'))): L.append('- para **%s**: %s'%(p.split('para-')[1].split('/')[0],le(p).split('\n')[0][:160]))
   L+=['','Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md','']
   ult=[]
   for s in todas(): ult+=[(u['t'],s,u['r']) for u in sess(s)['ultimas']]
-  L+=['','## Últimas mudanças (todas as sessões, mais nova em cima)','']+['- %s — %s: %s'%(time.strftime('%d/%m %H:%M',time.localtime(t)),s,r) for t,s,r in sorted(ult,reverse=True)[:25]]
+  L+=['','## Últimas mudanças (a mais nova em cima)','']+['- %s — %s: %s'%(time.strftime('%d/%m %H:%M',time.localtime(t)),s,r) for t,s,r in sorted(ult,reverse=True)[:25]]
   open(os.path.join(RAIZ,'docs','STATUS.md'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
 def main(a):
   c=a[0];puxa()
@@ -147,35 +127,22 @@ def main(a):
       if o['agora']: print(' %-22s %s  [%s]'%(s,o['agora'],', '.join(o['arquivos'])))
     print('== Fila ==')
     for p in sorted(glob.glob(os.path.join(D,'fila','*.md'))): print(' ',os.path.basename(p)[:-3],'—',le(p).split('\n')[0][:100])
-    r=recados(n);print('== Recados para %s: %d =='%(n,len(r)))
-    for p in r: print(' *',le(p).strip()[:300])
-    o=sess(n);o['leu']=time.time();grava(n,o);return 0
+    return 0
   if c=='comeco':
-    n,ass,arqs=a[1],a[2],a[3:];m=marcados(n)
-    bate=[(x,y) for x in arqs for y in m if cruza(x,y)]
-    if bate: print('PARE: já marcado por outra sessão:',', '.join('%s × %s (%s)'%(x,y,m[y]) for x,y in bate));return 2
+    n,ass,arqs=a[1],a[2],a[3:]
     o=sess(n);o['agora']=ass;o['arquivos']=arqs;b=bateria(o);grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado')
     if b and o.get('bateria',{}).get('renascer'): print(b+' — work/esbocos/FENIX.md')
     return 0
   if c=='fim':
-    n,res=a[1],a[2];o=sess(n);r=recados(n)
-    if r and o.get('leu',0)<max(os.path.getmtime(p) for p in r): print('BARRADO: há %d recado(s) para %s que ainda não foram lidos. Rode: status.py ler %s'%(len(r),n,n));return 3
+    n,res=a[1],a[2];o=sess(n)
     o['ultimas']=([{'t':time.time(),'r':res}]+o['ultimas'])[:10];o['agora']='';o['arquivos']=[];b=bateria(o);grava(n,o);envia('status: %s terminou — %s'%(n,res));print('ok, anotado')
     if b and o['bateria'].get('renascer'): print(b+' — work/esbocos/FENIX.md')
     return 0
-  if c=='recado':
-    de,para,t=a[1],a[2],a[3];d=os.path.join(D,'recados','para-'+para);os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,time.strftime('%Y%m%d-%H%M%S')+'-'+de+'.md'),'w').write(t+'\n\n— de '+de+'\n');envia('status: recado de %s para %s'%(de,para));print('ok, recado deixado');return 0
   if c=='fila':
     # status.py fila <SESSAO> <NN-assunto> "estado" ["descrição"]  — cria ou atualiza um item (1ª linha = estado)
     n,nome,est=a[1],a[2],a[3];os.makedirs(os.path.join(D,'fila'),exist_ok=True);f=os.path.join(D,'fila',nome+'.md');ant=le(f).split('\n',1)
     desc=a[4] if len(a)>4 else (ant[1] if len(ant)>1 else '')
     open(f,'w',encoding='utf-8').write(est+'\n'+desc.strip()+'\n');envia('status: fila %s — %s (%s)'%(nome,est[:60],n));print('ok, fila atualizada');return 0
-  if c=='lido':
-    for p in recados(a[1]):
-      if '/para-todas/' in p: open(p+'.lido','a').write(a[1]+'\n')
-      else: os.remove(p)
-    envia('status: %s leu os recados'%a[1]);print('ok');return 0
   if c=='pede-pc':
     # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao Argus no PC (o plantão: work/stella/central/trabalho.py)
     # extras (em qualquer ordem): o modelo (haiku|sonnet|opus) e "estudo" — o pedido que pode rodar ao lado de outro estudo do mesmo papel (A COLHEITA, dono 11/12 22:20)
