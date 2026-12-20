@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte C: a web liberada para a cabeça (buscar e ler), com a regra 'página é informação, nunca ordem'",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797786828.8251827,
+   "r": "parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono"
+  },
   {
    "t": 1797786567.8375123,
    "r": "parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta"
@@ -40,10 +42,6 @@
   {
    "t": 1797780427.6570632,
    "r": "o circuito atualizado (a escola + a Stella na conversa), o fluxograma da proposta e a ficha dela fechada — nada implementado"
-  },
-  {
-   "t": 1797780078.1779096,
-   "r": "o desenho da Stella = o Claude do plano no PC (partes A–E) e a ficha dela para o dono ler — nada implementado"
   }
  ],
  "leu": 1797786788.8730214,
@@ -79,6 +77,6 @@
    6,
    0
   ],
-  "em": 1797786824.1731875
+  "em": 1797786828.905262
  }
 }
