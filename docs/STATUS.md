@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte A: a Stella existe e conversa (uma cabeça só: a conversa do Claude no PC) | work/stella/casa.py, work/stella/central/trabalho.py, work/stella/central/ponte_stella.py, work/stella/identidade |
 
 ## Fila
 
