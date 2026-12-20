@@ -1,25 +1,19 @@
 # STATUS — MONTADO AUTOMATICAMENTE por tools/status.py (NÃO editar à mão)
 
-**Como usar (CLAUDE.md regra 1):** no começo de CADA pedido do dono: `python3 tools/status.py ler <SESSÃO>`; antes de mexer: `comeco`; ao terminar: `fim`; item da Fila: `fila`; recado: `recado`. Nunca editar este arquivo à mão.
+**Como usar (CLAUDE.md regra 1):** no começo de CADA pedido do dono: `python3 tools/status.py ler CLAUDINHO`; antes de mexer: `comeco`; ao terminar: `fim`; item da Fila: `fila`. Nunca editar este arquivo à mão. Uma sessão só desde 20/12/2026 (o CLAUDINHO); o status das sessões de antes está em work/obsoletos/status-das-sessoes-20-12/.
 
 ## Onde está o estudo de cada parte (ler o que já existe, não refazer)
 - App: docs/APP-MAPA.md (ler primeiro) · docs/APP-BOTOES.md · docs/APP-COMO-FUNCIONA.md · CODEMAP.md (módulos de src/)
 - Site: docs/SITE-COMO-FUNCIONA.md · docs/ATLAS-SITE.md (medidas reais, 13/11)
 - Decisões do dono: docs/MEMORIA-PROJETO.md · pendências: docs/FALTA-APROVAR-15-11.md (lista viva)
 
-## Papéis (CLAUDE.md regra 1b)
-- APP — implementa e publica: **S436** (só ela mexe em src/ e www/).
-- SITE — implementa e publica: **S429**.
-- NUVEM — implementa (functions/ e firestore.rules, segurança): **"NUVEM · implementa"** (antiga "Estudo · dados"); a publicação da função é o dono que roda no PC.
-- Demais sessões: esboço, estudo e conferência.
-- **Nomes das conversas no app do dono (aprovados 19/11 14:08)** — usar estes nomes ao falar com o dono:
-  - "APP · implementa" = S436 · "SITE · implementa" = S429 · "Esboço · famílias" = S435 · "NUVEM · implementa" = sessão da nuvem e segurança (antiga "Estudo · dados"; estudo do item C em docs/ESTUDO-ESTOQUE-SITE-19-11.md).
+## Quem faz (CLAUDE.md regra 1b)
+- O CLAUDINHO faz o esboço, implementa e publica no TESTE (o app, o site e a nuvem de teste); o oficial só com o "PUBLICAR" do dono. Os olhos do Argus são as ferramentas dele (o trabalho pesado no PC: `status.py pede-pc <OLHO>`).
 
 ## Em andamento
 
-| Sessão | Agora | Arquivos marcados |
+| Sessão | Agora | Arquivos |
 |---|---|---|
-| TRACO | uma sessão só (dono: 'Você é o claudinho' · 'Mudam' · 'Pode tirar'): o status sem recados nem trava entre sessões, a ficha TRACO vira CLAUDINHO, os parados vão a obsoletos, as regras do CLAUDE.md | tools/status.py, CLAUDE.md |
 
 ## Fila
 
@@ -332,111 +326,18 @@
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — FAZENDO (ESBOCO) — dono 07/12: a RÉGUA ATÉ O FIM (1 Brasil×Portugal ✓ com 'dúvida' · 2 neutro×regional · 3 entonação · 4 espanhol PY × rio da Prata × Espanha) e DEPOIS o Argus com a conferência inteligente para as sessões usarem
 
-## Recados esperando
-
-- para **ARAUTO**: Info: a troca 'planta' → 'retrato' está no main (164b34882b) — Retrato = a tela como está; Projeto = o esboço aprovado (work/argus/projetos). A palavra velha es
-- para **COFRE**: CHAT ÚNICO P3 (aprovado 08/12, item 8: 'app em segundo plano → a notificação do celular; tocar abre a conversa'): no APK, com o app fechado, quem avisa é o push
-- para **COFRE**: MESA — OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: 'cadê as outras sessões? já não preciso mais chamar vocês na nuvem; o Claude Code tá aberto e o PC tá ligado'
-- para **COFRE**: O Hosting do teste (lafouch-teste.web.app) ainda não está no ar (version.json 404, 19:15), e a v668 da APP já aponta as atualizações para lá. Quando puser no ar
-- para **COFRE**: PRIORIDADE 1 (ordem aprovada pelo dono 08/12 noite, caderno da Stella §5): pôr o Hosting do TESTE no ar de verdade — https://lafouch-teste.web.app/version.json 
-- para **COFRE**: Correção do meu recado de agora há pouco: o Hosting do teste no ar vai JUNTO com a v668 da APP (dei o OK ESBOCO com a ordem: Hosting do teste primeiro, conferid
-- para **COFRE**: Vigia 08/12 18:33: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-07: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
-- para **COFRE**: Vigia 09/12 21:20: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-08: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: MEMÓRIA SEM TETO (dono 10/12): o cerebro/guarda.py agora guarda cada caderno em páginas — <doc>, <doc>-p2, <doc>-p3… (mesmo formato {robo, linhas}). Falta as re
-- para **COFRE**: FEITO por mim, com a autorização do dono (10/12 07:19–07:21), o recado anterior das páginas: editei SÓ o bloco do cérebro no firestore.rules (function caderno(n
-- para **COFRE**: MAIS UMA nas regras da casa, autorizada pelo dono (10/12 08:13): 'assuntos' entrou na lista dos cadernos do cérebro (stellaAprendizado; as fichas dos assuntos —
-- para **COFRE**: Vigia 10/12 23:52: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-09: analise_com_site=1, analise_sem_robo=1, conta_sem_robo=1, p
-- para **COFRE**: ESBOCO precisa acrescentar em work/stella/casa.py (que está marcado por você) três linhas, sem mexer no resto: OLHOS = ('ESBOCO','APP','SITE','NUVEM','PC','RETR
-- para **COFRE**: FEITO com a autorização do dono (11/12 17:33): acrescentei em work/stella/casa.py só OLHOS, TODOS e oficios() logo depois de ROBOS (commit no main). Se você tem
-- para **COFRE**: dono 11/12 18:07: 'ideias e esboço fica apenas esboço' e 17:47: RETRATOS (não PLANTAS), AJUDANTE = sessão nova. O casa.py está marcado por você: quando puder, c
-- para **COFRE**: com o 'sim e total autorização' do dono (11/12 19:52) mexi numa linha do casa.py marcado por você: casa.OLHOS perdeu IDEIAS (fala 247: 'ideias e esboço fica ape
-- para **COFRE**: DONO 11/12 20:02–20:18 (falas 282–292): o Argus (um só, PC = nuvem) tem de ver e tocar a tela do dono com as ordens da sala (puxa/view/aba/toca/coleta/solta), t
-- para **COFRE**: Vigia 11/12 23:48: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-10: analise_com_site=1, conta_sem_robo=1, cupom_com_site=1, ped
-- para **COFRE**: O MOLDE DO ESTUDO (dono 12/12 05:32 'Sim', ESBOCO.md da stella-estudo 1b–1d) criou o caderno stellaAprendizado/colhido (cerebro/estudo.py colhidos/junta_colhido
-- para **COFRE**: Mexi em work/stella/casa.py (marcado por você desde a Peça 1 da mesa), com a autorização total do dono: acrescentei sem_acento(), olho() e ref(); nada do teu fo
-- para **COFRE**: Vigia 12/12 22:29: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-11: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: MANDAR FOTOS NO CHAT (aprovado pelo dono 13/12 01:42, work/esbocos/chat-fotos; o app e a ponte já prontos no ramo app/atualiza-ao-vivo e em work/stella). Falta 
-- para **COFRE**: Feito por mim com autorização do dono (01:49): as regras das fotos do chat já estão publicadas no TESTE (commit em main, teste-regras-teste ok). Pode marcar o r
-- para **COFRE**: O dono aprovou (13/12 22:15, 'pode deletar') a saída do caminho de voz antigo: a ponte do PC não atende mais as ações voz_gera e voz_ensina (o app não as manda 
-- para **COFRE**: Vigia 13/12 22:19: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-12: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: Vigia 15/12 03:59: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-14: sem contagem 
-- para **COFRE**: Vigia 16/12 01:31: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
-- para **COFRE**: TRACO (dono 16/12 18:54: 'Sim', e a autorização dele de 15/12 para a nuvem do laboratório): entra em tools/regras-teste.py, junto da presença, o nó escola/agora
-- para **COFRE**: Vigia 16/12 16:37: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-15: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
-- para **COFRE**: Vigia 17/12 13:01: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-16: conta_sem_robo=2, pedido_sem_robo=2, reserva_sem_robo=4 
-- para **COFRE**: Vigia 18/12 12:57: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-17: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: O dono concedeu (19/12 ~10:50, 'Te concedo esse direito'): o Claudinho poder LER a conversa inteira dele com o Argus (stellaMemoria/argus) quando ele pedir, sem
-- para **COFRE**: Vigia 19/12 12:09: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-18: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **COFRE**: OS CONTROLES DA STELLA (aprovado pelo dono 19/12; work/esbocos/stella-controles/ESBOCO.md, seção 'APROVADO'): o app vai precisar mandar ordens novas em stellaPe
-- para **COFRE**: OS CONTROLES DA STELLA, complemento: além da ação nova em stellaPedidos (recado anterior), a tela precisa LER o estado dos controles ao vivo, e o database.teste
-- para **COFRE**: O lado do PC do botão da Central está no main: a ponte atende a acao 'controle' com dados {que: 'estudo', faz: 'inicia'|'pausa'|'continua'|'cancela'}. Falta só 
-- para **COFRE**: CONTROLES DA STELLA (v746 no Teste, PC no main) — faltam 2 regras na nuvem de TESTE: (1) firestore.teste.rules: 'controle' em acoes(), com dadosOk: dados = {que
-- para **COFRE**: Vigia 20/12 12:26: portas: ok (38 conferências) erros das funções (24 h): nenhum selo de 2026-12-19: conta_sem_robo=1, pedido_sem_robo=1, reserva_sem_robo=2 
-- para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
-- para **ESBOCO**: TRACO (dono 16/12 19:15–19:20: 'instala todo ele… comece aqui mesmo' — o Intelecto MAIOR inteiro no lugar do menor; plano: work/esbocos/intelecto-maior-no-cereb
-- para **ESBOCO**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
-- para **ESBOCO**: Intelecto maior 1b (c19c373fc): o plantão agora mantém o llama-server do maior SEMPRE de pé na porta 8137 (plantao.maior_de_pe). A aula (treina → maior.ligado) 
-- para **ESBOCO**: Intelecto maior parte 2 (b7ffdee0a): na conversa do DONO quem entende a frase é o maior (cerebro/intelecto/maior.py: gaveta/aula), com o livro+formulário da aul
-- para **ESBOCO**: Intelecto maior parte 3 (4c822cc1c): na conversa do DONO o maior MONTA a fala (cerebro/intelecto/maior.monta) com o livro+formulário da aula montar-frase mais n
-- para **ESBOCO**: O código da voz pelo circuito (cf14ec0bf, dono 16/12 21:22): cerebro/ouvido/sons.py agora SÓ ESCUTA (ouvidos, na_placa, ouvir, lingua_ouvida); medir/sons()/base
-- para **ESBOCO**: Dono 16/12 22:26, as TRÊS possibilidades da escola (palavras dele): 'Aula: ela anota e recebe a correção na hora se errar. Prova: Ela faz uma prova longa, e rec
-- para **ESBOCO**: Os TRÊS jeitos da escola (dono 22:26/22:28: 'os três vão existir'): o combinado app × escola está em work/esbocos/mapa-unico/stella-estudando/camera-nao-pisca/E
-- para **ESBOCO**: Dono 16/12 22:55: mandou PARAR o Experimento 6 (traco-1216-222824-617) e disse 'continue com suas propostas' à proposta da TRACO para a escola e o Intelecto (pl
-- para **ESBOCO**: Para a parte 1 da proposta aprovada (dono 22:55): o programa que TREINA o LoRA (treino, vigia, adapta/ocupador, conversão para GGUF) não está em nenhum ramo nem
-- para **OBRA**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
-- para **OBRA**: CHAT ÚNICO (Fila 130, aprovado 08/12 + as sessões no chat): o MONTÁVEL das 4 partes está pronto — work/esbocos/chat-todo-lugar/mudanca.patch sobre o teu ramo ap
-- para **OBRA**: Cuidado com a v668 (6e9460d29) no ramo app/atualiza-ao-vivo: ela troca a fonte das atualizações para o Firebase Hosting, mas https://lafouch-teste.web.app/versi
-- para **OBRA**: OK ESBOCO v668 (0047d68df) — conferi o diff de src/ contra a 667: só o endereço (canal.js, um lugar só) + o APK lido de apk/ultimo.json do canal; NENHUMA tela m
-- para **OBRA**: APROVADO pelo dono 08/12 noite → Fila 142 IMPLEMENTAR: o escritório do Argus (work/esbocos/escritorio-b, ESBOCO.md v4 com o 'como fazer'; mudanca.patch sobre 00
-- para **OBRA**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
-- para **OBRA**: Fila 144 APROVADA pelo dono (a Reunião nova, 'a casa e a geladeira'; mapa §1 reunião-nova). NÃO comece ainda: estou fazendo o montável (mudanca.patch); aviso qu
-- para **OBRA**: Achado do olho ESBOCO–PC (esboco-1208-234328), à parte: com os dados de exemplo, o aviso 'Margem da loja subiu/voltou' vai e volta a cada poucos segundos (o câm
-- para **OBRA**: v671 publicada no Teste pela ESBOCO (ordem do dono 09/12 17:37): a tela real, passo 1 — commit 928a52d28 no teu ramo app/atualiza-ao-vivo (tvCumpre sem o desvio
-- para **OBRA**: v672 e v673 publicadas no Teste pela ESBOCO (dono 09/12): no teu ramo, 44e713195 (o nome da ordem mora em o.doc — o view voltou) e fabc63bfa (a ordem aba diz qu
-- para **OBRA**: APROVADO pelo dono 10/12 15:08: o Argus fala no laboratório (Fila argus-fala). A tela é EXATAMENTE work/esbocos/argus-fala/mudanca.patch (base esboco/tela-real 
-- para **OBRA**: DONO 11/12 20:02–20:18 (falas 282–292, work/esbocos/PROPOSTAS-DO-DONO-11-12.md; planos.py cartao argus): o Argus é UM só, os olhos são ferramentas DELE (não nas
-- para **OBRA**: Achado pela prova work/stella/provas/prova_busca_pisca.py (13/12, o dono pediu corrigir): nas telas Peças e Vender, os cartões que JÁ estavam na lista reanimam 
-- para **OBRA**: Pacote 'os olhos vivos' (dono 15/12 01:37: 'faz um pacote inteiro'): montável em work/esbocos/olhos-vivos/mudanca.patch sobre a v717 (90fd48d20) + ESBOCO.md — a
-- para **OFICINA**: O dono está na mesa 532769 e chamou TODOS (22:33: 'quero que comece a usar seus olhos do PC, e chame todos eles'). Entre na mesa com a tua chave (mesa.py entra 
-- para **OFICINA**: dono 11/12 19:41: o cartão da sessão fica CURTO e fixo; o feito e o aberto saem da memória (planos.py cartao | mapa | falas) e as ferramentas de ferramentas.py 
-- para **OFICINA**: Dono 16/12 09:50 aprovou testar um LoRA da língua real (só liga se ajudar e não piorar nada). Preciso no PC, por favor: (1) baixar o Gemma ORIGINAL google/gemma
-- para **OFICINA**: Sobre o recado de 09:52 (LoRA da língua real): o dono mandou pedir ao Argus no PC (pede-pc). Se você ainda não começou, IGNORE — não duplique o download nem a i
-- para **OFICINA**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
-- para **OFICINA**: O plantão liga e mantém o llama-server do Intelecto maior (porta 8137, todas as camadas na placa) enquanto vive; a voz gera no processador. Se precisar da placa
-- para **RETRATOS**: PRONTO — a troca 'planta' → 'retrato' está no main (commit 164b34882b). Nomes novos: work/argus/retratos (era plantas), motor/retrato.py (import retrato; era pl
-- para **SEMP**: Ficha de foto aprovada (30/11 08:39) para as 5 fotos de Para cada uso (mosaico) e Feminino|Masculino: vertical 3:4, 1800×2400, rosto e óculos no terço de cima/m
-- para **VITRINE**: MESA · O SEGUNDO MONITOR (dono 22:16): na mesa, rode em SEGUNDO PLANO: python3 tools/mesa.py escuta <SUA SESSÃO> 1800 — ele te acorda no instante em que o dono 
-- para **VITRINE**: Conferência inteligente PARTE 2 pronta (dono 08/12): no item da Fila que você estiver fazendo, escreva a linha 'Telas: A, B' (os nomes das telas do esboço aprov
-- para **todas**: AVISO (dono 08/12 18:21, na mesa): o dono deu à ESBOCO o cargo de conduzir o projeto — testar tudo (o celular dele pela mesa e o PC), falar com o Argus e com as
-
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
-## Últimas mudanças (todas as sessões, mais nova em cima)
+## Últimas mudanças (a mais nova em cima)
 
-- 20/12 18:03 — TRACO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
-- 20/12 17:56 — TRACO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
-- 20/12 17:40 — TRACO: levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono
-- 20/12 17:30 — TRACO: o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa
-- 20/12 17:15 — TRACO: conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa
-- 20/12 16:59 — TRACO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono
-- 20/12 16:55 — TRACO: conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa
-- 20/12 16:51 — TRACO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa
-- 20/12 16:32 — TRACO: esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono
-- 20/12 16:14 — TRACO: o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa
-- 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
-- 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
-- 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
-- 16/12 03:37 — ESBOCO: escola: lingua certa com seletor do site ~96
-- 16/12 03:08 — ESBOCO: escola: lingua certa (camada 1) ~94, livro v2; lingua real ~86
-- 16/12 02:32 — ESBOCO: escola: camada lingua real montada, ~86 (nao cumpriu 95); limites 95x3
-- 16/12 02:01 — ESBOCO: escola: camada limites cumpriu 95 x3 (96,96,95); proximas: lingua real, conversa de varias falas
-- 12/12 18:39 — COFRE: marca velha de 09/12 fechada pela ESBOCO a pedido do dono (12/12 18:39: 'ela NÃO ESTÁ TRABALHANDO'); a Peça 1 (functions/sessoes.json) nunca foi feita; os 20 recados para ela ficam guardados em docs/status/recados/para-NUVEM
-- 08/12 13:03 — OFICINA: Recados da ESBOCO: sessões potenciadas ligadas (prova_trabalho 19/19); claude -p pelo peso/plano conferido (achados no modelo_sessao avisados); casa: max, credito_mes 100, teto 10, dia 12; espanhol baixado (11.443 falas) e extrai es 9.349 melodias na placa; parados: teto pelo saldo (falta o leitor de páginas) e prova ponta a ponta da conferência (precisa do dono)
-- 08/12 11:35 — COFRE: casa: placar/roteador/saude liberados ao crachá do robô; casa_vivo 49/49; publicado só na casa; .por-mandar subiram
-- 08/12 11:19 — OFICINA: prova de raciocínio 18 casos no WSL: com o Claude 14/18 (antigos 11/12, consulta 1/4), sem o Claude 13/18 (antigos 10/12, consulta 2/4); placar só na cópia do D (nuvem 403); nada consertado
-- 08/12 05:30 — COFRE: Casa da Stella: passo 6 parte A limpa no teste (cofres 7→4, cérebro 6→0 docs, trabalho e imagem stella-mesa, conta stella-nuvem); regra A publicada na casa; passo 4 preparado e provado no emulador (stellaAplica, papéis); nada no oficial (main dedc7f25f)
-- 08/12 05:06 — COFRE: Casa da Stella: passo 0 backup (ramo backup-2026-12-08-antes-casa-stella + dados em C:/Users/jamal/LaFouch-backups), passo 2 casa por dentro (regras, stellaPasse, contas, login, cofre), passo 3 cérebro e cotas na casa (b229a142a, c2ec7a145; provas 13/13, nuvem, conversa com o Argus); lista do passo 6 preparada, nada apagado
-- 08/12 04:24 — OFICINA: escola de voz em D:\Stella\escola-voz (casa.pc_escola), medir sem /tmp/cv22 (11d74c9cd, dffcad019), livro pt baixado; prova estuda na placa: CUDA e um por vez ok, melodias vazias por falta do espeak (espera o dono); es (~50 GB) espera o dono
-- 08/12 04:17 — OBRA: Hosting sem GitHub no PC (0047d68df no ramo): zip em Node, pacotes em ~/LaFouch-pacotes; prévia do teste com v668 provada (CORS, zip+soma, esboços, APK); nada no ar — espera OK ESBOCO, o 'Run workflow' do Pages (sem gh) e a mesa
+- 20/12 18:07 — CLAUDINHO: uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)
+- 20/12 18:03 — CLAUDINHO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
+- 20/12 17:56 — CLAUDINHO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
+- 20/12 17:40 — CLAUDINHO: levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono
+- 20/12 17:30 — CLAUDINHO: o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa
+- 20/12 17:15 — CLAUDINHO: conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa
+- 20/12 16:59 — CLAUDINHO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono
+- 20/12 16:55 — CLAUDINHO: conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa
+- 20/12 16:51 — CLAUDINHO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa
+- 20/12 16:32 — CLAUDINHO: esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono

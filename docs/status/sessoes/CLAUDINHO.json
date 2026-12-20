@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "uma sessão só (dono: 'Você é o claudinho' · 'Mudam' · 'Pode tirar'): o status sem recados nem trava entre sessões, a ficha TRACO vira CLAUDINHO, os parados vão a obsoletos, as regras do CLAUDE.md",
- "arquivos": [
-  "tools/status.py",
-  "CLAUDE.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797800876.403999,
+   "r": "uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)"
+  },
   {
    "t": 1797800622.39134,
    "r": "levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono"
@@ -41,22 +42,18 @@
   {
    "t": 1797795131.1813836,
    "r": "esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono"
-  },
-  {
-   "t": 1797794067.3312993,
-   "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
   }
  ],
  "bateria": {
-  "C": 577891,
+  "C": 600674,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4227491,
-  "E": 21976,
-  "N": 12.6,
-  "F": 12,
-  "passos": 403,
+  "G": 4546553,
+  "E": 23115,
+  "N": 12.0,
+  "F": 10,
+  "passos": 417,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -76,8 +73,10 @@
    20,
    4,
    13,
-   7
+   7,
+   0,
+   0
   ],
-  "em": 1797800718.1797159
+  "em": 1797800876.4590204
  }
 }
