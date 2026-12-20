@@ -44,12 +44,13 @@
     return [i.tipo === 'pre' ? i.grau : i.vr, i.cor !== 'Sem cor' ? i.cor : ''].filter(Boolean).join(' · ');
   }
   // Foto ampliada em tela cheia; tocar fecha.
-  function zoomFoto(src) {
+  function zoomFoto(src, video) {   // video = o que amplia é um VÍDEO (o que quem responde mandou na conversa): toca ali, com os comandos do aparelho
     var ov = mk('div', 'modal fotoGrande'),   // a foto ampliada fica acima de tudo (também da conversa aberta, esboço 13/12)
-      im = mk('img');
+      im = mk(video ? 'video' : 'img');
     ov.style.cursor = 'zoom-out';
     im.src = src;
-    im.alt = 'Foto ampliada';
+    if (video) { im.controls = true; im.autoplay = true; im.playsInline = true; im.onclick = function (e) { e.stopPropagation(); }; }   // tocar no vídeo é dos comandos dele; fora dele, fecha
+    else im.alt = 'Foto ampliada';
     im.style.cssText = 'max-width:100%;max-height:92vh;background:#fff;border-radius:12px;object-fit:contain';
     ov.appendChild(im);
     ov.onclick = function () {

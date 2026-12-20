@@ -56,15 +56,30 @@
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
   function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
-  // A IMAGEM QUE A STELLA MANDA (parte D, 20/12): a fala guarda só o endereço na nuvem (m.fotoNuvem); a imagem é baixada UMA vez por abertura do
-  // app, pelo jeito único (bfBaixa), e o balão a mostra quando chega → o endereço para o <img>, '' enquanto baixa, null se não veio
-  var CHAT_FOTOS = {};
-  function chatFotoDe(m) {
-    var c = m.fotoNuvem, f = CHAT_FOTOS[c];
-    if (f) return f.url;
-    f = CHAT_FOTOS[c] = { url: '' };
-    bfBaixa(c).then(function (u) { f.url = u; chatDesenha(); }, function () { f.url = null; chatDesenha(); });
-    return '';
+  // O ARQUIVO QUE QUEM RESPONDE MANDA — A ENTREGA ÚNICA (a imagem, o vídeo, o PDF, a planilha, a página, o texto longo: a fala guarda só o
+  // endereço na nuvem, m.arquivo.cam). A IMAGEM é baixada sozinha, UMA vez por abertura do app, e o balão a mostra (bfBaixa); os OUTROS só
+  // quando o dono toca (podem ser grandes): o app pede o endereço de abrir (bfLink) — o vídeo toca dali, o documento abre no aparelho. → o endereço local, '' (a imagem baixando), 0 (o arquivo baixando), null (não veio),
+  // undefined (ainda não pedido)
+  var CHAT_ARQS = {};
+  function chatArquivoDe(m) {
+    var a = m.arquivo, f = CHAT_ARQS[a.cam];
+    if (f || a.tipo !== 'imagem') return f ? f.url : undefined;
+    chatArquivoPede(a, '', bfBaixa); return '';
+  }
+  function chatArquivoPede(a, esperando, como) {   // como = bfBaixa (a imagem: o arquivo inteiro, para o balão) ou bfLink (o endereço de abrir)
+    var f = CHAT_ARQS[a.cam] = { url: esperando };
+    return como(a.cam).then(function (u) { f.url = u; chatDesenha(); return u; }, function () { f.url = null; chatDesenha(); return null; });
+  }
+  // tocar no cartão: pede o endereço (se ainda não tem) e ABRE — o vídeo toca onde a foto amplia (zoomFoto); o documento vai ao aparelho,
+  // que o abre com o programa dele ou guarda (o mesmo jeito dos outros links de fora do app)
+  function chatArquivoAbre(m) {
+    var a = m.arquivo, f = CHAT_ARQS[a.cam], abre = function (u) {
+      if (!u) return;
+      if (a.tipo === 'video') zoomFoto(u, true); else window.open(u, '_blank', 'noopener');
+    };
+    if (f && f.url) return abre(f.url);
+    if (f && f.url === 0) return;   // já está pedindo
+    chatArquivoPede(a, 0, bfLink).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
   }
   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
@@ -104,6 +119,7 @@
     });
   }
   if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
+  if (/#test/.test(location.hash)) window.__chatArqEsboco = function (c, u) { CHAT_ARQS[c] = { url: u }; chatDesenha(); };   // só no esboço: o arquivo que viria da nuvem
   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
   function chatConversa() {
     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
@@ -113,7 +129,7 @@
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : ''; },
-      fala: chatFala, aula: chatAula, fotoDe: chatFotoDe,
+      fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
@@ -127,6 +143,7 @@
     // FECHAR O APP NÃO PERDE A RESPOSTA (dono 14/12 15:31): cada fala guarda o pedido dela (m.pedido) — e a
     // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatOuveRobo · chatAulaEspera — as duas pela espera única, pedidoEspera)
     if (!rep) (S.chat || []).forEach(function (m) {
+      if (m.fotoNuvem) { m.arquivo = { cam: m.fotoNuvem, tipo: 'imagem', nome: 'imagem.jpg', tam: 0, seg: 0 }; delete m.fotoNuvem; }   // as imagens guardadas antes da entrega única (v751–v756) passam ao formato de agora, uma vez
       if (m.aula && m.aula.pedido) chatAulaEspera(m.aula);
       if (m.pedido && m.pensando && m.de !== 'dono') chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === m.pedido; })[0] || {});
     });
@@ -308,7 +325,8 @@
         var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
         // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
         if (r.junto) { if (tic) clearInterval(tic); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
-        if (/^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.jpg$/.test(r.foto || '')) ele.fotoNuvem = r.foto;   // a imagem que ela mandou (o PC subiu: ponte_stella.imagem_da_fala): o balão a mostra (chatFotoDe)
+        // o arquivo que ela mandou (o PC subiu: ponte_stella.arquivo_da_fala): {cam, tipo, nome, tam, seg} — o balão o mostra conforme o tipo (conversa.js cvArq)
+        var qa = r.arquivo; if (qa && /^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.[a-z0-9]{2,5}$/.test(qa.cam || '') && ['imagem', 'video', 'doc'].indexOf(qa.tipo) >= 0) ele.arquivo = { cam: qa.cam, tipo: qa.tipo, nome: String(qa.nome || '').slice(0, 80), tam: +qa.tam || 0, seg: +qa.seg || 0 };
         if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
         // A CONVERSA DE MESA (v754–v755): `de` = QUEM RESPONDEU — a leitura do Intelecto pode ter dito outro da mesa: o balão passa a ser dele;
         // `mais` = quem MAIS respondeu à mesma fala (os outros a quem o dono falou, ou quem entrou por vontade): um balão de cada, logo depois

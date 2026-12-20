@@ -7,10 +7,19 @@
   // UMA chave de som para tudo o que fala na conversa (S.somRobos; a voz do aparelho do modo conversa obedece à mesma — conversa.js).
   var BF = { st: {}, som: {}, vindo: {}, el: null, tocando: '', vez: 0 }, BF_PRAZO = 90000;
   // UM jeito de baixar um arquivo do Storage com o login do dono → o endereço para usar: o som das vozes (o banco de falas e a tela Voz) e a
-  // imagem que a Stella manda na conversa (chatFotoDe, nucleo/chat-unico.js)
+  // arquivo que quem responde manda na conversa (chatArquivoPede, nucleo/chat-unico.js)
   function bfBaixa(cam) {
     return nvToken().then(function (t) { return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam) + '?alt=media', { headers: { Authorization: 'Firebase ' + t } }); })
       .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.blob(); }).then(function (b) { return URL.createObjectURL(b); });
+  }
+  // O ENDEREÇO DE ABRIR um arquivo da nuvem (o vídeo e o documento que quem responde manda — chatArquivoAbre): o link com a senha do próprio
+  // arquivo, que só quem pode LER o arquivo consegue pedir (o dono). Serve ao tocador (o vídeo toca sem baixar inteiro antes) e ao aparelho
+  // (o navegador dele abre ou guarda o documento — dentro do aplicativo, um link de baixar comum não abre nada)
+  function bfLink(cam) {
+    var u = 'https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o/' + encodeURIComponent(cam);
+    return nvToken().then(function (t) { return fetch(u, { headers: { Authorization: 'Firebase ' + t } }); })
+      .then(function (x) { if (!x.ok) throw new Error('http ' + x.status); return x.json(); })
+      .then(function (j) { var k = String(j.downloadTokens || '').split(',')[0]; if (!k) throw new Error('sem link'); return u + '?alt=media&token=' + encodeURIComponent(k); });
   }
   function bfLigada() { return S.somRobos !== false; }
   function bfId(m) { return m.falas.join('+'); }   // a fala inteira de uma resposta = as frases dela, na ordem

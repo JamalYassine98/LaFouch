@@ -16,6 +16,8 @@
   //      lingua() (a língua em que o microfone ouve: a da conversa) }
   var CV_SOM = 'M4 10v4h3l5 4V6l-5 4zM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10', CV_MUDO = 'M4 10v4h3l5 4V6l-5 4zM16 10l4 4M20 10l-4 4';   // o alto-falante (a voz dos robôs)
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
+  var CV_TOCA = 'M8 5.5v13l11-6.5z';   // TOCAR (o vídeo que quem responde mandou)
+  var CV_ARQ = { pdf: 'PDF', docx: 'Word', xlsx: 'Excel', csv: 'Tabela', pptx: 'PowerPoint', txt: 'Texto', md: 'Texto', html: 'Página', zip: 'Pacote' };   // o que cada arquivo é, na língua do dono
   var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
@@ -130,11 +132,17 @@
       var a = m.aula, ok = a.estado === 'aprovada';
       return '<button type="button" class="cvAula' + (ok ? ' ok' : '') + '" data-aula="' + api.msgs.indexOf(m) + '"><b>' + esc(a.titulo) + '</b><small>' + (ok ? 'Aprovada · está na memória' : 'Rascunho · ' + a.jeitos.length + ' jeitos de dizer · ' + a.respostas.length + ' respostas') + '</small></button>';
     };
-    // a imagem que quem responde mandou (m.fotoNuvem; o.fotoDe a baixa): a MESMA peça da foto do dono (.cvFt: tocar amplia)
-    var cvFoto = function (m) {
-      if (!m.fotoNuvem || !o.fotoDe) return '';
-      var u = o.fotoDe(m);
-      return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
+    // O ARQUIVO QUE QUEM RESPONDE MANDOU (a entrega única; m.arquivo = {cam, tipo, nome, tam, seg}; o.arquivoDe o baixa, o.arquivoAbre o abre):
+    // a IMAGEM é a MESMA peça da foto do dono (.cvFt: tocar amplia); o VÍDEO e qualquer outro arquivo são o mesmo cartão do balão (a família
+    // do cartão da aula): o que é, o nome, o tamanho — tocar abre (o vídeo toca no lugar da foto ampliada; o resto vai ao aparelho)
+    var cvArq = function (m) {
+      var a = m.arquivo; if (!a || !o.arquivoDe) return '';
+      var u = o.arquivoDe(m);
+      if (a.tipo === 'imagem') return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
+      var ext = String(a.nome || '').split('.').pop().toLowerCase(), q = a.tipo === 'video' ? 'Vídeo' : CV_ARQ[ext] || 'Arquivo';
+      var det = [q, a.seg ? Math.floor(a.seg / 60) + ':' + ('0' + Math.round(a.seg % 60)).slice(-2) : '', a.tam ? (a.tam >= 1048576 ? (a.tam / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(a.tam / 1024)) + ' KB') : ''].filter(Boolean).join(' · ');
+      return '<button type="button" class="cvAula cvArq" data-arq="' + api.msgs.indexOf(m) + '" aria-label="' + (a.tipo === 'video' ? 'Tocar o vídeo' : 'Abrir o arquivo') + '"><span class="cvArqI">' + (a.tipo === 'video' ? CV_ICO(CV_TOCA) : esc(ext.slice(0, 4).toUpperCase())) + '</span><span class="cvArqT"><b>' + esc(String(a.nome || '').replace(/\.[a-z0-9]{2,5}$/i, '')) + '</b><small>' +
+        esc(u === null ? 'Não carregou. Toque de novo.' : u === 0 ? 'Baixando…' : det) + '</small></span><em aria-hidden="true">›</em></button>';   // o nome sem a extensão (o que ele é já está na linha de baixo); "›" = sai daqui (regra 16)
     };
     var fala = function (m) {
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
@@ -146,7 +154,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvFoto(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -317,6 +325,7 @@
     });
     c.addEventListener('click', function (e) {   // tocar numa citação (dentro de um balão) rola até a mensagem citada; numa foto, ela abre grande
       var ft = e.target.closest && e.target.closest('.cvFt'); if (ft && typeof zoomFoto === 'function') { e.stopPropagation(); return zoomFoto(ft.src); }
+      var aq = e.target.closest && e.target.closest('[data-arq]'); if (aq && o.arquivoAbre) { e.stopPropagation(); return o.arquivoAbre(api.msgs[+aq.getAttribute('data-arq')]); }
       var q = e.target.closest && e.target.closest('.tvB .cvCita'); if (!q) return;
       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
     });
