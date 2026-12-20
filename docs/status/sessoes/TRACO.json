@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "as 2 regras dos Controles da Stella na nuvem de TESTE (autorizado pelo dono 19/12 noite) e a limpeza dos 106 itens do Estuda",
+ "arquivos": [
+  "firestore.rules",
+  "functions/stella.js",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797730982.967894,
@@ -44,17 +48,17 @@
    "r": "esboço dos controles da Stella com os ajustes do estudo das regras: esperando o dono"
   }
  ],
- "leu": 1797731272.2797105,
+ "leu": 1797731582.2984242,
  "bateria": {
-  "C": 300992,
+  "C": 321340,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 154944,
-  "E": 4756,
-  "N": 117.8,
+  "G": 271308,
+  "E": 5773,
+  "N": 97.0,
   "F": 7,
-  "passos": 75,
+  "passos": 97,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -62,6 +66,6 @@
    0,
    14
   ],
-  "em": 1797730982.9925375
+  "em": 1797731621.9867117
  }
 }

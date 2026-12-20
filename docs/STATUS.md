@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | as 2 regras dos Controles da Stella na nuvem de TESTE (autorizado pelo dono 19/12 noite) e a limpeza dos 106 itens do Estuda | firestore.rules, functions/stella.js, tools/regras-teste.py |
 
 ## Fila
 
