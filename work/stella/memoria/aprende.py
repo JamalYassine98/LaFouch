@@ -534,16 +534,22 @@ _DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase,
 
 
 def pela_mesa(pergunta, robo, na_mesa, quem='dono'):
-    """O ASSUNTO DIZ QUEM RESPONDE (a conversa de mesa, dono 20/12: "nem tudo é pelo nome" · "responde direto"): o Intelecto lê a frase UMA
-    vez com as fichas de quem está na mesa (`na_mesa`: vários nomes) e as de todos, sabendo quem estava falando (`robo`: a ficha e o fio
-    dele). A ficha lida é de OUTRO da mesa → é ELE quem responde; é de todos, de quem estava falando, ou nenhuma bateu → quem estava
-    falando. A leitura fica guardada para esta frase: quem responde — e quem mais entrar por vontade — usa a mesma (_do_intelecto), sem ler
-    de novo. na_mesa com um nome só (o dono CHAMOU pelo nome) = a leitura de sempre. → quem responde."""
-    _DA_MESA.clear()
-    f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=tuple(na_mesa))
-    _DA_MESA['leu'] = ((pergunta, quem), tuple(na_mesa), f)
+    """QUEM RESPONDE, DITO PELA LEITURA (a conversa de mesa, dono 20/12: "o intelecto é mais que suficiente para entender com quem eu estou
+    falando" — nada de comando por palavra): o Intelecto lê a frase UMA vez com as fichas de quem está na mesa (`na_mesa`: os nomes) e as de
+    todos, sabendo quem estava falando (`robo`: a ficha e o fio dele), e diz A QUEM o dono fala (intelecto.para_quem) e qual é a situação.
+    A ordem: 1 a quem ele FALA (um, vários ou todos — na ordem da mesa) · 2 ninguém em especial: o DONO DO ASSUNTO (a ficha lida é de um da
+    mesa) · 3 senão, quem estava falando. A leitura fica guardada para esta frase: quem responde — e quem mais entrar — usa a mesma
+    (_do_intelecto), sem ler de novo. na_mesa com um nome só (o dono arrastou a fala dele: só ele responde) = a leitura de sempre.
+    → (quem responde, na ordem — o primeiro pelo circuito inteiro; a quem o dono falou: () = ninguém em especial)."""
+    _DA_MESA.clear(); na_mesa = tuple(na_mesa)
+    f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=na_mesa)
+    _DA_MESA['leu'] = ((pergunta, quem), na_mesa, f)
+    para = ()
+    if len(na_mesa) > 1:
+        try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ()))
+        except Exception: para = ()
     dono_ = f.get('oficio') if f else None
-    return dono_ if dono_ in na_mesa else robo
+    return (para or ((dono_ if dono_ in na_mesa else robo),)), para
 
 
 def _do_intelecto(pergunta, robo, quem, M, de=None):
@@ -566,7 +572,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None):
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
         C = mesa(pergunta, de or robo, quem, M)[:n]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n, fio=bibliotecaria.fio(robo))   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n, fio=bibliotecaria.fio(robo), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else ())   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

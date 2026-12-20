@@ -667,12 +667,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # UMA CABEÇA SÓ, PARA TODOS (dono 20/12, esboço G: "quando a memória não sabe responder, a fala vai direto para a Stella de verdade"): o que
     # a memória de QUEM RESPONDE não sabe sobe à cabeça — a regra que era só dela vale para o Argus também; o degrau que só conversa (a escada,
     # p4) fica apenas com o que só ele tem (abaixo: fica_na_escada).
-    # PARA QUEM É: o app decide uma vez (o nome, a fala arrastada, quem estava falando) e DIZ no pedido — aqui se obedece, sem adivinhar pelo texto (a conversa de mesa, parte 1, dono 20/12: "às vezes tô falando com a Stella e o Argus responde")
-    # A CONVERSA DE MESA (partes 3 e 4, dono 20/12): `com` = quem o app apontou · `chamou` = foi pelo nome ou pela fala arrastada (só ele
-    # responde) · sem `chamou`, `com` é só quem estava falando e o ASSUNTO diz quem responde (vigia.atende, mesa=…) · "Todos, …" (com =
-    # todos) = a mesa inteira, um de cada vez, na ordem dela (casa.mesa). O app antigo, sem `com`, fala com o robô da conversa, como antes.
-    ordem = casa.mesa() if d.get('com') == casa.TODOS else ()
-    comeca = ordem[0] if ordem else d['com'] if d.get('com') in casa.mesa() else robo
+    # PARA QUEM É — QUEM ENTENDE É QUEM DECIDE (a conversa de mesa, dono 20/12: "esses comandos no estilo hey siri ou ok google são PÉSSIMOS, o
+    # intelecto é mais que suficiente para entender com quem eu estou falando"): o app só entrega a frase e dois FATOS que não estão nela —
+    # `com` = quem estava falando com ele na tela · `responde` = a fala que ele ARRASTOU para responder (um gesto: só o dono dela responde).
+    # Para quem a frase é, quem diz é o Intelecto, na leitura de sempre (vigia.atende, mesa=…): nenhum nome é procurado no texto aqui.
+    comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
     stella = comeca == casa.STELLA
     sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
@@ -723,7 +722,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     fica_na_escada = not stella and bool(olho_ or pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    na_mesa = casa.mesa() if 'com' in d and not d.get('chamou') and not ordem and not fica_na_escada else None   # o dono NÃO chamou ninguém: a mesa ouve — o assunto diz quem responde e quem tem vontade pode entrar
+    na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
     try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca, mesa=na_mesa)
     finally:
         if escada: escada.escrevendo(None)
@@ -738,11 +737,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
     eu = r.get('quem') or comeca; stella = eu == casa.STELLA   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
-    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória, um de cada vez, cada um vendo no fio o que o anterior disse): os outros do
-    # "Todos, …", ou quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
+    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória, um de cada vez, cada um vendo no fio o que o anterior disse): os outros a
+    # quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" — r['tambem'], da leitura) ou, quando ele não falou com ninguém em especial,
+    # quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
     mais = []
     try:
-        outros = [v for v in ordem if v != eu] if ordem else vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v)) if na_mesa and r.get('degrau') == 'Memória' and not ch else []
+        outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') == 'Memória' and not ch else [])
         for v in outros:
             t_ = vigia.tambem(v, texto, em, lugar, CX, log)
             if t_: mais.append(_fala_de(v, t_))

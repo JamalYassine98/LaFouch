@@ -272,29 +272,35 @@ def vontade(ficha, porta=PORTA):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, quem_fala, fio, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, quem_fala, fio, porta, mesa=()):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
-    forma = dict(forma, properties=dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]}))   # só os números que existem na lista
-    corpo = na_mesa(quem_fala) + a_conversa(frase, fio) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    P = dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]})   # só os números que existem na lista
+    if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem o cliente fala — logo depois de interpretar, só com os nomes que estão nela
+        P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
+    forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
+    corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_fala) + a_conversa(frase, fio) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     lembra(frase, cands, f, quem_fala)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
 
-def gaveta(frase, candidatas, quem_fala='', porta=PORTA, teto=CANDIDATAS, fio=()):
+def gaveta(frase, candidatas, quem_fala='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=()):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
     que a bibliotecária pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_fala = a ficha do robô que vai responder, que ela traz
     completa (memoria/bibliotecaria.quem): ele lê a frase já sabendo quem é (19/12). fio = as falas de antes desta conversa (bibliotecaria.fio):
     ele lê a conversa, não a frase solta. False = ele LEU e disse que nenhuma bate, ou ficou em
     DÚVIDA — a dúvida é DELE (19/12, um só): escreveu o número com certeza abaixo de DUVIDA; a escolhida e a outra que ele pesou saem em
     hesitou() — a frase SOBE (o mesmo False do monta). None = ele NÃO LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de
-    quem chama (as palavras). O que aconteceu fica em ultima()."""
-    cands = tuple(tuple(c) for c in candidatas)[:teto]
-    _nova(frase); _ULT.pop('hesitou', None)   # a dúvida é desta leitura: a de antes não fica
+    quem chama (as palavras). O que aconteceu fica em ultima().
+    mesa = os nomes de quem está na conversa (a conversa de mesa, 20/12; dono: "o intelecto é mais que suficiente para entender com quem eu
+    estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem()."""
+    cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
+    _nova(frase); _ULT.pop('hesitou', None); _ULT.pop('para', None)   # a dúvida e o "para quem" são desta leitura: os de antes não ficam
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, str(quem_fala or ''), tuple(tuple(x) for x in fio), porta)
+    try: f, seg = _entende(frase or '', cands, str(quem_fala or ''), tuple(tuple(x) for x in fio), porta, mesa)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    if mesa: _ULT['para'] = tuple(p for p in mesa if p in (f.get('para') or []))   # a quem o cliente fala, na ordem da mesa; () = ninguém em especial
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
@@ -352,7 +358,13 @@ def monta(frase, situacao, respostas, mais=(), quem_fala='', traz=None, porta=PO
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
     sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
-    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (_ULT.get('montar') or '')
+    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (_ULT.get('montar') or '')
+
+
+def para_quem():
+    """A QUEM O CLIENTE FALA na última frase lida com a mesa posta (gaveta(mesa=…)) → os nomes, na ordem da mesa; () = ninguém em especial;
+    None = ele não leu com a mesa. Quem decide quem responde com isso é a memória (memoria/aprende.pela_mesa)."""
+    return _ULT.get('para')
 
 
 def hesitou():

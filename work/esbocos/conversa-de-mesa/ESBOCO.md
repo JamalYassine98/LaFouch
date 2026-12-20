@@ -119,3 +119,28 @@ fala por último; no "Todos", só o primeiro sobe à cabeça (os outros só fala
 **Não mexido (anotado):** `aprende.casos()` sem nome ainda lê só os robôs com corpo (o Estuda não vê os casos da Stella); para as SESSÕES
 ("APP, …") o PC ainda decide de novo pelo texto.
 **Parte 5:** nada a fazer agora — quando um robô ganhar corpo (`casa.CORPOS`), entra na mesa sozinho; faltará só a lista do app e da regra da nuvem.
+
+## A CORREÇÃO DO DONO (20/12, depois do 1º teste da v754) — o Intelecto diz PARA QUEM é a fala; saem os comandos por palavra
+O teste: "Bom dia Stella" → respondeu o Argus (o app só via o nome no COMEÇO da frase); a Stella não entrou. O registro do PC mostrou que o
+Intelecto tinha entendido: "o cliente está cumprimentando a Stella". Propus "o nome no fim também chama, menos com 'da' antes" e "uma linha no
+registro": **"Reprovado, são emendos."**
+O dono: "esses 'comandos' no estilo 'hey siri' ou 'ok google' são PÉSSIMOS, o intelecto é mais que suficiente para entender com quem eu estou
+falando" · "não passam de lixo… funções repetidas, e duplicadas… já que o intelecto vai fazer, não precisa de uma função dizendo a mesma coisa" ·
+"prossiga, e de novo, sem fazer funções duplicadas ou ideias repetidas".
+**A causa (a raiz):** quem decidia "com quem ele fala" era o app, contando palavras; quem ENTENDE a frase é o Intelecto.
+**O jeito natural — feito:**
+- **Na MESMA leitura** o Intelecto diz a quem o dono fala: a mesa dele ganha "NA MESA: Argus, Stella" e o formulário, o campo `para` (os nomes da
+  mesa; [] = ninguém em especial) — `maior._entende/gaveta(mesa=…)`, `maior.para_quem()`. A aula da situação (03) ensina, com o porquê: chamar
+  (o nome em qualquer lugar) × só citar ("o que você acha da Stella?") × todos ("bom dia a todos", "pessoal") × ninguém.
+- **Quem responde** (`aprende.pela_mesa`): 1 a quem ele FALA (um, vários, todos — na ordem da mesa) · 2 o dono do ASSUNTO · 3 quem estava falando.
+  Falou com alguém → só ele(s); a vontade só entra quando ele não falou com ninguém em especial.
+- **SAIU (no mesmo passo):** do app, o nome do robô/da Stella no começo da frase, o "Todos," e o campo `chamou`; do PC, o `com = todos`, o
+  `chamou` e a ordem do "Todos"; da regra da nuvem, `chamou` e `todos`. O app só entrega a frase, quem estava falando na tela (`com`: é dele o
+  "pensando…") e, se o dono ARRASTOU uma fala, a citação (o gesto: só o dono dela responde).
+- **O registro** de toda fala diz "a fala é para: …" (o relato da própria leitura) e, na conversa de mesa, a vontade lida de cada um e quem
+  entrou ou ficou calado — como já dizia "quem respondeu".
+**Fica (dito ao dono):** as SESSÕES ("APP, …") continuam chamadas pelo nome no app e no PC — é a regra da Mesa das sessões (CLAUDE.md 1d);
+os textos da tela "Chame pelo nome…" (texto de tela: espera o dono).
+**Não achado:** por que a Stella não entrou por vontade no 1º teste — o registro novo dirá na próxima fala.
+**Não rodado:** só compilado; o formulário e a mesa do Intelecto conferidos com uma resposta inventada no lugar do modelo. O formulário da
+leitura mudou (um campo a mais): a prova de Situação deve ser refeita ("Stella, refaz a prova de situação").
