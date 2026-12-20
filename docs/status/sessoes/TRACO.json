@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "estudo + esboço: a espera do pedido ao PC por lógica (aviso e estado), uma função só no app",
- "arquivos": [
-  "work/esbocos/espera-por-logica/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797791581.302439,
+   "r": "esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono"
+  },
   {
    "t": 1797791230.031605,
    "r": "no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa"
@@ -40,30 +42,27 @@
   {
    "t": 1797787200.448431,
    "r": "parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta"
-  },
-  {
-   "t": 1797786978.4993052,
-   "r": "as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono"
   }
  ],
  "leu": 1797791516.5879323,
  "bateria": {
-  "C": 185925,
+  "C": 197058,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 68802,
-  "E": 2378,
-  "N": 116.4,
-  "F": 4,
-  "passos": 57,
+  "G": 96292,
+  "E": 2934,
+  "N": 94.3,
+  "F": 5,
+  "passos": 67,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    3,
    0,
-   8
+   8,
+   10
   ],
-  "em": 1797791517.2593253
+  "em": 1797791581.3198853
  }
 }

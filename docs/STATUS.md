@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | estudo + esboço: a espera do pedido ao PC por lógica (aviso e estado), uma função só no app | work/esbocos/espera-por-logica/ESBOCO.md |
 
 ## Fila
 
@@ -414,6 +413,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 15:33 — TRACO: esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono
 - 20/12 15:27 — TRACO: no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa
 - 20/12 15:21 — TRACO: esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono
 - 20/12 15:15 — TRACO: o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)
@@ -423,7 +423,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 14:41 — TRACO: as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes
 - 20/12 14:27 — TRACO: a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram
 - 20/12 14:20 — TRACO: parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta
-- 20/12 14:16 — TRACO: as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71
