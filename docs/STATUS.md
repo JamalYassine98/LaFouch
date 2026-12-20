@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma da folha: só o fio 'entra na hora' sai; o resto volta como estava | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma da folha: só o fio 'entra na hora' sai; o resto volta como estava",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
+ ],
  "ultimas": [
   {
    "t": 1797725999.5678523,
@@ -44,17 +46,17 @@
    "r": "esboço stella-fala: a proposta do dono e o rascunho do livro da escola (só documentos; esperando o dono ler)"
   }
  ],
- "leu": 1797725975.343486,
+ "leu": 1797726244.4282389,
  "bateria": {
-  "C": 776352,
+  "C": 780258,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 7296576,
-  "E": 28609,
-  "N": 41.6,
+  "G": 7411657,
+  "E": 28804,
+  "N": 41.3,
   "F": 7,
-  "passos": 584,
+  "passos": 588,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -81,6 +83,6 @@
    8,
    4
   ],
-  "em": 1797725999.6960676
+  "em": 1797726245.296462
  }
 }
