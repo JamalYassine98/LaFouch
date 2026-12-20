@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da parte 3 da conversa de mesa: o assunto diz quem responde + a vontade (estudo do código)",
+ "arquivos": [
+  "work/esbocos/conversa-de-mesa/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797796521.9376538,
@@ -44,17 +46,17 @@
    "r": "esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono"
   }
  ],
- "leu": 1797796412.768682,
+ "leu": 1797796682.456311,
  "bateria": {
-  "C": 379164,
+  "C": 385239,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1537367,
-  "E": 12040,
-  "N": 23.0,
+  "G": 1622963,
+  "E": 12343,
+  "N": 22.4,
   "F": 9,
-  "passos": 248,
+  "passos": 255,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,6 +72,6 @@
    20,
    4
   ],
-  "em": 1797796521.9705503
+  "em": 1797796683.0203385
  }
 }

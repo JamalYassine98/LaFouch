@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço da parte 3 da conversa de mesa: o assunto diz quem responde + a vontade (estudo do código) | work/esbocos/conversa-de-mesa/ESBOCO.md |
 
 ## Fila
 
