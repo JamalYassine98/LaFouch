@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | anotar o teste no celular do dono: 'Bom dia Stella' respondido pela Stella, o balão trocou | work/esbocos/conversa-de-mesa/ESBOCO.md |
 
 ## Fila
 
@@ -332,6 +331,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 18:20 — CLAUDINHO: anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está
 - 20/12 18:16 — CLAUDINHO: a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus
 - 20/12 18:14 — CLAUDINHO: análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida
 - 20/12 18:08 — CLAUDINHO: o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'
@@ -341,4 +341,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 17:40 — CLAUDINHO: levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono
 - 20/12 17:30 — CLAUDINHO: o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa
 - 20/12 17:15 — CLAUDINHO: conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa
-- 20/12 16:59 — CLAUDINHO: esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono

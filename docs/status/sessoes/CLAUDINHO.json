@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "anotar o teste no celular do dono: 'Bom dia Stella' respondido pela Stella, o balão trocou",
- "arquivos": [
-  "work/esbocos/conversa-de-mesa/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797801640.9596503,
+   "r": "anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está"
+  },
   {
    "t": 1797801396.3560796,
    "r": "a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus"
@@ -40,10 +42,6 @@
   {
    "t": 1797797756.885515,
    "r": "conversa de mesa, partes 3 e 4: o assunto diz quem responde, a vontade, 'Todos' — PC no main, regra de teste publicada, app v754 no Teste. Só compilado/construído — o dono testa"
-  },
-  {
-   "t": 1797796745.1710482,
-   "r": "esboço da parte 3 (3a o assunto diz quem responde · 3b a vontade) escrito — esperando o dono"
   }
  ],
  "bateria": {
@@ -83,6 +81,6 @@
    0,
    0
   ],
-  "em": 1797801636.3196385
+  "em": 1797801641.0127726
  }
 }
