@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a Stella é o Claude do plano no PC: o desenho da parte A (ela existe e conversa) e a ficha dela para o dono ler | work/esbocos/stella-fala |
 
 ## Fila
 

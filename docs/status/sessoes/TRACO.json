@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Stella é o Claude do plano no PC: o desenho da parte A (ela existe e conversa) e a ficha dela para o dono ler",
+ "arquivos": [
+  "work/esbocos/stella-fala"
+ ],
  "ultimas": [
   {
    "t": 1797779346.98778,
@@ -44,17 +46,17 @@
    "r": "o fluxograma original da folha ajustado ao código de hoje e aos pedidos do dono (só desenho)"
   }
  ],
- "leu": 1797779573.2172832,
+ "leu": 1797780025.1256423,
  "bateria": {
-  "C": 459161,
+  "C": 477973,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 1552383,
-  "E": 12664,
-  "N": 44.2,
+  "G": 1775790,
+  "E": 13605,
+  "N": 41.2,
   "F": 8,
-  "passos": 237,
+  "passos": 254,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -66,6 +68,6 @@
    5,
    13
   ],
-  "em": 1797779347.0311189
+  "em": 1797780025.7720838
  }
 }
