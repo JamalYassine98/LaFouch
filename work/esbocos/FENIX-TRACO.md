@@ -447,3 +447,10 @@ própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a ma
   a sessão" (`aprende.resolve_de` → `pede_stella._segue_a_memoria`), para o pedido subir à cabeça em vez de a memória contornar. A subida à cabeça
   dela ainda NUNCA foi vista funcionando.
 
+
+## 20/12 tarde — o ciclo, uma cabeça só e a espera por lógica
+- **A memória cresce com o uso** (dono: "se eu explicar, ele sobe à cabeça, a cabeça faz, guarda na memória e o intelecto aprende"): o pedido sobe com o FIO; a cabeça propõe a ficha no bloco AULA{…} (cartão, Stella e Argus); aprovar entra com `resolve`. Esboço: stella-fala/ESBOCO.md §F.
+- **Uma cabeça só no chat** (§G): o que a memória não sabe responder ao dono sobe à cabeça também para o Argus (`ponte_stella._conversa`: `sobe` + `fica_na_escada` = mãos, tela ao vivo, olho pelo nome, a prova, e o corpo da NUVEM — lá a cabeça é paga, o dono decide). A ficha "o dono explica" foi RETIRADA por mim (era remendo).
+- **A espera por lógica** (dono: "todas as 3 têm um defeito grave… é por tempo e não por lógica"): PC `sinal` para todo pedido + `em-curso/` + `retoma_curso`; app v752 `pedidoEspera`. work/esbocos/espera-por-logica/ESBOCO.md.
+- Nada disso foi rodado de ponta a ponta: o dono testa (sem testes simulados).
+- Lição minha: antes de dizer "as três são X", ler as três (a conversa com o robô já era por sinal desde 15/12).
