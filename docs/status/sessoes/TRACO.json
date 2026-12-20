@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte B, pedaços 2 e 3: a cabeça devolve a aula como cartão; aprovar manda ao PC e a aula entra na memória",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "firestore.rules"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797786567.8375123,
+   "r": "parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta"
+  },
   {
    "t": 1797786128.2397451,
    "r": "a 1ª ficha da Stella entrou pela colheita (aprovada); falta conferir no PC que a memória a pegou"
@@ -42,23 +42,19 @@
   {
    "t": 1797780078.1779096,
    "r": "o desenho da Stella = o Claude do plano no PC (partes A–E) e a ficha dela para o dono ler — nada implementado"
-  },
-  {
-   "t": 1797779346.98778,
-   "r": "esboço das telas: a Stella prepara a aula na conversa (cartão + janela de aprovar) — espera o dono"
   }
  ],
  "leu": 1797786439.7862582,
  "bateria": {
-  "C": 674767,
+  "C": 684503,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 4935151,
-  "E": 23444,
-  "N": 23.9,
+  "G": 5078070,
+  "E": 23931,
+  "N": 23.4,
   "F": 6,
-  "passos": 415,
+  "passos": 421,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -77,8 +73,9 @@
    0,
    4,
    2,
-   0
+   0,
+   6
   ],
-  "em": 1797786493.8545406
+  "em": 1797786567.9092155
  }
 }
