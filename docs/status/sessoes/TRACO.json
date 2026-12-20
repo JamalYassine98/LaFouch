@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "levantamento (só leitura): o que ainda serve às sessões obsoletas (só ficou o Claudinho; os olhos do Argus continuam)",
+ "arquivos": [
+  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
+ ],
  "ultimas": [
   {
    "t": 1797798651.5907803,
@@ -44,17 +46,17 @@
    "r": "espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa"
   }
  ],
- "leu": 1797798246.7683163,
+ "leu": 1797799164.554195,
  "bateria": {
-  "C": 522716,
+  "C": 526252,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 3215752,
-  "E": 19217,
-  "N": 14.4,
+  "G": 3331797,
+  "E": 19394,
+  "N": 14.3,
   "F": 12,
-  "passos": 354,
+  "passos": 360,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -73,6 +75,6 @@
    43,
    20
   ],
-  "em": 1797798651.636154
+  "em": 1797799165.243712
  }
 }

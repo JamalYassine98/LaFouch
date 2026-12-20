@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | levantamento (só leitura): o que ainda serve às sessões obsoletas (só ficou o Claudinho; os olhos do Argus continuam) | work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md |
 
 ## Fila
 
