@@ -1,0 +1,14 @@
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index f43762d02..092b80e6e 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -90,7 +90,8 @@
+       };
+     } });
+   }
+-  if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
++  if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };
++  if (/#test/.test(location.hash)) window.__chatFotoEsboco = function (c, u) { CHAT_FOTOS[c] = { url: u }; chatDesenha(); };   // só no esboço: a imagem que viria da nuvem   // só para fotografar o esboço
+   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
+   function chatConversa() {
+     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
