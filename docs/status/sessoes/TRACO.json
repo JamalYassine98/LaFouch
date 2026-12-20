@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "conversa de mesa, parte 2: o fio é da conversa, com os nomes (bibliotecaria.fio, as 2 aulas do fio, o fio que sobe à cabeça, a resposta da cabeça no caderno de quem respondeu)",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797796521.9376538,
+   "r": "conversa de mesa, parte 2: o fio é da conversa com os nomes (bibliotecaria.fio + as 2 aulas + o fio da cabeça) e a resposta da cabeça no caderno de quem respondeu. Só compilado — o dono testa"
+  },
   {
    "t": 1797796283.9573047,
    "r": "conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa"
@@ -41,23 +42,19 @@
   {
    "t": 1797790915.3102608,
    "r": "esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono"
-  },
-  {
-   "t": 1797790520.6651564,
-   "r": "o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)"
   }
  ],
  "leu": 1797796412.768682,
  "bateria": {
-  "C": 374493,
+  "C": 379164,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1489332,
-  "E": 11806,
-  "N": 23.4,
-  "F": 10,
-  "passos": 244,
+  "G": 1537367,
+  "E": 12040,
+  "N": 23.0,
+  "F": 9,
+  "passos": 248,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -70,8 +67,9 @@
    7,
    6,
    3,
-   20
+   20,
+   4
   ],
-  "em": 1797796487.929825
+  "em": 1797796521.9705503
  }
 }
