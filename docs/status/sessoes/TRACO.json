@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte D: a imagem de volta na conversa (a cabeça manda, o PC sobe, o app mostra no balão)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797787200.448431,
+   "r": "parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta"
+  },
   {
    "t": 1797786978.4993052,
    "r": "as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono"
@@ -42,23 +42,19 @@
   {
    "t": 1797783560.7551105,
    "r": "o atalho da Stella saiu (PC + v748); estudado o que falta para ela entrar pelo circuito"
-  },
-  {
-   "t": 1797782470.262934,
-   "r": "parte A da Stella na conversa: v747 no Teste + o PC no main — nada rodado; o dono testa"
   }
  ],
  "leu": 1797787087.5896988,
  "bateria": {
-  "C": 703986,
+  "C": 708920,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 5493183,
-  "E": 24905,
-  "N": 22.5,
+  "G": 5593616,
+  "E": 25152,
+  "N": 22.3,
   "F": 5,
-  "passos": 438,
+  "passos": 442,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,8 +76,9 @@
    0,
    6,
    0,
-   1
+   1,
+   4
   ],
-  "em": 1797787142.2851667
+  "em": 1797787200.5243683
  }
 }
