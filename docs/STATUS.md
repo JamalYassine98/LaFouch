@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | tirar o 'chamar um olho pelo nome' do chat (item 1 do levantamento; dono: Sim) — app e PC; a porta da Mesa ('vem na minha tela') fica | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar o 'chamar um olho pelo nome' do chat (item 1 do levantamento; dono: Sim) — app e PC; a porta da Mesa ('vem na minha tela') fica",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797799204.217554,
@@ -44,17 +47,17 @@
    "r": "o ciclo: o pedido que sobe porque a memória não tinha avisa a cabeça, que faz e propõe a ficha. Só compilado — o dono testa"
   }
  ],
- "leu": 1797799164.554195,
+ "leu": 1797800078.0524662,
  "bateria": {
-  "C": 531381,
+  "C": 539689,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 3410189,
-  "E": 19650,
-  "N": 14.1,
+  "G": 3549322,
+  "E": 20066,
+  "N": 13.8,
   "F": 12,
-  "passos": 364,
+  "passos": 371,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -74,6 +77,6 @@
    20,
    4
   ],
-  "em": 1797799204.2871017
+  "em": 1797800110.214682
  }
 }
