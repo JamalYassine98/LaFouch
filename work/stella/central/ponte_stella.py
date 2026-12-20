@@ -737,6 +737,9 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             import bibliotecaria; F_ = bibliotecaria.fio(casa.STELLA if stella else robo)
             if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('o dono' if q_ == 'cliente' else 'você', t_) for q_, t_ in F_) + '.'
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
+        # SUBIU PORQUE A MEMÓRIA NÃO TINHA (dono 20/12 "Sim"; o 1º teste: a cabeça mandou o circuito e não propôs a ficha — o pedido subiria toda
+        # vez): a cabeça fica sabendo, faz e PROPÕE a ficha (a regra geral da conversa: trabalho.instrucao). A ficha que já manda subir não pede outra.
+        if r.get('degrau') != 'Memória': fio_ += ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).'
     if olho_ and ch and ch.get('sessao') == 'ARGUS': ch = dict(ch, sessao=olho_)   # não havia ferramenta: o trabalho vai ao olho que o dono chamou
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
