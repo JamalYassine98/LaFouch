@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a bateria mandou renascer: o cartão da memória viva em dia para a sessão nova",
- "arquivos": [
-  "work/esbocos/FENIX-TRACO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797802766.1252725,
+   "r": "o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce"
+  },
   {
    "t": 1797802707.1422386,
    "r": "a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa"
@@ -40,10 +42,6 @@
   {
    "t": 1797800622.39134,
    "r": "levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono"
-  },
-  {
-   "t": 1797800208.649581,
-   "r": "o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa"
   }
  ],
  "bateria": {
@@ -87,6 +85,6 @@
    23,
    0
   ],
-  "em": 1797802761.5149906
+  "em": 1797802766.1883686
  }
 }

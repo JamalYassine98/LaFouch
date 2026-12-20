@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a bateria mandou renascer: o cartão da memória viva em dia para a sessão nova | work/esbocos/FENIX-TRACO.md |
 
 ## Fila
 
@@ -333,6 +332,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 18:39 — CLAUDINHO: o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce
 - 20/12 18:38 — CLAUDINHO: a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa
 - 20/12 18:29 — CLAUDINHO: esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono
 - 20/12 18:23 — CLAUDINHO: a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)
@@ -342,4 +342,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 18:08 — CLAUDINHO: o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'
 - 20/12 18:07 — CLAUDINHO: uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)
 - 20/12 18:03 — CLAUDINHO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
-- 20/12 17:56 — CLAUDINHO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
