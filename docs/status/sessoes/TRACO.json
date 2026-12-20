@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "a trava da conferência só vale quando um OLHO foi chamado (o leitor de páginas da web não é olho)",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797788487.2424715,
@@ -44,17 +46,17 @@
    "r": "o registro do PC passa a dizer quem respondeu (Stella ou Argus)"
   }
  ],
- "leu": 1797787991.581038,
+ "leu": 1797788774.3201933,
  "bateria": {
-  "C": 738022,
+  "C": 746609,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 6477496,
-  "E": 26607,
-  "N": 21.1,
-  "F": 6,
-  "passos": 476,
+  "G": 6773022,
+  "E": 27036,
+  "N": 20.7,
+  "F": 5,
+  "passos": 487,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -79,8 +81,9 @@
    1,
    4,
    1,
-   13
+   13,
+   0
   ],
-  "em": 1797788487.396021
+  "em": 1797788774.934133
  }
 }

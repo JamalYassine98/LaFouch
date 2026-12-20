@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a trava da conferência só vale quando um OLHO foi chamado (o leitor de páginas da web não é olho) | work/stella/central/trabalho.py |
 
 ## Fila
 
