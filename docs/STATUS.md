@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | conversa de mesa, parte 1: para quem é — o app decide uma vez e diz ao PC (regra de teste + app + ponte) | firestore.rules, work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 

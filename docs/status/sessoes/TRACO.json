@@ -1,7 +1,11 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "conversa de mesa, parte 1: para quem é — o app decide uma vez e diz ao PC (regra de teste + app + ponte)",
+ "arquivos": [
+  "firestore.rules",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797795131.1813836,
@@ -44,17 +48,17 @@
    "r": "o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono"
   }
  ],
- "leu": 1797795085.888609,
+ "leu": 1797795659.0997024,
  "bateria": {
-  "C": 334779,
+  "C": 347763,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 967605,
-  "E": 9820,
-  "N": 28.2,
+  "G": 1120700,
+  "E": 10470,
+  "N": 26.4,
   "F": 9,
-  "passos": 196,
+  "passos": 211,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -68,6 +72,6 @@
    6,
    3
   ],
-  "em": 1797795131.2106347
+  "em": 1797795705.866582
  }
 }
