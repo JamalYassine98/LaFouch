@@ -201,7 +201,7 @@ ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o
 # estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
 # diz o id; o andamento fica em resultados/<id>.json e .log
 ACOES_MAQUINA += ('estuda', 'para_estudos')
-ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'}
+ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'} ou {que: 'voz', faz: 'liga' | 'desliga'}
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
@@ -360,6 +360,37 @@ def olhos_na_mesa(cod, chama, ouvir=None):
     return out
 
 
+def pausa_voz(CX): return os.path.join(CX, 'pausa-voz.json')   # a pausa SÓ da geração das vozes (os Controles da Stella, dono 19/12)
+def voz_ligada(CX): return not os.path.exists(pausa_voz(CX))
+
+
+_CTL = globals().get('_CTL') or {'contou': None, 'depois': 0.0, 'folha': (None, 0)}   # o código recarregado não reconta o mesmo
+
+
+def controles(CX):
+    """o que os Controles da Stella mostram: o estudo da folha (central/estuda.folha), quantas coisas esperam na folha (pela cópia desta
+    máquina, relida só quando o arquivo muda) e se as vozes são geradas."""
+    import estuda
+    try:
+        for p in (casa.cerebro(), casa.memoria()):
+            if p not in sys.path: sys.path.insert(0, p)
+        import ciclo, estudo; m = os.path.getmtime(estudo._arq())
+        if _CTL['folha'][0] != m: _CTL['folha'] = (m, len(estudo.folha(ciclo._copia())))
+    except Exception: pass
+    return {'estudo': estuda.folha(CX).get('estado') or 'parado', 'folha': _CTL['folha'][1], 'voz': voz_ligada(CX)}
+
+
+def conta_controles(CX, log, poe=None):
+    """conta à tela (o lugar ao vivo escola/controles, pela mesma peça da escola: aula_ao_vivo._poe) quando algo mudou. True = escreveu.
+    Não deu (sem internet, a regra da nuvem): tenta de novo em 2 min, sem martelar."""
+    c = controles(CX)
+    if c == _CTL['contou'] or time.time() < _CTL['depois']: return False
+    try:
+        if poe is None: sys.path.insert(0, casa.escola()); import aula_ao_vivo; poe = aula_ao_vivo._poe
+        poe('escola/controles', c); _CTL['contou'] = c; return True
+    except Exception as e: _CTL['depois'] = time.time() + CADA; log('os controles (segue): %s' % str(e)[:160]); return False
+
+
 def atende(CX, doc, liga=None):
     """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
@@ -393,8 +424,13 @@ def atende(CX, doc, liga=None):
         if a == 'para_estudos': return json.dumps({'para_estudos': estuda.pede_parar(CX, 'dono (Central)')})
         estuda.valida(doc)   # pedido fora do combinado volta 'falhou' já aqui, com o motivo
         return json.dumps({'estudo': estuda.pede(CX, doc.get('dados') or {}, 'estudo-' + str(doc.get('_id', int(time.time()))))})
-    if a == 'controle':   # o estudo da FOLHA: o dono inicia, pausa, continua ou cancela (quem estuda é o plantão: estudo_da_folha)
+    if a == 'controle':   # os Controles da Stella: a geração das VOZES (liga · desliga) e o estudo da FOLHA (o dono inicia, pausa, continua ou cancela; quem estuda é o plantão: estudo_da_folha)
         import estuda; d = doc.get('dados') or {}
+        if d.get('que') == 'voz' and d.get('faz') in ('liga', 'desliga'):   # do jeito das outras pausas da caixa: um arquivo; tirar = volta
+            if d['faz'] == 'liga':
+                if os.path.exists(pausa_voz(CX)): os.remove(pausa_voz(CX))
+            else: json.dump({'desde': int(time.time()), 'por': 'dono (Central)'}, open(pausa_voz(CX), 'w', encoding='utf-8'))
+            return json.dumps({'voz': voz_ligada(CX)})
         if d.get('que') != 'estudo' or d.get('faz') not in estuda.CONTROLE: raise ValueError('controle fora do combinado: %s %s' % (d.get('que'), d.get('faz')))
         if d['faz'] == 'cancela':   # cancelar = parar e desfazer a leitura que ainda não entrou (pausar só para: continua de onde ficou)
             sys.path.insert(0, casa.memoria()); import estudo; estudo.desle()
@@ -477,6 +513,7 @@ def banco_fala(CX, robo, res, ff, log=print):
     linha (a conversa não espera a voz)."""
     try: r = json.loads(res)
     except (TypeError, ValueError): return None
+    if not voz_ligada(CX): return None   # o dono desligou a geração das vozes (os Controles da Stella): a frase que já está no banco continua tocando
     E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX); L = r.get('lingua') or lingua_da(r.get('texto'))   # a língua da resposta inteira (a que a conversa decidiu)
     if len(E) != len(F): return None
     falta = [(e, f) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
@@ -838,6 +875,8 @@ def ciclo(CX, ff, log):
     except (Exception, SystemExit) as e: log('mesa (retomar, segue): %s' % str(e)[:200])
     try: conta_maquina(CX, log)   # a Central sabe o que o PC faz (fatia 2)
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
+    try: conta_controles(CX, log)   # os Controles da Stella: o estudo da folha e as vozes
+    except Exception as e: log('os controles (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
         if fora(CX):   # fora da conversa: marca ausente (uma vez) e não religa a presença até o prazo acabar
             p = _pres(robo)['proc']
