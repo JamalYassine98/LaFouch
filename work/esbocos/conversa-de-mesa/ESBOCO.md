@@ -96,3 +96,26 @@ Mexe: `casa.py`, `memoria/aprende.py`, `memoria/bibliotecaria.py`, `central/vigi
 
 ### O que NÃO muda
 Chamou pelo nome → só ele. O que a memória não sabe → sobe à cabeça de quem responde. As fichas ficam onde estão.
+
+## Partes 3 e 4 — FEITAS em 20/12 (dono: "pode continuar até terminar as etapas… faça todas as partes" · "na etapa 2 existe literalmente a personalidade de cada robô")
+Só compilado, construído e as regras puras chamadas com valores inventados. NADA rodou no PC nem no celular: o dono testa.
+**3a — o assunto diz quem responde**
+- `casa.mesa()` (quem conversa: hoje o Argus e a Stella, na ordem S.T.E.L.L.A, a Stella por último) e `casa.donos()` (de quem vale o saber: um, ou a mesa).
+- A regra "de quem é" continua num lugar só e passou a aceitar a mesa: `aprende._de_quem` e `bibliotecaria.notas`.
+- `aprende.pela_mesa`: UMA leitura com as fichas da mesa → quem responde; a leitura fica guardada para a frase (`_do_intelecto` a reusa).
+- `vigia.atende(…, mesa=)`: quem responde pode trocar; `rp['quem']`; `vigia.cabeca` (a sessão da cabeça de quem responde, um lugar só).
+- App v754: `chamou` (o nome, a fala arrastada) e `com`; o balão "pensando…" passa a quem respondeu (`de`).
+**3b — a vontade** (lida na ficha de personalidade que já existe; nenhuma linha nova nela)
+- A aula `escola/intelecto/base/vontade/01-a-vontade-de-conversar.json` (escrita pela TRACO, com os porquês) e `intelecto.vontade(ficha)` →
+  alta · media · baixa; lida uma vez por ficha (relida se a ficha mudar ou o PC religar).
+- `vigia.com_vontade`: só quando a ficha lida é de TODOS e a categoria é de conversa (`DE_MESA`: cumprimento · dia a dia · datas): alta entra;
+  média, uma sim e uma não; baixa não; quem está com um trabalho rodando fica quieto. Até `MAIS` = 2 além de quem respondeu.
+- `vigia.tambem`: quem entra responde SÓ pela memória (a mesma leitura, a fala montada com a ficha dele), um de cada vez; o fio já traz o que o
+  anterior disse (a aula de montar ganhou: "se outro já respondeu à mesma fala, diga a sua, sem repetir").
+- A resposta leva `mais` (cada fala com o dono dela e a voz dele, se tem); `banco_fala` grava a voz de cada um.
+**4 — "Todos, …"** (com a vírgula): o primeiro da mesa responde pelo circuito inteiro; os outros, pela memória (`vigia.tambem`), na ordem da mesa.
+**Escolhas minhas que o dono pode mudar (ditas a ele):** no máximo 3 balões por fala (`MAIS = 2`); as categorias de conversa (`DE_MESA`); a Stella
+fala por último; no "Todos", só o primeiro sobe à cabeça (os outros só falam se a memória tiver as palavras); a voz que toca sozinha é só a do primeiro.
+**Não mexido (anotado):** `aprende.casos()` sem nome ainda lê só os robôs com corpo (o Estuda não vê os casos da Stella); para as SESSÕES
+("APP, …") o PC ainda decide de novo pelo texto.
+**Parte 5:** nada a fazer agora — quando um robô ganhar corpo (`casa.CORPOS`), entra na mesa sozinho; faltará só a lista do app e da regra da nuvem.

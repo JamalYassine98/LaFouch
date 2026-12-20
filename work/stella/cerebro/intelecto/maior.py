@@ -254,6 +254,23 @@ def interpreta(frase, porta=PORTA):
     return t, f.get('pede_o_que_nao_pode') == 'sim'
 
 
+@functools.lru_cache(maxsize=32)   # uma leitura por ficha: enquanto a ficha não muda, a vontade é a mesma
+def _vontade(ficha, porta):
+    livro, forma = aula('vontade')
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'FICHA:\n' + ficha, forma, 120)[0]
+
+
+def vontade(ficha, porta=PORTA):
+    """A VONTADE DE CONVERSAR de um robô, LIDA NA FICHA DE PERSONALIDADE dele (dono 20/12: "pense como se eles tivessem vontade de
+    responder… geralmente responde quem quer" · "existe literalmente a personalidade de cada robô"): com o livro e o formulário da aula
+    'vontade' da escola → 'alta' | 'media' | 'baixa', ou None (sem ficha, o maior desligado ou sem resposta a tempo: ninguém entra por
+    vontade). Lida UMA vez por ficha (relida só se o dono mudar a ficha)."""
+    if not ficha or not vivo(porta, prazo=2): return None
+    try: v = str(_vontade(ficha, porta).get('vontade') or '')
+    except Exception: return None
+    return v if v in ('alta', 'media', 'baixa') else None
+
+
 @functools.lru_cache(maxsize=256)
 def _entende(frase, cands, quem_fala, fio, porta):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')

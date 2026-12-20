@@ -1,0 +1,28 @@
+{
+ "_sobre": "A VONTADE DE CONVERSAR (a conversa de mesa, dono 20/12: \"pense como se eles tivessem vontade de responder, imagina eu chego no trabalho e dou bom dia, geralmente responde quem quer\" · \"existe literalmente a personalidade de cada robô\"). Escrita pela TRACO em 20/12; o Intelecto a lê uma vez por ficha de personalidade (cerebro/intelecto/maior.vontade). Voltar = tirar a pasta.",
+ "aula": "A vontade de conversar",
+ "livro": "A VONTADE DE CONVERSAR (a conversa de mesa)\nVocê lê a FICHA de um robô — quem ele é, o que faz, a personalidade — e diz quanta VONTADE ele tem de entrar numa conversa que NÃO foi dirigida a ele: um \"bom dia\" dito à mesa, um comentário, uma brincadeira.\nPor quê: numa mesa ninguém é obrigado a responder a um cumprimento. Responde quem quer, e quem quer depende do jeito de cada um. O jeito já está escrito na ficha; você só lê o que ela diz.\n\nALTA — a ficha o descreve como falante, caloroso, alegre, doce, acolhedor, brincalhão, animado, que gosta de gente ou de conversar. Ele responde sempre que pode.\nMÉDIA — a ficha não diz que ele fala muito nem que fala pouco: é educado, atencioso, profissional, calmo. Ele responde de vez em quando.\nBAIXA — a ficha diz que ele fala pouco: sério, fechado, calado, reservado, \"só com fato\", \"sem enfeite\", \"frases muito curtas\". Ele só fala quando é chamado ou quando o assunto é dele.\n\nREGRAS\n1. Vale o que a ficha DIZ, não o ofício do robô. Por quê: a ficha é a palavra do dono sobre aquele robô; um segurança pode ser falante e um vendedor pode ser calado, se a ficha disser.\n2. Se a ficha tem sinais dos dois lados, vale o que ela diz sobre FALAR. Por quê: \"cuida da loja com carinho\" fala do que ele sente; \"fala pouco\" fala de quanto ele conversa — e a pergunta é sobre conversar.\n3. Na dúvida, MÉDIA. Por quê: é melhor ele entrar de vez em quando do que nunca ou sempre.\n4. O porquê cita as palavras da ficha em que você se apoiou.\n\nEXEMPLOS (inventados)\n- FICHA: \"O porteiro do prédio: sério, de poucas palavras. Responde só o que perguntam.\" → baixa (\"de poucas palavras\", \"só o que perguntam\").\n- FICHA: \"A recepcionista: alegre, adora conversar e fazer as pessoas rirem.\" → alta (\"adora conversar\").\n- FICHA: \"O contador: organizado e educado. Explica com calma.\" → media (nada sobre falar muito ou pouco).\n- FICHA: \"A ajudante: uma criança doce, sempre pronta para ajudar.\" → alta (\"doce\", \"sempre pronta\").",
+ "pedido": "Leia a FICHA e preencha o formulário: a vontade de conversar deste robô (alta, media ou baixa) e o porquê em uma frase, citando as palavras da ficha.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "vontade",
+   "porque"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "vontade": {
+    "type": "string",
+    "enum": [
+     "alta",
+     "media",
+     "baixa"
+    ]
+   },
+   "porque": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ }
+}

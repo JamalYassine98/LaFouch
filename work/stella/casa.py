@@ -94,6 +94,16 @@ TODOS = 'todos'                                                           # o qu
 # índice da bibliotecária (memoria/bibliotecaria.notas).
 VE = {'dono': ('dono', TODOS, None, ''), 'cliente': ('cliente', TODOS)}
 def ve(quem): return VE.get(quem, VE['cliente'])
+def mesa():
+    """QUEM ESTÁ NA MESA DA CONVERSA (a conversa de mesa, dono 20/12: "imagina uma reunião de mesa, ou uma conversa de whatsapp em grupo"): os
+    robôs que já conversam (os que têm corpo: CORPOS), na ordem da mesa — S.T.E.L.L.A: Semp, Titan, Elia, Lulinet, Laulinet, Argus (a lista
+    única, ROBOS, a partir do 2º) — e a STELLA, que conduz e fala por último. Cada robô entra sozinho quando nascer (ganhar corpo). O app e a
+    regra da nuvem têm a lista deles (outra língua): src/nucleo/chat-unico.js (chatRobo) e firestore.rules (dados.com)."""
+    return tuple(r for r in ROBOS[1:] + ROBOS[:1] if r in CORPOS) + (STELLA,)
+def donos(quem):
+    """os ofícios cujo saber VALE para quem responde: o dele (ou os de uma MESA inteira — vários nomes — quando a frase ainda não tem dono e é o
+    assunto que vai dizer quem responde) e o de todos. Um lugar só: a memória (aprende._de_quem) e a bibliotecária (bibliotecaria.notas)."""
+    return ((quem,) if isinstance(quem, str) else tuple(quem)) + (TODOS,)
 def oficios(olhos=False):
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, a STELLA (20/12: ela conversa, pelo circuito dela — tem as fichas e
     as respostas dela), 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""

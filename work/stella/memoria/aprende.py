@@ -81,7 +81,8 @@ def _mapa_fichas():
 def _de_quem(x, robo):
     """A REGRA "DE QUEM É", num lugar só (dono 12/12: "você não vai criar função duplicada"; antes só dentro do mapa das lições): a lição
     ou a ficha é deste robô se é do ofício dele, se o TOCA ou se é de todos. A lição diz o ofício em `robo`; a ficha, em `oficio`."""
-    return (x.get('robo') or x.get('oficio')) in (robo, TODOS) or robo in (x.get('toca') or [])
+    D = casa.donos(robo)   # robo = um nome, ou a MESA inteira (a leitura em que o assunto diz quem responde: pela_mesa)
+    return (x.get('robo') or x.get('oficio')) in D or any(r in (x.get('toca') or []) for r in D[:-1])
 
 
 def _para(x, quem):
@@ -529,7 +530,23 @@ def candidata(f):
     return f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])
 
 
-def _do_intelecto(pergunta, robo, quem, M):
+_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None)}
+
+
+def pela_mesa(pergunta, robo, na_mesa, quem='dono'):
+    """O ASSUNTO DIZ QUEM RESPONDE (a conversa de mesa, dono 20/12: "nem tudo é pelo nome" · "responde direto"): o Intelecto lê a frase UMA
+    vez com as fichas de quem está na mesa (`na_mesa`: vários nomes) e as de todos, sabendo quem estava falando (`robo`: a ficha e o fio
+    dele). A ficha lida é de OUTRO da mesa → é ELE quem responde; é de todos, de quem estava falando, ou nenhuma bateu → quem estava
+    falando. A leitura fica guardada para esta frase: quem responde — e quem mais entrar por vontade — usa a mesma (_do_intelecto), sem ler
+    de novo. na_mesa com um nome só (o dono CHAMOU pelo nome) = a leitura de sempre. → quem responde."""
+    _DA_MESA.clear()
+    f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=tuple(na_mesa))
+    _DA_MESA['leu'] = ((pergunta, quem), tuple(na_mesa), f)
+    dono_ = f.get('oficio') if f else None
+    return dono_ if dono_ in na_mesa else robo
+
+
+def _do_intelecto(pergunta, robo, quem, M, de=None):
     """O INTELECTO PRIMEIRO (a regra A do dono; desde 16/12 o MAIOR — 19:15 "instalar o intelecto maior no lugar do intelecto menor"), com
     A BIBLIOTECA GUIANDO (dono 17/12 13:48: "era para ser um guia para ela ir diretamente à resposta correta, e não uma trava"): 1 o
     A BIBLIOTECÁRIA põe na mesa, na hora e sem leitura, as fichas mais próximas da frase pelo sentido (bibliotecaria.proximas: as de quem vai
@@ -539,12 +556,16 @@ def _do_intelecto(pergunta, robo, quem, M):
     reserva, as palavras (o resto de _achados).
     AS ORDENS DE TRABALHO FICAM FORA ATÉ A AULA DAS ORDENS (dono 16/12 21:59 "É uma boa idéia"): os livros dele são de atendimento — "Toque em
     peças" (21:20) virou "o cliente quer ver as peças" e ele conferiu a tela em vez de tocar; a ordem segue o caminho de antes (o cérebro
-    escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar."""
+    escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar.
+    A LEITURA É UMA SÓ POR FRASE (a conversa de mesa, 20/12): quando a mesa já leu esta frase (pela_mesa), quem responde usa a MESMA leitura.
+    de = de quem são as fichas que vão à mesa dele (pela_mesa passa a mesa inteira); sem ele, as de quem responde."""
+    L_ = _DA_MESA.get('leu')
+    if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)): return L_[2]
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
-        C = mesa(pergunta, robo, quem, M)[:n]
+        C = mesa(pergunta, de or robo, quem, M)[:n]
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n, fio=bibliotecaria.fio(robo))   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]

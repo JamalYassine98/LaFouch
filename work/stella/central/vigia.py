@@ -272,10 +272,56 @@ def quem_sou():
                else 'Todo o meu código em uso é o do disco.'))
 
 
-def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None, quem=None):
+def cabeca(q): return q.upper() if q == casa.STELLA else 'ARGUS'   # a sessão da cabeça de quem responde (a conversa do Claude no PC é uma só: central/trabalho.PAPEIS)
+
+
+# A CONVERSA É "DE MESA" quando a ficha lida é de TODOS e de uma destas categorias da memória: aí quem mais está na mesa pode entrar POR VONTADE
+# (dono 20/12: "imagina eu chego no trabalho e dou bom dia, geralmente responde quem quer"). Pedido de trabalho nunca: é do dono do assunto.
+DE_MESA = ('cumprimento', 'dia a dia', 'datas')
+MAIS = 2   # quantos, além de quem respondeu, podem entrar por vontade numa fala (três balões no total) — o dono muda aqui
+_ENTROU = {}   # quem entrou por vontade na última conversa de mesa: quem tem vontade MÉDIA entra uma sim, uma não (a variação: nunca os mesmos sempre)
+
+
+def com_vontade(respondeu, na_mesa, ap, gaveta, ocupado=lambda v: False):
+    """QUEM MAIS QUER RESPONDER a esta fala → os nomes, na ordem da mesa (até MAIS). Só quando a ficha lida é de todos e a conversa é de mesa
+    (DE_MESA). A vontade de cada um é LIDA NA FICHA DE PERSONALIDADE dele pelo Intelecto (intelecto.vontade — uma vez por ficha; dono: "existe
+    literalmente a personalidade de cada robô"): alta = entra · média = uma sim, uma não · baixa = só chamado ou no assunto dele. Quem está
+    OCUPADO (um trabalho dele rodando) fica quieto."""
+    f = ap._ficha(ap.fichas(), gaveta or '') if ap and gaveta else None
+    if not f or (f.get('oficio') or casa.TODOS) != casa.TODOS or f.get('categoria') not in DE_MESA: return []
+    sys.path.insert(0, casa.cerebro()); import intelecto
+    out = []
+    for v in na_mesa:
+        if v == respondeu or ocupado(v): continue
+        vt = intelecto.vontade(casa.personalidade(v, falar=True))   # só o jeito dele (quem é, o que faz, a personalidade) — a mesma parte que vai à mesa do Intelecto em toda fala
+        if vt == 'alta' or (vt == 'media' and not _ENTROU.get(v)): out.append(v)
+    out = out[:MAIS]
+    for v in na_mesa: _ENTROU[v] = v in out
+    return out
+
+
+def tambem(v, texto, em, lugar, CX, log=print):
+    """OUTRO DA MESA TAMBÉM RESPONDE À MESMA FALA — quem entrou por vontade (com_vontade) e cada um do "Todos, …": SÓ PELA MEMÓRIA (a mesma
+    leitura da frase, a fala montada com a ficha DELE; nunca sobe à cabeça: custo zero), depois de quem respondeu antes — o fio já traz o que
+    os outros disseram. → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
+    ap = _aprende(CX)
+    try:
+        pr = ap.pronta(v, texto) if ap else None
+        if not (pr and pr.get('resposta')): return None
+        f = None if pr.get('juntou') else ap._ficha(ap.fichas(), (pr.get('licao') or {}).get('assunto') or '')
+        if f and ap.resolve_de(f)[0] == 'sessao': return None   # trabalho não se faz por vontade
+        ap.caso(v, texto, None, pr['resposta'], em=em, degrau='Memória', juntou=pr.get('juntou'), lugar=lugar, gaveta=None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), licao=pr.get('licao'), quem='dono')   # o caso e a conversa dele (o caderno: é dali que sai o fio do próximo)
+        log('cérebro respondeu (Memória) a "%s": quem respondeu: %s · entrou na conversa de mesa (a mesma leitura; a fala montada com a ficha dele)' % (str(texto)[:60], v.upper()))
+        return pr['resposta']
+    except Exception as e: log('%s na conversa de mesa (fica calado): %s' % (v, str(e)[:160])); return None
+
+
+def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None, quem=None, mesa=None):
     """O ATENDIMENTO ÚNICO — o circuito de toda fala: os comandos → A MEMÓRIA RESPONDE PRIMEIRO → só o que ela não sabe sobe (pensa) → o caso e a
     conversa ficam guardados. quem = QUEM RESPONDE (20/12, dono: "eu quero que respeite o circuito dela"): o Argus (o padrão) ou a STELLA
-    (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde."""
+    (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde.
+    mesa = quem está na mesa (casa.mesa()) quando o dono NÃO chamou ninguém pelo nome: o ASSUNTO diz quem responde (a memória lê a frase uma
+    vez com as fichas da mesa — aprende.pela_mesa) e `quem` é só quem estava falando; rp['quem'] = quem respondeu de fato."""
     q = (quem or QUEM).lower()
     disse = []
     def diz(t): disse.append(t); fala(t[:500])
@@ -307,6 +353,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
+            try: q = ap.pela_mesa(texto, q, mesa or (q,))   # O ASSUNTO DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a leitura da frase, uma só; chamado pelo nome (sem mesa) = ele mesmo
+            except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
             try: pr = ap.pronta(q, texto); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
@@ -316,7 +364,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             sobe = None
             try:
                 f_ = ap._ficha(ap.fichas(), ((pr or {}).get('licao') or {}).get('assunto') or '') if pr and pr.get('resposta') and not pr.get('juntou') else None
-                if f_ and ap.resolve_de(f_)[0] == 'sessao': sobe = {'sessao': q.upper() if q == casa.STELLA else 'ARGUS', 'tarefa': str(texto)[:400]}
+                if f_ and ap.resolve_de(f_)[0] == 'sessao': sobe = {'sessao': cabeca(q), 'tarefa': str(texto)[:400]}
             except Exception as e: log('a memória diz o que resolve (segue): %s' % str(e)[:160])
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), **({'chama': sobe} if sobe else {}), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
@@ -327,7 +375,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log, maos_de=QUEM if pedidos is not None else None)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12); na mesa, a ferramenta das mãos usa as dele (15/12)
         except Exception as e: r = {'texto': None, 'degrau': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
         marca('a conversa lida + o cérebro')
-        rp.update(r or {})
+        rp.update(r or {}); rp['quem'] = q
+        if rp.get('chama') and not rp['chama'].get('sessao'): rp['chama'] = dict(rp['chama'], sessao=cabeca(q))   # a fala que sobe vai à cabeça de QUEM RESPONDE (quem a mandou subir não sabia ainda quem era)
         # O CAMINHO VAI AO REGISTRO EM TODA CONVERSA (dono 09/12: a falha diz o motivo; 11/12: "talvez a cota do groq acabou, temos que
         # verificar" — um "bom dia" saía pelo Haiku e o registro só dizia QUEM respondeu, não por quê): quem foi pulado, quem subiu, quem resolveu
         log('cérebro %s a "%s": quem respondeu: %s · %s' % ('respondeu (%s)' % rp.get('degrau') if rp.get('texto') else 'sem resposta', str(texto)[:60], q.upper(),   # QUEM RESPONDEU vai ao registro (dono 20/12: "vale você ter a informação de quem falou")

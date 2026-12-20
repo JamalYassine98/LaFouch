@@ -514,13 +514,14 @@ def banco_fala(CX, robo, res, ff, log=print):
     try: r = json.loads(res)
     except (TypeError, ValueError): return None
     if not voz_ligada(CX): return None   # o dono desligou a geração das vozes (os Controles da Stella): a frase que já está no banco continua tocando
-    E = r.get('falas') or []; F = frases(r.get('texto')); B = banco_le(CX); L = r.get('lingua') or lingua_da(r.get('texto'))   # a língua da resposta inteira (a que a conversa decidiu)
-    if len(E) != len(F): return None
-    falta = [(e, f) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
+    B = banco_le(CX); falta = []
+    for x in [r] + list(r.get('mais') or []):   # quem respondeu e quem MAIS entrou na conversa de mesa: cada fala com a voz de quem a disse
+        E = x.get('falas') or []; F = frases(x.get('texto')); L = x.get('lingua') or r.get('lingua') or lingua_da(x.get('texto'))   # a língua da resposta inteira (a que a conversa decidiu)
+        if E and len(E) == len(F): falta += [(x.get('de') or robo, e, f, L) for e, f in dict(zip(E, F)).items() if e not in _GRAVANDO and e not in B]
     if not falta: return None
-    _GRAVANDO.update(e for e, f in falta)
+    _GRAVANDO.update(e for _, e, f, _ in falta)
     def todas():
-        for e, f in falta: _grava_fala(CX, robo, e, f, ff, log, L)
+        for de, e, f, L in falta: _grava_fala(CX, de, e, f, ff, log, L)
     t = threading.Thread(target=todas, daemon=True); t.start()
     return t
 
@@ -666,8 +667,14 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # UMA CABEÇA SÓ, PARA TODOS (dono 20/12, esboço G: "quando a memória não sabe responder, a fala vai direto para a Stella de verdade"): o que
     # a memória de QUEM RESPONDE não sabe sobe à cabeça — a regra que era só dela vale para o Argus também; o degrau que só conversa (a escada,
     # p4) fica apenas com o que só ele tem (abaixo: fica_na_escada).
-    stella = d.get('com') == casa.STELLA   # PARA QUEM É: o app decide uma vez (o nome, a fala arrastada, quem estava falando) e DIZ no pedido — aqui se obedece, sem adivinhar pelo texto (a conversa de mesa, parte 1, dono 20/12: "às vezes tô falando com a Stella e o Argus responde")
-    sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Stella' if stella else 'Argus', 'chama': {'sessao': trabalho.STELLA if stella else 'ARGUS', 'tarefa': texto},
+    # PARA QUEM É: o app decide uma vez (o nome, a fala arrastada, quem estava falando) e DIZ no pedido — aqui se obedece, sem adivinhar pelo texto (a conversa de mesa, parte 1, dono 20/12: "às vezes tô falando com a Stella e o Argus responde")
+    # A CONVERSA DE MESA (partes 3 e 4, dono 20/12): `com` = quem o app apontou · `chamou` = foi pelo nome ou pela fala arrastada (só ele
+    # responde) · sem `chamou`, `com` é só quem estava falando e o ASSUNTO diz quem responde (vigia.atende, mesa=…) · "Todos, …" (com =
+    # todos) = a mesa inteira, um de cada vez, na ordem dela (casa.mesa). O app antigo, sem `com`, fala com o robô da conversa, como antes.
+    ordem = casa.mesa() if d.get('com') == casa.TODOS else ()
+    comeca = ordem[0] if ordem else d['com'] if d.get('com') in casa.mesa() else robo
+    stella = comeca == casa.STELLA
+    sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
     maos_de = [None]   # de quem são as mãos da ferramenta (abaixo: o olho chamado, o que o dono olha, ou o Argus)
@@ -716,7 +723,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     fica_na_escada = not stella and bool(olho_ or pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=casa.STELLA if stella else None)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca,
+                           mesa=casa.mesa() if 'com' in d and not d.get('chamou') and not ordem and not fica_na_escada else None)
     finally:
         if escada: escada.escrevendo(None)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
@@ -729,12 +737,22 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('andamento (segue): %s' % str(e)[:120])
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
+    eu = r.get('quem') or comeca; stella = eu == casa.STELLA   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
+    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória, um de cada vez, cada um vendo no fio o que o anterior disse): os outros do
+    # "Todos, …", ou quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
+    mais = []
+    try:
+        outros = [v for v in ordem if v != eu] if ordem else vigia.com_vontade(eu, casa.mesa(), vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v)) if 'com' in d and not d.get('chamou') and not fica_na_escada and r.get('degrau') == 'Memória' and not ch else []
+        for v in outros:
+            t_ = vigia.tambem(v, texto, em, lugar, CX, log)
+            if t_: mais.append(_fala_de(v, t_))
+    except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
     fio_ = ''   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
     if ch:
         try:
             for p_ in (casa.memoria(), casa.cerebro()):
                 if p_ not in sys.path: sys.path.insert(0, p_)
-            import bibliotecaria; F_ = bibliotecaria.fio(casa.STELLA if stella else robo)
+            import bibliotecaria; F_ = bibliotecaria.fio(eu)
             if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ({'cliente': 'o dono', 'robô': 'você'}.get(q_, q_), t_) for q_, t_ in F_) + '.'
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
         # SUBIU PORQUE A MEMÓRIA NÃO TINHA (dono 20/12 "Sim"; o 1º teste: a cabeça mandou o circuito e não propôs a ficha — o pedido subiria toda
@@ -747,7 +765,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T, argus=True, stella=bool(ch and ch['sessao'] == trabalho.STELLA), fala={'quem': casa.STELLA if stella else robo, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None)
+            _pendente(CX, doc, T, argus=True, stella=bool(ch and ch['sessao'] == trabalho.STELLA), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
             if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
                 except Exception as e: log('andamento (segue): %s' % str(e)[:120])
@@ -756,13 +774,33 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui passar o pedido a %s agora (%s).' % (vigia.quem_faz(pedir[0][0]), str(e)[:120]))
-    o = {'texto': ' '.join(falas) or casa.sem_motor(casa.STELLA if stella else robo), 'degrau': r.get('degrau'), **({'de': casa.STELLA} if stella else {})}
+    o = {'texto': ' '.join(falas) or casa.sem_motor(eu), 'degrau': r.get('degrau'), 'de': eu}   # de = quem respondeu: o balão do app é dele
     # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
     # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
     o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
-    E = None if stella else etiquetas(robo, o['texto'], o['lingua'])   # a Stella ainda não tem voz
-    if E: o['falas'] = E   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
-    return json.dumps(o, ensure_ascii=False)
+    o.update({k: v for k, v in _fala_de(eu, o['texto'], o['lingua']).items() if k == 'falas'})   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
+    return json.dumps(_com_mais(o, mais), ensure_ascii=False)
+
+
+def _fala_de(quem, texto, lingua=None):
+    """a fala de alguém da mesa como vai ao app: {de, texto} e, se ele TEM VOZ (os robôs com corpo; a Stella ainda não), as etiquetas das
+    frases no banco de falas. Um lugar só: quem respondeu e quem mais entrou na conversa."""
+    E = etiquetas(quem, texto, lingua or lingua_da(texto)) if quem in casa.CORPOS else None
+    return {'de': quem, 'texto': texto, **({'falas': E} if E else {})}
+
+
+def _com_mais(res, mais):
+    """a resposta com as falas de quem MAIS respondeu (res['mais']) — cabendo no que a nuvem aceita (2.000 letras): não cabe, o último sai"""
+    mais = list(mais or [])
+    while mais and len(json.dumps(dict(res, mais=mais), ensure_ascii=False)) > 1900: mais.pop()
+    return dict(res, mais=mais) if mais else res
+
+
+def _ocupado(CX, quem):
+    """quem está com um TRABALHO rodando na cabeça dele (uma conversa que subiu e ainda não voltou: a caixa das pendentes) — fica quieto na conversa de mesa"""
+    import vigia
+    try: return any(t.get('sessao') == vigia.cabeca(quem) for c in json.load(open(os.path.join(CX, PENDENTES), encoding='utf-8')) for t in c.get('trabalhos') or [])
+    except (OSError, ValueError): return False
 
 
 def baixa_foto(CX, cam, robo, log=print, tok=None):
@@ -836,12 +874,12 @@ def retoma_curso(CX, ff, log=print):
             _curso(CX, doc, fim=True)
 
 
-def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=False, fala=None):
+def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=False, fala=None, mais=None):
     """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': _do_pedido(doc), 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': True} if stella else {}), **({'fala': fala} if fala else {})})   # ja = as falas de quem a ferramenta já resolve · stella = a fala subiu à cabeça da Stella: a resposta dela volta inteira · fala = {quem, em, lugar, texto}: a fala que subiu à cabeça — a resposta fica guardada no caderno de quem respondeu, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': _do_pedido(doc), 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': True} if stella else {}), **({'fala': fala} if fala else {}), **({'mais': mais} if mais else {})})   # ja = as falas de quem a ferramenta já resolve · stella = a fala subiu à cabeça da Stella: a resposta dela volta inteira · fala = {quem, em, lugar, texto}: a fala que subiu à cabeça — a resposta fica guardada no caderno de quem respondeu, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -960,7 +998,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt[:1700 if c.get('stella') else 640]})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
-        res = ({'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
+        res = ({'texto': falas[0]['texto']} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
                {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas})
         if 'texto' in res and R:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
             try:
@@ -976,6 +1014,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         if c.get('fala') and 'texto' in res:   # o que a cabeça disse fica no caderno de QUEM respondeu (a Stella ou o robô), no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora) — é dali que sai o fio da conversa
             try: s_ = c['fala']; vigia._memoria(CX).lembra(s_['quem'], s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a resposta da cabeça no caderno (segue): %s' % str(e)[:160])
+        if c.get('fala') and 'texto' in res: res = _com_mais(dict(res, de=c['fala']['quem']), c.get('mais'))   # de quem é a resposta (o balão do app é dele) + quem mais respondeu à mesma fala
         try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)

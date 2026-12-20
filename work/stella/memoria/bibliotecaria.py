@@ -72,7 +72,7 @@ def notas(V, q, robo, quem='dono'):
     escrito para ele ou para todos; '' = sem dizer = do dono)."""
     import numpy as np
     s = PESO_CENTRO * (V['centro'] @ q) + (1 - PESO_CENTRO) * (V['contexto'] @ q)
-    if robo != casa.TODOS: s = np.where((V['oficio'] == robo) | (V['oficio'] == casa.TODOS), s, -9)
+    if robo != casa.TODOS: s = np.where(np.isin(V['oficio'], casa.donos(robo)), s, -9)   # de quem responde (ou da mesa inteira: casa.donos) e de todos
     s = np.where(np.isin(V['para'], [p for p in casa.ve(quem) if p is not None]), s, -9)
     return s
 
@@ -288,7 +288,8 @@ def fio(robo, agora=None):
             for x in conversa._todas(r)[-FIO:]:
                 if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, 'cliente' if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(), ' '.join(x['texto'].split())[:200]))
         out = []
-        for em, _, q, tx in sorted(L)[-FIO:]:   # pela hora; no mesmo momento, a fala do dono antes da resposta
+        L = sorted(set(L))   # pela hora; no mesmo momento, a fala do dono antes das respostas — e UMA vez só (quando vários respondem à mesma fala, ela está no caderno de cada um)
+        for em, _, q, tx in L[-FIO:]:
             if agora - calendar.timegm(time.strptime(em[:19], '%Y-%m-%dT%H:%M:%S')) <= FIO_MIN * 60: out.append((q, tx))
         return tuple(out)
     except Exception: return ()
