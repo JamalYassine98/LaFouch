@@ -438,4 +438,12 @@ própria janela; saiu na v744. E dizer ANTES o que vai ser mexido: mudança a ma
   existir, eu quero que respeite o circuito dela" · "Caderno dela é melhor". Feito: `vigia.atende(quem=)`, o caderno `stellaMemoria/stella`
   (regra por publicar na casa da Stella — só o dono), app v749. Nada rodado; o dono testa "Stella, …" na conversa. Faltam as partes B–E.
   A ficha dela: `work/stella/identidade/PERSONALIDADE-STELLA.md` ("senhor", feminino, nunca grosseria; "um claude com mais eficiência, no sistema já existente").
+- 20/12 ~14:00 — VISTO NO CELULAR DELE: a Stella responde pelo circuito (a memória; o caderno dela na nuvem, a regra publicada por ele no Cloud
+  Shell). "Stella, quantas piadas o Argus tem?" → a memória contornou ("Não tenho um número exato… mas posso tentar uma") e ele: "Você percebe
+  que isso é ÓTIMO?… ela não errou, nem inventou, ou seja, só precisamos alimentar a memória" — NÃO mexer na aula por isso. OS PODERES: uma
+  cabeça só → o que a cabeça ganhar vale para a Stella, o Argus e os robôs que nascerem (o ofício separa, não o poder) — "É EXATAMENTE isso que
+  eu quero e planejei"; a WEB liberada para a cabeça inteira (confirmado). O registro do PC diz "quem respondeu: STELLA|ARGUS".
+  PRÓXIMO: parte B (ela prepara a aula: o cartão e o aprovar) — e, junto de cada poder, alimentar a memória com a situação dele marcada "resolve:
+  a sessão" (`aprende.resolve_de` → `pede_stella._segue_a_memoria`), para o pedido subir à cabeça em vez de a memória contornar. A subida à cabeça
+  dela ainda NUNCA foi vista funcionando.
 
