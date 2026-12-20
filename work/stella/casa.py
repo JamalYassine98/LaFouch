@@ -95,8 +95,9 @@ TODOS = 'todos'                                                           # o qu
 VE = {'dono': ('dono', TODOS, None, ''), 'cliente': ('cliente', TODOS)}
 def ve(quem): return VE.get(quem, VE['cliente'])
 def oficios(olhos=False):
-    """de quem pode ser um saber, um estudo ou um plano: os seis robôs, 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
-    return ROBOS + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
+    """de quem pode ser um saber, um estudo ou um plano: os seis robôs, a STELLA (20/12: ela conversa, pelo circuito dela — tem as fichas e
+    as respostas dela), 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
+    return ROBOS + (STELLA,) + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
 
 def ref(r=None):
     """o código que esta cópia RODA, para o git: o PC atualiza as peças com "checkout origin/main -- <peças>" e a HEAD dele fica parada

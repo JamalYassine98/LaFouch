@@ -310,7 +310,15 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             try: pr = ap.pronta(q, texto); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
             except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
             if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
-            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
+            # A MEMÓRIA DIZ O QUE RESOLVE (o circuito: "a escada segue a memória", 15/12 — aqui, no próprio passo da memória, 20/12): a ficha que
+            # respondeu diz que a situação se resolve com a SESSÃO (aprende.resolve_de) → a resposta pronta é só o "recebido"; o trabalho sobe à
+            # cabeça — a de quem responde — pelo "chama" de sempre (dono 20/12: "só precisamos alimentar a memória": o poder novo entra como ficha)
+            sobe = None
+            try:
+                f_ = ap._ficha(ap.fichas(), ((pr or {}).get('licao') or {}).get('assunto') or '') if pr and pr.get('resposta') and not pr.get('juntou') else None
+                if f_ and ap.resolve_de(f_)[0] == 'sessao': sobe = {'sessao': q.upper() if q == casa.STELLA else 'ARGUS', 'tarefa': str(texto)[:400]}
+            except Exception as e: log('a memória diz o que resolve (segue): %s' % str(e)[:160])
+            if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), **({'chama': sobe} if sobe else {}), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         marca('resposta pronta')
         mem = _memoria(CX).recente(q, lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}

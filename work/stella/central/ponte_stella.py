@@ -729,7 +729,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T, argus=True, stella={'em': em, 'lugar': lugar, 'texto': texto} if ch and ch['sessao'] == trabalho.STELLA else False); log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
+            _pendente(CX, doc, T, argus=True, stella={'em': em, 'lugar': lugar, 'texto': texto} if ch and ch['sessao'] == trabalho.STELLA else False)
+            if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
+                try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
+                except Exception as e: log('andamento (segue): %s' % str(e)[:120])
+            log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
             return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
