@@ -723,10 +723,18 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         except Exception as e: log('andamento (segue): %s' % str(e)[:120])
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
+    fio_ = ''   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
+    if ch:
+        try:
+            for p_ in (casa.memoria(), casa.cerebro()):
+                if p_ not in sys.path: sys.path.insert(0, p_)
+            import bibliotecaria; F_ = bibliotecaria.fio(casa.STELLA if stella else robo)
+            if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('o dono' if q_ == 'cliente' else 'você', t_) for q_, t_ in F_) + '.'
+        except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
     if olho_ and ch and ch.get('sessao') == 'ARGUS': ch = dict(ch, sessao=olho_)   # não havia ferramenta: o trabalho vai ao olho que o dono chamou
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
-            ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto))] if ch else [])
+            ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto + fio_))] if ch else [])
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
@@ -811,11 +819,12 @@ def aula_da_fala(txt, pid, CX):
     a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
          'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
          'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
-         'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300)}
+         'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300),
+         'resolve': 'sessao' if j.get('resolve') == 'sessao' else None}   # resolve = a situação é um TRABALHO da cabeça: aprovada, a ficha faz o pedido subir (aprende.resolve_de)
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']]),
+    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
               'jeitos': a['jeitos'], 'respostas': a['respostas']}
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
@@ -858,7 +867,8 @@ def aprova_aula(CX, pid):
     import estudo, bibliotecaria, zlib
     x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
          'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
-         'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
+         'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),
+         **({'resolve': {'por': 'sessao', 'de': 'dono'}} if a.get('resolve') == 'sessao' else {})}
     r = estudo.junta_colhido([bibliotecaria.guarda_frase(x)])
     a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
     return {'aula': 'aprovada', 'fichas': r.get('fichas'), 'licoes': r.get('licoes')}
@@ -902,7 +912,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
         res = ({'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
                {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas})
-        if c.get('stella'):   # a aula que ela preparou vira o cartão (o rascunho fica guardado no PC até o dono aprovar)
+        if 'texto' in res and R:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
             try:
                 res['texto'], cartao = aula_da_fala(res['texto'], R[0][0]['id'], CX)
                 if cartao:

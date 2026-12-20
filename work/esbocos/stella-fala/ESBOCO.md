@@ -112,3 +112,10 @@ duas "da Stella" repetidas saíram da memória no PC (`aprende.tira_colhida`, co
 uma gravação da colheita no mesmo instante, a 2ª ficou). A ficha da aula continua da Stella (preparar aula é dela). REGRA PARA AS PRÓXIMAS:
 ficha de PODER = "de todos"; ficha do JEITO de alguém = dele.
 
+
+## F. A memória cresce com o uso (dono 20/12: "se eu explicar, ele sobe à cabeça, a cabeça faz o solicitado, guarda na memória e o intelecto aprende")
+- O pedido que sobe à cabeça leva o FIO da conversa (as falas de antes; `bibliotecaria.fio`, o mesmo da mesa do Intelecto) — `ponte_stella._conversa`.
+- A cabeça (Stella ou Argus), depois de fazer o que o dono teve de explicar, PROPÕE a ficha do que a memória deve aprender no bloco `AULA{…}` (regra geral da conversa, `trabalho.instrucao`), com `resolve: sessao` quando a situação é um trabalho.
+- O bloco vira o cartão no balão de quem respondeu; "Aprovar" entra na memória com o `resolve` (a ficha faz o pedido subir na próxima vez). Nada entra sem o dono aprovar.
+- FALTA: a ficha "o dono explica o que quis dizer" (para a explicação subir à cabeça em vez de o Haiku responder) — esperando o dono aprovar. O título da janela do cartão no app ainda diz "Aula da Stella".
+- NÃO rodado de ponta a ponta: só compilado e conferido com valores inventados.
