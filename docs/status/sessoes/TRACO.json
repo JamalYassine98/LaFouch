@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo + esboço: a conversa de mesa — um caderno só, uma leitura por frase, a ficha diz quem responde, a Stella conduz",
+ "arquivos": [
+  "work/esbocos/conversa-de-mesa/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797794067.3312993,
@@ -44,17 +46,17 @@
    "r": "a imagem na conversa vale para o Argus também (um lugar só) — só compila"
   }
  ],
- "leu": 1797793973.8146765,
+ "leu": 1797795085.888609,
  "bateria": {
-  "C": 317125,
+  "C": 330438,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 778832,
-  "E": 8938,
-  "N": 31.0,
+  "G": 938294,
+  "E": 9603,
+  "N": 28.8,
   "F": 10,
-  "passos": 176,
+  "passos": 193,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +69,6 @@
    7,
    6
   ],
-  "em": 1797794067.3578985
+  "em": 1797795086.4851115
  }
 }

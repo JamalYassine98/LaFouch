@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | estudo + esboço: a conversa de mesa — um caderno só, uma leitura por frase, a ficha diz quem responde, a Stella conduz | work/esbocos/conversa-de-mesa/ESBOCO.md |
 
 ## Fila
 
