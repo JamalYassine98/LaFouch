@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | levantamento exato (só leitura): o que sairia do status e da mesa para uma sessão só | work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md |
 
 ## Fila
 
@@ -415,6 +414,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 18:03 — TRACO: levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono
 - 20/12 17:56 — TRACO: o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa
 - 20/12 17:40 — TRACO: levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono
 - 20/12 17:30 — TRACO: o Intelecto diz PARA QUEM é a fala (maior.gaveta mesa/para, a aula da situação, aprende.pela_mesa); saíram os comandos por palavra do app (v755), do PC e da regra de teste. Só compilado — o dono testa
@@ -424,7 +424,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 16:51 — TRACO: conversa de mesa, parte 1: regra de teste (dados.com) publicada, app v753 no Teste, a ponte obedece e com_a_stella saiu. Só compilado/construído — o dono testa
 - 20/12 16:32 — TRACO: esboço conversa-de-mesa pronto (5 partes; nada mexido) — esperando o dono
 - 20/12 16:14 — TRACO: o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa
-- 20/12 16:08 — TRACO: esboço H (stella-fala): o poder de refazer uma prova da escola — esperando o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

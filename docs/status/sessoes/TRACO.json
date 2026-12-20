@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "levantamento exato (só leitura): o que sairia do status e da mesa para uma sessão só",
- "arquivos": [
-  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797800622.39134,
+   "r": "levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono"
+  },
   {
    "t": 1797800208.649581,
    "r": "o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa"
@@ -40,23 +42,19 @@
   {
    "t": 1797794067.3312993,
    "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
-  },
-  {
-   "t": 1797793701.4144464,
-   "r": "esboço H (stella-fala): o poder de refazer uma prova da escola — esperando o dono"
   }
  ],
  "leu": 1797800580.2414181,
  "bateria": {
-  "C": 565664,
+  "C": 575288,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 4009847,
-  "E": 21365,
-  "N": 13.0,
+  "G": 4161598,
+  "E": 21846,
+  "N": 12.7,
   "F": 12,
-  "passos": 393,
+  "passos": 400,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +73,9 @@
    43,
    20,
    4,
-   13
+   13,
+   7
   ],
-  "em": 1797800580.8754554
+  "em": 1797800622.4405732
  }
 }
