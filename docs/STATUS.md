@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | esboço: a Stella na conversa prepara a aula, o dono ajusta e aprova (telas + fluxograma) | work/esbocos/stella-fala, work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 

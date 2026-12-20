@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço: a Stella na conversa prepara a aula, o dono ajusta e aprova (telas + fluxograma)",
+ "arquivos": [
+  "work/esbocos/stella-fala",
+  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
+ ],
  "ultimas": [
   {
    "t": 1797777970.365255,
@@ -44,17 +47,17 @@
    "r": "fluxograma pequeno do estudo pela folha (só desenho)"
   }
  ],
- "leu": 1797777895.1766245,
+ "leu": 1797779134.3430462,
  "bateria": {
-  "C": 408441,
+  "C": 443980,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 953944,
-  "E": 10128,
-  "N": 55.3,
+  "G": 1378269,
+  "E": 11905,
+  "N": 47.1,
   "F": 7,
-  "passos": 184,
+  "passos": 223,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -65,6 +68,6 @@
    5,
    5
   ],
-  "em": 1797777970.4168327
+  "em": 1797779213.8667488
  }
 }
