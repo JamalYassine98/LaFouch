@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o fio da conversa na mesa do Intelecto (leitura e montagem) + as aulas novas",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797733052.5090873,
+   "r": "o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa"
+  },
   {
    "t": 1797731991.7520366,
    "r": "as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular"
@@ -42,31 +42,28 @@
   {
    "t": 1797719636.6845717,
    "r": "os controles da Stella: aprovação guardada (lista viva, mapa, Fila), análise das funções escrita no esboço, recado à COFRE sobre a regra da nuvem"
-  },
-  {
-   "t": 1797719168.441631,
-   "r": "esboço dos controles da Stella fechado com as escolhas do dono (nome, ícone, confirmação A): esperando o 'aprovado'"
   }
  ],
  "leu": 1797732945.0073364,
  "bateria": {
-  "C": 360884,
+  "C": 370656,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 562235,
-  "E": 7750,
-  "N": 72.3,
+  "G": 603018,
+  "E": 8239,
+  "N": 68.0,
   "F": 8,
-  "passos": 141,
+  "passos": 146,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    8,
    0,
    14,
-   11
+   11,
+   5
   ],
-  "em": 1797733015.380938
+  "em": 1797733052.5403647
  }
 }
