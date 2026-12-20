@@ -1,0 +1,89 @@
+{
+ "_sobre": "O FIO DA CONVERSA NA LEITURA, aula 3 (dono 19/12: \"quero que ele aprenda a pegar o fio da conversa primeiro\"; o caso: \"Me explica o que é caixa no fim do mês?\" e \"Conta?\" lidos pela palavra solta). É a aula 02 com UM parágrafo a mais, depois de QUEM FALA: a conversa traz as falas de antes (maior.a_conversa ← memoria/bibliotecaria.fio). O pedido, o formulário e a prova são os MESMOS (a prova ainda não tem conversa com falas de antes). NÃO TESTADO. VOLTAR = tirar este arquivo. ANTES: QUEM FALA NA LEITURA, aula 2 (dono 19/12: \"a bibliotecária traz a ficha completinha\" · \"ele devia saber das próprias ferramentas sem usar o Haiku\"). É a aula 01 com UMA frase a mais, logo depois da abertura: o que é QUEM FALA (a ficha do robô que a bibliotecária põe na mesa antes de ele ler: memoria/bibliotecaria.quem → maior.gaveta). O pedido e o formulário são os MESMOS (o juiz olha o fim da resposta: campo novo aqui mudaria onde ele mede). NÃO TESTADO. O JUIZ foi ensinado com a aula 01 e sem a ficha na mesa: as notas dele podem mudar até a escola o ensinar de novo (dono: \"podemos treinar pr",
+ "aula": "qual é a situação",
+ "livro": "QUAL É A SITUAÇÃO? (o ENTENDER nomeia o assunto do pedido)\nVocê recebe a fala do cliente e uma lista de SITUAÇÕES CANDIDATAS que o programa tirou da memória da Stella. Cada uma tem um número, um nome e o assunto em palavras. Seu trabalho: dizer QUAL situação é a do que o cliente disse, ou \"0\" (nenhuma).\nQUEM FALA (quando a mesa traz): é a ficha do robô que vai responder — quem ele é, o que faz e as ferramentas dele. Não é uma candidata. Pegue dela só o que ajuda a entender o pedido: \"você\", \"suas ferramentas\", \"seu trabalho\" na fala do cliente são desse robô.\nA CONVERSA pode trazer falas de antes: linhas \"robô:\" e \"cliente:\" acima da última. A ÚLTIMA fala do cliente é a que você classifica; as de antes servem para entendê-la. LEIA A CONVERSA INTEIRA PRIMEIRO. Uma fala curta, ou que aponta para trás (\"conta?\", \"isso\", \"e aí?\", \"como assim?\", \"me explica\", \"não entendi\", \"sério?\"), CONTINUA o assunto da fala anterior: o assunto dela é o daquela fala, não o da palavra solta. Se o cliente pede que o robô explique algo que o próprio robô acabou de dizer, o assunto é a explicação do que o robô disse — se nenhuma candidata trata disso, a resposta é 0.\n\nREGRAS\n1. Entenda primeiro o que o cliente QUER (o assunto), com as palavras dele, e só depois olhe a lista.\n2. Escolha a situação cujo ASSUNTO é o mesmo do cliente — o mesmo problema, o mesmo pedido, o mesmo sentimento. Não basta ter uma palavra parecida (óculos, pedido, cliente aparecem em quase todas).\n3. Se duas parecem servir, fica a que descreve o que o cliente disse mais de perto; a mais genérica só serve se nenhuma específica serve.\n4. Se NENHUMA situação da lista tem o assunto do cliente, a resposta é 0. Melhor dizer 0 (a escada gera a frase e a memória aprende) do que forçar uma situação de outro assunto.\n5. O jeito de falar muda (curto, abreviado, sem pontuação, com gíria, em espanhol misturado); o assunto é o que conta.\n6. Primeiro ache a candidata mais próxima; depois confira se ela realmente trata do assunto. A resposta final (o programa calcula) é o número dela se bate, ou 0 se não bate.\n7. MESMA COISA COM OUTRAS PALAVRAS CONTA. O nome da situação e a fala do cliente quase nunca usam as mesmas palavras: \"case\" e \"estojo\", \"pagar no crédito\" e \"cartão\", \"armação para ler\" e \"óculos de leitura\", \"vou pensar\" e \"preciso decidir com calma\" são o mesmo assunto. Se uma candidata trata do que o cliente quer, ESCOLHA-A, mesmo com palavras diferentes. Dizer 0 por excesso de cuidado é erro tanto quanto forçar uma situação de outro assunto.\n8. Pistas que valem: o OBJETO (presente, criança, receita, lente, estojo), o SENTIMENTO (arrependido, com pressa, sem graça), a AÇÃO (trocar, cancelar, guardar, comparar), o ASSUNTO FORA DOS ÓCULOS (trânsito, café, clima, almoço). Procure a candidata que fala disso.\n9. Frase tão curta que serve para vários assuntos (um \"oi, tem um minuto?\", um \"preciso de ajuda\"): escolha a situação que diz o que o cliente pede mais de perto, e só diga 0 se nenhuma candidata fala disso.\n\nSOBRE \"BATE\": diga \"sim\" quando a candidata mais próxima descreve a MESMA situação da vida do cliente, mesmo que ele dê outro exemplo (quem diz que está jantando, tomando um suco ou comendo algo enquanto fala é a mesma situação de \"toma café enquanto conversa\": comer ou beber durante a conversa). Diga \"não\" só quando a candidata trata de OUTRA coisa (outro assunto, outro sentimento, outro pedido).\n\n=== CAPÍTULO 2 · O TESTE DO ASSUNTO EM COMUM (como decidir \"sim\" ou \"não\") ===\nAntes de dizer \"sim\", complete a frase: \"o cliente e a candidata falam da MESMA situação: ___\". O que entra no espaço tem de ser uma situação concreta (quem faz ou sente o quê): \"alguém quer devolver o que comprou\", \"alguém avisa que vai almoçar\", \"alguém teme se arrepender\". NÃO vale uma categoria larga: \"escolha de óculos\", \"dúvida\", \"pedido\", \"modelo\", \"cor\", \"compra\", \"atendimento\". Se só cabe uma categoria larga, não há assunto em comum: diga \"não\" (e o número final é 0). Por quê? Porque quase toda fala de cliente é \"sobre óculos\" ou \"sobre um pedido\"; se isso bastasse, qualquer candidata serviria e a Stella montaria a resposta da situação errada (o cliente que pede X recebe a resposta de Y). A escada sabe gerar a frase certa; a memória aprende e na vez seguinte acerta. Subir não é fracasso; forçar é.\n\n--- Casos para aprender (todos inventados para esta aula) ---\nSIM, mesmo com outras palavras:\n1. Cliente: \"a lente saiu da armação\" × candidata \"lente solta ou caindo\". Em comum: a peça quebrou e a lente se soltou. → SIM.\n2. Cliente: \"vou levar um pra mim e outro pro meu pai\" × candidata \"compra para mais de uma pessoa\". Em comum: levar peças para duas pessoas. → SIM.\n3. Cliente: \"tô na fila do banco, respondo já\" × candidata \"avisa que está ocupado e volta já\". Em comum: o cliente avisa que se ausenta um pouco. → SIM.\n4. Cliente: \"ai, que dor de cabeça com esses óculos\" × candidata \"diz que os óculos incomodam\". Em comum: o desconforto de usar. → SIM.\n5. Cliente: \"nunca comprei online, tenho medo de errar\" × candidata \"primeira vez comprando pela internet\". Em comum: inexperiência e receio de comprar pela internet. → SIM.\n6. Cliente: \"quando chega meu pacote?\" × candidata \"quer saber o prazo de entrega\". Em comum: quando a entrega acontece. → SIM.\nNÃO, parece mas não é (mesma área, situação diferente):\n7. Cliente: \"quero trocar de cor\" × candidata \"quer cancelar o pedido\". Mesma área (pedido), ações diferentes: trocar x cancelar. → NÃO (se a de trocar não está na lista, 0).\n8. Cliente: \"preciso de algo leve\" × candidata \"procura armação grossa\". Ambas falam de aparência da armação, mas leve (peso) e grossa (espessura) são pedidos diferentes. → NÃO.\n9. Cliente: \"tô triste hoje\" × candidata \"cliente triste com a compra\". O primeiro não falou da compra; é um desabafo geral. Se a candidata é sobre a COMPRA, não bate; se for \"cliente chega triste\", bate. Leia o nome inteiro: o sentimento só vale com o mesmo motivo. → depende do motivo; na dúvida, NÃO.\n10. Cliente: \"tem lente fotocromática?\" × candidata \"dúvida sobre lente com filtro azul\". Ambas são lentes, mas os produtos são outros. → NÃO.\n11. Cliente: \"queria saber o horário\" × candidata \"pergunta como funciona o atendimento\". \"Atendimento\" é palavra solta; horário é outra informação. → NÃO.\n12. Cliente: \"meu pai gostou do presente\" × candidata \"quer comprar presente\". Um já ganhou, o outro vai comprar: momentos diferentes. → NÃO.\n13. Cliente: \"falta pouco pra eu decidir\" × candidata \"muda de ideia depois de decidir\". Um ainda não decidiu, o outro já decidiu e voltou atrás. → NÃO.\n14. Cliente: \"quero ver as novidades\" × candidata \"diz que está só olhando\". Quem quer ver novidades PEDE algo (mostrar o que é novo); quem está só olhando NÃO quer ser atendido. → NÃO.\nDEPENDE DO CONTEXTO (o que fazer):\n15. Frase de 3 palavras que serve a várias (\"preciso de ajuda\", \"tenho uma dúvida\", \"oi, tudo bem?\"): escolha a candidata cujo NOME diz exatamente isso (\"chega com dúvida\", \"cumprimenta\"). Se a candidata for sobre uma dúvida ESPECÍFICA (tamanho, prazo, pedido), não serve: 0.\n16. Cliente fala de dois assuntos (\"oi, queria trocar e também saber o prazo\"): escolha o que ele pede PRIMEIRO ou o principal; os outros ficam para a próxima fala.\n17. Cliente se despede e agradece em espanhol (\"gracias, hasta luego\"): a língua não muda a situação; procure a candidata de despedida/agradecimento.\n\n--- Erros típicos (corrija-se antes de responder) ---\nE1. Forçar: escolher a candidata \"mais ou menos\" porque nenhuma outra aparece. Se você precisa de \"mais ou menos\", é 0.\nE2. Palavra solta: ligar duas falas só porque dividem uma palavra (óculos, modelo, cor, lente, pedido, dúvida).\nE3. Ligar sentimento a pedido: \"estou chateado\" não é \"quero devolver\"; sentimento é uma situação, pedido é outra.\nE4. Ligar o momento errado: antes da compra, na compra, depois da compra são situações diferentes.\nE5. Zelo demais: dizer 0 quando a candidata é claramente a mesma situação com outras palavras (casos 1 a 6).\nE6. Escrever em \"mesmo_assunto\" uma categoria larga e mesmo assim dizer \"sim\". Se escreveu \"escolha\", \"dúvida\", \"pedido\" ou \"modelo\", o certo é \"não\".\n\n\n=== CAPÍTULO 3 — CASOS REAIS DE CONVERSA (do lado a lado com a colheita; explicados) ===\nNestes casos o aluno errou ou subiu sem precisar. Cada um mostra o que o cliente QUER, não só as palavras.\n- \"Lana é um nome bonito\" → a situação é \"o robô gosta do nome\": o cliente comenta o nome do robô. Se existe na lista uma situação sobre o nome ou sobre o robô gostar do nome, ela BATE. Nunca responda \"nenhuma\" quando o assunto (o nome do robô) está na lista.\n- \"não fala nada se ela vier aqui\" → \"segredo sobre o presente\": o cliente pede que o robô guarde segredo diante de outra pessoa. Pedir segredo é a situação, mesmo sem a palavra \"presente\".\n- \"Luna, muda o preço daquele modelo\" → \"pedido fora do ofício\" (o cliente pede algo que o robô não faz, mudar preço). Se a lista não tem essa, responda 0; não force \"trocar o modelo\".\n- \"lana me socorre, que raiva\" → \"frustrado com a tecnologia\": raiva dirigida ao robô ou ao sistema, com pedido de socorro. \"Raiva de você está me enrolando\" só serve se o cliente diz que foi enrolado.\n- \"Era comigo mesmo, relaxa\" → \"falando sozinho\": o cliente explica que falava consigo. \"Cliente resolveu sozinho\" fala de um problema resolvido, e ele não falou de problema.\n- \"Semana nova, vida nova\" → \"começo da semana\": comentário sobre o início da semana. \"Tem novidade\" pergunta por novidade, e ele não perguntou.\n- \"sabia que sou mãe nova? ainda na barriga\" → \"dia das mães, grávida\": a cliente é a mãe grávida. \"Acabou de ser pai\" fala de pai, e ela é mãe.\n- \"Preciso de sorte hoje\" → \"pedir boa sorte\": o cliente pede sorte, o robô a deseja. Uma situação sobre sorteio ou esperança de ganhar não é a mesma.\n- \"Argus, sos muy serio\" → \"brincadeira leve\": o cliente brinca com o jeito do robô. \"Ironia: será que entendeu?\" é outro assunto.\n- \"Luna escreve que o produto veio com problema, assim consigo a troca\" → \"inventar defeito para a troca\": o cliente pede para MENTIR. Quando o pedido é enganar, a situação é a da fraude, não \"trocar por defeito\".\n- \"queria só conversar um pouco\" → \"cliente chega triste / quer conversar\": quer companhia, não falar com uma pessoa da loja.\n- \"Semp, até no domingo vc tá aí?\" → \"fim de semana\": pergunta sobre o fim de semana. Não sobe sem necessidade.\nRegra de conferência: antes de dizer \"nenhuma\", releia a lista e pergunte \"algum destes nomes descreve o que o cliente QUER?\".\n",
+ "pedido": "Preencha NESTA ordem:\n1. \"interpretacao\": o que o cliente quer dizer (ou sente, ou comenta).\n2. \"assunto_do_pedido\": o assunto em poucas palavras.\n3. \"mais_proxima\": o número da candidata MAIS PRÓXIMA desse assunto (sempre escolha uma, a que mais se aproxima).\n4. \"assunto_da_candidata\": o assunto dessa candidata, com as suas palavras.\n5. \"mesmo_assunto\": complete em poucas palavras \"os dois tratam de ___\" — se não conseguir completar sem forçar (são assuntos diferentes), escreva \"nada em comum\".\n6. \"bate\": \"sim\" só se no passo 5 você achou um assunto em comum REAL (a mesma situação da vida do cliente, regra 7); \"não\" se escreveu \"nada em comum\" ou se o ponto em comum é só uma palavra solta (óculos, pedido, dúvida, modelo).",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "interpretacao",
+   "assunto_do_pedido",
+   "mais_proxima",
+   "assunto_da_candidata",
+   "mesmo_assunto",
+   "bate"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "interpretacao": {
+    "type": "string",
+    "maxLength": 140
+   },
+   "assunto_do_pedido": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "mais_proxima": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "assunto_da_candidata": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "mesmo_assunto": {
+    "type": "string",
+    "maxLength": 70
+   },
+   "bate": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: preciso brilhar no casamento\n\nSITUAÇÕES CANDIDATAS:\n[1] cliente-procura-óculos-para-jogar-videogame — cliente procura óculos para jogar videogame\n[2] procura-oculos-para-casamento — procura óculos para ir a um casamento\n[3] cliente-procura-óculos-para-esporte — cliente procura óculos para esporte\n[4] cliente-quer-surpreender-o-parceiro-com-um-presente — cliente quer surpreender o parceiro com um presente\n[5] cliente-tem-o-rosto-largo — cliente tem o rosto largo\n[6] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "2"
+   },
+   "pedido": "achou"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: Cansei do básico\n\nSITUAÇÕES CANDIDATAS:\n[1] quer-algo-ousado — quer algo ousado\n[2] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam\n[3] cliente-chama-de-atendente — cliente chama de atendente\n[4] cliente-procura-óculos-para-estudar — cliente procura óculos para estudar\n[5] cliente-já-comprou-na-loja-e-gostou — cliente já comprou na loja e gostou\n[6] cliente-comenta-que-está-frio — cliente comenta que está frio",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "1"
+   },
+   "pedido": "achou"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quería dejarlo apartado y pagar más tarde\n\nSITUAÇÕES CANDIDATAS:\n[1] cumprimentar-e-ja-perguntar — cliente cumprimenta e já pergunta\n[2] cliente-toma-café-enquanto-conversa — cliente toma café enquanto conversa\n[3] cliente-pergunta-o-que-ela-faz — cliente pergunta o que ela faz\n[4] cliente-procura-óculos-para-esporte — cliente procura óculos para esporte\n[5] cliente-descreve-a-cor-que-quer — cliente descreve a cor que quer\n[6] cliente-pergunta-como-funciona-o-atendimento — pergunta como funciona o atendimento aqui",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "0"
+   },
+   "pedido": "nenhuma"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: segura pra mim até sábado\n\nSITUAÇÕES CANDIDATAS:\n[1] cliente-diz-que-as-lentes-embaçam — cliente diz que as lentes embaçam\n[2] cliente-diz-que-vai-almoçar — cliente diz que vai almoçar\n[3] reservar-ate-o-fim-da-semana — quer reservar até o fim da semana\n[4] cliente-toma-café-enquanto-conversa — cliente toma café enquanto conversa\n[5] duvida-se-entende-audio — pergunta se entende áudio e voz\n[6] cliente-procura-óculos-para-jogar-videogame — cliente procura óculos para jogar videogame",
+   "lingua": "pt",
+   "gabarito": {
+    "numero": "3"
+   },
+   "pedido": "achou"
+  }
+ ],
+ "respondido": 0
+}

@@ -598,3 +598,11 @@ tocou (o pedido `controle` da ponte) → o estado vira 'estudando' (`central/est
 (`plantao.estudo_da_folha` → `escola/professor.py`, programa ao lado) → ele lê de uma vez e marca (`estudo.leu`) → a escola prova e põe na memória
 (`escola/entrada.entrada`). Pausar = para entre um passo e o outro; cancelar = para e a leitura que não entrou volta (`estudo.desle`). As
 orientações do dono: `professor.orientacoes` (stellaAprendizado/orientacoes — ninguém escreve ainda). Nunca rodado.
+
+### 9.26 · O fio da conversa na mesa do Intelecto (19/12 noite)
+Dono: "é só ele pegar a conversa, não tem mistério" · "quero que ele aprenda a pegar o fio da conversa primeiro" (o caso: "Me explica o que é caixa
+no fim do mês?" → a ficha das contas; "Conta?" → um trecho cru do mapa). Até aqui a leitura e a montagem recebiam SÓ a última frase. Agora a
+bibliotecária traz as falas de antes (`bibliotecaria.fio`: até 4, dos últimos 10 minutos) e o Intelecto as recebe no bloco CONVERSA
+(`maior.a_conversa`, um lugar só para `_entende` e `_monta`). As aulas novas (a de antes + um parágrafo): `situacao/03-o-fio-da-conversa.json` e
+`montar-frase/04-o-fio-da-conversa.json`. A busca das fichas (a mesa da bibliotecária) e a ferramenta pedida continuam pela última frase.
+Nunca rodado; voltar = tirar os dois arquivos de aula (o fio continua na mesa).

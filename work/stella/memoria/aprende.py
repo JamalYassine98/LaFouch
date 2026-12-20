@@ -545,7 +545,7 @@ def _do_intelecto(pergunta, robo, quem, M):
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
         C = mesa(pergunta, robo, quem, M)[:n]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n, fio=bibliotecaria.fio(robo))   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
@@ -642,7 +642,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None):
     try:
         import intelecto, bibliotecaria; quem = bibliotecaria.quem(robo)
         return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_fala=quem,
-                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if quem else None)
+                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if quem else None, fio=bibliotecaria.fio(robo))
     except Exception: return None
 
 

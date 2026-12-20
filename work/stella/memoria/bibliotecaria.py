@@ -267,6 +267,26 @@ def sabe(frase, f, robo, nome=None):
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
+FIO = 4          # quantas falas de antes vão à mesa (duas idas e voltas)
+FIO_MIN = 10     # minutos: fala mais velha que isto já não é o fio desta conversa
+
+
+def fio(robo, agora=None):
+    """O FIO DA CONVERSA (dono 19/12: "quero que ele aprenda a pegar o fio da conversa primeiro"): as últimas falas do dono com este robô,
+    de agora há pouco (até FIO, dos últimos FIO_MIN minutos), na ordem em que foram ditas — a fala que chega agora ainda não está guardada
+    (a conversa a lembra depois de responder: conversa.lembra). Ela só traz; quem lê é o Intelecto (maior.a_conversa).
+    → (('cliente' | 'robô', o texto), …) ou ()."""
+    import calendar, time
+    try:
+        sys.path.insert(0, casa.memoria()); import conversa
+        agora = agora or time.time(); out = []
+        for x in conversa._todas(robo)[-FIO:]:
+            em = calendar.timegm(time.strptime(str(x.get('em'))[:19], '%Y-%m-%dT%H:%M:%S'))
+            if agora - em <= FIO_MIN * 60 and (x.get('texto') or '').strip(): out.append(('cliente' if x.get('de') == 'dono' else 'robô', ' '.join(x['texto'].split())[:200]))
+        return tuple(out)
+    except Exception: return ()
+
+
 def quem(robo):
     """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
     com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
