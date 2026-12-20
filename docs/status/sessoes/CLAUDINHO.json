@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar a entrega única na conversa (dono: aprovado): guardar a aprovação, o PC (arquivo_da_fala), a regra de teste, o app v757",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "tools/regras-teste.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797802707.1422386,
+   "r": "a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa"
+  },
   {
    "t": 1797802184.7654688,
    "r": "esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono"
@@ -42,24 +42,20 @@
   {
    "t": 1797800208.649581,
    "r": "o olho pelo nome saiu do chat: PC (trabalho.chamadas, ramo dos vários nomes, resposta por sessão) e app v756 (chatSessaoPC, chatAcompanha). A porta da Mesa ('vem na minha tela') ficou. Só compilado — o dono testa"
-  },
-  {
-   "t": 1797799204.217554,
-   "r": "levantamento das sessões obsoletas (work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md) — nada mexido, esperando o dono"
   }
  ],
  "bateria": {
-  "C": 683045,
+  "C": 712252,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 6289066,
-  "E": 27234,
-  "N": 10.2,
-  "F": 9,
-  "passos": 486,
-  "renascer": false,
-  "motivo": null,
+  "G": 6936265,
+  "E": 28694,
+  "N": 9.6,
+  "F": 10,
+  "passos": 509,
+  "renascer": true,
+  "motivo": "os ~10 passos que faltam custam aqui 286k a mais; nascer custa 276k",
   "tarefas": [
    3,
    0,
@@ -85,8 +81,9 @@
    0,
    0,
    0,
-   29
+   29,
+   23
   ],
-  "em": 1797802273.3957837
+  "em": 1797802707.2244155
  }
 }
