@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o poder de refazer uma prova da escola: estuda.py prova/nota + a regra na cabeça + a ficha (esboço H, dono: Sim)",
- "arquivos": [
-  "work/stella/central/estuda.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797794067.3312993,
+   "r": "o poder de refazer uma prova da escola: estuda.py notas/prova/nota + a regra geral na cabeça + a ficha (colheita, de todos). Só compilado — o dono testa"
+  },
   {
    "t": 1797793701.4144464,
    "r": "esboço H (stella-fala): o poder de refazer uma prova da escola — esperando o dono"
@@ -41,23 +42,19 @@
   {
    "t": 1797789596.7832732,
    "r": "a imagem na conversa vale para o Argus também (um lugar só) — só compila"
-  },
-  {
-   "t": 1797788779.4954166,
-   "r": "a trava da conferência só conta olho de verdade (a web por leitor de páginas não voltava como erro)"
   }
  ],
  "leu": 1797793973.8146765,
  "bateria": {
-  "C": 304581,
+  "C": 317125,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 726605,
-  "E": 8310,
-  "N": 33.3,
+  "G": 778832,
+  "E": 8938,
+  "N": 31.0,
   "F": 10,
-  "passos": 170,
+  "passos": 176,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,8 +64,9 @@
    10,
    42,
    0,
-   7
+   7,
+   6
   ],
-  "em": 1797793974.5198581
+  "em": 1797794067.3578985
  }
 }
