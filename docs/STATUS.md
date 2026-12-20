@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o registro diz QUEM respondeu (a Stella ou o Argus) | work/stella/central/vigia.py |
 
 ## Fila
 

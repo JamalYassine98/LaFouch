@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o registro diz QUEM respondeu (a Stella ou o Argus)",
+ "arquivos": [
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797784020.1999667,
@@ -44,17 +46,17 @@
    "r": "v746 (os Controles da Stella) enviada ao Teste; o PC conta o estado e liga/desliga as vozes — nada rodado; faltam 2 regras da nuvem (COFRE)"
   }
  ],
- "leu": 1797783892.5848377,
+ "leu": 1797785031.5426524,
  "bateria": {
-  "C": 622172,
+  "C": 637024,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 3479449,
-  "E": 20815,
-  "N": 26.9,
-  "F": 8,
-  "passos": 349,
+  "G": 3905296,
+  "E": 21557,
+  "N": 26.0,
+  "F": 7,
+  "passos": 369,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,8 +71,9 @@
    10,
    13,
    2,
-   7
+   7,
+   0
   ],
-  "em": 1797784020.2634022
+  "em": 1797785038.9295354
  }
 }
