@@ -58,7 +58,26 @@
       api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>Jeitos de dizer</b>' + li(a.jeitos) + '<b>Respostas</b>' + li(a.respostas) +
         (a.estado === 'aprovada' ? '<p class="hint">Aprovada. Está na memória.</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
       var b = api.corpo.querySelector('[data-aprova]');
-      if (b) b.onclick = function () { a.estado = 'aprovada'; api.fecha(true); lfToast('Aula aprovada', 'ok'); };   // (a implementar: a ordem vai ao PC; a tela só muda quando ele confirmar)
+      // APROVAR = a ordem vai ao PC (a caixa da Stella: acao 'controle', {que: 'aula', faz: o id do rascunho}) e a tela só muda quando ELE confirma
+      // que a aula entrou na memória (o pedido "feito"); a nuvem recusou, o PC falhou ou não respondeu em 60 s = o aviso de erro e o cartão fica rascunho
+      if (b) b.onclick = function () {
+        var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6), n = 0;
+        var nao = function (t) { b.disabled = false; b.textContent = 'Aprovar aula'; lfToast(t, 'erro'); };
+        var olha = function () {
+          nvApi('GET', 'stellaPedidos/' + id).then(function (d) {
+            var est = (((d && d.fields) || {}).estado || {}).stringValue;
+            if (est === 'feito') { a.estado = 'aprovada'; saveSoon(); api.fecha(true); lfToast('Aula aprovada: está na memória', 'ok'); return; }
+            if (est === 'falhou') return nao('O PC não conseguiu guardar a aula.');
+            if (++n >= 20) return nao('O PC não confirmou. Tente de novo.');
+            setTimeout(olha, 3000);
+          }, function () { if (++n >= 20) return nao('O PC não confirmou. Tente de novo.'); setTimeout(olha, 3000); });
+        };
+        if (!a.id) return nao('Este rascunho não tem como ser aprovado: peça a aula de novo à Stella.');
+        b.disabled = true; b.textContent = 'Aprovando…';
+        stellaPede(id, { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'aprovar a aula da Stella' },
+          estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: 'aula' }, faz: { stringValue: String(a.id) } } } } })
+          .then(function (ok) { if (ok) setTimeout(olha, 2000); else nao('Não deu para mandar a ordem ao PC.'); });
+      };
     } });
   }
   if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
@@ -301,6 +320,7 @@
           var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
           // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
           if (r.junto) { if (tic) clearInterval(tic); clearTimeout(teto); delete CHAT_OLHANDO[id]; chatVivo(); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
+          if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
           return fim(r.texto || '…', false, r.falas, r.lingua);
         }
         if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
