@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "levantamento exato (só leitura): o que sairia do status e da mesa para uma sessão só",
+ "arquivos": [
+  "work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md"
+ ],
  "ultimas": [
   {
    "t": 1797800208.649581,
@@ -44,17 +46,17 @@
    "r": "esboço H (stella-fala): o poder de refazer uma prova da escola — esperando o dono"
   }
  ],
- "leu": 1797800078.0524662,
+ "leu": 1797800580.2414181,
  "bateria": {
-  "C": 561129,
+  "C": 565664,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 3818386,
-  "E": 21138,
-  "N": 13.1,
+  "G": 4009847,
+  "E": 21365,
+  "N": 13.0,
   "F": 12,
-  "passos": 384,
+  "passos": 393,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,6 +77,6 @@
    4,
    13
   ],
-  "em": 1797800208.6956089
+  "em": 1797800580.8754554
  }
 }

@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | levantamento exato (só leitura): o que sairia do status e da mesa para uma sessão só | work/esbocos/sessoes-obsoletas/LEVANTAMENTO.md |
 
 ## Fila
 
