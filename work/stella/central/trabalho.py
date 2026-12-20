@@ -15,7 +15,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, re, json, glob, time, shutil, subprocess
 sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
-PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS',)   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
+STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma cabeça só): o pedido vai à MESMA conversa do Claude no PC — ela é a Stella; o Argus é o pedaço dela que executa as ordens
+PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS', STELLA)   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
@@ -269,6 +270,12 @@ def _pedidos_txt(P):
                      'de um olho — mudar o app, o site, a nuvem, um esboço — você reparte entre os olhos da função, cada parte com o motor que a '
                      'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
                      % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
+                    ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOCÊ (dono 20/12: "ela é literalmente um claude, ela devia poder '
+                     'fazer desde o princípio"): esta conversa é a cabeça dela, e o Argus é o pedaço dela que executa as ordens com os olhos. Neste '
+                     'pedido você responde como a Stella, você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for do ofício '
+                     'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
+                     'A parte "PARA O DONO" da linha deste pedido é a FALA dela na conversa do app: no jeito da ficha, na língua em que ele falou, '
+                     'do tamanho que o pedido precisa.\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
                     ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                      'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                      % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
@@ -468,7 +475,7 @@ def passo(pid, olho=''):
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
     e = _RODANDO.get(_grupo(pid))
-    if not e: return 'o Argus está começando…' if o == 'ARGUS' else ('chamando a %s…' % o if o else 'chamando…')
+    if not e: return 'o Argus está começando…' if o == 'ARGUS' else 'a Stella está começando…' if o == STELLA else ('chamando a %s…' % o if o else 'chamando…')
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
     except OSError: return 'o Argus está lendo o pedido…'

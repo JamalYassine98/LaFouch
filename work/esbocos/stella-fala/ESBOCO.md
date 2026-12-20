@@ -69,4 +69,10 @@ do PC "só o Argus conversa por enquanto" (`ponte_stella._conversa`), `casa.py` 
 **O FLUXOGRAMA DA PROPOSTA (dono 20/12: "o que estou propondo agora faça um fluxograma disso e também atualize o circuito dela. Com o circuito
 feito, você já vai saber como ela funciona, e dali é só você usar o que já existe"):** `fluxograma.mmd/.png` nesta pasta · o CIRCUITO
 (`work/esbocos/sessoes-potenciadas/circuito_gera.py/.png`) ganhou a caixa "A STELLA NA CONVERSA" no PC e a escola como está no fluxograma dela.
+**PARTE A FEITA (20/12; o dono escolheu "Opção 1": UMA CABEÇA SÓ):** a conversa do Claude no PC que já existia (a do Argus, `central/trabalho.py`) É
+a cabeça da Stella. `casa.STELLA` · a ficha dela valendo em `work/stella/identidade/PERSONALIDADE-STELLA.md` (`casa.ficha`, um lugar só para abrir
+a ficha de qualquer um) · `trabalho.PAPEIS` ganhou STELLA e `_pedidos_txt` diz "A STELLA É VOCÊ" com a ficha · `ponte_stella._conversa`:
+"Stella, …" → `pede_local('STELLA', …)` direto (sem memória nem escada), a resposta volta inteira na bolha dela (`_pendente(stella=True)` →
+`fecha_pendentes`: `{'texto', 'de': 'stella'}`, até 1.500 letras) · o app v747 (`chatPara`, `chatRobo`). NADA RODADO: o dono testa na conversa.
+Não feito: a fala com ela não é guardada na memória da conversa; a web continua no NUNCA (parte C); ela não manda o cartão da aula (parte B).
 

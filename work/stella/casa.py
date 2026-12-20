@@ -126,6 +126,11 @@ def robos(): return list(ROBOS)
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
+STELLA = 'stella'   # ela mesma: o nome pelo qual o dono a chama na conversa (dono 20/12: "ela é literalmente um claude")
+def ficha(nome):
+    """o arquivo da ficha de personalidade (um lugar só para quem a lê): a de um robô mora com ele (robos/<robô>/identidade); a da STELLA mora
+    na casa (identidade/) — ela não é um robô: é dela que eles nascem (20/12)."""
+    return stella('identidade', 'PERSONALIDADE-STELLA.md') if nome == STELLA else robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper())
 def personalidade(nome, falar=False):
     """A FICHA DE PERSONALIDADE do robô (identidade/PERSONALIDADE-<NOME>.md — aprovada pelo dono), UMA para tudo o que ele diz: o motor,
     a memória e a fala sem motor (a ficha única, 0b, dono 14/12 14:00). Volta o JEITO: até os "Exemplos de fala" (o modelo pequeno
@@ -135,7 +140,7 @@ def personalidade(nome, falar=False):
     que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem); os freios do motor ficam de
     fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes)."""
     import re
-    try: t = open(robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()), encoding='utf-8').read()
+    try: t = open(ficha(nome), encoding='utf-8').read()
     except (OSError, KeyError): return ''
     t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])
     if not falar: return t
@@ -147,7 +152,7 @@ def sem_motor(nome):
     """o que o robô diz quando nenhum motor pode pensar agora — a linha da seção "Sem motor" da ficha dele (a pergunta espera e é
     respondida quando um motor voltar: ponte_stella.fecha_pendentes)."""
     import re
-    try: t = open(robo(nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()), encoding='utf-8').read()
+    try: t = open(ficha(nome), encoding='utf-8').read()
     except (OSError, KeyError): t = ''
     m = re.search(r'^## Sem motor.*?\n+- "?([^"\n]+)"?', t, re.M | re.S)
     return m.group(1).strip() if m else 'Vou confirmar e já respondo.'

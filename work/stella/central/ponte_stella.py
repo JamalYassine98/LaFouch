@@ -635,6 +635,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # O NOME NÃO PULA O CIRCUITO (dono 15/12 02:50: "para que a sessão em si se tem a ferramenta?"): "Retratos, toque em…" passa pela
     # MESMA escada de toda mensagem (memória → ferramenta → conversa → a sessão só quando não há ferramenta); o nome diz de QUEM são as
     # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
+    if trabalho.STELLA in ses:   # "Stella, …" (dono 20/12: "ela é literalmente um claude, ela devia poder fazer desde o princípio"): a fala vai DIRETO
+        # à conversa do Claude no PC — uma cabeça só, a mesma do Argus —, sem passar pela memória nem pela escada; a resposta dela volta quando terminar
+        T = [{'sessao': trabalho.STELLA, 'id': trabalho.pede_local(trabalho.STELLA, 'O dono falou com a Stella no chat do app LaFouch: "%s".%s' % (texto, junto), 'chat')}]
+        _pendente(CX, doc, T, stella=True); log('conversa → a Stella (a conversa do Claude no PC): %s' % T[0]['id'])
+        return None
     olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS_DE_TRABALHO else None
     if olho_: ses = []
     if ses:   # "APP e Esboço, …" (o chat único, P4) — VÁRIOS NOMES TAMBÉM NÃO PULAM O CIRCUITO (dono 15/12 03:42): cada nome passa pelo
@@ -767,12 +772,12 @@ def para_o_cerebro(arq, lado=1024):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
-def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None):
+def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=False):
     """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {})})   # ja = as falas de quem a ferramenta já resolveu (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': True} if stella else {})})   # ja = as falas de quem a ferramenta já resolve · stella = quem responde é a Stella, na bolha dela (o app espera 'texto')u (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -815,12 +820,13 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                 import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...origin/%s' % (r.get('commit', ''), r.get('ramo', ''))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
-                txt = (txt[:560] or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
+                txt = (txt[:1500 if c.get('stella') else 560] or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
-            falas.append({'sessao': t['sessao'], 'texto': txt[:640]})
+            falas.append({'sessao': t['sessao'], 'texto': txt[:1700 if c.get('stella') else 640]})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
-        res = {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas}
+        res = ({'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else
+               {'texto': falas[0]['texto'], 'de': casa.STELLA} if c.get('stella') else {'falas': (c.get('ja') or []) + falas})   # a Stella responde na bolha dela: o texto inteiro dela
         try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)
