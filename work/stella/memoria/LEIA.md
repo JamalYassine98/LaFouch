@@ -614,3 +614,78 @@ Dono: "ele entende perfeitamente a frase, mas não entende que as palavras que e
 RESPOSTAS da situação (não só o nome), o capítulo "as palavras podem não servir" (4 sinais → subir), o capítulo "a frase bem elaborada" (8 regras,
 cada uma com o porquê; a 8 = simplificar quando pedirem) e a fala até 500 letras (`maior._monta` escreve até 450 pedaços). Recusado pelo dono: medir
 a certeza no "serve" e um campo "a fala responde?" — a cura é a aula. Rascunho lido por ele: work/esbocos/aula-frase-elaborada. Nunca rodado.
+
+### 9.28 · O fio da conversa por LÓGICA: o que existe e o que falta (20/12 noite, CLAUDINHO — só leitura, nada mexido)
+Dono: "não tem como o fio da conversa ser por lógica em vez de tempo?" · "se eu tenho que repetir a MESMA conversa de novo, é gasto do mesmo
+jeito" · "se a pessoa tem uma boa memória, ela não esquece tão facilmente dos assuntos falados e do que deve ser preparado… semp eu preciso de um
+catálogo para o óculos de sol X, para a quarta-feira às 7h, chega o horário e ele magicamente esquece" · "estude o código primeiro".
+O caso (o registro do PC, 20/12): 18:58–19:10 o dono combina com o Argus o ícone da Stella; 19:33 "Exatamente, pode gerar o ícone para mim agora?"
+→ a cabeça: "não consegui ver a conversa de antes… de qual ícone você está falando?".
+
+**A fonte é uma só e não perde nada:** o caderno (`memoria/conversa.py`, `<central>/memoria/<robô>.jsonl`, na nuvem `stellaMemoria/<robô>`): uma
+linha por fala `{em, robo, lugar, de, texto, caso}`, para sempre. NÃO tem campo de assunto. O índice da memória (`indice.py`: FONTES) não lê o caderno.
+
+**Quem responde recebe um RECORTE dele — e são dois recortes, feitos por duas funções:**
+| Quem recebe | A função | Quantas | Prazo | De quem | Cada fala |
+|---|---|---|---|---|---|
+| o Intelecto (ler e montar) | `bibliotecaria.fio` → `maior.a_conversa` | 4 | 10 min (`FIO`, `FIO_MIN`) | a mesa inteira, com o nome | 200 letras |
+| a cabeça (a fala que sobe) | a MESMA `bibliotecaria.fio`, colada no pedido (`ponte_stella._conversa`: `fio_`) | 4 | 10 min | a mesa inteira | 200 letras |
+| a escada (Groq, Haiku) | `conversa.recente(robo, lugar, 12)` → `pede_stella.conversa` usa as últimas 6 (com a fala de agora) | 5 | nenhum | só o caderno daquele robô | 200 letras |
+Visto em 20/12: 18:59 o Argus pelo Haiku sabia do ícone (o recorte dele); 19:02 a mesma conversa subiu à cabeça com as 4 falas da mesa, ocupadas
+pelas matérias da Stella → "não sei de qual ícone o senhor fala".
+
+**"Continua o assunto" JÁ EXISTE, em pedaços:**
+- A LEITURA já diz o assunto de toda fala: o formulário da aula `situacao` tem `assunto_do_pedido` (até 60 letras), preenchido em cada leitura
+  (`maior._entende`). Ninguém o guarda: `maior.lembra` (leituras.jsonl) e o caso (`aprende.caso`) não o levam.
+- O formulário ganha campo NA HORA quando a mesa pede: `para` (a quem é a fala) entra logo depois de `interpretacao` (`_entende`, com `mesa`) e o
+  livro da aula explica o porquê. É o molde pronto para um campo "continua o assunto de antes / assunto novo".
+- `aprende.segue` (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase lida como continuação (ficha da colheita marcada
+  `continua`: 11 fichas) herda o assunto do caso anterior (`herdou`). Só é chamada no caminho da escada, e com o nome 'argus' escrito
+  (`pede_stella.py` 178): a Stella e o caminho da memória não a usam.
+- O dono já deu o princípio para o ciclo do cérebro (10/12 12:20: "por que por tempo e não por lógica?" → `ciclo.motivos`: POR MOTIVO, NÃO POR
+  TEMPO). O fio (`FIO_MIN`) e a bateria ficaram no relógio/na conta.
+
+**A cabeça e a bateria:**
+- A cabeça é UMA conversa que continua entre pedidos, a mesma para a Stella e o Argus (`trabalho.continua`, `--resume`, desde 13/12). Em 20/12
+  18:47–19:09 foram 16 vezes na mesma conversa. Ela só lembra do que PASSOU POR ELA: o que a memória, o Groq ou o Haiku responderam, ela não viu.
+- A bateria (`robos/argus/bateria.py`) decide só pelo gasto: os passos que faltam × o que custa nascer; a única guarda é "nunca no meio de um
+  passo". 19:34: "os ~8 passos que faltam custam aqui 91k a mais; nascer custa 80k" → nasceu no meio do assunto do ícone. A conta não inclui
+  o que o dono apontou: a ida perdida à cabeça e ele repetindo tudo.
+- A cabeça que nasce lê "a memória" (`trabalho.instrucao`: "VOCÊ NASCE LEVE… busque na memória SÓ o assunto dele": `indice.py`, `planos.py`) — os
+  dois são do PROJETO; a conversa do app não está em nenhum. Não há ferramenta de consulta para o caderno (`fonte/ferramentas.py`: 16
+  ferramentas, nenhuma lê as conversas; `casos` lê lições e casos parecidos por palavras).
+
+**O que ficou combinado para fazer (com prazo) não tem lugar:**
+- As três partes da memória (dono 11/12): APRENDE (`aprende.py`) · LEMBRA (`conversa.py`) · PLANOS (`planos.py`). Os PLANOS guardam o que o dono
+  planejou, por ofício e assunto, com estado — mas quem grava são as sessões, pelo git; o cabeçalho do `planos.py` já diz: "Quando os planos
+  passarem a nascer no app… quem grava é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe". Não têm "para quando".
+- As PENDÊNCIAS (`stellaPendencias`, `base/cotas.pendencia`): avisos do robô PARA o dono (uma cota, um caso repetido). Não são o que o dono pediu ao robô.
+- As ATAS (`memoria/ata.py`): o resumo de uma mesa da Reunião quando ela fecha. Não são da conversa do app.
+- O plantão já tem onde acordar algo: `ciclo.motivos`, chamado a cada batida, age quando um estado muda (o dia virou, a semana virou).
+- A lista dos poderes (work/esbocos/stella-fala/PODERES.md): 16 "tarefas agendadas e lembretes" = NÃO · 17 "avisar o dono" = parcial.
+
+**O que faltava ler — lido em 20/12, mais tarde (dono: "as coisas que ainda não leu, quero que leia também"):**
+- **A NUVEM (o PC desligado):** é o MESMO código (`lugar.escritorio_volta` → `ponte_stella.conversa` → `vigia.atende`) e o mesmo caderno (ele
+  mora na nuvem). Então os recortes são os mesmos. A diferença é quem responde: lá não há o Intelecto maior (a memória vai pela reserva das
+  palavras) e a cabeça é paga, então a fala "fica na escada" (`_conversa`: `fica_na_escada`) — o recorte que vale é o da escada (5 falas do robô, sem prazo).
+- **A REUNIÃO (a mesa ao vivo, `vigia.vigia`):** é um QUARTO recorte — `hist` = TODAS as mensagens daquela mesa antes da fala (`S.mensagens()`),
+  somadas às do caderno (`recente`); o motor continua usando só as últimas 6. Ela chama o `atende` sem `mesa` nem `quem`: só o Argus, e o
+  "para quem é" lá é outra regra, por palavras (`vigia.para_mim` → `central/quem.py`: o nome que abre, o vocativo, a fala arrastada, "quem o
+  dono chamou por último") — a conversa do app decide pela leitura do Intelecto; a Reunião, pelo texto. Duas regras para a mesma pergunta.
+- **O APP:** guarda no aparelho as últimas 96 falas (`S.chat`, `chatEnvia`), separadas por DIA ("HOJE" · "ANTES", `cvDia`). Manda ao PC, com a
+  fala: `lugar`, `fuso`, `com` (quem estava falando na tela) e `responde` (a HORA da fala que o dono arrastou para responder). O PC usa o
+  `responde` só para dois fins: "só ele responde" e levar o veredito àquela fala (`aprende.veredito(cita=)`). A fala arrastada NÃO entra no
+  fio — o gesto que diz "é DESTE assunto que eu falo" existe e o fio não o aproveita.
+- **A VONTADE e o TAMBÉM (`vigia.com_vontade`, `tambem`):** quem entra por vontade responde só pela memória, com a MESMA leitura da frase, e
+  o que ele diz vai para o caderno dele (é dali que sai o fio seguinte). Não cria recorte novo.
+- **"Nasce leve" × a conversa:** a regra de nascer leve é de 15/12 e a de continuar a conversa, de 13/12 — as duas de quando a cabeça só
+  fazia TRABALHO. A cabeça virar quem conversa (a Stella "é literalmente um claude"; uma cabeça só para todos) é de 20/12. Ninguém refez a
+  conta para conversa: não achei no código nada que trate o assunto aberto no renascer.
+- **A conversa da cabeça por dentro: NÃO consegui ler.** O arquivo dela mora na pasta do próprio Claude no PC (fora de D:\LaFouch, e é pasta
+  protegida); os resultados dos pedidos do chat (`pc/<papel>/<id>` no GitHub) trazem só o estado e o resumo, sem o registro nem o gasto.
+  O peso (~270 mil) continua sendo conta minha em cima da frase do motivo. Quem pode medir de verdade é a própria cabeça, com a ferramenta
+  `bateria` (ela mostra o peso, o que custa nascer e os passos).
+
+**Continua sem conferir:** se o Intelecto acerta "continua ou é novo" (só a escola ou o uso dizem) · o que custa regravar o caderno INTEIRO a
+cada fala (`conversa.lembra` → `guarda.grava`; o do Argus tem 335 KB) · duas falas lidas ao mesmo tempo: a leitura guarda "a última" num lugar
+só (`maior._ULT`, `aprende._DA_MESA`) — com a Stella e o Argus pensando juntos, uma pode ler o "para quem" da outra (visto no código, não no registro).

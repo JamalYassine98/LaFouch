@@ -344,9 +344,10 @@ def instrucao(P, continua_=False, aberto=True):
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
             'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
             'dono 12/12 17:31); não faça commit deles nem fale de commit ou git na resposta. ' + ('ASSIM QUE CADA PEDIDO estiver conferido (sem '
-            'esperar os outros), escreva a linha dele, assim: ' if aberto else 'No fim, escreva UMA linha por pedido, assim: ') + (
+            'esperar os outros), escreva a resposta dele, assim: ' if aberto else 'No fim, escreva a resposta de cada pedido, assim: ') + (
             '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, em português simples, do tamanho que o pedido precisa, sem caminhos de arquivo, git nem termos '
-            'técnicos> — TÉCNICO: <o que fez, o que mudou (arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — é ela que '
+            'técnicos> — TÉCNICO: <o que fez, o que mudou (arquivos), as provas e o resultado, o que precisa da sessão ou do dono>" — começa na linha "PEDIDO <id>:" e vai até '
+            'a linha do pedido seguinte: a parte do dono pode ter várias linhas (uma lista vai um item embaixo do outro). É ela que '
             'volta a quem pediu (o dono lê a parte dele).')) % (pedidos, ramo(P[0]), PUBLICA_REGRAS_TESTE, PUBLICA_FUNCOES_TESTE))
 
 
@@ -434,7 +435,7 @@ def _le_saida(e):
 
 
 def _falas(saida):
-    """o que o Argus ESCREVEU (o texto das falas dele, na ordem) — é dali que saem as linhas "PEDIDO <id>: …" de cada pedido."""
+    """o que o Argus ESCREVEU (as falas dele, na ordem, cada uma inteira) — é dali que sai a resposta "PEDIDO <id>: …" de cada pedido."""
     out = []
     for l in saida.splitlines():
         try: x = json.loads(l)
@@ -443,7 +444,7 @@ def _falas(saida):
         for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
             if isinstance(b, dict) and b.get('type') == 'text': out.append(b.get('text') or '')
         if isinstance(x, dict) and x.get('type') == 'result' and x.get('result'): out.append(str(x['result']))
-    return '\n'.join(out)
+    return out
 
 
 def _chamou_olho(saida):
@@ -641,10 +642,14 @@ def mudou_no_projeto(pasta, base):
     return len([f for f in feitos if f and not f.startswith(PASTA + '/')])
 
 
-def resumos(texto):
-    """o resumo de CADA pedido, das linhas "PEDIDO <id>: …" que o Argus escreve no fim (instrucao) → {id: {'resumo': …}}; o pedido
-    sem a linha dele fica com o resumo inteiro do Argus."""
-    return {m.group(1): {'resumo': m.group(2).strip().lstrip('*_ ').strip()[:4000]} for m in re.finditer(r'(?m)^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]\s*(.+)$', texto or '')}
+def resumos(falas):
+    """a resposta de CADA pedido, do bloco "PEDIDO <id>: …" que o Argus escreve (instrucao) → {id: {'resumo': …}}. O bloco é a resposta
+    INTEIRA: vai da linha "PEDIDO <id>:" até a linha "PEDIDO" seguinte ou o fim da FALA em que ele a escreveu — a lista que vem uma embaixo
+    da outra faz parte dela (20/12: só a 1ª linha era guardada e as matérias que a Stella listou sumiam depois dos dois-pontos). falas = as
+    falas dele (_falas) ou um texto só; o pedido sem o bloco dele fica com o resumo inteiro do Argus."""
+    de = r'^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]'
+    return {m.group(1): {'resumo': m.group(2).strip().lstrip('*_ ').strip()[:4000]}
+            for f in ([falas] if isinstance(falas, str) else falas or []) for m in re.finditer(r'(?ms)%s\s*(.+?)(?=%s|\Z)' % (de, de), f or '')}
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):

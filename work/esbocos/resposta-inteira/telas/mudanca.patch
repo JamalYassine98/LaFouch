@@ -1,0 +1,104 @@
+diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
+index 237feec65..b804171a5 100644
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -84,11 +84,11 @@
+       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
+       '<form class="tvCx"><div class="cvJunto"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div>' +
+       '<div class="cvFotoCx" hidden><img class="cvMini" alt=""><span class="cvFotoTx"><b>Foto</b><small></small></span><button type="button" class="cvFotoX" aria-label="Não mandar esta foto">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
+-      '<input type="text" maxlength="500" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '">' +
++      '<textarea rows="1" maxlength="500" enterkeyhint="enter" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></textarea>' +
+       (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
+       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
+     var api = { el: c, msgs: [], nAnt: 0 };
+-    var inp = c.querySelector('input'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
++    var inp = c.querySelector('textarea'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
+     try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
+     // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
+     api.abre = function (sim, ja) {   // ja = já saiu da tela (o dedo levou a janela embora): fecha sem o encolher
+@@ -330,6 +330,12 @@
+       var a = c.querySelector('.cvL[data-em="' + q.dataset.em + '"]'); if (a) a.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+     });
+     inp.addEventListener('input', function () { api.botao(); });
++    // A CAIXA DE ESCREVER TEM VÁRIAS LINHAS (dono 20/12: "como por exemplo / desta forma — e eu não consigo fazer isso no app"): ela cresce com o
++    // texto (o estilo: field-sizing) até 5 linhas e a lista sobe junto — a altura dela é medida UMA vez aqui (--cvCampo) e quem reserva o
++    // espaço embaixo da lista a lê. No celular o Enter do teclado é linha nova (envia o botão redondo); no teclado de mesa, Enter envia e
++    // Shift+Enter é linha nova (como era o Enter até aqui).
++    if (window.ResizeObserver) new ResizeObserver(function () { c.style.setProperty('--cvCampo', inp.offsetHeight + 'px'); }).observe(inp);
++    inp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && window.matchMedia && matchMedia('(pointer:fine)').matches) { ev.preventDefault(); c.querySelector('form').requestSubmit(); } });
+     // O MICROFONE = O MODO CONVERSA (dono 05/12 22:19–22:31: falar sem segurar): um toque liga, outro desliga. Ligado, o aparelho ouve
+     // sem parar; quando você para de falar, a frase vai SOZINHA — mas só se começar com um NOME de quem está na conversa (o.nomes:
+     // "Titan, …", "Argus, …"); o resto (a loja falando em volta) é ignorado. As respostas também são FALADAS (a voz do próprio
+diff --git a/www/style.css b/www/style.css
+index 46e53f70a..d019ada8c 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -7,7 +7,7 @@
+ body{background:var(--bg);color:var(--fg);font:15px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ button,input{font:inherit;color:inherit}
+ button{cursor:pointer}
+-button:focus-visible,input:focus-visible{outline:2px solid var(--accent-fg);outline-offset:2px}
++button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent-fg);outline-offset:2px}
+ .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+ .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+ .top.logo-top{justify-content:center}
+@@ -3285,9 +3285,9 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
+    Fechada = a barra presa embaixo, com a sua última fala em cima (a tela reserva o lugar dela); aberta = a janela "Conversas" com a caixa DENTRO */
+ .cvz .tvFundo,.cvz .tvPainel{display:none}
+ .cvz.aberta .tvFundo{display:block;position:fixed;inset:0;z-index:9985;background:rgba(0,0,0,.5)}
+-.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:9986;height:calc(100vh - var(--tvTec,0px) - 40px);max-height:calc(100vh - var(--tvTec,0px) - 40px);background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(var(--tvTec,0px) + 76px);box-sizing:border-box}
++.cvz.aberta .tvPainel{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:0;z-index:9986;height:calc(100vh - var(--tvTec,0px) - 40px);max-height:calc(100vh - var(--tvTec,0px) - 40px);background:var(--panel);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:8px 16px calc(var(--tvTec,0px) + 28px + var(--cvCampo,48px));box-sizing:border-box}
+ .cvz .cvAlca{align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 0 8px}
+-.cvz .tvCx{display:flex;align-items:center;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
++.cvz .tvCx{display:flex;align-items:flex-end;gap:8px;position:fixed;left:16px;right:16px;z-index:9987;bottom:calc(var(--tvTec,0px) + var(--cxChao,var(--chao,0px) + 8px))}
+ .cvz.aberta{--cxChao:12px}   /* aberta, a caixa senta no fundo da janela (dentro dela) */
+ .cvz:not(.aberta) .tvCx{z-index:50;left:0;right:0;padding:8px 16px;bottom:var(--chao,0px);background:var(--bg)}   /* fechada, a caixa mora numa FAIXA com o fundo da tela (dono 07/12 00:20 "o meu chat ta sem fundo"; 08/12 "ele tá sem caixa de mensagens"): o conteúdo nunca aparece por trás nem ao redor dela */
+ html.semBarra .cvz{--accent-fg:#5cc8ff}   /* na família da Stella (a Mesa, o escritório do Argus, a Central…), a caixa azulada de antes (dono 08/12: "voltar a temática azulada da caixa de mensagens") — uma regra só, pela família, não por tela */
+@@ -3301,7 +3301,7 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
+ .cvz .cvEst{display:block;font-size:13px;color:var(--accent-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvz .cvEst:empty{display:none}
+ .cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
+ .cvz .tvLista .lbl{align-self:center;margin:8px auto 4px;padding:4px 12px;border-radius:8px;background:var(--panel2);color:var(--mute)}   /* a data numa pílula no meio */
+-.cvz .tvB{margin:0;max-width:86%;padding:6px 10px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere}
++.cvz .tvB{margin:0;max-width:86%;padding:6px 10px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere;white-space:pre-wrap}   /* pre-wrap: a linha nova que alguém escreveu é linha nova no balão (a lista, um item embaixo do outro) */
+ .cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
+ .cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
+ /* RESPONDER ARRASTANDO (conversa de grupo, aprovada 07/12 04:16): o balão segue o dedo para a direita e volta na curva única;
+@@ -3324,13 +3324,13 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
+ .cvz .cvJunto{position:absolute;left:0;right:56px;bottom:calc(100% + 8px);display:flex;flex-direction:column;gap:8px}
+ .cvz:not(.aberta) .cvJunto{left:16px;right:72px}
+ .cvz .cvJunto>div{position:static}
+-.cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 64px)}
+-.cvz.aberta.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 72px)}
+-.cvz.aberta.cvCitando.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 76px + 136px)}
++.cvz.aberta.cvCitando .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 28px + var(--cvCampo,48px) + 64px)}
++.cvz.aberta.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 28px + var(--cvCampo,48px) + 72px)}
++.cvz.aberta.cvCitando.cvComFoto .tvPainel{padding-bottom:calc(var(--tvTec,0px) + 28px + var(--cvCampo,48px) + 136px)}
+ /* A FOTO (esboço 13/12): o ícone dentro da caixa, à direita (o lugar do clipe no WhatsApp); a foto escolhida espera na faixa de cima;
+    no balão, a foto ocupa a largura dele, com o canto do balão, e o texto vira a legenda */
+-.cvz .cvFoto{position:absolute;right:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+-.cvz .cvCampo:has(.cvFoto) input{padding-right:52px}
++.cvz .cvFoto{position:absolute;right:4px;bottom:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
++.cvz .cvCampo:has(.cvFoto) textarea{padding-right:52px}
+ .cvz .cvFotoCx{display:flex;align-items:center;gap:12px;height:64px;padding:0 0 0 8px;box-sizing:border-box;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+ .cvz .cvFotoCx[hidden]{display:none}
+ .cvz .cvMini{width:48px;height:48px;flex:none;object-fit:cover;border-radius:8px}
+@@ -3367,8 +3367,8 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
+ .cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
+ .cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
+ .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
+-.cvz input{flex:1;min-width:0;min-height:48px;padding:0 16px 0 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+-.cvHist{position:absolute;left:4px;top:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
++.cvz textarea{flex:1;min-width:0;box-sizing:border-box;min-height:48px;max-height:134px;padding:12px 16px 12px 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px;line-height:22px;resize:none;field-sizing:content;display:block}   /* 1 a 5 linhas (5 × 22 + 24); depois rola dentro */
++.cvHist{position:absolute;left:4px;bottom:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+ .cvz[hidden]{display:none}
+ .cvz .tvEnv{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:var(--accent-fg);color:var(--bg)}
+ .cvz .tvEnv svg{animation:cvGira .36s var(--ease) both}   /* o microfone gira e vira o Enviar (e volta) */
+@@ -3417,7 +3417,7 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
+ html.tvTrava body{overflow:hidden}
+ 
+ /* O MODO CONVERSA (dono 05/12 22:19–22:31): ouvindo = a borda da caixa acende azul e "OUVINDO" em cima; na Stella, o globo pulsa */
+-.cvz.ouve .cvCampo input{border-color:#7fc8ff;box-shadow:0 0 18px rgba(100,180,255,.45)}
++.cvz.ouve .cvCampo textarea{border-color:#7fc8ff;box-shadow:0 0 18px rgba(100,180,255,.45)}
+ .cvz.ouve .tvCx::before{content:"OUVINDO";position:absolute;left:0;right:0;top:-24px;text-align:center;color:#9fd4ff;font-size:12px;letter-spacing:.12em;pointer-events:none}
+ .cvz.ouve:not(.aberta) .cvCard{bottom:calc(var(--chao,0px) + 88px)}
+ .msAura{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(1 + var(--n,0) * .28));pointer-events:none;border-radius:50%;opacity:0;

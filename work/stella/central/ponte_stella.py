@@ -592,7 +592,7 @@ EM_CURSO = globals().get('EM_CURSO') or {'n': 0}   # as conversas sendo atendida
 
 
 _EM_CURSO_TRAVA = globals().get('_EM_CURSO_TRAVA') or threading.Lock()   # várias conversas ao mesmo tempo contam sem se atropelar
-_ABERTAS = globals().get('_ABERTAS') or {}   # (robô, lugar) → a conversa que está pensando agora (as mensagens seguidas juntam nela)
+_ABERTAS = globals().get('_ABERTAS') if isinstance(globals().get('_ABERTAS'), list) else []   # as conversas que estão pensando agora: {textos, quem (quem responde: dito pela leitura), lugar, id, trocada}
 
 
 def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
@@ -600,23 +600,20 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
     já contou ao abrir a linha dela)"""
     if not contada:
         with _EM_CURSO_TRAVA: EM_CURSO['n'] += 1
-    # AS MENSAGENS SEGUIDAS (0b, aprovado pelo dono 14/12 13:46): chegou outra mensagem enquanto a anterior ainda pensa = esta JUNTA as
-    # duas e pensa uma vez só com tudo; a anterior para de escrever e responde só {"junto": <esta>} (o app tira o balão dela). Pela lógica.
-    d = doc.get('dados') or {}; chave = (robo, d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala')
-    with _EM_CURSO_TRAVA:
-        ant = _ABERTAS.get(chave)
-        textos = (ant['textos'] if ant and not ant['trocada'] else []) + [str(d.get('texto') or '')[:500]]
-        if ant and not ant['trocada']: ant['trocada'] = doc.get('_id') or 'outra'
-        minha = _ABERTAS[chave] = {'textos': textos, 'trocada': None}
-    if len(textos) > 1: log('mensagens seguidas: %d juntas numa conversa só' % len(textos))
-    doc = dict(doc, dados=dict(d, texto='\n'.join(t for t in textos if t.strip())), _junta=minha)
+    # AS MENSAGENS SEGUIDAS (0b, aprovado pelo dono 14/12 13:46; a mesa, 20/12: "é como se a Stella e o Argus se atropelam para responder"):
+    # chegou outra mensagem PARA A MESMA PESSOA enquanto a anterior ainda pensa = esta JUNTA as duas e pensa uma vez só com tudo; a anterior
+    # para e responde só {"junto": <esta>} (o app tira o balão dela). Para quem a fala é, só a LEITURA diz: por isso a junção é feita no
+    # atendimento, depois dela (_conversa: junta) — aqui a conversa só entra na lista das abertas. A fala para outra pessoa segue sozinha.
+    d = doc.get('dados') or {}
+    minha = {'textos': [str(d.get('texto') or '')[:500]], 'quem': None, 'lugar': d.get('lugar') if d.get('lugar') in ('sala', 'mesa') else 'sala', 'id': doc.get('_id') or 'outra', 'trocada': None}
+    with _EM_CURSO_TRAVA: _ABERTAS.append(minha)
     try:
-        r = _conversa(CX, doc, robo, pensa, log, tok)
+        r = _conversa(CX, dict(doc, _junta=minha), robo, pensa, log, tok)
         return json.dumps({'texto': '', 'junto': minha['trocada']}) if minha['trocada'] and r is not None else r   # (virou pedido a um olho = segue o dela)
     finally:
         with _EM_CURSO_TRAVA:
             EM_CURSO['n'] -= 1
-            if _ABERTAS.get(chave) is minha: del _ABERTAS[chave]
+            if minha in _ABERTAS: _ABERTAS.remove(minha)
 
 
 def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
@@ -650,6 +647,20 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # `com` = quem estava falando com ele na tela · `responde` = a fala que ele ARRASTOU para responder (um gesto: só o dono dela responde).
     # Para quem a frase é, quem diz é o Intelecto, na leitura de sempre (vigia.atende, mesa=…): nenhum nome é procurado no texto aqui.
     comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
+    minha = doc['_junta']
+    def junta(q):   # a leitura disse quem responde (q): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
+        nonlocal texto
+        with _EM_CURSO_TRAVA:
+            minha['quem'] = q
+            ant = next((a_ for a_ in _ABERTAS if a_ is not minha and not a_['trocada'] and a_['quem'] == q and a_['lugar'] == lugar), None)
+            if not ant: return None
+            ant['trocada'] = minha['id']; minha['textos'] = ant['textos'] + minha['textos']
+        log('mensagens seguidas para %s: %d juntas numa conversa só' % (q, len(minha['textos'])))
+        texto = '\n'.join(t for t in minha['textos'] if t.strip())[:1500]; return texto
+    def trocada(fecha=False):   # uma fala seguida levou esta? · fecha = a resposta dela vai sair agora: daqui em diante nenhuma a leva mais
+        with _EM_CURSO_TRAVA:
+            if fecha and not minha['trocada']: minha['quem'] = None
+            return bool(minha['trocada'])
     stella = comeca == casa.STELLA
     sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
@@ -690,7 +701,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
     ult = [0.0]
     def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
-        if time.time() - ult[0] < 0.5 or (doc.get('_junta') or {}).get('trocada'): return   # juntada numa mensagem nova: para de escrever
+        if time.time() - ult[0] < 0.5 or doc['_junta']['trocada']: return   # juntada numa mensagem nova: para de escrever
         ult[0] = time.time()
         try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
@@ -701,9 +712,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca, mesa=na_mesa)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca, mesa=na_mesa, junta=junta, trocada=trocada)
     finally:
         if escada: escada.escrevendo(None)
+    if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
