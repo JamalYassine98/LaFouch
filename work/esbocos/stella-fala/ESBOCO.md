@@ -66,4 +66,7 @@ do PC "só o Argus conversa por enquanto" (`ponte_stella._conversa`), `casa.py` 
 - **D · IMAGEM DE VOLTA NA CONVERSA** (os esboços que ela monta).
 - **E · O NAVEGADOR E O FLOW** (o login é do dono, no navegador do PC; cada vídeo só com a ordem dele).
 **Não conferido por mim:** o estudo do código foi lido por um ajudante (as linhas estão no relato dele), não relido linha por linha.
+**O FLUXOGRAMA DA PROPOSTA (dono 20/12: "o que estou propondo agora faça um fluxograma disso e também atualize o circuito dela. Com o circuito
+feito, você já vai saber como ela funciona, e dali é só você usar o que já existe"):** `fluxograma.mmd/.png` nesta pasta · o CIRCUITO
+(`work/esbocos/sessoes-potenciadas/circuito_gera.py/.png`) ganhou a caixa "A STELLA NA CONVERSA" no PC e a escola como está no fluxograma dela.
 

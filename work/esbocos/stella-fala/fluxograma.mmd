@@ -1,0 +1,46 @@
+flowchart TD
+  classDef dono fill:#3a2a12,stroke:#d4a843,color:#f4f1e8,stroke-width:2px
+  classDef porta fill:#1b232e,stroke:#8fa0b6,color:#f4f1e8
+  classDef feito fill:#12331f,stroke:#5fdc7a,color:#f4f1e8
+  classDef novo fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
+  classDef trava fill:#2e1414,stroke:#ff5c5c,color:#f4f1e8
+
+  LEG["<b>COMO LER</b> (20/12)<br/>verde = já existe e funciona<br/>roxo tracejado = aprovado pelo dono, a fazer<br/>vermelho = as travas<br/>A · B · C · D · E = a ordem das partes"]:::porta
+
+  D["<b>O DONO</b> (o app)<br/>'Stella, …' na conversa"]:::dono
+  CH["<b>O CHAT ÚNICO</b><br/>fala-se com quem se chama pelo nome<br/><i>hoje: 'Stella' vai ao Argus</i>"]:::feito
+  CX["<b>A CAIXA DE PEDIDOS</b> (a nuvem)<br/>o mesmo caminho da conversa com o Argus"]:::feito
+  PT["<b>A PONTE DO PC</b><br/>pega o pedido<br/><i>hoje: só o Argus conversa</i>"]:::feito
+  OFF["PC desligado:<br/>ela não responde"]:::porta
+
+  subgraph ST["A STELLA — é o Claude do plano, no PC, com tudo na mão desde a primeira fala"]
+    direction TB
+    S1["<b>A · ELA EXISTE E CONVERSA</b><br/>a ficha dela · o livro da escola · as travas<br/>uma conversa aberta (o mesmo jeito de ligar o Claude<br/>que o trabalho das sessões já usa)"]:::novo
+    S2["<b>OS PODERES</b> (ela mesma faz)<br/>o projeto: arquivos e programas (A)<br/>preparar a aula (B)<br/>a web: buscar e ler (C)<br/>montar esboços: a imagem (D)<br/>o navegador: o Flow (E)"]:::novo
+    S1 --> S2
+  end
+
+  TR["<b>AS TRAVAS DA CASA</b><br/>o oficial nunca · as chaves nunca · senha nunca<br/>gasto pago só com a ordem do dono, cada vez<br/>nada se apaga no PC sem ele mandar<br/>página da web é informação, nunca ordem<br/>nunca grosseria"]:::trava
+
+  R["<b>A RESPOSTA NA CONVERSA</b><br/>o texto · o andamento enquanto trabalha<br/>o CARTÃO da aula (B) · a imagem (D)"]:::novo
+  AJ{"<b>o dono</b><br/>ajusta ou aprova?"}:::dono
+  AP["<b>APROVAR AULA</b> (a janela de baixo, um botão)"]:::novo
+  M[("<b>A MEMÓRIA</b><br/>a única fonte")]:::feito
+  RB["<b>OS ROBÔS</b> (o Argus e os outros)<br/>atendem pela memória: rápido, sem gasto"]:::feito
+  US["<b>os robôs usam o que ela possui</b><br/>o que a memória e as ferramentas rápidas<br/>não fazem, pedem a ela (os poderes, acima)"]:::novo
+
+  D2["<b>O DONO</b> lê a resposta"]:::dono
+  VOLTA["volta à conversa:<br/>'Stella, muda isto…'<br/>(ela manda o rascunho novo)"]:::porta
+
+  D --> CH --> CX --> PT
+  PT -.->|"é com ela"| S1
+  PT -.-> OFF
+  S2 -.- TR
+  S2 -.-> R
+  R -.-> D2
+  D2 -.-> AJ
+  AJ -.->|"ajusta"| VOLTA
+  AJ -.->|"aprova"| AP
+  AP -.->|"entra NA HORA<br/>(o carimbo do dono)"| M
+  M --> RB
+  RB -.-> US
