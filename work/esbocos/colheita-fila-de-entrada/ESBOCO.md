@@ -464,8 +464,7 @@ O desenho é o mesmo (`fluxograma.mmd` / `.png`; o de antes está em `work/obsol
   escola pelo livro da escola — `work/esbocos/stella-fala/`) e O BOTÃO DA CENTRAL (aprovado: iniciar · pausar · cancelar o estudo —
   `work/esbocos/stella-controles/`), que é um segundo jeito de chamar o professor, além das 100 linhas.
 - **A conversa, no fim:** o Intelecto, um só (lê sabendo quem fala, duvida sozinho, monta com palavras).
-- **A SETA "ENTRA NA HORA" SAIU (dono 19/12 noite: "Quero que tire ela, até mesmo eu, cometo erros"):** o que o dono ensina deixa de ir direto à
-  memória e passa pelo carimbo e pela folha, como todo o resto — a escola prova antes. Troca a decisão anterior ("a palavra do dono: na hora").
-  É o DESENHO: no código de hoje o que ele ensina (`aprende.comando`, o "bom", a reclamação) ainda entra na hora — por isso foi para a caixa
-  vermelha "hoje ainda entram direto". A PERGUNTAR ao dono: a reclamação que TIRA uma resposta errada também espera a escola, ou tirar continua na hora?
-
+- **O FIO "ENTRA NA HORA" SAIU (dono 19/12 noite: "Quero que tire ela, até mesmo eu, cometo erros"; depois, com o fio marcado na imagem: "Você se
+  confundiu um pouco, eu me referia este fio"):** saiu SÓ o fio do dono direto à memória. O resto do desenho ficou como estava (o dono conversa
+  com a Stella e toca o botão; as orientações vão ao professor). Na 1ª tentativa eu tinha mudado mais do que ele pediu (liguei o dono e a Stella
+  ao carimbo e mexi em duas caixas): desfeito. É o DESENHO: no código de hoje o que ele ensina ainda entra na hora.

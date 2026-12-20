@@ -11,7 +11,7 @@ flowchart TD
 
   LEG["<b>COMO LER</b> (ajustado ao código de 19/12 à noite)<br/>verde = existe e funciona<br/>azul = existe, mas nada o chama sozinho<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
 
-  D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama<br/><i>hoje ainda entra na hora, direto</i>"]:::dono
+  D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
   ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/><i>hoje: a ficha dela e o livro estão no papel</i>"]:::novo
   S["<b>AS SESSÕES</b><br/>a colheita em quantidade<br/>os livros"]:::porta
   E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12;<br/>106 coisas esperam por ele)<br/>a dúvida que um motor respondeu"]:::porta
@@ -19,7 +19,7 @@ flowchart TD
 
   K{{"<b>O CARIMBO</b><br/>cada coisa diz de quem veio"}}:::feito
 
-  HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>o que o dono ensina · a colheita · os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
+  HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>a colheita · os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
 
   F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo<br/><i>hoje: só o Estuda escreve nela — 0 linhas</i>"]]:::folha
 
@@ -45,9 +45,8 @@ flowchart TD
   M[("<b>A MEMÓRIA</b><br/>a única fonte")]:::mem
   U1["<b>A CONVERSA</b><br/>o Intelecto, um só: lê sabendo quem fala,<br/>duvida sozinho e monta com palavras"]:::feito
 
-  D -.->|"o que ele ensina também<br/>espera na folha (19/12:<br/>até eu cometo erros)"| K
   D -.->|"conversa"| ST
-  ST -.->|"as orientações do dono"| K
+  ST -.->|"as orientações<br/>(falta o lugar onde<br/>o professor as lê)"| P
   S --> K
   E --> K
   C -.-> K
