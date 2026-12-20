@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "espera por lógica, parte 1 (PC): o sinal para todo pedido + retomar o que pegou e não terminou",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797792150.3607147,
+   "r": "espera por lógica: PC (sinal para todo pedido + em-curso/retoma_curso) e app v752 (pedidoEspera, saem relógios/chatVivo/teto). Só compilado e construído — o dono testa"
+  },
   {
    "t": 1797791581.302439,
    "r": "esboço espera-por-logica pronto (estudo do código; nada mexido) — esperando o dono"
@@ -40,31 +42,28 @@
   {
    "t": 1797787679.1805077,
    "r": "a regra do Storage da imagem publicada no teste (só criar); os testes da nuvem passaram"
-  },
-  {
-   "t": 1797787200.448431,
-   "r": "parte D (a imagem na conversa): v751 + PC + regra do Storage de teste — nada rodado de ponta a ponta"
   }
  ],
  "leu": 1797791730.7640674,
  "bateria": {
-  "C": 201270,
+  "C": 260985,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 108814,
-  "E": 3145,
-  "N": 88.0,
-  "F": 5,
-  "passos": 71,
+  "G": 319196,
+  "E": 6131,
+  "N": 45.1,
+  "F": 13,
+  "passos": 113,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    3,
    0,
    8,
-   10
+   10,
+   42
   ],
-  "em": 1797791733.2792666
+  "em": 1797792150.3820555
  }
 }
