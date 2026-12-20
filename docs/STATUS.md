@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte B: a Stella prepara a aula (estudo do que já existe) | work/esbocos/stella-fala |
 
 ## Fila
 

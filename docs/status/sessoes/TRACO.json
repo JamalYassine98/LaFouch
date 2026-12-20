@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte B: a Stella prepara a aula (estudo do que já existe)",
+ "arquivos": [
+  "work/esbocos/stella-fala"
+ ],
  "ultimas": [
   {
    "t": 1797785043.527004,
@@ -44,17 +46,17 @@
    "r": "as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular"
   }
  ],
- "leu": 1797785031.5426524,
+ "leu": 1797785599.6342318,
  "bateria": {
-  "C": 637024,
+  "C": 645640,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 3905296,
-  "E": 21557,
-  "N": 26.0,
+  "G": 4275742,
+  "E": 21988,
+  "N": 25.5,
   "F": 7,
-  "passos": 369,
+  "passos": 386,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -72,6 +74,6 @@
    7,
    0
   ],
-  "em": 1797785043.5949476
+  "em": 1797785600.384025
  }
 }
