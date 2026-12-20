@@ -452,7 +452,20 @@ def _falas(saida):
     return '\n'.join(out)
 
 
-_OLHO_CHAMADO = re.compile(r'"name":\s*"(?:Agent|Task)"')   # no registro do Claude Code: o Argus chamou um olho (a ferramenta de agentes)
+def _chamou_olho(saida):
+    """no registro do Claude Code: o Argus chamou um OLHO? — a ferramenta de agentes (Agent/Task) com o NOME DE UM OLHO (a ficha dele em
+    .claude/agents: casa.OLHOS_DE_TRABALHO). Outro ajudante não é olho (20/12: "Argus, vai chover hoje?" — a cabeça buscou a previsão com
+    um leitor de páginas, respondeu certo, e a trava da conferência deu "não consegui terminar": até aqui QUALQUER chamada de agente contava
+    como olho)."""
+    olhos = {o.lower() for o in casa.OLHOS_DE_TRABALHO}
+    for l in (saida or '').splitlines():
+        if '"tool_use"' not in l: continue
+        try: x = json.loads(l)
+        except ValueError: continue
+        m = x.get('message') if isinstance(x, dict) and x.get('type') == 'assistant' else None
+        for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
+            if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task') and casa.sem_acento(str((b.get('input') or {}).get('subagent_type') or '')).lower() in olhos: return True
+    return False
 
 
 def _confere(pasta, x, d, saida=''):
@@ -461,7 +474,7 @@ def _confere(pasta, x, d, saida=''):
     simples não se reparte), não tem parte a conferir: o resultado da ferramenta é a prova."""
     try: c = json.load(open(os.path.join(pasta, PASTA, 'resultados', x['id'] + '.conferencia.json'), encoding='utf-8'))
     except (OSError, ValueError): c = None
-    if c is None and not _OLHO_CHAMADO.search(saida): d['conferencia'] = 'feito pelo Argus com as ferramentas dele, sem olho'
+    if c is None and not _chamou_olho(saida): d['conferencia'] = 'feito pelo Argus com as ferramentas dele, sem olho'
     elif c is None: d.update(estado='erro', motivo='o Argus não conferiu esta parte (confere.py parte)')
     elif not c.get('passou') and c.get('fazer') != 'usar a resposta do degrau de cima':
         d.update(estado='erro', motivo='a conferência não passou: ' + str(c.get('motivo'))[:300])
