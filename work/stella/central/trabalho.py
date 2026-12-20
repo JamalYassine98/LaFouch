@@ -174,24 +174,9 @@ def valida(p):
     return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None, estudo=bool(p.get('estudo')))
 
 
-# O PEDIDO QUE VEM DO CHAT DO APP (o chat único, aprovado 08/12: "APP, …" com a mesa fechada): a ponte do PC recebe a conversa e põe o
+# O PEDIDO QUE VEM DA CONVERSA (o trabalho que quem responde manda à cabeça dele ou a um olho — ponte_stella._conversa): a ponte do PC põe o
 # pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o Argus no PC, o ramo pc/<papel>/<id>, o resultado no ramo).
 LOCAIS = os.path.join(SESSOES, 'pedidos')
-_SEP = re.compile(r'\s*(?:,|\be\b|\by\b|&|/)\s*')
-
-
-def chamadas(texto):
-    """as sessões chamadas pelo NOME no começo da mensagem ("APP, …", "APP e Esboço, …"), a mesma regra do chat do app
-    (src/nucleo/chat-unico.js chatPara): os nomes seguidos até a 1ª palavra que não é nome; sem vírgula, só o primeiro. Robôs não contam."""
-    n = casa.sem_acento(texto).lower()
-    out = []
-    for parte in _SEP.split(n):
-        w = (re.match(r'^[^a-z]*([a-z]+)', parte) or [None, ''])[1]
-        p = casa.olho(w)   # o nome dito → o papel (a regra única da casa: acento e o apelido "Ideias")
-        if p not in PAPEIS or p in ('ARGUS', STELLA): break   # o Argus não se chama pelo nome como sessão: falar com ele passa pela escada (decide) — e a STELLA também não (dono 20/12: "esse atalho nem devia existir, eu quero que respeite o circuito dela"): a fala para ela entra pelo circuito, como toda fala
-        if p not in out: out.append(p)
-        if ',' not in n: break
-    return out
 
 
 def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):

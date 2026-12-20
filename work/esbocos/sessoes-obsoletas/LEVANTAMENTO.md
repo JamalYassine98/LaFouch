@@ -16,3 +16,13 @@ cadeiras da Reunião). O que é das sessões de antes (as conversas separadas do
 
 Proposta: começar pelo 1 (é a continuação do "sem comando por palavra": o dono fala com o Argus; o Argus escolhe o olho). Os itens 2–4 são
 regras de trabalho do dono: ele decide.
+
+## Item 1 — FEITO em 20/12 (dono: "Explique" → "Sim"), com cópia antes (`backup-2026-12-20-antes-tirar-olho-pelo-nome`, `backup-app-2026-12-20-antes-tirar-olho-pelo-nome`)
+**Saiu do PC:** `trabalho.chamadas` (+ `_SEP`); em `ponte_stella._conversa`, a leitura dos nomes, o ramo dos vários nomes (22 linhas) e o `olho_`
+(as mãos e o trabalho do olho chamado pelo nome); em `_pendente`/`fecha_pendentes`, os parâmetros `argus` e `ja` e a resposta por sessão
+(`falas`). A prova desse comportamento foi para `work/obsoletos/prova_chat_pc-20-12-o-olho-pelo-nome.py`.
+**Saiu do app (v756):** `chatSessaoPC`, `chatAcompanha`, `m.pc`/`m.aguarda`. Contagem do arquivo: 403 → 361 linhas (src/nucleo/chat-unico.js, v754 → v756).
+**MUDOU do que eu tinha dito ao dono — ficaram 3 das 5 funções do app:** `chatSessoes`, `chatPedeTela` e `chatQuerTela` (e a parte dos nomes
+em `chatPara`) servem à MESA: "<nome>, vem na minha tela" é a ÚNICA porta que abre a Reunião (é assim que o dono abre a mesa com o
+Claudinho), e com a mesa aberta o nome manda a mensagem à sala (é assim que o Claudinho escuta: tools/mesa.py). Tirá-las fecharia a mesa.
+**Não rodado:** só compilado e construído. O dono testa.

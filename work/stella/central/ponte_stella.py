@@ -632,28 +632,6 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho
     junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''   # a foto, para a sessão que trabalha no PC
-    ses = trabalho.chamadas(texto)
-    # O NOME NÃO PULA O CIRCUITO (dono 15/12 02:50: "para que a sessão em si se tem a ferramenta?"): "Retratos, toque em…" passa pela
-    # MESMA escada de toda mensagem (memória → ferramenta → conversa → a sessão só quando não há ferramenta); o nome diz de QUEM são as
-    # mãos (o aparelho daquele olho) e a quem vai o trabalho, se for trabalho. Vários nomes juntos ("APP e Esboço, …") seguem como pedidos.
-    olho_ = ses[0] if len(ses) == 1 and ses[0] in casa.OLHOS_DE_TRABALHO else None
-    if olho_: ses = []
-    if ses:   # "APP e Esboço, …" (o chat único, P4) — VÁRIOS NOMES TAMBÉM NÃO PULAM O CIRCUITO (dono 15/12 03:42): cada nome passa pelo
-        # MESMO começo (pede_stella.pela_memoria: a memória → a ferramenta, com as mãos DELE); o que a ferramenta fez já é a fala dele; só
-        # o que não tem ferramenta vira o pedido à sessão daquele nome, e a resposta vai quando as que trabalham terminarem
-        sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
-        pedido_, ja, T = sem_vocativo(texto), [], []
-        for s in ses:
-            cam = []
-            try: f_ = None if foto else pede_stella.pela_memoria(pedido_, s, caminho=cam)[0]
-            except Exception as e: f_ = None; cam.append('%s: %s' % (type(e).__name__, str(e)[:120]))
-            log('%s (chamado com outros): %s' % (s, ' | '.join(str(x)[:160] for x in cam) or 'com foto: vai à sessão'))
-            if f_ and f_.get('degrau') == 'Ferramenta': ja.append({'sessao': s, 'texto': f_['texto']}); continue
-            T.append({'sessao': s, 'id': trabalho.pede_local(s, 'O dono escreveu no chat do app LaFouch (sem a mesa aberta): "%s".%s Faça o que ele pediu à %s. O seu '
-                                                                'resumo final vai para o chat dele: curto (até 4 frases), em português, sem código.' % (texto, junto, s), 'chat')})
-        if not T: return json.dumps({'falas': ja}, ensure_ascii=False)   # as ferramentas resolveram tudo: nenhuma sessão
-        _pendente(CX, doc, T, ja=ja); log('conversa → pedido ao PC: %s' % ', '.join(t['id'] for t in T))
-        return None   # o pedido fica "recebido" (o app mostra o passo de cada sessão) até as que trabalham terminarem
     import vigia, datetime
     # A MEMÓRIA ANTES DA ESCADA (o circuito 13/12: comunica → 2 guarda → 3 escada; dono: "a memória é onde está guardado os dados"):
     # o atendimento (vigia.atende) dá a vez primeiro à memória — os comandos de aprender, o veredito, a resposta pronta; só o que ela não
@@ -680,13 +658,13 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    # AS MÃOS NA CONVERSA — UM CORPO SÓ (juntar o Argus, dono 15/12): aqui só se diz DE QUEM elas são — o olho chamado pelo nome, o olho
-    # cuja câmera o dono olha agora, ou o ARGUS; ONDE elas estão quem sabe é o aparelho (aparelho.fila: a sala, se ele está nela — a tela
+    # AS MÃOS NA CONVERSA — UM CORPO SÓ (juntar o Argus, dono 15/12): aqui só se diz DE QUEM elas são — o olho cuja câmera o dono olha
+    # agora, ou o ARGUS (o olho chamado pelo nome saiu em 20/12: nada de comando por palavra — quem escolhe o olho é quem lê o pedido); ONDE elas estão quem sabe é o aparelho (aparelho.fila: a sala, se ele está nela — a tela
     # dele e, com a vez, a do dono; senão o aparelho dele no PC, aberto agora só se o dono mandou mexer). As mesmas da ferramenta e da sessão.
-    quem_, maos, mv = olho_ or 'ARGUS', None, None
+    quem_, maos, mv = 'ARGUS', None, None
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-        quem_ = olho_ or (aparelho.escritorio_aberto() or {}).get('quem') or 'ARGUS'
+        quem_ = (aparelho.escritorio_aberto() or {}).get('quem') or 'ARGUS'
         maos = aparelho.fila(quem_, vigia.mandou_mexer(texto) and not foto, log)
         mv = maos if maos is not None and maos is aparelho.na_sala(quem_) and quem_ == 'ARGUS' else None   # a sala: por ela se vê a tela do DONO
     except Exception as e: log('as mãos de %s (segue sem mãos): %s' % (quem_, str(e)[:160]))
@@ -716,10 +694,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         ult[0] = time.time()
         try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
         except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
-    # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela"), o olho chamado
-    # pelo nome (o circuito dele: a ferramenta com as mãos DELE) e o cérebro que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
+    # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
+    # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
     # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)
-    fica_na_escada = not stella and bool(olho_ or pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
+    fica_na_escada = not stella and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
@@ -731,7 +709,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
     # ela terminar (fecha_pendentes). No PC quem roda o olho é o plantão; na nuvem, o próprio corpo (lugar.volta).
     if r.get('espera_motor'):   # SEM MOTOR (a ficha única, 14/12 14:00): a conversa fica "recebido" com a fala da ficha; responde quando um motor voltar (fecha_pendentes)
-        _pendente(CX, doc, [], argus=True, motor=True)
+        _pendente(CX, doc, [], motor=True)
         try: andamento(doc, casa.sem_motor(robo), tok or cracha(robo))
         except Exception as e: log('andamento (segue): %s' % str(e)[:120])
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
@@ -758,14 +736,13 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # SUBIU PORQUE A MEMÓRIA NÃO TINHA (dono 20/12 "Sim"; o 1º teste: a cabeça mandou o circuito e não propôs a ficha — o pedido subiria toda
         # vez): a cabeça fica sabendo, faz e PROPÕE a ficha (a regra geral da conversa: trabalho.instrucao). A ficha que já manda subir não pede outra.
         if r.get('degrau') != 'Memória': fio_ += ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).'
-    if olho_ and ch and ch.get('sessao') == 'ARGUS': ch = dict(ch, sessao=olho_)   # não havia ferramenta: o trabalho vai ao olho que o dono chamou
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
             ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto + fio_))] if ch else [])
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T, argus=True, stella=bool(ch and ch['sessao'] == trabalho.STELLA), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
+            _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] == trabalho.STELLA), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
             if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
                 except Exception as e: log('andamento (segue): %s' % str(e)[:120])
@@ -874,12 +851,12 @@ def retoma_curso(CX, ff, log=print):
             _curso(CX, doc, fim=True)
 
 
-def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=False, fala=None, mais=None):
-    """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
-    'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
-    espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
+def _pendente(CX, doc, trabalhos, motor=False, stella=False, fala=None, mais=None):
+    """a conversa que espera: o recado ou o trabalho que quem responde mandou à cabeça ou a um olho (a resposta volta à conversa DELE, com
+    a fala dele — o app espera 'texto'), ou — motor — um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo). Até 20/12 o dono
+    também chamava as sessões pelo nome ("APP, …": cada uma respondia na sua bolha); saiu com os comandos por palavra."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': _do_pedido(doc), 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': True} if stella else {}), **({'fala': fala} if fala else {}), **({'mais': mais} if mais else {})})   # ja = as falas de quem a ferramenta já resolve · stella = a fala subiu à cabeça da Stella: a resposta dela volta inteira · fala = {quem, em, lugar, texto}: a fala que subiu à cabeça — a resposta fica guardada no caderno de quem respondeu, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': _do_pedido(doc), 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), **({'motor': True} if motor else {}), **({'stella': True} if stella else {}), **({'fala': fala} if fala else {}), **({'mais': mais} if mais else {})})   # stella = a fala subiu à cabeça da Stella: a resposta dela volta inteira · fala = {quem, em, lugar, texto}: a fala que subiu — a resposta fica guardada no caderno de quem respondeu · mais = quem mais respondeu à mesma fala · _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -999,7 +976,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             falas.append({'sessao': t['sessao'], 'texto': txt[:1700 if c.get('stella') else 640]})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
         res = ({'texto': falas[0]['texto']} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
-               {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)} if c.get('argus') else {'falas': (c.get('ja') or []) + falas})
+               {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)})
         if 'texto' in res and R:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
             try:
                 res['texto'], cartao = aula_da_fala(res['texto'], R[0][0]['id'], CX)
