@@ -1,12 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "parte B, pedaço 1: a memória sabe que 'quero uma aula' é com a cabeça dela (o ofício dela + a ficha marcada 'resolve: a sessão')",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797786036.5359979,
+   "r": "parte B pedaço 1 no main (o ofício da Stella + a ficha que sobe); o rascunho da 1ª ficha dela espera o dono"
+  },
   {
    "t": 1797785627.1048384,
    "r": "guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)"
@@ -42,23 +42,19 @@
   {
    "t": 1797777970.365255,
    "r": "a aula 05 de montar frase entrou (as palavras podem não servir · a frase bem elaborada · simplificar) — nada rodado; o dono testa na conversa"
-  },
-  {
-   "t": 1797733052.5090873,
-   "r": "o fio da conversa na mesa do Intelecto (leitura e montagem) + 2 aulas novas — nada rodado; o dono testa na conversa"
   }
  ],
  "leu": 1797785942.6177049,
  "bateria": {
-  "C": 661367,
+  "C": 664220,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 4634100,
-  "E": 22774,
-  "N": 24.6,
-  "F": 7,
-  "passos": 402,
+  "G": 4679934,
+  "E": 22917,
+  "N": 24.4,
+  "F": 6,
+  "passos": 404,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -75,8 +71,9 @@
    2,
    7,
    0,
-   4
+   4,
+   2
   ],
-  "em": 1797786015.5399504
+  "em": 1797786036.6068976
  }
 }
