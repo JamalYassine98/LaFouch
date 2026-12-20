@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | a 1ª ficha da Stella entra na memória (aprovada pelo dono) | work/stella/escola/intelecto/colheita/stella |
 
 ## Fila
 
