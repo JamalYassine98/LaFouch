@@ -820,6 +820,28 @@ def aula_da_fala(txt, pid, CX):
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
 
+def imagem_da_fala(txt, pid, CX, ff, log=print):
+    """A IMAGEM QUE A STELLA MANDA NA CONVERSA (parte D, 20/12): a fala da cabeça traz IMAGEM{o caminho do arquivo na pasta da sessão}
+    (trabalho._pedidos_txt) → (a fala sem a marca, o endereço na nuvem — stellaFotos/r-<pedido>.jpg — ou None). O arquivo tem de estar DENTRO
+    da pasta da sessão (nunca fora dela); vira JPEG de até 1.600 px (o ffmpeg que a ponte já usa) e sobe com o crachá do Argus. Não deu = a
+    fala vai sem imagem, dizendo que não deu."""
+    m = re.search(r'IMAGEM\s*\{\s*([^{}\n]{1,300}?)\s*\}', txt or '')
+    if not m: return txt, None
+    fala = (txt[:m.start()] + txt[m.end():]).strip()
+    try:
+        import trabalho
+        base = os.path.realpath(os.path.join(trabalho.SESSOES, 'argus')); arq = os.path.realpath(os.path.join(base, m.group(1).strip().strip('"\'')))
+        if not arq.startswith(base + os.sep) or not os.path.isfile(arq) or not arq.lower().endswith(('.jpg', '.jpeg', '.png')): raise ValueError('o arquivo da imagem não está na pasta da sessão')
+        pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); jpg = os.path.join(pasta, 'r-%s.jpg' % pid)
+        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1600,iw)':-2", '-q:v', '4', jpg], check=True, timeout=120)
+        if os.path.getsize(jpg) > 1600 * 1024: subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1100,iw)':-2", '-q:v', '8', jpg], check=True, timeout=120)
+        cam = 'stellaFotos/r-%s.jpg' % pid
+        _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')), tok=cracha('argus'), cab={'Content-Type': 'image/jpeg'}, cru=open(jpg, 'rb').read())
+        return fala or 'Aqui está, senhor.', cam
+    except Exception as e:
+        log('a imagem da Stella (segue sem ela): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar a imagem, senhor.)').strip(), None
+
+
 def aprova_aula(CX, pid):
     """O DONO APROVOU A AULA no app (o botão "Aprovar aula"): o rascunho guardado entra na MEMÓRIA pela entrada única da frase
     (estudo.junta_colhido → aprende.colhe: a situação vira a ficha, as respostas viram lições colhidas), no lugar que a bibliotecária dá
@@ -886,6 +908,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                     while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
                         (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
             except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
+        if c.get('stella'):   # a imagem que ela mandou sobe à nuvem e vai no balão (a marca sai da fala)
+            res['texto'], foto_ = imagem_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
+            if foto_: res['foto'] = foto_
         if c.get('stella'):   # e o que ela disse fica no caderno dela, no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora)
             try: s_ = c['stella']; vigia._memoria(CX).lembra(casa.STELLA, s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a memória da Stella (segue): %s' % str(e)[:160])

@@ -286,7 +286,9 @@ def _pedidos_txt(P):
                      '"<dono|cliente|todos>", "lingua": "<pt|es>", "situacao": "<o-nome-curto-com-hifens>", "assunto": "<a situação em uma frase>", '
                      '"jeitos": [<5 a 12 jeitos de a pessoa dizer, como gente fala>], "respostas": [<5 a 8 respostas DIFERENTES, no jeito de quem '
                      'responde, sem fato que muda com o dia>]} — o bloco inteiro com no máximo 1.400 letras. Ele pediu um ajuste: mande o rascunho '
-                     'INTEIRO de novo, corrigido. Você NÃO põe a aula na memória: ela só entra quando o dono aprovar no app.\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
+                     'INTEIRO de novo, corrigido. Você NÃO põe a aula na memória: ela só entra quando o dono aprovar no app. QUANDO A RESPOSTA É UMA IMAGEM (um esboço '
+                     'que você montou e fotografou, um desenho, um gráfico): guarde-a nesta pasta e escreva na fala IMAGEM{<o caminho do arquivo, .jpg ou '
+                     '.png>} — o app mostra a imagem no balão dela (uma por resposta).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
                     ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                      'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                      % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
