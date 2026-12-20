@@ -19,7 +19,6 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| TRACO | esboço: o robô manda uma imagem na conversa (faltou o esboço antes de implementar) | work/esbocos/imagem-na-conversa |
 
 ## Fila
 
@@ -413,6 +412,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (todas as sessões, mais nova em cima)
 
+- 20/12 15:05 — TRACO: o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono
 - 20/12 14:59 — TRACO: a imagem na conversa vale para o Argus também (um lugar só) — só compila
 - 20/12 14:46 — TRACO: a trava da conferência só conta olho de verdade (a web por leitor de páginas não voltava como erro)
 - 20/12 14:41 — TRACO: as fichas da web são de todos (o Argus também sobe à cabeça); as 2 repetidas da Stella saíram da memória, com cópia antes
@@ -422,7 +422,6 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 14:13 — TRACO: parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono
 - 20/12 14:09 — TRACO: parte B inteira (a ficha que sobe, o cartão da aula, o aprovar) — v750 + PC + regra de teste; nada rodado de ponta a ponta
 - 20/12 14:02 — TRACO: a 1ª ficha da Stella entrou pela colheita (aprovada); falta conferir no PC que a memória a pegou
-- 20/12 14:00 — TRACO: parte B pedaço 1 no main (o ofício da Stella + a ficha que sobe); o rascunho da 1ª ficha dela espera o dono
 - 16/12 09:52 — ESBOCO: LoRA lingua real: prova 10% separada por situacao (gerar_real parte=), recado ao OFICINA para baixar Gemma HF, instalar peft/bitsandbytes e conversor; nada treinado ainda
 - 16/12 09:45 — ESBOCO: livro por capitulos na lingua real: linhas [pt]/[es] (livro_da_lingua em treina.py); nota lida ~86-92, sem chegar a 95; troca de lingua quase zerou; sobra palavra inventada; proximo: sugerir palavras do vocabulario ou LoRA
 - 16/12 07:20 — ESBOCO: intelecto: lingua() com vocabulario da colheita (porta.py + lingua.json); provas banco_falas 25/25, aprende 163/163, estudo 71/71

@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "esboço: o robô manda uma imagem na conversa (faltou o esboço antes de implementar)",
- "arquivos": [
-  "work/esbocos/imagem-na-conversa"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797789938.524802,
+   "r": "o esboço que faltou: a imagem do robô na conversa (6 quadros) — espera o dono"
+  },
   {
    "t": 1797789596.7832732,
    "r": "a imagem na conversa vale para o Argus também (um lugar só) — só compila"
@@ -40,23 +42,19 @@
   {
    "t": 1797786128.2397451,
    "r": "a 1ª ficha da Stella entrou pela colheita (aprovada); falta conferir no PC que a memória a pegou"
-  },
-  {
-   "t": 1797786036.5359979,
-   "r": "parte B pedaço 1 no main (o ofício da Stella + a ficha que sobe); o rascunho da 1ª ficha dela espera o dono"
   }
  ],
  "leu": 1797789866.2685912,
  "bateria": {
-  "C": 767115,
+  "C": 776377,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 7462842,
-  "E": 28062,
-  "N": 20.0,
+  "G": 7661384,
+  "E": 28525,
+  "N": 19.6,
   "F": 5,
-  "passos": 512,
+  "passos": 519,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,8 +81,9 @@
    1,
    13,
    0,
-   2
+   2,
+   6
   ],
-  "em": 1797789867.0141962
+  "em": 1797789938.6070826
  }
 }
