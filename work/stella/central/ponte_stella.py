@@ -73,11 +73,10 @@ _SINAL = globals().get('_SINAL') or {'erro': None}
 
 
 def sinal(doc, tok, log=print):
-    """O SINAL DA CONVERSA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?"): toda vez que o pedido de
-    uma conversa muda (pegou, o passo, escrevendo, respondeu), quem atende marca a hora em conversas/<robô> do canal ao vivo; o app
-    do dono escuta esse número e SÓ ENTÃO lê o pedido (chat-unico.js) — sem relógio. Vai por fora (uma linha própria, 5 s de prazo):
-    nunca atrasa nem derruba a resposta; cada erro aparece uma vez só no registro."""
-    if doc.get('acao') != 'conversa': return
+    """O SINAL DO PEDIDO (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12: "é por tempo e não por
+    lógica" — valia só para a conversa; agora para TODO pedido): toda vez que um pedido muda (pegou, o passo, escrevendo, respondeu), quem
+    atende marca a hora em conversas/<robô> do canal ao vivo; o app do dono escuta esse número e SÓ ENTÃO lê o pedido (chat-unico.js) — sem
+    relógio. Vai por fora (uma linha própria, 5 s de prazo): nunca atrasa nem derruba a resposta; cada erro aparece uma vez só no registro."""
     robo = doc.get('para') or ROBO_DA_MAQUINA   # (a conversa pendente guardada antes de 15/12 não levava o 'para': só o Argus conversa)
     def vai():
         try:
@@ -86,7 +85,7 @@ def sinal(doc, tok, log=print):
             _SINAL['erro'] = None
         except Exception as e:
             m = '%s: %s' % (type(e).__name__, str(e)[:120])
-            if m != _SINAL['erro']: _SINAL['erro'] = m; (_SINAL.get('log') or log)('o sinal da conversa não foi (o app só vê a resposta ao voltar à frente): ' + m)
+            if m != _SINAL['erro']: _SINAL['erro'] = m; (_SINAL.get('log') or log)('o sinal do pedido não foi (o app só vê a resposta ao voltar à frente): ' + m)
     threading.Thread(target=vai, daemon=True).start()
 
 
@@ -793,12 +792,53 @@ def para_o_cerebro(arq, lado=1024):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
+def _do_pedido(doc): return {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}   # o que se guarda de um pedido para respondê-lo depois de religar
+
+
+# O PEDIDO EM CURSO SOBREVIVE A RELIGAR (dono 20/12: o PC "continua de onde parou; nada se perde"): a busca só traz o pedido 'novo'; o que
+# o PC já tinha PEGO ('recebido') quando caiu no meio ninguém pegava de novo — o balão ficava "pensando…" para sempre. Pegou = um arquivo em
+# <caixa>/em-curso/<id>.json; terminou (respondeu, falhou, ou virou pedido a uma sessão: aí quem guarda é a caixa das pendentes) = sai.
+# Ao ligar, o que estiver ali é o que este PC pegou e não terminou (retoma_curso).
+CURSO = 'em-curso'
+
+
+def _curso(CX, doc, fim=False, vezes=0):
+    f = os.path.join(CX, CURSO, str(doc.get('_id')) + '.json')
+    try:
+        if fim:
+            if os.path.exists(f): os.remove(f)
+        else: os.makedirs(os.path.dirname(f), exist_ok=True); json.dump({'doc': _do_pedido(doc), 'vezes': vezes}, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception: pass   # a caixa falhou: o pedido segue (só não sobrevive a religar)
+
+
+def retoma_curso(CX, ff, log=print):
+    """ao LIGAR, uma vez: a CONVERSA que ficou no meio é atendida de novo (o mesmo atende_pedido); a que já foi retomada uma vez e caiu de
+    novo, e a ordem da máquina (pausar, religar, controle…: repetir sozinha uma ordem pode fazê-la duas vezes), respondem 'falhou' com o
+    motivo — o app avisa na hora e o dono manda de novo. Nunca mudo."""
+    p = os.path.join(CX, CURSO)
+    for n in sorted(os.listdir(p)) if os.path.isdir(p) else []:
+        try: c = json.load(open(os.path.join(p, n), encoding='utf-8')); doc = c['doc']; robo = doc.get('para') or ROBO_DA_MAQUINA
+        except Exception:
+            try: os.remove(os.path.join(p, n))
+            except OSError: pass
+            continue
+        if doc.get('acao') in ACOES_CONVERSA and not c.get('vezes'):
+            log('o PC religou no meio de %s: atendo de novo' % doc.get('_id')); _curso(CX, doc, vezes=1)
+            with _EM_CURSO_TRAVA: EM_CURSO['n'] += 1
+            threading.Thread(target=atende_pedido, args=(CX, doc, robo, ff, log, True), daemon=True).start()
+        else:
+            log('o PC religou no meio de %s (%s): aviso que não terminou' % (doc.get('_id'), doc.get('acao')))
+            try: responde(doc, 'falhou', json.dumps({'erro': 'o PC religou no meio deste pedido'}, ensure_ascii=False), cracha(robo))
+            except Exception as e: log('pedido em curso (avisar, segue): %s' % str(e)[:160])
+            _curso(CX, doc, fim=True)
+
+
 def _pendente(CX, doc, trabalhos, argus=False, motor=False, ja=None, stella=False):
     """argus = quem pediu foi o ARGUS (o recado ou o olho que ele chamou): a resposta volta à conversa DELE, com a fala dele (o app espera
     'texto'); sem argus = o dono chamou as sessões ("APP, …"): cada sessão responde na sua bolha ('falas' por sessão). motor = a conversa
     espera um MOTOR voltar (sem trabalhos; guarda a mensagem para pensar de novo)."""
     f = os.path.join(CX, PENDENTES); L = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else []
-    L.append({'doc': {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}, 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': stella} if stella else {})})   # ja = as falas de quem a ferramenta já resolve · stella = {em, lugar, texto}: a fala subiu à cabeça da Stella — a resposta dela volta inteira e fica guardada no caderno dela, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
+    L.append({'doc': _do_pedido(doc), 'trabalhos': trabalhos, 'em': doc.get('_desde') or time.time(), 'argus': argus, **({'motor': True} if motor else {}), **({'ja': ja} if ja else {}), **({'stella': stella} if stella else {})})   # ja = as falas de quem a ferramenta já resolve · stella = {em, lugar, texto}: a fala subiu à cabeça da Stella — a resposta dela volta inteira e fica guardada no caderno dela, no mesmo momentou (vários nomes)   # _desde: a mesma espera, não recomeça o prazo
     json.dump(L, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 
 
@@ -957,6 +997,8 @@ def laco(CX, ff, log=print):
     threading.Thread(target=olhos_atende, args=(log,), daemon=True).start()   # O CORPO DOS OLHOS (15/12): os gestos da sessão do Argus no PC (olho.py)
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
     # trabalhando nem conversando (plantao.atualiza_argus) — o recarregar no meio da volta saiu (14:13: quebrou uma conversa em curso)
+    try: retoma_curso(CX, ff, log)   # o que este PC pegou e não terminou antes de religar
+    except Exception as e: log('pedidos em curso (segue): %s' % str(e)[:200])
     while True:
         ciclo(CX, ff, log); ACORDA.wait(espera()); ACORDA.clear()   # a volta seguinte: no prazo de sempre (os afazeres do PC) ou JÁ, se a escuta avisou
 
@@ -1012,6 +1054,7 @@ def ciclo(CX, ff, log):
                 for doc in novos(robo, tok):
                     if doc['acao'] in ACOES_CONVERSA and fora(CX): continue   # o PC está fora da conversa: não pega — fica para a nuvem
                     if not pega(doc, tok): continue   # a nuvem pegou antes (PC acabou de voltar): um atende, nunca os dois
+                    _curso(CX, doc)   # pegou: fica guardado até terminar (sobrevive a religar)
                     log('ponte: %s %s' % (doc['acao'], doc['_id']))
                     if doc['acao'] in ACOES_CONVERSA:   # SEM FILA (0b, dono 14/12 12:52): cada conversa no seu atendente, ao mesmo tempo
                         _EM_CURSO_TRAVA.acquire(); EM_CURSO['n'] += 1; _EM_CURSO_TRAVA.release()   # conta já: o plantão não recomeça antes de ela começar
@@ -1031,3 +1074,4 @@ def atende_pedido(CX, doc, robo, ff, log=print, contada=False):
         try: responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), cracha(robo))
         except Exception as e2: log('ponte (responder a falha, segue): %s' % str(e2)[:160])
         log('ponte falhou: %s' % e)
+    finally: _curso(CX, doc, fim=True)   # terminou (respondeu, falhou, ou as pendentes guardam): já não está em curso
