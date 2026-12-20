@@ -64,3 +64,35 @@ Nada foi rodado: é leitura do código. A regra da nuvem para o campo novo e o t
 - A resposta da CABEÇA passa a ficar no caderno de QUEM respondeu (`_pendente(fala=…)` → `fecha_pendentes`): antes só a da Stella ficava; a do
   Argus pela cabeça ficava vazia e o fio não a via.
 - Não rodado no PC: se o Intelecto lê bem a linha com nome, só a conversa de verdade diz.
+
+## Parte 3 — o COMO (esboço; esperando o dono) — estudado em 20/12
+**O que a memória tem hoje (lido no PC):** 9.283 fichas — 5.996 "de todos" (cumprimento, dia a dia, sentimento, datas…), 617 do Argus, 753 do Semp,
+712 do Titan, 626 da Lulinet, 578 da Laulinet, 1 da Stella. Nenhuma situação existe em dois donos: ou é de UM robô (o assunto é dele), ou é de
+TODOS (qualquer um responde, cada um no seu jeito — o Intelecto monta a fala com a ficha de personalidade de quem fala).
+Isso já desenha a regra sozinho: **ficha de um robô = o assunto diz quem responde · ficha de todos = responde quem estava falando, ou quem tem vontade.**
+
+### 3a — o assunto diz quem responde (uma leitura só)
+- **O app diz se CHAMOU:** o pedido leva, além de `com`, se foi pelo nome ou pela fala arrastada (`chamou`). Chamou → só esse responde, como hoje.
+- **Não chamou (sem nome):** a mesa do Intelecto recebe as fichas de QUEM ESTÁ NA MESA (hoje: o Argus e a Stella) + as de todos — hoje recebe só as
+  de um. Ele lê UMA vez. A ficha lida é de outro da mesa → responde o DONO DO ASSUNTO, direto; é de todos ou de quem estava falando → quem estava falando.
+- **Sem leitura repetida:** a leitura da mesa fica guardada para aquela frase; quem responde usa a mesma (`aprende._do_intelecto`), não lê de novo.
+- **A regra "de quem é" continua num lugar só** (`aprende._de_quem` e o filtro da bibliotecária, `bibliotecaria.notas`): passam a aceitar a mesa
+  (vários) onde hoje aceitam um.
+- **O app:** o balão "pensando…" nasce com quem estava falando; quando a resposta chega dizendo quem respondeu (`de`), o balão passa a ser dele.
+- **Quem está na mesa**, um lugar só no PC (`casa`): quem conversa hoje. A regra da nuvem e o app têm a lista deles (outra língua), apontando para ela.
+Mexe: `casa.py`, `memoria/aprende.py`, `memoria/bibliotecaria.py`, `central/vigia.py`, `central/ponte_stella.py`, a regra de teste, o app.
+
+### 3b — a vontade (depois da 3a)
+- **Quando vale:** a ficha lida é de TODOS e (1) ninguém estava falando (a 1ª fala do dia: "bom dia"), ou (2) é conversa (cumprimento, comentário,
+  brincadeira — as categorias da memória dizem) e outro da mesa quer entrar. Nunca em pedido de trabalho.
+- **De onde sai a vontade de cada um (nada de sorteio puro):** o JEITO (uma linha nova na ficha de personalidade de cada um: "Vontade de
+  conversar: alta | média | baixa" — o dono escreve) · OCUPADO (está com um trabalho ou um estudo rodando = quieto) · ACABOU DE FALAR (dá a vez) ·
+  e a variação que a memória já usa ("nunca a mesma da última vez" → aqui: nunca os mesmos de ontem).
+- **Como o voluntário fala:** só pela memória — o Intelecto monta a fala dele com as respostas da ficha (na placa do PC, sem gasto), um de cada
+  vez, cada um vendo no fio o que o anterior disse (não repete). Nunca sobe à cabeça.
+- **O preço, dito antes:** cada um que responde é uma montagem (4–10 s na placa). "Bom dia" com 3 respondendo = 3 balões chegando em sequência.
+- **Ninguém com vontade:** a Stella responde (ela conduz).
+- **O dono decide:** o valor da vontade de cada um · quantos no máximo entram por fala.
+
+### O que NÃO muda
+Chamou pelo nome → só ele. O que a memória não sabe → sobe à cabeça de quem responde. As fichas ficam onde estão.
