@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "implementar a entrega única na conversa (dono: aprovado): guardar a aprovação, o PC (arquivo_da_fala), a regra de teste, o app v757",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "tools/regras-teste.py"
+ ],
  "ultimas": [
   {
    "t": 1797802184.7654688,
@@ -45,15 +49,15 @@
   }
  ],
  "bateria": {
-  "C": 678964,
+  "C": 683045,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 6180204,
-  "E": 27030,
+  "G": 6289066,
+  "E": 27234,
   "N": 10.2,
   "F": 9,
-  "passos": 482,
+  "passos": 486,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,6 +87,6 @@
    0,
    29
   ],
-  "em": 1797802184.8235052
+  "em": 1797802273.3957837
  }
 }

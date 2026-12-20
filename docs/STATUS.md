@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar a entrega única na conversa (dono: aprovado): guardar a aprovação, o PC (arquivo_da_fala), a regra de teste, o app v757 | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, tools/regras-teste.py |
 
 ## Fila
 
