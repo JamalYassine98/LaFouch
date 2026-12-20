@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | conversa de mesa, parte 2: o fio é da conversa, com os nomes (bibliotecaria.fio, as 2 aulas do fio, o fio que sobe à cabeça, a resposta da cabeça no caderno de quem respondeu) | work/stella/memoria/bibliotecaria.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 

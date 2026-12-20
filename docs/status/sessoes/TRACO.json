@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "conversa de mesa, parte 2: o fio é da conversa, com os nomes (bibliotecaria.fio, as 2 aulas do fio, o fio que sobe à cabeça, a resposta da cabeça no caderno de quem respondeu)",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797796283.9573047,
@@ -44,17 +47,17 @@
    "r": "o ciclo 'a memória cresce com o uso': o fio sobe junto à cabeça; ela propõe a ficha (cartão, Stella e Argus); aprovar entra com resolve. Só compilado — o dono testa. Falta a ficha 'o dono explica' (esperando ele aprovar)"
   }
  ],
- "leu": 1797795659.0997024,
+ "leu": 1797796412.768682,
  "bateria": {
-  "C": 361625,
+  "C": 374493,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 1351319,
-  "E": 11163,
-  "N": 24.8,
+  "G": 1489332,
+  "E": 11806,
+  "N": 23.4,
   "F": 10,
-  "passos": 232,
+  "passos": 244,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -69,6 +72,6 @@
    3,
    20
   ],
-  "em": 1797796283.9958205
+  "em": 1797796487.929825
  }
 }
