@@ -606,3 +606,11 @@ bibliotecária traz as falas de antes (`bibliotecaria.fio`: até 4, dos últimos
 (`maior.a_conversa`, um lugar só para `_entende` e `_monta`). As aulas novas (a de antes + um parágrafo): `situacao/03-o-fio-da-conversa.json` e
 `montar-frase/04-o-fio-da-conversa.json`. A busca das fichas (a mesa da bibliotecária) e a ferramenta pedida continuam pela última frase.
 Nunca rodado; voltar = tirar os dois arquivos de aula (o fio continua na mesa).
+
+### 9.27 · A aula das duas raízes (20/12)
+Dono: "ele entende perfeitamente a frase, mas não entende que as palavras que ele tem disponível podem não servir para formar a frase correta" ·
+"ele não sabe como fazer uma frase elaborada" · "a cura: ensinar ao intelecto isso, com aulas" · "as aulas precisam explicar o por quê" ·
+"ensinar a simplificar quando solicitado". Entrou `escola/intelecto/base/montar-frase/05-as-palavras-e-a-frase-elaborada.json`: o "serve" olha as
+RESPOSTAS da situação (não só o nome), o capítulo "as palavras podem não servir" (4 sinais → subir), o capítulo "a frase bem elaborada" (8 regras,
+cada uma com o porquê; a 8 = simplificar quando pedirem) e a fala até 500 letras (`maior._monta` escreve até 450 pedaços). Recusado pelo dono: medir
+a certeza no "serve" e um campo "a fala responde?" — a cura é a aula. Rascunho lido por ele: work/esbocos/aula-frase-elaborada. Nunca rodado.
