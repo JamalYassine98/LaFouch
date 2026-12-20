@@ -94,7 +94,8 @@ def bateria(o):
 def todas(): return [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.join(D,'sessoes','*.json')))]
 def enderecos(dias=30):
   """o endereço MAIS NOVO da conversa da sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas Claude-Session dos
-  commits dela ('status: CLAUDINHO …'). A sessão que renasce assina com o endereço novo no 1º commit."""
+  commits que ela mesma escreve com a assinatura ('CLAUDINHO: …' — os commits que este comando faz sozinho não levam assinatura). A
+  sessão que renasce assina com o endereço novo no 1º commit."""
   import re
   try: out=subprocess.run(['git','-C',RAIZ,'log','--since=%d days ago'%dias,'--format=%x1e%s%x1f%b'],capture_output=True,text=True).stdout
   except Exception: return {}
