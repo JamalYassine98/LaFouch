@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | fluxograma da folha: sai a seta 'entra na hora' do dono (dono: 'até mesmo eu cometo erros') — o que ele ensina também passa pela folha | work/esbocos/colheita-fila-de-entrada/fluxograma.mmd |
 
 ## Fila
 

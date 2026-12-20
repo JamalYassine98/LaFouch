@@ -1,7 +1,9 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "fluxograma da folha: sai a seta 'entra na hora' do dono (dono: 'até mesmo eu cometo erros') — o que ele ensina também passa pela folha",
+ "arquivos": [
+  "work/esbocos/colheita-fila-de-entrada/fluxograma.mmd"
+ ],
  "ultimas": [
   {
    "t": 1797725851.803317,
@@ -44,17 +46,17 @@
    "r": "a dúvida é do Intelecto, um só: a nota treinada à parte saiu da decisão (guardada em obsoletos) — no main, não testado; LEIA §9.24"
   }
  ],
- "leu": 1797725798.0353959,
+ "leu": 1797725975.343486,
  "bateria": {
-  "C": 768882,
+  "C": 771962,
   "B": 136346,
   "P": 204174,
   "R": 1189006,
-  "G": 7012042,
-  "E": 28235,
-  "N": 42.1,
+  "G": 7153860,
+  "E": 28389,
+  "N": 41.9,
   "F": 7,
-  "passos": 574,
+  "passos": 579,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -80,6 +82,6 @@
    3,
    8
   ],
-  "em": 1797725851.9199526
+  "em": 1797725975.9619634
  }
 }
