@@ -1,7 +1,10 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito da Stella atualizado (a escola + a Stella na conversa) e o fluxograma da proposta",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/stella-fala"
+ ],
  "ultimas": [
   {
    "t": 1797780078.1779096,
@@ -44,17 +47,17 @@
    "r": "fluxograma da folha: a seta 'entra na hora' do dono saiu (só desenho)"
   }
  ],
- "leu": 1797780025.1256423,
+ "leu": 1797780317.404657,
  "bateria": {
-  "C": 480722,
+  "C": 512908,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 1803274,
-  "E": 13742,
-  "N": 40.8,
+  "G": 1905328,
+  "E": 15351,
+  "N": 36.5,
   "F": 7,
-  "passos": 256,
+  "passos": 263,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -67,6 +70,6 @@
    13,
    2
   ],
-  "em": 1797780078.2195358
+  "em": 1797780369.1991155
  }
 }

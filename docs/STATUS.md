@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o circuito da Stella atualizado (a escola + a Stella na conversa) e o fluxograma da proposta | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/stella-fala |
 
 ## Fila
 
