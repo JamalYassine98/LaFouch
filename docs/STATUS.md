@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | parte B, pedaço 1: a memória sabe que 'quero uma aula' é com a cabeça dela (o ofício dela + a ficha marcada 'resolve: a sessão') | work/stella/casa.py, work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
