@@ -457,6 +457,16 @@ def presenca():
                 'c': {'.validate': 'newData.isBoolean()'},
                 '$outro': {'.validate': False},
             },
+            # OS CONTROLES DA STELLA (dono 19/12): o que o PC conta à janela dos Controles (central/ponte_stella.conta_controles) — o estudo
+            # da folha, quantas coisas esperam nela e se as vozes são geradas. Um lugar só, sempre trocado.
+            'controles': {
+                '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+                '.validate': "newData.hasChildren(['estudo', 'folha', 'voz'])",
+                'estudo': {'.validate': 'newData.isString() && newData.val().matches(/^(parado|estudando|pausado)$/)'},
+                'folha': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
+                'voz': {'.validate': 'newData.isBoolean()'},
+                '$outro': {'.validate': False},
+            },
             # O BOLETIM (aprovado 17/12 17:44): a última nota de cada matéria, contada pela escola quando um estudo acaba (ao_vivo.conta_boletim)
             'boletim': {
                 '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",

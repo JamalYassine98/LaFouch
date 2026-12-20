@@ -61,6 +61,22 @@
           ".validate": false
         }
       },
+      "controles": {
+        ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+        ".validate": "newData.hasChildren(['estudo', 'folha', 'voz'])",
+        "estudo": {
+          ".validate": "newData.isString() && newData.val().matches(/^(parado|estudando|pausado)$/)"
+        },
+        "folha": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "voz": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$outro": {
+          ".validate": false
+        }
+      },
       "boletim": {
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
         "$i": {

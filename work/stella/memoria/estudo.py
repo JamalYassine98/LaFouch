@@ -343,6 +343,25 @@ def desle():
     muda(volta); return n[0]
 
 
+def tira_da_fila(porque):
+    """O DONO LIMPOU A FILA DO ESTUDA (19/12: "Limpa esses 106 itens, eu vou fazer um novo material para ela"): o que esperava o Estuda ('fila')
+    sai da vez dele ('recusada', com o porquê) — a linha FICA guardada, com o 'de' dela: é por ele que a lista() sabe que aquele caso já
+    virou item e não o põe de novo. Antes de mexer, a fila inteira é copiada ao lado (backup-estudo-<a hora>.jsonl, só nesta máquina).
+    → {'antes': {estado: quantos}, 'depois': {…}, 'tirados', 'copia'}"""
+    import collections
+    conta = lambda F: dict(collections.Counter(x.get('estado') for x in F))
+    F = le(); antes = conta(F); copia = os.path.join(os.path.dirname(_arq()), 'backup-estudo-%s.jsonl' % time.strftime('%Y-%m-%d-%H%M%S'))
+    open(copia, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in F)
+    n = [0]
+    def tira(F):
+        n[0] = 0
+        for x in F:
+            if x.get('estado') == 'fila': x['estado'] = 'recusada'; x['onde_parou'] = porque; n[0] += 1
+        return F if n[0] else None
+    depois = conta(muda(tira) if antes.get('fila') else F)
+    return {'antes': antes, 'depois': depois, 'tirados': n[0], 'copia': copia}
+
+
 def entra(item, estado='provada'):
     """O QUE ESPERAVA NA FOLHA (item['novo']: uma regra, uma frase ou uma dúvida respondida) ENTRA NA MEMÓRIA — a que estiver valendo (a de
     verdade, ou a de ENSAIO da escola). Quem diz ONDE e COMO é a BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12), pelas 4 regras do
@@ -472,3 +491,8 @@ def junta_colheita(pasta):
 
 AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
 sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
+
+
+if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda no PC, como pedido 'estuda')
+    if sys.argv[1:2] == ['limpa-fila'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2]), ensure_ascii=False))
+    else: print('uso: estudo.py limpa-fila "o porquê"')
