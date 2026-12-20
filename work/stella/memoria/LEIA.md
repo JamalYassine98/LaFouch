@@ -591,3 +591,10 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - Quais fichas a Memória escolheu ERRADO sem ninguém reclamar (sem veredito, não há como saber pelos casos).
 - Como a memória se comporta para o CLIENTE (hoje só a conversa do dono passa pelo Intelecto).
 - O que o motor faz de fato com as regras que recebe (se as segue).
+
+### 9.25 · O estudo da folha (19/12 noite)
+A folha (`estudo.folha`) → a limpeza (`estudo.limpa`: o repetido sai) → encheu 100 (`estudo.CHEIA`; o motivo 'folha' de `cerebro/ciclo`) ou o dono
+tocou (o pedido `controle` da ponte) → o estado vira 'estudando' (`central/estuda.folha`, um lugar só) → o plantão liga o professor
+(`plantao.estudo_da_folha` → `escola/professor.py`, programa ao lado) → ele lê de uma vez e marca (`estudo.leu`) → a escola prova e põe na memória
+(`escola/entrada.entrada`). Pausar = para entre um passo e o outro; cancelar = para e a leitura que não entrou volta (`estudo.desle`). As
+orientações do dono: `professor.orientacoes` (stellaAprendizado/orientacoes — ninguém escreve ainda). Nunca rodado.

@@ -201,6 +201,7 @@ ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o
 # estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
 # diz o id; o andamento fica em resultados/<id>.json e .log
 ACOES_MAQUINA += ('estuda', 'para_estudos')
+ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'}
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
@@ -392,6 +393,12 @@ def atende(CX, doc, liga=None):
         if a == 'para_estudos': return json.dumps({'para_estudos': estuda.pede_parar(CX, 'dono (Central)')})
         estuda.valida(doc)   # pedido fora do combinado volta 'falhou' já aqui, com o motivo
         return json.dumps({'estudo': estuda.pede(CX, doc.get('dados') or {}, 'estudo-' + str(doc.get('_id', int(time.time()))))})
+    if a == 'controle':   # o estudo da FOLHA: o dono inicia, pausa, continua ou cancela (quem estuda é o plantão: estudo_da_folha)
+        import estuda; d = doc.get('dados') or {}
+        if d.get('que') != 'estudo' or d.get('faz') not in estuda.CONTROLE: raise ValueError('controle fora do combinado: %s %s' % (d.get('que'), d.get('faz')))
+        if d['faz'] == 'cancela':   # cancelar = parar e desfazer a leitura que ainda não entrou (pausar só para: continua de onde ficou)
+            sys.path.insert(0, casa.memoria()); import estudo; estudo.desle()
+        return json.dumps({'estudo': estuda.folha(CX, estuda.CONTROLE[d['faz']], 'dono')['estado']})
     raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 

@@ -158,13 +158,43 @@ def _catalogo(agora=None):
     return 'a bibliotecária está conferindo o índice'
 
 
+def _copia():
+    """a fila do estudo pela cópia desta máquina (não vai à nuvem a cada minuto)"""
+    import json
+    return [json.loads(l) for l in open(estudo._arq(), encoding='utf-8') if l.strip()]
+
+
+def tem_fila():
+    """há o que estudar? Sem cópia legível: deixa o estudo olhar."""
+    try: return any(x.get('estado') == 'fila' for x in _copia())
+    except (OSError, ValueError, AttributeError): return True
+
+
+def folha_cheia(agora=None):
+    """a folha ENCHEU? (estudo.CHEIA linhas esperando a leitura do professor). Sem cópia legível: não."""
+    try: return len(estudo.folha(_copia(), lidas=False)) >= estudo.CHEIA
+    except (OSError, ValueError, AttributeError): return False
+
+
+def _liga_folha(agora=None, CX=None):
+    """A FOLHA ENCHEU → O PROFESSOR LÊ (dono 19/12; o desenho: work/esbocos/colheita-fila-de-entrada). Só LIGA o estudo da folha (o mesmo
+    estado que o botão da Central muda: central/estuda.folha); quem estuda é o plantão (estudo_da_folha). O dono pausou ou cancelou: só ele
+    liga de novo."""
+    if not folha_cheia(): return None
+    CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
+    c = estuda.folha(CX)
+    if c.get('estado') == 'estudando' or (c.get('por') == 'dono' and c.get('estado') in ('pausado', 'parado')): return None
+    estuda.folha(CX, 'estudando', 'a folha encheu'); return 'a folha encheu (%d linhas): o professor vai ler' % estudo.CHEIA
+
+
 MOTIVOS = (('livros', _marca_livros, _livros),
            ('catálogo', _marca_catalogo, _catalogo),                                                       # as fichas mudaram: o catálogo lê só o que mudou                                                             # qualquer corpo
            ('colheita', lambda agora: _marca(casa.escola('intelecto', 'colheita'), '*', '*.jsonl'), lambda agora: estudo.junta_colheita(casa.escola('intelecto', 'colheita'))),
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
            ('mapa vivo', _marca_mapa, _mapa_vivo),                                                         # a versão do Teste mudou (ou um passeio terminou)
-           ('intelecto', _aulas, _estuda_intelecto))                                                           # juntou aulas da conversa: o Intelecto estuda
+           ('intelecto', _aulas, _estuda_intelecto),
+           ('folha', lambda agora: folha_cheia(), lambda agora: _liga_folha(agora)))                         # a folha encheu: o professor lê (o plantão estuda)                                                           # juntou aulas da conversa: o Intelecto estuda
 
 
 def motivos(agora=None, quais=None):
@@ -193,13 +223,6 @@ def conversa_guardada(pasta=None):
         except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
         if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)): estudo.grava(fila)
         return r
-
-
-def tem_fila():
-    """há o que estudar? — pela cópia desta máquina (não vai à nuvem a cada minuto). Sem cópia legível: deixa o estudo olhar."""
-    import json
-    try: return any(json.loads(l).get('estado') == 'fila' for l in open(estudo._arq(), encoding='utf-8') if l.strip())
-    except (OSError, ValueError, AttributeError): return True
 
 
 _DISSE = [None]                       # o último motivo de NÃO estudar que foi ao registro (só vai de novo quando muda)

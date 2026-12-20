@@ -473,6 +473,40 @@ def estudo_sozinho(log=print, passo=None, cada=60):
     return CICLO['linha']
 
 
+FOLHA = globals().get('FOLHA') or {'proc': None}   # o estudo da folha que ESTE plantão ligou (o código recarregado não o perde)
+
+
+def _vivo(pid):
+    try: os.kill(int(pid), 0); return True
+    except (OSError, ValueError, TypeError): return False
+
+
+def _liga_professor():
+    """o professor num programa AO LADO (escola/professor.py): a prova da escola troca a memória pela de ENSAIO enquanto dura
+    (escola/entrada.na) — dentro do plantão, a conversa leria o ensaio."""
+    return subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT)
+
+
+def estudo_da_folha(log=print, liga=_liga_professor):
+    """O ESTUDO DA FOLHA (dono 19/12): ligado — pelo dono nos Controles da Stella ou porque a folha encheu (E.folha) —, o PROFESSOR lê a
+    folha e a ESCOLA prova (escola/professor.py), um de cada vez. Pausado ou cancelado, o próprio professor para entre um passo e o outro
+    (ele lê o mesmo estado; o que já leu está marcado na folha: continuar segue dali). Terminou: o estado volta a 'parado', com como acabou.
+    liga = a prova troca."""
+    p = FOLHA['proc']; c = E.folha(CX)
+    if p is not None:
+        if p.poll() is None: return None
+        FOLHA['proc'] = None; E.conta_o_fim()
+        try: fim = open(os.path.join(CX, 'estudo-da-folha.log'), encoding='utf-8').read().strip().split('\n')[-1][:600]
+        except OSError: fim = ''
+        log('o estudo da folha acabou (saiu %s): %s' % (p.returncode, fim))
+        if c.get('estado') == 'estudando': E.folha(CX, 'parado', 'a escola', resumo=fim)   # acabou sozinho (pausado ou cancelado, o estado é o que o dono pôs)
+        return None
+    if c.get('estado') != 'estudando' or _vivo(c.get('pid')): return None   # desligado — ou um professor de antes de o plantão religar ainda trabalha
+    E.conta_o_comeco('estuda', 'A folha: o professor lê e a escola prova', 'aula')
+    FOLHA['proc'] = liga(); E.folha(CX, 'estudando', c.get('por'), pid=FOLHA['proc'].pid)
+    log('o estudo da folha começou (%s)' % (c.get('por') or '?')); return FOLHA['proc']
+
+
 def por_motivo(log=print, motivos=None):
     """a cada batida: o que do cérebro roda por MOTIVO (cerebro/ciclo.motivos — um livro mudou, há caso novo), numa linha ao lado; uma de
     cada vez. motivos = a prova troca."""
@@ -612,4 +646,6 @@ if __name__ == '__main__':
         except Exception as e: print('o cérebro por motivo (segue):', e, flush=True)
         try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
+        try: estudo_da_folha(lambda t: print(t, flush=True))   # a folha: ligada pelo dono (Controles da Stella) ou porque encheu
+        except Exception as e: print('o estudo da folha (segue):', e, flush=True)
         time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)

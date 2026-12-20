@@ -468,3 +468,12 @@ O desenho é o mesmo (`fluxograma.mmd` / `.png`; o de antes está em `work/obsol
   confundiu um pouco, eu me referia este fio"):** saiu SÓ o fio do dono direto à memória. O resto do desenho ficou como estava (o dono conversa
   com a Stella e toca o botão; as orientações vão ao professor). Na 1ª tentativa eu tinha mudado mais do que ele pediu (liguei o dono e a Stella
   ao carimbo e mexi em duas caixas): desfeito. É o DESENHO: no código de hoje o que ele ensina ainda entra na hora.
+- **O ESTUDO DA FOLHA MONTADO NO PC (19/12 noite; dono: "analize o código e implemente de acordo com o fluxograma… sem testes de simulação, vou testar
+  quando você terminar"):** a limpeza (`memoria/estudo.limpa`: o repetido sai) · encheu 100 (`estudo.CHEIA`, o motivo 'folha' em `cerebro/ciclo`) ·
+  o professor (`escola/professor.py`: o Claude do plano lê a folha de uma vez e marca com `estudo.leu`; depois `escola/entrada.entrada`) · quem liga
+  (`central/plantao.estudo_da_folha`, um programa ao lado) · o estado, um lugar só (`central/estuda.folha`: estudando · pausado · parado) · o pedido
+  `controle` {que: 'estudo', faz: inicia · pausa · continua · cancela} na ponte (`ponte_stella.atende`). Cancelar = parar e desfazer a leitura que
+  ainda não entrou (`estudo.desle`); pausar só para. NADA foi rodado (só compila e importa). **Falta:** a regra da nuvem para `controle` (COFRE) e a
+  tela do app; quem escreve as orientações (a Stella na conversa); a prova de frase e de dúvida respondida (ficam na folha, lidas, sem caminho); tirar
+  as entradas diretas (a colheita, os livros, a dúvida respondida na conversa) — só depois de a prova de frase existir, senão a conversa para de
+  aprender; parar o spam.

@@ -230,6 +230,21 @@ def pede(CX, dados, pid=None):
     return pid
 
 
+CONTROLE = {'inicia': 'estudando', 'continua': 'estudando', 'pausa': 'pausado', 'cancela': 'parado'}   # o que o dono toca nos Controles da Stella → o estado do estudo da folha
+
+
+def folha(CX, estado=None, por=None, **mais):
+    """O ESTUDO DA FOLHA, LIGADO OU NÃO (<caixa>/estudo-da-folha.json): {'estado': 'estudando' | 'pausado' | 'parado', 'por': 'dono' | 'a folha
+    encheu' | 'a escola' (terminou), 'em', 'pid' (o professor rodando), 'resumo'}. Sem estado = só lê. Um lugar só: o botão da Central (ponte_stella.atende 'controle'), a folha
+    cheia (cerebro/ciclo._liga_folha) e quem estuda (plantao.estudo_da_folha)."""
+    arq = os.path.join(CX, 'estudo-da-folha.json')
+    if estado is None:
+        try: return json.load(open(arq, encoding='utf-8'))
+        except (OSError, ValueError): return {'estado': 'parado'}
+    sys.path.append(casa.central()); import saude
+    c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c); return c
+
+
 def arruma(CX, pasta=COPIAS):
     """o plantão ligou de novo: um estudo que ficou 'rodando' de antes não tem mais quem o acompanhe — para o processo que sobrou
     (a placa fica livre) e marca o estado com o motivo. Nada se apaga."""

@@ -9,7 +9,7 @@ flowchart TD
   classDef novo fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
   classDef sai fill:#2e1414,stroke:#ff5c5c,color:#f4f1e8,stroke-dasharray:3 3
 
-  LEG["<b>COMO LER</b> (ajustado ao código de 19/12 à noite)<br/>verde = existe e funciona<br/>azul = existe, mas nada o chama sozinho<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
+  LEG["<b>COMO LER</b> (ajustado ao código de 19/12 à noite, com o estudo da folha montado)<br/>verde = existe e funciona<br/>azul = montado, ainda nunca visto funcionando<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
 
   D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
   ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/><i>hoje: a ficha dela e o livro estão no papel</i>"]:::novo
@@ -23,10 +23,10 @@ flowchart TD
 
   F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo<br/><i>hoje: só o Estuda escreve nela — 0 linhas</i>"]]:::folha
 
-  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai · spam para<br/>fato inventado não entra"]:::falta
-  N{"<b>encheu?</b><br/>100 linhas"}:::falta
-  BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>falta: as regras da nuvem e o lado do PC</i>"]:::novo
-  P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/><i>hoje: a leitura existe, ninguém a chama</i>"]:::parado
+  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::parado
+  N{"<b>encheu?</b><br/>100 linhas<br/><i>montado 19/12</i>"}:::parado
+  BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>o lado do PC: montado 19/12</i><br/><i>falta: a regra da nuvem e a tela do app</i>"]:::novo
+  P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/><i>montado 19/12: o plantão o liga</i>"]:::parado
 
   subgraph ESC["A ESCOLA — UMA SÓ"]
     direction TB
@@ -46,7 +46,7 @@ flowchart TD
   U1["<b>A CONVERSA</b><br/>o Intelecto, um só: lê sabendo quem fala,<br/>duvida sozinho e monta com palavras"]:::feito
 
   D -.->|"conversa"| ST
-  ST -.->|"as orientações<br/>(falta o lugar onde<br/>o professor as lê)"| P
+  ST -.->|"as orientações<br/>(o lugar existe, vazio:<br/>falta ela escrever nele)"| P
   S --> K
   E --> K
   C -.-> K

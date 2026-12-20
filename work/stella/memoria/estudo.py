@@ -310,6 +310,39 @@ def leu(ids, serve=True, guarda=None):
     muda(marca); return n[0]
 
 
+CHEIA = 100   # A FOLHA ENCHEU (dono 19/12: "você prepara a escola, e espera a folha encher 100"): com estas linhas esperando a leitura, o professor lê tudo de uma vez
+
+
+def limpa():
+    """A LIMPEZA AUTOMÁTICA DA FOLHA, antes de o professor ler: O REPETIDO SAI — duas linhas que ainda esperam a leitura, do mesmo tipo e da
+    mesma área, dizendo a mesma coisa: fica a primeira; a outra sai da folha ('recusada': fica guardada, não entra). O fato inventado já
+    não chega aqui: quem escreve na folha o barra ao escrever (faz: o trecho tem de estar nas fontes · faz_frase: aprende.cortesia).
+    → quantas saíram"""
+    n = [0]
+    def diz(v): return v.get('texto') if v.get('tipo') == 'regra' else '%s = %s' % (v.get('jeito'), v.get('certa')) if v.get('tipo') == 'gaveta' else None
+    def tira(F):
+        n[0] = 0; vistas = []
+        for x in folha(F, lidas=False):
+            k, d = (x['novo'].get('tipo'), x.get('area')), diz(x['novo'])
+            if not d: continue
+            if any(k == k2 and (d == d2 or (k[0] == 'regra' and mesma_coisa(d, d2))) for k2, d2 in vistas):
+                x['estado'] = 'recusada'; x['onde_parou'] = 'a limpeza da folha: repetida'; n[0] += 1
+            else: vistas.append((k, d))
+        return F if n[0] else None
+    muda(tira); return n[0]
+
+
+def desle():
+    """O DONO CANCELOU o estudo da folha (os Controles da Stella): o que o professor já leu e ainda NÃO entrou volta a esperar a leitura (a
+    marca 'lido' e o lugar que ele decidiu saem). O que já entrou na memória fica: passou na prova. → quantas voltaram"""
+    n = [0]
+    def volta(F):
+        n[0] = 0
+        for x in folha(F, lidas=True): x['novo'] = {k: v for k, v in x['novo'].items() if k not in ('lido', 'guarda')}; n[0] += 1
+        return F if n[0] else None
+    muda(volta); return n[0]
+
+
 def entra(item, estado='provada'):
     """O QUE ESPERAVA NA FOLHA (item['novo']: uma regra, uma frase ou uma dúvida respondida) ENTRA NA MEMÓRIA — a que estiver valendo (a de
     verdade, ou a de ENSAIO da escola). Quem diz ONDE e COMO é a BIBLIOTECÁRIA DA STELLA (memoria/bibliotecaria.py, 19/12), pelas 4 regras do
