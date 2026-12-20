@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o registro diz QUEM respondeu (a Stella ou o Argus)",
- "arquivos": [
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797785043.527004,
+   "r": "o registro do PC passa a dizer quem respondeu (Stella ou Argus)"
+  },
   {
    "t": 1797784020.1999667,
    "r": "a Stella pelo circuito dela (atende quem=, o caderno dela, v749) — nada rodado; o dono testa"
@@ -40,10 +42,6 @@
   {
    "t": 1797731991.7520366,
    "r": "as 2 regras dos Controles publicadas na nuvem de TESTE (autorizado pelo dono); os 106 itens do Estuda saíram da fila (cópia no PC); falta o dono tocar Vozes no celular"
-  },
-  {
-   "t": 1797730982.967894,
-   "r": "v746 (os Controles da Stella) enviada ao Teste; o PC conta o estado e liga/desliga as vozes — nada rodado; faltam 2 regras da nuvem (COFRE)"
   }
  ],
  "leu": 1797785031.5426524,
@@ -74,6 +72,6 @@
    7,
    0
   ],
-  "em": 1797785038.9295354
+  "em": 1797785043.5949476
  }
 }
