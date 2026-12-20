@@ -1,11 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "a imagem na conversa vale para quem a cabeça responde (o Argus também), num lugar só",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797789596.7832732,
+   "r": "a imagem na conversa vale para o Argus também (um lugar só) — só compila"
+  },
   {
    "t": 1797788779.4954166,
    "r": "a trava da conferência só conta olho de verdade (a web por leitor de páginas não voltava como erro)"
@@ -41,23 +42,19 @@
   {
    "t": 1797786036.5359979,
    "r": "parte B pedaço 1 no main (o ofício da Stella + a ficha que sobe); o rascunho da 1ª ficha dela espera o dono"
-  },
-  {
-   "t": 1797785627.1048384,
-   "r": "guardado o que o dono decidiu sobre os poderes; próximo: a parte B (a aula)"
   }
  ],
  "leu": 1797789574.1125934,
  "bateria": {
-  "C": 759460,
+  "C": 761501,
   "B": 138762,
   "P": 205881,
   "R": 560134,
-  "G": 7211724,
-  "E": 27679,
+  "G": 7267286,
+  "E": 27781,
   "N": 20.2,
   "F": 5,
-  "passos": 503,
+  "passos": 505,
   "renascer": false,
   "motivo": null,
   "tarefas": [
@@ -83,8 +80,9 @@
    4,
    1,
    13,
-   0
+   0,
+   2
   ],
-  "em": 1797789587.0707705
+  "em": 1797789596.8592587
  }
 }
