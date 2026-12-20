@@ -894,28 +894,58 @@ def aula_da_fala(txt, pid, CX):
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
 
-def imagem_da_fala(txt, pid, CX, ff, log=print):
-    """A IMAGEM QUE A STELLA MANDA NA CONVERSA (parte D, 20/12): a fala da cabeça traz IMAGEM{o caminho do arquivo na pasta da sessão}
-    (trabalho._pedidos_txt) → (a fala sem a marca, o endereço na nuvem — stellaFotos/r-<pedido>.jpg — ou None). O arquivo tem de estar DENTRO
-    da pasta da sessão (nunca fora dela); vira JPEG de até 1.600 px (o ffmpeg que a ponte já usa) e sobe com o crachá do Argus. Não deu = a
-    fala vai sem imagem, dizendo que não deu."""
-    m = re.search(r'IMAGEM\s*\{\s*([^{}\n]{1,300}?)\s*\}', txt or '')
+# A ENTREGA ÚNICA NA CONVERSA (aprovado 20/12, work/esbocos/entrega-na-conversa; dono: "o sistema consegue me enviar vídeo de animações e
+# todas as coisas [que] você consegue preparar aqui?" — a cabeça já FAZIA o vídeo, o PDF, a planilha; a conversa é que só carregava texto e foto).
+# O que a cabeça pode mandar: o tipo que o app mostra → as extensões que entram, a extensão que sobe, o tipo do conteúdo e o tamanho máximo.
+ENTREGA = {'imagem': (('.jpg', '.jpeg', '.png', '.webp'), 'jpg', 'image/jpeg', 1600 * 1024),
+           'video': (('.mp4', '.webm', '.mov', '.mkv', '.gif'), 'mp4', 'video/mp4', 25 * 1024 * 1024),
+           'doc': (('.pdf', '.docx', '.xlsx', '.csv', '.pptx', '.txt', '.md', '.html', '.zip'), None, None, 20 * 1024 * 1024)}
+DOC_TIPO = {'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'csv': 'text/csv', 'pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'txt': 'text/plain; charset=utf-8', 'md': 'text/markdown; charset=utf-8',
+            'html': 'text/html; charset=utf-8', 'zip': 'application/zip'}
+
+
+def arquivo_da_fala(txt, pid, CX, ff, log=print):
+    """O ARQUIVO QUE A CABEÇA MANDA NA CONVERSA: a fala traz ARQUIVO{o caminho do arquivo na pasta da sessão} (a regra geral: trabalho.
+    instrucao) → (a fala sem a marca, {cam, tipo, nome, tam, seg} — o endereço na nuvem, stellaFotos/r-<pedido>.<ext>, e o que o app precisa
+    para mostrar — ou None). O arquivo tem de estar DENTRO da pasta da sessão (nunca fora dela) e ser de um tipo da lista (ENTREGA: nunca um
+    programa). A IMAGEM vira JPEG de até 1.600 px; o VÍDEO, MP4 que o celular toca, até 720 de altura (o ffmpeg que a ponte já usa); o
+    documento vai como está. Sobe com o crachá do Argus; a nuvem só deixa CRIAR (não troca nem apaga). Não deu = a fala vai sem o arquivo,
+    dizendo que não deu."""
+    m = re.search(r'ARQUIVO\s*\{\s*([^{}\n]{1,300}?)\s*\}', txt or '')
     if not m: return txt, None
     fala = (txt[:m.start()] + txt[m.end():]).strip()
     try:
         import trabalho
         base = os.path.realpath(os.path.join(trabalho.SESSOES, 'argus')); arq = os.path.realpath(os.path.join(base, m.group(1).strip().strip('"\'')))
-        if not arq.startswith(base + os.sep) or not os.path.isfile(arq) or not arq.lower().endswith(('.jpg', '.jpeg', '.png')): raise ValueError('o arquivo da imagem não está na pasta da sessão')
-        pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); jpg = os.path.join(pasta, 'r-%s.jpg' % pid)
-        subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1600,iw)':-2", '-q:v', '4', jpg], check=True, timeout=120)
-        if os.path.getsize(jpg) > 1600 * 1024: subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq, '-vf', "scale='min(1100,iw)':-2", '-q:v', '8', jpg], check=True, timeout=120)
-        cam = 'stellaFotos/r-%s.jpg' % pid
-        if os.path.exists(jpg + '.subiu'): return fala or 'Aqui está, senhor.', cam   # já subiu (a resposta é que não foi, e a volta tenta de novo): a nuvem não deixa trocar a imagem
-        _http('POST', 'https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')), tok=cracha('argus'), cab={'Content-Type': 'image/jpeg'}, cru=open(jpg, 'rb').read())
-        open(jpg + '.subiu', 'w').close()
-        return fala or 'Aqui está, senhor.', cam
+        e0 = os.path.splitext(arq)[1].lower(); tipo = next((k for k, v in ENTREGA.items() if e0 in v[0]), None)
+        if not arq.startswith(base + os.sep) or not os.path.isfile(arq) or not tipo: raise ValueError('o arquivo não está na pasta da sessão ou não é de um tipo que a conversa entrega')
+        _, ext, conteudo, teto = ENTREGA[tipo]; ext = ext or e0[1:]; conteudo = conteudo or DOC_TIPO[ext]
+        pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); pronto = os.path.join(pasta, 'r-%s.%s' % (pid, ext)); seg = 0
+        roda = lambda *a: subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq] + list(a) + [pronto], check=True, timeout=600)
+        if not os.path.exists(pronto + '.subiu'):
+            if tipo == 'imagem':
+                roda('-vf', "scale='min(1600,iw)':-2", '-q:v', '4')
+                if os.path.getsize(pronto) > teto: roda('-vf', "scale='min(1100,iw)':-2", '-q:v', '8')
+            elif tipo == 'video':
+                mp4 = lambda alt, crf: roda('-vf', "scale=-2:'min(%d,ih)'" % alt, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', str(crf), '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart')
+                mp4(720, 26)
+                if os.path.getsize(pronto) > teto: mp4(480, 32)
+            else: shutil.copyfile(arq, pronto)
+        if os.path.getsize(pronto) > teto: raise ValueError('o arquivo passa do tamanho que a conversa entrega (%d MB)' % (teto // (1024 * 1024)))
+        if tipo == 'video':   # a duração (o cartão a mostra): o próprio ffmpeg a diz ao ler o arquivo
+            d = re.search(r'Duration: (\d+):(\d+):(\d+)', subprocess.run([ff, '-i', pronto], capture_output=True, text=True, timeout=60).stderr or '')
+            seg = int(d.group(1)) * 3600 + int(d.group(2)) * 60 + int(d.group(3)) if d else 0
+        cam = 'stellaFotos/r-%s.%s' % (pid, ext); nome = os.path.splitext(os.path.basename(arq))[0][:70] + '.' + ext
+        A = {'cam': cam, 'tipo': tipo, 'nome': nome, 'tam': os.path.getsize(pronto), 'seg': seg}
+        if not os.path.exists(pronto + '.subiu'):   # (já subiu = a resposta é que não foi, e a volta tenta de novo: a nuvem não deixa trocar o arquivo)
+            q = urllib.request.Request('https://firebasestorage.googleapis.com/v0/b/%s/o?uploadType=media&name=%s' % (BALDE, urllib.parse.quote(cam, safe='')), data=open(pronto, 'rb').read(), method='POST',
+                                       headers={'Content-Type': conteudo, 'Authorization': 'Bearer ' + cracha('argus')})
+            urllib.request.urlopen(q, timeout=600).read()   # (o envio de um vídeo leva mais que o minuto das outras chamadas)
+            open(pronto + '.subiu', 'w').close()
+        return fala or 'Aqui está, senhor.', A
     except Exception as e:
-        log('a imagem da Stella (segue sem ela): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar a imagem, senhor.)').strip(), None
+        log('o arquivo da conversa (segue sem ele): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar o arquivo, senhor.)').strip(), None
 
 
 def aprova_aula(CX, pid):
@@ -985,9 +1015,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                     while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
                         (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
             except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
-        if 'texto' in res and R:   # A IMAGEM QUE A CABEÇA MANDOU sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
-            res['texto'], foto_ = imagem_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
-            if foto_: res['foto'] = foto_
+        if 'texto' in res and R:   # O ARQUIVO QUE A CABEÇA MANDOU (a imagem, o vídeo, o documento) sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
+            res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
+            if arq_: res['arquivo'] = arq_
         if c.get('fala') and 'texto' in res:   # o que a cabeça disse fica no caderno de QUEM respondeu (a Stella ou o robô), no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora) — é dali que sai o fio da conversa
             try: s_ = c['fala']; vigia._memoria(CX).lembra(s_['quem'], s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a resposta da cabeça no caderno (segue): %s' % str(e)[:160])
