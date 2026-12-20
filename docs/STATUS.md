@@ -367,6 +367,7 @@
 - para **COFRE**: OS CONTROLES DA STELLA (aprovado pelo dono 19/12; work/esbocos/stella-controles/ESBOCO.md, seção 'APROVADO'): o app vai precisar mandar ordens novas em stellaPe
 - para **COFRE**: OS CONTROLES DA STELLA, complemento: além da ação nova em stellaPedidos (recado anterior), a tela precisa LER o estado dos controles ao vivo, e o database.teste
 - para **COFRE**: O lado do PC do botão da Central está no main: a ponte atende a acao 'controle' com dados {que: 'estudo', faz: 'inicia'|'pausa'|'continua'|'cancela'}. Falta só 
+- para **COFRE**: CONTROLES DA STELLA (v746 no Teste, PC no main) — faltam 2 regras na nuvem de TESTE: (1) firestore.teste.rules: 'controle' em acoes(), com dadosOk: dados = {que
 - para **ESBOCO**: TRACO (dono 16/12 18:54: 'Sim'): vou pôr no laço da aula() do work/stella/escola/treina.py DUAS chamadas que contam a aula ao app ao vivo (antes de perguntar e 
 - para **ESBOCO**: TRACO (dono 16/12 19:15–19:20: 'instala todo ele… comece aqui mesmo' — o Intelecto MAIOR inteiro no lugar do menor; plano: work/esbocos/intelecto-maior-no-cereb
 - para **ESBOCO**: TRACO (dono 16/12 19:50–19:55: 'o gerador de voz PODE usar RAM e processador, eu não ligo… é uma só vez' · 'Sim'): a voz do estúdio (chatterbox-mtl, cerebro/voz
