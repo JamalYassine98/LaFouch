@@ -1,7 +1,7 @@
 {
- "nome": "5.86.59",
+ "nome": "5.86.60",
  "notas": [
-  "Conversa: acabou o \"chame pelo nome no começo\" para os robôs e a Stella — fale do seu jeito (\"Bom dia Stella\", \"obrigado, Argus\", \"bom dia a todos\") e ela entende com quem você fala."
+  "Conversa: o nome de um olho no começo da frase (\"APP, …\", \"Esboço, …\") já não é comando — peça do seu jeito e quem lê chama o olho certo. Com a mesa aberta, e o \"vem na minha tela\", continuam."
  ],
- "build": 755
+ "build": 756
 }

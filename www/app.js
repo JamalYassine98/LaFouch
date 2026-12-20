@@ -50,8 +50,9 @@
   // intelecto é mais que suficiente para entender com quem eu estou falando"): o app só ENTREGA a frase, com quem estava falando na tela
   // (chatDe: é dele o "pensando…") — para quem ela é, quem diz é o Intelecto, no PC, na leitura que ele já faz (work/stella: aprende.
   // pela_mesa); o balão passa a quem responder. O único gesto que escolhe é ARRASTAR uma fala para responder: só o dono dela responde.
-  //   "APP, …" / "Esboço, …" (sessão) → a sessão (a regra da Mesa das sessões, CLAUDE.md 1d): com a mesa aberta, a mensagem vai à sala e
-  //                                     ela responde ao vivo; com a mesa fechada, o pedido ao olho–PC dela (chatSessaoPC).
+  // A MESA (a Reunião): com ela aberta, o nome de quem está na sala ("Claudinho, …", um olho) manda a mensagem à SALA e ele responde ao
+  // vivo; "<nome>, vem na minha tela" é a porta da mesa (chatPedeTela). Com a mesa FECHADA o nome de um olho não é comando (v756: saiu o
+  // pedido ao olho–PC pelo nome): é conversa, e quem lê a frase chama o olho certo.
   // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
   var CHAT = null, CHAT_DESDE = Date.now(), CHAT_VIU = {}, CHAT_TELA = null;
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
@@ -89,10 +90,11 @@
     // QUEM ESTAVA FALANDO com ele HOJE (a conversa de hoje — o mesmo "Hoje" da lista, cvDia) — inclusive quem ainda está pensando (mandou
     // outra mensagem em seguida: é com o mesmo); ninguém falou hoje = a Stella (chatDe). É só de quem nasce o "pensando…": o PC lê a frase
     // uma vez e diz quem responde (a quem o dono fala, o dono do assunto, ou este mesmo)
-    var u = chatLista().filter(function (m) { return m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop();
+    var u = chatFalando();
     if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
     return { robos: [chatDe(u)], sessoes: [] };
   }
+  function chatFalando() { return chatLista().filter(function (m) { return m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }
   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
     var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
@@ -167,10 +169,9 @@
       responde: !rep, foto: !rep,   // arrastar a fala de alguém = responder a ele (07/12 04:16); o ícone da foto na caixa (proposta 13/12)   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
       envia: rep ? function () {} : chatEnvia });
     if (S.view !== 'mesa' && typeof msFala === 'function') msFala(null);
-    // FECHAR O APP NÃO PERDE A RESPOSTA (dono 14/12 15:31): cada fala guarda o pedido dela — a do PC (m.pc) e a do robô (m.pedido) — e a
-    // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatAcompanha · chatOuveRobo · chatAulaEspera — as três pela espera única, pedidoEspera)
+    // FECHAR O APP NÃO PERDE A RESPOSTA (dono 14/12 15:31): cada fala guarda o pedido dela (m.pedido) — e a
+    // conversa volta a olhar a nuvem quando o app abre, pelo MESMO caminho de quando a mensagem foi enviada (chatOuveRobo · chatAulaEspera — as duas pela espera única, pedidoEspera)
     if (!rep) (S.chat || []).forEach(function (m) {
-      if (m.pc) chatAcompanha(m.pc);
       if (m.aula && m.aula.pedido) chatAulaEspera(m.aula);
       if (m.pedido && m.pensando && m.de !== 'dono') chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === m.pedido; })[0] || {});
     });
@@ -228,7 +229,7 @@
         .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
     }
     if (fora.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = eu || chatPedeTela(fora, t);   // "Esboço, vem na minha tela"
-    else if (fora.length) eu = eu || chatSessaoPC(fora, t, foto);   // fora da sala: o pedido ao olho–PC de cada sessão (P4)
+    else if (fora.length && !aMesa.length) d = { robos: [chatDe(chatFalando())], sessoes: [] };   // o nome de quem NÃO está na sala não é comando (v756): é conversa — quem lê a frase chama o olho certo
     if (cit && eu && eu !== true && !eu.responde) eu.responde = cit;
     // A FOTO (esboço 13/12): na conversa, a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
     if (foto) { var alvo = eu && eu !== true ? eu : null; if (alvo) alvo.foto = chatMini(foto); }
@@ -249,53 +250,10 @@
     }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });
     return eu;
   }
-  // A SESSÃO FORA DA MESA (aprovado 08/12, P4): a mensagem vai ao Argus (o mesmo pedido de conversa); a ponte do PC vê que é para uma
-  // sessão e abre o olho–PC dela (o Claude Code do plano, central/trabalho.py). Aqui, uma fala por sessão: "pensando…" → o PC pegou
-  // ("a OBRA está trabalhando nisso") → o resumo de cada uma (e "esperando a OBRA conferir" quando mexeu em código: só entra no projeto
-  // quando a sessão confere). PC desligado = diz isso e continua esperando (a mensagem fica com ela). Fechar o app não perde: a fala
-  // guarda o pedido (m.pc) e a conversa volta a olhar quando o app abre.
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
   // começa quando o envio acaba — com foto ele leva segundos (a foto sobe antes do pedido), e a conversa aberta de novo nesse meio
   // perguntava pelo pedido que ainda não existia (404) e dizia "não chegou à nuvem" de uma mensagem que chegou.
   var CHAT_INDO = {};
-  function chatSessaoPC(ses, t, foto) {
-    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
-    var falas = ses.filter(Boolean).map(function (x) { return { de: 'claude', sessao: x, texto: '', pensando: 1 }; });
-    L.push(eu);
-    if (!falas.length) { delete eu.indo; L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
-    falas.forEach(function (f) { L.push(f); });
-    chatPede(t, 'sala', foto).then(function (id) {
-      delete eu.indo;
-      if (!id) { falas.forEach(function (f) { delete f.pensando; f.erro = 1; f.em = new Date().toISOString(); f.texto = 'Não consegui mandar agora: entre na nuvem em Ajustes.'; }); saveSoon(); return chatDesenha(); }
-      falas.forEach(function (f) { f.pc = id; }); saveSoon(); chatDesenha(); chatAcompanha(id);
-    });
-    return eu;
-  }
-  function chatAcompanha(id) {   // o pedido às sessões até a resposta do PC — pela espera única (pedidoEspera): o estado manda, sem relógio
-    var minhas = function () { return (S.chat || []).filter(function (m) { return m.pc === id; }); };
-    var diz = function (txt, fim, erro) {
-      minhas().forEach(function (m) { if (m.texto === txt && !fim) return; delete m.pensando; m.texto = txt; m.em = new Date().toISOString(); if (fim) { delete m.pc; delete m.aguarda; } else m.aguarda = 1; if (erro) m.erro = 1; });
-      saveSoon(); chatDesenha();
-    };
-    pedidoEspera(id, function (p) {
-      var M = minhas(), f = p.f; if (!M.length) return pedidoSolta(id);
-      var quem = M.map(function (m) { return m.sessao; }).join(' e ');
-      if (p.est === 'sumiu') return diz('A mensagem não chegou à nuvem (o app fechou enquanto enviava). Mande de novo, senhor.', true, true);
-      if (p.est === 'feito') {
-        var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
-        var F = {}; (r.falas || []).forEach(function (x) { F[x.sessao] = x.texto; });
-        M.forEach(function (m) { delete m.pensando; delete m.aguarda; delete m.pc; m.em = new Date().toISOString(); m.texto = F[m.sessao] || r.texto || 'Pronto, senhor.'; });
-        saveSoon(); return chatDesenha();
-      }
-      if (p.est === 'falhou') return diz(quem + ' não conseguiu agora, senhor.', true, true);
-      // O AVISO DIZ O QUE ESTÁ ACONTECENDO (dono 15/12 03:13): o passo de verdade é o que a ponte escreve no pedido (andamento, só quando virou
-      // trabalho de uma sessão); sem ele, quem foi chamado continua "pensando…". O PC DESLIGADO é a PRESENÇA quem diz, na hora (20/12) — a
-      // mensagem fica guardada e a espera continua: o sinal chega quando ele ligar
-      var pa = (f.andamento || {}).stringValue || '';
-      if (p.est === 'recebido' && pa) diz(pa);
-      else if (p.est === 'novo' && p.pc === false) diz('O PC está desligado agora, senhor: a mensagem fica comigo e leio quando ele ligar.');
-    });
-  }
   // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app lê quando o sinal avisa:
   // chatOuveRobo). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
   function chatRobo(para, t, jaDisse, cit, foto) {   // jaDisse = a sua mensagem já está na conversa (foi à sala); cit = a citação
@@ -313,8 +271,8 @@
     });
   }
   // A ESPERA DE UM PEDIDO AO PC — UMA SÓ, POR LÓGICA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12:
-  // "todas as 3 têm um defeito grave… é por tempo e não por lógica"): a conversa com um robô (chatOuveRobo), o pedido às sessões
-  // (chatAcompanha) e o Aprovar aula (chatAulaEspera) esperam por AQUI. O app lê o pedido UMA vez ao começar e depois SÓ quando algo
+  // "todas as 3 têm um defeito grave… é por tempo e não por lógica"): a conversa com um robô (chatOuveRobo) e o Aprovar aula
+  // (chatAulaEspera) esperam por AQUI. O app lê o pedido UMA vez ao começar e depois SÓ quando algo
   // acontece — o SINAL chegou (quem atende marca conversas/<robô> no canal ao vivo a cada mudança de qualquer pedido: pegou, o passo,
   // escrevendo, respondeu), o app voltou à frente ou a internet voltou. Não há prazo: acaba pelo ESTADO (feito · falhou · sumiu = o pedido
   // não existe na nuvem). O PC ligado ou não é a PRESENÇA quem diz (presenca/argus/pc, ao vivo). As duas escutas são as da casa (vivoAbre,
@@ -3273,9 +3231,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 755;
+  var APP_BUILD = 756;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.59'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.60'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
