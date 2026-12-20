@@ -1,10 +1,12 @@
 {
  "nome": "TRACO",
- "agora": "o que a memória não sabe responder ao dono sobe à cabeça também para o Argus (esboço G, dono: Sim)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797791230.031605,
+   "r": "no chat, o que a memória não sabe sobe à cabeça também para o Argus (ponte_stella: sobe + fica_na_escada). Conferência de duplicadas/mortas feita: 1 achado no app (espera do pedido escrita 3x). Só compilado — o dono testa"
+  },
   {
    "t": 1797790915.3102608,
    "r": "esboço G (stella-fala/ESBOCO.md): o que a memória não sabe sobe à cabeça também para o Argus — esperando o dono"
@@ -40,29 +42,26 @@
   {
    "t": 1797786978.4993052,
    "r": "as 2 fichas da web entraram pela colheita; a cabeça recebe o fuso do celular do dono"
-  },
-  {
-   "t": 1797786828.8251827,
-   "r": "parte C no main (a web liberada para a cabeça, com a regra da página); as 2 fichas da web esperam o dono"
   }
  ],
  "leu": 1797790873.3221304,
  "bateria": {
-  "C": 174089,
+  "C": 181202,
   "B": 138371,
   "P": 138371,
   "R": 276742,
-  "G": 31637,
-  "E": 1786,
-  "N": 155.0,
-  "F": 2,
-  "passos": 40,
+  "G": 50236,
+  "E": 2142,
+  "N": 129.2,
+  "F": 4,
+  "passos": 49,
   "renascer": false,
   "motivo": null,
   "tarefas": [
    3,
-   0
+   0,
+   8
   ],
-  "em": 1797791184.2617927
+  "em": 1797791230.045493
  }
 }
