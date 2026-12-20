@@ -19,6 +19,7 @@
 
 | Sessão | Agora | Arquivos marcados |
 |---|---|---|
+| TRACO | o estudo da folha no PC (limpeza, encheu 100, o professor lê, o controle iniciar/pausar/cancelar) | work/stella/memoria/estudo.py, work/stella/escola/professor.py, work/stella/cerebro/ciclo.py, work/stella/central/plantao.py, work/stella/central/estuda.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 

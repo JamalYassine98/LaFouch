@@ -1,7 +1,14 @@
 {
  "nome": "TRACO",
- "agora": "",
- "arquivos": [],
+ "agora": "o estudo da folha no PC (limpeza, encheu 100, o professor lê, o controle iniciar/pausar/cancelar)",
+ "arquivos": [
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/professor.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/central/plantao.py",
+  "work/stella/central/estuda.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797726260.2116308,
@@ -44,44 +51,20 @@
    "r": "esboço stella-fala: a ficha da Stella e as respostas do dono (só documentos)"
   }
  ],
- "leu": 1797726244.4282389,
+ "leu": 1797728771.3290424,
  "bateria": {
-  "C": 783483,
-  "B": 136346,
-  "P": 204174,
-  "R": 1189006,
-  "G": 7469588,
-  "E": 28965,
-  "N": 41.0,
-  "F": 7,
-  "passos": 590,
+  "C": 205881,
+  "B": 138762,
+  "P": 205881,
+  "R": 560134,
+  "G": 0,
+  "E": 0,
+  "N": null,
+  "F": null,
+  "passos": 19,
   "renascer": false,
   "motivo": null,
-  "tarefas": [
-   7,
-   13,
-   8,
-   8,
-   8,
-   5,
-   0,
-   4,
-   13,
-   8,
-   27,
-   6,
-   0,
-   0,
-   17,
-   4,
-   8,
-   0,
-   8,
-   3,
-   8,
-   4,
-   2
-  ],
-  "em": 1797726260.333889
+  "tarefas": [],
+  "em": 1797728951.127639
  }
 }
