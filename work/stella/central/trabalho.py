@@ -298,7 +298,9 @@ def instrucao(P, continua_=False, aberto=True):
             'agentes, com o MOTOR que a escada escolheu para ele (está na linha do pedido; é o parâmetro model da chamada — quem decide o motor '
             'é a escada, nunca você nem a ficha): ao OLHO da função quando o trabalho é do ofício de um olho; senão a um AJUDANTE COMUM '
             '(subagent_type: general-purpose — não é olho e não passa pela conferência). Ponha o id do pedido no começo da descrição da chamada '
-            '(description: "<id> — <o que é>"). Você mesma não lê o projeto nem faz o trabalho: enquanto você faz, os outros pedidos esperam. '
+            '(description: "<id> — <o que é>"). Você mesma não lê o projeto nem faz o trabalho — NEM O PEDIDO PEQUENO (uma contagem, uma '
+            'listagem, uma pergunta curta): o seu motor é o leve, só para distribuir, e o de cada pedido é o que a escada deu a ELE; e '
+            'enquanto você faz, os outros pedidos esperam. '
             'O AJUDANTE NÃO VÊ ESTA CONVERSA: dê a ele o pedido INTEIRO como chegou (o id, a ficha de quem responde e a conversa até aqui fazem '
             'parte dele), o que você já sabe do assunto e as regras deste texto que valem para o trabalho dele (como buscar na memória, o '
             'aparelho, o app do Teste, a web, o ARQUIVO{…}, a AULA{…}, a prova da escola), e peça a resposta já pronta — "PARA O DONO: … — '
@@ -682,7 +684,7 @@ def _fecha(pid, estado=None, motivo=None):
     # (acompanha) nunca recebia o custo, que só sai aqui, no fim): o resultado que cada um já tem ganha o gasto, e nada dele muda
     cedo, G, ja = [x for x in e.get('P') or [] if x['id'] in e.get('feitos', ())], {k: info[k] for k in ('custo_usd', 'tokens', 'voltas', 'minutos', 'gasto_de') if info.get(k) is not None}, {}
     for x in cedo:
-        try: ja[x['id']] = dict(json.load(open(os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.json'), encoding='utf-8')), **G)
+        try: ja[x['id']] = dict({k: v for k, v in json.load(open(os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.json'), encoding='utf-8')).items() if k not in ('id', 'papel', 'quem', 'ramo', 'pedido_em')}, **G)   # (esses cinco quem escreve é o _conta, do próprio pedido)
         except (OSError, ValueError): pass
     if ja: _conta(e['pasta'], [x for x in cedo if x['id'] in ja], {'estado': info['estado'], 'onde': info.get('onde')}, '', ja)
     return info['estado']
