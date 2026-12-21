@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | fala e ação, parte 2 (dono 08:52 'Sim'): fazer primeiro — o caminho único no passo da memória e a ferramenta andamento | work/stella/central/vigia.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 09:01 — CLAUDINHO: fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3
 - 21/12 08:51 — CLAUDINHO: fala e ação, parte 1 enviada (c984f537c + d1be9164b): o entendido vai à montagem, aula 07, a fala que promete sobe. Medida no PC: com o resultado na mesa ele usa o resultado (2 de 2, antes 0 de 2); sem resultado ainda promete e só se denuncia 1 de 4
 - 21/12 08:31 — CLAUDINHO: estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)
 - 21/12 08:23 — CLAUDINHO: estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 07:26 — CLAUDINHO: o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono
 - 21/12 02:40 — CLAUDINHO: a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado
 - 21/12 02:16 — CLAUDINHO: a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade
-- 21/12 01:58 — CLAUDINHO: esboço da vontade pronto (tela 7, esperando o dono) + estudo da cabeça com dois pedidos na mesma conversa (lido: trabalho.py inteiro no caminho do pedido; nada mexido)
