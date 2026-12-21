@@ -1,8 +1,8 @@
 {
- "nome": "5.86.73",
+ "nome": "5.86.74",
  "notas": [
-  "Mesa: o app só lê a sala quando algo acontece (o aviso do PC, voltar à frente, uma mensagem) — nada mais de tempo em tempo.",
-  "Para o Argus ir à sua tela, ele espera o seu Pode, sem prazo."
+  "Sala do Argus: a câmera do olho que está trabalhando mostra o corpo do Argus fazendo o trabalho.",
+  "As câmeras dos olhos se atualizam quando algo muda no PC — sem perguntar de tempo em tempo."
  ],
- "build": 769
+ "build": 770
 }

@@ -24,15 +24,17 @@
     var vivas = L.filter(function (r) { return !r.selo && r.feitas < r.total; });
     return (vivas.length ? vivas : L).sort(function (a, b) { return (b.quando || 0) - (a.quando || 0); })[0] || null;
   }
+  // O QUE CADA OLHO FAZ NO PC (o olho–PC, aprovado 08/12: stellaMaquinas/pc) — PELO SINAL (dono 21/12 18:53: "as câmeras pelo sinal, sem
+  // relógio"): o PC marca o sinal quando o que os olhos fazem muda (ponte_stella.conta_maquina); o app lê aqui, e ao abrir a sala
+  function saLePC() {
+    if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
+      var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
+      S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
+    }, function () {});
+  }
   function saLe() {
     if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return Promise.resolve();
-    if (Date.now() - (SA_VIVO.tPC || 0) > 30000) {   // o que cada olho faz no PC (o olho–PC, aprovado 08/12): o PC conta em stellaMaquinas/pc
-      SA_VIVO.tPC = Date.now();
-      nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
-        var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
-        S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
-      }, function () {});
-    }
     return Promise.all(SA_FRENTES.map(function (k) {
       return nvApi('GET', 'stellaArgus/' + k).then(function (j) { SA_VIVO.docs[k] = fsMapa(j.fields); }, function (e) { if (e && e.status === 404) delete SA_VIVO.docs[k]; else throw e; });
     })).then(function () {
@@ -126,7 +128,7 @@
   }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
-  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
+  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // a escuta do sinal fica aberta com a sala (as câmeras)
   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)

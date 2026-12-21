@@ -53,7 +53,7 @@
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
-      : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no aparelho dele = o vídeo; sem ele, a frase
+      : c.e === 'pc' ? (n && saVideo(n) || (CMD.por.ARGUS ? '<span class="cmdVaga" data-cmd="ARGUS"></span>' : '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'))   // UM CORPO SÓ (dono 21/12 18:53): o olho trabalha com o corpo do Argus — a câmera mostra o cômodo dele; a conferência ainda é o vídeo do PC; sem corpo, a frase
       : n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '</span>';   // só a tela VIVA (o vídeo de verdade); sem ela, livre — a foto guardada da conferência saiu da câmera (dono 16/12 07:55)
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'

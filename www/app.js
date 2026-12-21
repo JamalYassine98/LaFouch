@@ -286,11 +286,11 @@
   }
   function pedidoSolta(id) { delete PED.quem[id]; pedidoVivo(); }
   function pedidoTodos(k) { Object.keys(PED.quem).forEach(function (i) { PED.quem[i][k || 'olha'](); }); }
-  function pedidoVivo() {   // as escutas abertas enquanto alguém espera — ou a mesa está aberta (as ordens do Claudinho chegam pelo sinal); senão fecham
-    if (!Object.keys(PED.quem).length && !(typeof tvMesa === 'function' && tvMesa())) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
+  function pedidoVivo() {   // as escutas abertas enquanto alguém espera — ou a mesa está aberta (as ordens do Claudinho chegam pelo sinal), ou a sala dos olhos (as câmeras); senão fecham
+    if (!Object.keys(PED.quem).length && !(typeof tvMesa === 'function' && tvMesa()) && !(typeof saAberta === 'function' && saAberta())) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
     var caiu = function (k) { return function (revogado) { vivoFecha(PED[k]); PED[k] = null; if (revogado) pedidoVivo(); }; };   // o crachá venceu: abre de novo
     // o sinal também traz as ORDENS da sala (a escuta ao vivo do PC vê cada uma, a do Argus e a do Claudinho) — o app lê a sala junto (tvRonda)
-    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); }, caiu('sinal'));
+    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') saLePC(); }, caiu('sinal'));   // e o que os olhos fazem (as câmeras da sala)
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
@@ -3316,9 +3316,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 769;
+  var APP_BUILD = 770;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.73'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.74'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24437,7 +24437,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
-      : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no aparelho dele = o vídeo; sem ele, a frase
+      : c.e === 'pc' ? (n && saVideo(n) || (CMD.por.ARGUS ? '<span class="cmdVaga" data-cmd="ARGUS"></span>' : '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'))   // UM CORPO SÓ (dono 21/12 18:53): o olho trabalha com o corpo do Argus — a câmera mostra o cômodo dele; a conferência ainda é o vídeo do PC; sem corpo, a frase
       : n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '</span>';   // só a tela VIVA (o vídeo de verdade); sem ela, livre — a foto guardada da conferência saiu da câmera (dono 16/12 07:55)
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
@@ -24584,15 +24584,17 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var vivas = L.filter(function (r) { return !r.selo && r.feitas < r.total; });
     return (vivas.length ? vivas : L).sort(function (a, b) { return (b.quando || 0) - (a.quando || 0); })[0] || null;
   }
+  // O QUE CADA OLHO FAZ NO PC (o olho–PC, aprovado 08/12: stellaMaquinas/pc) — PELO SINAL (dono 21/12 18:53: "as câmeras pelo sinal, sem
+  // relógio"): o PC marca o sinal quando o que os olhos fazem muda (ponte_stella.conta_maquina); o app lê aqui, e ao abrir a sala
+  function saLePC() {
+    if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
+      var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
+      S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
+    }, function () {});
+  }
   function saLe() {
     if (!saAberta() || !CANAL_NUVEM_TESTE || !S.nuvem.rt) return Promise.resolve();
-    if (Date.now() - (SA_VIVO.tPC || 0) > 30000) {   // o que cada olho faz no PC (o olho–PC, aprovado 08/12): o PC conta em stellaMaquinas/pc
-      SA_VIVO.tPC = Date.now();
-      nvApi('GET', 'stellaMaquinas/pc').then(function (j) {
-        var o = (fsMapa(j.fields) || {}).olhos || {}, antes = JSON.stringify(S.olhosPC || {});
-        S.olhosPC = o; if (JSON.stringify(o) !== antes) { cmdSegue(); if (saAberta()) render(); }   // a obra de quem implementa abre/anda/fecha o cômodo dela
-      }, function () {});
-    }
     return Promise.all(SA_FRENTES.map(function (k) {
       return nvApi('GET', 'stellaArgus/' + k).then(function (j) { SA_VIVO.docs[k] = fsMapa(j.fields); }, function (e) { if (e && e.status === 404) delete SA_VIVO.docs[k]; else throw e; });
     })).then(function () {
@@ -24686,7 +24688,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
   // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
-  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); } }
+  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // a escuta do sinal fica aberta com a sala (as câmeras)
   function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
