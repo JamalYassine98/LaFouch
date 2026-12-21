@@ -137,7 +137,7 @@
 # CENTRAL (as propostas nas pendências), e no cérebro o MAPA (na fonte), as MÃOS e a VISÃO como ferramentas de todos os robôs. "°" = proposto
 # em 16/12, a fazer. Fonte: planos.py ("mapa-de-navegacao", "as ferramentas que servem a todos os robôs") e work/esbocos/mapa-unico/PLANO.md.
 #   python3 circuito_gera.py [--png]
-import os, sys, html, pathlib
+import os, json, sys, html, pathlib
 sys.path.insert(0, str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 # OS OLHOS VÊM DA CASA (12/12: IDEIAS ainda aparecia aqui, escrita à mão): casa.OLHOS + o AJUDANTE (só olho–PC, trabalho.PAPEIS)
 OFICIO = {'TRACO': '1 · a proposta', 'OBRA': '2 · vira app', 'VITRINE': 'o site', 'COFRE': 'a nuvem', 'OFICINA': 'o PC', 'RETRATOS': '3 · confere', 'ARAUTO': 'a conversa', 'ATALHO': 'o simples'}
@@ -149,7 +149,8 @@ O = []
 def a(x): O.append(x)
 def esc(t): return html.escape(t)
 
-def chip(x, y, w, h, cor, titulo, linhas=(), tam=15, tracejado=False, fundo='url(#chip)', glow=True, pinos=False):
+def chip(x, y, w, h, cor, titulo, linhas=(), tam=15, tracejado=False, fundo='url(#chip)', glow=True, pinos=False, dentro=None):
+    if dentro: a(f'<g class="toca" data-dentro="{dentro}" role="button" tabindex="0" aria-label="Abrir por dentro: {esc(titulo)}">')
     d = ' stroke-dasharray="6 5"' if tracejado else ''
     g = ' filter="url(#glow)"' if glow and not tracejado else ''
     a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{fundo}" stroke="{cor}" stroke-width="2"{d}{g}/>')
@@ -159,6 +160,7 @@ def chip(x, y, w, h, cor, titulo, linhas=(), tam=15, tracejado=False, fundo='url
     a(f'<text x="{x + w / 2}" y="{cy}" class="h" font-size="{tam}" text-anchor="middle">{esc(titulo)}</text>')
     for i, l in enumerate(linhas):
         a(f'<text x="{x + w / 2}" y="{cy + 20 + i * 16}" class="s" text-anchor="middle">{esc(l)}</text>')
+    if dentro: a(f'<text x="{x + w - 10}" y="{y + 18}" class="lupa" text-anchor="end">⌕ por dentro</text></g>')
 
 def trilha(d, cor, seta=True, tracejado=False, glow=True, larg=2.6, op=1):
     m = {'#d4a843': 'ag', '#3fd0e6': 'ac', '#c76bff': 'am', '#f0a5c0': 'ap', '#5fdc7a': 'av', '#8fa0b6': 'ax'}.get(cor, 'ag')
@@ -254,6 +256,7 @@ silk(300, 372, 'OS OLHOS = AJUDANTES DA CABEÇA · usam o corpo do Argus')
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
 a('<text x="692" y="446" class="h" font-size="20" text-anchor="middle" letter-spacing="8">STELLA</text>')
+a('<g class="toca" data-dentro="cerebro" role="button" tabindex="0" aria-label="Abrir por dentro: o cérebro da Stella"><rect x="372" y="420" width="640" height="34" fill="transparent"/><text x="996" y="442" class="lupa" text-anchor="end">⌕ por dentro</text></g>')
 chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível só ao dono', 'pendências · avisos · propostas', 'A CAIXA ÚNICA de pedidos', '(onde mora: a analisar)', 'o crachá (stellaPasse)', 'a presença · a digital'), 15, fundo='#0c0814')
 # O CÉREBRO DA STELLA = UM SISTEMA (dono 13/12 16:12: "você ainda deixou dividido em 5 peças o cérebro"), com cinco FUNÇÕES em cima de UMA
 # base. A 1ª é COMUNICAR (dono 13/12 19:25–19:39: "são ferramentas demais, e todas usam a mesma base" · "e pq a comunicação não fica dentro
@@ -308,9 +311,9 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
     a(f'<text x="1286" y="{y + 27}" class="s" font-size="10.5" text-anchor="middle">{t}</text>')
 
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('hoje: a batida de 10 s · a presença ao vivo', '- - a fazer: só a presença ao vivo, sem batida'), 13)
-chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: a fala pelo SINAL · o corpo pela escuta', 'hoje: 3 s · o main 1 min · o código 30 s', '- - a fazer: dorme até um aviso (sem relógio)'), 13)
-chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13)
-chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814')
+chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: a fala pelo SINAL · o corpo pela escuta', 'hoje: 3 s · o main 1 min · o código 30 s', '- - a fazer: dorme até um aviso (sem relógio)'), 13, dentro='plantao')
+chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13, dentro='corpo')
+chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814', dentro='cabeca')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo (o resultado)', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
 
@@ -398,7 +401,7 @@ chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · as do corpo', ('ir · tocar · foto · 
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('desligada por enquanto (17/12)',), 12)
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('o "bom" guarda o como fez',), 13)   # 21/12: a frase é lida uma vez só (antes: 2×)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · uma só', ('o professor lê · prova a REGRA antes',), 13, tracejado=True)
-chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o que disse E o que fez',), 13)
+chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o que disse E o que fez',), 13, dentro='comofez')
 chip(cx(3), YI, CW, 56, OURO, 'O ESTUDA · PAUSADO', ('a fila limpa (20/12): vem material novo',), 13)
 chip(cx(4), YI, CW, 56, OURO, 'A FOLHA · o novo espera', ('aos 100 ou o botão da Central: lê',), 12, tracejado=True)   # 19/12: a folha de entrada da memória (a fazer)   # 18/12: roda sozinho (cerebro/ciclo.py), pela escada, só no 1º bolso
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
@@ -424,6 +427,55 @@ a(f'<text x="40" y="{LY + 44}" class="t" font-size="13"><tspan fill="#c76bff" fo
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
 a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 21/12 19:1x</text>')
 
+# POR DENTRO (dono 21/12 19:13–19:14: "o fluxograma ter um fluxograma dentro… tocar, como uma coisa tecnológica"): tocar numa caixa abre o
+# fluxograma dela, aqui mesmo (um lugar só). Cada passo = (o que acontece, onde mora no código, 'feito' | 'afazer'). Lido no código em 21/12.
+DENTRO = {
+    'corpo': ('☗ O CORPO DO ARGUS — um gesto, do pedido ao resultado', ROSA, [
+        ('quem pede um gesto: a ficha "faz com as mãos", a conversa ou um olho', 'ferramentas._maos · olho.py', 'feito'),
+        ('um corpo só: o gesto vai à fila do corpo — o vigia na sala', 'aparelho.fila → na_mesa', 'feito'),
+        ('a ordem entra na sala (ARGUS-nnnn); a escuta ao vivo do PC a vê e marca o sinal', 'aparelho.no_comodo · presenca.mjs', 'feito'),
+        ('o app acorda pelo sinal e cumpre no cômodo do Argus — com a vez, na sua tela (o Pode é seu)', 'teste-ao-vivo.js (tvCumpre)', 'feito'),
+        ('o app responde na sala → a escuta avisa → a mão acorda, sem relógio', 'ponte_stella.MAOS', 'feito'),
+        ('volta o que aconteceu: "toquei…", a foto (vai no balão) ou "a sala acabou"', 'no_comodo · arquivo_da_fala', 'feito'),
+        ('só a conferência das telas usa o navegador do PC (filmado)', 'aparelho.confere', 'feito'),
+        ('conferir as telas no próprio corpo?', 'o senhor decide', 'afazer')]),
+    'cabeca': ('✦ A CABEÇA — o que a memória não sabe', ROXO, [
+        ('a memória não sabe (ou a ficha diz: sobe)', 'pede_stella._segue_a_memoria', 'feito'),
+        ('o pedido vai à pasta do PC com o fio da conversa e o plano do assunto', 'ponte_stella → trabalho.pede_local', 'feito'),
+        ('o pedido acorda o plantão na hora', 'trabalho.olha', 'feito'),
+        ('a sessão do Claude Code (o plano primeiro) pensa e faz; os olhos ajudam e usam o corpo', 'trabalho.instrucao', 'feito'),
+        ('devolve a fala + AULA{o que dizer e o como fez} + ARQUIVO{…}', 'aula_da_fala · arquivo_da_fala', 'feito'),
+        ('a resposta volta ao chat: o balão, o arquivo, o cartão da aula', 'fecha_pendentes', 'feito'),
+        ('o senhor aprova o cartão → da próxima vez a memória faz sozinha', 'aprova_aula → a ficha', 'feito')]),
+    'comofez': ('O COMO FEZ — ele aprende a fazer, não só a falar', ROXO, [
+        ('o senhor fala → o robô responde e faz', 'vigia.atende', 'feito'),
+        ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
+        ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
+        ('ou a aula da cabeça, aprovada no cartão (qualquer ferramenta, sem lista fechada)', 'ponte_stella._passos', 'feito'),
+        ('da 2ª vez: o Intelecto lê a ficha → as mãos refazem os passos, conferindo cada um', 'ferramentas._maos · vigia.executa', 'feito'),
+        ('deu: "Feito", sem subir à cabeça · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
+    'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
+        ('a fala chega pelo SINAL → a ponte atende na hora', 'ponte_stella.laco', 'feito'),
+        ('o corpo: a escuta ao vivo ouve as respostas, as ordens e o fim da sala', 'presenca.mjs', 'feito'),
+        ('hoje ainda por relógio: o laço 3 s · os pedidos do main 1 min · o código 30 s e 5 min · a batida 10 s', 'plantao.py', 'afazer'),
+        ('a fazer: o PC dorme até um aviso — pedido novo, trabalho terminou, código novo', 'a escuta ao vivo', 'afazer'),
+        ('a fazer: o programa conta o que faz; parou de contar = travou', 'a voz · os motores', 'afazer')]),
+}
+
+
+def por_dentro(k):
+    """o fluxograma de dentro de uma caixa: um passo embaixo do outro, a seta entre eles; feito = linha cheia, a fazer = tracejada"""
+    tit, cor, P = DENTRO[k]; L = 560; y = 74; o = [f'<text x="20" y="40" class="h" font-size="19">{esc(tit)}</text>']
+    for i, (t, onde, est) in enumerate(P):
+        import textwrap; T = textwrap.wrap(t, 62); h = 44 + 20 * len(T); d = ' stroke-dasharray="6 5"' if est == 'afazer' else ''
+        o.append(f'<rect x="20" y="{y}" width="{L}" height="{h}" rx="10" fill="url(#chip)" stroke="{cor}" stroke-width="2"{d}/>')
+        o.append(f'<circle cx="46" cy="{y + h / 2}" r="13" fill="{cor if est == "feito" else "#2a3340"}"/><text x="46" y="{y + h / 2}" class="num">{i + 1}</text>')
+        o.append(''.join(f'<text x="70" y="{y + 27 + k * 20}" class="t" font-size="14">{esc(l)}</text>' for k, l in enumerate(T)) + f'<text x="70" y="{y + h - 14}" class="s">{esc(onde)}{" · a fazer" if est == "afazer" else ""}</text>')
+        y += h
+        if i < len(P) - 1: o.append(f'<path d="M{20 + L / 2} {y + 2}V{y + 20}" stroke="{cor}" stroke-width="2.4" marker-end="url(#{dict(((ROSA, "ap"), (ROXO, "am"), (CIANO, "ac"))).get(cor, "ag")})"/>'); y += 24
+    return f'<svg class="dentro-svg" viewBox="0 0 600 {y + 20}" xmlns="http://www.w3.org/2000/svg">' + ''.join(o) + '</svg>'
+
+
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#0e1620" stroke-width="1"/></pattern>
@@ -437,12 +489,31 @@ SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 </defs>
 {chr(10).join(O)}
 </svg>'''
-PAGINA = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O circuito da Stella</title><style>
-html,body{{margin:0;background:#05080c}} svg{{display:block;width:{W}px;height:{H}px;font-family:"Segoe UI",Roboto,Arial,sans-serif}}
+PAGINA = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>O circuito da Stella</title>
+<meta name="claude:search" content="Um mapa escuro, em estilo de placa de circuito, de como um sistema de robôs assistentes funciona: as pessoas, a nuvem, o computador, os robôs e o caminho de uma frase. Tocar numa caixa marcada abre o fluxograma de dentro dela, passo a passo, com o que já funciona e o que falta. Também chamado de diagrama de arquitetura ou mapa do sistema.">
+<style>
+html,body{{margin:0;background:#05080c;color-scheme:dark}} body>svg{{display:block;width:100%;min-width:900px;height:auto;font-family:"Segoe UI",Roboto,Arial,sans-serif}} body{{overflow-x:auto}}
 .silk{{fill:#7f8ea3;font-size:12px;letter-spacing:2px;font-weight:600}} .h{{fill:#f4f1e8;font-weight:700}} .t{{fill:#c9d3e0;font-size:14px}}
 .s{{fill:#8fa0b6;font-size:12px}} .lbl{{font-weight:600}}
 .num{{font-size:13px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central}}
-</style></head><body>{SVG}</body></html>'''
+.toca{{cursor:pointer}} .toca:hover rect,.toca:focus rect{{stroke-width:3.5}} .lupa{{fill:#9be7f2;font-size:11px;font-weight:700}}
+#dentro{{position:fixed;inset:0;background:#05080c;display:none;overflow:auto;padding:16px}} #dentro.ab{{display:block}}
+#dentro button{{font:600 16px "Segoe UI",Roboto,Arial,sans-serif;color:#9be7f2;background:none;border:0;padding:12px 4px;cursor:pointer}}
+.dentro-svg{{width:100%;max-width:640px;height:auto;display:block;font-family:"Segoe UI",Roboto,Arial,sans-serif}}
+</style></head><body>{SVG}
+<div id="dentro" role="dialog" aria-modal="true"><button type="button" id="volta">‹ O circuito</button><div id="miolo"></div></div>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>{''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('ag', OURO), ('ac', CIANO), ('am', ROXO), ('ap', ROSA)))}</defs></svg>
+<script>
+var D = {json.dumps({k: por_dentro(k) for k in DENTRO}, ensure_ascii=False)}, box = document.getElementById('dentro');
+function abre(k) {{
+  if (k === 'cerebro') {{ window.scrollTo({{ top: 1280 * document.querySelector('body>svg').getBoundingClientRect().width / {W} - 10, behavior: 'smooth' }}); return; }}
+  document.getElementById('miolo').innerHTML = D[k]; box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus();
+}}
+function fecha() {{ box.classList.remove('ab'); }}
+document.addEventListener('click', function (e) {{ var g = e.target.closest('[data-dentro]'); if (g) abre(g.dataset.dentro); }});
+document.addEventListener('keydown', function (e) {{ var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) {{ e.preventDefault(); abre(g.dataset.dentro); }} if (e.key === 'Escape') fecha(); }});
+document.getElementById('volta').onclick = fecha;
+</script></body></html>'''
 open(os.path.join(AQUI, 'circuito.html'), 'w', encoding='utf-8').write(PAGINA)
 if '--png' in sys.argv:
     import subprocess
