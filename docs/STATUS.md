@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | atualizar o circuito da Stella pelo código de hoje | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
