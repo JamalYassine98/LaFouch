@@ -826,3 +826,13 @@ os dados das câmeras e do balão; sai pede_stella._andamento, que lia as sessõ
 memória do atendimento (vigia.atende) usa o MESMO lugar do motor para "o que resolve" (pede_stella._segue_a_memoria, com a cabeça de quem
 responde): a ferramenta que FAZ roda antes de a memória falar. O ensinar fica só no cartão da aula (o "bom" do dono não entra — remendo).
 Parte 3 (a fazer): o cartão da aula com o "como fez" e o professor marcando de novo as 21 situações que só prometem.
+
+### 9.39 · O fio é o ASSUNTO, não o relógio (dono 21/12 16:11–16:24, ponto 2 — "por que a conversa de hoje é JUSTAMENTE relógio")
+Até aqui o fio eram as 4 falas dos últimos 10 minutos (bibliotecaria.fio): o assunto de antes caía pelo relógio e o Intelecto via a própria
+resposta repetida. Agora: a leitura diz também se a fala CONTINUA o assunto ou abre um NOVO (a aula 05 da situação — o que a aula 1 do
+contexto, 15/12, já ensinava, posto dentro da leitura: uma leitura só) → intelecto.assunto(frase); o caso de cada fala guarda o assunto
+(aprende.caso: caso['assunto'] = [o assunto, continua?]); o fio = as falas desde a que ABRIU o assunto de agora, no máximo FIO (8, só para a
+leitura não pesar), de todos os cadernos, pela hora; a fala que abre um assunto novo não leva o fio de antes (bibliotecaria.fio(robo, frase)).
+Fala sem assunto guardado (de antes de 21/12) não entra. A seguir (o fluxograma do ponto 2): o mesmo fio ao motor (sai conversa.recente
+no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.cartao), e sai a ata.
+

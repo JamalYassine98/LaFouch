@@ -146,6 +146,11 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
     c['quem'] = str(quem)[:20]   # O CARIMBO DA PORTA (dono 18/12): por onde a fala chegou ('dono' = o app dele; 'cliente' = o site) — dito por quem recebeu a mensagem, nunca tirado do texto
     if licao: c['licao'] = _chave_licao(licao)   # a lição que RESPONDEU (a memória): a reclamação do dono desfaz ESTA (desaprende) — fica no caso, vale depois de religar e nos dois corpos
+    try:   # O ASSUNTO DA CONVERSA (dono 21/12 16:11–16:24, ponto 2: o fio é o assunto): o que o Intelecto leu NESTA fala — o assunto e se ela o
+        import intelecto   # continua (intelecto.assunto, a aula 05 da situação). É com ele que a bibliotecária faz o fio (bibliotecaria.fio)
+        a_ = intelecto.assunto(pedido)
+        if a_: c['assunto'] = [str(a_[0])[:80], bool(a_[1])]
+    except Exception: pass
     if gaveta: c['gaveta'] = str(gaveta)[:120]   # a ficha que o intelecto leu no pedido: o veredito do dono ensina a ela o jeito que resolveu   # A JUNÇÃO (12/12): os pedaços que ela juntou — o veredito do dono logo depois é o gabarito dela
     em = em or time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(agora)) + '.%03d' % (int(agora * 1000) % 1000)   # o momento, em milésimos (como o id): dois casos nunca são o mesmo
     _conversa().lembra(robo, lugar, em, (pedido or '')[:300], (resposta or '')[:500], caso=c); return c['id']
@@ -671,7 +676,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem):
     try:
         import intelecto, bibliotecaria; ficha = bibliotecaria.quem_responde(robo)
         return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_responde=ficha,
-                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha else None, fio=bibliotecaria.fio(robo), quem=quem)
+                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha else None, fio=bibliotecaria.fio(robo, pergunta), quem=quem)
     except Exception: return None
 
 

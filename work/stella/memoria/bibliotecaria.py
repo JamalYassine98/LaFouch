@@ -267,34 +267,43 @@ def sabe(frase, f, robo, nome=None):
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
-FIO = 4          # quantas falas de antes vão à mesa (duas idas e voltas)
-FIO_MIN = 10     # minutos: fala mais velha que isto já não é o fio desta conversa
+FIO = 8          # o teto: quantas falas do assunto vão à mesa, no máximo (quatro idas e voltas) — só para a leitura não pesar, nunca para cortar o assunto
 
 
-def fio(robo, agora=None):
-    """O FIO DA CONVERSA (dono 19/12: "quero que ele aprenda a pegar o fio da conversa primeiro" · 20/12, a conversa de mesa: "imagina uma
-    reunião de mesa, ou uma conversa de whatsapp em grupo"): as últimas falas DA CONVERSA — a mesa inteira, não só as deste robô —, de agora
-    há pouco (até FIO, dos últimos FIO_MIN minutos), na ordem em que foram ditas, cada uma com QUEM disse. A conversa é uma só: os cadernos
-    de quem já conversou (conversa._todas — cada linha já diz quem e quando) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
-    A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder: conversa.lembra). Ela só traz; quem lê é o
-    Intelecto (maior.a_conversa).
+def fio(robo, frase=None):
+    """O FIO DA CONVERSA É O ASSUNTO (dono 19/12: "quero que ele aprenda a pegar o fio da conversa primeiro" · 20/12, a conversa de mesa:
+    "imagina uma reunião de mesa, ou uma conversa de whatsapp em grupo" · 21/12 16:11–16:24, ponto 2: "por que a conversa de hoje é JUSTAMENTE
+    relógio" — o fio acaba quando o ASSUNTO acaba, não quando passam 10 minutos): as falas DA CONVERSA — a mesa inteira, não só as deste
+    robô —, na ordem em que foram ditas, cada uma com QUEM disse, desde a fala que ABRIU o assunto de agora (o caso de cada fala guarda o
+    assunto que o Intelecto leu e se ela o continuava: aprende.caso → intelecto.assunto, a aula 05 da situação), no máximo FIO. Fala sem
+    assunto guardado (de antes de 21/12) não é deste fio. A conversa é uma só: os cadernos de quem já conversou (conversa._todas) são lidos
+    juntos, pela hora; nada muda de lugar nem é copiado. A fala que chega agora ainda não está guardada (a conversa a lembra depois de
+    responder). frase = a fala de agora já lida: se ela ABRE um assunto novo (intelecto.assunto), o fio de antes não é dela → ().
+    Ela só traz; quem lê é o Intelecto (maior.a_conversa).
     → ((quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse daquela fala e o caso
     guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai responder: `robo`) · o NOME
     de outro da mesa ('Stella', 'Argus')."""
-    import calendar, time
     try:
+        if frase is not None:
+            sys.path.insert(0, casa.cerebro()); import intelecto
+            a_ = intelecto.assunto(frase)
+            if a_ and not a_[1]: return ()   # a fala de agora abre um assunto novo: a conversa de antes não é o fio dela
         sys.path.insert(0, casa.memoria()); import conversa
-        agora = agora or time.time(); L = []
+        L = []
         for r in casa.oficios():
             if r == casa.TODOS or not os.path.exists(conversa._arq(r)): continue   # só quem já conversou tem caderno
-            C = conversa._todas(r)[-FIO:]; falou = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem falou em cada momento: o caso da resposta guardou (a porta disse)
-            for x in C:   # no caderno, 'de: dono' é o lado da PESSOA (a fala dela); quem ela é está no caso do mesmo momento
-                if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, ('dono' if falou.get((x.get('em'), x.get('lugar'))) == 'dono' else 'cliente') if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(), ' '.join(x['texto'].split())[:200]))
+            C = conversa._todas(r)[-4 * FIO:]
+            caso_ = {(x.get('em'), x.get('lugar')): x.get('caso') or {} for x in C if x.get('de') == r}   # o caso da resposta: quem falou (a porta disse) e o assunto que o Intelecto leu
+            for x in C:   # no caderno, 'de: dono' é o lado da PESSOA (a fala dela); quem ela é e o assunto estão no caso do mesmo momento
+                k = caso_.get((x.get('em'), x.get('lugar')), {})
+                if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, ('dono' if k.get('quem') == 'dono' else 'cliente') if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(),
+                                                             ' '.join(x['texto'].split())[:200], tuple(k.get('assunto') or ())))
         out = []
-        L = sorted(set(L))   # pela hora; no mesmo momento, a fala do dono antes das respostas — e UMA vez só (quando vários respondem à mesma fala, ela está no caderno de cada um)
-        for em, _, q, tx in L[-FIO:]:
-            if agora - calendar.timegm(time.strptime(em[:19], '%Y-%m-%dT%H:%M:%S')) <= FIO_MIN * 60: out.append((q, tx))
-        return tuple(out)
+        for em, _, q, tx, a in reversed(sorted(set(L))):   # do mais novo para trás, até a fala que ABRIU o assunto (ela entra); no mesmo momento, a fala do dono antes das respostas — e UMA vez só
+            if not a or len(out) >= FIO: break   # fala sem assunto guardado, ou o teto
+            out.append((q, tx))
+            if not a[1] and _ == 0: break   # a fala da pessoa que abriu o assunto: o fio começa nela
+        return tuple(reversed(out))
     except Exception: return ()
 
 
