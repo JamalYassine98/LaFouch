@@ -875,5 +875,6 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - Agora (parte 1): aparelho.fila manda o gesto de QUALQUER um (o Argus, os olhos pelo olho.py, a ferramenta das mãos) ao corpo; o navegador
   do olho fica só para o 'confere' (a conferência das telas com o retrato). O corpo ganhou a 'foto' (a ordem foto do app; pela pasta, o .jpg).
   Saiu escritorio_aberto (as mãos da conversa iam ao olho da câmera). O fio da conversa é a conversa (bibliotecaria.fio, 18:25).
-- A fazer (parte 2): o caso guarda o COMO fez (as ferramentas, em ordem) e vira aula — da 2ª vez o Intelecto faz sozinho, sem subir ao olho.
-
+- Parte 2 (dono 18:47 "Sim"; já existia quase tudo: o caso guarda a ação, a ficha aponta a ferramenta, a cabeça propõe a AULA): a AULA pode dizer
+  "resolve": "maos" com os "passos" (vai/toca/foto; "<frase>" = o alvo que o dono disser) — aprovada, a ficha guarda {ferramenta: maos, passos} e a
+  memória faz sozinha (pede_stella._segue_a_memoria → ferramentas._maos). A foto vai no balão pela mesma entrega da cabeça (arquivo_da_fala).

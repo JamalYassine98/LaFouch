@@ -680,6 +680,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
         # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
         o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
+        if 'ARQUIVO{' in o['texto']:   # A FOTO QUE AS MÃOS TIRARAM (a ficha "resolve com as mãos", dono 21/12 18:47): a MESMA entrega da cabeça (arquivo_da_fala)
+            try: sys.path.insert(0, casa.robo('argus', 'motor')); import mundo; o['texto'], arq_ = arquivo_da_fala(o['texto'], str(doc.get('_id') or int(time.time() * 1000)), CX, mundo.ffmpeg(), log)
+            except Exception as e: arq_ = None; log('a foto das mãos (segue sem ela): %s' % str(e)[:160])
+            if arq_: o['arquivo'] = arq_
         o.update({k: v for k, v in _fala_de(eu, o['texto'], o['lingua']).items() if k == 'falas'})   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
         return o
     # AS FALAS EM SEQUÊNCIA (a conversa de mesa 3b, aprovada 20/12: "3 balões chegando em sequência"; dono 21/12 07:34 "Concordo" — o "Bom dia" das
@@ -843,6 +847,25 @@ def motor_livre():
 AULAS = 'aulas'   # <caixa>/aulas/<id do pedido>.json: o rascunho da aula que a Stella preparou e o dono ainda vai ler (os Controles: aprovar)
 
 
+GESTOS_DA_AULA = {'vai': 'tela', 'toca': 'texto', 'foto': None, 'olha': None}   # os gestos que uma aula pode guardar (os do corpo: aparelho.no_comodo)
+
+
+def _passos(P):
+    """os passos da aula, conferidos: só os gestos do corpo, com o alvo (o nome, ou "<frase>" = o que ele disser na hora), no máximo 4 → a lista ou None"""
+    out = []
+    for g in (P if isinstance(P, list) else [])[:4]:
+        if not isinstance(g, dict) or g.get('faz') not in GESTOS_DA_AULA: return None
+        k = GESTOS_DA_AULA[g['faz']]; v = ' '.join(str(g.get(k) or '<frase>').split())[:60] if k else None
+        out.append({'faz': g['faz'], **({k: v} if k else {})})
+    return out or None
+
+
+def _diz_passo(g):   # um passo da aula em palavras (o cartão)
+    alvo = g.get('tela') or g.get('texto'); da_frase = alvo == '<frase>'
+    return {'vai': 'ir à tela que o senhor disser' if da_frase else 'ir a "%s"' % alvo, 'toca': 'tocar no que o senhor disser' if da_frase else 'tocar em "%s"' % alvo,
+            'foto': 'tirar a foto', 'olha': 'olhar a tela'}[g['faz']]
+
+
 def aula_da_fala(txt, pid, CX):
     """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
     (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
@@ -857,11 +880,13 @@ def aula_da_fala(txt, pid, CX):
          'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
          'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
          'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300),
-         'resolve': 'sessao' if j.get('resolve') == 'sessao' else None}   # resolve = a situação é um TRABALHO da cabeça: aprovada, a ficha faz o pedido subir (aprende.resolve_de)
+         'resolve': j.get('resolve') if j.get('resolve') in ('sessao', 'maos') else None,   # resolve = a situação é um TRABALHO da cabeça (sessao: o pedido sobe) ou das MÃOS do corpo (maos: o Argus faz sozinho — aprende.resolve_de)
+         'passos': _passos(j.get('passos')) if j.get('resolve') == 'maos' else None}   # o COMO FEZ (dono 21/12 18:47): os gestos, em ordem
+    if a['resolve'] == 'maos' and not a['passos']: a['resolve'] = 'sessao'   # sem os passos, as mãos não sabem o que fazer: fica com a cabeça
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
+    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho com as mãos: ' + ' → '.join(_diz_passo(g) for g in a['passos']) if a['resolve'] == 'maos' else ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
               'jeitos': a['jeitos'], 'respostas': a['respostas']}
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
@@ -935,7 +960,7 @@ def aprova_aula(CX, pid):
     x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
          'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
          'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),
-         **({'resolve': {'por': 'sessao', 'de': 'dono'}} if a.get('resolve') == 'sessao' else {})}
+         **({'resolve': {'por': 'sessao', 'de': 'dono'}} if a.get('resolve') == 'sessao' else {'resolve': {'ferramenta': 'maos', 'passos': a['passos'], 'de': 'dono'}} if a.get('resolve') == 'maos' and a.get('passos') else {})}
     r = estudo.junta_colhido([bibliotecaria.guarda_frase(x)])
     a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
     return {'aula': 'aprovada', 'fichas': r.get('fichas'), 'licoes': r.get('licoes')}

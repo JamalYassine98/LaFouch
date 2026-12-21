@@ -421,6 +421,12 @@ def ponte_viva(pasta=None):
     except OSError: return False
 
 
+def guarda_foto(r, arq):
+    """a foto que o corpo tirou ({'jpg': bytes}) gravada em `arq` → o caminho, ou None (não era foto). Um lugar só: a pasta dos olhos e a ferramenta das mãos."""
+    if not (isinstance(r, dict) and isinstance(r.get('jpg'), bytes)): return None
+    os.makedirs(os.path.dirname(arq), exist_ok=True); open(arq, 'wb').write(r['jpg']); return arq
+
+
 def atende_pasta(log=print, pasta=None, para=None):
     """roda na ponte, numa linha de trabalho própria: cada pedido da pasta vira um pede() (cada um na sua linha: os 8 ao mesmo tempo)."""
     import threading, time, glob as G
@@ -429,8 +435,8 @@ def atende_pasta(log=print, pasta=None, para=None):
         try: p = json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return
         r = pede(str(p.get('quem') or '').upper(), p.get('gesto') or {}, log) if str(p.get('quem') or '').upper() in QUEM else 'olho desconhecido: %s' % p.get('quem')
-        if isinstance(r, dict) and isinstance(r.get('jpg'), bytes):   # a foto: o arquivo ao lado da resposta (quem pediu o anexa ao balão)
-            f_ = arq[:-5] + '.jpg'; open(f_, 'wb').write(r['jpg']); r = dict(r, jpg=f_)
+        f_ = guarda_foto(r, arq[:-5] + '.jpg')   # a foto: o arquivo ao lado da resposta (quem pediu o anexa ao balão)
+        if f_: r = dict(r, jpg=f_)
         tmp = arq[:-5] + '.resposta.tmp'; json.dump({'r': r}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq[:-5] + '.resposta.json')
         try: os.remove(arq)
         except OSError: pass

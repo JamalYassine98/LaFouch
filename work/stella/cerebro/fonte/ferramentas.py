@@ -146,19 +146,53 @@ def _acha_botao(resto, textos):
     return melhor[2], melhor[3]
 
 
-def _maos(busca, robo, quem=None):
-    if not quem: return ''
-    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+def _tela_da_frase(resto, telas):
+    """a tela do mapa que a frase nomeia (o nome dela inteiro, seguido) → o item do mapa ou None"""
     from fonte import caminhos
-    resto = caminhos._n(busca).split(); feitos = []
+    return next((v for v in telas if any(resto[i:i + len(caminhos._n(v['tela']).split())] == caminhos._n(v['tela']).split() for i in range(len(resto)))), None)
+
+
+def _foto(r):
+    """a foto que o corpo tirou → a marca ARQUIVO{…} na pasta da sessão do Argus: a conversa a entrega no balão (ponte_stella.arquivo_da_fala). Quem grava é o aparelho (guarda_foto)."""
+    import trabalho, time as _t, aparelho
+    n = 'corpo-%d.jpg' % int(_t.time() * 1000)
+    return 'ARQUIVO{fotos/%s}' % n if aparelho.guarda_foto(r, os.path.join(trabalho.SESSOES, 'argus', 'fotos', n)) else None
+
+
+def _maos(busca, robo, quem=None, passos=None):
+    """passos = O COMO FEZ que a ficha guardou (dono 21/12 18:47 "Sim": a aula aprovada diz "resolve com as mãos" e os gestos, em ordem):
+    o gesto com "<frase>" pega o alvo da frase de agora (a tela, o botão); "foto" = a foto do que o corpo vê, no balão. Sem passos, o de
+    sempre: os alvos que a frase nomeia, em ordem (até 4)."""
+    if not quem: return ''
+    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
+    from fonte import caminhos
+    resto = caminhos._n(busca).split(); feitos = []; marca = None
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
+    if passos:
+        for g in list(passos)[:4]:
+            g = dict(g)
+            if g.get('faz') == 'vai' and g.get('tela') in (None, '', '<frase>'):
+                t = _tela_da_frase(resto, telas)
+                if not t: feitos.append('não achei na frase qual tela'); break
+                g['tela'] = t['tela']
+            if g.get('faz') == 'toca' and g.get('texto') in (None, '', '<frase>'):
+                o = aparelho.pede(quem, {'faz': 'olha'}); g['texto'] = _acha_botao(resto, o.get('textos', []) if isinstance(o, dict) else [])[0]
+                if not g['texto']: feitos.append('não achei na tela o botão que a frase diz'); break
+            r = aparelho.pede(quem, g)
+            if g.get('faz') == 'foto':
+                marca = _foto(r)
+                if not marca: feitos.append('não tirei a foto (%s)' % ((r or {}).get('erro') if isinstance(r, dict) else r)); break
+                feitos.append('tirei a foto'); continue
+            r = str(r); feitos.append(r)
+            if not (r.startswith('toquei') or r.startswith('cheguei')): break
+        return ((marca + ' ') if marca else '') + '; '.join(feitos)   # a marca na frente: o corte do tamanho nunca a parte
     for _ in range(4):   # até 4 gestos numa frase (o mesmo teto dos vários passos)
         o = aparelho.pede(quem, {'faz': 'olha'})
         tx = o.get('textos', []) if isinstance(o, dict) else []
         alvo, usou = _acha_botao(resto, tx)
         if alvo: g = {'faz': 'toca', 'texto': alvo}
         else:
-            t = next((v for v in telas if any(resto[i:i + len(caminhos._n(v['tela']).split())] == caminhos._n(v['tela']).split() for i in range(len(resto)))), None)
+            t = _tela_da_frase(resto, telas)
             if not t: break
             g, usou = {'faz': 'vai', 'tela': t['tela']}, caminhos._n(t['tela']).split()
         r = str(aparelho.pede(quem, g)); feitos.append(r)
@@ -282,7 +316,7 @@ def consulta(pedido, robo='argus'):
     onde = str(pedido.get('onde') or '').strip().lower(); busca = str(pedido.get('busca') or '')[:200]
     if onde not in FERRAMENTAS: return 'a ferramenta "%s" não existe (não achei nada).' % onde
     if da_sessao(onde): return ('a ferramenta "%s" roda pela sua sessão, com: %s' % (onde, (FERRAMENTAS[onde] + (None,))[2]))[:TAM]
-    try: t = (FERRAMENTAS[onde][1](busca, robo, **({'quem': pedido['quem']} if pedido.get('quem') else {})) or '').strip()   # quem = de quem são as mãos
+    try: t = (FERRAMENTAS[onde][1](busca, robo, **({'quem': pedido['quem']} if pedido.get('quem') else {}), **({'passos': pedido['passos']} if pedido.get('passos') else {})) or '').strip()   # quem = de quem são as mãos; passos = o como fez da ficha
     except Exception as e:   # A FERRAMENTA QUEBROU ≠ NÃO ACHOU (mesa 14/12 08:49: a confere_tela falhou e o Argus disse "não achei retrato da
         # Ajustes" — o erro era engolido e virava "não achei"): diz que falhou e o porquê, para ele não afirmar o que não é
         return ('a consulta "%s" FALHOU agora (não é que não exista): %s: %s' % (onde, type(e).__name__, str(e)[:160]))[:TAM]
