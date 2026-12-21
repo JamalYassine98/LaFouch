@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ponto 2 passo 1: a leitura diz se a fala continua o assunto ou abre outro (aula 05 da situação) | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/situacao |
+| CLAUDINHO | ponto 2 passos 2 e 3: o caderno guarda o assunto de cada fala; o fio = as falas do assunto (sai o prazo de 10 minutos) | work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
