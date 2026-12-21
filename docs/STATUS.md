@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 8 (estudo): o Intelecto relê a fala que montou antes de entregar? | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
