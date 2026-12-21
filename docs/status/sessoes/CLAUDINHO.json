@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "andamento: as peças no formato do saber (uma frase por peça, separadas por ' | '), o último pedido primeiro — o Argus copiava só a 1ª linha",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797855514.2579756,
+   "r": "andamento no formato do saber enviada (b390a0be5), o PC já roda"
+  },
   {
    "t": 1797854466.8303194,
    "r": "fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3"
@@ -40,10 +42,6 @@
   {
    "t": 1797831636.625126,
    "r": "a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado"
-  },
-  {
-   "t": 1797830170.6183517,
-   "r": "a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade"
   }
  ],
  "bateria": {
