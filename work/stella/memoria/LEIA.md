@@ -847,3 +847,9 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   (ponte_stella.ouvido/olhos_na_mesa: a regra de nomes para os olhos), o chama_olho da mesa, a marca da nuvem na presença do PC e o
   SalaNuvem.chegou. Backup antes: os ramos backup-2026-12-21-antes-mesa (main) e backup-2026-12-21-antes-mesa-app (o app).
 
+### 9.41 · O mesmo fio para todos (ponto 2, item 5 — dono 21/12 17:43: "vamos continuar com o fluxograma original")
+- O que era: o motor recebia as 12 últimas falas DESTE robô, de qualquer assunto, de cada lugar marcado (conversa.recente); a leitura, a
+  montagem e a cabeça recebiam o fio do ASSUNTO (bibliotecaria.fio). Duas saídas para o mesmo fio.
+- O que é: o motor recebe o MESMO fio (vigia.atende → bibliotecaria.fio, as falas do assunto de toda a mesa, com quem disse). Saíram
+  conversa.recente e conversa.LUGARES (só ela os usava).
+

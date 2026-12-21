@@ -41,12 +41,12 @@ def corpo(cx):   # o corpo que está trabalhando agora (cada um com a sua cópia
 corpo(PC); r = aprende.comando('argus', 'Argus, aprende: a Stella é uma só')
 corpo(NV); caso('a lição dada no PC vale na nuvem', 'a Stella é uma só' in (aprende.licoes('argus', 'stella', quem='dono') or ''), aprende.licoes('argus', 'stella', quem='dono'))
 corpo(PC); memoria.lembra('argus', 'reuniao', '2026-12-07T05:00:00Z', 'oi Argus', 'Boa noite, senhor.')
-corpo(NV); caso('a memória do PC está na nuvem (marcada de onde veio)', any('oi Argus' in x['texto'] for x in memoria.recente('argus', 'sala')), memoria.recente('argus', 'sala'))
+corpo(NV); caso('a memória do PC está na nuvem (marcada de onde veio)', any('oi Argus' in x['texto'] for x in memoria._todas('argus')), memoria._todas('argus'))
 # 2 · sem internet: nada se perde
 N.fora = True; corpo(NV); memoria.lembra('argus', 'sala', '2026-12-07T05:01:00Z', 'sem internet', 'Anotado.')
-caso('sem internet a Stella continua (lê a cópia)', any('sem internet' in x['texto'] for x in memoria.recente('argus', 'sala')))
-N.fora = False; corpo(NV); memoria.recente('argus', 'sala')
-corpo(PC); caso('quando a internet volta, o que ficou "por mandar" sobe e o PC sabe', any('sem internet' in x['texto'] for x in memoria.recente('argus', 'reuniao')))
+caso('sem internet a Stella continua (lê a cópia)', any('sem internet' in x['texto'] for x in memoria._todas('argus')))
+N.fora = False; corpo(NV); memoria._todas('argus')
+corpo(PC); caso('quando a internet volta, o que ficou "por mandar" sobe e o PC sabe', any('sem internet' in x['texto'] for x in memoria._todas('argus')))
 # 3 · a primeira vez: o arquivo antigo sobe
 VE = tempfile.mkdtemp(); os.makedirs(os.path.join(VE, 'aprendizado'))
 open(os.path.join(VE, 'aprendizado', 'casos.jsonl'), 'w').write('{"robo": "argus", "pedido": "caso antigo"}\n')

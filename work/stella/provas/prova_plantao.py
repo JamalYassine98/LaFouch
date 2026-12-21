@@ -329,10 +329,9 @@ if S:
     caso('fala travada: o plantão desiste no teto, desliga o motor e diz por quê', time.time() - t0 < 6 and MORTOS == [4242] and rv.get('estado') == 'não rodou' and 'travou' in rv.get('motivo', ''))
     caso('fala travada: a batida e o pedido do motor morto saem (o próximo pedido liga um novo)', not os.path.exists(os.path.join(mt, 'vivo')) and not os.path.exists(os.path.join(mt, 'fazendo')) and not os.listdir(os.path.join(mt, 'entra')))
     PLT.CX, PLT.motor, PLT.mata, PS.fala_teto, PLT.voz_python = g['CX'], g['motor'], g['mata'], g['teto'], g['vp']
-    caso('21 a Stella recebe a conversa daquele lugar (lembra o que foi dito)', VISTO[1][1] == ['Oi Argus', 'Boa tarde, senhor.', 'Tudo certo?'])
+    import bibliotecaria as _B   # O MESMO FIO (o ponto 2, item 5 — dono 21/12): o motor recebe o fio do assunto (bibliotecaria.fio), o mesmo da leitura e da cabeça
+    caso('21 o motor recebe o MESMO fio do assunto que a leitura e a cabeça (não as últimas falas daquele lugar)', VISTO[1][1][-1] == 'Tudo certo?' and len(VISTO[1][1]) <= _B.FIO + 1)
     PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Reunião', 'lugar': 'mesa'}}, 'argus', pensa=ST)
-    # UM ARGUS SÓ (dono 07/12 04:21): a memória é UMA — o que se disse no escritório ele sabe na Mesa (marcado de onde veio)
-    caso('21 um Argus só: a memória junta os lugares (o escritório aparece na Mesa, marcado)', VISTO[2][1] == ['[no escritório] Oi Argus', '[no escritório] Boa tarde, senhor.', '[no escritório] Tudo certo?', '[no escritório] Conferido, senhor.', 'Reunião'])
     ra = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, aprende: no escritório também sou o mesmo Argus', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto']
     # QUEM FALA VEM DA PORTA (dono 20/12: "imagina um cliente com poderes administrativos de dono?"): o pedido sem o carimbo 'de: dono' que a nuvem
     # dá pelo login dele (aqui: o de uma sessão, e o sem carimbo nenhum) é atendido como cliente — não ensina, não pensa, não chama sessão nem espera motor

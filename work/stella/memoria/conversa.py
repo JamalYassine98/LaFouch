@@ -9,7 +9,6 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 import json, os
 
 PASTA = None
-LUGARES = {'reuniao': 'na Reunião', 'sala': 'no escritório', 'mesa': 'na Mesa da Stella'}
 
 
 def _arq(robo):
@@ -32,16 +31,6 @@ def _todas(robo):   # a memória mora na NUVEM (guarda.py; dono 07/12 04:47) —
         V = [dict(x, robo=robo) for x in _velhas(robo)]
         if V: guarda.grava('stellaMemoria', robo, _arq(robo), V); L = V
     return L
-
-
-def recente(robo, lugar, n=12):
-    """as últimas falas do robô com o dono, de TODOS os lugares (as de outro lugar vêm marcadas: "[no escritório] …"), no formato da sala"""
-    out = []
-    for x in _todas(robo)[-n:]:
-        tx = x.get('texto') or ''
-        if x.get('lugar') != lugar: tx = '[%s] %s' % (LUGARES.get(x.get('lugar'), x.get('lugar') or '?'), tx)
-        out.append({'em': x.get('em', ''), 'de': 'dono' if x.get('de') == 'dono' else 'claude', 'sessao': None if x.get('de') == 'dono' else robo.upper(), 'texto': tx})
-    return out
 
 
 def lembra(robo, lugar, em, texto, fala, caso=None):

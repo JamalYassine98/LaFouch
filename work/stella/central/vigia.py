@@ -371,8 +371,13 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         # confere (a escada) → olha agora, uma vez. Quem chama só passa `tela` quando o caminho dele a usa (a ponte: junto com a escada).
         if tela and not (pr and pr.get('resposta')): tl, tx = tela() or (None, []); marca('a tela')
         rp['tela'], rp['textos'] = tl, tx
-        mem = _memoria(CX).recente(q, lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
-        h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
+        # O MESMO FIO PARA TODOS (o ponto 2, item 5 — dono 21/12: "o fio da conversa parece que tem duas ou mais saídas, se fosse uma única
+        # lógica CORRETA, ele se confundiria menos"): o motor recebe o MESMO fio da leitura, da montagem e da cabeça — as falas do assunto de
+        # agora, de toda a mesa, com quem disse (bibliotecaria.fio). Antes eram as 12 últimas deste robô, de qualquer assunto (conversa.recente)
+        sys.path.insert(0, casa.memoria()); import bibliotecaria
+        pessoa = ('dono', 'cliente')
+        h = [{'de': 'dono' if a_ in pessoa else 'claude', 'sessao': None if a_ in pessoa else (q.upper() if a_ == 'robô' else a_.upper()), 'texto': t_}
+             for a_, t_ in bibliotecaria.fio(q, texto)] + list(hist)
         sys.path.insert(0, casa.cerebro()); import intelecto; dito = intelecto.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
         if levada(): return rp   # antes de pensar: a trocada não gasta motor
         try: r = (pensa or (lambda m_, tl_, tx_, h_: pela_escada(m_, tl_, tx_, h_, lugar, log, maos_de=QUEM if pedidos is not None else None)))(dito, tl, tx, h + [{'de': 'dono', 'texto': dito, 'em': em}])   # o MESMO passo nos dois lugares (13/12); na mesa, a ferramenta das mãos usa as dele (15/12)
