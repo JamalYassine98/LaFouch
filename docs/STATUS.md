@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | sem relógio: o professor sem prazo e os motivos tentam de novo pela causa | work/stella/cerebro/escada.py, work/stella/escola/professor.py, work/stella/cerebro/ciclo.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 20:18 — CLAUDINHO: sem relógio: a ponte, o canal dos olhos, o professor e os motivos
 - 21/12 19:31 — CLAUDINHO: sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso
 - 21/12 18:56 — CLAUDINHO: o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)
 - 21/12 18:50 — CLAUDINHO: um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 17:45 — CLAUDINHO: ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem
 - 21/12 17:21 — CLAUDINHO: o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos
 - 21/12 17:19 — CLAUDINHO: ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono
-- 21/12 16:39 — CLAUDINHO: ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar

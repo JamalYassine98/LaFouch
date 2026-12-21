@@ -1,13 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "sem relógio: o professor sem prazo e os motivos tentam de novo pela causa",
- "arquivos": [
-  "work/stella/cerebro/escada.py",
-  "work/stella/escola/professor.py",
-  "work/stella/cerebro/ciclo.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797895089.346068,
+   "r": "sem relógio: a ponte, o canal dos olhos, o professor e os motivos"
+  },
   {
    "t": 1797892287.808738,
    "r": "sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso"
@@ -43,10 +42,6 @@
   {
    "t": 1797884366.9865894,
    "r": "ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono"
-  },
-  {
-   "t": 1797881967.5457468,
-   "r": "ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar"
   }
  ],
  "bateria": {
