@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço: o balão pensando (um por quem pensa; o PC diz quem responde)",
- "arquivos": [
-  "work/esbocos/balao-pensando"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797825330.4321306,
+   "r": "esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono"
+  },
   {
    "t": 1797824388.3791611,
    "r": "a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)"
@@ -40,10 +42,6 @@
   {
    "t": 1797818203.2977264,
    "r": "quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono"
-  },
-  {
-   "t": 1797815980.402837,
-   "r": "atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima"
   }
  ],
  "bateria": {
