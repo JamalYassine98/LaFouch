@@ -7,12 +7,10 @@ O caso real (05/12): a internet de casa caiu; um `git fetch` sem limite de tempo
 O que é CERTO:
   1. Rede caída no meio da busca do código: a busca DESISTE dentro do prazo (não fica presa) e o estado diz online = falso + motivo.
   2. Rede de volta: a próxima busca traz o código; o estado diz online = verdadeiro e atualizado = verdadeiro (com o commit).
-  3. O estado diz em que ETAPA o plantão está, desde quando e qual o PRAZO dela.
+  3. O estado diz em que ETAPA o plantão está e desde quando.
   4. A saúde tem três partes — vivo, online, atualizado — e o motivo quando uma falha.
-  5. Pedido longo DENTRO do prazo = "trabalhando", nunca "travado" (decisão do dono de 03/12 19:50: não confundir trabalhando com morto).
-  6. Etapa que passou do prazo = "travado", mesmo com o coração batendo.
-  7. O escudinho RELIGA quando a saúde diz "travado".
-  8. Um pedido "religar" na caixa faz o escudinho religar o plantão, mesmo com o plantão travado; o pedido vai para feitos/.
+  5–8. SEM RELÓGIO (dono 21/12 19:35 "Prefiro o 2"): sem batida nem prazo — vivo = o processo existe; trabalhando há horas continua
+     "trabalhando" (a Central mostra desde quando e quem religa é o dono); o escudinho religa quando a SAÍDA do plantão acaba ou diz RELIGAR.
 O que NUNCA pode acontecer:
   9. Usar a rede de verdade ou mexer em arquivo do projeto durante a prova.
  10. Apagar qualquer coisa da caixa além de mover o próprio pedido "religar" para feitos/.
@@ -55,29 +53,16 @@ if S:
     # 2 · rede de volta: traz e diz atualizado
     os.remove(os.path.join(T, 'rede_caida')); r = S.busca_codigo(RAIZ)
     caso('2 rede de volta: online e atualizado', r.get('online') is True and r.get('atualizado') is True and bool(r.get('commit')))
-    # 3 e 4 · o estado tem etapa, desde, prazo; a saúde tem as três partes
+    # 3 e 4 · o estado tem etapa e desde; a saúde tem as três partes. SEM RELÓGIO (dono 21/12 19:35 "Prefiro o 2"): vivo = o processo existe
     agora = time.time()
-    e = {'vivo': agora, 'etapa': 'esperando pedidos', 'desde': agora - 5, 'prazo': 60, 'online': True, 'atualizado': True, 'commit': 'abc123'}
-    s = S.saude(e, agora)
+    e = {'vivo': agora, 'etapa': 'esperando pedidos', 'desde': agora - 5, 'online': True, 'atualizado': True, 'commit': 'abc123'}
+    s = S.saude(e)
     caso('3/4 saúde com vivo, online, atualizado e situação', all(k in s for k in ('vivo', 'online', 'atualizado', 'situacao')))
-    # 5 · pedido longo dentro do prazo = trabalhando
-    e2 = dict(e, etapa='conferindo o app', desde=agora - 1800, prazo=5400)
-    caso('5 pedido longo no prazo = trabalhando', S.saude(e2, agora)['situacao'] == 'trabalhando')
-    # 6 · passou do prazo = travado, mesmo vivo
-    e3 = dict(e, etapa='buscando o código', desde=agora - 3600, prazo=120)
-    s3 = S.saude(e3, agora)
-    caso('6 passou do prazo = travado (mesmo vivo)', s3['vivo'] and s3['situacao'] == 'travado' and 'buscando o código' in s3.get('motivo', ''))
-    # 7 · o escudinho religa quando travado; não religa quando trabalhando
-    caso('7 escudinho religa no travado', S.escudinho_decide(e3, agora, CX) == 'religar')
-    caso('7 escudinho não religa no trabalhando', S.escudinho_decide(e2, agora, CX) is None)
-    # 8 · pedido "religar" na caixa → religar, e o pedido vai para feitos/
-    p = os.path.join(CX, 'pedidos', 'religar-1.json'); json.dump({'id': 'religar-1', 'religar': True}, open(p, 'w'))
-    caso('8 pedido religar → religar', S.escudinho_decide(e, agora, CX) == 'religar')
-    caso('8 o pedido religar foi para feitos/', not os.path.exists(p) and os.path.exists(os.path.join(CX, 'feitos', 'religar-1.json')))
-    # 10 · nada além disso some da caixa
-    outro = os.path.join(CX, 'pedidos', 'stella-x.json'); json.dump({'setor': 'stella'}, open(outro, 'w'))
-    S.escudinho_decide(e, agora, CX)
-    caso('10 outros pedidos ficam onde estão', os.path.exists(outro))
+    # 5/6 · trabalhando há muito tempo NÃO é travado: a Central mostra desde quando e quem religa é o dono
+    e2 = dict(e, etapa='conferindo o app', desde=agora - 36000)
+    caso('5/6 trabalhando há 10 h continua "trabalhando" (sem prazo: o dono decide), com o desde', S.saude(e2)['situacao'] == 'trabalhando' and S.saude(e2)['desde'] == e2['desde'])
+    caso('7 o processo que saiu = parado', S.saude(e, vivo=False)['situacao'] == 'parado')
+    caso('7 nada no juízo por relógio (sem VIVO_MAX, sem prazo de etapa)', not hasattr(S, 'VIVO_MAX') and not hasattr(S, 'PRAZOS') and 'prazo' not in S.etapa('voz'))
 
     # 11 e 12 · o PLANTÃO de verdade usa a saúde: com a rede caída, a busca volta no prazo e o estado conta; depois, esperando
     roda = ('import sys, json, importlib.util as U; s = U.spec_from_file_location("plantao_central", %r)\n'   # nome próprio: o motor também tem um plantao.py
@@ -96,7 +81,7 @@ if S:
     except Exception: est = {}
     caso('11 plantão com rede caída: a busca volta no prazo (%.0f s)' % (time.time() - t), rc == 0)
     caso('11 plantão com rede caída: o estado diz sem internet, com motivo', est.get('online') is False and bool(est.get('motivo_rede')))
-    caso('12 depois da busca, o estado diz a etapa, desde e prazo', est.get('etapa') == 'esperando pedidos' and est.get('desde') and est.get('prazo'))
+    caso('12 depois da busca, o estado diz a etapa e desde quando', est.get('etapa') == 'esperando pedidos' and est.get('desde'))
     caso('12 a saúde lida do estado: vivo e esperando', S.saude(est)['vivo'] and S.saude(est)['situacao'] == 'esperando')
     os.remove(os.path.join(T, 'rede_caida'))
     rc, out = roda_plantao()
@@ -104,39 +89,36 @@ if S:
     except Exception: est = {}
     caso('11 plantão com rede de volta: online e atualizado', est.get('online') is True and est.get('atualizado') is True)
 
-    # 13 · o pedido "religar" é do escudinho: o plantão não o pega como conferência (deixa onde está)
-    CX2 = os.path.join(T, 'caixa13'); os.makedirs(os.path.join(CX2, 'pedidos'))
-    rel = os.path.join(CX2, 'pedidos', 'religar-2.json'); json.dump({'id': 'religar-2', 'religar': True}, open(rel, 'w'))
-    r13 = subprocess.run([sys.executable, '-c', 'import importlib.util as U; s = U.spec_from_file_location("plantao_central", %r)\n'
-                          'PL = U.module_from_spec(s); s.loader.exec_module(PL); PL.uma()' % os.path.join(PL, 'plantao.py')],
-                         capture_output=True, text=True, timeout=60, env=dict(amb, ARGUS_CAIXA=CX2), cwd=T)
-    caso('13 o plantão deixa o pedido religar para o escudinho', r13.returncode == 0 and os.path.exists(rel))
-
-    # 14 · o ESCUDINHO de verdade (stella.pyw, com o Windows de mentira): religa quando a saúde diz travado e atende o pedido religar
-    import types, importlib.util as U
+    # 14 · o ESCUDINHO de verdade (stella.pyw, com o Windows de mentira): ouve a SAÍDA do plantão — o estado muda o ícone, RELIGAR religa,
+    # a saída que acaba religa; 3 quedas seguidas sem chegar a esperar = para e fica vermelho (o dono decide). Nada de 5 em 5 s.
+    import types, importlib.util as U, io
     ic = U.spec_from_file_location('icone_prova', os.path.join(PL, 'stella.pyw'), loader=importlib.machinery.SourceFileLoader('icone_prova', os.path.join(PL, 'stella.pyw')))
     I = U.module_from_spec(ic); ic.loader.exec_module(I)
     CX3 = os.path.join(T, 'caixa14'); os.makedirs(os.path.join(CX3, 'pedidos'))
     I.CAIXA, I.ESTADO, I.CASA = CX3, os.path.join(CX3, 'estado.json'), T
-    ligou = []
+    ligou, SAIDAS = [], []
     class ProcFalso:
         pid = 1; returncode = None
-        def poll(self): return None
-        def terminate(self): pass
-        def wait(self, *a): return 0
-    I.wsl = lambda comando, **kw: (ligou.append(comando), ProcFalso())[1]
-    I.Junto = lambda: types.SimpleNamespace(poe=lambda p: None)
-    pl = I.Plantao(); pl.liga(); ligou.clear(); pl.desde = time.time() - 600
-    agora = time.time()
-    json.dump(dict(e, vivo=agora, etapa='conferindo o app', desde=agora - 1800, prazo=5400), open(I.ESTADO, 'w'))
-    pl.vigia(); caso('14 escudinho: trabalhando no prazo = não religa', not ligou)
-    json.dump(dict(e, vivo=agora, etapa='buscando o código', desde=agora - 3600, prazo=120), open(I.ESTADO, 'w'))
-    pl.vigia(); caso('14 escudinho: travado (coração batendo) = religa e diz por quê', len(ligou) == 1 and 'prazo' in pl.motivo)
-    caso('14 escudinho: o Argus diz travado, em vermelho', pl.estado()[0] == 'vermelha' and 'travado' in pl.estado()[1])
-    ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600   # o pedido chega depois da 1ª batida (recém-ligado, o escudinho espera até 60 s)
-    json.dump(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120), open(I.ESTADO, 'w'))
-    json.dump({'id': 'religar-3', 'religar': True}, open(os.path.join(CX3, 'pedidos', 'religar-3.json'), 'w'))
-    pl.vigia(); caso('14 escudinho: pedido religar = religa', len(ligou) == 1 and os.path.exists(os.path.join(CX3, 'feitos', 'religar-3.json')))
+        def __init__(self, linhas): self.stdout = io.StringIO(''.join(l + '\n' for l in linhas)); self.vivo = True
+        def poll(self): return None if self.vivo else 0
+        def terminate(self): self.vivo = False
+        def wait(self, *a): self.vivo = False; return 0
+    def wsl_(comando, **kw):
+        ligou.append(comando); return ProcFalso(SAIDAS.pop(0) if SAIDAS else [])
+    I.wsl = wsl_; I.Junto = lambda: types.SimpleNamespace(poe=lambda p: None)
+    I.threading = types.SimpleNamespace(Thread=lambda target, args=(), daemon=None: types.SimpleNamespace(start=lambda: None))   # a prova chama ouve() na mão
+    pl = I.Plantao(); vistos = []; pl.mudou = lambda: vistos.append(pl.estado())
+    caso('14 escudinho: liga com a saída num cano (tee no registro)', (pl.liga(), 'tee -a' in ligou[-1])[1])
+    p1 = pl.proc; p1.stdout = io.StringIO('ESTADO ' + json.dumps(dict(e, etapa='conferindo o app', fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()})) + '\nESTADO ' + json.dumps(e) + '\n'); p1.vivo = True
+    SAIDAS.append([]); n0 = len(ligou)
+    pl.ouve(p1)   # duas linhas de estado e depois a saída acaba (o plantão saiu)
+    caso('14 escudinho: cada ESTADO redesenha o ícone', len(vistos) >= 2 and vistos[0][0] == 'amarela' and vistos[1][0] == 'verde')
+    caso('14 escudinho: a saída acabou = religa na hora', len(ligou) == n0 + 1)
+    p2 = pl.proc; p2.stdout = io.StringIO('RELIGAR pedido pelo dono (Central)\n')
+    pl.ouve(p2); caso('14 escudinho: RELIGAR na saída (a Central) = religa', len(ligou) == n0 + 2 and 'pedido do dono' in pl.motivo)
+    for _ in range(3): pl.ouve(pl.proc)   # caiu três vezes seguidas sem chegar a esperar pedidos
+    caso('14 escudinho: 3 quedas seguidas = para e fica vermelho (o dono religa)', pl.quedas >= 3 and len(ligou) == n0 + 4 and pl.estado()[0] == 'vermelha' and 'religue' in pl.estado()[1])
+    caso('14 escudinho: nada de olhar de tempo em tempo', not hasattr(pl, 'vigia') and 'time.sleep' not in open(os.path.join(PL, 'stella.pyw'), encoding='utf-8').read())
 
     # 14b · gravar o estado com alguém lendo (caso de 05/12: 6 "Permission denied" no estado.json, o escudinho lendo no mesmo instante)
     import saude as _S
@@ -180,9 +162,9 @@ if S:
     caso('16 código quebrado nunca é instalado', I.novidades(lambda n: quebrado.get(n)) == {})
     caso('16 faltou uma peça = não troca nada', I.novidades(lambda n: None if n == 'stella.pyw' else repo[n]) == {})
     trocou = []
-    json.dump(dict(e, vivo=time.time(), fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}), open(I.ESTADO, 'w'))
+    pl.ultimo = dict(e, vivo=time.time(), fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()})   # o que o plantão contou na saída
     caso('16 no meio de um pedido = espera', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is False and not trocou)
-    json.dump(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, fazendo=None), open(I.ESTADO, 'w'))
+    pl.ultimo = dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), fazendo=None)
     caso('16 esperando = troca e se reabre', I.atualiza_se_preciso(pl, ler, relanca=lambda: trocou.append(1)) is True and trocou == [1]
          and open(os.path.join(OF, 'saude.py'), 'rb').read() == repo['saude.py'])
     caso('16 depois de trocar, está em dia', I.novidades(ler) == {})
@@ -207,15 +189,15 @@ if S:
 
     # 17 · o ESCUDINHO DA STELLA aprovado 05/12 10:53: os seis na ordem do relógio de seis, cada um com a cor do seu estado,
     #      círculo vermelho só quando alguém trava (opção C), menu aprovado, um clique abre a Central, Religar = o mesmo pedido de longe
-    def estado_json(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, fazendo=None, online=True), **k), open(I.ESTADO, 'w'))
+    def estado_json(**k): pl.ultimo = dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), fazendo=None, online=True), **k)   # o que o plantão contou na saída
     if os.path.exists(I.PAUSA): os.remove(I.PAUSA)
-    estado_json(); pl.motivo = ''
+    pl.proc = ProcFalso([]); pl.quedas = 0; estado_json(); pl.motivo = ''
     rs = I.robos(pl)
     caso('17 os seis na ordem do relógio de seis', [r[0] for r in rs] == ['Semp', 'Titan', 'Elia', 'Lulinet', 'Laulinet', 'Argus'])
     caso('17 sem fio = apagado, "ainda não ligado"', all(r[1] == 'apagado' and r[2] == 'ainda não ligado' for r in rs[:5]))
     caso('17 Argus esperando = verde', rs[5][1] == 'verde')
     caso('17 tudo em ordem no resumo', I.resumo(rs) == 'Stella no PC · tudo em ordem')
-    estado_json(fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}, etapa='conferindo o app', prazo=5400)
+    estado_json(fazendo={'setor': 'app', 'pedido': 'x', 'desde': time.time()}, etapa='conferindo o app')
     caso('17 Argus trabalhando = amarelo', I.robos(pl)[5][1] == 'amarela')
     estado_json(online=False)
     caso('17 sem internet = amarelo', I.robos(pl)[5][1] == 'amarela' and 'sem internet' in I.robos(pl)[5][2])
@@ -223,9 +205,10 @@ if S:
     caso('17 pausado = amarelo e o menu diz Continuar', I.robos(pl)[5][1] == 'amarela' and I.rotulo_pausa() == 'Continuar')
     os.remove(I.PAUSA)
     caso('17 sem pausa o menu diz Pausar', I.rotulo_pausa() == 'Pausar')
-    estado_json(etapa='buscando o código', desde=time.time() - 3600, prazo=120)
+    pl.proc.vivo = False; pl.motivo = 'caiu 3 vezes seguidas — religue pelo menu'
     rs = I.robos(pl)
-    caso('17 travado = vermelho e o resumo nomeia quem', rs[5][1] == 'vermelha' and 'Argus' in I.resumo(rs))
+    caso('17 parado = vermelho e o resumo nomeia quem', rs[5][1] == 'vermelha' and 'Argus' in I.resumo(rs))
+    pl.proc.vivo = True; pl.motivo = ''
     from PIL import Image
     def px(img, x, y): return img.convert('RGBA').getpixel((x, y))[:3]
     verm = I.desenha([r[1] for r in rs]); bem = I.desenha(['apagado'] * 5 + ['verde'])
@@ -241,43 +224,38 @@ if S:
     abriu = []
     caso('17 um clique abre o app na Central', I.abrir_central(apps=[os.path.join(ok_dir, 'La Fouch.exe')], abre=abriu.append) and abriu and '--abrir=central-stella' in abriu[0])
     caso('17 sem app do PC: diz que não achou', I.abrir_central(apps=[os.path.join(T, 'nao-existe.exe')], abre=abriu.append) is False)
-    I.religar(); pedidos = [f for f in os.listdir(os.path.join(CX3, 'pedidos')) if f.startswith('religar')]
-    caso('17 Religar do menu = o mesmo pedido religar de longe', len(pedidos) == 1)
-    estado_json(); ligou.clear(); pl.quedas = []; pl.desde = time.time() - 600; pl.vigia()
-    caso('17 e o escudinho religa por ele', len(ligou) == 1 and not [f for f in os.listdir(os.path.join(CX3, 'pedidos')) if f.startswith('religar')])
+    ligou.clear(); pl.religa('religado a pedido do dono (menu)')
+    caso('17 Religar do menu = religa na hora (o mesmo de longe: RELIGAR na saída)', len(ligou) == 1 and 'pedido do dono' in pl.motivo)
 
     # 18 · a CENTRAL (fatia 2, FATIA2-MAQUINAS.md): a ponte conta o estado do PC em stellaMaquinas/pc — no formato EXATO da regra da
     #      NUVEM (chaves vivo, por, fazendo, pausado, saude; saude ≤ 8; o_que ≤ 80), com o MESMO juízo do saude.py; escreve quando
     #      muda e a cada 5 min (nada cresce, cabe no grátis)
     import ponte_stella as PS
     CX4 = os.path.join(T, 'caixa18'); os.makedirs(CX4)
-    def est4(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), prazo=120, online=True, atualizado=True, commit='abc1234', pausado=False), **k), open(os.path.join(CX4, 'estado.json'), 'w'))
+    def est4(**k): json.dump(dict(dict(e, vivo=time.time(), etapa='esperando pedidos', desde=time.time(), online=True, atualizado=True, commit='abc1234', pausado=False), **k), open(os.path.join(CX4, 'estado.json'), 'w'))
     est4(); m = PS.maquina_campos(CX4)
     caso('18 só as chaves da regra (+ os olhos trabalhando: as câmeras do Argus, 13/12)', set(m) <= {'por', 'olhos', 'fazendo', 'pausado', 'saude'} and m['por'] == 'argus')
     caso('18 a saúde com o juízo do saude.py (≤ 8 chaves)', m['saude']['situacao'] == 'esperando' and m['saude']['online'] is True and len(m['saude']) <= 8)
     caso('18 esperando = sem fazendo e sem pausa', m['fazendo'] is None and m['pausado'] is False)
-    est4(etapa='conferindo o app', desde=time.time() - 60, prazo=5400, fazendo={'pedido': 'dono-x', 'setor': 'app', 'modo': 'completa', 'desde': time.time() - 60})
+    est4(etapa='conferindo o app', desde=time.time() - 60, fazendo={'pedido': 'dono-x', 'setor': 'app', 'modo': 'completa', 'desde': time.time() - 60})
     m = PS.maquina_campos(CX4)
     caso('18 fazendo = {robo, o_que ≤ 80, desde}', set(m['fazendo']) == {'robo', 'o_que', 'desde'} and m['fazendo']['robo'] == 'argus'
          and 0 < len(m['fazendo']['o_que']) <= 80 and m['saude']['situacao'] == 'trabalhando')
-    est4(etapa='buscando o código', desde=time.time() - 3600, prazo=120, online=False, motivo_rede='a rede não respondeu')
+    est4(etapa='buscando o código', desde=time.time() - 3600, online=False, motivo_rede='a rede não respondeu')
     m = PS.maquina_campos(CX4)
-    caso('18 travado e sem internet chegam à Central, com o motivo', m['saude']['situacao'] == 'travado' and m['saude']['online'] is False and m['saude']['motivo'])
-    os.remove(os.path.join(CX4, 'estado.json')); m = PS.maquina_campos(CX4)
-    caso('18 sem estado = parado (nunca finge que está tudo bem)', m['saude']['situacao'] == 'parado')
+    caso('18 sem internet chega à Central, com o motivo e desde quando (quem decide religar é o dono)', m['saude']['situacao'] == 'trabalhando' and m['saude']['online'] is False and m['saude']['motivo'])
     mandou = []
     est4(); PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
     caso('18 escreve na primeira vez', len(mandou) == 1)
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
     caso('18 nada mudou = não escreve de novo (antes do prazo)', len(mandou) == 1)
-    est4(etapa='conferindo o app', desde=time.time(), prazo=5400, fazendo={'pedido': 'y', 'setor': 'app', 'modo': 'rapida', 'desde': time.time()})
+    est4(etapa='conferindo o app', desde=time.time(), fazendo={'pedido': 'y', 'setor': 'app', 'modo': 'rapida', 'desde': time.time()})
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
     caso('18 mudou o que faz = escreve na hora', len(mandou) == 2)
-    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= PS.CADA + 1; json.dump(r, open(reg, 'w'))
+    reg = os.path.join(CX4, 'maquina.json'); r = json.load(open(reg)); r['quando'] -= 3600; json.dump(r, open(reg, 'w'))
     PS.conta_maquina(CX4, lambda t: None, manda=mandou.append)
-    caso('18 a cada 2 min escreve mesmo sem mudar (o sinal de vida na Central)', len(mandou) == 3)
+    caso('18 sem mudar não escreve, passe o tempo que passar (o PC ligado é a presença ao vivo)', len(mandou) == 2 and not hasattr(PS, 'CADA'))
     w = PS.escrita_maquina(PS.maquina_campos(CX4), 'https://x/v1/projects/p/databases/(default)/documents')
-    caso('18 escreve antes de o app achar que o PC sumiu (o app: vivo até 3 min)', PS.CADA < 180)
     caso('18 o vivo é a hora do servidor (a regra exige)', w['updateTransforms'] == [{'fieldPath': 'vivo', 'setToServerValue': 'REQUEST_TIME'}]
          and w['update']['name'] == 'projects/p/databases/(default)/documents/stellaMaquinas/pc' and 'updateMask' not in w)
 
@@ -291,10 +269,9 @@ if S:
     I.PAUSA = os.path.join(CX5, 'pausa.json'); caso('19 o escudinho vê a pausa do celular (Continuar)', I.rotulo_pausa() == 'Continuar')
     r = json.loads(PS.atende(CX5, {'acao': 'retomar', '_id': 'p2'}))
     caso('19 retomar = tira a pausa', r.get('pausado') is False and not os.path.exists(os.path.join(CX5, 'pausa.json')))
-    r = json.loads(PS.atende(CX5, {'acao': 'religar', '_id': 'p3'}))
-    rel = [f for f in os.listdir(os.path.join(CX5, 'pedidos')) if f.startswith('religar')]
-    caso('19 religar = o pedido religar da caixa (o escudinho religa)', r.get('religar') is True and len(rel) == 1)
-    caso('19 o escudinho aceita esse pedido', S.escudinho_decide(dict(e, vivo=time.time()), time.time(), CX5) == 'religar')
+    import contextlib; _o = io.StringIO()
+    with contextlib.redirect_stdout(_o): r = json.loads(PS.atende(CX5, {'acao': 'religar', '_id': 'p3'}))
+    caso('19 religar = RELIGAR na saída do plantão (o escudinho a ouve e religa)', r.get('religar') is True and _o.getvalue().startswith('RELIGAR'))
     try: PS.atende(CX5, {'acao': 'apagar', '_id': 'p4'}); ruim = False
     except Exception: ruim = True
     caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)

@@ -2,12 +2,11 @@
 Um lugar só para o juízo da saúde: o plantão escreve, e o escudinho, a ponte e o app leem — todos com as mesmas regras.
 
 Caso real (05/12): a internet de casa caiu, um `git fetch` sem prazo prendeu o plantão desde 04/12, o coração seguiu batendo
-"vivo" e escondeu o travamento. Por isso a saúde tem três partes — vivo, online, atualizado — e cada ETAPA tem um PRAZO:
-etapa no prazo = trabalhando (nunca "travado"; dono 03/12 19:50); passou do prazo = travado, mesmo com o coração batendo."""
+"vivo" e escondeu o travamento. Por isso a saúde tem três partes — vivo, online, atualizado.
+SEM RELÓGIO (dono 21/12 19:35: "Prefiro o 2"): não há batida nem prazo de etapa. VIVO = o processo do plantão existe (quem o ligou — o
+escudinho — sabe na hora quando ele sai; no próprio plantão, é ele mesmo); o que ele FAZ e DESDE QUANDO vai à Central, e quem decide
+religar um trabalho que parece preso é o dono."""
 import os, json, time, signal, shutil, subprocess
-
-VIVO_MAX = 60   # o coração bate a cada 10 s; 60 s sem batida = parado (o mesmo número do escudinho)
-
 
 def grava(caminho, dado, tentativas=20, pausa=0.05):
     """o jeito único de gravar um arquivo de estado que outro lê ao mesmo tempo (o plantão escreve, o escudinho lê):
@@ -31,16 +30,9 @@ def prazo_rede():
     return int(os.environ.get('ARGUS_PRAZO_REDE', '120'))
 
 
-# o prazo de cada etapa do plantão (segundos). Um pedido do Argus pode levar até 90 min; a busca, o prazo da rede e mais um pouco.
-PRAZOS = {'esperando pedidos': 120, 'buscando o código': None, 'conferindo o app': 5400, 'conferindo o site': 5400,
-          'voz': 3600, 'gesto': 3600, 'stella': 1800}
-PRAZO_OUTRA = 5400
-
-
 def etapa(nome, agora=None):
-    """o que o plantão grava ao entrar numa etapa: o nome, desde quando e o prazo dela."""
-    p = PRAZOS.get(nome, PRAZO_OUTRA)
-    return {'etapa': nome, 'desde': agora or time.time(), 'prazo': p if p is not None else prazo_rede() + 60}
+    """o que o plantão grava ao entrar numa etapa: o nome e desde quando (a Central mostra; sem prazo — dono 21/12 19:35)."""
+    return {'etapa': nome, 'desde': agora or time.time()}
 
 
 def _roda(cmd, prazo):
@@ -70,34 +62,16 @@ def busca_codigo(raiz):
     return {'online': True, 'atualizado': True, 'commit': c[:10], 'motivo': None}
 
 
-def saude(e, agora=None):
-    """o juízo, a partir do estado.json: {vivo, online, atualizado, situacao, motivo}.
-    situacao: parado (sem batida) · travado (etapa passou do prazo) · esperando · trabalhando."""
-    agora = agora or time.time(); e = e or {}
-    vivo = agora - float(e.get('vivo') or 0) <= VIVO_MAX
-    s = {'vivo': vivo, 'online': e.get('online'), 'atualizado': e.get('atualizado'), 'commit': e.get('commit'),
-         'etapa': e.get('etapa'), 'situacao': None, 'motivo': None}
-    passou = agora - float(e.get('desde') or agora)
-    if not vivo:
-        s['situacao'] = 'parado'; s['motivo'] = 'sem batida há mais de %d s' % VIVO_MAX
-    elif e.get('prazo') and passou > float(e['prazo']):
-        s['situacao'] = 'travado'
-        s['motivo'] = 'a etapa "%s" passou do prazo (%d min de %d)' % (e.get('etapa'), passou // 60, float(e['prazo']) // 60)
-    elif e.get('etapa') in (None, 'esperando pedidos'):
-        s['situacao'] = 'esperando'
-    else:
-        s['situacao'] = 'trabalhando'
+def saude(e, vivo=True):
+    """o juízo, a partir do estado.json: {vivo, online, atualizado, situacao, motivo}. vivo = o processo do plantão existe (quem pergunta sabe:
+    o escudinho pelo processo que ligou; o próprio plantão, sim). situacao: parado · esperando · trabalhando."""
+    e = e or {}
+    s = {'vivo': bool(vivo), 'online': e.get('online'), 'atualizado': e.get('atualizado'), 'commit': e.get('commit'),
+         'etapa': e.get('etapa'), 'desde': e.get('desde'), 'situacao': None, 'motivo': None}
+    if not vivo: s['situacao'] = 'parado'; s['motivo'] = 'o plantão saiu'
+    elif e.get('etapa') in (None, 'esperando pedidos'): s['situacao'] = 'esperando'
+    else: s['situacao'] = 'trabalhando'
     if not s['motivo'] and e.get('online') is False: s['motivo'] = e.get('motivo_rede') or 'sem internet'
     return s
 
 
-def escudinho_decide(e, agora, caixa):
-    """o que o escudinho faz agora: 'religar' ou None. Religa quando o dono pede (pedido religar-*.json na caixa, que vai para
-    feitos/) ou quando a saúde diz parado/travado. Não mexe em nenhum outro pedido."""
-    ped = os.path.join(caixa, 'pedidos'); feitos = os.path.join(caixa, 'feitos')
-    pedidos = sorted(f for f in os.listdir(ped) if f.startswith('religar') and f.endswith('.json')) if os.path.isdir(ped) else []
-    if pedidos:
-        os.makedirs(feitos, exist_ok=True)
-        for f in pedidos: os.replace(os.path.join(ped, f), os.path.join(feitos, f))
-        return 'religar'
-    return 'religar' if saude(e, agora)['situacao'] in ('parado', 'travado') else None

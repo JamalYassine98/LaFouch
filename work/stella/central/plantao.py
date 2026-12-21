@@ -51,19 +51,17 @@ def batida(fazendo=None, extra=None):
     bate()
 
 
+_BATE_DISSE = ['']   # o último estado contado ao escudinho (só o que mudou sai na saída)
+
+
 def bate():
     with _BATE:
         e = {'vivo': time.time(), 'pc': socket.gethostname(), 'pausado': P.pausado(), 'maior': MAIOR['estado']} | ETAPA | REDE | AGORA
         S.grava(os.path.join(CX, 'estado.json'), e)   # o escudinho pode estar lendo no mesmo instante (saude.grava espera ele soltar)
-
-
-def coracao():
-    """a batida a cada 10 s enquanto o processo vive, também no meio de um pedido longo: o escudinho sabe que 60 s sem batida
-    é plantão parado (e religa), e nunca confunde "trabalhando" com "morto" (dono 03/12 19:50)."""
-    while True:
-        time.sleep(10)
-        try: bate()
-        except Exception: pass
+        k = json.dumps({x: y for x, y in e.items() if x != 'vivo'}, ensure_ascii=False, sort_keys=True)
+        if k == _BATE_DISSE[0]: return
+        _BATE_DISSE[0] = k
+    print('ESTADO ' + json.dumps(e, ensure_ascii=False), flush=True)   # o escudinho lê a saída do plantão: o ícone muda quando o estado MUDA (sem olhar de 5 em 5 s)
 
 
 def prepara(commit):
@@ -404,7 +402,6 @@ def uma():
     a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
     vistos = set(); E.rodando()   # fecha o estudo que terminou (resultados/<id>.json pronto|erro e o registro)
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
-        if os.path.basename(arq).startswith('religar'): continue   # o pedido "religar" é do escudinho (saude.escudinho_decide)
         try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
         except Exception: pj, k = {}, None
         if pj.get('acao') == 'para_estudos':   # "Stella, para os estudos": na hora
@@ -600,7 +597,6 @@ if __name__ == '__main__':
     print('Argus de plantão · caixa:', CX, flush=True)
     try: E.arruma(CX)   # um estudo que ficou "rodando" de antes de religar: a placa fica livre e o estado conta por quê
     except Exception as e: print('estudos (arrumar, segue):', e, flush=True)
-    threading.Thread(target=coracao, daemon=True).start()
     PONTE = []; visto_main = [object()]   # o aviso do main já tratado (um valor que nenhum aviso tem: a 1ª volta sempre olha)
     while True:
         casa.PLANTAO.clear()   # o que acender daqui em diante acorda a próxima volta (nada se perde no meio dela)

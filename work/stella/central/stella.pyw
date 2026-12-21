@@ -4,8 +4,9 @@
 #   · abriu o escudinho = o plantão roda no Ubuntu, sem janela nenhuma; fechou (ou o escudinho morreu) = o plantão para junto
 #     (o wsl.exe do plantão mora num "trabalho" do Windows que morre com o escudinho; fechar o wsl.exe encerra o plantão no Ubuntu);
 #   · é o ÚNICO jeito de ligar o plantão: ao abrir, ele tira qualquer outro plantão (de terminal, de .bat) e liga o seu;
-#   · nunca mente: lê a batida do estado.json (o plantão bate a cada 10 s, mesmo no meio de um pedido). Parou → religa na hora;
-#     não conseguiu → "Argus — parado — <motivo>", nunca "pausado".
+#   · nunca mente e SEM RELÓGIO (dono 21/12 18:59–19:35, "Prefiro o 2"): lê a SAÍDA do plantão — ele conta o estado quando muda (ESTADO …) e o
+#     religar pedido pela Central (RELIGAR); o plantão saiu = a saída acaba → religa na hora; caiu 3 vezes sem chegar a esperar pedidos
+#     → para e fica vermelho, "Argus — parado — <motivo>": quem religa é o dono. Sem batida, sem prazo de etapa, sem olhar de 5 em 5 s.
 # A causa (03/12 19:38): um atualizar-argus.bat de 03/12 tinha ligado um 2º plantão numa janela minimizada do WSL (o pinguim);
 # o dono fechou a janela, o plantão caiu, e o escudinho seguia dizendo "pausado" porque olhava a pausa antes da batida.
 # O SÍMBOLO é a cruz na luz com os seis raios, um por robô, na ordem do relógio de seis (dono 05/12 10:36: 1 Semp embaixo à
@@ -59,57 +60,75 @@ class Junto:
 
 
 class Plantao:
-    """o plantão do escudinho: liga, vigia pela batida, religa. O escudinho só tem este jeito de ligar."""
+    """o plantão do escudinho: liga, ouve a saída dele e religa quando ela acaba. O escudinho só tem este jeito de ligar."""
     def __init__(self):
-        self.junto, self.proc, self.motivo, self.quedas, self.desde, self.fim = Junto(), None, '', [], 0, False
+        self.junto, self.proc, self.motivo, self.quedas, self.fim = Junto(), None, '', 0, False
+        self.ultimo, self.mudou = {}, (lambda: None)   # o último estado que o plantão contou · quem redesenha o ícone (icone() liga)
         os.makedirs(CASA, exist_ok=True); self.erro = os.path.join(CASA, 'plantao-erro.txt')
 
     def liga(self, tirar_outros=False):
         # tirar_outros: ao abrir o escudinho sai qualquer plantão ligado de outro jeito (a trava do plantão deixaria só um, o errado)
         antes = 'pkill -f "%s"; sleep 1; ' % PLANTAO if tirar_outros else ''
+        # a saída do plantão vai ao registro de sempre (tee) E a este escudinho (o cano): é por ela que ele sabe o estado, sem olhar de tempo em tempo
         with open(self.erro, 'w') as err:
-            self.proc = wsl(antes + 'cd ~/lafouch && exec ~/.argus/venv/bin/python work/stella/central/plantao.py >> ~/.argus/plantao.log 2>&1',
-                            stdin=subprocess.DEVNULL, stdout=err, stderr=err)
-        self.junto.poe(self.proc); self.desde = time.time()
+            self.proc = wsl(antes + 'cd ~/lafouch && exec > >(tee -a ~/.argus/plantao.log) 2>&1 && exec ~/.argus/venv/bin/python -u work/stella/central/plantao.py',
+                            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=err, text=True, encoding='utf-8', errors='replace')
+        self.junto.poe(self.proc)
+        threading.Thread(target=self.ouve, args=(self.proc,), daemon=True).start()
+
+    def ouve(self, proc):
+        """a saída do plantão, linha a linha: ESTADO = o ícone muda; RELIGAR = o dono pediu pela Central. Acabou = o plantão saiu."""
+        for l in proc.stdout:
+            if l.startswith('ESTADO '):
+                try: self.ultimo = json.loads(l[7:])
+                except ValueError: continue
+                if self.ultimo.get('etapa') == 'esperando pedidos': self.quedas = 0; self.motivo = ''   # chegou a esperar: está de pé
+                self.mudou()
+            elif l.startswith('RELIGAR'): self.religa('religado a pedido do dono'); return
+        if proc is self.proc: self.saiu()
+
+    def saiu(self):
+        """o plantão saiu: religa na hora; caiu 3 vezes seguidas sem chegar a esperar pedidos = para (vermelho) e o dono decide."""
+        if self.fim: return
+        try: self.proc.wait()   # a saída acabou: o processo está saindo — espera ele sair de vez (o código de saída vem junto)
+        except Exception: pass
+        try: txt = open(self.erro, encoding='utf-8', errors='replace').read().replace('\0', '').strip().splitlines()
+        except Exception: txt = []
+        self.motivo = (txt[-1] if txt else 'o Ubuntu fechou o plantão') + (' (código %s)' % self.proc.returncode if self.proc and self.proc.poll() is not None else '')
+        self.quedas += 1
+        if self.quedas >= 3: self.motivo = 'caiu %d vezes seguidas: %s — religue pelo menu' % (self.quedas, self.motivo); self.mudou(); return
+        self.mudou(); self.liga()
+
+    def religa(self, motivo=''):
+        """o dono pediu (o menu ou a Central): tira o plantão de agora e liga outro."""
+        self.motivo, self.quedas, velho = motivo, 0, self.proc
+        self.proc = None   # a saída do velho que acabar não religa de novo
+        if velho and velho.poll() is None:
+            velho.terminate()
+            try: velho.wait(10)
+            except Exception: pass
+        self.liga(tirar_outros=True); self.mudou()
 
     def para(self):
-        self.fim = True   # desligado pelo dono: a vigia não religa
+        self.fim = True   # desligado pelo dono: não religa
         if self.proc and self.proc.poll() is None: self.proc.terminate()
 
     def batida(self):
+        if self.ultimo: return self.ultimo
         try:
             with open(ESTADO, encoding='utf-8-sig') as f: return json.load(f)
         except Exception: return {}
 
     def vivo(self):
-        return S.saude(self.batida())['vivo']
-
-    def vigia(self):
-        """a cada 5 s: o plantão saiu, parou de bater, TRAVOU (etapa passou do prazo, mesmo com o coração batendo) ou o dono pediu
-        "religar" (pedido religar-*.json na caixa) → religa na hora. O juízo é o do saude.py, o mesmo do plantão e do app.
-        Três quedas em 2 min → espera 1 min entre as tentativas (o Ubuntu com defeito não fica religando sem parar)."""
-        if self.fim: return
-        saiu = self.proc is None or self.proc.poll() is not None
-        if not saiu:
-            if time.time() - self.desde <= S.VIVO_MAX: return   # recém-ligado: a primeira batida ainda está chegando
-            if S.escudinho_decide(self.batida(), time.time(), CAIXA) != 'religar': self.motivo = ''; return
-            self.motivo = S.saude(self.batida())['motivo'] or 'religado a pedido do dono'
-            self.proc.terminate(); self.proc.wait(10)
-        else:
-            try: txt = open(self.erro, encoding='utf-8', errors='replace').read().replace('\0', '').strip().splitlines()
-            except Exception: txt = []
-            self.motivo = (txt[-1] if txt else 'o Ubuntu fechou o plantão') + (' (código %s)' % self.proc.returncode if self.proc else '')
-        agora = time.time(); self.quedas = [t for t in self.quedas if agora - t < 120] + [agora]
-        if len(self.quedas) > 3 and agora - self.quedas[-2] < 60: self.quedas.pop(); return   # espera a vez
-        self.liga(tirar_outros=not saiu)   # travado: tira também o plantão preso no Ubuntu (senão a trava dele barra o novo)
+        return self.proc is not None and self.proc.poll() is None
 
     def estado(self):
-        """(cor, frase) do Argus: primeiro se o plantão está vivo (a batida), depois se travou, depois o que faz e a pausa.
-        verde esperando · amarela trabalhando, sem internet, pausado ou ligando · vermelha travado ou parado (juízo do saude.py)."""
-        e = self.batida(); s = S.saude(e)
+        """(cor, frase) do Argus: primeiro se o plantão está vivo (o processo), depois o que faz — e desde quando — e a pausa.
+        verde esperando · amarela trabalhando, sem internet, pausado ou ligando · vermelha parado (juízo do saude.py)."""
+        e = self.batida(); s = S.saude(e, self.vivo())
         if not s['vivo']:
             return ('vermelha', 'parado — ' + self.motivo) if self.motivo else ('amarela', 'ligando…')
-        if s['situacao'] == 'travado': return 'vermelha', 'travado — ' + s['motivo']
+        if not self.ultimo: return 'amarela', 'ligando…'
         rede = ' · sem internet' if s['online'] is False else ''
         p = pausa()
         if e.get('fazendo'):
@@ -193,12 +212,6 @@ def abrir_central(apps=None, abre=None):
     return True
 
 
-def religar():
-    """Religar do menu = o MESMO pedido religar que o app manda de longe (saude.escudinho_decide religa e o move para feitos/)."""
-    pid = 'religar-dono-' + time.strftime('%Y%m%d-%H%M%S')
-    S.grava(os.path.join(CAIXA, 'pedidos', pid + '.json'), {'id': pid, 'religar': True, 'pedido_por': 'dono (escudinho)'})
-
-
 # A CÓPIA OFICIAL é uma só (Stella passo 5, dono 05/12 09:28): a instalada em %LOCALAPPDATA%\Stella. Qualquer outra (backup,
 # pasta velha, .bat antigo) não liga o plantão: abre a oficial, sai e anota onde estava (assim achamos as cópias escondidas — o
 # caso de 05/12: um escudinho de D:\Argus\backup-… ligado sem ninguém saber). A oficial se atualiza sozinha pelo que o  [endereço de antes da casa]
@@ -263,11 +276,11 @@ def reabre():
     subprocess.Popen([sys.executable, os.path.join(CASA, NOME), '--depois', str(os.getpid())], creationflags=SEM_JANELA)
 
 
-def espera_sair(pid, limite=60):
-    """o escudinho novo espera o velho fechar (até 60 s), para a trava de um escudinho só ficar livre."""
+def espera_sair(pid):
+    """o escudinho novo espera o velho fechar — sem prazo: o Windows avisa quando ele sai —, para a trava de um escudinho só ficar livre."""
     import ctypes
     k = ctypes.windll.kernel32; h = k.OpenProcess(0x00100000, False, int(pid))   # SYNCHRONIZE
-    if h: k.WaitForSingleObject(h, limite * 1000); k.CloseHandle(h)
+    if h: k.WaitForSingleObject(h, 0xFFFFFFFF); k.CloseHandle(h)   # INFINITE
 
 
 
@@ -306,7 +319,7 @@ def icone():
     if not um_so(): return
     import pystray
     os.makedirs(os.path.join(CAIXA, 'pedidos'), exist_ok=True)
-    pl = Plantao(); pl.liga(tirar_outros=True)
+    pl = Plantao()
 
     def central(i, _m=None):
         if not abrir_central(): i.notify('Não achei o app La Fouch neste PC.', 'Stella')
@@ -314,7 +327,8 @@ def icone():
         if pausa_ativa(pausa()):
             if os.path.exists(PAUSA): os.remove(PAUSA)
         else: S.grava(PAUSA, {'desde': int(time.time()), 'ate': None})
-    def religa(i, _m=None): religar(); i.notify('Religando a Stella…', 'Stella')
+        pl.mudou()
+    def religa(i, _m=None): pl.religa('religado a pedido do dono (menu)'); i.notify('Religando a Stella…', 'Stella')
     def desligar(i, _m=None): pl.para(); i.stop()   # o escudinho fecha e o plantão para junto (o trabalho do Windows fecha com ele)
     def linha(n): return lambda _i: '%s — %s' % robos(pl)[n][::2]
 
@@ -330,21 +344,21 @@ def icone():
         pystray.MenuItem(MENU[3], desligar))
     ic = pystray.Icon('Stella', desenha(['apagado'] * (len(ROBOS) - 1) + ['amarela']), 'Stella', menu)
 
-    def vigia(i):
-        i.visible = True; olhou = 0; antes = None
-        while True:
+    def redesenha():   # o plantão contou algo (ou caiu, ou o dono mexeu): o ícone e o menu mudam agora — sem olhar de 5 em 5 s
+        try:
+            rs = robos(pl); cores = [r[1] for r in rs]
+            if cores != redesenha.antes: ic.icon = desenha(cores); redesenha.antes = cores
+            ic.title = resumo(rs)[:127]; ic.update_menu()
+        except Exception: pass
+        c = (pl.ultimo or {}).get('commit')   # o plantão trouxe código novo e está esperando: o escudinho também se troca (sem olhar de 5 em 5 min)
+        if c and c != redesenha.commit and (pl.ultimo or {}).get('etapa') == 'esperando pedidos':
+            redesenha.commit = c
             try:
-                pl.vigia(); rs = robos(pl); cores = [r[1] for r in rs]
-                if cores != antes: i.icon = desenha(cores); antes = cores
-                i.title = resumo(rs)[:127]; i.update_menu()
+                if atualiza_se_preciso(pl): pl.para(); ic.stop()
             except Exception: pass
-            if time.time() - olhou > 300:   # a cada 5 min: há escudinho novo? (troca e se reabre; o plantão religa com ele)
-                olhou = time.time()
-                try:
-                    if atualiza_se_preciso(pl): pl.para(); i.stop(); return
-                except Exception: pass
-            time.sleep(5)
-    ic.run(setup=lambda i: threading.Thread(target=vigia, args=(i,), daemon=True).start())
+    redesenha.antes, redesenha.commit = None, None
+    pl.mudou = redesenha
+    ic.run(setup=lambda i: (setattr(i, 'visible', True), pl.liga(tirar_outros=True), redesenha()))
 
 
 if __name__ == '__main__':

@@ -139,7 +139,6 @@ def responde(doc, estado, resposta, tok):
 # da regra da NUVEM (vivo = hora do servidor, por = o robô do crachá, fazendo, pausado, saude ≤ 8 chaves) e com o MESMO juízo do
 # escudinho (saude.py, um lugar só). Escreve quando muda e a cada 2 min: um documento só, sempre substituído (nada cresce, cabe no grátis).
 ROBO_DA_MAQUINA = 'argus'   # hoje quem conta pelo PC é o Argus (o crachá dele); cada robô ganha o fio quando for feito
-CADA = 120   # o app diz "PC ligado" com o vivo de até 3 min (familias/voz.js): 2 min deixa folga (720 escritas/dia, grátis = 20 mil)
 
 
 def _f(v):   # python → valor do Firestore REST
@@ -181,14 +180,15 @@ def escrita_maquina(campos, fs=FS):
 
 
 def conta_maquina(CX, log, manda=None, fs=FS):
-    """conta o estado à Central se mudou o que importa ou se passaram 2 min (CADA). True = escreveu. O registro do que já foi contado
+    """conta o estado à Central SÓ quando mudou o que importa (dono 21/12 18:59 "Tire tudo": o "PC ligado" é a presença ao vivo, não a hora
+    desta escrita — sem os 2 min). True = escreveu. O registro do que já foi contado
     fica na caixa (maquina.json): sobrevive à ponte se recarregar e as sessões que chegam ao PC veem o que a Central sabe."""
     c = maquina_campos(CX); s = c['saude']
     chave = json.dumps([c['fazendo'] and c['fazendo']['o_que'], c['pausado'], s['situacao'], s['online'], s['etapa'], c.get('olhos')], ensure_ascii=False, sort_keys=True)
     reg = os.path.join(CX, 'maquina.json')
     try: ult = json.load(open(reg, encoding='utf-8'))
     except Exception: ult = {}
-    if ult.get('chave') == chave and time.time() - ult.get('quando', 0) < CADA: return False
+    if ult.get('chave') == chave: return False
     w = escrita_maquina(c, fs)
     (manda or (lambda w: _http('POST', fs + ':commit', {'writes': [w]}, cracha(ROBO_DA_MAQUINA))))(w)
     json.dump({'chave': chave, 'quando': time.time(), 'contou': c}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -292,7 +292,7 @@ def pausa_voz(CX): return os.path.join(CX, 'pausa-voz.json')   # a pausa SÓ da 
 def voz_ligada(CX): return not os.path.exists(pausa_voz(CX))
 
 
-_CTL = globals().get('_CTL') or {'contou': None, 'depois': 0.0, 'folha': (None, 0)}   # o código recarregado não reconta o mesmo
+_CTL = globals().get('_CTL') or {'contou': None, 'folha': (None, 0)}   # o código recarregado não reconta o mesmo
 
 
 def controles(CX):
@@ -310,13 +310,13 @@ def controles(CX):
 
 def conta_controles(CX, log, poe=None):
     """conta à tela (o lugar ao vivo escola/controles, pela mesma peça da escola: aula_ao_vivo._poe) quando algo mudou. True = escreveu.
-    Não deu (sem internet, a regra da nuvem): tenta de novo em 2 min, sem martelar."""
+    Não deu (sem internet, a regra da nuvem): tenta de novo na próxima volta da ponte (ela acorda por motivo), sem prazo."""
     c = controles(CX)
-    if c == _CTL['contou'] or time.time() < _CTL['depois']: return False
+    if c == _CTL['contou']: return False
     try:
         if poe is None: sys.path.insert(0, casa.escola()); import aula_ao_vivo; poe = aula_ao_vivo._poe
         poe('escola/controles', c); _CTL['contou'] = c; return True
-    except Exception as e: _CTL['depois'] = time.time() + CADA; log('os controles (segue): %s' % str(e)[:160]); return False
+    except Exception as e: log('os controles (segue): %s' % str(e)[:160]); return False
 
 
 def atende(CX, doc, liga=None):
@@ -343,9 +343,8 @@ def _atende(CX, doc, liga=None):
     if a == 'retomar':
         if os.path.exists(pausa): os.remove(pausa)
         return json.dumps({'pausado': False})
-    if a == 'religar':
-        pid = 'religar-central-' + str(doc.get('_id', int(time.time())))
-        json.dump({'id': pid, 'religar': True, 'pedido_por': 'dono (Central)'}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'))
+    if a == 'religar':   # o escudinho lê a saída do plantão (esta ponte mora nele) e religa na hora — sem olhar a caixa de 5 em 5 s
+        print('RELIGAR pedido pelo dono (Central)', flush=True)
         return json.dumps({'religar': True})
     if a in ('estuda', 'para_estudos'):
         import estuda
