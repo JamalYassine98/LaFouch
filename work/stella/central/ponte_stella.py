@@ -193,6 +193,9 @@ def conta_maquina(CX, log, manda=None, fs=FS):
     (manda or (lambda w: _http('POST', fs + ':commit', {'writes': [w]}, cracha(ROBO_DA_MAQUINA))))(w)
     json.dump({'chave': chave, 'quando': time.time(), 'contou': c}, open(reg, 'w', encoding='utf-8'), ensure_ascii=False)
     if ult.get('chave') != chave: log('Central: %s%s' % (s['situacao'], ' · ' + s['motivo'] if s['motivo'] else ''))
+    if ult.get('chave') != chave and not manda:   # AS CÂMERAS PELO SINAL (dono 21/12 18:53): mudou o que os olhos fazem → o app lê a máquina agora, sem relógio
+        try: sinal({'para': 'argus'}, cracha('argus'), log)
+        except Exception as e: log('o sinal das câmeras (segue): %s' % str(e)[:120])
     return True
 
 
