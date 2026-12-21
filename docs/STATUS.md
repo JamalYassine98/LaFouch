@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o balão mais cedo: o PC conta quem responde assim que o Intelecto escreve o 'para' (dono 21/12 01:42 'sim') | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/escada.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
