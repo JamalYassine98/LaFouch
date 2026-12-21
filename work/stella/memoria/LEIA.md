@@ -816,3 +816,13 @@ Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até a
 - **Para refazer**: provar primeiro, num teste de verdade no PC, que a conversa retoma sozinha quando um ajudante em segundo plano termina e que atende o pedido novo no meio; só então a instrução. A causa exata do pedido preso NÃO foi vista (o registro da sessão não é legível daqui).
 - **Como parar um pedido preso da conversa**: não há (o `status.py para-pc` só acha os pedidos do GitHub); hoje, só o "Religar" da Central.
 
+### 9.38 · A fala que cumpre o que ele entendeu, e o que se faz antes de falar (dono 21/12 08:17–08:52, work/esbocos/fala-acao)
+O "verifico" que ninguém fazia ("A obra terminou?" → "Um instante, senhor. Verifico e respondo.", às 08:16): o Intelecto entendia certo,
+mas a montagem começava do zero, só com as peças, e a ficha da colheita só tinha promessas. Parte 1: o que ele entendeu na leitura vai à
+mesa da montagem; a aula 07 (a fala cumpre o que entendeu; o que a ferramenta trouxe é a resposta; "promete" = a descrição honesta do que
+a fala promete) e a fala que promete sem nada rodar SOBE (maior.monta). Medido no PC: com o resultado na mesa ele usa o resultado; sem ele,
+ainda promete e só se denuncia às vezes. Parte 2: a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos —
+os dados das câmeras e do balão; sai pede_stella._andamento, que lia as sessões antigas e só entrava com certas palavras) e o passo da
+memória do atendimento (vigia.atende) usa o MESMO lugar do motor para "o que resolve" (pede_stella._segue_a_memoria, com a cabeça de quem
+responde): a ferramenta que FAZ roda antes de a memória falar. O ensinar fica só no cartão da aula (o "bom" do dono não entra — remendo).
+Parte 3 (a fazer): o cartão da aula com o "como fez" e o professor marcando de novo as 21 situações que só prometem.

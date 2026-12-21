@@ -384,17 +384,27 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             if junto:
                 try: ap.pela_mesa(texto, q, (q,), quem=quem)   # lido de novo, uma vez, o texto junto (só ele à mesa: quem responde já está dito)
                 except Exception as e: log('a leitura das falas juntas (segue): %s' % str(e)[:160])
-            try: pr = ap.pronta(q, texto, quem=quem); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
-            except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
-            if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
-            # A MEMÓRIA DIZ O QUE RESOLVE (o circuito: "a escada segue a memória", 15/12 — aqui, no próprio passo da memória, 20/12): a ficha que
-            # respondeu diz que a situação se resolve com a SESSÃO (aprende.resolve_de) → a resposta pronta é só o "recebido"; o trabalho sobe à
-            # cabeça — a de quem responde — pelo "chama" de sempre (dono 20/12: "só precisamos alimentar a memória": o poder novo entra como ficha)
-            sobe = None
-            try:
-                f_ = ap._ficha(ap.fichas(), ((pr or {}).get('licao') or {}).get('assunto') or '') if pr and pr.get('resposta') and not pr.get('juntou') else None
-                if dono_ and f_ and ap.resolve_de(f_)[0] == 'sessao': sobe = {'sessao': cabeca(q), 'tarefa': str(texto)[:400]}   # a cabeça só com o carimbo de dono
-            except Exception as e: log('a memória diz o que resolve (segue): %s' % str(e)[:160])
+            # A MEMÓRIA DIZ O QUE RESOLVE, E ISSO SE FAZ PRIMEIRO (o circuito: "a escada segue a memória", 15/12 · dono 21/12 08:17–08:52: "NUNCA
+            # DIGA que vai verificar com palavras se suas ações não irão fazer isso" — work/esbocos/fala-acao, parte 2): a ficha que o Intelecto LEU
+            # (a mesma leitura: aprende.lida) diz o que a resolve, num lugar só para a memória e o motor (pede_stella._segue_a_memoria): a ferramenta
+            # que FAZ roda já e o que ela fez é a resposta (a memória não fala por cima); a SESSÃO = o trabalho sobe à cabeça de quem responde, com o
+            # "recebido" da memória. A ferramenta que só CONSULTA entra na mesa da montagem (bibliotecaria.sabe): a fala sai com o que ela trouxe.
+            # Até aqui só a sessão era vista, e depois de a memória já ter respondido (pela lição que respondeu)
+            seguiu = None
+            if dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono
+                try:
+                    lf = ap.lida(texto, q, quem=quem)
+                    if lf:
+                        sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
+                        seguiu = pede_stella._segue_a_memoria(texto, lf, None, [], quem=QUEM if pedidos is not None else None, sessao=cabeca(q))
+                except Exception as e: log('a memória diz o que resolve (segue): %s' % str(e)[:160])
+            if seguiu and seguiu.get('degrau') == 'Ferramenta': pr = hes = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
+            else:
+                try: pr = ap.pronta(q, texto, quem=quem); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
+                except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
+                if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
+                if seguiu and not (pr and pr.get('resposta')): pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])   # vai à sessão: a memória não tinha o "recebido"
+            sobe = (seguiu or {}).get('chama')
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), **({'chama': sobe} if sobe else {}), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         if not dono_ and not (pr and pr.get('resposta')): pensa = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['sem o carimbo de dono: só a memória responde (nem a escada nem a cabeça)']}   # (pr: só existe com a memória ligada)

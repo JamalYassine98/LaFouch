@@ -96,28 +96,6 @@ def _ficha(pergunta=''):
     return t
 
 
-ANDAMENTO = re.compile(r'\b(falta|faltam|andamento|fazendo|progresso|status|terminou|terminaram|acabou|acabaram|etapa|quanto tempo|demora|'
-                       r'pronto|pronta|prontos|trabalhando|ocupad|renasc|f[eê]nix|bateria|pesad|cansad)', re.I)   # + a bateria dos olhos (dono 08/12)
-
-
-def _andamento(mensagem=''):
-    """O ANDAMENTO anotado (o "falta muito?" respondido no degrau barato): o que cada sessão está fazendo (docs/status/sessoes/*.json).
-    SÓ quando a mensagem pergunta de andamento (a prova de raciocínio do PC, 08/12: com o andamento em TODA pergunta, ele vazava para
-    respostas de outra coisa — "sem a conferência, não dou o selo", "sinal do Android" — e a nota caiu de 12 para 10). Curto."""
-    import json, glob, time
-    if not ANDAMENTO.search(mensagem or ''): return ''
-    out = []
-    for f in sorted(glob.glob(os.path.join(casa.raiz(), 'docs', 'status', 'sessoes', '*.json'))):
-        try: s = json.load(open(f, encoding='utf-8'))
-        except Exception: continue
-        ult = (s.get('ultimas') or [{}])[0].get('r', '')
-        b = s.get('bateria') or {}   # a bateria dos olhos: a conversa pesada (medida há menos de 3 h) = renascer no próximo intervalo
-        cansada = (' (CONVERSA PESADA: %s — precisa renascer; o dono diz "fênix" no chat dela)'
-                   % (b.get('motivo') or 'relê %dk por passo' % (b.get('C', 0) // 1000)) if b.get('renascer') and time.time() - b.get('em', 0) < 3 * 3600 else '')
-        if s.get('agora') or ult: out.append('%s: %s%s' % (s.get('nome', os.path.basename(f)[:-5]), ('fazendo agora: ' + s['agora'][:90]) if s.get('agora') else ('terminou: ' + ult[:90]), cansada))
-    return ' · '.join(out)[:700]
-
-
 PRAZO_CONVERSA = 25   # segundos por degrau na conversa: o dono não fica esperando (passou, o próximo degrau responde)
 
 
@@ -186,12 +164,14 @@ def _o_que_pede(mensagem):
 SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e respondo aqui quando terminar.'
 
 
-def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None):
+def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS'):
     """A ESCADA SEGUE A MEMÓRIA (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
     ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
     que o intelecto leu diz o que a resolve (aprende.resolve_de). FERRAMENTA = o código faz (a Fonte), sem motor; não achou o que fazer (a
     tela sem retrato) = a sessão. SESSÃO = o Argus de verdade (o Claude do plano, com os olhos), pelo "chama" de sempre. A DÚVIDA entre
-    situações que só a sessão faz = a sessão decide; a dúvida com outra situação segue para a conversa. → o resultado, ou None (a conversa)."""
+    situações que só a sessão faz = a sessão decide; a dúvida com outra situação segue para a conversa. → o resultado, ou None (a conversa).
+    UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
+    atendimento (vigia.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (vigia.cabeca)."""
     ap = aprende_()
     por, nome = ap.resolve_de(ficha_) if ficha_ else (None, None)
     if not ficha_ and hesitou:
@@ -200,7 +180,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None):
         # (15/12: "Toca na aba ajustes" ficou entre conferir uma tela e tocar — e ia à sessão por haver UMA de trabalho; a dúvida que não é
         # toda da sessão segue para a conversa, onde o cérebro escolhe o gesto e as mãos do aparelho fazem)
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
-            'hesitou': hesitou if not ficha_ else None, 'herdou': _o_que_pede.herdou, 'tipo': None, 'lingua': None, 'estranhos': []}
+            'hesitou': hesitou if not ficha_ else None, 'herdou': getattr(_o_que_pede, 'herdou', False), 'tipo': None, 'lingua': None, 'estranhos': []}
     if por == 'ferramenta' and nome in ferramentas_().FAZEM:   # a que FAZ: o resultado dela é a resposta
         t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem}, 'argus')   # quem = de quem são as mãos
         caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
@@ -210,7 +190,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None):
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
     if por == 'sessao':
         caminho.append('a memória: trabalho para a sessão do Argus (o plano primeiro)')
-        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': 'ARGUS', 'tarefa': (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
+        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': sessao, 'tarefa': (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
     return None
 
 
@@ -255,7 +235,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'seguintes acontecem na tela dele: "acoes": [{"faz": "vem"}, {"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão>"}]; '
          'no fim você sai sozinho. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '
-         '%s'
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
@@ -281,7 +260,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
          'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
-              h or '(começo da conversa)', ('O ANDAMENTO do trabalho das sessões (só para esta pergunta de andamento; NÃO é a tela nem a conversa): %s. ' % _andamento(mensagem)) if _andamento(mensagem) else '')
+              h or '(começo da conversa)')
     if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): a Visão do PC marcou: %s. As '
                                                         'fotos anexadas são desses momentos (antes · o momento · depois), ou a tela de agora. Olhe-as para '
                                                         'responder (fonte "foto"); não invente o que não dá para ver.' % foto_de[6:])

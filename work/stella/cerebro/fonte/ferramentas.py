@@ -167,6 +167,42 @@ def _maos(busca, robo, quem=None):
     return '; '.join(feitos)
 
 
+def _andamento(busca, robo):
+    """O QUE O PC ESTÁ FAZENDO AGORA (dono 21/12 08:16–08:52: "A obra terminou?" → "Verifico e respondo", e nada era verificado — work/esbocos/
+    fala-acao, parte 2): os pedidos que o PC está trabalhando, o passo de cada um e os olhos que estão trabalhando — os MESMOS dados que já
+    alimentam as câmeras e o balão do app (central/trabalho: _RODANDO, passo, _olhos_do_argus) — e como terminaram os últimos (o registro
+    trabalho.log da caixa). Só no corpo do PC, onde o plantão roda os trabalhos; fora dele (a nuvem) não há o que ler: None. No lugar do
+    "andamento das sessões" (pede_stella._andamento: lia docs/status/sessoes, das sessões que acabaram em 20/12, e só entrava quando a frase
+    tinha certas palavras)."""
+    T = sys.modules.get('trabalho')
+    if T is None or os.environ.get('STELLA_TRABALHO'): return None
+    import time
+    nome = lambda x: 'a Stella' if x == casa.STELLA else 'o Argus' if x == 'ARGUS' else 'a ' + str(x)
+    agora = []
+    for e in list(T._RODANDO.values()):
+        if 'log' not in e: continue
+        for p in e.get('P') or [e.get('p') or {}]:
+            if not p.get('id') or p['id'] in (e.get('feitos') or set()): continue
+            agora.append('- %s trabalha no pedido "%s" desde %s — agora: %s' % (nome(p.get('papel')), ' '.join(str(p.get('tarefa') or '').split())[:140],
+                         time.strftime('%H:%M', time.localtime(e.get('t') or time.time())), T.passo(p['id'], p.get('papel'))))
+        for o, d in T._olhos_do_argus(e).items(): agora.append('- o olho %s trabalha: %s' % (o, ' '.join(str(d).split())[:100]))
+    fim, vistos = [], set()
+    try: L = open(casa.pc_central('trabalho.log'), encoding='utf-8', errors='ignore').read().splitlines()[-200:]
+    except OSError: L = []
+    for l in reversed(L):   # o mais novo primeiro; de cada pedido, a última linha (o estado em que ficou)
+        m = re.match(r'(\d\d/\d\d) (\d\d:\d\d):\d\d trabalho (\S+) → (\w+)', l)
+        if not m or m.group(3) in vistos: continue
+        vistos.add(m.group(3)); o_que = ''
+        if len(fim) < 3 and m.group(4) != 'rodando':   # dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
+            try:
+                r = T.resultado(casa.raiz(), {'id': m.group(3), 'papel': m.group(3).split('-')[0].upper()}) or {}
+                v = sys.modules.get('vigia'); o_que = ' '.join(str(v.para_o_dono(r.get('resumo')) if v else r.get('resumo') or r.get('motivo') or '').split())[:200]
+            except Exception: o_que = ''
+        fim.append('- %s às %s: %s%s' % (m.group(3), m.group(2), {'pronto': 'terminou', 'erro': 'parou com erro', 'parado': 'foi parado', 'rodando': 'está rodando'}.get(m.group(4), m.group(4)), (' — ' + o_que) if o_que else ''))
+        if len(fim) >= 6: break
+    return (('Trabalhando agora no PC:\n' + '\n'.join(agora)) if agora else 'Nenhum trabalho rodando agora no PC.') + ('\nOs últimos pedidos:\n' + '\n'.join(fim) if fim else '')
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -183,7 +219,8 @@ FERRAMENTAS = {
                 'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
-    'mudou_hoje': ('quem está fazendo o quê agora e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
+    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando e como terminaram os últimos (terminou, parou com erro, foi parado) — é o que responde "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
+    'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
