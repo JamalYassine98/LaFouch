@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ponto 1 (a mesa): estudo — como a mesa fechada (o chat) funciona e o que o botão de abrir a mesa faz",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797881967.5457468,
+   "r": "ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar"
+  },
   {
    "t": 1797881229.7635052,
    "r": "ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais"
@@ -38,10 +42,6 @@
   {
    "t": 1797852682.120262,
    "r": "estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)"
-  },
-  {
-   "t": 1797852222.9485953,
-   "r": "estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor"
   }
  ],
  "bateria": {
