@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ponto 1 (a mesa): tirar o Argus da sala (o vigia, a ata, o sala_entra) — inventário e backup antes | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 17:19 — CLAUDINHO: ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono
 - 21/12 16:39 — CLAUDINHO: ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar
 - 21/12 16:27 — CLAUDINHO: ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais
 - 21/12 16:20 — CLAUDINHO: ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 09:18 — CLAUDINHO: andamento no formato do saber enviada (b390a0be5), o PC já roda
 - 21/12 09:01 — CLAUDINHO: fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3
 - 21/12 08:51 — CLAUDINHO: fala e ação, parte 1 enviada (c984f537c + d1be9164b): o entendido vai à montagem, aula 07, a fala que promete sobe. Medida no PC: com o resultado na mesa ele usa o resultado (2 de 2, antes 0 de 2); sem resultado ainda promete e só se denuncia 1 de 4
-- 21/12 08:31 — CLAUDINHO: estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)
