@@ -153,8 +153,8 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    return subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
-                            + list(ESTADO) + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT), saida
+    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
+                            + list(ESTADO) + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
 @contextlib.contextmanager

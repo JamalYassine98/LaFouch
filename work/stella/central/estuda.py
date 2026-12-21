@@ -178,7 +178,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     if win: env['WSLENV'] = ':'.join(x for x in (os.environ.get('WSLENV', ''), 'ESTUDO_ID', 'ESTUDO_DADOS/p', 'PYTHONUNBUFFERED', 'PYTHONIOENCODING') + tuple(esp) if x)
     log = open(_arq(CX, pid, '.log'), 'w', encoding='utf-8')
     log.write('# estudo %s · %s · commit %s · %s\n' % (pid, script, c[:12], _agora())); log.flush()
-    pr = subprocess.Popen([python, cam(alvo)] + args, cwd=os.path.dirname(alvo), env=env, stdout=log, stderr=subprocess.STDOUT)
+    pr = casa.acorda_quando_sair(subprocess.Popen([python, cam(alvo)] + args, cwd=os.path.dirname(alvo), env=env, stdout=log, stderr=subprocess.STDOUT))   # acabou: o plantão fecha o estudo já
     pl = placa()
     info.update({'estado': 'rodando', 'commit': c, 'comeco': _agora(), '_t': time.time(), 'python': python, 'args': args, 'dados_de': dados_de,
                  'placa': pl and {'nome': pl[0], 'memoria_usada_mib': pl[2], 'memoria_total_mib': pl[3]}})
@@ -217,16 +217,16 @@ def para(CX, motivo='o dono mandou parar'):
 
 
 def pede_parar(CX, por='dono'):
-    """o pedido de parar na caixa (a conversa e a ponte usam isto; o plantão atende na próxima volta, em até 3 s)."""
+    """o pedido de parar na caixa (a conversa e a ponte usam isto; o plantão acorda e atende já)."""
     pid = 'para-estudos-%d' % int(time.time() * 1000); os.makedirs(os.path.join(CX, 'pedidos'), exist_ok=True)
-    json.dump({'id': pid, 'acao': 'para_estudos', 'por': por}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'))
+    json.dump({'id': pid, 'acao': 'para_estudos', 'por': por}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8')); casa.acorda()
     return pid
 
 
 def pede(CX, dados, pid=None):
     """o pedido de estudo na caixa (a ponte usa isto para os pedidos da nuvem). Devolve o id."""
     pid = pid or 'estudo-%d' % int(time.time() * 1000); os.makedirs(os.path.join(CX, 'pedidos'), exist_ok=True)
-    json.dump({'id': pid, 'acao': 'estuda', 'dados': dados}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'id': pid, 'acao': 'estuda', 'dados': dados}, open(os.path.join(CX, 'pedidos', pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); casa.acorda()
     return pid
 
 

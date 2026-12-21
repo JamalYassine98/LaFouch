@@ -491,8 +491,8 @@ MA.vivo = lambda *a, **k: EST['vivo']; MA.camadas = lambda *a: EST['de_pe']; MA.
 MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas, lora={}, estado=True), (None, None))[2]   # quem liga, liga PURO e entregando o estado de dentro (18/12)
 def olha(usado_ha):
     ATOS.clear(); MA.USADO['em'] = time.time() - usado_ha; PL.MAIOR['olhou'] = 0
-    PL.maior_de_pe(lambda t: None, cada=0)
-    if not EST['vivo']: PL.MAIOR['olhou'] = 0; PL.maior_de_pe(lambda t: None, cada=0)
+    PL.maior_de_pe(lambda t: None)
+    if not EST['vivo']: PL.maior_de_pe(lambda t: None)
     return list(ATOS)
 (PL.MAIOR.update(proc=None), MA.DE_PE.update(camadas=None))
 R['30a sem estudo, inteiro: nada muda'] = olha(9999) == []

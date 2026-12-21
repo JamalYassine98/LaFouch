@@ -5,7 +5,23 @@ A raiz do projeto é achada SUBINDO a partir deste arquivo até achar a pasta qu
 Como os outros arquivos chegam até aqui — UMA linha, sempre igual, que sobe até achar a casa (nunca conta pastas):
     import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 O único endereço fixo do projeto é o da própria casa: work/stella/casa.py."""
-import os
+import os, threading
+
+# O PLANTÃO DORME ATÉ UM AVISO (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"; 19:28 "Pode continuar"): no processo do PC (o plantão, com a
+# ponte dentro), quem deixa trabalho para ele — um pedido na caixa, o aviso do main, um controle do dono — ou vê um processo dele acabar ou
+# dizer algo acende este aviso; o laço do plantão dorme até ele (central/plantao.py), no lugar de olhar de 3 em 3 s. Um lugar só.
+PLANTAO = threading.Event()
+FEITO = threading.Condition()   # o plantão terminou um pedido da caixa: quem espera o resultado dele acorda (ponte_stella.caixa_local)
+
+
+def acorda():
+    """há trabalho para o plantão: ele acorda já (no mesmo processo)."""
+    PLANTAO.set()
+
+
+def acorda_quando_sair(proc):
+    """o processo que o plantão ligou acabou → o plantão acorda (sem ficar perguntando se ele ainda está vivo). Devolve o processo."""
+    threading.Thread(target=lambda: (proc.wait(), PLANTAO.set()), daemon=True).start(); return proc
 
 def _sobe(de):
     d = os.path.abspath(de)

@@ -223,7 +223,7 @@ ACORDA = globals().get('ACORDA') or threading.Event()   # a escuta avisou: a vol
 # quando o celular respondeu uma ordem ('respostas') ou a sala acabou ('sala_fim'); quem espera uma ordem (aparelho.no_comodo, pelo
 # vigia) dorme até a vez mudar — v = quantas vezes algo mudou; fim = por que a sala do corpo acabou ('' = viva)
 MAOS = globals().get('MAOS') or {'v': 0, 'fim': '', 'sala': '', 'cond': threading.Condition()}
-AVISO = globals().get('AVISO') or {'main': None, 'ev': threading.Event()}   # o aviso do main (presenca.mjs → _ouve): o plantão o lê (plantao.py); sobrevive à ponte se recarregar
+AVISO = globals().get('AVISO') or {'main': None}   # o aviso do main (presenca.mjs → _ouve): o plantão o lê (plantao.py) e acorda por casa.acorda; sobrevive à ponte se recarregar
 
 
 def _pres(robo='argus'):
@@ -245,7 +245,7 @@ def _ouve(p, P, log):
             if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
         if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
         if 'main' in o and o['main'] != AVISO['main']:   # O AVISO DO MAIN (21/12): houve envio ao main — o plantão busca o código e os pedidos agora
-            AVISO['main'] = o['main']; AVISO['ev'].set()
+            AVISO['main'] = o['main']; casa.acorda()
         if 'ordens' in o and o.get('sala') == MAOS['sala']:   # alguém na sala mandou uma ordem (o Claudinho na mesa): o app do dono lê a sala agora
             try: sinal({'para': 'argus'}, cracha('argus'), log)
             except Exception as e: log('o sinal das ordens (segue): %s' % str(e)[:120])
@@ -320,7 +320,13 @@ def conta_controles(CX, log, poe=None):
 
 
 def atende(CX, doc, liga=None):
-    """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular."""
+    """um pedido da máquina vindo da Central → a caixa do PC; devolve a resposta (JSON) para o celular. O plantão acorda depois (o dono mexeu:
+    pausou, retomou, pediu estudo, um controle) — sem esperar a volta dele."""
+    try: return _atende(CX, doc, liga)
+    finally: casa.acorda()
+
+
+def _atende(CX, doc, liga=None):
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a != 'estuda':   # o dono mexeu na Central (o 'estuda' pode vir de uma sessão): está trabalhando — o estudo sozinho espera
         import dono; dono.falou(CX, 'central')
@@ -363,13 +369,12 @@ def atende(CX, doc, liga=None):
     raise ValueError('a ponte não faz "%s" pela máquina' % a)
 
 
-def caixa_local(CX, p, espera=1500, passo=5):
-    json.dump(p, open(os.path.join(CX, 'pedidos', p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    r = os.path.join(CX, 'resultados', p['id'], 'resultado.json'); t = time.time()
-    while not os.path.exists(r):
-        if time.time() - t > espera: raise RuntimeError('o plantão não terminou %s em %d min' % (p['id'], espera // 60))
-        time.sleep(passo)
-    time.sleep(min(2, passo)); return json.load(open(r, encoding='utf-8')).get('voz') or {}
+def caixa_local(CX, p):
+    """o pedido na caixa do PC → acorda o plantão e espera o resultado dele, sem relógio: o plantão avisa quando termina um pedido (casa.FEITO)."""
+    json.dump(p, open(os.path.join(CX, 'pedidos', p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); casa.acorda()
+    r = os.path.join(CX, 'resultados', p['id'], 'resultado.json')
+    with casa.FEITO: casa.FEITO.wait_for(lambda: os.path.exists(r))
+    return json.load(open(r, encoding='utf-8')).get('voz') or {}
 
 
 # O BANCO DE FALAS (aprovado pelo dono 10/12 15:08, work/esbocos/argus-fala — "será que não tem um banco de voz?"):
@@ -455,7 +460,7 @@ def _grava_fala(CX, robo, et, frase, ff, log, lingua):
     try:
         pid = 'fala-%s-%d' % (et[:12], int(time.time()))
         fala = {'frase': frase, 'lingua': lingua, 'robo': robo, 'tentativas': 3, 'semente': 1}
-        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': fala}, espera=fala_teto(fala) + 120, passo=1)   # o teto da fala + a vez dela na caixa
+        g = caixa_local(CX, {'id': pid, 'setor': 'voz', 'fala': fala})   # o plantão faz e avisa (casa.FEITO); a fala travada o plantão desliga (faz_voz)
         if g.get('estado') != 'FALA PRONTA': raise RuntimeError(g.get('estado') or 'o estúdio não respondeu')
         wav = os.path.join(CX, 'resultados', pid, 'fala.wav'); mp3 = os.path.join(CX, 'resultados', pid, 'fala.mp3')
         subprocess.run([ff, '-loglevel', 'error', '-y', '-i', wav, '-b:a', '96k', mp3], check=True)

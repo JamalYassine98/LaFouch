@@ -12,7 +12,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # escreve no main" era de quando ele só conferia). UM ARGUS SÓ (13/12, parte 2): os pedidos que esperam vão JUNTOS a ele (até 8), numa sessão que continua;
 # o olho na mesa fica à parte (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
-import os, re, json, glob, time, shutil, subprocess
+import os, re, json, glob, time, shutil, subprocess, threading
 sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
 STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma cabeça só): o pedido vai à MESMA conversa do Claude no PC — ela é a Stella; o Argus é o pedaço dela que executa as ordens
@@ -426,11 +426,23 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     pr = subprocess.Popen([claude, '-p'] + (['--input-format', 'stream-json'] if aberto else [tarefa]) + (['--resume', info['continua']] if info.get('continua') else []) +
                           ['--model', info['modelo'], '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits',
                            '--allowedTools', ' '.join(pode()), '--disallowedTools', ' '.join(NUNCA)],
-                          cwd=pasta, env=env, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.PIPE if aberto else subprocess.DEVNULL, text=True)
+                          cwd=pasta, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.PIPE if aberto else subprocess.DEVNULL, text=True, encoding='utf-8', errors='replace')
+    _escuta(pr, log)   # o registro continua o mesmo; o plantão acorda quando a cabeça fala ou acaba
     ant = _RODANDO.get(p['id'], {})
     e = _RODANDO[p['id']] = {'proc': pr, 'info': info, 'pasta': pasta, 't': ant.get('t') or time.time(), 'ultimo': time.time(), 'log': log, 'p': p, 'P': P,
                              'claude': claude, 'sessoes': pasta_sessoes, 'feitos': ant.get('feitos') or set()}
     if aberto: _diz(e, tarefa)
+
+
+def _escuta(pr, log):
+    """POR LÓGICA (dono 21/12 18:59): a saída da cabeça vai ao registro dela linha a linha, e o plantão ACORDA quando ela diz algo (uma fala, o
+    resultado) e quando acaba — no lugar de ele olhar o registro de 3 em 3 s."""
+    def le():
+        for l in pr.stdout:
+            log.write(l); log.flush()
+            if re.search(r'"type":\s*"(assistant|result)"', l): casa.acorda()
+        casa.acorda()
+    threading.Thread(target=le, daemon=True).start()
 
 
 def _diz(e, texto):

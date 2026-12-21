@@ -421,6 +421,7 @@ def uma():
             continue
         vistos.add(k)
         print('pedido', os.path.basename(arq), '→', faz(arq)['estado'], flush=True)
+        with casa.FEITO: casa.FEITO.notify_all()   # quem espera o resultado deste pedido (ponte_stella.caixa_local) acorda
 
 
 # O ESTUDO SOZINHO DA STELLA (work/esbocos/cerebro-final/ESBOCO.md §5 'Ligar tudo', dono 08/12 "vamos começar"): o plantão chama o
@@ -476,7 +477,7 @@ def _vivo(pid):
 def _liga_professor():
     """o professor num programa AO LADO (escola/professor.py): a prova da escola troca a memória pela de ENSAIO enquanto dura
     (escola/entrada.na) — dentro do plantão, a conversa leria o ensaio."""
-    return subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT)
+    return casa.acorda_quando_sair(subprocess.Popen([sys.executable, casa.escola('professor.py')], stdout=open(os.path.join(CX, 'estudo-da-folha.log'), 'a', encoding='utf-8'), stderr=subprocess.STDOUT))   # acabou: o plantão fecha o estudo da folha já
 
 
 def estudo_da_folha(log=print, liga=_liga_professor):
@@ -522,7 +523,7 @@ def por_motivo(log=print, motivos=None):
 # calada, ele fica FORA DA PLACA (roda no processador, mais devagar, e o treino usa a placa toda); a conversa o usou → volta a INTEIRO (o treino percebe pela placa e se encolhe
 # sozinho: escola/lora.py, Teto); o treino acabou → inteiro. A troca é desligar e ligar no outro tamanho (~7 s), nunca com uma conversa sendo
 # atendida nem com outro estudo rodando (a aula da escola usa este mesmo servidor). Ele nunca sai da placa.
-MAIOR = {'proc': None, 'desde': 0.0, 'olhou': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa (o tamanho do que está de pé mora em maior.DE_PE)
+MAIOR = {'proc': None, 'desde': 0.0, 'disse': '', 'estado': None}   # estado: a última novidade dele, que o bate() leva à caixa (o tamanho do que está de pé mora em maior.DE_PE)
 
 
 # OS ESTUDOS QUE PEDEM A PLACA TODA: os que carregam o modelo CHEIO dela na escola (não cabem dois dela na placa: 3.471 + ~3.400 de 8.188 MiB,
@@ -548,9 +549,7 @@ def _desliga_maior(maior):
     MAIOR['proc'] = None; maior.DE_PE['camadas'] = None
 
 
-def maior_de_pe(log=print, cada=15):
-    if time.time() - MAIOR['olhou'] < cada: return None
-    MAIOR['olhou'] = time.time()
+def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também quando o Intelecto cai: maior.liga — casa.acorda_quando_sair)
     sys.path.insert(0, casa.cerebro()); from intelecto import maior
     def diz(k, texto):   # cada novidade uma vez
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
@@ -604,13 +603,13 @@ if __name__ == '__main__':
     threading.Thread(target=coracao, daemon=True).start()
     PONTE = []; visto_main = [object()]   # o aviso do main já tratado (um valor que nenhum aviso tem: a 1ª volta sempre olha)
     while True:
+        casa.PLANTAO.clear()   # o que acender daqui em diante acorda a próxima volta (nada se perde no meio dela)
         # O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o código novo e os pedidos do Claudinho (pelo main) são
         # buscados quando o GitHub avisa (aviso-main.yml → presenca.mjs → ponte_stella.AVISO) — e na 1ª volta; no lugar dos 30 s, 5 min e 1 min
         av_ = getattr(sys.modules.get('ponte_stella'), 'AVISO', None); main_ = av_['main'] if av_ else None
         do_main = main_ != visto_main[0]
         if do_main:
             visto_main[0] = main_
-            if av_: av_['ev'].clear()
             try: atualiza_argus()
             except Exception as e: print('não atualizei (segue):', e, flush=True)
             try: confere_motores(sys.stdout)   # motor de outro código (velho ou deixado por outro plantão) não fica vivo
@@ -629,9 +628,8 @@ if __name__ == '__main__':
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
-        # A CABEÇA POR MOTIVO (dono 21/12 00:31: "sim" · "sim" · "concordo"): o pedido que RODA é acompanhado de perto, a cada volta (3 s), e a
-        # resposta que ficou pronta ACORDA a ponte para entregá-la já — antes ela esperava o minuto do relógio para ser notada e a volta da ponte
-        # (até 15 s) para sair. O relógio de um minuto, abaixo, fica só para os pedidos que vêm pelo main (os do Claudinho).
+        # A CABEÇA POR MOTIVO (dono 21/12 00:31: "sim" · "sim" · "concordo"): o pedido que RODA é olhado quando a cabeça DIZ algo (a fala dela, o
+        # resultado — trabalho.comeca acorda o plantão) ou acaba, e a resposta que ficou pronta ACORDA a ponte para entregá-la já.
         if not P.pausado('trabalho') and T.anda(avisa_trabalho):
             ps_ = sys.modules.get('ponte_stella')
             if ps_: ps_.ACORDA.set()
@@ -647,4 +645,5 @@ if __name__ == '__main__':
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         try: estudo_da_folha(lambda t: print(t, flush=True))   # a folha: ligada pelo dono (Controles da Stella) ou porque encheu
         except Exception as e: print('o estudo da folha (segue):', e, flush=True)
-        time.sleep(3)   # olha a caixa a cada 3 s: o pedido do dono começa quase na hora (dono 02/12)
+        casa.PLANTAO.wait()   # DORME ATÉ UM AVISO (dono 21/12 18:59 "Precisa ser por lógica"): um pedido na caixa, o aviso do main, um controle do
+        # dono, o trabalho da cabeça que disse algo ou acabou, um estudo, o professor ou o Intelecto que acabou (casa.acorda) — no lugar dos 3 s

@@ -354,6 +354,7 @@ def fala_julgada(robo, caso_, v, texto_do_dono):
             i = 'voz-ensina-%s-%d' % (et[:12], int(time.time() * 1000))
             json.dump({'id': i, 'setor': 'voz', 'ensina': {'arquivo': w, 'texto': e['frase'], 'lingua': e.get('lingua') or 'pt', 'fala': v,
                        'motivo': (texto_do_dono or '')[:200], 'robo': robo}}, open(os.path.join(CX, 'pedidos', i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+            casa.acorda()
     return None
 
 
