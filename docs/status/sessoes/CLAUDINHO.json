@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo: o fio da conversa e como a mesa é montada × o chat (o robô se comporta diferente)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797879085.1517677,
+   "r": "estudo do fio e da mesa × chat: o fio = 4 falas dos cadernos dos robôs nos últimos 10 min (por tempo); na mesa quem responde é a regra de nomes (quem.para_quem), só o Argus, sem a leitura do Intelecto, sem balão; a conversa da mesa (Claudinho, sessões) não entra no fio"
+  },
   {
    "t": 1797855514.2579756,
    "r": "andamento no formato do saber enviada (b390a0be5), o PC já roda"
@@ -38,10 +42,6 @@
   {
    "t": 1797848766.7530067,
    "r": "o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono"
-  },
-  {
-   "t": 1797831636.625126,
-   "r": "a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado"
   }
  ],
  "bateria": {
