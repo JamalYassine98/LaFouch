@@ -573,7 +573,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None):
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
         C = mesa(pergunta, de or robo, quem, M)[:n]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo), teto=n, fio=bibliotecaria.fio(robo), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else ())   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo), teto=n, fio=bibliotecaria.fio(robo), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
@@ -663,14 +663,15 @@ def _so_faz(f, l):
     return f.get('categoria') == TRABALHO and l.get('de') == 'colheita'
 
 
-def _intelecto_monta(pergunta, f, licoes, robo=None):
+def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem):
     """a fala que o INTELECTO monta com as respostas da ficha que ele leu, com o saber que a bibliotecária traz para ela (bibliotecaria.sabe:
     as palavras que a memória tem — 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12);
-    a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior)"""
+    a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior).
+    quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: maior.a_conversa)"""
     try:
-        import intelecto, bibliotecaria; quem = bibliotecaria.quem_responde(robo)
-        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_responde=quem,
-                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if quem else None, fio=bibliotecaria.fio(robo))
+        import intelecto, bibliotecaria; ficha = bibliotecaria.quem_responde(robo)
+        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_responde=ficha,
+                               traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha else None, fio=bibliotecaria.fio(robo), quem=quem)
     except Exception: return None
 
 
@@ -699,7 +700,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem):
         ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
         suas = [b[1] for b in boas if b[1].get('resposta') != ult] if lido else []   # o INTELECTO MONTA a fala com as respostas
         random.shuffle(suas)                                                    # da situação que ele leu (16/12, parte 3) — A VARIAÇÃO CONTINUA (dono 16/12 20:59:
-        m = _intelecto_monta(pergunta, lido, suas, robo) if suas else None           # "ele repete demais as frases em vez de variar"): as peças são sorteadas e nunca a da
+        m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem) if suas else None           # "ele repete demais as frases em vez de variar"): as peças são sorteadas e nunca a da
                                                                                 # última vez — as dele e as colhidas de todos, sem passar por motor nenhum (18/12: o jeito fica na memória); sem peça nova, o sorteio de sempre
         if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre

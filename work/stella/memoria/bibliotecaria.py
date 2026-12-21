@@ -278,15 +278,18 @@ def fio(robo, agora=None):
     de quem já conversou (conversa._todas — cada linha já diz quem e quando) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
     A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder: conversa.lembra). Ela só traz; quem lê é o
     Intelecto (maior.a_conversa).
-    → ((quem, o texto), …) ou () — quem = 'cliente' (o dono) · 'robô' (quem vai responder: `robo`) · o NOME de outro da mesa ('Stella', 'Argus')."""
+    → ((quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse daquela fala e o caso
+    guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai responder: `robo`) · o NOME
+    de outro da mesa ('Stella', 'Argus')."""
     import calendar, time
     try:
         sys.path.insert(0, casa.memoria()); import conversa
         agora = agora or time.time(); L = []
         for r in casa.oficios():
             if r == casa.TODOS or not os.path.exists(conversa._arq(r)): continue   # só quem já conversou tem caderno
-            for x in conversa._todas(r)[-FIO:]:
-                if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, 'cliente' if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(), ' '.join(x['texto'].split())[:200]))
+            C = conversa._todas(r)[-FIO:]; falou = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem falou em cada momento: o caso da resposta guardou (a porta disse)
+            for x in C:   # no caderno, 'de: dono' é o lado da PESSOA (a fala dela); quem ela é está no caso do mesmo momento
+                if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, ('dono' if falou.get((x.get('em'), x.get('lugar'))) == 'dono' else 'cliente') if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(), ' '.join(x['texto'].split())[:200]))
         out = []
         L = sorted(set(L))   # pela hora; no mesmo momento, a fala do dono antes das respostas — e UMA vez só (quando vários respondem à mesma fala, ela está no caderno de cada um)
         for em, _, q, tx in L[-FIO:]:

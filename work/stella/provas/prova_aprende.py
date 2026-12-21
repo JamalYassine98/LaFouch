@@ -298,7 +298,7 @@ def _leu(forca_=None, bate='sim', n='1', estado=(0.0, 0.0)):
     if forca_: f['_forca'] = {'mais_proxima': [forca_]}
     if estado: f['_estado'] = [list(estado)]
     _mm._entende = lambda frase, cands, quem_responde, porta: (f, 1.0); _mm._ULT.clear()
-    return _mm.gaveta('uma frase qualquer %s' % id(f), _cands)
+    return _mm.gaveta('uma frase qualquer %s' % id(f), _cands, quem='dono')
 _mm.vivo = lambda *a, **k: True
 os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(_tf.mkdtemp(), 'maior', 'leituras.jsonl')   # o cérebro desta prova (as leituras guardadas não vão ao do PC)
 # A DÚVIDA É DELE (dono 19/12: "o juiz e o intelecto são um só… não trate ele como duas entidades"): a nota treinada à parte saiu; decide o que ele mesmo diz

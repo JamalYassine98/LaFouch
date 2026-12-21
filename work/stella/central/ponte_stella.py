@@ -750,7 +750,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             for p_ in (casa.memoria(), casa.cerebro()):
                 if p_ not in sys.path: sys.path.insert(0, p_)
             import bibliotecaria; F_ = bibliotecaria.fio(eu)
-            if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ({'cliente': 'o dono', 'robô': 'você'}.get(q_, q_), t_) for q_, t_ in F_) + '.'
+            if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('você' if q_ == 'robô' else q_, t_) for q_, t_ in F_) + '.'
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
         # SUBIU PORQUE A MEMÓRIA NÃO TINHA (dono 20/12 "Sim"; o 1º teste: a cabeça mandou o circuito e não propôs a ficha — o pedido subiria toda
         # vez): a cabeça fica sabendo, faz e PROPÕE a ficha (a regra geral da conversa: trabalho.instrucao). A ficha que já manda subir não pede outra.

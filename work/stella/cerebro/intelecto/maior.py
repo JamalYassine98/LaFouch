@@ -223,14 +223,16 @@ def _nova(frase):
 def na_mesa(quem_responde):
     """A FICHA DO ROBÔ QUE VAI RESPONDER, na frente da mesa do Intelecto (dono 19/12: "a bibliotecária traz a ficha completinha" — o
     fluxograma: ela chega ANTES de ele ler): o mesmo começo para a leitura (_entende) e para a montagem (_monta). '' = sem ficha, nada."""
-    return 'QUEM FALA:\n%s\n\n' % quem_responde if quem_responde else ''
+    return 'QUEM RESPONDE:\n%s\n\n' % quem_responde if quem_responde else ''
 
 
-def a_conversa(frase, fio=()):
+def a_conversa(frase, fio, quem):
     """A CONVERSA NA MESA (dono 19/12: "é só ele pegar a conversa, não tem mistério" · "quero que ele aprenda a pegar o fio da conversa
     primeiro"): as falas de antes que a bibliotecária trouxe (fio = ((quem, o texto), …): memoria/bibliotecaria.fio) e, por último, a fala
-    a responder. O mesmo começo para a leitura (_entende) e para a montagem (_monta); sem fio, só a frase — como era até 19/12."""
-    return 'CONVERSA:\n' + ''.join('%s: %s\n' % (q, t) for q, t in fio) + 'cliente: ' + frase
+    a responder. O mesmo começo para a leitura (_entende) e para a montagem (_monta); sem fio, só a frase — como era até 19/12.
+    quem = QUEM FALA a fala a responder ('dono' · 'cliente': o que a porta disse — dono 20/12: "eu sou O DONO, não sou CLIENTE"): cada fala de
+    pessoa chega com quem a disse de verdade; ele só LÊ isso para entender — nunca decide quem é dono nem libera nada (o poder é do carimbo: vigia.atende)."""
+    return 'CONVERSA:\n' + ''.join('%s: %s\n' % (q, t) for q, t in fio) + ('dono' if quem == 'dono' else 'cliente') + ': ' + frase
 
 
 @functools.lru_cache(maxsize=256)
@@ -272,19 +274,19 @@ def vontade(ficha, porta=PORTA):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, quem_responde, fio, porta, mesa=()):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
     P = dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]})   # só os números que existem na lista
-    if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem o cliente fala — logo depois de interpretar, só com os nomes que estão nela
+    if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem a pessoa fala — logo depois de interpretar, só com os nomes que estão nela
         P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
     forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
-    corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
     lembra(frase, cands, f, quem_responde)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
 
-def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=()):
+def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), *, quem):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
     que a bibliotecária pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_responde = a ficha do robô que vai responder, que ela traz
     completa (memoria/bibliotecaria.quem_responde): ele lê a frase já sabendo quem é (19/12). fio = as falas de antes desta conversa (bibliotecaria.fio):
@@ -293,14 +295,15 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     hesitou() — a frase SOBE (o mesmo False do monta). None = ele NÃO LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de
     quem chama (as palavras). O que aconteceu fica em ultima().
     mesa = os nomes de quem está na conversa (a conversa de mesa, 20/12; dono: "o intelecto é mais que suficiente para entender com quem eu
-    estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem()."""
+    estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem().
+    quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
     _nova(frase); _ULT.pop('hesitou', None); _ULT.pop('para', None)   # a dúvida e o "para quem" são desta leitura: os de antes não ficam
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa)
+    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
-    if mesa: _ULT['para'] = tuple(p for p in mesa if p in (f.get('para') or []))   # a quem o cliente fala, na ordem da mesa; () = ninguém em especial
+    if mesa: _ULT['para'] = tuple(p for p in mesa if p in (f.get('para') or []))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
@@ -311,7 +314,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
             _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
             _ULT['ultima'] = 'o Intelecto ficou em DÚVIDA: escolheu %s com certeza %.2f (abaixo de %.2f: ele pesou mais outra saída) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
             return False
-        _ULT['ultima'] = 'o Intelecto leu %s%s em %.1f s (%s) ("%s")' % (perto, ', sabendo quem fala,' if quem_responde else '', seg, 'a certeza dele: %.2f' % c[0] if c else 'sem a certeza', str(f.get('interpretacao'))[:80]); return int(n) - 1
+        _ULT['ultima'] = 'o Intelecto leu %s%s em %.1f s (%s) ("%s")' % (perto, ', com a ficha de quem responde,' if quem_responde else '', seg, 'a certeza dele: %.2f' % c[0] if c else 'sem a certeza', str(f.get('interpretacao'))[:80]); return int(n) - 1
     _ULT['ultima'] = 'o Intelecto: nenhuma das %d candidatas bate (a mais perto: %s) · sobe · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return False
 
@@ -323,17 +326,17 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta):
+def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem):
     livro, forma = aula('montar-frase')
-    corpo = na_mesa(quem_responde) + a_conversa(frase, fio) + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
+    corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 450)   # a fala pode ter até 500 letras (a aula 05, 20/12: a lista e a explicação cabem); com 300 pedaços o formulário podia sair cortado
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, porta=PORTA, fio=()):
+def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, porta=PORTA, fio=(), *, quem):
     """A FALA MONTADA com as respostas da situação (até PECAS), com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
-    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe) e sabendo QUEM FALA (quem_responde = a ficha do robô que vai responder,
+    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe), sabendo QUEM FALA (quem = 'dono' · 'cliente', dito pela porta) e QUEM RESPONDE (quem_responde = a ficha do robô que vai responder,
     as regras dele, completa: memoria/bibliotecaria.quem_responde; '' = sem ficha, monta como "o robô"). É ELE quem determina a FERRAMENTA (dono 19/12): se
     o formulário volta com uma que ainda não está na mesa, traz(o nome) busca o saber dela ([(o nome, [as peças])] — a bibliotecária) e ele
     monta de novo com ele, uma vez só → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
@@ -342,16 +345,16 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     if not pecas or not vivo(porta, prazo=2): return None
     try:
         mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
-        mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio); g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta)
+        mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio); g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem)
         pediu = str(g.get('ferramenta') or '').strip().lower()
         novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
-        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta); seg += s2
+        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
-    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem fala' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
+    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem responde' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
     return fala, tipo
 
 
@@ -362,7 +365,7 @@ def ultima():
 
 
 def para_quem():
-    """A QUEM O CLIENTE FALA na última frase lida com a mesa posta (gaveta(mesa=…)) → os nomes, na ordem da mesa; () = ninguém em especial;
+    """A QUEM A PESSOA FALA na última frase lida com a mesa posta (gaveta(mesa=…)) → os nomes, na ordem da mesa; () = ninguém em especial;
     None = ele não leu com a mesa. Quem decide quem responde com isso é a memória (memoria/aprende.pela_mesa)."""
     return _ULT.get('para')
 

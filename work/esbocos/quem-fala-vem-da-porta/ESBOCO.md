@@ -45,7 +45,8 @@ o app (o login do dono) → a nuvem carimba "de: dono" → A PONTE LÊ O CARIMBO
 - O Intelecto saber quem fala serve só para entender; ele nunca decide quem é dono nem libera nada.
 - A prova no Argus: pedido sem carimbo de dono nunca chega às mãos nem à cabeça.
 
-### Parte 3 — o Intelecto fica sabendo (NÃO aprovada ainda; muda a leitura)
+### Parte 3 — o Intelecto fica sabendo (APROVADA e mandada fazer pelo dono 20/12 23:02: "ta, pode fazer a parte 3" · implementada 20/12 noite, NÃO testada no app nem na escola)
+Como ficou: a conversa que ele lê diz "dono:" ou "cliente:" em cada fala de pessoa (`maior.a_conversa(…, quem)`; as de antes: `bibliotecaria.fio`, pelo caso guardado daquele momento); a ficha do robô chega como "QUEM RESPONDE" (`maior.na_mesa`); saiu a tradução da ponte; as aulas novas `situacao/04-quem-esta-falando.json` e `montar-frase/06-com-quem-voce-fala.json` (a anterior + um parágrafo com o porquê; o resto igual). A prova da escola com frases de dono NÃO foi refeita (precisa da placa do PC).
 - O fio e a conversa na mesa dele dizem quem falou de verdade; sai o "cliente" fixo e a tradução da ponte.
 - Os dois livros ao vivo explicam dono e cliente; "QUEM FALA" vira "QUEM RESPONDE" (o título está dentro dos livros: por isso é desta parte).
 - A escola refaz a prova das duas matérias, com frases de dono.
