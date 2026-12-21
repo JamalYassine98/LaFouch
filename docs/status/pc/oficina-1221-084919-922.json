@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1221-084919-922",
+ "papel": "OFICINA",
+ "tarefa": "Uma conferência rápida, uma vez só, em primeiro plano. 1) Confirme que a pasta tem a aula nova: grep -c DESCREVE work/stella/escola/intelecto/base/montar-frase/07-a-fala-que-cumpre.json tem de dar 1 (se der 0, puxe o main com git pull; se não conseguir, diga isso e pare). 2) Rode: python3 work/esbocos/fala-acao/mede.py > work/esbocos/fala-acao/medida.txt 2>&1 — o arquivo fica na pasta, sem commit; é a FONTE dos números para a conferência. 3) Copie o conteúdo INTEIRO de medida.txt na resposta ao dono, linha por linha. Não mexe no Intelecto (porta 8137), não rode de novo com outro motor.",
+ "commit": "d1be9164b1ba19f46adda711b6372abdad2c6f82",
+ "quem": "OFICINA",
+ "em": "2026-12-21 08:49:19",
+ "modelo": "haiku"
+}
