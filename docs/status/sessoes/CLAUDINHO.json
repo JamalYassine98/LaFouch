@@ -1,11 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "sem relógio 1c: sem batida, o escudinho pela saída do plantão",
+ "agora": "sem relógio: a ponte dorme até um aviso",
  "arquivos": [
-  "work/stella/central/saude.py",
-  "work/stella/central/plantao.py",
-  "work/stella/central/stella.pyw",
-  "work/stella/central/ponte_stella.py"
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/plantao.py"
  ],
  "ultimas": [
   {

@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | sem relógio 1c: sem batida, o escudinho pela saída do plantão | work/stella/central/saude.py, work/stella/central/plantao.py, work/stella/central/stella.pyw, work/stella/central/ponte_stella.py |
+| CLAUDINHO | sem relógio: a ponte dorme até um aviso | work/stella/central/ponte_stella.py, work/stella/central/plantao.py |
 
 ## Fila
 
