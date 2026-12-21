@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo: a memória, o Intelecto e as ações (o 'verifico' que não faz nada)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797852222.9485953,
+   "r": "estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor"
+  },
   {
    "t": 1797851280.5016477,
    "r": "enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC"
@@ -38,10 +42,6 @@
   {
    "t": 1797826704.0497243,
    "r": "balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono"
-  },
-  {
-   "t": 1797825939.8665254,
-   "r": "balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)"
   }
  ],
  "bateria": {
