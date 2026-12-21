@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | as câmeras dos olhos: o corpo, pelo sinal | work/stella/central/ponte_stella.py, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/nucleo/chat-unico.js |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 18:56 — CLAUDINHO: o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)
 - 21/12 18:50 — CLAUDINHO: um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão
 - 21/12 18:44 — CLAUDINHO: um corpo só, parte 1: as mãos de todos no corpo do celular; a foto
 - 21/12 18:26 — CLAUDINHO: o fio é a conversa: saiu o corte pelo assunto
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 17:19 — CLAUDINHO: ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono
 - 21/12 16:39 — CLAUDINHO: ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar
 - 21/12 16:27 — CLAUDINHO: ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais
-- 21/12 16:20 — CLAUDINHO: ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)
