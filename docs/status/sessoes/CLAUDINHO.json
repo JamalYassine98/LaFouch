@@ -1,7 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "sem relógio 1c: sem batida, o escudinho pela saída do plantão",
+ "arquivos": [
+  "work/stella/central/saude.py",
+  "work/stella/central/plantao.py",
+  "work/stella/central/stella.pyw",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797892287.808738,
