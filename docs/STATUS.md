@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | juntar no mapa único (main) o que só existia na cópia do ramo do app: a linha da câmera de cada olho (16/12) e a nota da v758 — dono 20/12 23:32 | docs/APP-MAPA.md |
 
 ## Fila
 
@@ -334,6 +333,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 23:33 — CLAUDINHO: o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main
 - 20/12 23:28 — CLAUDINHO: o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)
 - 20/12 23:06 — CLAUDINHO: parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)
 - 20/12 22:56 — CLAUDINHO: quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono
@@ -343,4 +343,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 18:38 — CLAUDINHO: a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa
 - 20/12 18:29 — CLAUDINHO: esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono
 - 20/12 18:23 — CLAUDINHO: a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)
-- 20/12 18:20 — CLAUDINHO: anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está

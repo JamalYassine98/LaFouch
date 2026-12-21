@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "juntar no mapa único (main) o que só existia na cópia do ramo do app: a linha da câmera de cada olho (16/12) e a nota da v758 — dono 20/12 23:32",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797820393.2810585,
+   "r": "o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main"
+  },
   {
    "t": 1797820080.9187894,
    "r": "o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)"
@@ -40,10 +42,6 @@
   {
    "t": 1797801812.5789094,
    "r": "a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)"
-  },
-  {
-   "t": 1797801640.9596503,
-   "r": "anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está"
   }
  ],
  "bateria": {
