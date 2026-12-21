@@ -5,7 +5,7 @@
  "commit": "2ffa753e07c32a96298dcc9b955cf8afacfd7f16",
  "ramo": "pc/oficina/oficina-1221-020909-824",
  "pedido_em": "2026-12-21 02:09:09",
- "comeco": "2026-12-21 02:09:57",
+ "comeco": "2026-12-21 02:09:39",
  "onde": "pc",
  "argus": [
   "stella-1221-020938-853",
@@ -19,6 +19,9 @@
   "stella-1221-020938-853": "sonnet",
   "oficina-1221-020909-824": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Esta era uma leitura do registro do trabalho que a sessão fez, e ela foi feita. Não mudou nada. Cada vez que a sessão chamou um olho (a Obra e depois a Oficina, duas vezes), ela esperou o olho terminar. Não o deixou trabalhando atrás.\n— TÉCNICO: O olho Oficina (haiku) rodou o comando e o código mandou subir. O sonnet não confirmou os números do haiku, e a resposta do degrau de cima vale. Conferi por código no arquivo `obra-1221-013713-354.saida`:\n- O arquivo tem 300 linhas.\n- As chamadas de agente estão nas linhas 8 (obra), 266 e 281 (oficina). As três têm `run_in_background` False.\n- A resposta final está na linha 298 (texto) e na 299 (resultado).\n- Os registros não têm horário, então não dá para casar com 01:37–01:46.\n- Pelos números de linha, o pedido novo (a medida do 8137) só foi lido depois da linha 260, com a Obra já terminada.",
+ "fim": "2026-12-21 02:11:57",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o sonnet NÃO confirmou os números (150, 266, 281, 298, 300, 40, 8)"
 }
