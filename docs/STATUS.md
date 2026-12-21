@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a cabeça: o olho sempre em PRIMEIRO plano (às 07:59 ela chamou a Obra em segundo plano, respondeu antes da hora, a conversa fechou e a v765 ficou pela metade na pasta) | work/stella/central/trabalho.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 08:08 — CLAUDINHO: enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
 - 21/12 08:05 — CLAUDINHO: conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)
 - 21/12 07:46 — CLAUDINHO: as falas em sequência (v764 + PC + regra) e a medida da nuvem enviadas; DESFEITO 'a cabeça só distribui' (pedido da Stella preso desde 07:34) — o PC só carrega isso quando o trabalho preso acabar ou o dono tocar em Religar
 - 21/12 07:26 — CLAUDINHO: o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 01:48 — CLAUDINHO: o balão mais cedo: o PC conta quem responde na linha 'para' da leitura (no main; o PC religa sozinho) — falta ver no celular do dono e medir quantos segundos ganhou
 - 21/12 01:18 — CLAUDINHO: balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono
 - 21/12 01:05 — CLAUDINHO: balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)
-- 21/12 00:55 — CLAUDINHO: esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono

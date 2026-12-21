@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a cabeça: o olho sempre em PRIMEIRO plano (às 07:59 ela chamou a Obra em segundo plano, respondeu antes da hora, a conversa fechou e a v765 ficou pela metade na pasta)",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797851280.5016477,
+   "r": "enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC"
+  },
   {
    "t": 1797851151.1913564,
    "r": "conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)"
@@ -40,10 +42,6 @@
   {
    "t": 1797825939.8665254,
    "r": "balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)"
-  },
-  {
-   "t": 1797825330.4321306,
-   "r": "esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono"
   }
  ],
  "bateria": {
