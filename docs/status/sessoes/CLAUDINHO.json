@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o mapa anda pela lógica do dono (20/12 23:40): o laboratório (ramo do Teste) tem o mapa dele e recebe as alterações; o mapa do oficial muda quando o laboratório vai para o oficial",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797820891.352297,
+   "r": "o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono"
+  },
   {
    "t": 1797820393.2810585,
    "r": "o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main"
@@ -40,10 +42,6 @@
   {
    "t": 1797802184.7654688,
    "r": "esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono"
-  },
-  {
-   "t": 1797801812.5789094,
-   "r": "a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)"
   }
  ],
  "bateria": {

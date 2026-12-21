@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o mapa anda pela lógica do dono (20/12 23:40): o laboratório (ramo do Teste) tem o mapa dele e recebe as alterações; o mapa do oficial muda quando o laboratório vai para o oficial | docs/APP-MAPA.md |
 
 ## Fila
 
@@ -334,6 +333,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 20/12 23:41 — CLAUDINHO: o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono
 - 20/12 23:33 — CLAUDINHO: o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main
 - 20/12 23:28 — CLAUDINHO: o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)
 - 20/12 23:06 — CLAUDINHO: parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)
@@ -343,4 +343,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 18:39 — CLAUDINHO: o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce
 - 20/12 18:38 — CLAUDINHO: a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa
 - 20/12 18:29 — CLAUDINHO: esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono
-- 20/12 18:23 — CLAUDINHO: a lista dos poderes: 22 coisas que o Claude faz aqui × o que a Stella já faz lá (work/esbocos/stella-fala/PODERES.md)
