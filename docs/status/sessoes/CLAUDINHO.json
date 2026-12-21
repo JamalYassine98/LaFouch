@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "implementar a parte 3 de quem-fala-vem-da-porta: o Intelecto fica sabendo quem fala (dono 20/12 23:02: 'pode fazer a parte 3')",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/memoria/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1797818203.2977264,

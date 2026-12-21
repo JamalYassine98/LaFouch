@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar a parte 3 de quem-fala-vem-da-porta: o Intelecto fica sabendo quem fala (dono 20/12 23:02: 'pode fazer a parte 3') | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
