@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1221-075156-919",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "c6add00a3311312d91c755f662df3f0031641fc9",
  "ramo": "pc/oficina/oficina-1221-075156-919",
  "pedido_em": "2026-12-21 07:51:56",
+ "commit": "c6add00a3311312d91c755f662df3f0031641fc9",
  "comeco": "2026-12-21 07:52:37",
- "onde": "pc",
  "argus": [
   "oficina-1221-075156-919"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1221-075156-919": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: A medida mostrou que a sessão da Stella de hoje, a partir das 07:34, tem 35 mensagens. Nela, a Stella reliu o esboço do .txt, que não estava onde deveria, e depois pediu desculpas por ter dito \"fico de guarda\" quando o senhor tinha mandado parar. Agora ela está parada.\n\n— TÉCNICO: O olho Oficina (haiku) rodou o comando e devolveu 35 eventos e 124107 bytes. Conferi esses dois números com o meu próprio comando e batem. A conferência por código pediu para subir ao sonnet, e isso ainda não foi feito. Nada foi alterado. Não sei por que o balão continua dizendo \"trabalhando\": a medida não mostra isso.",
  "fim": "2026-12-21 07:53:22",
- "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (124107, 34, 35): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (124107, 34, 35): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 5.696266680000001,
+ "tokens": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 50644,
+  "cache_read_input_tokens": 949670,
+  "output_tokens": 27,
+  "falas": 6
+ },
+ "voltas": 2,
+ "minutos": 0.6
 }
