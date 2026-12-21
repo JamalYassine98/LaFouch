@@ -1,9 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "sem relógio: a ponte dorme até um aviso",
+ "agora": "sem relógio: os olhos falam com a ponte por um canal, sem olhar a pasta",
  "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/plantao.py"
+  "work/stella/cerebro/maos/aparelho.py",
+  "work/stella/cerebro/maos/olho.py",
+  "work/stella/provas/prova_olhos_corpo.py"
  ],
  "ultimas": [
   {

@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | sem relógio: a ponte dorme até um aviso | work/stella/central/ponte_stella.py, work/stella/central/plantao.py |
+| CLAUDINHO | sem relógio: os olhos falam com a ponte por um canal, sem olhar a pasta | work/stella/cerebro/maos/aparelho.py, work/stella/cerebro/maos/olho.py, work/stella/provas/prova_olhos_corpo.py |
 
 ## Fila
 
