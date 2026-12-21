@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 2 (o fio), itens 3 a 5 e 7: o mesmo fio ao motor; o cartão do plano no fio; o pedido de trabalho vira plano e o plano muda de estado quando termina | work/stella/central/vigia.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
