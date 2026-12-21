@@ -207,6 +207,11 @@ service cloud.firestore {
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quem'])
           && texto(request.resource.data.quem, 60))
+        // AS FALAS JÁ PRONTAS (dono 21/12 07:34, a conversa de mesa: as falas chegam em sequência): a resposta como está, enquanto os outros
+        // da mesa ainda montam a deles — o app mostra a de cada um quando chega; também só enquanto "recebido"
+        || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ja'])
+          && texto(request.resource.data.ja, 2000))
         || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
           && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
     }

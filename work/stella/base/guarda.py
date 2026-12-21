@@ -25,6 +25,24 @@ class OutroGravou(Exception):
     """a página mudou na nuvem depois de lida por quem ia gravar: ele lê de novo e refaz a mudança em cima do que está lá (muda)"""
 
 
+_IDAS = threading.local()   # quanto a conversa desta linha de execução passou indo à nuvem (medida)
+
+
+def medida(zera=False):
+    """(segundos, idas) que ESTA linha de execução passou indo à nuvem desde o último zera — a linha "tempos" de cada fala (vigia.atende),
+    para saber quanto da espera de uma resposta é a memória conferindo com a nuvem (21/12: 4 a 6 s sem o Intelecto trabalhar)"""
+    if zera: _IDAS.m = [0.0, 0]
+    return tuple(getattr(_IDAS, 'm', None) or (0.0, 0))
+
+
+def _abre(r):
+    t = time.time()
+    try: return urllib.request.urlopen(r, timeout=15)
+    finally:
+        m = getattr(_IDAS, 'm', None)
+        if m: m[0] += time.time() - t; m[1] += 1
+
+
 class Firestore:
     """a nuvem de verdade: <coleção>/<documento> {linhas: uma linha JSON por linha}, com o crachá do robô (stellaPasse)"""
     def __init__(s, robo='argus'): s.robo = robo
@@ -36,7 +54,7 @@ class Firestore:
         return ponte_stella.cracha(s.robo, casa.CASA_NUVEM)   # o PC
     def le(s, col, doc):
         r = urllib.request.Request('%s/%s/%s' % (FS, col, doc), headers={'Authorization': 'Bearer ' + s._tok()})
-        try: d = json.loads(urllib.request.urlopen(r, timeout=15).read())
+        try: d = json.loads(_abre(r).read())
         except urllib.error.HTTPError as e:
             if e.code == 404: return NAO_EXISTE
             raise
@@ -47,7 +65,7 @@ class Firestore:
         corpo = {'fields': {'robo': {'stringValue': s.robo}, 'linhas': {'stringValue': '\n'.join(json.dumps(x, ensure_ascii=False) for x in linhas)}}}
         r = urllib.request.Request('%s/%s/%s?updateMask.fieldPaths=robo&updateMask.fieldPaths=linhas%s' % (FS, col, doc, '&currentDocument.updateTime=' + urllib.parse.quote(se) if se else ''),
                                    data=json.dumps(corpo).encode(), headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'}, method='PATCH')
-        try: d = json.loads(urllib.request.urlopen(r, timeout=15).read() or b'{}')
+        try: d = json.loads(_abre(r).read() or b'{}')
         except urllib.error.HTTPError as e:
             t = e.read() or b''; e.fp = io.BytesIO(t)   # o motivo continua legível para quem registra o erro (_motivo)
             if se and e.code in (400, 409, 412) and any(m in t for m in (b'FAILED_PRECONDITION', b'ABORTED')): raise OutroGravou('%s/%s' % (col, doc))
@@ -60,7 +78,7 @@ class Firestore:
         corpo = {'documents': ['%s/%s/%s' % (base, col, d) for d in docs], 'mask': {'fieldPaths': ['robo']}}
         r = urllib.request.Request(FS + ':batchGet', data=json.dumps(corpo).encode(), method='POST',
                                    headers={'Authorization': 'Bearer ' + s._tok(), 'Content-Type': 'application/json'})
-        H = {x['found']['name'].rsplit('/', 1)[1]: x['found'].get('updateTime') for x in json.loads(urllib.request.urlopen(r, timeout=15).read()) if 'found' in x}
+        H = {x['found']['name'].rsplit('/', 1)[1]: x['found'].get('updateTime') for x in json.loads(_abre(r).read()) if 'found' in x}
         return [H.get(d) for d in docs]
 
 

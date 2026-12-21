@@ -800,3 +800,11 @@ O "Bom dia" das 07:11: a última a falar era a Stella, o app pôs o balão nela,
 - **PC**: o nome vai SEMPRE ao pedido (`ponte_stella._conversa.conta`: sem o "só quando muda o que o app mostra"), por fora da conversa e em ordem (não prende a fala); e a leitura avisa quem responde assim que termina (`vigia.atende`, logo depois de `pela_mesa`, pelo ouvinte que a conversa já punha na escada) — antes só no `junta`, depois do veredito e dos comandos (às 07:11: leitura aos 4,4 s, veredito aos 9,2 s).
 - **A medir**: o veredito levou 4,8 s depois da leitura nessa fala.
 
+### 9.36 · O tempo de resposta: as falas em sequência + a medida da nuvem (dono 21/12 07:31–07:34: "Vamos tentar otimizar o tempo de resposta" · "Concordo") — implementado, NÃO testado no celular
+
+Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até as falas aparecerem — a fala chega 1 s · a leitura 3,3 s + o "estado de dentro" 1,1 s · 3,9 s SEM pedido ao Intelecto (dentro de `aprende.pronta`) · a montagem 1,3 s (a fala do Argus pronta aos 10 s) · a Stella entrando por vontade, 13 s — e só então o pedido fechava com as duas.
+- **As falas em sequência** (a conversa de mesa 3b, aprovada 20/12): `ponte_stella._conversa` escreve no pedido o campo `ja` — a resposta como está, no formato da do fim (`a_fala()` + `_com_mais`) — quando a fala de quem respondeu fica pronta e há mais gente para responder, e de novo a cada fala pronta (a última vai com o "feito"); a regra da nuvem aceita `ja` (2.000 letras) enquanto "recebido"; o app v764 mostra a fala de cada um quando chega (`chat-unico.js`: `entrega` · `chegou` · `fecha`).
+- **A medida** (`guarda.medida` + a linha "tempos" de `vigia.atende`): ao lado de cada marca, quanto da fala foi a memória indo à nuvem (segundos e idas) — para achar os 4 a 6 s parados antes de cortar.
+- **Falta**: tirar o "estado de dentro" (não é usado; o dono mandou excluir — com backup, regra 8); o veredito que lê a frase de novo (07:11: +4,8 s); o livro reavaliado a cada pedido (0,8 s).
+- **Achado no app (não mexido)**: se o último a falar foi um robô que não é o Argus nem a Stella (entrou pela conversa de mesa), a fala seguinte sem nome vai para ele e o app responde "ainda não conversa" sem mandar nada (`chatRobo`).
+

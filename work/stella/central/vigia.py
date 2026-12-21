@@ -340,7 +340,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     def diz(t): disse.append(t); fala(t[:500])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': [], 'para': (), 'tambem': []}
     t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
-    def marca(n): TT.append('%s %.1f' % (n, time.time() - t0))
+    g_ = sys.modules.get('guarda'); g_ and g_.medida(True)   # quanto desta fala é a memória indo à nuvem: somado, ao lado de cada marca (guarda.medida)
+    def marca(n): s_, n_ = g_.medida() if g_ else (0, 0); TT.append('%s %.1f' % (n, time.time() - t0) + (' (na nuvem %.1f em %d idas)' % (s_, n_) if n_ else ''))
     def levada(fecha=False): rp['trocada'] = bool(trocada and trocada(fecha)); return rp['trocada']
     if dono_ and ONDE_ORDEM.match(texto or ''): diz(quem_sou()); return rp
     mn = NUVEM_ORDEM.match(texto or '') if dono_ else None

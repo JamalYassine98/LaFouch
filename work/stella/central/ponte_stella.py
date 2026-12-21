@@ -104,8 +104,9 @@ def pega(doc, tok):
 def andamento(doc, texto, tok, campo='andamento'):
     """o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando) — só enquanto 'recebido' (a regra da nuvem); o app
     mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22), até 2000 letras.
+    campo='ja' = AS FALAS JÁ PRONTAS (21/12: a resposta como está, no formato da resposta do fim — o app mostra a de cada um quando chega).
     campo='quem' = QUEM RESPONDE, dito pela leitura (dono 21/12), os nomes separados por vírgula: o balão "pensando…" do app é deles."""
-    w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:2000 if campo == 'escrevendo' else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
+    w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:2000 if campo in ('escrevendo', 'ja') else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
     sinal(doc, tok)
 
@@ -759,11 +760,27 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" — r['tambem'], da leitura) ou, quando ele não falou com ninguém em especial,
     # quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
     mais = []
+    def a_fala():   # a fala de quem respondeu, como vai ao app (um lugar só: a que vai antes das dos outros e a do fim)
+        o = {'texto': ' '.join(falas) or casa.sem_motor(eu), 'degrau': r.get('degrau'), 'de': eu}   # de = quem respondeu: o balão do app é dele
+        # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
+        # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
+        o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
+        o.update({k: v for k, v in _fala_de(eu, o['texto'], o['lingua']).items() if k == 'falas'})   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
+        return o
+    # AS FALAS EM SEQUÊNCIA (a conversa de mesa 3b, aprovada 20/12: "3 balões chegando em sequência"; dono 21/12 07:34 "Concordo" — o "Bom dia" das
+    # 07:30: a fala do Argus pronta aos 10 s e guardada até a Stella montar a dela, 23 s): há mais gente para responder → a fala de quem
+    # respondeu vai JÁ ao pedido (o campo `ja`: a resposta como está, no formato da do fim) e a de cada um quando fica pronta; a última vai com o "feito"
+    o1 = None
+    def ja():
+        try: andamento(doc, json.dumps(_com_mais(o1, mais), ensure_ascii=False), tok or cracha(robo), 'ja')
+        except Exception as e: log('a fala pronta, ao app (segue; vai com as outras): %s' % str(e)[:120])
     try:
         outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') == 'Memória' and not ch else [])
+        if outros and not ch and not rc: o1 = a_fala(); ja()
         for v in outros:
             t_ = vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
             if t_: mais.append(_fala_de(v, t_))
+            if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
     fio_ = ''   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
     if ch:
@@ -794,12 +811,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui passar o pedido a %s agora (%s).' % (vigia.quem_faz(pedir[0][0]), str(e)[:120]))
-    o = {'texto': ' '.join(falas) or casa.sem_motor(eu), 'degrau': r.get('degrau'), 'de': eu}   # de = quem respondeu: o balão do app é dele
-    # A LÍNGUA DA RESPOSTA, decidida num lugar só (11/12): quem ESCREVEU sabe a língua — o motor a diz junto com a resposta; a contagem de
-    # palavras (lingua_da) fica de reserva, para a resposta que não veio de um motor (a Memória, uma frase do código) ou que ganhou outra fala
-    o['lingua'] = r['lingua'] if r.get('lingua') in ('pt', 'es') and o['texto'] == r.get('texto') else lingua_da(o['texto'])   # o microfone do app também ouve nela (dono 10/12 19:50)
-    o.update({k: v for k, v in _fala_de(eu, o['texto'], o['lingua']).items() if k == 'falas'})   # as etiquetas das frases no banco: o app mostra o texto já e busca a voz (o PC grava depois de responder — banco_fala)
-    return json.dumps(_com_mais(o, mais), ensure_ascii=False)
+    return json.dumps(_com_mais(o1 or a_fala(), mais), ensure_ascii=False)
 
 
 def _fala_de(quem, texto, lingua=None):
