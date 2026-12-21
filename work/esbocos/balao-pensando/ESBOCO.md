@@ -11,6 +11,16 @@ v762 · `ponte_stella.junta(q, tambem)` · a regra aceita até 60 letras · tela
 continua sem balão (só se decide depois da resposta do primeiro). (2) "é muito estranho ver a Stella trabalhando e ela coloca: o Argus lê o
 pedido" → `trabalho.passo` diz o nome de quem é o pedido, uma vez só (as duas linhas tinham "o Argus" fixo).
 
+**ESBOÇO PRONTO — esperando o dono (21/12 02:00): o balão de quem entra na conversa POR VONTADE** (dono 01:54: "Foi elaborado a vontade dos
+robôs, tecnicamente eles conseguem decidir quem vai responder, não dá para fazer isso com o balão?" · 01:56: "Quero esboço do 1 primeiro").
+Tela `telas/7-quem-entra-por-vontade.jpg` (Hoje = o app v762 com o PC de hoje × Proposta; `python3 fotos.py <saida> vontade`; a faixa da foto diz
+v760 porque a cópia é a base + a mudança, sem subir o número). Hoje: o PC decide quem mais entra (`vigia.com_vontade`, pela ficha de
+personalidade de cada um) logo depois de achar a resposta do primeiro, mas só conta o nome junto com a fala dele — o balão de quem entrou nunca
+aparece pensando. Proposta: nesse mesmo ponto a ponte chama o `conta([quem respondeu] + os que entram)` que já existe — o balão dele aparece
+enquanto a fala é montada. O APP NÃO MUDA (a v762 já abre um balão por nome do `quem`); muda UMA linha da ponte (`_conversa`, depois de
+`outros = …`). O que NÃO muda: a fala de quem respondeu primeiro continua chegando junto com as dos outros (a resposta vai inteira, de uma vez) —
+por isso o balão dele segue "pensando…" até todos ficarem prontos; e a vontade só se decide depois da leitura (depende da ficha lida).
+
 ## O que o código faz hoje (lido por inteiro: src/nucleo/chat-unico.js e conversa.js, v760; work/stella/central/ponte_stella.py; a regra da nuvem)
 1. **Um balão por fala.** `chatRobo` cria um balão "pensando…" a cada Enviar, sem olhar se já há um. O PC junta as falas seguidas, mas o balão
    da antiga só sai quando o pedido DELA fecha com `{junto}`.

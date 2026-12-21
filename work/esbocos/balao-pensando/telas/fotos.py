@@ -1,5 +1,6 @@
 # Fotografa o esboço "o balão pensando" (um balão por quem pensa · o PC diz quem responde assim que a leitura decide):
-#   python3 fotos.py <saida>
+#   python3 fotos.py <saida>            (as telas 1 a 6)
+#   python3 fotos.py <saida> vontade    (só a tela 7: quem entra na conversa por vontade — Hoje = o app v762 com o PC de hoje)
 # HOJE = a cópia do app de verdade (a base, v760) · PROPOSTA = a base + mudanca.patch. Nas duas, a conversa é ENVIADA DE VERDADE pela caixa
 # (digitar e tocar em Enviar): o código do app cria os balões. Só a NUVEM é de mentira — o pedido nasce, e o que o PC escreveria nele
 # (o estado, quem responde, a resposta) é dado aqui, passo a passo. HOJE: o PC não escreve `quem` (ele não faz isso hoje). PROPOSTA: escreve.
@@ -15,6 +16,9 @@ H = lambda s: (AGORA - datetime.timedelta(seconds=s)).strftime('%Y-%m-%dT%H:%M:%
 ANTES = [{'de': 'dono', 'em': H(120), 'texto': 'Stella, bom dia'}, {'de': 'stella', 'em': H(110), 'texto': 'Bom dia, senhor. Estou aqui.'}]   # a última a falar foi a Stella
 FALAS = ['Argus, confere o estoque das armações', 'vê também as lentes', 'e me diz o que falta comprar']
 FOTOS = ['1-tres-falas-seguidas', '2-a-leitura-disse-quem-responde', '3-as-falas-foram-juntadas', '4-o-cartao-fechado', '5-fala-para-outro-enquanto-um-pensa', '6-falou-com-os-dois']
+
+
+SO_VONTADE = sys.argv[2:3] == ['vontade']
 
 
 def roda(nome, patch, pc_diz_quem):
@@ -47,6 +51,13 @@ def roda(nome, patch, pc_diz_quem):
             pg.screenshot(path='%s/%s-%s.png' % (SAIDA, n, nome))
             print(n, nome, '| balões pensando:', pg.evaluate("()=>window.__LF.S.chat.filter(m=>m.pensando).map(m=>m.de)"), '| título:', pg.evaluate("()=>document.querySelector('#chatUnico .cvEst').textContent"), flush=True)
         def diz(i, **campos): PED[ORDEM[i]].update({k: {'stringValue': v} for k, v in campos.items()})
+        if SO_VONTADE:   # D — o dono fala com a mesa ("bom dia, pessoal"): a Stella responde e o Argus, que tem vontade, entra
+            pg.evaluate("L=>window.__chatEsboco(L)", ANTES); pg.wait_for_timeout(500)
+            envia('Bom dia, pessoal. Como vocês estão hoje?'); sinal(); foto('7-hoje')            # o PC de hoje: só conta o nome de quem entrou junto com a fala dele
+            diz(0, quem='stella,argus'); sinal(); foto('7-proposta')                              # a proposta: conta quando a vontade decide (a fala dele ainda está sendo montada)
+            diz(0, estado='feito', resposta=json.dumps({'texto': 'Bom dia, senhor. Estou bem e pronta.', 'de': 'stella', 'mais': [{'de': 'argus', 'texto': 'Bom dia, meu senhor. Tudo em ordem por aqui.'}]})); sinal()
+            print('  depois de os dois responderem | pensando:', pg.evaluate("()=>window.__LF.S.chat.filter(m=>m.pensando).map(m=>m.de)"), '| últimas:', pg.evaluate("()=>window.__LF.S.chat.slice(-2).map(m=>m.de+':'+m.texto.slice(0,24))"))
+            print('erros', ER[:3]); b.close(); subprocess.run(['fuser', '-k', '8879/tcp'], capture_output=True); return
         # A — três falas seguidas para o Argus (a última a falar tinha sido a Stella)
         pg.evaluate("L=>window.__chatEsboco(L)", ANTES); pg.wait_for_timeout(500)
         for t in FALAS: envia(t)
@@ -79,7 +90,10 @@ def roda(nome, patch, pc_diz_quem):
     subprocess.run(['fuser', '-k', '8879/tcp'], capture_output=True)
 
 
-roda('hoje', None, False); roda('proposta', AQUI + '/mudanca.patch', True)
+if SO_VONTADE:
+    roda('v762', AQUI + '/mudanca.patch', True); FOTOS, PAR, TIT = ['7-quem-entra-por-vontade'], [('7-hoje', 'v762'), ('7-proposta', 'v762')], 'HOJE (v762)'
+else:
+    roda('hoje', None, False); roda('proposta', AQUI + '/mudanca.patch', True); PAR, TIT = None, 'HOJE (v760)'
 
 # UM ARQUIVO POR TELA: Hoje × Proposta lado a lado (regra 11)
 def letra(t):
@@ -87,10 +101,11 @@ def letra(t):
         if os.path.exists(f): return ImageFont.truetype(f, t)
     return ImageFont.load_default()
 for foto in FOTOS:
-    a, p = (Image.open('%s/%s-%s.png' % (SAIDA, foto, n)).convert('RGB') for n in ('hoje', 'proposta'))
+    L = PAR or [(foto, 'hoje'), (foto, 'proposta')]
+    a, p = (Image.open('%s/%s-%s.png' % (SAIDA, f_, n)).convert('RGB') for f_, n in L)
     m, topo = 24, 64; tela = Image.new('RGB', (a.width + p.width + 3 * m, a.height + topo + m), (16, 18, 24)); ds = ImageDraw.Draw(tela)
-    for x, im, nome in ((m, a, 'HOJE (v760)'), (2 * m + a.width, p, 'PROPOSTA')):
+    for x, im, nome in ((m, a, TIT), (2 * m + a.width, p, 'PROPOSTA')):
         ds.text((x, 18), nome, fill=(235, 235, 240), font=letra(28)); tela.paste(im, (x, topo))
     tela.save('%s/%s.jpg' % (AQUI, foto), quality=90)
-    for n in ('hoje', 'proposta'): os.remove('%s/%s-%s.png' % (SAIDA, foto, n))
+    for f_, n in L: os.remove('%s/%s-%s.png' % (SAIDA, f_, n))
     print('pronto', foto)
