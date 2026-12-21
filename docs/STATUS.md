@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | as câmeras dos olhos: o corpo, pelo sinal | work/stella/central/ponte_stella.py, src/89a-sala-argus.js, src/89b-sala-argus-vivo.js, src/nucleo/chat-unico.js |
 
 ## Fila
 

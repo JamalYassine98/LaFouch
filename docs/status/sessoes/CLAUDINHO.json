@@ -1,7 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "as câmeras dos olhos: o corpo, pelo sinal",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "src/89a-sala-argus.js",
+  "src/89b-sala-argus-vivo.js",
+  "src/nucleo/chat-unico.js"
+ ],
  "ultimas": [
   {
    "t": 1797889808.338632,
