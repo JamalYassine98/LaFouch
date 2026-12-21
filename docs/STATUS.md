@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 2 (o fio é o assunto, nos planos), passo 1: estudar a leitura (aula da situação) e a aula 'continua ou novo' | — |
 
 ## Fila
 
