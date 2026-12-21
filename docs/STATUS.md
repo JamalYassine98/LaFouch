@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a cabeça ensina o como fazer: toda subida propõe a aula (a ficha que existe com o mesmo nome) e o resolve conversa | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
