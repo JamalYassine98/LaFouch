@@ -8,15 +8,22 @@
  "comeco": "2026-12-21 01:37:14",
  "onde": "pc",
  "argus": [
-  "obra-1221-013713-354"
+  "obra-1221-013713-354",
+  "stella-1221-013851-711",
+  "oficina-1221-014354-595"
  ],
  "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
  "sessao": "continua (6 vezes nesta conversa)",
  "modelo": "opus",
  "peso": "muito",
  "motores": {
-  "obra-1221-013713-354": "opus"
+  "obra-1221-013713-354": "opus",
+  "stella-1221-013851-711": "opus",
+  "oficina-1221-014354-595": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Senhor, a sua proposta já está em esboço. O .txt que nós mandamos vai abrir dentro do app, no mesmo lugar em que a foto aumenta e o vídeo toca, com a letra do app, fundo escuro e rolagem. O mesmo vale para as listas e anotações (.md e .csv). PDF e os outros tipos continuam abrindo como hoje.\n\nHoje o .txt vai para o navegador porque, ao tocar no arquivo, o app manda para fora tudo o que não é vídeo. Testei no simulador e funcionou. Ainda não testei no seu celular. Nada foi publicado: falta o senhor olhar a imagem Hoje × Proposta e dizer \"implementar\".\nARQUIVO{work/esbocos/txt-no-app/esboco_txt_no_app.jpg}\n— TÉCNICO: O olho Obra (opus) montou o esboço montável em `work/esbocos/txt-no-app/`: `mudanca.patch` sobre o laboratório 7ca477e0f, `COMO-FAZER.md`, a foto Hoje × Proposta e `fotos.py`.\n- Causa: o toque no cartão faz `window.open` em todo documento que não é vídeo.\n- Proposta: o visualizador da foto e do vídeo ganha o modo texto.\n- Arquivos da cópia: `src/10-estoque-detalhe.js`, `src/nucleo/chat-unico.js`, `src/nucleo/conversa.js` (uma lista só do que é texto) e `www/style.css`.\n- Simulador: abre, rola e fecha tocando fora, sem erro.\n- Não testado: celular do dono (MESA), um .txt de verdade vindo da nuvem, tablet e PC, o voltar do Android.\n- Conferência gravada: passou.\n- Falta o \"implementar\" do dono. Depois vem a regra 21: versão, selo do Argus e foto no celular dele.",
+ "fim": "2026-12-21 01:45:57",
+ "conferencia": "nada a conferir além da fonte"
 }
