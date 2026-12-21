@@ -1,7 +1,7 @@
 {
- "nome": "5.86.68",
+ "nome": "5.86.69",
  "notas": [
-  "Conversa: quando mais de um responde, a fala de cada um aparece assim que fica pronta — a primeira não espera mais pelas outras."
+  "Conversa: o arquivo de texto que mandam (.txt, .md, .csv) abre aqui dentro do app, na letra do app, e não mais no navegador."
  ],
- "build": 764
+ "build": 765
 }

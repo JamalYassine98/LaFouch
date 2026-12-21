@@ -115,16 +115,19 @@
     var f = CHAT_ARQS[a.cam] = { url: esperando };
     return como(a.cam).then(function (u) { f.url = u; chatDesenha(); return u; }, function () { f.url = null; chatDesenha(); return null; });
   }
-  // tocar no cartão: pede o endereço (se ainda não tem) e ABRE — o vídeo toca onde a foto amplia (zoomFoto); o documento vai ao aparelho,
-  // que o abre com o programa dele ou guarda (o mesmo jeito dos outros links de fora do app)
+  // tocar no cartão: pede o arquivo (se ainda não tem) e ABRE onde a foto amplia (zoomFoto) — o vídeo toca ali; o TEXTO PURO (CV_LE: .txt,
+  // .md, .csv) é baixado inteiro (bfBaixa, como a imagem) e lido ali, na letra do app; o outro documento vai ao aparelho, que o abre com o
+  // programa dele ou guarda (o mesmo jeito dos outros links de fora do app)
   function chatArquivoAbre(m) {
-    var a = m.arquivo, f = CHAT_ARQS[a.cam], abre = function (u) {
+    var a = m.arquivo, le = a.tipo !== 'video' && CV_LE[cvArqExt(a)], f = CHAT_ARQS[a.cam], abre = function (u) {
       if (!u) return;
-      if (a.tipo === 'video') zoomFoto(u, true); else window.open(u, '_blank', 'noopener');
+      if (a.tipo === 'video') zoomFoto(u, 'video');
+      else if (le) fetch(u).then(function (x) { return x.text(); }).then(function (t) { zoomFoto(t, 'texto'); }, function () { CHAT_ARQS[a.cam].url = null; chatDesenha(); });
+      else window.open(u, '_blank', 'noopener');
     };
     if (f && f.url) return abre(f.url);
     if (f && f.url === 0) return;   // já está pedindo
-    chatArquivoPede(a, 0, bfLink).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
+    chatArquivoPede(a, 0, le ? bfBaixa : bfLink).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
   }
   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
@@ -819,6 +822,10 @@
   var CV_HIST = 'M4 5h11v8H8l-4 3zM18 9h2v8h-1v3l-4-3h-4';   // dois balões (o ícone de Conversas)
   var CV_TOCA = 'M8 5.5v13l11-6.5z';   // TOCAR (o vídeo que quem responde mandou)
   var CV_ARQ = { pdf: 'PDF', docx: 'Word', xlsx: 'Excel', csv: 'Tabela', pptx: 'PowerPoint', txt: 'Texto', md: 'Texto', html: 'Página', zip: 'Pacote' };   // o que cada arquivo é, na língua do dono
+  // O TEXTO PURO abre DENTRO do app, no visualizador da foto e do vídeo (zoomFoto 'texto'); os outros documentos vão ao aparelho. A .md e a .csv
+  // são texto puro como a .txt: aparecem como estão (sem desenhar a marcação nem montar tabela); a .html é página e continua indo ao aparelho.
+  var CV_LE = { txt: 1, md: 1, csv: 1 };
+  function cvArqExt(a) { return String(a.nome || '').split('.').pop().toLowerCase(); }   // a extensão do arquivo que quem responde mandou
   var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
@@ -941,12 +948,12 @@
     };
     // O ARQUIVO QUE QUEM RESPONDE MANDOU (a entrega única; m.arquivo = {cam, tipo, nome, tam, seg}; o.arquivoDe o baixa, o.arquivoAbre o abre):
     // a IMAGEM é a MESMA peça da foto do dono (.cvFt: tocar amplia); o VÍDEO e qualquer outro arquivo são o mesmo cartão do balão (a família
-    // do cartão da aula): o que é, o nome, o tamanho — tocar abre (o vídeo toca no lugar da foto ampliada; o resto vai ao aparelho)
+    // do cartão da aula): o que é, o nome, o tamanho — tocar abre (o vídeo e o texto puro no lugar da foto ampliada; o resto vai ao aparelho)
     var cvArq = function (m) {
       var a = m.arquivo; if (!a || !o.arquivoDe) return '';
       var u = o.arquivoDe(m);
       if (a.tipo === 'imagem') return u ? '<img class="cvFt" alt="A imagem que ela mandou" src="' + esc(u) + '">' : '<small class="cvFtE">' + (u === null ? 'A imagem não carregou.' : 'Carregando a imagem…') + '</small>';
-      var ext = String(a.nome || '').split('.').pop().toLowerCase(), q = a.tipo === 'video' ? 'Vídeo' : CV_ARQ[ext] || 'Arquivo';
+      var ext = cvArqExt(a), q = a.tipo === 'video' ? 'Vídeo' : CV_ARQ[ext] || 'Arquivo';
       var det = [q, a.seg ? Math.floor(a.seg / 60) + ':' + ('0' + Math.round(a.seg % 60)).slice(-2) : '', a.tam ? (a.tam >= 1048576 ? (a.tam / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(a.tam / 1024)) + ' KB') : ''].filter(Boolean).join(' · ');
       return '<button type="button" class="cvAula cvArq" data-arq="' + api.msgs.indexOf(m) + '" aria-label="' + (a.tipo === 'video' ? 'Tocar o vídeo' : 'Abrir o arquivo') + '"><span class="cvArqI">' + (a.tipo === 'video' ? CV_ICO(CV_TOCA) : esc(ext.slice(0, 4).toUpperCase())) + '</span><span class="cvArqT"><b>' + esc(String(a.nome || '').replace(/\.[a-z0-9]{2,5}$/i, '')) + '</b><small>' +
         esc(u === null ? 'Não carregou. Toque de novo.' : u === 0 ? 'Baixando…' : det) + '</small></span><em aria-hidden="true">›</em></button>';   // o nome sem a extensão (o que ele é já está na linha de baixo); "›" = sai daqui (regra 16)
@@ -3353,9 +3360,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 764;
+  var APP_BUILD = 765;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.68'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.69'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -3769,15 +3776,18 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // 134: só junta com " · " o que existe (peça sem grau/variação nascia como "· Cor" e o ponto era tirado depois)
     return [i.tipo === 'pre' ? i.grau : i.vr, i.cor !== 'Sem cor' ? i.cor : ''].filter(Boolean).join(' · ');
   }
-  // Foto ampliada em tela cheia; tocar fecha.
-  function zoomFoto(src, video) {   // video = o que amplia é um VÍDEO (o que quem responde mandou na conversa): toca ali, com os comandos do aparelho
+  // O VISUALIZADOR (um só): a foto ampliada em tela cheia; tocar fora fecha. como = o que amplia, além da foto — o que quem responde mandou
+  // na conversa: 'video' (src = o endereço; toca ali, com os comandos do aparelho) · 'texto' (src = o próprio texto: a folha escura, na letra
+  // do app, rolando). No vídeo e no texto, tocar NELES é deles (os comandos, rolar, marcar); fora deles, fecha.
+  function zoomFoto(src, como) {
     var ov = mk('div', 'modal fotoGrande'),   // a foto ampliada fica acima de tudo (também da conversa aberta, esboço 13/12)
-      im = mk(video ? 'video' : 'img');
+      im = mk(como === 'video' ? 'video' : como === 'texto' ? 'pre' : 'img', como === 'texto' ? 'fgTexto' : '');
     ov.style.cursor = 'zoom-out';
-    im.src = src;
-    if (video) { im.controls = true; im.autoplay = true; im.playsInline = true; im.onclick = function (e) { e.stopPropagation(); }; }   // tocar no vídeo é dos comandos dele; fora dele, fecha
-    else im.alt = 'Foto ampliada';
-    im.style.cssText = 'max-width:100%;max-height:92vh;background:#fff;border-radius:12px;object-fit:contain';
+    if (como === 'texto') im.textContent = src;
+    else { im.src = src; im.style.cssText = 'max-width:100%;max-height:92vh;background:#fff;border-radius:12px;object-fit:contain'; }
+    if (como === 'video') { im.controls = true; im.autoplay = true; im.playsInline = true; }
+    else if (!como) im.alt = 'Foto ampliada';
+    if (como) im.onclick = function (e) { e.stopPropagation(); };
     ov.appendChild(im);
     ov.onclick = function () {
       ov.remove();
