@@ -1,13 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "um corpo só, parte 2: a aula guarda o como fez (as mãos e os passos)",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797889808.338632,
+   "r": "um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão"
+  },
   {
    "t": 1797889452.8921897,
    "r": "um corpo só, parte 1: as mãos de todos no corpo do celular; a foto"
@@ -43,10 +42,6 @@
   {
    "t": 1797880812.4543068,
    "r": "ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)"
-  },
-  {
-   "t": 1797880370.402693,
-   "r": "ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido"
   }
  ],
  "bateria": {
