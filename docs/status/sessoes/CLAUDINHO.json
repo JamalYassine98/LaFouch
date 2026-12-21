@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a cabeça por motivo (dono 21/12 00:31–00:32: 'sim' · 'sim' · 'concordo'): a conversa acorda o plantão ao fazer o pedido; o plantão acompanha de perto o pedido que roda; a resposta pronta acorda a ponte",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/plantao.py",
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797824388.3791611,
+   "r": "a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)"
+  },
   {
    "t": 1797823591.8234556,
    "r": "a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>"
@@ -42,10 +42,6 @@
   {
    "t": 1797815980.402837,
    "r": "atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima"
-  },
-  {
-   "t": 1797813212.5500498,
-   "r": "renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono"
   }
  ],
  "bateria": {

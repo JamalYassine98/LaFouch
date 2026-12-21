@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a cabeça por motivo (dono 21/12 00:31–00:32: 'sim' · 'sim' · 'concordo'): a conversa acorda o plantão ao fazer o pedido; o plantão acompanha de perto o pedido que roda; a resposta pronta acorda a ponte | work/stella/central/ponte_stella.py, work/stella/central/plantao.py, work/stella/central/trabalho.py |
 
 ## Fila
 
@@ -334,6 +333,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 00:39 — CLAUDINHO: a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)
 - 21/12 00:26 — CLAUDINHO: a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>
 - 21/12 00:14 — CLAUDINHO: a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo
 - 20/12 23:55 — CLAUDINHO: o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas
@@ -343,4 +343,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 23:06 — CLAUDINHO: parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)
 - 20/12 22:56 — CLAUDINHO: quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono
 - 20/12 22:19 — CLAUDINHO: atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima
-- 20/12 21:33 — CLAUDINHO: renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono
