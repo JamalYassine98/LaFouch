@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ponto 2 (o fio), itens 3 a 5 e 7: o mesmo fio ao motor; o cartão do plano no fio; o pedido de trabalho vira plano e o plano muda de estado quando termina | work/stella/central/vigia.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 17:45 — CLAUDINHO: ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem
 - 21/12 17:21 — CLAUDINHO: o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos
 - 21/12 17:19 — CLAUDINHO: ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono
 - 21/12 16:39 — CLAUDINHO: ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 16:09 — CLAUDINHO: fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)
 - 21/12 15:51 — CLAUDINHO: estudo do fio e da mesa × chat: o fio = 4 falas dos cadernos dos robôs nos últimos 10 min (por tempo); na mesa quem responde é a regra de nomes (quem.para_quem), só o Argus, sem a leitura do Intelecto, sem balão; a conversa da mesa (Claudinho, sessões) não entra no fio
 - 21/12 09:18 — CLAUDINHO: andamento no formato do saber enviada (b390a0be5), o PC já roda
-- 21/12 09:01 — CLAUDINHO: fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3

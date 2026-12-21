@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ponto 2 (o fio), itens 3 a 5 e 7: o mesmo fio ao motor; o cartão do plano no fio; o pedido de trabalho vira plano e o plano muda de estado quando termina",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797885945.485083,
+   "r": "ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem"
+  },
   {
    "t": 1797884494.2402267,
    "r": "o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos"
@@ -41,10 +42,6 @@
   {
    "t": 1797855514.2579756,
    "r": "andamento no formato do saber enviada (b390a0be5), o PC já roda"
-  },
-  {
-   "t": 1797854466.8303194,
-   "r": "fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3"
   }
  ],
  "bateria": {
