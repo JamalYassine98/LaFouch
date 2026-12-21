@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: o balão de quem entra na conversa por vontade (dono 21/12 01:56) + estudo: a cabeça com dois pedidos na mesma conversa | work/esbocos/balao-pensando |
 
 ## Fila
 
