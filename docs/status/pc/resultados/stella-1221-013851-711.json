@@ -1,0 +1,29 @@
+{
+ "id": "stella-1221-013851-711",
+ "papel": "STELLA",
+ "quem": "chat",
+ "commit": "e17d71f0a9a7c9cda75c0859bd7a2e232448d0ad",
+ "ramo": "pc/stella/stella-1221-013851-711",
+ "pedido_em": "2026-12-21 01:38:51",
+ "comeco": "2026-12-21 01:37:14",
+ "onde": "pc",
+ "argus": [
+  "obra-1221-013713-354",
+  "stella-1221-013851-711",
+  "oficina-1221-014354-595"
+ ],
+ "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
+ "sessao": "continua (6 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "obra-1221-013713-354": "opus",
+  "stella-1221-013851-711": "opus",
+  "oficina-1221-014354-595": "haiku"
+ },
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Senhor, encontrei o motivo. São três coisas:\n1. O material novo, dos tempos verbais em espanhol e português, ficou só como rascunho para o senhor ler. Ele não foi para o projeto principal, e a escola só estuda o que está lá.\n2. Ele também não está no formato de aula da escola. A matéria de espanhol tem só a aula 1, das classes de palavras, e a aula 2, de artigo. O rascunho não é uma aula 3.\n3. Pela conversa eu só consigo pedir prova, não pedir estudo novo. Então quando o senhor disse \"pode estudar\", não havia aula para estudar nem caminho para eu pedir.\n\nPara destravar, eu transformo o rascunho na aula 3 de espanhol, do jeito da escola, e mostro ao senhor. Com a sua aprovação, ela entra no projeto e eu peço à escola o estudo e a prova dela. Posso começar, senhor?\n— TÉCNICO: O que achei:\n- O rascunho `work/esbocos/stella-fala/estudo-tempos-verbais-es-pt.md` existe só nos ramos `pc/stella/stella-1221-011747-014` e `stella-1221-012042-230` (commits 0e81129f9 e 065084f1f), não no main. O `estuda.prova` roda no commit `origin/main`.\n- A escola lê só `work/stella/escola/intelecto/base/<matéria>/NN-*.json`, com as chaves `_sobre`, `aula`, `livro`, `pedido`, `formulario`, `prova`, `paralela` e `respondido`. Espanhol tem 01 e 02.\n- `estuda.py` só aceita `notas`, `prova` e `nota`; não há comando de estudo pela conversa. O treino vai por `estuda.pede` com `treina.py aula espanhol NN`, e a regra proíbe rodar `treina.py` sem a ordem do dono.\n- Nada foi mudado.\n- Próximo passo: montar `espanhol/03-tempos-verbais.json` no formato de 02-artigo.json, seguindo o LIVRO-DA-ESCOLA. Depois a aprovação do dono, a entrada no main e o pedido 'estuda' e a prova pela escola.",
+ "fim": "2026-12-21 01:45:59",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
+}
