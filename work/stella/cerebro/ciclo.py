@@ -8,7 +8,6 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 import os, time, datetime
 sys.path[:0] = [casa.cerebro(), casa.memoria()]; import cotas, estudo   # o estudo da memória mora em memoria/ (13/12)
 
-PERIODO = 30 * 60          # o teto da espera de quem falhou (o passeio, um motivo): tenta de novo no máximo de 30 em 30 min
 RODADAS = 6                # rodadas por passo (cada rodada = um item): o estudo é em passos pequenos que guardam onde pararam
 
 
@@ -37,9 +36,7 @@ def memoria_do_dia(agora=None, pensa=None):
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
 # do dia e da semana, "o dono parou" (olhado de minuto em minuto pelo plantão) e a pergunta da SOBRA (a regra dela conta horas).
 _VISTO = {}      # motivo → a marca do estado já atendido
-_DEPOIS = {}     # motivo → quando tentar de novo (falhou: sem internet) — não martela a cada batida
-_FALHAS = {}     # motivo → quantas vezes seguidas falhou (a espera dobra: 1 min, 2, 4… até o PERÍODO)
-TENTA_DE_NOVO = 60
+_FALHOU = {}     # motivo → o último erro dito (o mesmo erro não se repete no registro a cada volta)
 LIVROS = None     # a pasta dos livros (a prova troca); None = work/stella/conhecimentos
 _TRAVA_LISTA = __import__('threading').Lock()
 
@@ -69,19 +66,18 @@ def _versao_teste(agora=None):
     return str(json.load(urllib.request.urlopen(TESTE, timeout=15))['v'])
 
 
-_PASSEIO = {'linha': None, 'falhas': 0, 'fim': 0, 'depois': 0.0}   # o passeio do mapa vivo em curso (um por vez), as falhas seguidas, quantos já terminaram e, se falhou, quando tentar de novo
+_PASSEIO = {'linha': None, 'fim': 0, 'falhou': None}   # o passeio do mapa vivo em curso (um por vez), quantos já terminaram e a versão em que o último falhou
 
 
 def _marca_mapa(agora=None):
-    """o motivo do mapa vivo: a versão do Teste mudou — ou um passeio terminou (aí se olha de novo se o mapa ficou na versão). O que
-    falhou espera a vez de tentar de novo (a espera dobra: 1 min, 2, 4… até o PERÍODO): durante ela a marca é 'espera' e nada roda."""
-    return _versao_teste(), _PASSEIO['fim'] if (agora or time.time()) >= _PASSEIO['depois'] else 'espera'
+    """o motivo do mapa vivo: a versão do Teste mudou — ou um passeio terminou (aí se olha de novo se o mapa ficou na versão)."""
+    return _versao_teste(), _PASSEIO['fim']
 
 
 def _passeia():
     """o Argus roda o programa do passeio (não pensa): motor/explorador.py mapa-vivo, no app publicado do Teste pelo aparelho dele."""
     import subprocess
-    return subprocess.run([sys.executable, casa.robo('argus', 'motor', 'explorador.py'), 'mapa-vivo'], capture_output=True, text=True, timeout=2 * 60 * 60)
+    return subprocess.run([sys.executable, casa.robo('argus', 'motor', 'explorador.py'), 'mapa-vivo'], capture_output=True, text=True)   # sem prazo: acaba quando acaba (21/12)
 
 
 def _mapa_vivo(agora=None, roda=None):
@@ -90,17 +86,17 @@ def _mapa_vivo(agora=None, roda=None):
     O ARGUS SÓ RODA, NÃO PENSA (dono 16/12 02:05; até aqui era um pedido em texto ao Argus no PC, que parou na permissão do
     `git worktree add` em todas as versões desde 13/12 — 48 pedidos lidos, nenhum mapa guardado). roda = a prova troca.
     Quando o passeio termina, o motivo é OLHADO DE NOVO (a marca muda: _marca_mapa): deu certo = o mapa já é o da versão e nada roda; saiu outra versão
-    no meio = passeia nela; falhou = tenta de novo com a espera que dobra (1 min, 2, 4… até o PERÍODO), sem martelar."""
+    no meio = passeia nela; falhou = tenta de novo na PRÓXIMA versão (a causa nova), sem relógio e sem martelar (dono 21/12 20:14)."""
     v = _versao_teste()
     try: feito = caminhos.versao_viva()
     except Exception: feito = None
-    if feito == v: _PASSEIO['falhas'] = 0; return None
-    if (_PASSEIO['linha'] and _PASSEIO['linha'].is_alive()) or (agora or time.time()) < _PASSEIO['depois']: return None   # um por vez, e o que falhou espera: a marca muda quando o passeio termina e quando a espera passa
+    if feito == v: return None
+    if (_PASSEIO['linha'] and _PASSEIO['linha'].is_alive()) or _PASSEIO['falhou'] == v: return None   # um por vez; nesta versão já falhou: espera a próxima
     import threading
     def anda():
         try: r = (roda or _passeia)(); ok = not r.returncode; fim = ((r.stdout if ok else r.stderr or r.stdout) or '').strip().split('\n')[-1][:200]
         except Exception as e: ok, fim = False, '%s: %s' % (type(e).__name__, str(e)[:160])
-        if not ok: _PASSEIO['depois'] = time.time() + min(TENTA_DE_NOVO * 2 ** _PASSEIO['falhas'], PERIODO); _PASSEIO['falhas'] += 1
+        _PASSEIO['falhou'] = None if ok else v
         _PASSEIO['fim'] += 1
         print('mapa vivo (versão %s): %s' % (v, fim or ('feito' if ok else 'o passeio falhou sem dizer por quê')), flush=True)
     _PASSEIO['linha'] = threading.Thread(target=anda, daemon=True); _PASSEIO['linha'].start()
@@ -203,11 +199,13 @@ def motivos(agora=None, quais=None):
     for nome, marca, reage in (quais if quais is not None else MOTIVOS):
         try: m = marca(agora)
         except Exception: continue
-        if m == _VISTO.get(nome, ()) or agora < _DEPOIS.get(nome, 0): continue
-        try: r = reage(agora); _VISTO[nome] = m; _DEPOIS.pop(nome, None); _FALHAS.pop(nome, None)
-        except Exception as e:
-            espera = min(TENTA_DE_NOVO * 2 ** _FALHAS.get(nome, 0), PERIODO); _FALHAS[nome] = _FALHAS.get(nome, 0) + 1
-            r = 'erro (tento de novo em %d s): %s' % (espera, str(e)[:80]); _DEPOIS[nome] = agora + espera
+        if m == _VISTO.get(nome, ()): continue
+        try: r = reage(agora); _VISTO[nome] = m; _FALHOU.pop(nome, None)
+        except Exception as e:   # falhou (sem internet, por exemplo): não fica marcado — tenta de novo na próxima volta do plantão, que acorda
+            # também quando a internet volta (a presença ao vivo reconecta) — sem a espera de relógio que dobrava (dono 21/12 20:14 "Concordo")
+            r = 'erro (tento de novo quando algo acordar o plantão): %s' % str(e)[:80]
+            if _FALHOU.get(nome) == r: r = None   # o mesmo erro de novo: não repete no registro
+            else: _FALHOU[nome] = r
         if r: feito[nome] = r
     return feito
 

@@ -50,7 +50,7 @@ def le(linhas, pensa=None, para=lambda: False):
     import escada
     O = orientacoes()
     texto = LE % ('AS ORIENTAÇÕES DO DONO (valem acima de tudo):\n%s\n\n' % '\n'.join('· ' + o for o in O) if O else '', '\n'.join(mostra(x) for x in linhas))
-    pen = pensa or (lambda t: escada.pensa(t, (), uso='estudo difícil', aceita=lambda j: isinstance(j.get('linhas'), list), prazo=600))
+    pen = pensa or (lambda t: escada.pensa(t, (), uso='estudo difícil', aceita=lambda j: isinstance(j.get('linhas'), list), prazo=escada.SEM_PRAZO))   # sem prazo (dono 21/12 20:14): demorou, a Central mostra e o dono pausa ou cancela
     r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
     if not j or para(): return None
     de = {str(x['id']): x for x in linhas}; serve, nao, guarda = [], [], {}

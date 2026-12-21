@@ -242,14 +242,21 @@ def _parcial(t):
     return ''.join(o)
 
 
+SEM_PRAZO = float('inf')   # quem espera a resposta inteira, sem prazo (dono 21/12 20:14 "Concordo": o professor — se demorar, a Central mostra desde
+                           # quando e o dono tem Pausar e Cancelar). A conversa ao vivo continua com o prazo dela (passou, sobe)
+
+
+def _seg(prazo): return None if prazo == SEM_PRAZO else (prazo or 90)   # o prazo de uma espera em segundos; None = espera até vir
+
+
 def _manda(s, texto, prazo, degrau=None):
     """uma mensagem à sessão quente; volta a saída daquela vez (as linhas até o 'result'). Sem resposta no prazo ou a sessão fechou =
     a sessão morre (a próxima pergunta abre outra) e levanta Pula. degrau = conta a resposta enquanto ele escreve (escrevendo)."""
     import queue
     s['p'].stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); s['p'].stdin.flush()
-    saida, fim, ouve, escrito, contou = [], time.time() + prazo, ouvinte() if degrau else None, [], ''
+    saida, fim, ouve, escrito, contou = [], (None if prazo == SEM_PRAZO else time.time() + prazo), ouvinte() if degrau else None, [], ''
     while True:
-        try: l = s['linhas'].get(timeout=max(0.1, fim - time.time()))
+        try: l = s['linhas'].get(timeout=None if fim is None else max(0.1, fim - time.time()))   # sem prazo: espera a linha vir
         except queue.Empty: l = False
         if not l:
             try: s['p'].kill(); s['p'].wait(5)
@@ -288,7 +295,7 @@ def _pelo_plano(d, texto, imagens, prazo=None):
         except OSError: pass
         if s and s['trava'].acquire(blocking=False):
             try:
-                saida = _manda(s, pedido, prazo or 90, d['nome'])
+                saida = _manda(s, pedido, prazo if prazo == SEM_PRAZO else (prazo or 90), d['nome'])
                 try: _manda(s, '/clear', 15)
                 except Pula: pass   # morreu no /clear: a próxima pergunta abre outra (nunca herda esta conversa)
             finally: s['trava'].release()
@@ -297,7 +304,7 @@ def _pelo_plano(d, texto, imagens, prazo=None):
             try:
                 r = subprocess.run([claude_bin(), '-p', pedido, '--model', modelo, '--output-format', 'stream-json', '--verbose',
                                     '--max-turns', str(2 + len(fotos))] + (['--allowedTools', 'Read'] if fotos else []),   # sem janela: o que não está liberado é recusado
-                                   cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=prazo or 90, stdin=subprocess.DEVNULL)
+                                   cwd=PENSA_PASTA, env=env, capture_output=True, text=True, timeout=_seg(prazo), stdin=subprocess.DEVNULL)
             except subprocess.TimeoutExpired: raise Pula('o plano não respondeu em %d s' % (prazo or 90))
             except OSError as e: raise Pula('o Claude Code não abriu (%s)' % e)
             saida, erro = r.stdout, (r.stderr or r.stdout[-200:]) if r.returncode else ''
@@ -329,14 +336,14 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
             cont = [{'type': 'text', 'text': texto}] + [{'type': 'image_url', 'image_url': {'url': 'data:%s;base64,%s' % (_tipo(i), _b64(i))}} for i in imagens]
             h = {}
             r = _post(d['url'] + '/chat/completions', {'model': d['modelo'] if imagens else d.get('modelo_texto', d['modelo']), 'messages': [{'role': 'user', 'content': cont if imagens else texto}],
-                      'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave}, tempo=prazo or 90, resp=h)
+                      'response_format': {'type': 'json_object'}}, {'authorization': 'Bearer ' + chave}, tempo=_seg(prazo), resp=h)
             try: cotas.regua('groq', int(h['x-ratelimit-remaining-requests']), int(h['x-ratelimit-limit-requests']))   # a régua DELE
             except (KeyError, ValueError): pass
             return r['choices'][0]['message']['content'], None
         if d['tipo'] == 'anthropic':
             cont = [{'type': 'image', 'source': {'type': 'base64', 'media_type': _tipo(i), 'data': _b64(i)}} for i in imagens] + [{'type': 'text', 'text': texto}]
             r = _post(d['url'] + '/v1/messages', {'model': d['modelo'], 'max_tokens': MAX_SAIDA_CLAUDE, 'messages': [{'role': 'user', 'content': cont}]},
-                      {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=prazo or 90)
+                      {'x-api-key': chave, 'anthropic-version': '2023-06-01'}, tempo=_seg(prazo))
             u = r['usage']
             return ''.join(b.get('text', '') for b in r['content']), (u['input_tokens'], u['output_tokens'], u.get('cache_creation_input_tokens') or 0, u.get('cache_read_input_tokens') or 0)
     except urllib.error.HTTPError as e:

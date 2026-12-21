@@ -238,6 +238,7 @@ def _ouve(p, P, log):
         except Exception: continue   # o aviso do SDK em texto (o banco ainda não publicado, por exemplo): o erro de verdade vem em JSON
         if 'presente' in o:
             if o['presente'] != P['presente']: log('presença: ' + ('o PC está presente' if o['presente'] else 'o PC saiu'))
+            if o['presente'] and not P['presente']: casa.acorda()   # a internet voltou: o plantão tenta de novo o que falhou sem ela (os motivos)
             P['presente'] = o['presente'] is True
         if 'ouvindo' in o:   # OS PEDIDOS NOVOS, AVISADOS (15/12): a escuta ao vivo da caixa de pedidos (presenca.mjs) — ligou/caiu dito uma vez
             if (o['ouvindo'] is True) != bool(P.get('ouvindo')): log('pedidos: ' + ('a escuta ao vivo ligou — o PC só busca quando ela avisa' if o['ouvindo'] is True else 'a escuta ao vivo caiu — o PC volta a perguntar'))
