@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | balão: um para cada um quando o dono fala com dois + o passo com o nome de quem responde (dono 21/12 01:12 'sim') | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/central/trabalho.py, firestore.rules, src/nucleo/chat-unico.js |
 
 ## Fila
 
