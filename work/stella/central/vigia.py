@@ -358,6 +358,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
             except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
             marca('a leitura')
+            # QUEM RESPONDE, JÁ (dono 21/12 07:15: o balão do app nasce sem dono e espera este nome): quem a conversa pôs para ouvir
+            # (escada.escrevendo — a ponte) fica sabendo aqui, no fim da leitura, sem esperar o veredito nem os comandos
+            ouve_ = getattr(sys.modules.get('escada'), 'ouvinte', lambda: None)()
+            if ouve_: ouve_('para', Q or (q,))
         if ap and dono_:   # julgar e ensinar são do DONO — do último caso de quem ESTAVA falando (q ainda é ele)
             try:
                 ap.veredito(q, texto, cita=cita)   # citou uma fala dele: o veredito vai a ELA

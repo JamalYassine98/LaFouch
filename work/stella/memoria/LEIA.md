@@ -793,3 +793,10 @@ O que aconteceu (01:37–01:46): a proposta do .txt subiu (olho OBRA) e, 1 min 3
 - **A conferência é do pedido** (`trabalho._chamou_olho(saida, pid, juntos)`): às 01:45 a resposta da Stella voltou "erro: o Argus não conferiu esta parte" porque o olho Obra tinha sido chamado para OUTRO pedido da mesma conversa; agora a chamada que diz o id de outro pedido não conta (a instrução manda pôr o id na descrição da chamada).
 - **NÃO conferido**: nenhuma fala de verdade com a cabeça nova; se o motor leve dá conta de distribuir e repassar as regras; se a conversa atende mesmo o pedido novo enquanto os ajudantes trabalham.
 
+### 9.35 · O balão nasce sem dono (dono 21/12 07:15–07:17: "não é legal ele retornar como 'stella' e de repente é o Argus que responde" · "Concordo, só implementa") — implementado, NÃO testado no celular
+
+O "Bom dia" das 07:11: a última a falar era a Stella, o app pôs o balão nela, e a leitura (4,4 s; ninguém chamado pelo nome → o dono do assunto) disse Argus. A raiz: o app chutava um nome antes de o PC saber.
+- **App v763**: o balão nasce com `de: ''` — só os pontinhos, o lugar do rosto vazio, nenhum nome, e o título diz só "pensando…" (`chat-unico.js`: `chatRobo`; `conversa.js`: a fala, o título e o cartão). O chute saiu; quem estava falando segue indo ao PC como fato (`com`).
+- **PC**: o nome vai SEMPRE ao pedido (`ponte_stella._conversa.conta`: sem o "só quando muda o que o app mostra"), por fora da conversa e em ordem (não prende a fala); e a leitura avisa quem responde assim que termina (`vigia.atende`, logo depois de `pela_mesa`, pelo ouvinte que a conversa já punha na escada) — antes só no `junta`, depois do veredito e dos comandos (às 07:11: leitura aos 4,4 s, veredito aos 9,2 s).
+- **A medir**: o veredito levou 4,8 s depois da leitura nessa fala.
+
