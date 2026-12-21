@@ -469,7 +469,7 @@
   // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
   // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
   var tvLido = {}, tvVez = null, tvOcupado = false, tvDenovo = false;
-  function tvSessao(id) { var m = /^([A-Z]+)-\d{4}$/.exec(id); return m ? m[1] : ''; }
+  function tvSessao(id) { var m = /^([A-Z]+)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
   function tvResponde(res) {
     var id = res.id; delete res.id;
     return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + id, fields: tvCampos(res) }, currentDocument: { exists: false } }] });

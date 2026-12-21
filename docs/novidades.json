@@ -1,7 +1,7 @@
 {
- "nome": "5.86.71",
+ "nome": "5.86.72",
  "notas": [
-  "Mesa: fechar a mesa só tira o Claudinho — a sala do Argus continua a mesma."
+  "Mesa: as ordens do Argus continuam valendo depois da número 9999."
  ],
- "build": 767
+ "build": 768
 }
