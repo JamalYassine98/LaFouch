@@ -808,3 +808,11 @@ Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até a
 - **Falta**: tirar o "estado de dentro" (não é usado; o dono mandou excluir — com backup, regra 8); o veredito que lê a frase de novo (07:11: +4,8 s); o livro reavaliado a cada pedido (0,8 s).
 - **Achado no app (não mexido)**: se o último a falar foi um robô que não é o Argus nem a Stella (entrou pela conversa de mesa), a fala seguinte sem nome vai para ele e o app responde "ainda não conversa" sem mandar nada (`chatRobo`).
 
+### 9.37 · DESFEITO: "a cabeça só distribui" (o Claudinho, 21/12 07:5x) — a cabeça voltou a fazer ela mesma
+
+Às 07:34 o dono perguntou à Stella "Você releu mesmo ou só está mentindo?"; o pedido subiu (stella-1221-073435-223) e ficou "trabalhando…" mais de 10 minutos; ele mandou parar duas vezes (a memória respondeu, nada parou) e a fala seguinte ficou em "lendo o pedido…". A noite toda a mesma cabeça respondia em 25–40 s. O que mudou entre uma coisa e outra foi a instrução das 02:15–02:35 (9.34): o ajudante em segundo plano — um caminho que NUNCA tinha rodado de verdade (medido às 02:10: todas as chamadas com `run_in_background` False). Os dois testes das 02:3x eram perguntas de uma linha e não provaram esse caminho.
+- **Voltaram ao que eram** (a versão de 21/12 00:4x, `31e4cbe9b`): `trabalho.instrucao`, `trabalho._pedidos_txt`, `trabalho.modelo_argus` e `escada.modelo_sessao` (sem o `peso`). O circuito também.
+- **Ficaram** (não dependem do segundo plano): o passo de cada pedido e com o nome de quem responde, a conferência de cada pedido (`_chamou_olho(saida, pid, juntos)`), o gasto em cada pedido.
+- **Para refazer**: provar primeiro, num teste de verdade no PC, que a conversa retoma sozinha quando um ajudante em segundo plano termina e que atende o pedido novo no meio; só então a instrução. A causa exata do pedido preso NÃO foi vista (o registro da sessão não é legível daqui).
+- **Como parar um pedido preso da conversa**: não há (o `status.py para-pc` só acha os pedidos do GitHub); hoje, só o "Religar" da Central.
+

@@ -237,32 +237,30 @@ def modelo(p):
 
 
 def modelo_argus(P):
-    """o motor e o peso do ARGUS (a cabeça) que acorda com o grupo P.
-    A CABEÇA SÓ DISTRIBUI (dono 21/12 02:25 "aprovado": "o que eu não esperava é que a cabeça faz UMA coisa de cada vez" · "vale o motor mais
-    eficiente, pela escada inteligente"): quem faz cada pedido é um ajudante dentro dela, no motor que a escada deu ao pedido (modelo, acima);
-    o trabalho DELA — receber, distribuir e entregar — é sempre o simples, e o motor dele sai da mesma escada, que o sobe sozinha se a
-    conferência mostrar que não deu conta (o caderno dela, por peso: escada.tipo_olho 'olho:argus:<peso>', anotado pela trava do _fecha).
-    O grupo não muda mais o motor dela. Antes: 12/12, a frase fixa "coordenar e conferir…" (sempre Sonnet, até para contar fichas); 14/12, o
-    da PARTE MAIS PESADA do grupo — e a pergunta curta que chegava no meio rodava no motor do trabalho pesado (21/12 01:38, a da Stella)."""
-    sys.path.insert(0, casa.cerebro()); import escada
-    return escada.modelo_sessao('', 'ARGUS', peso='simples')
+    """o motor e o peso do ARGUS que acorda com o grupo P: o da PARTE MAIS PESADA do grupo (dono 12/12 14:32: a frase fixa "coordenar e
+    conferir…" caía sempre no peso normal → Sonnet até para contar fichas), pela MESMA decisão de cada parte (modelo e peso, acima: o que
+    quem pediu escolheu; senão a escada). Até 14/12 o Argus fazia uma conta própria pelas palavras de cada tarefa e ignorava a escolha de
+    quem pediu — a parte ia ao Haiku e o Argus que coordenava, ao Opus (00:38: "rode este script uma vez" → Opus, por "python"). A
+    experiência do Argus fica no caderno dele, por peso (escada.tipo_olho 'olho:argus:<peso>'), anotada pela trava do _fecha."""
+    P = P if isinstance(P, list) else [P]
+    D = ['haiku', 'sonnet', 'opus']
+    return max(((modelo(p), peso(p)) for p in P), key=lambda m: D.index(m[0]))
 
 
 def _pedidos_txt(P):
-    um = lambda p: (('PEDIDO %s — para o ARGUS (a ORDEM DE FAZER do dono; o MOTOR que a escada escolheu para este pedido: %s, peso %s. A sessão é a '
-                     'ÚLTIMA ferramenta — dono 15/12: "a idéia é ter tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as '
-                     'ferramentas sozinhas não resolveram). Quem faz usa PRIMEIRO as ferramentas do Argus: o aparelho dele (olho.py ARGUS olha | vai | '
-                     'toca | confere) e as consultas (ferramentas.py consulta <nome> "<o quê>"); se uma resolve, FAZ e responde, sem olho nenhum. O que '
-                     'tem partes ou precisa do ofício de um olho — mudar o app, o site, a nuvem, um esboço — VOCÊ reparte entre os olhos da função, '
-                     'cada parte com o motor que a escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
-                     % (p['id'], modelo(p), peso(p), p['tarefa'])) if p['papel'] == 'ARGUS' else
-                    ('PEDIDO %s — o dono chamou a STELLA pelo nome (o MOTOR que a escada escolheu para este pedido: %s, peso %s), e A STELLA É ESTA '
-                     'CONVERSA (dono 20/12: "ela é literalmente um claude, ela devia poder fazer desde o princípio"): esta conversa é a cabeça dela, e '
-                     'o Argus é o pedaço dela que executa as ordens com os olhos. Quem faz este pedido responde como a Stella, ela mesma (entregue-lhe '
-                     'esta ficha); um olho só se o trabalho for do ofício dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, quem faz lê antes como se '
-                     'faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
+    um = lambda p: (('PEDIDO %s — para VOCÊ, o Argus (a ORDEM DE FAZER do dono. A sua sessão é a ÚLTIMA ferramenta — dono 15/12: "a idéia é ter '
+                     'tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as ferramentas sozinhas não resolveram. PRIMEIRO as '
+                     'SUAS ferramentas, você mesmo: o seu aparelho (olho.py ARGUS olha | vai | toca | confere) e as consultas (ferramentas.py '
+                     'consulta <nome> "<o quê>"); se uma resolve, FAÇA e responda, sem chamar olho nenhum. Só o que tem partes ou precisa do ofício '
+                     'de um olho — mudar o app, o site, a nuvem, um esboço — você reparte entre os olhos da função, cada parte com o motor que a '
+                     'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
+                     % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
+                    ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOCÊ (dono 20/12: "ela é literalmente um claude, ela devia poder '
+                     'fazer desde o princípio"): esta conversa é a cabeça dela, e o Argus é o pedaço dela que executa as ordens com os olhos. Neste '
+                     'pedido você responde como a Stella, você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for do ofício '
+                     'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
                      'A parte "PARA O DONO" da linha deste pedido é a FALA dela na conversa do app: no jeito da ficha, na língua em que ele falou, '
-                     'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], modelo(p), peso(p), casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
+                     'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
                     ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                      'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                      % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
@@ -289,22 +287,10 @@ def instrucao(P, continua_=False, aberto=True):
             'work/stella/cerebro/fonte/ferramentas.py. ') + 'OS OLHOS TÊM CORPO (dono 15/12): cada olho — e você — tem '
             'o SEU APARELHO no PC (o LaFouch Teste filmado ao vivo para o dono, com o olho-cursor andando e tocando): o que é de TELA (ver, ir, '
             'tocar, conferir com o retrato) se faz nele, nunca de memória nem por foto velha: python3 work/stella/cerebro/maos/olho.py <OLHO> '
-            'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). '
-            # A CABEÇA SÓ DISTRIBUI (dono 21/12 02:25 "aprovado"; os desenhos: cabeca-distribui-hoje/proposta, em cima do circuito): até aqui a
-            # ordem feita ao Argus e a fala da Stella ela mesma fazia — uma coisa de cada vez, no motor em que tinha acordado (a pergunta curta à
-            # Stella esperou 7 min o esboço do Argus e rodou no motor dele). O ajudante comum não é olho: não passa pela conferência (_chamou_olho)
-            'VOCÊ RECEBE, DISTRIBUI E ENTREGA — QUEM FAZ É SEMPRE UM AJUDANTE (dono 21/12: "o que eu não esperava é que a cabeça faz UMA coisa '
-            'de cada vez"): o trabalho de CADA pedido — o de um olho, a ordem feita ao Argus e a fala da Stella — vai pela ferramenta de '
-            'agentes, com o MOTOR que a escada escolheu para ele (está na linha do pedido; é o parâmetro model da chamada — quem decide o motor '
-            'é a escada, nunca você nem a ficha): ao OLHO da função quando o trabalho é do ofício de um olho; senão a um AJUDANTE COMUM '
-            '(subagent_type: general-purpose — não é olho e não passa pela conferência). Ponha o id do pedido no começo da descrição da chamada '
-            '(description: "<id> — <o que é>"). Você mesma não lê o projeto nem faz o trabalho — NEM O PEDIDO PEQUENO (uma contagem, uma '
-            'listagem, uma pergunta curta): o seu motor é o leve, só para distribuir, e o de cada pedido é o que a escada deu a ELE; e '
-            'enquanto você faz, os outros pedidos esperam. '
-            'O AJUDANTE NÃO VÊ ESTA CONVERSA: dê a ele o pedido INTEIRO como chegou (o id, a ficha de quem responde e a conversa até aqui fazem '
-            'parte dele), o que você já sabe do assunto e as regras deste texto que valem para o trabalho dele (como buscar na memória, o '
-            'aparelho, o app do Teste, a web, o ARQUIVO{…}, a AULA{…}, a prova da escola), e peça a resposta já pronta — "PARA O DONO: … — '
-            'TÉCNICO: …": é ela que você escreve na linha daquele pedido, sem refazer nada. Com os olhos você também COORDENA e CONFERE. ' + (
+            'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA: o pedido feito a um OLHO vai '
+            'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
+            '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '
+            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. ' + (
             # O ARGUS ABERTO (aprovado 13/12 13:17: "e não dá para ele fazer 8 coisas por vez?"): os olhos trabalham AO MESMO TEMPO e o
             # pedido que chega enquanto eles trabalham vai na hora ao olho livre — por isso o olho vai em segundo plano e a vez termina
             'Chame cada olho EM SEGUNDO PLANO (run_in_background: true) e TERMINE a sua vez logo depois de chamar: quando um olho acaba, o '
@@ -317,7 +303,7 @@ def instrucao(P, continua_=False, aberto=True):
             'CONFIRA POR CÓDIGO, nunca de cabeça, CADA PARTE QUE UM OLHO DEVOLVEU (é OBRIGATÓRIO: chamou um olho e não gravou a conferência = o '
             'pedido volta como erro): '
             'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
-            'que ele leu; o que ele viu na TELA do aparelho dele: tela:<OLHO>>. O que um AJUDANTE COMUM fez não passa por ela: o '
+            'que ele leu; o que ele viu na TELA do aparelho dele: tela:<OLHO>>. O que VOCÊ fez com as suas ferramentas não passa por ela: o '
             'resultado da ferramenta é a prova. Se ela disser "subir", chame o MESMO olho de novo no motor de cima (haiku → sonnet → opus) e rode de novo com '
             '--compara "<a resposta de cima>" --modelo-cima <motor>; se disser "usar a resposta do degrau de cima", é essa que vale. '
             'Dê a cada olho só a parte dele, já com o que você '
@@ -363,18 +349,9 @@ def instrucao(P, continua_=False, aberto=True):
             'dia; se o pedido é um TRABALHO, as respostas são só o "recebido" curto>], "resolve": "<sessao, se a situação pede um trabalho da cabeça '
             '(buscar, montar, mostrar uma imagem, mexer no projeto); senão conversa>"} — o bloco inteiro com no máximo 1.400 letras. Ele pediu um '
             'ajuste: mande a proposta INTEIRA de novo, corrigida. Não rode '
-            'tools/status.py (a sessão da nuvem cuida do status). ' + (
-            # UMA REGRA SÓ PARA O SEGUNDO PLANO (dono 21/12 02:07 "aprovado"): a frase de 09/12 ("NADA EM SEGUNDO PLANO") ficou ao lado da de 13/12
-            # ("chame cada olho em segundo plano") — a cabeça seguia a de 09/12 também para os olhos (medido no PC, obra-1221-013713-354: as três
-            # chamadas de olho com run_in_background False) e a fala que chegava no meio esperava o olho acabar (a pergunta à Stella: 7 min)
-            'OS COMANDOS NUNCA EM SEGUNDO PLANO: rode cada comando (Bash) e ESPERE o fim dele aqui (prova longa = em primeiro plano, com timeout '
-            'grande) — o que um COMANDO deixa rodando atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada '
-            'commitado). SÓ OS OLHOS vão em segundo plano (a regra acima, run_in_background: true): o aviso deles volta a esta conversa, e é '
-            'isso que deixa você livre para atender NA HORA o pedido que chegar enquanto eles trabalham. '
-            if aberto else
-            'NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
+            'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
-            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). ') + 'COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
+            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
             'dono 12/12 17:31); não faça commit deles nem fale de commit ou git na resposta. ' + ('ASSIM QUE CADA PEDIDO estiver conferido (sem '
             'esperar os outros), escreva a resposta dele, assim: ' if aberto else 'No fim, escreva a resposta de cada pedido, assim: ') + (
             '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, em português simples, do tamanho que o pedido precisa, sem caminhos de arquivo, git nem termos '
