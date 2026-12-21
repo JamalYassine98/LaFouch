@@ -19,6 +19,9 @@
   "argus-1221-023130-155": "sonnet",
   "stella-1221-023126-685": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Em `work/stella/central` há 13 arquivos Python. O maior é `ponte_stella.py`, com cerca de 94 KB.\n\n— TÉCNICO: Teste só de leitura, feito com `find` (13 arquivos `.py`) e `find -printf` ordenado por tamanho (`ponte_stella.py`, 94463 bytes). Nada foi alterado. Não chamei olho nem ajudante, porque era uma contagem de duas linhas. Não testado em aparelho.",
+ "fim": "2026-12-21 02:32:50",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
