@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo a fundo: a fala e a ação (os 10 pontos do fluxograma) → o fluxograma da proposta | — |
 
 ## Fila
 
