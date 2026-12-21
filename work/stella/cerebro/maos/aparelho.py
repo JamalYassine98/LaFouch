@@ -479,7 +479,7 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
             while pedidos is not None and not pedidos.empty():
                 o, volta = pedidos.get()
                 try: volta.put(no_comodo(S, o))
-                except Exception as e: volta.put('o toque falhou (%s)' % str(e)[:120])
+                except BaseException as e: volta.put('o toque falhou (%s)' % str(e)[:120])   # uma ordem recusada não derruba o corpo (21/12 18:02: o 403 da ordem 10000 o tirou da sala)
             para.wait(1)
     finally:
         if _VIVOS.get(quem) is para: _VIVOS[quem] = None

@@ -44,7 +44,7 @@ ok(stVoz.indexOf('allow delete:') > 0 && /token\.get\('robo', ''\) == robo/.test
 const viv = teste.slice(teste.indexOf('match /stellaArgus/'));
 ok(/allow read: if dono\(\);/.test(viv) && /cracha\(\) && request\.auth\.token\.robo == 'argus'/.test(viv) && !/allow delete/.test(viv.slice(0, viv.indexOf('\n    }'))), 'Argus ao vivo: só o crachá do Argus escreve, só o dono lê, ninguém apaga');
 const sal = teste.slice(teste.indexOf('match /salas/'), teste.indexOf('// TESTE (05/12/2026): MESA'));
-ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && new RegExp("allow create: if n\\.matches\\('\\^\\(" + require('./nomes.json').sala.join('\\|') + "\\)-\\[0-9\\]\\{4\\}\\$'\\) && daSala\\(c\\) && daSessao\\(n\\)").test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
+ok(!/allow list/.test(sal.slice(0, sal.indexOf('match /ordens/'))) && new RegExp("allow create: if n\\.matches\\('\\^\\(" + require('./nomes.json').sala.join('\\|') + "\\)-\\[0-9\\]\\{4,9\\}\\$'\\) && daSala\\(c\\) && daSessao\\(n\\)").test(sal) && /sala\(c\)\.estado == 'ligada'/.test(sal)
   && /duration\.value\(1, 'h'\)/.test(sal) && !/allow (write|update|delete)/.test(sal.slice(sal.indexOf('match /ordens/')))
   && !/-chegando/.test(sal), 'salas: ninguém lista salas; ordem só a sessão da marca (sala ligada); resposta só o aparelho; vale 1 h; ordem, resposta e mensagem ninguém muda nem apaga (21/12: saiu o "pensando…" da nuvem)');
 const mesa = teste.slice(teste.indexOf('// TESTE (05/12/2026): MESA'));

@@ -23,7 +23,7 @@ UID_TESTE = 'uvYpqxPJZjTsSE9SACouW0nZH4d2'  # functions/index.js DONO_UID (proje
 # sai também para as funções (functions/nomes.json, que o functions/sala.js lê) — ninguém mais a escreve à mão
 SESSOES = list(casa.SALA)
 OLHOS8 = list(casa.OLHOS_TODOS)   # os 8 olhos do escritório (as câmeras em vídeo, o mapa dos olhos)
-NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4}'   # ordens/respostas/fotos: <SESSÃO>-0001
+NOME = '(' + '|'.join(SESSOES) + ')-[0-9]{4,9}'   # ordens/respostas/fotos: <SESSÃO>-0001 (21/12: a sala é uma só e dura — o número passa de 9999)
 # a sala ESQUECIDA: quantos dias parada até o relógio a varrer — a MESMA conta do functions/sala.js (DURA; teste-sala.js confere)
 DIAS_PARADA = 30
 # os robôs da Stella (a mesma lista do functions/stella.js ROBOS; teste-regras-teste.js confere)
