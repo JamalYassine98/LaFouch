@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "conserto: a AULA{…} aparecia crua no balão (a fala era cortada antes de o cartão ser tirado dela) — print do dono 08:03",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797849990.159115,

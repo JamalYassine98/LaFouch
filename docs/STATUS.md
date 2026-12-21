@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | conserto: a AULA{…} aparecia crua no balão (a fala era cortada antes de o cartão ser tirado dela) — print do dono 08:03 | work/stella/central/ponte_stella.py |
 
 ## Fila
 
