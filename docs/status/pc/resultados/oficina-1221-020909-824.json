@@ -1,0 +1,24 @@
+{
+ "id": "oficina-1221-020909-824",
+ "papel": "OFICINA",
+ "quem": "OFICINA",
+ "commit": "2ffa753e07c32a96298dcc9b955cf8afacfd7f16",
+ "ramo": "pc/oficina/oficina-1221-020909-824",
+ "pedido_em": "2026-12-21 02:09:09",
+ "comeco": "2026-12-21 02:09:57",
+ "onde": "pc",
+ "argus": [
+  "stella-1221-020938-853",
+  "oficina-1221-020909-824"
+ ],
+ "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
+ "sessao": "continua (8 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "normal",
+ "motores": {
+  "stella-1221-020938-853": "sonnet",
+  "oficina-1221-020909-824": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
