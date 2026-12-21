@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "atualizar o circuito da Stella pelo código de hoje",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797815980.402837,
+   "r": "atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima"
+  },
   {
    "t": 1797813212.5500498,
    "r": "renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797800901.1004922,
    "r": "o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'"
-  },
-  {
-   "t": 1797800876.403999,
-   "r": "uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)"
   }
  ],
  "bateria": {
