@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ponto 2: o fio da conversa único — estudo dos 4 fios",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797880370.402693,
+   "r": "ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido"
+  },
   {
    "t": 1797880183.7057154,
    "r": "fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)"
@@ -38,10 +42,6 @@
   {
    "t": 1797851151.1913564,
    "r": "conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)"
-  },
-  {
-   "t": 1797849990.159115,
-   "r": "as falas em sequência (v764 + PC + regra) e a medida da nuvem enviadas; DESFEITO 'a cabeça só distribui' (pedido da Stella preso desde 07:34) — o PC só carrega isso quando o trabalho preso acabar ou o dono tocar em Religar"
   }
  ],
  "bateria": {
