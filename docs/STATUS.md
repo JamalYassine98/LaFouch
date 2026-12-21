@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | implementar a lentidão, mudanças 1 e 2 (dono 21/12 00:11): o Argus só olha a tela quando a fala vai a quem a usa; a frase é lida uma vez só (o veredito usa a leitura da mesa) | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -334,6 +333,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 00:14 — CLAUDINHO: a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo
 - 20/12 23:55 — CLAUDINHO: o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas
 - 20/12 23:41 — CLAUDINHO: o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono
 - 20/12 23:33 — CLAUDINHO: o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main
@@ -343,4 +343,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 22:19 — CLAUDINHO: atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima
 - 20/12 21:33 — CLAUDINHO: renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono
 - 20/12 18:39 — CLAUDINHO: o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce
-- 20/12 18:38 — CLAUDINHO: a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa

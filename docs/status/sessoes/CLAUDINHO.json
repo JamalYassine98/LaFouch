@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar a lentidão, mudanças 1 e 2 (dono 21/12 00:11): o Argus só olha a tela quando a fala vai a quem a usa; a frase é lida uma vez só (o veredito usa a leitura da mesa)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797822859.2374957,
+   "r": "a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo"
+  },
   {
    "t": 1797821705.3164916,
    "r": "o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas"
@@ -41,10 +42,6 @@
   {
    "t": 1797802766.1252725,
    "r": "o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce"
-  },
-  {
-   "t": 1797802707.1422386,
-   "r": "a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa"
   }
  ],
  "bateria": {
