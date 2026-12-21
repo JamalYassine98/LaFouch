@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a cabeça ensina o como fazer: toda subida propõe a aula (a ficha que existe com o mesmo nome) e o resolve conversa | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 20:55 — CLAUDINHO: a cabeça ensina o como fazer
 - 21/12 20:34 — CLAUDINHO: a aula de montar 08 e a fala sem peça
 - 21/12 20:18 — CLAUDINHO: sem relógio: a ponte, o canal dos olhos, o professor e os motivos
 - 21/12 19:31 — CLAUDINHO: sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 18:26 — CLAUDINHO: o fio é a conversa: saiu o corte pelo assunto
 - 21/12 17:49 — CLAUDINHO: ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano
 - 21/12 17:45 — CLAUDINHO: ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem
-- 21/12 17:21 — CLAUDINHO: o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos
