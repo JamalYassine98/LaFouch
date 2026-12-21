@@ -1,10 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "tempo de resposta (dono 21/12 07:34 'Concordo'): a 1ª fala vai ao app assim que pronta, as outras em sequência + medir os segundos parados na memória",
+ "agora": "URGENTE: o pedido da Stella das 07:34 preso — voltar a cabeça ao jeito que funcionava (ela mesma faz; sem ajudante em segundo plano) até eu provar o caminho novo",
  "arquivos": [
-  "src/nucleo/chat-unico.js",
-  "work/stella/central/ponte_stella.py",
-  "firestore.rules"
+  "work/stella/central/trabalho.py",
+  "work/stella/cerebro/escada.py"
  ],
  "ultimas": [
   {
