@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | pôr no mapa único onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como se publica nele — dono 20/12 23:27 'Sim' | docs/APP-MAPA.md |
 
 ## Fila
 
