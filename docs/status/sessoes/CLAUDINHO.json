@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "ponto 1 (a mesa): tirar o Argus da sala (o vigia, a ata, o sala_entra) — inventário e backup antes",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797881967.5457468,

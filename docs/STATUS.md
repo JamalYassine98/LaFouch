@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 1 (a mesa): tirar o Argus da sala (o vigia, a ata, o sala_entra) — inventário e backup antes | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
