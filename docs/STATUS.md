@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a cabeça com várias falas (aprovado 21/12 02:07): cada fala no seu tempo, o motor mais eficiente pela escada — ESTUDO do código antes de implementar | work/stella/central/trabalho.py |
 
 ## Fila
 

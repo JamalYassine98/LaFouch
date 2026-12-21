@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a cabeça com várias falas (aprovado 21/12 02:07): cada fala no seu tempo, o motor mais eficiente pela escada — ESTUDO do código antes de implementar",
+ "arquivos": [
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797829122.853496,
