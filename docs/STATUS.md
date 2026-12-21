@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a cabeça só distribui (aprovado 21/12 02:25): cada pedido a um ajudante no motor da escada, a cabeça no motor leve + atualizar o circuito | work/stella/central/trabalho.py, work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
