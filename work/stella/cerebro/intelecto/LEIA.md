@@ -78,6 +78,7 @@ em `memoria/aprende._do_intelecto`, dentro de `_achados`:
    pelo motivo "catálogo" do `cerebro/ciclo.py`); trabalho segue o caminho de antes;
 3. `intelecto.gaveta(frase, as fichas que o catálogo trouxe)` — ele lê UMA vez e diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
 4. `intelecto.monta(frase, situação, respostas)` — em `aprende.pronta`, ele monta a fala com as respostas da situação (a aula `montar-frase`) ou manda subir.
+   A FALA CUMPRE O QUE ELE ENTENDEU (dono 21/12 08:43, `work/esbocos/fala-acao`, parte 1): o que ele escreveu na leitura (`gaveta` → `interpretacao`) vai à mesa da montagem ("O QUE VOCÊ ENTENDEU DA ÚLTIMA FALA"); a aula 07 pede que a fala cumpra isso, use o que a ferramenta trouxe e diga em `promete` o que ela promete fazer — prometeu algo (nada roda na montagem) = SOBE, em vez de sair um "verifico" que ninguém faz.
 `intelecto.ultima()` conta no registro o que ele fez. Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar.
 
 *(o texto abaixo é o histórico do menor na conversa, 14–15/12)*

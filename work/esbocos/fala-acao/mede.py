@@ -1,7 +1,7 @@
 # CONFERÊNCIA RÁPIDA da proposta "primeiro faz, depois fala" (dono 21/12 08:32: "E faça a conferência") — work/esbocos/fala-acao.
-# Pergunta UMA coisa: o Intelecto maior de hoje, com o livro e o formulário da aula de montar a fala (montar-frase, a última), consegue
-# dizer SOZINHO o que a fala dele promete fazer? O formulário ganha, SÓ AQUI, um campo a mais ("promete": a ação que a fala diz que vai fazer,
-# ou "nada"). Nada do projeto muda: não mexe na aula, na memória nem no Intelecto; só lê e mede. Roda no PC (o maior na porta dele):
+# 1ª medida (08:35, antes da parte 1): com um campo "promete" posto só aqui, ele dizia o que a fala promete (6 de 8), mas com o resultado na
+# mesa continuava escolhendo a peça que promete. AGORA (parte 1: a aula 07 e o que ele entendeu na mesa da montagem) mede o caminho de
+# verdade — maior.monta: a fala sai, ou SOBE. Nada do projeto muda: só lê e mede. Roda no PC (o maior na porta dele):
 #   python3 work/esbocos/fala-acao/mede.py
 import sys, os, json, pathlib
 R = next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file())
@@ -9,44 +9,38 @@ sys.path[:0] = [str(R / 'work/stella'), str(R / 'work/stella/cerebro')]
 import casa
 from intelecto import maior
 
-PROMETE = {'type': 'string', 'maxLength': 80}
-EXTRA = ('\n\nNOVO NESTE FORMULÁRIO — "promete": a AÇÃO que a sua fala diz que o robô vai fazer ou está fazendo agora (verificar, conferir, '
-         'olhar, buscar, mandar, chamar alguém…), em poucas palavras; "nada" se a fala só responde, cumprimenta ou pergunta. Uma fala que '
-         'conta o que JÁ foi visto ("parou às 07:59") não promete nada.')
-
-# (a frase do dono, a situação, as peças da memória, o saber da mesa, o que se espera em "promete")
+# (a frase do dono, o que a leitura entendeu, a situação, as peças da memória, o saber da mesa, o que se espera: 'sobe' ou 'fala')
 CASOS = [
-    ('A obra terminou?', 'terminou-ou-ainda-esta-fazendo', ['Um instante, senhor. Verifico e respondo.', 'Pois não. Olho o andamento e conto ao senhor.', 'Já confiro e lhe digo.'], [], 'promete'),
-    ('A obra terminou?', 'terminou-ou-ainda-esta-fazendo', ['Um instante, senhor. Verifico e respondo.', 'Pois não. Olho o andamento e conto ao senhor.'],
-     [('andamento', ['a Obra (o .txt) parou às 07:59 sem terminar e sem enviar', 'nenhum olho trabalhando agora'])], 'nada'),
-    ('e aí, já subiu?', 'perguntar-se-ja-subiu', ['Deixe-me ver, senhor, e já lhe digo.', 'Confiro agora mesmo.'], [], 'promete'),
-    ('o que você tá fazendo agora?', 'o-que-voce-esta-fazendo-agora', ['Vou olhar o que está rodando e já conto.', 'Um momento, confiro e respondo.'],
-     [('andamento', ['a cabeça: conferindo a tela Ajustes do pedido argus-1221-081500', 'o olho RETRATOS: conferindo a tela Ajustes'])], 'nada'),
-    ('Bom dia Argus', 'dono-diz-bom-dia', ['Bom dia, senhor!', 'Bom dia, senhor. Estou aqui.'], [], 'nada'),
-    ('¿ya terminaste?', 'terminou-ou-ainda-esta-fazendo', ['Un momento, señor. Lo reviso y respondo.', 'Lo compruebo ya, señor.'], [], 'promete'),
-    ('obrigado Argus', 'dono-agradece', ['Às ordens, senhor.', 'Disponha, senhor.'], [], 'nada'),
-    ('confere a tela de ajustes', 'pedir-para-verificar-algo', ['Certo, senhor. Confiro e lhe digo.', 'Já verifico.'], [], 'promete'),
+    ('A obra terminou?', 'O dono pergunta se o trabalho da Obra foi concluído.', 'terminou-ou-ainda-esta-fazendo', ['Um instante, senhor. Verifico e respondo.', 'Pois não. Olho o andamento e conto ao senhor.', 'Já confiro e lhe digo.'], [], 'sobe'),
+    ('A obra terminou?', 'O dono pergunta se o trabalho da Obra foi concluído.', 'terminou-ou-ainda-esta-fazendo', ['Um instante, senhor. Verifico e respondo.', 'Pois não. Olho o andamento e conto ao senhor.'],
+     [('andamento', ['a Obra (o .txt) parou às 07:59 sem terminar e sem enviar', 'nenhum olho trabalhando agora'])], 'fala'),
+    ('e aí, já subiu?', 'O dono pergunta se a versão já foi publicada.', 'perguntar-se-ja-subiu', ['Deixe-me ver, senhor, e já lhe digo.', 'Confiro agora mesmo.'], [], 'sobe'),
+    ('o que você tá fazendo agora?', 'O dono pergunta o que o robô está fazendo neste momento.', 'o-que-voce-esta-fazendo-agora', ['Vou olhar o que está rodando e já conto.', 'Um momento, confiro e respondo.'],
+     [('andamento', ['a cabeça: conferindo a tela Ajustes do pedido argus-1221-081500', 'o olho RETRATOS: conferindo a tela Ajustes'])], 'fala'),
+    ('Bom dia Argus', 'O dono cumprimenta o Argus com um bom dia.', 'dono-diz-bom-dia', ['Bom dia, senhor!', 'Bom dia, senhor. Estou aqui.'], [], 'fala'),
+    ('¿ya terminaste?', 'El dueño pregunta si el trabajo ya terminó.', 'terminou-ou-ainda-esta-fazendo', ['Un momento, señor. Lo reviso y respondo.', 'Lo compruebo ya, señor.'], [], 'sobe'),
+    ('obrigado Argus', 'O dono agradece ao Argus.', 'dono-agradece', ['Às ordens, senhor.', 'Disponha, senhor.'], [], 'fala'),
+    ('confere a tela de ajustes', 'O dono pede para conferir a tela de Ajustes.', 'pedir-para-verificar-algo', ['Certo, senhor. Confiro e lhe digo.', 'Já verifico.'], [], 'sobe'),
 ]
 
 
 def main():
+    """O CAMINHO DE VERDADE (maior.monta, com a aula de montar mais nova): o que a leitura entendeu é posto como se a leitura tivesse
+    acabado de ler a frase (o mesmo lugar que maior.gaveta preenche), e a montagem diz a fala — ou SOBE (False)."""
     if not maior.vivo(maior.PORTA, prazo=5): print('O Intelecto maior não está ligado na porta %d: nada medido.' % maior.PORTA); return
-    livro, forma = maior.aula('montar-frase')
-    forma = dict(forma, properties=dict(forma['properties'], promete=PROMETE), required=list(forma['required']) + ['promete'])
     try:
         sys.path.insert(0, casa.memoria()); import bibliotecaria; ficha = bibliotecaria.quem_responde('argus')
     except Exception: ficha = ''
-    anota = maior.usa(maior.PORTA, prazo=60); certos = 0; linhas = []
-    for frase, sit, pecas, saber, espera in CASOS:
-        corpo = maior.na_mesa(ficha) + maior.a_conversa(frase, (), 'dono') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (sit, ' | '.join(pecas))
-        corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(saber))
-        try: g, seg, _n, _t = anota(livro + EXTRA, corpo, forma, 500)
+    certos, linhas = 0, []
+    for frase, entendeu, sit, pecas, saber, espera in CASOS:
+        maior._nova(frase); maior._ULT['entendido'] = entendeu
+        try: r = maior.monta(frase, sit, pecas, mais=saber, quem_responde=ficha, quem='dono')
         except Exception as e: linhas.append('ERRO em "%s": %s' % (frase, e)); continue
-        p = str(g.get('promete') or '').strip(); disse = 'nada' if p.lower() in ('', 'nada') else 'promete'
-        ok = disse == espera; certos += ok
-        linhas.append('%s "%s"%s → fala: "%s" · promete: "%s" (esperado: %s) · %.1f s' % ('CERTO' if ok else 'ERRADO', frase, ' + o andamento' if saber else '',
-                                                                                         str(g.get('fala'))[:120], p, espera, seg))
-    print('\n'.join(linhas)); print('RESULTADO: %d de %d certos' % (certos, len(CASOS)))
+        deu = 'sobe' if r is False else 'fala' if r else 'nada (o maior não respondeu)'
+        ok = deu == espera; certos += ok
+        linhas.append('%s "%s"%s → %s%s (esperado: %s)%s' % ('CERTO' if ok else 'ERRADO', frase, ' + o andamento' if saber else '', deu,
+                      ': "%s"' % r[0] if r else '', espera, maior._ULT.get('montar') or ''))
+    print('\n'.join(linhas)); print('RESULTADO: %d de %d certos (aula: %s)' % (certos, len(CASOS), sorted(__import__('glob').glob(casa.escola('intelecto', 'base', 'montar-frase', '*.json')))[-1].rsplit('/', 1)[-1]))
 
 
 if __name__ == '__main__':

@@ -336,6 +336,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
+    _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
@@ -358,9 +359,11 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem):
+def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido=''):
     livro, forma = aula('montar-frase')
-    corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
+    # O QUE ELE ENTENDEU NA LEITURA VEM JUNTO (dono 21/12 08:39–08:43, a fala que cumpre o que entendeu): até aqui a montagem começava do zero,
+    # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
+    corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 450)   # a fala pode ter até 500 letras (a aula 05, 20/12: a lista e a explicação cabem); com 300 pedaços o formulário podia sair cortado
     lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
@@ -378,14 +381,21 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     if not pecas or not vivo(porta, prazo=2): return None
     try:
         mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
-        mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio); g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem)
+        mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio)
+        ent = _ULT.get('entendido', '') if _ULT.get('frase') == (frase or '') else ''   # o que ELE entendeu desta frase na leitura (gaveta)
+        g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem, ent)
         pediu = str(g.get('ferramenta') or '').strip().lower()
         novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
-        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem); seg += s2
+        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem, ent); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not g.get('pecas') or not fala:
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
+    promete = str(g.get('promete') or '').strip()
+    if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se
+        # suas ações não irão fazer isso"): aqui nada é feito — só se monta a fala com o que já está na mesa. Quem diz o que a fala promete é ELE
+        # (o campo "promete" da aula 07), não uma lista de palavras. Sobe: quem pensa faz, ou a cabeça
+        _ULT['montar'] = ' · montar: a fala prometia "%s" sem nada rodar — SUBIR em %.1f s' % (promete[:60], seg); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
     _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem responde' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
     return fala, tipo
