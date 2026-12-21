@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o balão nasce sem dono (dono 21/12 07:17 'Concordo, só implementa'): o rosto e o nome só quando o PC diz quem responde | src/nucleo/chat-unico.js, src/nucleo/conversa.js, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 07:26 — CLAUDINHO: o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono
 - 21/12 02:40 — CLAUDINHO: a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado
 - 21/12 02:16 — CLAUDINHO: a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade
 - 21/12 01:58 — CLAUDINHO: esboço da vontade pronto (tela 7, esperando o dono) + estudo da cabeça com dois pedidos na mesma conversa (lido: trabalho.py inteiro no caminho do pedido; nada mexido)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 00:55 — CLAUDINHO: esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono
 - 21/12 00:39 — CLAUDINHO: a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)
 - 21/12 00:26 — CLAUDINHO: a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>
-- 21/12 00:14 — CLAUDINHO: a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo

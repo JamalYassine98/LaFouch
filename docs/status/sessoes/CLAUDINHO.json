@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o balão nasce sem dono (dono 21/12 07:17 'Concordo, só implementa'): o rosto e o nome só quando o PC diz quem responde",
- "arquivos": [
-  "src/nucleo/chat-unico.js",
-  "src/nucleo/conversa.js",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797848766.7530067,
+   "r": "o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono"
+  },
   {
    "t": 1797831636.625126,
    "r": "a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado"
@@ -42,10 +42,6 @@
   {
    "t": 1797823591.8234556,
    "r": "a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>"
-  },
-  {
-   "t": 1797822859.2374957,
-   "r": "a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo"
   }
  ],
  "bateria": {
