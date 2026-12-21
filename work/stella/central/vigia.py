@@ -495,8 +495,16 @@ def fala_do_olho(s, r):
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
-        return (('Senhor, ' + dito[:1].lower() + dito[1:]) if s == 'ARGUS' else 'Senhor, %s terminou: %s' % (quem_faz(s), dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12)
-    return ('Senhor, não consegui terminar: %s' if s == 'ARGUS' else 'Senhor, ' + quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300]
+        return ao_dono(dito if s == 'ARGUS' else '%s terminou: %s' % (quem_faz(s), dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12): a fala é dele, inteira
+    return ao_dono(('não consegui terminar: %s' if s == 'ARGUS' else quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
+
+
+def ao_dono(frase):
+    """o "senhor" UMA vez por fala (dono 21/12: "o Argus repete o pronome de tratamento"): a frase que já chama o dono de senhor vai como
+    está; a que não chama ganha o "Senhor, " na frente — um lugar só para toda fala montada aqui."""
+    frase = str(frase or '').strip()
+    if re.search(r'\bsenhor\b', frase, re.I): return frase
+    return 'Senhor, ' + frase[:1].lower() + frase[1:]
 
 
 def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
