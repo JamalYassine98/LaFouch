@@ -220,6 +220,7 @@ def no_comodo(S, o, espera=25):
     import time
     def ordem(x, prazo=espera):
         S._n = max(getattr(S, '_n', 0), getattr(S, 'inicio', 0)) + 1; n = S._n; S.manda(n, x); t0 = time.time()
+        if getattr(S, 'avisa', None): S.avisa()   # o sinal: o app do dono lê a sala agora (vigia.vigia)
         while time.time() - t0 < prazo:
             r = S.resposta(n)
             if r: return r

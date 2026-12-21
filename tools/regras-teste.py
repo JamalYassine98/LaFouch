@@ -188,13 +188,6 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 1
           && ((dono() && request.resource.data.de == 'dono' && !('sessao' in request.resource.data))
               || (daSala(c) && request.resource.data.de == 'claude' && request.resource.data.get('sessao', '') == request.auth.token.sessao));
         allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
-        // o molde da Stella (06/12): o "pensando…" que a nuvem escreve ao ligar um robô na mesa (<ROBÔ>-chegando); só o próprio robô
-        // (login da sala, sessão = o nome dele) o troca pela 1ª fala
-        allow update: if m == request.auth.token.get('sessao', '') + '-chegando' && m.matches('^(""" + '|'.join(x.upper() for x in ROBOS_PRESENCA) + """)-chegando$')
-          && daSala(c) && viva(c)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['texto', 'pensando', 'em'])
-          && texto(request.resource.data.texto, 500) && request.resource.data.pensando == false
-          && request.resource.data.em is string && request.resource.data.em.size() <= 40;
       }
       // respostas/<SESSÃO>-0001…: o aparelho responde com o mesmo nome da ordem; cada sessão lê só as suas
       // 'diagnostico' (Fila 144, 08/12): o pacote do gravador de bordo em texto — o mesmo teto do 'registro' de relatorios/

@@ -299,69 +299,10 @@ if S:
     except Exception: ruim = True
     caso('19 ação que não é da máquina = recusa (nunca faz outra coisa)', ruim)
 
-    # 20 · o VIGIA da sala (Stella passo 3, aprovado 05/12 12:00): o Argus entra pelo pedido sala_entra, diz que entrou, responde NA HORA
-    #      só as mensagens novas do dono (com a tela que vê), guarda o pacote para as sessões, sai quando a sala acaba, e há um vigia só
+    # 20 · o CORPO do Argus na sala (Stella passo 3; 21/12: só o corpo — mãos e olhos, sem conversa): entra pelo pedido sala_entra, um só
     import vigia as V
-    class SalaFalsa:
-        def __init__(s): s.sessao = 'ARGUS'; s.ditas = []; s.msgs = [{'de': 'dono', 'texto': 'velha', 'em': '2026-12-05T10:00:00.000Z'}]; s.estado = 'ligada'; s.n = 0; s.entrou = False; s.usados = set()
-        def entra(s): s.entrou = True
-        def sala(s): return {'estado': s.estado, 'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 120))}
-        def fala(s, texto): s.ditas.append(texto)
-        def mensagens(s): return list(s.msgs)
-        def manda(s, n, ordem):   # a regra da sala de verdade (COFRE 05/12): ARGUS-0001…9999, inteiro, nunca repetido → senão 403
-            if not (isinstance(n, int) and 1 <= n <= 9999) or n in s.usados: raise SystemExit('sala: 403 ordem ARGUS-%s' % n)
-            s.usados.add(n); s.n = n
-        def resposta(s, n): return {'tela': 'voz', 'coleta': {'pecas': [{'texto': 'Vozes', 'caixa': [24, 66, 80, 30]}, {'texto': 'procurando o PC…', 'caixa': [24, 265, 200, 20]}]}}
     caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
     CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
-    sf = SalaFalsa(); voltas = []
-    def dorme(_s):
-        voltas.append(1)
-        if len(voltas) == 2: sf.msgs.append({'de': 'dono', 'texto': 'Argus, está me ouvindo?', 'em': '2026-12-05T15:00:01.000Z'})
-        if len(voltas) == 3: sf.msgs.append({'de': 'claude', 'sessao': 'TRACO', 'texto': 'oi', 'em': '2026-12-05T15:00:02.000Z'})
-        if len(voltas) == 5: sf.estado = 'parada'
-    FORA = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['a Stella fora do ar (prova)']}   # estes casos: a resposta de sempre
-    V.vigia(sf, CX6, lambda t: None, dorme=dorme, pensa=FORA)
-    caso('20 entra e diz que entrou', sf.entrou and sf.ditas and 'Entrei' in sf.ditas[0])
-    caso('20 não responde mensagem velha (de antes de entrar)', not any('velha' in d for d in sf.ditas))
-    caso('20 responde na hora a mensagem nova do dono, com a tela que vê', any('está me ouvindo' in d and 'Vozes' in d for d in sf.ditas))
-    caso('20 não responde as sessões (só o dono)', sum(1 for d in sf.ditas if 'Recebido' in d) == 1)
-    caso('20 sai quando a sala para', len(voltas) == 5)
-    pac = os.path.join(CX6, 'sala', 'pacote.jsonl')
-    caso('20 guarda o pacote (a mensagem e a tela) para as sessões', os.path.exists(pac) and 'está me ouvindo' in open(pac, encoding='utf-8').read())
-    caso('20 cada fala cabe no chat (≤ 500)', all(len(d) <= 500 for d in sf.ditas))
-    # trava 05/12 12:57 (laboratório de verdade): o vigia numerava as ordens com 6 dígitos, a sala recusava e ele dizia "não consegui ler"
-    caso('20 a ordem da tela cabe na regra da sala (1…9999) e a tela é lida', 1 <= sf.n <= 9999 and not any('não consegui ler' in d for d in sf.ditas))
-    _cr = time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 100))   # a sala abriu há 100 s (a prova não depende da hora em que roda)
-    caso('20 duas mensagens no mesmo segundo = dois números', V._numero({'criada': _cr}, 130) == 131 and V._numero({'criada': _cr}, 5) in (100, 101) and V._numero({}, 7) == 8)
-    caso('20 o número nunca passa de 9999 (a regra da sala)', V._numero({'criada': '2020-01-01T00:00:00.000Z'}, 0) == 9999)
-    caso('20 religar na mesma sala continua acima (conta desde que a sala abriu)', V._numero({'criada': time.strftime('%Y-%m-%dT%H:%M:%S.000Z', time.gmtime(time.time() - 300))}, 0) >= 299)
-    # 20b · CONVERSAR (dono 15:10): a resposta é pensada pela Stella no jeito do Argus, com a tela e a conversa; fora do ar = a de sempre
-    PEDIDOS = []
-    def STELLA(msg, tela, tx, hist): PEDIDOS.append((msg, tela, list(tx), [h.get('texto') for h in hist])); return {'texto': 'Boa tarde, senhor. Estou vendo a tela Vozes: procurando o PC.', 'degrau': 'Groq', 'caminho': ['Groq: resolveu']}
-    sc = SalaFalsa(); vc = []
-    def dorme_c(_s):
-        vc.append(1)
-        if len(vc) == 1: sc.msgs.append({'de': 'dono', 'texto': 'Argus, o que você está vendo?', 'em': '2026-12-05T18:00:01.000Z'})
-        if len(vc) == 3: sc.estado = 'parada'
-    CX7 = os.path.join(T, 'caixa20b'); os.makedirs(CX7)
-    V.vigia(sc, CX7, lambda t: None, dorme=dorme_c, pensa=STELLA)
-    caso('20b a resposta vem da Stella, no jeito do Argus', 'Boa tarde, senhor. Estou vendo a tela Vozes: procurando o PC.' in sc.ditas)
-    caso('20b a Stella recebe a mensagem, a tela que o dono vê e a conversa', PEDIDOS and PEDIDOS[0][0] == 'Argus, o que você está vendo?' and PEDIDOS[0][1] == 'voz'
-         and 'Vozes' in PEDIDOS[0][2] and 'Argus, o que você está vendo?' in PEDIDOS[0][3])
-    pc = open(os.path.join(CX7, 'sala', 'pacote.jsonl'), encoding='utf-8').read()
-    caso('20b o pacote guarda o que o Argus respondeu e quem pensou', '"argus": "Boa tarde, senhor.' in pc and '"degrau": "Groq"' in pc)
-    sq = SalaFalsa(); vq = []
-    def dorme_q(_s):
-        vq.append(1)
-        if len(vq) == 1: sq.msgs.append({'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:01.000Z'})
-        if len(vq) == 3: sq.estado = 'parada'
-    def QUEBRA(*a): raise ValueError('Groq fora do ar')
-    V.vigia(sq, CX7, lambda t: None, dorme=dorme_q, pensa=QUEBRA)
-    caso('20b a Stella quebrou: a sala nunca fica sem resposta (a de sempre, com a tela)', any(d.startswith('Recebido: "oi"') and 'Vozes' in d for d in sq.ditas))
-    sf2 = SalaFalsa(); v2 = []; sf2.sala = lambda: {'estado': 'parada'}
-    V.vigia(sf2, CX6, lambda t: None, dorme=lambda s: v2.append(1))
-    caso('20 a sala diz que acabou = sai sem ficar rodando (sem relógio: quem diz é a sala)', len(v2) == 0)
     # um vigia só: o pedido sala_entra liga o vigia uma vez; com a batida dele viva, outro pedido não liga um segundo
     ligou = []
     V.ATIVO.clear()
@@ -402,7 +343,9 @@ if S:
     _pend = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8')) if os.path.exists(os.path.join(CX8, PS.PENDENTES)) else []
     caso('21 … e nada dela chega às lições nem fica esperando motor', not any('quem manda aqui' in str(l.get('texto')) for l in V._aprende(CX8)._le('licoes.jsonl')) and not any('toque em Ajustes' in json.dumps(c, ensure_ascii=False) for c in _pend))
     caso('21 um Argus só: "Argus, aprende" no escritório vira lição (o mesmo caderno da Reunião)', 'mesmo Argus' in open(os.path.join(CX8, 'aprendizado', 'licoes.jsonl'), encoding='utf-8').read() and ra.startswith('Aprendi, senhor'))
-    caso('21 um Argus só: "Argus, exercício" no escritório não finge (o exercício é na Reunião)', json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('O exercício é na Reunião'))
+    _ex = V._exercicio; V._exercicio = lambda CX, log: 'Exercício feito, senhor: achei o defeito na tela Peças.'   # (os aparelhos de verdade não abrem na prova)
+    caso('21 "Argus, exercício" no chat roda o exercício com os aparelhos dele e conta o resultado (21/12: não é mais só na Reunião)', json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, exercício', 'lugar': 'sala'}}, 'argus', pensa=ST))['texto'].startswith('Exercício feito'))
+    V._exercicio = _ex
     _TOCA = lambda msg, hist: {'texto': 'Tocando em Impressora, senhor.', 'degrau': 'Haiku', 'caminho': [], 'acao': {'faz': 'toca', 'texto': 'Impressora'}}
     sys.path.insert(0, PS.casa.maos()); import aparelho as _apr; _do = _apr.abre; _apr.abre = lambda quem, tela=None, log=None, prazo=0: None   # sem o laboratório e o aparelho dele não abriu (a prova)
     try: rt = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Excelente agora toca na impressora por favor', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
@@ -447,33 +390,10 @@ if S:
     except ValueError: vazio = True
     caso('21 conversa sem texto é recusada', vazio)
     caso('21 conversando, a ponte olha a cada 3 s; parada, a cada 15 s', PS.espera() == 3 and (PS.CONVERSANDO.__setitem__(0, 0) or PS.espera() == 15))
-    # 23 · B8 TROCA DA MESA (dono 05/12 23:54): a nuvem está na mesa → o PC espera ela sair e entra calado, seguindo de onde ela parou
-    class SalaTroca(SalaFalsa):
-        def __init__(s, msgs): SalaFalsa.__init__(s); s.msgs = msgs
-    falou = [{'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:00.000Z'}, {'sessao': 'ARGUS', 'texto': 'Boa noite, senhor.', 'em': '2026-12-05T18:00:02.000Z'},
-             {'de': 'dono', 'texto': 'e agora?', 'em': '2026-12-05T18:00:05.000Z'}]
-    caso('23 respondido_ate = a última mensagem do dono já respondida', V.respondido_ate(SalaTroca(falou)) == '2026-12-05T18:00:00.000Z')
-    na_mesa, esperas, rodou, abriu = [True, True, False], [], [], []
-    def abre_t(c): abriu.append(c); return SalaTroca(falou)
-    th = V.liga('654321', CX6, log=lambda t: None, nuvem=lambda: na_mesa.pop(0) if len(na_mesa) > 1 else na_mesa[0],
-                abre=abre_t, roda=lambda S, CX, log, **k: rodou.append(k), dorme=lambda s: esperas.append(s))
-    th.join(5)
-    caso('23 com a nuvem na mesa o PC não abre a sala antes de ela sair', len(esperas) >= 1 and abriu == ['654321'])
-    caso('23 o PC entra calado e segue de onde a nuvem parou', rodou == [{'abertura': None, 'desde': '2026-12-05T18:00:00.000Z'}])
-    rodou.clear()
-    V.liga('654322', CX6, log=lambda t: None, nuvem=lambda: False, abre=lambda c: SalaTroca([{'de': 'dono', 'texto': 'oi', 'em': '2026-12-05T18:00:00.000Z'}]),
-           roda=lambda S, CX, log, **k: rodou.append(k), dorme=lambda s: None).join(5)
-    caso('23 sala nova (o Argus nunca falou): entra com a saudação de sempre', rodou == [{}])
-    rodou.clear(); abriu.clear(); na_mesa3 = [True, True, False]
-    class Acabou:
-        def entra(s): raise SystemExit('sala: a mesa acabou')
-    V.liga('654323', CX6, log=lambda t: None, nuvem=lambda: na_mesa3.pop(0) if len(na_mesa3) > 1 else na_mesa3[0], abre=lambda c: abriu.append(c) or Acabou(), roda=lambda S, CX, log, **k: rodou.append(k),
-           dorme=lambda s: time.sleep(0.05)).join(5)
-    caso('23 a mesa acabou enquanto a nuvem estava lá: a sala recusa e o PC não fica (quem diz é a sala, não um relógio)', rodou == [])
-    try: V.liga('654324', CX6, log=lambda t: None, nuvem=lambda: False, abre=lambda c: (_ for _ in ()).throw(SystemExit('sala: 404'))); erro = None
+    try: V.liga('654324', CX6, log=lambda t: None, abre=lambda c: (_ for _ in ()).throw(SystemExit('sala: 404'))); erro = None
     except SystemExit as e: erro = str(e)
-    caso('23 sem a nuvem, erro ao abrir a sala volta no pedido (como antes)', erro == 'sala: 404')
-    # 23 · B2 PRESENÇA AO VIVO: um Node só (mesmo depois do reload), o crachá novo só quando muda, e a nuvem lida da linha dele
+    caso('23 erro ao abrir a sala volta no pedido (como antes)', erro == 'sala: 404')
+    # 23 · B2 PRESENÇA AO VIVO: um Node só (mesmo depois do reload), o crachá novo só quando muda
     class Tubo:
         def __init__(s): s.linhas = []
         def write(s, t): s.linhas.append(json.loads(t))
@@ -482,12 +402,12 @@ if S:
         def __init__(s, linhas): s.stdin = Tubo(); s.stdout = iter(linhas); s.morto = None
         def poll(s): return s.morto
     nascidos, logs = [], []
-    def inicia(cmd, **k): nascidos.append(cmd); return NodeFalso(['{"presente": true}\n', '{"nuvem": true}\n', '{"erro": "marcar: x"}\n', '{"erro": "marcar: x"}\n'])
+    def inicia(cmd, **k): nascidos.append(cmd); return NodeFalso(['{"presente": true}\n', '{"erro": "marcar: x"}\n', '{"erro": "marcar: x"}\n'])
     PS._TOK.pop('_presenca', None)
     PS.presenca(logs.append, 'passe-1', inicia=inicia); time.sleep(0.2)
     P = PS._pres(); n1 = P['proc']
     caso('23 presença: o Node do PC marca argus/pc e recebe o crachá', nascidos and nascidos[0][-2:] == ['argus', 'pc'] and n1.stdin.linhas == [{'token': 'passe-1'}])
-    caso('23 presença: depois do fim da linha (Node fechou) nuvem e presente voltam a falso', P['nuvem'] is False and P['presente'] is False)
+    caso('23 presença: depois do fim da linha (Node fechou) presente volta a falso', P['presente'] is False)
     caso('23 presença: cada erro vai ao registro uma vez só', sum('marcar: x' in l for l in logs) == 1)
     PS.presenca(logs.append, 'passe-1', inicia=inicia)
     caso('23 presença: na volta seguinte, o mesmo Node, sem crachá repetido', len(nascidos) == 1 and n1.stdin.linhas == [{'token': 'passe-1'}])
@@ -495,9 +415,7 @@ if S:
     caso('23 presença: crachá novo vai ao mesmo Node', len(nascidos) == 1 and n1.stdin.linhas[-1] == {'token': 'passe-2'})
     n1.morto = 1; PS.presenca(logs.append, 'passe-2', inicia=inicia)
     caso('23 presença: o Node morreu → nasce outro e recebe o crachá', len(nascidos) == 2 and PS._pres()['proc'].stdin.linhas == [{'token': 'passe-2'}])
-    P = PS._pres(); P['nuvem'] = True
-    caso('23 nuvem_na_mesa lê o que o Node viu', PS.nuvem_na_mesa() is True and (P.__setitem__('nuvem', False) or PS.nuvem_na_mesa() is False))
-    PS._TOK['_presenca'] = {'proc': n1, 'passe': 'passe-1', 'nuvem': False, 'presente': True, 'erro': None}   # o estado de antes do molde
+    PS._TOK['_presenca'] = {'proc': n1, 'passe': 'passe-1', 'presente': True, 'erro': None}   # o estado de antes do molde
     caso('23 molde: o estado antigo vira o do Argus (o mesmo Node, nenhum novo)', PS._pres('argus')['proc'] is n1 and list(PS._TOK['_presenca']) == ['argus'])
     PS.presenca(logs.append, 'passe-s', 'stella', inicia=inicia); time.sleep(0.2)
     caso('23 molde: outro robô ganha o próprio Node em presenca/<robô>/pc', nascidos[-1][-2:] == ['stella', 'pc'] and PS._pres('stella')['proc'] is not n1)

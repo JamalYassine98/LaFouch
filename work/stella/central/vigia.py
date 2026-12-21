@@ -1,16 +1,15 @@
-"""O VIGIA DA SALA (Stella passo 3, aprovado pelo dono 05/12 12:00; esboço work/esbocos/stella-passo3/ESBOCO.md).
-O dono liga o laboratório → o app manda o pedido sala_entra (com o código) → a ponte do PC liga este vigia, que entra na sala como
-ARGUS (o crachá é o nome: ninguém fala com o nome de outro), diz que entrou e responde NA HORA cada mensagem nova do dono, com a tela
-que vê; guarda o pacote (a mensagem + a tela) na caixa do PC para as sessões do Claude, que chegam quando acordam. Só olha e fala:
-as mãos na sala esperam o vazamento fechado (passo 5). Sai quando a SALA diz que acabou (a mesa não tem prazo: dono 06/12 23:40 — só o Fechar mesa dele ou 1 h parada, quem conta é a nuvem).
-CONVERSA (dono 05/12 15:10: "finalmente posso falar com meu primeiro robô"): a resposta é pensada pela STELLA no jeito do Argus
-(robos/argus/motor/pede_stella.conversa: a ficha dele, a tela que o dono vê e a conversa recente; só os degraus grátis). A Stella
-fora do ar = a resposta de sempre ("Recebido… estou vendo a tela…") — a sala nunca fica sem resposta."""
+"""O CORPO DO ARGUS NO APP DO DONO (dono 21/12 16:47–16:50: "o vigia tem que estar por padrão, sem a necessidade de uma mesa aberta";
+o fluxograma aprovado: work/esbocos/vigia/vigia-proposta.png). O app do Teste aberto abre a sala sozinho e manda o pedido sala_entra com o
+código → a ponte do PC liga este vigia, que entra na sala como ARGUS SÓ COMO CORPO: as mãos (cumprir os gestos no cômodo dele ou, com o
+"Pode" do dono, na tela dele) e os olhos (a tela do dono, o vídeo). Ele NÃO CONVERSA na sala: toda fala, com a mesa aberta ou fechada, vai
+pelo chat (ponte_stella._conversa → atende, abaixo), onde a leitura decide quem responde. Sai quando a sala acaba ou uma sala nova chega.
+O ATENDIMENTO ÚNICO (atende) mora aqui: o circuito de toda fala do chat."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, json, re, time, threading
 sys.path.append(casa.robo('argus', 'setor_app'))
 QUEM = 'ARGUS'
 ATIVO = globals().get('ATIVO', {})   # código → a linha do vigia que roda nesta ponte (sobrevive ao 'código novo sem religar': o reload não pode esquecer quem está na mesa)
+CORPO = globals().get('CORPO', {})   # a sala onde o corpo está agora ('S'): por ela o chat sabe se o Claudinho está na mesa e lhe passa a fala
 
 
 def vivo(codigo):
@@ -32,24 +31,6 @@ def abre_sala(codigo):
     return A.SalaNuvem(codigo, sessao=QUEM)
 
 
-def _tela(S, n, prazo=3, falas=()):   # 3 s no máximo (06/12 18:41: a mesa lenta — sem a tela a tempo, ele responde com o que tem)
-    """a tela que o celular mostra agora, em texto (a "coleta retrato" do laboratório): (nome, [textos de cima para baixo])."""
-    try:
-        S.manda(n, {'faz': 'coleta', 'modo': 'retrato'}); t = time.time(); r = None
-        while time.time() - t < prazo:
-            r = S.resposta(n)
-            if r: break
-            time.sleep(0.5)
-    except BaseException: return None, []
-    if not r: return None, []
-    ps = (r.get('coleta') or {}).get('pecas') or []
-    tx = [p['texto'].strip() for p in sorted(ps, key=lambda p: (p.get('caixa') or [0, 0])[1]) if (p.get('texto') or '').strip() and not p.get('fixo')]
-    conversa = [(m.get('texto') or '').strip().lower() for m in falas if (m.get('texto') or '').strip()]
-    # a CONVERSA não é a tela (dono 06/12 20:00): sai o que é uma fala da mesa (os rótulos curtos, como 'Reunião', ficam)
-    tx = [t for t in tx if not (len(t) >= 12 and any(t.lower() in c or c in t.lower() for c in conversa))]
-    return r.get('tela'), tx[:6]
-
-
 def _olhos(pedidos, prazo=5):
     """o que está na tela do aparelho DELE agora (aparelho.olha, pela mesma fila das mãos): (tela, [textos]) ou (None, [])."""
     import queue
@@ -57,35 +38,6 @@ def _olhos(pedidos, prazo=5):
     try: r = volta.get(timeout=prazo)
     except queue.Empty: return None, []
     return (r.get('tela'), r.get('textos') or []) if isinstance(r, dict) else (None, [])
-
-
-def _numero(sala, antes):
-    """o número da próxima ordem do Argus. A regra da sala só aceita ARGUS-0001…9999 e nunca o mesmo número duas vezes: conta-se em
-    segundos desde que a sala abriu (uma sala dura menos de 1 h, menos de 3.600), sempre acima do anterior — sobe sozinho, também
-    quando o vigia religa na mesma sala."""
-    import calendar
-    c = (sala or {}).get('criada') or ''
-    try: s = int(time.time() - calendar.timegm(time.strptime(c[:19], '%Y-%m-%dT%H:%M:%S')))
-    except ValueError: s = 0
-    return min(9999, max(antes + 1, s, 1))
-
-
-def _frase(tela, tx):
-    if not tela and not tx: return 'a tela (não consegui ler agora)'
-    return 'a tela %s' % (tela or '?') + (' (%s)' % ' · '.join(tx[:3]) if tx else '')
-
-
-
-
-
-def para_mim(texto, historico=()):
-    """PARA QUEM É: a MESMA regra das sessões (central/quem.py para_quem — a conversa de grupo, aprovada 07/12 04:16): o nome que abre
-    a frase, o vocativo do fim, a resposta arrastada e o fio (quem o dono chamou por último); mesa sem ninguém = o Argus."""
-    import quem   # a mesma regra das sessões (central/quem.py), na casa da Stella: existe no PC e na nuvem
-    h = [dict(x, em=x.get('em') or '%06d' % i) for i, x in enumerate(historico)]
-    m = texto if isinstance(texto, dict) else {'de': 'dono', 'texto': texto}
-    m = dict(m, em=m.get('em') or '~')   # depois de todo o histórico
-    return QUEM in quem.para_quem(m, lambda: h)
 
 
 sys.path.insert(0, casa.cerebro()); from intelecto import TOQUE, ANUNCIA, mandou_mexer   # A RÉGUA DA FRASE mora no intelecto (13/12)
@@ -104,7 +56,7 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
     # o alvo é um texto da TELA dele (um botão), nunca uma fala da conversa. Antes bastava o nome aparecer em QUALQUER fala para barrar
     # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a TRACO tinha escrito "aperte Ajustes" no chat).
-    # As falas já saem dos textos da tela (_tela, falas=); o que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
+    # O que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
     if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
     if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
     return acao
@@ -129,18 +81,14 @@ def _anota(pasta, log):   # POR MOTIVO (10/12): a conversa foi guardada → a li
 EXERCICIO = re.compile(r'^\s*(?:argus[\s,:]+)?(?:faz|faça|faca|começa|comece)?\s*(?:o|um)?\s*(exerc[ií]cio|estuda|estude)\b', re.I)
 
 
-def _exercicio(S, CX, log):
+def _exercicio(CX, log):
+    """B6 · o exercício do bug com os olhos e as mãos DELE (aparelho.exercicio: dois aparelhos novos no PC) → o que dizer ao dono."""
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]
         import aparelho
-        S.fala(aparelho.exercicio(os.path.join(CX, 'aprendizado'), log)[:500])
+        return aparelho.exercicio(os.path.join(CX, 'aprendizado'), log)[:500]
     except BaseException as e:
-        log('estudo: %s: %s' % (type(e).__name__, str(e)[:200])); S.fala('O exercício parou no meio, senhor: %s' % str(e)[:200])
-
-
-
-
-
+        log('estudo: %s: %s' % (type(e).__name__, str(e)[:200])); return 'O exercício parou no meio, senhor: %s' % str(e)[:200]
 
 
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
@@ -223,10 +171,10 @@ def maos_na_mesa(S, log, para, pedidos=None):
 
 
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
-# lugar onde ele está — a Reunião (o vigia, com a sala) e o escritório dele (a ponte, pelo pedido de conversa): os comandos de aprender
+# lugar onde ele está — o chat (a ponte, pelo pedido de conversa; com a mesa aberta ou fechada: 21/12), no PC ou na nuvem: os comandos de aprender
 # ("Argus, aprende/esquece…"), o veredito do caso anterior (o erro vai ao Estuda sozinho — ele não pede mais lição para aprovar: dono 18/12), o exercício, o cérebro,
 # as mãos (só onde ele tem o aparelho), o caso gravado e a MEMÓRIA ÚNICA — a da Stella (memoria/conversa.py): o que se falou num lugar ele sabe no outro.
-# fala(texto) = como ele responde ali (S.fala na sala; a resposta do pedido no escritório). Volta a resposta do cérebro (rp).
+# fala(texto) = como ele responde ali (a resposta do pedido). Volta a resposta do cérebro (rp).
 def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebro é dela, o Argus é um pedaço (dono 07/12 04:45)
     sys.path.insert(0, casa.memoria()); import conversa
     if CX: conversa.PASTA = os.path.join(CX, 'memoria')   # a caixa de quem chamou (a prova passa uma de mentira: nunca escreve no PC)
@@ -319,11 +267,11 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem):
     except Exception as e: log('%s na conversa de mesa (fica calado): %s' % (v, str(e)[:160])); return None
 
 
-def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=None, pensa=None, S=None, com_foto=False, cita=None, responde=None, mesa=None, junta=None, trocada=None, *, quem):
+def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None, pensa=None, com_foto=False, cita=None, responde=None, mesa=None, junta=None, trocada=None, ao_claudinho=None, *, quem):
     """O ATENDIMENTO ÚNICO — o circuito de toda fala: os comandos → A MEMÓRIA RESPONDE PRIMEIRO → só o que ela não sabe sobe (pensa) → o caso e a
     conversa ficam guardados. quem = QUEM FALA, dito pela PORTA por onde a fala chegou (dono 20/12: "eu sou O DONO, não sou CLIENTE" · "imagina um
-    cliente com poderes administrativos de dono?"): 'dono' só com o carimbo que a nuvem dá pelo login dele (ponte_stella._conversa; na mesa aberta,
-    a mensagem 'de dono' da sala) — qualquer outro é cliente. O PODER VEM SÓ DESSE CARIMBO: sem ele não há ordens, veredito, "aprende", exercício,
+    cliente com poderes administrativos de dono?"): 'dono' só com o carimbo que a nuvem dá pelo login dele (ponte_stella._conversa)
+    — qualquer outro é cliente. O PODER VEM SÓ DESSE CARIMBO: sem ele não há ordens, veredito, "aprende", exercício,
     tela, mãos, escada nem cabeça — só a parte da memória escrita para o cliente. Obrigatório: ninguém vira dono por esquecimento.
     responde = QUEM RESPONDE (20/12, dono: "eu quero que respeite o circuito dela"): o Argus (o padrão) ou a STELLA
     (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde.
@@ -333,7 +281,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
     AS FALAS SEGUIDAS (a conversa do app, 20/12 — quem as conhece é quem chama: ponte_stella._conversa): junta(quem responde) → o texto desta
     fala junto com a anterior DELE que ainda pensava (None = segue sozinha); é chamada aqui porque só depois da leitura se sabe para quem a
     fala é · trocada(fecha) = uma fala seguida levou esta: ela para onde está e não deixa resposta, caso nem caderno (rp['trocada'] — o
-    texto dela já vai dentro da outra); fecha = a resposta dela vai sair agora, nenhuma a leva mais."""
+    texto dela já vai dentro da outra); fecha = a resposta dela vai sair agora, nenhuma a leva mais.
+    ao_claudinho(texto) = o CLAUDINHO está na mesa (a mesa aberta: dono 21/12 16:41 — "a mesa aberta SÓ PARA VOCÊ ENTRAR"): ele está na
+    `mesa` da leitura como os outros, e a fala que a leitura diz ser para ele vai a ele (rp['claudinho']); se era só para ele, ninguém
+    daqui responde."""
     q = (responde or QUEM).lower(); dono_ = quem == 'dono'
     if not dono_: pedidos = tela = None   # sem o carimbo de dono: nem as mãos nem a tela
     disse = []
@@ -359,6 +310,12 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
             except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
             marca('a leitura')
+            cl_ = casa.SESSAO.lower()
+            if Q and cl_ in Q and ao_claudinho:   # a fala é (também) para o Claudinho: vai a ele; quem responde daqui é o resto
+                try: ao_claudinho(texto); rp['claudinho'] = True; log('a leitura: a fala é para o Claudinho — foi à mesa')
+                except Exception as e: log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
+                Q = tuple(x for x in Q if x != cl_); para_ = tuple(x for x in para_ if x != cl_)
+                if not Q: return rp
             # QUEM RESPONDE, JÁ (dono 21/12 07:15: o balão do app nasce sem dono e espera este nome): quem a conversa pôs para ouvir
             # (escada.escrevendo — a ponte) fica sabendo aqui, no fim da leitura, sem esperar o veredito nem os comandos
             ouve_ = getattr(sys.modules.get('escada'), 'ouvinte', lambda: None)()
@@ -370,10 +327,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
         marca('veredito e comandos')
-        if dono_ and EXERCICIO.match(texto):   # B6 (dono 07/12 00:00): o exercício precisa das mãos e da câmera — só na Reunião
-            if S is None: diz('O exercício é na Reunião, senhor: lá eu tenho as minhas mãos e a câmera. Abra a mesa e diga "Argus, exercício".'); return rp
-            diz('Começando o exercício, senhor: abro uma cópia do app com um defeito escondido e procuro tela por tela. Uns 2 minutos.')
-            threading.Thread(target=_exercicio, args=(S, CX, log), daemon=True).start(); return rp
+        if dono_ and EXERCICIO.match(texto):   # B6 (dono 07/12 00:00): o exercício, com os aparelhos dele no PC (uns 2 minutos; o balão pensa)
+            diz(_exercicio(CX, log)); return rp
         tl, tx, pr = None, [], None   # a tela: só quando alguém a usa (abaixo)
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
@@ -441,14 +396,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if rp['texto'] != (r or {}).get('texto'): rp.pop('lingua', None)   # a fala mudou (uma frase do código, não a do motor): a língua que o motor disse não é a dela
         if rp.get('texto'): diz(rp['texto'])
         elif rp.get('acao'): pass   # o anúncio do gesto saiu: o resultado das mãos é a fala (abaixo)
-        elif S is not None: diz('Recebido: "%s". Estou vendo %s. O Claude responde quando chegar.' % (texto[:200], _frase(tl, tx)))
-        elif rp.get('chama') and S is None: pass   # no CHAT, quem responde é a sessão chamada (a ponte pede e a resposta chega pelas pendentes): não é falta de motor
+        elif rp.get('chama'): pass   # no CHAT, quem responde é a sessão chamada (a ponte pede e a resposta chega pelas pendentes): não é falta de motor
         else: diz(casa.sem_motor(q)); rp['espera_motor'] = dono_   # A FICHA ÚNICA (14/12): sem motor, ele diz o da ficha; no chat a pergunta espera um motor (ponte_stella)
-        if rp.get('recado') and S is not None:   # na MESA: o recado sai com o NOME da sessão no começo — a escuta dela acorda (tools/mesa.py);
-            diz('%s, recado do senhor: %s' % (rp['recado']['sessao'], rp['recado']['texto']))   # no CHAT, quem entrega é a ponte (ponte_stella.responde)
-        if rp.get('chama') and S is not None:   # na MESA: o Argus chamou o olho certo e a resposta chega na mesa quando a sessão conferir
-            # (no CHAT e no escritório, quem pede é a conversa — ponte_stella.conversa — e a resposta chega pelas pendentes, como a do recado)
-            threading.Thread(target=chama_olho, args=(rp['chama'], texto, fala, log), daemon=True).start()
         if rp.get('acao') and len(acoes) > 1:   # B2: os passos em ordem, cada um conferido; o "Feito" só quando todos deram
             import queue
             def um(g):
@@ -483,13 +432,13 @@ OLHO_TAREFA = ('O Argus está com o dono e te passou esta parte: %s. O dono escr
                'e termine o resumo com UMA linha assim: "PARA O DONO: <a resposta, em português simples, dizendo de onde tirou>".')
 
 
-def pedido_do_olho(ch, pergunta, lugar, junto=''):
-    """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), num lugar só — a mesa (chama_olho) e o chat (a ponte):
+def pedido_do_olho(ch, pergunta, junto=''):
+    """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), no chat (a ponte):
     a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = a parte que o Argus lhe passou.
     junto = a foto do chat (o caminho do arquivo), que a sessão lê."""
     if ch['sessao'] == casa.STELLA.upper():   # ONDE O DONO ESTÁ vai junto (20/12, "ele não consegue pegar automaticamente?"): o fuso que o celular dele manda em cada fala (casa.fuso) — a cidade de referência da região; ele acompanha se o dono viajar
         return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s%s' % (pergunta, junto, (' (Onde ele está, pelo celular: o fuso %s — use a cidade desse fuso quando o pedido depender do lugar, como o tempo, e DIGA qual cidade usou; se ele disser outra, vale a dele.)' % casa.fuso()) if casa.fuso() else '')   # a memória dela não tinha as palavras: a fala sobe à cabeça dela (trabalho._pedidos_txt diz "a Stella é você", com a ficha)
-    if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat' if lugar == 'chat' else 'na mesa', pergunta, junto)
+    if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat', pergunta, junto)
     return OLHO_TAREFA % (ch['tarefa'], str(pergunta)[:300])
 
 
@@ -506,7 +455,7 @@ def quem_faz(s):
 
 
 def fala_do_olho(s, r):
-    """o que o Argus diz quando o olho `s` termina (r = o resultado dele), num lugar só: na mesa (chama_olho) e no chat (as pendentes
+    """o que o Argus diz quando o olho `s` termina (r = o resultado dele), no chat (as pendentes
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
@@ -522,119 +471,54 @@ def ao_dono(frase):
     return 'Senhor, ' + frase[:1].lower() + frase[1:]
 
 
-def chama_olho(ch, pergunta, fala, log=print, pede=None, resultado=None, raiz=None, espera=20, prazo=1800):
-    """O ARGUS CHAMA O OLHO (dono 08/12 18:17: "o exemplo PERFEITO"): o pedido ao Argus no PC da sessão (pelo plano primeiro; o plantão
-    roda), espera o resultado e fala na mesa o que ela achou, dizendo quem conferiu. Nunca fica mudo: erro e demora também são ditos."""
-    import trabalho as T
-    s = ch['sessao']; nuvem = bool(os.environ.get('STELLA_TRABALHO')) and pede is None   # na nuvem não há plantão: o corpo dá a volta (lugar.volta)
-    try: pid = (pede or T.pede_local)(s, pedido_do_olho(ch, pergunta, 'mesa'), 'ARGUS')
-    except Exception as e: fala('Senhor, não consegui passar o pedido a %s agora (%s).' % (quem_faz(s), str(e)[:120])); return None
-    log('o Argus chamou o olho %s: %s' % (s, pid))
-    fim = time.time() + prazo
-    while time.time() < fim:
-        if nuvem: import lugar; lugar.volta(log)
-        time.sleep(espera)
-        r = (resultado or T.resultado)(raiz or casa.raiz(), {'id': pid, 'papel': s})
-        if not r or r.get('estado') not in T.ESTADOS_FIM: continue
-        fala(fala_do_olho(s, r)); return pid
-    fala('Senhor, %s ainda não terminou (o PC pode estar ocupado ou desligado). Pergunte de novo daqui a pouco.' % quem_faz(s))
-    return pid
-
-
-ENTREI = 'Entrei. Estou olhando a tela.'
-SEM_PC = 'Senhor, o PC está desligado. Sigo assim, um pouco mais lento.'   # B8 (dono 05/12 23:50): um Argus só — onde ele trabalha não vira outro Argus
-
-
-def respondido_ate(S):   # a troca PC ↔ nuvem é do MOLDE da Stella (central/lugar.py); aqui só o nome do Argus na sala
-    import lugar
-    return lugar.respondido_ate(S, QUEM)
-
-
-def _primeira(S, texto):   # a 1ª fala troca o "pensando…" que a nuvem deixou enquanto a máquina ligava (B8), se a sala souber trocar
-    (getattr(S, 'chegou', None) or S.fala)(texto)
-
-
-def vigia(S, CX, log, dorme=time.sleep, pensa=None, maos=True, abertura=ENTREI, desde=None, troca=None, ao_sair=None, ao_entrar=None):
-    """roda até a sala dizer que acabou. Responde só o dono (as sessões falam por si).
-    B8 (aprovado 05/12 23:54) — a mesa passa de um lugar ao outro sem parecer outro Argus: abertura=None entra calado (o PC que recebe
-    a mesa da nuvem); desde = a última mensagem já respondida por quem saiu (nada do dono fica sem resposta na troca); troca() = True
-    quando o PC voltou e quer a mesa: termina as respostas em curso e sai; ao_sair(visto) avisa até onde respondeu."""
-    pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True)
-    bat, pac = bate_arq(CX, getattr(S, 'codigo', '')), os.path.join(pasta, 'pacote.jsonl')
-    if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou para ler a conversa: um crachá só
-    if ao_entrar: ao_entrar()
-    visto = desde if desde is not None else max([m.get('em', '') for m in S.mensagens()] or [''])   # o que já estava no chat antes de entrar não é respondido
-    if abertura: _primeira(S, abertura)
-    log('vigia: entrou na sala')
+def vigia(S, CX, log):
+    """O CORPO na sala até ela acabar (ou uma sala nova do dono chegar: aparelho.na_mesa manda a mão velha parar — um corpo só): a batida
+    (a ponte sabe que ele está lá) e as MÃOS (a fila que o chat usa para pedir um gesto ou a tela: aparelho.fila → a da sala). Não conversa."""
+    if not getattr(S, 'porta', None): log('vigia: esta sala não tem porta para as mãos; o corpo não entra'); return
+    pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = bate_arq(CX, getattr(S, 'codigo', ''))
+    if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou: um crachá só
+    log('vigia: o corpo do Argus entrou na sala')
     para = threading.Event()
-    def pulsa():   # a BATIDA é do relógio, não do laço: durante uma resposta longa (a Stella pensando) o laço não passa por aqui e a batida
-        while not para.is_set():   # parava >30 s → a ponte achava a mesa abandonada, entrava de novo (derrubando o crachá dele e das mãos) e abria um 2º vigia
+    def pulsa():   # a BATIDA é do relógio, não das mãos: um gesto longo (o "vem" esperando o Pode) não faz o corpo parecer abandonado
+        while not para.is_set():
             try: json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
             except Exception: pass
             para.wait(5)
     threading.Thread(target=pulsa, daemon=True).start()
-    import queue; pedidos = None
-    if maos and getattr(S, 'porta', None):   # a câmera dele na Reunião + as MÃOS (a fila que o cérebro usa para pedir um gesto)
-        pedidos = queue.Queue(); threading.Thread(target=maos_na_mesa, args=(S, log, para, pedidos), daemon=True).start()   # O CORPO DELE: a fila
-        # fica no aparelho (aparelho.na_mesa → fila) e serve também a conversa do chat e a ferramenta das mãos — a minha tela / a sua pela vez
-    n = 0; ultimas, fechou = [], False
-    while True:
-        try:
-            sala = S.sala() or {}
-            if sala.get('estado') != 'ligada': fechou = True; break
-            ultimas = S.mensagens() or ultimas   # a conversa da mesa (a ata usa a última que conseguiu ler)
-            for m in sorted((m for m in ultimas if m.get('de') == 'dono' and m.get('em', '') > visto), key=lambda m: m['em']):
-                visto = m['em']
-                import dono; dono.falou(CX, 'mesa')   # o dono está trabalhando (o estudo sozinho espera) — escreva ele para quem for
-                hist =[x for x in S.mensagens() if x.get('em', '') < m['em']]
-                if not para_mim(m, hist): continue   # falou com outro da mesa: o Argus fica quieto
-                n = _numero(sala, max(n, getattr(S, 'inicio', 0)))   # o número vem depois das ordens passadas pela faxina
-                def tela(n=n, hist=hist):   # a tela DELE (onde as mãos tocam); sem o aparelho dele, a do celular do dono, como antes
-                    tl, tx = _olhos(pedidos) if pedidos is not None else (None, [])
-                    return (tl, tx) if tl is not None else _tela(S, n, falas=hist)
-                rp = atende(m.get('texto') or '', m['em'], hist, S.fala, CX, log, lugar='reuniao', pedidos=pedidos, pensa=pensa, S=S, tela=tela, quem='dono' if m.get('de') == 'dono' else 'cliente')   # quem fala = o carimbo da mensagem da sala (a regra da nuvem só aceita 'dono' com o login dele)
-                with open(pac, 'a', encoding='utf-8') as f: f.write(json.dumps({'em': m['em'], 'texto': m.get('texto'), 'tela': rp.get('tela'), 'textos': rp.get('textos'), 'argus': rp.get('texto'), 'degrau': rp.get('degrau'), 'caminho': rp.get('caminho')}, ensure_ascii=False) + '\n')
-            json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
-            if ultima(CX) not in ('', getattr(S, 'codigo', '')): log('vigia: o senhor abriu outra mesa; o Argus vai para ela'); break   # um corpo só: as mãos já foram
-            if troca and troca(): log('vigia: o PC voltou; a mesa passa a ele'); break   # depois de responder tudo o que já estava escrito
-        except SystemExit as e:   # a sala fechou para o Argus (desligada, vencida ou sem permissão): sai
-            log('vigia: %s' % str(e)[:200]); break
-        except (TimeoutError, ConnectionError, OSError) as e:   # a internet piscou (20:05: um 'read timed out' derrubou o Argus da mesa):
-            log('vigia: a internet falhou (%s: %s); sigo na mesa' % (type(e).__name__, str(e)[:120])); dorme(3); continue   # tenta de novo
-        dorme(1)
-    para.set(); log('vigia: saiu da sala')
-    if fechou:   # A ATA (ponto 3, aprovado pelo dono 07/12): a mesa fechou → a Stella escreve o que foi decidido, o que ficou e quem fez
-        try:
-            sys.path.insert(0, casa.memoria()); import ata
-            a = ata.escreve(getattr(S, 'codigo', ''), ultimas); ata.guarda_ata(a, CX)
-            log('ata: %s — %d decididos, %d pendentes' % ((a or {}).get('titulo'), len((a or {}).get('decidido') or []), len((a or {}).get('pendente') or [])))
-        except Exception as e: log('ata: %s: %s' % (type(e).__name__, str(e)[:160]))
-    if ao_sair: ao_sair(visto)
+    # O APP SÓ LÊ AS ORDENS QUANDO HÁ ORDEM (dono 21/12, o fluxograma: "o PC acorda o app pelo SINAL, o mesmo do chat, só quando tem um gesto"):
+    # cada ordem que as mãos mandam marca o sinal do Argus (ponte_stella.sinal) — o app que espera um pedido o escuta e lê a sala na hora
+    try: import ponte_stella as P_; S.avisa = lambda: P_.sinal({'para': QUEM.lower()}, P_.cracha(QUEM.lower()))
+    except Exception as e: log('vigia: sem o sinal das ordens (%s) — o app lê quando volta à frente' % str(e)[:120])
+    import queue
+    CORPO['S'] = S
+    try: maos_na_mesa(S, log, para, queue.Queue())   # roda até a sala acabar (ela diz) ou a mão de uma sala nova mandar parar
+    finally:
+        para.set(); log('vigia: o corpo saiu da sala')
+        if CORPO.get('S') is S: CORPO.pop('S', None)
 
 
-def liga(codigo, CX, log=None, nuvem=None, abre=None, roda=None, dorme=time.sleep):
-    """liga o vigia numa linha própria (dentro do plantão do PC).
-    B8 · a mesa passa da nuvem ao PC (lado do PC): nuvem() = o mesmo Argus está trabalhando na nuvem (presenca/argus/nuvem.on, que a
-    ponte lê ao vivo). Ela sai sozinha ao ver o PC presente, depois de terminar a resposta em curso — o PC espera ela apagar (lógica,
-    sem relógio: nunca os dois falando juntos). Se o Argus já falou nesta sala (lá ou aqui), o PC entra CALADO e segue de onde ele
-    parou (respondido_ate: nada do dono fica sem resposta, nada é respondido duas vezes); sala nova = entra como sempre."""
+def claudinho_na_mesa():
+    """A MESA É SÓ PARA O CLAUDINHO ENTRAR (dono 21/12 16:41): ele está na sala agora? (a própria sala diz quem entrou pela porta)"""
+    S = CORPO.get('S')
+    try: return bool(S) and casa.SESSAO in ((S.sala() or {}).get('sessoes') or {})
+    except BaseException: return False
+
+
+def ao_claudinho(texto):
+    """a fala do dono que a leitura disse ser para o Claudinho vai à mesa, com o nome dele no começo (a escuta dele acorda: tools/mesa.py)."""
+    S = CORPO.get('S')
+    if S: S.fala('%s, o senhor disse: %s' % (casa.SESSAO, texto))
+
+
+def liga(codigo, CX, log=None, abre=None, roda=None):
+    """liga o corpo numa linha própria (dentro do plantão do PC). Todo erro da linha fica escrito no vigia.log."""
     def registra(t):
         try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
         except Exception: pass
     log, abre = log or registra, abre or abre_sala
-    espera = bool(nuvem and nuvem())
-    S0 = None if espera else abre(codigo)   # sem esperar, a sala abre aqui mesmo: o erro volta no pedido (como sempre)
-    def corre(S=S0):
-        # ENTRAR ANTES DE LER (teste da v655, 06/12 18:16): ler a conversa sem o crachá dava 403 e a linha morria CALADA — o Argus
-        # nunca chegava e o vigia.log não dizia nada. Agora entra primeiro, e todo erro da linha fica escrito no vigia.log.
-        try:
-            if espera:
-                log('vigia: o Argus está na mesa pela nuvem; espero ela sair')
-                while nuvem(): dorme(1)   # se a mesa acabar nesse meio-tempo, a sala recusa a entrada logo abaixo e ele não fica
-                S = abre(codigo)
-            S.entra()
-            ja = any(m.get('sessao') == QUEM for m in S.mensagens())
-            (roda or vigia)(S, CX, log, **({'abertura': None, 'desde': respondido_ate(S)} if ja else {}))
+    S = abre(codigo)
+    def corre():
+        try: S.entra(); (roda or vigia)(S, CX, log)   # ENTRAR ANTES DE LER (06/12 18:16: sem o crachá a linha morria calada)
         except BaseException as e:
             log('vigia: parou com erro: %s: %s' % (type(e).__name__, str(e)[:300])); raise
     th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th

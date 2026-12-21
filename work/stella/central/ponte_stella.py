@@ -210,7 +210,7 @@ ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 # B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da COFRE): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
 # (o molde da Stella, lugar.py: por robô, não só o Argus — dono 06/12 11:28); um Node por robô que tem corpo no PC (CORPO)
 # enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
-# manda o crachá novo a cada renovação e lê dele se o Argus está trabalhando na nuvem (a troca da mesa, B8). O estado mora dentro do
+# manda o crachá novo a cada renovação. O estado mora dentro do
 # _TOK, que o laço guarda ao recarregar o código: nunca dois Node, nem quando o plantão traz a ponte nova.
 CORPO = tuple(casa.CORPOS)   # os robôs que têm corpo — a lista da casa, uma só (o mesmo corpo no PC e na nuvem)
 
@@ -221,14 +221,13 @@ ACORDA = globals().get('ACORDA') or threading.Event()   # a escuta avisou: a vol
 def _pres(robo='argus'):
     T = _TOK.setdefault('_presenca', {})
     if 'proc' in T: T = _TOK['_presenca'] = {'argus': T}   # o estado de antes do molde (um só, do Argus) passa a ser o dele: nunca dois Node
-    return T.setdefault(robo, {'proc': None, 'passe': None, 'nuvem': False, 'presente': False, 'erro': None, 'ouvindo': False, 'ha': False})
+    return T.setdefault(robo, {'proc': None, 'passe': None, 'presente': False, 'erro': None, 'ouvindo': False, 'ha': False})
 
 
 def _ouve(p, P, log):
     for linha in p.stdout:
         try: o = json.loads(linha)
         except Exception: continue   # o aviso do SDK em texto (o banco ainda não publicado, por exemplo): o erro de verdade vem em JSON
-        if 'nuvem' in o: P['nuvem'] = o['nuvem'] is True
         if 'presente' in o:
             if o['presente'] != P['presente']: log('presença: ' + ('o PC está presente' if o['presente'] else 'o PC saiu'))
             P['presente'] = o['presente'] is True
@@ -237,7 +236,7 @@ def _ouve(p, P, log):
             P['ouvindo'] = o['ouvindo'] is True
             if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
         if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
-    P['presente'] = P['nuvem'] = P['ouvindo'] = False
+    P['presente'] = P['ouvindo'] = False
 
 
 def presenca(log, passe_atual, robo='argus', inicia=None):
@@ -253,13 +252,10 @@ def presenca(log, passe_atual, robo='argus', inicia=None):
         p.stdin.write(json.dumps({'token': passe_atual}) + '\n'); p.stdin.flush(); P['passe'] = passe_atual
 
 
-def nuvem_na_mesa(robo='argus'): return _pres(robo).get('nuvem') is True   # o robô está trabalhando na nuvem (lido ao vivo pelo presenca.mjs)
-
-
 def retoma(CX, log, abre=None, liga=None, agora=time.time):
-    """A MESA SOBREVIVE AO PC RELIGAR (dono 06/12 22:52: "o Argus começou a me ignorar" — a Stella religou às 22:48 e o vigia, que só
-    nasce do pedido sala_entra do celular, não voltou). A verdade é a própria sala: se a última mesa do vigia continua 'ligada' e dentro
-    do prazo, e a batida dele parou (ninguém está lá), o Argus volta sozinho — calado, seguindo de onde parou (vigia.respondido_ate)."""
+    """O CORPO SOBREVIVE AO PC RELIGAR (dono 06/12 22:52: "o Argus começou a me ignorar" — a Stella religou às 22:48 e o vigia, que só
+    nasce do pedido sala_entra do celular, não voltou). A verdade é a própria sala: se a última sala do corpo continua 'ligada' e a
+    batida dele parou (ninguém está lá), o corpo do Argus volta sozinho."""
     import vigia
     cod = vigia.ultima(CX); bat = vigia.bate_arq(CX, cod)
     try: b = json.load(open(bat, encoding='utf-8'))
@@ -277,88 +273,8 @@ def retoma(CX, log, abre=None, liga=None, agora=time.time):
     if d.get('estado') != 'ligada':   # a mesa acabou (a sala diz; ela não tem prazo): não se tenta mais (a próxima nasce do sala_entra)
         json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w')); return False
     log('a mesa %s continua aberta: o Argus volta sozinho' % cod)
-    (liga or (lambda c, cx: vigia.liga(c, cx, nuvem=nuvem_na_mesa)))(cod, CX)
+    (liga or vigia.liga)(cod, CX)
     return True
-
-
-# OS OLHOS VÊM SOZINHOS (dono 08/12, na mesa: "cadê as outras sessões? não era que já não preciso mais chamar vocês na nuvem? o Claude
-# Code tá aberto e o PC tá ligado"): a mesa abriu chamando sessões → o PC abre o Argus no PC de cada uma (central/trabalho.py, pelos créditos),
-# que entra na mesa com a chave do Argus (os olhos são dele — a porta mesaEntra aceita: COFRE), ouve (mesa.py escuta) e responde (mesa.py
-# diz) até a mesa fechar. O olho que já está trabalhando no PC não é chamado de novo.
-# O OUVIDO DA MESA (dono 09/12 09:12, na mesa: "a sessão FÊNIX é justamente isso" + "a escada INTELIGENTE: por que você não muda seus
-# modelos automaticamente?"). Antes, cada olho chamado era UM `claude -p` que passava 50 min escutando — sempre em Opus (a ordem dele
-# dizia "Mudança no código" e a escada lia isso como programar) e relendo a conversa inteira, cada vez maior, a cada resposta. Agora a
-# ESCUTA é do plantão (Python, zero tokens: mesa.novas) e CADA mensagem do dono acorda um olho NOVO e curto — a Fênix por natureza:
-# nasce com a memória da sessão (FENIX-<S>.md, pela instrução de sempre) + o fio da mesa — no modelo que a escada escolhe pela
-# MENSAGEM DO DONO (escada.modelo_sessao: conversa simples = Haiku, normal = Sonnet, programar = Opus).
-MESA_RESPOSTA = ('A MESA está aberta e o dono falou com você (%s). Você já está sentado nela: o plantão te pôs e escuta por você — NÃO rode '
-                 'mesa.py entra nem mesa.py escuta. O fio da conversa (as últimas falas; as novas, para você, no fim):\n%s\n\n'
-                 'Responda NA MESA, curto e em português: python3 tools/mesa.py diz %s "<a resposta>" — primeiro a resposta, em segundos '
-                 '(sem reler o projeto à toa; o fio mais longo: python3 tools/mesa.py ultimas %s 40). Se ele pediu um trabalho, faça-o inteiro '
-                 'aqui e diga na mesa quando terminar. Você nasceu só para esta mensagem: a próxima acorda um olho novo, que lê este fio. '
-                 'No resumo final: o que o dono pediu e o que você respondeu.')
-FIO = 12   # quantas falas da mesa o olho novo recebe (o resto ele busca com mesa.py ultimas, se precisar)
-_OUVIDOS = globals().get('_OUVIDOS') or {}   # sessão -> o fio (thread) que escuta por ela (o reload da ponte mantém)
-
-
-def _mesa():
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sala; return sala   # a mesa mora na casa (central/sala.py, 13/12)
-
-
-def sem_vocativo(t):
-    """"PC, lista…" → "lista…" · "APP e Esboço, confere…" → "confere…": os nomes que abrem a frase não são o pedido (a escada lê o verbo do
-    começo; o Intelecto lê o pedido). Os nomes são os da casa (os olhos com os nomes que se veem, os robôs), sem acento."""
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from quem import NOMES, OUTROS
-    nomes = {n for v in list(NOMES.values()) + list(OUTROS.values()) for n in v} | {'atalho', 'todos', 'oi', 'e', 'y'}
-    while True:
-        m = re.match(r'^\W*([^\W\d_]+)\b\s*[,:]?\s*', t)
-        if not m or casa.sem_acento(m.group(1)).lower() not in nomes: return t
-        t = t[m.end():]
-
-
-def modelo_da_mesa(M, olho=None):
-    """o modelo do olho que responde: pela MENSAGEM DO DONO (não pela instrução, que é sempre a mesma)."""
-    sys.path.insert(0, casa.cerebro()); import escada
-    return escada.modelo_sessao(' '.join(sem_vocativo(m.get('texto', '')) for m in M if m.get('de') == 'dono') or 'conversa', olho)[0]   # a escada aprende por olho (12/12)
-
-
-def ouvido(cod, nome, log=print, entra=None, novas=None, ultimas=None, pede=None, volta=None, rodando=None, prazo=3 * 3600, espera=5):
-    """escuta a mesa pela sessão `nome` até ela fechar: cada mensagem do dono para ela → um pedido ao Argus no PC (um por vez: as que
-    chegam enquanto ele trabalha vão juntas para o próximo)."""
-    import trabalho
-    mesa = None if (entra and novas and ultimas) else _mesa()
-    entra = entra or (lambda s: subprocess.run([sys.executable, mesa.__file__, 'entra', s, '-'], stdin=subprocess.DEVNULL,
-                                               capture_output=True, text=True, timeout=300).returncode == 0)
-    novas = novas or (lambda s: mesa.novas(s, 60)); ultimas = ultimas or (lambda s: mesa.ultimas(s, FIO))
-    pede = pede or trabalho.pede_local; volta = volta or (lambda: trabalho.olha(avisa=log))
-    rodando = rodando or trabalho.rodando   # (o pedido pode estar no grupo de um Argus)
-    linha = mesa.linha if mesa else (lambda m: '%s: %s' % (m.get('de'), m.get('texto')))
-    try:
-        if not entra(nome): return log('ouvido %s: não entrou na mesa %s' % (nome, cod))
-        log('ouvido %s: na mesa %s, escutando' % (nome, cod)); fim, pid = time.time() + prazo, None
-        while time.time() < fim:
-            if pid and rodando(pid): time.sleep(espera); continue   # o olho desta sessão ainda trabalha: a próxima espera por ele
-            M = novas(nome)
-            if not M: continue
-            fio = '\n'.join(linha(m)[:600] for m in ultimas(nome))
-            md = modelo_da_mesa(M, nome)
-            pid = pede(nome, MESA_RESPOSTA % (nome, fio, nome, nome), 'mesa ' + cod, modelo=md)
-            log('ouvido %s: mensagem do dono → olho %s (%s)' % (nome, pid, md)); volta()
-    except SystemExit as e: log('ouvido %s: %s' % (nome, e))   # a mesa fechou
-    except Exception as e: log('ouvido %s parou: %s' % (nome, str(e)[:160]))
-    finally:
-        if _OUVIDOS.get(nome) is threading.current_thread(): _OUVIDOS.pop(nome, None)
-
-
-def olhos_na_mesa(cod, chama, ouvir=None):
-    """os olhos chamados (sem o Argus e sem robôs) → um OUVIDO por sessão (o que já escuta não ganha outro). Devolve as sessões."""
-    ouvir = ouvir or (lambda c, s: threading.Thread(target=ouvido, args=(c, s), kwargs=dict(log=lambda t: print(t, flush=True)), daemon=True))
-    out = []
-    for x in [c for c in chama if c in casa.OLHOS]:
-        t = _OUVIDOS.get(x)
-        if t is not None and t.is_alive(): continue
-        t = _OUVIDOS[x] = ouvir(cod, x); t.start(); out.append(x)
-    return out
 
 
 def pausa_voz(CX): return os.path.join(CX, 'pausa-voz.json')   # a pausa SÓ da geração das vozes (os Controles da Stella, dono 19/12)
@@ -397,7 +313,7 @@ def atende(CX, doc, liga=None):
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a != 'estuda':   # o dono mexeu na Central (o 'estuda' pode vir de uma sessão): está trabalhando — o estudo sozinho espera
         import dono; dono.falou(CX, 'central')
-    if a == 'sala_entra':   # um vigia só por sala: a batida dele (de 1 em 1 s) diz se já está lá
+    if a == 'sala_entra':   # o app abriu a sala do corpo: um vigia só por sala (a batida dele diz se já está lá)
         d = doc.get('dados') or {}; cod = str(d.get('codigo', ''))
         if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a mesa já acabou, a própria sala recusa a entrada
         import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True); bat = vigia.bate_arq(CX, cod)
@@ -406,11 +322,8 @@ def atende(CX, doc, liga=None):
         except Exception: b = {}
         if vigia.vivo(cod) or (b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15): return json.dumps({'vigia': 'já estava'})
         json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
-        if liga: liga(cod, CX)
-        else:
-            import vigia; vigia.liga(cod, CX, nuvem=nuvem_na_mesa)   # B8: se o Argus está na mesa pela nuvem, o PC espera ela sair e entra calado
-        olhos = olhos_na_mesa(cod, d.get('chama') or [])
-        return json.dumps({'vigia': 'ligado', 'olhos': olhos})
+        (liga or vigia.liga)(cod, CX)   # o CORPO do Argus (o vigia: mãos e olhos, sem conversa)
+        return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
         json.dump({'desde': int(time.time()), 'ate': None, 'por': 'dono (Central)'}, open(pausa, 'w', encoding='utf-8')); return json.dumps({'pausado': True})
     if a == 'retomar':
@@ -741,10 +654,14 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada)
+    # A MESA ABERTA É SÓ PARA O CLAUDINHO ENTRAR (dono 21/12 16:41): ele entra na mesa da leitura como os outros — a leitura diz se a fala é dele
+    claudinho = de_ == 'dono' and na_mesa is not None and vigia.claudinho_na_mesa()
+    if claudinho: na_mesa = na_mesa + (casa.SESSAO.lower(),)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None)
     finally:
         if escada: escada.escrevendo(None)
     if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)
+    if r.get('claudinho') and not falas: return json.dumps({'texto': '', 'mesa': True})   # era só para o Claudinho: ele responde na mesa (o app tira o balão)
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
@@ -795,7 +712,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         if r.get('degrau') != 'Memória': fio_ += ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).'
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
-            ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, 'chat', junto + fio_))] if ch else [])
+            ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, junto + fio_))] if ch else [])
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]

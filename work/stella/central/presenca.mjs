@@ -3,8 +3,7 @@
 // (o REST e o firebase-admin do Python não têm onDisconnect; por isso este Node pequeno, que a ponte do PC liga e alimenta).
 //   node presenca.mjs <pasta node_modules> [robô=argus] [onde=pc]
 // Entra por stdin, uma linha JSON por vez: {"token": "<custom token do stellaPasse>"} (o crachá; a ponte manda um novo a cada renovação)
-// ou {"sai": true} (marca on:false e termina). Sai por stdout, uma linha JSON por vez: {"presente": true|false} · {"nuvem": true|false}
-// (o mesmo robô trabalhando na nuvem — a troca da mesa, B8) · {"erro": "..."}. stdin fechado (a ponte morreu) = termina; o servidor marca.
+// ou {"sai": true} (marca on:false e termina). Sai por stdout, uma linha JSON por vez: {"presente": true|false} · {"erro": "..."}. stdin fechado (a ponte morreu) = termina; o servidor marca.
 // OS PEDIDOS NOVOS, AVISADOS (dono 15/12 18:08: o Argus não pergunta mais por tempo): no PC, este Node ESCUTA a caixa de pedidos do robô
 // (stellaPedidos: para = robô, estado = novo — a MESMA busca que a ponte fazia a cada 3 s / 15 s) e diz {"ouvindo": true, "pedidos": n}
 // a cada mudança; a ponte só busca quando n > 0. A escuta caiu (regra, crachá vencido) = {"ouvindo": false}: a ponte volta a perguntar
@@ -31,7 +30,7 @@ if (process.env.FIRESTORE_EMULATOR_HOST) { const [h, p] = process.env.FIRESTORE_
 if (process.env.FIREBASE_DATABASE_EMULATOR_HOST) { const [h, p] = process.env.FIREBASE_DATABASE_EMULATOR_HOST.split(':'); connectDatabaseEmulator(db, h, Number(p)); }
 
 const meu = ref(db, `presenca/${ROBO}/${ONDE}`);
-let logado = false, conectado = false, olhando = false, ultimo = null;
+let logado = false, conectado = false, ultimo = null;
 
 // marca "estou aqui" sempre que há login E conexão: a cada volta da internet o "ao desconectar" do servidor já disparou e precisa ser
 // deixado de novo (o padrão do Realtime Database: .info/connected)
@@ -41,10 +40,6 @@ async function marca() {
     await onDisconnect(meu).set({ on: false, desde: serverTimestamp() });
     await set(meu, { on: true, desde: serverTimestamp() });
     if (ultimo !== true) diz({ presente: true }); ultimo = true;
-    if (!olhando && ONDE === 'pc') {   // o PC olha o mesmo robô na nuvem: a mesa passa ao PC quando a nuvem sair (B8)
-      olhando = true;
-      onValue(ref(db, `presenca/${ROBO}/nuvem`), (s) => diz({ nuvem: !!(s.val() && s.val().on === true) }), (e) => { olhando = false; diz({ erro: 'nuvem: ' + e.message }); });
-    }
   } catch (e) { ultimo = null; diz({ erro: 'marcar: ' + e.message }); setTimeout(marca, 60e3); }   // banco ainda não publicado / regra: tenta de novo em 1 min
 }
 onValue(ref(db, '.info/connected'), (s) => { conectado = s.val() === true; if (conectado) marca(); else if (ultimo !== false) { ultimo = false; diz({ presente: false }); } });

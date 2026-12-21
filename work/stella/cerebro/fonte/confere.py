@@ -1,5 +1,5 @@
 # A CONFERÊNCIA DA STELLA (dono 07/12, ponto 2: "pensar e conferir antes de responder") — UM lugar só para a regra fixa "o que ela afirma
-# tem de estar na fonte": usada na conversa (robos/argus/motor/pede_stella.py), na ata da reunião (ata.py) e — 12/12 — na CONFERÊNCIA DO
+# tem de estar na fonte": usada na conversa (robos/argus/motor/pede_stella.py) e — 12/12 — na CONFERÊNCIA DO
 # ARGUS de cada parte que um olho devolve (parte, abaixo; o trabalho.py exige que ela rode para cada pedido).
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re

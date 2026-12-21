@@ -1,4 +1,6 @@
 # O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
+# 21/12 16:50 — A MESA SÓ PARA O CLAUDINHO (aprovado; work/esbocos/vigia): o vigia é o CORPO do Argus no app, sempre (mãos e olhos, não
+# conversa); toda fala pelo chat; a stella-mesa só o escritório (a sala não liga mais a nuvem); a ata saiu. No desenho: o CORPO, a stella-mesa e o Claudinho.
 # 20/12/2026 22:3x (dono 22:13: "o circuito na verdade está 'velho', teve muitas mudanças, e agora eu preciso que você estude o código e atualize
 # com muita calma o circuito; uma vez atualizado, podemos prosseguir com as propostas" · 22:16 "excelente, pode atualizar"): O DESENHO COMO O CÓDIGO
 # ESTÁ HOJE, sem proposta nenhuma — lido por dentro: casa.py · central/lugar.py · ponte_stella.py · vigia.py · trabalho.py · o laço do plantão ·
@@ -233,7 +235,7 @@ chip(34, 530, 206, 120, OURO, '▤ A LOJA (oficial)', ('lafouch-2f6bd', 'cliente
 chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia da loja · livre'), 15)
 chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
-chip(34, 1100, 206, 130, CIANO, '✦ CLAUDINHO', ('a ÚNICA sessão de fora (20/12)', 'esboça · faz · publica no Teste', 'a única com chave (o cofre)', 'na mesa aberta: a cadeira DELE'), 15, fundo='url(#argus)')
+chip(34, 1100, 206, 130, CIANO, '✦ CLAUDINHO', ('a ÚNICA sessão de fora (20/12)', 'esboça · faz · publica no Teste', 'a única com chave (o cofre)', 'a mesa aberta: só ele entra'), 15, fundo='url(#argus)')
 
 chip(330, 152, 720, 90, CIANO, 'ARGUS', ('na conversa: a memória responde primeiro · o que ela não sabe sobe à CABEÇA (a sessão no PC) → volta ao chat', 'a tela de cada olho = o simulador dele = o que a câmera mostra° (hoje: cômodo ao vivo, vídeo ou foto) · vem à SUA TELA', 'o ofício dele: a conferência (o antes × o proposto° × o que ficou) e o selo · o mapa vivo · bateria entre partes'), 22, fundo='url(#argus)')
 for i, (n, oficio, a_fazer) in enumerate(OLHOS):
@@ -269,7 +271,7 @@ R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
     chip(300 + i * 130, 812, 118, 112, ROBO_COR[n], n, (papel, hoje), 15, tracejado=nascer)
-chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o corpo na NUVEM', '(a casa) · o mesmo', 'do PC · acorda na', 'mensagem'), 13, fundo='url(#argus)')
+chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', '(sem corpo: 21/12)'), 13, fundo='url(#argus)')
 
 a('<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(316, 988, 'QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO')
@@ -300,7 +302,7 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: pega a fala pelo SINAL, na hora', 'o plantão: os pedidos da cabeça, de MINUTO em minuto'), 14)
-chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
+chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus no app (21/12)', 'mãos e olhos, sempre · não conversa'), 14)
 chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo (o resultado)', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
@@ -374,8 +376,8 @@ chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('a memória
 chip(cx(0), YD + 288, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
 rotulo(cx(4), YH + 4, 'a resposta da cabeça vai direto', '#9be7f2', 'start', 11); rotulo(cx(4), YH + 18, 'ao chat (sem a junção)', '#9be7f2', 'start', 11)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
-chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo, a mesa aberta e a nuvem',), 14)
-chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela · mesa aberta · nuvem'), 13)
+chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo e a nuvem',), 14)
+chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela ao vivo · nuvem'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'as mãos · conferir a tela'), 13)
 chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)

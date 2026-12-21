@@ -1,4 +1,4 @@
-# PROVA: a mesa sobrevive ao PC religar (dono 06/12 22:52 — a Stella religou e o Argus sumiu da mesa aberta)
+# PROVA: o corpo do Argus sobrevive ao PC religar (dono 06/12 22:52 — a Stella religou e o Argus sumiu da mesa aberta)
 import json, os, sys, tempfile, time
 R = str(next(p for p in __import__('pathlib').Path(__file__).resolve().parents if (p / 'casa.py').is_file())); sys.path[:0] = [os.path.join(R, 'central'), os.path.join(R, 'robos/argus/setor_app')]
 import ponte_stella as P
@@ -43,5 +43,6 @@ import importlib; vigia.ATIVO['x'] = 1; importlib.reload(vigia); v(vigia.ATIVO.g
 CX = tempfile.mkdtemp(); os.makedirs(os.path.join(CX, 'sala'))
 json.dump({'codigo': '111111'}, open(vigia.ultima_arq(CX), 'w')); v(vigia.ultima(CX) == '111111', 'a mesa mais nova fica anotada (o sala_entra)')
 v(vigia.bate_arq(CX, '111111') != vigia.bate_arq(CX, '222222'), 'cada mesa tem a sua batida (dois vigias nunca se pisam)')
-src = open(vigia.__file__, encoding='utf-8').read(); v("ultima(CX) not in ('', getattr(S, 'codigo', ''))" in src, 'o vigia de uma mesa antiga sai quando o senhor abre outra')
+sys.path.insert(0, os.path.join(R, 'cerebro', 'maos')); import aparelho, inspect
+v('velho.set()' in inspect.getsource(aparelho.na_mesa), 'o corpo de uma sala antiga sai quando a sala nova chega (uma mão só)')
 print('%d/%d' % (ok, tot)); sys.exit(ok != tot)

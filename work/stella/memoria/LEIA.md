@@ -660,7 +660,7 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   planejou, por ofício e assunto, com estado — mas quem grava são as sessões, pelo git; o cabeçalho do `planos.py` já diz: "Quando os planos
   passarem a nascer no app… quem grava é a Stella, por esta mesma porta; o caminho dela até aqui (a nuvem) ainda não existe". Não têm "para quando".
 - As PENDÊNCIAS (`stellaPendencias`, `base/cotas.pendencia`): avisos do robô PARA o dono (uma cota, um caso repetido). Não são o que o dono pediu ao robô.
-- As ATAS (`memoria/ata.py`): o resumo de uma mesa da Reunião quando ela fecha. Não são da conversa do app.
+- As ATAS (`memoria/ata.py`): SAÍRAM em 21/12 (o dono: "essa ata é LIXO"; ver 9.40).
 - O plantão já tem onde acordar algo: `ciclo.motivos`, chamado a cada batida, age quando um estado muda (o dia virou, a semana virou).
 - A lista dos poderes (work/esbocos/stella-fala/PODERES.md): 16 "tarefas agendadas e lembretes" = NÃO · 17 "avisar o dono" = parcial.
 
@@ -835,4 +835,15 @@ contexto, 15/12, já ensinava, posto dentro da leitura: uma leitura só) → int
 leitura não pesar), de todos os cadernos, pela hora; a fala que abre um assunto novo não leva o fio de antes (bibliotecaria.fio(robo, frase)).
 Fala sem assunto guardado (de antes de 21/12) não entra. A seguir (o fluxograma do ponto 2): o mesmo fio ao motor (sai conversa.recente
 no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.cartao), e sai a ata.
+
+### 9.40 · A mesa só para o Claudinho; o vigia vira o CORPO do Argus, sempre ligado (dono 21/12 16:41–16:50, ponto 1 — o fluxograma work/esbocos/vigia/vigia-proposta.png)
+- O que era: com a mesa aberta o Argus MORAVA na sala (o vigia) e conversava por lá pela regra de nomes (central/quem.py), sem a leitura do
+  Intelecto, sem balão, sem imagem, sem aula — outro caminho, outro comportamento. Quando a mesa fechava, a ata (memoria/ata.py). Com o PC
+  desligado, a nuvem ligava a stella-mesa e o Argus entrava na sala por lá (lugar.na_nuvem), com a troca PC ↔ nuvem (respondido_ate, B8).
+- O que é: o vigia é só o CORPO — as mãos e os olhos dele no app do dono (aparelho.na_mesa: a fila das mãos, a tela, o vídeo). Ele não conversa:
+  toda fala vai pelo chat (ponte_stella._conversa → vigia.atende), com a mesa aberta ou fechada. O exercício roda pelo chat (os aparelhos são do PC).
+  A ata saiu (ninguém a lia: o app não mostra mais "Reuniões anteriores"). A nuvem não liga mais nada pela sala (functions/stellamesa.js: só o
+  escritório) — o corpo é só do PC: na nuvem ficaria ligado o tempo todo com o app aberto. Saíram também o ouvido dos olhos na mesa
+  (ponte_stella.ouvido/olhos_na_mesa: a regra de nomes para os olhos), o chama_olho da mesa, a marca da nuvem na presença do PC e o
+  SalaNuvem.chegou. Backup antes: os ramos backup-2026-12-21-antes-mesa (main) e backup-2026-12-21-antes-mesa-app (o app).
 

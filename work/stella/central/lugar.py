@@ -1,38 +1,23 @@
 # ONDE O ROBÔ TRABALHA — o MOLDE DA STELLA (dono 06/12 11:28: "isso é a Stella, não o Argus"; caderno, princípio 6: "PC potenciador,
-# nuvem reserva"). Vale para os SEIS: um robô chamado na mesa trabalha no PC quando o PC dele está presente; com o PC fora, a NUVEM liga
-# a máquina stella-mesa com o nome do robô e ele trabalha de lá; o PC voltou → a mesa volta ao PC sozinha, sem parecer outro robô.
-#   · presença ao vivo: presenca/<robô>/pc e presenca/<robô>/nuvem = {on, desde} (B2 da COFRE; o PC grava com "ao desconectar")
+# nuvem reserva"). A CONVERSA de um robô é atendida no PC quando o PC dele está presente; com o PC fora, a NUVEM liga a máquina stella-mesa
+# com o nome do robô e o mesmo atendimento roda de lá (no_escritorio); o PC voltou → a ponte dele atende de novo.
+#   · presença ao vivo: presenca/<robô>/pc = {on, desde} (B2 da COFRE; o PC grava com "ao desconectar")
 #   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
-#   · a troca: a nuvem responde tudo o que já estava escrito, apaga a presença dela e sai calada; o PC entra calado e segue de
-#     respondido_ate (lido da própria conversa da sala — nenhum caminho a mais)
-#   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; a mesa soma o que a máquina gastou ao terminar
-# O CORPO de cada robô (o que ele faz na mesa) é dele: o do Argus é o vigia (central/vigia.py). Robô sem corpo ainda não conversa.
-# Prova: work/stella/provas/prova_mesa_nuvem.py (Argus e um segundo robô com o mesmo molde).
+#   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; o escritório soma o que a máquina gastou ao terminar
+# O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) é só do PC (21/12: na nuvem ele ficaria ligado o tempo todo com o app aberto).
 import os, sys, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
 ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
-CORPOS = casa.CORPOS   # quem tem corpo: a lista da casa, uma só
-NAO_CONVERSA = 'Ainda não converso por aqui, senhor.'
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
-# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (base/guarda.py, ata.py) reconhece o trabalho de
+# quem entra por aqui É o corpo da nuvem, e diz isso a todos num lugar só: o cérebro (base/guarda.py) reconhece o trabalho de
 # verdade e o crachá da máquina por STELLA_TRABALHO — o trabalho da nuvem só recebia STELLA_RTDB, e sem ela a memória ficava só na
 # cópia da máquina (não ia à nuvem) (lido 09/12)
-# A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: o vigia do PC importa lugar para o
-# respondido_ate e, com o setdefault aqui, o PC passava a se achar a nuvem (mesa 11/12 22:29: "Estou na nuvem", com o PC ligado)
+# A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: com o setdefault aqui, o PC que importa lugar
+# passava a se achar a nuvem (mesa 11/12 22:29: "Estou na nuvem", com o PC ligado)
 TRAB = os.environ.get('STELLA_TRABALHO') or '/tmp/stella-mesa'
 _PASSE = {}
 METADATA_ID = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=%s&format=full'
-
-
-def respondido_ate(S, quem):
-    """até onde QUEM (o nome do robô na sala, ex. 'ARGUS') já respondeu: a hora da última mensagem do dono que já tem uma fala dele
-    depois. '' = nada respondido ainda. É assim que o PC segue de onde a nuvem parou."""
-    ate, dono = '', None
-    for m in sorted(S.mensagens(), key=lambda m: m.get('em', '')):
-        if m.get('de') == 'dono': dono = m.get('em', '')
-        elif m.get('sessao') == quem and dono: ate = dono
-    return ate
 
 
 def passe(robo, projeto=None):
@@ -62,57 +47,6 @@ def rtdb(robo, caminho, valor=None):
         r = urllib.request.Request(u, data=None if valor is None else json.dumps(valor).encode(), method='GET' if valor is None else 'PUT', headers={'Content-Type': 'application/json'})
         return json.load(urllib.request.urlopen(r, timeout=10))
     except Exception: return None
-
-
-def na_nuvem(robo, codigo, log=print, dorme=time.sleep, cada=3, S=None):
-    """O robô trabalha na mesa PELA NUVEM até a mesa acabar ou o PC dele voltar. Devolve 0 (ou 2 se o robô não existe)."""
-    if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
-    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
-    import cotas
-    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único (a escada daqui anota nele)
-    nome = CORPOS.get(robo)
-    if not nome:   # ainda sem corpo: entra, troca o "pensando…" pela frase e sai (a mesa não fica esperando)
-        if S is None:
-            sys.path.insert(0, os.path.join(here, '..', 'robos', 'argus', 'setor_app')); import ao_vivo as A   # a porta do laboratório (a mesma das sessões)
-            S = A.SalaNuvem(codigo, sessao=robo.upper())
-        S.entra(); (getattr(S, 'chegou', None) or S.fala)(NAO_CONVERSA); return 0
-    corpo = __import__(nome)
-    try: import vigia; vigia._memoria(TRAB).fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
-    except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)
-    S = S or corpo.abre_sala(codigo); olhado = [0]; t0 = time.time()
-    def troca():   # o PC deste robô está presente? (lido no máximo a cada 3 s)
-        if time.time() - olhado[0] < cada: return False
-        olhado[0] = time.time(); return bool((rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on'))
-    # A MARCA VIVA (dono 12/12 19:12: fora da mesa o Argus ficava "pensando…" sem fim — a máquina caiu e deixou on:true para sempre):
-    # o corpo diz que está na nuvem E renova 'visto' a cada 30 s; a função (stellamesa.decide) só confia na marca renovada
-    marca = lambda on: rtdb(robo, 'presenca/%s/nuvem' % robo, {'on': on, 'desde': {'.sv': 'timestamp'}, 'visto': {'.sv': 'timestamp'}})
-    vivo = lambda: rtdb(robo, 'presenca/%s/nuvem/visto' % robo, {'.sv': 'timestamp'})
-    os.makedirs(TRAB, exist_ok=True)
-    fim, ultimo = [], [0]
-    def chat():   # UM ARGUS PARA A MESA E O CHAT (dono 12/12 17:00): com a mesa aberta, o mesmo corpo atende o chat (a função não liga o escritório)
-        visto = 0
-        while not fim:
-            try:
-                if escritorio_volta(robo, log): ultimo[0] = time.time()
-            except Exception as e: log('chat pela mesa (segue): %s' % str(e)[:200])
-            if time.time() - visto >= 30: vivo(); visto = time.time()
-            time.sleep(3)   # o relógio do CHAT é o dele (o `dorme` é o da sala — o vigia — e as provas o usam como roteiro)
-    # A SAÍDA LIMPA: o Cloud Run avisa com SIGTERM antes de derrubar — vira uma saída normal, e o finally apaga a marca
-    import signal, threading
-    try: signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
-    except ValueError: pass   # fora da linha principal (as provas): sem o aviso
-    threading.Thread(target=chat, daemon=True).start()
-    try:
-        corpo.vigia(S, TRAB, log, dorme=dorme, abertura=corpo.SEM_PC, troca=troca, ao_entrar=lambda: marca(True))
-        # UM CORPO ATÉ O FIM: a mesa fechou (ou o PC voltou), mas o que o chat começou aqui termina AQUI — o olho trabalhando, a conversa
-        # de agora há pouco (os mesmos 3 min do escritório); a marca segue viva, então a função não liga outra máquina no meio
-        while trabalhando(TRAB) or time.time() - ultimo[0] < ESPERA_ESCRITORIO: time.sleep(3)
-    finally:
-        fim.append(1)
-        marca(False)   # saiu (a mesa acabou, o PC voltou, caiu ou o Cloud Run derrubou): a nuvem apaga a marca
-        seg = time.time() - t0   # o que esta mesa gastou da cota do mês
-        cotas.gastou('cloudrun_vcpu_s', seg * CPU); cotas.gastou('cloudrun_gib_s', seg * GIB)
-    return 0
 
 
 ESPERA_ESCRITORIO = 180   # o escritório pela nuvem: 3 min sem conversa nova e o trabalho sai (a função da nuvem liga outro na próxima)
@@ -156,8 +90,7 @@ def trabalhando(CX):
 
 def escritorio_volta(robo, log=print):
     """UMA volta do escritório na nuvem: os olhos chamados (começar, fechar, entregar) e as conversas novas do chat. Devolve True se
-    atendeu alguma conversa. A MESMA volta serve ao escritório sozinho (no_escritorio) e à mesa aberta (na_nuvem): um Argus para a mesa e
-    o chat (dono 12/12 17:00 — antes o chat acordava OUTRA máquina com a mesa aberta, e o app desistia esperando)."""
+    atendeu alguma conversa."""
     import ponte_stella as P, trabalho as T
     tok = passe(robo); veio = False
     if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta

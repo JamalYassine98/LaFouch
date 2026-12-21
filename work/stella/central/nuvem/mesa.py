@@ -1,6 +1,6 @@
-# A MESA NA NUVEM — a entrada da máquina stella-mesa (o molde da Stella, central/lugar.py): a função da NUVEM a liga quando um robô é
-# chamado na sala e o PC dele não está presente:  python3 mesa.py <robô> <código da sala>   (sem prazo: a mesa acaba quando a SALA diz — dono 06/12 23:40)
-# e quando o dono conversa com ele no escritório com o PC desligado:  python3 mesa.py <robô> escritorio   (o mesmo atendimento do PC)
+# O ESCRITÓRIO NA NUVEM — a entrada da máquina stella-mesa (o molde da Stella, central/lugar.py): a função da NUVEM a liga quando o dono
+# conversa com um robô e o PC dele está desligado:  python3 mesa.py <robô> escritorio   (o mesmo atendimento do PC). A sala não liga mais
+# esta máquina (21/12: o corpo do Argus no app é só do PC).
 #
 # O MESMO NASCIMENTO ("um Argus só", parte 2 — dono 10/12 09:28): o corpo da nuvem NASCE DO MAIN, como o do PC. Antes ele só mudava quando
 # alguém montava a imagem à mão (sobe.sh) e os dois corpos quase nunca estavam na mesma versão. Agora, ao nascer, ele baixa do projeto
@@ -30,12 +30,12 @@ def nasce(pasta, log=print, projeto=PROJETO, prazo=60):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3: sys.exit('uso: mesa.py <robô> <código> | mesa.py <robô> escritorio')
+    if len(sys.argv) != 3 or sys.argv[2] != 'escritorio': sys.exit('uso: mesa.py <robô> escritorio')
     log = lambda t: print(t, flush=True)
     if not os.environ.get('STELLA_NASCIDO'):   # uma vez só: o corpo que já nasceu do main não baixa de novo
         os.environ['STELLA_NASCIDO'] = '1'
         novo = nasce('/tmp/stella-main', log)
         if novo: os.execv(sys.executable, [sys.executable, novo] + sys.argv[1:])
-    os.environ.setdefault('STELLA_TRABALHO', '/tmp/stella-mesa')   # este é o corpo da NUVEM: a marca nasce aqui (o cérebro a lê: guarda, ata, vigia)
+    os.environ.setdefault('STELLA_TRABALHO', '/tmp/stella-mesa')   # este é o corpo da NUVEM: a marca nasce aqui (o cérebro a lê: guarda, vigia)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import lugar
-    sys.exit(lugar.no_escritorio(sys.argv[1], log=log) if sys.argv[2] == 'escritorio' else lugar.na_nuvem(sys.argv[1], sys.argv[2], log=log))
+    sys.exit(lugar.no_escritorio(sys.argv[1], log=log))

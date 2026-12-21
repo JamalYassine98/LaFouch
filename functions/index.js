@@ -1034,7 +1034,7 @@ if (Ambiente.TESTE) {
     });
   });
 }
-// O MOLDE DA STELLA — a mesa na nuvem para QUALQUER robô (stellamesa.js; B8 aprovada 05/12 23:54, dono 06/12 11:28):
+// O MOLDE DA STELLA — o escritório na nuvem para QUALQUER robô (stellamesa.js; B8 aprovada 05/12 23:54, dono 06/12 11:28):
 // só existe no lafouch-teste (na loja real esta função nem é publicada)
 const StellaMesa = require('./stellamesa');
 if (Ambiente.TESTE) {
@@ -1046,19 +1046,13 @@ if (Ambiente.TESTE) {
   const { getFirestore } = require('firebase-admin/firestore');
   const casa = () => getFirestore(admin.apps.find((a) => a && a.name === 'casa') || admin.initializeApp({ projectId: Ambiente.CASA }, 'casa'));
   const presenca = () => admin.app().database('https://' + Ambiente.PROJETO + '-default-rtdb.firebaseio.com');
-  // as peças da nuvem que acordam o trabalho (o escritório e a sala) — UM lugar só: a conversa (stellaMesa) e o relatório do gravador
+  // as peças da nuvem que acordam o trabalho do escritório — UM lugar só: a conversa (stellaMesa) e o relatório do gravador
   // de bordo (stellaRelatorio, 12/12) usam as mesmas
   const ioMesa = (ev) => ({
       pcOn: async (robo) => (await presenca().ref('presenca/' + robo + '/pc/on').get()).val() === true,
-      // o robô já está na nuvem (a mesa aberta marca presenca/<robô>/nuvem): ele mesmo atende a conversa (12/12, um Argus para mesa e chat)
-      nuvem: async (robo) => (await presenca().ref('presenca/' + robo + '/nuvem').get()).val(),   // {on, desde, visto}: o decide julga se está viva
       // o livro das cotas: o que já foi somado no mês; degrau fechado (<cota>_fechado) = cheio
       usado: async (m) => { const d = await casa().doc('stellaCotas/' + m).get(); if (!d.exists) return 0;
         return d.get(StellaMesa.COTA.campo + '_fechado') === true ? Infinity : +d.get(StellaMesa.COTA.campo) || 0; },
-      // um trabalho só por sala E robô: o marco é criado uma vez (create falha se já existe)
-      marca: (c, robo) => fsx().doc('stellaMesaNuvem/' + c + '-' + robo).create({ quando: admin.firestore.FieldValue.serverTimestamp(), pedido: ev.params.id })
-        .then(() => true, (e) => (e && e.code === 6 ? false : Promise.reject(e))),
-      fala: (c, id, m) => fsx().doc('salas/' + c + '/mensagens/' + id).set(m),
       // o escritório (UMA Stella, 07/12): um trabalho por robô — a marca escritorio-<robô> diz até quando o trabalho que está de pé
       // espera conversa; true = não havia (liga um); cada conversa renova a marca (numa transação: duas conversas juntas ligam um só)
       escritorio: (robo, ate) => fsx().runTransaction(async (t) => {
@@ -1068,7 +1062,7 @@ if (Ambiente.TESTE) {
         return !valia;
       }),
       recusa: (texto) => ev.data.ref.update({ estado: 'falhou', resposta: JSON.stringify({ erro: texto }), respondido: admin.firestore.FieldValue.serverTimestamp() }),
-      // [robô, código | 'escritorio']: o trabalho sai quando a SALA acaba, não por hora (mesa sem prazo, dono 06/12 23:40)
+      // [robô, 'escritorio']: o trabalho sai depois de 3 min sem conversa (lugar.no_escritorio)
       liga: async (robo, c) => (await google.getClient()).request({ url: TRABALHO, method: 'POST',
         data: { overrides: { containerOverrides: [{ args: [robo, c] }] } } }),
   });
