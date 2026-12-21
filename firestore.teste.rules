@@ -202,6 +202,11 @@ service cloud.firestore {
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escrevendo'])
           && texto(request.resource.data.escrevendo, 2000))
+        // QUEM RESPONDE (dono 21/12 00:56, work/esbocos/balao-pensando): a leitura disse quem da mesa responde — o balão "pensando…" do app
+        // passa a ser dele já, não só na resposta; também só enquanto "recebido"
+        || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quem'])
+          && texto(request.resource.data.quem, 20))
         || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
           && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
     }

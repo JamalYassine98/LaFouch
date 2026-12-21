@@ -1,5 +1,5 @@
 # ESBOÇO — o balão "pensando…" é de quem pensa (CLAUDINHO 21/12/2026)
-**Estado (21/12 01:10):** esboço pronto — esperando o dono. Nada foi mexido no app, no PC nem na nuvem.
+**Estado (21/12 01:05):** APROVADO pelo dono 21/12 00:56 ("aprovado") · APP: v761 no Teste (ramo do laboratório, 28056fcaf — a mudança deste esboço, sem tirar nem pôr) · NUVEM de teste: a regra aceita o campo `quem` (firestore.rules → firestore.teste.rules) · PC: `ponte_stella._conversa.junta` escreve `quem` quando a leitura diz outro que não o `com` (o app já mostra o `com`: sem escrita a mais na fala comum) — só compilado + a prova do plantão igual a antes (2 falhas antigas em 159) · FALTA: o teste no celular do dono, na mesa.
 
 O dono, 21/12 00:40–00:49: "o balão pensando só mostra o último que respondeu, não com quem está trabalhando de verdade, e só mostra o robô
 correto na hora que vai responder" · "o robô JÁ SABE quem está sendo falado, mas o balão de pensamento não acompanha corretamente, ALÉM
