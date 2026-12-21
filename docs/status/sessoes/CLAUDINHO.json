@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "pôr no mapa único onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como se publica nele — dono 20/12 23:27 'Sim'",
- "arquivos": [
-  "docs/APP-MAPA.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797820080.9187894,
+   "r": "o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)"
+  },
   {
    "t": 1797818818.7858002,
    "r": "parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)"
@@ -40,10 +42,6 @@
   {
    "t": 1797801640.9596503,
    "r": "anotado: 'Bom dia Stella' → a Stella respondeu e o balão trocou (visto no celular do dono, v756); o balão de espera fica como está"
-  },
-  {
-   "t": 1797801396.3560796,
-   "r": "a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus"
   }
  ],
  "bateria": {
