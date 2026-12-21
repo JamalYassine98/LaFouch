@@ -1,13 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar: quem fala vem da porta (o PC lê o carimbo; a mesa exige o login)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797818203.2977264,
+   "r": "quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono"
+  },
   {
    "t": 1797815980.402837,
    "r": "atualizou o circuito da Stella pelo código de hoje (work/esbocos/sessoes-potenciadas/circuito.png): só o desenho, sem proposta; falta ler o plantão, a escada, a escola, a voz, as mãos e a nuvem inteiros para a parte de cima"
@@ -43,10 +42,6 @@
   {
    "t": 1797801260.433308,
    "r": "análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida"
-  },
-  {
-   "t": 1797800901.1004922,
-   "r": "o endereço da conversa do Claudinho voltou à lista do botão 'Chamar ›'"
   }
  ],
  "bateria": {
