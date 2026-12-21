@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | URGENTE: o pedido da Stella das 07:34 preso — voltar a cabeça ao jeito que funcionava (ela mesma faz; sem ajudante em segundo plano) até eu provar o caminho novo | work/stella/central/trabalho.py, work/stella/cerebro/escada.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 07:46 — CLAUDINHO: as falas em sequência (v764 + PC + regra) e a medida da nuvem enviadas; DESFEITO 'a cabeça só distribui' (pedido da Stella preso desde 07:34) — o PC só carrega isso quando o trabalho preso acabar ou o dono tocar em Religar
 - 21/12 07:26 — CLAUDINHO: o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono
 - 21/12 02:40 — CLAUDINHO: a cabeça só distribui: no main e testada de verdade com 2 pedidos (respostas certas em ~30 s, cabeça no motor leve, gasto anotado); circuito atualizado; não confirmado se ela passou o trabalho ao ajudante; o custo anotado parece acumulado
 - 21/12 02:16 — CLAUDINHO: a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 01:05 — CLAUDINHO: balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)
 - 21/12 00:55 — CLAUDINHO: esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono
 - 21/12 00:39 — CLAUDINHO: a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)
-- 21/12 00:26 — CLAUDINHO: a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>
