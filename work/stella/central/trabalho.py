@@ -290,16 +290,18 @@ def instrucao(P, continua_=False, aberto=True):
             'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA: o pedido feito a um OLHO vai '
             'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
             '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '
-            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. ' + (
-            # O ARGUS ABERTO (aprovado 13/12 13:17: "e não dá para ele fazer 8 coisas por vez?"): os olhos trabalham AO MESMO TEMPO e o
-            # pedido que chega enquanto eles trabalham vai na hora ao olho livre — por isso o olho vai em segundo plano e a vez termina
-            'Chame cada olho EM SEGUNDO PLANO (run_in_background: true) e TERMINE a sua vez logo depois de chamar: quando um olho acaba, o '
-            'aviso chega aqui nesta conversa e você continua (confere e escreve a linha daquele pedido). PEDIDOS NOVOS chegam como mensagens '
-            'nesta MESMA conversa enquanto os olhos trabalham: reparta-os NA HORA, ao olho da função (se ele estiver ocupado, ele pega o '
-            'seguinte assim que acabar). Nunca espere um olho com sleep, pgrep ou laço. '
-            if aberto else
-            'Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta '
-            'dele ali mesmo — nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). ') +
+            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. ' +
+            # O OLHO SEMPRE EM PRIMEIRO PLANO (o Claudinho, 21/12 08:1x). O "Argus aberto" de 13/12 ("e não dá para ele fazer 8 coisas por vez?")
+            # mandava chamar o olho em segundo plano e terminar a vez; a noite toda a cabeça não fez isso (medido 02:10: todas as chamadas em
+            # primeiro plano), e nas duas vezes em que fez, quebrou: 07:34 (com a minha instrução das 02:35) ficou 17 min parada esperando o
+            # ajudante; 07:59 chamou a Obra em segundo plano, escreveu a linha do pedido ANTES de ela acabar ("está rodando em segundo plano"),
+            # o plantão leu a linha como a resposta, fechou a conversa (acompanha) e a Obra morreu no meio — a v765 gravada na pasta, sem envio,
+            # e a pasta deixada no ramo do app (a conferência sumiu dela). Vários ao mesmo tempo fica para quando o segundo plano estiver PROVADO.
+            'Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta dele ali mesmo — NUNCA em segundo plano: a linha de '
+            'um pedido só se escreve com o trabalho dele TERMINADO e conferido (escrita antes, esta conversa fecha e o olho morre no meio do '
+            'trabalho) — e nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). ' + (
+            'PEDIDOS NOVOS chegam como mensagens nesta MESMA conversa: atenda cada um assim que terminar o que está fazendo. '
+            if aberto else '') +
             'CONFIRA POR CÓDIGO, nunca de cabeça, CADA PARTE QUE UM OLHO DEVOLVEU (é OBRIGATÓRIO: chamou um olho e não gravou a conferência = o '
             'pedido volta como erro): '
             'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
