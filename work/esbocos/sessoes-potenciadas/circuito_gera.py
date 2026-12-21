@@ -1,4 +1,11 @@
 # O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
+# 21/12 19:1x — O ÚNICO FLUXOGRAMA (dono 19:10: "você fez MUITAS propostas de vários fluxogramas e não atualizou… analise TODA nossa conversa,
+# para ver o que foi mudado, e o que está feito, para fazer um ÚNICO fluxograma"): os desenhos à parte de hoje (vigia, faltam, planos-fio,
+# dois-olhos, como-fez, sem-relogio) entram AQUI. FEITO (linha cheia): a mesa só para o Claudinho e o corpo sempre; a sala uma só; o fio = a
+# conversa (18:25); o plano no fio e a cabeça fecha o plano; as mãos e a sala por lógica (a escuta ao vivo, v769); um corpo só — os olhos usam o
+# corpo do celular, o navegador só confere (18:41); o como fez na aula e no "bom" do dono, sem gaiola (18:53); as câmeras mostram o corpo e a
+# sala lê pelo sinal (v770–v771); a nuvem sem corpo. A FAZER (tracejado, "- -"): o coração do PC sem relógio (18:59, aprovado com "o programa
+# conta o que faz" para o travado); a montagem (o experimento do dono), o tempo e a conversa longa; conferir as telas no corpo (o dono decide).
 # 21/12 16:50 — A MESA SÓ PARA O CLAUDINHO (aprovado; work/esbocos/vigia): o vigia é o CORPO do Argus no app, sempre (mãos e olhos, não
 # conversa); toda fala pelo chat; a stella-mesa só o escritório, e o corpo acorda junto com ele; a ata saiu. No desenho: o CORPO, a stella-mesa e o Claudinho.
 # 20/12/2026 22:3x (dono 22:13: "o circuito na verdade está 'velho', teve muitas mudanças, e agora eu preciso que você estude o código e atualize
@@ -237,12 +244,12 @@ chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
 chip(34, 1100, 206, 130, CIANO, '✦ CLAUDINHO', ('a ÚNICA sessão de fora (20/12)', 'esboça · faz · publica no Teste', 'a única com chave (o cofre)', 'a mesa aberta: só ele entra'), 15, fundo='url(#argus)')
 
-chip(330, 152, 720, 90, CIANO, 'ARGUS', ('na conversa: a memória responde primeiro · o que ela não sabe sobe à CABEÇA (a sessão no PC) → volta ao chat', 'a tela de cada olho = o simulador dele = o que a câmera mostra° (hoje: cômodo ao vivo, vídeo ou foto) · vem à SUA TELA', 'o ofício dele: a conferência (o antes × o proposto° × o que ficou) e o selo · o mapa vivo · bateria entre partes'), 22, fundo='url(#argus)')
+chip(330, 152, 720, 90, CIANO, 'ARGUS', ('na conversa: a memória responde primeiro · o que ela não sabe sobe à CABEÇA (a sessão no PC) → volta ao chat', 'UM CORPO SÓ (21/12): o do seu celular · os olhos usam as mãos dele · a câmera mostra o corpo', 'o ofício dele: a conferência (o antes × o proposto° × o que ficou) e o selo · o mapa vivo · bateria entre partes'), 22, fundo='url(#argus)')
 for i, (n, oficio, a_fazer) in enumerate(OLHOS):
     x = 300 + i * PASSO
     a(f'<rect x="{x}" y="290" width="{LARG}" height="62" rx="8" fill="url(#chip)" stroke="{CIANO}" stroke-width="1.8"' + (' stroke-dasharray="6 5"' if a_fazer else '') + '/>')
     a(f'<text x="{x + LARG / 2}" y="316" class="h" font-size="12.5" text-anchor="middle">{esc(n)}</text><text x="{x + LARG / 2}" y="338" class="s" font-size="10.5" text-anchor="middle">{esc(oficio)}</text>')
-silk(300, 372, 'OS OLHOS = FERRAMENTAS DA CABEÇA')
+silk(300, 372, 'OS OLHOS = AJUDANTES DA CABEÇA · usam o corpo do Argus')
 
 a(f'<rect x="372" y="420" width="640" height="302" rx="14" fill="url(#core)" stroke="{ROXO}" stroke-width="3" filter="url(#glow2)"/>')
 a('<g stroke="%s" stroke-width="2">%s</g>' % (ROXO, ''.join(f'<path d="M{px} 722v9"/>' for px in range(392, 1000, 26))))
@@ -271,7 +278,7 @@ R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
     chip(300 + i * 130, 812, 118, 112, ROBO_COR[n], n, (papel, hoje), 15, tracejado=nascer)
-chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', '+ o corpo, junto'), 13, fundo='url(#argus)')
+chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', 'sem corpo (21/12)'), 13, fundo='url(#argus)')
 
 a('<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(316, 988, 'QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO')
@@ -300,9 +307,9 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
     a(f'<rect x="1160" y="{y}" width="80" height="44" rx="6" fill="url(#chip)" stroke="{OURO}" stroke-width="1.6"/><text x="1200" y="{y + 27}" class="h" font-size="12" text-anchor="middle">{n}</text>')
     a(f'<text x="1286" y="{y + 27}" class="s" font-size="10.5" text-anchor="middle">{t}</text>')
 
-chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
-chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: pega a fala pelo SINAL, na hora', 'o plantão: os pedidos da cabeça, de MINUTO em minuto'), 14)
-chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus no app (21/12)', 'mãos e olhos, sempre · não conversa'), 14)
+chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('hoje: a batida de 10 s · a presença ao vivo', '- - a fazer: só a presença ao vivo, sem batida'), 13)
+chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: a fala pelo SINAL · o corpo pela escuta', 'hoje: 3 s · o main 1 min · o código 30 s', '- - a fazer: dorme até um aviso (sem relógio)'), 13)
+chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13)
 chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
 chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo (o resultado)', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
@@ -365,20 +372,20 @@ chip(cx(0), YB, CW, 56, ROXO, 'A CONVERSA DE MESA (20/12)', ('a leitura diz quem
 # 17/12 14:5x (dono 14:49: "atualiza o fluxograma do circuito de acordo como ta funcionando agora"): dentro do mesmo Intelecto, as DUAS peças na
 # ordem em que a frase passa — o MENOR aponta (o catálogo da memória: as fichas mais próximas, na hora) e o MAIOR lê uma vez e escolhe (ou diz
 # "nenhuma serve": a escada). O menor funciona (cheio); o maior ainda só na conversa do dono, no PC (tracejado).
-chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · lê', ('a situação · para quem · o fio',), 13)   # 19/12: hoje ele escolhe 1 ficha entre 14, só com a última frase
+chip(cx(1), YB, CW, 56, ROXO, 'INTELECTO · lê', ('para quem · o fio = a conversa',), 13)   # 19/12: hoje ele escolhe 1 ficha entre 14, só com a última frase
 chip(cx(2), YB, CW, 56, ROXO, 'INTELECTO · confere', ('os fatos sustentam? a dúvida é dele',), 13)   # 19/12 (dono: "o juiz e o intelecto são um só"): UM SÓ no código desde 19/12 noite — a dúvida mora no próprio Intelecto (maior.duvida_nota); a peça à parte (juiz.py) saiu
-chip(cx(3), YB, CW, 56, ROXO, 'INTELECTO · monta com palavras', ('as palavras servem? · a aula 05',), 12)   # 19/12: no ar na conversa do dono, no PC (como o maior)   # 18/12: no PC, na conversa do dono (como o maior)
+chip(cx(3), YB, CW, 56, ROXO, 'INTELECTO · monta com palavras', ('a aula 05 · a fazer: o experimento',), 12)   # 19/12: no ar na conversa do dono, no PC (como o maior)   # 18/12: no PC, na conversa do dono (como o maior)
 chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 13)
 silk(cx(0), YD - 8, 'NA CONVERSA (20/12)')
 chip(cx(0), YD, CW, 76, ROXO, 'QUEM MAIS RESPONDE', ('a quem ele falou junto, ou', 'quem tem VONTADE (a ficha)'), 13)
 chip(cx(0), YD + 96, CW, 76, ROXO, 'AS FALAS SEGUIDAS', ('para a mesma pessoa:', 'viram uma só, depois da leitura'), 13)
-chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('a memória não tinha: o cartão', 'o dono aprova → entra na memória'), 12)
+chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('o cartão: o que dizer E o como fez', 'o dono aprova → a memória faz'), 12)
 chip(cx(0), YD + 288, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
 rotulo(cx(4), YH + 4, 'a resposta da cabeça vai direto', '#9be7f2', 'start', 11); rotulo(cx(4), YH + 18, 'ao chat (sem a junção)', '#9be7f2', 'start', 11)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo e a nuvem',), 14)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela ao vivo · nuvem'), 13)
-chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'as mãos · conferir a tela'), 13)
+chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'a ficha diz o como fez: faz só'), 13)
 chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
@@ -387,11 +394,11 @@ chip(cx(2), YG, CW, 56, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=F
 chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta (as gírias…) · o MAPA · confere',), 12)
 chip(cx(4), YG, CW, 56, ROXO, 'INTELECTO · a junção', ('uma fala só · e julga a voz',), 12)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
-chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('um jeito só° · o cursor como pessoa',), 13, tracejado=True)
+chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · as do corpo', ('ir · tocar · foto · vídeo · tela',), 13)
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('desligada por enquanto (17/12)',), 12)
-chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('com a MESMA leitura da mesa',), 13)   # 21/12: a frase é lida uma vez só (antes: 2×)
+chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('o "bom" guarda o como fez',), 13)   # 21/12: a frase é lida uma vez só (antes: 2×)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · uma só', ('o professor lê · prova a REGRA antes',), 13, tracejado=True)
-chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o caderno de cada um · o da Stella',), 13)
+chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o que disse E o que fez',), 13)
 chip(cx(3), YI, CW, 56, OURO, 'O ESTUDA · PAUSADO', ('a fila limpa (20/12): vem material novo',), 13)
 chip(cx(4), YI, CW, 56, OURO, 'A FOLHA · o novo espera', ('aos 100 ou o botão da Central: lê',), 12, tracejado=True)   # 19/12: a folha de entrada da memória (a fazer)   # 18/12: roda sozinho (cerebro/ciclo.py), pela escada, só no 1º bolso
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
@@ -403,7 +410,7 @@ silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
                         'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'a bibliotecária organiza,', 'guarda e traz (fichas e saber)', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'a escola ensina sem esquecer', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
-                        'A CONVERSA HOJE (20/12)', 'o app só entrega a frase', 'o login diz quem fala', 'o Intelecto diz para quem é', 'a memória responde primeiro', 'não sabe: a cabeça (uma só)', 'a escada: mãos, tela ao vivo,', 'a mesa aberta e a nuvem', '',
+                        'A CONVERSA HOJE (21/12)', 'o app só entrega a frase', 'o login diz quem fala', 'o Intelecto diz para quem é', 'o fio = a conversa', 'a memória responde primeiro', 'não sabe: a cabeça (uma só)', 'a mesa: só o Claudinho entra', '',
                         'UM INTELECTO SÓ (19/12)', 'na placa, sabendo quem fala:', 'lê a frase, escolhe a ficha', 'confere contra os fatos', '(a dúvida é dele: um só)', 'e monta com palavras:', 'a informação só da mesa', '',
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
                         'A FOLHA (MONTADA 19/12)', 'o novo espera na folha', 'aos 100 ou o botão: lê', 'a escola prova a regra', 'passou: ela guarda', 'a palavra do dono: na hora')):
@@ -415,7 +422,7 @@ a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" fo
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a(f'<text x="40" y="{LY + 44}" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · fontes: COMO-SAO-OS-ROBOS · ponte_stella.py · escada.py · casa.OLHOS_NOMES · os planos · mapa-unico/PLANO.md · memoria/fluxograma · 20/12 22:3x</text>')
+a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 21/12 19:1x</text>')
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
 <defs>
