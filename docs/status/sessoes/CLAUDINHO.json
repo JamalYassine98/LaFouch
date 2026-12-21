@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o fio é a conversa: tirar o corte pelo assunto",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797888409.0852952,
+   "r": "o fio é a conversa: saiu o corte pelo assunto"
+  },
   {
    "t": 1797886199.202305,
    "r": "ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano"
@@ -40,10 +42,6 @@
   {
    "t": 1797880183.7057154,
    "r": "fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)"
-  },
-  {
-   "t": 1797879085.1517677,
-   "r": "estudo do fio e da mesa × chat: o fio = 4 falas dos cadernos dos robôs nos últimos 10 min (por tempo); na mesa quem responde é a regra de nomes (quem.para_quem), só o Argus, sem a leitura do Intelecto, sem balão; a conversa da mesa (Claudinho, sessões) não entra no fio"
   }
  ],
  "bateria": {
