@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1221-084557-294",
+ "papel": "OFICINA",
+ "tarefa": "Puxe o main e rode em primeiro plano, uma vez só: python3 work/esbocos/fala-acao/mede.py > /tmp/medida-fala.txt 2>&1 ; depois leia /tmp/medida-fala.txt (é a FONTE dos números: os tempos e a contagem são da execução) e copie o conteúdo INTEIRO na resposta ao dono, linha por linha, sem resumir. Só lê e mede: usa o Intelecto maior já ligado na porta 8137, não o desliga nem religa, não mexe em nada nem faz commit. Não rode de novo com outro motor.",
+ "commit": "c984f537c19f8e91620c3cf91400a8094f437cf1",
+ "quem": "OFICINA",
+ "em": "2026-12-21 08:45:57",
+ "modelo": "haiku"
+}
