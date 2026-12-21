@@ -396,7 +396,7 @@ service cloud.firestore {
           && request.resource.data.faz is string && request.resource.data.faz.size() <= 20
           && request.resource.data.keys().size() <= 7 && (!('texto' in request.resource.data) || request.resource.data.texto.size() <= 500);
         // o celular lê para cumprir; as sessões da sala também LISTAM (para numerar depois da faxina, que traz pendências; 06/12 18:10)
-        allow get, list: if (doAparelho(c) || daSala(c)) && viva(c);
+        allow get, list: if (doAparelho(c) || daSala(c) || argusDaCasa()) && viva(c);   // e a escuta ao vivo do PC (21/12: sem ela a sala do corpo era recusada)
       }
       // mensagens (Fale com o Claude, Fila 124, aprovado 04/12 00:24): o dono escreve, o Claude pela sessão da marca; os dois leem.
       // QUEM FALA VEM DA PORTA (dono 20/12 22:41: "na mesa precisariamos reforçar a segurança então, tem que exigir o login também"): 'de: dono'
