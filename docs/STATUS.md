@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a cabeça por motivo (dono 21/12 00:31–00:32: 'sim' · 'sim' · 'concordo'): a conversa acorda o plantão ao fazer o pedido; o plantão acompanha de perto o pedido que roda; a resposta pronta acorda a ponte | work/stella/central/ponte_stella.py, work/stella/central/plantao.py, work/stella/central/trabalho.py |
 
 ## Fila
 

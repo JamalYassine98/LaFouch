@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a cabeça por motivo (dono 21/12 00:31–00:32: 'sim' · 'sim' · 'concordo'): a conversa acorda o plantão ao fazer o pedido; o plantão acompanha de perto o pedido que roda; a resposta pronta acorda a ponte",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/plantao.py",
+  "work/stella/central/trabalho.py"
+ ],
  "ultimas": [
   {
    "t": 1797823591.8234556,
