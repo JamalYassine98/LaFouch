@@ -366,7 +366,7 @@ if S:
     try: PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': '  '}}, 'argus', pensa=ST); vazio = False
     except ValueError: vazio = True
     caso('21 conversa sem texto é recusada', vazio)
-    caso('21 conversando, a ponte olha a cada 3 s; parada, a cada 15 s', PS.espera() == 3 and (PS.CONVERSANDO.__setitem__(0, 0) or PS.espera() == 15))
+    caso('21 a ponte dorme até um aviso (sem os 3/15 s)', not hasattr(PS, 'espera') and 'ACORDA.wait()' in open(PS.__file__, encoding='utf-8').read())
     try: V.liga('654324', CX6, log=lambda t: None, abre=lambda c: (_ for _ in ()).throw(SystemExit('sala: 404'))); erro = None
     except SystemExit as e: erro = str(e)
     caso('23 erro ao abrir a sala volta no pedido (como antes)', erro == 'sala: 404')

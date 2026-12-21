@@ -641,5 +641,7 @@ if __name__ == '__main__':
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         try: estudo_da_folha(lambda t: print(t, flush=True))   # a folha: ligada pelo dono (Controles da Stella) ou porque encheu
         except Exception as e: print('o estudo da folha (segue):', e, flush=True)
+        ps_ = sys.modules.get('ponte_stella')
+        if ps_: ps_.ACORDA.set()   # o que acordou o plantão pode ser da ponte também (o estado mudou, a cabeça falou, um controle): ela faz a volta dela
         casa.PLANTAO.wait()   # DORME ATÉ UM AVISO (dono 21/12 18:59 "Precisa ser por lógica"): um pedido na caixa, o aviso do main, um controle do
         # dono, o trabalho da cabeça que disse algo ou acabou, um estudo, o professor ou o Intelecto que acabou (casa.acorda) — no lugar dos 3 s

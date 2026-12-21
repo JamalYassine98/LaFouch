@@ -327,7 +327,7 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
     a(f'<text x="1286" y="{y + 27}" class="s" font-size="10.5" text-anchor="middle">{t}</text>')
 
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('ouve a saída do plantão (21/12): sem batida', 'saiu = religa · 3 quedas = o senhor decide'), 13)
-chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: a fala pelo SINAL · o corpo pela escuta', 'dorme até um AVISO (21/12): pedido, main, controle,', 'a cabeça falou ou acabou · sem batida, sem prazo'), 13, dentro='plantao')
+chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte e o plantão: dormem até um AVISO', 'dorme até um AVISO (21/12): pedido, main, controle,', 'a cabeça falou ou acabou · sem batida, sem prazo'), 13, dentro='plantao')
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13, dentro='corpo')
 chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814', dentro='cabeca')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
@@ -471,7 +471,7 @@ DENTRO = {
         ('da 2ª vez: o Intelecto lê a ficha → as mãos refazem os passos, conferindo cada um', 'ferramentas._maos · vigia.executa', 'feito'),
         ('deu: "Feito", sem subir à cabeça · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
     'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
-        ('a fala chega pelo SINAL → a ponte atende na hora', 'ponte_stella.laco', 'feito'),
+        ('a ponte dorme até um aviso: um pedido novo, a sala do corpo que acabou, a escuta que caiu, o plantão que acordou', 'ponte_stella.laco · ACORDA', 'feito'),
         ('o corpo: a escuta ao vivo ouve as respostas, as ordens e o fim da sala', 'presenca.mjs', 'feito'),
         ('o código novo e os pedidos do Claudinho: quando o GitHub avisa (no lugar de 30 s, 5 min e 1 min)', 'aviso-main.yml → presenca.mjs → plantao', 'feito'),
         ('o plantão dorme até um aviso: um pedido na caixa, um controle seu, a cabeça que falou ou acabou, um estudo ou o Intelecto que acabou', 'casa.acorda · plantao.py', 'feito'),

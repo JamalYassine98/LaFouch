@@ -243,7 +243,9 @@ def _ouve(p, P, log):
             if (o['ouvindo'] is True) != bool(P.get('ouvindo')): log('pedidos: ' + ('a escuta ao vivo ligou — o PC só busca quando ela avisa' if o['ouvindo'] is True else 'a escuta ao vivo caiu — o PC volta a perguntar'))
             P['ouvindo'] = o['ouvindo'] is True
             if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
-        if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
+        if 'erro' in o:   # cada erro uma vez só no registro; e a ponte acorda (o crachá vencido é renovado na volta — sem renovar de tempo em tempo)
+            if o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])
+            ACORDA.set()
         if 'main' in o and o['main'] != AVISO['main']:   # O AVISO DO MAIN (21/12): houve envio ao main — o plantão busca o código e os pedidos agora
             AVISO['main'] = o['main']; casa.acorda()
         if 'ordens' in o and o.get('sala') == MAOS['sala']:   # alguém na sala mandou uma ordem (o Claudinho na mesa): o app do dono lê a sala agora
@@ -251,9 +253,9 @@ def _ouve(p, P, log):
             except Exception as e: log('o sinal das ordens (segue): %s' % str(e)[:120])
         if ('respostas' in o or 'sala_fim' in o) and o.get('sala') == MAOS['sala']:   # o celular respondeu, ou a sala do corpo acabou: quem espera acorda
             with MAOS['cond']:
-                if 'sala_fim' in o: MAOS['fim'] = str(o['sala_fim'])[:120]; log('mãos: a sala %s acabou (%s)' % (o['sala'], MAOS['fim']))
+                if 'sala_fim' in o: MAOS['fim'] = str(o['sala_fim'])[:120]; log('mãos: a sala %s acabou (%s)' % (o['sala'], MAOS['fim'])); ACORDA.set()   # a volta vê se o corpo volta
                 MAOS['v'] += 1; MAOS['cond'].notify_all()
-    P['presente'] = P['ouvindo'] = False
+    P['presente'] = P['ouvindo'] = False; ACORDA.set()   # a escuta caiu (o Node saiu): a volta da ponte a liga de novo
 
 
 def presenca(log, passe_atual, robo='argus', inicia=None):
@@ -500,8 +502,6 @@ def banco_tira(CX, robo, ets, log=print):
 # acontecendo a ponte olha a cada 3 s (por 2 min); parada, a cada 15 s (as leituras da nuvem de teste ficam no grátis).
 # a ponte se carrega de novo a CADA volta (laco): o que precisa durar entre as voltas tem de ser guardado assim. Sem isso (até 10/12) o
 # "conversando" voltava a zero a cada volta e a espera era SEMPRE 15 s — toda resposta ficava ~13 s na fila antes de o PC a pegar.
-CONVERSANDO = globals().get('CONVERSANDO') or [0.0]
-def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
 
 
 # O PC SAI DA CONVERSA POR ORDEM ("um Argus só", parte 3 — dono 10/12 09:24: simular o PC desligado para ver a nuvem atender): por um
@@ -509,7 +509,9 @@ def espera(): return 3 if time.time() < CONVERSANDO[0] else 15
 # caminho de verdade. O trabalho pesado do PC continua. Volta sozinho quando o prazo acaba (o arquivo <caixa>/fora.json).
 def sai_da_conversa(CX, minutos=15):
     ate = time.time() + max(1, min(int(minutos), 120)) * 60
-    json.dump({'ate': ate}, open(os.path.join(CX, 'fora.json'), 'w')); return ate
+    json.dump({'ate': ate}, open(os.path.join(CX, 'fora.json'), 'w'))
+    threading.Timer(max(0, ate - time.time()), ACORDA.set).start()   # na hora que o DONO escolheu, a ponte acorda e o PC volta à conversa
+    return ate
 
 
 def fora(CX):
@@ -554,7 +556,6 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if not texto.strip(): raise ValueError('conversa sem texto')
     if robo != 'argus': raise ValueError('só o Argus conversa por enquanto')   # a regra da NUVEM e o app já só deixam o Argus
     casa.fuso(str(d.get('fuso') or ''))   # o fuso do celular do dono (12/12): o que esta máquina mostrar daqui em diante sai na hora dele
-    CONVERSANDO[0] = time.time() + 120
     import dono; dono.falou(CX, 'chat' if lugar == 'sala' else 'mesa')   # o dono está trabalhando (o estudo sozinho espera)
     import trabalho
     junto = (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % foto) if foto else ''   # a foto, para a sessão que trabalha no PC
@@ -1050,7 +1051,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
 
 
 def laco(CX, ff, log=print):
-    """roda para sempre (thread do plantão): a cada 15 s olha os pedidos de voz de cada robô com voz. Cada linha também vai para
+    """roda para sempre (thread do plantão): a cada AVISO (sem relógio) faz a volta — a conversa, a Central, a presença, os pedidos. Cada linha também vai para
     caixa/ponte.log (as sessões que chegam ao PC leem o que aconteceu; o arquivo fica curto: só as últimas 200 linhas)"""
     base = log
     def log(t):
@@ -1067,7 +1068,9 @@ def laco(CX, ff, log=print):
     try: retoma_curso(CX, ff, log)   # o que este PC pegou e não terminou antes de religar
     except Exception as e: log('pedidos em curso (segue): %s' % str(e)[:200])
     while True:
-        ciclo(CX, ff, log); ACORDA.wait(espera()); ACORDA.clear()   # a volta seguinte: no prazo de sempre (os afazeres do PC) ou JÁ, se a escuta avisou
+        ACORDA.clear(); ciclo(CX, ff, log)
+        ACORDA.wait()   # DORME ATÉ UM AVISO (dono 21/12 18:59 "Precisa ser por lógica"; 19:57 "pode continuar"): a escuta (um pedido novo, a sala do
+        # corpo que acabou, a escuta que caiu ou foi recusada — o crachá renova), o plantão (o estado mudou, a cabeça falou, um controle) — sem os 3/15 s
 
 
 def olhos_atende(log=print):

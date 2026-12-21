@@ -138,8 +138,7 @@ v(4 * 60 < ate - time.time() <= 5 * 60, 'o prazo é o que o dono disse (5 min); 
 json.dump({'ate': time.time() - 1}, open(os.path.join(CXp, 'fora.json'), 'w'))
 v(ponte_stella.fora(CXp) is False and ponte_stella.fora(tempfile.mkdtemp()) is False, 'acabou o prazo: o PC volta sozinho (sem arquivo = nunca saiu)')
 v(vigia.NUVEM_ORDEM.match('Argus, a nuvem está ligada?') is None and vigia.NUVEM_ORDEM.match('argus passa pra nuvem'), 'pergunta sobre a nuvem continua conversa')
-ponte_stella.CONVERSANDO[0] = time.time() + 100
-v(ponte_stella.espera() == 3, 'conversando, a ponte olha a cada 3 s (não 15)')
+v(not hasattr(ponte_stella, 'espera') and not hasattr(ponte_stella, 'CONVERSANDO'), 'a ponte não olha de tempo em tempo: dorme até um aviso (21/12)')
 v('ponte_stella' not in vigia.quem_sou().split('disco')[-1] or 'Todo o meu código' in vigia.quem_sou(), 'a ponte em uso não é denunciada como velha')
 # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59): o dono ensina a resposta pronta; a conversa pergunta à memória antes de pensar
 A.PASTA = os.path.join(tempfile.mkdtemp(), 'aprendizado'); CXm = os.path.dirname(A.PASTA) if False else tempfile.mkdtemp(); A2 = vigia._aprende(CXm)
