@@ -227,7 +227,7 @@
 - **as ferramentas da Stella no padrão (a reestruturação)** — esboço pronto — esperando o dono (work/esbocos/stella-ferramentas/ESBOCO.md)
 - **atualiza-ao-vivo** — implementar — 1º da ordem (dono 26/11 12:28)
 - **b4-testlab-nuvem** — APROVADO 02/12 13:22 — implementar depois da central da Stella
-- **balao-pensando** — APROVADO 21/12 00:56 + ajustes 01:12 — app v762 no Teste, o PC no main (61324df44, religou 01:16 sem erro) e a regra de teste publicada; falta o celular do dono (na mesa)
+- **balao-pensando** — v762 + PC no Teste (aprovado 21/12) · NOVO esboço pronto — esperando o dono (02:00): o balão de quem entra por vontade (tela 7; só uma linha da ponte, o app não muda) · falta o celular do dono
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **bateria-argus-novo** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A BATERIA NO ARGUS NOVO'); depende da elaboração do Argus
 - **bibliotecaria-da-stella** — APROVADO e NO AR (19/12) — a bibliotecária + a montagem de palavras; falta: trazer por detalhe e o juiz dentro do Intelecto maior

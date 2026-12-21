@@ -1,2 +1,2 @@
-APROVADO 21/12 00:56 + ajustes 01:12 — app v762 no Teste, o PC no main (61324df44, religou 01:16 sem erro) e a regra de teste publicada; falta o celular do dono (na mesa)
+v762 + PC no Teste (aprovado 21/12) · NOVO esboço pronto — esperando o dono (02:00): o balão de quem entra por vontade (tela 7; só uma linha da ponte, o app não muda) · falta o celular do dono
 
