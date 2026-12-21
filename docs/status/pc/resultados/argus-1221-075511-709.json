@@ -17,6 +17,8 @@
  "motores": {
   "argus-1221-075511-709": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "motivo": "o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)",
+ "fim": "2026-12-21 08:15:35"
 }
