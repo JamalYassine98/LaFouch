@@ -843,7 +843,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - O que é: o vigia é só o CORPO — as mãos e os olhos dele no app do dono (aparelho.na_mesa: a fila das mãos, a tela, o vídeo). Ele não conversa:
   toda fala vai pelo chat (ponte_stella._conversa → vigia.atende), com a mesa aberta ou fechada. O exercício roda pelo chat (os aparelhos são do PC).
   A ata saiu (ninguém a lia: o app não mostra mais "Reuniões anteriores"). A nuvem não liga mais nada pela sala (functions/stellamesa.js: só o
-  escritório) — o corpo é só do PC: na nuvem ficaria ligado o tempo todo com o app aberto. Saíram também o ouvido dos olhos na mesa
+  escritório) — e o escritório, ao acordar, liga o corpo junto (lugar.no_escritorio → sala_do_dono → vigia.liga; dono 17:20: "Me refiro a nuvem"): os dois dormem juntos, o corpo não deixa a máquina ligada mais tempo. Saíram também o ouvido dos olhos na mesa
   (ponte_stella.ouvido/olhos_na_mesa: a regra de nomes para os olhos), o chama_olho da mesa, a marca da nuvem na presença do PC e o
   SalaNuvem.chegou. Backup antes: os ramos backup-2026-12-21-antes-mesa (main) e backup-2026-12-21-antes-mesa-app (o app).
 

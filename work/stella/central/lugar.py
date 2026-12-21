@@ -4,7 +4,9 @@
 #   · presença ao vivo: presenca/<robô>/pc = {on, desde} (B2 da COFRE; o PC grava com "ao desconectar")
 #   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
 #   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; o escritório soma o que a máquina gastou ao terminar
-# O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) é só do PC (21/12: na nuvem ele ficaria ligado o tempo todo com o app aberto).
+# O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) vai junto com ele (dono 21/12 17:19–17:20: "quando o robô liga, ele liga o
+# vigia junto? Já que é parte dele" · "Me refiro a nuvem"): o escritório da nuvem, ao acordar, liga o vigia na sala do dono (sala_do_dono) e
+# os dois dormem juntos — o corpo não deixa a máquina ligada nem um minuto a mais.
 import os, sys, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
 ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
@@ -105,6 +107,18 @@ def escritorio_volta(robo, log=print):
     return veio
 
 
+def sala_do_dono(robo, tok):
+    """a sala que o app do dono abriu por último (o código do último pedido sala_entra para o robô — o mesmo que a porta da mesa lê:
+    functions/mesa.js) → o código, ou '' (nenhuma)."""
+    import ponte_stella as P
+    q = {'structuredQuery': {'from': [{'collectionId': 'stellaPedidos'}], 'where': {'compositeFilter': {'op': 'AND', 'filters': [
+        {'fieldFilter': {'field': {'fieldPath': 'para'}, 'op': 'EQUAL', 'value': {'stringValue': robo}}},
+        {'fieldFilter': {'field': {'fieldPath': 'acao'}, 'op': 'EQUAL', 'value': {'stringValue': 'sala_entra'}}}]}}}}
+    L = [{k: P._v(x) for k, x in d['document'].get('fields', {}).items()} for d in P._http('POST', P.FS + ':runQuery', q, tok) if 'document' in d]
+    L = [f for f in L if str((f.get('dados') or {}).get('codigo', '')).isdigit()]
+    return str(max(L, key=lambda f: str(f.get('quando') or ''))['dados']['codigo']) if L else ''
+
+
 def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     """UM ARGUS SÓ (dono 07/12 05:04–05:07): com o PC desligado, a conversa do escritório (pedido 'conversa', lugar sala|mesa) é
     atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → vigia.atende: as lições, os casos, a memória única).
@@ -121,6 +135,12 @@ def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
         try: sys.path.insert(0, casa.robo('argus', 'motor')); import casos; casos.ronda(cotas._CADERNO[0], log=log)
         except Exception as e: log('gravador (os casos, segue): %s' % str(e)[:200])
     erros()   # ao acordar (um relatório novo acorda o escritório: functions/index.js stellaRelatorio)
+    if robo in casa.CORPOS:   # O CORPO JUNTO: o vigia na sala do dono, enquanto o escritório está acordado (sai com a máquina)
+        try:
+            cod = sala_do_dono(robo, passe(robo))
+            if cod: import vigia; vigia.liga(cod, TRAB, log=log, tok=lambda r: passe(r)); log('o corpo de %s foi junto: a sala %s' % (robo, cod))
+            else: log('o corpo de %s: o app ainda não abriu sala nenhuma' % robo)
+        except BaseException as e: log('o corpo não veio (segue só a conversa): %s' % str(e)[:200])
     try:
         while time.time() - ultimo < ESPERA_ESCRITORIO or trabalhando(TRAB):
             if (rtdb(robo, 'presenca/%s/pc' % robo) or {}).get('on') and not trabalhando(TRAB): log('o PC voltou: a ponte dele atende o escritório'); break

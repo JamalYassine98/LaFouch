@@ -3,8 +3,8 @@
 // stella-mesa (Cloud Run, 1 vCPU / 2 GiB) com [robô, 'escritorio']: o MESMO atendimento do PC (lugar.no_escritorio → vigia.atende). Um
 // trabalho de escritório por robô: a marca escritorio-<robô> vale JANELA depois da última conversa (o trabalho espera mais que isso antes
 // de sair, e quem pega o pedido primeiro — PC ou nuvem — atende: ponte_stella.pega, de uma vez).
-// A SALA NÃO LIGA MAIS A NUVEM (dono 21/12 16:50, work/esbocos/vigia): o sala_entra é o corpo do Argus no app, que é só do PC — na nuvem
-// ele ficaria ligado o tempo todo com o app aberto.
+// A SALA NÃO LIGA MAIS A NUVEM (dono 21/12 16:50, work/esbocos/vigia): o sala_entra é o corpo do Argus no app; na nuvem ele vai junto com o
+// escritório quando ele acorda (lugar.no_escritorio), sem ligar máquina só para ele.
 // TRAVA DAS COTAS (dono 06/12 00:12): antes de ligar, pergunta ao livro único (stellaCotas/<AAAA-MM>) se cabe no grátis.
 'use strict';
 

@@ -1,6 +1,6 @@
 # O ESCRITÓRIO NA NUVEM — a entrada da máquina stella-mesa (o molde da Stella, central/lugar.py): a função da NUVEM a liga quando o dono
 # conversa com um robô e o PC dele está desligado:  python3 mesa.py <robô> escritorio   (o mesmo atendimento do PC). A sala não liga mais
-# esta máquina (21/12: o corpo do Argus no app é só do PC).
+# esta máquina; o escritório, ao acordar, liga junto o corpo do Argus na sala do dono (21/12: lugar.no_escritorio).
 #
 # O MESMO NASCIMENTO ("um Argus só", parte 2 — dono 10/12 09:28): o corpo da nuvem NASCE DO MAIN, como o do PC. Antes ele só mudava quando
 # alguém montava a imagem à mão (sobe.sh) e os dois corpos quase nunca estavam na mesma versão. Agora, ao nascer, ele baixa do projeto

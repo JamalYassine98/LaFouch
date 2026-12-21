@@ -471,7 +471,7 @@ def ao_dono(frase):
     return 'Senhor, ' + frase[:1].lower() + frase[1:]
 
 
-def vigia(S, CX, log):
+def vigia(S, CX, log, tok=None):
     """O CORPO na sala até ela acabar (ou uma sala nova do dono chegar: aparelho.na_mesa manda a mão velha parar — um corpo só): a batida
     (a ponte sabe que ele está lá) e as MÃOS (a fila que o chat usa para pedir um gesto ou a tela: aparelho.fila → a da sala). Não conversa."""
     if not getattr(S, 'porta', None): log('vigia: esta sala não tem porta para as mãos; o corpo não entra'); return
@@ -487,7 +487,8 @@ def vigia(S, CX, log):
     threading.Thread(target=pulsa, daemon=True).start()
     # O APP SÓ LÊ AS ORDENS QUANDO HÁ ORDEM (dono 21/12, o fluxograma: "o PC acorda o app pelo SINAL, o mesmo do chat, só quando tem um gesto"):
     # cada ordem que as mãos mandam marca o sinal do Argus (ponte_stella.sinal) — o app que espera um pedido o escuta e lê a sala na hora
-    try: import ponte_stella as P_; S.avisa = lambda: P_.sinal({'para': QUEM.lower()}, P_.cracha(QUEM.lower()))
+    # (tok = o crachá de onde o corpo está: o do PC pela ponte; a nuvem passa o dela — lugar.passe)
+    try: import ponte_stella as P_; S.avisa = lambda: P_.sinal({'para': QUEM.lower()}, (tok or P_.cracha)(QUEM.lower()))
     except Exception as e: log('vigia: sem o sinal das ordens (%s) — o app lê quando volta à frente' % str(e)[:120])
     import queue
     CORPO['S'] = S
@@ -510,15 +511,16 @@ def ao_claudinho(texto):
     if S: S.fala('%s, o senhor disse: %s' % (casa.SESSAO, texto))
 
 
-def liga(codigo, CX, log=None, abre=None, roda=None):
-    """liga o corpo numa linha própria (dentro do plantão do PC). Todo erro da linha fica escrito no vigia.log."""
+def liga(codigo, CX, log=None, abre=None, roda=None, tok=None):
+    """liga o corpo numa linha própria (no plantão do PC, ou no escritório da nuvem enquanto ele está acordado — lugar.no_escritorio).
+    Todo erro da linha fica escrito no vigia.log. tok = o crachá de onde o corpo está (vigia)."""
     def registra(t):
         try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
         except Exception: pass
     log, abre = log or registra, abre or abre_sala
     S = abre(codigo)
     def corre():
-        try: S.entra(); (roda or vigia)(S, CX, log)   # ENTRAR ANTES DE LER (06/12 18:16: sem o crachá a linha morria calada)
+        try: S.entra(); roda(S, CX, log) if roda else vigia(S, CX, log, tok=tok)   # ENTRAR ANTES DE LER (06/12 18:16: sem o crachá a linha morria calada)
         except BaseException as e:
             log('vigia: parou com erro: %s: %s' % (type(e).__name__, str(e)[:300])); raise
     th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th

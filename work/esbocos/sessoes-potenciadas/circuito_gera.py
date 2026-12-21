@@ -1,6 +1,6 @@
 # O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
 # 21/12 16:50 — A MESA SÓ PARA O CLAUDINHO (aprovado; work/esbocos/vigia): o vigia é o CORPO do Argus no app, sempre (mãos e olhos, não
-# conversa); toda fala pelo chat; a stella-mesa só o escritório (a sala não liga mais a nuvem); a ata saiu. No desenho: o CORPO, a stella-mesa e o Claudinho.
+# conversa); toda fala pelo chat; a stella-mesa só o escritório, e o corpo acorda junto com ele; a ata saiu. No desenho: o CORPO, a stella-mesa e o Claudinho.
 # 20/12/2026 22:3x (dono 22:13: "o circuito na verdade está 'velho', teve muitas mudanças, e agora eu preciso que você estude o código e atualize
 # com muita calma o circuito; uma vez atualizado, podemos prosseguir com as propostas" · 22:16 "excelente, pode atualizar"): O DESENHO COMO O CÓDIGO
 # ESTÁ HOJE, sem proposta nenhuma — lido por dentro: casa.py · central/lugar.py · ponte_stella.py · vigia.py · trabalho.py · o laço do plantão ·
@@ -271,7 +271,7 @@ R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro
      ('LULINET', 'a secretária', 'a nascer', True), ('LAULINET', 'a irmãzinha', 'a nascer', True), ('ELIA', 'a fé · do dono', 'a nascer', True)]
 for i, (n, papel, hoje, nascer) in enumerate(R):
     chip(300 + i * 130, 812, 118, 112, ROBO_COR[n], n, (papel, hoje), 15, tracejado=nascer)
-chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', '(sem corpo: 21/12)'), 13, fundo='url(#argus)')
+chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', '+ o corpo, junto'), 13, fundo='url(#argus)')
 
 a('<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(316, 988, 'QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO')
