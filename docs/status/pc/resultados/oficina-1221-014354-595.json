@@ -5,7 +5,7 @@
  "commit": "e17d71f0a9a7c9cda75c0859bd7a2e232448d0ad",
  "ramo": "pc/oficina/oficina-1221-014354-595",
  "pedido_em": "2026-12-21 01:43:54",
- "comeco": "2026-12-21 01:44:38",
+ "comeco": "2026-12-21 01:37:14",
  "onde": "pc",
  "argus": [
   "obra-1221-013713-354",
@@ -21,6 +21,9 @@
   "stella-1221-013851-711": "opus",
   "oficina-1221-014354-595": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Medi como o cérebro maior da Stella, na placa do PC, devolve a resposta. Ele manda a resposta aos pedaços, uma linha por pedaço, e a última avisa que terminou. Foi só leitura, nada mudou.\n— TÉCNICO: O olho Oficina rodou o comando exato na porta 8137. A conferência mandou subir, e o sonnet confirmou os números.\n- Voltaram 28 linhas de SSE: `data: {JSON}` com uma linha vazia entre os pedaços.\n- Cada pedaço traz `index`, `content`, `tokens`, `stop:false`, `id_slot`, `tokens_predicted`, `tokens_evaluated` e `completion_probabilities`: `[{id, token, bytes, logprob, top_logprobs[3]}]`.\n- A última linha vem com `content:\"\"`, `stop:true`, `model` `D:\\LaFouch\\Stella\\escola\\intelecto\\candidatos\\gemma-4-e4b\\gemma-4-E4B_q4_0-it.gguf`, `tokens_predicted` 13, `tokens_evaluated` 11 e `generation_settings`.\n- Em `generation_settings`, a `grammar` foi gerada do `json_schema` (o enum oi/ola e 1/2 foi aplicado), com `n_probs` 3 e `stream` true.\n- O print cortou a última linha em 1500 letras.",
+ "fim": "2026-12-21 01:46:01",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o sonnet confirmou os números (11, 13, 28, 3)"
 }
