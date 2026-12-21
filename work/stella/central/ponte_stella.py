@@ -103,7 +103,8 @@ def pega(doc, tok):
 
 def andamento(doc, texto, tok, campo='andamento'):
     """o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando) — só enquanto 'recebido' (a regra da nuvem); o app
-    mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22), até 2000 letras."""
+    mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22), até 2000 letras.
+    campo='quem' = QUEM RESPONDE, dito pela leitura (dono 21/12), os nomes separados por vírgula: o balão "pensando…" do app é deles."""
     w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:2000 if campo == 'escrevendo' else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
     sinal(doc, tok)
@@ -655,8 +656,15 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if de_ != 'dono': log('conversa SEM o carimbo de dono (de=%s): atendida como cliente — só a memória, sem mãos nem cabeça' % str(doc.get('de'))[:20])
     comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
     minha = doc['_junta']
-    def junta(q):   # a leitura disse quem responde (q): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
+    def junta(q, tambem=()):   # a leitura disse quem responde (q) e a quem mais o dono falou (tambem): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
         nonlocal texto
+        # O BALÃO DO APP É DE QUEM PENSA (dono 21/12 00:56, work/esbocos/balao-pensando: "só mostra o robô correto na hora que vai responder"): o
+        # app pôs o "pensando…" em quem estava falando (`com`); a leitura disse OUTRO, ou MAIS DE UM ("Stella e Argus, …" — 01:09: "Cadê os
+        # balões?") = o pedido conta já quem vai responder, o primeiro na frente (o campo `quem`, pelo canal do passo): um balão para cada um
+        vao = [q] + [v for v in tambem if v != q]
+        if vao != [comeca]:
+            try: andamento(doc, ','.join(vao), tok or cracha(robo), 'quem')
+            except Exception as e: log('quem responde, ao app (segue): %s' % str(e)[:120])
         with _EM_CURSO_TRAVA:
             minha['quem'] = q
             ant = next((a_ for a_ in _ABERTAS if a_ is not minha and not a_['trocada'] and a_['quem'] == q and a_['lugar'] == lugar), None)

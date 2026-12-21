@@ -5,6 +5,12 @@ O dono, 21/12 00:40–00:49: "o balão pensando só mostra o último que respond
 correto na hora que vai responder" · "o robô JÁ SABE quem está sendo falado, mas o balão de pensamento não acompanha corretamente, ALÉM
 DISSO, ele fica criando um balão de pensamento PARA CADA conversa que eu faço, o problema está na lógica do BALÃO" · "esboço".
 
+**Ajustes do dono depois do 1º teste (21/12 01:09–01:12, "sim"):** (1) falou com a Stella e o Argus juntos e viu um balão só ("Cadê os balões?") →
+`quem` leva TODOS os que a leitura disse que vão responder (o primeiro na frente, com vírgula) e o mesmo pedido fica no balão de cada um — app
+v762 · `ponte_stella.junta(q, tambem)` · a regra aceita até 60 letras · tela `telas/6-falou-com-os-dois.jpg`. Quem entra por vontade própria
+continua sem balão (só se decide depois da resposta do primeiro). (2) "é muito estranho ver a Stella trabalhando e ela coloca: o Argus lê o
+pedido" → `trabalho.passo` diz o nome de quem é o pedido, uma vez só (as duas linhas tinham "o Argus" fixo).
+
 ## O que o código faz hoje (lido por inteiro: src/nucleo/chat-unico.js e conversa.js, v760; work/stella/central/ponte_stella.py; a regra da nuvem)
 1. **Um balão por fala.** `chatRobo` cria um balão "pensando…" a cada Enviar, sem olhar se já há um. O PC junta as falas seguidas, mas o balão
    da antiga só sai quando o pedido DELA fecha com `{junto}`.

@@ -14,7 +14,7 @@ AGORA = datetime.datetime.now(datetime.timezone.utc)
 H = lambda s: (AGORA - datetime.timedelta(seconds=s)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
 ANTES = [{'de': 'dono', 'em': H(120), 'texto': 'Stella, bom dia'}, {'de': 'stella', 'em': H(110), 'texto': 'Bom dia, senhor. Estou aqui.'}]   # a última a falar foi a Stella
 FALAS = ['Argus, confere o estoque das armações', 'vê também as lentes', 'e me diz o que falta comprar']
-FOTOS = ['1-tres-falas-seguidas', '2-a-leitura-disse-quem-responde', '3-as-falas-foram-juntadas', '4-o-cartao-fechado', '5-fala-para-outro-enquanto-um-pensa']
+FOTOS = ['1-tres-falas-seguidas', '2-a-leitura-disse-quem-responde', '3-as-falas-foram-juntadas', '4-o-cartao-fechado', '5-fala-para-outro-enquanto-um-pensa', '6-falou-com-os-dois']
 
 
 def roda(nome, patch, pc_diz_quem):
@@ -68,6 +68,13 @@ def roda(nome, patch, pc_diz_quem):
         print('  depois de a Stella responder | pensando:', pg.evaluate("()=>window.__LF.S.chat.filter(m=>m.pensando).map(m=>m.de)"), '| últimas:', pg.evaluate("()=>window.__LF.S.chat.slice(-3).map(m=>m.de+':'+(m.pensando?'…':m.texto.slice(0,20)))"))
         diz(n0, estado='feito', resposta=json.dumps({'texto': 'Conferi, senhor: faltam 4 armações.', 'de': 'argus'})); sinal()
         print('  depois de o Argus responder  | pensando:', pg.evaluate("()=>window.__LF.S.chat.filter(m=>m.pensando).map(m=>m.de)"), '| últimas:', pg.evaluate("()=>window.__LF.S.chat.slice(-3).map(m=>m.de+':'+(m.pensando?'…':m.texto.slice(0,20)))"))
+        # C — o dono fala com os dois de uma vez: a leitura diz quem responde (o Argus) e quem mais (a Stella)
+        pg.evaluate("L=>window.__chatEsboco(L)", ANTES); pg.wait_for_timeout(500); n1 = len(ORDEM)
+        envia('Muito bem! Stella e Argus, parabéns pelo trabalho de hoje')
+        if pc_diz_quem: diz(n1, quem='argus,stella')
+        sinal(); foto(FOTOS[5])                             # 6
+        diz(n1, estado='feito', resposta=json.dumps({'texto': 'Obrigado, senhor.', 'de': 'argus', 'mais': [{'de': 'stella', 'texto': 'Fico feliz, senhor.'}]})); sinal()
+        print('  depois de os dois responderem | pensando:', pg.evaluate("()=>window.__LF.S.chat.filter(m=>m.pensando).map(m=>m.de)"), '| últimas:', pg.evaluate("()=>window.__LF.S.chat.slice(-3).map(m=>m.de+':'+(m.pensando?'…':m.texto.slice(0,20)))"))
         print('erros', ER[:3]); b.close()
     subprocess.run(['fuser', '-k', '8879/tcp'], capture_output=True)
 

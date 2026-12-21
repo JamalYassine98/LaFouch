@@ -1,5 +1,5 @@
 --- a/src/nucleo/chat-unico.js	2026-12-21 00:53:04.184926331 -0300
-+++ b/src/nucleo/chat-unico.js	2026-12-21 00:53:04.220779714 -0300
++++ b/src/nucleo/chat-unico.js	2026-12-21 01:14:20.463643052 -0300
 @@ -145,7 +145,8 @@
      if (!rep) (S.chat || []).forEach(function (m) {
        if (m.fotoNuvem) { m.arquivo = { cam: m.fotoNuvem, tipo: 'imagem', nome: 'imagem.jpg', tam: 0, seg: 0 }; delete m.fotoNuvem; }   // as imagens guardadas antes da entrega única (v751–v756) passam ao formato de agora, uma vez
@@ -10,7 +10,7 @@
      });
      chatDesenha();
    }
-@@ -231,18 +232,34 @@
+@@ -231,18 +232,37 @@
    var CHAT_INDO = {};
    // UMA fala para um robô: a sua mensagem, o "pensando…" dele e a resposta que a ponte do PC grava no pedido (o app lê quando o sinal avisa:
    // chatOuveRobo). O mesmo caminho para todos os robôs; o lugar diz onde ele está (a Mesa da Stella ou o escritório dele).
@@ -18,9 +18,12 @@
 +  // "só mostra o robô correto na hora que vai responder"): o balão guarda os PEDIDOS que ele espera (b.pedidos) e o passo de cada um
 +  // (b.passos); a fala seguinte para quem já pensa entra no MESMO balão. De quem ele é, quem diz é o PC, assim que a leitura decide (o campo
 +  // `quem` do pedido — chatOuveRobo: passa); até lá é de quem estava falando (chatPara). O título e o cartão seguem o balão (conversa.js).
-+  function chatBalao(L, quem) {
++  // FALOU COM MAIS DE UM ("Stella e Argus, …" — dono 21/12 01:09: "Cadê os balões?"): `quem` traz todos os que vão responder, e o mesmo
++  // pedido fica no balão de cada um. id = o pedido que o balão passa a esperar.
++  function chatBalao(L, quem, id) {
 +    var b = L.filter(function (m) { return m.pensando && m.de === quem; }).pop();
 +    if (!b) { b = { de: quem, texto: '', pensando: 1, pedidos: [] }; L.push(b); }
++    if (id && b.pedidos.indexOf(id) < 0) b.pedidos.push(id);
 +    return b;
 +  }
 +  function chatPasso(b, id, pa) {   // o passo que o balão mostra = o do pedido mais antigo dele que tem um · sem pa = este pedido não tem (ou saiu) → mudou?
@@ -51,7 +54,7 @@
      });
    }
    // A ESPERA DE UM PEDIDO AO PC — UMA SÓ, POR LÓGICA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12:
-@@ -288,12 +305,14 @@
+@@ -288,12 +308,14 @@
    document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
    window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); });
    // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app. erro = acabou antes de começar (o texto do aviso).
@@ -69,27 +72,35 @@
      cena(para, 'pensando', ['ouvindo']);
      // ESCREVENDO RAPIDÃO (dono 14/12 13:35: "não faz do jeito que você e outras ias fazem de escrever rapidão"): o pedaço novo chega da
      // nuvem aos saltos (a cada ~0,5 s); aqui ele é DIGITADO letra a letra até alcançar o que já chegou — só o texto do balão muda (.cvEscr)
-@@ -309,15 +328,35 @@
+@@ -309,15 +331,43 @@
        alvo = es; if (!ele.escrevendo) { ele.escrevendo = es.slice(0, 1); chatDesenha(); }
        if (!tic) tic = setInterval(digita, 40);
      };
 -    var fim = function (texto, erro, falas, lingua) {   // falas = as etiquetas das frases no banco: o texto aparece JÁ; a voz chega depois e toca sozinha
-+    var sai = function () {   // este pedido deixa o balão (respondeu, foi juntado, passou a outro) → o balão ainda pensa outra fala?
-       if (tic) { clearInterval(tic); tic = null; }
-+      if (alvo) delete ele.escrevendo;
-+      var k = (ele.pedidos || []).indexOf(id); if (k >= 0) ele.pedidos.splice(k, 1);
-+      chatPasso(ele, id, '');
-+      return (ele.pedidos || []).length > 0;
+-      if (tic) { clearInterval(tic); tic = null; }
++    var sai = function (b, fica) {   // este pedido deixa o balão b (respondeu, foi juntado, passou a outro) → o balão ainda pensa outra fala? · sem mais nada a esperar ele sai da conversa (fica = não: vai virar a resposta)
++      if (b === ele) { if (tic) { clearInterval(tic); tic = null; } if (alvo) delete ele.escrevendo; }
++      var k = (b.pedidos || []).indexOf(id); if (k >= 0) b.pedidos.splice(k, 1);
++      chatPasso(b, id, '');
++      var pensa = (b.pedidos || []).length > 0, n = (S.chat || []).indexOf(b);
++      if (!pensa && !fica && n >= 0) S.chat.splice(n, 1);
++      return pensa;
 +    };
-+    // QUEM RESPONDE É q (o PC disse: `quem` enquanto pensa, `de` na resposta) — um lugar só: este pedido vai ao balão dele; o de antes,
-+    // sem mais nada a esperar, sai
++    // QUEM RESPONDE (o PC disse: `quem` enquanto pensa — um nome, ou vários com vírgula, o primeiro na frente; `de` na resposta) — um lugar
++    // só: este pedido vai ao balão do primeiro (ele) e fica também no de cada um dos outros (tb)
++    var visto = '', tb = [];
 +    var passa = function (q) {
-+      if (CHAT_VOZES.indexOf(q) < 0 || q === para) return;
-+      cena(para, 'parado', []);
-+      var pa = (ele.passos || {})[id], L = S.chat = S.chat || [];
-+      if (!sai() && L.indexOf(ele) >= 0) L.splice(L.indexOf(ele), 1);
-+      ele = chatBalao(L, q); ele.pedidos.push(id); chatPasso(ele, id, pa); alvo = ''; mostra = 0;
-+      para = q; cena = cenaDe(q); cena(para, 'pensando', ['ouvindo']);
++      q = String(q || ''); if (q === visto) return;
++      var Q = q.split(',').filter(function (x, i, A) { return CHAT_VOZES.indexOf(x) >= 0 && A.indexOf(x) === i; }), L = S.chat = S.chat || [];
++      if (!Q.length) return;
++      visto = q; tb.forEach(function (b) { sai(b); });
++      if (Q[0] !== para) {
++        cena(para, 'parado', []);
++        var pa = (ele.passos || {})[id]; sai(ele);
++        ele = chatBalao(L, Q[0], id); chatPasso(ele, id, pa); alvo = ''; mostra = 0;
++        para = Q[0]; cena = cenaDe(para); cena(para, 'pensando', ['ouvindo']);
++      }
++      tb = Q.slice(1).map(function (x) { return chatBalao(L, x, id); });
 +      saveSoon(); chatDesenha();
 +    };
 +    var fim = function (texto, erro, com) {   // com = o que a resposta traz (falas = as etiquetas das frases no banco: o texto aparece JÁ, a voz chega depois e toca sozinha · lingua · arquivo · aula) → a fala da resposta
@@ -101,8 +112,9 @@
 -      if (lingua) ele.lingua = lingua;
 -      saveSoon(); chatDesenha(); if (ele.falas) bfNova(ele);
 +      delete eu.indo; delete eu.pedido;
++      tb.forEach(function (b) { sai(b); }); tb = [];   // quem mais ia responder: a fala de cada um chega com a resposta (r.mais)
 +      var res = ele;
-+      if (sai()) (S.chat = S.chat || []).push(res = { de: para });   // ele ainda pensa outra fala: a resposta desta é uma fala própria e o balão continua
++      if (sai(ele, true)) (S.chat = S.chat || []).push(res = { de: para });   // ele ainda pensa outra fala: a resposta desta é uma fala própria e o balão continua
 +      else { delete ele.pensando; delete ele.passo; delete ele.passos; delete ele.pedidos; }
 +      res.texto = texto; res.em = new Date().toISOString(); if (erro) res.erro = 1;
 +      Object.keys(com || {}).forEach(function (k) { res[k] = com[k]; });
@@ -111,13 +123,13 @@
      };
      if (erro) return fim(erro, true);
      pedidoEspera(id, function (p) {
-@@ -327,15 +366,17 @@
+@@ -327,15 +377,17 @@
        if (est === 'feito') {
          var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
          // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
 -        if (r.junto) { if (tic) clearInterval(tic); delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
 +        // (o balão é de quem pensa: ele continua, com o pedido da última; só sai se não espera mais nada)
-+        if (r.junto) { delete eu.pedido; var k = (S.chat || []).indexOf(ele); if (!sai() && k >= 0) S.chat.splice(k, 1); saveSoon(); chatDesenha(); return; }
++        if (r.junto) { delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
          // o arquivo que ela mandou (o PC subiu: ponte_stella.arquivo_da_fala): {cam, tipo, nome, tam, seg} — o balão o mostra conforme o tipo (conversa.js cvArq)
 -        var qa = r.arquivo; if (qa && /^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.[a-z0-9]{2,5}$/.test(qa.cam || '') && ['imagem', 'video', 'doc'].indexOf(qa.tipo) >= 0) ele.arquivo = { cam: qa.cam, tipo: qa.tipo, nome: String(qa.nome || '').slice(0, 80), tam: +qa.tam || 0, seg: +qa.seg || 0 };
 -        if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) ele.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
@@ -135,7 +147,7 @@
          (Array.isArray(r.mais) ? r.mais : []).filter(function (x) { return x && CHAT_VOZES.indexOf(x.de) >= 0 && x.texto; }).forEach(function (x, i) {
            var m2 = { de: x.de, texto: String(x.texto), em: new Date(agora2 + i + 1).toISOString() };
            if (Array.isArray(x.falas) && x.falas.length) m2.falas = x.falas;   // a voz dele fica no alto-falante do balão (sozinha só toca a de quem respondeu primeiro)
-@@ -345,8 +386,8 @@
+@@ -345,8 +397,8 @@
          return;
        }
        if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);

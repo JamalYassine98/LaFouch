@@ -509,11 +509,12 @@ def passo(pid, olho=''):
     """o passo em que o trabalho do pedido está, em palavras simples, lido do que o Claude Code já escreve (a última ferramenta que o
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
+    eu = 'a Stella' if o == STELLA else 'o Argus'   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
     e = _RODANDO.get(_grupo(pid))
-    if not e: return 'o Argus está começando…' if o == 'ARGUS' else 'a Stella está começando…' if o == STELLA else ('chamando a %s…' % o if o else 'chamando…')
+    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA) else ('chamando a %s…' % o if o else 'chamando…')
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
-    except OSError: return 'o Argus está lendo o pedido…'
+    except OSError: return '%s está lendo o pedido…' % eu
     ult = None
     for l in txt.splitlines():
         try: x = json.loads(l)
@@ -521,7 +522,7 @@ def passo(pid, olho=''):
         m = x.get('message') if isinstance(x, dict) and x.get('type') == 'assistant' else None
         for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
             if isinstance(b, dict) and b.get('type') == 'tool_use': ult = b
-    if not ult: return 'o Argus está lendo o pedido…'
+    if not ult: return '%s está lendo o pedido…' % eu
     nome, i = ult.get('name'), ult.get('input') or {}
     if nome in ('Agent', 'Task'): return 'a %s está trabalhando…' % str(i.get('subagent_type') or o).upper()
     if nome == 'Read': return 'lendo %s…' % os.path.basename(str(i.get('file_path') or ''))

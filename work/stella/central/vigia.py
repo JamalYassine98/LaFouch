@@ -373,7 +373,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
         if Q: q, rp['tambem'], rp['para'] = Q[0], list(Q[1:]), para_   # o que a leitura (lá em cima) disse: quem responde e a quem o dono falou
-        junto = junta(q) if junta else None
+        junto = junta(q, rp['tambem']) if junta else None
         if junto: texto = junto   # esta fala levou a anterior de quem responde: o texto passa a ser o das duas
         if ap and not com_foto:
             if junto:
