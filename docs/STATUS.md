@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar: quem fala vem da porta (o PC lê o carimbo; a mesa exige o login) | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
