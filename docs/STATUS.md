@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 2: o fio da conversa único — estudo dos 4 fios | — |
 
 ## Fila
 
