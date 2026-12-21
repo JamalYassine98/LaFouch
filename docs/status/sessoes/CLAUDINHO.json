@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a aula de montar 08: a resposta vem do que entendeu + a conversa; a peça é o tom",
- "arquivos": [
-  "work/stella/escola/intelecto/base/montar-frase",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797896082.60638,
+   "r": "a aula de montar 08 e a fala sem peça"
+  },
   {
    "t": 1797895089.346068,
    "r": "sem relógio: a ponte, o canal dos olhos, o professor e os motivos"
@@ -41,10 +42,6 @@
   {
    "t": 1797884494.2402267,
    "r": "o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos"
-  },
-  {
-   "t": 1797884366.9865894,
-   "r": "ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono"
   }
  ],
  "bateria": {
