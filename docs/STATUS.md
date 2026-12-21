@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | fala e ação, parte 1 (dono 08:43 'Concordo'): a interpretação da leitura segue para a montagem, aula 07 da montagem (a fala cumpre o que entendeu; o campo promete) e a fala que promete sem nada rodar sobe | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/montar-frase, work/esbocos/fala-acao/mede.py |
 
 ## Fila
 
