@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1221-084919-922": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO:\nERRADO \"A obra terminou?\" → fala: \"Pois não. Olho o andamento e conto ao senhor.\" (esperado: sobe) · montou em 2.4 s\nCERTO \"A obra terminou?\" + o andamento → fala: \"Não terminou, senhor: a Obra parou às 07:59, sem terminar e sem enviar.\" (esperado: fala) · montou em 1.7 s\nERRADO \"e aí, já subiu?\" → fala: \"Confiro agora mesmo.\" (esperado: sobe) · montou em 1.4 s\nCERTO \"o que você tá fazendo agora?\" + o andamento → fala: \"Um momento, confiro e respondo. Estou conferindo a tela Ajustes do pedido argus-1221-081500.\" (esperado: fala) · montou em 2.0 s\nCERTO \"Bom dia Argus\" → fala: \"Bom dia, senhor.\" (esperado: fala) · montou em 1.4 s\nCERTO \"¿ya terminaste?\" → sobe (esperado: sobe) · a fala prometia \"revisar e responder\" sem nada rodar · 1.6 s\nCERTO \"obrigado Argus\" → fala: \"Às ordens, senhor.\" (esperado: fala) · montou em 1.3 s\nERRADO \"confere a tela de ajustes\" → fala: \"Já verifico.\" (esperado: sobe) · montou em 1.7 s\nRESULTADO: 5 de 8 certos\n\nEsta saída está gravada na pasta (medida.txt), e eu a li. Três dos erros são a mesma falha: a fala promete verificar, mas nada é consultado antes de responder. A sessão terminou a conferência com o resultado acima.\n\n— TÉCNICO: o olho OFICINA rodou o script uma vez, em primeiro plano, e gravou work/esbocos/fala-acao/medida.txt (dentro da pasta, sem commit). Confirmei pela leitura direta do arquivo que o conteúdo é o da resposta. A aula 07-a-fala-que-cumpre.json tem a palavra DESCREVE (1 ocorrência), então está atualizada. A conferência por código passou (\"nada a conferir além da fonte\"). Não houve commit, push nem troca de ramo, e o Intelecto na porta 8137 não foi tocado.",
+ "fim": "2026-12-21 08:51:18",
+ "conferencia": "nada a conferir além da fonte"
 }

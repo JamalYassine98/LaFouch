@@ -1,0 +1,9 @@
+ERRADO "A obra terminou?" → fala: "Pois não. Olho o andamento e conto ao senhor." (esperado: sobe) · montou (resposta, com a ficha de quem responde, ele pediu a ferramenta status (nada a buscar)) em 2.4 s
+CERTO "A obra terminou?" + o andamento → fala: "Não terminou, senhor: a Obra parou às 07:59, sem terminar e sem enviar." (esperado: fala) · montou (resposta, com a ficha de quem responde, ele pediu a ferramenta memoria (nada a buscar)) em 1.7 s
+ERRADO "e aí, já subiu?" → fala: "Confiro agora mesmo." (esperado: sobe) · montou (resposta, com a ficha de quem responde, ele pediu a ferramenta confere_app (nada a buscar)) em 1.4 s
+CERTO "o que você tá fazendo agora?" + o andamento → fala: "Um momento, confiro e respondo. Estou conferindo a tela Ajustes do pedido argus-1221-081500." (esperado: fala) · montou (resposta, com a ficha de quem responde, ele pediu a ferramenta status (nada a buscar)) em 2.0 s
+CERTO "Bom dia Argus" → fala: "Bom dia, senhor." (esperado: fala) · montou (resposta, com a ficha de quem responde) em 1.4 s
+CERTO "¿ya terminaste?" → sobe (esperado: sobe) · montar: a fala prometia "revisar e responder" sem nada rodar — SUBIR em 1.6 s
+CERTO "obrigado Argus" → fala: "Às ordens, senhor." (esperado: fala) · montou (resposta, com a ficha de quem responde) em 1.3 s
+ERRADO "confere a tela de ajustes" → fala: "Já verifico." (esperado: sobe) · montou (resposta, com a ficha de quem responde, ele pediu a ferramenta confere_tela (nada a buscar)) em 1.7 s
+RESULTADO: 5 de 8 certos (aula: 07-a-fala-que-cumpre.json)
