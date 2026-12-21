@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a instrução do Argus do PC diz a verdade de hoje sobre o app do Teste (aponta a linha do mapa; sai o 'ramo do papel') — dono 21/12 00:24 'pode' | work/stella/central/trabalho.py |
 
 ## Fila
 
