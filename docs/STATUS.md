@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | fluxograma de hoje com todos os pontos da conversa (fio, mesa × chat, uma ficha, frases prontas, não relê a fala) | — |
 
 ## Fila
 
