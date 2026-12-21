@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a instrução do Argus do PC diz a verdade de hoje sobre o app do Teste (aponta a linha do mapa; sai o 'ramo do papel') — dono 21/12 00:24 'pode'",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797823591.8234556,
+   "r": "a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>"
+  },
   {
    "t": 1797822859.2374957,
    "r": "a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo"
@@ -40,10 +42,6 @@
   {
    "t": 1797813212.5500498,
    "r": "renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono"
-  },
-  {
-   "t": 1797802766.1252725,
-   "r": "o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce"
   }
  ],
  "bateria": {
