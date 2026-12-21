@@ -49,7 +49,7 @@ def main(n=100, log=print):
                 pecas = [' '.join(supergerar._limpas(x)) or x for x in L][:3]
                 mem = '[1] situação: %s\n    respostas: %s' % (esc, ' | '.join(pecas))
                 g, seg2, _n2, _t2 = anota(livro_m, 'CONVERSA:\ncliente: %s\n\nMEMÓRIA:\n%s' % (frase, mem), forma_m, 300)
-                if isinstance(g, dict): maior.update(fala=g.get('fala'), serve=g.get('serve'), tipo='subir' if (g.get('serve') == 'não' or not g.get('pecas')) else ('pergunta' if supergerar._PEDE.search(str(g.get('fala', ''))) else 'resposta'))
+                if isinstance(g, dict): maior.update(fala=g.get('fala'), serve=g.get('serve'), tipo='subir' if (g.get('serve') == 'não' or not str(g.get('fala') or '').strip()) else ('pergunta' if supergerar._PEDE.search(str(g.get('fala', ''))) else 'resposta'))
             out.append({'frase': frase, 'situacao_certa': s, 'menor': menor, 'maior': maior})
             log('%s\n   MENOR (%s, pronta): %s\n   MAIOR (%s, montada): %s' % (frase, menor['diz'], menor['fala'], maior['escolheu'], maior.get('fala') or '(sobe para a escada)'))
     res = {'n': len(out), 'menor_certo': sum(o['menor']['certo'] for o in out), 'maior_certo': sum(o['maior']['certo'] for o in out), 'maior_subiu': sum(o['maior']['sobe'] for o in out), 'linhas': out}
