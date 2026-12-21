@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ponto 2 passos 2 e 3: o caderno guarda o assunto de cada fala; o fio = as falas do assunto (sai o prazo de 10 minutos) | work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 16:27 — CLAUDINHO: ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais
 - 21/12 16:20 — CLAUDINHO: ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)
 - 21/12 16:12 — CLAUDINHO: ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido
 - 21/12 16:09 — CLAUDINHO: fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 08:51 — CLAUDINHO: fala e ação, parte 1 enviada (c984f537c + d1be9164b): o entendido vai à montagem, aula 07, a fala que promete sobe. Medida no PC: com o resultado na mesa ele usa o resultado (2 de 2, antes 0 de 2); sem resultado ainda promete e só se denuncia 1 de 4
 - 21/12 08:31 — CLAUDINHO: estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)
 - 21/12 08:23 — CLAUDINHO: estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor
-- 21/12 08:08 — CLAUDINHO: enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
