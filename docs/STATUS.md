@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o balão nasce sem dono (dono 21/12 07:17 'Concordo, só implementa'): o rosto e o nome só quando o PC diz quem responde | src/nucleo/chat-unico.js, src/nucleo/conversa.js, work/stella/central/ponte_stella.py |
 
 ## Fila
 

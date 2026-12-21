@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o balão nasce sem dono (dono 21/12 07:17 'Concordo, só implementa'): o rosto e o nome só quando o PC diz quem responde",
+ "arquivos": [
+  "src/nucleo/chat-unico.js",
+  "src/nucleo/conversa.js",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797831636.625126,
@@ -45,46 +49,11 @@
   }
  ],
  "bateria": {
-  "C": 718363,
-  "B": 138371,
-  "P": 138371,
-  "R": 276742,
-  "G": 7109367,
-  "E": 29000,
-  "N": 9.5,
-  "F": 9,
-  "passos": 515,
-  "renascer": false,
-  "motivo": null,
-  "tarefas": [
-   3,
-   0,
-   8,
-   10,
-   42,
-   0,
-   7,
-   6,
-   3,
-   20,
-   4,
-   6,
-   43,
-   20,
-   4,
-   13,
-   7,
-   0,
-   0,
-   0,
-   5,
-   0,
-   0,
-   0,
-   29,
-   23,
-   0
-  ],
-  "em": 1797802766.1883686
+  "C": 0,
+  "N": null,
+  "renascer": true,
+  "sem_medida": true,
+  "motivo": "sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio",
+  "em": 1797848281.5325382
  }
 }
