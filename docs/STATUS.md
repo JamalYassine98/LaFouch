@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar a lentidão, mudanças 1 e 2 (dono 21/12 00:11): o Argus só olha a tela quando a fala vai a quem a usa; a frase é lida uma vez só (o veredito usa a leitura da mesa) | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
