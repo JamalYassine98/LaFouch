@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | sem relógio: os olhos falam com a ponte por um canal, sem olhar a pasta | work/stella/cerebro/maos/aparelho.py, work/stella/cerebro/maos/olho.py, work/stella/provas/prova_olhos_corpo.py |
+| CLAUDINHO | sem relógio: o professor sem prazo e os motivos tentam de novo pela causa | work/stella/cerebro/escada.py, work/stella/escola/professor.py, work/stella/cerebro/ciclo.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
