@@ -5,7 +5,7 @@ html,body{margin:0;background:#05080c;color-scheme:dark} body>svg{display:block;
 .silk{fill:#7f8ea3;font-size:12px;letter-spacing:2px;font-weight:600} .h{fill:#f4f1e8;font-weight:700} .t{fill:#c9d3e0;font-size:14px}
 .s{fill:#8fa0b6;font-size:12px} .lbl{font-weight:600}
 .num{font-size:13px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central}
-.toca{cursor:pointer} .toca:hover rect,.toca:focus rect{stroke-width:3.5} .lupa{fill:#9be7f2;font-size:11px;font-weight:700}
+.toca{cursor:pointer;-webkit-tap-highlight-color:rgba(63,208,230,.3)} .toca:hover rect,.toca:focus rect{stroke-width:3.5} .lupa{fill:#9be7f2;font-size:11px;font-weight:700}
 #dentro{position:fixed;inset:0;background:#05080c;display:none;overflow:auto;padding:16px} #dentro.ab{display:block}
 #dentro button{font:600 16px "Segoe UI",Roboto,Arial,sans-serif;color:#9be7f2;background:none;border:0;padding:12px 4px;cursor:pointer}
 .dentro-svg{width:100%;max-width:640px;height:auto;display:block;font-family:"Segoe UI",Roboto,Arial,sans-serif}
@@ -498,7 +498,8 @@ function abre(k) {
   document.getElementById('miolo').innerHTML = D[k]; box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus();
 }
 function fecha() { box.classList.remove('ab'); }
-document.addEventListener('click', function (e) { var g = e.target.closest('[data-dentro]'); if (g) abre(g.dataset.dentro); });
-document.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abre(g.dataset.dentro); } if (e.key === 'Escape') fecha(); });
+// cada caixa com o seu próprio toque (no iPhone, o toque numa parte do desenho não chega ao documento: precisa do ouvinte nela mesma)
+[].forEach.call(document.querySelectorAll('[data-dentro]'), function (g) { g.onclick = function () { abre(g.getAttribute('data-dentro')); }; });
+document.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abre(g.getAttribute('data-dentro')); } if (e.key === 'Escape') fecha(); });
 document.getElementById('volta').onclick = fecha;
 </script></body></html>
