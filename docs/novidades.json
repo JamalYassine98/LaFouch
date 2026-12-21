@@ -1,7 +1,7 @@
 {
- "nome": "5.86.64",
+ "nome": "5.86.65",
  "notas": [
-  "Conversa: a Stella ganha o ícone dela (o globo azul com a cruz) no lugar do S ao lado das falas dela."
+  "Conversa: o balão \"pensando…\" é de quem está pensando — um só por pessoa, mesmo com várias mensagens seguidas, e já mostra quem vai responder antes de a resposta chegar."
  ],
- "build": 760
+ "build": 761
 }
