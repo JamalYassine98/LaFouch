@@ -10,6 +10,9 @@
 # fichas-ferramenta dentro dela, a web, a aula que ela propõe, o arquivo no balão; o pedido dela espera o plantão (de minuto em minuto) e a resposta
 # volta pelas pendentes, sem passar pela junção; (7) as sessões separadas acabaram: de fora, só o Claudinho. Conferido no PC (20/12): a voz segue
 # desligada (VOZ_VERSAO vazio), o Estuda segue pausado (pausa-estuda.json) e a folha não tem registro de ter rodado (sem estudo-da-folha.json).
+# 20/12 23:xx — QUEM FALA VEM DA PORTA (aprovado 22:36, a mesa 22:41; work/esbocos/quem-fala-vem-da-porta): o pedido chega com o carimbo que a nuvem dá
+# pelo LOGIN (de: dono) e o PC o leva até o fim (ponte_stella._conversa → vigia.atende quem=); sem o carimbo de dono só a memória responde — sem
+# ordens, mãos, escada nem cabeça. Na mesa aberta a fala do dono também vai com o login dele (app v759 + a regra da sala). No desenho: o chip O TEXTO.
 # 20/12/2026 (dono: "Lembra do fluxograma da escola? Quero que atualize isso no circuito da Stella, e o que estou propondo agora faça um fluxograma
 # disso e também atualize o circuito dela. Com o circuito feito, você já vai saber como ela funciona, e dali é só você usar o que já existe"):
 # (1) A ESCOLA como está no fluxograma dela (work/esbocos/colheita-fila-de-entrada): a aula do Estuda JÁ vai à folha (cheio); aos 100 ou pelo botão
@@ -345,7 +348,7 @@ trilha(f'M{cx(1) + 170} {YI + 56} V{YI + 84} H{cx(5) + 110} V{YH + 56}', ROXO, t
 chip(cx(0), YA, CW, 56, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
 chip(cx(1), YA, CW, 56, ROXO, 'OUVIDO · entende o que escutou', ('só gente · hoje: o celular ouve',), 13, tracejado=True)
 chip(cx(3), YA, CW, 56, ROXO, 'VISÃO · vê', ('a tela · o movimento: piscou, travou',), 13)
-chip(cx(2), YA, CW, 56, CINZA, 'O TEXTO', ('quem falava · a fala arrastada',), 13, glow=False)
+chip(cx(2), YA, CW, 56, CINZA, 'O TEXTO · o carimbo da porta', ('o login diz quem fala · quem falava',), 13, glow=False)
 chip(cx(0), YB, CW, 56, ROXO, 'A CONVERSA DE MESA (20/12)', ('a leitura diz quem responde',), 13)
 # UM INTELECTO SÓ, O MAIOR (dono 15/12 12:18; os planos, A e B de 07:28): lê toda frase, sempre, em primeiro lugar — a memória nunca fica
 # na frente dele; só interpreta e escolhe da memória, nunca redige. Mora na placa, sempre ligado (16/12). Tracejado: está pela metade — no PC
@@ -391,7 +394,7 @@ silk(54, 1340, 'UM SISTEMA SÓ')
 for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
                         'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'a bibliotecária organiza,', 'guarda e traz (fichas e saber)', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'a escola ensina sem esquecer', '',
                         'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
-                        'A CONVERSA HOJE (20/12)', 'o app só entrega a frase', 'o Intelecto diz para quem é', 'a memória responde primeiro', 'não sabe: sobe à cabeça', '(uma só, para todos)', 'a escada: mãos, tela ao vivo,', 'a mesa aberta e a nuvem', '',
+                        'A CONVERSA HOJE (20/12)', 'o app só entrega a frase', 'o login diz quem fala', 'o Intelecto diz para quem é', 'a memória responde primeiro', 'não sabe: a cabeça (uma só)', 'a escada: mãos, tela ao vivo,', 'a mesa aberta e a nuvem', '',
                         'UM INTELECTO SÓ (19/12)', 'na placa, sabendo quem fala:', 'lê a frase, escolhe a ficha', 'confere contra os fatos', '(a dúvida é dele: um só)', 'e monta com palavras:', 'a informação só da mesa', '',
                         'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
                         'A FOLHA (MONTADA 19/12)', 'o novo espera na folha', 'aos 100 ou o botão: lê', 'a escola prova a regra', 'passou: ela guarda', 'a palavra do dono: na hora')):
