@@ -847,23 +847,29 @@ def motor_livre():
 AULAS = 'aulas'   # <caixa>/aulas/<id do pedido>.json: o rascunho da aula que a Stella preparou e o dono ainda vai ler (os Controles: aprovar)
 
 
-GESTOS_DA_AULA = {'vai': 'tela', 'toca': 'texto', 'foto': None, 'olha': None}   # os gestos que uma aula pode guardar (os do corpo: aparelho.no_comodo)
-
-
 def _passos(P):
-    """os passos da aula, conferidos: só os gestos do corpo, com o alvo (o nome, ou "<frase>" = o que ele disser na hora), no máximo 4 → a lista ou None"""
+    """os passos da aula, conferidos: os gestos que o CORPO sabe (aparelho.GESTOS — com o alvo: o nome, ou "<frase>" = o que ele disser na
+    hora) e as ferramentas da lista (ferramentas.FERRAMENTAS, as que rodam na hora), em ordem — sem gaiola (dono 21/12 18:50) → a lista ou None"""
+    sys.path[:0] = [casa.maos(), casa.cerebro()]; import aparelho; from fonte import ferramentas
     out = []
-    for g in (P if isinstance(P, list) else [])[:4]:
-        if not isinstance(g, dict) or g.get('faz') not in GESTOS_DA_AULA: return None
-        k = GESTOS_DA_AULA[g['faz']]; v = ' '.join(str(g.get(k) or '<frase>').split())[:60] if k else None
-        out.append({'faz': g['faz'], **({k: v} if k else {})})
+    for g in (P if isinstance(P, list) else []):
+        if not isinstance(g, dict): return None
+        if g.get('ferramenta'):
+            n = str(g['ferramenta']).strip().lower()
+            if n not in ferramentas.FERRAMENTAS or ferramentas.da_sessao(n) or n == 'maos': return None
+            out.append({'ferramenta': n}); continue
+        if g.get('faz') not in aparelho.GESTOS: return None
+        k = aparelho.GESTOS[g['faz']]
+        out.append({'faz': g['faz'], **({k: ' '.join(str(g.get(k) or '<frase>').split())[:60]} if k else {})})
     return out or None
 
 
 def _diz_passo(g):   # um passo da aula em palavras (o cartão)
     alvo = g.get('tela') or g.get('texto'); da_frase = alvo == '<frase>'
+    if g.get('ferramenta'): return 'consultar ' + g['ferramenta']
     return {'vai': 'ir à tela que o senhor disser' if da_frase else 'ir a "%s"' % alvo, 'toca': 'tocar no que o senhor disser' if da_frase else 'tocar em "%s"' % alvo,
-            'foto': 'tirar a foto', 'olha': 'olhar a tela'}[g['faz']]
+            'foto': 'tirar a foto', 'olha': 'olhar a tela', 'vem': 'ir à sua tela', 'sai': 'sair da sua tela', 've_dono': 'ver a sua tela',
+            've_video': 'ver o vídeo da sua tela'}.get(g['faz'], g['faz'])
 
 
 def aula_da_fala(txt, pid, CX):

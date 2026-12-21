@@ -214,6 +214,9 @@ def faz(A, o):
 # vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
 
 
+GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 've_video': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
+
+
 def no_comodo(S, o):
     """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê).
     POR LÓGICA (dono 21/12 18:08: "as ordens disparadas POR LÓGICA não por TEMPO"): a ordem espera a resposta do celular acordando só quando a

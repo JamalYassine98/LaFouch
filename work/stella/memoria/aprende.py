@@ -217,12 +217,31 @@ def veredito(robo, texto_do_dono, cita=None):
             # o MESMO veredito ensina a ESCADA — o dono é o conferente de cima do degrau que pensou (o caderno dela, o placar 'escada')
             try: sys.path.insert(0, casa.cerebro()); import escada; escada.anota_dono(c['degrau'], c.get('tipo'), v == 'bom')
             except Exception: pass   # sem o caderno: o resto do veredito vale (nunca para a conversa)
-        if c.get('gaveta') and c.get('consultas'):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
-            A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
-            if f and v == 'bom': f['resolve'] = {'ferramenta': c['consultas'][-1], 'em': (c.get('em') or '')[:10], 'caso': c['id']}; _grava('assuntos.jsonl', A)
-            elif f and v == 'ruim' and r.get('ferramenta') in c['consultas']: f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
+        if c.get('gaveta') and (c.get('consultas') or c.get('acao')):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
+            # — com O COMO FEZ (dono 21/12 18:53, work/esbocos/como-fez): o que ele FEZ (as mãos, em ordem) e não só a consulta que leu
+            A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}; P = como_fez(c)
+            if f and v == 'bom': f['resolve'] = dict({'ferramenta': 'maos', 'passos': P} if P else {'ferramenta': c['consultas'][-1]}, em=(c.get('em') or '')[:10], caso=c['id']); _grava('assuntos.jsonl', A)
+            elif f and v == 'ruim' and r.get('caso') and (r.get('ferramenta') in (c.get('consultas') or []) or r.get('passos')): f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
         return v
     return None
+
+
+def como_fez(c):
+    """O COMO FEZ de um caso (dono 21/12 18:53: a aula ensina o que dizer E o como fazer): o que ele FEZ, em ordem — os gestos do corpo que o
+    caso guardou (a ação: um ou vários) e as consultas que leu antes —, como os passos de uma ficha "resolve com as mãos". O alvo que veio da
+    frase do dono vira "<frase>" (da próxima vez, o alvo é o que ele disser); o que não estava na frase fica o nome. → [passos] ou [] (só leu)."""
+    a = c.get('acao'); G = [g for g in (a if isinstance(a, list) else [a]) if isinstance(g, dict) and g.get('faz')]
+    if not G: return []
+    import unicodedata
+    n = lambda t: ' '.join(''.join(x for x in unicodedata.normalize('NFD', str(t or '').lower()) if unicodedata.category(x) != 'Mn').split())
+    frase = n(c.get('pedido'))
+    P = [{'ferramenta': x} for x in (c.get('consultas') or []) if x != 'maos']
+    for g in G:
+        g = {k: v for k, v in g.items() if k in ('faz', 'tela', 'texto')}
+        for k in ('tela', 'texto'):
+            if g.get(k) and n(g[k]) and n(g[k]) in frase: g[k] = '<frase>'
+        P.append(g)
+    return P
 
 
 def resolve_de(f):

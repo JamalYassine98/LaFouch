@@ -160,32 +160,37 @@ def _foto(r):
 
 
 def _maos(busca, robo, quem=None, passos=None):
-    """passos = O COMO FEZ que a ficha guardou (dono 21/12 18:47 "Sim": a aula aprovada diz "resolve com as mãos" e os gestos, em ordem):
-    o gesto com "<frase>" pega o alvo da frase de agora (a tela, o botão); "foto" = a foto do que o corpo vê, no balão. Sem passos, o de
-    sempre: os alvos que a frase nomeia, em ordem (até 4)."""
+    """passos = O COMO FEZ que a ficha guardou (dono 21/12 18:47–18:53: a aula — a da cabeça ou o "bom" do dono, aprende.como_fez — diz
+    "resolve com as mãos" e o que ele fez, em ordem): qualquer gesto do corpo (aparelho.GESTOS) ou consulta da lista; o alvo "<frase>" é o
+    da frase de agora (a tela, o botão); o que o corpo VIU (a foto, a tela) vai no balão. Sem passos, o de sempre: os alvos que a frase
+    nomeia, em ordem (até 4)."""
     if not quem: return ''
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
     from fonte import caminhos
-    resto = caminhos._n(busca).split(); feitos = []; marca = None
+    resto = caminhos._n(busca).split(); feitos = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
-    if passos:
-        for g in list(passos)[:4]:
+    if passos:   # os passos, um de cada vez, conferidos (vigia.executa: o mesmo dos vários passos — para no primeiro que não deu e conta onde)
+        import vigia; marcas = []
+        def um(g):
             g = dict(g)
-            if g.get('faz') == 'vai' and g.get('tela') in (None, '', '<frase>'):
+            if g.get('ferramenta'): return consulta({'onde': g['ferramenta'], 'busca': busca}, robo)   # uma consulta no meio do caminho (ler antes de fazer)
+            if g.get('faz') == 'vai' and g.get('tela') == '<frase>':
                 t = _tela_da_frase(resto, telas)
-                if not t: feitos.append('não achei na frase qual tela'); break
+                if not t: return 'não achei na frase qual tela'
                 g['tela'] = t['tela']
-            if g.get('faz') == 'toca' and g.get('texto') in (None, '', '<frase>'):
+            if g.get('faz') == 'toca' and g.get('texto') == '<frase>':
                 o = aparelho.pede(quem, {'faz': 'olha'}); g['texto'] = _acha_botao(resto, o.get('textos', []) if isinstance(o, dict) else [])[0]
-                if not g['texto']: feitos.append('não achei na tela o botão que a frase diz'); break
+                if not g['texto']: return 'não achei na tela o botão que a frase diz'
             r = aparelho.pede(quem, g)
-            if g.get('faz') == 'foto':
-                marca = _foto(r)
-                if not marca: feitos.append('não tirei a foto (%s)' % ((r or {}).get('erro') if isinstance(r, dict) else r)); break
-                feitos.append('tirei a foto'); continue
-            r = str(r); feitos.append(r)
-            if not (r.startswith('toquei') or r.startswith('cheguei')): break
-        return ((marca + ' ') if marca else '') + '; '.join(feitos)   # a marca na frente: o corte do tamanho nunca a parte
+            if isinstance(r, dict):   # o que o corpo VIU (a foto, a tela do dono): a imagem vai no balão; o resto é a frase do que fez
+                m = _foto(r if r.get('jpg') else {'jpg': r.get('ultimo')})
+                if r.get('erro') or not (m or r.get('textos')): return 'não deu: %s' % (r.get('erro') or 'nada voltou')
+                if m: marcas.append(m)
+                return 'vi a tela' if g.get('faz') in ('olha', 've_dono', 've_video') else 'tirei a foto'
+            return str(r)
+        fala, deu, F = vigia.executa(passos, um)
+        if not deu: return 'não achei como fazer agora: ' + fala   # não deu: quem decide é a conversa (pede_stella._segue_a_memoria)
+        return ' '.join(marcas[:1] + ['; '.join(str(r) for _, r in F)])   # a marca na frente: o corte do tamanho nunca a parte
     for _ in range(4):   # até 4 gestos numa frase (o mesmo teto dos vários passos)
         o = aparelho.pede(quem, {'faz': 'olha'})
         tx = o.get('textos', []) if isinstance(o, dict) else []

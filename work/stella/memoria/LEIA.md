@@ -878,3 +878,8 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - Parte 2 (dono 18:47 "Sim"; já existia quase tudo: o caso guarda a ação, a ficha aponta a ferramenta, a cabeça propõe a AULA): a AULA pode dizer
   "resolve": "maos" com os "passos" (vai/toca/foto; "<frase>" = o alvo que o dono disser) — aprovada, a ficha guarda {ferramenta: maos, passos} e a
   memória faz sozinha (pede_stella._segue_a_memoria → ferramentas._maos). A foto vai no balão pela mesma entrega da cabeça (arquivo_da_fala).
+- O COMO FEZ NA AULA (dono 18:53 "Aprovado"; work/esbocos/como-fez): o "bom" do dono já levava à ficha a consulta que resolveu (aprende, C);
+  agora leva também o que ele FEZ (aprende.como_fez: a ação do caso, em ordem; o alvo dito vira "<frase>") → {ferramenta: maos, passos}.
+  A aula da cabeça aceita qualquer gesto do corpo (aparelho.GESTOS, um lugar só) e qualquer consulta da lista — sem gaiola. As mãos seguem
+  os passos pelo executor de sempre (vigia.executa); não deu = a conversa decide. Falta: a câmera do olho mostrar o corpo, pelo sinal.
+
