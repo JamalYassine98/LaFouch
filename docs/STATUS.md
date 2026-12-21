@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar (dono 21/12 17:20 'Sim') | work/stella/central/lugar.py |
 
 ## Fila
 
