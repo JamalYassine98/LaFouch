@@ -1,7 +1,7 @@
 {
- "nome": "5.86.65",
+ "nome": "5.86.66",
  "notas": [
-  "Conversa: o balão \"pensando…\" é de quem está pensando — um só por pessoa, mesmo com várias mensagens seguidas, e já mostra quem vai responder antes de a resposta chegar."
+  "Conversa: falou com mais de um (\"Stella e Argus, …\")? Cada um ganha o seu balão \"pensando…\" assim que o PC entende a frase."
  ],
- "build": 761
+ "build": 762
 }
