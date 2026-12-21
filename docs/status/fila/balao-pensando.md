@@ -1,2 +1,2 @@
-esboço pronto — esperando o dono (21/12 01:10): o balão pensando é de quem pensa, um por pessoa; o PC diz quem responde assim que a leitura decide — work/esbocos/balao-pensando
+APROVADO 21/12 00:56 — app v761 no Teste + a regra da nuvem de teste (quem) publicada; a parte do PC (ponte_stella junta) escrita e NÃO enviada (o dono conversava com a Stella: enviar com o PC parado); falta o celular do dono
 
