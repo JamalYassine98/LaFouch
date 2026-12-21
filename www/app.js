@@ -290,7 +290,7 @@
     if (!Object.keys(PED.quem).length && !(typeof tvMesa === 'function' && tvMesa()) && !(typeof saAberta === 'function' && saAberta())) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
     var caiu = function (k) { return function (revogado) { vivoFecha(PED[k]); PED[k] = null; if (revogado) pedidoVivo(); }; };   // o crachá venceu: abre de novo
     // o sinal também traz as ORDENS da sala (a escuta ao vivo do PC vê cada uma, a do Argus e a do Claudinho) — o app lê a sala junto (tvRonda)
-    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') saLePC(); }, caiu('sinal'));   // e o que os olhos fazem (as câmeras da sala)
+    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') { saLePC(); saLe(); } }, caiu('sinal'));   // e a sala dos olhos: o que fazem, a rodada, o vídeo (as câmeras)
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
@@ -3316,9 +3316,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 770;
+  var APP_BUILD = 771;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.74'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.75'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24658,7 +24658,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
     }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
   }
-  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
+  // a cada leitura (ao abrir e a cada sinal do PC): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
   // depois de conferir, o aparelho dele fica aberto enquanto o dono olha, e as mãos tocam ali); a resposta do PC chega; quem parou fecha
   function saVsGarante(r) {
     var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
@@ -24687,9 +24687,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     });
   }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
-  // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
-  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // a escuta do sinal fica aberta com a sala (as câmeras)
-  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
+  // a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
+  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = 1; saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // POR LÓGICA (dono 21/12 18:57 "Pode tirar"): lê ao abrir; depois, a cada sinal do PC (a rodada, o vídeo, os olhos) — a escuta fica aberta com a sala
+  function saDesliga() { if (SA_VIVO.t && !saAberta()) { SA_VIVO.t = 0; saVsFecha(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {

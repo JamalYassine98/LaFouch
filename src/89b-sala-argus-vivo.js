@@ -98,7 +98,7 @@
       return nvApi('PATCH', 'stellaVideoPede/' + id, JSON.stringify({ fields: tvCampos({ id: v.id, oferta: JSON.stringify(pc.localDescription), em: Date.now() }) }));
     }).catch(function () { if (SA_VS[id] === v) saVsFecha(id); });
   }
-  // a cada leitura (2 s): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
+  // a cada leitura (ao abrir e a cada sinal do PC): uma conexão por olho que confere uma tela agora — e pelo olho cuja câmera ampliada está aberta (dono 14/12 10:50:
   // depois de conferir, o aparelho dele fica aberto enquanto o dono olha, e as mãos tocam ali); a resposta do PC chega; quem parou fecha
   function saVsGarante(r) {
     var quem = ((r && !saSelo(r) && r.feitas < r.total && r.olhos) || []).filter(function (o) { return o.tela; }).map(function (o) { return (SA_NOMES[o.n - 1] || [])[0]; }).filter(Boolean);
@@ -127,9 +127,9 @@
     });
   }
   function saUrl(caminho) { var f = SA_VIVO.fotos[caminho]; return f && f.url || ''; }
-  // ler a cada 2 s só com a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
-  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = setInterval(saLe, 2000); saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // a escuta do sinal fica aberta com a sala (as câmeras)
-  function saDesliga() { if (SA_VIVO.t && !saAberta()) { clearInterval(SA_VIVO.t); SA_VIVO.t = 0; saVsFecha(); } }
+  // a sala aberta (AO_ABRIR liga, AO_SAIR desliga quando sai das três telas da sala)
+  function saLiga() { if (!SA_VIVO.t) { SA_VIVO.t = 1; saLe(); saLePC(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }   // POR LÓGICA (dono 21/12 18:57 "Pode tirar"): lê ao abrir; depois, a cada sinal do PC (a rodada, o vídeo, os olhos) — a escuta fica aberta com a sala
+  function saDesliga() { if (SA_VIVO.t && !saAberta()) { SA_VIVO.t = 0; saVsFecha(); if (typeof pedidoVivo === 'function') pedidoVivo(); } }
   ['argus', 'argcam', 'argfotos', 'argpend'].forEach(function (v) { AO_ABRIR[v] = saLiga; AO_SAIR[v] = function () { setTimeout(saDesliga, 0); }; });
   // o que a sala diz quando não há rodada para mostrar (sempre a verdade)
   function saSemRodada() {

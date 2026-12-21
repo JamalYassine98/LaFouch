@@ -1,8 +1,7 @@
 {
- "nome": "5.86.74",
+ "nome": "5.86.75",
  "notas": [
-  "Sala do Argus: a câmera do olho que está trabalhando mostra o corpo do Argus fazendo o trabalho.",
-  "As câmeras dos olhos se atualizam quando algo muda no PC — sem perguntar de tempo em tempo."
+  "Sala do Argus: a conferência, o vídeo e as câmeras se atualizam quando o PC avisa — a sala não pergunta mais de 2 em 2 segundos."
  ],
- "build": 770
+ "build": 771
 }

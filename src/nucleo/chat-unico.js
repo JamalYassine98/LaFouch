@@ -245,7 +245,7 @@
     if (!Object.keys(PED.quem).length && !(typeof tvMesa === 'function' && tvMesa()) && !(typeof saAberta === 'function' && saAberta())) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
     var caiu = function (k) { return function (revogado) { vivoFecha(PED[k]); PED[k] = null; if (revogado) pedidoVivo(); }; };   // o crachá venceu: abre de novo
     // o sinal também traz as ORDENS da sala (a escuta ao vivo do PC vê cada uma, a do Argus e a do Claudinho) — o app lê a sala junto (tvRonda)
-    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') saLePC(); }, caiu('sinal'));   // e o que os olhos fazem (as câmeras da sala)
+    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') { saLePC(); saLe(); } }, caiu('sinal'));   // e a sala dos olhos: o que fazem, a rodada, o vídeo (as câmeras)
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
