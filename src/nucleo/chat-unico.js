@@ -5,10 +5,10 @@
   // intelecto é mais que suficiente para entender com quem eu estou falando"): o app só ENTREGA a frase, com quem estava falando na tela
   // (chatDe: é dele o "pensando…") — para quem ela é, quem diz é o Intelecto, no PC, na leitura que ele já faz (work/stella: aprende.
   // pela_mesa); o balão passa a quem responder. O único gesto que escolhe é ARRASTAR uma fala para responder: só o dono dela responde.
-  // A MESA (a Reunião): com ela aberta, o nome de quem está na sala ("Claudinho, …", um olho) manda a mensagem à SALA e ele responde ao
-  // vivo; "<nome>, vem na minha tela" é a porta da mesa (chatPedeTela). Com a mesa FECHADA o nome de um olho não é comando (v756: saiu o
-  // pedido ao olho–PC pelo nome): é conversa, e quem lê a frase chama o olho certo.
-  // As mensagens: as dos robôs moram no aparelho (S.chat); as da sala, na nuvem (TV_MSG) — a conversa mostra as duas, pela hora.
+  // A MESA ABERTA É SÓ PARA O CLAUDINHO ENTRAR (dono 21/12 16:41–16:50, work/esbocos/vigia): toda fala vai ao PC, aberta ou fechada a mesa —
+  // a leitura dele diz quem responde, e com o Claudinho na sala ele está nessa leitura (o PC lhe passa a fala que é dele). Saíram a fala
+  // mandada à sala pelo nome, o "<nome>, vem na minha tela" (chatPedeTela) e "quem falou por último na sala". As mensagens: as dos robôs
+  // moram no aparelho (S.chat); as respostas do Claudinho, na sala (TV_MSG) — a conversa mostra as duas, pela hora.
   var CHAT = null, CHAT_DESDE = Date.now(), CHAT_VIU = {}, CHAT_TELA = null;
   var CHAT_ROBOS = ['argus', 'titan', 'semp', 'elia', 'lulinet', 'laulinet'];
   // QUEM ESTÁ NA MESA DA CONVERSA (a conversa de mesa, parte 1, dono 20/12: "às vezes tô falando com a Stella e o Argus responde"): os seis
@@ -17,41 +17,14 @@
   var CHAT_VOZES = CHAT_ROBOS.concat(['stella']);
   function chatDe(m) { return m && CHAT_VOZES.indexOf(m.de) >= 0 ? m.de : 'stella'; }
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet', stella: 'A Stella' };
-  // OS NOMES QUE CHAMAM UM OLHO VÊM DA LISTA ÚNICA (dono 15/12 03:51: "assim fica tudo em um único lugar"): SA_NOMES (89a-sala-argus.js) —
-  // o nome de dentro e o que se vê chamam o mesmo olho; aqui só o que não é olho: "Claude" (a sala inteira), "Claudinho" (a sessão do Claude, na cadeira dela).
-  // Montado na 1ª vez que se usa (a lista nasce depois deste arquivo).
-  var CHAT_SESSAO = null;
-  function chatSessoes() {
-    if (!CHAT_SESSAO) {
-      CHAT_SESSAO = { claude: '', claudinho: 'CLAUDINHO' };
-      SA_NOMES.forEach(function (x) { var d = chatSemAcento(x[0]); if (!Object.prototype.hasOwnProperty.call(CHAT_SESSAO, d)) CHAT_SESSAO[d] = x[0]; CHAT_SESSAO[chatSemAcento(x[1])] = x[0]; });
-    }
-    return CHAT_SESSAO;
-  }
-  function chatSemAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-  function chatMesa() { return typeof TV === 'object' && TV.estado === 'testando'; }
-  // para quem vai a mensagem → {robos: [...], sessoes: [...]} (sessao '' = a sala inteira, como o "Claude, …"). Só as SESSÕES se chamam pelo
-  // nome ("APP, Esboço, …": os nomes do começo; cada uma responde a sua parte); a conversa com os robôs e a Stella vai a quem estava falando.
-  function chatPara(t) {
-    var n = chatSemAcento(t), virgula = n.indexOf(','), SS = [], N = chatSessoes();
-    var partes = n.split(/\s*(?:,|\be\b|\by\b|&|\/)\s*/);   // "APP, Esboço, …": os nomes seguidos, até a 1ª palavra que não é nome
-    for (var i = 0; i < partes.length; i++) {   // sem vírgula, só o primeiro nome conta ("APP me diz…")
-      var w = (partes[i].match(/^[^a-z]*([a-z]+)/) || [])[1] || '';
-      if (!Object.prototype.hasOwnProperty.call(N, w)) break;
-      if (SS.indexOf(N[w]) < 0) SS.push(N[w]);
-      if (virgula < 0) break;
-    }
-    if (SS.length) return { robos: [], sessoes: SS };
-    // QUEM ESTAVA FALANDO com ele HOJE (a conversa de hoje — o mesmo "Hoje" da lista, cvDia) — inclusive quem ainda está pensando (mandou
-    // outra mensagem em seguida: é com o mesmo); ninguém falou hoje = a Stella (chatDe). É só de quem nasce o "pensando…": o PC lê a frase
-    // uma vez e diz quem responde (a quem o dono fala, o dono do assunto, ou este mesmo)
-    var u = chatFalando();
-    if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
-    return { robos: [chatDe(u)], sessoes: [] };
-  }
+  // A MESA ABERTA, PARA A CONVERSA: o Claudinho está na sala (as respostas dele aparecem aqui)
+  function chatMesa() { return typeof tvMesa === 'function' && tvMesa() && (TV.sessoes || []).indexOf('CLAUDINHO') >= 0; }
+  // para quem vai a mensagem → o robô (quem estava falando HOJE — a conversa de hoje, o mesmo "Hoje" da lista, cvDia — inclusive quem ainda
+  // está pensando; ninguém = a Stella, chatDe). É só de quem nasce o "pensando…": o PC lê a frase uma vez e diz quem responde
+  function chatPara() { return chatDe(chatFalando()); }
   function chatFalando() { return chatLista().filter(function (m) { return m.de && m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }   // (o balão ainda sem dono não é ninguém falando)
   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
-    var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
+    var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG.filter(function (m) { return m.de === 'claude' && m.sessao === 'CLAUDINHO'; }) : []);   // da sala, só o que o Claudinho diz (a fala que o PC lhe passa é a sua, já aqui)
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
@@ -183,48 +156,15 @@
     if (y + b.offsetHeight > innerHeight - 160) y = Math.max(16, q.top - b.offsetHeight - 8);   // perto do pé: a fala vai para cima do ponteiro
     b.style.left = x + 'px'; b.style.top = y + 'px';
   }
-  // r = a fala que o dono arrastou para responder ({de, sessao, em}): a mensagem vai SÓ a quem falou (o robô, ou a sessão), sem precisar
-  // do nome; a citação viaja junto (na sala: responde {sessao, em} — a regra única de quem responde, work/stella/central/quem.py)
+  // r = a fala que o dono arrastou para responder ({de, em}): a mensagem vai SÓ a quem falou, sem precisar do nome; a citação viaja junto.
+  // A fala do Claudinho arrastada vai como conversa (a leitura diz se é para ele: a mesa)
   function chatEnvia(t, cv, r, foto) {
-    var d = r ? (r.de === 'claude' ? { robos: [], sessoes: [r.sessao || ''] } : { robos: [chatDe(r)], sessoes: [] }) : chatPara(t);   // a fala arrastada: só o dono dela responde (a citação vai no pedido: o PC sabe pelo gesto)
-    var agora = new Date().toISOString(), eu = null, cit = r ? { de: r.de, sessao: r.sessao || '', em: r.em } : null;
+    var rb = r && r.de !== 'claude' ? r : null;
+    var para = rb ? chatDe(rb) : chatPara();   // a fala arrastada: só o dono dela responde (a citação vai no pedido: o PC sabe pelo gesto)
     bfAbre();   // o toque de Enviar abre o tocador (o aparelho só toca som depois de um toque)
-    // A MESA SÓ PARA QUEM ESTÁ NELA (dono 15/12 02:43: "Retratos aperta ajustes…" com a mesa que o Traço abriu — o Retratos não estava na
-    // sala e ninguém recebeu): quem está na sala recebe ao vivo; quem não está recebe o pedido no PC, como com a mesa fechada
-    var naSala = chatMesa() && typeof reuNaMesa === 'function' ? reuNaMesa().filter(function (x) { return !x.vem; }).map(function (x) { return x.id; }) : [];
-    var aMesa = chatMesa() ? d.sessoes.filter(function (x) { return !x || naSala.indexOf(x) >= 0; }) : [], fora = d.sessoes.filter(function (x) { return aMesa.indexOf(x) < 0; });
-    if (aMesa.length) {   // as sessões estão na sala: a mensagem vai à mesa (elas respondem ao vivo; cada uma lê o nome dela)
-      var m = eu = { de: 'dono', texto: t, em: agora, indo: 1 }, dd = { de: 'dono', texto: t, em: m.em }; TV_MSG.push(m);
-      if (cit && cit.de === 'claude' && cit.sessao) m.responde = dd.responde = { sessao: cit.sessao, em: cit.em };
-      var cam = foto ? 'salas/' + TV.codigo + '/fotos/dono-' + Date.now() + '.jpg' : '';   // a foto sobe antes; a mensagem leva o endereço
-      (foto ? relConta().then(function (k) { return chatSobe(cam, foto.url, k.tok); }).then(function () { dd.foto = cam; }) : Promise.resolve())
-        .then(function () { return tvFalaDono(TV.codigo, dd); })   // a fala vai com o login do dono (a foto, acima, é do aparelho)
-        .then(function () { delete m.indo; chatDesenha(); }, function (e) {
-          delete m.indo; m.erro = 1; chatDesenha();
-          if (e && e.message === 'sem-login' && typeof lfToast === 'function') lfToast('Entre com o e-mail e a senha do catálogo.', 'erro');   // o mesmo aviso da nuvem (97-nuvem.js)
-        });
-    }
-    if (fora.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = eu || chatPedeTela(fora, t);   // "Esboço, vem na minha tela"
-    else if (fora.length && !aMesa.length) d = { robos: [chatDe(chatFalando())], sessoes: [] };   // o nome de quem NÃO está na sala não é comando (v756): é conversa — quem lê a frase chama o olho certo
-    if (cit && eu && eu !== true && !eu.responde) eu.responde = cit;
-    // A FOTO (esboço 13/12): na conversa, a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
-    if (foto) { var alvo = eu && eu !== true ? eu : null; if (alvo) alvo.foto = chatMini(foto); }
-    d.robos.forEach(function (x) { var e = chatRobo(x, t, eu, cit, foto); eu = eu || e || true; });   // a sua mensagem aparece UMA vez; cada um responde a sua parte
+    if (typeof tvRonda === 'function') tvRonda();   // a sala do corpo ainda vive? (uma leitura: se acabou, abre outra antes de ele precisar das mãos)
+    chatRobo(para, t, rb ? { de: rb.de, sessao: '', em: rb.em } : null, foto);
     chatDesenha();
-  }
-  // A MESA PELO PEDIDO (aprovado 12/12 19:55): o dono chama uma sessão À TELA dele ("Esboço, vem na minha tela", "APP, entra na mesa") →
-  // o aviso do topo, o mesmo do 'puxa': "<quem> · Posso ir até a sua tela? · Pode ›"; o Pode dele abre a mesa com ela (reuChamaNaTela).
-  function chatQuerTela(t) { return /\b(vem|venha|vir|entra|entre|tela|mesa)\b/.test(chatSemAcento(t)); }
-  function chatPedeTela(ses, t) {
-    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString() }, quem = ses.filter(Boolean);
-    L.push(eu);
-    if (!quem.length) { L.push({ de: 'argus', em: eu.em, texto: 'Para qual sessão, senhor? Chame pelo nome: "APP, …", "Esboço, …".' }); saveSoon(); return eu; }
-    var nomes = quem.map(function (x) { return tvOlhoNome(x); }).join(' e '), sis = { de: 'sistema', em: eu.em, texto: 'Você chamou ' + nomes + ' à sua tela · Pode ›' };
-    L.push(sis); saveSoon();
-    lfAvisoTopo(quem.map(tvOlhoNome).join(' e '), 'Posso ir até a sua tela?', function () {
-      reuChamaNaTela(quem); sis.texto = 'Você chamou ' + nomes + ' à sua tela · a mesa abriu às ' + cvHora(new Date().toISOString()); saveSoon(); chatDesenha();
-    }, { rosto: 'img/stella/argus.jpg', verbo: 'Pode ›', fica: true });
-    return eu;
   }
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
   // começa quando o envio acaba — com foto ele leva segundos (a foto sobe antes do pedido), e a conversa aberta de novo nesse meio
@@ -252,16 +192,16 @@
     if (p === (b.passo || '')) return false;
     b.passo = p; return true;
   }
-  function chatRobo(para, t, jaDisse, cit, foto) {   // jaDisse = a sua mensagem já está na conversa (foi à sala); cit = a citação
-    var L = S.chat = (S.chat || []).slice(-96), eu = jaDisse ? {} : { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
-    if (cit && !jaDisse) eu.responde = cit;
-    if (foto && !jaDisse) eu.foto = chatMini(foto);
-    if (!jaDisse) L.push(eu);
+  function chatRobo(para, t, cit, foto) {   // cit = a citação (a fala arrastada); foto = a do chat
+    var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
+    if (cit) eu.responde = cit;
+    if (foto) eu.foto = chatMini(foto);   // a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
+    L.push(eu);
     var conversa = para === 'argus' || para === 'stella', ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
     if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
-    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu, para).then(function (id) {
+    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, cit, meu, para).then(function (id) {
       delete CHAT_INDO[meu];
       if (!id) return chatOuveRobo(ele, eu, meu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu, meu);
@@ -304,7 +244,8 @@
   function pedidoVivo() {   // as escutas abertas enquanto alguém espera; ninguém espera, fecham
     if (!Object.keys(PED.quem).length) { vivoFecha(PED.sinal); vivoFecha(PED.pres); PED.sinal = PED.pres = null; return; }
     var caiu = function (k) { return function (revogado) { vivoFecha(PED[k]); PED[k] = null; if (revogado) pedidoVivo(); }; };   // o crachá venceu: abre de novo
-    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); }, caiu('sinal'));
+    // o sinal também traz as ORDENS das mãos do Argus (vigia.vigia: cada ordem marca o sinal) — o app lê a sala junto (tvRonda)
+    if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); }, caiu('sinal'));
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
@@ -404,7 +345,8 @@
         var r = {}; try { r = JSON.parse((f.resposta || {}).stringValue || '{}'); } catch (e) {}
         // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
         // (o balão é de quem pensa: ele continua, com o pedido da última; só sai se não espera mais nada)
-        if (r.junto) { delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
+        // A FALA ERA SÓ PARA O CLAUDINHO (r.mesa, 21/12): o PC a passou a ele na mesa — o balão sai; ele responde da sala (TV_MSG)
+        if (r.junto || r.mesa) { delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
         entrega(r); fecha();
         return;
       }

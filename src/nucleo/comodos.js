@@ -140,7 +140,10 @@
     var vivos = cmdNaMesa().concat(cmdObras()), mudou = false;
     Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { CMD.por[s].f.remove(); delete CMD.por[s]; mudou = true; } });
     vivos.forEach(function (s) {
-      var c = cmdAbre(s), t = cmdTela(s), ob = cmdObraDe(s), k = ob ? JSON.stringify(ob) : '';
+      // O CÔMODO NASCE NA 1ª ORDEM (21/12: o corpo do Argus fica na sala o tempo todo — uma cópia inteira do app aberta para sempre pesaria no
+      // celular): quem está na mesa ganha o cômodo quando manda a 1ª ordem de tela (cmdPronto); a obra, que é só câmera, ganha já
+      var ob = cmdObraDe(s); if (!CMD.por[s] && !ob) return;
+      var c = cmdAbre(s), t = cmdTela(s), k = ob ? JSON.stringify(ob) : '';
       if (t !== c.tela) { c.tela = t; mudou = true; }
       if (k !== (c.obra || '') && c.w) { c.obra = k; mudou = true; try { c.w.__lfComodo.obra(ob); } catch (e) {} if (ob && ob.estado === 'pronto') cmdChama(s, ob.nome, ''); }
     });

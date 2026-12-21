@@ -3246,7 +3246,6 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 .tvEst{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
 .tvPt{width:8px;height:8px;border-radius:50%;background:var(--mute)}
 .tvEst.on{color:var(--ok)}.tvEst.on .tvPt{background:var(--ok);animation:tvPulso 1.6s var(--lux-in,ease-in-out) infinite}
-.tvEst.fim{color:var(--fg)}.tvEst.fim .tvPt{background:var(--accent-fg)}
 .tvJn .go{width:100%;min-height:44px;margin-top:16px}   /* 32 px até o botão (16 do gap + 16): o aviso curto, que nasce 8 px acima do botão, não encosta no "Vale por" (dono 03/12 21:58) */
 .tvSes{border:0;background:none;color:var(--fg);font:inherit;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}   /* ação em texto, sem caixa (ex.: "Fechar mesa") */
 
@@ -3278,7 +3277,6 @@ html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view
 @media (prefers-reduced-motion:reduce){.tvEst.on .tvPt{animation:none}}
 #canalFaixa.tvBt{pointer-events:auto;cursor:pointer}
 #canalFaixa.tvOn{background:var(--ok);color:var(--bg)}
-#canalFaixa.tvFim{background:var(--accent);color:#fff}
 
 
 /* O CHAT ÚNICO (aprovado 08/12, work/esbocos/chat-todo-lugar) — o desenho das Conversas da Stella (03/12) em TODAS as telas, as mesmas cores.

@@ -1,7 +1,8 @@
 {
- "nome": "5.86.68",
+ "nome": "5.86.70",
  "notas": [
-  "Conversa: quando mais de um responde, a fala de cada um aparece assim que fica pronta — a primeira não espera mais pelas outras."
+  "Mesa: o Argus tem mãos e olhos no seu celular sem precisar abrir a mesa. Toda conversa vai pelo chat, com a mesa aberta ou fechada.",
+  "A faixa de teste agora chama o Claudinho: a mesa aberta é só para ele entrar."
  ],
- "build": 764
+ "build": 766
 }
