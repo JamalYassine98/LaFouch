@@ -295,7 +295,7 @@
 - **pc-montar-apk** — implementado (tools/montar-apk.py) — esperando o pedido do dono para a 1ª montagem; antes: a APP consertar o app.js atrasado
 - **provador-virtual** — conceito pronto (ESBOCO 28/11 23:16) — IDEIAS esboça quando o dono pedir
 - **quais-fichas-servem** — aula 02 medida na escola (265 × 260; duplas 87 de 100) — falta o juiz por ficha; nada na conversa
-- **quem-fala-vem-da-porta** — feito no Teste 20/12 (PC 5566bcf29 · regra d819924a5 · app v759) — falta o teste com o dono no app; parte 3 não aprovada
+- **quem-fala-vem-da-porta** — partes 1, 2, 3 e a mesa feitas em 20/12 (PC 8eb832466 · regra d819924a5 · app v759 no Teste) — falta o teste com o dono no app e a prova da escola com frases de dono
 - **quem-fala** — esboço pronto — esperando o dono (work/esbocos/quem-fala/ESBOCO.md)
 - **reuniao-atas** — IMPLEMENTAR — aprovado pelo dono 07/12 (APP: a tela · ESBOCO: a ata no cérebro da Stella)
 - **reuniao-unica** — implementar — APROVADO 08/12 (uma reunião só + cada olho é uma sessão); ESBOCO monta o montável sobre o chat único, depois a prova no celular na mesa
