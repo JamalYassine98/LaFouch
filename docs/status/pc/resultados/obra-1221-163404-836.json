@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "obra-1221-163404-836",
  "papel": "OBRA",
  "quem": "ARGUS",
- "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
  "ramo": "pc/obra/obra-1221-163404-836",
  "pedido_em": "2026-12-21 16:34:04",
+ "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
  "comeco": "2026-12-21 16:34:52",
- "onde": "pc",
  "argus": [
   "obra-1221-163404-836"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "obra-1221-163404-836": "opus"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Aumentei o texto de baixo do meme e a nova versão vai logo abaixo. As letras de baixo ficaram cerca de um terço maiores e o texto de cima não mudou. O texto de baixo agora ocupa três linhas inteiras: \"ÓCULOS ESCUROS\" / \"E FINGE QUE FOI\" / \"DE PROPÓSITO\". Os acentos estão certos e nada cobre os óculos. Para caber tudo, o olho de óculos subiu um pouco. Abri a imagem nova e conferi. ARQUIVO{work/esbocos/meme/meme-oculos-escuros.png}\n\n— TÉCNICO: o olho OBRA (motor opus) restaurou o gerador e o meme do commit 329c8ad13. Ele trocou as constantes globais de tamanho por uma escala por bloco de texto: 6 em cima e 8 embaixo, com 40 px de margem dos lados. As letras por linha, a altura da linha e o contorno agora saem da escala, e se uma palavra não couber o script avisa e para. O desenho fica centralizado no espaço livre entre os textos. Ele regerou o meme-oculos-escuros.png com o mesmo comando de antes. Eu abri a imagem e confirmei as três linhas de baixo maiores, sem corte e sem sobrepor os óculos. A conferência por código passou. Arquivos: work/esbocos/meme/gera_meme.py e work/esbocos/meme/meme-oculos-escuros.png. Não houve commit nem push, e o app, o site e a nuvem não foram tocados.",
  "fim": "2026-12-21 16:36:22",
- "conferencia": "nada a conferir além da fonte"
+ "conferencia": "nada a conferir além da fonte",
+ "custo_usd": 3.2494638400000007,
+ "tokens": {
+  "input_tokens": 22,
+  "cache_creation_input_tokens": 174168,
+  "cache_read_input_tokens": 768753,
+  "output_tokens": 703,
+  "falas": 11
+ },
+ "voltas": 5,
+ "minutos": 1.4
 }
