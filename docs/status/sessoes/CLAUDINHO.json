@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar a parte 3 de quem-fala-vem-da-porta: o Intelecto fica sabendo quem fala (dono 20/12 23:02: 'pode fazer a parte 3')",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797818818.7858002,
+   "r": "parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)"
+  },
   {
    "t": 1797818203.2977264,
    "r": "quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1797801396.3560796,
    "r": "a regra 20b saiu do CLAUDE.md; a 21 cita a conferência inteligente do Argus"
-  },
-  {
-   "t": 1797801260.433308,
-   "r": "análise: a conferência das telas já existe (olho.py confere, a ferramenta confere_tela, 35 retratos, a câmera do dono); a regra 1b corrigida"
   }
  ],
  "bateria": {
