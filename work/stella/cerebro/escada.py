@@ -209,8 +209,14 @@ _OUVE = globals().get('_OUVE') or _th.local()   # quem quer ver a resposta enqua
 
 def escrevendo(ouve):
     """a conversa diz quem recebe a resposta ENQUANTO o motor escreve (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de
-    uma vez"): ouve(degrau, texto_até_aqui); None = ninguém. Vale para a conversa desta linha de execução."""
+    uma vez"): ouve(degrau, texto_até_aqui); None = ninguém. Vale para a conversa desta linha de execução.
+    O Intelecto maior conta por aqui também, enquanto LÊ (21/12): ouve('para', os nomes a quem a pessoa fala) — intelecto/maior._entende."""
     _OUVE.f = ouve
+
+
+def ouvinte():
+    """quem a conversa desta linha de execução pôs para ouvir (escrevendo, acima); None = ninguém"""
+    return getattr(_OUVE, 'f', None)
 
 
 def _parcial(t):
@@ -241,7 +247,7 @@ def _manda(s, texto, prazo, degrau=None):
     a sessão morre (a próxima pergunta abre outra) e levanta Pula. degrau = conta a resposta enquanto ele escreve (escrevendo)."""
     import queue
     s['p'].stdin.write(json.dumps({'type': 'user', 'message': {'role': 'user', 'content': [{'type': 'text', 'text': texto}]}}) + '\n'); s['p'].stdin.flush()
-    saida, fim, ouve, escrito, contou = [], time.time() + prazo, getattr(_OUVE, 'f', None) if degrau else None, [], ''
+    saida, fim, ouve, escrito, contou = [], time.time() + prazo, ouvinte() if degrau else None, [], ''
     while True:
         try: l = s['linhas'].get(timeout=max(0.1, fim - time.time()))
         except queue.Empty: l = False

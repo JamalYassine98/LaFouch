@@ -52,9 +52,19 @@ def placa():
     except Exception: return '?'
 
 
-def _pede(porta, caminho, corpo=None, prazo=120):
-    r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
-    return json.loads(urllib.request.urlopen(r, timeout=prazo).read())
+def _pede(porta, caminho, corpo=None, prazo=120, ve=None):
+    """ve(o texto até aqui) = alguém quer ver a resposta ENQUANTO ela é escrita (21/12): o pedido vai aos pedaços e volta MONTADO, igual ao de
+    uma vez só — o texto inteiro em 'content' e as forças de todos os pedaços em 'completion_probabilities'."""
+    r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(dict(corpo, stream=True) if ve else corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
+    h = urllib.request.urlopen(r, timeout=prazo)
+    if not ve: return json.loads(h.read())
+    txt, forcas, fim = '', [], {}
+    for l in h:   # um pedaço por linha "data: {…}"; o último traz o resumo (os tempos, quantos pedaços)
+        l = l.decode('utf-8', 'replace').strip()
+        if not l.startswith('data:') or l[5:].strip() == '[DONE]': continue
+        fim = json.loads(l[5:]); txt += fim.get('content') or ''; forcas += fim.get('completion_probabilities') or []
+        ve(txt)
+    return dict(fim, content=txt, **({'completion_probabilities': forcas} if forcas else {}))
 
 
 def vivo(porta=PORTA, prazo=5):
@@ -97,14 +107,14 @@ def usa(porta=PORTA, prazo=120):
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, estado=False):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores)
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, estado=False, ve=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         C = carregados(porta); i = C.get(lora) if lora else None
         L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
             pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
-            r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo)
+            r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
             F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
             if F: mais['_forca'] = F
@@ -284,6 +294,11 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
+def _falou(mesa, nomes):
+    """dos nomes que ele escreveu no "para", os que estão na mesa, na ordem da mesa"""
+    return tuple(p for p in mesa if p in (nomes or []))
+
+
 @functools.lru_cache(maxsize=256)
 def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
@@ -292,7 +307,13 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma f
         P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
     forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
-    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
+    # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
+    # para ouvir (escada.escrevendo: a ponte) fica sabendo quando essa linha FECHA, não quando a ficha inteira volta. Uma vez por leitura.
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []
+    def ve(t):
+        m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
+        if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True, ve=ve if ouve else None)
     lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
@@ -314,7 +335,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
-    if mesa: _ULT['para'] = tuple(p for p in mesa if p in (f.get('para') or []))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
+    if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':

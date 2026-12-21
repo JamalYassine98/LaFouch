@@ -656,15 +656,19 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if de_ != 'dono': log('conversa SEM o carimbo de dono (de=%s): atendida como cliente — só a memória, sem mãos nem cabeça' % str(doc.get('de'))[:20])
     comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
     minha = doc['_junta']
+    dito = [[comeca]]   # quem o app mostra pensando (ele pôs o balão em quem estava falando)
+    def conta(vao):   # quem vai responder, o primeiro na frente — ao pedido, só quando muda o que o app mostra
+        if not vao or list(vao) == dito[0]: return
+        dito[0] = list(vao)
+        try: andamento(doc, ','.join(vao), tok or cracha(robo), 'quem')
+        except Exception as e: log('quem responde, ao app (segue): %s' % str(e)[:120])
     def junta(q, tambem=()):   # a leitura disse quem responde (q) e a quem mais o dono falou (tambem): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
         nonlocal texto
         # O BALÃO DO APP É DE QUEM PENSA (dono 21/12 00:56, work/esbocos/balao-pensando: "só mostra o robô correto na hora que vai responder"): o
         # app pôs o "pensando…" em quem estava falando (`com`); a leitura disse OUTRO, ou MAIS DE UM ("Stella e Argus, …" — 01:09: "Cadê os
-        # balões?") = o pedido conta já quem vai responder, o primeiro na frente (o campo `quem`, pelo canal do passo): um balão para cada um
-        vao = [q] + [v for v in tambem if v != q]
-        if vao != [comeca]:
-            try: andamento(doc, ','.join(vao), tok or cracha(robo), 'quem')
-            except Exception as e: log('quem responde, ao app (segue): %s' % str(e)[:120])
+        # balões?") = o pedido conta já quem vai responder, o primeiro na frente (o campo `quem`, pelo canal do passo): um balão para cada um.
+        # A quem o dono FALA, o Intelecto diz na 2ª linha da leitura: a ponte conta ali mesmo, sem esperar o fim dela (ouve, abaixo: 'para')
+        conta([q] + [v for v in tambem if v != q])
         with _EM_CURSO_TRAVA:
             minha['quem'] = q
             ant = next((a_ for a_ in _ABERTAS if a_ is not minha and not a_['trocada'] and a_['quem'] == q and a_['lugar'] == lugar), None)
@@ -716,6 +720,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
     ult = [0.0]
     def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
+        if degrau == 'para': return conta([p.lower() for p in t])   # a leitura do Intelecto, na linha "para": os nomes da mesa, como a ponte os escreve
         if time.time() - ult[0] < 0.5 or doc['_junta']['trocada']: return   # juntada numa mensagem nova: para de escrever
         ult[0] = time.time()
         try: andamento(doc, t, tok or cracha(robo), 'escrevendo')

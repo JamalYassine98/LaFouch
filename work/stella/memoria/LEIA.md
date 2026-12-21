@@ -778,3 +778,7 @@ com sucesso) e voltou a pasta ao ramo de antes. Travou só em `gh run list` (for
    pedidos já usava) e a ponte fecha a pendente na hora, em vez de na volta de até 15 s.
 O relógio de um minuto (`T.OLHA_SEG`) ficou só para os pedidos que vêm pelo main. **Conferido** com valores inventados (a linha escrita é
 entregue uma vez só) e as provas com as mesmas falhas (`prova_trabalho` 46/46, `prova_plantao` 2 de 159).
+
+### 9.33 · O BALÃO "PENSANDO…" É DE QUEM PENSA (dono 21/12 00:56–01:42; work/esbocos/balao-pensando) — implementado, NÃO testado no celular
+
+A ponte conta ao app QUEM VAI RESPONDER pelo campo `quem` do pedido (`ponte_stella._conversa.conta` — um lugar só; só quando muda o que o app mostra, que é quem estava falando: `com`), o primeiro na frente e os outros a quem o dono falou depois, com vírgula. CEDO: o Intelecto escreve "para" na 2ª linha da ficha e a leitura passou a ser pedida AOS PEDAÇOS quando alguém ouve (`maior._pede(…, ve)` devolve a resposta montada, igual à de uma vez só — o texto e as forças; formato medido no PC em 21/12 01:45: `data: {content, completion_probabilities}` por pedaço, o último com `stop: true`) — `maior._entende` avisa pelo ouvinte que a conversa já punha na escada (`escada.escrevendo` → `escada.ouvinte()`: `ouve('para', nomes)`) quando a linha fecha. Ninguém em especial + o assunto é de outro = só no fim da leitura (`junta`). O passo da cabeça diz o nome de quem é o pedido (`trabalho.passo`: "a Stella está lendo o pedido…").
