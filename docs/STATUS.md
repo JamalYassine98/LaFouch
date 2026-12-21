@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | tempo de resposta (dono 21/12 07:34 'Concordo'): a 1ª fala vai ao app assim que pronta, as outras em sequência + medir os segundos parados na memória | src/nucleo/chat-unico.js, work/stella/central/ponte_stella.py, firestore.rules |
 
 ## Fila
 
