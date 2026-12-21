@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797813212.5500498,
+   "r": "renasceu; enviou os dois commits de 20/12 (main 407c54430 · app v758 7a8dfc025) e acionou o publicar-app da v758 no Teste — nada testado no celular do dono"
+  },
+  {
    "t": 1797802766.1252725,
    "r": "o cartão da memória viva (FENIX-TRACO.md, 'COMECE POR AQUI') em dia; a sessão renasce"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797800876.403999,
    "r": "uma sessão só: o status sem recados nem trava (224 → 191 linhas), TRACO → CLAUDINHO, 7 fichas e 101 arquivos de recado guardados em work/obsoletos, CLAUDE.md para uma sessão (cópia de antes guardada). FENIX-TRACO/OFICINA ficaram (os olhos leem)"
-  },
-  {
-   "t": 1797800622.39134,
-   "r": "levantamento exato dos itens 2 e 3 (status e mesa para uma sessão só) — nada mexido, esperando o dono"
   }
  ],
  "bateria": {
