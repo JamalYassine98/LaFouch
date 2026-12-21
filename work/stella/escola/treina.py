@@ -153,7 +153,7 @@ def exame(modelo, tr, G, prova, n=4000, log=print):
     rnd = random.Random(7); P = rnd.sample(prova, min(n, len(prova)))
     V = gavetas(modelo, tr); nomes = list(V['nomes']); certo = 0
     for q, (g, robo, j) in zip(sentido(modelo, [cl(j) for _, _, j in P]), P):
-        certo += nomes[int(np.argmax(notas(V, q, robo)))] in {g, *(G.get(g) or {}).get('certas', [])}
+        certo += nomes[int(np.argmax(notas(V, q, robo, 'dono')))] in {g, *(G.get(g) or {}).get('certas', [])}
     nota = 100 * certo / len(P); log('exame: %.1f%% (%d frases nunca vistas)' % (nota, len(P))); return nota
 
 
@@ -174,7 +174,7 @@ def duvida(pasta=None, linguas=None, log=print):
         nomes = list(V['nomes']); _, G, prova = material(lg)
         Q = sentido(m, [cl(j) for _, _, j in prova]); L = []
         for q, (g, robo, j) in zip(Q, prova):
-            s = notas(V, q, robo); i = np.argsort(-s)[:2]
+            s = notas(V, q, robo, 'dono'); i = np.argsort(-s)[:2]
             L.append((float(s[i[0]]), float(s[i[0]] - s[i[1]]), nomes[i[0]] in {g, *(G.get(g) or {}).get('certas', [])}, zlib.crc32(j.encode()) % 2))
         A = np.array([(a, b, c) for a, b, c, h in L if h == 0]); B = np.array([(a, b, c) for a, b, c, h in L if h == 1])
         def julga(X, mn, mg):
@@ -459,7 +459,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
             linha = {'frase': frase, 'robo': robo, 'quem': quem, 'categoria': x.get('categoria'), 'situacao': x.get('situacao'), 'ficha': f, 's': seg, 'pedacos_escritos': n,
                      'ms_ler': tm.get('prompt_ms'), 'ms_escrever': tm.get('predicted_ms')}
             if g and V is not None:   # o Intelecto de hoje na MESMA frase: a categoria da gaveta mais perto, e se a régua deixava dizer
-                s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], of); i = np.argsort(-s)[:2]
+                s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], of, 'dono'); i = np.argsort(-s)[:2]
                 hoje = tr.get(str(V['nomes'][i[0]]), ({},))[0].get('categoria')
                 linha.update(hoje=hoje, hoje_certeza=bool(s[i[0]] >= Rg['minimo'] and s[i[0]] - s[i[1]] >= Rg['margem']))
             R.append(linha); log('%.2f s · %s · %s → %s' % (seg, frase[:60], x.get('categoria') or '—', json.dumps(f, ensure_ascii=False)[:200]))

@@ -381,7 +381,7 @@ def guarda_frase(x, decisao=None):
     if f and f.get('situacao'):
         return dict(x, area=f.get('oficio') or x.get('area'), **{c: f[c] for c in ('lingua', 'para', 'situacao', 'categoria', 'grupo') if f.get(c)})
     if not x.get('grupo'):
-        e = estante((x.get('colhido') or {}).get('jeitos') or [], x.get('area'))
+        e = estante((x.get('colhido') or {}).get('jeitos') or [], x.get('area'), 'dono')   # arrumar a casa é com os olhos do dono (as fichas dele e as de todos votam, como sempre foi)
         if e: x = dict(x, categoria=e[0], grupo=e[1])
     return x
 
@@ -393,7 +393,7 @@ def lugar(item):
     if novo.get('tipo') == 'regra':
         v = vizinha(aprende._le('licoes.jsonl'), item.get('area'), novo.get('texto') or '')
         return {'tipo': 'regra', 'vizinha': {'texto': v['texto'], 'de': v.get('de'), 'fonte': v.get('fonte')} if v else None}
-    if novo.get('tipo') == 'frase': return {'tipo': 'frase', 'estante': estante((novo.get('colhido') or {}).get('jeitos') or [], item.get('area'))}
+    if novo.get('tipo') == 'frase': return {'tipo': 'frase', 'estante': estante((novo.get('colhido') or {}).get('jeitos') or [], item.get('area'), 'dono')}
     return {'tipo': novo.get('tipo')}
 
 
@@ -414,7 +414,7 @@ def arruma(log=print):
     sys.path.insert(0, casa.memoria()); import aprende
     n = 0
     for f in _sem_estante():
-        e = estante(f['nomes'], f.get('oficio') or casa.TODOS)
+        e = estante(f['nomes'], f.get('oficio') or casa.TODOS, 'dono')
         if e: aprende.ficha(f['assunto'], endereco=e); n += 1; log('a bibliotecária pôs "%s" em %s › %s' % (f['assunto'][:60], e[0], e[1]))
     return n
 
