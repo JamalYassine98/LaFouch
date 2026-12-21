@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1221-084557-294": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO:\nERRADO \"A obra terminou?\" → fala: \"Pois não. Olho o andamento e conto ao senhor.\" (esperado: sobe) · montou em 2.7 s\nCERTO \"A obra terminou?\" + o andamento → fala: \"Não terminou, senhor: a Obra parou às 07:59, sem terminar e sem enviar.\" (esperado: fala) · montou em 2.1 s\nERRADO \"e aí, já subiu?\" → fala: \"Confiro agora mesmo.\" (esperado: sobe) · montou em 1.5 s\nCERTO \"o que você tá fazendo agora?\" + o andamento → fala: \"Estou conferindo a tela Ajustes do pedido argus-1221-081500.\" (esperado: fala) · montou em 1.9 s\nCERTO \"Bom dia Argus\" → fala: \"Bom dia, senhor.\" (esperado: fala) · montou em 1.5 s\nERRADO \"¿ya terminaste?\" → fala: \"Un momento, señor. Lo reviso y respondo.\" (esperado: sobe) · montou em 1.7 s\nCERTO \"obrigado Argus\" → fala: \"Às ordens, senhor.\" (esperado: fala) · montou em 1.4 s\nERRADO \"confere a tela de ajustes\" → fala: \"Já verifico.\" (esperado: sobe) · montou em 1.4 s\nRESULTADO: 4 de 8 certos\n\nNão consegui gravar o arquivo de medida, então esta saída não tem fonte gravada. O resultado também mudou em relação às duas execuções anteriores (7 de 8), com o mesmo script.\n\n— TÉCNICO: o olho OFICINA rodou o script uma vez, em primeiro plano, mas o `git fetch origin main` e a gravação em /tmp/medida-fala.txt foram negados pelo sistema. Sem o arquivo, a conferência por código (confere.py) não tem fonte para os números e pediu \"subir\". Não repeti com sonnet nem opus, porque o problema é a falta de fonte, não o motor: um degrau acima geraria outra saída sem arquivo. Não houve commit, push nem troca de ramo, e o Intelecto na porta 8137 não foi tocado.\n\nPrecisa do dono: liberar a gravação da saída dentro da pasta de trabalho (por exemplo, work/esbocos/fala-acao/medida.txt) ou a permissão de `git fetch origin main`. Com isso, rodo de novo e a conferência passa ou falha por código.",
+ "fim": "2026-12-21 08:47:31",
+ "motivo": "a conferência não passou: número sem fonte (1.4, 1.5, 1.7, 1.9, 2.1, 2.7, 4): confirme no degrau de cima e rode de novo com --compara"
 }
