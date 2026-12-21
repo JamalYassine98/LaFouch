@@ -1,0 +1,22 @@
+{
+ "id": "argus-1221-162840-443",
+ "papel": "ARGUS",
+ "quem": "ARGUS",
+ "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
+ "ramo": "pc/argus/argus-1221-162840-443",
+ "pedido_em": "2026-12-21 16:28:40",
+ "comeco": "2026-12-21 16:29:45",
+ "onde": "pc",
+ "argus": [
+  "argus-1221-162840-443"
+ ],
+ "continua": "874ac8a6-6a99-455a-b86f-d5295bee5352",
+ "sessao": "continua (4 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "muito",
+ "motores": {
+  "argus-1221-162840-443": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
