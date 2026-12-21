@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | um corpo só: o olho usa o corpo do celular (parte 1) | work/stella/cerebro/maos/aparelho.py, work/stella/cerebro/maos/olho.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
