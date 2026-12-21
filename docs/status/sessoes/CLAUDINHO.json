@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar o raciocínio do Intelecto (o formulário inteiro da leitura e da montagem) no mesmo arquivo e função que já guardam uma linha por leitura — dono 20/12 23:53 'Pode fazer'",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797820891.352297,

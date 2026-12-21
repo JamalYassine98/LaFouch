@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | guardar o raciocínio do Intelecto (o formulário inteiro da leitura e da montagem) no mesmo arquivo e função que já guardam uma linha por leitura — dono 20/12 23:53 'Pode fazer' | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
