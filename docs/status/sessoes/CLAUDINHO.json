@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar o balão pensando (aprovado 21/12 00:56): app (laboratório), ponte do PC e a regra da nuvem de teste",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "tools/regras-teste.py",
-  "src/nucleo/chat-unico.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797825939.8665254,
+   "r": "balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)"
+  },
   {
    "t": 1797825330.4321306,
    "r": "esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono"
@@ -42,10 +42,6 @@
   {
    "t": 1797818818.7858002,
    "r": "parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)"
-  },
-  {
-   "t": 1797818203.2977264,
-   "r": "quem fala vem da porta IMPLEMENTADO (partes 1 e 2 + a mesa): o PC lê o carimbo do login e o leva até o fim (5566bcf29); a regra da mesa só aceita 'dono' com o login dele (d819924a5, publicada no Teste); app v759 no Teste (a fala da mesa com o login); circuito atualizado — provas iguais às de antes + 2 novas; NÃO testado no app; parte 3 (o Intelecto saber quem fala) espera o dono"
   }
  ],
  "bateria": {
