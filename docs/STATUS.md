@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 1 (a mesa): estudo — como a mesa fechada (o chat) funciona e o que o botão de abrir a mesa faz | — |
 
 ## Fila
 
