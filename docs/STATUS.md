@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | juntar no mapa único (main) o que só existia na cópia do ramo do app: a linha da câmera de cada olho (16/12) e a nota da v758 — dono 20/12 23:32 | docs/APP-MAPA.md |
 
 ## Fila
 

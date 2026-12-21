@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "juntar no mapa único (main) o que só existia na cópia do ramo do app: a linha da câmera de cada olho (16/12) e a nota da v758 — dono 20/12 23:32",
+ "arquivos": [
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1797820080.9187894,
