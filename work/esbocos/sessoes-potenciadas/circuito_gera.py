@@ -10,6 +10,8 @@
 # fichas-ferramenta dentro dela, a web, a aula que ela propõe, o arquivo no balão; o pedido dela espera o plantão (de minuto em minuto) e a resposta
 # volta pelas pendentes, sem passar pela junção; (7) as sessões separadas acabaram: de fora, só o Claudinho. Conferido no PC (20/12): a voz segue
 # desligada (VOZ_VERSAO vazio), o Estuda segue pausado (pausa-estuda.json) e a folha não tem registro de ter rodado (sem estudo-da-folha.json).
+# 21/12 00:4x — A CABEÇA POR MOTIVO (dono: "sim" · "sim" · "concordo"): o pedido da conversa acorda o plantão na hora, o plantão acompanha de
+# perto o pedido que roda e a resposta pronta acorda a ponte — sai o relógio de um minuto do caminho da conversa. No desenho: o chip A CABEÇA.
 # 21/12 00:1x — A LENTIDÃO, mudanças 1 e 2 (dono: "Implementa 1 e 2"): a frase é lida UMA vez (o veredito usa a leitura da mesa: vigia.atende) e a tela
 # só é olhada quando a fala vai a quem a usa — a mesa aberta não pesa mais na conversa. No desenho: os chips O DONO JULGA e VISÃO.
 # 20/12 23:xx — QUEM FALA VEM DA PORTA (aprovado 22:36, a mesa 22:41; work/esbocos/quem-fala-vem-da-porta): o pedido chega com o carimbo que a nuvem dá
@@ -372,7 +374,7 @@ chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · tr
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo, a mesa aberta e a nuvem',), 14)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela · mesa aberta · nuvem'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'as mãos · conferir a tela'), 13)
-chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'pedido na pasta → o plantão olha a cada minuto → volta ao chat'), 13, fundo='url(#argus)')
+chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)

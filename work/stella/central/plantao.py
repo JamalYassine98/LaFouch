@@ -635,6 +635,12 @@ if __name__ == '__main__':
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
+        # A CABEÇA POR MOTIVO (dono 21/12 00:31: "sim" · "sim" · "concordo"): o pedido que RODA é acompanhado de perto, a cada volta (3 s), e a
+        # resposta que ficou pronta ACORDA a ponte para entregá-la já — antes ela esperava o minuto do relógio para ser notada e a volta da ponte
+        # (até 15 s) para sair. O relógio de um minuto, abaixo, fica só para os pedidos que vêm pelo main (os do Claudinho).
+        if not P.pausado('trabalho') and T.anda(avisa_trabalho):
+            ps_ = sys.modules.get('ponte_stella')
+            if ps_: ps_.ACORDA.set()
         if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o Argus no PC
             ULTIMO_TRABALHO[0] = time.time()
             if not P.pausado('trabalho'):

@@ -766,6 +766,9 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
                 except Exception as e: log('andamento (segue): %s' % str(e)[:120])
             log('conversa → pedido ao olho: %s' % ', '.join(t['id'] for t in T))
+            # O PEDIDO ACORDA O PLANTÃO (dono 21/12 00:32 "concordo": o bilhete entregue na mão): a leitura decidiu que a fala sobe e o pedido
+            # está na pasta — o plantão olha JÁ (os da pasta local, como a mesa já faz no ouvido) em vez de achá-lo no minuto do relógio
+            threading.Thread(target=trabalho.olha, kwargs={'avisa': log, 'so_locais': True}, daemon=True).start()
             return None   # a conversa fica "recebido" e a resposta da sessão chega quando ela terminar (fecha_pendentes).
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:

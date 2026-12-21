@@ -489,19 +489,20 @@ def _confere(pasta, x, d, saida=''):
 def acompanha(chave):
     """o Argus ABERTO entrega cada pedido ASSIM QUE escreve a linha dele (o dono não espera os outros); com todos entregues e a vez
     dele terminada, a entrada fecha e a sessão sai (o _fecha guarda a conversa para a próxima vez continuar)."""
-    e = _RODANDO.get(chave)
-    if not e or _mesa(e['p']): return
+    e = _RODANDO.get(chave); entregou = False   # → True quando entregou a linha de algum pedido nesta olhada
+    if not e or _mesa(e['p']): return False
     saida = _le_saida(e); por = resumos(_falas(saida))
     for x in e['P']:
         if x['id'] in e['feitos'] or x['id'] not in por: continue
         d = _confere(e['pasta'], x, dict(por[x['id']], estado='pronto', fim=_agora()), saida)
-        _conta(e['pasta'], [x], dict(e['info'], id=x['id']), '', {x['id']: d}); e['feitos'].add(x['id']); e['ultimo'] = time.time()
+        _conta(e['pasta'], [x], dict(e['info'], id=x['id']), '', {x['id']: d}); e['feitos'].add(x['id']); e['ultimo'] = time.time(); entregou = True
     ultima = {}
     for l in reversed(saida.splitlines()):   # o último evento inteiro (a linha que ainda está sendo escrita não conta)
         try: ultima = json.loads(l); break
         except ValueError: continue
     if aberto_(e) and all(x['id'] in e['feitos'] for x in e['P']) and isinstance(ultima, dict) and ultima.get('type') == 'result':
         e['proc'].stdin.close()
+    return entregou
 
 
 def passo(pid, olho=''):
@@ -688,12 +689,31 @@ def olha(raiz=None, claude=None, pasta_sessoes=SESSOES, avisa=print, so_locais=F
     with _VOLTA: return _olha(raiz, claude, pasta_sessoes, avisa, so_locais)
 
 
-def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
-    raiz = raiz or casa.raiz(); feitos = []
+def _anda():
+    """O QUE ESTÁ RODANDO: entrega a linha que o Argus já escreveu (acompanha), fecha o que terminou e para o que passou do tempo →
+    (os que fecharam: [(pedido, estado)], entregou alguma resposta?). Só lê o registro da sessão: não busca pedido novo nem fala com o GitHub."""
+    feitos, entregou = [], False
     for pid, e in list(_RODANDO.items()):
-        acompanha(pid)
+        entregou = bool(acompanha(pid)) or entregou
         if e['proc'].poll() is not None: feitos.append((pid, _fecha(pid)))
         elif time.time() - e.get('ultimo', e['t']) > TEMPO_MAX: para(pid, 'passou de %d min sem notícia' % (TEMPO_MAX // 60)); feitos.append((pid, 'parado'))
+    return feitos, entregou
+
+
+def anda(avisa=print):
+    """A OLHADA DE PERTO (dono 21/12 00:31, a cabeça por motivo — "sim"): enquanto há pedido rodando, o plantão o acompanha a cada volta dele
+    (3 s) em vez de uma vez por minuto — a resposta chega no tempo de a cabeça pensar, não no do relógio. Sem nada rodando, não faz nada.
+    → True quando uma resposta ficou pronta nesta olhada (quem chama acorda a ponte para entregá-la já). Nunca levanta erro."""
+    if not _RODANDO: return False
+    try:
+        with _VOLTA: feitos, entregou = _anda()
+        for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
+        return entregou or bool(feitos)
+    except Exception as x: avisa('trabalho (a olhada de perto, segue): %r' % x); return False
+
+
+def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
+    raiz = raiz or casa.raiz(); feitos, _ = _anda()
     try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'), so_locais)
     except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
     grupo = []   # o ARGUS acorda UMA vez com os pedidos que esperam (até 8: os olhos), e reparte entre os olhos dentro da sessão dele

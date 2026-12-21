@@ -758,3 +758,23 @@ O registro da conversa ganhou as marcas `a leitura` e `a tela` nos tempos.
 **Não mexido:** o pedido do "estado de dentro" (1,1 s por leitura; dono: "quero que estude com calma… pode ser coisa delicada") e o livro
 relido a cada pedido (as vagas do servidor). **Conferido** só com o Intelecto de mentira: 1 leitura e 0 olhadas quando a memória responde;
 1 olhada quando vai à escada; 0 quando vai à cabeça; as provas com as mesmas falhas de antes.
+
+### 9.32 · A cabeça por motivo e o que a medida mostrou (21/12 00:4x, CLAUDINHO — implementado, NÃO testado com um pedido de verdade)
+
+**Medido depois das mudanças 1 e 2 (falas de verdade do dono, 00:28–00:34):** 7,0 a 10,1 s por fala (antes 15–25 s): a leitura 4,1–4,4 s,
+a resposta pronta aos 6,4–9,6 s. Uma fala (00:37) levou 17,6 s, com a leitura em 8,3 s — não explicado.
+**O Argus implementou pelo chat** (pedido `argus-1221-002859-849`, com a instrução nova de `trabalho.instrucao`): leu a linha do mapa, foi ao
+laboratório (`git fetch` + `git switch -c`), mudou o ícone da Stella, montou, enviou a v760 (03ada45c7), disparou o `publicar-app` (terminou
+com sucesso) e voltou a pasta ao ramo de antes. Travou só em `gh run list` (fora da lista; o da lista é `gh api …/publicar-app.yml/runs`).
+**O relógio de um minuto** nesses pedidos: 75 s e 48 s parados antes de começar; o fim notado só na volta do minuto.
+
+**As três mudanças** (dono 21/12 00:31–00:32: "sim" · "sim" · "concordo"):
+1. **O pedido acorda o plantão:** `ponte_stella._conversa`, logo depois de `trabalho.pede_local`, chama `trabalho.olha(so_locais=True)` numa
+   linha à parte — o mesmo que o ouvido da mesa já fazia (`volta`). Quem decide que a fala sobe continua sendo a leitura do Intelecto.
+2. **O plantão acompanha de perto o que roda:** `trabalho.anda()` (a parte de `_olha` que acompanha, fecha e para — agora num lugar só,
+   `_anda`, usado pelos dois) roda a cada volta do plantão (3 s) enquanto há pedido rodando; sem nada rodando, não faz nada.
+   `acompanha` passou a dizer se entregou.
+3. **A resposta pronta acorda a ponte:** quando `anda` entrega, o plantão dá o `ponte_stella.ACORDA.set()` (o "acorda" que a escuta de
+   pedidos já usava) e a ponte fecha a pendente na hora, em vez de na volta de até 15 s.
+O relógio de um minuto (`T.OLHA_SEG`) ficou só para os pedidos que vêm pelo main. **Conferido** com valores inventados (a linha escrita é
+entregue uma vez só) e as provas com as mesmas falhas (`prova_trabalho` 46/46, `prova_plantao` 2 de 159).
