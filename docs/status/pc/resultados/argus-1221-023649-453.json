@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1221-023649-453",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "8840945d1b73d85708859aec61c216c56bfc20bf",
  "ramo": "pc/argus/argus-1221-023649-453",
  "pedido_em": "2026-12-21 02:36:49",
+ "commit": "8840945d1b73d85708859aec61c216c56bfc20bf",
  "comeco": "2026-12-21 02:37:48",
- "onde": "pc",
  "argus": [
   "argus-1221-023649-453",
   "stella-1221-023646-316"
@@ -19,9 +20,22 @@
   "argus-1221-023649-453": "sonnet",
   "stella-1221-023646-316": "sonnet"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O arquivo `vigia.py` tem 625 linhas. A primeira função dele se chama `vivo`.\n\n— TÉCNICO: Conferi de novo com `wc -l` (625) e `grep -n -m1 \"^def \"` (`def vivo(codigo):`, linha 16). Nada foi alterado. Não testado em aparelho.",
  "fim": "2026-12-21 02:38:15",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 5.342053480000001,
+ "tokens": {
+  "input_tokens": 28,
+  "cache_creation_input_tokens": 78906,
+  "cache_read_input_tokens": 1344374,
+  "output_tokens": 465,
+  "falas": 12
+ },
+ "voltas": 2,
+ "minutos": 0.4,
+ "gasto_de": [
+  "argus-1221-023649-453",
+  "stella-1221-023646-316"
+ ]
 }

@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "stella-1221-023646-316",
  "papel": "STELLA",
  "quem": "STELLA",
- "commit": "8840945d1b73d85708859aec61c216c56bfc20bf",
  "ramo": "pc/stella/stella-1221-023646-316",
  "pedido_em": "2026-12-21 02:36:46",
+ "commit": "8840945d1b73d85708859aec61c216c56bfc20bf",
  "comeco": "2026-12-21 02:37:48",
- "onde": "pc",
  "argus": [
   "argus-1221-023649-453",
   "stella-1221-023646-316"
@@ -19,9 +20,22 @@
   "argus-1221-023649-453": "sonnet",
   "stella-1221-023646-316": "sonnet"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Senhor, a escola tem 9 matérias hoje. São elas: contexto, espanhol, limites, língua certa, língua real, montar frase, português, situação e vontade.\n\n— TÉCNICO: Conferi com `ls -F` no `work/stella/escola/intelecto/base`: 9 pastas, com os mesmos nomes. Nada foi alterado. Não testado em aparelho.",
  "fim": "2026-12-21 02:38:20",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 5.342053480000001,
+ "tokens": {
+  "input_tokens": 28,
+  "cache_creation_input_tokens": 78906,
+  "cache_read_input_tokens": 1344374,
+  "output_tokens": 465,
+  "falas": 12
+ },
+ "voltas": 2,
+ "minutos": 0.4,
+ "gasto_de": [
+  "argus-1221-023649-453",
+  "stella-1221-023646-316"
+ ]
 }
