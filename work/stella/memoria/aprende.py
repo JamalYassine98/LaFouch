@@ -172,7 +172,7 @@ def julga(texto, robo=None):
     ruim / misto; a reclamação do JEITO — "falou demais" — não é veredito: vai ao jeito de falar). 'misto' ("obrigado, mas ainda não
     resolveu") não ensina nada — é a ponte: ele pergunta o que falta e o caso fica para estudo. O intelecto leu uma ficha sem veredito (um "bom
     dia") = None. Sem o intelecto (a nuvem) ou na dúvida dele: a reserva, as palavras (BOM/RUIM): 'ruim' ganha de 'bom'."""
-    f = lida(texto, robo) if robo else None
+    f = lida(texto, robo, quem='dono') if robo else None   # o veredito é do DONO: o atendimento só julga com o carimbo dele
     if f: return f.get('veredito')
     t = ' %s ' % (texto or '').lower()
     if any(r in t for r in RUIM): return 'ruim'
@@ -185,7 +185,7 @@ def veredito(robo, texto_do_dono, cita=None):
     o dono CITOU (arrastou para responder, como no WhatsApp — dono 14/12 09:12): o veredito vai ao caso daquela fala (o último até aquela hora).
     A VOZ (o item 7, dono 14/12 16:3x): a reclamação ou o elogio da VOZ ("sua voz tá robótica", "gostei da sua voz" — as situações marcadas
     da_voz na colheita) não é veredito do que ele disse: vai ao banco de erros da Voz (fala_julgada) e o caso fica sem veredito."""
-    f_ = lida(texto_do_dono, robo) if robo else None
+    f_ = lida(texto_do_dono, robo, quem='dono') if robo else None
     if f_ and f_.get('da_voz'):
         C = casos(robo)
         if cita: C = [c for c in C if (c.get('em') or '') <= cita][-1:]
@@ -204,7 +204,7 @@ def veredito(robo, texto_do_dono, cita=None):
             # E A RESPOSTA QUE AGRADOU VIRA MEMÓRIA (dono 18/12: o que a memória nunca viu "devia alimentar caso responder corretamente") — só com o
             # elogio que o INTELECTO leu (a ficha do elogio): a reserva das palavras ("Argus, tudo certo?" tem "certo") não cria memória
             aprende_do_uso(robo, c['pedido'])
-        if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo) or {}).get('erro') == 'entendeu':
+        if v == 'ruim' and c.get('gaveta') and not c.get('herdou') and c.get('pedido') and (lida(texto_do_dono, robo, quem='dono') or {}).get('erro') == 'entendeu':
             # F2 (dono 14/12 09:05 "Sim"): "VOCÊ ENTENDEU ERRADO" = a frase NÃO É desta gaveta — a aula "parece mas não é" do intelecto. Só quando a
             # bronca é de ENTENDER (a ficha da bronca diz erro='entendeu'): "você inventou" ou "errou a conta" é a resposta que saiu errada, não a gaveta
             ensina_gaveta(sem_nome(robo, c['pedido']), nao=[c['gaveta']], de='dono')
@@ -306,7 +306,7 @@ def aulas_estudadas():
 _HESITOU = {}   # robô → as duas fichas entre as quais o intelecto hesitou na última frase que leu para ele (_do_intelecto anota)
 
 
-def hesitou(robo, quem='dono'):
+def hesitou(robo):
     """AS FICHAS DA DÚVIDA DO INTELECTO na última frase que ele leu para este robô — a que escolheu sem certeza e, se houve, a outra mais
     forte (intelecto.hesitou dá as posições na mesa; quem pôs a mesa, _do_intelecto, sabe que fichas são); uma só = "é esta ou nenhuma?"
     (dono 18/12: a criança pergunta ao adulto também quando só pensou em uma) — ou None: não houve dúvida. A conversa guarda no caso
@@ -497,11 +497,12 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
     _grava('assuntos.jsonl', A); return f
 
 
-def _achados(pergunta, robo=None, quem='dono'):
+def _achados(pergunta, robo=None, quem=None):
     """os PEDAÇOS da frase que a memória reconhece, na ordem em que foram ditos → [(posição, ficha, as palavras do nome que casou)].
     Cada ficha entra uma vez, pelo nome mais comprido dela que está INTEIRO na frase. robo = quem vai responder: só as fichas dele e de
     todos (o filtro do ofício aprovado em 10/12, que só as lições tinham), na língua da frase; quem = quem fala (_para). robo None = todas
     (o dono ensinando)."""
+    if robo and quem is None: raise TypeError('diga QUEM FALA (quem=): quem sabe é a porta por onde a fala chegou — ninguém vira dono por esquecimento')
     L = _intelecto_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
     f = _do_intelecto(pergunta, robo, quem, M) if robo else None
     if f: return [(0, f, q)]   # O INTELECTO ENTENDEU A FRASE INTEIRA (C2): a gaveta dele cobre todas as palavras
@@ -533,7 +534,7 @@ def candidata(f):
 _DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None)}
 
 
-def pela_mesa(pergunta, robo, na_mesa, quem='dono'):
+def pela_mesa(pergunta, robo, na_mesa, *, quem):
     """QUEM RESPONDE, DITO PELA LEITURA (a conversa de mesa, dono 20/12: "o intelecto é mais que suficiente para entender com quem eu estou
     falando" — nada de comando por palavra): o Intelecto lê a frase UMA vez com as fichas de quem está na mesa (`na_mesa`: os nomes) e as de
     todos, sabendo quem estava falando (`robo`: a ficha e o fio dele), e diz A QUEM o dono fala (intelecto.para_quem) e qual é a situação.
@@ -572,14 +573,14 @@ def _do_intelecto(pergunta, robo, quem, M, de=None):
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
         C = mesa(pergunta, de or robo, quem, M)[:n]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_fala=bibliotecaria.quem(robo), teto=n, fio=bibliotecaria.fio(robo), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else ())   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo), teto=n, fio=bibliotecaria.fio(robo), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else ())   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
     return i if i is None or i is False else C[i]
 
 
-def segue(robo, f, quem='dono'):
+def segue(robo, f, *, quem):
     """A CONVERSA DE ANTES PELO INTELECTO (dono 14/12 11:04: "assim o contexto não se perde na conversa"): a frase que o intelecto leu COM CERTEZA
     como continuação (a ficha da colheita marcada 'continua': "sim", "quis dizer X", "é a Y", "não, espera, falei errado") segue o ASSUNTO do
     caso anterior, qualquer que seja (trabalho ou conversa) → a ficha dele, ou None. Quem decide é o intelecto, não a dúvida."""
@@ -589,15 +590,15 @@ def segue(robo, f, quem='dono'):
     return g if g and _de_quem(g, robo) and _para(g, quem) else None
 
 
-def lida(pergunta, robo, quem='dono'):
+def lida(pergunta, robo, *, quem):
     """a ficha que o INTELECTO leu na frase (com certeza) e que a memória tem — ou None. A conversa usa para saber o que a frase pede (G1)."""
     return _do_intelecto(pergunta, robo, quem, _mapa_fichas()) or None
 
 
-def do_assunto(pergunta, robo=None):
+def do_assunto(pergunta, robo=None, quem=None):
     """os assuntos de que a pergunta fala: o nome da ficha, ou um dos outros nomes, está INTEIRO na pergunta. O que casa mais palavras
     vem primeiro ("armação para rosto redondo" é mais 'formato de rosto' que 'armação'). robo: só os dele e de todos."""
-    return [a['assunto'] for _, a, p in sorted(_achados(pergunta, robo), key=lambda x: -len(x[2]))]
+    return [a['assunto'] for _, a, p in sorted(_achados(pergunta, robo, quem), key=lambda x: -len(x[2]))]
 
 
 def _pedacos(achados):
@@ -636,10 +637,10 @@ def fato(nome, valor=None, assunto=None):
     _grava('assuntos.jsonl', A); return f, k
 
 
-def fatos(pergunta, robo=None):
+def fatos(pergunta, robo=None, quem=None):
     """{nome do fato: valor ou None (ainda não sei)} dos assuntos de que a pergunta fala (robo: os dele e de todos)"""
     C = _mapa_fichas()['chave']
-    return {n: v.get('valor') for a in do_assunto(pergunta, robo) for f in [C.get(_chave(a))] if f for n, v in (f.get('fatos') or {}).items()}
+    return {n: v.get('valor') for a in do_assunto(pergunta, robo, quem) for f in [C.get(_chave(a))] if f for n, v in (f.get('fatos') or {}).items()}
 
 
 # A RESPOSTA PRONTA (dono 10/12 08:10: "Gostei"): a lição pode guardar as PERGUNTAS que ela responde e a RESPOSTA já escrita — a pergunta
@@ -664,16 +665,16 @@ def _so_faz(f, l):
 
 def _intelecto_monta(pergunta, f, licoes, robo=None):
     """a fala que o INTELECTO monta com as respostas da ficha que ele leu, com o saber que a bibliotecária traz para ela (bibliotecaria.sabe:
-    as palavras que a memória tem — 19/12) E sabendo quem ele é (bibliotecaria.quem: a ficha completa do robô que vai responder — 19/12);
+    as palavras que a memória tem — 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12);
     a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior)"""
     try:
-        import intelecto, bibliotecaria; quem = bibliotecaria.quem(robo)
-        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_fala=quem,
+        import intelecto, bibliotecaria; quem = bibliotecaria.quem_responde(robo)
+        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_responde=quem,
                                traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if quem else None, fio=bibliotecaria.fio(robo))
     except Exception: return None
 
 
-def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
+def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
@@ -687,7 +688,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
     if not achados: return None
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
     R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
-    lido = lida(pergunta, robo, quem) if len(achados) == 1 else None; montada = {}   # a ficha que o INTELECTO leu na frase inteira (a mesma leitura do _achados: não pergunta de novo)
+    lido = lida(pergunta, robo, quem=quem) if len(achados) == 1 else None; montada = {}   # a ficha que o INTELECTO leu na frase inteira (a mesma leitura do _achados: não pergunta de novo)
     if lido is not achados[0][1]: lido = None
     for _, F, p, k in _pedacos(achados):
         boas = []
@@ -707,7 +708,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, quem='dono'):
         if l not in usadas: usadas.append(l); de.append((k, l))
     resto = q0 - cobre - _ENCHE
     if len(resto) > 1 or len(resto) > 0.25 * len(q0): return None   # sobrou coisa que a memória não entendeu
-    F = {_chave(n): v for n, v in fatos(pergunta, robo).items()}; falta = []
+    F = {_chave(n): v for n, v in fatos(pergunta, robo, quem).items()}; falta = []
     def poe(m):
         k = _chave(m.group(1)); v = F.get(k)
         if v is None:   # não é fato da loja: é uma RESPOSTA VIVA? (as consultas do cérebro, ferramentas.py — um mecanismo só)
@@ -769,12 +770,12 @@ def paradas(dias=60, agora=None):
 PARADAS = re.compile(r'^\s*(?:argus[\s,:]+)?(?:quais\s+)?(?:as\s+)?li[cç][oõ]es\s+paradas\b', re.I)
 
 
-def _escolhe(robo, pergunta='', n=6):
+def _escolhe(robo, pergunta='', n=6, *, quem):
     """as lições valendo (aprovadas pelo dono ou provadas) do ofício do robô, das que o TOCAM e do saber de todos: primeiro as do
     ASSUNTO de que a pergunta fala, depois as que têm palavra em comum. Sem assunto achado: as que mais têm a ver e, sem palavra em
     comum, as mais novas (uma lição do dono vale sempre um pouco). → (as n lições, quantas delas têm mesmo a ver com a pergunta)"""
     M = _mapa_licoes(robo); V = M['V']
-    q = palavras(pergunta); A = {_chave(a) for a in do_assunto(pergunta, robo)}
+    q = palavras(pergunta); A = {_chave(a) for a in do_assunto(pergunta, robo, quem)}
     dele = {i for a in A for i in M['assunto'].get(a, ())}
     comum = lambda i: len(q & M['pal'][i])
     I = dele | {i for w in q for i in M['por'].get(w, ())} | (set() if A else set(M['dono']))   # o que tem a ver; sem relação, só a lição do DONO (vale sempre um pouco) — a dos livros e do estudo não entra à toa
@@ -934,10 +935,10 @@ def aprende_do_uso(robo, pedido):
     else:   # afirma alguma coisa: só se for o que uma consulta viva diz AGORA
         viva = next((n for n in VIVAS_SEM_BUSCA if confere.tem_fonte(_sem_numero(r), ferramentas.viva(n, robo) or '', 0.8)), None)
         if not viva:   # um FATO sem consulta: o "bom" do dono é quem manda guardar (número parado, nem assim: envelhece)
-            if re.search(r'\d', r) or pronta(robo, pedido, conta=False): return None
+            if re.search(r'\d', r) or pronta(robo, pedido, conta=False, quem='dono'): return None
             resposta = r
         else: resposta = '{%s}' % viva
-    ja = pronta(robo, pedido, conta=False)
+    ja = pronta(robo, pedido, conta=False, quem='dono')   # o elogio é do DONO (o veredito só roda com o carimbo dele)
     if ja: return None   # a memória já responde (o dono ensinou, ou aprendi antes)
     return ensina_pronta(robo, limpo, resposta, de='uso', assunto=None if U[-1].get('herdou') else U[-1].get('gaveta'),   # a ficha que o intelecto leu na frase, se leu
                          prova='o dono disse que serviu: "%s" (%s)' % ((U[0].get('porque') or '')[:80], U[0].get('em', '')[:16]))
@@ -965,20 +966,20 @@ APRENDEU = re.compile(r'^\s*(?:argus[\s,:]+)?o\s+que\s+(?:voc[eê]|vc|tu|c[eê])
 def aprendidas(robo): return [l for l in _valendo(robo) if l.get('de') == 'uso']
 
 
-def licoes(robo, pergunta='', n=6, conta=False):
+def licoes(robo, pergunta='', n=6, conta=False, *, quem):
     """o texto das lições escolhidas para a pergunta. conta=True (a resposta a alguém): as que têm a ver com a pergunta contam um uso."""
-    L, k = _escolhe(robo, pergunta, n)
+    L, k = _escolhe(robo, pergunta, n, quem=quem)
     if conta: _usou(L[:k])
     return '\n'.join('- ' + l['texto'] for l in L)
 
 
-def para_o_cerebro(robo, pergunta, conta=True):
+def para_o_cerebro(robo, pergunta, conta=True, *, quem):
     """o que vai na ficha a cada pergunta: as lições do dono e os casos parecidos. conta=False: quem pede não está respondendo a
     ninguém (o estudo lendo as fontes) — não conta como uso."""
     partes = []
-    l = licoes(robo, pergunta, conta=conta)
+    l = licoes(robo, pergunta, conta=conta, quem=quem)
     if l: partes.append('O QUE O DONO TE ENSINOU (vale sempre):\n' + l)
-    F = fatos(pergunta, robo)
+    F = fatos(pergunta, robo, quem)
     if F: partes.append('OS FATOS DA LOJA (só estes valem; o que está "ainda não sei" você NÃO inventa: diga que vai confirmar e passe para o '
                         'WhatsApp do dono):\n' + '\n'.join('- %s: %s' % (n, v if v is not None else 'ainda não sei') for n, v in sorted(F.items())))
     e = exemplos(robo, pergunta)

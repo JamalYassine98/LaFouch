@@ -83,7 +83,7 @@ def _ficha(pergunta=''):
         # agora saiu daqui: o resto o robô CONSULTA quando precisa (cerebro/fonte/ferramentas.py: memoria, casos, mudou_hoje, tela, botao)
         if b: t += '\n\nO QUE A STELLA TE ENSINOU (o caderno dela, o mais perto desta pergunta; o resto, consulte "memoria"):\n' + b
         # B5 (dono 06/12 23:55): o que o DONO ensinou ("Argus, aprende: …") e os casos parecidos que ele já viveu (deu certo / errado)
-        ap = aprende_().para_o_cerebro('argus', pergunta)
+        ap = aprende_().para_o_cerebro('argus', pergunta, quem='dono')   # a escada da conversa é do DONO: o atendimento só chega aqui com o carimbo dele (vigia.atende)
         if ap: t += '\n\n' + ap[:1600]
     except Exception: pass
     # O CORPO É UM FATO DESTE INSTANTE (10/12 11:09: logo depois do atalho dizer "Estou no PC", o cérebro respondeu três vezes "estou na
@@ -173,9 +173,9 @@ def aprende_():
 def _o_que_pede(mensagem):
     """o que o intelecto leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o intelecto (a nuvem)"""
     try:
-        aprende = aprende_(); f = aprende.lida(mensagem, 'argus')
+        aprende = aprende_(); f = aprende.lida(mensagem, 'argus', quem='dono')
         _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do intelecto (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
-        sg = aprende.segue('argus', f)   # o intelecto leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
+        sg = aprende.segue('argus', f, quem='dono')   # o intelecto leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
         if sg: f = sg; _o_que_pede.herdou = True   # a única herança: a que o intelecto LEU (a ponte F3, que herdava na dúvida, saiu em 15/12: dono 00:56 "tira essa ponte")
         _o_que_pede.ficha = f
         return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)

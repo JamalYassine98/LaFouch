@@ -39,7 +39,7 @@ def corpo(cx):   # o corpo que está trabalhando agora (cada um com a sua cópia
 
 # 1 · o que o PC aprende, a nuvem sabe
 corpo(PC); r = aprende.comando('argus', 'Argus, aprende: a Stella é uma só')
-corpo(NV); caso('a lição dada no PC vale na nuvem', 'a Stella é uma só' in (aprende.licoes('argus', 'stella') or ''), aprende.licoes('argus', 'stella'))
+corpo(NV); caso('a lição dada no PC vale na nuvem', 'a Stella é uma só' in (aprende.licoes('argus', 'stella', quem='dono') or ''), aprende.licoes('argus', 'stella', quem='dono'))
 corpo(PC); memoria.lembra('argus', 'reuniao', '2026-12-07T05:00:00Z', 'oi Argus', 'Boa noite, senhor.')
 corpo(NV); caso('a memória do PC está na nuvem (marcada de onde veio)', any('oi Argus' in x['texto'] for x in memoria.recente('argus', 'sala')), memoria.recente('argus', 'sala'))
 # 2 · sem internet: nada se perde

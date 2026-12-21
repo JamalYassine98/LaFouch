@@ -430,7 +430,9 @@ def atende(CX, doc, liga=None):
                 if os.path.exists(pausa_voz(CX)): os.remove(pausa_voz(CX))
             else: json.dump({'desde': int(time.time()), 'por': 'dono (Central)'}, open(pausa_voz(CX), 'w', encoding='utf-8'))
             return json.dumps({'voz': voz_ligada(CX)})
-        if d.get('que') == 'aula': return json.dumps(aprova_aula(CX, d.get('faz')), ensure_ascii=False)   # "Aprovar aula": o rascunho da Stella entra na memória
+        if d.get('que') == 'aula':   # APROVAR A AULA é do DONO: só com o carimbo que a nuvem deu ao pedido (o login dele)
+            if doc.get('de') != 'dono': raise ValueError('aprovar a aula é só do dono (o pedido veio sem o carimbo dele)')
+            return json.dumps(aprova_aula(CX, d.get('faz')), ensure_ascii=False)   # "Aprovar aula": o rascunho da Stella entra na memória
         if d.get('que') != 'estudo' or d.get('faz') not in estuda.CONTROLE: raise ValueError('controle fora do combinado: %s %s' % (d.get('que'), d.get('faz')))
         if d['faz'] == 'cancela':   # cancelar = parar e desfazer a leitura que ainda não entrou (pausar só para: continua de onde ficou)
             sys.path.insert(0, casa.memoria()); import estudo; estudo.desle()
@@ -646,6 +648,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # intelecto é mais que suficiente para entender com quem eu estou falando"): o app só entrega a frase e dois FATOS que não estão nela —
     # `com` = quem estava falando com ele na tela · `responde` = a fala que ele ARRASTOU para responder (um gesto: só o dono dela responde).
     # Para quem a frase é, quem diz é o Intelecto, na leitura de sempre (vigia.atende, mesa=…): nenhum nome é procurado no texto aqui.
+    # QUEM FALA VEM DA PORTA (dono 20/12: "eu estou CONECTADO, na minha conta, então, POSSO SABER pq não sou dono?"): a regra da nuvem só deixa nascer
+    # um pedido `de: 'dono'` com o login dele (firestore: stellaPedidos · dono()). Esse carimbo é a ÚNICA origem de quem fala e segue com a fala até o
+    # fim (vigia.atende, quem=); qualquer outro (a sessão, vazio, desconhecido) é atendido como cliente: sem mãos, sem escada, sem cabeça.
+    de_ = 'dono' if doc.get('de') == 'dono' else 'cliente'
+    if de_ != 'dono': log('conversa SEM o carimbo de dono (de=%s): atendida como cliente — só a memória, sem mãos nem cabeça' % str(doc.get('de'))[:20])
     comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
     minha = doc['_junta']
     def junta(q):   # a leitura disse quem responde (q): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
@@ -676,7 +683,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         quem_ = (aparelho.escritorio_aberto() or {}).get('quem') or 'ARGUS'
-        maos = aparelho.fila(quem_, vigia.mandou_mexer(texto) and not foto, log)
+        maos = aparelho.fila(quem_, vigia.mandou_mexer(texto) and not foto, log) if de_ == 'dono' else None   # as mãos só com o carimbo de dono
         mv = maos if maos is not None and maos is aparelho.na_sala(quem_) and quem_ == 'ARGUS' else None   # a sala: por ela se vê a tela do DONO
     except Exception as e: log('as mãos de %s (segue sem mãos): %s' % (quem_, str(e)[:160]))
     maos_de[0] = quem_
@@ -708,11 +715,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
     # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
     # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)
-    fica_na_escada = not stella and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
+    fica_na_escada = de_ == 'dono' and not stella and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, quem=comeca, mesa=na_mesa, junta=junta, trocada=trocada)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada)
     finally:
         if escada: escada.escrevendo(None)
     if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)
@@ -734,7 +741,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     try:
         outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') == 'Memória' and not ch else [])
         for v in outros:
-            t_ = vigia.tambem(v, texto, em, lugar, CX, log)
+            t_ = vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
             if t_: mais.append(_fala_de(v, t_))
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
     fio_ = ''   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
@@ -822,7 +829,7 @@ def para_o_cerebro(arq, lado=1024):
 PENDENTES = 'conversas-pc.json'   # as conversas que viraram pedido ao PC e esperam os olhos terminarem (a caixa: sobrevive a religar)
 
 
-def _do_pedido(doc): return {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para') if k in doc}   # o que se guarda de um pedido para respondê-lo depois de religar
+def _do_pedido(doc): return {k: doc[k] for k in ('_nome', '_id', 'dados', 'acao', 'para', 'de') if k in doc}   # o que se guarda de um pedido para respondê-lo depois de religar
 
 
 # O PEDIDO EM CURSO SOBREVIVE A RELIGAR (dono 20/12: o PC "continua de onde parou; nada se perde"): a busca só traz o pedido 'novo'; o que

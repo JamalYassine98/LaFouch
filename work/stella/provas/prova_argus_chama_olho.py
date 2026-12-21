@@ -53,12 +53,12 @@ caso('o PC não respondeu no prazo: o Argus avisa que ainda não terminou', FALA
 CX = tempfile.mkdtemp(); FALAS.clear(); CHAMOU = []
 _co = V.chama_olho; V.chama_olho = lambda ch, t, f, l: CHAMOU.append(ch)
 PENSA_CHAMA = lambda *a: {'texto': 'Vou pedir à TRACO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'TRACO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []}
-V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='reuniao', pensa=PENSA_CHAMA, S=types.SimpleNamespace())
+V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='reuniao', pensa=PENSA_CHAMA, S=types.SimpleNamespace(), quem='dono')
 time.sleep(0.2)
 caso('na mesa: o Argus diz que vai pedir e chama o olho', FALAS and 'Vou pedir à TRACO' in FALAS[0] and CHAMOU == [{'sessao': 'TRACO', 'tarefa': 'contar'}], (FALAS, CHAMOU))
 # no CHAT e no escritório (sem a sala) quem pede é a conversa (ponte_stella.conversa → pendentes): o atende não chama de novo (12/12)
 FALAS.clear(); CHAMOU.clear()
-r = V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='sala', pensa=PENSA_CHAMA)
+r = V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='sala', pensa=PENSA_CHAMA, quem='dono')
 time.sleep(0.2); V.chama_olho = _co
 caso('no chat: o atende devolve o chamado à conversa e não chama ele mesmo', CHAMOU == [] and r.get('chama') == {'sessao': 'TRACO', 'tarefa': 'contar'}, (CHAMOU, r.get('chama')))
 # 4 · O RECADO (dono 09/12 04:44: "Argus, você consegue avisar a Traço que acabou a luz?" → ele dizia que não chama as sessões)
@@ -70,7 +70,7 @@ caso('recado para quem não é sessão é ignorado', PS.conversa('Argus, avisa o
 escada.soma = _soma
 FALAS.clear()
 V.atende('Argus, avisa a Traço que acabou a luz', '2026-12-09T04:44:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao',
-         S=object(), pensa=lambda *a: {'texto': 'Avisei a TRACO, senhor.', 'recado': {'sessao': 'TRACO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []})   # S = a mesa (no chat quem entrega é a ponte)
+         S=object(), pensa=lambda *a: {'texto': 'Avisei a TRACO, senhor.', 'recado': {'sessao': 'TRACO', 'texto': 'acabou a luz na casa do senhor'}, 'degrau': 'Groq', 'caminho': []}, quem='dono')   # S = a mesa (no chat quem entrega é a ponte)
 caso('na mesa: o recado sai com o NOME da sessão no começo (a escuta dela acorda)', any(f.startswith('TRACO, recado do senhor: acabou a luz') for f in FALAS), FALAS)
 sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
 caso('"TRACO, recado do senhor: …" chama a TRACO pela regra única de para quem é', 'TRACO' in quem.chamados('TRACO, recado do senhor: acabou a luz'))
@@ -83,11 +83,11 @@ for frase in ('Argus, confere a tela', 'confere a tela de Peças', 'Argus, corri
 LOGS = []; FALAS.clear(); PEDIU = []; _ch = V.chama_olho; V.chama_olho = lambda ch, pergunta, fala, log=print, **k: PEDIU.append(ch)
 _Th = V.threading.Thread; V.threading.Thread = lambda target, args=(), daemon=None: type('F', (), {'start': lambda self: target(*args)})()
 _pa = V.pensa_argus; V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'A tela de Peças está aberta, senhor.', 'degrau': 'Groq', 'caminho': []}
-V.atende('Argus, confere a tela', '2026-12-14T00:10:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object())
+V.atende('Argus, confere a tela', '2026-12-14T00:10:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object(), quem='dono')
 caso('"confere a tela" na mesa: o cérebro responde e nada vai ao PC', PEDIU == [] and FALAS == ['A tela de Peças está aberta, senhor.'], (PEDIU, FALAS))
 V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.', 'degrau': 'Groq', 'caminho': [],
                                           'chama': {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento da tela de Peças'}}
-FALAS.clear(); V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-14T00:11:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object())
+FALAS.clear(); V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-14T00:11:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='reuniao', S=object(), quem='dono')
 pm = V.pedido_do_olho(PEDIU[0], 'Argus, corrige o alinhamento da tela de Peças', 'mesa') if PEDIU else ''
 caso('o cérebro escolheu a última ferramenta: a sessão ARGUS recebe a ordem de fazer, na mesa', PEDIU and PEDIU[0]['sessao'] == 'ARGUS' and 'ORDEM DE FAZER' in pm and 'na mesa' in pm, (PEDIU, pm))
 pc = V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'x'}, 'corrige isso', 'chat', ' FOTO: f.jpg.')

@@ -66,7 +66,7 @@ PESO_CENTRO = 0.7   # a nota de uma ficha (gaveta) = 0,7 · o centro das frases 
 def cl(t): return 'query: ' + (t or '').replace('{robo}', '').strip(' ,')   # como a base e5 lê uma frase (o treino e a leitura iguais)
 
 
-def notas(V, q, robo, quem='dono'):
+def notas(V, q, robo, quem):
     """A NOTA DE CADA GAVETA para uma frase lida (q), num lugar só (a conversa, o exame e a régua da escola): 0,7 · o centro + 0,3 · o
     contexto; só as gavetas DE QUEM vai responder (o ofício dele e o de todos) e PARA QUEM fala (casa.ve: cada um só recebe o que foi
     escrito para ele ou para todos; '' = sem dizer = do dono)."""
@@ -243,7 +243,7 @@ def _proximas(frase, robo, quem, n, marca):
     return tuple(str(V['nomes'][i]) for i in np.argsort(-s)[:n] if s[i] > -9), time.time() - t
 
 
-def proximas(frase, robo, quem='dono', n=14):
+def proximas(frase, robo, quem, n=14):
     """ELA TRAZ (o catálogo da memória — dono 17/12 13:48–14:06: "uma biblioteca organizada, de fácil acesso e que é fácil de se guiar"): a frase é
     comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua dela, de uma vez e sem leitura → os nomes das
     n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem ela nesta máquina (a nuvem, o PC sem o torch)."""
@@ -295,7 +295,7 @@ def fio(robo, agora=None):
     except Exception: return ()
 
 
-def quem(robo):
+def quem_responde(robo):
     """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
     com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
     mesa do Intelecto maior em TODA fala, com o nome dele na frente — COMPLETA (dono 19/12: "a bibliotecária traz a ficha completinha. Ela
@@ -349,7 +349,7 @@ def guarda_regra(L, area, texto, decisao=None):
     return 'professor', v, None, 'parece com %s: o professor diz se é o mesmo (1), outra ideia (2), a mesma com um detalhe (3, com a regra única) ou se corrige (4, e qual vale)' % ela
 
 
-def estante(jeitos, robo, quem='dono', votos=5, minimo=3):
+def estante(jeitos, robo, quem, votos=5, minimo=3):
     """A ESTANTE DE UMA FICHA NOVA, pelas vizinhas dela no índice → (a categoria, o grupo) ou None. De cada jeito de dizer, as fichas mais
     próximas que JÁ têm estante votam; só vale se a maioria concorda (minimo de cada votos). Ela NUNCA põe sozinha na estante do TRABALHO
     (a ficha de trabalho sai da mesa do Intelecto maior: errar aqui esconderia uma ficha de conversa) — nesse caso fica sem estante e aparece

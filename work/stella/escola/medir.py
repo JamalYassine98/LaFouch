@@ -55,7 +55,7 @@ def mede(guarda_pct=GUARDA, log=print):
         nome = aprende._nome_colhido({'area': x['oficio'], 'lingua': x.get('lingua'), 'para': x.get('para'), 'situacao': x.get('situacao')})
         robo = 'argus' if x['oficio'] == casa.TODOS else x['oficio']
         for j in fora:
-            r = aprende.pronta(robo, j.replace('{robo}', robo), conta=False)
+            r = aprende.pronta(robo, j.replace('{robo}', robo), conta=False, quem='dono')
             k = 'nao_respondeu' if not r or not r.get('resposta') else 'certo' if r['licao'].get('assunto') == nome else 'errado'
             conta[k] += 1; por[(x.get('categoria'), x.get('lingua'))][k] += 1
             if k == 'errado' and len(erros) < 15: erros.append((j, nome, r['licao'].get('assunto')))
@@ -72,7 +72,7 @@ def le(frases, robo='argus', log=print):
     VERDADE (só lê: nada é guardado) → a ficha que ele leu (ou nenhuma) e o caminho que fez (intelecto.ultima). Uso: medir.py le "frase" "frase"…"""
     import time, intelecto
     for f in frases:
-        t = time.time(); x = aprende.lida(f, robo)
+        t = time.time(); x = aprende.lida(f, robo, quem='dono')
         log('"%s" → %s · %.1f s\n     %s' % (f, x['assunto'] if x else 'NENHUMA (segue a reserva: as palavras, a escada)', time.time() - t, intelecto.ultima()))
 
 

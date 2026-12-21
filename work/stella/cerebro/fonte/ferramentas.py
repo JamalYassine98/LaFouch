@@ -29,7 +29,7 @@ def _girias(busca, robo):
 
 
 def _casos(busca, robo):
-    import aprende; return aprende.para_o_cerebro(robo, busca or '')
+    import aprende; return aprende.para_o_cerebro(robo, busca or '', quem='dono')   # a consulta é ferramenta do DONO: só a conversa com o carimbo dele chega às ferramentas (vigia.atende)
 
 
 # O STATUS DO TIME (B3 · R1 da recepção, 06/12: consultar em vez de inventar — veio do consulta.py, 13/12): o docs/STATUS.md que o
@@ -218,7 +218,7 @@ def viva(nome, robo='argus', busca=''):
 
 def lista(entre='; '):
     """a frase das ferramentas para a pergunta: TODAS, sempre (dono 15/12). entre = o que separa uma da outra (a ficha do robô que a
-    bibliotecária leva ao Intelecto traz cada ferramenta na sua linha: bibliotecaria.quem)."""
+    bibliotecária leva ao Intelecto traz cada ferramenta na sua linha: bibliotecaria.quem_responde)."""
     return entre.join('"%s" = %s' % (n, f[0]) for n, f in FERRAMENTAS.items())
 
 

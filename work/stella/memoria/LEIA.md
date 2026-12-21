@@ -521,7 +521,7 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **A parte A, montada (5 mudanças, nenhuma função repetida):**
   1. A ficha do Argus ORGANIZADA: nenhuma palavra mudou, só o lugar (conferido linha a linha: 59 de antes, as 59 lá). "## Para falar" (quem ele é · o que ele faz · a personalidade: 701 letras) · "## Freios do motor" (a base, como fala, o que nunca faz, com os colegas) · o resto igual.
   2. `casa.personalidade(nome, falar=True)`: o mesmo lugar de sempre entrega só a parte de falar. Sem `falar`, o motor recebe o mesmo conteúdo de antes.
-  3. `bibliotecaria.quem(robo)`: ela leva essa parte à mesa em toda fala ('' = o robô não tem a parte: monta como antes — hoje os outros quatro).
+  3. `bibliotecaria.quem_responde(robo)`: ela leva essa parte à mesa em toda fala ('' = o robô não tem a parte: monta como antes — hoje os outros quatro).
   4. `maior.monta(…, quem=)`: a mesa ganha "QUEM FALA:" antes da conversa; o registro diz "com a ficha de quem fala".
   5. A aula 03 de montar (`03-quem-fala.json`): a 02 com DUAS frases trocadas — "Você é o robô" aponta para QUEM FALA; a regra 3 diz que quem ele é e o que faz só vêm de lá, e a fala em que outro se apresenta fica de fora. Voltar = tirar o arquivo.
 - **O que NÃO entrou:** a parte das ferramentas (a lista da Fonte, `ferramentas.lista()`, tem 2.184 letras e foi escrita para o motor chamar ferramenta: falta decidir a forma curta) · o motor só trazer a informação (o caminho 2 continua como estava) · as fichas dos outros robôs.
@@ -531,7 +531,7 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O que o dono decidiu:** "A bibliotecária traz a ficha completinha. Ela é instantânea. Quem determina qual ferramenta usar é o intelecto maior." · ele só pega o que precisa, não lê tudo (a caixa de ferramentas e o martelo foram a analogia dele para passar a ideia; não são nomes de nada). O desenho: `work/esbocos/bibliotecaria/ficha-do-robo.png`.
 - **A análise (lido em `maior.usa`):** o pedido ao modelo é o livro da aula + a mesa (a conversa e as peças), com a escrita travada no formulário. Ter a ficha completa na mesa não é um passo a mais: ele lê a mesa numa leitura só e usa dela o que a frase pede — é o "pegar só o que precisa". Não precisa de máquina nova para escolher a parte; o que faltava era ele DIZER a ferramenta. O tempo a mais de ler ~2.900 letras de ficha NÃO foi medido.
 - **O que foi montado (sem função repetida; cada coisa no lugar que já existia):**
-  1. `bibliotecaria.quem(robo)` leva a ficha COMPLETA: a parte de falar + "Quais ferramentas pode usar", que não é escrita na ficha — vem da Fonte, `ferramentas.lista` (a mesma lista de sempre, agora podendo vir uma por linha).
+  1. `bibliotecaria.quem_responde(robo)` leva a ficha COMPLETA: a parte de falar + "Quais ferramentas pode usar", que não é escrita na ficha — vem da Fonte, `ferramentas.lista` (a mesma lista de sempre, agora podendo vir uma por linha).
   2. O formulário da aula 03 ganhou UM campo, "ferramenta": o Intelecto escreve o nome da que a frase pede, ou nada.
   3. `maior.monta(…, traz=)`: se ele nomeou uma ferramenta que ainda não está na mesa, a bibliotecária busca o saber dela e ele monta de novo com ele, uma vez só. O registro diz "ele pediu a ferramenta X".
   4. `bibliotecaria.sabe(…, nome=)`: a MESMA função que já trazia o saber apontado pela ficha da situação traz o da ferramenta que ele determinou. A que FAZ (tocar, conferir) e a que é da sessão continuam fora: só o que se consulta vai à mesa.
@@ -566,7 +566,7 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 
 ### 9.22 A ESCOLA LÊ COMO A CONVERSA (19/12 noite; ramo `intelecto-um-so`; NÃO testado)
 - A olhada de §9.21 foi SIMULAÇÃO (as frases relidas fora da conversa, com a memória já mudada por 31 aulas): vale como indício, não como prova. O dono não quer testes simulados; o que conta é a mesa.
-- `escola/juiz.py`: a escola passa a ler as lições e a prova guardada com a MESMA mesa da conversa (`_mesa`: a ficha do robô na frente, `maior.na_mesa` + `bibliotecaria.quem`). O que foi lido com outra mesa ou outro livro não serve: a marca da mesa vai no nome do arquivo do que se leu (`estado-memoria-<marca>.pt`; o de antes fica onde está, nada é apagado) e na prova em que ele é medido (a nota do juiz de antes, tirada sem a ficha, não se compara).
+- `escola/juiz.py`: a escola passa a ler as lições e a prova guardada com a MESMA mesa da conversa (`_mesa`: a ficha do robô na frente, `maior.na_mesa` + `bibliotecaria.quem_responde`). O que foi lido com outra mesa ou outro livro não serve: a marca da mesa vai no nome do arquivo do que se leu (`estado-memoria-<marca>.pt`; o de antes fica onde está, nada é apagado) e na prova em que ele é medido (a nota do juiz de antes, tirada sem a ficha, não se compara).
 - Falta (as partes 2–4 de §9.20): os casos do USO entrarem como lições (as leituras de `leituras.jsonl` com a verdade do caso); o reajuste rodar sozinho no ciclo; o nome "juiz" sair.
 
 ### 9.23 O JUIZ E O INTELECTO JUNTOS NO CÓDIGO (19/12 noite; o dono pediu três vezes: "já é a terceira que eu tô pedindo para juntar o intelecto e o juiz")
@@ -689,3 +689,32 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
 **Continua sem conferir:** se o Intelecto acerta "continua ou é novo" (só a escola ou o uso dizem) · o que custa regravar o caderno INTEIRO a
 cada fala (`conversa.lembra` → `guarda.grava`; o do Argus tem 335 KB) · duas falas lidas ao mesmo tempo: a leitura guarda "a última" num lugar
 só (`maior._ULT`, `aprende._DA_MESA`) — com a Stella e o Argus pensando juntos, uma pode ler o "para quem" da outra (visto no código, não no registro).
+
+### 9.29 · Quem fala vem da porta (20/12 noite, CLAUDINHO — partes 1 e 2 aprovadas pelo dono 22:36 e implementadas no PC; NÃO testado no app)
+
+**A raiz** (dono: "eu sou O DONO, não sou CLIENTE, isso é grave" · "imagina um cliente com poderes administrativos de dono?"): a nuvem carimba
+`de: 'dono'` no pedido pelo login dele, mas a ponte do PC não lia o carimbo; dentro, a memória assumia `quem='dono'` por padrão (9 funções)
+e o Intelecto recebia "cliente" fixo. O estudo e o esboço: `work/esbocos/quem-fala-vem-da-porta/ESBOCO.md`.
+
+**O que mudou no código:**
+- `central/ponte_stella.py`: `_conversa` lê o `de` do pedido (só `'dono'` é dono; qualquer outro é cliente) e o passa ao atendimento;
+  `_do_pedido` guarda o `de` (não some ao religar); "Aprovar aula" (controle `aula`) só com o carimbo de dono.
+- `central/vigia.py`: `atende(..., responde=<quem responde>, quem=<quem fala>)` — `quem` é obrigatório. Sem carimbo de dono não há ordens,
+  veredito, "aprende", exercício, tela, mãos, escada, cabeça nem espera de motor: só a parte da memória escrita para o cliente. A mesa aberta
+  passa o carimbo da mensagem da sala. `tambem(..., quem=)`.
+- `memoria/aprende.py`: quem chama diz quem fala — `pela_mesa`, `lida`, `segue`, `pronta`, `_escolhe`, `licoes`, `para_o_cerebro` (`*, quem`,
+  sem padrão: esquecer dá erro na hora, como já era em `caso`); `_achados`/`do_assunto`/`fatos` recusam um robô sem `quem`; `hesitou` perdeu
+  o `quem` que não usava. `memoria/bibliotecaria.py`: `notas`, `proximas`, `estante` sem padrão.
+- Os nomes: `quem` é sempre QUEM FALA; a ficha de quem responde é `quem_responde` (`bibliotecaria.quem_responde`, e o parâmetro de
+  `maior.gaveta`/`monta`). O título "QUEM FALA:" que o Intelecto lê NÃO mudou (está dentro dos livros: é da parte 3).
+- Quem já é do dono diz isso: a escada da conversa (`pede_stella`), a consulta `casos`, o estudo, `escola/medir.py`, `escola/entrada.py`.
+
+**As provas** (rodadas antes e depois, uma vez): `prova_aprende` 174/180 antes e depois (as mesmas 6 falhas, que já existiam) ·
+`prova_argus_chama_olho` 29/29 · `prova_varios_passos` 22/22 · `prova_ferramentas` 39/39 · `prova_plantao` falhava 2 de 157 e falha as
+mesmas 2 de 159 (as 2 novas são a trava: pedido de sessão, ou sem carimbo, não ensina, não pensa e não espera motor) · `prova_entrada` e
+`prova_estudo` já paravam antes, no mesmo erro.
+
+**Falta do pacote:** a regra da sala (a mesa aberta aceitar "dono" só com o login) e o app mandar a fala da mesa com o login — saem juntas.
+**Não mexido (fora do aprovado; visto):** as ordens da máquina (pausar, retomar, religar, sala_entra, estudo) continuam sem olhar o carimbo;
+o pedido guardado ANTES desta mudança (em curso ou esperando motor) não tem o `de` e, se for retomado, é atendido como cliente.
+**Parte 3 (não aprovada):** o Intelecto saber quem fala (o fio, os dois livros, "QUEM RESPONDE", a prova da escola).

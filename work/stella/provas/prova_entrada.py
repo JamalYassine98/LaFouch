@@ -21,7 +21,7 @@ MAE = 'Quando o dono apresentar a mãe, cumprimente a mãe com calor.'
 PERG = []
 def resp(certo):   # quem responde de mentira: certo(área, caso, a memória tem a lição da mãe?) → acertou?
     def r(a, c):
-        tem = MAE in aprende.licoes(a, c['msg']); PERG.append((c['id'], tem)); return bool(certo(c, tem)), 'disse %s' % c['id']
+        tem = MAE in aprende.licoes(a, c['msg'], quem='dono'); PERG.append((c['id'], tem)); return bool(certo(c, tem)), 'disse %s' % c['id']
     return r
 def poe(*itens): aprende._grava('licoes.jsonl', []); estudo.grava(list(itens)); PERG.clear()
 
@@ -77,6 +77,6 @@ caso('8 o professor diz que NÃO serve: a linha sai da folha e não entra', estu
 BANCO['titan'] = [{'id': 'cambio', 'erro': 'preço', 'msg': 'Titan, o preço da tela mudou com o câmbio?'}]
 PRECO = 'Preço da tela diferente do aprovado: avise o Titan.'
 poe(item('toca', PRECO, lido='serve', toca=['titan']))
-r = entrada.entrada(responde=resp(lambda c, tem: c['id'] != 'cambio' or PRECO not in aprende.licoes('titan', c['msg'])))
+r = entrada.entrada(responde=resp(lambda c, tem: c['id'] != 'cambio' or PRECO not in aprende.licoes('titan', c['msg'], quem='dono')))
 caso('9 a regra do Argus que TOCA o Titan piorou o caso DELE: não entra (volta ao professor com o caso do Titan)', r['voltam'] == 1 and r['entram'] == 0 and not aprende._le('licoes.jsonl') and estudo.le()[0]['novo']['errou'][0]['caso'] == 'cambio', (r, estudo.le()))
 print('\n'.join(casos)); print('prova_entrada: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

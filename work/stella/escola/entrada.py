@@ -47,7 +47,7 @@ def areas_de(item): return [item['area']] + list(item['novo'].get('toca') or [])
 def banco(area):
     import prova_raciocinio; return prova_raciocinio.casos(area)
 def estado_de(item): return 'provada' if any(banco(a) for a in areas_de(item)) else 'pendente'   # a área sem prova: o dono olha (como sempre)
-def escolhidas(area, caso): return tuple(l['texto'] for l in aprende._escolhe(area, caso['msg'])[0])
+def escolhidas(area, caso): return tuple(l['texto'] for l in aprende._escolhe(area, caso['msg'], quem='dono')[0])
 def marca(textos): return '%08x' % zlib.crc32('\n'.join(textos).encode('utf-8'))
 
 

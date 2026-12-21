@@ -148,7 +148,7 @@ def personalidade(nome, falar=False):
     repetia os exemplos como fato, 06/12 20:36), sem a voz, e as frases compridas entre aspas trocadas por "(um exemplo do jeito de falar)"
     (OFICINA 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha.
     falar=True (dono 19/12: "a memória tem as palavras, a ficha fica com as regras dos robôs"): só a parte "## Para falar" — quem ele é, o
-    que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem); os freios do motor ficam de
+    que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem_responde); os freios do motor ficam de
     fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes)."""
     import re
     try: t = open(ficha(nome), encoding='utf-8').read()

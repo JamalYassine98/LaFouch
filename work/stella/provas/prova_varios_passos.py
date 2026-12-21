@@ -72,7 +72,7 @@ def mesa(texto, acoes):
     th = threading.Thread(target=maos, daemon=True); th.start()
     _vai = vigia.toque_pedido
     rp = vigia.atende(texto, '2026-12-09T02:00:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao', pedidos=PED,
-                      tela=lambda: ('Início', APP['Início']), pensa=lambda *a: {'texto': 'Abrindo, senhor.', 'acoes': acoes, 'degrau': 'Groq', 'caminho': []})
+                      tela=lambda: ('Início', APP['Início']), pensa=lambda *a: {'texto': 'Abrindo, senhor.', 'acoes': acoes, 'degrau': 'Groq', 'caminho': []}, quem='dono')
     PED.put((None, None)); return rp, FALAS, E
 rp, FALAS, E = mesa('Argus, abre Despesas e toca em Nova despesa', [{'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'toca', 'texto': 'Nova despesa'}])
 ok('na mesa: os dois passos feitos pelas mãos, um por vez, e o "Feito" só no fim', E['tela'] == 'Despesas' and FALAS[-1].startswith('Feito') and len(rp.get('passos') or []) == 2, (FALAS, E))
@@ -87,7 +87,7 @@ def um_gesto(volta_txt, texto='Argus, toca em Ajustes'):
         g, volta = PED.get(); volta.put(volta_txt)
     threading.Thread(target=maos, daemon=True).start()
     vigia.atende(texto, '2026-12-14T15:15:00', [], FALAS.append, tempfile.mkdtemp(), lambda t: None, lugar='reuniao', pedidos=PED,
-                 tela=lambda: ('Início', APP['Início']), pensa=lambda *a: {'texto': 'Tocando em Ajustes.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}, 'degrau': 'Groq', 'caminho': []})
+                 tela=lambda: ('Início', APP['Início']), pensa=lambda *a: {'texto': 'Tocando em Ajustes.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}, 'degrau': 'Groq', 'caminho': []}, quem='dono')
     return FALAS
 F_ = um_gesto('não achei "Ajustes" (inicio)')
 ok('um gesto que não deu: "Não deu", nunca "Feito: não achei"', F_[-1].startswith('Não deu') and 'Feito' not in F_[-1], F_)

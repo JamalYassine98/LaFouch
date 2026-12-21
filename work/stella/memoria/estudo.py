@@ -239,7 +239,7 @@ def fontes(item, n=6):
         for r in S + (indice.busca(q, n - len(S), onde='historia') or []): out.append('[%s:%s] %s' % (r['arq'], r['linha'], r['texto'][:indice.TAM]))
     except Exception: pass
     try:
-        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'], conta=False)   # o estudo lendo as fontes não é uso
+        import aprende; t = aprende.para_o_cerebro(item['area'], item['pergunta'], conta=False, quem='dono')   # o estudo lendo as fontes não é uso
         if t: out.append(t[:1200])
     except Exception: pass
     return out
