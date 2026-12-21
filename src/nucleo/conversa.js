@@ -21,6 +21,12 @@
   var CV_IMG = 'M4 6h16v12H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01';   // a FOTO (um quadro com o morro e o sol: o mesmo traço dos outros ícones)
   var CV_SETA = 'M5 12h14M13 6l6 6-6 6';   // o Enviar
   var CV_GLOBO = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M8.5 10h7"/></svg>';   // a Stella (o globo com a cruz)
+  // O ROSTO de quem fala, num lugar só (o balão e o cartão): a foto; 'globo' = o ícone da Stella (o mesmo do topo das Conversas, ela não tem foto);
+  // sem nenhum dos dois, a inicial.
+  function cvRostoHtml(r, ini) {
+    if (r === 'globo') return '<span class="cvRosto cvG" aria-hidden="true">' + CV_GLOBO + '</span>';
+    return r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(ini) + '</span>';
+  }
   var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
   var CV_VISTO = 'lf_cvVisto';
   var CV_FICA = 12000;   // quanto a fala nova fica no cartão (12 s: dá para ler duas linhas com calma; depois ele some — dono 13/12 02:02)   // até quando o dono já viu as Conversas (o não lido do cartão)
@@ -150,7 +156,7 @@
         (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
-      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc((q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + cvRostoHtml(r, (q.split(' · ').pop() || '?').slice(0, 1)) +
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
@@ -198,7 +204,7 @@
       var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
       var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
       var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
-      var h = (r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) + '</span>') +
+      var h = cvRostoHtml(r, dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) +
         '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
       // O CARTÃO SOME DEPOIS DE UM TEMPO (dono 13/12 02:02: "deveria desaparecer depois de um tempo"): cada fala nova fica CV_FICA e sai;
       // quem está digitando fica enquanto digita; a próxima fala o traz de volta. As Conversas continuam no ícone da caixa.

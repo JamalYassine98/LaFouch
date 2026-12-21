@@ -3295,8 +3295,9 @@ body:has(.cvz:not([hidden])){padding-bottom:calc(86px + 72px)}
 body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72px + 64px)}   /* o cartão da conversa também tem o lugar dele (o chat novo, 12/12) */   /* presa, a caixa mora embaixo: a tela reserva o lugar dela (a caixa nunca cobre o conteúdo — o "Fechar mesa", dono 06/12 23:01) */
 /* O CHAT NOVO (aprovado 12/12 20:52, work/esbocos/chat-novo): o jeito do WhatsApp com o tema — o cabeçalho com o globo e quem digita */
 .cvz .tvTopo{display:flex;align-items:center;gap:12px;min-height:48px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.cvz .cvG{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1e6d9a,#0b2236);border:1px solid #2a5a7a}
-.cvz .cvG svg{width:22px;height:22px;fill:none;stroke:#e9f6ff;stroke-width:1.6;stroke-linecap:round}
+.cvz span.cvG{flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1e6d9a,#0b2236);border:1px solid #2a5a7a}   /* o ícone da Stella: no topo, no balão e no cartão (a medida vem de cada lugar) */
+.cvz .tvTopo .cvG{width:40px;height:40px}
+.cvz .cvG svg{width:55%;height:55%;fill:none;stroke:#e9f6ff;stroke-width:1.6;stroke-linecap:round}
 .cvz .cvTit{flex:1;min-width:0}.cvz .cvTit b{display:block;font:400 22px/1.2 var(--serif,Georgia,serif)}
 .cvz .cvEst{display:block;font-size:13px;color:var(--accent-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvz .cvEst:empty{display:none}
 .cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}

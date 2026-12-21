@@ -1,7 +1,7 @@
 {
- "nome": "5.86.63",
+ "nome": "5.86.64",
  "notas": [
-  "Mesa: a sua fala agora vai com o seu login (o mesmo da conversa) — só o dono fala como dono; sem login, o app avisa que precisa entrar."
+  "Conversa: a Stella ganha o ícone dela (o globo azul com a cruz) no lugar do S ao lado das falas dela."
  ],
- "build": 759
+ "build": 760
 }
