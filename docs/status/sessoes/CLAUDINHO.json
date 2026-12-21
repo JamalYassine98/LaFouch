@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "fala e ação, parte 2 (dono 08:52 'Sim'): fazer primeiro — o caminho único no passo da memória e a ferramenta andamento",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797853905.9397273,

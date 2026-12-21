@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | fala e ação, parte 2 (dono 08:52 'Sim'): fazer primeiro — o caminho único no passo da memória e a ferramenta andamento | work/stella/central/vigia.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
