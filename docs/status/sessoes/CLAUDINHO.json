@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "guardar o raciocínio do Intelecto (o formulário inteiro da leitura e da montagem) no mesmo arquivo e função que já guardam uma linha por leitura — dono 20/12 23:53 'Pode fazer'",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797821705.3164916,
+   "r": "o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas"
+  },
   {
    "t": 1797820891.352297,
    "r": "o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797802707.1422386,
    "r": "a entrega única na conversa implementada: arquivo_da_fala no PC, a regra de teste (jpg/mp4/documentos, só criar), app v757 no Teste. Só compilado/construído e a função chamada com arquivos de verdade e envio de mentira — o dono testa"
-  },
-  {
-   "t": 1797802184.7654688,
-   "r": "esboço da entrega única na conversa pronto (montável, 9 quadros) — esperando o dono"
   }
  ],
  "bateria": {
