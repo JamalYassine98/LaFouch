@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a cabeça com várias falas (aprovado 21/12 02:07): cada fala no seu tempo, o motor mais eficiente pela escada — ESTUDO do código antes de implementar | work/stella/central/trabalho.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 02:16 — CLAUDINHO: a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade
 - 21/12 01:58 — CLAUDINHO: esboço da vontade pronto (tela 7, esperando o dono) + estudo da cabeça com dois pedidos na mesma conversa (lido: trabalho.py inteiro no caminho do pedido; nada mexido)
 - 21/12 01:48 — CLAUDINHO: o balão mais cedo: o PC conta quem responde na linha 'para' da leitura (no main; o PC religa sozinho) — falta ver no celular do dono e medir quantos segundos ganhou
 - 21/12 01:18 — CLAUDINHO: balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 00:26 — CLAUDINHO: a instrução do Argus do PC manda ler a linha do mapa antes de mexer no app (sai o 'ramo do papel') — falta ver um pedido de verdade: ler o resultado no ramo pc/argus/<id>
 - 21/12 00:14 — CLAUDINHO: a lentidão, mudanças 1 e 2: uma leitura só por fala e a tela só quando alguém a usa (vigia.atende; a ponte passa a tela junto com a escada) — conferido com o Intelecto de mentira, falta medir numa conversa de verdade; o 'estado de dentro' fica para estudo
 - 20/12 23:55 — CLAUDINHO: o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas
-- 20/12 23:41 — CLAUDINHO: o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono

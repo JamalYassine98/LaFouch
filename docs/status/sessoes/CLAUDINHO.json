@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a cabeça com várias falas (aprovado 21/12 02:07): cada fala no seu tempo, o motor mais eficiente pela escada — ESTUDO do código antes de implementar",
- "arquivos": [
-  "work/stella/central/trabalho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797830170.6183517,
+   "r": "a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade"
+  },
   {
    "t": 1797829122.853496,
    "r": "esboço da vontade pronto (tela 7, esperando o dono) + estudo da cabeça com dois pedidos na mesma conversa (lido: trabalho.py inteiro no caminho do pedido; nada mexido)"
@@ -40,10 +42,6 @@
   {
    "t": 1797821705.3164916,
    "r": "o raciocínio do Intelecto fica guardado: maior.lembra guarda o formulário inteiro da leitura e da montagem (leituras.jsonl no cérebro do PC) — conferido só com valores inventados; falta uma conversa de verdade para ver as linhas"
-  },
-  {
-   "t": 1797820891.352297,
-   "r": "o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono"
   }
  ],
  "bateria": {
