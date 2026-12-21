@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | sem relógio 1a: o aviso do main (código novo e pedidos) | work/stella/central/plantao.py, work/stella/central/ponte_stella.py, work/stella/central/presenca.mjs, tools/regras-teste.py, .github/workflows/aviso-main.yml |
 
 ## Fila
 
