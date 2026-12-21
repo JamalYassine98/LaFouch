@@ -1,7 +1,8 @@
 {
- "nome": "5.86.72",
+ "nome": "5.86.73",
  "notas": [
-  "Mesa: as ordens do Argus continuam valendo depois da número 9999."
+  "Mesa: o app só lê a sala quando algo acontece (o aviso do PC, voltar à frente, uma mensagem) — nada mais de tempo em tempo.",
+  "Para o Argus ir à sua tela, ele espera o seu Pode, sem prazo."
  ],
- "build": 768
+ "build": 769
 }

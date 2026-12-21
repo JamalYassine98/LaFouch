@@ -38,8 +38,8 @@
       }).join('') +
       '<button type="button" class="go pri" data-act="tvParar">Fechar a mesa</button>';
   }
-  var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} };   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
-  var TV_OLHAR = { ate: 0, quem: '', marca: '', ultimo: 0, indo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
+  var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {}, quer: {} };   // quer = quem espera a vez (a ordem puxa que ainda não respondeu)   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
+  var TV_OLHAR = { quem: '', indo: null, denovo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
   // quem pode mandar ordens à tela: os olhos da mesa (da lista única, SA_NOMES — 89a-sala-argus.js, que nasce depois deste arquivo: por isso
   // a lista é montada na 1ª vez que se usa), a sessão do Claude de fora e o Argus. As funções têm a mesma (functions/nomes.json, da casa da Stella).
   var TV_SES = null;
@@ -103,7 +103,7 @@
     tvRonda();   // o celular do dono confere a sala de novo (viva? quem está, mensagens, câmeras)
     return true;
   }
-  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn && tvMesa()) tvJn.fecha(true); if (TV.estado !== 'testando') { tvOlhoSai(); TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {} }; } cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
+  function tvMuda(e) { var era = TV.estado; Object.assign(TV, e); tvGuarda(); tvFaixa(); if (era !== 'testando' && TV.estado === 'testando' && tvJn && tvMesa()) tvJn.fecha(true); if (TV.estado !== 'testando') { tvOlhoSai(); (function (q) { Object.keys(q).forEach(function (s) { q[s].forEach(function (p) { p[1](new Error('a sala acabou')); }); }); })(TV_VEZ.quer); TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {}, quer: {} }; } cmdSegue(); chatDesenha(); if (tvJn) tvJanela(); if (S.view === 'ajustes' && typeof renderAjustes === 'function') renderAjustes();
     // a mesa mudou de estado (abriu, fechou, terminou): as telas que mostram a mesa se redesenham na hora (dono 06/12 22:46:
     // "Fechar mesa" deixava a Reunião com as câmeras e o botão, como se ela continuasse aberta)
     if (era !== TV.estado && (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam' || S.view === 'inicio')) render(); }
@@ -346,9 +346,9 @@
       var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela;
       if (!T || !T.comeca) { lfToast('Para o ' + tvOlhoNome(o.sessao || 'ARGUS') + ' ver a sua tela, precisa do app novo', 'atencao'); throw new Error('precisa do app novo'); }
       return T.comeca().then(function () {
-        TV_OLHAR.ate = Date.now() + 600000; TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa();
-        return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' };
-      });
+        TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa();
+        return tvOlharFoto();   // a resposta vai DEPOIS de a 1ª foto subir: quem pediu baixa a foto uma vez, sem esperar de tempo em tempo
+      }).then(function () { return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' }; });
     },
     // os últimos 20 s em vídeo (o bug que pisca entre duas fotos): só enquanto a tela está sendo vista
     video: function () {
@@ -361,11 +361,12 @@
     puxa: function (o) {
       if (tvSessoes().indexOf(o.sessao) < 0) throw new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)');
       if (TV_VEZ.de === o.sessao) return;
-      // ainda não é a vez dela: entra na fila, o dono recebe o pedido ("Pode ›") e a ordem responde na hora (esperar aqui travaria as
-      // ordens de todos) — ela manda puxa de novo depois; só entra com o sim do dono E a tela livre
+      // POR LÓGICA (dono 21/12 18:08: "as ordens disparadas POR LÓGICA não por TEMPO"): ainda não é a vez dela — entra na fila, o dono recebe
+      // o pedido ("Pode ›") e a ordem RESPONDE QUANDO ELA ENTRA (o Pode dele e a tela livre: tvVezPassa) ou quando o dono a tira — antes ela
+      // respondia na hora e a sessão mandava puxa de novo de tempo em tempo
       if (TV_VEZ.fila.indexOf(o.sessao) < 0) TV_VEZ.fila.push(o.sessao);
       tvVezPede(o.sessao);
-      throw new Error(!TV_VEZ.sim[o.sessao] ? 'pedi a sua vez ao dono (Pode ›): mande puxa de novo depois que ele der' : 'a vez é de ' + TV_VEZ.de + ': você está na fila — mande puxa de novo daqui a pouco');
+      return new Promise(function (ok, nao) { (TV_VEZ.quer[o.sessao] = TV_VEZ.quer[o.sessao] || []).push([ok, nao]); });
     },
     solta: function (o) { TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== o.sessao; }); if (TV_VEZ.de === o.sessao) tvVezPassa(); else delete TV_VEZ.pediu[o.sessao]; },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
@@ -393,28 +394,30 @@
   // dono vê no topo "<quem> · Posso ir até a sua tela? · Pode ›" e a ordem responde na hora; com o sim dele e a tela livre ela tem a vez, e aí as
   // ordens dela são cumpridas NA TELA DELE (16:39: "no sentido LITERAL a minha tela") — o olho dela anda lá, a resposta diz a tela
   // dele e a faixa diz "<SESSÃO> NA SUA TELA" — até 'solta', o dono tirar (a janela Mesa: "Tirar da minha tela"), ela sair da mesa ou
-  // ficar 2 min sem ordem com alguém esperando. O sim vale o TESTE INTEIRO (dono 15/12 15:15): só o dono o tira ("Tirar da minha tela", "Parar o teste"). TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
+  // (até 21/12: ou ficar 2 min sem ordem com alguém esperando). O sim vale o TESTE INTEIRO (dono 15/12 15:15): só o dono o tira ("Tirar da minha tela", "Parar o teste"). TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
   var TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
-  // o quadro da câmera ao vivo (TV_FAZ.olhar): a cada 1 s confere se a tela mudou; mudou (ou ainda não foi nenhum) = tira e sobe por cima
-  // do anterior. Acabou o prazo, para sozinho (e a faixa volta).
-  function tvOlharPara() {   // PARAR (a faixa), os 10 min sem pedido ou a sala acabou: o vídeo para no celular e a faixa volta
-    if (TV_OLHAR.laco) clearInterval(TV_OLHAR.laco);
-    TV_OLHAR.laco = null; TV_OLHAR.marca = ''; TV_OLHAR.ate = 0;
+  // o quadro da câmera ao vivo (TV_FAZ.olhar) — POR LÓGICA (dono 21/12 18:08–18:10: "elimine tudo"; até aqui um relógio de 1 s conferia se a
+  // tela mudou e 10 min sem pedido a paravam): a tela MUDOU (o que se vê muda ou rola) = uma foto nova sobe por cima da anterior; mudou de novo
+  // enquanto uma sobe = mais uma ao terminar (nunca duas ao mesmo tempo). Para com o PARAR da faixa, a sala que acaba ou o app saindo da frente.
+  function tvOlharPara() {
+    if (TV_OLHAR.laco) { TV_OLHAR.laco.disconnect(); removeEventListener('scroll', tvOlharFoto); }
+    TV_OLHAR.laco = null; TV_OLHAR.denovo = false;
     var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela; if (T && T.para) T.para().catch(function () {});
     tvFaixa();
   }
+  function tvOlharFoto() {
+    if (!TV.codigo) return Promise.resolve();
+    if (TV_OLHAR.indo) { TV_OLHAR.denovo = true; return TV_OLHAR.indo; }
+    var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
+    TV_OLHAR.indo = (F && F.tela ? F.tela() : cmdRetrata()).then(function (r) { return tvSobeFoto('salas/' + TV.codigo + '/fotos/dono-tela.jpg', r.jpg); })
+      .then(function () { TV_OLHAR.indo = null; if (TV_OLHAR.denovo && TV_OLHAR.laco) { TV_OLHAR.denovo = false; tvOlharFoto(); } }, function () { TV_OLHAR.indo = null; });
+    return TV_OLHAR.indo;
+  }
   function tvOlharAnda() {
     if (TV_OLHAR.laco) return;
-    TV_OLHAR.laco = setInterval(function () {
-      if (Date.now() > TV_OLHAR.ate || !TV.codigo) return tvOlharPara();
-      var m = (S.view || '') + '|' + scrollY + '|' + document.querySelectorAll('*').length + '|' + ((document.activeElement || {}).value || '').length;
-      if (TV_OLHAR.indo || (m === TV_OLHAR.marca) || Date.now() - TV_OLHAR.ultimo < 1000) return;
-      TV_OLHAR.indo = true; TV_OLHAR.marca = m;
-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
-      (F && F.tela ? F.tela() : cmdRetrata()).then(function (r) { return tvSobeFoto('salas/' + TV.codigo + '/fotos/dono-tela.jpg', r.jpg); })
-        .then(function () { TV_OLHAR.ultimo = Date.now(); }, function () { TV_OLHAR.marca = ''; })
-        .then(function () { TV_OLHAR.indo = false; });
-    }, 1000);
+    TV_OLHAR.laco = new MutationObserver(function () { tvOlharFoto(); });
+    TV_OLHAR.laco.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+    addEventListener('scroll', tvOlharFoto, { passive: true });
   }
   function tvSozinha(ses) { return cmdLiga() && TV_VEZ.de !== ses; }   // a sessão trabalha no cômodo dela (o dono fica onde está)
   // quem tinha a vez sai da tela do dono (o olho dele também; o "sim" do dono valia para aquela vez só) e entra o primeiro da fila a
@@ -425,6 +428,7 @@
     var prox = TV_VEZ.fila.filter(function (x) { return TV_VEZ.sim[x]; })[0] || '';
     TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== prox; });
     TV_VEZ.de = prox; TV_VEZ.em = Date.now(); tvFaixa(); if (tvJn) tvJanela();
+    if (prox) { (TV_VEZ.quer[prox] || []).forEach(function (p) { p[0](); }); delete TV_VEZ.quer[prox]; }   // a ordem puxa de quem entrou responde agora
     if (prox) { var r = tvOlho(prox); r.classList.add('anda'); clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove('anda'); }, REDUCED ? 0 : 2000); tvOlhoPisca(prox); }   // quem entrou aparece NA HORA na tela do dono (o olho nasce e pisca) — sem isso o "Pode ›" parecia não fazer nada (dono 09/12 20:00)
   }
   // O PEDIDO: o aviso do topo (o mesmo do "venha ver") "<quem> · Posso ir até a sua tela? · Pode ›"; fica até o dono tocar. Dar › = o sim dele
@@ -440,10 +444,12 @@
     TV_VEZ.sim[ses] = 1; TV_VEZ.fila = [ses].concat(TV_VEZ.fila.filter(function (x) { return x !== ses; }));
     tvVezPassa(); if (tvJn) tvJn.fecha(true);   // a janela sai da frente: o dono vê a tela dele com o olho de quem chegou no meio (a faixa diz quem é)
   }   // o dono tira da tela dele quem está nela (a janela Mesa: "Tirar da minha tela")
-  function tvVezConfere() {   // a cada ronda: só quem está na mesa espera ou tem a vez; quem a tem e parou não prende os outros
+  function tvVezConfere() {   // a cada ronda: só quem está na mesa espera ou tem a vez (POR LÓGICA, 21/12: saiu o "2 min sem ordem" — a vez volta
+    // quando quem a tem a devolve ('solta'), sai da mesa ou o dono a tira)
     var na = TV.sessoes || [];
     TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return na.indexOf(x) >= 0; });
-    if (TV_VEZ.de && (na.indexOf(TV_VEZ.de) < 0 || (TV_VEZ.fila.length && Date.now() - TV_VEZ.em > 120000))) tvVezPassa();
+    Object.keys(TV_VEZ.quer).forEach(function (x) { if (na.indexOf(x) < 0) { TV_VEZ.quer[x].forEach(function (p) { p[1](new Error('saiu da mesa')); }); delete TV_VEZ.quer[x]; } });
+    if (TV_VEZ.de && na.indexOf(TV_VEZ.de) < 0) tvVezPassa();
     else if (!TV_VEZ.de && TV_VEZ.fila.some(function (x) { return TV_VEZ.sim[x]; })) tvVezPassa();
   }
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
@@ -459,7 +465,7 @@
     var p = f ? Promise.resolve().then(function () { return f(o); }) : Promise.reject(new Error('fora do vocabulário'));
     return p.then(function (r) { return Object.assign({ n: o.n, ok: true }, r && r.coleta ? { coleta: r.coleta } : {}, r && r.foto ? { foto: r.foto } : {}, r && r.fim ? { fim: r.fim } : {}, r && r.diagnostico ? { diagnostico: r.diagnostico } : {}); },
       function (e) { return { n: o.n, ok: false, erro: String(e && e.message || e).slice(0, 200) }; })
-      .then(function (res) { return new Promise(function (ok) { setTimeout(ok, 300); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });
+      .then(function (res) { return new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); }).then(function () { res.tela = S.view || ''; res.ms = Date.now() - t0; return res; }); });   // a tela já desenhou o que a ordem mudou (dois quadros), sem relógio
   }
   // "Agora: …" = o nome da tela, do mesmo jeito que o Argus a chama (o título visível; sem título, o nome interno)
   function tvTela() { tvArgus(); return window.__argus.titulo().replace(/ \[[^\]]*\]$/, '').trim() || S.view || ''; }
@@ -468,13 +474,13 @@
   // e cumpre UMA por vez; a resposta leva o MESMO nome da ordem. Ordem antiga sem prefixo (0001…) continua valendo (sessão '').
   // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
   // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
-  var tvLido = {}, tvVez = null, tvOcupado = false, tvDenovo = false;
+  var tvLido = {}, tvOcupado = false, tvDenovo = false;
   function tvSessao(id) { var m = /^([A-Z]+)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
   function tvResponde(res) {
     var id = res.id; delete res.id;
     return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + id, fields: tvCampos(res) }, currentDocument: { exists: false } }] });
   }
-  function tvRonda() { // a sala: viva? quem está, as mensagens do Claudinho, as ordens novas (o ritmo: tvRitmo)
+  function tvRonda() { // a sala: viva? quem está, as mensagens do Claudinho, as ordens novas — quando algo acontece (nunca por relógio)
     if (!TV.codigo) return;
     if (tvOcupado) { tvDenovo = true; return; }   // chegou outro motivo no meio: mais uma ronda ao terminar (nunca duas ao mesmo tempo)
     tvOcupado = true;
@@ -522,15 +528,11 @@
       });
     }).catch(function (e) {   // a sala acabou (parada há 1 h: a regra não deixa mais ler) — o celular fecha a mesa; outro erro: tenta na próxima ronda
       if (cod === TV.codigo && e && e.recusa && e.recusa.codigo === 403) return tvNovaSala();
-    }).then(function () { tvOcupado = false; tvRitmo(); if (tvDenovo) { tvDenovo = false; tvRonda(); } });
+    }).then(function () { tvOcupado = false; if (typeof pedidoVivo === 'function') pedidoVivo(); if (tvDenovo) { tvDenovo = false; tvRonda(); } });   // a mesa abriu ou fechou: a escuta do sinal segue (pedidoVivo)
   }
-  // O RITMO DA RONDA, POR LÓGICA (dono 21/12, o fluxograma: "o PC acorda o app pelo SINAL só quando tem um gesto; sem ronda"): a cada 2 s
-  // só com a mesa aberta (as ordens do Claudinho não trazem o sinal); sem ela, uma ronda quando algo acontece — o sinal do PC (as ordens
-  // do Argus: vigia.vigia marca, chat-unico.js ouve), o app de volta à frente, uma fala enviada, a sala aberta agora
-  function tvRitmo() {
-    if (tvMesa() && TV.codigo) { if (!tvVez) tvVez = setInterval(tvRonda, 2000); }
-    else tvPara();
-  }
+  // A RONDA, POR LÓGICA (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA não por TEMPO" · "elimine tudo"): nunca de tempo em tempo —
+  // o SINAL do PC (a escuta ao vivo vê cada ordem nova na sala, a do Argus e a do Claudinho, e marca conversas/argus: chat-unico.js ouve
+  // enquanto espera uma resposta ou a mesa está aberta), o app de volta à frente, uma fala enviada e a sala aberta agora
   // AS MENSAGENS DA SALA: salas/{código}/mensagens {de 'dono'|'claude', sessao, texto ≤ 500, em}; o app lê TODAS (as suas e as das
   // sessões) a cada ronda — uma fonte só, nada de cópia local que se perde. Quem as mostra é o chat único (src/nucleo/chat-unico.js).
   var TV_MSG = [];
@@ -545,10 +547,9 @@
       if (novo.length !== TV_MSG.length || JSON.stringify(novo.map(function (m) { return m.em + m.texto; })) !== JSON.stringify(TV_MSG.map(function (m) { return m.em + m.texto; }))) { TV_MSG = novo; chatDesenha(); }
     }).catch(function () {});
   }
-  function tvPara() { if (tvVez) { clearInterval(tvVez); tvVez = null; } }
   function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
-    tvPara(); tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
+    tvOlharPara(); tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
     // OS CHAMADOS SÃO DESTA MESA (19/12): a lista nasce com quem a abriu — vazia pela faixa. Até a v744 só o pedido do chat a escrevia
     // (reuAbre) e ninguém a limpava: a mesa aberta pela faixa herdava os chamados de mesas de dias atrás
     S.reuChama = (chama || []).slice(); saveSoon();
@@ -574,9 +575,9 @@
     ACT.tvTeste = function () { if (!TV.codigo) tvNovaSala(); tvJanela(); };   // a faixa: a janela da Mesa (a sala do corpo que caiu abre de novo)
     // CHAMAR O CLAUDINHO (a mesa aberta = só ele entrar): o chamado da sala (a nuvem deixa entrar quem está no 'chama') e o recado copiado
     // para a conversa dele — os dois que já existiam (reuChamaNaTela, ACT.reuChama), num toque
-    ACT.tvChama = function () { reuChamaNaTela(['CLAUDINHO']); ACT.reuChama('CLAUDINHO'); if (tvJn) tvJanela(); };
+    ACT.tvChama = function () { reuChamaNaTela(['CLAUDINHO']); ACT.reuChama('CLAUDINHO'); if (tvJn) tvJanela(); if (typeof pedidoVivo === 'function') pedidoVivo(); };   // a mesa abriu: a escuta do sinal abre (as ordens dele)
     if (!tvVolta()) tvNovaSala([]);   // O CORPO, SEMPRE: reiniciou com a sala → volta para ela (dono 06/12 22:06); sem sala → abre uma
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) tvRonda(); });   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tvRonda(); else tvOlharPara(); });   // de volta à frente: a sala ainda vive? · saiu da frente: ninguém vê mais a tela   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
