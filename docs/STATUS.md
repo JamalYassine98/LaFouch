@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: a memória, o Intelecto e as ações (o 'verifico' que não faz nada) | — |
 
 ## Fila
 
