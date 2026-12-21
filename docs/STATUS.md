@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | um corpo só, parte 2: a aula guarda o como fez (as mãos e os passos) | work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/central/ponte_stella.py, work/stella/central/trabalho.py |
 
 ## Fila
 
