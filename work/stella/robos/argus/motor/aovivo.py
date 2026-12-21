@@ -91,6 +91,9 @@ def grava(caminho, campos, quando=False):
     w = {'update': {'name': 'projects/%s/databases/(default)/documents/%s' % (PROJETO, caminho), 'fields': {k: _v(v) for k, v in campos.items()}}}
     if quando: w['updateTransforms'] = [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]
     _post(_base_fs() + ':commit', {'writes': [w]}, cab={'Authorization': 'Bearer ' + login()})
+    if not os.environ.get('FIRESTORE_EMULATOR_HOST'):   # O APP LÊ PELO SINAL (dono 21/12 18:57 "Pode tirar" — a sala lia de 2 em 2 s): o mesmo sinal dos pedidos
+        try: sys.path.insert(0, casa.central()); import ponte_stella; ponte_stella.sinal({'para': 'argus'}, ponte_stella.cracha('argus'))
+        except Exception: pass   # sem o sinal, o app vê ao abrir a sala de novo — nunca derruba a conferência
 
 
 def foto(que, n, tipo, jpg):
