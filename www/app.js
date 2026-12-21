@@ -94,7 +94,7 @@
     if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
     return { robos: [chatDe(u)], sessoes: [] };
   }
-  function chatFalando() { return chatLista().filter(function (m) { return m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }
+  function chatFalando() { return chatLista().filter(function (m) { return m.de && m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }   // (o balão ainda sem dono não é ninguém falando)
   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
     var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
@@ -173,7 +173,7 @@
     var rep = !!CANAL.comodo;
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
-      rosto: function (m) { return m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
+      rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
@@ -280,7 +280,9 @@
   // O BALÃO "PENSANDO…" É DE QUEM PENSA — UM POR PESSOA (dono 21/12: "ele fica criando um balão de pensamento PARA CADA conversa que eu faço" ·
   // "só mostra o robô correto na hora que vai responder"): o balão guarda os PEDIDOS que ele espera (b.pedidos) e o passo de cada um
   // (b.passos); a fala seguinte para quem já pensa entra no MESMO balão. De quem ele é, quem diz é o PC, assim que a leitura decide (o campo
-  // `quem` do pedido — chatOuveRobo: passa); até lá é de quem estava falando (chatPara). O título e o cartão seguem o balão (conversa.js).
+  // `quem` do pedido — chatOuveRobo: passa). ATÉ LÁ ELE NÃO É DE NINGUÉM (dono 21/12 07:15: "não é legal ele retornar como 'stella' e de
+  // repente é o Argus que responde"): nasce sem dono (de: '') — só os pontinhos, sem rosto e sem nome — e o app não chuta mais quem estava
+  // falando (isso segue indo ao PC, como fato: chatPara → `com`). O título e o cartão seguem o balão (conversa.js).
   // FALOU COM MAIS DE UM ("Stella e Argus, …" — dono 21/12 01:09: "Cadê os balões?"): `quem` traz todos os que vão responder, e o mesmo
   // pedido fica no balão de cada um. id = o pedido que o balão passa a esperar.
   function chatBalao(L, quem, id) {
@@ -300,8 +302,8 @@
     if (cit && !jaDisse) eu.responde = cit;
     if (foto && !jaDisse) eu.foto = chatMini(foto);
     if (!jaDisse) L.push(eu);
-    var ele = chatBalao(L, para);
-    if (para !== 'argus' && para !== 'stella') { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
+    var conversa = para === 'argus' || para === 'stella', ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
+    if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu, para).then(function (id) {
@@ -409,6 +411,7 @@
       var res = ele;
       if (sai(ele, true)) (S.chat = S.chat || []).push(res = { de: para });   // ele ainda pensa outra fala: a resposta desta é uma fala própria e o balão continua
       else { delete ele.pensando; delete ele.passo; delete ele.passos; delete ele.pedidos; }
+      if (!res.de) res.de = erro ? 'sistema' : chatDe();   // ninguém chegou a ser dito: o aviso do que não deu é do sistema (a pílula); a resposta sem nome, da Stella
       res.texto = texto; res.em = new Date().toISOString(); if (erro) res.erro = 1;
       Object.keys(com || {}).forEach(function (k) { res[k] = com[k]; });
       saveSoon(); chatDesenha(); if (res.falas) bfNova(res);
@@ -441,7 +444,7 @@
         if (r.mais) { saveSoon(); chatDesenha(); }
         return;
       }
-      if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+      if (est === 'falhou') return fim(para ? RB_NOME[para] + ' não respondeu agora.' : 'Ninguém respondeu agora.', true);
       passa((f.quem || {}).stringValue);   // a leitura do PC já disse quem responde: o balão é dele desde já
       if (chatPasso(ele, id, (f.andamento || {}).stringValue || '')) chatDesenha();   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
       // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
@@ -943,8 +946,8 @@
         (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
-      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + cvRostoHtml(r, (q.split(' · ').pop() || '?').slice(0, 1)) +
-        '<p class="tvB cl' + (m.erro ? ' err' : '') + '"><small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' +
+      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + cvRostoHtml(r, m.pensando && !q ? '' : (q.split(' · ').pop() || '?').slice(0, 1)) +   // o balão ainda sem dono (21/12): o lugar do rosto vazio e nenhum nome, até o PC dizer quem responde
+        '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
         (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
@@ -967,7 +970,7 @@
         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
       }
       api.nAnt = api.msgs.length;
-      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), et = tr ? (o.quem ? o.quem(tr) : '') + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : '';   // o título segue o balão (dono 14/12 13:34)
+      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), qt = tr && o.quem ? o.quem(tr) : '', et = !tr ? '' : qt ? qt + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : 'pensando…';   // o título segue o balão (dono 14/12 13:34)
       if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
@@ -991,7 +994,7 @@
       var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
       var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
       var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
-      var h = cvRostoHtml(r, dono ? 'V' : (q.split(' · ').pop() || '?').slice(0, 1)) +
+      var h = cvRostoHtml(r, dono ? 'V' : u.pensando && !q ? '' : (q.split(' · ').pop() || '?').slice(0, 1)) +
         '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
       // O CARTÃO SOME DEPOIS DE UM TEMPO (dono 13/12 02:02: "deveria desaparecer depois de um tempo"): cada fala nova fica CV_FICA e sai;
       // quem está digitando fica enquanto digita; a próxima fala o traz de volta. As Conversas continuam no ícone da caixa.
@@ -3339,9 +3342,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 762;
+  var APP_BUILD = 763;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.66'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.67'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

@@ -49,7 +49,7 @@
     if (u && u.de === 'claude' && chatMesa()) return { robos: [], sessoes: [u.sessao || ''] };
     return { robos: [chatDe(u)], sessoes: [] };
   }
-  function chatFalando() { return chatLista().filter(function (m) { return m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }
+  function chatFalando() { return chatLista().filter(function (m) { return m.de && m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }   // (o balão ainda sem dono não é ninguém falando)
   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
     var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG : []);
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
@@ -128,7 +128,7 @@
     var rep = !!CANAL.comodo;
     if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
-      rosto: function (m) { return m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
+      rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
       lingua: function () {   // o microfone ouve na língua da conversa = a da última resposta que disse a sua (o cérebro manda `lingua`)
@@ -235,7 +235,9 @@
   // O BALÃO "PENSANDO…" É DE QUEM PENSA — UM POR PESSOA (dono 21/12: "ele fica criando um balão de pensamento PARA CADA conversa que eu faço" ·
   // "só mostra o robô correto na hora que vai responder"): o balão guarda os PEDIDOS que ele espera (b.pedidos) e o passo de cada um
   // (b.passos); a fala seguinte para quem já pensa entra no MESMO balão. De quem ele é, quem diz é o PC, assim que a leitura decide (o campo
-  // `quem` do pedido — chatOuveRobo: passa); até lá é de quem estava falando (chatPara). O título e o cartão seguem o balão (conversa.js).
+  // `quem` do pedido — chatOuveRobo: passa). ATÉ LÁ ELE NÃO É DE NINGUÉM (dono 21/12 07:15: "não é legal ele retornar como 'stella' e de
+  // repente é o Argus que responde"): nasce sem dono (de: '') — só os pontinhos, sem rosto e sem nome — e o app não chuta mais quem estava
+  // falando (isso segue indo ao PC, como fato: chatPara → `com`). O título e o cartão seguem o balão (conversa.js).
   // FALOU COM MAIS DE UM ("Stella e Argus, …" — dono 21/12 01:09: "Cadê os balões?"): `quem` traz todos os que vão responder, e o mesmo
   // pedido fica no balão de cada um. id = o pedido que o balão passa a esperar.
   function chatBalao(L, quem, id) {
@@ -255,8 +257,8 @@
     if (cit && !jaDisse) eu.responde = cit;
     if (foto && !jaDisse) eu.foto = chatMini(foto);
     if (!jaDisse) L.push(eu);
-    var ele = chatBalao(L, para);
-    if (para !== 'argus' && para !== 'stella') { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
+    var conversa = para === 'argus' || para === 'stella', ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
+    if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
     chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, jaDisse ? null : cit, meu, para).then(function (id) {
@@ -364,6 +366,7 @@
       var res = ele;
       if (sai(ele, true)) (S.chat = S.chat || []).push(res = { de: para });   // ele ainda pensa outra fala: a resposta desta é uma fala própria e o balão continua
       else { delete ele.pensando; delete ele.passo; delete ele.passos; delete ele.pedidos; }
+      if (!res.de) res.de = erro ? 'sistema' : chatDe();   // ninguém chegou a ser dito: o aviso do que não deu é do sistema (a pílula); a resposta sem nome, da Stella
       res.texto = texto; res.em = new Date().toISOString(); if (erro) res.erro = 1;
       Object.keys(com || {}).forEach(function (k) { res[k] = com[k]; });
       saveSoon(); chatDesenha(); if (res.falas) bfNova(res);
@@ -396,7 +399,7 @@
         if (r.mais) { saveSoon(); chatDesenha(); }
         return;
       }
-      if (est === 'falhou') return fim(RB_NOME[para] + ' não respondeu agora.', true);
+      if (est === 'falhou') return fim(para ? RB_NOME[para] + ' não respondeu agora.' : 'Ninguém respondeu agora.', true);
       passa((f.quem || {}).stringValue);   // a leitura do PC já disse quem responde: o balão é dele desde já
       if (chatPasso(ele, id, (f.andamento || {}).stringValue || '')) chatDesenha();   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
       // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
