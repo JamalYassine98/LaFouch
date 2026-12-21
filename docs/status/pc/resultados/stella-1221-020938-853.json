@@ -1,0 +1,22 @@
+{
+ "id": "stella-1221-020938-853",
+ "papel": "STELLA",
+ "quem": "chat",
+ "commit": "2ffa753e07c32a96298dcc9b955cf8afacfd7f16",
+ "ramo": "pc/stella/stella-1221-020938-853",
+ "pedido_em": "2026-12-21 02:09:38",
+ "comeco": "2026-12-21 02:09:39",
+ "onde": "pc",
+ "argus": [
+  "stella-1221-020938-853"
+ ],
+ "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
+ "sessao": "continua (8 vezes nesta conversa)",
+ "modelo": "sonnet",
+ "peso": "normal",
+ "motores": {
+  "stella-1221-020938-853": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
