@@ -242,8 +242,11 @@
       if (cit && cit.de === 'claude' && cit.sessao) m.responde = dd.responde = { sessao: cit.sessao, em: cit.em };
       var cam = foto ? 'salas/' + TV.codigo + '/fotos/dono-' + Date.now() + '.jpg' : '';   // a foto sobe antes; a mensagem leva o endereço
       (foto ? relConta().then(function (k) { return chatSobe(cam, foto.url, k.tok); }).then(function () { dd.foto = cam; }) : Promise.resolve())
-        .then(function () { return tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(dd) }); })
-        .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
+        .then(function () { return tvFalaDono(TV.codigo, dd); })   // a fala vai com o login do dono (a foto, acima, é do aparelho)
+        .then(function () { delete m.indo; chatDesenha(); }, function (e) {
+          delete m.indo; m.erro = 1; chatDesenha();
+          if (e && e.message === 'sem-login' && typeof lfToast === 'function') lfToast('Entre com o e-mail e a senha do catálogo.', 'erro');   // o mesmo aviso da nuvem (97-nuvem.js)
+        });
     }
     if (fora.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = eu || chatPedeTela(fora, t);   // "Esboço, vem na minha tela"
     else if (fora.length && !aMesa.length) d = { robos: [chatDe(chatFalando())], sessoes: [] };   // o nome de quem NÃO está na sala não é comando (v756): é conversa — quem lê a frase chama o olho certo
@@ -1558,11 +1561,16 @@
     if (k === 'nullValue') return null;
     return x;
   }
-  function tvPede(metodo, cam, corpo) {
-    return relConta().then(function (c) {
-      return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok }, body: corpo ? JSON.stringify(corpo) : undefined })
-        .then(function (r) { return r.status === 404 ? null : relResposta(r); });
-    });
+  function tvCom(tok, metodo, cam, corpo) {
+    return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: corpo ? JSON.stringify(corpo) : undefined })
+      .then(function (r) { return r.status === 404 ? null : relResposta(r); });
+  }
+  function tvPede(metodo, cam, corpo) { return relConta().then(function (c) { return tvCom(c.tok, metodo, cam, corpo); }); }   // o APARELHO (o login anônimo que abriu a sala): a ronda, as ordens, as fotos
+  // QUEM FALA VEM DA PORTA (dono 20/12 22:41: "na mesa precisariamos reforçar a segurança então, tem que exigir o login também"): a FALA do dono
+  // na mesa vai com o LOGIN DELE (o mesmo crachá da conversa, nvToken) — a regra da nuvem só aceita 'de: dono' com ele; sem login: 'sem-login'
+  function tvFalaDono(cod, dd) {
+    if (typeof nvToken !== 'function') return Promise.reject(new Error('sem-login'));
+    return nvToken().then(function (t) { return tvCom(t, 'POST', TV_DOC() + '/salas/' + cod + '/mensagens', { fields: tvCampos(dd) }); });
   }
   function tvCampos(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = tvFs(o[k]); }); return f; }
   // LER SÓ O QUE É NOVO (dono 15/12 16:38 "Concordo"): a ronda roda a cada 2 s e a nuvem cobra por documento lido — reler todas as ordens e
@@ -3273,9 +3281,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 758;
+  var APP_BUILD = 759;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.62'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.63'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

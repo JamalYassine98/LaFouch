@@ -126,11 +126,16 @@
     if (k === 'nullValue') return null;
     return x;
   }
-  function tvPede(metodo, cam, corpo) {
-    return relConta().then(function (c) {
-      return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + c.tok }, body: corpo ? JSON.stringify(corpo) : undefined })
-        .then(function (r) { return r.status === 404 ? null : relResposta(r); });
-    });
+  function tvCom(tok, metodo, cam, corpo) {
+    return fetch(TV_URL + cam, { method: metodo, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: corpo ? JSON.stringify(corpo) : undefined })
+      .then(function (r) { return r.status === 404 ? null : relResposta(r); });
+  }
+  function tvPede(metodo, cam, corpo) { return relConta().then(function (c) { return tvCom(c.tok, metodo, cam, corpo); }); }   // o APARELHO (o login anônimo que abriu a sala): a ronda, as ordens, as fotos
+  // QUEM FALA VEM DA PORTA (dono 20/12 22:41: "na mesa precisariamos reforçar a segurança então, tem que exigir o login também"): a FALA do dono
+  // na mesa vai com o LOGIN DELE (o mesmo crachá da conversa, nvToken) — a regra da nuvem só aceita 'de: dono' com ele; sem login: 'sem-login'
+  function tvFalaDono(cod, dd) {
+    if (typeof nvToken !== 'function') return Promise.reject(new Error('sem-login'));
+    return nvToken().then(function (t) { return tvCom(t, 'POST', TV_DOC() + '/salas/' + cod + '/mensagens', { fields: tvCampos(dd) }); });
   }
   function tvCampos(o) { var f = {}; Object.keys(o).forEach(function (k) { f[k] = tvFs(o[k]); }); return f; }
   // LER SÓ O QUE É NOVO (dono 15/12 16:38 "Concordo"): a ronda roda a cada 2 s e a nuvem cobra por documento lido — reler todas as ordens e

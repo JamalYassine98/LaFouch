@@ -197,8 +197,11 @@
       if (cit && cit.de === 'claude' && cit.sessao) m.responde = dd.responde = { sessao: cit.sessao, em: cit.em };
       var cam = foto ? 'salas/' + TV.codigo + '/fotos/dono-' + Date.now() + '.jpg' : '';   // a foto sobe antes; a mensagem leva o endereço
       (foto ? relConta().then(function (k) { return chatSobe(cam, foto.url, k.tok); }).then(function () { dd.foto = cam; }) : Promise.resolve())
-        .then(function () { return tvPede('POST', TV_DOC() + '/salas/' + TV.codigo + '/mensagens', { fields: tvCampos(dd) }); })
-        .then(function () { delete m.indo; chatDesenha(); }, function () { delete m.indo; m.erro = 1; chatDesenha(); });
+        .then(function () { return tvFalaDono(TV.codigo, dd); })   // a fala vai com o login do dono (a foto, acima, é do aparelho)
+        .then(function () { delete m.indo; chatDesenha(); }, function (e) {
+          delete m.indo; m.erro = 1; chatDesenha();
+          if (e && e.message === 'sem-login' && typeof lfToast === 'function') lfToast('Entre com o e-mail e a senha do catálogo.', 'erro');   // o mesmo aviso da nuvem (97-nuvem.js)
+        });
     }
     if (fora.length && chatQuerTela(t) && typeof reuChamaNaTela === 'function') eu = eu || chatPedeTela(fora, t);   // "Esboço, vem na minha tela"
     else if (fora.length && !aMesa.length) d = { robos: [chatDe(chatFalando())], sessoes: [] };   // o nome de quem NÃO está na sala não é comando (v756): é conversa — quem lê a frase chama o olho certo
