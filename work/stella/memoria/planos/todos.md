@@ -150,3 +150,4 @@
 - [aprovada] decisão (20/12/2026 22:41 · dono) “na mesa precisariamos reforçar a segurança então, tem que exigir o login também” · fonte: work/esbocos/quem-fala-vem-da-porta/ESBOCO.md (a porta da mesa aberta)
 
 - [aprovada] decisão (20/12/2026 23:02 · dono) “ta, pode fazer a parte 3” · fonte: work/esbocos/quem-fala-vem-da-porta/ESBOCO.md (parte 3: o Intelecto fica sabendo quem fala)
+- [aprovada] decisão (20/12/2026 23:53 · dono) “Pode fazer, mas o motivo dele demorar é outro, antes ele fazia instantaneo” · fonte: work/stella/memoria/LEIA.md 9.30 (guardar o raciocínio do Intelecto: o formulário inteiro da leitura e da montagem, em maior.lembra) · antes: “E por que não guardamos o raciocínio dele?” · “Pois devíamos do mesmo jeito que você faz aqui”

@@ -718,3 +718,21 @@ mesmas 2 de 159 (as 2 novas são a trava: pedido de sessão, ou sem carimbo, nã
 **Não mexido (fora do aprovado; visto):** as ordens da máquina (pausar, retomar, religar, sala_entra, estudo) continuam sem olhar o carimbo;
 o pedido guardado ANTES desta mudança (em curso ou esperando motor) não tem o `de` e, se for retomado, é atendido como cliente.
 **Parte 3 (dono 20/12 23:02: "ta, pode fazer a parte 3" — implementada, NÃO testada no app nem na escola):** o Intelecto fica sabendo quem fala. `maior.a_conversa(frase, fio, quem)` escreve "dono:" ou "cliente:" na fala a responder (`gaveta`/`monta`/`_entende`/`_monta` recebem `quem`, obrigatório; `aprende._do_intelecto` e `_intelecto_monta` passam o da porta); `bibliotecaria.fio` diz quem falou de verdade em cada fala de antes — tirado do caso guardado no mesmo momento (`caso.quem`; sem caso: "cliente") — e saiu a tradução "cliente → o dono" da ponte; `maior.na_mesa` escreve "QUEM RESPONDE:" (a ficha do robô). As aulas em uso passam a ser `situacao/04-quem-esta-falando.json` e `montar-frase/06-com-quem-voce-fala.json`: a anterior + UM parágrafo (o que é "dono:" e "cliente:", o que muda e o porquê, com as falas reais de 20/12) e o título novo; o resto do livro, o formulário e a prova, iguais. VOLTAR = tirar os dois arquivos e desfazer o commit. **Não feito:** a prova da escola com frases de dono (precisa da placa do PC; as provas guardadas são de frases de cliente). **Visto e não mexido:** `prova_aprende` tem um molde velho de `maior._entende` (4 argumentos) — uma das 6 falhas que já existiam.
+
+### 9.30 · O raciocínio do Intelecto fica guardado (20/12 23:5x, CLAUDINHO — implementado, NÃO testado no app)
+
+**Por quê** (dono 23:49–23:53, lendo a conversa em que o Argus respondia "Já estou fazendo" sem ninguém fazer nada): "não sabemos se ele faz
+por falta de palavras, ou não sabe executar corretamente" · "E por que não guardamos o raciocínio dele?" · "Pois devíamos, do mesmo jeito
+que você faz aqui" · "Pode fazer". O registro só tinha o começo da interpretação (80 letras) e, da MONTAGEM — onde ele decide responder em
+vez de subir —, nada.
+
+**O que mudou** (um lugar só, o que já existia): `maior.lembra` — a função que guardava uma linha por leitura em
+`<cérebro do PC>/maior/leituras.jsonl` — guarda agora o FORMULÁRIO INTEIRO que ele preenche (`pensou`: as palavras dele), nos dois passos:
+`passo: 'ler'` (com as candidatas, a escolhida, o "bate" e, quando o servidor dá, a certeza, as alternativas e o estado de dentro — os
+mesmos campos de antes) e `passo: 'montar'` (com a `mesa` dele: a situação, as peças e os saberes que a bibliotecária trouxe). Junto: quem
+falou e as falas de antes que ele viu. A linha da leitura agora é guardada mesmo sem a certeza ou o estado (antes não era): as palavras
+valem sozinhas. Ninguém lê esse arquivo por programa ainda (conferido: só o `maior` o escreve); quem lê é quem quer ver por que ele
+respondeu assim. As linhas de antes de 20/12 não têm `passo` nem `pensou`.
+
+**Visto na mesma leitura, não mexido:** as 358 fichas "ordem geral" para o dono (liberar, começar, parar, perguntar se terminou…) não têm a
+marca de trabalho (`resolve.por: sessao`): respondem sozinhas com frases que afirmam ("Já estou fazendo") e o pedido não sobe à cabeça.

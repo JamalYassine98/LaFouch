@@ -178,22 +178,33 @@ def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
 #   · e a CERTEZA com que escreveu o número da ficha é dele: abaixo de DUVIDA ele mesmo pesou mais outra saída do que a que escreveu — é DÚVIDA.
 # Ele melhora a dúvida do jeito que melhora tudo: pela escola (a folha → as aulas), não por uma peça com aula própria.
 DUVIDA = 0.5   # a metade: com menos que isso, ele achou outra saída mais provável do que a que escreveu (não é régua afinada: é o meio)
-LEITURAS = 'leituras.jsonl'   # no cérebro do PC: o que ele pensou em cada leitura da conversa (lembra, abaixo) — o material das aulas do uso
+LEITURAS = 'leituras.jsonl'   # no cérebro do PC: o que ele pensou em cada passo da conversa — ler e montar (lembra, abaixo) — o material das aulas do uso e de quem quer ver por que ele respondeu assim
 
 
-def lembra(frase, candidatas, f, com_ficha):
-    """CADA LEITURA GUARDA O QUE ELE PENSOU (dono 19/12, o Intelecto um só: "se eles virarem um só: o juiz aprende junto com o intelecto" — hoje são um só —
-    aprender com o USO, sem a escola a cada mudança; parte 1): uma linha por leitura da conversa, no cérebro do PC — a frase, a mesa (os nomes
-    das candidatas), a que ele escolheu, o "bate", a certeza e as alternativas que pesou, se a ficha do robô estava na mesa e o estado de
-    dentro. SÓ GUARDA. A VERDADE não vai junto: ela chega depois e mora onde
-    já mora (o caso da conversa: quem respondeu, a ficha, o veredito do dono; a aula que o motor dá na dúvida) — junta-se pela frase na hora
-    de reajustar. Sem o cérebro do PC (a nuvem), ou sem o estado ou a certeza, não há o que guardar. Guardar nunca derruba a leitura."""
+def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
+    """CADA PASSO GUARDA O QUE ELE PENSOU (dono 19/12, o Intelecto um só: "se eles virarem um só: o juiz aprende junto com o intelecto" — hoje são um só —
+    aprender com o USO, sem a escola a cada mudança; parte 1 · dono 20/12 23:51, vendo que não dava para saber por que ele respondeu em vez
+    de subir: "E por que não guardamos o raciocínio dele?" · "Pois devíamos, do mesmo jeito que você faz aqui"): uma linha por passo da
+    conversa, no cérebro do PC. O RACIOCÍNIO dele é o FORMULÁRIO que ele preenche, na ordem — vai INTEIRO, com as palavras dele (pensou):
+    passo 'ler' (o que entendeu, o assunto do pedido, a ficha mais próxima, o assunto dela, o que têm em comum, o "bate") e passo 'montar'
+    (o que entendeu, o assunto, a ferramenta que pediu, se as palavras SERVEM, as peças que usou, a fala, o tipo). Junto: a frase, quem
+    falou, as falas de antes que ele viu, se a ficha do robô estava na mesa, e o que estava na mesa dele — no ler, os nomes das candidatas
+    (com a que escolheu, a certeza, as alternativas que pesou e o estado de dentro, quando o servidor os dá); no montar, a situação, as
+    peças e os saberes que a bibliotecária trouxe. SÓ GUARDA. A VERDADE não vai junto: ela chega depois e mora onde já mora (o caso da
+    conversa: quem respondeu, a ficha, o veredito do dono; a aula que o motor dá na dúvida) — junta-se pela frase na hora de reajustar.
+    Sem o cérebro do PC (a nuvem) não há onde guardar. Guardar nunca derruba o passo."""
     try:
-        d = os.path.dirname(os.environ.get('STELLA_CEREBRO_LEITURAS') or casa.pc_cerebro('maior', LEITURAS)); c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
-        if not os.path.isdir(d) or not e or not c: return
-        with open(os.path.join(d, LEITURAS), 'a', encoding='utf-8') as a:
-            a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'frase': frase, 'candidatas': [x[0] for x in candidatas], 'escolheu': str(f.get('mais_proxima') or ''), 'bate': f.get('bate'),
-                                'certeza': round(float(c[0]), 4), 'pesou': [[str(x), round(float(p), 4)] for x, p in c[1]], 'com_ficha': bool(com_ficha), 'estado': [round(float(v), 4) for v in e]}, ensure_ascii=False) + '\n')
+        d = os.path.dirname(os.environ.get('STELLA_CEREBRO_LEITURAS') or casa.pc_cerebro('maior', LEITURAS))
+        if not os.path.isdir(d): return
+        L = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'passo': passo, 'quem': quem, 'frase': frase, 'fio': [list(x) for x in fio], 'com_ficha': bool(com_ficha),
+             'pensou': {c: v for c, v in f.items() if not c.startswith('_')}}
+        if passo == 'ler':
+            c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
+            L.update(candidatas=[x[0] for x in na_mesa], escolheu=str(f.get('mais_proxima') or ''), bate=f.get('bate'))
+            if c: L.update(certeza=round(float(c[0]), 4), pesou=[[str(x), round(float(p), 4)] for x, p in c[1]])
+            if e: L['estado'] = [round(float(v), 4) for v in e]
+        else: L['mesa'] = na_mesa
+        with open(os.path.join(d, LEITURAS), 'a', encoding='utf-8') as a: a.write(json.dumps(L, ensure_ascii=False) + '\n')
     except Exception: pass
 
 
@@ -282,7 +293,7 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma f
     forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True)
-    lembra(frase, cands, f, quem_responde)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
+    lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
 
@@ -331,6 +342,7 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem):
     corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 450)   # a fala pode ter até 500 letras (a aula 05, 20/12: a lista e a explicação cabem); com 300 pedaços o formulário podia sair cortado
+    lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
     return g, seg
 
 
