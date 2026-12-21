@@ -379,9 +379,13 @@ service cloud.firestore {
         && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
         && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando' && painel(request.resource.data);
       allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
-      // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor)
+      // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor). FECHAR A MESA (21/12: a sala é UMA
+      // só, a do corpo do Argus; a mesa aberta é só o Claudinho dentro): o aparelho pode TIRAR alguém da sala — só tirar, nunca pôr nem mudar
       allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'versao', 'passo', 'total', 'agora', 'difs', 'sessoes'])
+        && (!('sessoes' in request.resource.data.diff(resource.data).affectedKeys())
+            || (request.resource.data.sessoes is map && request.resource.data.sessoes.diff(resource.data.get('sessoes', {})).addedKeys().size() == 0
+                && request.resource.data.sessoes.diff(resource.data.get('sessoes', {})).changedKeys().size() == 0))
         && (request.resource.data.estado == resource.data.estado || request.resource.data.estado in ['parada', 'terminada']) && painel(request.resource.data);
       allow delete: if aparelho() && resource.data.uid == request.auth.uid;
       // ordens/<SESSÃO>-0001…: cada sessão escreve só com o próprio nome na frente; 'criada' = hora do servidor (o celular cumpre por ela)
