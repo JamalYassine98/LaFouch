@@ -1,16 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "sem relógio 1b: o laço do plantão dorme até um aviso",
- "arquivos": [
-  "work/stella/casa.py",
-  "work/stella/central/plantao.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/estuda.py",
-  "work/stella/central/trabalho.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797892287.808738,
+   "r": "sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso"
+  },
   {
    "t": 1797890209.4409523,
    "r": "o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)"
@@ -46,10 +42,6 @@
   {
    "t": 1797881967.5457468,
    "r": "ponto 1 estudado: abrir a mesa = cria a sala + avisa o Argus (sala_entra → vigia na sala) + o chamado do Claudinho por cópia; com a mesa aberta o chat manda à sala o que tem nome de sessão ou vem depois de uma sessão falar"
-  },
-  {
-   "t": 1797881229.7635052,
-   "r": "ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais"
   }
  ],
  "bateria": {
