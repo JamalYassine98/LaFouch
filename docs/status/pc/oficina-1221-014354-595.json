@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1221-014354-595",
+ "papel": "OFICINA",
+ "tarefa": "MEDIDA RÁPIDA (1 comando, só leitura; não mexa em nada, não instale nada, não escreva arquivo): rode EXATAMENTE este comando no PC e devolva a saída INTEIRA, sem resumir: python3 -c \"import json,urllib.request as u; b=json.dumps({'prompt':'Responda em JSON. Diga oi.','json_schema':{'type':'object','properties':{'a':{'type':'string','enum':['oi','ola']},'b':{'type':'string','enum':['1','2']}},'required':['a','b']},'temperature':0,'n_predict':30,'n_probs':3,'stream':True,'cache_prompt':True}).encode(); r=u.urlopen(u.Request('http://127.0.0.1:8137/completion',data=b,headers={'content-type':'application/json'}),timeout=60); L=[l.decode('utf-8','replace').rstrip() for l in r]; print(len(L),'linhas'); [print(repr(x[:600])) for x in L[:6]]; print('...'); [print(repr(x[:1500])) for x in L[-4:]]\"  — é para o CLAUDINHO saber o formato exato em que o Intelecto maior (porta 8137) devolve a resposta aos pedaços. Se o comando der erro, devolva o erro inteiro.",
+ "commit": "e17d71f0a9a7c9cda75c0859bd7a2e232448d0ad",
+ "quem": "OFICINA",
+ "em": "2026-12-21 01:43:54",
+ "modelo": "haiku"
+}
