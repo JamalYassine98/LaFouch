@@ -1,0 +1,22 @@
+{
+ "id": "obra-1221-163404-836",
+ "papel": "OBRA",
+ "quem": "ARGUS",
+ "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
+ "ramo": "pc/obra/obra-1221-163404-836",
+ "pedido_em": "2026-12-21 16:34:04",
+ "comeco": "2026-12-21 16:34:52",
+ "onde": "pc",
+ "argus": [
+  "obra-1221-163404-836"
+ ],
+ "continua": "874ac8a6-6a99-455a-b86f-d5295bee5352",
+ "sessao": "continua (5 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "obra-1221-163404-836": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
