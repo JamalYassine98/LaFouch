@@ -1,0 +1,1 @@
+# Desenhos à parte de 21/12, já dentro do circuito único (work/esbocos/sessoes-potenciadas/circuito.png — dono 19:10–19:13: "um ÚNICO fluxograma" · "Pode ser"). Backup: ramo backup-2026-12-21-antes-fluxogramas.
