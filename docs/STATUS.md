@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | um corpo só: o olho usa o corpo do celular (parte 1) | work/stella/cerebro/maos/aparelho.py, work/stella/cerebro/maos/olho.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 18:44 — CLAUDINHO: um corpo só, parte 1: as mãos de todos no corpo do celular; a foto
 - 21/12 18:26 — CLAUDINHO: o fio é a conversa: saiu o corte pelo assunto
 - 21/12 17:49 — CLAUDINHO: ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano
 - 21/12 17:45 — CLAUDINHO: ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 16:27 — CLAUDINHO: ponto 2 passos 1–3 enviados: a leitura diz continua/novo, o caso guarda o assunto, o fio segue o assunto. Provas iguais
 - 21/12 16:20 — CLAUDINHO: ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)
 - 21/12 16:12 — CLAUDINHO: ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido
-- 21/12 16:09 — CLAUDINHO: fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)

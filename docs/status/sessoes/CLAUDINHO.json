@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "um corpo só: o olho usa o corpo do celular (parte 1)",
- "arquivos": [
-  "work/stella/cerebro/maos/aparelho.py",
-  "work/stella/cerebro/maos/olho.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797889452.8921897,
+   "r": "um corpo só, parte 1: as mãos de todos no corpo do celular; a foto"
+  },
   {
    "t": 1797888409.0852952,
    "r": "o fio é a conversa: saiu o corte pelo assunto"
@@ -42,10 +42,6 @@
   {
    "t": 1797880370.402693,
    "r": "ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido"
-  },
-  {
-   "t": 1797880183.7057154,
-   "r": "fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)"
   }
  ],
  "bateria": {
