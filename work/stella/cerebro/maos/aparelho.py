@@ -240,6 +240,10 @@ def no_comodo(S, o):
         r = ordem({'faz': 'puxa'})
         return ('cheguei na sua tela (%s)' % r.get('tela', '')) if r.get('ok') else 'não fui à sua tela (%s)' % r.get('erro')
     if faz_ == 'sai': r = ordem({'faz': 'solta'}); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
+    if faz_ == 'foto':   # A FOTO DO QUE O CORPO VÊ (o cômodo dele; com a vez, a tela do dono): a ordem 'foto' do app sobe a foto e a mão a baixa
+        r = ordem({'faz': 'foto'})
+        if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não tirou a foto'}
+        b = S.baixa(r['foto']); return {'jpg': b, 'tela': r.get('tela', '')} if b else {'erro': 'a foto não chegou'}
     if faz_ == 've_dono':   # A SUA TELA AO VIVO (aprovada 13/12): o quadro de agora (o celular tira a cada mudança; sem mudança, o último vale).
         r = ordem({'faz': 'olhar'})   # o app responde DEPOIS de a 1ª foto da tela subir (TV_FAZ.olhar): a foto já está lá
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não respondeu'}
@@ -273,6 +277,8 @@ def no_comodo(S, o):
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
+# O NAVEGADOR DO OLHO — HOJE SÓ PARA A CONFERÊNCIA (dono 21/12 18:41: "um corpo só, o do celular": ir, tocar, olhar e a foto são do corpo,
+# aparelho.fila). O que segue é de 15/12, quando cada olho tinha o seu — vale para o 'confere' (o comparador do selo roda aqui):
 # O CORPO DE CADA OLHO (pacote "juntar o Argus + os olhos vivos", dono 15/12 01:37: "a correção do Argus separado e os olhos funcionando"):
 # UM aparelho por olho — o ARGUS e cada um dos 8 —, o mesmo Aparelho (o LaFouch Teste publicado), filmado pelo Transmissor (o vídeo de
 # verdade, apresentado pelo escritório) e com o OLHO do app (o cursor aprovado 08/12) andando e tocando. Tudo o que o olho FAZ acontece
@@ -317,35 +323,26 @@ def na_sala(quem='ARGUS'):
     return _SALA.get(quem)
 
 
-def fila(quem, abre_=False, log=None):
-    """AS MÃOS DE `quem`, NUM LUGAR SÓ (juntar o Argus, dono 15/12: "os olhos são parte dele"; "essa MESMA ferramenta a sessão pode usar"):
-    a fila por onde se pede um gesto a ele — a da SALA, se ele está nela (o cômodo dele; com a vez, a tela do dono); senão a do APARELHO
-    dele no PC, se está aberto; abre_=True abre o aparelho se precisar. Quem escolhe o corpo é só esta função: a conversa (ponte_stella), a
-    ferramenta das mãos e a sessão (pede) passam por aqui. → a fila, ou None (sem corpo agora)."""
-    s = _SALA.get(quem)
-    if s is not None: return s
+def fila(quem, abre_=False, log=None, gesto=None):
+    """AS MÃOS, NUM CORPO SÓ (dono 21/12 18:41 "Concordo": "um corpo só, o do celular" — work/esbocos/dois-olhos): o gesto de QUALQUER um
+    (o Argus, cada olho, a ferramenta das mãos, a sessão pelo olho.py) vai à fila do CORPO — o vigia na sala, o cômodo do Argus no app do
+    dono (com a vez, a tela dele). O navegador do PC fica só para a CONFERÊNCIA das telas (gesto 'confere': o comparador do selo roda nele;
+    abre_=True abre o do olho que confere). → a fila, ou None (sem corpo agora: o app ainda não entrou na sala)."""
+    if (gesto or {}).get('faz') != 'confere': return _SALA.get('ARGUS')
     e = abre(quem, None, log) if abre_ else _ESCRITORIO.get(quem)
     return e['pedidos'] if e and e.get('tela') else None
 
 
 def pede(quem, gesto, log=None, prazo=240):
-    """UM gesto com as mãos de `quem` → o que aconteceu (o texto do faz; o dict do olha). O caminho único de todas as mãos: aqui, se este
-    processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só (fila)."""
+    """UM gesto com as mãos de `quem` → o que aconteceu (o texto do faz; o dict do olha; a foto: {'jpg'}). O caminho único de todas as mãos:
+    aqui, se este processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só (fila)."""
     import queue
     if not _SERVINDO and ponte_viva():
         import olho; return olho.manda(quem, gesto, prazo)
-    f = fila(quem, True, log)
-    if f is None: return 'o aparelho de %s não abriu agora' % quem
+    f = fila(quem, True, log, gesto)
+    if f is None: return 'sem o meu corpo agora: o app ainda não entrou na sala' if (gesto or {}).get('faz') != 'confere' else 'o aparelho de %s não abriu agora' % quem
     volta = queue.Queue(); f.put((gesto, volta))
-    try: return volta.get(timeout=prazo)
-    except queue.Empty: return 'o aparelho de %s não respondeu a tempo' % quem
-
-
-def escritorio_aberto(quem=None):
-    """o aparelho do olho cuja câmera o DONO está olhando agora (as mãos da conversa vão a ele) → {'pedidos', 'tela'} ou None; quem = o
-    de um só, aberto. O do Argus não conta aqui: as mãos dele seguem a ordem dele (a sala primeiro, o aparelho dele sem ela — ponte_stella)."""
-    if quem: return _ESCRITORIO.get(quem)
-    return next((e for q, e in _ESCRITORIO.items() if q != 'ARGUS' and e.get('filmando')), None)
+    return volta.get()   # o corpo sempre responde (na_mesa: o feito, o erro, ou que ele saiu); o navegador, o gesto ou a falha
 
 
 def estado():
@@ -432,6 +429,8 @@ def atende_pasta(log=print, pasta=None, para=None):
         try: p = json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return
         r = pede(str(p.get('quem') or '').upper(), p.get('gesto') or {}, log) if str(p.get('quem') or '').upper() in QUEM else 'olho desconhecido: %s' % p.get('quem')
+        if isinstance(r, dict) and isinstance(r.get('jpg'), bytes):   # a foto: o arquivo ao lado da resposta (quem pediu o anexa ao balão)
+            f_ = arq[:-5] + '.jpg'; open(f_, 'wb').write(r['jpg']); r = dict(r, jpg=f_)
         tmp = arq[:-5] + '.resposta.tmp'; json.dump({'r': r}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq[:-5] + '.resposta.json')
         try: os.remove(arq)
         except OSError: pass

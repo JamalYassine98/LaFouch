@@ -369,17 +369,19 @@ if S:
     def _OLHA(msg, hist): _VIU.append(PS.EM_CURSO['n']); return {'texto': 'Certo, senhor.', 'degrau': 'Groq', 'caminho': []}
     PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Argus, contando?', 'lugar': 'sala'}}, 'argus', pensa=_OLHA)
     caso('21 a conversa em curso fica CONTADA (o plantão não recomeça no meio dela — mesa 14/12 12:06) e sai ao terminar', _VIU == [1] and PS.EM_CURSO['n'] == 0)
-    # o aparelho do olho ABERTO (o dono olhando a câmera dele no escritório, dono 14/12 10:50): o toque vai às mãos dele, não à tela do dono
+    # UM CORPO SÓ (dono 21/12 18:41): o toque mandado vai às mãos do CORPO (aparelho.fila — o vigia na sala), e a resposta conta o que aconteceu
     import types, queue, threading
-    _fila = queue.Queue(); _ap = types.ModuleType('aparelho'); _ap.escritorio_aberto = lambda: {'pedidos': _fila, 'tela': {'tela': 'ajustes', 'textos': ['Ajustes', 'Impressora Nenhuma']}}
-    def _maos():
-        o, v = _fila.get(timeout=30); v.put('toquei em "Impressora Nenhuma": fiquei em ajustes')
+    _fila = queue.Queue(); _ap = types.ModuleType('aparelho'); _ap.fila = lambda *a, **k: _fila
+    def _maos():   # o corpo de mentira: vê Ajustes e toca
+        while True:
+            o, v = _fila.get(timeout=30)
+            v.put({'tela': 'ajustes', 'textos': ['Ajustes', 'Impressora Nenhuma']} if o.get('faz') == 'olha' else 'toquei em "Impressora Nenhuma": fiquei em ajustes')
     threading.Thread(target=_maos, daemon=True).start(); _antes = sys.modules.get('aparelho'); sys.modules['aparelho'] = _ap
     try: ra2 = json.loads(PS.conversa(CX8, {'de': 'dono', 'dados': {'texto': 'Toque no botão impressora', 'lugar': 'sala'}}, 'argus', pensa=_TOCA))
     finally:
         if _antes is None: sys.modules.pop('aparelho', None)
         else: sys.modules['aparelho'] = _antes
-    caso('21 com o aparelho do olho aberto, o toque mandado vai às MÃOS dele e a resposta conta o que aconteceu', not ra2.get('maos') and 'toquei em "Impressora' in ra2['texto'])
+    caso('21 um corpo só: o toque mandado vai às MÃOS do corpo e a resposta conta o que aconteceu', not ra2.get('maos') and 'toquei em "Impressora' in ra2['texto'])
     r4 = PS.conversa(CX8, {'_id': 'conv-semmotor', 'de': 'dono', 'dados': {'texto': 'oi', 'lugar': 'sala'}}, 'argus', pensa=lambda m, h: (_ for _ in ()).throw(ValueError('Groq fora')))
     _pd = json.load(open(os.path.join(CX8, PS.PENDENTES), encoding='utf-8'))
     caso('21 a Stella fora do ar: a conversa ESPERA um motor (a ficha única, 14/12) — fica "recebido" com a mensagem guardada para pensar de novo',

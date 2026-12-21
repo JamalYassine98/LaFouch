@@ -5,10 +5,12 @@
 #   python3 work/stella/cerebro/maos/olho.py <OLHO> olha
 #   python3 work/stella/cerebro/maos/olho.py <OLHO> vai "<tela>"
 #   python3 work/stella/cerebro/maos/olho.py <OLHO> toca "<botão>"
+#   python3 work/stella/cerebro/maos/olho.py <OLHO> foto                (a foto do que o corpo vê: o caminho do .jpg, para o balão)
 #   python3 work/stella/cerebro/maos/olho.py <OLHO> confere "<tela>"     (o olho aponta cada diferença e fica no defeito)
+# UM CORPO SÓ (dono 21/12 18:41): olha, vai, toca e foto são do corpo no celular do dono (o vigia); só o confere abre o navegador do PC.
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'confere': 'tela'}
+GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'confere': 'tela'}
 
 
 def manda(quem, gesto, prazo=240, pasta=None):
@@ -31,7 +33,7 @@ def manda(quem, gesto, prazo=240, pasta=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if len(a) < 2 or a[1] not in GESTOS or (GESTOS[a[1]] and len(a) < 3):
-        sys.exit('uso: olho.py <OLHO> olha | vai "<tela>" | toca "<botão>" | confere "<tela>"')
+        sys.exit('uso: olho.py <OLHO> olha | vai "<tela>" | toca "<botão>" | foto | confere "<tela>"')
     g = {'faz': a[1]}
     if GESTOS[a[1]]: g[GESTOS[a[1]]] = ' '.join(a[2:])
     r = manda(a[0].upper(), g)

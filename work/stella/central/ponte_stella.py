@@ -612,15 +612,12 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    # AS MÃOS NA CONVERSA — UM CORPO SÓ (juntar o Argus, dono 15/12): aqui só se diz DE QUEM elas são — o olho cuja câmera o dono olha
-    # agora, ou o ARGUS (o olho chamado pelo nome saiu em 20/12: nada de comando por palavra — quem escolhe o olho é quem lê o pedido); ONDE elas estão quem sabe é o aparelho (aparelho.fila: a sala, se ele está nela — a tela
-    # dele e, com a vez, a do dono; senão o aparelho dele no PC, aberto agora só se o dono mandou mexer). As mesmas da ferramenta e da sessão.
+    # AS MÃOS NA CONVERSA — UM CORPO SÓ (dono 21/12 18:41 "Concordo": o do celular): as mãos são as do corpo (aparelho.fila: o vigia na sala —
+    # o cômodo do Argus e, com a vez, a tela do dono), as mesmas da ferramenta e da sessão. Por elas também se vê a tela do DONO (mv).
     quem_, maos, mv = 'ARGUS', None, None
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-        quem_ = (aparelho.escritorio_aberto() or {}).get('quem') or 'ARGUS'
-        maos = aparelho.fila(quem_, vigia.mandou_mexer(texto) and not foto, log) if de_ == 'dono' else None   # as mãos só com o carimbo de dono
-        mv = maos if maos is not None and maos is aparelho.na_sala(quem_) and quem_ == 'ARGUS' else None   # a sala: por ela se vê a tela do DONO
+        maos = mv = aparelho.fila(quem_) if de_ == 'dono' else None   # as mãos só com o carimbo de dono
     except Exception as e: log('as mãos de %s (segue sem mãos): %s' % (quem_, str(e)[:160]))
     maos_de[0] = quem_
     tl_ = (lambda: vigia._olhos(maos)) if maos is not None else None

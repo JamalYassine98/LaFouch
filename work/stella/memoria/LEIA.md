@@ -870,3 +870,10 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   tela ao vivo (a foto sobe quando a tela muda) e os 2 min da vez. A mão sempre responde: o feito, o erro, ou que o corpo saiu.
 - O corpo é só do PC: a nuvem não tem a escuta (sem ela, esperar o celular seria relógio). O que ainda é relógio no resto do sistema: a lista a fazer.
 
+### 9.44 · Um corpo só (dono 21/12 18:38–18:41: "sinto que são dois olhos para uma mesma coisa" → "Concordo"; work/esbocos/dois-olhos)
+- Antes: o corpo no celular (o vigia) E um navegador no PC para cada olho — a foto de Ajustes saiu do navegador, não do celular.
+- Agora (parte 1): aparelho.fila manda o gesto de QUALQUER um (o Argus, os olhos pelo olho.py, a ferramenta das mãos) ao corpo; o navegador
+  do olho fica só para o 'confere' (a conferência das telas com o retrato). O corpo ganhou a 'foto' (a ordem foto do app; pela pasta, o .jpg).
+  Saiu escritorio_aberto (as mãos da conversa iam ao olho da câmera). O fio da conversa é a conversa (bibliotecaria.fio, 18:25).
+- A fazer (parte 2): o caso guarda o COMO fez (as ferramentas, em ordem) e vira aula — da 2ª vez o Intelecto faz sozinho, sem subir ao olho.
+
