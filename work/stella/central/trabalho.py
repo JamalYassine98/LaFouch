@@ -290,7 +290,16 @@ def instrucao(P, continua_=False, aberto=True):
             'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA: o pedido feito a um OLHO vai '
             'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
             '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '
-            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. ' +
+            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. '
+            # O PEDIDO DE TRABALHO VIRA PLANO (o ponto 2, itens 3 e 7 — aprovado pelo dono 21/12 17:48, work/esbocos/planos-fio): quem grava o
+            # plano é quem faz o trabalho, pelo git, com as funções que a memória dos planos já tem (planos.guarda, planos.muda); a conversa
+            # (o meme, um "bom dia") não vira plano — só o que chega aqui como ORDEM de fazer
+            'O PEDIDO DE TRABALHO DO DONO VIRA PLANO: quando o pedido é uma ORDEM de fazer (não uma pergunta nem conversa), guarde-o no mesmo '
+            'commit do trabalho, com as palavras EXATAS do dono e o assunto que veio no pedido ("O assunto (o Intelecto leu)"): python3 -c '
+            '"import sys; sys.path.insert(0, \'work/stella/memoria\'); import planos; planos.guarda(\'<ofício: argus ou stella>\', \'<o assunto>\', '
+            '\'<as palavras do dono>\', tipo=\'decisão\', estado=\'aprovada\', quando=\'<AAAA-MM-DD HH:MM>\', origem=\'dono\')". Terminado e '
+            'conferido, mude o MESMO plano para implementada: planos.muda(\'<ofício>\', \'<o assunto>\', \'<um trecho das palavras dele>\', '
+            '\'implementada\') — o plano fechado não volta ao fio. Se não deu, deixe como está. ' +
             # O OLHO SEMPRE EM PRIMEIRO PLANO (o Claudinho, 21/12 08:1x). O "Argus aberto" de 13/12 ("e não dá para ele fazer 8 coisas por vez?")
             # mandava chamar o olho em segundo plano e terminar a vez; a noite toda a cabeça não fez isso (medido 02:10: todas as chamadas em
             # primeiro plano), e nas duas vezes em que fez, quebrou: 07:34 (com a minha instrução das 02:35) ficou 17 min parada esperando o

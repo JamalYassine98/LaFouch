@@ -280,14 +280,17 @@ def fio(robo, frase=None):
     juntos, pela hora; nada muda de lugar nem é copiado. A fala que chega agora ainda não está guardada (a conversa a lembra depois de
     responder). frase = a fala de agora já lida: se ela ABRE um assunto novo (intelecto.assunto), o fio de antes não é dela → ().
     Ela só traz; quem lê é o Intelecto (maior.a_conversa).
+    O CARTÃO DO PLANO aberto do assunto (_plano_do_assunto) vai na frente, como ('o plano', o cartão) — também quando a fala abre o assunto.
     → ((quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse daquela fala e o caso
     guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai responder: `robo`) · o NOME
     de outro da mesa ('Stella', 'Argus')."""
     try:
+        a_ = None
         if frase is not None:
             sys.path.insert(0, casa.cerebro()); import intelecto
             a_ = intelecto.assunto(frase)
-            if a_ and not a_[1]: return ()   # a fala de agora abre um assunto novo: a conversa de antes não é o fio dela
+        plano = _plano_do_assunto(a_[0]) if a_ else ()   # O CARTÃO DO PLANO VEM PRIMEIRO (o ponto 2, item 4): vale também para o assunto que volta
+        if a_ and not a_[1]: return plano   # a fala de agora abre um assunto novo: a conversa de antes não é o fio dela (o plano dele, se tem, é)
         sys.path.insert(0, casa.memoria()); import conversa
         L = []
         for r in casa.oficios():
@@ -303,7 +306,26 @@ def fio(robo, frase=None):
             if not a or len(out) >= FIO: break   # fala sem assunto guardado, ou o teto
             out.append((q, tx))
             if not a[1] and _ == 0: break   # a fala da pessoa que abriu o assunto: o fio começa nela
-        return tuple(reversed(out))
+        return plano + tuple(reversed(out))
+    except Exception: return ()
+
+
+def _plano_do_assunto(assunto):
+    """O CARTÃO DO PLANO NO FIO (o ponto 2, itens 3 e 4 — aprovado pelo dono 21/12 17:48, work/esbocos/planos-fio): o plano ABERTO cujo
+    assunto é o da fala (o que o Intelecto leu) → (('o plano', o cartão dele),) ou (). O plano fechado (implementada, publicada, recusada,
+    superada) não volta. Quem são os planos e o cartão: memoria/planos.py (mapa, cartao); as palavras: o mesmo corte do índice (indice.palavras)."""
+    try:
+        sys.path.insert(0, casa.memoria()); import planos, indice
+        import math
+        w = set(indice.palavras(assunto)); A = [(m, set(indice.palavras(m['assunto']))) for m in planos.mapa() if m['aberto']]
+        if not w or not A: return ()
+        # o peso de cada palavra é o quanto ela é rara entre os títulos (a mesma ideia do índice): "status" aparece em vários e pesa pouco;
+        # ".txt", em um, pesa muito — o plano é o que leva as palavras que PESAM, pelo menos metade do peso do assunto lido
+        peso = {x: math.log(1 + len(A) / (1 + sum(x in t for _, t in A))) for x in w}; tudo = sum(peso.values())
+        nota, _, m = max(((sum(peso[x] for x in w & t) / tudo, m['ate'], m) for m, t in A), key=lambda x: (x[0], x[1]))
+        if nota < 0.5: return ()
+        c = ' '.join(planos.cartao(m['oficio'], m['assunto']).split())
+        return (('o plano', c[:700]),) if c else ()
     except Exception: return ()
 
 

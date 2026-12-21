@@ -853,3 +853,11 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - O que é: o motor recebe o MESMO fio (vigia.atende → bibliotecaria.fio, as falas do assunto de toda a mesa, com quem disse). Saíram
   conversa.recente e conversa.LUGARES (só ela os usava).
 
+### 9.42 · O plano no fio; quem faz o trabalho grava o plano (ponto 2, itens 3, 4 e 7 — aprovado 21/12 17:48, work/esbocos/planos-fio)
+- O fio (bibliotecaria.fio) traz NA FRENTE o cartão do plano ABERTO do assunto que o Intelecto leu (_plano_do_assunto → planos.mapa/cartao;
+  as palavras do assunto pesam pela raridade entre os títulos, como no índice; metade do peso no título = é o plano). Também quando a fala abre
+  o assunto. Vai à montagem, ao motor e à cabeça; a LEITURA não o recebe (ela é quem diz o assunto: lê antes de se saber qual é).
+- A cabeça recebe o assunto lido ("O assunto (o Intelecto leu)", ponte_stella) e a instrução (trabalho.instrucao): a ORDEM de fazer vira
+  plano no commit do trabalho (planos.guarda, estado aprovada, as palavras do dono); terminado e conferido, planos.muda → implementada (fechado:
+  não volta ao fio). Conversa não vira plano. Os planos continuam só no git — nada de caminho novo na nuvem.
+
