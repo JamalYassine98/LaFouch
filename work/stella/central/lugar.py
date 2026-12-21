@@ -6,7 +6,8 @@
 #   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; o escritório soma o que a máquina gastou ao terminar
 # O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) vai junto com ele (dono 21/12 17:19–17:20: "quando o robô liga, ele liga o
 # vigia junto? Já que é parte dele" · "Me refiro a nuvem"): o escritório da nuvem, ao acordar, liga o vigia na sala do dono (sala_do_dono) e
-# os dois dormem juntos — o corpo não deixa a máquina ligada nem um minuto a mais.
+# os dois dormem juntos — o corpo não deixa a máquina ligada nem um minuto a mais. Uma sala nova aberta com ele acordado: o sala_entra chega
+# à volta do escritório (escritorio_volta) e o corpo vai para ela, como no PC (ponte_stella.atende).
 import os, sys, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
 ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
@@ -98,6 +99,12 @@ def escritorio_volta(robo, log=print):
     if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
         volta(log); P.anda_pendentes(TRAB, tok, log); P.fecha_pendentes(TRAB, tok, log)
     for doc in P.novos(robo, tok):
+        if doc.get('acao') == 'sala_entra' and robo in casa.CORPOS and P.pega(doc, tok):   # o app abriu uma sala nova com o escritório acordado: o corpo vai para ela
+            try:
+                import vigia; res = P.atende(TRAB, doc, liga=lambda c, cx: vigia.liga(c, cx, log=log, tok=lambda r: passe(r)))
+                P.responde(doc, 'feito', res, passe(robo)); log('o corpo de %s foi para a sala nova' % robo)
+            except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('o corpo não foi à sala nova: %s' % e)
+            continue
         if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
         veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])
         try:
