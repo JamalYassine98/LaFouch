@@ -1,0 +1,22 @@
+{
+ "id": "oficina-1221-083322-513",
+ "papel": "OFICINA",
+ "quem": "OFICINA",
+ "commit": "a62ad57047945fa595c2f8fa7a71e1936858e69c",
+ "ramo": "pc/oficina/oficina-1221-083322-513",
+ "pedido_em": "2026-12-21 08:33:22",
+ "comeco": "2026-12-21 08:33:55",
+ "onde": "pc",
+ "argus": [
+  "oficina-1221-083322-513"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~10 passos que faltam custam aqui 110k a mais; nascer custa 85k",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "oficina-1221-083322-513": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
