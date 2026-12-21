@@ -669,13 +669,14 @@ def tipo_olho(olho, peso_):
     return 'olho:%s:%s' % ((olho or 'argus').lower(), peso_)
 
 
-def modelo_sessao(pedido, olho=None):
+def modelo_sessao(pedido, olho=None, peso=None):
     """O MOTOR de um olho (ou do Argus) para este trabalho → (haiku|sonnet|opus, o peso). UMA ESCADA SÓ (dono 12/12 13:40: "a escada existe
     para isso"): a MESMA rota da conversa — o palpite pelo peso (a lista de palavras: mexer em código = programar; ler/contar = simples)
     corrigido pelo que as CONFERÊNCIAS já mostraram neste tipo (chance: o caderno da escada). O olho que errou num tipo de trabalho e foi
     pego pela conferência faz a escada começar mais alto da próxima vez, sozinha (anota_olho). Antes: só a lista de palavras, que não aprendia."""
-    f = ficha(pedido); p = 'muito' if f['mexe_no_codigo'] else f['peso']
-    if p == 'normal' and f['leve']: p = 'simples'
+    # peso = quem chama já sabe o peso do trabalho (a cabeça que só distribui, 21/12: 'simples') — o motor continua saindo da mesma conta
+    f = ficha(pedido); p = peso or ('muito' if f['mexe_no_codigo'] else f['peso'])
+    if p == 'normal' and f['leve'] and not peso: p = 'simples'
     # o palpite é o da dificuldade (a tabela); a CHANCE (a mesma conta da conversa, pelo caderno) só o faz SUBIR — num olho, errar custa
     # um trabalho inteiro, não uma frase: a conta de preço da rota da conversa (começar barato e subir) não vale aqui
     D = ['Haiku', 'Sonnet', 'Opus']; i = j = D.index(MODELO_SESSAO[p].capitalize()); t = tipo_olho(olho, p)

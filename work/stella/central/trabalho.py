@@ -237,30 +237,32 @@ def modelo(p):
 
 
 def modelo_argus(P):
-    """o motor e o peso do ARGUS que acorda com o grupo P: o da PARTE MAIS PESADA do grupo (dono 12/12 14:32: a frase fixa "coordenar e
-    conferir…" caía sempre no peso normal → Sonnet até para contar fichas), pela MESMA decisão de cada parte (modelo e peso, acima: o que
-    quem pediu escolheu; senão a escada). Até 14/12 o Argus fazia uma conta própria pelas palavras de cada tarefa e ignorava a escolha de
-    quem pediu — a parte ia ao Haiku e o Argus que coordenava, ao Opus (00:38: "rode este script uma vez" → Opus, por "python"). A
-    experiência do Argus fica no caderno dele, por peso (escada.tipo_olho 'olho:argus:<peso>'), anotada pela trava do _fecha."""
-    P = P if isinstance(P, list) else [P]
-    D = ['haiku', 'sonnet', 'opus']
-    return max(((modelo(p), peso(p)) for p in P), key=lambda m: D.index(m[0]))
+    """o motor e o peso do ARGUS (a cabeça) que acorda com o grupo P.
+    A CABEÇA SÓ DISTRIBUI (dono 21/12 02:25 "aprovado": "o que eu não esperava é que a cabeça faz UMA coisa de cada vez" · "vale o motor mais
+    eficiente, pela escada inteligente"): quem faz cada pedido é um ajudante dentro dela, no motor que a escada deu ao pedido (modelo, acima);
+    o trabalho DELA — receber, distribuir e entregar — é sempre o simples, e o motor dele sai da mesma escada, que o sobe sozinha se a
+    conferência mostrar que não deu conta (o caderno dela, por peso: escada.tipo_olho 'olho:argus:<peso>', anotado pela trava do _fecha).
+    O grupo não muda mais o motor dela. Antes: 12/12, a frase fixa "coordenar e conferir…" (sempre Sonnet, até para contar fichas); 14/12, o
+    da PARTE MAIS PESADA do grupo — e a pergunta curta que chegava no meio rodava no motor do trabalho pesado (21/12 01:38, a da Stella)."""
+    sys.path.insert(0, casa.cerebro()); import escada
+    return escada.modelo_sessao('', 'ARGUS', peso='simples')
 
 
 def _pedidos_txt(P):
-    um = lambda p: (('PEDIDO %s — para VOCÊ, o Argus (a ORDEM DE FAZER do dono. A sua sessão é a ÚLTIMA ferramenta — dono 15/12: "a idéia é ter '
-                     'tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as ferramentas sozinhas não resolveram. PRIMEIRO as '
-                     'SUAS ferramentas, você mesmo: o seu aparelho (olho.py ARGUS olha | vai | toca | confere) e as consultas (ferramentas.py '
-                     'consulta <nome> "<o quê>"); se uma resolve, FAÇA e responda, sem chamar olho nenhum. Só o que tem partes ou precisa do ofício '
-                     'de um olho — mudar o app, o site, a nuvem, um esboço — você reparte entre os olhos da função, cada parte com o motor que a '
-                     'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
-                     % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
-                    ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOCÊ (dono 20/12: "ela é literalmente um claude, ela devia poder '
-                     'fazer desde o princípio"): esta conversa é a cabeça dela, e o Argus é o pedaço dela que executa as ordens com os olhos. Neste '
-                     'pedido você responde como a Stella, você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for do ofício '
-                     'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
+    um = lambda p: (('PEDIDO %s — para o ARGUS (a ORDEM DE FAZER do dono; o MOTOR que a escada escolheu para este pedido: %s, peso %s. A sessão é a '
+                     'ÚLTIMA ferramenta — dono 15/12: "a idéia é ter tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as '
+                     'ferramentas sozinhas não resolveram). Quem faz usa PRIMEIRO as ferramentas do Argus: o aparelho dele (olho.py ARGUS olha | vai | '
+                     'toca | confere) e as consultas (ferramentas.py consulta <nome> "<o quê>"); se uma resolve, FAZ e responde, sem olho nenhum. O que '
+                     'tem partes ou precisa do ofício de um olho — mudar o app, o site, a nuvem, um esboço — VOCÊ reparte entre os olhos da função, '
+                     'cada parte com o motor que a escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
+                     % (p['id'], modelo(p), peso(p), p['tarefa'])) if p['papel'] == 'ARGUS' else
+                    ('PEDIDO %s — o dono chamou a STELLA pelo nome (o MOTOR que a escada escolheu para este pedido: %s, peso %s), e A STELLA É ESTA '
+                     'CONVERSA (dono 20/12: "ela é literalmente um claude, ela devia poder fazer desde o princípio"): esta conversa é a cabeça dela, e '
+                     'o Argus é o pedaço dela que executa as ordens com os olhos. Quem faz este pedido responde como a Stella, ela mesma (entregue-lhe '
+                     'esta ficha); um olho só se o trabalho for do ofício dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, quem faz lê antes como se '
+                     'faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
                      'A parte "PARA O DONO" da linha deste pedido é a FALA dela na conversa do app: no jeito da ficha, na língua em que ele falou, '
-                     'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
+                     'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], modelo(p), peso(p), casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
                     ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                      'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                      % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
@@ -287,10 +289,20 @@ def instrucao(P, continua_=False, aberto=True):
             'work/stella/cerebro/fonte/ferramentas.py. ') + 'OS OLHOS TÊM CORPO (dono 15/12): cada olho — e você — tem '
             'o SEU APARELHO no PC (o LaFouch Teste filmado ao vivo para o dono, com o olho-cursor andando e tocando): o que é de TELA (ver, ir, '
             'tocar, conferir com o retrato) se faz nele, nunca de memória nem por foto velha: python3 work/stella/cerebro/maos/olho.py <OLHO> '
-            'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). Depois REPARTA: o pedido feito a um OLHO vai '
-            'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
-            '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '
-            'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. ' + (
+            'olha | vai "<tela>" | toca "<botão>" | confere "<tela>" (os 8 ao mesmo tempo; o seu é ARGUS). '
+            # A CABEÇA SÓ DISTRIBUI (dono 21/12 02:25 "aprovado"; os desenhos: cabeca-distribui-hoje/proposta, em cima do circuito): até aqui a
+            # ordem feita ao Argus e a fala da Stella ela mesma fazia — uma coisa de cada vez, no motor em que tinha acordado (a pergunta curta à
+            # Stella esperou 7 min o esboço do Argus e rodou no motor dele). O ajudante comum não é olho: não passa pela conferência (_chamou_olho)
+            'VOCÊ RECEBE, DISTRIBUI E ENTREGA — QUEM FAZ É SEMPRE UM AJUDANTE (dono 21/12: "o que eu não esperava é que a cabeça faz UMA coisa '
+            'de cada vez"): o trabalho de CADA pedido — o de um olho, a ordem feita ao Argus e a fala da Stella — vai pela ferramenta de '
+            'agentes, com o MOTOR que a escada escolheu para ele (está na linha do pedido; é o parâmetro model da chamada — quem decide o motor '
+            'é a escada, nunca você nem a ficha): ao OLHO da função quando o trabalho é do ofício de um olho; senão a um AJUDANTE COMUM '
+            '(subagent_type: general-purpose — não é olho e não passa pela conferência). Ponha o id do pedido no começo da descrição da chamada '
+            '(description: "<id> — <o que é>"). Você mesma não lê o projeto nem faz o trabalho: enquanto você faz, os outros pedidos esperam. '
+            'O AJUDANTE NÃO VÊ ESTA CONVERSA: dê a ele o pedido INTEIRO como chegou (o id, a ficha de quem responde e a conversa até aqui fazem '
+            'parte dele), o que você já sabe do assunto e as regras deste texto que valem para o trabalho dele (como buscar na memória, o '
+            'aparelho, o app do Teste, a web, o ARQUIVO{…}, a AULA{…}, a prova da escola), e peça a resposta já pronta — "PARA O DONO: … — '
+            'TÉCNICO: …": é ela que você escreve na linha daquele pedido, sem refazer nada. Com os olhos você também COORDENA e CONFERE. ' + (
             # O ARGUS ABERTO (aprovado 13/12 13:17: "e não dá para ele fazer 8 coisas por vez?"): os olhos trabalham AO MESMO TEMPO e o
             # pedido que chega enquanto eles trabalham vai na hora ao olho livre — por isso o olho vai em segundo plano e a vez termina
             'Chame cada olho EM SEGUNDO PLANO (run_in_background: true) e TERMINE a sua vez logo depois de chamar: quando um olho acaba, o '
@@ -303,7 +315,7 @@ def instrucao(P, continua_=False, aberto=True):
             'CONFIRA POR CÓDIGO, nunca de cabeça, CADA PARTE QUE UM OLHO DEVOLVEU (é OBRIGATÓRIO: chamou um olho e não gravou a conferência = o '
             'pedido volta como erro): '
             'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <os arquivos '
-            'que ele leu; o que ele viu na TELA do aparelho dele: tela:<OLHO>>. O que VOCÊ fez com as suas ferramentas não passa por ela: o '
+            'que ele leu; o que ele viu na TELA do aparelho dele: tela:<OLHO>>. O que um AJUDANTE COMUM fez não passa por ela: o '
             'resultado da ferramenta é a prova. Se ela disser "subir", chame o MESMO olho de novo no motor de cima (haiku → sonnet → opus) e rode de novo com '
             '--compara "<a resposta de cima>" --modelo-cima <motor>; se disser "usar a resposta do degrau de cima", é essa que vale. '
             'Dê a cada olho só a parte dele, já com o que você '
@@ -468,11 +480,14 @@ def _falas(saida):
     return out
 
 
-def _chamou_olho(saida):
+def _chamou_olho(saida, pid=None, juntos=()):
     """no registro do Claude Code: o Argus chamou um OLHO? — a ferramenta de agentes (Agent/Task) com o NOME DE UM OLHO (a ficha dele em
     .claude/agents: casa.OLHOS_DE_TRABALHO). Outro ajudante não é olho (20/12: "Argus, vai chover hoje?" — a cabeça buscou a previsão com
     um leitor de páginas, respondeu certo, e a trava da conferência deu "não consegui terminar": até aqui QUALQUER chamada de agente contava
-    como olho)."""
+    como olho).
+    PARA ESTE PEDIDO (pid; juntos = os pedidos da mesma conversa — 21/12 01:45: a pergunta à Stella voltou "erro: o Argus não conferiu esta
+    parte" porque o olho Obra tinha sido chamado para o pedido do ARGUS, na mesma conversa): a chamada que diz o id de OUTRO pedido da
+    conversa não é deste; a que não diz id nenhum conta para todos, como antes."""
     olhos = {o.lower() for o in casa.OLHOS_DE_TRABALHO}
     for l in (saida or '').splitlines():
         if '"tool_use"' not in l: continue
@@ -480,17 +495,19 @@ def _chamou_olho(saida):
         except ValueError: continue
         m = x.get('message') if isinstance(x, dict) and x.get('type') == 'assistant' else None
         for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
-            if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task') and casa.sem_acento(str((b.get('input') or {}).get('subagent_type') or '')).lower() in olhos: return True
+            if isinstance(b, dict) and b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task') and casa.sem_acento(str((b.get('input') or {}).get('subagent_type') or '')).lower() in olhos:
+                t = json.dumps(b.get('input') or {}, ensure_ascii=False)
+                if not (pid and pid not in t and any(o in t for o in juntos)): return True
     return False
 
 
-def _confere(pasta, x, d, saida=''):
+def _confere(pasta, x, d, saida='', juntos=()):
     """A CONFERÊNCIA DO ARGUS É OBRIGATÓRIA PARA A PARTE DE UM OLHO (dono 12/12): sem ela gravada — ou sem passar — o pedido não está pronto.
     d = o resultado dele; saida = o registro da sessão. A sessão que resolveu com as próprias ferramentas, sem chamar olho (15/12: a ordem
     simples não se reparte), não tem parte a conferir: o resultado da ferramenta é a prova."""
     try: c = json.load(open(os.path.join(pasta, PASTA, 'resultados', x['id'] + '.conferencia.json'), encoding='utf-8'))
     except (OSError, ValueError): c = None
-    if c is None and not _chamou_olho(saida): d['conferencia'] = 'feito pelo Argus com as ferramentas dele, sem olho'
+    if c is None and not _chamou_olho(saida, x['id'], juntos): d['conferencia'] = 'feito pelo Argus com as ferramentas dele, sem olho'
     elif c is None: d.update(estado='erro', motivo='o Argus não conferiu esta parte (confere.py parte)')
     elif not c.get('passou') and c.get('fazer') != 'usar a resposta do degrau de cima':
         d.update(estado='erro', motivo='a conferência não passou: ' + str(c.get('motivo'))[:300])
@@ -506,7 +523,7 @@ def acompanha(chave):
     saida = _le_saida(e); por = resumos(_falas(saida))
     for x in e['P']:
         if x['id'] in e['feitos'] or x['id'] not in por: continue
-        d = _confere(e['pasta'], x, dict(por[x['id']], estado='pronto', fim=_agora()), saida)
+        d = _confere(e['pasta'], x, dict(por[x['id']], estado='pronto', fim=_agora()), saida, [y['id'] for y in e['P']])
         _conta(e['pasta'], [x], dict(e['info'], id=x['id']), '', {x['id']: d}); e['feitos'].add(x['id']); e['ultimo'] = time.time(); entregou = True
     ultima = {}
     for l in reversed(saida.splitlines()):   # o último evento inteiro (a linha que ainda está sendo escrita não conta)
@@ -539,7 +556,9 @@ def passo(pid, olho=''):
             if isinstance(b, dict) and b.get('type') == 'tool_use': ult = b
     if not ult: return '%s está lendo o pedido…' % eu
     nome, i = ult.get('name'), ult.get('input') or {}
-    if nome in ('Agent', 'Task'): return 'a %s está trabalhando…' % str(i.get('subagent_type') or o).upper()
+    if nome in ('Agent', 'Task'):   # o olho pelo nome dele; o ajudante comum trabalha por quem responde
+        a = str(i.get('subagent_type') or o).upper()
+        return 'a %s está trabalhando…' % a if a in casa.OLHOS_DE_TRABALHO else '%s está trabalhando…' % eu
     if nome == 'Read': return 'lendo %s…' % os.path.basename(str(i.get('file_path') or ''))
     if nome in ('Grep', 'Glob'): return 'procurando no projeto…'
     if nome == 'Bash' and 'confere.py' in str(i.get('command') or ''): return 'conferindo…'
@@ -651,7 +670,7 @@ def _fecha(pid, estado=None, motivo=None):
     if motivo: info['motivo'] = motivo
     por = resumos(_falas(saida) or info['resumo'])
     if info['estado'] == 'pronto':
-        for x in resto: _confere(e['pasta'], x, por.setdefault(x['id'], {}), saida)
+        for x in resto: _confere(e['pasta'], x, por.setdefault(x['id'], {}), saida, juntos)
         try:   # o Argus no motor dele deu conta de conferir todas as partes? → a escada aprende o degrau do Argus (como o de cada olho)
             sys.path.insert(0, casa.cerebro()); import escada
             escada.anota_olho('ARGUS', info.get('peso') or 'normal', info.get('modelo'), not any('não conferiu' in str(v.get('motivo')) for v in por.values()))

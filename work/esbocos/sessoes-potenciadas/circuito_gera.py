@@ -10,6 +10,9 @@
 # fichas-ferramenta dentro dela, a web, a aula que ela propõe, o arquivo no balão; o pedido dela espera o plantão (de minuto em minuto) e a resposta
 # volta pelas pendentes, sem passar pela junção; (7) as sessões separadas acabaram: de fora, só o Claudinho. Conferido no PC (20/12): a voz segue
 # desligada (VOZ_VERSAO vazio), o Estuda segue pausado (pausa-estuda.json) e a folha não tem registro de ter rodado (sem estudo-da-folha.json).
+# 21/12 02:3x — A CABEÇA SÓ DISTRIBUI (dono 02:25 "aprovado, e aproveita e atualiza o circuito"): ela acorda no motor leve e entrega cada pedido a um
+# ajudante dentro dela (o olho da função, ou o ajudante comum), no motor que a escada deu ao pedido, em segundo plano — vários ao mesmo tempo; o
+# passo e o gasto são de cada pedido. No desenho: os chips A CABEÇA (os dois) e A SESSÃO DA CABEÇA; a data do título.
 # 21/12 00:4x — A CABEÇA POR MOTIVO (dono: "sim" · "sim" · "concordo"): o pedido da conversa acorda o plantão na hora, o plantão acompanha de
 # perto o pedido que roda e a resposta pronta acorda a ponte — sai o relógio de um minuto do caminho da conversa. No desenho: o chip A CABEÇA.
 # 21/12 00:1x — A LENTIDÃO, mudanças 1 e 2 (dono: "Implementa 1 e 2"): a frase é lida UMA vez (o veredito usa a leitura da mesa: vigia.atende) e a tela
@@ -169,7 +172,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 20/12/2026</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 21/12/2026</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -298,9 +301,9 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('o sinal de vida a cada 10 s · a presença do PC',), 14)
 chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte: pega a fala pelo SINAL, na hora', 'o plantão: os pedidos da cabeça, de MINUTO em minuto'), 14)
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia (hoje: o Argus) · cada robô o seu', 'o mesmo molde para os seis'), 14)
-chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814')
+chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'só distribui: cada pedido a um ajudante dentro dela', 'cada um no motor da escada · vários ao mesmo tempo', 'propõe a aula · a web · o arquivo no balão'), 13, fundo='#0c0814')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
-chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo (o resultado)', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
+chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo, com o gasto anotado', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
 # faixas repetiam o intelecto, a memória e os motores). O caminho de uma frase para TODOS os robôs, cada peça uma vez só: 1 o intelecto → 2 a
@@ -374,7 +377,7 @@ chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · tr
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo, a mesa aberta e a nuvem',), 14)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela · mesa aberta · nuvem'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'as mãos · conferir a tela'), 13)
-chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
+chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('só distribui (motor leve) → um ajudante por pedido, no motor da escada', 'vários ao mesmo tempo · cada resposta volta ao chat quando fica pronta'), 13, fundo='url(#argus)')
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
