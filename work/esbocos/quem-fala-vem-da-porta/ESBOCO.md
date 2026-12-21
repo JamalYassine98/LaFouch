@@ -57,3 +57,20 @@ a) a causa: o carimbo é jogado fora na porta do PC · b) o jeito natural: quem 
 - `functions/` por dentro e o caminho do site.
 - Os outros 21 livros da escola (só contadas as palavras).
 - Como a escola monta e roda a prova, e se refazê-la gasta algo além da placa.
+
+## A porta da mesa aberta também exige o login (decidido pelo dono 20/12 22:41)
+As palavras dele: "na mesa precisariamos reforçar a segurança então, tem que exigir o login também".
+
+Hoje (conferido): o app fala na sala com o login ANÔNIMO do aparelho (`src/nucleo/relatorio.js` `relConta`, usado por `teste-ao-vivo.js` `tvPede`); a regra das mensagens (`tools/regras-teste.py` → `firestore.teste.rules`) aceita `de: 'dono'` de `doAparelho(c)` — o aparelho que abriu a sala. O Argus é chamado à mesa por um pedido `sala_entra` criado com o login do dono.
+
+A fazer (a parte 2b, três peças que saem JUNTAS — entre a regra nova e o app novo, a mesa do app velho não aceita a fala do dono):
+1. a regra: a mensagem `de: 'dono'` na sala só com `dono()` (o login dele), no lugar de `doAparelho(c)`; o resto da sala (abrir, as ordens, ler) fica com o aparelho, como hoje;
+2. o app: a fala do dono na mesa vai com o login dele (o mesmo crachá do chat, `nvToken`), não com o anônimo — sem mudar tela nenhuma; sem login na nuvem, a mesa avisa que precisa entrar;
+3. o PC: o atendimento da mesa passa a receber quem fala do mesmo jeito do chat (a parte 1).
+
+## A ordem de implementar (um pacote; o teste é com o dono, no app)
+A. o PC: a ponte lê o carimbo · o atendimento leva quem fala e decide o que ele pode · saem os padrões e as gravações fixas · os nomes (work/stella: central/ponte_stella.py, central/vigia.py, memoria/aprende.py, memoria/bibliotecaria.py, robos/argus/motor/pede_stella.py) + a prova no Argus.
+B. a nuvem de teste: a regra da mensagem da sala (tools/regras-teste.py → firestore.teste.rules) — publicar pelo comando do teste.
+C. o app: a fala do dono na mesa com o login dele (src/nucleo/teste-ao-vivo.js, chat-unico.js) — versão nova no Teste.
+O teste: tudo responde igual a hoje no chat e na mesa; um pedido sem carimbo de dono não ganha mãos nem cabeça.
+
