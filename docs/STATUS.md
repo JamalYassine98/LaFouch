@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | fluxograma de hoje com todos os pontos da conversa (fio, mesa × chat, uma ficha, frases prontas, não relê a fala) | — |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 16:09 — CLAUDINHO: fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)
 - 21/12 15:51 — CLAUDINHO: estudo do fio e da mesa × chat: o fio = 4 falas dos cadernos dos robôs nos últimos 10 min (por tempo); na mesa quem responde é a regra de nomes (quem.para_quem), só o Argus, sem a leitura do Intelecto, sem balão; a conversa da mesa (Claudinho, sessões) não entra no fio
 - 21/12 09:18 — CLAUDINHO: andamento no formato do saber enviada (b390a0be5), o PC já roda
 - 21/12 09:01 — CLAUDINHO: fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 08:08 — CLAUDINHO: enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
 - 21/12 08:05 — CLAUDINHO: conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)
 - 21/12 07:46 — CLAUDINHO: as falas em sequência (v764 + PC + regra) e a medida da nuvem enviadas; DESFEITO 'a cabeça só distribui' (pedido da Stella preso desde 07:34) — o PC só carrega isso quando o trabalho preso acabar ou o dono tocar em Religar
-- 21/12 07:26 — CLAUDINHO: o balão nasce sem dono: v763 no Teste e a parte do PC no main (religou 07:22 sem erro); conferido na tela de mentira da nuvem; falta o celular do dono
