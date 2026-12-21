@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1221-162840-443",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
  "ramo": "pc/argus/argus-1221-162840-443",
  "pedido_em": "2026-12-21 16:28:40",
+ "commit": "e98f9984691de043a2fba8f9a9b2e0c4ad3d5760",
  "comeco": "2026-12-21 16:29:45",
- "onde": "pc",
  "argus": [
   "argus-1221-162840-443"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "argus-1221-162840-443": "sonnet"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Fiz o meme dos óculos escuros e ele vai logo abaixo. O olho do Argus, bem aberto, aparece de óculos escuros pretos. Em cima: \"QUANDO O BUG APARECE:\". Embaixo: \"ÓCULOS ESCUROS E FINGE QUE FOI DE PROPÓSITO\". Abri a imagem e li os dois textos na tela, com os acentos corretos. A ponte dos óculos ficou um pouco quadrada em cima da pupila. Se quiser outra piada ou o desenho mais caprichado, me diga o texto. ARQUIVO{work/esbocos/meme/meme-oculos-escuros.png}\n\n— TÉCNICO: o meme saiu de um gerador em Python puro, sem bibliotecas de imagem, porque a máquina não tem PIL nem ImageMagick e nenhuma ferramenta do Argus gera imagem. A versão do gerador do meme anterior não estava neste ramo, então recriei work/esbocos/meme/gera_meme.py e acrescentei a opção `oculos`. Uso: `python3 work/esbocos/meme/gera_meme.py \"<cima>\" \"<baixo>\" <saida.png> oculos`. O arquivo novo é work/esbocos/meme/meme-oculos-escuros.png (800×800). Não chamei nenhum olho, então não há conferência de parte a gravar. Não mexi no app, no site, na nuvem nem na memória, e não fiz commit. O texto só aceita letras maiúsculas (com os acentos comuns do português), os números 0 e 8 e os sinais `: , ? ! . -`; outros caracteres dão erro.",
  "fim": "2026-12-21 16:31:04",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 1.67784164,
+ "tokens": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 127806,
+  "cache_read_input_tokens": 616262,
+  "output_tokens": 46,
+  "falas": 6
+ },
+ "voltas": 7,
+ "minutos": 0.8
 }
