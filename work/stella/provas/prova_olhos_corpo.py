@@ -38,17 +38,19 @@ ok('cada olho na porta dele (dois trabalhando não se derrubam)', len({aparelho.
 
 # a sessão do PC (outro processo) pela pasta: olho.py → atende_pasta → pede
 d = tempfile.mkdtemp(); para = threading.Event()
-ok('sem a ponte atendendo, o olho.py diz que falta o aparelho (nunca finge)', 'não está atendendo' in olho.manda('OBRA', {'faz': 'olha'}, 2, d))
-threading.Thread(target=aparelho.atende_pasta, kwargs={'log': lambda t: None, 'pasta': d, 'para': para}, daemon=True).start(); time.sleep(0.8)
+ok('sem a ponte atendendo, o olho.py diz que falta o aparelho (nunca finge)', 'não está atendendo' in olho.manda('OBRA', {'faz': 'olha'}, d))
+threading.Thread(target=aparelho.atende_pasta, kwargs={'log': lambda t: None, 'pasta': d, 'para': para}, daemon=True).start(); 
+while not aparelho.ponte_viva(d): time.sleep(0.05)   # (só a prova: espera o canal abrir)
+
 res = {}
-def um(q): res[q] = olho.manda(q, {'faz': 'toca', 'texto': q}, 20, d)
+def um(q): res[q] = olho.manda(q, {'faz': 'toca', 'texto': q}, d)
 T = [threading.Thread(target=um, args=(q,)) for q in ('OBRA', 'VITRINE', 'TRACO')]; [t.start() for t in T]; [t.join() for t in T]
-ok('a sessão do PC manda pela pasta e os gestos dos olhos vão todos ao MESMO corpo', res == {q: 'toquei em "%s": fiquei em ajustes' % q for q in ('OBRA', 'VITRINE', 'TRACO')}, res)
-f = olho.manda('ARGUS', {'faz': 'foto'}, 20, d)
-ok('a foto pela pasta volta como arquivo .jpg (para o balão)', isinstance(f, dict) and str(f.get('jpg', '')).endswith('.jpg') and open(f['jpg'], 'rb').read().startswith(b'\xff\xd8'), f)
+ok('a sessão do PC manda pelo canal e os gestos dos olhos vão todos ao MESMO corpo', res == {q: 'toquei em "%s": fiquei em ajustes' % q for q in ('OBRA', 'VITRINE', 'TRACO')}, res)
+f = olho.manda('ARGUS', {'faz': 'foto'}, d)
+ok('a foto pelo canal volta como arquivo .jpg (para o balão)', isinstance(f, dict) and str(f.get('jpg', '')).endswith('.jpg') and open(f['jpg'], 'rb').read().startswith(b'\xff\xd8'), f)
 os.remove(f['jpg'])
-ok('olho desconhecido é recusado', 'desconhecido' in str(olho.manda('FULANO', {'faz': 'olha'}, 5, d)))
-ok('a pasta fica limpa (nenhum pedido nem resposta sobrando)', not [f for f in os.listdir(d) if f != 'vivo'], os.listdir(d))
+ok('olho desconhecido é recusado', 'desconhecido' in str(olho.manda('FULANO', {'faz': 'olha'}, d)))
+ok('a pasta fica limpa (só o canal: nenhum pedido nem resposta sobrando)', not [f for f in os.listdir(d) if f != 'canal'], os.listdir(d))
 C.put(None); para.set()
 for e in list(aparelho._ESCRITORIO.values()): e['para'].set()
 

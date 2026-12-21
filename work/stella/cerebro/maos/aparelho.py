@@ -287,7 +287,7 @@ def no_comodo(S, o):
 # verdade, apresentado pelo escritório) e com o OLHO do app (o cursor aprovado 08/12) andando e tocando. Tudo o que o olho FAZ acontece
 # nele: ir, tocar, olhar e CONFERIR — por isso a câmera dele mostra o trabalho ao vivo e, na conferência, o olho aponta cada diferença e
 # FICA parado no defeito (aprovado 01/12 21:50: "falha: o olho fica parado na tela do defeito"). Um caminho só para quem manda: a conversa
-# (ponte_stella), a ferramenta confere_tela e a sessão do Argus no PC com os olhos dela (maos/olho.py, pela pasta de pedidos — atende_pasta).
+# (ponte_stella), a ferramenta confere_tela e a sessão do Argus no PC com os olhos dela (maos/olho.py, pelo canal da ponte — atende_pasta).
 # Abre quando o olho precisa; fecha SOBRA s depois do último trabalho com ninguém olhando. (Substitui o aparelho que só abria DEPOIS de uma
 # conferência, e só se o dono já estivesse olhando — a câmera ficava na foto parada —, e o do_argus, que era o mesmo corpo com outro nome.)
 QUEM = ('ARGUS',) + casa.OLHOS_TODOS   # a cadeira fixa e os 8 olhos (a ordem da sala do app, SA_NOMES): a porta de cada um
@@ -336,12 +336,12 @@ def fila(quem, abre_=False, log=None, gesto=None):
     return e['pedidos'] if e and e.get('tela') else None
 
 
-def pede(quem, gesto, log=None, prazo=240):
+def pede(quem, gesto, log=None):
     """UM gesto com as mãos de `quem` → o que aconteceu (o texto do faz; o dict do olha; a foto: {'jpg'}). O caminho único de todas as mãos:
-    aqui, se este processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pela pasta (olho.manda) — um corpo só (fila)."""
+    aqui, se este processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pelo canal (olho.manda) — um corpo só (fila)."""
     import queue
     if not _SERVINDO and ponte_viva():
-        import olho; return olho.manda(quem, gesto, prazo)
+        import olho; return olho.manda(quem, gesto)
     f = fila(quem, True, log, gesto)
     if f is None: return 'sem o meu corpo agora: o app ainda não entrou na sala' if (gesto or {}).get('faz') != 'confere' else 'o aparelho de %s não abriu agora' % quem
     volta = queue.Queue(); f.put((gesto, volta))
@@ -411,44 +411,55 @@ def _escritorio(quem, tela, e, log):
     finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s: fechou (sem trabalho e ninguém olhando)' % quem)
 
 
-# A PASTA DE PEDIDOS DOS OLHOS (o mesmo pacote): a sessão do Argus no PC e os olhos dela (outro processo: o `claude -p`) mandam o gesto
-# por maos/olho.py, que deixa <id>.json aqui; a ponte (o processo dos aparelhos) atende e deixa <id>.resposta.json. Só no disco do PC.
+# O CANAL DOS OLHOS (o mesmo pacote; sem relógio desde 21/12 — dono 18:59 "Precisa ser por lógica"): a sessão do Argus no PC e os olhos dela
+# (outro processo: o `claude -p`) mandam o gesto por maos/olho.py, que se liga ao CANAL da ponte (o processo dos aparelhos: um socket na pasta
+# dos olhos, só neste PC) e ESPERA a resposta na mesma ligação — nada de deixar arquivo e olhar a pasta de tempo em tempo. A foto vai como
+# arquivo ao lado (guarda_foto) e a resposta diz onde.
 OLHOS_PEDIDOS = os.path.join(os.path.expanduser('~'), '.stella', 'olhos')
-_SERVINDO = []   # não vazio = este processo atende a pasta (é o dos aparelhos)
+_SERVINDO = []   # não vazio = este processo atende o canal (é o dos aparelhos)
+
+
+def canal(pasta=None): return os.path.join(pasta or OLHOS_PEDIDOS, 'canal')
 
 
 def ponte_viva(pasta=None):
-    """a ponte está atendendo a pasta agora? (ela marca 'vivo' a cada volta)"""
-    import time
-    try: return time.time() - os.path.getmtime(os.path.join(pasta or OLHOS_PEDIDOS, 'vivo')) < 10
+    """a ponte está atendendo o canal agora? (a ligação entra = sim; ninguém do outro lado = não — sem olhar hora de arquivo)"""
+    import socket
+    try:
+        with socket.socket(socket.AF_UNIX) as c: c.connect(canal(pasta)); c.sendall(b'{}\n'); return True
     except OSError: return False
 
 
 def guarda_foto(r, arq):
-    """a foto que o corpo tirou ({'jpg': bytes}) gravada em `arq` → o caminho, ou None (não era foto). Um lugar só: a pasta dos olhos e a ferramenta das mãos."""
+    """a foto que o corpo tirou ({'jpg': bytes}) gravada em `arq` → o caminho, ou None (não era foto). Um lugar só: o canal dos olhos e a ferramenta das mãos."""
     if not (isinstance(r, dict) and isinstance(r.get('jpg'), bytes)): return None
     os.makedirs(os.path.dirname(arq), exist_ok=True); open(arq, 'wb').write(r['jpg']); return arq
 
 
 def atende_pasta(log=print, pasta=None, para=None):
-    """roda na ponte, numa linha de trabalho própria: cada pedido da pasta vira um pede() (cada um na sua linha: os 8 ao mesmo tempo)."""
-    import threading, time, glob as G
-    pasta = pasta or OLHOS_PEDIDOS; os.makedirs(pasta, exist_ok=True); vistos = set(); _SERVINDO.append(1); _LOG[0] = log
-    def um(arq):
-        try: p = json.load(open(arq, encoding='utf-8'))
-        except (OSError, ValueError): return
-        r = pede(str(p.get('quem') or '').upper(), p.get('gesto') or {}, log) if str(p.get('quem') or '').upper() in QUEM else 'olho desconhecido: %s' % p.get('quem')
-        f_ = guarda_foto(r, arq[:-5] + '.jpg')   # a foto: o arquivo ao lado da resposta (quem pediu o anexa ao balão)
-        if f_: r = dict(r, jpg=f_)
-        tmp = arq[:-5] + '.resposta.tmp'; json.dump({'r': r}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False); os.replace(tmp, arq[:-5] + '.resposta.json')
-        try: os.remove(arq)
-        except OSError: pass
-    while not (para and para.is_set()):
-        for arq in sorted(G.glob(os.path.join(pasta, '*.json'))):
-            if arq.endswith('.resposta.json') or arq in vistos: continue
-            vistos.add(arq); threading.Thread(target=um, args=(arq,), daemon=True).start()
-        vistos = {a for a in vistos if os.path.exists(a)}
-        open(os.path.join(pasta, 'vivo'), 'w').close(); time.sleep(0.5)
+    """roda na ponte, numa linha de trabalho própria: o CANAL dos olhos — cada ligação traz um gesto, vira um pede() (cada uma na sua linha:
+    os olhos ao mesmo tempo) e a resposta volta pela mesma ligação. Dorme no accept: sem relógio."""
+    import threading, socket, time
+    pasta = pasta or OLHOS_PEDIDOS; os.makedirs(pasta, exist_ok=True); _SERVINDO.append(1); _LOG[0] = log
+    try: os.remove(canal(pasta))
+    except OSError: pass
+    srv = socket.socket(socket.AF_UNIX); srv.bind(canal(pasta)); srv.listen(16)
+    def um(c):
+        with c:
+            try: p = json.loads(c.makefile('r', encoding='utf-8').readline() or '{}')
+            except ValueError: return
+            if not p: return   # a pergunta "está viva?" (ponte_viva)
+            q = str(p.get('quem') or '').upper()
+            r = pede(q, p.get('gesto') or {}, log) if q in QUEM else 'olho desconhecido: %s' % p.get('quem')
+            f_ = guarda_foto(r, os.path.join(pasta, '%s-%d.jpg' % (q.lower() or 'olho', int(time.time() * 1000))))   # a foto: o arquivo ao lado (quem pediu o anexa ao balão)
+            if f_: r = dict(r, jpg=f_)
+            try: c.sendall((json.dumps({'r': r}, ensure_ascii=False, default=str) + '\n').encode('utf-8'))
+            except OSError: pass
+    if para: threading.Thread(target=lambda: (para.wait(), srv.close()), daemon=True).start()   # a prova fecha o canal
+    while True:
+        try: c, _ = srv.accept()
+        except OSError: return
+        threading.Thread(target=um, args=(c,), daemon=True).start()
 
 
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' das mãos mais novas · quem → o 'para' de quem ainda está de pé

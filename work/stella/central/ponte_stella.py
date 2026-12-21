@@ -1078,7 +1078,7 @@ def olhos_atende(log=print):
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         aparelho.atende_pasta(log)
-    except Exception as e: log('os aparelhos dos olhos (sem a pasta de pedidos): %s' % str(e)[:160])
+    except Exception as e: log('os aparelhos dos olhos (sem o canal dos olhos): %s' % str(e)[:160])
 
 
 def aquece(CX, log=print):
