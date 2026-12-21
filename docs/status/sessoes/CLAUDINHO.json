@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula de montar 08: a resposta vem do que entendeu + a conversa; a peça é o tom",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/montar-frase",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1797895089.346068,

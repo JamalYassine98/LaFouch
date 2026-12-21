@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a aula de montar 08: a resposta vem do que entendeu + a conversa; a peça é o tom | work/stella/escola/intelecto/base/montar-frase, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
