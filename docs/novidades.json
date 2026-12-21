@@ -1,7 +1,7 @@
 {
- "nome": "5.86.67",
+ "nome": "5.86.68",
  "notas": [
-  "Conversa: o balão \"pensando…\" nasce sem rosto e sem nome, e só mostra quem responde quando o PC já sabe — não aparece mais um e depois troca para outro."
+  "Conversa: quando mais de um responde, a fala de cada um aparece assim que fica pronta — a primeira não espera mais pelas outras."
  ],
- "build": 763
+ "build": 764
 }
