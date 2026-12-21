@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 2, itens 3 e 7: a cabeça grava o plano e o fecha; o cartão do plano no fio (aprovado 21/12 17:48) | work/stella/central/trabalho.py, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
