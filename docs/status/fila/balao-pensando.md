@@ -1,2 +1,2 @@
-APROVADO 21/12 00:56 — app v761 no Teste + a regra da nuvem de teste (quem) publicada; a parte do PC (ponte_stella junta) escrita e NÃO enviada (o dono conversava com a Stella: enviar com o PC parado); falta o celular do dono
+APROVADO 21/12 00:56 + ajustes 01:12 — app v762 no Teste, o PC no main (61324df44, religou 01:16 sem erro) e a regra de teste publicada; falta o celular do dono (na mesa)
 
