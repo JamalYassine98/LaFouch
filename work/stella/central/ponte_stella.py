@@ -723,9 +723,15 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             import intelecto; a_ = intelecto.assunto(texto)   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
             if a_: fio_ += ' O assunto (o Intelecto leu): "%s".' % a_[0]
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
-        # SUBIU PORQUE A MEMÓRIA NÃO TINHA (dono 20/12 "Sim"; o 1º teste: a cabeça mandou o circuito e não propôs a ficha — o pedido subiria toda
-        # vez): a cabeça fica sabendo, faz e PROPÕE a ficha (a regra geral da conversa: trabalho.instrucao). A ficha que já manda subir não pede outra.
-        if r.get('degrau') != 'Memória': fio_ += ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).'
+        # TODA SUBIDA ENSINA (dono 20/12 "Sim"; 21/12 20:51 "a própria sessão da cabeça não ensina como fazer para ele aprender"): a cabeça faz e
+        # PROPÕE a aula (a regra geral da conversa: trabalho.instrucao) — também quando a ficha já existe e manda subir: até aqui ela não pedia outra,
+        # e a foto subia para sempre. A ficha que já existe vai com o NOME dela (a aula aprovada soma na mesma ficha: aprende.colhe), para a cabeça
+        # dizer o COMO FEZ (as mãos com os passos, ou a conversa) no lugar do "sessão"
+        f_ = None
+        try: ap_ = vigia._aprende(CX); f_ = ap_._ficha(ap_.fichas(), r['gaveta']) if ap_ and r.get('gaveta') else None
+        except Exception as e: log('a ficha desta fala (segue sem ela): %s' % str(e)[:120])
+        fio_ += (' A MEMÓRIA JÁ TEM ESTA SITUAÇÃO ("%s", de %s), mas ainda manda subir: faça o que ele pediu e proponha a aula dela com o MESMO "situacao" e o mesmo "de_quem" (o bloco AULA{…} das regras gerais), dizendo o COMO FEZ — "maos" com os passos, ou "conversa" —, para da próxima vez o robô fazer sem subir.'
+                 % (f_.get('situacao') or f_['assunto'], f_.get('oficio')) if f_ else ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).')
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
             ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, junto + fio_))] if ch else [])
@@ -898,13 +904,13 @@ def aula_da_fala(txt, pid, CX):
          'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
          'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
          'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300),
-         'resolve': j.get('resolve') if j.get('resolve') in ('sessao', 'maos') else None,   # resolve = a situação é um TRABALHO da cabeça (sessao: o pedido sobe) ou das MÃOS do corpo (maos: o Argus faz sozinho — aprende.resolve_de)
+         'resolve': j.get('resolve') if j.get('resolve') in ('sessao', 'maos', 'conversa') else None,   # resolve = um TRABALHO da cabeça (sessao: o pedido sobe), das MÃOS do corpo (maos: o Argus faz sozinho) ou a CONVERSA (a montagem responde pelo fio, sem subir — aprende.resolve_de)
          'passos': _passos(j.get('passos')) if j.get('resolve') == 'maos' else None}   # o COMO FEZ (dono 21/12 18:47): os gestos, em ordem
     if a['resolve'] == 'maos' and not a['passos']: a['resolve'] = 'sessao'   # sem os passos, as mãos não sabem o que fazer: fica com a cabeça
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho com as mãos: ' + ' → '.join(_diz_passo(g) for g in a['passos']) if a['resolve'] == 'maos' else ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
+    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho com as mãos: ' + ' → '.join(_diz_passo(g) for g in a['passos']) if a['resolve'] == 'maos' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
               'jeitos': a['jeitos'], 'respostas': a['respostas']}
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
@@ -978,7 +984,7 @@ def aprova_aula(CX, pid):
     x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
          'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
          'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),
-         **({'resolve': {'por': 'sessao', 'de': 'dono'}} if a.get('resolve') == 'sessao' else {'resolve': {'ferramenta': 'maos', 'passos': a['passos'], 'de': 'dono'}} if a.get('resolve') == 'maos' and a.get('passos') else {})}
+         **({'resolve': {'por': a['resolve'], 'de': 'dono'}} if a.get('resolve') in ('sessao', 'conversa') else {'resolve': {'ferramenta': 'maos', 'passos': a['passos'], 'de': 'dono'}} if a.get('resolve') == 'maos' and a.get('passos') else {})}
     r = estudo.junta_colhido([bibliotecaria.guarda_frase(x)])
     a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
     return {'aula': 'aprovada', 'fichas': r.get('fichas'), 'licoes': r.get('licoes')}

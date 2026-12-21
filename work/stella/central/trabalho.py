@@ -360,7 +360,7 @@ def instrucao(P, continua_=False, aberto=True):
             'fala — incluindo o jeito que ele usou>], "respostas": [<5 a 8 respostas DIFERENTES, no jeito de quem responde, sem fato que muda com o '
             'dia; se o pedido é um TRABALHO, as respostas são só o "recebido" curto>], "resolve": "<maos, se você o fez SÓ com as mãos do corpo '
             '(olho.py vai/toca/foto — ir a uma tela, tocar, tirar a foto): da próxima vez o Argus faz sozinho, sem subir; sessao, se pede um trabalho da '
-            'cabeça (buscar, montar, mexer no projeto); senão conversa>", "passos": [<só com maos: o COMO FEZ — o que você usou, em ordem, sem '
+            'cabeça (buscar, montar, mexer no projeto); conversa, se você só respondeu lendo a conversa ou a memória (dizer o que ele pediu antes, explicar, conversar) — aí as respostas são o JEITO de dar a resposta de verdade (ex.: O senhor me pediu: …), não o recebido>", "passos": [<só com maos: o COMO FEZ — o que você usou, em ordem, sem '
             'limite de tipo: os gestos do corpo {"faz": "vai"|"toca"|"olha"|"foto"|"vem"|"sai"|"ve_dono"|"ve_video"} (o alvo "tela"/"texto": '
             '"<frase>" quando é o que ele disser, ou o nome fixo) e as consultas da lista {"ferramenta": "<nome>"}>]} — o bloco inteiro com no máximo 1.400 letras. Ele pediu um '
             'ajuste: mande a proposta INTEIRA de novo, corrigida. Não rode '
