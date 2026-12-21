@@ -452,6 +452,13 @@ def presenca():
                 '.validate': '$robo.matches(/^(' + '|'.join(ROBOS_PRESENCA) + ')$/) && newData.isNumber() && newData.val() <= now',
             },
         },
+        # O AVISO DO MAIN (dono 21/12 18:59 "Tire tudo. Precisa ser por lógica"): avisos/main = a hora do último envio ao main. Quem grava
+        # é o GitHub (.github/workflows/aviso-main.yml, com a conta do teste sem chave — ela passa por cima das regras); o PC escuta
+        # (presenca.mjs) e só então busca o código novo e os pedidos do Claudinho — no lugar de perguntar de 30 s em 30 s e de minuto em minuto.
+        'avisos': {
+            '.read': "auth != null && auth.token.robo != null && auth.token.ate > now",
+            'main': {'.validate': 'newData.isNumber() && newData.val() <= now'},
+        },
         # A AULA AO VIVO (dono 16/12 18:38–18:54; work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md): escola/agora = o passo de
         # agora da aula da Stella (work/stella/escola/ao_vivo.py: a pergunta chegou · a resposta corrigida · o fim). Grava o robô com o crachá
         # do PC (a aula roda no PC); o app do dono ESCUTA na Central Stella — sem relógio. Um lugar só, sempre trocado: nada cresce.

@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O PEDIDO "TRABALHO" — AS SESSÕES MORAM NA NUVEM E SÃO POTENCIADAS PELO PC (work/esbocos/sessoes-potenciadas/ESBOCO.md, aprovado 08/12;
 # Fila 140 partes 1 e 2). O olho–nuvem (a conversa que o dono vê) pede: `tools/status.py pede-pc <PAPEL> "<tarefa>"` → um arquivo
-# docs/status/pc/<id>.json no main. O plantão do PC (que já roda sempre) olha o main a cada OLHA_SEG, e cada pedido novo vira o Argus no PC:
+# docs/status/pc/<id>.json no main. O plantão do PC (que já roda sempre) olha o main quando o GitHub avisa (aviso-main.yml, 21/12), e cada pedido novo vira o Argus no PC:
 # o Claude Code do plano SEM janela (`claude -p`), com o modelo do peso (escada.modelo_sessao: o simples não gasta o Opus), numa pasta só
 # daquele papel (~/.stella/sessoes/<papel>), num ramo novo pc/<papel>/<id> a partir do commit pedido. O andamento e o resultado vão NO
 # PRÓPRIO RAMO (docs/status/pc/resultados/<id>.json + .log); o Argus no PC É a sessão (dono 08/12 noite): faz e publica no Teste.
@@ -19,7 +19,7 @@ STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma
 PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS', STELLA)   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
-OLHA_SEG, MAX_JUNTOS, TEMPO_MAX = 60, 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
+MAX_JUNTOS, TEMPO_MAX = 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
 # O OLHO–PC É A SESSÃO e PUBLICA NO TESTE (dono 08/12 noite, por escrito: "Autorizo mudar a lista do ajudante do PC: as sessões no PC
 # podem publicar no Teste (git push sem forçar e o robô publicar-app); o oficial continua fechado."). A lista antiga proibia todo push e
 # todo gh, e as versões pedidas paravam no PC ("sua regra tá quebrada"). O OFICIAL continua fechado: o robô dele (promover-app.yml), o

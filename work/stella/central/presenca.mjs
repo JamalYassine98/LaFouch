@@ -70,8 +70,16 @@ function ouveSala() {
   ];
 }
 
+// O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o GitHub marca avisos/main a cada envio
+// (.github/workflows/aviso-main.yml); daqui sai {"main": <a hora>} e o plantão busca o código novo e os pedidos do Claudinho só então
+let escutaMain = null;
+function ouveMain() {
+  if (escutaMain || ONDE !== 'pc') return;
+  escutaMain = onValue(ref(db, 'avisos/main'), (s) => diz({ main: Number(s.val()) || 0 }), (e) => { escutaMain = null; diz({ erro: 'aviso do main: ' + e.message }); });
+}
+
 async function entra(token) {
-  try { await signInWithCustomToken(auth, token); logado = true; ouve(); ouveSala(); await marca(); }
+  try { await signInWithCustomToken(auth, token); logado = true; ouve(); ouveSala(); ouveMain(); await marca(); }
   catch (e) { diz({ erro: 'crachá: ' + e.message }); }
 }
 async function sai() {

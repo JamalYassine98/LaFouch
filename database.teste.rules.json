@@ -24,6 +24,12 @@
         ".validate": "$robo.matches(/^(semp|titan|elia|lulinet|laulinet|argus)$/) && newData.isNumber() && newData.val() <= now"
       }
     },
+    "avisos": {
+      ".read": "auth != null && auth.token.robo != null && auth.token.ate > now",
+      "main": {
+        ".validate": "newData.isNumber() && newData.val() <= now"
+      }
+    },
     "escola": {
       ".read": "auth != null && auth.uid === 'uvYpqxPJZjTsSE9SACouW0nZH4d2'",
       "agora": {

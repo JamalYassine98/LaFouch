@@ -1,0 +1,47 @@
+name: Stella - aviso do main (o PC acorda pelo envio)
+
+# 21/12/2026 (dono 18:59: "Tire tudo. Precisa ser por lógica" — o PC perguntava ao GitHub de 30 s em 30 s se havia código novo e, de
+# minuto em minuto, se havia pedido do Claudinho). Agora: cada envio ao main marca a hora em avisos/main, no canal ao vivo do TESTE;
+# a escuta do PC (work/stella/central/presenca.mjs) ouve e o plantão busca o código e os pedidos SÓ então. Entra pela conta de
+# publicação do teste, SEM CHAVE guardada (o mesmo acesso de stella-argus.yml: tools/teste-projeto.json). Só o lafouch-teste.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: aviso-main
+  cancel-in-progress: true
+
+jobs:
+  avisa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/teste-projeto.json
+          sparse-checkout-cone-mode: false
+      - name: Conta do teste (sem chave)
+        id: conta
+        run: |
+          P=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['provedor'])")
+          C=$(python3 -c "import json;print(json.load(open('tools/teste-projeto.json'))['conta_publica'])")
+          [ "$C" = github-publica@lafouch-teste.iam.gserviceaccount.com ] || { echo "conta do teste não configurada"; exit 1; }
+          echo "provedor=$P" >> "$GITHUB_OUTPUT"; echo "conta=$C" >> "$GITHUB_OUTPUT"
+      - uses: google-github-actions/auth@v2
+        id: auth
+        with:
+          workload_identity_provider: ${{ steps.conta.outputs.provedor }}
+          service_account: ${{ steps.conta.outputs.conta }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/firebase.database
+      - name: Avisa o PC
+        env:
+          T: ${{ steps.auth.outputs.access_token }}
+        run: |
+          curl -fsS -X PUT -H "Authorization: Bearer $T" -H 'Content-Type: application/json' \
+            --data '{".sv":"timestamp"}' 'https://lafouch-teste-default-rtdb.firebaseio.com/avisos/main.json' && echo " ← o PC foi avisado"

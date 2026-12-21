@@ -91,14 +91,6 @@ def recomeco(mudou, rodando):
     return None if not mudou else ('espera' if rodando else 'agora')
 
 
-def ha_codigo_novo():
-    """o main mudou? Uma pergunta LEVE ao projeto (git ls-remote, com prazo): o PC sabe do código novo em ~30 s, em vez de esperar a
-    volta dos 5 min ("um Argus só", parte 2 — dono 10/12: "por que precisamos esperar 5 minutos?"). Na dúvida (sem rede), não."""
-    try: r = subprocess.run(['git', '-C', R, 'ls-remote', 'origin', 'refs/heads/main'], capture_output=True, text=True, timeout=10).stdout.split()
-    except Exception: return False
-    return bool(r) and bool(REDE.get('commit')) and not r[0].startswith(str(REDE['commit']))
-
-
 def carregados():
     """os arquivos da Stella (work/stella) que este processo já carregou como módulo — o que ele só volta a ler se recomeçar."""
     raiz = os.path.abspath(casa.stella()) + os.sep; eu = os.path.abspath(__file__); out = set()
@@ -610,13 +602,15 @@ if __name__ == '__main__':
     try: E.arruma(CX)   # um estudo que ficou "rodando" de antes de religar: a placa fica livre e o estado conta por quê
     except Exception as e: print('estudos (arrumar, segue):', e, flush=True)
     threading.Thread(target=coracao, daemon=True).start()
-    ultima = 0; PONTE = []; ULTIMO_TRABALHO = [0]; olhou = time.time()
+    PONTE = []; visto_main = [object()]   # o aviso do main já tratado (um valor que nenhum aviso tem: a 1ª volta sempre olha)
     while True:
-        if time.time() - olhou > 30:   # a cada 30 s, a pergunta leve: há código novo no main? → atualiza já
-            olhou = time.time()
-            if ha_codigo_novo(): ultima = 0
-        if time.time() - ultima > 300:   # a cada 5 min (e antes de cada pedido) o plantão confere se há Argus novo
-            ultima = time.time()
+        # O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o código novo e os pedidos do Claudinho (pelo main) são
+        # buscados quando o GitHub avisa (aviso-main.yml → presenca.mjs → ponte_stella.AVISO) — e na 1ª volta; no lugar dos 30 s, 5 min e 1 min
+        av_ = getattr(sys.modules.get('ponte_stella'), 'AVISO', None); main_ = av_['main'] if av_ else None
+        do_main = main_ != visto_main[0]
+        if do_main:
+            visto_main[0] = main_
+            if av_: av_['ev'].clear()
             try: atualiza_argus()
             except Exception as e: print('não atualizei (segue):', e, flush=True)
             try: confere_motores(sys.stdout)   # motor de outro código (velho ou deixado por outro plantão) não fica vivo
@@ -641,8 +635,7 @@ if __name__ == '__main__':
         if not P.pausado('trabalho') and T.anda(avisa_trabalho):
             ps_ = sys.modules.get('ponte_stella')
             if ps_: ps_.ACORDA.set()
-        if time.time() - ULTIMO_TRABALHO[0] > T.OLHA_SEG:   # a cada minuto: os pedidos das sessões (no main) viram o Argus no PC
-            ULTIMO_TRABALHO[0] = time.time()
+        if do_main:   # os pedidos das sessões (no main) viram o Argus no PC — quando o main avisa
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=avisa_trabalho)
                 except Exception as e: avisa_trabalho('trabalho (segue): %r' % e)

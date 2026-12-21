@@ -223,6 +223,7 @@ ACORDA = globals().get('ACORDA') or threading.Event()   # a escuta avisou: a vol
 # quando o celular respondeu uma ordem ('respostas') ou a sala acabou ('sala_fim'); quem espera uma ordem (aparelho.no_comodo, pelo
 # vigia) dorme até a vez mudar — v = quantas vezes algo mudou; fim = por que a sala do corpo acabou ('' = viva)
 MAOS = globals().get('MAOS') or {'v': 0, 'fim': '', 'sala': '', 'cond': threading.Condition()}
+AVISO = globals().get('AVISO') or {'main': None, 'ev': threading.Event()}   # o aviso do main (presenca.mjs → _ouve): o plantão o lê (plantao.py); sobrevive à ponte se recarregar
 
 
 def _pres(robo='argus'):
@@ -243,6 +244,8 @@ def _ouve(p, P, log):
             P['ouvindo'] = o['ouvindo'] is True
             if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
         if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
+        if 'main' in o and o['main'] != AVISO['main']:   # O AVISO DO MAIN (21/12): houve envio ao main — o plantão busca o código e os pedidos agora
+            AVISO['main'] = o['main']; AVISO['ev'].set()
         if 'ordens' in o and o.get('sala') == MAOS['sala']:   # alguém na sala mandou uma ordem (o Claudinho na mesa): o app do dono lê a sala agora
             try: sinal({'para': 'argus'}, cracha('argus'), log)
             except Exception as e: log('o sinal das ordens (segue): %s' % str(e)[:120])
