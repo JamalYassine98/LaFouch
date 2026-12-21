@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar (dono 21/12 17:20 'Sim')",
- "arquivos": [
-  "work/stella/central/lugar.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797884494.2402267,
+   "r": "o corpo do Argus também na nuvem: o escritório liga o vigia junto ao acordar e dormem juntos"
+  },
   {
    "t": 1797884366.9865894,
    "r": "ponto 1 (a mesa) implementado: o vigia é o corpo do Argus, sempre ligado; toda fala pelo chat; a mesa só para o Claudinho (a leitura diz se a fala é dele). main 6077e8d79 (PC já roda), app v766 no Teste, nuvem de teste publicada. Backups: backup-2026-12-21-antes-mesa(-app). Falta: o celular do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797854466.8303194,
    "r": "fala e ação, parte 2 enviada (2ee7814e9): a ferramenta andamento e o passo da memória fazendo antes de falar (o mesmo lugar do motor). Provas antes = depois. Falta: o teste no app e a parte 3"
-  },
-  {
-   "t": 1797853905.9397273,
-   "r": "fala e ação, parte 1 enviada (c984f537c + d1be9164b): o entendido vai à montagem, aula 07, a fala que promete sobe. Medida no PC: com o resultado na mesa ele usa o resultado (2 de 2, antes 0 de 2); sem resultado ainda promete e só se denuncia 1 de 4"
   }
  ],
  "bateria": {
