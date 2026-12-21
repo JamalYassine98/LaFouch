@@ -1,14 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "balão: um para cada um quando o dono fala com dois + o passo com o nome de quem responde (dono 21/12 01:12 'sim')",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/trabalho.py",
-  "firestore.rules",
-  "src/nucleo/chat-unico.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797826704.0497243,
+   "r": "balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono"
+  },
   {
    "t": 1797825939.8665254,
    "r": "balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)"
@@ -44,10 +42,6 @@
   {
    "t": 1797820080.9187894,
    "r": "o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)"
-  },
-  {
-   "t": 1797818818.7858002,
-   "r": "parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)"
   }
  ],
  "bateria": {

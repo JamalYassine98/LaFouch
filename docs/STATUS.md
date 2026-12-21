@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | balão: um para cada um quando o dono fala com dois + o passo com o nome de quem responde (dono 21/12 01:12 'sim') | work/stella/central/ponte_stella.py, work/stella/central/vigia.py, work/stella/central/trabalho.py, firestore.rules, src/nucleo/chat-unico.js |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 01:18 — CLAUDINHO: balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono
 - 21/12 01:05 — CLAUDINHO: balão pensando: v761 no Teste e a regra de teste publicada; a parte do PC espera o dono parar de conversar (arquivo mexido e não enviado: work/stella/central/ponte_stella.py)
 - 21/12 00:55 — CLAUDINHO: esboço do balão pensando pronto (work/esbocos/balao-pensando): 5 telas Hoje × Proposta + mudança montável do app; PC e nuvem só descritos; esperando o dono
 - 21/12 00:39 — CLAUDINHO: a cabeça por motivo enviada: o pedido acorda o plantão, o plantão acompanha de perto, a resposta acorda a ponte — falta ver num pedido de verdade (medir a espera para começar e para chegar)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 20/12 23:41 — CLAUDINHO: o mapa (§0, nos dois ramos, iguais) diz a lógica do dono: o laboratório (ramo do Teste) recebe as alterações do app no mapa dele; o mapa do oficial muda no PUBLICAR — falta acertar a regra 6 do CLAUDE.md (a aprovação escreve o mapa 'no mesmo commit' no main) com o dono
 - 20/12 23:33 — CLAUDINHO: o mapa único do main agora tem tudo (entraram a câmera de cada olho, 16/12, e a nota da v758); a cópia velha do ramo do app continua lá — falta decidir como tirá-la sem apagar o mapa de verdade quando o ramo se juntar ao main
 - 20/12 23:28 — CLAUDINHO: o mapa único (§0) diz onde mora o app do Teste (ramo app/atualiza-ao-vivo) e como chegar e publicar — falta ver o Argus do PC usar; visto: o APP-MAPA do ramo do app está diferente do do main (duas cópias)
-- 20/12 23:06 — CLAUDINHO: parte 3 de quem-fala-vem-da-porta implementada (8eb832466): o Intelecto lê 'dono:'/'cliente:' na conversa, a ficha do robô é QUEM RESPONDE, aulas novas situacao/04 e montar-frase/06 — NÃO testado no app nem na escola (a prova com frases de dono precisa da placa do PC)
