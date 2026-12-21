@@ -349,9 +349,18 @@ def instrucao(P, continua_=False, aberto=True):
             'dia; se o pedido é um TRABALHO, as respostas são só o "recebido" curto>], "resolve": "<sessao, se a situação pede um trabalho da cabeça '
             '(buscar, montar, mostrar uma imagem, mexer no projeto); senão conversa>"} — o bloco inteiro com no máximo 1.400 letras. Ele pediu um '
             'ajuste: mande a proposta INTEIRA de novo, corrigida. Não rode '
-            'tools/status.py (a sessão da nuvem cuida do status). NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
+            'tools/status.py (a sessão da nuvem cuida do status). ' + (
+            # UMA REGRA SÓ PARA O SEGUNDO PLANO (dono 21/12 02:07 "aprovado"): a frase de 09/12 ("NADA EM SEGUNDO PLANO") ficou ao lado da de 13/12
+            # ("chame cada olho em segundo plano") — a cabeça seguia a de 09/12 também para os olhos (medido no PC, obra-1221-013713-354: as três
+            # chamadas de olho com run_in_background False) e a fala que chegava no meio esperava o olho acabar (a pergunta à Stella: 7 min)
+            'OS COMANDOS NUNCA EM SEGUNDO PLANO: rode cada comando (Bash) e ESPERE o fim dele aqui (prova longa = em primeiro plano, com timeout '
+            'grande) — o que um COMANDO deixa rodando atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada '
+            'commitado). SÓ OS OLHOS vão em segundo plano (a regra acima, run_in_background: true): o aviso deles volta a esta conversa, e é '
+            'isso que deixa você livre para atender NA HORA o pedido que chegar enquanto eles trabalham. '
+            if aberto else
+            'NADA EM SEGUNDO PLANO: rode cada comando e ESPERE o fim dele aqui (prova '
             'longa = em primeiro plano, com timeout grande) — neste modo a sua vez termina quando você para de escrever, e o que ficou rodando '
-            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
+            'atrás se perde (app-1209-005937: parou em "Aguardando…" com a v669 pronta e nada commitado). ') + 'COMMIT SÓ PARA PUBLICAR NO TESTE: o resultado de cada pedido e a conferência o SISTEMA guarda sozinho no fim (de graça, sem pensar — '
             'dono 12/12 17:31); não faça commit deles nem fale de commit ou git na resposta. ' + ('ASSIM QUE CADA PEDIDO estiver conferido (sem '
             'esperar os outros), escreva a resposta dele, assim: ' if aberto else 'No fim, escreva a resposta de cada pedido, assim: ') + (
             '"PEDIDO <id>: PARA O DONO: <a resposta para o dono, em português simples, do tamanho que o pedido precisa, sem caminhos de arquivo, git nem termos '
@@ -432,7 +441,10 @@ def aberto_(e): return not _mesa(e['p']) and e['proc'].poll() is None and e['pro
 def entrega(chave, Pn):
     """os pedidos que chegam ENQUANTO o Argus trabalha vão à MESMA conversa dele, e ele os passa na hora ao olho livre (13/12 13:17)."""
     e = _RODANDO[chave]; info = e['info']
+    try: ate = os.path.getsize(e['log'].name)
+    except OSError: ate = 0
     if not _diz(e, 'PEDIDOS NOVOS (chegaram enquanto os olhos trabalham — reparta na hora; os ramos são os de cada pedido):\n\n' + _pedidos_txt(Pn)): return False
+    e.setdefault('desde', {}).update({x['id']: ate for x in Pn})   # o ponto do registro em que cada um chegou: o passo dele conta dali (passo)
     e['P'] = e['P'] + Pn; info['argus'] = info.get('argus', []) + [x['id'] for x in Pn]; info.setdefault('motores', {}).update({x['id']: modelo(x) for x in Pn})
     _conta(e['pasta'], Pn, dict(info, comeco=_agora()))   # o andamento de cada novo no ramo dele (rodando)
     return True
@@ -512,8 +524,11 @@ def passo(pid, olho=''):
     eu = 'a Stella' if o == STELLA else 'o Argus'   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
     e = _RODANDO.get(_grupo(pid))
     if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA) else ('chamando a %s…' % o if o else 'chamando…')
+    # O PASSO É DO PEDIDO (dono 21/12 01:54: os balões do Argus e da Stella mostravam o mesmo "conferindo…" — o registro é um só, o da conversa):
+    # o olho que trabalha (em segundo plano) é o passo do pedido DELE; o resto conta só o que a cabeça fez DESDE que este pedido chegou a ela
+    if o in _olhos_do_argus(e): return 'a %s está trabalhando…' % o
     try:
-        with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 60000)); txt = f.read()
+        with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max((e.get('desde') or {}).get(pid, 0), n - 60000)); txt = f.read()
     except OSError: return '%s está lendo o pedido…' % eu
     ult = None
     for l in txt.splitlines():
@@ -628,6 +643,8 @@ def _fecha(pid, estado=None, motivo=None):
                 voltas=j.get('num_turns'), custo_usd=custo)
     tk = _tokens(saida)
     if tk: info['tokens'] = tk   # o gasto cru, mesmo quando o custo não veio (o olho parado)
+    juntos = [x['id'] for x in e.get('P') or [e['p']]]
+    if len(juntos) > 1: info['gasto_de'] = juntos   # o gasto é o da conversa INTEIRA desta vez: os pedidos que ela atendeu (não se reparte por conta)
     if info.get('conta') == 'api' and custo:   # o gasto dos créditos: no caderno das cotas (o bolso 'mes'), o único
         try: _cotas().gastou('claude_mes_usd', custo)
         except Exception: pass
@@ -642,6 +659,13 @@ def _fecha(pid, estado=None, motivo=None):
             escada.anota_pc(info.get('peso') or 'normal', info.get('modelo'), info['mudou'])
         except Exception: pass
     if resto: _conta(e['pasta'], resto, info, saida, por)
+    # O GASTO FICA EM CADA PEDIDO DA CONVERSA (dono 21/12: os 36 pedidos de conversa de 20–21/12 estavam sem número — o que é entregue cedo
+    # (acompanha) nunca recebia o custo, que só sai aqui, no fim): o resultado que cada um já tem ganha o gasto, e nada dele muda
+    cedo, G, ja = [x for x in e.get('P') or [] if x['id'] in e.get('feitos', ())], {k: info[k] for k in ('custo_usd', 'tokens', 'voltas', 'minutos', 'gasto_de') if info.get(k) is not None}, {}
+    for x in cedo:
+        try: ja[x['id']] = dict(json.load(open(os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.json'), encoding='utf-8')), **G)
+        except (OSError, ValueError): pass
+    if ja: _conta(e['pasta'], [x for x in cedo if x['id'] in ja], {'estado': info['estado'], 'onde': info.get('onde')}, '', ja)
     return info['estado']
 
 
