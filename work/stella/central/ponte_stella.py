@@ -1048,6 +1048,15 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             p = {'id': t['id'], 'papel': t['sessao']}; r = trabalho.resultado(raiz, p) or {}
             R.append((t, r))
         if not all(r.get('estado') in trabalho.ESTADOS_FIM for _, r in R) and time.time() - c['em'] < trabalho.TEMPO_MAX + 600: fica.append(c); continue
+        # O CARTÃO DA AULA SAI DA FALA INTEIRA, ANTES DE QUALQUER CORTE (dono 21/12 08:03, a print: o bloco AULA{…} apareceu CRU no balão do Argus —
+        # a fala era cortada no tamanho do balão primeiro, o bloco ficava pela metade e não era mais reconhecido): o bloco é do sistema, não da
+        # fala — sai dela aqui, de quem respondeu (o 1º trabalho), e o que se corta depois é só o que ele disse
+        cartao = None
+        try:
+            if R and R[0][1].get('estado') == 'pronto':
+                import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX)
+                if cartao: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
+        except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         falas = []
         for t, r in R:
             est = r.get('estado'); txt = r.get('resumo') or ''
@@ -1062,14 +1071,10 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
         res = ({'texto': falas[0]['texto']} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
                {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)})
-        if 'texto' in res and R:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
-            try:
-                res['texto'], cartao = aula_da_fala(res['texto'], R[0][0]['id'], CX)
-                if cartao:
-                    res['aula'] = cartao
-                    while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
-                        (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
-            except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
+        if 'texto' in res and cartao:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
+            res['aula'] = cartao
+            while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
+                (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
         if 'texto' in res and R:   # O ARQUIVO QUE A CABEÇA MANDOU (a imagem, o vídeo, o documento) sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_
