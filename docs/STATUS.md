@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | estudo a fundo: a fala e a ação (os 10 pontos do fluxograma) → o fluxograma da proposta | — |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 08:31 — CLAUDINHO: estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)
 - 21/12 08:23 — CLAUDINHO: estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor
 - 21/12 08:08 — CLAUDINHO: enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
 - 21/12 08:05 — CLAUDINHO: conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 02:16 — CLAUDINHO: a cabeça com várias falas: instrução (só os olhos em 2º plano), passo por pedido e gasto por pedido no main; falta o motor pela escada (o como, com o dono) e o teste com falas de verdade
 - 21/12 01:58 — CLAUDINHO: esboço da vontade pronto (tela 7, esperando o dono) + estudo da cabeça com dois pedidos na mesma conversa (lido: trabalho.py inteiro no caminho do pedido; nada mexido)
 - 21/12 01:48 — CLAUDINHO: o balão mais cedo: o PC conta quem responde na linha 'para' da leitura (no main; o PC religa sozinho) — falta ver no celular do dono e medir quantos segundos ganhou
-- 21/12 01:18 — CLAUDINHO: balão pensando completo no Teste: v762 (um balão por quem pensa; um para cada um quando o dono fala com dois), o PC conta quem responde e o passo diz o nome de quem é o pedido; falta o celular do dono
