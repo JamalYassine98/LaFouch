@@ -1,12 +1,14 @@
 {
  "nome": "CLAUDINHO",
- "agora": "sem relógio 1a: o aviso do main (código novo e pedidos)",
+ "agora": "sem relógio 1b: o laço do plantão dorme até um aviso",
  "arquivos": [
+  "work/stella/casa.py",
   "work/stella/central/plantao.py",
   "work/stella/central/ponte_stella.py",
-  "work/stella/central/presenca.mjs",
-  "tools/regras-teste.py",
-  ".github/workflows/aviso-main.yml"
+  "work/stella/central/estuda.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py"
  ],
  "ultimas": [
   {

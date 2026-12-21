@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | sem relógio 1a: o aviso do main (código novo e pedidos) | work/stella/central/plantao.py, work/stella/central/ponte_stella.py, work/stella/central/presenca.mjs, tools/regras-teste.py, .github/workflows/aviso-main.yml |
+| CLAUDINHO | sem relógio 1b: o laço do plantão dorme até um aviso | work/stella/casa.py, work/stella/central/plantao.py, work/stella/central/ponte_stella.py, work/stella/central/estuda.py, work/stella/central/trabalho.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
