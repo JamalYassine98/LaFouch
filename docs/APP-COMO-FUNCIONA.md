@@ -198,10 +198,10 @@ Cadastro (vários caminhos) → item no estoque → fotos (Estúdio OU fila 86 O
 - **Trava (dono 05/12):** o aparelho de SESSÃO (`S.nuvem.equipe`) nunca apaga a base: `apApagaTudo` (97-nuvem-segura.js) só tira o crachá da sessão desse aparelho e volta.
 - O `build.js` pergunta à casa da Stella onde moram as peças do Argus (`work/stella/casa.py robo argus motor js`).
 
-## O corpo do Argus sempre ligado; a mesa só para o Claudinho (v766, aprovado 21/12 16:50; work/esbocos/vigia)
+## O corpo do Argus sempre ligado; a mesa só para o Claudinho (v766–v767, aprovado 21/12 16:50; work/esbocos/vigia)
 - **A sala é do corpo:** ao abrir, o app volta à sala guardada (`tvVolta`) ou abre uma (`tvNovaSala([])`); a sala que some, para ou termina abre outra sozinha (`tvRonda`). `tvAvisaArgus` manda o `sala_entra` e o PC liga o vigia — só o CORPO (work/stella/central/vigia.py: as mãos e os olhos, sem conversa).
 - **A mesa aberta = o Claudinho** chamado (`S.reuChama`) ou na sala (`TV.sessoes`): `tvMesa()`. Só ela deixa a faixa verde, liga o serviço do Android (`tvGuarda`) e põe a ronda a cada 2 s (`tvRitmo`). Sem ela, `tvRonda` roda quando algo acontece: o SINAL do PC (`pedidoVivo` em chat-unico.js — cada ordem das mãos o marca: vigia.vigia → `S.avisa`), o app de volta à frente, uma fala enviada (`chatEnvia`) e a sala aberta agora. Dois motivos juntos = mais uma ronda ao terminar (`tvDenovo`).
-- **A janela (`tvCorpo`):** fechada → "Chamar o Claudinho" (`ACT.tvChama` = `reuChamaNaTela(['CLAUDINHO'])` + `ACT.reuChama`); chamado → "Esperando o Claudinho"; com ele → o teste. "Fechar a mesa" (`ACT.tvParar`) = uma sala nova sem ele. A ordem `fim` vira um aviso e a sala reabre.
+- **A janela (`tvCorpo`):** fechada → "Chamar o Claudinho" (`ACT.tvChama` = `reuChamaNaTela(['CLAUDINHO'])` + `ACT.reuChama`); chamado → "Esperando o Claudinho"; com ele → o teste. "Fechar a mesa" (`ACT.tvParar` → `tvTira`) tira o Claudinho da MESMA sala: sai do chamado (o `sala_entra` novo, sem ele) e de `sessoes` (a regra deixa o aparelho só tirar; o crachá dele deixa de valer na hora). A ordem `fim` vira só um aviso. Sala nova só quando a velha some (`tvRonda`).
 - **O chat:** toda fala vai ao PC (`chatPara` → quem estava falando; `chatEnvia` → `chatRobo`). Da sala só aparecem as falas do Claudinho (`chatLista`). A resposta `{mesa: true}` (era só para ele) tira o balão, como a `junto`.
 - **O cômodo nasce na 1ª ordem** (`cmdSegue` não abre mais um para cada um na sala; `cmdPronto` abre quando a ordem chega) — o corpo sempre na sala não deixa uma cópia do app aberta à toa.
 

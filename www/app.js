@@ -1616,6 +1616,17 @@
     var mask = Object.keys(o).map(function (k) { return 'updateMask.fieldPaths=' + k; }).join('&');
     return tvPede('PATCH', TV_DOC() + '/salas/' + TV.codigo + '?' + mask + '&currentDocument.exists=true', { fields: tvCampos(o) }).catch(function () {});
   }
+  // FECHAR A MESA (dono 21/12 17:24: "Você fala sala nova como se não fosse a mesma sala"): a sala é UMA só, a do corpo do Argus — fechar a
+  // mesa é tirar o Claudinho DELA: sai do chamado (a porta não o deixa voltar: tvAvisaArgus) e da própria sala (o crachá dele deixa de valer
+  // na hora: a regra só reconhece quem está em sessoes). Sala nova só quando a velha some de verdade (tvRonda)
+  function tvTira(ses) {
+    S.reuChama = (S.reuChama || []).filter(function (x) { return x !== ses; }); saveSoon();
+    if (!TV.codigo) return tvFaixa();
+    tvAvisaArgus(TV.codigo, TV.vence, S.reuChama);
+    tvPede('PATCH', TV_DOC() + '/salas/' + TV.codigo + '?updateMask.fieldPaths=sessoes.' + ses + '&currentDocument.exists=true', { fields: {} })
+      .catch(function () {}).then(function () { tvRonda(); });
+    tvFaixa(); chatDesenha();
+  }
   function tvApaga(cod) { if (cod) tvPede('DELETE', TV_DOC() + '/salas/' + cod).catch(function () {}); }
   // ---------- o CONDUTOR: só o vocabulário fechado (nunca código da nuvem) ----------
   var TV_A = null;
@@ -1950,9 +1961,9 @@
             return tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
-                if (fim) {   // o teste do Claudinho terminou: o resultado no aviso, a sala fecha e o corpo abre outra (a mesa fechada)
+                if (fim) {   // o teste do Claudinho terminou: o resultado no aviso (a sala é a mesma: a mesa fecha quando o senhor a fechar)
                   lfToast(fim.difs ? fim.difs + (fim.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto' : 'Teste terminado: tudo igual ao aprovado', fim.difs ? 'atencao' : 'ok');
-                  return tvPainel({ estado: 'terminada', passo: TV.passo, difs: +fim.difs || 0, total: +fim.total || TV.total }).then(function () { return tvNovaSala(); });
+                  return tvPainel({ passo: TV.passo, difs: +fim.difs || 0, total: +fim.total || TV.total });
                 }
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
               });
@@ -2021,7 +2032,7 @@
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
-    ACT.tvParar = function () { tvNovaSala([]); if (tvJn) tvJn.fecha(true); };   // FECHAR A MESA: a sala vai embora com o Claudinho dentro (ele vê que acabou) e o corpo abre outra
+    ACT.tvParar = function () { tvTira('CLAUDINHO'); if (tvJn) tvJn.fecha(true); };
     if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });
   // ===== A STELLA AGORA (aprovado 16/12 18:37: work/esbocos/mapa-unico/stella-estudando/tela/): a tela da Central Stella =====
@@ -3304,9 +3315,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 766;
+  var APP_BUILD = 767;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.70'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.71'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

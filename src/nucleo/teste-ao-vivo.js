@@ -164,6 +164,17 @@
     var mask = Object.keys(o).map(function (k) { return 'updateMask.fieldPaths=' + k; }).join('&');
     return tvPede('PATCH', TV_DOC() + '/salas/' + TV.codigo + '?' + mask + '&currentDocument.exists=true', { fields: tvCampos(o) }).catch(function () {});
   }
+  // FECHAR A MESA (dono 21/12 17:24: "Você fala sala nova como se não fosse a mesma sala"): a sala é UMA só, a do corpo do Argus — fechar a
+  // mesa é tirar o Claudinho DELA: sai do chamado (a porta não o deixa voltar: tvAvisaArgus) e da própria sala (o crachá dele deixa de valer
+  // na hora: a regra só reconhece quem está em sessoes). Sala nova só quando a velha some de verdade (tvRonda)
+  function tvTira(ses) {
+    S.reuChama = (S.reuChama || []).filter(function (x) { return x !== ses; }); saveSoon();
+    if (!TV.codigo) return tvFaixa();
+    tvAvisaArgus(TV.codigo, TV.vence, S.reuChama);
+    tvPede('PATCH', TV_DOC() + '/salas/' + TV.codigo + '?updateMask.fieldPaths=sessoes.' + ses + '&currentDocument.exists=true', { fields: {} })
+      .catch(function () {}).then(function () { tvRonda(); });
+    tvFaixa(); chatDesenha();
+  }
   function tvApaga(cod) { if (cod) tvPede('DELETE', TV_DOC() + '/salas/' + cod).catch(function () {}); }
   // ---------- o CONDUTOR: só o vocabulário fechado (nunca código da nuvem) ----------
   var TV_A = null;
@@ -498,9 +509,9 @@
             return tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
-                if (fim) {   // o teste do Claudinho terminou: o resultado no aviso, a sala fecha e o corpo abre outra (a mesa fechada)
+                if (fim) {   // o teste do Claudinho terminou: o resultado no aviso (a sala é a mesma: a mesa fecha quando o senhor a fechar)
                   lfToast(fim.difs ? fim.difs + (fim.difs === 1 ? ' diferença foi' : ' diferenças foram') + ' para a conversa, com a foto' : 'Teste terminado: tudo igual ao aprovado', fim.difs ? 'atencao' : 'ok');
-                  return tvPainel({ estado: 'terminada', passo: TV.passo, difs: +fim.difs || 0, total: +fim.total || TV.total }).then(function () { return tvNovaSala(); });
+                  return tvPainel({ passo: TV.passo, difs: +fim.difs || 0, total: +fim.total || TV.total });
                 }
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
               });
@@ -569,6 +580,6 @@
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
-    ACT.tvParar = function () { tvNovaSala([]); if (tvJn) tvJn.fecha(true); };   // FECHAR A MESA: a sala vai embora com o Claudinho dentro (ele vê que acabou) e o corpo abre outra
+    ACT.tvParar = function () { tvTira('CLAUDINHO'); if (tvJn) tvJn.fecha(true); };
     if (/#test/.test(location.hash)) { window.__tvEsboco = tvMuda; window.__tvFaz = TV_FAZ; window.__tvMsg = function (m) { TV_MSG.push(m); chatDesenha(); }; window.__tvAbre = function (sim) { if (CHAT) CHAT.abre(sim); }; window.__tvOlho = { vai: tvOlhoVai, jeito: tvOlhoJeito, toca: function (e, s) { if (s) TV_QUEM = s; return tvOlhoToca(e); }, confere: argusOlhoConfere }; window.__tvCumpre = tvCumpre; } // provas e fotos: mostram cada estado sem a nuvem
   });
