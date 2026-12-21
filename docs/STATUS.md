@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: o balão pensando (um por quem pensa; o PC diz quem responde) | work/esbocos/balao-pensando |
 
 ## Fila
 
